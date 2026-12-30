@@ -42,6 +42,7 @@ pub const IAB_TRACK: &str = "DCP.IAB.001";
 pub const AUX_DATA: &str = "DCP.AUX.001";
 pub const SUB_DOCUMENTS: &str = "DCP.SUB.001";
 pub const NAME_ISDCF: &str = "DCP.NAME.001";
+pub const LANG_SYNTAX: &str = "DCP.LANG.001";
 pub const SIG_SIGNATURE: &str = "DCP.SIG.001";
 pub const SIG_CERTIFICATES: &str = "DCP.SIG.002";
 pub const MARK_MARKERS: &str = "DCP.MARK.001";
@@ -57,6 +58,20 @@ pub const RDD52_MIC: &str = "DCP.RDD52.008";
 pub const RDD52_TRACKS: &str = "DCP.RDD52.009";
 pub const RDD52_TIMED_TEXT: &str = "DCP.RDD52.010";
 pub const RDD52_MCA: &str = "DCP.RDD52.011";
+pub const DELIVERY_INTEROP_SUBTITLES: &str = "DCP.DELIV.001";
+pub const RDD52_METADATA_FIELDS: &str = "DCP.RDD52.012";
+pub const SLV_CARRIAGE: &str = "DCP.SLV.001";
+pub const HDR_SIGNAL: &str = "DCP.HDR.001";
+pub const HDR_LIMITS: &str = "DCP.HDR.002";
+pub const HDR_PHFR: &str = "DCP.HDR.003";
+pub const RDD52_AREAS: &str = "DCP.RDD52.013";
+pub const KDM_DOCUMENT: &str = "DCP.KDM.001";
+pub const KDM_SIGNATURE: &str = "DCP.KDM.002";
+pub const KDM_WINDOW: &str = "DCP.KDM.003";
+pub const KDM_COMPOSITION: &str = "DCP.KDM.004";
+pub const KDM_KEYS: &str = "DCP.KDM.005";
+pub const KDM_RECIPIENT: &str = "DCP.KDM.006";
+pub const KDM_UNUSED_KEYS: &str = "DCP.KDM.007";
 /// A message of a reference engine (dcp_inspect) that no catalogue rule covers. It is in no
 /// profile; a backend that reports it as `Fail` fails the package.
 pub const REF_ENGINE: &str = "DCP.REF.001";
@@ -92,6 +107,7 @@ pub const RULES: &[Rule] = &[
     ),
     r(SUB_DOCUMENTS, "Subtitle and caption documents and their fonts are valid", "DCP-08"),
     r(NAME_ISDCF, "The content title follows the ISDCF naming convention", "DCP-09"),
+    r(LANG_SYNTAX, "Every Language value is a well-formed language tag (RFC 5646)", "DCP-29"),
     r(SIG_SIGNATURE, "Signatures of CPL and PKL verify", "DCP-10"),
     r(SIG_CERTIFICATES, "The signer certificate chain is valid", "DCP-10"),
     r(MARK_MARKERS, "Composition markers are present and in range", "DCP-05"),
@@ -118,10 +134,40 @@ pub const RULES: &[Rule] = &[
         "ISDCF-03",
     ),
     r(
+        RDD52_METADATA_FIELDS,
+        "The CompositionMetadataAsset names the DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 and gives a valid MainSoundConfiguration (RDD 52 section 8.6, ST 429-16)",
+        "ISDCF-04",
+    ),
+    r(
+        SLV_CARRIAGE,
+        "Sign language video is on channel 15 with the SLVS label, a valid block header and the Sign Language Video metadata of the composition (RDD 52 section 10.3.3 and Annex A, ISDCF Doc 13)",
+        "ISDCF-10",
+    ),
+    r(HDR_SIGNAL, "An HDR picture track file and its composition signal HDR the same way (DCI HDR Addendum 1.2.2 section 7.2)", "ISDCF-11"),
+    r(HDR_LIMITS, "An HDR picture keeps the edit rates, size and codestream sizes of the DCI HDR Addendum 1.2.2 (tables 2, 3 and 5)", "ISDCF-11"),
+    r(HDR_PHFR, "A P-HFR picture track file (ISDCF 2012) is recognised and its rates are checked; it is not written", "ISDCF-11"),
+    r(
+        RDD52_AREAS,
+        "The CompositionMetadataAsset gives the stored and active picture area of the picture track file, and exactly one MCASubDescriptors element (RDD 52 section 8.6, ST 429-16)",
+        "ISDCF-04",
+    ),
+    r(
+        DELIVERY_INTEROP_SUBTITLES,
+        "An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)",
+        "ISDCF-07",
+    ),
+    r(
         RDD52_MCA,
         "Sound track files have Channel Configuration 4, MCA labels without group-of-soundfield-groups, no label on channels 9, 10 and 16, and the same layout in every reel (RDD 52 section 10.3)",
         "ISDCF-05",
     ),
+    r(KDM_DOCUMENT, "The KDM is well-formed and names a composition, a validity window and keys (ST 430-1 section 6.3)", "DCP-32"),
+    r(KDM_SIGNATURE, "The KDM signature verifies and covers both authenticated parts (ST 430-1 section 8, ST 430-3)", "DCP-32"),
+    r(KDM_WINDOW, "The KDM validity window contains the time of the check (ST 430-1 sections 6.3.7 and 6.3.8)", "DCP-32"),
+    r(KDM_COMPOSITION, "The KDM is for a composition of the package (ST 430-1 section 6.3.3)", "DCP-32"),
+    r(KDM_KEYS, "The KDM has a key for every encrypted track file of its composition (ST 430-1 section 6.3.9)", "DCP-32"),
+    r(KDM_RECIPIENT, "The KDM recipient is the given target certificate (ST 430-1 section 6.3.2)", "DCP-32"),
+    r(KDM_UNUSED_KEYS, "The KDM has no key its composition does not use (ST 430-1 section 6.3.9)", "DCP-32"),
     r(REF_ENGINE, "Reference engine messages outside the catalogue rules", "DCP-04"),
 ];
 

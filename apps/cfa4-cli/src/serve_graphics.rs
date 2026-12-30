@@ -31,6 +31,7 @@ fn value_json(v: &ParamValue) -> Value {
         ParamValue::Bool(b) => json!(b),
         ParamValue::Choice(c) => json!(c),
         ParamValue::Text(s) => json!(s),
+        ParamValue::Gradient(g) => json!(g),
         _ => Value::Null,
     }
 }
@@ -86,6 +87,8 @@ pub fn inspect(s: &mut Session, p: &Value) -> Result<Value, String> {
         },
         "rollModes": RollMode::ALL.iter().map(|r| json!([roll_name(*r), r.label()])).collect::<Vec<_>>(),
         "shapes": graphic::SHAPE_OPTS,
+        "lineCaps": graphic::LINE_CAP_OPTS,
+        "lineRoutes": graphic::LINE_ROUTE_OPTS,
         "fits": graphic::FIT_OPTS,
         "fillKinds": graphic::FILL_KIND_OPTS,
         "strokes": graphic::STROKE_OPTS,
@@ -111,6 +114,9 @@ pub fn inspect(s: &mut Session, p: &Value) -> Result<Value, String> {
     }
     out["params"] = Value::Object(params);
     out["effectIndex"] = json!(idx[l]);
+    let uid = cfa4_project::gtemplate::layer_uid(e);
+    out["uid"] = json!(uid);
+    out["manual"] = json!(cfa4_engine::graphic_manual_of(&it, uid));
     out["kind"] = json!(layer_kind(e));
     if let Some(item) = e.layer.as_ref().and_then(|x| x.item) {
         // the picture a media layer shows: its project item's name (empty when it was deleted)
@@ -133,6 +139,7 @@ fn layer_kind(e: &cfa4_project::EffectInstance) -> &'static str {
         graphic::MEDIA_LAYER => "media",
         graphic::GROUP_LAYER => "group",
         graphic::CAMERA_LAYER => "camera",
+        graphic::INK_LAYER => "ink",
         _ => "shape",
     }
 }

@@ -154,7 +154,7 @@ fn set_delete_and_models() {
     assert!(s.execute("transcript.delete", json!({})).is_err());
 
     let m = s.execute("transcript.models", json!({})).unwrap();
-    assert_eq!(m["available"], cfa4_speech::available());
+    assert_eq!(m["available"], crate::transcript::speech_available());
     assert!(m["models"].as_array().unwrap().iter().any(|x| x["id"] == "whisper-base"));
 }
 
@@ -164,12 +164,12 @@ fn generate_without_a_transcriber() {
     s.transcriber = None;
     let e = s.execute("transcript.generate", json!({"items": [item.0], "model": "nope"})).unwrap_err().to_string();
     // a build without speech-to-text says that first: the command is disabled (#97)
-    let why = if cfa4_speech::available() { "unknown speech model" } else { "not available in this build" };
+    let why = if crate::transcript::speech_available() { "unknown speech model" } else { "no speech worker is configured" };
     assert!(e.contains(why), "{e}");
-    if !cfa4_speech::available() {
+    if !crate::transcript::speech_available() {
         assert!(!s.is_enabled("sequence.transcribe"), "Transcribe Sequence follows transcript.generate");
         let e = s.execute("transcript.generate", json!({"items": [item.0]})).unwrap_err().to_string();
-        assert!(e.contains("whisper") && e.contains("not available"), "{e}");
+        assert!(e.contains("speech worker") && e.contains("not available"), "{e}");
         #[cfg(not(feature = "speech-download"))]
         assert!(s.execute("transcript.downloadModel", json!({})).unwrap_err().to_string().contains("not available"));
     }
@@ -198,10 +198,12 @@ fn vad_filter_is_validated_and_the_energy_filter_keeps_the_transcript_well_forme
     assert_eq!(t.source, "fixed");
 }
 
-/// The Silero pre-filter never falls back to the energy detector when the model is missing.
-#[cfg(not(feature = "silero"))]
+/// The Silero pre-filter never falls back to the energy detector when the worker is missing.
 #[test]
-fn silero_vad_filter_without_the_feature_is_an_error_not_a_fallback() {
+fn silero_vad_filter_without_the_worker_is_an_error_not_a_fallback() {
+    if crate::transcript::worker_configured() {
+        return;
+    }
     let (mut s, item, _) = session();
     let e = s.execute("transcript.generate", json!({"items": [item.0], "vadFilter": "silero"})).unwrap_err().to_string();
     assert!(e.contains("silero"), "{e}");
@@ -217,4 +219,46 @@ fn download_model_needs_the_accepted_licence() {
         let e = s.execute("transcript.downloadModel", p.clone()).unwrap_err().to_string();
         assert!(e.contains("licenseAccepted"), "{p}: {e}");
     }
+}
+
+#[test]
+fn source_clip_words_mark_the_source_range_and_insert() {
+    let (mut s, item, _) = session();
+    s.execute("transcript.generate", json!({"items": [item.0]})).unwrap();
+    let sequence_before = words(&mut s);
+    s.execute("source.open", json!({"item": item.0})).unwrap();
+
+    let r = s.execute("transcript.inspect", json!({"item": item.0})).unwrap();
+    assert_eq!((r["words"].as_array().unwrap().len(), r["subclip"].clone()), (6, json!(false)), "{r}");
+    assert_eq!(r["words"][0]["start"].as_i64(), Some(s.project.transcripts[&item].words[0].start.0), "media time");
+    let hits = s.execute("transcript.search", json!({"query": "second", "item": item.0})).unwrap();
+    assert_eq!(hits["matches"][0]["from"], 3);
+
+    // "Second speaker here." as the Source In / Out, rounded outward to frames
+    let (first, last) = (&r["words"][3], &r["words"][5]);
+    s.execute("markers.markIn", json!({"target": "source", "time": first["markIn"]})).unwrap();
+    s.execute("markers.markOut", json!({"target": "source", "time": last["markOut"]})).unwrap();
+    let rate = s.project.item(item).unwrap().frame_rate();
+    let view = s.execute("source.inspect", json!({})).unwrap();
+    let (mark_in, mark_out) = (Tick(view["markIn"].as_i64().unwrap()), Tick(view["markOut"].as_i64().unwrap()));
+    assert!(mark_in.0 <= first["start"].as_i64().unwrap() && first["start"].as_i64().unwrap() - mark_in.0 < rate.frame_duration().0);
+    assert!((mark_out + rate.frame_duration()).0 >= last["end"].as_i64().unwrap());
+
+    let before = s.active_sequence().unwrap().clone();
+    let ids = s.execute("source.overwrite", json!({})).unwrap();
+    let id = cfa4_project::ClipId(ids["clips"][0].as_u64().unwrap());
+    let q = s.active_sequence().unwrap();
+    assert_eq!(q.find_item(id).unwrap().1.source_in, mark_in);
+    s.execute("edit.undo", json!({})).unwrap();
+    assert_eq!(s.active_sequence().unwrap(), &before);
+    assert_eq!(words(&mut s), sequence_before, "the sequence transcript is as it was");
+
+    // the source view is the same after the project is saved and opened again
+    let dir = crate::media_test_util::tmp_dir("source-transcript-reopen");
+    let path = dir.join("p.fcproj");
+    s.execute("file.saveAs", json!({"path": path.to_string_lossy()})).unwrap();
+    let mut t = crate::Session::default();
+    t.execute("file.open", json!({"path": path.to_string_lossy()})).unwrap();
+    assert_eq!(t.execute("transcript.inspect", json!({"item": item.0})).unwrap()["words"], r["words"]);
+    assert!(s.execute("transcript.inspect", json!({"item": u64::MAX})).is_err());
 }

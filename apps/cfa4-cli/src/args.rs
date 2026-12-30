@@ -32,6 +32,16 @@ const VALUED: &[&str] = &[
     "--hrtf",
     "--room",
     "--lfe-db",
+    "--size",
+    "--repeat",
+    "--n",
+    "--layers",
+    "--devices",
+    "--report",
+    "--repo",
+    "--root",
+    "--sarif",
+    "--broker-socket",
 ];
 
 #[derive(Debug, Default)]
@@ -67,6 +77,12 @@ impl Args {
 
     pub fn opt(&self, k: &str) -> Option<&str> {
         self.opts.iter().rev().find(|(n, _)| n == k).and_then(|(_, v)| v.as_deref())
+    }
+
+    /// Every value of an option that may be repeated.
+    #[cfg(feature = "assurance")]
+    pub fn all(&self, k: &str) -> impl Iterator<Item = &str> {
+        self.opts.iter().filter(move |(n, _)| n == k).filter_map(|(_, v)| v.as_deref())
     }
 
     pub fn flag(&self, k: &str) -> bool {

@@ -1,9 +1,11 @@
 # Venturi-paritás: mit vehet át a CFA4 a Venturiból
 
+> **2026-12-24: the egui frontend (`crates/ui-egui`, `apps/cfa4`, `vendor/cfa4-libs/ui`) was removed.** Mentions of egui, `cfa4-ui-egui`, `cargo xtask bench` / `bench-playback` and the egui UI tests below are historical; the Qt 6 GUI (`python/cfa4_qt/`, [qt-gui.md](qt-gui.md)) is the frontend. See [qt-parity.md](qt-parity.md).
+
 > **Állapot:** a tulajdonos 2026-10-27-én jóváhagyta (V1–V10, a 5. pont javaslataival) · **Készült:** 2026-10-27 ·
 > **Forrás:** [VenturiVideo/Venturi](https://github.com/VenturiVideo/Venturi) `main` @ `cdc1c0f`
 > (2026-10-26, v0.8.1, alfa) · **CFA4:** `main` @ `16debf9` · **Kapcsolódik:**
-> [`CFA4-KDENLIVE-PLAN-001`](plans/CFA4-KDENLIVE-PLAN-001-FINAL-1.0.md) (KDN-1–KDN-62), [`gaps.md`](gaps.md) (G-számok),
+> [`CFA4-KDENLIVE-PLAN-001`](https://github.com/ubuntuokos/CFA4-Plans/blob/main/archive/source-documents/CFA4-editor/docs/plans/CFA4-KDENLIVE-PLAN-001-FINAL-1.0.md) (KDN-1–KDN-62), [`gaps.md`](gaps.md) (G-számok),
 > [ADR 0004](adr/ADR-0004-compute-routing.md), [ADR 0005](adr/ADR-0005-media-backends.md)
 
 Ez a dokumentum a Kdenlive-terv mintájára veti össze a Venturi képességeit és működési elveit a
@@ -89,8 +91,8 @@ szűkíti. Szünettörlés csak átirattal van (`transcript.removePauses`), ehhe
    csökkenti a csendben „hallucinált” szöveget. **Kiegészíti a KDN-31–KDN-35-öt** (nagyobb
    modellek, élő mikrofonos felirat: ott a VAD dönti el, mikor zárul egy mondat).
 4. Teszt: generált beszéd+zaj fixture (`target/fixtures/`), a VAD-határok tűrése ±1 ablak (32 ms).
-5. **Elfogadási feltételek bővítése** (tulajdonos, 2026-11-20; a megvalósítási terv: [`CFA4-V1-SILENCE-REMOVAL-001`](plans/CFA4-V1-SILENCE-REMOVAL-001.md); forrás:
-   [`CFA4-SHOTCUT-CAPABILITY-ADAPTATION-001`](plans/CFA4-SHOTCUT-CAPABILITY-ADAPTATION-001.md) 5.2):
+5. **Elfogadási feltételek bővítése** (tulajdonos, 2026-11-20; a megvalósítási terv: [`CFA4-V1-SILENCE-REMOVAL-001`](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/CFA4-V1-SILENCE-REMOVAL-001.md); forrás:
+   [`CFA4-SHOTCUT-CAPABILITY-ADAPTATION-001`](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/CFA4-SHOTCUT-CAPABILITY-ADAPTATION-001.md) 5.2):
    - **Régióelőnézet:** az észlelt csendes régiók előnézete és markerként megjelenítése, mielőtt bármi törlődne.
    - **Szerkeszthető kijelölés:** a régiók törlés előtt szerkeszthetők és kijelölhetők; nincs automatikus romboló törlés.
    - **Kötegelt elemzés:** több klip elemzése egy lépésben.
@@ -195,8 +197,8 @@ csak rögzítjük, megvalósítás nem javasolt.
 
 A Venturi `install.sh` az AppImage-et `~/.local/bin`-be teszi, menüt, ikont és MIME-társítást
 regisztrál (`XDG_DATA_HOME`), adott verzióra rögzíthető, és `--uninstall`-lal a projektek
-megtartásával eltávolít. A CFA4 kiadása HOLD-on van (F9), de az AppImage-csomaghoz ez a
-minta átvehető, amikor a kiadás elindul.
+megtartásával eltávolít. A CFA4 kiadása HOLD-on van (F9), de a `tar.gz`-hez tartozó `install.sh`-hoz ez a
+minta átvehető, amikor a kiadás elindul (az AppImage nem része a CFA4 terjesztésének, 2026-12-29).
 
 ### V10 · Stabil, újra nem osztott azonosítók · P2 · 4–8 óra (audit)
 
@@ -249,7 +251,7 @@ kódrészhez sor a [`licensing.md` §5](licensing.md) nyilvántartásban.
 
 - Venturi: `README.md`, `ARCHITECTURE.md`, `TODO.md`, `plans/*.md`, `docs/MCP.md`,
   `crates/vv-vad`, `crates/vv-media/src/encode.rs` (`check_colors`) @ `cdc1c0f`.
-- CFA4: [`CFA4-KDENLIVE-PLAN-001`](plans/CFA4-KDENLIVE-PLAN-001-FINAL-1.0.md), [`gaps.md`](gaps.md) G11,
+- CFA4: [`CFA4-KDENLIVE-PLAN-001`](https://github.com/ubuntuokos/CFA4-Plans/blob/main/archive/source-documents/CFA4-editor/docs/plans/CFA4-KDENLIVE-PLAN-001-FINAL-1.0.md), [`gaps.md`](gaps.md) G11,
   [`control-protocol.md`](control-protocol.md), `crates/route`, `crates/speech`, `crates/automation`.
 
 ## Változásnapló
@@ -258,4 +260,4 @@ kódrészhez sor a [`licensing.md` §5](licensing.md) nyilvántartásban.
 - 2026-10-27: a tulajdonos jóváhagyta; 5. pont döntésekké alakítva.
 - 2026-10-27: MI-réteg szabály: V1 és V7 az MI-réteg után; javasolt kezdés V2, V3.
 - 2026-11-21: V1-A (energiaalapú csend-eltávolítás, `CFA4-V1-SILENCE-REMOVAL-001`) megvalósítva: `audio.detectSpeech`, `silence.regions`, `silence.keep`, `silence.clear`, `clip.removeSilence`, Qt6 párbeszéd; az elfogadási teszt `v1_silence_removal_acceptance` (`crates/engine/src/silence_tests.rs`). A V1-B (Silero) az MI-réteg után marad.
-- 2026-11-23: V1-B GUI-független része (István felmentette az F0 alól): `crates/speech` `vad::silero` (feature `silero`), `audio.detectSpeech {detector: "silero"}`, `speech.vadModel`, `speech.downloadVadModel`; a Qt6 „Speech model” érték és a Whisper-előszűrő (`transcript.generate {vadFilter}`) kész (2026-11-23, második szál); a ±1 ablakos igazolás valódi beszéddel és a `silero` acceptance a modellel hátra van ([`CFA4-V1-SILENCE-REMOVAL-001`](plans/CFA4-V1-SILENCE-REMOVAL-001.md) 13. pont).
+- 2026-11-23: V1-B GUI-független része (István felmentette az F0 alól): `crates/speech` `vad::silero` (feature `silero`), `audio.detectSpeech {detector: "silero"}`, `speech.vadModel`, `speech.downloadVadModel`; a Qt6 „Speech model” érték és a Whisper-előszűrő (`transcript.generate {vadFilter}`) kész (2026-11-23, második szál); a ±1 ablakos igazolás valódi beszéddel és a `silero` acceptance a modellel hátra van ([`CFA4-V1-SILENCE-REMOVAL-001`](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/CFA4-V1-SILENCE-REMOVAL-001.md) 13. pont).

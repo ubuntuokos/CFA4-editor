@@ -106,8 +106,8 @@ platforms** G4, G9, G17; **performance** G16; **ecosystem** G11; **measurement**
   and HEVC incl. Main 10 HDR; GPU compositing, blend modes, 34 effect ids incl. Lumetri basic / creative / vignette,
   GPU export rendering (#421).
 - **Missing:** zero-copy decoded frames into wgpu (every frame is read back to the CPU and
-  re-uploaded); VA-API VP9 / AV1 and VA-API encode (Intel and AMD encoders, and their 4:2:2
-  decode); AV1 hardware encode; ~48 of Premiere's
+  re-uploaded); VA-API VP9 / AV1 (and the 4:2:2 decode); the VA-API H.264 / HEVC Main encoders for Intel and AMD are
+  written but experimental, not yet tried on real hardware (CFA4-ACCEL-G5-REMAINING-001 R2; HEVC Main 10 not yet); AV1 hardware encode; ~48 of Premiere's
   ~82 accelerated effects (keys, masks, Lumetri curves / wheels / HSL, distortions, transitions);
   external video I/O (DeckLink / AJA, Mercury Transmit), control surfaces (EUCON / Mackie);
   the compositor follows the router onto the right GPU and a software adapter no longer takes exports (#632, CFA4-ACCEL-G5-IV1-001).
@@ -143,7 +143,7 @@ platforms** G4, G9, G17; **performance** G16; **ecosystem** G11; **measurement**
   `cfa4-project`) against a reference of folder paths or bare names (default the local
   `plan/premiere/effects.json` / `transitions.json`), placement by folder, Presets and the other
   area out of scope.
-- **Also done (CFA4-PARITY-G7, [plan](plans/CFA4-PARITY-G7-2026-11-20.md)):** the menu measurement
+- **Also done (CFA4-PARITY-G7, [plan](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/CFA4-PARITY-G7-2026-11-20.md)):** the menu measurement
   reads the live Qt 6 GUI (`--area menus`; `menus-egui` keeps the frozen egui bar), plus
   `--area commands` (the engine registry), `--area panels` (Qt docks) and `--area all` (one report,
   summary table first, every failure listed). Fidelity tiers (exact, approximate, stub, unrated; an
@@ -210,6 +210,9 @@ distributions are not targets.
   working primaries with Bradford white adaptation (CFA4-PROCODEC-002 WP3).
   IAB immersive audio (SMPTE ST 2098-2) in DCP / IMF MXF (#82): PCM and DLC lossless assets,
   Beds, remaps and Objects, rendered to 7.1 for playback.
+  PSD and OpenRaster stills (CFA4-IMAGE-INTELLIGENCE-001 K1): the merged picture, or one sequence with
+  a track per layer and a nested sequence per group (`file.import {"layered": "layers"}`; the Qt6
+  window asks when a file has several layers).
 - **Missing:** DTS-UHD (ETSI TS 103 491): recognition and bitstream copy planned (level B), decoding waits for a decision; DTS:X heights / objects on their own speakers (#130), DTS Express, 14-bit DTS,
   DTS-ES XCh and raw `.dts` import (#132), E-AC-3 JOC Atmos (#126), Atmos on real streams / in the app / binaural (#124, #123,
   #125), free-format MPEG audio, E-AC-3 adaptive hybrid
@@ -218,7 +221,7 @@ distributions are not targets.
   incl. R3D NE, ARRIRAW, Sony RAW / X-OCN, Canon RAW, BRAW, ProRes RAW; #345, #383), DCP
   composition (CPL) import (#101; JPEG 2000 MXF picture tracks import since #77), interlaced and
   stereoscopic JPEG 2000 MXF (#102), JPEG XS MXF, the rest of CinemaDNG (lossy / JPEG XL DNG, MXF-wrapped, opcode lists, Raw
-  settings; DNG frames and folders import since #1065); stills: PSD, EXR beyond scan-line RLE / ZIP / PXR24 / PIZ (B44, DWA,
+  settings; DNG frames and folders import since #1065); stills: PSD features beyond raster layers (layer effects, vector masks, adjustment layers, editable text; #2125), EXR beyond scan-line RLE / ZIP / PXR24 / PIZ (B44, DWA,
   tiled, multi-part, deep), AVIF / JPEG items inside HEIF,
   AI / EPS, and the rarer DPX layout, run-length encoding (Targa and DPX stills and sequences import
   since #821, packed 10/12-bit and Y'CbCr DPX since #841, read at their stored depth with time code and frame rate since #1155); transparent
@@ -383,11 +386,11 @@ distributions are not targets.
   resumes instead of playback going silent (at most 3 restarts in 10 s); a panicking mixer plays
   silence (#840).
 - **Estimate:** 20–40 h.
-- **Plan (Object Mask):** [OBJECT-MASK-PLAN-001](plans/OBJECT-MASK-PLAN-001-2026-11-03.md) (approved and saved 2026-11-03; execution awaits an owner decision).
+- **Plan (Object Mask):** [OBJECT-MASK-PLAN-001](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/OBJECT-MASK-PLAN-001-2026-11-03.md) (approved and saved 2026-11-03; execution awaits an owner decision).
 
 ## G18. Effects depth: approximations and missing behaviour
 
-- **Missing:** Warp Stabilizer's Subspace Warp is a mesh warp over smoothed feature trajectories now, and its trajectory analysis is stored in the media cache like the other methods' (S4, CFA4-STABILIZER-001), but it has no rolling-shutter model (Perspective is a real homography), Morph Cut has no face tracking
+- **Missing:** Warp Stabilizer's Subspace Warp is a mesh warp over smoothed feature trajectories now, and its trajectory analysis is stored in the media cache like the other methods' (S4, CFA4-STABILIZER-001), and a Rolling Shutter Repair switch (off by default) for Perspective and Subspace Warp undoes each horizontal band's own motion (S6, CFA4-STABILIZER-001), but it is checked on a synthetic clip only (no real rolling-shutter footage yet) and on Subspace Warp it helps less than on Perspective. Morph Cut has no face tracking
   (and occlusion edges are soft), Lumetri HDR-aware maths, multicam paging beyond 16 angles,
   redesigned 26.0 mask tools (a stored, re-editable
   corner radius: rounding bakes fillets into the path, so a rounded corner cannot be re-rounded later).
@@ -414,8 +417,7 @@ distributions are not targets.
 
 ## G19. Speech to text off in release builds
 
-- **Done (2026-12-11, CFA4-CFA3-CREATIVE-001 0.4 §3 prerequisite):** the release packages (`.deb`, tarball,
-  AppImage, Flatpak) build `cfa4-cli` with `whisper` (and `speech-download`) and ship the sandboxed
+- **Done (2026-12-11, CFA4-CFA3-CREATIVE-001 0.4 §3 prerequisite):** the release packages (`.deb`, tarball) build `cfa4-cli` with `whisper` (and `speech-download`) and ship the sandboxed
   downloader `cfa4-fetch` next to it. The model is never bundled: the Qt GUI's Transcribe shows the
   default model's size, licence and source and downloads it only after the user ticks the licence
   acceptance; `transcript.downloadModel` refuses without `licenseAccepted: true`.

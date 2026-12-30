@@ -34,11 +34,17 @@ pub enum ProcessKind {
     /// pinned skill scripts, which start CFA4's own `ffmpeg` and `ffprobe`. Reads the approved inputs and
     /// the program files, writes only into its work directory, no network, starts only the named programs.
     MediaOps,
+    /// The AI job's tool host (CFA4-AI-JOBS-001 D5): runs one engine command per tool call, reads
+    /// the project's media, writes only cache and runtime, no network, no program start.
+    AgentHost,
+    /// `cfa4-provider-host` (CFA4-AG-UI-INTEGRATION-001 F5): talks to the user's local AI servers;
+    /// TCP to the configured ports, its private socket directory, no user file, no program start.
+    ProviderHost,
 }
 
 impl ProcessKind {
     /// Every kind, in the order of plan IV.2.
-    pub const ALL: [ProcessKind; 11] = [
+    pub const ALL: [ProcessKind; 13] = [
         ProcessKind::QtGui,
         ProcessKind::Engine,
         ProcessKind::MediaHost,
@@ -50,6 +56,8 @@ impl ProcessKind {
         ProcessKind::ModelConverter,
         ProcessKind::Account,
         ProcessKind::MediaOps,
+        ProcessKind::AgentHost,
+        ProcessKind::ProviderHost,
     ];
 
     /// Stable id (serde name), for `security.status` and logs.
@@ -66,6 +74,8 @@ impl ProcessKind {
             ProcessKind::ModelConverter => "modelConverter",
             ProcessKind::Account => "account",
             ProcessKind::MediaOps => "mediaOps",
+            ProcessKind::AgentHost => "agentHost",
+            ProcessKind::ProviderHost => "providerHost",
         }
     }
 
@@ -83,6 +93,8 @@ impl ProcessKind {
             ProcessKind::ModelConverter => "Model converter",
             ProcessKind::Account => "Account sign-in",
             ProcessKind::MediaOps => "Media operations (ffmpeg-skill adapter)",
+            ProcessKind::AgentHost => "Agent host (AI job tools)",
+            ProcessKind::ProviderHost => "AI provider host",
         }
     }
 
@@ -305,6 +317,20 @@ impl Profile {
                 write.extend(some(&ctx.media_ops_work_dir));
                 exec.extend(ctx.helper_exes.iter().cloned());
                 (Network::None, false)
+            }
+            ProcessKind::AgentHost => {
+                // reads the project and its media, never writes the project itself
+                read.extend(ctx.project_dirs.iter().cloned());
+                read.extend(ctx.media.iter().cloned());
+                read.extend(ctx.font_dirs.iter().cloned());
+                write.extend(some(&ctx.cache_dir));
+                write.extend(some(&ctx.runtime_dir));
+                (Network::None, false)
+            }
+            ProcessKind::ProviderHost => {
+                // `runtime_dir` is the engine's private socket directory, not `$XDG_RUNTIME_DIR`
+                write.extend(some(&ctx.runtime_dir));
+                (Network::Loopback { ports: ctx.loopback_ports.clone() }, false)
             }
         };
         Profile { kind, read, write, outputs, exec, network, devices, gpu }

@@ -93,6 +93,11 @@ pub fn media_key(m: &MediaClip) -> String {
         MediaRef::File { path } => format!("file:{path}"),
         MediaRef::Generator(g) => format!("generator:{g:?}"),
     };
+    // one layer of a PSD / OpenRaster file (CFA4-IMAGE-INTELLIGENCE-001 K1.5)
+    let key = match &m.interpret.layer {
+        Some(l) => format!("{key}#layer-{:?}-{:?}-{}", l.id, l.path, l.index),
+        None => key,
+    };
     // Interpret Footage ▸ DNx conventions: a source opened afresh decodes with the other ones
     match m.interpret.dnx_conventions {
         Some(c) => format!("{key}#dnx-{}", c.id()),
@@ -188,9 +193,14 @@ impl MediaPool {
     /// Auro-3D carrier (`carrier`, #323): cached under the key [`media_key`] gives that item, so
     /// turning decoding back on opens the decoded source rather than reusing this one.
     pub fn insert_file_as(&self, item: ItemId, path: &str, src: SharedSource, carrier: bool) {
+        let key = if carrier { format!("carrier:{path}") } else { format!("file:{path}") };
+        self.insert_file_keyed(item, path, src, key);
+    }
+
+    /// [`insert_file`](Self::insert_file) under the [`media_key`] the item has or is about to get.
+    pub(crate) fn insert_file_keyed(&self, item: ItemId, path: &str, src: SharedSource, key: String) {
         self.offline.write().unwrap_or_else(|e| e.into_inner()).remove(&item);
         let src = self.unsupported_as_slate(item, path, src);
-        let key = if carrier { format!("carrier:{path}") } else { format!("file:{path}") };
         self.sources.write().unwrap_or_else(|e| e.into_inner()).insert(item, (key, src));
     }
 
@@ -306,6 +316,9 @@ impl MediaPool {
 
     /// Open a file through the registered openers.
     pub fn open_bytes(&self, name: &str, bytes: Arc<[u8]>) -> Result<SharedSource, MediaError> {
+        if crate::layered_import::is_layered(name) {
+            return crate::layered_import::open(name, &bytes, None);
+        }
         let openers = self.openers.read().unwrap_or_else(|e| e.into_inner()).clone();
         cfa4_media::open_bytes(name, bytes, &openers)
     }
@@ -315,7 +328,26 @@ impl MediaPool {
     /// fallback backend (GStreamer, `cfa4_media::fallback`) takes local files the built-in
     /// openers cannot open, or open without their video.
     pub fn open_file(&self, path: &str, services: &dyn Services) -> Result<SharedSource, MediaError> {
+        if crate::layered_import::is_layered(path) {
+            return self.open_layered(path, None, services);
+        }
         cfa4_media::open_with_fallback(std::path::Path::new(path), self.open_file_native(path, services))
+    }
+
+    /// The file of `m` as the item interprets it: one layer of a layered still, or the whole file
+    /// with [`interpreted`] applied.
+    pub(crate) fn open_item(&self, m: &MediaClip, path: &str, services: &dyn Services) -> Result<SharedSource, MediaError> {
+        match &m.interpret.layer {
+            Some(layer) => self.open_layered(path, Some(layer), services),
+            None => self.open_file(path, services).map(|src| interpreted(m, src)),
+        }
+    }
+
+    fn open_layered(&self, path: &str, layer: Option<&cfa4_project::LayerRef>, services: &dyn Services) -> Result<SharedSource, MediaError> {
+        let bytes = services
+            .read_file(path)
+            .map_err(|e| if e.kind() == std::io::ErrorKind::NotFound { MediaError::Offline(e.to_string()) } else { MediaError::Io(e.to_string()) })?;
+        crate::layered_import::open(&file_name(path), &bytes, layer)
     }
 
     fn open_file_native(&self, path: &str, services: &dyn Services) -> Result<SharedSource, MediaError> {
@@ -363,6 +395,9 @@ impl MediaPool {
     /// format without a streaming reader is read whole only up to [`PROBE_WHOLE_FILE_MAX`] bytes
     /// (#157). Hosts without random-access readers open the file as [`Self::open_file`] does.
     pub fn probe_file(&self, path: &str, services: &dyn Services) -> Result<SharedSource, MediaError> {
+        if crate::layered_import::is_layered(path) {
+            return self.open_file(path, services);
+        }
         let Some(r) = services.reader(path) else { return self.open_file(path, services) };
         let r = r.map_err(|e| if e.kind() == std::io::ErrorKind::NotFound { MediaError::Offline(e.to_string()) } else { MediaError::Io(e.to_string()) })?;
         let openers = self.openers.read().unwrap_or_else(|e| e.into_inner()).clone();
@@ -385,7 +420,7 @@ impl MediaPool {
         let it = p.item(item)?;
         if proxies
             && !m.offline
-            && let Some(MediaRef::File { path }) = &m.proxy
+            && let Some(MediaRef::File { path }) = m.current_proxy()
             && let Some(s) = self.proxy_source(item, path, m, services)
         {
             return Some(s);
@@ -408,14 +443,14 @@ impl MediaPool {
             }
             MediaRef::File { path } => match self.follow_media(path).and_then(|file| {
                 if m.info.kind == cfa4_media::MediaKind::ImageSequence {
-                    open_image_sequence(&file, services, m.info.frame_rate(), &it.name)
+                    open_image_sequence(&file, services, m.info.frame_rate(), &it.name).map(|src| interpreted(m, src))
                 } else {
-                    self.open_file(&file, services)
+                    self.open_item(m, &file, services)
                 }
             }) {
                 Ok(s) => {
                     self.offline.write().unwrap_or_else(|e| e.into_inner()).remove(&item);
-                    self.unsupported_as_slate(item, path, interpreted(m, s))
+                    self.unsupported_as_slate(item, path, s)
                 }
                 Err(_) if cfa4_media::pending::is_set() => {
                     // the host is still fetching the file's bytes: show the slate for now, retry later
@@ -578,7 +613,10 @@ impl MediaSource for SlateSource {
         Ok(Arc::new((*f).clone().with_pts(req.time)))
     }
     fn audio(&self, _start: i64, frames: usize, sample_rate: u32) -> cfa4_media::Result<AudioBuffer> {
-        Ok(AudioBuffer::silence(sample_rate, self.info.audio().map_or(2, |a| a.channels as usize), frames))
+        // the shape comes from the project's stored metadata (the media is offline)
+        let channels = self.info.audio().map_or(2, |a| a.channels as usize);
+        cfa4_media::validate_audio_buffer_shape(channels, frames)?;
+        Ok(AudioBuffer::silence(sample_rate, channels, frames))
     }
 }
 

@@ -118,7 +118,7 @@ pub fn find_template(s: &Session, key: &str) -> Result<LibraryEntry> {
 }
 
 /// Register the fonts a template embeds (once per font file).
-fn register_fonts(t: &GraphicsTemplate) -> usize {
+pub(crate) fn register_fonts(t: &GraphicsTemplate) -> usize {
     static SEEN: OnceLock<Mutex<HashSet<u64>>> = OnceLock::new();
     let mut n = 0;
     for f in &t.resources.fonts {
@@ -330,9 +330,11 @@ fn apply_template(s: &mut Session, p: &Value) -> Result<Value> {
         let src = crate::graphics::graphic_source(pr, w, h, rate);
         (src, rate.snap_nearest(dur))
     })?;
-    let meta2 = meta.clone();
+    let mut meta2 = meta.clone();
     s.edit_sequence("Apply Graphics Template", move |q, _, _| {
         let (_, it) = q.find_item_mut(clip).ok_or(cfa4_edit::EditError::NoItem(clip))?;
+        // before `values`, which are the user's own choices and survive a template update
+        meta2.baseline = crate::graphic_merge::baseline_of(&it.effects);
         it.graphic = Some(Box::new(meta2));
         Ok(())
     })?;
@@ -460,6 +462,7 @@ fn export_template(s: &mut Session, p: &Value) -> Result<Value> {
     let controls = export_controls(&it, &layers, p)?;
     let mut meta = it.graphic.as_deref().cloned().unwrap_or_default();
     meta.template = None;
+    meta.baseline.clear();
     if meta.has_responsive_time() {
         meta.design_in -= it.source_in;
     }
@@ -597,8 +600,9 @@ fn dur_p(s: &Session, p: &Value, key: &str) -> Option<Tick> {
     p.get(key).and_then(Value::as_i64).map(Tick)
 }
 
-fn edit_meta(s: &mut Session, clip: ClipId, label: &str, f: impl FnOnce(&mut GraphicMeta, &TrackItem) -> Result<()>) -> Result<GraphicMeta> {
-    s.edit_sequence(label, |q, _, _| {
+fn edit_meta(s: &mut Session, p: &Value, clip: ClipId, label: &str, f: impl FnOnce(&mut GraphicMeta, &TrackItem) -> Result<()>) -> Result<GraphicMeta> {
+    let merge = s.merge_from(p, || format!("graphicMeta:{}", clip.0));
+    s.edit_sequence_as(label, merge.as_deref(), |q, _, _| {
         let (_, it) = q.find_item_mut(clip).ok_or(cfa4_edit::EditError::NoItem(clip))?;
         let mut m = it.graphic.as_deref().cloned().unwrap_or_default();
         f(&mut m, it)?;
@@ -615,7 +619,7 @@ fn set_roll(s: &mut Session, p: &Value) -> Result<Value> {
     };
     let (pre, ei, eo, post) = (dur_p(s, p, "preroll"), dur_p(s, p, "easeIn"), dur_p(s, p, "easeOut"), dur_p(s, p, "postroll"));
     let (so, eoff) = (bool_p(p, "startOffScreen"), bool_p(p, "endOffScreen"));
-    let m = edit_meta(s, clip, "Roll/Crawl Options", |m, _| {
+    let m = edit_meta(s, p, clip, "Roll/Crawl Options", |m, _| {
         if let Some(x) = mode {
             m.roll.mode = x;
         }
@@ -641,7 +645,7 @@ fn set_responsive_time(s: &mut Session, p: &Value) -> Result<Value> {
     if intro.is_none() && outro.is_none() {
         return Err(bad("graphics.setResponsiveTime", "need `introFrames` / `outroFrames` (or seconds / ticks)"));
     }
-    let m = edit_meta(s, clip, "Responsive Design - Time", |m, it| {
+    let m = edit_meta(s, p, clip, "Responsive Design - Time", |m, it| {
         if !m.has_responsive_time() {
             m.design_in = it.source_in;
             m.design_duration = Tick((it.duration.0 as f64 * it.speed.abs()).round() as i64);
@@ -787,10 +791,7 @@ fn set_char_style(s: &mut Session, p: &Value) -> Result<Value> {
     let tl = s.playhead();
     let (start, end) = (u64_p(p, "start").map(|v| v as usize), u64_p(p, "end").map(|v| v as usize));
     // A pointer gesture shares one undo step only within the same clip, layer and range.
-    let merge = bool_p(p, "merge").unwrap_or(false).then(|| format!("graphics.setCharStyle:{}:{ei}:{start:?}:{end:?}", clip.0));
-    if bool_p(p, "begin").unwrap_or(false) {
-        s.history.merge_key = None;
-    }
+    let merge = s.merge_from(p, || format!("graphics.setCharStyle:{}:{ei}:{start:?}:{end:?}", clip.0));
     let runs = s.edit_sequence_as("Character Style", merge.as_deref(), move |q, _, _| {
         let (_, it) = q.find_item_mut(clip).ok_or(cfa4_edit::EditError::NoItem(clip))?;
         let mt = it.source_time_at(tl.clamp(it.start, it.end() - Tick(1)));
@@ -1181,7 +1182,7 @@ pub fn commands() -> Vec<CommandSpec> {
             "graphics.template.set",
             "Set Template Property",
             &[],
-            r#"{"clip":id?,"control":id|name,"value":any} or {"clip":id?,"values":{control: value}}, "merge":bool? (a drag is one undo step), "begin":bool? (starts a new one)"#,
+            r#"{"clip":id?,"control":id|name,"value":any} or {"clip":id?,"values":{control: value}}, "merge":bool|key? (a drag is one undo step), "begin":bool? (starts a new one)"#,
             has_graphic,
             |s, p| {
                 let clip = target_clip(s, p).ok_or_else(|| bad("graphics.template.set", "no graphic clip"))?;
@@ -1196,10 +1197,7 @@ pub fn commands() -> Vec<CommandSpec> {
                 // starts a new one
                 let mut keys: Vec<&String> = vals.keys().collect();
                 keys.sort();
-                let merge = bool_p(p, "merge").unwrap_or(false).then(|| format!("graphics.template.set:{}:{keys:?}", clip.0));
-                if bool_p(p, "begin").unwrap_or(false) {
-                    s.history.merge_key = None;
-                }
+                let merge = s.merge_from(p, || format!("graphics.template.set:{}:{keys:?}", clip.0));
                 let before = s.history.undo.len();
                 let n = set_controls(s, clip, &vals, merge.as_deref());
                 fold_undo(s, before, "Change Template Property");
@@ -1217,7 +1215,7 @@ pub fn commands() -> Vec<CommandSpec> {
             "graphics.setRoll",
             "Roll/Crawl Options",
             &[],
-            r#"{"clip":id?,"mode":"off|roll|crawlLeft|crawlRight"?,"startOffScreen":bool?,"endOffScreen":bool?,"prerollFrames":n?,"easeInFrames":n?,"easeOutFrames":n?,"postrollFrames":n? (or …Seconds, or ticks as preroll/easeIn/easeOut/postroll)}"#,
+            r#"{"clip":id?,"mode":"off|roll|crawlLeft|crawlRight"?,"startOffScreen":bool?,"endOffScreen":bool?,"prerollFrames":n?,"easeInFrames":n?,"easeOutFrames":n?,"postrollFrames":n? (or …Seconds, or ticks as preroll/easeIn/easeOut/postroll),"merge":bool|key?,"begin":bool?}"#,
             has_graphic,
             set_roll,
         ),
@@ -1225,7 +1223,7 @@ pub fn commands() -> Vec<CommandSpec> {
             "graphics.setResponsiveTime",
             "Responsive Design - Time",
             &[],
-            r#"{"clip":id?,"introFrames":n?,"outroFrames":n? (or introSeconds / outroSeconds, or ticks as intro / outro)}"#,
+            r#"{"clip":id?,"introFrames":n?,"outroFrames":n? (or introSeconds / outroSeconds, or ticks as intro / outro),"merge":bool|key?,"begin":bool?}"#,
             has_graphic,
             set_responsive_time,
         ),
@@ -1241,7 +1239,7 @@ pub fn commands() -> Vec<CommandSpec> {
             "graphics.setCharStyle",
             "Character Style",
             &[],
-            r##"{"clip":id?,"layer":n|name?,"start":char=0,"end":char=len,"style":{"font":str,"fontStyle":str,"size":px,"color":"#rrggbb","bold":bool,"italic":bool,"underline":bool,"strikethrough":bool,"tracking":n,"baselineShift":px,"caps":"normal|all caps|small caps"},"clear":bool? (remove styles from the range),"merge":bool?,"begin":bool? (start a new undo gesture)}"##,
+            r##"{"clip":id?,"layer":n|name?,"start":char=0,"end":char=len,"style":{"font":str,"fontStyle":str,"size":px,"color":"#rrggbb","bold":bool,"italic":bool,"underline":bool,"strikethrough":bool,"tracking":n,"baselineShift":px,"caps":"normal|all caps|small caps"},"clear":bool? (remove styles from the range),"merge":bool|key?,"begin":bool? (start a new undo gesture)}"##,
             has_graphic,
             set_char_style,
         ),
@@ -1269,3 +1267,7 @@ pub fn commands() -> Vec<CommandSpec> {
 #[cfg(test)]
 #[path = "graphic_templates_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "explainer_template_tests.rs"]
+mod explainer_template_tests;

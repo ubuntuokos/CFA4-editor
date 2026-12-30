@@ -1,11 +1,11 @@
-//! The wire entry of the GUI's own `human_only` path (ADR 0017, plan CFA4-DEV-PLANNOTATOR-001 ch. 15.6, Q-F3-2):
+//! The wire entry of the GUI's own `human_only` path (ADR 0026, plan CFA4-DEV-PLANNOTATOR-001 ch. 15.6, Q-F3-2):
 //! `engine.executeHuman` of `cfa4-cli serve` calls [`Session::execute_human_with_key`].
 //!
 //! The GUI process makes a random **gate key** at start and hands it to the engine child process in its
 //! environment (`CFA4_GUI_GATE_KEY`); only the GUI's single code path (`human_gate.py`) sends it back with a
 //! call. `control.py` does not forward `engine.executeHuman` at all, and neither does the MCP bridge. **The key
 //! is defence in depth, not a boundary**: a process of the same OS user can read the child's environment
-//! (the boundary of ADR 0017 already says so). This entry is general: any `human_only` command can use it;
+//! (the boundary of ADR 0026 already says so). This entry is general: any `human_only` command can use it;
 //! it never runs a command that is not `human_only`.
 
 use serde_json::Value;

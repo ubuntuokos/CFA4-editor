@@ -111,3 +111,15 @@ fn program_stream_with_large_pes_packets_gives_back_every_frame() {
         }
     }
 }
+
+#[test]
+fn avs_video_stream_types_are_recognised() {
+    use crate::{Codec, Kind};
+    assert_eq!(crate::ts::codec_of(0xD2, &[], false), Codec::Avs2);
+    assert_eq!(crate::ts::codec_of(0xD4, &[], false), Codec::Avs3);
+    assert_eq!(Codec::Avs2.kind(), Kind::Video);
+    assert_eq!(Codec::Avs3.kind(), Kind::Video);
+    // a garbage descriptor loop never panics and never changes the answer
+    assert_eq!(crate::ts::codec_of(0xD2, &[0xFF, 0xFF, 1], false), Codec::Avs2);
+    assert_eq!(crate::ts::codec_of(0xD3, &[], false), Codec::Unknown(0xD3));
+}

@@ -15,7 +15,7 @@ use serde_json::{Value, json};
 
 use cfa4_edit as edit;
 use cfa4_edit::transcript::{self as tx, CaptionRules, SeqWord};
-use cfa4_project::{CaptionFormat, CaptionTrack, ItemId, ItemKind, TrackId, Transcript};
+use cfa4_project::{CaptionFormat, CaptionTrack, ClipId, ItemId, ItemKind, TrackId, Transcript};
 use cfa4_speech::{Options, SpeechError, Transcriber};
 use cfa4_time::{TICKS_PER_SECOND, Tick, TimeRange};
 
@@ -34,9 +34,15 @@ pub fn models_dir() -> Option<std::path::PathBuf> {
     crate::autosave::default_data_dir().map(|d| d.join("models"))
 }
 
-/// Whether this build can transcribe with Whisper (feature `whisper`).
+/// Whether speech-to-text can run: the speech worker (AI-MOVE phase 4: the editor has no model
+/// inference of its own) is configured.
 pub fn speech_available() -> bool {
-    cfa4_speech::available()
+    worker_configured()
+}
+
+/// The speech worker program (`CFA4_SPEECH_WORKER`, built from the CFA4-AI_modules repository) exists.
+pub fn worker_configured() -> bool {
+    std::env::var_os("CFA4_SPEECH_WORKER").is_some_and(|p| std::path::Path::new(&p).is_file())
 }
 
 /// The words of the active sequence's transcript.
@@ -57,13 +63,12 @@ fn has_transcripts(s: &Session) -> std::result::Result<(), String> {
 }
 
 /// Why speech-to-text can't run in this build (no installed transcriber, built without `whisper`).
-pub(crate) const NO_SPEECH: &str =
-    "speech-to-text is not available in this build (built without the `whisper` feature); import a transcript with transcript.set instead";
+pub(crate) const NO_SPEECH: &str = "speech-to-text is not available: no speech worker is configured (set `CFA4_SPEECH_WORKER` to the worker built from CFA4-AI_modules); import a transcript with transcript.set instead";
 
 /// `transcript.generate` can run: a host installed a transcriber or the build has speech-to-text
 /// (#97: it reported enabled and then always failed).
 pub(crate) fn can_transcribe(s: &Session) -> std::result::Result<(), String> {
-    if s.transcriber.is_some() || speech_available() { Ok(()) } else { Err(NO_SPEECH.into()) }
+    if s.transcriber.is_some() || speech_available() || worker_configured() { Ok(()) } else { Err(NO_SPEECH.into()) }
 }
 
 /// `transcript.downloadModel` can run: built with `speech-download` (#98).
@@ -137,11 +142,13 @@ fn transcriber(s: &Session, p: &Value) -> Result<Arc<dyn Transcriber>> {
     if cfa4_speech::models::find(model).is_none() {
         return Err(speech_err(SpeechError::UnknownModel(model.into())));
     }
-    if !cfa4_speech::available() {
-        return Err(EngineError::Other(NO_SPEECH.into()));
-    }
     let dir = models_dir().ok_or_else(|| EngineError::Other("no data directory for speech models".into()))?;
-    cfa4_speech::load(&dir, model).map_err(speech_err)
+    // The AI worker process (AI-MOVE phases 3 and 4): the model runs outside the editor, which has
+    // no inference of its own.
+    match cfa4_ai_workers::WorkerTranscriber::from_env(dir, model) {
+        Some(w) => Ok(Arc::new(w)),
+        None => Err(EngineError::Other(NO_SPEECH.into())),
+    }
 }
 
 fn generate(s: &mut Session, p: &Value) -> Result<Value> {
@@ -242,8 +249,41 @@ fn word_json(i: usize, w: &SeqWord) -> Value {
     json!({"i": i, "text": w.text, "start": w.start.0, "end": w.end.0, "speaker": w.speaker, "clip": w.clip.0, "item": w.item.0, "confidence": w.confidence})
 }
 
+/// The words of a source clip (`item`), in its media's time: a subclip gives only the words inside
+/// its range. The `bool` says it is a subclip.
+fn source_words(s: &Session, item: ItemId, cmd: &str) -> Result<(Vec<SeqWord>, ItemId, bool)> {
+    let (root, _, range) = s.project.resolve_media(item).ok_or_else(|| bad(cmd, "`item` is not a media clip"))?;
+    let words = s.project.transcripts.get(&root).map_or_else(Vec::new, |t| {
+        t.words
+            .iter()
+            .enumerate()
+            .filter(|(_, w)| range.is_none_or(|r| w.start >= r.start && w.end <= r.end()))
+            .map(|(index, w)| SeqWord {
+                text: w.text.clone(),
+                start: w.start,
+                end: w.end,
+                speaker: t.speaker_name(w),
+                clip: ClipId(0),
+                item: root,
+                index,
+                track: 0,
+                confidence: w.confidence,
+            })
+            .collect()
+    });
+    Ok((words, root, range.is_some()))
+}
+
+fn item_p(p: &Value) -> Option<ItemId> {
+    u64_p(p, "item").map(ItemId)
+}
+
 fn inspect(s: &mut Session, p: &Value) -> Result<Value> {
-    let words = sequence_words(s);
+    let source = item_p(p).map(|i| source_words(s, i, "transcript.inspect").map(|w| (i, w))).transpose()?;
+    let words = match &source {
+        Some((_, (w, _, _))) => w.clone(),
+        None => sequence_words(s),
+    };
     let gap = Tick::from_seconds_f64(f64_p(p, "paragraphGapSeconds").unwrap_or(1.5));
     let paras: Vec<Value> = tx::paragraphs(&words, gap)
         .into_iter()
@@ -263,9 +303,24 @@ fn inspect(s: &mut Session, p: &Value) -> Result<Value> {
         }
         v
     };
-    let current = tx::word_at(&words, s.playhead());
+    let mut list: Vec<Value> = words.iter().enumerate().map(|(i, w)| word_json(i, w)).collect();
+    let mut playhead = Some(s.playhead());
+    if let Some((item, (_, root, _))) = &source {
+        playhead = (s.state.source_item == Some(*item)).then_some(s.state.source_playhead);
+        // the Source In and (inclusive) Out marks that take a word in whole: frames, rounded outward
+        let rate = s.project.item(*root).map(|i| i.frame_rate()).unwrap_or_default();
+        for (v, w) in list.iter_mut().zip(&words) {
+            if let Some(o) = v.as_object_mut() {
+                o.insert("markIn".into(), rate.tick_of(rate.frame_at(w.start)).0.into());
+                o.insert("markOut".into(), rate.tick_of(rate.frame_at(Tick(w.end.0.saturating_sub(1)).max(w.start))).0.into());
+            }
+        }
+    }
+    let current = playhead.and_then(|t| tx::word_at(&words, t));
     Ok(json!({
-        "words": words.iter().enumerate().map(|(i, w)| word_json(i, w)).collect::<Vec<_>>(),
+        "item": source.as_ref().map(|(i, _)| i.0),
+        "subclip": source.as_ref().is_some_and(|(_, (_, _, sub))| *sub),
+        "words": list,
         "paragraphs": paras,
         "speakers": speakers,
         "current": current,
@@ -275,7 +330,10 @@ fn inspect(s: &mut Session, p: &Value) -> Result<Value> {
 
 fn search(s: &mut Session, p: &Value) -> Result<Value> {
     let q = str_p(p, "query").ok_or_else(|| bad("transcript.search", "`query` is required"))?;
-    let words = sequence_words(s);
+    let words = match item_p(p) {
+        Some(i) => source_words(s, i, "transcript.search")?.0,
+        None => sequence_words(s),
+    };
     let hits: Vec<Value> = tx::search(&words, q)
         .into_iter()
         .map(|r| json!({"from": r.start, "to": r.end - 1, "start": words[r.start].start.0, "end": words[r.end - 1].end.0}))
@@ -407,7 +465,7 @@ fn create_captions(s: &mut Session, p: &Value) -> Result<Value> {
     let tid = s.edit_sequence("Create Captions", |q, ctx, st| {
         let tid = TrackId(ctx.alloc());
         let mut t = CaptionTrack::new(tid, name, format);
-        t.captions = tx::blocks_to_captions(&blocks, ctx);
+        t.captions = tx::blocks_to_captions(&blocks, &words, ctx);
         q.caption_tracks.insert(0, t);
         st.caption_selection.clear();
         Ok(tid)
@@ -418,7 +476,7 @@ fn create_captions(s: &mut Session, p: &Value) -> Result<Value> {
 fn models(_: &mut Session, _: &Value) -> Result<Value> {
     let dir = models_dir();
     Ok(json!({
-        "available": cfa4_speech::available(),
+        "available": speech_available(),
         "default": cfa4_speech::models::DEFAULT_MODEL,
         "dir": dir.as_ref().map(|d| d.to_string_lossy().to_string()),
         "models": cfa4_speech::models::catalogue().iter().map(|m| json!({
@@ -476,8 +534,8 @@ pub fn commands() -> Vec<CommandSpec> {
             true,
         ),
         spec("transcript.delete", "Delete Transcript", &["Sequence", "Transcript"], r#"{"items":[id]?}"#, has_transcripts, delete, true),
-        spec("transcript.inspect", "Inspect Transcript", &[], r#"{"paragraphGapSeconds":f?}"#, always, inspect, false),
-        spec("transcript.search", "Search Transcript", &[], r#"{"query":str}"#, always, search, false),
+        spec("transcript.inspect", "Inspect Transcript", &[], r#"{"paragraphGapSeconds":f?,"item":id?}"#, always, inspect, false),
+        spec("transcript.search", "Search Transcript", &[], r#"{"query":str,"item":id?}"#, always, search, false),
         spec("transcript.models", "List Speech Models", &[], "{}", always, models, false),
         spec(
             "transcript.downloadModel",

@@ -352,3 +352,243 @@ fn hostile_profile_command_params_are_errors() {
     assert_eq!(descriptions(&mut s), before);
     assert!(!dir.exists() || std::fs::read_dir(&dir).unwrap().next().is_none(), "nothing written");
 }
+
+/// Share profiles (CFA4-SEQUENCE-PROFILES-001, P3): export writes one bundle, import reads it back
+/// on another machine, never overwrites, and says what it skipped, renamed or refused.
+#[test]
+fn export_and_import_share_profiles() {
+    let (mut a, _) = session("sequence-profiles-share-a");
+    a.execute("sequenceProfiles.save", json!({"profile": profile("My HDV")})).unwrap();
+    a.execute("sequenceProfiles.save", json!({"profile": profile("Other")})).unwrap();
+    let out = tmp_dir("sequence-profiles-share-out").join("profiles.json");
+    // by default the user's own profiles, not the built-in ones
+    let r = a.execute("sequenceProfiles.export", json!({"path": out.to_string_lossy()})).unwrap();
+    assert_eq!(r["exported"], json!(["My HDV", "Other"]));
+    // the file is not replaced unless asked
+    let e = a.execute("sequenceProfiles.export", json!({"path": out.to_string_lossy()})).unwrap_err().to_string();
+    assert!(e.contains("exists"), "{e}");
+    a.execute("sequenceProfiles.export", json!({"path": out.to_string_lossy(), "descriptions": ["my  hdv", "HD 1080p 25 fps"], "overwrite": true})).unwrap();
+
+    // another machine: the same bundle, with one profile already there
+    let (mut b, _) = session("sequence-profiles-share-b");
+    a.execute("sequenceProfiles.export", json!({"path": out.to_string_lossy(), "overwrite": true})).unwrap();
+    b.execute(
+        "sequenceProfiles.save",
+        json!({"profile": {"description": "Other", "width": 640, "height": 480, "displayAspect": [4, 3], "pixelAspect": [1, 1], "fps": [30, 1]}}),
+    )
+    .unwrap();
+    let r = b.execute("sequenceProfiles.import", json!({"path": out.to_string_lossy()})).unwrap();
+    assert_eq!(r["imported"], json!(["My HDV"]));
+    assert_eq!(r["skipped"], json!(["Other"]));
+    assert_eq!(r["failed"], json!([]));
+    // the one already there is untouched
+    let kept = b.execute("sequenceProfiles.list", json!({})).unwrap();
+    let other = kept["profiles"].as_array().unwrap().iter().find(|p| p["description"] == "Other").unwrap();
+    assert_eq!(other["width"], 640);
+    // renaming keeps both
+    let r = b.execute("sequenceProfiles.import", json!({"path": out.to_string_lossy(), "onConflict": "rename"})).unwrap();
+    assert_eq!(r["imported"], json!(["My HDV (imported)", "Other (imported)"]));
+    // both renamed copies are listed
+    assert!(descriptions(&mut b).contains(&"Other (imported)".to_string()));
+}
+
+/// Hostile import files and parameters: errors, nothing written, and one bad profile in a bundle
+/// does not stop the good ones.
+#[test]
+fn hostile_import_files_are_errors() {
+    let (mut s, _) = session("sequence-profiles-import-bad");
+    let dir = tmp_dir("sequence-profiles-import-bad-files");
+    let write = |name: &str, bytes: &[u8]| {
+        let p = dir.join(name);
+        std::fs::write(&p, bytes).unwrap();
+        p.to_string_lossy().into_owned()
+    };
+    let good = profile("Good");
+    let bundle =
+        |version: Value, profiles: Value| serde_json::to_vec(&json!({"format": "cfa4.sequence-profiles", "version": version, "profiles": profiles})).unwrap();
+    let bad = [
+        ("empty", write("empty.json", b"")),
+        ("not json", write("text.json", b"hello")),
+        ("array", write("array.json", b"[1]")),
+        ("format number", write("fmt.json", br#"{"format": 1}"#)),
+        ("unknown format", write("other.json", br#"{"format": "something.else"}"#)),
+        ("no profiles", write("noprof.json", &serde_json::to_vec(&json!({"format": "cfa4.sequence-profiles", "version": 1})).unwrap())),
+        ("profiles not a list", write("notlist.json", &bundle(json!(1), json!({"a": 1})))),
+        ("version 0", write("v0.json", &bundle(json!(0), json!([good])))),
+        ("version future", write("v9.json", &bundle(json!(9), json!([good])))),
+        ("version text", write("vt.json", &bundle(json!("1"), json!([good])))),
+        ("too large", write("big.json", &vec![b' '; 2 * 1024 * 1024 + 1])),
+        ("missing", dir.join("nothing.json").to_string_lossy().into_owned()),
+        ("a folder", dir.to_string_lossy().into_owned()),
+    ];
+    for (why, path) in &bad {
+        assert!(s.execute("sequenceProfiles.import", json!({"path": path})).is_err(), "{why} should be refused");
+    }
+    assert!(user(&mut s).is_empty(), "nothing was written");
+    // wrong parameters
+    let ok = write("ok.json", &bundle(json!(1), json!([good])));
+    for p in [json!({}), json!({"path": 7}), json!({"path": ok.clone(), "onConflict": "overwrite"}), json!({"path": ok.clone(), "onConflict": 1})] {
+        assert!(s.execute("sequenceProfiles.import", p.clone()).is_err(), "{p}");
+    }
+    for p in [
+        json!({}),
+        json!({"path": ""}),
+        json!({"path": 3}),
+        json!({"path": dir.join("x.json").to_string_lossy(), "descriptions": "a"}),
+        json!({"path": dir.join("x.json").to_string_lossy(), "descriptions": [1]}),
+        json!({"path": dir.join("x.json").to_string_lossy(), "descriptions": ["no such profile"]}),
+        json!({"path": dir.join("x.json").to_string_lossy()}),
+    ] {
+        assert!(s.execute("sequenceProfiles.export", p.clone()).is_err(), "{p}");
+    }
+    assert!(!dir.join("x.json").exists());
+    // one bad profile among good ones: the good ones come in, the bad one is reported
+    let mixed = write("mixed.json", &bundle(json!(1), json!([good, {"description": "Bad", "width": 0}, 5])));
+    let r = s.execute("sequenceProfiles.import", json!({"path": mixed})).unwrap();
+    assert_eq!(r["imported"], json!(["Good"]));
+    assert_eq!(r["failed"].as_array().unwrap().len(), 2);
+    // a single profile file is accepted too
+    let single = write("single.json", &serde_json::to_vec(&json!({"format": "cfa4.sequence-profile", "version": 1, "description": "Single", "width": 1920, "height": 1080, "displayAspect": [16, 9], "pixelAspect": [1, 1], "fps": [25, 1]})).unwrap());
+    let r = s.execute("sequenceProfiles.import", json!({"path": single})).unwrap();
+    assert_eq!(r["imported"], json!(["Single"]));
+    // a session without a profiles folder says so
+    let mut bare = Session::default();
+    assert!(bare.execute("sequenceProfiles.import", json!({"path": ok})).unwrap()["failed"].as_array().unwrap().len() == 1);
+}
+
+fn profile_v2(description: &str, extra: Value) -> Value {
+    let mut p = profile(description);
+    if let (Some(o), Some(e)) = (p.as_object_mut(), extra.as_object()) {
+        o.extend(e.clone());
+    }
+    p
+}
+
+fn file_json(dir: &std::path::Path, name: &str) -> Value {
+    serde_json::from_slice(&std::fs::read(dir.join(name)).unwrap()).unwrap()
+}
+
+/// P5: a profile may name the audio sample rate and the working colour space. A profile with
+/// neither is written as version 1 (older builds read it), one with either as version 2; applying
+/// sets what the profile names and leaves the rest of the sequence alone, in one undo step.
+#[test]
+fn sample_rate_and_working_space_are_saved_applied_and_undone() {
+    let (mut s, dir) = session("sequence-profiles-p5");
+    s.execute("file.newSequence", json!({})).unwrap();
+    s.execute("sequenceProfiles.save", json!({"profile": profile("Plain")})).unwrap();
+    s.execute("sequenceProfiles.save", json!({"profile": profile_v2("HDR 44k", json!({"sampleRate": 44_100, "workingSpace": "rec2100-pq"}))})).unwrap();
+    let plain = file_json(&dir, "plain.json");
+    assert_eq!(plain["version"], 1);
+    assert!(plain.get("sampleRate").is_none() && plain.get("workingSpace").is_none(), "{plain}");
+    let hdr = file_json(&dir, "hdr_44k.json");
+    assert_eq!((hdr["version"].clone(), hdr["sampleRate"].clone(), hdr["workingSpace"].clone()), (json!(2), json!(44_100), json!("rec2100-pq")));
+    let before = s.active_sequence().unwrap().settings.clone();
+    assert_eq!((before.sample_rate, before.working_space.as_str()), (48_000, "Rec. 709"));
+    // the plain profile changes neither
+    s.execute("sequenceProfiles.apply", json!({"description": "Plain"})).unwrap();
+    let q = &s.active_sequence().unwrap().settings;
+    assert_eq!((q.sample_rate, q.color.working), (48_000, cfa4_color::WorkingSpace::Rec709));
+    // the v2 profile sets both, and keeps the other colour switches
+    let wide = s.active_sequence().unwrap().settings.color.wide_gamut;
+    s.execute("sequenceProfiles.apply", json!({"description": "HDR 44k"})).unwrap();
+    let q = &s.active_sequence().unwrap().settings;
+    assert_eq!(
+        (q.sample_rate, q.color.working, q.working_space.as_str(), q.color.wide_gamut),
+        (44_100, cfa4_color::WorkingSpace::Rec2100Pq, "Rec. 2100 PQ", wide)
+    );
+    assert_eq!(q.preset, "HDR 44k");
+    s.execute("edit.undo", json!({})).unwrap();
+    let q = &s.active_sequence().unwrap().settings;
+    assert_eq!((q.sample_rate, q.color.working), (48_000, cfa4_color::WorkingSpace::Rec709));
+    // the listing carries the two fields
+    let listed = s.execute("sequenceProfiles.list", json!({})).unwrap();
+    let mine = listed["profiles"].as_array().unwrap().iter().find(|p| p["description"] == "HDR 44k").unwrap();
+    assert_eq!((mine["sampleRate"].clone(), mine["workingSpace"].clone()), (json!(44_100), json!("rec2100-pq")));
+    // the built-in profiles name neither
+    assert!(builtin_profiles().iter().all(|p| p.sample_rate.is_none() && p.working_space.is_none()));
+}
+
+/// Hostile values are refused (and nothing is written): sample rates outside 8 kHz..384 kHz or not
+/// whole numbers, unknown or mistyped colour spaces.
+#[test]
+fn hostile_sample_rates_and_working_spaces_are_refused() {
+    let (mut s, dir) = session("sequence-profiles-p5-hostile");
+    for (why, extra) in [
+        ("zero", json!({"sampleRate": 0})),
+        ("too low", json!({"sampleRate": 7_999})),
+        ("too high", json!({"sampleRate": 384_001})),
+        ("negative", json!({"sampleRate": -48_000})),
+        ("fraction", json!({"sampleRate": 44_100.5})),
+        ("text", json!({"sampleRate": "48000"})),
+        ("huge", json!({"sampleRate": 4_294_967_296u64})),
+        ("unknown space", json!({"workingSpace": "aces"})),
+        ("empty space", json!({"workingSpace": ""})),
+        ("number space", json!({"workingSpace": 709})),
+    ] {
+        assert!(s.execute("sequenceProfiles.save", json!({"profile": profile_v2("Bad", extra)})).is_err(), "{why} should be refused");
+    }
+    assert!(!dir.exists() || std::fs::read_dir(&dir).unwrap().next().is_none(), "nothing was written");
+    // the edges are fine
+    for hz in [8_000, 384_000] {
+        s.execute("sequenceProfiles.save", json!({"profile": profile_v2(&format!("Edge {hz}"), json!({"sampleRate": hz}))})).unwrap();
+    }
+}
+
+/// Reading: a version-1 file ignores the new fields (it never had them), version 2 honours them,
+/// anything newer is refused; a bundle follows the same rules, and its bad profile skips alone.
+#[test]
+fn version_one_files_and_bundles_ignore_the_new_fields_and_version_two_keeps_them() {
+    let body = |version: u32| {
+        serde_json::to_vec(&json!({"format": "cfa4.sequence-profile", "version": version, "description": "A", "width": 1920, "height": 1080,
+            "displayAspect": [16, 9], "pixelAspect": [1, 1], "fps": [25, 1], "sampleRate": 96_000, "workingSpace": "rec2100-hlg"}))
+        .unwrap()
+    };
+    let v1 = SequenceProfile::parse(&body(1)).unwrap();
+    assert_eq!((v1.sample_rate, v1.working_space), (None, None));
+    let v2 = SequenceProfile::parse(&body(2)).unwrap();
+    assert_eq!((v2.sample_rate, v2.working_space.as_deref()), (Some(96_000), Some("rec2100-hlg")));
+    assert!(SequenceProfile::parse(&body(3)).is_err());
+    assert!(SequenceProfile::parse(&body(0)).is_err());
+
+    let (mut s, dir) = session("sequence-profiles-p5-bundle");
+    let bundle = |version: u32| {
+        json!({"format": "cfa4.sequence-profiles", "version": version, "profiles": [
+            profile_v2("Good", json!({"sampleRate": 96_000, "workingSpace": "rec2100-hlg"})),
+            profile_v2("Bad rate", json!({"sampleRate": 1})),
+            profile("Old style")
+        ]})
+    };
+    let path = dir.join("..").join("bundle-v2.json");
+    std::fs::create_dir_all(dir.join("..")).unwrap();
+    std::fs::write(&path, serde_json::to_vec(&bundle(2)).unwrap()).unwrap();
+    let r = s.execute("sequenceProfiles.import", json!({"path": path.to_string_lossy()})).unwrap();
+    assert_eq!(r["imported"].as_array().unwrap().len(), 2, "{r}");
+    assert_eq!(r["failed"].as_array().unwrap().len(), 1, "{r}");
+    let good = file_json(&dir, "good.json");
+    assert_eq!((good["version"].clone(), good["sampleRate"].clone(), good["workingSpace"].clone()), (json!(2), json!(96_000), json!("rec2100-hlg")));
+    assert_eq!(file_json(&dir, "old_style.json")["version"], 1);
+    // a version-1 bundle never had the fields: they are dropped, and "Bad rate" is then fine
+    let path1 = dir.join("..").join("bundle-v1.json");
+    std::fs::write(&path1, serde_json::to_vec(&bundle(1)).unwrap()).unwrap();
+    let r = s.execute("sequenceProfiles.import", json!({"path": path1.to_string_lossy(), "onConflict": "rename"})).unwrap();
+    assert_eq!(r["failed"].as_array().unwrap().len(), 0, "{r}");
+    let renamed = s.execute("sequenceProfiles.list", json!({})).unwrap()["profiles"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .filter(|p| p["description"].as_str().unwrap().starts_with("Good (imported"))
+        .map(|p| p["sampleRate"].clone())
+        .collect::<Vec<_>>();
+    assert_eq!(renamed, vec![Value::Null]);
+    // version 3 bundles are refused as a whole
+    let path3 = dir.join("..").join("bundle-v3.json");
+    std::fs::write(&path3, serde_json::to_vec(&bundle(3)).unwrap()).unwrap();
+    assert!(s.execute("sequenceProfiles.import", json!({"path": path3.to_string_lossy()})).is_err());
+    // export: a v2 profile makes a v2 bundle, only v1 profiles a v1 bundle
+    let out = dir.join("..").join("out.json");
+    s.execute("sequenceProfiles.export", json!({"path": out.to_string_lossy(), "descriptions": ["Good", "Old style"]})).unwrap();
+    assert_eq!(serde_json::from_slice::<Value>(&std::fs::read(&out).unwrap()).unwrap()["version"], 2);
+    let out1 = dir.join("..").join("out1.json");
+    s.execute("sequenceProfiles.export", json!({"path": out1.to_string_lossy(), "descriptions": ["Old style"]})).unwrap();
+    assert_eq!(serde_json::from_slice::<Value>(&std::fs::read(&out1).unwrap()).unwrap()["version"], 1);
+}

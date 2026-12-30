@@ -13,8 +13,8 @@ use std::collections::HashMap;
 use std::hash::{Hash, Hasher};
 use std::sync::{Arc, Mutex, OnceLock};
 
-use cfa4_color::{ColorSpace, Lut, Lut3d, LutFormat, Range};
-use cfa4_project::{MAX_LUT_TEXT_BYTES, Project};
+use cfa4_color::{ColorSpace, Lut, Lut3d, LutFormat, Range, WorkingSpace};
+use cfa4_project::{ItemId, MAX_LUT_TEXT_BYTES, ParamValue, Project, Sequence, TrackItem};
 
 /// A built-in LUT: id, label, and how it is made.
 pub struct Builtin {
@@ -97,6 +97,143 @@ impl Builtin {
         cube.title = format!("CFA4 {}", self.label);
         Lut::from_cube(cube)
     }
+}
+
+/// Whether a LUT converts between signals (technical) or styles a picture (creative).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum LutKind {
+    Technical,
+    Creative,
+}
+
+impl LutKind {
+    pub fn id(self) -> &'static str {
+        match self {
+            LutKind::Technical => "technical",
+            LutKind::Creative => "creative",
+        }
+    }
+    pub fn parse(s: &str) -> Option<LutKind> {
+        [LutKind::Technical, LutKind::Creative].into_iter().find(|k| k.id() == s)
+    }
+}
+
+/// What is known about a LUT. `None` means unknown: CFA4 does not guess from names or values.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct LutMeta {
+    pub input: Option<ColorSpace>,
+    pub output: Option<ColorSpace>,
+    pub kind: Option<LutKind>,
+}
+
+impl Builtin {
+    /// Camera conversions take their log space to Rec. 709; the looks are Rec. 709 in and out.
+    pub fn meta(&self) -> LutMeta {
+        let (input, kind) = match self.kind {
+            BuiltinKind::LogTo709(cs) => (cs, LutKind::Technical),
+            BuiltinKind::Look(_) | BuiltinKind::Cube(_) => (ColorSpace::Rec709, LutKind::Creative),
+        };
+        LutMeta { input: Some(input), output: Some(ColorSpace::Rec709), kind: Some(kind) }
+    }
+}
+
+/// The colour spaces a LUT's metadata can name, as (id, label).
+pub fn spaces() -> impl Iterator<Item = (&'static str, &'static str)> {
+    ColorSpace::ALL.into_iter().map(|c| (c.id(), c.label()))
+}
+
+/// The metadata of a LUT reference. A value this build does not know reads as unknown.
+pub fn meta(project: Option<&Project>, spec: &str) -> LutMeta {
+    let spec = spec.trim();
+    if let Some(id) = spec.strip_prefix("builtin:") {
+        return builtins().iter().find(|b| b.id == id).map(Builtin::meta).unwrap_or_default();
+    }
+    let entry = spec.strip_prefix("lib:").and_then(|id| project?.luts.iter().find(|l| l.id == id));
+    let Some(l) = entry else { return LutMeta::default() };
+    LutMeta {
+        input: l.input_space.as_deref().and_then(ColorSpace::parse),
+        output: l.output_space.as_deref().and_then(ColorSpace::parse),
+        kind: l.kind.as_deref().and_then(LutKind::parse),
+    }
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum LutWarningCode {
+    /// The LUT's known input space is not the signal it receives.
+    SpaceMismatch,
+    /// Interpret Footage already decodes the clip from log, and the Input LUT expects log too.
+    DoubleLog,
+}
+
+impl LutWarningCode {
+    pub fn id(self) -> &'static str {
+        match self {
+            LutWarningCode::SpaceMismatch => "space_mismatch",
+            LutWarningCode::DoubleLog => "double_log",
+        }
+    }
+}
+
+/// A questionable LUT pairing. Informational only: the picture is rendered as configured.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct LutWarning {
+    /// The Lumetri parameter holding the LUT: `input_lut` or `look_lut`.
+    pub slot: &'static str,
+    pub code: LutWarningCode,
+    /// The space the LUT expects.
+    pub lut_space: ColorSpace,
+    /// The signal the LUT receives; for [`LutWarningCode::DoubleLog`], the log space the clip is
+    /// decoded from.
+    pub signal_space: ColorSpace,
+}
+
+/// Check the LUTs of a clip's first Lumetri effect (the one the panel edits) against the signal
+/// they receive. Disabled effects and sections apply no LUT, so they raise nothing.
+pub fn check_clip(project: &Project, sequence: &Sequence, clip: &TrackItem) -> Vec<LutWarning> {
+    let Some(e) = clip.effects.iter().find(|e| e.effect == "lumetri") else { return Vec::new() };
+    if !e.enabled {
+        return Vec::new();
+    }
+    let (over, detected) = clip_spaces(project, clip.item);
+    let effective = over.unwrap_or(detected);
+    // Lumetri's LUTs see the sequence's working signal, not the file's
+    let color = sequence.settings.color;
+    let signal = match color.working {
+        WorkingSpace::Rec709 if color.wide_gamut => ColorSpace::Rec2020,
+        WorkingSpace::Rec709 => ColorSpace::Rec709,
+        WorkingSpace::Rec2100Pq => ColorSpace::Rec2100Pq,
+        WorkingSpace::Rec2100Hlg => ColorSpace::Rec2100Hlg,
+    };
+    // Camera log is often tagged as plain SDR, so an untouched SDR tag says nothing about log
+    let may_be_log = over.is_none() && matches!(detected, ColorSpace::Rec709 | ColorSpace::Srgb | ColorSpace::Rec2020);
+    let same = |a: ColorSpace, b: ColorSpace| {
+        let n = |c| if c == ColorSpace::Srgb { ColorSpace::Rec709 } else { c };
+        n(a) == n(b)
+    };
+    let mut out = Vec::new();
+    for (slot, section) in [("input_lut", "basic_on"), ("look_lut", "creative_on")] {
+        if !e.param(section).and_then(|p| p.value.as_bool()).unwrap_or(true) {
+            continue;
+        }
+        let Some(ParamValue::Text(spec)) = e.param(slot).map(|p| &p.value) else { continue };
+        let Some(input) = meta(Some(project), spec).input else { continue };
+        if slot == "input_lut" && input.is_log() && effective.is_log() {
+            out.push(LutWarning { slot, code: LutWarningCode::DoubleLog, lut_space: input, signal_space: effective });
+        } else if !same(input, signal) && !(input.is_log() && !color.working.is_hdr() && may_be_log) {
+            out.push(LutWarning { slot, code: LutWarningCode::SpaceMismatch, lut_space: input, signal_space: signal });
+        }
+    }
+    out
+}
+
+/// The clip's Interpret Footage override and the space its file declares (Rec. 709 for items
+/// without media, such as graphics and nested sequences).
+fn clip_spaces(project: &Project, item: ItemId) -> (Option<ColorSpace>, ColorSpace) {
+    let Some((_, media, _)) = project.resolve_media(item) else { return (None, ColorSpace::Rec709) };
+    let detected = media.info.video.as_ref().map_or(ColorSpace::Rec709, |v| ColorSpace::from_info(&v.color));
+    let effective = crate::colorman::effective_space(media, detected);
+    // `effective_space` ignores the override where the decoder already converted the pixels
+    (media.interpret.color_space.filter(|o| *o == effective), detected)
 }
 
 /// Identity of immutable project LUT text. Pointer equality is intentional: an `Arc<str>` changes
@@ -216,7 +353,16 @@ mod tests {
     fn library_luts_resolve_by_content() {
         let mut p = Project::new("t");
         let text = Lut::from_cube(Lut3d::from_fn(5, |c| [c[2], c[1], c[0]])).to_cube();
-        p.luts.push(cfa4_project::ProjectLut { id: "lut1".into(), name: "Swap".into(), source_path: None, format: "cube".into(), text: text.into() });
+        p.luts.push(cfa4_project::ProjectLut {
+            id: "lut1".into(),
+            name: "Swap".into(),
+            source_path: None,
+            format: "cube".into(),
+            text: text.into(),
+            input_space: None,
+            output_space: None,
+            kind: None,
+        });
         let l = resolve(Some(&p), "lib:lut1").unwrap();
         assert_eq!(l.apply([1.0, 0.0, 0.0]), [0.0, 0.0, 1.0]);
         assert_eq!(label(Some(&p), "lib:lut1"), "Swap");
@@ -238,6 +384,27 @@ mod tests {
     }
 
     #[test]
+    fn builtin_and_unknown_metadata() {
+        let m = meta(None, "builtin:slog3-sgamut3cine-to-rec709");
+        assert_eq!((m.input, m.output, m.kind), (Some(ColorSpace::SLog3SGamut3Cine), Some(ColorSpace::Rec709), Some(LutKind::Technical)));
+        assert_eq!(meta(None, "builtin:cc0-cinematic").kind, Some(LutKind::Creative));
+        assert_eq!(meta(None, "lib:nope"), LutMeta::default());
+        // a space written by a newer build reads as unknown
+        let mut p = Project::new("t");
+        p.luts.push(cfa4_project::ProjectLut {
+            id: "lut1".into(),
+            name: "x".into(),
+            source_path: None,
+            format: "cube".into(),
+            text: "".into(),
+            input_space: Some("from-the-future".into()),
+            output_space: None,
+            kind: Some("?".into()),
+        });
+        assert_eq!(meta(Some(&p), "lib:lut1"), LutMeta::default());
+    }
+
+    #[test]
     fn oversized_embedded_lut_is_not_parsed() {
         let mut p = Project::new("t");
         p.luts.push(cfa4_project::ProjectLut {
@@ -246,6 +413,9 @@ mod tests {
             source_path: None,
             format: "cube".into(),
             text: "#".repeat(MAX_LUT_TEXT_BYTES + 1).into(),
+            input_space: None,
+            output_space: None,
+            kind: None,
         });
         assert!(resolve(Some(&p), "lib:too-big").is_none());
     }

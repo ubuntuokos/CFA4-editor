@@ -65,6 +65,17 @@ install -m755 -- "$source_dir/bin/cfa4-qt" "$prefix/bin/cfa4-qt"
 rm -rf -- "$prefix/lib/cfa4/python/cfa4_qt"
 mkdir -p -- "$prefix/lib/cfa4/python"
 cp -R -- "$source_dir/lib/cfa4/python/cfa4_qt" "$prefix/lib/cfa4/python/"
+# The skill manager, when this tarball carries it: its Python entry point, the audit library (needs Ubuntu's
+# python3-psycopg) and the script that installs its scanner.
+for part in cfa4_devtools cfa4_audit; do
+  if [ -d "$source_dir/lib/cfa4/python/$part" ]; then
+    rm -rf -- "$prefix/lib/cfa4/python/$part"
+    cp -R -- "$source_dir/lib/cfa4/python/$part" "$prefix/lib/cfa4/python/"
+  fi
+done
+if [ -f "$source_dir/lib/cfa4/skills/install-scanner" ]; then
+  install -Dm755 -- "$source_dir/lib/cfa4/skills/install-scanner" "$prefix/lib/cfa4/skills/install-scanner"
+fi
 # CFA4's FFmpeg (ADR 0005): the binaries find it in ../lib/cfa4/ffmpeg-VERSION ($ORIGIN RUNPATH)
 # when /opt/cfa4 has none. The tarball carries exactly one such directory (package.sh, the version
 # of packaging/ffmpeg-version.env). Replaced as a whole, so no library of an older build stays behind.
@@ -90,6 +101,28 @@ if [ -n "$ffmpeg_dir" ]; then
     fi
   done
 fi
+# The live studio (CFA4-LIVE-STUDIO-001 XII.4), when this tarball carries it: CFA4's libobs build and the
+# studio host, found by the engine next to cfa4-cli (../lib/cfa4/libobs-VERSION, $ORIGIN RUNPATH). Replaced as
+# a whole like the FFmpeg; the Ubuntu libraries it loads are listed in share/doc/cfa4-live-studio/DEPENDS.txt.
+obs_dir=
+for candidate in "$source_dir"/lib/cfa4/libobs-*; do
+  if [ -d "$candidate/lib" ]; then
+    if [ -n "$obs_dir" ]; then
+      echo "error: more than one libobs in $source_dir/lib/cfa4" >&2
+      exit 1
+    fi
+    obs_dir="lib/cfa4/${candidate##*/}"
+  fi
+done
+if [ -n "$obs_dir" ]; then
+  [ -f "$source_dir/bin/cfa4-studio-host" ] || fail "$source_dir/bin/cfa4-studio-host is missing next to $obs_dir"
+  for old in "$prefix"/lib/cfa4/libobs-*; do
+    [ -d "$old" ] && rm -rf -- "$old"
+  done
+  mkdir -p -- "$prefix/lib/cfa4"
+  cp -R -- "$source_dir/$obs_dir" "$prefix/$obs_dir"
+  install -m755 -- "$source_dir/bin/cfa4-studio-host" "$prefix/bin/cfa4-studio-host"
+fi
 
 # Use an absolute path so launching from the application menu does not depend on PATH.
 # Escape the Exec argument, then the desktop entry's string value (two separate layers).
@@ -104,15 +137,15 @@ while IFS= read -r line || [ -n "$line" ]; do
     *) printf '%s\n' "$line" ;;
   esac
 done <"$source_dir/share/applications/$app_id.desktop" >"$prefix/share/applications/$app_id.desktop"
-# Credits files open in the Qt GUI (cfa4-qt): its entry with the absolute launcher, or none
-# when this tarball has no credits entry.
+# CFA4 Credits (F10-C23a): the menu entry that also opens credits files starts the Qt GUI
+# with --credits; the entry with the absolute launcher, or none when this tarball has no credits entry.
 credits_entry="$prefix/share/applications/$app_id.credits.desktop"
 if [ -f "$source_dir/share/applications/$app_id.credits.desktop" ]; then
   qt_exec="$(printf '%s' "$prefix/bin/cfa4-qt" | sed 's/[\\"`$]/\\&/g; s/\\/\\\\/g')"
   qt_try="$(printf '%s' "$prefix/bin/cfa4-qt" | sed 's/\\/\\\\/g')"
   while IFS= read -r line || [ -n "$line" ]; do
     case "$line" in
-      Exec=*) printf 'Exec="%s" %%f\n' "$qt_exec" ;;
+      Exec=*) printf 'Exec="%s" --credits %%f\n' "$qt_exec" ;;
       TryExec=*) printf 'TryExec=%s\n' "$qt_try" ;;
       *) printf '%s\n' "$line" ;;
     esac

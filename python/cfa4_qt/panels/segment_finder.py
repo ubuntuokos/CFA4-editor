@@ -32,6 +32,8 @@ from PySide6.QtWidgets import (
 
 from ..engine import EngineClient
 from ..i18n import N_, fmt, tr
+from ..design import content_panels as CP
+from ..interaction.spin import CalcDoubleSpinBox, CalcSpinBox
 
 TICKS_PER_SECOND = 254_016_000_000
 KINDS = (
@@ -91,11 +93,11 @@ class SegmentFinderDialog(QDialog):
         def field(kind: str, key: str, label: str, lo: float, hi: float, value: float, decimals: int, suffix: str = "") -> None:
             box: QSpinBox | QDoubleSpinBox
             if decimals == 0:
-                box = QSpinBox(self)
+                box = CalcSpinBox(self)
                 box.setRange(int(lo), int(hi))
                 box.setValue(int(value))
             else:
-                box = QDoubleSpinBox(self)
+                box = CalcDoubleSpinBox(self)
                 box.setDecimals(decimals)
                 box.setRange(lo, hi)
                 box.setValue(value)
@@ -131,7 +133,7 @@ class SegmentFinderDialog(QDialog):
         lay.addWidget(self.table, 1)
         self.error = QLabel("", self)
         self.error.setObjectName("source.findSegments.error")
-        self.error.setStyleSheet("color: #e08a6a;")
+        self.error.setStyleSheet(f"color: {CP.ERROR_SALMON};")
         self.error.setWordWrap(True)
         self.error.hide()
         lay.addWidget(self.error)

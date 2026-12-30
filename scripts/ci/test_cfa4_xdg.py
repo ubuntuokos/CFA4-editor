@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import configparser
-import re
 import unittest
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -21,14 +20,6 @@ def desktop_metadata() -> configparser.SectionProxy:
     with (PACKAGE / f"{APP}.desktop").open(encoding="utf-8") as file:
         config.read_file(file)
     return config["Desktop Entry"]
-
-
-def flatpak_value(filename: str, field: str) -> str:
-    content = (PACKAGE / "flatpak" / filename).read_text(encoding="utf-8")
-    match = re.search(rf"^{re.escape(field)}:\s*(.+?)\s*$", content, flags=re.MULTILINE)
-    if not match:
-        raise AssertionError(f"{filename}: {field} missing")
-    return match.group(1).strip("'\"")
 
 
 class XDGDesktopMetadataTests(unittest.TestCase):
@@ -56,7 +47,7 @@ class XDGDesktopMetadataTests(unittest.TestCase):
 
     def test_credits_types_open_in_the_qt_workspace_and_claim_nothing_else(self) -> None:
         """Credits plan C9: `.cfa4credits` / `.cfa4credtpl` are CFA4's own types in its namespace,
-        opened by the Qt GUI through a hidden entry; Cinecred's files are never claimed."""
+        opened by the Qt GUI through its own menu entry (C23a); Cinecred's files are never claimed."""
         tree = ET.parse(PACKAGE / f"{APP}.mime.xml")
         globs = {
             t.get("type"): [g.get("pattern") for g in t.findall(MIME_NS + "glob")]
@@ -74,12 +65,12 @@ class XDGDesktopMetadataTests(unittest.TestCase):
         with (PACKAGE / f"{APP}.credits.desktop").open(encoding="utf-8") as file:
             config.read_file(file)
         entry = config["Desktop Entry"]
-        self.assertEqual(entry["Exec"], "cfa4-qt %f")
+        self.assertEqual(entry["Exec"], "cfa4-qt --credits %f")
         self.assertEqual(entry["TryExec"], "cfa4-qt")
-        self.assertEqual(entry["NoDisplay"], "true")
-        self.assertEqual(entry["Icon"], APP)
+        self.assertNotIn("NoDisplay", entry)
+        self.assertEqual(entry["Icon"], f"{APP}.credits")
         self.assertEqual(set(filter(None, entry["MimeType"].split(";"))), {"application/x-cfa4-credits", "application/x-cfa4-credits-template"})
-        # the main entry does not claim them: the hidden credits entry opens them in the workspace
+        # the main entry does not claim them: the credits entry opens them in the workspace
         self.assertNotIn("application/x-cfa4-credits", desktop_metadata()["MimeType"])
         contents = (PACKAGE / "package.sh").read_text(encoding="utf-8")
         self.assertIn("$HERE/$APP_ID.credits.desktop", contents)
@@ -106,6 +97,22 @@ class XDGDesktopMetadataTests(unittest.TestCase):
         self.assertIsNotNone(title)
         self.assertIn("CFA4", title.text or "")
 
+    def test_credits_icon_is_its_own_gpl_drawing_and_is_packaged(self) -> None:
+        """CFA4-TITLE-CREDITS-001 1.1 §19.4 C23a, §19.5/2: an original SVG under the GPL, outside
+        assets/cfa4 (the logo's licence covers that folder), staged by every package recipe."""
+        icon = ROOT / "assets/credits/hicolor/scalable/apps" / f"{APP}.credits.svg"
+        root = ET.parse(icon).getroot()
+        self.assertEqual(root.tag, "{http://www.w3.org/2000/svg}svg")
+        self.assertEqual(root.findtext("{http://www.w3.org/2000/svg}title"), "CFA4 Credits")
+        tags = {e.tag.rpartition("}")[2] for e in root.iter() if isinstance(e.tag, str)}
+        self.assertFalse(tags & {"image", "use", "text", "script", "foreignObject"}, tags)
+        sidecar = icon.with_name(icon.name + ".attribution").read_text(encoding="utf-8")
+        self.assertRegex(sidecar, r"(?m)^license:\s+GPL-3\.0-or-later$")
+        self.assertRegex(sidecar, r"(?m)^source:\s+original work$")
+        for recipe in (PACKAGE / "package.sh", ROOT / "scripts/release/deb-contents-check.sh"):
+            self.assertIn("assets/credits/hicolor", recipe.read_text(encoding="utf-8"), recipe.name)
+        self.assertIn(f"scalable/apps/{APP}.credits.svg", (PACKAGE / "copyright").read_text(encoding="utf-8"))
+
     def test_appstream_identity_and_nontrivial_first_paragraph(self) -> None:
         xml = ET.parse(PACKAGE / f"{APP}.metainfo.xml.in").getroot()
         self.assertEqual(xml.findtext("id"), APP)
@@ -122,53 +129,6 @@ class XDGDesktopMetadataTests(unittest.TestCase):
         release = xml.find("./releases/release")
         self.assertEqual(release.get("version"), "@VERSION@")
         self.assertEqual(release.get("date"), "@DATE@")
-
-    def test_flatpak_manifests_share_application_and_runtime(self) -> None:
-        from_source = f"{APP}.yml"
-        bundle = f"{APP}.bundle.yml"
-        for field in ("id", "runtime", "runtime-version", "sdk", "command"):
-            self.assertEqual(flatpak_value(from_source, field), flatpak_value(bundle, field))
-        self.assertEqual(flatpak_value(from_source, "id"), APP)
-        # both start the Qt 6 GUI (owner decision 2026-11-12)
-        self.assertEqual(flatpak_value(bundle, "command"), "cfa4-qt")
-
-    def test_both_flatpaks_build_kerberos_for_the_qt_gui(self) -> None:
-        """The Qt 6 wheels' QtNetwork and QtMultimedia need libgssapi_krb5.so.2, which the freedesktop
-        runtime lacks: both manifests build the same pinned MIT krb5 before CFA4, keep its licence,
-        and the bundle's smoke test imports every module the GUI loads."""
-        modules = {}
-        for name in (f"{APP}.yml", f"{APP}.bundle.yml"):
-            text = (PACKAGE / "flatpak" / name).read_text(encoding="utf-8")
-            self.assertLess(text.index("  - name: krb5\n"), text.index("  - name: cfa4\n"), name)
-            block = text[text.index("  - name: krb5\n"):text.index("  - name: cfa4\n")]
-            self.assertIn("install -Dm644 ../NOTICE /app/share/doc/cfa4/krb5/NOTICE", block)
-            self.assertRegex(block, r"url: https://kerberos\.org/dist/krb5/\S+\.tar\.gz\n\s+sha256: [0-9a-f]{64}")
-            modules[name] = block
-        self.assertEqual(modules[f"{APP}.yml"], modules[f"{APP}.bundle.yml"])
-        smoke = (PACKAGE / "flatpak-bundle.sh").read_text(encoding="utf-8")
-        self.assertIn("from PySide6 import QtCore, QtGui, QtWidgets, QtNetwork, QtTest, QtMultimedia, QtDBus", smoke)
-
-    def test_from_source_flatpak_builds_the_qt_gui_from_the_pinned_wheels(self) -> None:
-        """The development manifest stages the Qt GUI as package.sh does, with PySide6 / Qt 6 from
-        wheels whose SHA-256 are the ones pinned in requirements/linux-amd64.txt."""
-        source = (PACKAGE / "flatpak" / f"{APP}.yml").read_text(encoding="utf-8")
-        for step in (
-            "install -Dm755 packaging/linux/cfa4-qt /app/bin/cfa4-qt",
-            "cp -R python/cfa4_qt /app/lib/cfa4/python/",
-            "cp i18n/*.tsv i18n/*.tsv.attribution /app/lib/cfa4/python/cfa4_qt/i18n/",
-            "python3 packaging/linux/stage-pyside6.py --wheels pyside6-wheels --licences gnu-licences --dest /app/lib/cfa4/pyside6",
-            "dest-filename: LGPL-3",
-            "dest-filename: LGPL-2.1",
-            f"packaging/linux/{APP}.credits.desktop",
-            f"packaging/linux/{APP}.quickclip.desktop",
-        ):
-            self.assertIn(step, source)
-        pins = (ROOT / "requirements" / "linux-amd64.txt").read_text(encoding="utf-8")
-        wheels = re.findall(r"url: \S+/((?:pyside6_essentials|pyside6_addons|shiboken6)-6\.12\.1-\S+\.whl)\n\s+sha256: ([0-9a-f]{64})", source)
-        self.assertEqual(sorted(w.split("-")[0] for w, _ in wheels), ["pyside6_addons", "pyside6_essentials", "shiboken6"])
-        for wheel, digest in wheels:
-            self.assertIn("manylinux_2_34_x86_64", wheel)
-            self.assertIn(f"--hash=sha256:{digest}", pins, wheel)
 
     def test_local_package_install_paths_are_cfa4_only(self) -> None:
         contents = (PACKAGE / "package.sh").read_text(encoding="utf-8")

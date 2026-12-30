@@ -136,7 +136,7 @@ Ezek ma működési szokások, nem állapotgépbe kötött jelzők; a gépi kik�
 ## 6. Ütközések, hiányok és nyitott kérdések
 
 A profil **semmilyen szabályfájlt nem módosít** (`AGENTS.md`, `CLAUDE.md`, `docs/coordination.md`, `docs/agents.md`, `.claude/`). Amit talált, az a
-tulajdonos döntésére vár, külön, kis PR-ban és CodeRabbit-tel menne (`coordination.md` §2.9).
+tulajdonos döntésére vár, külön, kis PR-ban menne.
 
 | # | Megállapítás | Pont | Javaslat |
 |---|---|---|---|
@@ -239,9 +239,9 @@ konfigurációmódosítást igényelne; azok külön tulajdonosi döntés után,
 ## 14. Források
 
 - [AIQT 1.0.6](../../reference/aiqt/1.0.6/AIQT-1.0.6.txt) és [README](../../reference/aiqt/1.0.6/README.md).
-- [FINAL 1.0](CFA4-DEV-AI-ORCHESTRATION-001-FINAL-1.0.md) (TC-01–TC-10, AC-01–AC-07, 8. szabályok);
+- [FINAL 1.0](https://github.com/ubuntuokos/CFA4-Plans/blob/main/archive/source-documents/CFA4-AI_modules/docs/development/ai-orchestration/CFA4-DEV-AI-ORCHESTRATION-001-FINAL-1.0.md) (TC-01–TC-10, AC-01–AC-07, 8. szabályok);
   [FINAL 1.1 jegyzőkönyv](CFA4-DEV-AI-ORCHESTRATION-001-FINAL-1.1-record.txt) (TC-11–TC-15, AC-08–AC-14, hibakezelési állapotok, negatív tesztek);
-  [FINAL 1.2](CFA4-DEV-AI-ORCHESTRATION-001-FINAL-1.2-felho.md) (R1–R3, D-C1–D-C5).
+  [FINAL 1.2](https://github.com/ubuntuokos/CFA4-Plans/blob/main/archive/source-documents/CFA4-AI_modules/docs/development/ai-orchestration/CFA4-DEV-AI-ORCHESTRATION-001-FINAL-1.2-felho.md) (R1–R3, D-C1–D-C5).
 - [`AGENTS.md`](../../../AGENTS.md), [`CLAUDE.md`](../../../CLAUDE.md), [`docs/coordination.md`](../../coordination.md), [`docs/agents.md`](../../agents.md) Part 2.
 - [F0 v3](../../audit/AI-ORCHESTRATION-F0-v3-2026-11-06.md), [F1 felhős felmérés](../../audit/AI-ORCHESTRATION-F1-felho-2026-11-06.md).
 - F2 terv és WP0 szabályleltár (tulajdonosi jóváhagyás: 2026-11-25; a terv a `coordination.md` §2.11 szerint a `docs/plans/` mappába kerül külön lépésben, a leltár C-1 és D-F2-4 pontja szerint).

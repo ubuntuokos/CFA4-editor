@@ -28,8 +28,8 @@ version 2; version 1 projects open with no caption tracks).
 `File ▸ Import` (or dropping a file) recognises caption files by extension and content and adds a
 new caption track to the open sequence (a sequence is created when none is open). Cue times are
 snapped to the sequence's frames. `File ▸ Export ▸ Captions…` (and **Export captions…** in the Text
-panel) opens Caption Export Settings: pick the File Format (SRT, WebVTT, SCC, MCC, EBU STL, TTML or
-DFXP; the last choice is offered next time), then the file name in a save panel that offers only
+panel) opens Caption Export Settings: pick the File Format (SRT, WebVTT, SCC, MCC, EBU STL, TTML, DFXP or
+SMPTE-TT (ST 2052-1); the last choice is offered next time), then the file name in a save panel that offers only
 that format. A name typed with another caption format's extension (`subs.srt` with WebVTT chosen)
 is written in that format, since that is the file the save panel asked about; any other name gets
 the chosen format's extension (`subs` becomes `subs.vtt`). If a file with that new name already
@@ -47,6 +47,7 @@ Details of each format and the SCC encoder are in [`crates/captions/README.md`](
 |---|---|---|
 | `captions.newTrack` | Sequence ▸ Captions ▸ Add New Caption Track… (⌥⌘A) | `format`, `name`, `language` |
 | `captions.add` | Sequence ▸ Captions ▸ Add Caption at Playhead (⌥⌘C) | `track`, `text`, `time`, `durationSeconds` (3) |
+| `captions.fromNarration` | Text to Speech panel ▸ Create captions | `clip`, `track`, `maxChars` (42), `maxSeconds`, `lines` (2), `format`, `name` |
 | `captions.next` / `captions.previous` | Sequence ▸ Captions ▸ Go to Next/Previous Caption Segment (⌥⌘↓/↑) | |
 | `captions.showAll` / `captions.hideAll` | Sequence ▸ Captions | |
 | `captions.split` | Text panel ✂; Razor tool on a caption (⇧: every caption track) | `caption`, `time` (default: every caption under the playhead) |
@@ -61,6 +62,9 @@ Details of each format and the SCC encoder are in [`crates/captions/README.md`](
 | `captions.select`, `captions.goTo` | click / number button | `captions`, `add` / `caption` |
 | `captions.setTrack` | caption track header (eye, lock) | `track`, `name`, `format`, `language`, `enabled`, `locked`, `syncLock` |
 | `captions.setStyle` | Text panel style strip | `track`, `size`, `color`, `background`, `backgroundColor`, `outline`, `outlineColor`, `align`, `anchor`, `margin`, `lineSpacing`, `reset` |
+| `captions.addStyle` | Text panel ▸ Captions ▸ Aa (Caption styles) | `track`, `name`, `from` (copy a named style), the style fields of `captions.setStyle` |
+| `captions.setNamedStyle` | the same window | `track`, `name`, `rename` (cues follow), the style fields, `reset` |
+| `captions.deleteStyle` | the same window | `track`, `name` (cues using it fall back to the track style; refused while an edit-locked cue uses it) |
 | `captions.deleteTrack` | | `track` |
 | `captions.import` / `captions.export` | File ▸ Export ▸ Captions… | `path`, `format`, `track`, `dropFrame` |
 | `captions.list` | (query) | `track` — tracks, styles and captions with timecodes (a `track` that names no caption track is an error) |
@@ -82,7 +86,40 @@ also splits captions.
   edited in logical order while the field has focus), and the track style strip (size, colour, box,
   alignment, position). The list keeps the caption under the playhead in view (centred as the
   playhead reaches it, not while a field is being edited). Automation ids: `text.tab.Captions`, `text.captions.add|split|merge|delete|export|search|track`,
-  `text.captions.<id>.in|out|text|goto|row`, `text.captions.style.*`.
+  `text.captions.<id>.in|out|text|goto|row`, `text.captions.style.*`, `text.captions.styles` (the style editor window; its widgets are `text.captions.styles.*`).
+
+## Concurrent edits (revisions)
+
+Every caption track has a `revision` (in `captions.list`); each change raises it by one, and undo
+and redo raise it too. A command that changes a track (`captions.setText`, `setCue`, `setTimes`,
+`add`, `delete`, `split`, `merge`, `move`, `trim`, `duplicate`, `setTrack`, `setStyle`,
+`deleteTrack`) takes `expectedRevision`. When the track is at another revision the command is
+refused with `CONFLICT_STALE_REVISION` and writes nothing; the error lists what changed, and
+`captions.changes` (`track`, `sinceRevision`) returns the same as data. A successful command
+answers with `trackRevision`, the revision to send next.
+
+- **CLI, control channel, MCP:** `expectedRevision` is required. Without it the command is refused
+  with `EXPECTED_REVISION_REQUIRED`; `"expectedRevision": "any"` overwrites knowingly.
+- **Qt6 GUI:** sends the revision it last showed. On a conflict a dialog lists the changes and asks:
+  **Discard** (drop my change, show the track as it is now; the default button) or **Overwrite**
+  (apply my change on top of the current revision). Automation ids: `captions.conflict`,
+  `captions.conflict.changes|discard|overwrite`.
+
+## Captions and cues from a narration
+
+A natural voice says how long every sound takes, so CFA4 knows when each word of a generated
+narration is heard, without speech recognition (CFA4-EXPLAINER-VIDEO-001 EX-2). The word times are
+pulled onto the sound: a word ends where its sound ends, not with the silence after it.
+
+- The narration record (`tts.inspect`, `.fcproj`) has `words: [{text, start, end}]`, the same
+  shape as transcript words, and `cues: [{name, time}]`. Times are ticks from the start of the
+  generated file. `text` is the script's own word (`$5`, `Dr.`), so captions equal the script.
+- `[cue name]` in a script marks a moment: it is not spoken and points at the next word (after the
+  last word: the end of the speech). `name` is 1–64 letters, digits, `-` or `_`; a repeated name
+  or more than 256 cues is refused. Anything else in brackets is ordinary text.
+- `captions.fromNarration` makes a new caption track through the clip (trim and speed applied), or
+  with `track` adds to that one (refused when locked or overlapping). Captions keep the word times.
+  The built-in voices give no word times, and it says so instead of guessing.
 
 ## Burn-in
 

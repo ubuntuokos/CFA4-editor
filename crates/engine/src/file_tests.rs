@@ -34,7 +34,11 @@ fn saved_file_is_versioned_and_save_copy_keeps_state() {
     assert_eq!(s.path.as_deref(), Some(path.as_str()));
     let mut t = Session::default();
     t.execute("file.open", json!({"path": copy})).unwrap();
-    assert_eq!(*t.project, *s.project);
+    // the copy is the same project content under its own identity (ADR 0024)
+    assert_ne!(t.project.project_uuid, s.project.project_uuid);
+    let mut opened = (*t.project).clone();
+    opened.project_uuid = s.project.project_uuid.clone();
+    assert_eq!(opened, *s.project);
     // Revert discards the edit.
     s.execute("file.revert", json!({})).unwrap();
     assert!(!s.is_dirty());
@@ -91,6 +95,20 @@ fn project_is_named_after_its_file() {
     assert_eq!(s.project.name, "Apollo 11 - Tranquility");
     s.execute("file.open", json!({"path": c})).unwrap();
     assert_eq!(s.project.name, "Apollo 11 - Tranquility");
+    let _ = std::fs::remove_dir_all(&d);
+}
+
+/// A bounded read refuses an oversize file before its bytes are read (audit: CFA4 F1).
+#[test]
+fn bounded_read_refuses_a_file_over_the_limit() {
+    let d = temp_dir("bounded-read");
+    let path = d.join("p.fcproj");
+    std::fs::write(&path, b"12345").unwrap();
+    let path = path.to_string_lossy().to_string();
+    assert_eq!(FsServices.read_file_bounded(&path, 5).unwrap(), b"12345");
+    let e = FsServices.read_file_bounded(&path, 4).unwrap_err();
+    assert_eq!(e.kind(), std::io::ErrorKind::InvalidData);
+    assert!(e.to_string().contains("over the 4 byte limit"), "{e}");
     let _ = std::fs::remove_dir_all(&d);
 }
 

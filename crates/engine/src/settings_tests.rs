@@ -642,7 +642,7 @@ fn auto_transcribe_on_import_and_transcription_defaults() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
-/// In a build without speech-to-text (the release builds), the transcript commands that can't
+/// Without a speech worker, the transcript commands that can't
 /// run say so through `enabled` (#97, #98), and an import with auto-transcribe on reports why it
 /// made no transcript instead of saying nothing (#89).
 #[test]
@@ -663,7 +663,7 @@ fn transcription_without_speech_to_text_says_so() {
     set(&mut s, "mediaAnalysis.autoTranscribeScope", json!("allImported"));
     let r = s.execute("file.import", json!({"paths": [mov.to_string_lossy()]})).unwrap();
     let errors = r["errors"].as_array().unwrap();
-    assert!(errors.iter().any(|e| e.as_str().is_some_and(|e| e.starts_with("transcription:") && e.contains("not available in this build"))), "{errors:?}");
+    assert!(errors.iter().any(|e| e.as_str().is_some_and(|e| e.starts_with("transcription:") && e.contains("no speech worker"))), "{errors:?}");
     assert!(!s.project.transcripts.contains_key(&ItemId(r["items"][0].as_u64().unwrap())));
     // with a transcriber installed (a host's), the command is enabled again
     s.transcriber = Some(std::sync::Arc::new(cfa4_speech::FixedTranscriber { transcript: Default::default(), id: "fixed".into() }));
@@ -813,6 +813,34 @@ fn appearance_choices_validate_and_legacy_theme_still_selects() {
         seen.push(a.appearance_mode.clone());
     }
     assert_eq!(seen, ["auto", "light", "dark", "auto"]);
+}
+
+/// DS6: `appearance.uiFontSize` is 13 pt without the key (old file, old engine), accepts 7 to 24 whole points only,
+/// and a hostile file value is repaired into the range.
+#[test]
+fn ui_font_size_defaults_validates_and_repairs() {
+    assert_eq!(settings::AppearancePrefs::default().ui_font_size, 13);
+    let dir = tmp_dir("prefs-ui-font-size");
+    let path = dir.join("preferences.json");
+    std::fs::write(&path, r#"{"appearance":{"colorTheme":"darkest"}}"#).unwrap();
+    assert_eq!(Preferences::load(&path).appearance.ui_font_size, 13, "an old file has no key");
+    std::fs::write(&path, r#"{"appearance":{"uiFontSize":99}}"#).unwrap();
+    assert_eq!(Preferences::load(&path).appearance.ui_font_size, 24, "clamped into the range");
+    std::fs::write(&path, r#"{"appearance":{"uiFontSize":"big"}}"#).unwrap();
+    assert_eq!(Preferences::load(&path).appearance.ui_font_size, 13, "not a number: the default");
+    let mut s = Session::default();
+    for ok in [7, 13, 18, 24] {
+        set(&mut s, "appearance.uiFontSize", json!(ok));
+        assert_eq!(s.prefs.appearance.ui_font_size, ok);
+    }
+    for bad in [json!(6), json!(25), json!(0), json!(-1), json!(12.5), json!("13"), json!(null)] {
+        assert!(s.execute("prefs.set", json!({"key": "appearance.uiFontSize", "value": bad})).is_err(), "{bad}");
+        assert_eq!(s.prefs.appearance.ui_font_size, 24);
+    }
+    let (cat, f) = settings::fields().into_iter().find(|(_, f)| f.key == "appearance.uiFontSize").expect("registry field");
+    assert_eq!(cat, "appearance");
+    assert!(matches!(f.kind, Kind::Int { min, max, .. } if min == 7.0 && max == 24.0));
+    let _ = std::fs::remove_dir_all(&dir);
 }
 
 #[test]
@@ -1130,8 +1158,8 @@ fn export_dir_follows_the_pinned_folder() {
 fn capture_folder_is_used_without_a_project_scratch_disk() {
     let mut s = Session::default();
     s.prefs.locations.capture = "/srv/capture".into();
-    assert_eq!(crate::voiceover::media_dir(&s, &json!(null), "Captured"), "/srv/capture");
-    assert_eq!(crate::voiceover::media_dir(&s, &json!({"dir": "/x"}), "Captured"), "/x", "an explicit folder wins");
+    assert_eq!(crate::voiceover::media_dir(&s, &json!(null), "Captured").unwrap(), "/srv/capture");
+    assert_eq!(crate::voiceover::media_dir(&s, &json!({"dir": "/x"}), "Captured").unwrap(), "/x", "an explicit folder wins");
 }
 
 #[test]
@@ -1308,4 +1336,47 @@ fn headphone_monitor_preferences_default_to_speakers_and_are_checked() {
     // an old preferences file without them loads with the defaults
     let old: settings::AudioHardwarePrefs = serde_json::from_value(json!({"bufferSize": 256})).unwrap();
     assert_eq!((old.monitor_mode.as_str(), old.monitor_room), ("speakers", 35));
+}
+
+#[test]
+fn cfa4_theme_is_a_dark_choice_and_the_old_values_keep_working() {
+    // DS5: the CFA4 theme is a fourth Color Theme, in the dark family
+    let mut s = Session::default();
+    set(&mut s, "appearance.colorTheme", json!("cfa4"));
+    assert_eq!((s.prefs.appearance.appearance_mode.as_str(), s.prefs.appearance.dark_theme.as_str()), ("dark", "cfa4"));
+    assert_eq!(s.prefs.appearance.color_theme, "cfa4");
+    set(&mut s, "appearance.darkTheme", json!("darkest"));
+    set(&mut s, "appearance.darkTheme", json!("cfa4"));
+    assert_eq!(s.prefs.appearance.shown_theme(None), "cfa4");
+    assert!(s.execute("prefs.set", json!({"key": "appearance.lightTheme", "value": "cfa4"})).is_err(), "not a light theme");
+    // the values of the other three are unchanged, in the order the clients list them
+    let themes: Vec<&str> = settings::DARK_THEMES.iter().chain(settings::LIGHT_THEMES).map(|(v, _)| *v).collect();
+    assert_eq!(themes, ["darkest", "dark", "cfa4", "light"]);
+    for old in ["darkest", "dark", "light"] {
+        set(&mut s, "appearance.colorTheme", json!(old));
+        assert_eq!(s.prefs.appearance.shown_theme(None), old, "{old}");
+    }
+    // an older engine or client that does not know "cfa4" never reads it as another theme by accident: a file
+    // with it loads here, and one with an unknown name still gets the defaults
+    let dir = tmp_dir("prefs-appearance-cfa4");
+    let path = dir.join("preferences.json");
+    std::fs::write(&path, json!({"version": 2, "appearance": {"colorTheme": "cfa4"}}).to_string()).unwrap();
+    let a = Preferences::load(&path).appearance;
+    assert_eq!((a.appearance_mode.as_str(), a.dark_theme.as_str(), a.shown_theme(None)), ("dark", "cfa4", "cfa4"));
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn recent_colors_validate_and_persist() {
+    let dir = tmp_dir("recent-colors");
+    let path = dir.join("preferences.json");
+    let mut s = Session { prefs_path: Some(path.clone()), ..Session::default() };
+    set(&mut s, "appearance.recentColors", json!(["#112233ff", "#AABBCC80"]));
+    assert_eq!(Preferences::load(&path).appearance.recent_colors, vec!["#112233ff", "#AABBCC80"]);
+    let too_many: Vec<String> = (0..=settings::RECENT_COLORS_MAX).map(|i| format!("#0000{i:02x}ff")).collect();
+    for value in [json!(["#123456"]), json!(["red"]), json!("#112233ff"), json!([1]), json!(too_many)] {
+        assert!(s.execute("prefs.set", json!({"key": "appearance.recentColors", "value": value})).is_err());
+    }
+    assert_eq!(s.prefs.appearance.recent_colors.len(), 2);
+    let _ = std::fs::remove_dir_all(&dir);
 }

@@ -3,11 +3,11 @@
 //! - [`Transcriber`]: the trait every speech recogniser implements. It takes mono 16 kHz samples
 //!   and returns a [`Transcript`] whose words carry media-time bounds (`Tick`s; one 16 kHz sample
 //!   is exactly 15 876 000 ticks).
-//! - [`models`]: the catalogue of downloadable Whisper models (source URL pinned to a revision,
+//! - [`models`]: the catalogue of downloadable speech models (source URL pinned to a revision,
 //!   SHA-256, size, licence), where they live in the per-user data directory, and (feature
 //!   `download`) the verified downloader. Weights are **never** bundled or committed.
-//! - [`whisper`] (feature `whisper`): Whisper inference in pure Rust on candle, with timestamp
-//!   decoding, language detection and word-level timestamps from cross-attention alignment (DTW).
+//! - The model inference (Whisper, Silero VAD) is not here: it runs in the AI worker process of
+//!   CFA4-AI_modules (AI-MOVE phase 4); `cfa4-ai-workers` is the client.
 //! - [`diarize`]: speaker labelling by clustering per-chunk MFCC statistics (classical, no model).
 //! - [`mel`]: the log-mel front end shared by Whisper and diarization.
 //! - [`vad`]: energy-based tightening of word bounds (keeps pauses out of words).
@@ -22,8 +22,6 @@ pub mod mel;
 pub mod models;
 pub mod prefilter;
 pub mod vad;
-#[cfg(feature = "whisper")]
-pub mod whisper;
 
 use cfa4_project::Transcript;
 use cfa4_time::{TICKS_PER_SECOND, Tick};
@@ -85,6 +83,23 @@ impl Default for Options {
     }
 }
 
+/// The language that most of the speech is in: the one with the greatest total word duration, ties
+/// to the language that comes first in the transcript. Words without a language count for
+/// `fallback`; `None` when there are no words.
+pub fn dominant_language(words: &[cfa4_project::Word], fallback: &str) -> Option<String> {
+    let mut totals: Vec<(String, i128)> = Vec::new();
+    for w in words {
+        let lang = w.language_or(fallback);
+        let d = i128::from(w.end.0.saturating_sub(w.start.0).max(1));
+        match totals.iter_mut().find(|(l, _)| l == lang) {
+            Some((_, t)) => *t += d,
+            None => totals.push((lang.to_owned(), d)),
+        }
+    }
+    // `max_by_key` keeps the last of equal maxima: reverse so the first language wins a tie
+    totals.into_iter().rev().max_by_key(|(_, t)| *t).map(|(l, _)| l)
+}
+
 /// Progress callback: `(fraction 0..1, status)`; return `false` to cancel.
 pub type ProgressFn<'a> = &'a mut dyn FnMut(f32, &str) -> bool;
 
@@ -118,27 +133,6 @@ impl Transcriber for FixedTranscriber {
         progress(1.0, "Done");
         Ok(t)
     }
-}
-
-/// Load the transcriber for catalogue model `id` from `models_dir` (feature `whisper`).
-pub fn load(models_dir: &std::path::Path, id: &str) -> Result<std::sync::Arc<dyn Transcriber>, SpeechError> {
-    let m = models::find(id).ok_or_else(|| SpeechError::UnknownModel(id.into()))?;
-    if !models::installed(models_dir, m) {
-        return Err(SpeechError::NotInstalled(id.into()));
-    }
-    #[cfg(feature = "whisper")]
-    {
-        Ok(std::sync::Arc::new(whisper::Whisper::load(&models::model_dir(models_dir, m), m.id)?))
-    }
-    #[cfg(not(feature = "whisper"))]
-    {
-        Err(SpeechError::Unavailable("built without the `whisper` feature".into()))
-    }
-}
-
-/// Whether this build can run speech models.
-pub const fn available() -> bool {
-    cfg!(feature = "whisper")
 }
 
 /// Mix a multi-channel buffer down to mono.
@@ -177,6 +171,28 @@ pub fn word_error_rate(reference: &str, hypothesis: &str) -> f64 {
 mod tests {
     use super::*;
     use cfa4_project::Word;
+
+    #[test]
+    fn the_dominant_language_is_the_one_with_most_speech() {
+        let sec = |x: i64| cfa4_time::Tick(x * 254_016_000_000);
+        let mut hu = Word::new("szia", sec(0), sec(3));
+        hu.language = Some("hu".into());
+        let mut en = Word::new("hello", sec(3), sec(4));
+        en.language = Some("en".into());
+        assert_eq!(dominant_language(&[hu.clone(), en.clone()], "en").as_deref(), Some("hu"));
+        assert_eq!(dominant_language(&[en.clone(), hu.clone(), hu.clone()], "en").as_deref(), Some("hu"));
+        let plain = Word::new("x", sec(0), sec(1));
+        assert_eq!(dominant_language(&[plain], "de").as_deref(), Some("de"), "no language: the fallback");
+        assert_eq!(dominant_language(&[], "de"), None);
+        let mut tie_a = Word::new("a", sec(0), sec(1));
+        tie_a.language = Some("fr".into());
+        let mut tie_b = Word::new("b", sec(1), sec(2));
+        tie_b.language = Some("es".into());
+        assert_eq!(dominant_language(&[tie_a, tie_b], "en").as_deref(), Some("fr"), "a tie goes to the first");
+        let mut hostile = Word::new("h", cfa4_time::Tick(i64::MAX), cfa4_time::Tick(i64::MIN));
+        hostile.language = Some("hu".into());
+        assert_eq!(dominant_language(&[hostile], "en").as_deref(), Some("hu"), "reversed or extreme times do not panic");
+    }
 
     #[test]
     fn sample_ticks_are_exact() {

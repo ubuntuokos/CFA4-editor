@@ -100,6 +100,7 @@
 	Copy	Copiar
 	Copy Paste Includes Sequence Markers	Copiar e colar inclui marcadores da sequência
 	Create Captions from Transcript…	Criar legendas a partir da transcrição…
+	Create Captions from Narration	Criar legendas a partir da narração
 	Create Multi-Camera Source Sequence…	Criar sequência de origem multicâmera…
 	Create Proxies…	Criar proxies…
 	Cut	Recortar
@@ -387,6 +388,8 @@
 	Color Management · {n} item	Gerenciamento de cores · {n} item
 	Color Management · {n} items	Gerenciamento de cores · {n} itens
 	Media colour space (from file metadata): {detected}	Espaço de cores da mídia (dos metadados do arquivo): {detected}
+	Camera metadata ({source}) suggests: {space}	Os metadados da câmera ({source}) sugerem: {space}
+	Use suggested colour space	Usar o espaço de cores sugerido
 	Override media colour space:	Substituir o espaço de cores da mídia:
 	Use file metadata	Usar os metadados do arquivo
 	Sequence Color Management	Gerenciamento de cores da sequência
@@ -698,6 +701,23 @@
 	Synchronize Clips	Sincronizar clipes
 	Clip Name:	Nome do clipe:
 	Sequence Name:	Nome da sequência:
+	Artistic	Artístico
+	Undistort	Remover distorção
+	Brown-Conrady	Brown-Conrady
+	Radial K1	Radial K1
+	Radial K2	Radial K2
+	Radial K3	Radial K3
+	Tangential P1	Tangencial P1
+	Tangential P2	Tangencial P2
+	Focal Length (px, 0 = frame width)	Distância focal (px, 0 = largura do quadro)
+	Principal Point	Ponto principal
+	Shadow/Reflection Catcher	Captador de sombras e reflexos
+	Unshadowed Brightness (0 = brightest surface)	Brilho sem sombra (0 = superfície mais clara)
+	Shadow Threshold	Limiar da sombra
+	Shadow Density	Densidade da sombra
+	Reflectivity	Refletividade
+	Add Reflection To Plate	Adicionar reflexo ao plano
+	Reflection	Reflexo
 	{n} clip(s): {names}	{n} clipe(s): {names}
 	{n} clip(s) selected; the clip on the reference track stays put.	{n} clipe(s) selecionado(s); o clipe da faixa de referência não se move.
 	Synchronize Point	Ponto de sincronização
@@ -1047,6 +1067,7 @@
 	Size	Tamanho
 	Corner Radius	Raio do canto
 	Polygon Sides	Lados do polígono
+	Trim Path	Cortar caminho
 	Fill	Preenchimento
 	Stroke	Traçado
 	Stroke 2	Traçado 2
@@ -2387,6 +2408,7 @@
 	Rack	Mudança
 	Show Home	Mostrar Início
 	Show Mask Tracker Preview	Mostrar a pré-visualização do rastreamento de máscara
+	Desktop notifications for long work and decisions	Notificações na área de trabalho para tarefas longas e decisões
 	Show Only Noise	Mostrar somente o ruído
 	Show Open Dialog	Mostrar a caixa de diálogo Abrir
 	Show Project Load Error Dialog	Mostrar a caixa de diálogo de erro ao carregar projetos
@@ -2803,6 +2825,7 @@
 	Placement:	Posicionamento:
 	Sequentially	Sequencialmente
 	At Unnumbered Markers	Em marcadores não numerados
+	At Beat Markers	Em marcadores de batida
 	Method:	Método:
 	Insert Edit	Edição de inserção
 	Overwrite Edit	Edição de sobrescrita
@@ -4332,6 +4355,8 @@
 	Pictures	Imagens
 	Place at Playhead	Colocar no cursor de reprodução
 	Placed {n} pages on the timeline.	{n} páginas colocadas na linha do tempo.
+	Select Entire Credits	Selecionar os créditos inteiros
+	Showing the credits selected on the timeline.	Mostrando os créditos selecionados na linha do tempo.
 	Placing…	Colocando…
 	Reading…	Lendo…
 	Row {row}: {message}	Linha {row}: {message}
@@ -4823,6 +4848,7 @@
 	Filter messages	Filtrar mensagens
 	Idle	Ocioso
 	Kernel dropped: {count}	Descartados pelo kernel: {count}
+	Feedback out: {sent} sent, {dropped} dropped, {offline} offline, {errors} errors, {unsupported} not supported	Retorno enviado: {sent} enviados, {dropped} descartados, {offline} sem dispositivo, {errors} erros, {unsupported} sem suporte
 	Learn Assignments…	Aprender atribuições…
 	Load profile	Carregar perfil
 	MIDI Monitor…	Monitor MIDI…
@@ -5289,6 +5315,8 @@
 	Chapter menu	Menu de capítulos
 	DVD subtitles	Legendas do DVD
 	Subtitle language (en)	Idioma das legendas (en)
+	Blu-ray subtitles	Legendas do Blu-ray
+	Subtitle language (eng)	Idioma das legendas (eng)
 	System	Sistema
 	Locations	Locais
 	External Programs	Programas externos
@@ -6357,3 +6385,1286 @@
 	Tip	Dica
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} triângulos, rota {route}
 	{n} plans	{n} planos
+	Routes in use	Rotas em uso
+	Runs on	Executa em
+	Then	Depois
+	No job has chosen a route yet.	Nenhuma tarefa escolheu uma rota ainda.
+	Compositing (preview and export)	Composição (pré-visualização e exportação)
+	H.264 export encoding	Codificação H.264 da exportação
+	H.265 export encoding	Codificação H.265 da exportação
+	not enough free memory	memória livre insuficiente
+	the backend does not take this job here	o backend não aceita esta tarefa aqui
+	A note stays inside one section.	Uma nota fica dentro de uma seção.
+	Acceptance change	Mudança nos critérios de aceitação
+	Accepted	Aceito
+	Add note on selection	Adicionar nota à seleção
+	Annotations	Anotações
+	Blocking issue	Problema bloqueante
+	Comment {n}: {body}	Comentário {n}: {body}
+	Compare versions	Comparar versões
+	Compare with this version	Comparar com esta versão
+	Decision	Decisão
+	Deferred	Adiado
+	Dependency	Dependência
+	Missing requirement	Requisito ausente
+	New version: {place}	Nova versão: {place}
+	Place on selection	Colocar na seleção
+	Question	Pergunta
+	Resolve	Resolver
+	Risk	Risco
+	Save comment	Salvar comentário
+	Scope violation	Violação do escopo
+	Select some text first.	Selecione um texto primeiro.
+	The scope changed: {fields}	O escopo mudou: {fields}
+	The selection is not in text that can carry a note (tables and quotes can not).	A seleção não está em um texto que possa ter nota (tabelas e citações não podem).
+	The selection is too long for a note.	A seleção é longa demais para uma nota.
+	The two versions have the same content.	As duas versões têm o mesmo conteúdo.
+	Version {n}: {title}	Versão {n}: {title}
+	Withdraw	Retirar
+	Write a comment first.	Escreva um comentário primeiro.
+	You	Você
+	Your comment on the selected text	Seu comentário sobre o texto selecionado
+	added	adicionado
+	answered by the agent	respondido pelo agente
+	carried here	trazido para cá
+	changed	alterado
+	here	aqui
+	moved	movido
+	needs a new place	precisa de um novo lugar
+	no longer provided	não informado mais
+	now provided	agora informado
+	open	aberto
+	placed by you	colocado por você
+	removed	removido
+	resolved	resolvido
+	text not found	texto não encontrado
+	too large for a word comparison	grande demais para uma comparação por palavras
+	withdrawn	retirado
+	3DL LUT	3DL LUT
+	Calibration Noise	Ruído de calibração
+	Calibration noise written to {path}.	Ruído de calibração gravado em {path}.
+	Common LUT Format	Formato LUT comum
+	Create Calibration Noise	Criar ruído de calibração
+	Create Calibration Noise…	Criar ruído de calibração…
+	Cube LUT	Cube LUT
+	Export LUT	Exportar LUT
+	Export this LUT as a CLF, cube or 3DL file	Exportar esta LUT como arquivo CLF, cube ou 3DL
+	SMPTE ST 2095-1 band-limited pink noise, about -21.5 dBFS RMS, written as a 24-bit WAV file.	Ruído rosa de banda limitada conforme SMPTE ST 2095-1, cerca de −21,5 dBFS RMS, gravado como arquivo WAV de 24 bits.
+	Spectrogram	Espectrograma
+	No audio to show	Nenhum áudio para mostrar
+	Sequence mix	Mixagem da sequência
+	Create project	Criar projeto
+	Creative Projects	Creative Projects
+	Creative Skill Library	Creative Skill Library
+	Intelligent Canvas	Intelligent Canvas
+	Approve project	Aprovar projeto
+	Cancel execution	Cancelar execução
+	Kill Switch	Parada de emergência
+	No creative project yet.	Ainda não há projeto criativo.
+	Project id	ID do projeto
+	Project id and title are required.	O ID e o título do projeto são obrigatórios.
+	Waiting for approval	Aguardando aprovação
+	Waiting for approval: {ids}	Aguardando aprovação: {ids}
+	Active step: {id}	Etapa ativa: {id}
+	{title} · {state} · runtime {runtime}	{title} · {state} · ambiente {runtime}
+	Manual	Manual
+	Hybrid	Híbrido
+	Proposal	Proposta
+	No canvas yet.	Ainda não há tela.
+	New payload	Novo conteúdo
+	Preview impact	Pré-visualizar impacto
+	Apply to selected object	Aplicar ao objeto selecionado
+	Restore version	Restaurar versão
+	Impact preview	Prévia do impacto
+	Impact: {n} objects	Impacto: {n} objetos
+	{n} canvas objects	{n} objetos na tela
+	No skills yet.	Ainda não há habilidades.
+	Skill id	ID da habilidade
+	Skill name	Nome da habilidade
+	Import skill	Importar habilidade
+	Review selected	Revisar seleção
+	Make available	Disponibilizar
+	Skill id and name are required.	O ID e o nome da habilidade são obrigatórios.
+	{n} skill versions, {blocked} blocked	{n} versões de habilidades, {blocked} bloqueadas
+	Model recommendation	Recomendação de modelo
+	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.	O CFA4 não distribui modelos. Você mesmo inicia cada download. Só você decide se aceita a licença de um modelo. A edição manual continua sem modelo.
+	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.	Função: {function}. Hardware: {hardware}. Origem: {source}. Licença: {license}.
+	Create Creative Project	Criar projeto criativo
+	List Creative Projects	Listar projetos criativos
+	Load Creative Project	Carregar projeto criativo
+	Creative Project State	Estado do projeto criativo
+	Change Creative Project State	Alterar estado do projeto criativo
+	Approve Creative Project	Aprovar projeto criativo
+	Creative Project Snapshot	Instantâneo do projeto criativo
+	Add Creative Workflow Step	Add Creative Workflow Step
+	Creative Workflow State	Estado do fluxo de trabalho criativo
+	Start Creative Execution	Iniciar execução criativa
+	Pause Creative Execution	Pausar execução criativa
+	Resume Creative Execution	Retomar execução criativa
+	Cancel Creative Execution	Cancelar execução criativa
+	Start Creative Step	Iniciar etapa criativa
+	Complete Creative Step	Concluir etapa criativa
+	Creative Kill Switch	Parada de emergência criativa
+	Submit Creative Proposal	Submit Creative Proposal
+	List Creative Proposals	Listar propostas criativas
+	Approve Creative Proposal	Aprovar proposta criativa
+	Import Creative Skill	Import Creative Skill
+	Review Creative Skill	Revisar habilidade criativa
+	Make Creative Skill Available	Disponibilizar habilidade criativa
+	Run Creative Skill	Executar habilidade criativa
+	List Creative Skills	Listar habilidades criativas
+	Creative Canvas State	Estado da tela criativa
+	Insert Canvas Object	Inserir objeto na tela
+	Link Canvas Objects	Vincular objetos da tela
+	Preview Canvas Impact	Pré-visualizar impacto na tela
+	Apply Canvas Change	Aplicar alteração da tela
+	Apply Critical Canvas Change	Apply Critical Canvas Change
+	Undo Canvas Change	Desfazer alteração da tela
+	Restore Canvas Version	Restaurar versão da tela
+	Recommend Creative Model	Recomendar modelo criativo
+	AI	IA
+	Kind	Tipo
+	Object	Objeto
+	Pause	Pausar
+	Resume	Retomar
+	This job cannot be paused.	Este trabalho não pode ser pausado.
+	Skill	Habilidade
+	Step	Etapa
+	Apply this edit plan?	Aplicar este plano de edição?
+	Plan token	Token do plano
+	Base revision	Revisão base
+	Changes	Alterações
+	No changes	Sem alterações
+	The project changed; this plan was not applied.	O projeto mudou; este plano não foi aplicado.
+	H.266 (VVC)	H.266 (VVC)
+	Device choice	Escolha do dispositivo
+	Preview and compositing	Pré-visualização e composição
+	CPU only	Somente CPU
+	Allow vendor-specific backends (such as NVIDIA's decoder)	Permitir backends específicos do fabricante (como o decodificador da NVIDIA)
+	Reset to Automatic	Restaurar para Automático
+	A change applies after CFA4 restarts.	A alteração vale após reiniciar o CFA4.
+	The saved choices cannot be used: {warning}	As escolhas salvas não podem ser usadas: {warning}
+	The choice was not saved: {error}	A escolha não foi salva: {error}
+	Add 3D Light	Adicionar luz 3D
+	Add 3D Scene Node	Adicionar nó de cena 3D
+	Add Virtual Camera	Adicionar câmera virtual
+	Scene3d	Cena 3D
+# CFA4-TITLE-CREDITS-001 1.1 §18 C25c: the credits desktop entry and MIME types (packaging/linux/l10n_entries.py writes them at packaging time; plain entries, as the Quick Clip entry)
+	CFA4 Credits	CFA4 Créditos
+	Credits Editor	Editor de créditos
+	Open a CFA4 credits file or credits template in the CFA4 Qt editor's Credits workspace	Abrir um arquivo ou modelo de créditos do CFA4 no espaço de trabalho Créditos do editor Qt do CFA4
+	CFA4 credits file	Arquivo de créditos do CFA4
+	CFA4 credits template	Modelo de créditos do CFA4
+# CFA4-DCPOMATIC-002 K3: the languages of a DCP-o-matic DCP
+	DCP-o-matic needs the package language: without it the sound would be marked as English (en-US).	O DCP-o-matic precisa do idioma do pacote: sem ele, o som seria marcado como inglês (en-US).
+	Required (RFC 5646 tag, e.g. hu-HU)	Obrigatório (tag RFC 5646, p. ex. pt-BR)
+	As the sound (RFC 5646 tag, e.g. en-US)	Como o som (tag RFC 5646, p. ex. pt-BR)
+	Sound language	Idioma do som
+	Choose the sound language: without it DCP-o-matic would mark the sound as English (en-US).	Escolha o idioma do som: sem ele, o DCP-o-matic marcaria o som como inglês (en-US).
+	Smart Cut cancelled; nothing was written.	Smart Cut cancelado; nada foi gravado.
+	The engine did not start the Smart Cut.	O motor não iniciou o Smart Cut.
+# CFA4-DCPOMATIC-002 K4 (N2): the DCP-o-matic engine command labels (crates/engine/src/dcpomatic.rs)
+	DCP-o-matic Status	Status do DCP-o-matic
+	Make DCP with DCP-o-matic…	Criar DCP com DCP-o-matic…
+	Make KDM with DCP-o-matic…	Criar KDM com DCP-o-matic…
+# CFA4-DCPOMATIC-002 K5 (D6): a CFA4 package without DCP-o-matic (python/cfa4_qt/panels/dcpomatic_rows.py)
+	DCP-o-matic is only available in CFA4's .deb package.	O DCP-o-matic só está disponível no pacote .deb do CFA4.
+# CFA4-HW-CONTROL-SURFACES-001 §6.1 tab 2 + AC-12: Connected devices, Device access (Qt step 5)
+	Connected devices	Dispositivos conectados
+	What to do	O que fazer
+	Device access	Acesso aos dispositivos
+	Deck access (udev rule)	Acesso aos decks (regra udev)
+	The devices CFA4 reads now. A device that does not work shows what happened and what to do.	Os dispositivos que o CFA4 está lendo agora. Um dispositivo que não funciona mostra o que aconteceu e o que fazer.
+	The device list could not be read: {error}	Não foi possível ler a lista de dispositivos: {error}
+	The udev rule that lets you open the AJAZZ / MiraBox decks without root. The .deb package installs it already; for an AppImage or a tarball install it here. Plan… shows the exact file.	A regra udev que permite abrir os decks AJAZZ / MiraBox sem root. O pacote .deb já a instala; para um AppImage ou tarball, instale-a aqui. Plan… mostra o arquivo exato.
+	The rule cannot be installed from this build. Copy 71-cfa4-deck-adapters.rules from the CFA4 archive (packaging/linux) to /etc/udev/rules.d/ on the host, reload udev and plug the device in again.	A regra não pode ser instalada a partir desta versão. Copie 71-cfa4-deck-adapters.rules do arquivo do CFA4 (packaging/linux) para /etc/udev/rules.d/ no host, recarregue o udev e reconecte o dispositivo.
+	{pct} %  Paused	{pct} %  Em pausa
+	Batch Shots from Markers…	Exportar cenas em lote a partir de marcadores…
+	CLF profile…	Perfil CLF…
+	Check CLF profile	Verificar perfil CLF
+	Check a CLF file against the SMPTE ST 2136-10 broadcast profiles	Verificar um arquivo CLF com os perfis de transmissão SMPTE ST 2136-10
+	Broadcast profile	Perfil de transmissão
+	The profile the file declares	O perfil que o arquivo declara
+	{path}: conforms to {profile}	{path}: está em conformidade com {profile}
+	{path}: does not conform to {profile}	{path}: não está em conformidade com {profile}
+	{path}: names no broadcast profile and does not conform	{path}: não indica nenhum perfil de transmissão e não está em conformidade
+# CFA4-CFA3-CREATIVE-001 0.4 F4: Quick Dub
+	Quick Dub	Dublagem rápida
+	Lower the original voice	Abaixar a voz original
+	Mute the original voice	Silenciar a voz original
+	Keep the original voice	Manter a voz original
+	The transcript's language	O idioma da transcrição
+	Translation needs a translation model; none is installed, so the dub keeps the transcript's language	A tradução precisa de um modelo de tradução; nenhum está instalado, então a dublagem fica no idioma da transcrição
+	Dubbing…	Dublando…
+	Dubbed: {count} sentences ({language})	Dublado: {count} frases ({language})
+	{count} sentences dubbed	{count} frases dubladas
+	{count} too long: shorten them with Fit to Clip	{count} longas demais: encurte-as com “Ajustar ao clipe”
+	Transcribe the clip first: Captions ▸ Make Captions	Transcreva o clipe primeiro: Legendas ▸ Criar legendas
+# DCP validation: rule titles, profile names and the English-details note (CFA4-DCP-VALIDATION-001 19, DCP-28)
+	The package has one readable asset map (ASSETMAP.xml or ASSETMAP)	O pacote tem um único mapa de ativos legível (ASSETMAP.xml ou ASSETMAP)
+	The asset map is well-formed and complete	O mapa de ativos está bem formado e completo
+	Asset map ids are unique	Os IDs do mapa de ativos são únicos
+	Every chunk path is relative and stays inside the package	Todo caminho de chunk é relativo e fica dentro do pacote
+	Every chunk file exists and is a regular file	Todo arquivo de chunk existe e é um arquivo comum
+	The asset map declares at least one packing list	O mapa de ativos declara pelo menos uma lista de empacotamento
+	Every packing list and composition playlist in the package folder is in the asset map	Toda lista de empacotamento e toda playlist de composição da pasta do pacote consta no mapa de ativos
+	Every packing list is well-formed and complete	Toda lista de empacotamento está bem formada e completa
+	Every packing list asset is in the asset map	Todo ativo de uma lista de empacotamento consta no mapa de ativos
+	Every file has the size its packing list declares	Todo arquivo tem o tamanho declarado por sua lista de empacotamento
+	Every file has the SHA-1 its packing list declares	Todo arquivo tem o SHA-1 declarado por sua lista de empacotamento
+	Every composition playlist is well-formed and complete	Toda playlist de composição está bem formada e completa
+	Every composition playlist is in a packing list	Toda playlist de composição consta em uma lista de empacotamento
+	Every reel asset is in a packing list (or the package is a VF)	Todo ativo de rolo consta em uma lista de empacotamento (ou o pacote é um VF)
+	EntryPoint + Duration fit in IntrinsicDuration	EntryPoint + Duration cabem em IntrinsicDuration
+	The assets of a reel have the same duration and edit rate	Os ativos de um rolo têm a mesma duração e a mesma taxa de edição
+	Every document is of the profile's standard (SMPTE or Interop)	Todo documento é do padrão do perfil (SMPTE ou Interop)
+	Track files are valid MXF of the declared kind	Os arquivos de faixa são MXF válidos do tipo declarado
+	Picture codestreams follow the DCI JPEG 2000 profiles	Os fluxos de código de imagem seguem os perfis JPEG 2000 do DCI
+	Picture size, aspect ratio and frame rate are of a cinema format	Tamanho da imagem, proporção e taxa de quadros são de um formato de cinema
+	Sound track files are 24-bit 48/96 kHz PCM with a valid channel layout	Os arquivos de faixa de som são PCM de 24 bits a 48/96 kHz com um layout de canais válido
+	Loudness and peaks are measured and within the profile	Sonoridade e picos são medidos e estão dentro do perfil
+	Immersive audio track files are valid IAB	Os arquivos de faixa de áudio imersivo são IAB válidos
+	Auxiliary data track files (ST 429-14) are MXF files of the reel asset's rate and length; unknown data types are reported, not failed	Os arquivos de faixa de dados auxiliares (ST 429-14) são MXF com a taxa e o comprimento do ativo de rolo; tipos de dados desconhecidos são informados, não reprovados
+	Subtitle and caption documents and their fonts are valid	Os documentos de legendas e closed captions e suas fontes são válidos
+	The content title follows the ISDCF naming convention	O título do conteúdo segue a convenção de nomes ISDCF
+	Signatures of CPL and PKL verify	As assinaturas de CPL e PKL são válidas
+	The signer certificate chain is valid	A cadeia de certificados do signatário é válida
+	Composition markers are present and in range	Os marcadores da composição estão presentes e dentro do intervalo
+	Picture size, frame rate and 2D/3D are one of the RDD 52 Table 1 formats (no Full container)	Tamanho da imagem, taxa de quadros e 2D/3D são um dos formatos da Tabela 1 da RDD 52 (sem contêiner Full)
+	Every picture frame has a TLM marker (RDD 52 section 10.2)	Todo quadro de imagem tem um marcador TLM (RDD 52, seção 10.2)
+	Sound track files are sampled at 48 kHz (RDD 52 section 10.3)	Os arquivos de faixa de som são amostrados a 48 kHz (RDD 52, seção 10.3)
+	The composition follows RDD 52 sections 8.1 to 8.5 and 8.7 (annotation, timed text entry point, hashes, markers, signature)	A composição segue as seções 8.1 a 8.5 e 8.7 da RDD 52 (anotação, ponto de entrada do texto temporizado, hashes, marcadores, assinatura)
+	The packing list follows RDD 52 section 9 (annotation, signature)	A lista de empacotamento segue a seção 9 da RDD 52 (anotação, assinatura)
+	When any track file of a composition is encrypted, all are (RDD 52 section 10.1)	Se qualquer arquivo de faixa de uma composição é criptografado, todos são (RDD 52, seção 10.1)
+	The composition has a CompositionMetadataAsset (RDD 52 section 8.6.1)	A composição tem um CompositionMetadataAsset (RDD 52, seção 8.6.1)
+	Encrypted track files carry the HMAC-SHA1 message integrity code (RDD 52 section 10.1)	Os arquivos de faixa criptografados trazem o código de integridade HMAC-SHA1 (RDD 52, seção 10.1)
+	The composition has no MainCaption or ClosedSubtitle; subtitle and closed caption tracks are on every reel alike (RDD 52 section 8.3)	A composição não tem MainCaption nem ClosedSubtitle; as faixas de legenda e de legenda oculta são iguais em todos os rolos (RDD 52, seção 8.3)
+	Timed text follows RDD 52 sections 7.2 and 10.4 and, for closed captions, ISDCF Doc 9 (language, start time, spot lengths, no images, fades or overlaps)	O texto temporizado segue as seções 7.2 e 10.4 da RDD 52 e, para legendas ocultas, o ISDCF Doc 9 (idioma, hora de início, durações, sem imagens, fades ou sobreposições)
+	Sound track files have Channel Configuration 4, MCA labels without group-of-soundfield-groups, no label on channels 9, 10 and 16, and the same layout in every reel (RDD 52 section 10.3)	Os arquivos de faixa de som têm Channel Configuration 4, rótulos MCA sem grupo de grupos de campo sonoro, nenhum rótulo nos canais 9, 10 e 16 e o mesmo layout em todos os rolos (RDD 52, seção 10.3)
+	Reference engine messages outside the catalogue rules	Mensagens do motor de referência fora das regras do catálogo
+	Quick Scan	Verificação rápida
+	Full Integrity	Integridade total
+	SMPTE Cinema	Cinema SMPTE
+	Interop Cinema	Cinema Interop
+	Subtitle & Accessibility	Legendas e acessibilidade
+	Audio Quality	Qualidade de áudio
+	Delivery Preflight	Verificação antes da entrega
+	The details of a finding are shown in English.	Os detalhes de um achado são exibidos em inglês.
+# DCP validation: the language syntax rule (CFA4-DCP-VALIDATION-001 19, DCP-29)
+	Every Language value is a well-formed language tag (RFC 5646)	Cada valor de Language é uma etiqueta de idioma bem formada (RFC 5646)
+	Rolling Shutter Repair	Correção de rolling shutter
+	Light Wrap	Envolvimento de luz
+	Wrap Width	Largura do envolvimento
+	Wrap Intensity	Intensidade do envolvimento
+	Encrypt for players (CENC)	Criptografar para players (CENC)
+	Key file (created if missing)	Arquivo de chave (criado se não existir)
+	Anyone with the key file can play the video; keep it safe. No licence server, no DRM.	Quem tiver o arquivo de chave pode reproduzir o vídeo; guarde-o com segurança. Sem servidor de licenças, sem DRM.
+	Choose a key file.	Escolha um arquivo de chave.
+# CFA4-DIGITAL-DRAWING-001 D2: drivers tab of Drawing Tablets
+	Driver research catalog	Catálogo de pesquisa de drivers
+	A research list, not a support list. CFA4 installs no driver: keep the driver your system already uses.	Uma lista de pesquisa, não uma lista de compatibilidade. O CFA4 não instala nenhum driver: mantenha o driver que o seu sistema já usa.
+	The driver catalog could not be read.	Não foi possível ler o catálogo de drivers.
+	The CompositionMetadataAsset names the DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 and gives a valid MainSoundConfiguration (RDD 52 section 8.6, ST 429-16)	O CompositionMetadataAsset indica o DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 e fornece uma MainSoundConfiguration válida (RDD 52, seção 8.6, ST 429-16)
+	Cloner…	Clonador…
+	Aligned	Alinhado
+	Clear All Strokes	Limpar todos os traços
+	Clone source: {x}, {y}	Origem de clonagem: {x}, {y}
+	Ctrl+click on the picture to set the clone source.	Ctrl+clique na imagem para definir a origem de clonagem.
+	Delete Stroke	Excluir traço
+	Erase	Borracha
+	Flow	Fluxo
+	Hardness	Dureza
+	Mirror source	Espelhar origem
+	No clone source: Ctrl+click on the picture.	Sem origem de clonagem: Ctrl+clique na imagem.
+	Opacity follows pressure	A opacidade segue a pressão
+	Paint on monitor	Pintar no monitor
+	Paint this frame only	Pintar somente este quadro
+	Sample earlier strokes	Amostrar também os traços anteriores
+	Show source under the pointer	Mostrar a origem sob o ponteiro
+	Size follows pressure	O tamanho segue a pressão
+	Source frame offset	Deslocamento de quadros da origem
+	Source rotation	Rotação da origem
+	Source scale	Escala da origem
+	Spacing	Espaçamento
+	Stroke {n}: {tool}	Traço {n}: {tool}
+	Strokes	Traços
+	The source is outside the picture: nothing is painted here.	A origem está fora da imagem: nada é pintado aqui.
+	Tool	Ferramenta
+# CFA4-CFA3-CREATIVE-001 1.0 F4: activity indicator
+	TRANSCRIPT	TRANSCRIÇÃO
+	GENERATING	GERANDO
+	ERROR	ERRO
+	The CompositionMetadataAsset gives the stored and active picture area of the picture track file, and exactly one MCASubDescriptors element (RDD 52 section 8.6, ST 429-16)	O CompositionMetadataAsset fornece a área de imagem armazenada e ativa do arquivo de trilha de imagem e exatamente um elemento MCASubDescriptors (RDD 52, seção 8.6, ST 429-16)
+# CFA4-CFA3-CREATIVE-001 1.0 F5: variants
+	Variants	Variantes
+	Hook	Gancho
+	Call to action	Chamada para ação
+	Narrator	Narrador
+	Add Variant	Adicionar variante
+	Remove Variant	Remover variante
+	Queue for export	Colocar na fila de exportação
+	Make Variants	Criar variantes
+	Every row becomes its own sequence from this clip: the media is shared, only the differences are new	Cada linha vira uma sequência própria deste clipe: a mídia é compartilhada, só as diferenças são novas
+	The quick clip's sound	O som do clipe rápido
+	Same aspect	Mesma proporção
+	Making variants…	Criando variantes…
+	{count} variants made	{count} variantes criadas
+	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	Preencha pelo menos uma linha: um gancho, uma chamada para ação, um narrador, um idioma ou uma proporção
+	Quick Clip Variants	Variantes do clipe rápido
+	UI Font Size	Tamanho da fonte da interface
+	Not recommended on this machine.	Não recomendado neste computador.
+	Preparation needed.	É necessário preparar.
+	The VRAMShare module is loaded, but the copy between the cards is not verified: run the guide's copy test.	O módulo VRAMShare está carregado, mas a cópia entre as placas não foi verificada: execute o teste de cópia do guia.
+	Cannot be determined: some data cannot be read.	Não é possível determinar: alguns dados não podem ser lidos.
+	The two cards are on two different processors, so a direct copy can be slower than going through system memory. With the machine switched off, move both cards into slots of the same processor.	As duas placas estão em dois processadores diferentes, então uma cópia direta pode ser mais lenta que passar pela memória do sistema. Com o computador desligado, coloque as duas placas em slots do mesmo processador.
+	Both cards are behind the chipset, where copies can be lost without an error. Put at least one card into a slot wired to the processor.	As duas placas estão atrás do chipset, onde cópias podem se perder sem erro. Coloque pelo menos uma placa em um slot ligado ao processador.
+	The memory window (BAR1) is small, so only small buffers can be shared. Turn on Above 4G Decoding and Resizable BAR in the BIOS, or see the guide.	A janela de memória (BAR1) é pequena, então só buffers pequenos podem ser compartilhados. Ative Above 4G Decoding e Resizable BAR na BIOS, ou consulte o guia.
+	Secure Boot is on, so a locally built module cannot be loaded unless you sign it with your own key.	O Secure Boot está ativado, então um módulo compilado localmente só pode ser carregado se você o assinar com sua própria chave.
+	The IOMMU is translating addresses: the guide needs the kernel option iommu=pt.	A IOMMU está traduzindo endereços: o guia exige a opção de kernel iommu=pt.
+	This NVIDIA driver branch is not supported (supported: 580, 590, 595, 615, 620).	Este ramo do driver NVIDIA não é compatível (compatíveis: 580, 590, 595, 615, 620).
+	The VRAMShare module is not loaded.	O módulo VRAMShare não está carregado.
+	Processor of each card	Processador de cada placa
+	Slot wiring	Ligação do slot
+	Memory window (BAR1)	Janela de memória (BAR1)
+	NVIDIA driver version	Versão do driver NVIDIA
+	VRAMShare module	Módulo VRAMShare
+	Not readable: {items}	Não foi possível ler: {items}
+	You do not have to do anything: data moves between the cards through system memory.	Você não precisa fazer nada: os dados passam entre as placas pela memória do sistema.
+	No CFA4 feature uses VRAMShare yet. Installing it only helps your own programs (llama.cpp, PyTorch, vLLM).	Nenhum recurso do CFA4 usa o VRAMShare ainda. Instalá-lo só ajuda seus próprios programas (llama.cpp, PyTorch, vLLM).
+	If your cards support CUDA P2P (check with nvidia-smi topo -p2p r), use that instead of VRAMShare.	Se suas placas suportam CUDA P2P (verifique com nvidia-smi topo -p2p r), use-o em vez do VRAMShare.
+	Warning: VRAMShare is experimental. It replaces an NVIDIA kernel module with a rebuilt one. The desktop session stops during the change, a driver or kernel fault can stop the machine and lose data, and support for your pair of cards is not guaranteed.	Aviso: o VRAMShare é experimental. Ele substitui um módulo de kernel da NVIDIA por um recompilado. A sessão gráfica para durante a troca, uma falha do driver ou do kernel pode travar o computador e perder dados, e o suporte ao seu par de placas não é garantido.
+	Setup guide of the VRAMShare project ({version})	Guia de instalação do projeto VRAMShare ({version})
+	Memory sharing between graphics cards (VRAMShare)	Compartilhamento de memória entre placas de vídeo (VRAMShare)
+	Apply Anyway	Aplicar mesmo assim
+	Correct clock drift (changes clip speed)	Corrigir o desvio de relógio (altera a velocidade do clipe)
+	{name}: offset {seconds} s, reliable match	{name}: deslocamento {seconds} s, correspondência confiável
+	{name}: offset {seconds} s, unreliable match. Check it, or use markers or In points.	{name}: deslocamento {seconds} s, correspondência não confiável. Verifique ou use marcadores ou pontos de entrada.
+	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: desvio de relógio {ppm} ppm, {ms} ms em {minutes} min
+	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: o desvio não é constante (por volta de {times} s), por isso não é corrigido automaticamente
+	Analyzing audio…	Analisando o áudio…
+	unknown	desconhecido
+	Free memory {free}, reserved {reserved}	Memória livre {free}, reservada {reserved}
+	Processors reserved {reserved} of {budget}	Processadores reservados {reserved} de {budget}
+	{gpu}: free VRAM {free}, reserved {reserved}	{gpu}: VRAM livre {free}, reservada {reserved}
+	Waiting for your decision	Aguardando sua decisão
+	External request: {who}	Solicitação externa: {who}
+	Insert the selected words at the playhead	Inserir as palavras selecionadas no indicador de reprodução
+	Overwrite with the selected words at the playhead	Sobrescrever com as palavras selecionadas no indicador de reprodução
+	Show Source Transcript (Shift+Z)	Mostrar a transcrição da fonte (Shift+Z)
+	A subclip is inserted whole. Open its master clip to pick words.	Um subclipe é inserido por inteiro. Abra o clipe mestre para escolher palavras.
+	Transcribe clip	Transcrever clipe
+	Open a clip in the Source monitor to see its transcript.	Abra um clipe no monitor de origem para ver a transcrição.
+	Copy Keyframes	Copiar quadros-chave
+	Paste Keyframes	Colar quadros-chave
+	Imported {imported}, skipped {skipped} (already there), refused {failed}	Importados: {imported}, ignorados: {skipped} (já existem), recusados: {failed}
+	Changed by hand	Alterado manualmente
+	Back to Template Value	Voltar ao valor do modelo
+	Changed by hand: {count}	Alterados manualmente: {count}
+	Update From Template	Atualizar a partir do modelo
+	Hand-changed values kept: {count}	Valores alterados manualmente mantidos: {count}
+	Reset to Template Value	Redefinir para o valor do modelo
+	Apply New Version	Aplicar nova versão
+	Track Plane	Rastrear plano
+	Track plane backward and apply	Rastrear o plano para trás e aplicar
+	Track plane forward and apply	Rastrear o plano para frente e aplicar
+	Tracking {done}/{total}	Rastreando {done}/{total}
+	Plane applied	Plano aplicado
+# CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
+	Detected by the kernel	Detectado pelo kernel
+	Kernel driver	Driver do kernel
+	Reported by the hardware, not measured.	Informado pelo hardware, não medido.
+	External source: {summary}	Fonte externa: {summary}
+	{provider}, revision {revision}, {file}	{provider}, revisão {revision}, {file}
+	{provider}, revision {revision}	{provider}, revisão {revision}
+# CFA4-CFA3-CREATIVE-001 1.0 F2: reveals and stickers
+	Word by word	Palavra por palavra
+	Pop	Surgir
+	No reveal	Sem revelação
+	Yellow badge	Selo amarelo
+	White bubble	Balão branco
+	Outlined text	Texto com contorno
+	In the center	No centro
+	Near the top	Perto do topo
+	Near the bottom	Perto da base
+	Reveals and Stickers	Revelações e adesivos
+	Start on the beat	Começar na batida
+	Reveal Texts	Revelar textos
+	Sticker text, e.g. NEW!	Texto do adesivo, ex.: NOVO!
+	Add Sticker	Adicionar adesivo
+	{count} texts revealed	{count} textos revelados
+	Quick Clip Reveal	Revelação do clipe rápido
+	Quick Clip Sticker	Adesivo do clipe rápido
+	Render previews automatically when idle	Renderizar prévias automaticamente quando ocioso
+	Idle time before automatic rendering	Tempo ocioso antes da renderização automática
+	Disk limit for automatic previews	Limite de disco para prévias automáticas
+	live data	dados ao vivo
+	Data Source…	Fonte de dados…
+	Fill the selected graphic cue's properties from a CSV or JSON file	Preencher as propriedades do cue gráfico selecionado a partir de um arquivo CSV ou JSON
+	Data row	Linha de dados
+	Data files (*.csv *.json)	Arquivos de dados (*.csv *.json)
+	Data Source	Fonte de dados
+	A change of the file also changes the picture on air	Uma alteração no arquivo também muda a imagem no ar
+	Data file	Arquivo de dados
+	Only a graphic made from a template can take data.	Somente um gráfico criado a partir de um modelo pode receber dados.
+	Bind Graphic Data	Vincular dados ao gráfico
+	Read Graphic Data	Ler dados do gráfico
+	Review Notes	Notas de revisão
+	Add Review Note	Adicionar nota de revisão
+	List Review Notes	Listar notas de revisão
+	Remove Review Note	Remover nota de revisão
+	Write a note for this range…	Escreva uma nota para este intervalo…
+	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Nenhuma nota de revisão. Uma nota pertence ao intervalo de entrada/saída ou ao quadro na agulha de reprodução.
+	Review notes are not saved with the project.	As notas de revisão não são salvas com o projeto.
+	{note} (changed since the note was made)	{note} (alterado desde que a nota foi criada)
+	A file name cannot be used. Rename the file and try again.	Um nome de arquivo não pode ser usado. Renomeie o arquivo e tente de novo.
+	A file or folder was not accepted. See the details.	Um arquivo ou uma pasta não foi aceito. Veja os detalhes.
+	A limit was exceeded or something required is missing. See the details.	Um limite foi excedido ou falta algo necessário. Veja os detalhes.
+	A source file changed during the run. Nothing was written.	Um arquivo de origem mudou durante a execução. Nada foi gravado.
+	Add at least one input file.	Adicione pelo menos um arquivo de entrada.
+	Audio peaks	Picos de áudio
+	Black level limit	Limite do nível de preto
+	CFA4's own FFmpeg	O FFmpeg próprio do CFA4
+	Canceled	Cancelada
+	Check Installation	Verificar a instalação
+	Check the content	Verificação do conteúdo
+	Choose a work folder.	Escolha uma pasta de trabalho.
+	Choose an output file name.	Escolha um nome para o arquivo de saída.
+	Contact sheet file name	Arquivo da folha de contato
+	Cut sensitivity	Sensibilidade de corte
+	Cut tolerance (s)	Tolerância de corte (s)
+	Deep analysis	Medições adicionais
+	Delivery Check	Verificação de entrega
+	Detect Black Borders	Detecção de bordas pretas
+	EDL file name	Arquivo EDL
+	Elapsed	Decorrido
+	Export ProRes	Exportar como ProRes
+	FFmpeg license	Licença do FFmpeg
+	FFmpeg or ffprobe was not found.	FFmpeg ou ffprobe não foi encontrado.
+	FFmpeg version	Versão do FFmpeg
+	Find Scenes	Detecção de cenas
+	Find beats	Detectar batidas
+	Follow the center of motion	Acompanhar o movimento
+	Frame-accurate cut	Corte exato no quadro
+	Highlight ratio	Proporção de destaques
+	Ink-saving colors	Cores econômicas em tinta
+	Input files:	Arquivos de entrada:
+	Job Monitor	Monitor de tarefas
+	Keep the edit list	Manter a lista de edição
+	Largest file (MB)	Tamanho máximo (MB)
+	List only	Somente listar
+	Longest duration (s)	Duração máxima (s)
+	Longest scene (s)	Cena mais longa (s)
+	Loudness range (LU)	Faixa de volume sonoro (LU)
+	Margin (s)	Margem (s)
+	Measure only	Somente medir
+	Media Operations	Operações de mídia
+	Media inspection tool (ffprobe)	Ferramenta de inspeção de mídia (ffprobe)
+	Minimum confidence	Confiança mínima
+	Most cuts	Máximo de cortes
+	Normalize Loudness	Correção de volume sonoro
+	Operation	Operação
+	Operation:	Operação:
+	Output file name:	Nome do arquivo de saída:
+	Platform	Plataforma
+	Probe	Informações da mídia
+	Python version	Versão do Python
+	Quarterly review of the skill version	Revisão trimestral da versão das ferramentas de mídia
+	Rank by	Ordenar por
+	Refused	Recusada
+	Round to (pixels)	Arredondar para (pixels)
+	Run	Executar
+	Sample rate (Hz)	Taxa de amostragem (Hz)
+	Sampled	Amostrado
+	Samples	Amostras
+	Seconds to examine	Segundos a analisar
+	Segments (START-END, …)	Segmentos (INÍCIO-FIM, …)
+	Sheet width (pixels)	Largura (px)
+	Shortest piece to keep (s)	Trecho mais curto a manter (s)
+	Shortest scene (s)	Cena mais curta (s)
+	Shortest silence (s)	Silêncio mais curto (s)
+	Shots	Planos
+	Silence threshold (dB)	Limite de silêncio (dB)
+	Skill folder	Pasta das ferramentas de mídia
+	Skill scripts	Scripts das ferramentas de mídia
+	Skill version	Versão das ferramentas de mídia
+	Skip the loudness check	Ignorar a verificação de volume
+	Speech	Fala
+	Speech aware	Sensível à fala
+	Target duration (s)	Duração de destino (s)
+	Target loudness (LUFS)	Volume de destino (LUFS)
+	The answer of the tool could not be read, or the output file is missing.	A resposta da ferramenta não pôde ser lida, ou o arquivo de saída está faltando.
+	The installation has a problem.	A instalação tem um problema.
+	The installation is ready.	A instalação está pronta.
+	The list of operations is not available yet.	A lista de operações ainda não está disponível.
+	The operation did not complete.	A operação não foi concluída.
+	The operation failed. The source files are unchanged.	A operação falhou. Os arquivos de origem não foram alterados.
+	The operation took too long and was stopped.	A operação demorou demais e foi interrompida.
+	The operation used too much memory and was stopped.	A operação usou memória demais e foi interrompida.
+	The operation was canceled. No output file was written.	A operação foi cancelada. Nenhum arquivo de saída foi gravado.
+	The operation “{op}” has no setting “{key}”.	A operação “{op}” não tem a configuração “{key}”.
+	The operation “{op}” is not available.	A operação “{op}” não está disponível.
+	The request could not be read.	A solicitação não pôde ser lida.
+	The result did not pass the check. See the details.	O resultado não passou na verificação. Veja os detalhes.
+	The setting “{key}” of “{op}” has an invalid value.	A configuração “{key}” de “{op}” tem um valor inválido.
+	Tiles (columns x rows)	Blocos (colunas x linhas)
+	Time map file name	Arquivo do mapa de tempo
+	True peak limit (dBTP)	Limite de pico real (dBTP)
+	Variable frame rate guard	Proteção de taxa de quadros variável
+	Waiting	Aguardando
+	Work folder:	Pasta de trabalho:
+	“{value}” is not a valid number for “{name}”.	“{value}” não é um número válido para “{name}”.
+	Click Lock: hold the button still to drag without holding it	Click Lock: segure o botão parado para arrastar sem mantê-lo pressionado
+	Click Lock: click to drop, Esc to cancel	Click Lock: clique para soltar, Esc para cancelar
+# CFA4-UNREAL PS-2 shot reference (machine pre-translation, not reviewed)
+	Shot Reference…	Referência de plano…
+	Shot Reference	Referência de plano
+	Shot UUID (empty removes the reference):	UUID do plano (vazio remove a referência):
+	Touch screen: detected	Tela sensível ao toque: detectada
+	Touch screen: not detected	Tela sensível ao toque: não detectada
+	Touchpad gestures: detected	Gestos do touchpad: detectados
+	Touchpad gestures: not detected	Gestos do touchpad: não detectados
+	Analyze the motion of this clip now; click again to stop	Analisar agora o movimento deste clipe; clique de novo para parar
+	Analyzing {done}/{total}	Analisando {done}/{total}
+	Analysis stopped	Análise interrompida
+	Cached analyses: {files} ({size})	Análises em cache: {files} ({size})
+	Position: follows only the shift of the picture. Fastest, fewest artifacts.	Position: acompanha só o deslocamento da imagem. O mais rápido, com menos artefatos.
+	Position, Scale, Rotation: also corrects tilt and zoom drift.	Position, Scale, Rotation: corrige também a inclinação e a deriva do zoom.
+	Perspective: corrects the turn of the camera as a whole. Good for most handheld shots.	Perspective: corrige a rotação da câmera como um todo. Bom para a maioria das tomadas com câmera na mão.
+	Subspace Warp: bends the picture to remove parallax wobble too. Slowest; needs long, trackable shots.	Subspace Warp: deforma a imagem para remover também a oscilação de paralaxe. O mais lento; exige tomadas longas e rastreáveis.
+# Media QC profiles: picker and editor (docs/media-qc.md, plan chapter 9)
+	Passes	Atende
+	Warns	Avisa
+	Profile…	Perfil…
+	Look at, copy or change the limits of this profile	Veja, copie ou altere os limites deste perfil
+	Quality Check Profile	Perfil de verificação de qualidade
+	Mandatory	Obrigatório
+	Optional	Opcional
+	Ignore	Ignorar
+	Forbid	Proibir
+	Require	Exigir
+	Warn	Avisar
+	Name (id)	Nome (id)
+	Human review	Revisão humana
+	Containers allowed	Contêineres permitidos
+	Video codecs	Codecs de vídeo
+	Bit depth	Profundidade de bits
+	Chroma subsampling	Subamostragem de cor (chroma)
+	Alpha channel	Canal alfa
+	Audio codecs	Codecs de áudio
+	True peak at most (dBTP)	Pico real no máximo (dBTP)
+	Programme loudness (LUFS)	Sonoridade do programa (LUFS)
+	A file with decode errors always fails.	Um arquivo com erros de decodificação sempre reprova.
+	Frame count may differ by	A contagem de quadros pode diferir no máximo em
+	Duration may differ by (ms)	A duração pode diferir no máximo em (ms)
+	Audio and picture end apart by (ms)	O fim do áudio e da imagem pode diferir no máximo em (ms)
+	Streams the plan does not expect	Fluxos que o plano não espera
+	Discard Changes	Descartar alterações
+	Saved.	Salvo.
+	Web delivery	Entrega para web
+	Broadcast (EBU R 128)	Transmissão (EBU R 128)
+	Archive: FFV1 in Matroska	Arquivo: FFV1 em Matroska
+	Archive: ProRes in QuickTime	Arquivo: ProRes em QuickTime
+	Mezzanine	Intermediário (mezzanine)
+	Blank (basic checks only)	Vazio (somente verificações básicas)
+	Streaming and download files: loudness, peaks, picture and a clean decode.	Arquivos para streaming e download: sonoridade, picos, imagem e decodificação limpa.
+	Broadcast delivery by EBU R 128: -23 LUFS, true peak, frame-exact length.	Entrega para transmissão conforme EBU R 128: -23 LUFS, pico real, duração exata ao quadro.
+	Lossless archive: FFV1 in Matroska, 10 bit or more, PCM audio of 24 bit or more.	Arquivo sem perdas: FFV1 em Matroska, pelo menos 10 bits, áudio PCM de pelo menos 24 bits.
+	Archive or master: ProRes 422 HQ or 4444 in QuickTime, PCM audio.	Arquivo ou master: ProRes 422 HQ ou 4444 em QuickTime, áudio PCM.
+	Working copy between steps: ProRes or DNxHR, PCM audio, review optional.	Cópia de trabalho entre etapas: ProRes ou DNxHR, áudio PCM, revisão humana opcional.
+	Only opens, decodes and counts frames: a starting point for your own limits.	Só abre, decodifica e conta quadros: um ponto de partida para os seus próprios limites.
+	from	de
+	to	até
+	Built-in	Integrado
+	Requirement	Requisito
+	Passes from	Atende a partir de
+	Passes to	Atende até
+	Warns outside	Avisa fora de
+	Container and video	Contêiner e vídeo
+	Checks	Verificações
+	This is a built-in profile. Give it your own name and save it: the copy is yours to change.	Este é um perfil integrado. Dê a ele um nome próprio e salve: a cópia é sua para alterar.
+	Your own profile. Saving it raises its version.	Perfil próprio. Salvar aumenta a versão dele.
+	Save as My Profile	Salvar como meu perfil
+	Needed	Preenchimento obrigatório
+	Not a valid value	Valor inválido
+	Needed when a warning band is set	Obrigatório quando uma faixa de aviso está definida
+	Needed when a warning list is set	Obrigatório quando uma lista de aviso está definida
+	Some values are not valid; they are marked next to the field.	Alguns valores são inválidos; eles estão marcados ao lado do campo.
+	Unknown	Desconhecido
+	LUT Information	Informações da LUT
+	Input Color Space	Espaço de cor de entrada
+	Output Color Space	Espaço de cor de saída
+	LUT Type	Tipo de LUT
+	The LUT expects {lut}, but the clip signal is {signal}.	A LUT espera {lut}, mas o sinal do clipe é {signal}.
+	Double log conversion: the clip is already decoded from {space}.	Conversão log dupla: o clipe já é decodificado de {space}.
+	Halation	Halação
+	Dither 8-bit output	Aplicar dithering à saída de 8 bits
+	Reduces banding in smooth gradients; no effect on 10-bit and HDR output	Reduz faixas em gradientes suaves; não afeta a saída de 10 bits nem HDR
+	Monitor Assist	Auxílios do monitor
+	Monitoring LUT	LUT de monitoramento
+	False Color	Cores falsas
+	Zebra Stripes	Listras de zebra
+	Gamut and Clipping Warning	Aviso de gamut e clipping
+	Assist Levels…	Níveis dos auxílios…
+	SDR levels (IRE)	Níveis SDR (IRE)
+	HDR levels (cd/m²)	Níveis HDR (cd/m²)
+	False color level {n}	Nível {n} de cor falsa
+	Zebra low	Zebra inferior
+	Zebra high	Zebra superior
+	The levels must ascend.	Os níveis precisam ser crescentes.
+	The monitoring LUT is no longer in the project.	A LUT de monitoramento não está mais no projeto.
+# CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
+	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	Uma composição Interop criptografada tem as legendas sem criptografia, porque legendas Interop não podem ser criptografadas (ISDCF Doc 14)
+	Note on Picture	Nota na imagem
+	Click or drag on the Program monitor	Clique ou arraste no monitor de programa
+	Write a note for this spot…	Escreva uma nota para este ponto…
+	Save Grade as LUT…	Salvar correção como LUT…
+	Identity HaldCLUT…	HaldCLUT neutro…
+	Import CDL…	Importar CDL…
+	Export CDL…	Exportar CDL…
+	Save the clip's color effects as a .cube or .clf LUT	Salva os efeitos de cor do clipe como LUT .cube ou .clf
+	LUT size	Tamanho da LUT
+	not a per-pixel color effect	não é um efeito de cor por pixel
+	masked effect	efeito com máscara
+	keyframed: current frame value used	com quadros-chave: usado o valor do quadro atual
+	HSL Denoise	Redução de ruído HSL
+	HSL Blur	Desfoque HSL
+	HSL Show Mask	Exibição da máscara HSL
+	{path}: grade saved as LUT	{path}: correção salva como LUT
+	Not in the LUT: {effect} ({reason})	Fora da LUT: {effect} ({reason})
+	ASC CDL correction	Correção ASC CDL
+	LUT Library	Biblioteca de LUTs
+	User LUT folder	Pasta de LUTs do usuário
+	Validate…	Validar…
+	3D Asset Check	Verificação do recurso 3D
+	Skeleton:	Esqueleto:
+	Check results:	Resultados da verificação:
+	Save Report…	Salvar relatório…
+	Not verifiable	Não verificável
+	Check error	Erro de verificação
+	The report was saved.	O relatório foi salvo.
+	Bank {bank} of {banks}	Banco {bank} de {banks}
+	Show the timecode on the device display	Mostrar o timecode no visor do dispositivo
+	This profile does not say how to show a timecode, so the switch has no effect.	Este perfil não indica como mostrar um timecode, então a chave não tem efeito.
+	The template must start with F0, end with F7 and contain exactly one TC marker.	O modelo deve começar com F0, terminar com F7 e conter exatamente um marcador TC.
+	Digits	Dígitos
+	OSC remote control	Controle remoto OSC
+	Allow other computers	Permitir outros computadores
+	Allowed senders (one IP address per line)	Remetentes permitidos (um endereço IP por linha)
+	Other computers can control CFA4 only from the addresses listed here. Leave it off unless you trust your network.	Outros computadores só podem controlar o CFA4 a partir dos endereços listados aqui. Deixe desativado se não confiar na sua rede.
+	OSC on {address}: {messages} messages, {rejected} rejected, {malformed} malformed	OSC em {address}: {messages} mensagens, {rejected} recusadas, {malformed} corrompidas
+	This codec cannot go into the chosen container.	Este codec não pode ir para o contêiner escolhido.
+	This container is not supported for copying.	Este contêiner não é compatível com cópia.
+	This cut point cannot be copied without re-encoding.	Este ponto de corte não pode ser copiado sem recodificar.
+	The settings do not match the source.	As configurações não correspondem à origem.
+	The source has invalid timestamps.	A origem tem carimbos de tempo inválidos.
+	This stream format cannot be copied unchanged.	Este formato de fluxo não pode ser copiado sem alterações.
+	A bit-exact copy would need a change to the stream data.	Uma cópia idêntica bit a bit exigiria alterar os dados do fluxo.
+	This change is not allowed in this copy mode.	Esta alteração não é permitida neste modo de cópia.
+	The bit-exact copy failed its check.	A cópia idêntica bit a bit falhou na verificação.
+	The compatible copy failed its check.	A cópia compatível falhou na verificação.
+	The source file changed during the copy.	O arquivo de origem mudou durante a cópia.
+	Reading or writing the file failed.	Falha ao ler ou gravar o arquivo.
+	Copy cancelled.	Cópia cancelada.
+	The output file could not be written safely.	Não foi possível gravar o arquivo de saída com segurança.
+	HFR Timecode	Timecode HFR
+	HFR Timecode…	Timecode HFR…
+	Frame count:	Número de quadros:
+	Codeword:	Palavra de código:
+	TLX Inspector	Inspetor de TLX
+	TLX Inspector…	Inspetor de TLX…
+	Inspect	Inspecionar
+	Items:	Itens:
+	Profiles:	Perfis:
+	MCA / MGA Labels	MCA / MGA Rótulos
+	MCA / MGA Labels…	MCA / MGA Rótulos…
+	Labels:	Rótulos:
+	ST 2046-1 Safe Areas	ST 2046-1 Áreas seguras
+	Safe Area Preset:	Predefinição de área segura:
+	3-D Camera	Câmera 3D
+	Field of View	Campo de visão
+	3-D Camera: follows the real 3-D camera path, so shots with depth and a moving camera stay natural. Needs a camera that really moves; otherwise it uses the Subspace Warp.	Câmera 3D: segue o caminho 3D real da câmera, para que cenas com profundidade e câmera em movimento fiquem naturais. Precisa de uma câmera que realmente se mova; caso contrário, usa o Subspace Warp.
+	List Cameras	Listar câmeras
+	Get Camera	Obter câmera
+	Set Camera	Definir câmera
+	Delete Camera	Excluir câmera
+	Stopped with the engine	Interrompida junto com o mecanismo
+	No finished tasks yet.	Ainda não há tarefas encerradas.
+	{n} unreadable records left out	{n} registros ilegíveis omitidos
+	Low priority	Prioridade baixa
+	High priority	Prioridade alta
+	Move earlier in the queue	Adiantar na fila
+	Move later in the queue	Atrasar na fila
+# CFA4-DIGITAL-DRAWING-001 D2: live pen test
+	Draw here with the pen to test it.	Desenhe aqui com a caneta para testá-la.
+	Copy the report	Copiar o relatório
+# CFA4-DIGITAL-DRAWING-001 D6: manual setup guide
+	Manual setup. CFA4 runs none of these commands.	Configuração manual. O CFA4 não executa nenhum destes comandos.
+	Install preview (not run)	Prévia da instalação (não executada)
+	Undo preview (not run)	Prévia da reversão (não executada)
+	Humanoid profile	Perfil humanoide
+	Profile:	Perfil:
+	Technical animation check, not a medical or biomechanical assessment.	Verificação técnica da animação, não uma avaliação médica ou biomecânica.
+	Facing:	Direção frontal:
+	Left/right length difference (%):	Diferença de comprimento esquerda/direita (%):
+	Ignored bend (degrees):	Flexão ignorada (graus):
+	Bone roles:	Funções dos ossos:
+	RP 2046-2 Protected Aspect Ratios	RP 2046-2 Proporções de tela protegidas
+	Paint	Pintura
+	Add Paint Stroke	Adicionar pincelada
+	Remove Paint Stroke	Remover pincelada
+	Change Paint Stroke	Alterar pincelada
+	Clear Paint Strokes	Limpar pinceladas
+	List Paint Strokes	Listar pinceladas
+	Camera controls…	Controles da câmera…
+	Camera controls	Controles da câmera
+	Reset to Defaults	Restaurar padrões
+	Restore when the camera is reconnected	Restaurar quando a câmera for reconectada
+	This camera has no controls.	Esta câmera não tem controles.
+	No camera found.	Nenhuma câmera encontrada.
+	Remove the camera profile {name}?	Remover o perfil de câmera {name}?
+	Some values were not applied:	Alguns valores não foram aplicados:
+	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	As câmeras e placas de captura informadas pelo sistema e os cartões de câmera conectados. O CFA4 não grava nada aqui.
+	Build Explainer Video	Criar vídeo explicativo
+	Update Explainer Video	Atualizar vídeo explicativo
+	Cancel Explainer Video	Cancelar vídeo explicativo
+	Explainer Build	Criação do vídeo explicativo
+	Explainer Update	Atualização do vídeo explicativo
+	Explainer Script	Roteiro do vídeo explicativo
+	Update	Atualizar
+	Build	Criar
+	Explainer video scenes: {count}	Cenas do vídeo explicativo: {count}
+	Caption styles	Estilos de legenda
+	Line spacing	Espaçamento entre linhas
+	Margin	Margem
+	Outline	Contorno
+	Database setup	Configuração do banco de dados
+	Don't ask again	Não perguntar novamente
+	Install and set up	Instalar e configurar
+	Not now	Agora não
+	Set up	Configurar
+	The task queue and the AI features need a PostgreSQL database, which is not installed on this computer. Editing, playback and saving work without it.	A fila de tarefas e os recursos de IA precisam de um banco de dados PostgreSQL, que não está instalado neste computador. Editar, reproduzir e salvar funcionam sem ele.
+	The task queue and the AI features need the CFA4 database cluster, which is not set up for you yet. Editing, playback and saving work without it.	A fila de tarefas e os recursos de IA precisam do cluster de banco de dados do CFA4, que ainda não está configurado para você. Editar, reproduzir e salvar funcionam sem ele.
+	These commands run as administrator, only after you approve this plan and enter your password:	Estes comandos são executados como administrador, somente depois que você aprovar este plano e digitar sua senha:
+	PostgreSQL older than 18 is installed. CFA4 does not change or upgrade it, so the task queue and the AI features stay off. Editing is not affected.	Há um PostgreSQL anterior à versão 18 instalado. O CFA4 não o altera nem o atualiza, então a fila de tarefas e os recursos de IA permanecem desligados. A edição não é afetada.
+	This caption track was changed by someone else after you loaded it. Your change was not applied.	Esta faixa de legendas foi alterada por outra pessoa depois que você a carregou. Sua alteração não foi aplicada.
+	Camera control is not available in this package.	O controle da câmera não está disponível neste pacote.
+# CFA4-CREATIVE-AI-WORKFLOW-001: studios
+	The studio {name} could not be loaded: {error}	Não foi possível carregar o estúdio {name}: {error}
+	Audio Input	Entrada de áudio
+	Audio Output	Saída de áudio
+# DCP validation: the KDM rules (CFA4-DCP-VALIDATION-001 20, DCP-32)
+	The KDM is well-formed and names a composition, a validity window and keys (ST 430-1 section 6.3)	O KDM está bem formado e indica uma composição, um período de validade e chaves (ST 430-1 seção 6.3)
+	The KDM signature verifies and covers both authenticated parts (ST 430-1 section 8, ST 430-3)	A assinatura do KDM é verificada e cobre as duas partes autenticadas (ST 430-1 seção 8, ST 430-3)
+	The KDM validity window contains the time of the check (ST 430-1 sections 6.3.7 and 6.3.8)	O período de validade do KDM inclui o momento da verificação (ST 430-1 seções 6.3.7 e 6.3.8)
+	The KDM is for a composition of the package (ST 430-1 section 6.3.3)	O KDM é para uma composição do pacote (ST 430-1 seção 6.3.3)
+	The KDM has a key for every encrypted track file of its composition (ST 430-1 section 6.3.9)	O KDM tem uma chave para cada arquivo de faixa criptografado de sua composição (ST 430-1 seção 6.3.9)
+	The KDM recipient is the given target certificate (ST 430-1 section 6.3.2)	O destinatário do KDM é o certificado do dispositivo de destino informado (ST 430-1 seção 6.3.2)
+	The KDM has no key its composition does not use (ST 430-1 section 6.3.9)	O KDM não tem nenhuma chave que sua composição não use (ST 430-1 seção 6.3.9)
+	KDM Delivery	Entrega de KDM
+	Layers are blended in linear light, so soft edges and half-transparent layers can differ from the drawing program. Import merged to match the file exactly.	As camadas são mescladas em luz linear, por isso bordas suaves e camadas semitransparentes podem diferir do programa de desenho. Importe mesclado para corresponder exatamente ao arquivo.
+	The file stores no merged picture: it was built from the layers.	O arquivo não guarda uma imagem mesclada: ela foi criada a partir das camadas.
+	16 bits per channel were reduced to 8.	Os 16 bits por canal foram reduzidos para 8.
+	Text came in as pixels and cannot be edited.	O texto entrou como pixels e não pode ser editado.
+	A smart object came in as its stored pixels.	Um objeto inteligente entrou com seus pixels armazenados.
+	Layer effects were left out.	Os efeitos de camada foram omitidos.
+	A vector mask was left out.	Uma máscara vetorial foi omitida.
+	An adjustment or fill layer was left out.	Uma camada de ajuste ou de preenchimento foi omitida.
+	Layer data that is not understood was skipped.	Dados de camada não reconhecidos foram ignorados.
+	A clipping mask was applied to the layer's transparency; moving the layer moves it away from its base.	Uma máscara de recorte foi aplicada à transparência da camada; mover a camada a afasta da base.
+	Clipping to a group is not supported: the layer was imported unclipped.	O recorte sobre um grupo não é suportado: a camada foi importada sem recorte.
+	The svg:plus mode was imported as Linear Dodge (Add), which only approximates it.	O modo svg:plus foi importado como Linear Dodge (Add), que apenas o aproxima.
+	The blend mode is not supported and was imported as Normal.	O modo de mesclagem não é suportado e foi importado como Normal.
+	A pass-through group with less than full opacity can look different.	Um grupo de passagem com opacidade inferior a 100% pode parecer diferente.
+	An empty layer was left out.	Uma camada vazia foi omitida.
+	Music Score	Partitura musical
+	New Score	Nova partitura
+	Add Track	Adicionar trilha
+	Remove Track	Remover trilha
+	Piano Roll	Rolo de piano
+	Sheet Music	Notação musical
+	Quantize	Quantizar
+	Transpose Up	Transpor para cima
+	Transpose Down	Transpor para baixo
+	This sequence has no score.	Esta sequência não tem partitura.
+	MIDI and MusicXML files	Arquivos MIDI e MusicXML
+	Use for AI tasks	Usar em tarefas de IA
+	This card drives the display, so a large AI task can make it stutter.	Esta placa controla a tela, então uma tarefa de IA grande pode causar engasgos.
+	CFA4 cannot tell whether this card drives a display, so it is treated as if it did.	O CFA4 não consegue saber se esta placa controla uma tela, então a trata como se controlasse.
+	CFA4 cannot read this card’s memory size or address, so it cannot be set for AI tasks.	O CFA4 não consegue ler o tamanho da memória ou o endereço desta placa, então ela não pode ser configurada para tarefas de IA.
+	CFA4 lists the GPUs and NPUs the system reports and changes nothing on the system; “Use for AI tasks” is a setting of CFA4 only. Every job also runs on the CPU when no accelerator can take it.	O CFA4 lista as GPUs e NPUs informadas pelo sistema e não altera nada no sistema; “Usar em tarefas de IA” é uma configuração apenas do CFA4. Todo trabalho também roda na CPU quando nenhum acelerador pode assumi-lo.
+	Automatic Switching…	Alternância automática…
+	Automatic Switching	Alternância automática
+	Separate microphones	Microfones separados
+	Transcript speakers (less accurate)	Falantes da transcrição (menos preciso)
+	Wide camera:	Câmera geral:
+	Shortest shot (s):	Plano mais curto (s):
+	Cut before speech (s):	Corte antes da fala (s):
+	Not a microphone	Não é um microfone
+	No camera	Sem câmera
+	None (keep the shot)	Nenhuma (manter o plano)
+	The multi-camera source has no transcript with speakers.	A fonte multicâmera não tem transcrição com falantes.
+	Starts on {camera}	Começa em {camera}
+	No cuts: nobody speaks long enough to switch.	Sem cortes: ninguém fala por tempo suficiente para alternar.
+	{n} cut(s)	{n} corte(s)
+# AC-16 (CFA4-MAGNITUDE-RUNTIME-ADOPTION-001): translated runtime error sentences
+	The local inference runtime is not installed.	O ambiente de inferência local não está instalado.
+	The local inference runtime is not running. Turn it on first.	O ambiente de inferência local não está em execução. Ative-o primeiro.
+	Confirm the expert-use warning first.	Confirme primeiro o aviso de uso avançado.
+	The inference engine did not answer or has stopped. Turn the runtime off and on again.	O mecanismo de inferência não respondeu ou parou. Desative e ative o ambiente novamente.
+	The runtime does not support this model or this engine version.	O ambiente não oferece suporte a este modelo nem a esta versão do mecanismo.
+	The model files are missing or have changed. Check the model in the Model Manager.	Os arquivos do modelo estão ausentes ou foram alterados. Verifique o modelo no Gerenciador de modelos.
+	The license of this model has not been accepted yet. Accept it in the Model Manager.	A licença deste modelo ainda não foi aceita. Aceite-a no Gerenciador de modelos.
+	There is not enough memory, or the device is busy or unavailable. Try again later or choose a smaller model.	Não há memória suficiente, ou o dispositivo está ocupado ou indisponível. Tente novamente mais tarde ou escolha um modelo menor.
+	The security policy refused the request.	A política de segurança recusou a solicitação.
+	The runtime could not complete the request. The details are in the diagnostics export.	O ambiente não conseguiu concluir a solicitação. Os detalhes estão na exportação de diagnóstico.
+	Arrow	Seta
+	Straight	Reta
+	Elbow	Em cotovelo
+	Line Width	Espessura da linha
+	Start Cap	Extremidade inicial
+	End Cap	Extremidade final
+	Route	Traçado
+	New Arrow	Nova seta
+	Connect Line	Conectar linha
+	Disconnect Line	Desconectar linha
+# CFA4-HUMANIZER-001
+	Accept	Aceitar
+	Added: {kind} “{value}”	Adicionado: {kind} “{value}”
+	Check rewrite	Verificar a reescrita
+	Formal and informal address are mixed	Tratamento formal e informal misturados
+	Humanizer	Humanizador de texto
+	Long sentences: {words} words on average	Frases longas: média de {words} palavras
+	Missing or changed: {kind} “{value}”	Ausente ou alterado: {kind} “{value}”
+	No style hints	Nenhuma dica de estilo
+	Nothing protected changed	Nada protegido foi alterado
+	Number	Número
+	Original	Texto original
+	Pasted text	Texto colado
+	Protected content	Conteúdo protegido
+	Quotation	Citação
+	Rewrite	Reescrita
+	Rewrite applied	Reescrita aplicada
+	Stock phrase: “{phrase}”	Frase feita: “{phrase}”
+	Style hints	Dicas de estilo
+	Term	Termo
+	Text to Speech script	Roteiro da conversão de texto em fala
+	Tidy up	Arrumar
+	{count} sentences start with “{word}”	{count} frases começam com “{word}”
+	Blocked: not permitted	Bloqueado: não permitido
+	Blocked: worker missing	Bloqueado: processo de trabalho ausente
+	Compress	Comprimir
+	Compression job {job} started	Tarefa de compressão {job} iniciada
+	GPU features, comma separated	Recursos de GPU, separados por vírgula
+	Manifest file	Arquivo de manifesto
+	Missing GPU features: {features}	Recursos de GPU ausentes: {features}
+	Not valid: {count} problems	Inválido: {count} problemas
+	Other	Outro
+	Scratch directory	Pasta temporária
+	Source files, comma separated	Arquivos de origem, separados por vírgula
+	Store directory	Pasta de armazenamento
+	Supported	Suportado
+	Supported with limitations	Suportado com limitações
+	Template manifest	Manifesto de modelo
+	Texture Compression…	Compressão de texturas…
+	Valid: {files} files checked	Válido: {files} arquivos verificados
+	H.266/VVC software encoding (VVenC)	Codificação H.266/VVC por software (VVenC)
+	Import notes	Observações da importação
+	Export notes	Observações da exportação
+	Caption files	Arquivos de legendas
+	No camera parallax: using the Subspace Warp	Sem paralaxe de câmera: o Subspace Warp é usado
+	No camera pose found: using the Subspace Warp	Pose da câmera não encontrada: o Subspace Warp é usado
+	Shows the 3-D Camera effect that was rendered last.	Mostra o último efeito de Câmera 3D renderizado.
+	Do not change	Não alterar
+# CFA4-DCP-VALIDATION-001 DCP-33 (KDM in the Qt panel)
+	KDM…	KDM…
+	Target certificate…	Certificado de destino…
+	Choose the KDM files	Escolha os arquivos KDM
+	KDM files (*.xml);;All files (*)	Arquivos KDM (*.xml);;Todos os arquivos (*)
+	Choose the target device certificate	Escolha o certificado do dispositivo de destino
+	Certificates (*.pem *.crt *.cer *.der);;All files (*)	Certificados (*.pem *.crt *.cer *.der);;Todos os arquivos (*)
+	No KDM selected	Nenhum KDM selecionado
+	KDM files: {n}	Arquivos KDM: {n}
+	Target certificate: {name}	Certificado de destino: {name}
+	KDM checks	Verificações de KDM
+	All KDMs	Todos os KDM
+	Choose Instrument…	Instrumento…
+	Built-in synthesizer	Sintetizador integrado
+	Preset number	Número da predefinição
+	Render Audio…	Renderizar áudio…
+	Export PDF…	Exportar PDF…
+	Instrument files	Arquivos de instrumento
+	Find Plugins	Procurar plugins
+	Load Preset…	Carregar predefinição…
+	Looking for plugins…	Procurando plugins…
+	No instrument plugin found.	Nenhum plugin de instrumento encontrado.
+	Choose a plugin…	Escolha um plugin…
+	Preset files	Arquivos de predefinição
+	PDF saved: {path}	PDF salvo: {path}
+	Could not write the PDF file.	Não foi possível gravar o arquivo PDF.
+	Time (s)	Tempo (s)
+	Musical Note	Nota musical
+	Key Velocity	Força do toque
+	Controller	Controlador
+	Pitch Bend	Inflexão de altura
+	Aftertouch	Pressão posterior
+	Controller number	Número do controlador
+	Delete Event	Excluir evento
+	Humanize	Humanizar
+	Event List	Lista de eventos
+	Record MIDI	Gravar MIDI
+	Stop Recording	Parar gravação
+	Bar number	Número do compasso
+	Beat number	Número do tempo
+	Add at Playhead	Adicionar no cursor de reprodução
+	Move to Playhead	Mover para o cursor de reprodução
+	Remove Hit Point	Remover ponto de sincronia
+	Align Tempo	Alinhar andamento
+	Bar {bar}, beat {beat}: {seconds} s	Compasso {bar}, tempo {beat}: {seconds} s
+	Explainers	Explicativos
+	Explainer – Process	Explicativo – processo
+	Explainer – Comparison	Explicativo – comparação
+	Explainer – Timeline	Explicativo – linha do tempo
+	Explainer – Big Number	Explicativo – número grande
+	Explainer – List	Explicativo – lista
+	Explainer – Architecture	Explicativo – arquitetura
+	Three to six steps joined by arrows.	De três a seis etapas ligadas por setas.
+	Two sides with a heading and three points each.	Dois lados, cada um com um título e três pontos.
+	Up to five dated events down a line.	Até cinco eventos datados ao longo de uma linha.
+	A large figure with a heading and an explanation.	Um número grande com título e explicação.
+	Up to five points that can appear one by one.	Até cinco pontos que podem aparecer um a um.
+	Four boxes joined by connectors that follow them.	Quatro caixas ligadas por conectores que as acompanham.
+	Step {n}	Etapa {n}
+	Show Step {n}	Mostrar etapa {n}
+	Event {n}	Evento {n}
+	Show Event {n}	Mostrar evento {n}
+	Point {n}	Ponto {n}
+	Show Point {n}	Mostrar ponto {n}
+	Box {n}	Caixa {n}
+	Show Box {n}	Mostrar caixa {n}
+	Left Heading	Título esquerdo
+	Right Heading	Título direito
+	Left Point {n}	Ponto esquerdo {n}
+	Right Point {n}	Ponto direito {n}
+	Number Color	Cor do número
+	Caption	Legenda
+	Import layered image	Importar imagem com camadas
+	{name} has several layers. How should it be imported?	{name} tem várias camadas. Como importar?
+	As layers	Como camadas
+	Spatial Analysis	Análise espacial
+	Objects	Objetos
+	Motion and Events	Movimento e eventos
+	Object Boxes	Quadros dos objetos
+	There are no tracked objects in this project.	Não há objetos rastreados neste projeto.
+	No class	Sem classe
+	Zones	Zonas
+	Draw Zone	Desenhar zona
+	Draw Line	Desenhar linha
+	Click the corners on the Program monitor. Enter closes the zone, Esc cancels.	Clique nos cantos no monitor de programa. Enter fecha a zona, Esc cancela.
+	Click the two ends on the Program monitor. Esc cancels.	Clique nas duas pontas no monitor de programa. Esc cancela.
+	Shortest stay that is listed	Menor permanência listada
+	Enters	Entra
+	Leaves	Sai
+	Stays	Permanece
+	Crosses	Cruza
+	The sequence changed since this analysis. Analyze again.	A sequência mudou desde esta análise. Analise novamente.
+	Set Zone	Definir zona
+	Remove Zone	Remover zona
+	List Zones	Listar zonas
+	Set Spatial Overlay	Definir sobreposição espacial
+	Add Zone	Adicionar zona
+	Change Zone	Alterar zona
+	DVD titles	Títulos do DVD
+	Tick the sequences to write as further titles of the DVD	Marque as sequências que serão gravadas como títulos adicionais do DVD
+	HDR Vivid Analysis…	Análise de HDR Vivid…
+	HDR Vivid Analysis	Análise de HDR Vivid
+	Sidecar file:	Arquivo auxiliar:
+	Frames to average:	Quadros para a média:
+	An HDR picture track file and its composition signal HDR the same way (DCI HDR Addendum 1.2.2 section 7.2)	Um arquivo de faixa de imagem HDR e sua composição sinalizam HDR da mesma forma (DCI HDR Addendum 1.2.2, seção 7.2)
+	An HDR picture keeps the edit rates, size and codestream sizes of the DCI HDR Addendum 1.2.2 (tables 2, 3 and 5)	Uma imagem HDR respeita as taxas de quadros, o tamanho e os tamanhos de fluxo de código do DCI HDR Addendum 1.2.2 (tabelas 2, 3 e 5)
+	A P-HFR picture track file (ISDCF 2012) is recognised and its rates are checked; it is not written	Um arquivo de faixa de imagem P-HFR (ISDCF 2012) é reconhecido e suas taxas são verificadas; ele não é gravado
+	Relations	Relações
+	Trajectories	Trajetórias
+	Appears	Aparece
+	Disappears	Desaparece
+	Stops	Para
+	Gets closer to	Aproxima-se de
+	Stands still	Fica parado
+	Moves steadily	Move-se de forma constante
+	Speeds up	Acelera
+	Slows down	Desacelera
+	Turns	Faz uma curva
+	Left of	À esquerda de
+	Right of	À direita de
+	Overlaps	Sobrepõe-se a
+	Moves away from	Afasta-se de
+	Add Markers	Adicionar marcadores
+	These may be the same object, hidden for a while:	Pode ser o mesmo objeto, oculto por algum tempo:
+	Join Objects	Unir objetos
+	Motion on the picture: the movement of the camera is included.	Movimento na imagem: o movimento da câmera está incluído.
+	Too many objects to compare with each other. Analyze fewer at once.	Há objetos demais para comparar entre si. Analise menos de cada vez.
+	Analyze the tracked objects to see results here.	Analise os objetos rastreados para ver os resultados aqui.
+	Nothing was found.	Nada foi encontrado.
+	{shown} of {total} results	{shown} de {total} resultados
+	Analyze Tracked Objects	Analisar objetos rastreados
+	Spatial Analysis Results	Resultados da análise espacial
+	Apply Spatial Findings	Aplicar resultados espaciais
+	Add Spatial Markers	Adicionar marcadores espaciais
+# VVC-07d: the restricted codecs package in Settings ▸ Media Backends (CFA4-VVC-PLAN-001, 14.1)
+	H.266/VVC decoding (VVdeC)	Decodificação H.266/VVC (VVdeC)
+	H.266/VVC decoding (separate process)	Decodificação H.266/VVC (processo separado)
+	The installed restricted codecs package ({extras}) does not match CFA4 ({base}). Update both together: {command}	O pacote de codecs restritos instalado ({extras}) não corresponde ao CFA4 ({base}). Atualize os dois juntos: {command}
+	Narration script	Roteiro da narração
+	Plan delivery	Planejar a locução
+	Phrase	Trecho
+	Length scale	Fator de duração
+	Pause in milliseconds	Pausa (ms)
+	Pronunciations, one per line: written = spoken	Pronúncias, uma por linha: escrito = falado
+	Target length (seconds)	Duração desejada (segundos)
+	Fit length	Ajustar duração
+	Save take	Salvar tomada
+	Send to Text to Speech	Enviar para Texto para fala
+	The length fits	A duração está certa
+	Tempo adjusted to the length	Ritmo ajustado à duração
+	A shorter text is needed	É preciso um texto mais curto
+	A longer text is needed	É preciso um texto mais longo
+	Length scale and pause must be numbers	O fator de duração e a pausa devem ser números
+	{verdict}: {seconds} seconds	{verdict}: {seconds} s
+	Saved take {n}	Tomada {n}
+	Sign language video is on channel 15 with the SLVS label, a valid block header and the Sign Language Video metadata of the composition (RDD 52 section 10.3.3 and Annex A, ISDCF Doc 13)	O vídeo em língua de sinais está no canal 15 com o rótulo SLVS, um cabeçalho de bloco válido e os metadados Sign Language Video da composição (RDD 52 seção 10.3.3 e anexo A, ISDCF Doc 13)
+	3D Reconstruction	Reconstrução 3D
+	Check Dataset…	Verificar conjunto de dados…
+	Choose the folder of a COLMAP dataset.	Escolha a pasta de um conjunto de dados COLMAP.
+	Starting a reconstruction is not available yet.	Ainda não é possível iniciar uma reconstrução.
+	Import Result…	Importar resultado…
+	There are no reconstructions in this project.	Não há reconstruções neste projeto.
+	There is no 3D preview yet.	Ainda não há pré-visualização 3D.
+	COLMAP dataset folder	Pasta do conjunto de dados COLMAP
+	Reconstruction result folder	Pasta do resultado da reconstrução
+	{images} images, {cameras} cameras, {points} points	{images} imagens, {cameras} câmeras, {points} pontos
+	Expected time: not measured	Tempo previsto: não medido
+	Gaussian points: {n}	Pontos gaussianos: {n}
+	Files are missing	Faltam arquivos
+	The size of the scene is not known.	O tamanho da cena não é conhecido.
+	Check Reconstruction Dataset	Verificar conjunto de dados de reconstrução
+	Import Reconstruction	Importar reconstrução
+	List Reconstructions	Listar reconstruções
+# CFA4-FFMPEG-9.1-001 P7 (R15): the texts of the launcher entries, the software-centre metadata and the polkit prompt (packaging/linux/l10n_entries.py)
+	Video Editor	Editor de vídeo
+	Linux video editor under development	Editor de vídeo para Linux em desenvolvimento
+	video;editor;film;timeline;color;grading;nle;	vídeo;editor;filme;linha do tempo;cor;correção;nle;
+	short;vertical;reels;shorts;tiktok;clip;video;	curto;vertical;reels;shorts;tiktok;clipe;vídeo;
+	video;video editor;timeline;color grading;nle;	vídeo;editor de vídeo;linha do tempo;correção de cor;nle;
+	CFA4 is a native video editor under development for Ubuntu 26.04 on AMD64 systems. It provides a timeline editing interface, local media import and export, and tools for working with picture and sound. The application is developed separately from its upstream parent, and this development build is not yet approved for general release.	O CFA4 é um editor de vídeo nativo em desenvolvimento para o Ubuntu 26.04 em sistemas AMD64. Ele oferece uma interface de edição com linha do tempo, importação e exportação local de mídia e ferramentas para trabalhar com imagem e som. O aplicativo é desenvolvido separadamente do projeto de origem, e esta versão de desenvolvimento ainda não foi aprovada para lançamento geral.
+	Change system settings for CFA4 (GPU access, VA-API drivers, the udev rule of control surface decks, optional encrypted secret vault, the PostgreSQL server of the task queue and the AI features)	Alterar as configurações do sistema para o CFA4 (acesso à GPU, drivers VA-API, a regra udev das superfícies de controle, o cofre criptografado opcional de segredos, o servidor PostgreSQL da fila de tarefas e os recursos de IA)
+	CFA4 needs your password to apply the change you approved	O CFA4 precisa da sua senha para aplicar a alteração que você aprovou
+	CFA4 Quick Clip	CFA4 Clipe rápido
+# CFA4-VFX-001 E5a: particle air resistance (machine translation, not reviewed by a native speaker)
+	Air Resistance	Resistência do ar
+	Check narration	Verificar narração
+	The sequence has no narration clips	A sequência não tem clipes de narração
+	Narration {n}	Narração {n}
+	Partly	Em parte
+	Differs	Diverge
+	Cannot be checked	Não é possível verificar
+	Captions and speech	Legendas e fala
+	Speech length	Duração da fala
+	Protected content in the audio	Conteúdo protegido no áudio
+	Character voice	Voz do personagem
+	Audio and picture offset	Defasagem entre áudio e imagem
+	The voice gave no word times	A voz não informou os tempos das palavras
+	There are no captions over the narration	Não há legendas sobre a narração
+	The captions and the speech say different words	As legendas e a fala dizem palavras diferentes
+	A caption starts more than 200 ms from its speech	Uma legenda começa a mais de 200 ms da fala
+	The captions follow the speech	As legendas acompanham a fala
+	The speech is within 5% of the target length	A fala está a menos de 5% da duração desejada
+	The speech misses the target length by more than 5%	A fala difere mais de 5% da duração desejada
+	No target length was given	Nenhuma duração desejada informada
+	The narration audio has no transcript	O áudio da narração não tem transcrição
+	Some protected content was not recognised in the audio	Parte do conteúdo protegido não foi reconhecida no áudio
+	The protected content is recognised in the audio	O conteúdo protegido é reconhecido no áudio
+	There are no character voice profiles	Não há perfis de voz de personagens
+	Audio and picture offset needs a person to review it	A defasagem entre áudio e imagem precisa de revisão humana
+	Explanation	Explicação
+
+# CFA4-THREEJS-PLAN-001 G2: scene3d command labels
+	3D Scene Snapshot	Instantâneo da cena 3D
+	Evaluate 3D Scene	Avaliar cena 3D
+	Set Virtual Camera	Definir câmera virtual
+	Remove Virtual Camera	Remover câmera virtual
+	Set 3D Light	Definir luz 3D
+	Remove 3D Light	Remover luz 3D
+	Set 3D Scene Node	Definir nó de cena 3D
+	Remove 3D Scene Node	Remover nó de cena 3D
+	Add 3D Animation Track	Adicionar faixa de animação 3D
+	Set 3D Keyframe	Definir quadro-chave 3D
+	Remove 3D Keyframe	Remover quadro-chave 3D
+	Set 3D Viewport State	Definir estado da viewport 3D
+	Set 3D Selection	Definir seleção 3D
+# CFA4-VFX-001 E5b: particle floor collision (machine translation, not reviewed by a native speaker)
+	Collide with Floor	Colidir com o chão
+	Floor Position	Posição do chão
+	Bounciness	Elasticidade
+	Friction	Atrito
+	This camera has no permanent identifier; its device number can change.	Esta câmera não tem um identificador permanente; o número do dispositivo pode mudar.
+# CFA4-VFX-001 E9: Minimax effect (machine translation, not reviewed by a native speaker)
+	Minimax	Minimax
+	Minimum then Maximum	Mínimo e depois máximo
+	Maximum then Minimum	Máximo e depois mínimo
+	Color and Alpha	Cor e alfa
+	Picture (lip sync)	Imagem (sincronia labial)
+	Lip sync is not available yet	A sincronia labial ainda não está disponível
+	AI service: compute capability {version}	Serviço de IA: capacidade de computação {version}
+	Activate Skill	Ativar skill
+	Deactivate Skill	Desativar skill
+	Delete Skill	Excluir skill
+	Evaluate Skill Gate	Avaliar o portão de qualidade da skill
+	Import Skill…	Importar skill…
+	Install Skill into Harness	Instalar skill no harness
+	Uninstall Skill from Harness	Desinstalar skill do harness
+	List Skills	Listar skills
+	Quarantine Skill	Colocar skill em quarentena
+	Release Skill from Quarantine	Tirar skill da quarentena
+	Scan Skill for Security Issues	Verificar problemas de segurança da skill
+	Skill Report	Relatório da skill
+	Skill State	Estado da skill
+	Validate Skill	Validar skill
+	Quarantined	Em quarentena
+skills.error	AUDIT_UNAVAILABLE	O registro de auditoria não pode ser gravado, portanto a ação não pode ser executada.
+skills.error	SCANNER_MISSING	O scanner de segurança não está instalado; a verificação não foi executada.
+skills.error	SKILLQA_BAD_ARGUMENTS	Parâmetros inválidos.
+skills.error	SKILLQA_INTERNAL	Erro interno na verificação do skill.
+skills.error	SKILLQA_OUTPUT_INVALID	A saída da verificação do skill é inválida e não é aceita.
+skills.error	SKILLQA_POLICY_INVALID	O arquivo de regras do portão de qualidade é inválido.
+skills.error	SKILLQA_REVIEW_INVALID	O certificado de revisão é inválido.
+skills.error	SKILLQA_TIMEOUT	A verificação do skill excedeu o tempo limite.
+skills.error	SKILL_AMBIGUOUS_ID	O identificador corresponde a vários skills; informe mais dele.
+skills.error	SKILL_BAD_TRANSITION	Esta ação não é permitida a partir do estado atual.
+skills.error	SKILL_BLOCKED	O portão de qualidade bloqueou o skill; ele não pode ser ativado.
+skills.error	SKILL_CONFIRM_REQUIRED	A ação exige confirmação explícita.
+skills.error	SKILL_INVALID_ARCHIVE	O pacote do skill é inválido ou ilegível.
+skills.error	SKILL_IO_ERROR	Falha em uma operação de arquivo ao gerenciar o skill.
+skills.error	SKILL_LIMIT_EXCEEDED	O skill excede o limite permitido de tamanho ou de número de arquivos.
+skills.error	SKILL_NOT_FOUND	Skill não encontrado.
+skills.error	SKILL_PATH_ESCAPE	O skill sairia do próprio diretório (caminho proibido ou link simbólico).
+skills.error	SKILL_UNKNOWN_ID	Não há skill com esse identificador no registro.
+	Files	Arquivos
+	Validated	Validada
+	Reviewed	Revisada
+	Review queue	Fila de revisão
+	Released	Liberada
+	Skill Manager	Gerenciador de skills
+	Import File…	Importar arquivo…
+	Import Folder…	Importar pasta…
+	Finding	Achado
+	Harness	Harness
+	Uninstall…	Desinstalar…
+	Installs	Instalações
+	Scan	Analisar
+	Evaluate gate	Avaliar o controle de qualidade
+	Deactivate	Desativar
+	Quarantine…	Colocar em quarentena…
+	Activate…	Ativar…
+	Release…	Liberar…
+	Release this skill from quarantine?	Liberar esta skill da quarentena?
+	Delete this skill and its reports? This cannot be undone.	Excluir esta skill e seus relatórios? Isso não pode ser desfeito.
+	Working…	Processando…
+	No skills. Import a skill file or folder.	Nenhuma skill. Importe um arquivo ou uma pasta de skill.
+	The report shows the skill as it was when the report was made; evaluating the gate makes a new one.	O relatório mostra a skill como estava quando foi criado; avaliar o controle de qualidade gera um novo.
+	Changes since the previous version:	Mudanças em relação à versão anterior:
+	Allowed tools	Ferramentas permitidas
+	Reason for quarantine:	Motivo da quarentena:
+	The gate did not pass. Give the reason for overriding it:	O controle de qualidade não passou. Informe o motivo para ignorá-lo:
+	Activate this skill?	Ativar esta skill?
+	User folder	Pasta do usuário
+	Project folder	Pasta do projeto
+	Install for Claude Code into:	Instalar para o Claude Code em:
+	Skill Manager…	Gerenciador de skills…
+skills.error	INSTALL_NOT_APPROVED	A skill não passou no controle de qualidade e não pode ser instalada.
+skills.error	INSTALL_TARGET_UNSUPPORTED	Este harness não tem um caminho de instalação testado; só há suporte à pasta de skills do Claude Code.
+skills.error	INSTALL_EXISTS	Já existe uma skill instalada com esse nome; ela só é substituída a pedido expresso.
+skills.error	INSTALL_PATH_ESCAPE	O destino sairia da pasta de skills permitida.
+skills.error	INSTALL_HASH_MISMATCH	O conteúdo difere do estado verificado, a operação foi interrompida.
+skills.error	UNINSTALL_NOT_OURS	O CFA4 não instalou esta skill, por isso ela não é removida.
+skills.error	SKILL_INSTALL_LEFT_BEHIND	Uma cópia instalada permaneceu porque foi alterada ou não pode ser removida. Verifique manualmente.
+skills.error	SKILL_STILL_INSTALLED	A skill ainda está instalada e não pode ser excluída. Antes, desinstale, desative ou coloque em quarentena.
+skills.install	Dry run: would install the skill {name} into {target} ({count} files, {bytes} bytes). Nothing was written.	Simulação: a skill {name} seria instalada em {target} ({count} arquivos, {bytes} bytes). Nada foi gravado.
+skills.install	Dry run: a skill already exists at {target}; it is replaced only on explicit request.	Simulação: já existe uma skill em {target}; ela só é substituída a pedido expresso.
+skills.install	Install the skill {name} into {target}?	Instalar a skill {name} em {target}?
+skills.install	Installed the skill {name} into {target}.	Skill {name} instalada em {target}.
+skills.install	Dry run: would remove the skill {name} from {target}. Nothing was written.	Simulação: a skill {name} seria removida de {target}. Nada foi gravado.
+skills.install	Remove the skill {name} from {target}?	Remover a skill {name} de {target}?
+skills.install	Removed the skill {name} from {target}.	Skill {name} removida de {target}.
+	Coverage	Cobertura
+	Exact name	Nome exato
+	New executables	Novos executáveis
+	Origin	Origem
+	Policy version	Versão das regras
+	Quality gate	Controle de qualidade
+# CFA4-BUI-ADAPTATION-001 N2: number field menu (machine translation, not reviewed by a native speaker)
+	Edit Value	Editar valor
+	Steps waiting for approval: {steps}	Etapas aguardando aprovação: {steps}
+	Local AI Servers	Servidores de IA locais
+	Mark a server only if it runs its models on this computer. CFA4 cannot check this, and text you send to it goes there.	Marque um servidor somente se ele executa os modelos neste computador. O CFA4 não consegue verificar isso, e o texto que você enviar vai para lá.
+	Models: {list}	Modelos: {list}
+	No local server found.	Nenhum servidor local encontrado.
+	Only an address on this computer is accepted, for example http://127.0.0.1:11434	Só é aceito um endereço neste computador, por exemplo http://127.0.0.1:11434
+	Runs on this computer	Executado neste computador
+	Search for Local Servers	Procurar servidores locais
+	Show Models	Mostrar modelos
+	The program that talks to AI servers is not installed.	O programa que se comunica com os servidores de IA não está instalado.
+	The request to the AI server failed.	A solicitação ao servidor de IA falhou.
+	The server asks for a key, which is not supported yet.	O servidor pede uma chave, o que ainda não é compatível.
+	The server does not answer.	O servidor não responde.
+	{model} (runs in a cloud)	{model} (executado em nuvem)
+	Smoothing	Suavização
+	Taper in (px)	Afinamento inicial (px)
+	Taper out (px)	Afinamento final (px)
+	Pressure curve	Curva de pressão
+	Symmetry centre X (%)	Centro de simetria X (%)
+	Symmetry centre Y (%)	Centro de simetria Y (%)
+	Mirror left to right	Espelhar da esquerda para a direita
+	Mirror top to bottom	Espelhar de cima para baixo
+	Symmetry	Simetria
+	Radial copies	Cópias radiais
+	Shift+drag draws a straight line.	Shift+arrastar desenha uma linha reta.
+	3D View…	Vista 3D…
+	3D View	Vista 3D
+	Project camera	Câmera do projeto
+	Time (s):	Tempo (s):
+	Drag to rotate, scroll to zoom.	Arraste para girar, role para ampliar.
+	No geometry to draw	Nenhuma geometria para desenhar
+	Shown without animation	Exibido sem animação
+	The active animation is missing	A animação ativa está ausente
+	Too large for the preview	Grande demais para a prévia
+# CFA4-VFX-001 E5c: particle sprite and trail (machine translation, not reviewed by a native speaker)
+	Sprite Source	Fonte do sprite
+	Trail Length (seconds)	Comprimento do rastro (segundos)
+# CFA4-BUI-ADAPTATION-001 C1: colour picker (machine translation, not reviewed by a native speaker)
+	Hue and saturation	Matiz e saturação
+	Before	Antes
+	After	Depois
+	The values are display (encoded) values.	Os valores são de exibição (codificados).
+	Hex value	Valor hexadecimal
+	Recent colors	Cores recentes
+	This file is already in the project.	Este arquivo já está no projeto.
+	Some scene objects refer to a removed asset.	Alguns objetos da cena apontam para um recurso removido.
+	Write Back Edits to Spreadsheet	Gravar as edições de volta na planilha
+	Write Back Edits to Spreadsheet…	Gravar as edições de volta na planilha…
+	Write Back Edits…	Gravar as edições de volta…
+	Put the text you edited on the pages back into the credits' table, row by row	Leva o texto que você editou nas páginas de volta à tabela dos créditos, linha por linha
+	Also write the spreadsheet file (one that is not CSV gets a new CSV beside it)	Gravar também o arquivo da planilha (um arquivo que não é CSV ganha um novo CSV ao lado)
+	Your edits on the pages would change {n} rows of the credits' table. Untick what you do not want.	Suas edições nas páginas mudariam {n} linhas da tabela dos créditos. Desmarque o que não quiser.
+	None of your edits on the pages can be written back to the credits' table.	Nenhuma das suas edições nas páginas pode ser gravada de volta na tabela dos créditos.
+	These edited layers stay on the pages only, because their text is not one cell of the sheet: {names}	Estas camadas editadas ficam só nas páginas, porque o texto delas não é uma única célula da planilha: {names}
+	Writing back…	Gravando de volta…
+	Written back: {n} rows changed.	Gravado de volta: {n} linhas alteradas.
+	Saved to {file}.	Salvo em {file}.
+	Export Video…	Exportar vídeo…
+	Make a video of the credits with the editor's export settings; no project is kept	Cria um vídeo dos créditos com as configurações de exportação do editor; nenhum projeto é mantido
+	Preparing the export…	Preparando a exportação…
+	Gradient Stops	Paradas do degradê
+	Gradient stops	Paradas do degradê
+	Stop position	Posição da parada
+	Stop color	Cor da parada
+	Add stop	Adicionar parada
+	Remove stop	Remover parada

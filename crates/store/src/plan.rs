@@ -83,11 +83,11 @@ pub struct SectionRow {
 }
 
 pub struct PlanStore {
-    store: Store,
+    pub(crate) store: Store,
 }
 
 const GENESIS: &str = "0000000000000000000000000000000000000000000000000000000000000000";
-const KINDS: &[&str] = &["dev", "dev_import", "film", "script", "edit", "production"];
+pub(crate) const KINDS: &[&str] = &["dev", "dev_import", "film", "script", "edit", "production"];
 
 fn corrupt(id: &str, e: impl std::fmt::Display) -> StoreError {
     StoreError::Corrupt { id: id.to_owned(), detail: e.to_string() }

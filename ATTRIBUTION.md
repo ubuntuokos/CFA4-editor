@@ -21,6 +21,7 @@ iconography, images or other Adobe assets; open licences only; every asset attri
 | `assets/cfa4/hicolor/256x256/apps/io.github.ubuntuokos.cfa4.png` | CFA4 project owner (István) | CFA4 application icon, emblem of the official CFA4 logo | CFA4 logo licence, not GPL (`LicenseRef-CFA4-Logo`, `assets/cfa4/LICENSE-logo.txt`) |
 | `assets/cfa4/hicolor/512x512/apps/io.github.ubuntuokos.cfa4.png` | CFA4 project owner (István) | CFA4 application icon, emblem of the official CFA4 logo | CFA4 logo licence, not GPL (`LicenseRef-CFA4-Logo`, `assets/cfa4/LICENSE-logo.txt`) |
 | `assets/cfa4/hicolor/scalable/apps/io.github.ubuntuokos.cfa4.svg` | CFA4 project owner (István) | CFA4 application icon, emblem of the official CFA4 logo | CFA4 logo licence, not GPL (`LicenseRef-CFA4-Logo`, `assets/cfa4/LICENSE-logo.txt`) |
+| `assets/credits/hicolor/scalable/apps/io.github.ubuntuokos.cfa4.credits.svg` | CFA4 contributors | CFA4 Credits application icon, original drawing (not derived from the CFA4 logo) | GPL-3.0-or-later |
 | `assets/hrtf/sadie2-ku100-48k.maudhrtf` | University of York, SADIE II project (Armstrong, Thresh, Murphy, Kearney); converted by Maul Audio (Sirac Ozmen) | SADIE II Database subject D1 (Neumann KU100), 48 kHz, via Maul Audio commit `aeb3834` `data/hrtf/` (minimum-phase, 128 taps, 5° rings) | Apache-2.0 (changed: converted; `assets/hrtf/LICENSE-Apache-2.0-SADIE-II.txt`, `assets/hrtf/sadie2-ku100.notice.txt`) |
 | `assets/lumas/PAL/bi-linear_x.pgm` | Massimo Stella | Kdenlive `data/lumas/PAL/bi-linear_x.pgm` at commit `abfef9bc`, unchanged | CC0-1.0 |
 | `assets/lumas/PAL/bi-linear_y.pgm` | Massimo Stella | Kdenlive `data/lumas/PAL/bi-linear_y.pgm` at commit `abfef9bc`, unchanged | CC0-1.0 |
@@ -72,6 +73,13 @@ iconography, images or other Adobe assets; open licences only; every asset attri
 | `i18n/et.tsv` | CFA4 contributors; the craft-i18n contributors for the imported section (see NOTICE) | Original work: clean-room Estonian interface translations; 177 rows imported from craft-i18n (`locales/et/`) | GPL-3.0-or-later; the imported section MIT OR Apache-2.0 |
 | `i18n/sr.tsv` | CFA4 contributors; the craft-i18n contributors for the imported section (see NOTICE) | Original work: Serbian (Cyrillic) interface translations transliterated from the clean-room `i18n/sr-latn.tsv`; 482 rows imported from craft-i18n (`locales/sr-latn/`, transliterated) | GPL-3.0-or-later; the imported section MIT OR Apache-2.0 |
 | `i18n/te.tsv` | CFA4 contributors; the craft-i18n contributors for the imported section (see NOTICE) | Original work: clean-room Telugu interface translations; 197 rows imported from craft-i18n (`locales/te/`) | GPL-3.0-or-later; the imported section MIT OR Apache-2.0 |
+| `i18n/de.tsv` | CFA4 contributors | Original work: clean-room German interface translations | GPL-3.0-or-later |
+| `i18n/es.tsv` | CFA4 contributors | Original work: clean-room Spanish interface translations | GPL-3.0-or-later |
+| `i18n/hu.tsv` | CFA4 contributors | Original work: clean-room Hungarian interface translations | GPL-3.0-or-later |
+| `i18n/ja.tsv` | CFA4 contributors | Original work: clean-room Japanese interface translations | GPL-3.0-or-later |
+| `i18n/zh-cn.tsv` | CFA4 contributors | Original work: clean-room Simplified Chinese interface translations | GPL-3.0-or-later |
+| `i18n/en-gb.tsv` | CFA4 contributors | Original work: clean-room British English (spelling overrides) spellings that differ from the US-English source | GPL-3.0-or-later |
+| `i18n/en-au.tsv` | CFA4 contributors | Original work: clean-room Australian English (spelling overrides) spellings that differ from the US-English source | GPL-3.0-or-later |
 | `assets/fonts/Inter-Regular.ttf` | The Inter Project Authors | https://github.com/rsms/inter | OFL-1.1 (`assets/fonts/OFL-Inter.txt`) |
 | `assets/fonts/Inter-Medium.ttf` | The Inter Project Authors | https://github.com/rsms/inter | OFL-1.1 (`assets/fonts/OFL-Inter.txt`) |
 | `assets/fonts/Inter-SemiBold.ttf` | The Inter Project Authors | https://github.com/rsms/inter | OFL-1.1 (`assets/fonts/OFL-Inter.txt`) |
@@ -119,9 +127,13 @@ procedural demo footage (`crates/media/src/generators.rs`); no external media. R
 | `crates/golden/goldens/blend_modes.png` | Upstream contributors (see NOTICE) | Original work: golden reference rendered by the project renderer (crates/golden/tests/golden.rs, scene `blend_modes`) from procedurally generated media | MIT OR Apache-2.0 |
 | `crates/golden/goldens/crop.png` | Upstream contributors (see NOTICE) | Original work: golden reference rendered by the project renderer (crates/golden/tests/golden.rs, scene `crop`) from procedurally generated media | MIT OR Apache-2.0 |
 | `crates/golden/goldens/gaussian_blur.png` | Upstream contributors (see NOTICE) | Original work: golden reference rendered by the project renderer (crates/golden/tests/golden.rs, scene `gaussian_blur`) from procedurally generated media | MIT OR Apache-2.0 |
+| `crates/golden/goldens/vfx_particle_sprites.png` | CFA4 contributors | Original work: golden reference rendered by the project renderer (crates/golden/tests/golden.rs, scene `vfx_particle_sprites`) from procedurally generated media | MIT OR Apache-2.0 |
 | `crates/golden/goldens/graphic_shapes.png` | Upstream contributors (see NOTICE) | Original work: golden reference rendered by the project renderer (crates/golden/tests/golden.rs, scene `graphic_shapes`) from procedurally generated media and bundled OFL fonts | MIT OR Apache-2.0 |
 | `crates/golden/goldens/lineart_pen_1080p.png` | CFA4 contributors | Original work: golden reference rendered by CFA4 (crates/golden/tests/pen.rs, lineart_pen_1080p); drawn procedurally by CFA4's own pen primitives, no external media | MIT OR Apache-2.0 |
 | `crates/golden/goldens/lineart_pen_4k.png` | CFA4 contributors | Original work: golden reference rendered by CFA4 (crates/golden/tests/pen.rs, lineart_pen_4k); drawn procedurally by CFA4's own pen primitives, no external media | MIT OR Apache-2.0 |
+| `crates/golden/goldens/lineart_walker.png` | CFA4 contributors | Original work: golden reference rendered by CFA4 (crates/golden/tests/lineart_walker.rs, walker_demo_sheets); the walking adult, drawn procedurally by CFA4's own figure and pen code, no external media | MIT OR Apache-2.0 |
+| `crates/golden/goldens/lineart_open_line_1080p.png` | CFA4 contributors | Original work: golden reference rendered by CFA4 (crates/golden/tests/open_line.rs, lineart_open_line_1080p); drawn procedurally by CFA4's own open-line renderer, no external media | MIT OR Apache-2.0 |
+| `crates/golden/goldens/lineart_open_line_4k.png` | CFA4 contributors | Original work: golden reference rendered by CFA4 (crates/golden/tests/open_line.rs, lineart_open_line_4k); drawn procedurally by CFA4's own open-line renderer, no external media | MIT OR Apache-2.0 |
 | `crates/golden/goldens/graphic_template.png` | Upstream contributors (see NOTICE) | Original work: golden reference rendered by the project renderer (crates/golden/tests/golden.rs, scene `graphic_template`; a built-in CFA4t graphics template) from procedurally generated media and bundled OFL fonts | MIT OR Apache-2.0 |
 | `crates/golden/goldens/graphic_rich_text.png` | Upstream contributors (see NOTICE) | Original work: golden reference rendered by the project renderer (crates/golden/tests/golden.rs, scene `graphic_rich_text`) from procedurally generated media and bundled OFL fonts | MIT OR Apache-2.0 |
 | `crates/golden/goldens/log_to_rec709.png` | Upstream contributors (see NOTICE) | Original work: golden reference rendered by the project renderer (crates/golden/tests/golden.rs, scene `log_to_rec709`) from procedurally generated media re-encoded as S-Log3 | MIT OR Apache-2.0 |
@@ -175,15 +187,11 @@ is traced or derived from Adobe artwork.
 
 | Asset | Where |
 |---|---|
-| UI icons (tools, transport, panels, header) | `crates/ui-egui/src/icons.rs`: vector paths on a 16×16 grid |
-| Source and Program range braces and trim hover cues | `crates/ui-egui/src/panels/monitor.rs` and `source_range.rs`: original generic vector shapes by upstream contributors, MIT OR Apache-2.0; no third-party artwork |
-| Align / distribute / paragraph-alignment glyphs in the graphics panel | `crates/ui-egui/src/panels/graphics.rs` (`align_glyph`): bars and lines drawn with the egui painter |
 | Demo footage (ocean sunset, aurora, city night, dunes, forest, plasma), bars and tone, counting leader, colour matte | `crates/media/src/generators.rs` |
 | Built-in graphics templates (Lower Third – Slab / Rule, Ticker – Crawl, Title – Centered / Boxed, End Credits – Roll, Callout – Pointer / Tag) and their placeholder text | `crates/project/src/gtemplate.rs` (`builtin_templates`): original designs defined in code with the bundled Inter font; thumbnails are rendered at runtime, no template, image or font files |
 | Built-in credits templates (Classic Roll, Cards and Roll, News Crawl, Cast Portraits) and their sample sheets | `crates/credits/src/template.rs` (`builtin_templates`): original styles and placeholder rows defined in code by CFA4 contributors, MIT OR Apache-2.0 (owner's decision for built-in templates); no template, image or font files |
 | Lumetri "Look" presets (Teal & Orange, Warm Film, …) | `crates/render/src/effects.rs` (`apply_look`): procedural colour transforms, not LUT files |
 | Lumetri Presets (Effects panel: Cinematic, Film Emulation, Monochrome, Technical) and their preview picture | `crates/render/src/lumetri_presets.rs`: Lumetri parameter values chosen by contributors, descriptive names, and a procedural preview picture (dusk sky, ridges, lake, grey ramp, colour chips) |
-| Colour palette and layout metrics | `crates/ui-egui/src/theme.rs`: colour values and sizes only; no artwork |
 | Qt GUI icons and glyphs: tools and transport icons, track-header padlock, eye, speaker and sync marks, Effects panel fx / transition / preset glyphs, align glyphs, Lumetri wheels and curves, Essential Sound and Effect Controls drawings | `python/cfa4_qt/panels/`: `tools.py`, `transport.py`, `timeline.py`, `effects.py`, `essential_graphics.py`, `lumetri.py`, `essential_sound.py`, `effect_controls.py`: original shapes drawn with QPainter by CFA4 contributors, GPL-3.0-or-later; no image files, no third-party artwork |
 
 ## Optional build input: extra-fonts

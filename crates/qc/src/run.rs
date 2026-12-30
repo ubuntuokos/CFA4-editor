@@ -29,11 +29,20 @@ pub struct Options {
     /// The second engine for the `crosscheck.*` checks. `None`: the one registered with
     /// [`crate::crosscheck::register`], if any.
     pub crosscheck: Option<Arc<dyn CrossCheck>>,
+    /// The caption file for the `captions.*` checks. `None`: they are NOT_RUN.
+    pub captions: Option<CaptionInput>,
+}
+
+/// A parsed caption file and the limits its rules use.
+#[derive(Debug, Clone)]
+pub struct CaptionInput {
+    pub document: cfa4_captions::Document,
+    pub limits: crate::captions::CaptionLimits,
 }
 
 impl Default for Options {
     fn default() -> Self {
-        Options { decode: true, links: Links::default(), render: None, input: None, run: RunInfo::default(), crosscheck: None }
+        Options { decode: true, links: Links::default(), render: None, input: None, run: RunInfo::default(), crosscheck: None, captions: None }
     }
 }
 
@@ -92,7 +101,8 @@ pub fn check_resumable(
         inspect::inspect_resumable(&name, reader.clone(), opts.decode, cancel, start, on_checkpoint)
     };
     let foreign = second_reading(path, &reader, profile, &facts, opts.crosscheck.clone(), cancel);
-    let mut results = checks::evaluate_with(profile, &facts, expect, &foreign);
+    let caption_report = opts.captions.as_ref().map(|c| crate::captions::check(&c.document, &c.limits));
+    let mut results = checks::evaluate_all(profile, &facts, expect, &foreign, caption_report.as_ref());
     let cancelled = facts.cancelled || cancel.load(Ordering::Relaxed);
     if cancelled {
         // results built from a partial decode would claim more than was checked

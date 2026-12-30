@@ -1,0 +1,40 @@
+# Required interface strings of the explainer script window (CFA4-EXPLAINER-VIDEO-001 EX3).
+Build Explainer Video
+Update Explainer Video
+Cancel Explainer Video
+Explainer Build
+Explainer Update
+Explainer Script
+Update
+Build
+Explainer video scenes: {count}
+Open…
+Close
+# The explainer templates (EX4).
+Explainers
+Explainer – Process
+Explainer – Comparison
+Explainer – Timeline
+Explainer – Big Number
+Explainer – List
+Explainer – Architecture
+Three to six steps joined by arrows.
+Two sides with a heading and three points each.
+Up to five dated events down a line.
+A large figure with a heading and an explanation.
+Up to five points that can appear one by one.
+Four boxes joined by connectors that follow them.
+Step {n}
+Show Step {n}
+Event {n}
+Show Event {n}
+Point {n}
+Show Point {n}
+Box {n}
+Show Box {n}
+Left Heading
+Right Heading
+Left Point {n}
+Right Point {n}
+Number Color
+Caption

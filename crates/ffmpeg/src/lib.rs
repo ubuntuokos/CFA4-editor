@@ -44,10 +44,12 @@ mod rw2;
 #[cfg(feature = "ffmpeg")]
 mod source;
 #[cfg(feature = "ffmpeg")]
+pub mod vvc_export;
+#[cfg(feature = "ffmpeg")]
 pub mod vvenc;
 
 pub use crosscheck::{FfmpegCrossCheck, TASK_ID as CROSSCHECK_TASK_ID, analyse_path};
-pub use route::{ROUTE_ID, amf_route_backend, route_backend};
+pub use route::{ROUTE_ID, amf_route_backend, libvvenc_route_backend, route_backend, vvc_routed_in};
 
 /// Errors of the FFmpeg backend. Every failure is reported, never a panic.
 #[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
@@ -236,13 +238,18 @@ pub fn report() -> cfa4_media::BackendReport {
             r.location = status.prefix;
             r.capabilities = status.hwaccels.iter().map(|h| format!("hwaccel: {h}")).collect();
             r.capabilities.push(amf::status().summary());
-            r.restricted =
-                status.restricted.into_iter().map(|x| cfa4_media::RestrictedItem { name: x.encoder, purpose: x.purpose, available: x.available }).collect();
+            r.restricted = status
+                .restricted
+                .into_iter()
+                .map(|x| cfa4_media::RestrictedItem { id: x.encoder.clone(), name: x.encoder, purpose: x.purpose, available: x.available })
+                .collect();
         }
         Err(e) => {
             r.problem = Some(e.to_string());
-            r.restricted =
-                RESTRICTED.iter().map(|x| cfa4_media::RestrictedItem { name: x.encoder.into(), purpose: x.purpose.into(), available: false }).collect();
+            r.restricted = RESTRICTED
+                .iter()
+                .map(|x| cfa4_media::RestrictedItem { id: x.encoder.into(), name: x.encoder.into(), purpose: x.purpose.into(), available: false })
+                .collect();
         }
     }
     r
@@ -324,6 +331,9 @@ pub fn register() -> Result<Status, Error> {
         open: fallback_open,
     });
     REGISTERED.store(true, Ordering::Relaxed);
+    // H.266 export, when this FFmpeg has libvvenc (cfa4-restricted-extras)
+    #[cfg(feature = "ffmpeg")]
+    vvc_export::register();
     // the same FFmpeg is Media QC's second opinion (`qc.crosscheck`, plan MEDIA-QC-FFMPEG X2)
     cfa4_qc::crosscheck::register(std::sync::Arc::new(FfmpegCrossCheck));
     log::info!("FFmpeg {} ({}) registered as a fallback media backend", status.version, status.license);

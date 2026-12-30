@@ -20,6 +20,7 @@ from PySide6.QtCore import QObject, Qt, Signal
 from PySide6.QtWidgets import QCheckBox, QComboBox, QDoubleSpinBox, QFormLayout, QHBoxLayout, QLabel, QSpinBox, QWidget
 
 from ..i18n import N_, tr
+from ..interaction.spin import CalcDoubleSpinBox, CalcSpinBox
 
 # Frame Rate: (label, {num, den}); None = the sequence's (egui's RATES)
 RATES: tuple[tuple[str, Any], ...] = (
@@ -51,7 +52,7 @@ def dsd_multiple(value: Any) -> Any:
     return 128 if value >= 96 else 64
 # Sample Size: (label, (bits, float))
 SAMPLE_SIZES: tuple[tuple[str, Any], ...] = ((N_("16 bit"), "16"), (N_("24 bit"), "24"), (N_("32 bit"), "32"), (N_("32 bit float"), "32f"))
-MP4_VIDEO = {"h264", "hevc", "av1"}
+MP4_VIDEO = {"h264", "hevc", "vvc", "av1"}
 # H.265 and AV1 have one profile each, the level chosen by the encoder: (SDR text, HDR text)
 ONE_PROFILE = {
     "hevc": (N_("Main (8-bit; Main 10 for HDR sequences)"), N_("Main 10 (10-bit, HDR)")),
@@ -132,11 +133,11 @@ class ExportRows(QObject):
         self.aspect = _combo(parent, "export.video.aspect", PARS)
         self.profile = _combo(parent, "export.video.profile", H264_PROFILES, translate=False)
         self.level = _combo(parent, "export.video.level", H264_LEVELS)
-        self.crf = QSpinBox(parent)
+        self.crf = CalcSpinBox(parent)
         self.crf.setObjectName("export.video.crf")
         self.crf.setRange(0, 51)
         # in Mbps as egui's; 0 = the engine's 1.5 x target
-        self.max_bitrate = QDoubleSpinBox(parent)
+        self.max_bitrate = CalcDoubleSpinBox(parent)
         self.max_bitrate.setObjectName("export.video.max")
         self.max_bitrate.setRange(0.0, 1000.0)
         self.max_bitrate.setDecimals(1)
@@ -147,11 +148,12 @@ class ExportRows(QObject):
         self.keyframe_box = QWidget(parent)
         self.keyframe_on = QCheckBox(self.keyframe_box)
         self.keyframe_on.setObjectName("export.video.keyframeOn")
-        self.keyframe = QSpinBox(self.keyframe_box)
+        self.keyframe = CalcSpinBox(self.keyframe_box)
         self.keyframe.setObjectName("export.video.keyframe")
         self.keyframe.setRange(1, 600)
         self.keyframe.setValue(KEYFRAME_DEFAULT)
         self.keyframe.setSuffix(" " + tr("frames"))
+        self.keyframe.unit = "frame"
         kf = QHBoxLayout(self.keyframe_box)
         kf.setContentsMargins(0, 0, 0, 0)
         kf.addWidget(self.keyframe_on)
@@ -172,13 +174,16 @@ class ExportRows(QObject):
         self.max_depth.setObjectName("export.video.maxDepth")
         self.max_quality = QCheckBox(tr("Use Maximum Render Quality"), parent)
         self.max_quality.setObjectName("export.video.maxQuality")
+        self.dither = QCheckBox(tr("Dither 8-bit output"), parent)
+        self.dither.setObjectName("export.video.dither")
+        self.dither.setToolTip(tr("Reduces banding in smooth gradients; no effect on 10-bit and HDR output"))
         self.sample_rate = _combo(parent, "export.audio.sampleRate", SAMPLE_RATES)
         self.dsd_rate = _combo(parent, "export.audio.dsdRate", DSD_RATES, translate=False)
         self.channels = _combo(parent, "export.audio.channels", CHANNELS)
         self.bits = _combo(parent, "export.audio.bits", SAMPLE_SIZES)
         self.binaural = QCheckBox(tr("Binaural stereo (for headphones)"), parent)
         self.binaural.setObjectName("export.audio.binaural")
-        self.flac_level = QSpinBox(parent)
+        self.flac_level = CalcSpinBox(parent)
         self.flac_level.setObjectName("export.audio.flacLevel")
         self.flac_level.setRange(0, 8)
         self.flac_level.setToolTip(tr("0 fastest, 8 smallest"))
@@ -228,6 +233,7 @@ class ExportRows(QObject):
             check_row("gpu", self.gpu, ("gpuRendering",), "auto", "off"),
             check_row("maxDepth", self.max_depth, ("renderAtMaxDepth",)),
             check_row("maxQuality", self.max_quality, ("maxRenderQuality",)),
+            check_row("dither", self.dither, ("dither",)),
             combo_row("sampleRate", self.sample_rate, ("audio", "sample_rate")),
             Row("dsdRate", self.dsd_rate, ("audio", "dsd"), lambda: self.dsd_rate.currentData(),
                 lambda v: _show_combo(self.dsd_rate, dsd_multiple(v))),
@@ -260,6 +266,7 @@ class ExportRows(QObject):
         video.addRow(tr("GPU Rendering"), self.gpu)
         video.addRow(self.max_depth)
         video.addRow(self.max_quality)
+        video.addRow(self.dither)
         audio.addRow(tr("Sample Rate"), self.sample_rate)
         audio.addRow(tr("Sample Rate"), self.dsd_rate)
         audio.addRow(tr("Channels"), self.channels)
@@ -317,7 +324,7 @@ class ExportRows(QObject):
         sizes = resolved.get("sampleSizes")
         if not isinstance(sizes, list):
             return
-        settings = resolved.get("settings") if isinstance(resolved.get("settings"), dict) else {}
+        settings = _v if isinstance(_v := resolved.get("settings"), dict) else {}
         fmt = str(settings.get("format") or "")
         why = SIZE_WHY_FLAC if resolved.get("audioCodec") == "flac" else SIZE_WHY_MXF if fmt.startswith("mxf") else SIZE_WHY
         model = self.bits.model()
@@ -370,7 +377,7 @@ class ExportRows(QObject):
             "hwUniDirectionalB": hw and caps.get("uniDirectionalB") is True,
             "hwBFrameRefs": hw and caps.get("bFrameRefs") is True,
             "hwTemporalFilter": hw and caps.get("temporalFilter") is True,
-            "gpu": has_video, "maxDepth": has_video, "maxQuality": has_video,
+            "gpu": has_video, "maxDepth": has_video, "maxQuality": has_video, "dither": has_video,
             "sampleRate": has_audio and not dsd, "dsdRate": has_audio and dsd, "channels": has_audio, "binaural": has_audio,
             "bits": has_audio and pcm_or_flac, "flacLevel": has_audio and flac,
         }

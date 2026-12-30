@@ -24,14 +24,20 @@ pub mod as02_share;
 pub mod atomic;
 pub mod audio_copy;
 mod audio_out;
+mod bd_subtitle;
 pub mod boundary_reencode;
+mod boundary_reencode_av1;
+#[cfg(test)]
+mod boundary_reencode_av1_tests;
 mod boundary_reencode_hevc;
 #[cfg(test)]
 mod boundary_reencode_hevc_tests;
+pub mod boundary_reencode_mkv;
 pub mod boundary_reencode_mpeg;
 #[cfg(test)]
 mod boundary_reencode_mpeg_tests;
 pub mod copy;
+pub mod cover;
 mod dash_out;
 mod dcp_atmos;
 mod dcp_iab;
@@ -41,6 +47,7 @@ mod dsd_out;
 mod dv_out;
 pub mod dvd_menu;
 mod dvd_subtitle;
+mod dvd_titles;
 pub mod encrypted;
 mod hls_out;
 mod hls_vtt;
@@ -71,8 +78,8 @@ pub use dash_out::{DashMedia, DashRepresentation, dash_files, dash_mpd};
 pub use dcp_iab::{DcpImmersive, IabFallback, IabSourceInfo, fsk_sync, probe_iab_source};
 pub use dcp_out::DcpClosedText;
 pub use dcp_out::{
-    DCP_CONTENT_KINDS, DcpAspect, DcpResolution, DcpStereo, dcdm_code, dcp_content_kind, dcp_export_rate, dcp_isdcf_date, dcp_isdcf_name, dcp_language,
-    dcp_rate, dcp_subtitle_language, rgba_to_xyz12,
+    DCP_CONTENT_KINDS, DcpAspect, DcpResolution, DcpStereo, MAX_DCP_EXTRA_SUBTITLES, dcdm_code, dcp_content_kind, dcp_export_rate,
+    dcp_extra_subtitle_languages, dcp_isdcf_date, dcp_isdcf_name, dcp_language, dcp_rate, dcp_subtitle_language, rgba_to_xyz12,
 };
 pub use hls_out::{HlsFiles, SEGMENT_SECONDS as HLS_SEGMENT_SECONDS, hls_files};
 pub use hls_vtt::SubtitleTrack;
@@ -127,6 +134,13 @@ pub enum Format {
     /// ([`hdr_available`]); elsewhere they are tone-mapped to SDR.
     #[serde(rename = "hevc", alias = "Hevc")]
     Hevc,
+    /// MPEG-4 (`vvc1`), H.266 / VVC Main 10 video by VVenC + AAC audio. Patent-restricted: the
+    /// encoder is FFmpeg's `libvvenc` in the `cfa4-restricted-extras` package, registered by
+    /// `cfa4-ffmpeg` ([`register_encoder`], [`register_format_probe`]); [`available`] is false
+    /// without it. MP4 only until CFA4's own muxers write VVC timestamps for other containers
+    /// (ADR 0013 §3, plan VVC-FR-5).
+    #[serde(rename = "vvc", alias = "Vvc")]
+    Vvc,
     /// MPEG-4, AV1 Main video + AAC audio: 8-bit, or 10-bit PQ / HLG for HDR sequences (our software
     /// encoder; a registered hardware encoder goes first).
     #[serde(rename = "av1", alias = "Av1")]
@@ -154,8 +168,9 @@ pub enum Format {
     /// QuickTime, Motion-JPEG + PCM.
     #[serde(rename = "mjpeg", alias = "Mjpeg")]
     Mjpeg,
-    /// QuickTime, DV / DVCAM or DVCPRO 25 ([`ExportSettings::dv_profile`]) by CFA4's own encoder
-    /// + PCM: 720 × 480 at 29.97 fps or 720 × 576 at 25 fps.
+    /// QuickTime, DV / DVCAM, DVCPRO 25, DVCPRO 50 or DVCPRO HD ([`ExportSettings::dv_profile`])
+    /// by CFA4's own encoder + PCM: 720 × 480 at 29.97 fps or 720 × 576 at 25 fps (DVCPRO HD:
+    /// 1280 × 1080 at 29.97, 1440 × 1080 at 25, 960 × 720 at 59.94 or 50).
     #[serde(rename = "dv", alias = "Dv")]
     Dv,
     /// Numbered PNG stills ([`image_sequence_path`]).
@@ -227,6 +242,7 @@ impl Format {
         Some(match s.to_ascii_lowercase().replace([' ', '-', '_', '.'], "").as_str() {
             "h264" | "mp4" | "avc" | "m4v" => Format::H264,
             "hevc" | "h265" | "hvc1" | "hev1" | "x265" => Format::Hevc,
+            "vvc" | "h266" | "vvc1" | "vvenc" => Format::Vvc,
             "av1" | "av01" => Format::Av1,
             "webm" | "vp9" | "vp09" => Format::WebM,
             "hls" | "m3u8" | "httplivestreaming" => Format::Hls,
@@ -264,6 +280,7 @@ impl Format {
         match self {
             Format::H264 => "h264",
             Format::Hevc => "hevc",
+            Format::Vvc => "vvc",
             Format::Av1 => "av1",
             Format::WebM => "webm",
             Format::Hls => "hls",
@@ -296,7 +313,7 @@ impl Format {
     }
     pub fn extension(self) -> &'static str {
         match self {
-            Format::H264 | Format::Hevc | Format::Av1 => "mp4",
+            Format::H264 | Format::Hevc | Format::Vvc | Format::Av1 => "mp4",
             Format::WebM => "webm",
             Format::Hls => "m3u8",
             Format::ProRes | Format::DnxHr | Format::Apv | Format::Cineform | Format::Mjpeg => "mov",
@@ -325,6 +342,7 @@ impl Format {
         match self {
             Format::H264 => "H.264",
             Format::Hevc => "H.265 (HEVC)",
+            Format::Vvc => "H.266 (VVC)",
             Format::Av1 => "AV1",
             Format::WebM => "WebM",
             Format::Hls => "HLS (HTTP Live Streaming)",
@@ -381,8 +399,7 @@ impl Format {
     /// Whether the crate carries an encoder for the format; the others need one registered at runtime
     /// ([`register_format_probe`]).
     pub fn has_builtin_encoder(self) -> bool {
-        let _ = self;
-        true
+        self != Format::Vvc
     }
     /// Sound without picture: Waveform Audio, AIFF, AAC Audio, FLAC, Opus Audio and DSD (DSF).
     pub fn is_audio_only(self) -> bool {
@@ -394,15 +411,16 @@ impl Format {
     }
     /// A bitrate-controlled MPEG-4 video format with AAC audio: H.264, H.265 or AV1 (MPEG-4 only).
     pub fn is_mp4_video(self) -> bool {
-        matches!(self, Format::H264 | Format::Hevc | Format::Av1)
+        matches!(self, Format::H264 | Format::Hevc | Format::Vvc | Format::Av1)
     }
     /// Whether the file is MPEG-4 rather than QuickTime for `mux`.
     pub fn is_mp4_with(self, mux: Multiplexer) -> bool {
-        self == Format::Av1 || (self.is_h26x() && mux == Multiplexer::Mp4)
+        self == Format::Av1 || self == Format::Vvc || (self.is_h26x() && mux == Multiplexer::Mp4)
     }
-    pub const ALL: [Format; 30] = [
+    pub const ALL: [Format; 31] = [
         Format::H264,
         Format::Hevc,
+        Format::Vvc,
         Format::Av1,
         Format::WebM,
         Format::Hls,
@@ -492,6 +510,18 @@ impl std::fmt::Debug for Encryption {
     }
 }
 
+/// The VVenC speed presets of an H.266 export, fastest first.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum VvcSpeed {
+    Faster,
+    #[default]
+    Fast,
+    Medium,
+    Slow,
+    Slower,
+}
+
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(default, rename_all = "camelCase")]
 pub struct ExportSettings {
@@ -509,6 +539,11 @@ pub struct ExportSettings {
     /// Burn the visible caption tracks into the picture (Export ▸ Captions ▸ Burn Captions Into
     /// Video).
     pub burn_captions: bool,
+    /// Add a fixed, small dither pattern before the picture is rounded to 8 bits, against banding
+    /// in smooth gradients. Off by default; it has no effect on 10-bit and deeper output, nor on
+    /// HDR ([`ExportSettings::codes_8_bit`]).
+    #[serde(default)]
+    pub dither: bool,
     /// This export is one part of a larger job (render previews): the caller owns
     /// `progress.total`, `finished` and the final status; this call only adds to `done`.
     #[serde(default)]
@@ -541,7 +576,7 @@ pub struct ExportSettings {
     /// (empty = Film Scan 1).
     #[serde(default)]
     pub cineform_quality: String,
-    /// DV flavour: `dv` (DV / DVCAM) or `dvcpro` (DVCPRO 25) (empty = DV).
+    /// DV flavour: `dv` (DV / DVCAM), `dvcpro` (DVCPRO 25), `dvcpro50` or `dvcprohd` (empty = DV).
     #[serde(default)]
     pub dv_profile: String,
     /// DV exported to a `.avi` path: 1 = type 1 (one `iavs` stream, the sound in the DIF frames);
@@ -629,6 +664,18 @@ pub struct ExportSettings {
     /// DVD-Video export (`mpeg2_container` `dvd`): the disc menu (title menu, and a chapter menu
     /// for several chapters). `None`: no menu, the title plays at once.
     pub dvd_menu: Option<dvd_menu::DvdMenu>,
+    /// DVD-Video export: further sequences (item ids) written as titles 2, 3, … of the same disc,
+    /// each as its own title set with its own chapters. With a menu, the title menu lists them.
+    /// At most 98 (a disc holds 99 titles). Empty: a one-title disc, as before.
+    #[serde(default)]
+    pub dvd_titles: Vec<u64>,
+    /// Internal: the number (1 and up) of the title being exported into a multi-title disc.
+    #[serde(skip)]
+    pub dvd_title: u32,
+    /// Internal: where the titles of a multi-title disc are collected.
+    #[serde(skip)]
+    #[doc(hidden)]
+    pub dvd_collect: dvd_titles::Collect,
     /// DVD-Video export: the sequence's first caption track as a switchable subtitle stream
     /// (sub-pictures, not burned in). Off by default; the output is then unchanged.
     #[serde(default)]
@@ -636,11 +683,23 @@ pub struct ExportSettings {
     /// ISO 639-1 language of the DVD subtitle stream (two lowercase letters; empty: none named).
     #[serde(default)]
     pub dvd_subtitle_language: String,
+    /// Blu-ray export (`mpeg2_container` `bdmv`): the sequence's first caption track as a
+    /// switchable subtitle stream (presentation graphics, not burned in). Off by default; the
+    /// output is then unchanged.
+    #[serde(default)]
+    pub bd_subtitles: bool,
+    /// ISO 639-2 language of the Blu-ray subtitle stream (three lowercase letters; empty: `und`).
+    #[serde(default)]
+    pub bd_subtitle_language: String,
     /// Password-encrypt the finished file as `<path>.cfa4enc` (CFA4ENC1, `docs/formats/cfa4enc.md`)
     /// and remove the unencrypted file. Never serialised: the password is not part of any project,
     /// preset, log or control-channel state. `None` (the default): the output is unchanged.
     #[serde(skip)]
     pub encryption: Option<Encryption>,
+    /// MPEG-CENC (`cenc`, AES-128-CTR) encryption of the MP4 tracks with the user's own key
+    /// (`cencKeyFile`). No licence server, no `pssh`. Never serialised. H.264 and H.265 with AAC only.
+    #[serde(skip)]
+    pub cenc: Option<cfa4_crypt::CencKey>,
     /// MPEG-2 4:2:2 Profile instead of Main Profile 4:2:0.
     #[serde(default)]
     pub mpeg2_422: bool,
@@ -693,6 +752,13 @@ pub struct ExportSettings {
     /// DCP / IMF subtitle language, an RFC 5646 tag (empty = [`ExportSettings::dcp_language`]).
     #[serde(default)]
     pub dcp_subtitle_language: String,
+    /// DCP language versions (ISDCF-13): further subtitle languages, RFC 5646 tags. Each one takes
+    /// the enabled caption track of the sequence with that language and becomes a track file of its
+    /// own with its own `MainSubtitle` in the same reel; the first caption track and
+    /// [`ExportSettings::dcp_subtitle_language`] stay the package's primary subtitles, and the ISDCF
+    /// name does not change. Needs `dcp_subtitles`; at most [`crate::MAX_DCP_EXTRA_SUBTITLES`].
+    #[serde(default)]
+    pub dcp_extra_subtitle_languages: Vec<String>,
     /// DCP subtitle font: an OpenType / TrueType file embedded in the timed text track file
     /// (empty = the bundled Inter Regular, SIL OFL 1.1).
     #[serde(default)]
@@ -782,6 +848,9 @@ pub struct ExportSettings {
     pub adaptive_bitrate: Option<f32>,
     /// Frames between keyframes (None = 2 seconds).
     pub keyframe_distance: Option<u32>,
+    /// H.266 (VVenC) speed: slower presets compress better (plan VVC-FR-5: Fast = `faster`,
+    /// General = `fast`, High = `slow`, Archive = `slower`).
+    pub vvc_speed: VvcSpeed,
     /// Render at Maximum Depth. CFA4 always composites in 32-bit float, so this changes
     /// nothing; it is kept so presets round-trip.
     pub render_at_max_depth: bool,
@@ -1044,6 +1113,7 @@ impl Default for ExportSettings {
             quality: 90,
             bitrate_kbps: 20_000,
             burn_captions: false,
+            dither: false,
             part_of_batch: false,
             max_threads: 0,
             prores_profile: String::new(),
@@ -1072,9 +1142,15 @@ impl Default for ExportSettings {
             mpeg2_container: String::new(),
             dvd_pulldown: String::new(),
             dvd_menu: None,
+            dvd_titles: Vec::new(),
+            dvd_title: 0,
+            dvd_collect: dvd_titles::Collect::default(),
             dvd_subtitles: false,
             dvd_subtitle_language: String::new(),
+            bd_subtitles: false,
+            bd_subtitle_language: String::new(),
             encryption: None,
+            cenc: None,
             mpeg2_422: false,
             mpeg2_quantizer: None,
             mpeg2_b_frames: None,
@@ -1088,6 +1164,7 @@ impl Default for ExportSettings {
             dcp_language: String::new(),
             dcp_subtitles: false,
             dcp_subtitle_language: String::new(),
+            dcp_extra_subtitle_languages: Vec::new(),
             dcp_subtitle_font: String::new(),
             dcp_subtitle_depth: None,
             dcp_closed_text: String::new(),
@@ -1114,6 +1191,7 @@ impl Default for ExportSettings {
             max_bitrate_kbps: None,
             adaptive_bitrate: None,
             keyframe_distance: None,
+            vvc_speed: VvcSpeed::default(),
             render_at_max_depth: false,
             max_render_quality: false,
             audio: AudioSettings::default(),
@@ -1144,6 +1222,32 @@ fn default_crf() -> f32 {
 }
 
 impl ExportSettings {
+    /// Whether the picture of this (SDR) export is coded with 8 bits per component, so that
+    /// [`ExportSettings::dither`] acts on it.
+    pub fn codes_8_bit(&self) -> bool {
+        use cfa4_dnx::Profile;
+        if self.format.is_mxf() && self.mxf_video_codec == MxfVideoCodec::Uyvy {
+            return true;
+        }
+        match self.video_format() {
+            Format::H264
+            | Format::Hevc
+            | Format::Av1
+            | Format::WebM
+            | Format::Mjpeg
+            | Format::Dv
+            | Format::Mpeg2
+            | Format::PngSequence
+            | Format::TiffSequence
+            | Format::BmpSequence
+            | Format::JpegSequence
+            | Format::TgaSequence
+            | Format::Gif => true,
+            Format::DnxHr => !matches!(dnx_profile(&self.dnx_profile), Profile::Hqx | Profile::Hd1235 | Profile::Hd1241 | Profile::Hd1250),
+            _ => false,
+        }
+    }
+
     /// A DVD-Video export with soft 3:2 pulldown ([`ExportSettings::dvd_pulldown`] is `soft`).
     pub(crate) fn dvd_soft_pulldown(&self) -> bool {
         self.dvd_pulldown.trim() == "soft"
@@ -1216,6 +1320,14 @@ impl ExportSettings {
             return Err(ExportError::Unsupported(
                 "password encryption (encryptionPasswordFile) covers single-file exports; HLS, DCP and IMF write a set of files".into(),
             ));
+        }
+        if self.cenc.is_some() {
+            if !self.format.is_h26x() {
+                return Err(ExportError::Unsupported("CENC encryption (cencKeyFile) covers H.264 and H.265 MP4 exports only".into()));
+            }
+            if self.has_audio() && self.audio_codec() != AudioCodec::Aac {
+                return Err(ExportError::Unsupported("CENC encryption (cencKeyFile) needs AAC audio, or audio switched off".into()));
+            }
         }
         if let Some(range) = self.range {
             validate_range(range)?;
@@ -1295,6 +1407,9 @@ impl ExportSettings {
         }
         if self.format == Format::Hevc && self.bitrate_mode == BitrateMode::Vbr2Pass {
             return Err(ExportError::Unsupported("H.265 export has no two-pass mode: choose CBR or VBR, 1 pass".into()));
+        }
+        if self.format == Format::Vvc && self.bitrate_mode == BitrateMode::Vbr2Pass {
+            return Err(ExportError::Unsupported("H.266 export has no two-pass mode: choose CBR, VBR (1 pass) or constant quality".into()));
         }
         if self.format.is_mxf() && self.mxf_video_codec == MxfVideoCodec::D10 {
             if self.format == Format::MxfOpAtom {
@@ -1405,9 +1520,24 @@ impl ExportSettings {
             if self.dvd_subtitles && (self.format != Format::Mpeg2 || Mpeg2Container::from_name(&self.mpeg2_container) != Some(Mpeg2Container::Dvd)) {
                 return Err(ExportError::Unsupported("DVD subtitles (dvdSubtitles) need the DVD-Video container (mpeg2Container dvd)".into()));
             }
+            if self.bd_subtitles && (self.format != Format::Mpeg2 || Mpeg2Container::from_name(&self.mpeg2_container) != Some(Mpeg2Container::Bdmv)) {
+                return Err(ExportError::Unsupported("Blu-ray subtitles (bdSubtitles) need the Blu-ray container (mpeg2Container bdmv)".into()));
+            }
+            let bd_lang = self.bd_subtitle_language.trim();
+            if !bd_lang.is_empty() && !(bd_lang.len() == 3 && bd_lang.bytes().all(|b| b.is_ascii_lowercase())) {
+                return Err(ExportError::Unsupported(format!("bdSubtitleLanguage {bd_lang:?}: three lowercase letters (ISO 639-2), for example eng")));
+            }
             let lang = self.dvd_subtitle_language.trim();
             if !lang.is_empty() && !(lang.len() == 2 && lang.bytes().all(|b| b.is_ascii_lowercase())) {
                 return Err(ExportError::Unsupported(format!("dvdSubtitleLanguage {lang:?}: two lowercase letters (ISO 639-1), for example en")));
+            }
+            if !self.dvd_titles.is_empty() {
+                if self.format != Format::Mpeg2 || Mpeg2Container::from_name(&self.mpeg2_container) != Some(Mpeg2Container::Dvd) {
+                    return Err(ExportError::Unsupported("DVD titles (dvdTitles) need the DVD-Video container (mpeg2Container dvd)".into()));
+                }
+                if self.dvd_titles.len() > cfa4_dvd::MAX_TITLES - 1 {
+                    return Err(ExportError::Unsupported(format!("dvdTitles: a disc holds at most {} titles", cfa4_dvd::MAX_TITLES)));
+                }
             }
             if self.format == Format::Mpeg2 && self.dvd_menu.is_some() && Mpeg2Container::from_name(&self.mpeg2_container) != Some(Mpeg2Container::Dvd) {
                 return Err(ExportError::Unsupported("a DVD menu needs the DVD-Video container (mpeg2Container dvd)".into()));
@@ -3810,6 +3940,9 @@ pub fn export(project: &Arc<Project>, seq: ItemId, settings: &ExportSettings, so
             return Err(ExportError::Unsupported(format!("AS-02: version {} names a sequence that does not exist", i + 2)));
         }
     }
+    if !settings.dvd_titles.is_empty() {
+        return export_dvd_titles(project, seq, settings, &one);
+    }
     if let Some(plan) = as02_plan(project, seq, settings)? {
         return export_shared_bundle(plan, settings, &one);
     }
@@ -3826,6 +3959,54 @@ pub fn export(project: &Arc<Project>, seq: ItemId, settings: &ExportSettings, so
         report.seconds += r.seconds;
         report.extra_files.extend(r.extra_files);
     }
+    Ok(report)
+}
+
+/// A DVD-Video disc with several titles (`dvdTitles`): each sequence is exported as one title set
+/// into a staged VOB, then the disc is written with `cfa4-dvd`.
+fn export_dvd_titles(project: &Project, seq: ItemId, settings: &ExportSettings, one: &dyn Fn(ItemId, &ExportSettings) -> Result<Report>) -> Result<Report> {
+    let ids: Vec<ItemId> = std::iter::once(seq).chain(settings.dvd_titles.iter().map(|i| ItemId(*i))).collect();
+    for (i, id) in ids.iter().enumerate() {
+        if project.sequence(*id).is_none() {
+            return Err(ExportError::Unsupported(format!("DVD title {} names a sequence that does not exist", i + 1)));
+        }
+    }
+    let collect = dvd_titles::Collect::new();
+    let mut report: Option<Report> = None;
+    for (i, id) in ids.iter().enumerate() {
+        let mut s = settings.clone();
+        s.dvd_titles.clear();
+        s.dvd_menu = None;
+        s.dvd_title = i as u32 + 1;
+        s.dvd_collect = collect.clone();
+        if i > 0 {
+            s.range = None;
+        }
+        let r = one(*id, &s);
+        match (r, report.as_mut()) {
+            (Err(e), _) => {
+                dvd_titles::remove_staged(&collect);
+                return Err(e);
+            }
+            (Ok(r), None) => report = Some(r),
+            (Ok(r), Some(total)) => {
+                total.frames += r.frames;
+                total.seconds += r.seconds;
+                total.extra_files.extend(r.extra_files);
+            }
+        }
+    }
+    let mut report = report.ok_or_else(|| ExportError::Encode("internal: no DVD title was exported".into()))?;
+    let staged = collect.take();
+    let names: Vec<String> = ids.iter().map(|id| project.item(*id).map(|i| i.name.clone()).unwrap_or_default()).collect();
+    let dir = std::path::PathBuf::from(&settings.path);
+    let authored = dvd_titles::write_disc(&dir, &staged, &names, settings.dvd_menu.as_ref());
+    // the staged VOBs are gone whether or not authoring worked
+    for t in &staged {
+        let _ = std::fs::remove_file(&t.vob);
+    }
+    authored?;
+    report.bytes = dvd_titles::folder_bytes(&dir.join("VIDEO_TS"));
     Ok(report)
 }
 
@@ -4083,9 +4264,13 @@ mod audio_copy_bitstream_tests;
 #[cfg(test)]
 mod audio_copy_tests;
 #[cfg(test)]
+mod boundary_reencode_mkv_tests;
+#[cfg(test)]
 mod boundary_reencode_tests;
 #[cfg(test)]
 mod dcp_tests;
+#[cfg(test)]
+mod dither_tests;
 #[cfg(test)]
 mod imf_tests;
 #[cfg(test)]
@@ -4126,6 +4311,8 @@ mod hdr_tests;
 
 #[cfg(test)]
 mod deep_sdr_tests;
+#[cfg(test)]
+mod render_graph_flag_tests;
 
 #[cfg(test)]
 mod convert_tests {

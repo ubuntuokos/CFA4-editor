@@ -81,6 +81,8 @@ DETAIL_GROUPS = {
     "MainClosedCaption": ("subtitle", "Subtitle"),
     "ClosedSubtitle": ("subtitle", "Subtitle"),
 }
+# the engine takes at most this many KDM files per validation (dcp.validate)
+KDM_LIMIT = 64
 CERT_ROLES = {"signer": N_("Signer"), "intermediate": N_("Intermediate"), "root": N_("Root")}
 # worst first: the findings table lists what needs attention before what passed
 STATUS_ORDER = ("FAIL", "WARNING", "UNCHECKED", "INTERRUPTED", "SKIPPED", "NOT_APPLICABLE", "PASS")
@@ -161,11 +163,32 @@ class DcpValidationDialog(QDialog):
         self.cancel_button.setEnabled(False)
         self.cancel_button.clicked.connect(self.cancel_check)
 
+        # DCP-33: Key Delivery Messages and the target device certificate. Only their public part is read
+        # (the engine never takes a private key); nothing is stored beyond these paths.
+        self.kdms: list[str] = []
+        self.recipient_certificate = ""
+        self.kdm_button = QPushButton(tr("KDM…"), self)
+        self.kdm_button.setObjectName("dcpval.kdm")
+        self.kdm_button.clicked.connect(self._choose_kdms)
+        self.certificate_button = QPushButton(tr("Target certificate…"), self)
+        self.certificate_button.setObjectName("dcpval.certificate")
+        self.certificate_button.clicked.connect(self._choose_certificate)
+        self.kdm_clear = QPushButton(tr("Clear"), self)
+        self.kdm_clear.setObjectName("dcpval.kdmClear")
+        self.kdm_clear.clicked.connect(self._clear_kdms)
+        self.kdm_label = QLabel(self)
+        self.kdm_label.setObjectName("dcpval.kdmLabel")
+        self._kdm_items: dict[str, QTreeWidgetItem] = {}
+
         self.verdict = QLabel(self)
         self.verdict.setObjectName("dcpval.verdict")
         self.summary = QLabel(self)
         self.summary.setObjectName("dcpval.summary")
         self.summary.setWordWrap(True)
+        # the engine's messages and evidence stay English (stable, comparable reports); say so (DCP-28)
+        self.detail_note = QLabel(tr("The details of a finding are shown in English."), self)
+        self.detail_note.setObjectName("dcpval.detailNote")
+        self.detail_note.setWordWrap(True)
 
         self.findings = QTableWidget(0, 6, self)
         self.findings.setObjectName("dcpval.findings")
@@ -178,9 +201,9 @@ class DcpValidationDialog(QDialog):
         self.findings.horizontalHeader().setStretchLastSection(True)
         self.findings.setWordWrap(True)
 
-        self.rules = QTableWidget(0, 3, self)
+        self.rules = QTableWidget(0, 4, self)
         self.rules.setObjectName("dcpval.rules")
-        self.rules.setHorizontalHeaderLabels([tr("Rule"), tr("Required"), tr("Result")])
+        self.rules.setHorizontalHeaderLabels([tr("Rule"), tr("Title"), tr("Required"), tr("Result")])
         self.rules.setEditTriggers(QAbstractItemView.EditTrigger.NoEditTriggers)
         self.rules.horizontalHeader().setStretchLastSection(True)
 
@@ -253,6 +276,11 @@ class DcpValidationDialog(QDialog):
         top.addWidget(self.profile)
         top.addWidget(self.run_button)
         top.addWidget(self.cancel_button)
+        kdm_row = QHBoxLayout()
+        kdm_row.addWidget(self.kdm_button)
+        kdm_row.addWidget(self.certificate_button)
+        kdm_row.addWidget(self.kdm_clear)
+        kdm_row.addWidget(self.kdm_label, 1)
         bottom = QHBoxLayout()
         bottom.addWidget(self.message, 1)
         bottom.addWidget(self.repair_button)
@@ -262,8 +290,10 @@ class DcpValidationDialog(QDialog):
         bottom.addWidget(close)
         layout = QVBoxLayout(self)
         layout.addLayout(top)
+        layout.addLayout(kdm_row)
         layout.addWidget(self.verdict)
         layout.addWidget(self.summary)
+        layout.addWidget(self.detail_note)
         layout.addWidget(self.tabs, 1)
         layout.addLayout(bottom)
         self.resize(1000, 700)
@@ -271,6 +301,8 @@ class DcpValidationDialog(QDialog):
         self._poll = QTimer(self, interval=JOB_POLL_MS)
         self._poll.timeout.connect(self._poll_job)
         self._profiles_loaded = False
+        self._rule_titles: dict[str, str] = {}
+        self._update_kdm_label()
 
     # ----- opening -----
     def open_for(self, root: str | None = None) -> None:
@@ -298,7 +330,10 @@ class DcpValidationDialog(QDialog):
         self.profile.clear()
         for p in profiles:
             if isinstance(p, dict):
-                self.profile.addItem(f"{p.get('title', p.get('id'))} (v{p.get('version')})", p.get("id"))
+                self.profile.addItem(f"{tr(str(p.get('title', p.get('id'))))} (v{p.get('version')})", p.get("id"))
+                for r in p.get("rules") or []:
+                    if isinstance(r, dict) and r.get("rule") and r.get("title"):
+                        self._rule_titles[str(r["rule"])] = str(r["title"])
         index = self.profile.findData(keep) if keep else -1
         self.profile.setCurrentIndex(max(index, 0))
 
@@ -306,6 +341,39 @@ class DcpValidationDialog(QDialog):
         path = QFileDialog.getExistingDirectory(self, tr("DCP folder"), self.folder.text() or os.path.expanduser("~"))
         if path:
             self.folder.setText(path)
+
+    def _choose_kdms(self) -> None:
+        start = os.path.dirname(self.kdms[0]) if self.kdms else (self.folder.text() or os.path.expanduser("~"))
+        paths, _filter = QFileDialog.getOpenFileNames(
+            self, tr("Choose the KDM files"), start, tr("KDM files (*.xml);;All files (*)")
+        )
+        if paths:
+            self.kdms = list(paths)[:KDM_LIMIT]
+            self._update_kdm_label()
+
+    def _choose_certificate(self) -> None:
+        start = os.path.dirname(self.recipient_certificate) if self.recipient_certificate else os.path.expanduser("~")
+        path, _filter = QFileDialog.getOpenFileName(
+            self,
+            tr("Choose the target device certificate"),
+            start,
+            tr("Certificates (*.pem *.crt *.cer *.der);;All files (*)"),
+        )
+        if path:
+            self.recipient_certificate = path
+            self._update_kdm_label()
+
+    def _clear_kdms(self) -> None:
+        self.kdms = []
+        self.recipient_certificate = ""
+        self._update_kdm_label()
+
+    def _update_kdm_label(self) -> None:
+        parts = [fmt("KDM files: {n}", n=len(self.kdms))] if self.kdms else [tr("No KDM selected")]
+        if self.recipient_certificate:
+            parts.append(fmt("Target certificate: {name}", name=os.path.basename(self.recipient_certificate)))
+        self.kdm_label.setText(" · ".join(parts))
+        self.kdm_clear.setEnabled(bool(self.kdms or self.recipient_certificate))
 
     def _show_error(self, message: str) -> None:
         self.message.setText(str(message))
@@ -345,6 +413,10 @@ class DcpValidationDialog(QDialog):
         profile = self.profile.currentData()
         if profile:
             params["profile"] = profile
+        if self.kdms:
+            params["kdm"] = list(self.kdms)
+        if self.recipient_certificate:
+            params["recipientCertificate"] = self.recipient_certificate
         self.engine.execute(
             "dcp.validate", params, on_reply=self._current(self._on_started), on_error=self._current(self._run_failed)
         )
@@ -361,6 +433,7 @@ class DcpValidationDialog(QDialog):
         for tree in (self.package, self.composition, self.details, self.security):
             tree.clear()
         self._package_items = {}
+        self._kdm_items = {}
         self._asset_paths = {}
         self.text.clear()
         self.message.setText("")
@@ -519,6 +592,7 @@ class DcpValidationDialog(QDialog):
         for tree in (self.package, self.composition, self.details, self.security):
             tree.clear()
         self._package_items = {}
+        self._kdm_items = {}
         self._asset_paths = {
             str(f["id"]): str(f["path"]) for f in result.get("files") or [] if isinstance(f, dict) and f.get("id") and f.get("path")
         }
@@ -526,6 +600,7 @@ class DcpValidationDialog(QDialog):
         self._show_compositions(result.get("compositions"))
         self._show_details(result.get("compositions"))
         self._show_security(result.get("security"))
+        self._show_kdm(self.report.get("findings"))
 
     def _show_package(self, info: dict[str, Any]) -> None:
         amap = info.get("assetMap") or {}
@@ -625,6 +700,32 @@ class DcpValidationDialog(QDialog):
         encrypted.setExpanded(True)
         self.security.resizeColumnToContents(0)
 
+    def _show_kdm(self, findings: Any) -> None:
+        """The results of ``DCP.KDM.*`` (DCP-33), by KDM file; none when the profile has no KDM rule."""
+        rows = [f for f in sorted_findings(findings) if str(f.get("rule") or "").startswith("DCP.KDM.")]
+        if not rows:
+            return
+        group = _node(self.security, tr("KDM checks"))
+        files: dict[str, QTreeWidgetItem] = {}
+        for f in sorted(rows, key=lambda r: str(r.get("rule"))):
+            loc = f.get("location")
+            name = str(loc.get("file") or "") if isinstance(loc, dict) else ""
+            if name not in files:
+                files[name] = _node(group, name or tr("All KDMs"))
+                if name:
+                    self._kdm_items[name] = files[name]
+            status = str(f.get("status") or "")
+            title = self._rule_title(f.get("rule")) or str(f.get("rule") or "")
+            label = f"{f.get('rule')}  {title}" if title != str(f.get("rule")) else title
+            row = _node(files[name], label, tr(STATUSES.get(status, status)))
+            if status in COLORS:
+                row.setForeground(1, QColor(COLORS[status]))
+            _node(row, f.get("message"))
+        group.setExpanded(True)
+        for item in files.values():
+            item.setExpanded(True)
+        self.security.resizeColumnToContents(0)
+
     def _show_chain(self, parent: QTreeWidgetItem, c: dict[str, Any]) -> None:
         """One signed document: whether its signature verifies, then the certificates signer first."""
         if c.get("error"):
@@ -663,6 +764,13 @@ class DcpValidationDialog(QDialog):
         if item is None:
             return
         path = item.text().split(" › ")[0].split(" (")[0]
+        kdm = self._kdm_items.get(path)
+        if kdm is not None:
+            # a KDM is not part of the package: its results are on the Security tab
+            self.tabs.setCurrentWidget(self.security)
+            self.security.setCurrentItem(kdm)
+            self.security.scrollToItem(kdm)
+            return
         target = self._package_items.get(path)
         if target is None:
             # a finding that names only an asset id (``location.asset``): the asset map knows its file
@@ -684,7 +792,7 @@ class DcpValidationDialog(QDialog):
                 location_text(f.get("location")),
                 str(f.get("message") or ""),
                 str(f.get("evidence") or ""),
-                str(f.get("remedy") or ""),
+                tr(str(f["remedy"])) if f.get("remedy") else "",
             ]
             for col, text in enumerate(cells):
                 item = QTableWidgetItem(text)
@@ -692,6 +800,12 @@ class DcpValidationDialog(QDialog):
                     item.setForeground(QColor(COLORS[status]))
                 self.findings.setItem(row, col, item)
         self.findings.resizeColumnsToContents()
+
+    def _rule_title(self, rule: Any) -> str:
+        """The rule's catalogue title in the interface language; the English text when the catalog
+        lacks it, empty for a rule the engine sent no title for (DCP-28)."""
+        title = self._rule_titles.get(str(rule))
+        return tr(title) if title else ""
 
     def _show_rules(self, profile: Any, findings: Any) -> None:
         """The rules of the profile with their worst result, so Unchecked and Skipped rules stay
@@ -711,15 +825,17 @@ class DcpValidationDialog(QDialog):
             for row, r in enumerate(names):
                 status = worst.get(str(r.get("rule")), "")
                 self.rules.setItem(row, 0, QTableWidgetItem(str(r.get("rule") or "")))
-                self.rules.setItem(row, 1, QTableWidgetItem(tr("Yes") if r.get("required") else tr("No")))
-                self.rules.setItem(row, 2, QTableWidgetItem(tr(STATUSES.get(status, status))))
+                self.rules.setItem(row, 1, QTableWidgetItem(self._rule_title(r.get("rule"))))
+                self.rules.setItem(row, 2, QTableWidgetItem(tr("Yes") if r.get("required") else tr("No")))
+                self.rules.setItem(row, 3, QTableWidgetItem(tr(STATUSES.get(status, status))))
         else:
             # the report names the profile, not its rules: list what the findings cover
             self.rules.setRowCount(len(worst))
             for row, (rule, status) in enumerate(sorted(worst.items())):
                 self.rules.setItem(row, 0, QTableWidgetItem(rule))
-                self.rules.setItem(row, 1, QTableWidgetItem(""))
-                self.rules.setItem(row, 2, QTableWidgetItem(tr(STATUSES.get(status, status))))
+                self.rules.setItem(row, 1, QTableWidgetItem(self._rule_title(rule)))
+                self.rules.setItem(row, 2, QTableWidgetItem(""))
+                self.rules.setItem(row, 3, QTableWidgetItem(tr(STATUSES.get(status, status))))
         self.rules.resizeColumnsToContents()
 
     # ----- saving -----

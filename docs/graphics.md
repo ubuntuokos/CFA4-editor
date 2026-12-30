@@ -118,12 +118,15 @@ Timecode and Clip Name effects also draw with the text engine.
 | `graphics.resetAllParameters` | Reset All Parameters | `layers` (default: the selected layers, else all) — appearance, text formatting and transform back to defaults; text, shape and geometry kept |
 | `graphics.resetDuration` | Reset Duration | `seconds` (5), limited by the next clip on the track |
 | `graphics.list` | (query) | `clip` — layers with names, kinds, text, `textType` (point / paragraph), `box`, `overflow` (the box hides text), position, anchor, scale and on-canvas quads |
+| `graphics.describe` | (query) | `clip` — the whole scene: every layer with its `uid`, all parameters (type, value, default, options) and keyframes, group, pin, styles and media reference, plus the clip's template link; refused above 4 MiB |
 | `fonts.list` | (query) | `system` (scan system font folders, default true) — families and styles |
 
 Without `clip`, commands use the selected graphic clip, else the topmost graphic clip under the
 playhead. Without `layer`, they use the selected layer, else the front one. New graphic clips are
 placed at the playhead on the first video track above the clips there that is free for the
 duration (a track is added if needed).
+
+**Layer ids.** Every layer has a stable `uid`. A command that takes `layer` (position or name) also takes `uid`, and one that takes `layers` also takes `uids`; an unknown id is an error. The creating commands (`graphics.newText`, `newShape`, `newMedia`, `newCamera`, `group`) return the new `uid`, and inside `plan.prepare` they accept a `ref` name that a later step of the same plan passes as `uid`. The `ref` is not saved with the project.
 
 ## Program monitor
 
@@ -225,7 +228,8 @@ explicit values and keyframes are retained and scaled.
 packages): Install refuses `.mogrt` paths without opening them, and the reader rejects ZIP
 archives. Built-in templates are original designs made for CFA4 in code (no image, font or
 template files): lower thirds (Slab, Rule, Ticker crawl), titles (Centered, Boxed), end credits
-(Roll) and callouts (Pointer, Tag), with the bundled Inter font. Thumbnails are rendered by the
+(Roll), callouts (Pointer, Tag) and explainer scenes (Process, Comparison, Timeline, Big Number,
+List, Architecture; see [`explainer.md`](explainer.md#templates)), with the bundled Inter font. Thumbnails are rendered by the
 engine at runtime.
 
 | Command | Menu | Params |
@@ -238,6 +242,23 @@ engine at runtime.
 | `graphics.template.remove` | Browse tab | `template` (user templates) |
 | `graphics.template.set` / `graphics.template.controls` | Essential Graphics ▸ Edit | `clip`, `control`, `value` / `values` |
 | `graphics.template.thumbnail` | (query) | `template`, `width`, `path` (PNG) |
+| `graphics.template.update` | Essential Graphics ▸ Update From Template | `clip`, `dryRun` — the template's current content; hand-made changes stay |
+| `graphics.template.resetValue` | Essential Graphics ▸ ↺ / Back to Template Value | `clip`, `uid`, `params` |
+| `graphics.regenerate.apply` | (agent) | `clip`, `layers` (the whole scene), `take`, `dryRun`; without `clip` creates the graphic (`name`, `seconds`, `time`, `track`) |
+
+**Hand-made changes.** A graphic made by a template or by `graphics.regenerate.apply` records a fingerprint of every value the generator wrote. An update is a three-way merge of that record, the clip and the new content:
+
+| Situation | Result |
+|---|---|
+| value unchanged by hand | the new value |
+| changed by hand, the new content has the old value | the hand-made value |
+| changed by hand, the new content changed it too | the hand-made value, listed in `conflicts` |
+| layer deleted by hand | stays deleted |
+| layer added by hand | untouched |
+| layer dropped by the new content, unchanged | removed |
+| layer dropped by the new content, changed | kept, listed in `conflicts` |
+
+A keyframed parameter is one value. A conflict is overwritten only when `take` names it (`{"uid":n,"params":["size"]}`; `"layer"` removes a changed layer). `dryRun` returns the same `changes`, `conflicts`, `added` and `removed` without changing anything. `graphics.describe` marks each generated layer and lists its `manual` values. Graphics made before this record was kept are refused: apply the template again. Credits pages keep their own refresh (`graphics.credits.refresh`).
 
 User templates live in `<data dir>/Graphics Templates/`.
 
@@ -278,7 +299,17 @@ Appearance › Fill Type › Linear Gradient paints the shape or the text with a
 Start to Gradient End. Stops are blended in linear light. The angle is degrees clockwise on
 screen; 0° runs left to right across the layer's own bounds, and the ramp turns with the layer.
 `graphics.set` accepts `fill_kind` (`solid` or `linear gradient`), `gradient_start`,
-`gradient_end` and `gradient_angle`. A per-character fill colour still paints those characters
+`gradient_end` and `gradient_angle`.
+
+A ramp can also have 2 to 32 colour stops (`gradient_stops`, project schema 34): a list of
+`[position, r, g, b, a]` with every number in 0–1, returned sorted by position. When it is empty
+the ramp is the two colours above (which can be keyframed; stops cannot). A list with any bad
+stop, one stop or more than 32 is refused as a whole. In Essential Graphics ▸ Appearance the
+ramp is a bar: click it to add a stop, drag a handle to move it (Esc takes the drag back),
+double-click or Enter for its colour, Delete to remove it, arrows to move it by 1 % (Shift:
+0.1 %), Page Up/Down to select another stop.
+
+A per-character fill colour still paints those characters
 as a solid; the rest of the text keeps the ramp. A singular layer transform falls back to the
 solid fill colour.
 
@@ -303,6 +334,48 @@ measured against the stroke instead. Gradient fills are measured at both ends; d
 counted. The check works on the graphic's canvas before the clip's Motion. Result: `ok`,
 `checked` (text layers), `count`, `counts` per kind and `issues` (`kind`, `title`, `time`, `clip`,
 `layer`, `name`, `contrast`, `needed`); `markers: false` only reports.
+
+### Layout checks and the frame sheet
+
+The check also looks at each graphic clip at its start, the end of its responsive intro, its middle,
+the start of its outro and its last frame, and reports each problem once, at the first of those times
+(`at`, with the layer's `uid`):
+
+| kind | found when |
+|---|---|
+| `offFrame` | a visible layer is partly or wholly outside the frame. Not reported while it slides in or out (responsive intro / outro; without them, an animated layer is judged at the middle only), for rolls and crawls, or for a shape or picture that covers the whole frame |
+| `textOverflow` | paragraph text does not fit its box |
+| `textOverlap` | the boxes of two visible text layers overlap |
+| `missingFont` | the font family is not installed |
+| `missingMedia` | a picture layer's item is gone or cannot be read |
+
+Findings are warnings: nothing is changed or blocked, apart from the markers as before.
+
+`graphics.frameSheet {clip? | range, times? | count, columns?, tileWidth?, path?, background?}`
+writes one PNG with the frames as the Program monitor renders them, each with its timecode below
+(at most 64 frames and 8192×8192 pixels). Without `times`, `count` or `range` a clip is shown at the
+five times above. With `background: true` it is a job that `jobs.cancel` stops between frames.
+
+The built-in text guide "Write and check a graphic scene" is added with
+`creative.skill.import {"builtin": "graphics-scene"}` and then follows the usual skill review and release.
+
+## Lines, arrows and connectors
+
+A shape layer of kind `line` is an open polyline (2 to 64 points, layer pixels) with `line_width`,
+`start_cap` / `end_cap` (none, arrow, circle) and `route` (straight, elbow: a two-point line turns
+at right angles). Its outline takes the usual fill, strokes, shadow, glow and reveal; the fill
+colour is the line's colour. An end may be tied to a text, shape or media layer of the same graphic
+(never to a line, so ties cannot form a circle): it sits on the middle of a named or the nearest
+edge of that layer's box, after pins, groups and the camera, so it follows the target as it moves.
+Deleting the target leaves the end where it was.
+
+* `graphics.newLine {points?, width?, startCap?, endCap?, route?, from?, to?, fromSide?, toSide?, clip?}`
+* `graphics.connect {clip?, uid (the line), from?, to?, fromSide?, toSide?}`
+* `graphics.disconnect {clip?, uid, end?: start|end|both, point?}`
+
+`points` and `point` are graphic canvas pixels. In the Program monitor a selected line shows a
+handle on each end: drop it on a layer to tie it, anywhere else to free it. The project stores the
+ties in the layer's `connect` field; projects without lines are unchanged.
 
 ## Not yet
 

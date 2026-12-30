@@ -1,6 +1,6 @@
 # DCP validation – development dependencies
 
-Plan: [CFA4-DCP-VALIDATION-001](../plans/DCP-VALIDATION-2026-10-27.md). Audits:
+Plan: [CFA4-DCP-VALIDATION-001](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/DCP-VALIDATION-2026-10-27.md). Audits:
 [DCP-00 capability audit](../audit/DCP-00-CAPABILITY-AUDIT-2026-10-27.md),
 [DCP-01 source and licence audit](../audit/DCP-01-SOURCE-LICENSE-AUDIT-2026-10-27.md).
 
@@ -127,6 +127,8 @@ validity, thumbprints, ST 430-2 problem), whether the signature verifies (`signa
 and why the chain does not keep ST 430-2 6.2 (`chainProblem`). A document whose chain cannot be read gets an
 `error` and no certificates. Whether the root is trusted is not decided (`DCP.SIG.002` is the check).
 
+`dcp.drive.scan {root, image?}` (ISDCF-07) checks a mounted delivery drive against ISDCF Doc 3, schema `cfa4-dcp-drive/1`: the asset maps found by the Doc 3 7.3 algorithm (`maps`), asset map references that leave their directory, files other users cannot read (`findings`, `DRIVE.*`), and with `image` (a disk image or block device, opened read-only) the partition table, file system, inode size and the 2 TB limit. It never writes; the commands that format a drive are only shown (`device.formatCommands`).
+
 Qt6 (DCP-23): after a check the window reads `dcp.package.info` and fills the **Package** (asset map, files with
 their state), **Composition** (reels, assets, markers) and **Security** (signed documents, encrypted assets by
 KeyId) tabs; double-clicking (or Enter on) a finding that names a file or an asset id shows it in the Package tree;
@@ -175,19 +177,120 @@ proposes: `modifiesPackage` is always `false`, and the original package is never
 in `crates/dcp-validate/src/repair.rs`; applying a repair to a project or an approved working copy is not
 part of this step.
 
-## Linux packages (DCP-18)
+## Interface language (DCP-28)
 
-The `.deb`, the Flatpak and the AppImage all ship `cfa4-cli`, the engine that serves `dcp.validate*`,
-`dcp.repair.plan` and the export checks, so the native validator (`cfa4-dcp-validate`, pure Rust) works in
-every package with no extra step. Nothing in the packages bundles Ruby, gems or the reference engine
-(dcp_inspect): that stays the optional, user-installed `scripts/dev/setup-dcp-inspect.sh` setup, which keeps
-its own gems in `~/.cache/cfa4/dcp-inspect` and never touches system or global gems. The Flatpak sandbox has
-no Ruby either, so the reference engine is available there only through a host-side install that CFA4 is
-pointed to; without it the validator reports the engine as unavailable and the native result stands.
+The Qt window translates what it can name by a stable English text: its own labels, the **rule titles** (the
+`title` of every rule in `crates/dcp-validate/src/rules.rs`, sent by `dcp.validate.profiles` next to each rule of
+a profile and shown in the Rules tab's **Title** column) and the **profile names**. A text without a catalogue
+entry shows in English; nothing fails. The finding's `message` and `evidence` are built from the checked values,
+and the saved reports (JSON, Markdown, HTML) keep the English text so that they compare across machines and
+languages; the window says so ("The details of a finding are shown in English.").
 
-Flatpak permissions that matter for DCPs: `--filesystem=home`, `/media`, `/run/media` and `/mnt` (exports and
-imported packages live there; a DCP on an external drive is reachable) and **no** network and no host-wide
-filesystem access. `packaging/linux/test_dcp_validation.py` checks these rules statically.
+Every rule title and profile name is a required key of `i18n/required/CFA4-DCP-VALIDATION-001.keys`, so all 32
+full catalogues must translate it (`python/tests/test_i18n_complete.py`, owner decisions 2026-12-19 and 2026-12-21).
+`cargo test -p cfa4-dcp-validate` fails when a rule title or profile name is not in that list (a new or reworded rule
+needs its key and its 32 translations in the same PR), and `python/tests/test_dcp_translations.py` checks every literal
+of `panels/dcp_validation.py` in every catalogue. A finding's own `remedy` is passed through `tr()` too, so a remedy
+text added to the engine is translated once it is in the catalogues.
+
+## Language values (DCP-29)
+
+`DCP.LANG.001` checks the **syntax** of every `Language` value the native pass has already read: the reel assets
+of each composition playlist and the subtitle documents (`DCP.SUB.001` reads them; no document is read twice). A
+value must be a well-formed language tag of RFC 5646 (BCP 47), case ignored: a two or three letter language
+(plus up to three extended language subtags), an optional script, region, variants, extensions and a private use
+part, separated by `-`. A wrong value (`english`, `en_US`, `e`, empty, `en--US`, `123`, white space) is a **warning**
+with the value and the reason; one finding for each different wrong value, with the number of places. At most 64
+bytes of a value are examined and shown, and at most 200 different values get a finding of their own. The
+registry (IANA) is not checked, and the grandfathered tags are not accepted. A missing `Language` is the other
+rules' business (a subtitle document without one is `DCP.RDD52.010`'s). The subtitle `Language` element is an
+`xs:language` (SMPTE ST 428-7:2014 section 5.7), which is looser than a language tag; the rule is the stricter
+language-tag reading (R0.1). It is an optional rule of `smpte-cinema` 5, `interop-cinema` 4,
+`subtitle-accessibility` 2 and `delivery-preflight` 5; older versions are unchanged.
+
+## Key Delivery Messages (DCP-31, DCP-32)
+
+`cfa4_dcp::kdm_public::read_public` reads the **public part** of a KDM and checks its XML signature **without any
+key**: the message id, the composition, the validity window, the `KeyIdList`, the `Recipient` and the number of
+`EncryptedKey` blocks (their content is never read), so no key material can reach a result, a log line or a report.
+`DCP.KDM.001` to `007` use it; they belong to the built-in profile `kdm-delivery` (version 1) and to no other,
+so the other profiles and their reports are unchanged. `dcp.validate` takes `kdm` (a path or a list of paths,
+at most 64), `recipientCertificate` (PEM or DER) and `at` (an RFC 3339 time; the time of the run when absent).
+Without a KDM every KDM rule is `SKIPPED` ("no KDM was given"), never `PASS`.
+
+| Rule | Checks | Result when it does not hold |
+|---|---|---|
+| `DCP.KDM.001` | well-formed, names a composition, a readable validity window, key ids and an encrypted key block | FAIL |
+| `DCP.KDM.002` | the signature verifies and covers both authenticated parts | FAIL; WARNING when only the signer's chain breaks ST 430-2 (trust is not decided here) |
+| `DCP.KDM.003` | the validity window contains `at` | WARNING |
+| `DCP.KDM.004` | the KDM's composition is one of the package | FAIL |
+| `DCP.KDM.005` | the KDM has a key id for every encrypted track file of that composition | FAIL (the key id is named) |
+| `DCP.KDM.006` | the `Recipient` (issuer name and serial number) is the given target certificate | WARNING; `SKIPPED` without a certificate |
+| `DCP.KDM.007` | the KDM has no key id the composition does not use | informational (`PASS` with a message) |
+
+`DCP.KDM.006` compares issuer and serial number, not a thumbprint: the public part of a KDM does not carry one (only
+the encrypted blocks do; plan chapter 20.4, owner decision 2026-12-28). The KDM is named in a finding by its file
+name and SHA-256 and the time of the check. A KDM's own decryption (`dcp.loadKdm`) is another project's and is
+unchanged. The titles of the rules and of the profile (`KDM Delivery`) are in
+`i18n/required/CFA4-DCP-VALIDATION-001-kdm.keys` and in all 32 full catalogues.
+
+## Linux packages (DCP-18, DCP-30)
+
+The `.deb` and the tarball both ship `cfa4-cli`, the engine that serves `dcp.validate*`,
+`dcp.repair.*`, `dcp.package.info` and the export checks, so the native validator (`cfa4-dcp-validate`, pure
+Rust) works in every package with no extra step.
+
+**Decision D3 (CFA4-DCP-VALIDATION-001 chapter 19, owner-approved 2026-12-23): the reference engine is not
+part of any package.** dcp_inspect, Ruby, its gems and asdcplib are not bundled, not built and not
+installed by a package script, and nothing writes into the system's or the user's global gem
+environment. The reasons: dcp_inspect is a Ruby program with gems and a native asdcplib dependency, which the
+rule on non-Rust components (R5.4) allows only outside the editor process and with a measured, documented
+reason; bundling it would add a second runtime and its licence and security review to every format for a
+tool that is a *reference for comparison*, not part of the product. It stays the optional,
+user-installed `scripts/dev/setup-dcp-inspect.sh` setup, which keeps its own gems in
+`~/.cache/cfa4/dcp-inspect`. Without it the validator reports the engine as
+unavailable (`DCP.REF.001`, Unchecked) and the native result stands.
+
+`packaging/linux/test_dcp_validation.py` checks the package rules statically.
+
+### Content inventory, DCP rows (L-16)
+
+The rows below are the DCP part of the package content inventory (`docs/plans/CFA4-FINAL-PLAN.md` L-16). The
+common inventory and the common release gate (L-18) belong to the packaging project; copy these rows into it
+when it exists (R1.10: only these rows).
+
+| Component | Package formats | Installed at | Permission | Test step |
+|---|---|---|---|---|
+| `cfa4-cli` (`dcp.validate*`, `dcp.package.info`, `dcp.repair.*`, `dcp.snapshot`, `dcp.manifest.verify`, `dcp.preflight`, `dcp.keys`) | .deb, tar.gz | the existing `cfa4-cli` path (`usr/bin/cfa4-cli`) | none | installed binary validates a synthetic package (`test_dcp_validation.py`, installed mode) |
+| Qt window and its translations | both | `usr/lib/cfa4/python/cfa4_qt/panels/dcp_validation.py`, `.../cfa4_qt/i18n/*.tsv` | none | installed mode: the window opens offscreen in `hu`, its title is translated |
+| Built-in profiles (`cfa4-dcp-profile/1`) | in the binary | none | none | installed mode: `dcp.validate.profiles` lists them |
+| Report, package, manifest and repair-log formats (`cfa4-dcp-report/1`, `cfa4-dcp-package/1`, `cfa4-dcp-manifest/1`, `cfa4-dcp-repair-log/1`) | in the binary | none | none | installed mode: the report names its schema |
+| dcp_inspect, Ruby, gems, asdcplib | **none (D3)** | none | none | the static negative tests, and the installed-mode scan of the tree, its SBOM and attribution files |
+
+### Installed-tree test (DCP-30, L-18 DCP rows)
+
+`packaging/linux/test_dcp_validation.py` has a second mode. With `CFA4_INSTALLED_ROOT=/path/to/tree` (the
+root of an installed or unpacked package: `usr/bin/cfa4-cli`, `usr/lib/cfa4/python`) it runs against the
+**installed** files; without it the mode is reported as skipped, loudly, never silently passed. It checks:
+
+1. a synthetic SMPTE package exported by the installed `cfa4-cli` (made in a temporary folder, never
+   committed, R6.4) validates with the `full-integrity` profile to a verdict that is not FAIL, and `dcp.validate.profiles` lists the nine built-in profiles;
+2. the same package with one byte changed in a sound MXF file is a FAIL (`DCP.PKL.004`, the hash), so the validator never reports success
+   for a package it could not verify;
+3. on a clean path with no reference engine and no Ruby, the report is the native backend's, complete: no
+   unchecked and no interrupted rule (`dcp.validate` runs the native validator only, so there is no
+   "engine unavailable" state to show; the optional reference engine is a separate, user-run comparison);
+4. the Qt window opens offscreen in `hu` and its title is the translated one (skipped with the reason when
+   PySide6 is not importable from the tree or the host);
+5. the tree has no file or folder named like dcp_inspect, Ruby, a gem or asdcplib, and no `.cdx.json`,
+   attribution or copyright file of it names them (the scan is skipped, with the reason, when the tree has none of
+   these files yet).
+
+`CFA4_INSTALLED_PYTHON` names the Python to use for step 4 (default: the one running the test).
+
+This step runs on a staged tree here; building and installing a real package of each format is the packaging
+project's release gate. When that gate does not run, the PR says so and `deferred-physical-tests.md` has a
+row for it (R1.15).
 
 ## Test data
 

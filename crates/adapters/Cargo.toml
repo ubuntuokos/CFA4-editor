@@ -1,0 +1,17 @@
+[package]
+name = "cfa4-adapters"
+description = "CFA4 Adapter Registry core (layer L1, CFA4-ADAPTER-REGISTRY-001 AR-1/AR-2): cfa4.adapter/v1 descriptors, licence gate, lifecycle and canonical audit hashes, without a database"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+cfa4-audit = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+toml = "1"

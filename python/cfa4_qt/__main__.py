@@ -6,6 +6,11 @@ import argparse
 import os
 import sys
 from pathlib import Path
+from typing import TYPE_CHECKING, Any
+
+if TYPE_CHECKING:
+    from .engine import EngineClient
+    from .main_window import MainWindow
 
 # files that open in the Credits workspace rather than as a project (docs/credits.md; the
 # packaged io.github.ubuntuokos.cfa4.credits.desktop hands them over)
@@ -36,7 +41,7 @@ def launch_files(files: list[str]) -> tuple[str | None, str | None, list[str]]:
     return project, credits, media
 
 
-def import_at_start(engine, window, paths: list[str]) -> None:
+def import_at_start(engine: EngineClient, window: MainWindow, paths: list[str]) -> None:
     """egui's launch import: once the engine runs (and has opened the launch project, if any),
     `file.import` with the media files given on the command line. Errors go to the status bar and
     the Events panel like any command's; nothing is imported for an empty list."""
@@ -46,7 +51,7 @@ def import_at_start(engine, window, paths: list[str]) -> None:
 
     given = list(paths)
 
-    def started(_hello: dict) -> None:
+    def started(_hello: dict[str, Any]) -> None:
         QTimer.singleShot(0, lambda: window.execute("file.import", {"paths": given}))
 
     engine.started.connect(started)
@@ -62,7 +67,14 @@ def main(argv: list[str] | None = None) -> int:
         "the Credits workspace, and media files to import (as the egui editor: the first project opens, "
         "every other file is imported)",
     )
-    parser.add_argument("--credits", metavar="FILE", help="open this credits file (.cfa4credits), template (.cfa4credtpl) or spreadsheet in the Credits workspace")
+    parser.add_argument(
+        "--credits",
+        nargs="?",
+        const="",
+        metavar="FILE",
+        help="start in the Credits workspace, with this credits file (.cfa4credits), template (.cfa4credtpl) or "
+        "spreadsheet when one is given",
+    )
     parser.add_argument(
         "--quick-clip",
         action="store_true",
@@ -109,7 +121,7 @@ def main(argv: list[str] | None = None) -> int:
     choose_audio_backend(log=lambda line: print(line, file=sys.stderr))
     try:
         from PySide6.QtCore import QSettings, QTimer
-        from PySide6.QtWidgets import QApplication, QMessageBox
+        from PySide6.QtWidgets import QApplication, QMessageBox, QWidget
     except ImportError as exc:
         parser.error(f"Qt 6 / PySide6 missing: {exc}; install: python -m pip install -e '.[qt]'")
 
@@ -172,6 +184,10 @@ def main(argv: list[str] | None = None) -> int:
         engine_args.append("--autosave")
     engine = EngineClient(engine_path, engine_args)
     window = MainWindow(engine, settings)
+    if not args.smoke:
+        from .db_offer_dialog import install_offer
+
+        install_offer(window, engine, settings)  # CFA4-DATA-PG-001 §2.8: first-start PostgreSQL offer
     try:
         engine.start()
     except EngineError as exc:
@@ -203,19 +219,28 @@ def main(argv: list[str] | None = None) -> int:
 
         request = launch_request([*([project] if project else []), *media])
 
-        def quick(_hello: dict, request: tuple[str, dict] = request) -> None:
+        def quick(_hello: dict[str, Any], request: tuple[str, dict[str, Any]] = request) -> None:
             QTimer.singleShot(0, lambda: window.enter_quick_clip(request))
 
         engine.started.connect(quick)
+    elif (credits or args.credits is not None) and not (project or args.demo):
+        # F10-C23b: the credits app on its own, without a project; the editor stays hidden
+        def credits_app(_hello: dict[str, Any], path: str | None = credits) -> None:
+            QTimer.singleShot(0, lambda: window.enter_credits_app(path))
+
+        engine.started.connect(credits_app)
     else:
         window.show()
         import_at_start(engine, window, media)
-    if credits:
+    if (project or args.demo) and credits:
         # once the engine has a sequence: the workspace lays out against its frame
-        def open_credits(_hello: dict, path: str = credits) -> None:
+        def open_credits(_hello: dict[str, Any], path: str = credits) -> None:
             QTimer.singleShot(0, lambda: window.open_credits_file(path))
 
         engine.started.connect(open_credits)
+    elif (project or args.demo) and args.credits is not None:
+        # with a project: the empty workspace in the editor (F10-C23a)
+        engine.started.connect(lambda _hello: QTimer.singleShot(0, window.open_credits_workspace))
 
     if args.smoke:
         status = {"code": 1}
@@ -223,13 +248,16 @@ def main(argv: list[str] | None = None) -> int:
         def finish() -> None:
             if args.screenshot:
                 quick_window = window.quick_clip_window
-                shown = quick_window if quick_window is not None and quick_window.isVisible() else window
+                credits_window = window.credits_dialog
+                shown: QWidget = quick_window if quick_window is not None and quick_window.isVisible() else window
+                if credits_window is not None and credits_window.standalone and credits_window.isVisible():
+                    shown = credits_window
                 shown.grab().save(args.screenshot)
             window._quit_confirmed = True
             window.close()
             app.quit()
 
-        def ready(_hello: dict) -> None:
+        def ready(_hello: dict[str, Any]) -> None:
             status["code"] = 0
             QTimer.singleShot(2500, finish)
 

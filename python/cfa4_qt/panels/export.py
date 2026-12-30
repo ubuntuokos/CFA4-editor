@@ -12,11 +12,12 @@ from __future__ import annotations
 import copy
 import os
 import re
+from collections.abc import Callable
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 
 from PySide6.QtCore import QObject, QRect, Qt, QTimer, Signal
-from PySide6.QtGui import QImage
+from PySide6.QtGui import QHideEvent, QImage
 from PySide6.QtWidgets import (
     QAbstractItemView,
     QCheckBox,
@@ -48,16 +49,22 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+from ..design import content_panels as CP
 from ..engine import EngineClient
 from ..i18n import N_, decimal, fmt, tr
 from .export_dcpomatic import ExportDcpomatic
+from .export_cenc import FORMATS as CENC_FORMATS
+from .export_cenc import CencRows
 from .export_encryption import EncryptionRows, wipe
 from .export_effects import METADATA_FORMATS, SECTION_KEYS, CaptionsSection, EffectsSection, MetadataSection, Section
 from .export_preview import PreviewColumn
 from .export_rows import ExportRows, _show_combo
 from .preset_manager import PresetManager
 from .qc import QcDialog
+from .qc_profiles import ProfilePicker
 from .smart_export import SmartExportBox
+from ..design import scale
+from ..interaction.spin import CalcDoubleSpinBox, CalcSpinBox
 
 RANGES = (("entire", N_("Entire Sequence")), ("inOut", N_("Sequence In/Out")), ("workArea", N_("Work Area")), ("custom", N_("Custom")))
 BITRATE_MODES = (("vbr1Pass", N_("VBR, 1 pass")), ("vbr2Pass", N_("VBR, 2 pass")), ("cbr", N_("CBR")), ("crf", N_("Constant quality (CRF)")))
@@ -423,6 +430,16 @@ class ExportDialog(QDialog):
         self.dvd_subtitle_language.setObjectName("export.dvdSubtitleLanguage")
         self.dvd_subtitle_language.setPlaceholderText(tr("Subtitle language (en)"))
         self.dvd_subtitle_language.setMaxLength(2)
+        w: QWidget
+        # Blu-ray only: the caption track as a switchable presentation graphics stream
+        self.bd_subtitles = QCheckBox(tr("Blu-ray subtitles"), self)
+        self.bd_subtitles.setObjectName("export.bdSubtitles")
+        self.bd_subtitle_language = QLineEdit(self)
+        self.bd_subtitle_language.setObjectName("export.bdSubtitleLanguage")
+        self.bd_subtitle_language.setPlaceholderText(tr("Subtitle language (eng)"))
+        self.bd_subtitle_language.setMaxLength(3)
+        for w in (self.bd_subtitles, self.bd_subtitle_language):
+            w.setEnabled(False)
         for w in (self.dvd_menu, self.dvd_menu_title, self.dvd_menu_chapters, self.dvd_subtitles, self.dvd_subtitle_language):
             w.setEnabled(False)
         # a single-file export can be protected with a password (never part of params())
@@ -530,8 +547,8 @@ class ExportDialog(QDialog):
         self.range.setObjectName("export.range")
         for key, label in RANGES:
             self.range.addItem(tr(label), key)
-        self.start = QDoubleSpinBox(self)
-        self.end = QDoubleSpinBox(self)
+        self.start = CalcDoubleSpinBox(self)
+        self.end = CalcDoubleSpinBox(self)
         for spin, name in ((self.start, "start"), (self.end, "end")):
             spin.setObjectName(f"export.range.{name}")
             spin.setDecimals(3)
@@ -547,14 +564,14 @@ class ExportDialog(QDialog):
         self.range_warning = QLabel(tr("Sequence In/Out is only 1 frame. Choose Entire Sequence to export the whole sequence."), self)
         self.range_warning.setObjectName("export.range.warning")
         self.range_warning.setWordWrap(True)
-        self.range_warning.setStyleSheet("color: #d04040")
+        self.range_warning.setStyleSheet(f"color: {CP.EXPORT_ERROR_RED}")
         self.range_warning.setVisible(False)
 
-        self.width_spin = QSpinBox(self)
-        self.height_spin = QSpinBox(self)
-        for spin, name in ((self.width_spin, "width"), (self.height_spin, "height")):
-            spin.setObjectName(f"export.video.{name}")
-            spin.setRange(0, 16384)
+        self.width_spin = CalcSpinBox(self)
+        self.height_spin = CalcSpinBox(self)
+        for size_spin, name in ((self.width_spin, "width"), (self.height_spin, "height")):
+            size_spin.setObjectName(f"export.video.{name}")
+            size_spin.setRange(0, 16384)
             spin.setSpecialValueText(tr("Match sequence"))
         # egui's Frame Size row: Match Source, else the width × height (the sequence's when turned off)
         self.match_size = QCheckBox(tr("Match Source"), self)
@@ -573,7 +590,7 @@ class ExportDialog(QDialog):
             self.bitrate_mode.addItem(tr(label), key)
         # Target Bitrate as egui's: Mbps, the preset's value; an adaptive preset (Match Source) shows
         # its bits per pixel with Set, which turns it into a fixed bitrate
-        self.bitrate = QDoubleSpinBox(self)
+        self.bitrate = CalcDoubleSpinBox(self)
         self.bitrate.setObjectName("export.video.target")
         self.bitrate.setRange(0.1, 800.0)
         self.bitrate.setDecimals(1)
@@ -593,17 +610,18 @@ class ExportDialog(QDialog):
         br.addWidget(self.fixed_bitrate)
         self._target_kbps = 0  # the resolved target (an adaptive preset's computed bitrate)
         # MPEG-2 only: GOP length, B pictures, constant quantiser, 4:2:2 Profile
-        self.gop = QSpinBox(self)
+        self.gop = CalcSpinBox(self)
         self.gop.setObjectName("export.mpeg2Gop")
         self.gop.setRange(0, 1000)
         self.gop.setSpecialValueText(tr("From the preset"))
         self.gop.setSuffix(" " + tr("frames"))
-        self.b_frames = QSpinBox(self)
+        self.gop.unit = "frame"
+        self.b_frames = CalcSpinBox(self)
         self.b_frames.setObjectName("export.mpeg2BFrames")
         self.b_frames.setRange(0, 7)
         self.b_frames.setValue(2)
         self.b_frames.setSpecialValueText(tr("None (I and P only)"))
-        self.quantizer = QSpinBox(self)
+        self.quantizer = CalcSpinBox(self)
         self.quantizer.setObjectName("export.mpeg2Quantizer")
         self.quantizer.setRange(0, 31)
         self.quantizer.setSpecialValueText(tr("Off (target bitrate)"))
@@ -638,11 +656,12 @@ class ExportDialog(QDialog):
             self.hls_ladder[height] = box
             ladder_layout.addWidget(box)
         ladder_layout.addStretch(1)
-        self.hls_segment = QSpinBox(self)
+        self.hls_segment = CalcSpinBox(self)
         self.hls_segment.setObjectName("export.video.hlsSegmentSeconds")
         self.hls_segment.setRange(1, 30)
         self.hls_segment.setValue(HLS_SEGMENT_SECONDS)
         self.hls_segment.setSuffix(tr(" seconds"))
+        self.hls_segment.unit = "s"
         # HLS: the caption tracks as WebVTT renditions, and alternative sounds from chosen audio tracks (HLS-ABR B3)
         self.hls_subtitles = QCheckBox(tr("Subtitles"), self)
         self.hls_subtitles.setObjectName("export.video.hlsSubtitles")
@@ -673,7 +692,13 @@ class ExportDialog(QDialog):
         self.as02_versions = QListWidget(self)
         self.as02_versions.setObjectName("export.video.mxfAs02Versions")
         self.as02_versions.setToolTip(tr("Tick the sequences to write as further versions in the AS-02 bundle"))
-        self.as02_versions.setMaximumHeight(110)
+        self.as02_versions.setMaximumHeight(scale.px(110))
+        # DVD-Video: more sequences of the project as further titles of the same disc (by name)
+        self.dvd_titles = QListWidget(self)
+        self.dvd_titles.setObjectName("export.dvdTitles")
+        self.dvd_titles.setToolTip(tr("Tick the sequences to write as further titles of the DVD"))
+        self.dvd_titles.setMaximumHeight(scale.px(110))
+        self.dvd_titles.setEnabled(False)
         # MXF OP1a: AMWA AS-11 metadata in bmx's text forms (empty Core = no AS-11 metadata)
         self.as11_text: dict[str, QPlainTextEdit] = {}
         # the placeholders show bmx's text forms (item names and time codes, not translated)
@@ -688,10 +713,10 @@ class ExportDialog(QDialog):
             t = QPlainTextEdit(self)
             t.setObjectName(f"export.video.{key}")
             t.setPlaceholderText(hint)
-            t.setFixedHeight(72)
+            t.setFixedHeight(scale.px(72))
             t.setTabChangesFocus(True)
             self.as11_text[key] = t
-        self.quality = QSpinBox(self)
+        self.quality = CalcSpinBox(self)
         self.quality.setObjectName("export.video.quality")
         self.quality.setRange(1, 100)
         self.hardware = QCheckBox(tr("Use hardware encoding when available"), self)
@@ -714,7 +739,7 @@ class ExportDialog(QDialog):
         for key, label in AUDIO_CODECS:
             self.audio_codec.addItem(tr(label), key)
         # AAC and Opus: the engine clamps Opus to 6..510 kbps
-        self.audio_bitrate = QSpinBox(self)
+        self.audio_bitrate = CalcSpinBox(self)
         self.audio_bitrate.setObjectName("export.audio.bitrate")
         self.audio_bitrate.setRange(0, 1_000)
         self.audio_bitrate.setSuffix(" kbps")
@@ -740,7 +765,13 @@ class ExportDialog(QDialog):
         f.addRow("", self.dvd_menu_chapters)
         f.addRow("", self.dvd_subtitles)
         f.addRow("", self.dvd_subtitle_language)
+        f.addRow(tr("DVD titles"), self.dvd_titles)
+        f.addRow("", self.bd_subtitles)
+        f.addRow("", self.bd_subtitle_language)
         self.encryption.add_to(f)
+        # H.264 / H.265 MP4 can be CENC-encrypted with the user's own key file
+        self.cenc = CencRows(self)
+        self.cenc.add_to(f)
         f.addRow(tr("DCP resolution"), self.dcp_resolution)
         f.addRow(tr("DCP container"), self.dcp_aspect)
         f.addRow(tr("Stereoscopic 3D"), self.dcp_stereo)
@@ -808,6 +839,9 @@ class ExportDialog(QDialog):
         self.qc_after = QCheckBox(tr("Check quality after export"), self)
         self.qc_after.setObjectName("export.qcAfter")
         self.qc_after.setToolTip(tr("Run the media quality check on the finished file (docs/media-qc.md)"))
+        self.qc_profile = ProfilePicker(self.engine, "export.qcProfile", compact=True, parent=self)
+        self.qc_profile.setEnabled(False)
+        self.qc_after.toggled.connect(self.qc_profile.setEnabled)
 
         self.summary = QLabel(self)
         self.summary.setObjectName("export.summary")
@@ -818,7 +852,7 @@ class ExportDialog(QDialog):
         self.problem = QLabel(self)
         self.problem.setObjectName("export.problem")
         self.problem.setWordWrap(True)
-        self.problem.setStyleSheet("color: #d04040")
+        self.problem.setStyleSheet(f"color: {CP.EXPORT_ERROR_RED}")
         self.problem.setVisible(False)
 
         self.export_button = QPushButton(tr("Export"), self)
@@ -832,6 +866,7 @@ class ExportDialog(QDialog):
         close.clicked.connect(self.hide)
         buttons = QHBoxLayout()
         buttons.addWidget(self.qc_after)
+        buttons.addWidget(self.qc_profile)
         buttons.addStretch(1)
         buttons.addWidget(self.queue_button)
         buttons.addWidget(self.export_button)
@@ -873,8 +908,10 @@ class ExportDialog(QDialog):
             b.setObjectName(f"export.queue.{name}")
             b.clicked.connect(slot)
             queue_buttons.addWidget(b, n_button // 4, n_button % 4)
-            if name in ("up", "down"):
-                setattr(self, f"queue_{name}", b)
+            if name == "up":
+                self.queue_up = b
+            elif name == "down":
+                self.queue_down = b
         self.table.itemSelectionChanged.connect(self._update_move_buttons)
         # egui's "Queue (n)" heading, and its hint while the queue is empty
         self.queue_box = queue_box = QGroupBox(tr("Queue ({n})").format(n=0), self)
@@ -896,8 +933,8 @@ class ExportDialog(QDialog):
         self.destinations.setFont(font)
         self.media_file = QLabel(tr("Media File"), self)
         self.media_file.setObjectName("export.destination.mediaFile")
-        self.media_file.setMinimumHeight(26)
-        self.media_file.setContentsMargins(10, 0, 10, 0)
+        self.media_file.setMinimumHeight(scale.px(26))
+        self.media_file.setContentsMargins(scale.px(10), 0, scale.px(10), 0)
         # egui fills the row with the selected-row colour: Media File is always the chosen destination
         self.media_file.setAutoFillBackground(True)
         pal = self.media_file.palette()
@@ -989,15 +1026,17 @@ class ExportDialog(QDialog):
         self.dvd_menu_title.textChanged.connect(self._changed)
         self.dvd_menu_chapters.toggled.connect(self._changed)
         self.dvd_subtitles.toggled.connect(self._container_changed)
+        self.bd_subtitles.toggled.connect(self._container_changed)
         self.dvd_subtitle_language.textChanged.connect(self._changed)
         self.range.currentIndexChanged.connect(self._range_changed)
-        for w in (self.start, self.end):
-            w.valueChanged.connect(self._changed)
-        for key, w in (("size", self.width_spin), ("size", self.height_spin), ("bitrate", self.bitrate), ("audioBitrate", self.audio_bitrate), ("gop", self.gop), ("bFrames", self.b_frames), ("quantizer", self.quantizer)):
-            w.valueChanged.connect(lambda _v, k=key: self._touch(k))
+        for range_spin in (self.start, self.end):
+            range_spin.valueChanged.connect(self._changed)
+        value_spin: QSpinBox | QDoubleSpinBox
+        for key, value_spin in (("size", self.width_spin), ("size", self.height_spin), ("bitrate", self.bitrate), ("audioBitrate", self.audio_bitrate), ("gop", self.gop), ("bFrames", self.b_frames), ("quantizer", self.quantizer)):
+            value_spin.valueChanged.connect(lambda _v, k=key: self._touch(k))
         self.match_size.toggled.connect(self._match_size_toggled)
-        for w in (self.width_spin, self.height_spin):
-            w.valueChanged.connect(lambda _v: self._sync_size_shown())
+        for size_spin in (self.width_spin, self.height_spin):
+            size_spin.valueChanged.connect(lambda _v: self._sync_size_shown())
         for c in (self.dcp_resolution, self.dcp_aspect, self.dcp_stereo, self.dcp_kind):
             c.currentIndexChanged.connect(self._changed)
         self.dcp_immersive.currentIndexChanged.connect(self._immersive_changed)
@@ -1012,29 +1051,30 @@ class ExportDialog(QDialog):
         self.imf_lossless.toggled.connect(self._changed)
         for key, c in (("bitrateMode", self.bitrate_mode), ("audioCodec", self.audio_codec), ("chroma", self.chroma)):
             c.currentIndexChanged.connect(lambda _i, k=key: self._touch(k))
-        for key, b in (("hardware", self.hardware), ("audio", self.audio), ("alpha", self.alpha), ("dashManifest", self.dash_manifest), ("mxfAncCaptions", self.mxf_anc), ("mxfAs02", self.mxf_as02), ("dnxFfmpegCompat", self.dnx_ffmpeg)):
-            b.toggled.connect(lambda _on, k=key: self._touch(k))
+        for key, check in (("hardware", self.hardware), ("audio", self.audio), ("alpha", self.alpha), ("dashManifest", self.dash_manifest), ("mxfAncCaptions", self.mxf_anc), ("mxfAs02", self.mxf_as02), ("dnxFfmpegCompat", self.dnx_ffmpeg)):
+            check.toggled.connect(lambda _on, k=key: self._touch(k))
         for box in self.hls_ladder.values():
             box.toggled.connect(lambda _on: self._touch("hlsLadder"))
         self.hls_segment.valueChanged.connect(lambda _v: self._touch("hlsSegmentSeconds"))
         self.hls_subtitles.toggled.connect(lambda _on: self._touch("hlsSubtitles"))
         self.mxf_as02.toggled.connect(lambda _on: self._sync_format_rows())
         self.as02_versions.itemChanged.connect(lambda _i: self._touch("mxfAs02Versions"))
+        self.dvd_titles.itemChanged.connect(lambda _i: self._changed())
         for key, t in self.as11_text.items():
             t.textChanged.connect(lambda k=key: self._touch(k))
         for key, c in self.format_choices.items():
-            c.currentIndexChanged.connect(lambda _i, k=key: (self._touch(k), self._sync_format_rows()))
+            c.currentIndexChanged.connect(self._format_choice_changed(key))
         self.quality.valueChanged.connect(lambda _v: self._touch("quality"))
         self.captions.changed.connect(lambda: self._touch("captions"))
         self.effects.changed.connect(lambda: self._touch("effects"))
         self.metadata.changed.connect(lambda: self._touch("metadata"))
         self.preview.scaling.currentIndexChanged.connect(lambda _i: self._touch("scaling"))
-        self.rows.changed.connect(lambda k: (self._touch(k), self._sync_rows()))
+        self.rows.changed.connect(self._row_changed)
         self.hardware.toggled.connect(lambda _on: self._sync_rows())
         self.bitrate_mode.currentIndexChanged.connect(lambda _i: self._sync_rows())
         self.audio_codec.currentIndexChanged.connect(lambda _i: self._sync_rows())
         self.audio.toggled.connect(lambda _on: self._sync_rows())
-        self.multiplexer.currentIndexChanged.connect(lambda _i: (self._touch("multiplexer"), self._container_changed()))
+        self.multiplexer.currentIndexChanged.connect(self._multiplexer_changed)
         self.path.textChanged.connect(self._changed)
         self._range_changed()
         self._sync_size_shown()
@@ -1047,27 +1087,41 @@ class ExportDialog(QDialog):
         self.project_sequences = list(sequences)
         self._fill_versions(ticked)
 
-    def _fill_versions(self, ticked: set[int]) -> None:
+    def _fill_versions(self, ticked: set[int], titles: set[int] | None = None) -> None:
+        """Fill the AS-02 version list and the DVD title list with the project's other sequences."""
         own = (self.sequence or {}).get("id")
-        self.as02_versions.blockSignals(True)
-        self.as02_versions.clear()
-        for sid, name in self.project_sequences:
-            if sid == own:
-                continue
-            it = QListWidgetItem(name or str(sid))
-            it.setFlags(it.flags() | Qt.ItemFlag.ItemIsUserCheckable)
-            it.setCheckState(Qt.CheckState.Checked if sid in ticked else Qt.CheckState.Unchecked)
-            it.setData(Qt.ItemDataRole.UserRole, sid)
-            self.as02_versions.addItem(it)
-        self.as02_versions.blockSignals(False)
+        if titles is None:
+            titles = set(self.chosen_dvd_titles())
+        for widget, on in ((self.as02_versions, ticked), (self.dvd_titles, titles)):
+            widget.blockSignals(True)
+            widget.clear()
+            for sid, name in self.project_sequences:
+                if sid == own:
+                    continue
+                it = QListWidgetItem(name or str(sid))
+                it.setFlags(it.flags() | Qt.ItemFlag.ItemIsUserCheckable)
+                it.setCheckState(Qt.CheckState.Checked if sid in on else Qt.CheckState.Unchecked)
+                it.setData(Qt.ItemDataRole.UserRole, sid)
+                widget.addItem(it)
+            widget.blockSignals(False)
+        dvd = self.container.isEnabled() and self.container.currentData() == "dvd"
+        self.dvd_titles.setEnabled(bool(dvd) and self.dvd_titles.count() > 0)
 
-    def chosen_versions(self) -> list[int]:
+    @staticmethod
+    def _ticked_ids(widget: QListWidget) -> list[int]:
         out: list[int] = []
-        for i in range(self.as02_versions.count()):
-            it = self.as02_versions.item(i)
+        for i in range(widget.count()):
+            it = widget.item(i)
             if it.checkState() == Qt.CheckState.Checked:
                 out.append(int(it.data(Qt.ItemDataRole.UserRole)))
         return out
+
+    def chosen_versions(self) -> list[int]:
+        return self._ticked_ids(self.as02_versions)
+
+    def chosen_dvd_titles(self) -> list[int]:
+        """The sequences ticked as further titles of the DVD (title 2, 3 …), in list order."""
+        return self._ticked_ids(self.dvd_titles)
 
     def open_for(self, sequence: dict[str, Any] | None, project_path: str | None) -> None:
         self.sequence = sequence
@@ -1167,7 +1221,7 @@ class ExportDialog(QDialog):
         if prof is None:
             return
         w, h = prof.get("width"), prof.get("height")
-        if all(isinstance(v, int) and not isinstance(v, bool) and 0 < v <= 16384 for v in (w, h)):
+        if isinstance(w, int) and not isinstance(w, bool) and 0 < w <= 16384 and isinstance(h, int) and not isinstance(h, bool) and 0 < h <= 16384:
             self.width_spin.setValue(w)
             self.height_spin.setValue(h)
         fps = prof.get("fps")
@@ -1179,9 +1233,9 @@ class ExportDialog(QDialog):
                 self._touch("fps")
         par = prof.get("pixelAspect")
         if isinstance(par, list) and len(par) == 2:
-            want = None if par[0] == par[1] else par
-            if self.rows.aspect.findData(want) >= 0:
-                _show_combo(self.rows.aspect, want)
+            want_par = None if par[0] == par[1] else par
+            if self.rows.aspect.findData(want_par) >= 0:
+                _show_combo(self.rows.aspect, want_par)
                 self._touch("aspect")
         self._changed()
 
@@ -1266,6 +1320,9 @@ class ExportDialog(QDialog):
         self.dvd_menu_chapters.setChecked(bool(menu.get("chapterMenu", True)))
         self.dvd_subtitles.setChecked(bool(preset.get("dvdSubtitles")))
         self.dvd_subtitle_language.setText(str(preset.get("dvdSubtitleLanguage") or ""))
+        self._fill_versions(set(self.chosen_versions()), {int(i) for i in preset.get("dvdTitles") or [] if isinstance(i, int)})
+        self.bd_subtitles.setChecked(bool(preset.get("bdSubtitles")))
+        self.bd_subtitle_language.setText(str(preset.get("bdSubtitleLanguage") or ""))
         self.dcp_resolution.setCurrentIndex(max(0, self.dcp_resolution.findData(preset.get("dcpResolution") or "2k")))
         self.dcp_aspect.setCurrentIndex(max(0, self.dcp_aspect.findData(preset.get("dcpAspect") or "flat")))
         self.dcp_stereo.setCurrentIndex(max(0, self.dcp_stereo.findData(_stereo_id(preset.get("dcpStereo")))))
@@ -1302,6 +1359,7 @@ class ExportDialog(QDialog):
         dcp = self._dcp()
         imf = self.format.currentData() == "imf"
         self._fill_kinds(IMF_KINDS if imf else DCP_KINDS)
+        w: QWidget
         for w in (self.dcp_resolution, self.dcp_aspect, self.dcp_stereo, self.dcp_immersive):
             w.setEnabled(dcp)
         for w in (self.dcp_kind, self.dcp_language):
@@ -1378,6 +1436,10 @@ class ExportDialog(QDialog):
         self.dvd_menu_chapters.setEnabled(dvd and self.dvd_menu.isChecked())
         self.dvd_subtitles.setEnabled(dvd)
         self.dvd_subtitle_language.setEnabled(dvd and self.dvd_subtitles.isChecked())
+        self.dvd_titles.setEnabled(dvd and self.dvd_titles.count() > 0)
+        bd = fmt == "mpeg2" and self.container.currentData() == "bdmv"
+        self.bd_subtitles.setEnabled(bd)
+        self.bd_subtitle_language.setEnabled(bd and self.bd_subtitles.isChecked())
         # MPEG-2 and ProRes code interlaced video (egui's Field Order); in MXF MPEG-2, XDCAM HD422
         # (1080i), D-10 (#949) or ProRes
         mxf_interlaced = fmt in MXF_FORMATS and (encoder_format(fmt, mxf_codec) == "mpeg2" or mxf_codec == "proRes")
@@ -1597,9 +1659,9 @@ class ExportDialog(QDialog):
         else:
             st = (self.sequence or {}).get("settings")
             st = st if isinstance(st, dict) else {}
-            w, h = st.get("width"), st.get("height")
-            w = w if isinstance(w, int) and not isinstance(w, bool) and w > 0 else 1920
-            h = h if isinstance(h, int) and not isinstance(h, bool) and h > 0 else 1080
+            sw, sh = st.get("width"), st.get("height")
+            w = sw if isinstance(sw, int) and not isinstance(sw, bool) and sw > 0 else 1920
+            h = sh if isinstance(sh, int) and not isinstance(sh, bool) and sh > 0 else 1080
         self.width_spin.setValue(w)
         self.height_spin.setValue(h)
         self._sync_size_shown()
@@ -1617,9 +1679,14 @@ class ExportDialog(QDialog):
         """A password protects one file: not HLS, a DCP or IMF package or a disc folder."""
         self.encryption.sync(bool(self.format.currentData()) and self.format.currentData() != "hls" and not self._package())
 
+    def _sync_cenc(self) -> None:
+        """CENC covers H.264 and H.265 only, not a package or a disc folder."""
+        self.cenc.sync(self.format.currentData() in CENC_FORMATS and not self._package())
+
     def _sync_rows(self) -> None:
         self.rows.sync(self._rows_shown())
         self._sync_encryption()
+        self._sync_cenc()
         # egui: Quality (CRF) takes the Target Bitrate's place
         self.video_form.setRowVisible(self.bitrate_box, self.bitrate_mode.currentData() != "crf")
 
@@ -1677,8 +1744,8 @@ class ExportDialog(QDialog):
         self.dcp_iab_info.setText(tr("Reading the IAB source…"))
         self.engine.execute(
             "export.iabInfo", {"path": path},
-            on_reply=lambda r, _b, p=path: self._on_iab_info(p, r),
-            on_error=lambda m, p=path: self._on_iab_error(p, m),
+            on_reply=lambda r, _b: self._on_iab_info(path, r),
+            on_error=lambda m: self._on_iab_error(path, m),
         )
 
     def _on_iab_info(self, path: str, result: Any) -> None:
@@ -1713,7 +1780,7 @@ class ExportDialog(QDialog):
 
     def _dcp(self) -> bool:
         """A DCP: the output is a folder."""
-        return self.format.currentData() == "dcp"
+        return bool(self.format.currentData() == "dcp")
 
     def _package(self) -> bool:
         """A DCP or an IMF package, or a DVD-Video or Blu-ray disc folder: the output is a folder."""
@@ -1743,7 +1810,12 @@ class ExportDialog(QDialog):
         self.dvd_menu_chapters.setEnabled(dvd and self.dvd_menu.isChecked())
         self.dvd_subtitles.setEnabled(dvd)
         self.dvd_subtitle_language.setEnabled(dvd and self.dvd_subtitles.isChecked())
+        self.dvd_titles.setEnabled(dvd and self.dvd_titles.count() > 0)
+        bd = mpeg2 and self.container.currentData() == "bdmv"
+        self.bd_subtitles.setEnabled(bd)
+        self.bd_subtitle_language.setEnabled(bd and self.bd_subtitles.isChecked())
         self._sync_encryption()
+        self._sync_cenc()
         self._changed()  # the output path takes the new extension
 
     def _range_changed(self) -> None:
@@ -1772,6 +1844,21 @@ class ExportDialog(QDialog):
             self._resolve_timer.start()
             if hasattr(self, "smart"):
                 self.smart.refresh()
+
+    def _format_choice_changed(self, key: str) -> Callable[[int], None]:
+        def changed(_i: int) -> None:
+            self._touch(key)
+            self._sync_format_rows()
+
+        return changed
+
+    def _row_changed(self, key: str) -> None:
+        self._touch(key)
+        self._sync_rows()
+
+    def _multiplexer_changed(self, _i: int) -> None:
+        self._touch("multiplexer")
+        self._container_changed()
 
     def _touch(self, key: str) -> None:
         if not self._loading:
@@ -1861,10 +1948,16 @@ class ExportDialog(QDialog):
             p["dvdPulldown"] = self.dvd_pulldown.currentData()
         if self.dvd_menu.isEnabled():
             p["dvdMenu"] = {"title": self.dvd_menu_title.text().strip(), "chapterMenu": self.dvd_menu_chapters.isChecked()} if self.dvd_menu.isChecked() else None
+        if self.dvd_titles.isEnabled() and self.chosen_dvd_titles():
+            p["dvdTitles"] = self.chosen_dvd_titles()
         if self.dvd_subtitles.isEnabled():
             p["dvdSubtitles"] = self.dvd_subtitles.isChecked()
             if self.dvd_subtitles.isChecked() and self.dvd_subtitle_language.text().strip():
                 p["dvdSubtitleLanguage"] = self.dvd_subtitle_language.text().strip().lower()
+        if self.bd_subtitles.isEnabled():
+            p["bdSubtitles"] = self.bd_subtitles.isChecked()
+            if self.bd_subtitles.isChecked() and self.bd_subtitle_language.text().strip():
+                p["bdSubtitleLanguage"] = self.bd_subtitle_language.text().strip().lower()
         if self.gop.isEnabled():
             if self.gop.value():
                 p["keyframeDistance"] = self.gop.value()
@@ -1903,7 +1996,7 @@ class ExportDialog(QDialog):
         if self.sequence is not None and self.sequence.get("id") is not None:
             p["sequence"] = self.sequence["id"]
         if self.qc_after.isChecked():
-            p["qc"] = QC_PROFILE
+            p["qc"] = self.qc_profile.current_id() or QC_PROFILE
         self.dcpomatic.patch_params(p)
         return p
 
@@ -1922,7 +2015,7 @@ class ExportDialog(QDialog):
         self.adaptive.setVisible(adaptive)
         self.fixed_bitrate.setVisible(adaptive)
         if adaptive:
-            self.adaptive.setText(tr("Adaptive ({bpp} bits per pixel)").format(bpp=decimal(f"{float(bpp):g}")))
+            self.adaptive.setText(tr("Adaptive ({bpp} bits per pixel)").format(bpp=decimal(f"{float(cast(float, bpp)):g}")))
         kbps = settings.get("bitrateKbps")
         if "bitrate" not in self.touched and isinstance(kbps, int) and not isinstance(kbps, bool) and kbps > 0:
             self.bitrate.blockSignals(True)
@@ -2009,7 +2102,7 @@ class ExportDialog(QDialog):
             self._resolve_timer.start()
             message = f"{tr('Settings not taken')}: {message}"
         self.summary.setText(message)
-        self.summary.setStyleSheet("color: #d04040")
+        self.summary.setStyleSheet(f"color: {CP.EXPORT_ERROR_RED}")
         self.range_warning.setVisible(False)
         self.problem.setVisible(False)
         self.export_button.setEnabled(False)
@@ -2017,7 +2110,7 @@ class ExportDialog(QDialog):
 
     def _error(self, message: str) -> None:
         self.summary.setText(message)
-        self.summary.setStyleSheet("color: #d04040")
+        self.summary.setStyleSheet(f"color: {CP.EXPORT_ERROR_RED}")
 
     # ----- queue -----
     def _smart_said(self, message: str, error: bool) -> None:
@@ -2036,7 +2129,7 @@ class ExportDialog(QDialog):
         if not params.get("path"):
             self._summary_error(tr("Choose a file name and location."))
             return
-        why = self.encryption.problem()
+        why = self.encryption.problem() or self.cenc.problem()
         if why:
             self._summary_error(why)
             return
@@ -2074,6 +2167,8 @@ class ExportDialog(QDialog):
         if unconfirmed and not self._confirm_replace(out, unconfirmed[0], existing):
             return
         params["start"] = start
+        if self.cenc.active():
+            params["cencKeyFile"] = self.cenc.path()
         pw_file = self.encryption.write_file() if self.encryption.active() else None
         if pw_file is not None:
             params["encryptionPasswordFile"] = str(pw_file)
@@ -2161,8 +2256,8 @@ class ExportDialog(QDialog):
         cell = QWidget(self.table)
         cell.cfa4_actions = wanted  # type: ignore[attr-defined]
         h = QHBoxLayout(cell)
-        h.setContentsMargins(2, 0, 2, 0)
-        h.setSpacing(2)
+        h.setContentsMargins(scale.px(2), 0, scale.px(2), 0)
+        h.setSpacing(scale.px(2))
         specs = [
             ("up", N_("Up"), up, "export.queue.move", {"id": qid, "by": -1}),
             ("down", N_("Down"), down, "export.queue.move", {"id": qid, "by": 1}),
@@ -2202,9 +2297,9 @@ class ExportDialog(QDialog):
         self.table.setRowCount(len(items))
         for row, it in enumerate(items):
             status = str(it.get("status") or "").lower()
-            qc = it.get("qc") if isinstance(it.get("qc"), dict) else {}
+            qc: dict[str, Any] = q if isinstance(q := it.get("qc"), dict) else {}
             qc_status = str(qc.get("status") or "notChecked")
-            dcp = it.get("dcpValidation") if isinstance(it.get("dcpValidation"), dict) else {}
+            dcp: dict[str, Any] = v if isinstance(v := it.get("dcpValidation"), dict) else {}
             if dcp.get("profile"):  # a DCP package is validated (DCP-13), not media-checked: its result fills the column
                 qc, qc_status = dcp, str(dcp.get("status") or "notChecked")
             texts = [
@@ -2252,10 +2347,10 @@ class ExportDialog(QDialog):
                 self.finished_export.emit(str(it.get("path") or ""), status == "done")
             self._known_status[key] = status
         if self._follow is not None:
-            row = next((r for r, it in enumerate(items) if it.get("id") == self._follow), None)
+            follow_row = next((r for r, it in enumerate(items) if it.get("id") == self._follow), None)
             self._follow = None
-            if row is not None:
-                self.table.selectRow(row)
+            if follow_row is not None:
+                self.table.selectRow(follow_row)
         self._update_move_buttons()
         running = bool(data.get("running")) or any(
             str(i.get("status") or "").lower() == "encoding"
@@ -2288,7 +2383,7 @@ class ExportDialog(QDialog):
         self.qc_dialog.open_for(path_cell.toolTip() or path_cell.text(), id_cell.data(Qt.ItemDataRole.UserRole), run=qc_status == "notChecked")
         self._poll.start()
 
-    def hideEvent(self, e) -> None:
+    def hideEvent(self, e: QHideEvent) -> None:
         super().hideEvent(e)
         # keep polling while something encodes, so the editor hears when it is done
         self.refresh_queue()

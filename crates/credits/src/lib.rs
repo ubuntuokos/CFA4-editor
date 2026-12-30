@@ -30,6 +30,7 @@ pub mod doc;
 pub mod fit;
 pub mod genre;
 pub mod layout;
+pub mod lexicon;
 pub mod markup;
 pub mod office;
 pub mod scene;
@@ -38,6 +39,7 @@ pub mod style;
 pub mod table;
 pub mod template;
 pub mod validate;
+pub mod writeback;
 pub mod zip;
 
 pub use layout::{Frame, Laid, Measure, PageOut, PicturePlace, layout};
@@ -142,6 +144,12 @@ mod scene_tests;
 
 #[cfg(test)]
 mod voice_tests;
+
+#[cfg(test)]
+mod lexicon_tests;
+
+#[cfg(test)]
+mod writeback_tests;
 
 #[cfg(test)]
 mod typography_tests;

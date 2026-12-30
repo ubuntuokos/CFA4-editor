@@ -18,17 +18,40 @@ UPSTREAM = "https://github.com/storytold/craft-libs"
 APPROVED_GIT: dict[str, str] = {}
 VENDORED = {
     "cfa4-docpath": "vendor/cfa4-libs/docpath",
-    "cfa4-ui": "vendor/cfa4-libs/ui",
     # the FFmpeg bindings of cfa4-ffmpeg (ADR 0005), scripts/dev/vendor_ffmpeg_bindings.py
     "rusty_ffmpeg": "vendor/ffmpeg-bindings/rusty_ffmpeg",
     "rsmpeg": "vendor/ffmpeg-bindings/rsmpeg",
     "rsmedia": "vendor/ffmpeg-bindings/rsmedia",
+    # CFA4-AI-JOBS-001 WP5 ApprovalPort adapter (D-I): snapshots from CFA4-AI_modules
+    "cfa4-ai-jobs": "vendor/cfa4-ai/cfa4-ai-jobs",
+    "cfa4-ai-runtime-api": "vendor/cfa4-ai/cfa4-ai-runtime-api",
+    # CFA4-SPATIAL-MOTION-INTELLIGENCE-001 SMI-2: the spatial data contract
+    "cfa4-spatial-model": "vendor/cfa4-ai/cfa4-spatial-model",
+    "cfa4-spatial": "vendor/cfa4-ai/cfa4-spatial",
+    "cfa4-recon": "vendor/cfa4-ai/cfa4-recon",
+    # CFA4-AG-UI-INTEGRATION-001 F5: the local AI servers
+    "cfa4-runtime-supervisor": "vendor/cfa4-ai/cfa4-runtime-supervisor",
+    "cfa4-provider": "vendor/cfa4-ai/cfa4-provider",
+    "cfa4-provider-host": "vendor/cfa4-ai/cfa4-provider-host",
+    "cfa4-pmem": "vendor/cfa4-ai/cfa4-pmem",
+    # the CFA4-sdk worker protocol (MIT OR Apache-2.0), used by crates/ai-workers (AI-MOVE phase 3)
+    "cfa4-ai-protocol": "vendor/cfa4-sdk/cfa4-ai-protocol",
 }
 # The upstream repository each vendored snapshot must name; UPSTREAM unless listed here.
 VENDORED_UPSTREAM = {
     "rusty_ffmpeg": "https://github.com/phial3/rusty_ffmpeg",
     "rsmpeg": "https://github.com/phial3/rsmpeg",
     "rsmedia": "https://github.com/dromara/rsmedia",
+    "cfa4-ai-jobs": "https://github.com/ubuntuokos/CFA4-AI_modules",
+    "cfa4-ai-runtime-api": "https://github.com/ubuntuokos/CFA4-AI_modules",
+    "cfa4-spatial-model": "https://github.com/ubuntuokos/CFA4-AI_modules",
+    "cfa4-spatial": "https://github.com/ubuntuokos/CFA4-AI_modules",
+    "cfa4-recon": "https://github.com/ubuntuokos/CFA4-AI_modules",
+    "cfa4-runtime-supervisor": "https://github.com/ubuntuokos/CFA4-AI_modules",
+    "cfa4-provider": "https://github.com/ubuntuokos/CFA4-AI_modules",
+    "cfa4-provider-host": "https://github.com/ubuntuokos/CFA4-AI_modules",
+    "cfa4-pmem": "https://github.com/ubuntuokos/CFA4-AI_modules",
+    "cfa4-ai-protocol": "https://github.com/ubuntuokos/CFA4-sdk",
 }
 
 
@@ -128,6 +151,30 @@ def verify_vendored_files(root: Path) -> list[str]:
         }
         for untracked in sorted(actual_paths - expected_paths):
             errors.append(f"{package}: unmanifested source file {untracked}")
+        sha256 = ledger.get("sha256")
+        if package in {"cfa4-spatial-model", "cfa4-recon"} and not isinstance(sha256, dict):
+            errors.append(f"{package}: SHA-256 provenance list missing")
+        elif sha256 is not None:
+            if not isinstance(sha256, dict):
+                errors.append(f"{package}: invalid SHA-256 provenance list")
+            elif set(sha256) != expected_paths:
+                errors.append(f"{package}: SHA-256 list does not match the source file list")
+            else:
+                for path, expected in sha256.items():
+                    if not isinstance(expected, str) or len(expected) != 64 or not all(c in "0123456789abcdef" for c in expected):
+                        errors.append(f"{package}: invalid SHA-256 for {path}")
+                        continue
+                    candidate = (directory / path).resolve()
+                    if not candidate.is_relative_to(directory.resolve()):
+                        errors.append(f"{package}: unsafe provenance path {path}")
+                        continue
+                    try:
+                        actual = hashlib.sha256(candidate.read_bytes()).hexdigest()
+                    except OSError as exc:
+                        errors.append(f"{package}: missing source {path}: {exc}")
+                        continue
+                    if actual != expected:
+                        errors.append(f"{package}: changed vendor source {path}: SHA-256 differs")
         for path, expected in files.items():
             if not isinstance(path, str) or not isinstance(expected, str):
                 errors.append(f"{package}: invalid provenance path/hash entry")
@@ -152,7 +199,7 @@ def audit_repository(root: Path) -> list[str]:
     errors = validate_snapshot(manifest, lock)
     errors.extend(verify_vendored_files(root))
     for pattern in ("apps/*/Cargo.toml", "crates/*/Cargo.toml", "xtask/Cargo.toml", "vendor/cfa4-libs/*/Cargo.toml",
-                    "vendor/ffmpeg-bindings/*/Cargo.toml"):
+                    "vendor/ffmpeg-bindings/*/Cargo.toml", "vendor/cfa4-ai/*/Cargo.toml", "vendor/cfa4-sdk/*/Cargo.toml"):
         for path in sorted(root.glob(pattern)):
             data = tomllib.loads(path.read_text(encoding="utf-8"))
             for location, _ in git_locations(data):

@@ -78,7 +78,7 @@ let decision = router.choose(&Task::new("video.decode.hevc", Family::CodecDecode
 |---|---|---|---|
 | display | wgpu (Vulkan) | — | — |
 | codec_decode | VA-API (AMD, Intel, nouveau) | NVDEC | FFmpeg 9, GStreamer Vulkan Video |
-| codec_encode | **none: AMD and Intel encode on the CPU** | NVENC | VA-API, FFmpeg 9, GStreamer VA |
+| codec_encode | VA-API H.264 and HEVC Main (AMD, Intel, nouveau; **experimental**, not yet tried on real hardware) | NVENC | FFmpeg 9, GStreamer VA |
 | ai | **none: CPU (candle)** | — (planned: OpenVINO NPU, Burn CUDA) | Burn Vulkan |
 | compute | **none: CPU** | — | wgpu compute |
 
@@ -99,3 +99,13 @@ GPU of the `display` route (matched by PCI ids); a software rasteriser (llvmpipe
 never chosen, and an export on one renders on the CPU (#632; `CFA4_GPU_SOFTWARE=1` forces the
 lavapipe checks of the GPU path). Still to move: the AI backends (candle), which phase 2 joins
 with Burn.
+
+## The user's device choices
+
+`Preferences` (Automatic, one device, or CPU only, per family) are saved by Settings ▸ Accelerators
+in `$XDG_CONFIG_HOME/cfa4/route-preferences.json` (else `~/.config/cfa4/route-preferences.json`)
+through the engine's `route.preferences` / `route.setPreference` commands. `cfa4-platform` reads
+the file once at start-up, so a change applies the next time CFA4 starts; `perf.stats` →
+`route.preferences` shows the choices in force. A missing file means the defaults, a bad one is
+ignored as a whole with a warning in the log. The hardware encoder is not part of it: Export ▸
+Hardware encoding decides per export.

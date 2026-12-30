@@ -7,7 +7,7 @@
 //! lock, so two decisions, or a decision and a new revision, never interleave. **Nothing here starts a
 //! process, writes a file or opens a connection**: an approval and an authorization are rows and audit
 //! events (PLR-T21 "no side effect"). Who may call this is not decided here: only the GUI's own path
-//! reaches these functions (ADR 0017); [`human_call`] is the single JSON entry the engine's `human_only`
+//! reaches these functions (ADR 0026); [`human_call`] is the single JSON entry the engine's `human_only`
 //! commands use, and it is **not** a `plan.*` method of the shared servers.
 //!
 //! Lock order: the plan lock first, the audit-chain lock (inside `append_audit`) second, everywhere.
@@ -589,7 +589,7 @@ impl PlanStore {
         }
     }
 
-    /// A `human_only` command was refused at a shared entry point (ADR 0017 A-4): an audit event and the
+    /// A `human_only` command was refused at a shared entry point (ADR 0026 A-4): an audit event and the
     /// minimal inbox event, in one transaction. Returns the audit sequence number.
     pub async fn record_human_only_refused(&self, command: &str, channel: &str, plan_id: Option<&str>) -> Result<i64, PlanError> {
         check_text("command", command, 1, 128).map_err(store_error)?;
@@ -757,7 +757,7 @@ pub fn human_call(command: &str, p: &Value, human: &Human) -> Result<Value, Plan
     }
 }
 
-/// Record a refused `human_only` call (ADR 0017 A-4); the shared entry point calls it through the engine's backend.
+/// Record a refused `human_only` call (ADR 0026 A-4); the shared entry point calls it through the engine's backend.
 pub fn refused_call(command: &str, channel: &str) -> Result<Value, PlanError> {
     let (command, channel) = (command.to_owned(), channel.to_owned());
     run(|store| async move { Ok(json!({"auditSeq": store.plan().record_human_only_refused(&command, &channel, None).await?})) })

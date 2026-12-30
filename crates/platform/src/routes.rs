@@ -57,6 +57,41 @@ impl Backend for Hardware {
     }
 }
 
+/// VA-API: decoding on any GPU with a working display, and H.264 encoding on the GPUs that have a
+/// VA-API driver (AMD, Intel, nouveau; NVIDIA's proprietary driver encodes through NVENC).
+struct Vaapi {
+    id: BackendId,
+    decode: Probe,
+    encode: Probe,
+    encode_hevc: Probe,
+}
+
+impl Backend for Vaapi {
+    fn id(&self) -> &BackendId {
+        &self.id
+    }
+
+    fn devices<'a>(&self, inventory: &'a Inventory) -> Vec<&'a Device> {
+        inventory.gpus().collect()
+    }
+
+    fn accepts(&self, task: &Task, device: &Device) -> Result<(), String> {
+        match task.family {
+            Family::CodecEncode => {
+                if !device.has_vaapi_driver() {
+                    return Err("this GPU has no VA-API driver (NVIDIA's proprietary driver encodes through NVENC)".into());
+                }
+                if task.id.as_str() == ENCODE_HEVC_TASK { (self.encode_hevc)().map(|_| ()) } else { (self.encode)().map(|_| ()) }
+            }
+            _ => (self.decode)().map(|_| ()),
+        }
+    }
+
+    fn serves(&self, family: Family) -> bool {
+        matches!(family, Family::CodecDecode | Family::CodecEncode)
+    }
+}
+
 /// CFA4's own software codecs: the CPU, always.
 struct Software(BackendId);
 
@@ -78,6 +113,11 @@ impl Backend for Software {
 pub struct Probes {
     pub nvdec: Probe,
     pub vaapi: Probe,
+    /// Whether VA-API encodes H.264 here (the display works and a profile has an encode entry
+    /// point with the rate control and packed headers CFA4 uses).
+    pub vaapi_encode: Probe,
+    /// The same for HEVC Main (the `video.encode.hevc` route).
+    pub vaapi_encode_hevc: Probe,
 }
 
 /// NVDEC needs NVIDIA's proprietary driver.
@@ -164,20 +204,27 @@ impl Routes {
     }
 }
 
-/// Routes the hardware decoder and encoders on `inventory` with `table`.
+/// Routes the hardware decoder and encoders on `inventory` with `table`, every family on Automatic.
 pub fn route(table: Table, inventory: Inventory, probes: Probes) -> Result<Routes, Error> {
-    // Registration routes with every family on Automatic: the per-stream Hardware decoding setting
-    // and the per-export Hardware encoding setting still decide at run time, as before.
-    let mut prefs = Preferences::default();
+    route_with(table, inventory, probes, Preferences::default())
+}
+
+/// [`route`] with the user's device choices (`route-preferences.json`, Settings ▸ Accelerators).
+/// The encode family always routes on Automatic here: the per-export Hardware encoding setting
+/// decides whether an export encodes in hardware, as before the router.
+pub fn route_with(table: Table, inventory: Inventory, probes: Probes, mut prefs: Preferences) -> Result<Routes, Error> {
+    // The per-stream Hardware decoding setting and the per-export Hardware encoding setting still
+    // decide at run time, as before.
     prefs.set(Family::CodecEncode, Preference::Automatic);
     let mut router = Router::new(table, inventory, prefs);
     let decoder = |name: &str, select: fn(&Device) -> bool, probe: Probe| -> Result<Arc<dyn Backend>, Error> {
         Ok(Arc::new(Hardware { id: id(name)?, family: Family::CodecDecode, select, probe }))
     };
     router.register(decoder("nvdec", nvidia_proprietary, probes.nvdec)?);
-    // VA-API decodes only: VA-API encoding is ADR 0004 phase 3, and the encode family reports
-    // its `vaapi` route as not implemented
-    router.register(decoder("vaapi", any_gpu, probes.vaapi)?);
+    // VA-API decodes, and encodes H.264 (ADR 0004 phase 3, experimental). One backend id names
+    // both, so one backend serves the two families. Whether an export encodes in hardware at all
+    // stays the per-export Hardware encoding setting.
+    router.register(Arc::new(Vaapi { id: id("vaapi")?, decode: probes.vaapi, encode: probes.vaapi_encode, encode_hevc: probes.vaapi_encode_hevc }));
     // NVENC is asked at export time (a session per export); whether an NVIDIA GPU on the
     // proprietary driver is here is all the route needs
     router.register(Arc::new(Hardware { id: id("nvenc")?, family: Family::CodecEncode, select: nvidia_proprietary, probe: Box::new(|| Ok("NVENC".into())) }));
@@ -208,6 +255,28 @@ fn table() -> Result<Table, Error> {
     Ok(table)
 }
 
+/// The user's device choices, from their preferences file (the defaults, with a warning in the log,
+/// when it is bad). Applies at start-up: the decoder and the compositor's adapter are bound once.
+fn user_preferences() -> Preferences {
+    let Some(path) = Preferences::user_file_path() else { return Preferences::default() };
+    let (prefs, warning) = Preferences::load_user_file(&path);
+    if let Some(w) = warning {
+        log::warn!("route preferences: {w}; using the defaults");
+    }
+    unsupported_choices_to_automatic(prefs)
+}
+
+/// The decoder opens the first device of its vendor whatever the router records, so a device saved
+/// for `codec_decode` (a hand-edited file; the command refuses it) would report a route the decoder
+/// does not take: it runs as Automatic, with a warning, and that is what is published.
+fn unsupported_choices_to_automatic(mut prefs: Preferences) -> Preferences {
+    if matches!(prefs.get(Family::CodecDecode), Preference::Device(_)) {
+        log::warn!("route preferences: a device for codec_decode is not supported yet; using Automatic");
+        prefs.set(Family::CodecDecode, Preference::Automatic);
+    }
+    prefs
+}
+
 fn real_probes() -> Probes {
     static NVDEC: OnceLock<Result<String, String>> = OnceLock::new();
     Probes {
@@ -227,7 +296,22 @@ fn real_probes() -> Probes {
             log::info!("startup stage: VA-API display probe returned");
             result
         }),
+        vaapi_encode: Box::new(|| {
+            // the display probe is the same (and cached) one the decoder asks
+            (*crate::vaapi::va::probe()).clone()?;
+            crate::vaapi::export::probe_encode()
+        }),
+        vaapi_encode_hevc: Box::new(|| {
+            (*crate::vaapi::va::probe()).clone()?;
+            crate::vaapi::export::probe_encode_hevc()
+        }),
     }
+}
+
+/// Whether the user chose one GPU for the `display` family (not Automatic, not CPU only): the
+/// compositor then opens that GPU even where NVDEC decodes on another one.
+pub fn display_device_chosen() -> bool {
+    cfa4_route::report::snapshot().preferences.is_some_and(|p| matches!(p.get(Family::Display), Preference::Device(_)))
 }
 
 /// This process's routes, made on first use and published to `cfa4_route::report`. `None` only
@@ -246,8 +330,13 @@ pub fn current() -> Option<&'static Routes> {
                 log::info!("compute device probe: {n}");
             }
             cfa4_route::report::publish_inventory(inventory.clone());
+            let user = user_preferences();
+            // what is published is what the routes are made with: encoding stays on Automatic
+            let mut applied = user.clone();
+            applied.set(Family::CodecEncode, Preference::Automatic);
+            cfa4_route::report::publish_preferences(applied);
             cfa4_route::report::publish_rocm(cfa4_route::rocm::probe(std::path::Path::new("/")));
-            let routes = table().and_then(|t| route(t, inventory, real_probes()));
+            let routes = table().and_then(|t| route_with(t, inventory, real_probes(), user));
             match routes {
                 Ok(r) => {
                     for t in [&r.decode, &r.encode, &r.encode_hevc, &r.display] {
@@ -275,6 +364,25 @@ pub fn nvenc_allowed() -> Result<(), String> {
         None => Ok(()),
         Some(r) if r.encoder() == "nvenc" => Ok(()),
         Some(r) => Err(format!("the compute router chose {} for H.264 encoding (NVENC: {})", r.encoder(), r.encode.why_not("nvenc"))),
+    }
+}
+
+/// Whether the router lets the VA-API export encoder act (`Err` says why not). Without routes the
+/// encoder decides alone, as before the router.
+pub fn vaapi_encode_allowed() -> Result<(), String> {
+    match current() {
+        None => Ok(()),
+        Some(r) if r.encoder() == "vaapi" => Ok(()),
+        Some(r) => Err(format!("the compute router chose {} for H.264 encoding (VA-API: {})", r.encoder(), r.encode.why_not("vaapi"))),
+    }
+}
+
+/// Whether the router lets the VA-API HEVC export encoder act (`Err` says why not).
+pub fn vaapi_hevc_allowed() -> Result<(), String> {
+    match current() {
+        None => Ok(()),
+        Some(r) if r.hevc_encoder() == "vaapi" => Ok(()),
+        Some(r) => Err(format!("the compute router chose {} for H.265 encoding (VA-API: {})", r.hevc_encoder(), r.encode_hevc.why_not("vaapi"))),
     }
 }
 
@@ -355,6 +463,8 @@ mod tests {
                 vaapi_calls.fetch_add(1, Ordering::Relaxed);
                 vaapi.map(str::to_string).map_err(str::to_string)
             }),
+            vaapi_encode: Box::new(move || vaapi.map(str::to_string).map_err(str::to_string)),
+            vaapi_encode_hevc: Box::new(move || vaapi.map(str::to_string).map_err(str::to_string)),
         }
     }
 
@@ -391,14 +501,27 @@ mod tests {
     }
 
     #[test]
-    fn amd_and_intel_decode_on_vaapi_and_encode_on_the_cpu() {
+    fn amd_and_intel_decode_and_encode_on_vaapi() {
         for (vendor, driver) in [(Vendor::Amd, "amdgpu"), (Vendor::Intel, "xe"), (Vendor::Nvidia, "nouveau")] {
             let (r, calls) = routes(Inventory::new([gpu("renderd128", vendor, driver)]), Ok("NVDEC"), Ok("VA-API"));
             assert_eq!(r.decoder(), "vaapi", "{driver}");
             assert_eq!(calls, 1);
             assert_eq!(r.decode.chain.declined[0].reason, Reason::NoDevice, "{driver}: NVDEC needs the proprietary driver");
-            assert_eq!(r.encoder(), "software", "{driver}: no vendor-neutral hardware encoder yet");
+            assert_eq!((r.encoder(), r.encode.device()), ("vaapi", "gpu:renderd128"), "{driver}: the vendor-neutral hardware encoder");
+            assert_eq!(chain(&r.encode.chain), vec!["vaapi", "software"], "{driver}");
+            assert_eq!(r.encode.chain.declined[0].reason, Reason::NoDevice, "{driver}: NVENC needs the proprietary driver");
+            assert_eq!(r.hevc_encoder(), "vaapi", "{driver}: HEVC Main on VA-API too");
         }
+        // the driver can decode but not encode: the CPU encodes, and the route says why
+        let probes = Probes {
+            nvdec: Box::new(|| Err("no libnvcuvid".into())),
+            vaapi: Box::new(|| Ok("VA-API".into())),
+            vaapi_encode: Box::new(|| Err("no encode entry point".into())),
+            vaapi_encode_hevc: Box::new(|| Err("no HEVC encode entry point".into())),
+        };
+        let r = route(Table::builtin().unwrap(), Inventory::new([gpu("renderd128", Vendor::Nvidia, "nouveau")]), probes).unwrap();
+        assert_eq!((r.decoder(), r.encoder()), ("vaapi", "software"));
+        assert_eq!(r.encode.chain.declined[1].reason, Reason::Declined { why: "no encode entry point".into() }, "NVENC first, then VA-API");
     }
 
     #[test]
@@ -440,7 +563,7 @@ mod tests {
         let r = route(Table::builtin().unwrap().merged(user), inv, probes(Ok("NVDEC"), Ok("VA-API"), Arc::new(AtomicUsize::new(0)))).unwrap();
         assert_eq!((r.encoder(), r.hevc_encoder()), ("software", "nvenc"), "an H.264 override leaves H.265 alone");
         let (r, _) = routes(Inventory::new([gpu("renderd128", Vendor::Amd, "amdgpu")]), Ok("NVDEC"), Ok("VA-API"));
-        assert_eq!(r.hevc_encoder(), "software", "no hardware HEVC encoder on AMD yet: the format is not offered");
+        assert_eq!(r.hevc_encoder(), "vaapi", "AMD and Intel encode H.265 on VA-API");
     }
 
     #[test]
@@ -459,6 +582,48 @@ mod tests {
         let (r, _) = routes(Inventory::default(), Ok("NVDEC"), Ok("VA-API"));
         assert_eq!((r.compositor(), r.display.device()), ("cpu-compositor", "cpu"));
         assert_eq!(r.display.why_not("wgpu"), format!("{:?}", Reason::NoDevice));
+    }
+
+    #[test]
+    fn a_saved_decoder_device_runs_as_automatic() {
+        let mut prefs = Preferences::default();
+        prefs.set(Family::CodecDecode, Preference::Device(DeviceId::new("gpu:renderd129").unwrap()));
+        prefs.set(Family::Display, Preference::Device(DeviceId::new("gpu:renderd129").unwrap()));
+        let applied = unsupported_choices_to_automatic(prefs);
+        assert_eq!(*applied.get(Family::CodecDecode), Preference::Automatic);
+        assert!(matches!(applied.get(Family::Display), Preference::Device(_)));
+    }
+
+    #[test]
+    fn the_users_device_choice_moves_the_compositor_and_the_decoder() {
+        let hybrid = || Inventory::new([gpu("renderd128", Vendor::Intel, "i915"), gpu("renderd129", Vendor::Nvidia, "nvidia")]);
+        let with = |prefs: Preferences| {
+            route_with(Table::builtin().unwrap(), hybrid(), probes(Ok("NVDEC"), Ok("VA-API"), Arc::new(AtomicUsize::new(0))), prefs).unwrap()
+        };
+        // the second GPU for the compositor, the first one still decodes (its own family)
+        let mut prefs = Preferences::default();
+        prefs.set(Family::Display, Preference::Device(DeviceId::new("gpu:renderd129").unwrap()));
+        let r = with(prefs);
+        assert_eq!((r.compositor(), r.display.device()), ("wgpu", "gpu:renderd129"));
+        assert_eq!(r.decoder(), "nvdec");
+        // CPU only for the compositor and for decoding
+        let mut prefs = Preferences::default();
+        prefs.set(Family::Display, Preference::CpuOnly);
+        prefs.set(Family::CodecDecode, Preference::CpuOnly);
+        let r = with(prefs);
+        assert_eq!((r.compositor(), r.decoder()), ("cpu-compositor", "software"));
+        assert_eq!(r.decode.chain.declined[0].reason, Reason::NotPreferred);
+        // a device that is not on this machine leaves the CPU as the last resort, never a failure
+        let mut prefs = Preferences::default();
+        prefs.set(Family::Display, Preference::Device(DeviceId::new("gpu:renderd140").unwrap()));
+        assert_eq!(with(prefs).compositor(), "cpu-compositor");
+        // vendor-locked backends off: the decoder is VA-API, whatever else is chosen
+        let prefs = Preferences { allow_vendor_locked: false, ..Preferences::default() };
+        assert_eq!(with(prefs).decoder(), "vaapi");
+        // the encode family is not the user's here: a saved choice does not stop hardware encoding
+        let mut prefs = Preferences::default();
+        prefs.set(Family::CodecEncode, Preference::CpuOnly);
+        assert_eq!(with(prefs).encoder(), "nvenc");
     }
 
     #[test]

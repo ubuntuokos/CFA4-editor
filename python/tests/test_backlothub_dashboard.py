@@ -77,13 +77,13 @@ def test_the_schema_goes_up_and_down(info: str) -> None:
     eng = make_engine(info.replace("user=postgres", "user=cfa4_test_app"))
     try:
         migrate.upgrade(eng)
-        assert migrate.current(eng) == migrate.head() == "0008"
+        assert migrate.current(eng) == migrate.head() == "0009"
         migrate.downgrade(eng, "0006")
         with eng.connect() as conn:
             assert conn.execute(text("SELECT to_regclass('backlot.dashboard_layout')")).scalar_one() is None
             assert conn.execute(text("SELECT to_regclass('backlot.task_overdue')")).scalar_one() is None
         migrate.upgrade(eng)
-        assert migrate.current(eng) == "0008"
+        assert migrate.current(eng) == "0009"
     finally:
         eng.dispose()
 

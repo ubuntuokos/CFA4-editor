@@ -3,7 +3,7 @@
 Read-only. ``gate.get`` fills the list (REF, STORY, CHARACTER, KEYFRAMES, CLIPS, AUDIO, FINAL, each with its
 state), the rules of the selected stage and whether the production is ready for approval. The decisions that
 belong to a person (``gate.review``, ``gate.promote``, ``gate.notApplicable``) are ``human_only``
-(R5.12, ADR 0017); they get their own confirmation dialog and have no button here.
+(R5.12, ADR 0026); they get their own confirmation dialog and have no button here.
 
 Automation ids: ``production.stages`` (rows are the parts ``production.stage.<STAGE>``),
 ``production.rules``, ``production.approval``, ``production.refresh``, ``production.message``.
@@ -17,6 +17,7 @@ from PySide6.QtCore import QRect, Qt, Signal
 from PySide6.QtWidgets import QHBoxLayout, QLabel, QListWidget, QListWidgetItem, QPushButton, QVBoxLayout, QWidget
 
 from ..i18n import fmt, tr
+from ..design import scale
 
 MAX_ROWS = 50  # what an engine sends is untrusted
 
@@ -45,7 +46,7 @@ class ProductionBoardPanel(QWidget):
         self.engine = engine
         self.data: dict[str, Any] = {}
         root = QVBoxLayout(self)
-        root.setContentsMargins(6, 6, 6, 6)
+        root.setContentsMargins(scale.px(6), scale.px(6), scale.px(6), scale.px(6))
         top = QHBoxLayout()
         self.approval = QLabel("", self)
         self.approval.setObjectName("production.approval")

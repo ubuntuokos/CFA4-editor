@@ -28,10 +28,62 @@ fn profile(arg: Option<&str>) -> Result<QcProfile, String> {
         let text = std::fs::read_to_string(arg).map_err(|e| format!("{arg}: {e}"))?;
         return QcProfile::from_toml(&text).map_err(|e| format!("{arg}: {e}"));
     }
-    QcProfile::builtin(arg).map_err(|e| {
-        let ids: Vec<&str> = cfa4_qc::profile::BUILTIN.iter().map(|(id, _)| *id).collect();
-        format!("{e} (built-in: {}; or a .toml file)", ids.join(", "))
-    })
+    if let Ok(p) = QcProfile::builtin(arg) {
+        return Ok(p);
+    }
+    if let Some(dir) = cfa4_qc::userdir::user_dir()
+        && cfa4_qc::userdir::check_user_id(arg).is_ok()
+        && let Ok(p) = cfa4_qc::userdir::load(&dir, arg)
+    {
+        return Ok(p);
+    }
+    let ids: Vec<&str> = cfa4_qc::profile::BUILTIN.iter().map(|(id, _)| *id).collect();
+    Err(format!(
+        "unknown QC profile `{}` (built-in: {}; your own: `qc profiles list`; or a .toml file)",
+        arg.chars().take(64).collect::<String>(),
+        ids.join(", ")
+    ))
+}
+
+fn profile_row(p: &QcProfile, source: &str) -> serde_json::Value {
+    serde_json::json!({"id": p.id, "version": p.version, "sha256": p.sha256, "title": p.title, "source": source, "checks": p.checks.len()})
+}
+
+/// `qc profiles list | show <id|file.toml> | check <file.toml>`.
+pub fn profiles(sub: Option<&str>, arg: Option<&str>) -> Result<serde_json::Value, String> {
+    match sub {
+        Some("list") => {
+            let mut rows: Vec<serde_json::Value> =
+                cfa4_qc::profile::BUILTIN.iter().filter_map(|(id, _)| QcProfile::builtin(id).ok()).map(|p| profile_row(&p, "builtin")).collect();
+            let mut unusable = Vec::new();
+            if let Some(dir) = cfa4_qc::userdir::user_dir() {
+                for (id, r) in cfa4_qc::userdir::list(&dir) {
+                    match r {
+                        Ok(p) => rows.push(profile_row(&p, "user")),
+                        Err(e) => unusable.push(serde_json::json!({"id": id, "error": e})),
+                    }
+                }
+            }
+            Ok(serde_json::json!({"profiles": rows, "unusable": unusable}))
+        }
+        Some("show") => {
+            let a = arg.ok_or("profiles show <id|file.toml>")?;
+            let p = profile(Some(a))?;
+            let mut v = profile_row(&p, if a.ends_with(".toml") { "file" } else { "profile" });
+            v["checks"] = serde_json::to_value(&p.checks).unwrap_or_default();
+            Ok(v)
+        }
+        Some("check") => {
+            let a = arg.ok_or("profiles check <file.toml>")?;
+            let text = std::fs::read_to_string(a).map_err(|e| format!("{a}: {e}"))?;
+            let p = QcProfile::from_toml(&text).map_err(|e| format!("{a}: {e}"))?;
+            let saveable = cfa4_qc::userdir::check_user_id(&p.id).err().map(|e| e.to_string());
+            Ok(
+                serde_json::json!({"valid": true, "id": p.id, "version": p.version, "sha256": p.sha256, "saveable": saveable.is_none(), "saveProblem": saveable}),
+            )
+        }
+        _ => Err("profiles list | show <id|file.toml> | check <file.toml>".into()),
+    }
 }
 
 fn expectation(arg: Option<&str>) -> Result<Expectation, String> {

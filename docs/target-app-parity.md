@@ -5,7 +5,7 @@
 > **Last reviewed:** 2026-10-10 · **Last updated:** 2026-10-27 · **Change:** minor (Ubuntu 26.04 is the only platform: macOS, Windows and RPM dropped) · **Target:** Adobe Premiere Pro 2026 (26.5.2, macOS)
 
 The authoritative assessment of how close CFA4 is to Premiere Pro, and how much work is left.
-[ROADMAP.md](../ROADMAP.md) summarizes it; [gaps.md](gaps.md) lists every shortfall one at a time.
+This page is the summary; [gaps.md](gaps.md) lists every shortfall one at a time.
 The deep checklists are [file-format-parity.md](file-format-parity.md),
 [codec-parity.md](codec-parity.md), [hardware-parity.md](hardware-parity.md),
 [ui-parity.md](ui-parity.md) and [localization-parity.md](localization-parity.md).
@@ -154,7 +154,7 @@ Evidence for the cross-cutting rows:
   "keeps crashing" report (#687) is open, and the full test suite runs on a pull request only when
   the `cfa4-full-validation` label is added.
 - **Platform ~60%.** CFA4 targets Ubuntu 26.04 AMD64 only, every official flavour, under Wayland
-  and X11 (packages: deb, AppImage, Flatpak, tar.gz; no RPM). Linux is something Premiere doesn't
+  and X11 (packages: deb, tar.gz; no AppImage, no Flatpak, no RPM). Linux is something Premiere doesn't
   run on at all. Routine runtime testing on every flavour is still missing (G9). macOS, Windows,
   FreeBSD, web and mobile are not targets.
 - **Plugins ~5%.** No VST3 / Audio Units, no OpenFX, no Premiere / After Effects plug-in API, no
@@ -183,7 +183,7 @@ and full), test machines with Intel, AMD and NVIDIA GPUs on every Ubuntu flavour
 
 All three use the depth ("Ready") estimates of the [feature areas](#by-feature-area); they differ in
 which areas count and how they are discounted. The stage follows the first one and the
-[core-workflow gate](roadmap.md#alpha-gate).
+core-workflow gate.
 
 ### Ready for real work (full target)
 
@@ -292,7 +292,7 @@ niche requests among the bug reports about two to one, and nobody reports having
 
 ## Stage
 
-**Alpha.** It passes the core-workflow gate ([roadmap.md](roadmap.md#alpha-gate): all six of Premiere's core daily workflows work end to end and the project saves and reopens). Core workflows run end to end (import, edit, trim, colour, mix, caption, deliver,
+**Alpha.** It passes the core-workflow gate (all six of Premiere's core daily workflows work end to end and the project saves and reopens). Core workflows run end to end (import, edit, trim, colour, mix, caption, deliver,
 round-trip through XML / AAF), but ready-for-real-work is ~56%, below the ~75% beta bar, and the
 standard's beta condition "opens and saves the target's main format reliably" fails outright:
 CFA4 cannot open a `.prproj` (it reads Premiere's FCP7 XML / AAF / OTIO exports instead).
@@ -353,7 +353,7 @@ control surfaces), and validation in Avid Media Composer / Pro Tools.
 | 2026-10-10 | minor | Readiness table: hours to ~95% for each audience (full ~1,450–2,600, mainstream ~500–850, essentials ~180–350); full number confirmed as an additive weighted sum (no change) |
 | 2026-10-10 | minor | Added the three readiness numbers: full ready-for-real-work formula written out (~55% -> ~56%, same inputs, now computed rather than rounded down), mainstream practitioner ~55% and essentials user ~60% with written weights and discounts, and counted user evidence (31 people praising, 0 switch reports, ~64 core-path vs ~29 niche open bugs) |
 | 2026-10-27 | minor | Ubuntu 26.04 is the only platform (macOS, Windows and RPM dropped): hardware, performance, stability and platform evidence rewritten for Linux; platform 50–90 → 30–60 h; beta ~400–700 → ~370–670 h (table ~400–730 → ~370–700), full parity ~1,550–2,750 → ~1,500–2,670 h |
-| 2026-10-10 | minor | Stage checked against the new core-workflow gate (docs/roadmap.md#alpha-gate): passes, stays alpha |
+| 2026-10-10 | minor | Stage checked against the new core-workflow gate (`docs/roadmap.md#alpha-gate`, historical): passes, stays alpha |
 | 2026-10-10 | major | Created from ROADMAP.md's scorecard and estimate; full re-measure against Premiere Pro 26.5.2 (menu label diff, installed-bundle listings, 188 open issues); breadth ~87 → ~86% (file formats counted), ready ~50–60% → ~55%, hours re-estimated to include plugins, AI, localization and `.prproj`; stage alpha |
 | 2026-10-05 | major | Honest assessment added in ROADMAP.md (checklist ~87% vs ready ~50–60%) |
 | 2026-10-02 | minor | Scorecard ~62% → ~72% → ~87% as the menu long tail, effects and codecs landed |

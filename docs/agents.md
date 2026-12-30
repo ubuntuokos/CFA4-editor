@@ -63,7 +63,6 @@ The release packages ship `cfa4-cli` alongside the desktop app, so no build is n
 |---|---|
 | deb | `/usr/bin/cfa4-cli` |
 | tarball (`install.sh`) | `~/.local/bin/cfa4-cli` (or `<prefix>/bin` with `--prefix`) |
-| Flatpak | `flatpak run --command=cfa4-cli io.github.ubuntuokos.cfa4` |
 
 ```sh
 claude mcp add cfa4 -- cfa4-cli mcp
@@ -297,14 +296,6 @@ For any UI change, look at the result.
 `QT_QPA_PLATFORM=offscreen .venv/bin/cfa4-qt --demo --smoke --screenshot qt.png` and open the PNG;
 `python/tests/test_qt_gui.py` drives the GUI in tests.
 
-**egui editor** (frozen; bug fixes only):
-
-1. Set `CFA4_CONTROL_TOKEN` (§2), then `cargo run --release -p cfa4 -- --control 9876`
-2. Drive the feature through the control channel or the MCP bridge: commands, then clicks and drags
-   by automation id.
-3. Assert on `ui.inspect`, `ui.elements` and `sequence.inspect`.
-4. Take `ui.screenshot` (the whole window and the panel you changed) and open the PNG.
-
 Screenshots you commit must follow [`docs/rules/assets.md`](../docs/rules/assets.md) §1: CFA4 only, openly licensed
 media, sidecar and `ATTRIBUTION.md` entry.
 
@@ -314,8 +305,8 @@ media, sidecar and `ATTRIBUTION.md` entry.
 
 1. [AGENTS.md](../AGENTS.md): absolute rules (assets, clean-room, licences).
 2. [CLAUDE.md](../CLAUDE.md): working instructions and non-negotiables.
-3. [ROADMAP.md](../ROADMAP.md) for the summary, then [gaps.md](gaps.md) (the ranked shortfalls) first,
-   [target-app-parity.md](target-app-parity.md) and [roadmap.md](roadmap.md) (milestones, current focus).
+3. [target-app-parity.md](target-app-parity.md) for the summary (stage, readiness numbers), then
+   [gaps.md](gaps.md) (the ranked shortfalls) and the other parity docs.
 4. [architecture.md](architecture.md), then the README and tests of the crate you'll touch.
 5. [contributing.md](contributing.md) (how to add things, gates) and [testing.md](testing.md).
 
@@ -336,7 +327,7 @@ everything you need to contribute is in the public docs above. Ask a maintainer 
    - **Requirements with ids** (R1, R2, …), each with a checkable acceptance test, and a short
      requirement → test → task table. Every requirement maps to at least one test.
    - **The PR split:** one topic per PR ([coordination.md](coordination.md) §2.2), the files each PR
-     touches, and which PRs need a CodeRabbit review (§2.9).
+     touches.
    - **Open owner decisions, listed, not assumed.** If the plan depends on a choice that §6 leaves to
      a human or that your approved plan leaves to the owner (scope, sources, thresholds, licences),
      write it down with your recommendation and stop before building the part that depends on it.
@@ -345,7 +336,7 @@ everything you need to contribute is in the public docs above. Ask a maintainer 
      its `EX-NNN` row in [excluded-technologies.md](excluded-technologies.md) and updates the register
      in the same PR (owner decision 2026-11-29, CFA4-EXCLUSION-REGISTER-001 D3).
    - **Túlbonyolítás elleni védelem** before the plan is submitted: R1.14c in
-     [CFA4-EGY-PROJEKT-EGY-TERV-001](plans/CFA4-EGY-PROJEKT-EGY-TERV-001.md) §2 (Horváth István,
+     [CFA4-EGY-PROJEKT-EGY-TERV-001](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/CFA4-EGY-PROJEKT-EGY-TERV-001.md) §2 (Horváth István,
      2026-12-13 21:16, Europe/Budapest).
 
    (Owner decision 2026-11-14, from the CFA4-DEV-SPEC-KIT-001 pilot: these three habits proved
@@ -354,13 +345,12 @@ everything you need to contribute is in the public docs above. Ask a maintainer 
 4. **Verify.** Run all gates (`cargo xtask ci`, then the tests: `cargo test --workspace --exclude cfa4-ui --release`; [contributing.md §3](contributing.md#3-quality-gates)). For UI work, run the app with `--control`, drive it
    and look at the screenshots (§3).
 5. **Record.** Update the crate README (behaviour decisions, test results, limitations) and
-   the progress docs when a milestone moves (ROADMAP.md, docs/roadmap.md, the relevant parity doc
-   and gaps.md, with their timestamps). Commit as `M<n>.<k>: …`, then move on to the next task of the same project. When your project
+   the progress docs when a milestone moves (the relevant parity doc and gaps.md, with their timestamps). Commit as `M<n>.<k>: …`, then move on to the next task of the same project. When your project
    has no open task left, stop and report; do not start another project.
 
 **Cloud sessions: push and one-branch rules** (FINAL 1.2 of CFA4-DEV-AI-ORCHESTRATION-001, rule 8.15a and
 D-C3 / TC-02, owner decision 2026-11-06; details in
-[the FINAL 1.2 supplement](development/ai-orchestration/CFA4-DEV-AI-ORCHESTRATION-001-FINAL-1.2-felho.md)).
+[the FINAL 1.2 supplement](https://github.com/ubuntuokos/CFA4-Plans/blob/main/archive/source-documents/CFA4-AI_modules/docs/development/ai-orchestration/CFA4-DEV-AI-ORCHESTRATION-001-FINAL-1.2-felho.md)).
 * **Push after every green step (8.15a).** A cloud container can disappear at any time. After each green
   step, commit and push the branch. A session does not end with unpushed work.
 * **One session = one container = one branch = at most one open PR (TC-02).** A session never pushes to
@@ -401,12 +391,12 @@ A feature is done when:
 - [ ] every new interactive widget has an automation id;
 - [ ] you have driven it through the control channel and reviewed a screenshot;
 - [ ] all gates pass (`cargo xtask ci` and the tests, [contributing.md §3](contributing.md#3-quality-gates)), and new assets have sidecars;
-- [ ] the crate README and the progress docs (ROADMAP.md, docs/gaps.md, the parity docs) are updated where relevant;
+- [ ] the crate README and the progress docs (docs/gaps.md, the parity docs) are updated where relevant;
 - [ ] it is committed with its task id.
 
 ### Reporting progress honestly
 
-ROADMAP.md and [target-app-parity.md](target-app-parity.md) keep two numbers: **feature breadth**
+[target-app-parity.md](target-app-parity.md) keeps two numbers: **feature breadth**
 (does it exist?) and **ready for real work** (does it hold up?). When you update either:
 
 - say how a number was obtained: *measured* (a test, a diff, a benchmark you ran) or *estimated*;

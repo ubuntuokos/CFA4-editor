@@ -1,0 +1,6 @@
+# Required interface strings of CFA4-NYILT-TITKOSITAS-001 (E2b, CENC row of the Export window).
+# One American-English source string per line; every key needs an entry in all 32 full catalogs.
+Encrypt for players (CENC)
+Key file (created if missing)
+Anyone with the key file can play the video; keep it safe. No licence server, no DRM.
+Choose a key file.

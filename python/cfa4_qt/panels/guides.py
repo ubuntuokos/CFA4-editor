@@ -22,8 +22,8 @@ from typing import TYPE_CHECKING, Any
 from PySide6.QtCore import QPointF, QRectF, Qt
 from PySide6.QtGui import QColor, QFont, QKeyEvent, QMouseEvent, QPainter, QPen
 from PySide6.QtWidgets import (
+    QBoxLayout,
     QDialog,
-    QDoubleSpinBox,
     QHBoxLayout,
     QLabel,
     QLineEdit,
@@ -35,15 +35,18 @@ from PySide6.QtWidgets import (
 )
 
 from .. import theme
+from ..design import scale
 from ..engine import EngineClient
 from ..i18n import fmt, tr
+from ..design import content_panels as CP
+from ..interaction.spin import CalcDoubleSpinBox
 
 if TYPE_CHECKING:
     from .monitor import FrameView
 
 RULER = 16.0
-GUIDE_COLOR = QColor(0x3D, 0xA5, 0xFF)
-SNAP_COLOR = QColor(0xFF, 0x4F, 0xD8)
+GUIDE_COLOR = QColor(CP.GUIDE_BLUE)
+SNAP_COLOR = QColor(CP.GUIDE_SNAP)
 SNAP_PX = 6.0  # snap distance (screen px)
 HIT = 3.0  # a guide's grab distance either side (screen px)
 MAX_GUIDES = 256
@@ -143,7 +146,7 @@ class GuideLayer:
 
     def coord(self, g: dict[str, Any]) -> float:
         pic, kx, ky = self.scale()
-        return pic.left() + g["position"] * kx if g["vertical"] else pic.top() + g["position"] * ky
+        return float(pic.left() + g["position"] * kx if g["vertical"] else pic.top() + g["position"] * ky)
 
     def guide_rect(self, i: int) -> QRectF | None:
         if not (0 <= i < len(self.mv.guides)) or not self.mv.show_guides:
@@ -196,7 +199,7 @@ class GuideLayer:
         p.fillRect(QRectF(0, 0, RULER, RULER), bg)
         pic, kx, ky = self.scale()
         f = QFont(p.font())
-        f.setPixelSize(8)
+        f.setPixelSize(scale.font_px(8))
         p.setFont(f)
         tick, text = QColor(T.tl_ruler_tick), QColor(T.tl_ruler_text)
         for r, vertical, k, o in ((top, False, kx, pic.left()), (left, True, ky, pic.top())):
@@ -329,7 +332,10 @@ def _row_buttons(dialog: QDialog, prefix: str, names: list[tuple[str, str]]) -> 
         b.setAutoDefault(False)
         row.addWidget(b)
         out[key] = b
-    dialog.layout().addLayout(row)
+    lay = dialog.layout()
+    if not isinstance(lay, QBoxLayout):  # a programming error: every guides dialog sets a QVBoxLayout first
+        raise TypeError(f"{prefix}: the dialog has no box layout for its buttons")
+    lay.addLayout(row)
     return out
 
 
@@ -355,7 +361,7 @@ class AddGuideDialog(QDialog):
         lay.addLayout(o)
         p = QHBoxLayout()
         p.addWidget(QLabel(tr("Position:"), self))
-        self.position = QDoubleSpinBox(self)
+        self.position = CalcDoubleSpinBox(self)
         self.position.setObjectName("guides.add.position")
         self.position.setRange(-MAX_POS, MAX_POS)
         self.position.setDecimals(0)
@@ -392,7 +398,7 @@ class SaveGuidesDialog(QDialog):
         n.addWidget(self.name)
         lay.addLayout(n)
         self.error = QLabel("", self)
-        self.error.setStyleSheet("color: #e08a6a;")
+        self.error.setStyleSheet(f"color: {CP.ERROR_SALMON};")
         self.error.hide()
         lay.addWidget(self.error)
         b = _row_buttons(self, "guides.save", [("cancel", "Cancel"), ("ok", "OK")])

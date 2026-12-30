@@ -64,6 +64,9 @@ def test_unavailable_reason_says_why_and_where() -> None:
     why = unavailable_reason({"available": False, "dir": "/usr/lib/cfa4/dcpomatic", "error": "dcpomatic2_cli is missing"})
     assert "/usr/lib/cfa4/dcpomatic" in why and "dcpomatic2_cli is missing" in why
     assert unavailable_reason(None)
+    # CFA4-DCPOMATIC-002 K5 (D6): no private folder at all is a package without DCP-o-matic, not damage
+    other = unavailable_reason({"available": False, "notInThisPackage": True, "dir": "/usr/lib/cfa4/dcpomatic", "error": "x"})
+    assert ".deb" in other and "damaged" not in other and "/usr/lib" not in other
     assert unavailable_reason("garbage")
 
 
@@ -136,12 +139,20 @@ def test_publish_window_builds_the_make_dcp_request(app: Any, tmp_path: Path) ->
     dlg.container.setCurrentIndex(dlg.container.findData("1.78"))
     dlg.fps.setCurrentIndex(dlg.fps.findData(25))
     dlg.subtitles.setText(str(tmp_path / "en.srt"))
+    # CFA4-DCPOMATIC-002 K3, D5: no sound language, no request (DCP-o-matic would mark it en-US)
+    dlg.make()
+    assert e.calls == [] and "en-US" in dlg.status.text()
+    assert dlg.audio_language.objectName() == "publish.audioLanguage" and dlg.subtitle_language.objectName() == "publish.subtitleLanguage"
+    dlg.audio_language.setCurrentText("hu-HU")
+    assert "subtitleLanguage" not in dlg.params(), "unset: the engine takes the sound language"
+    dlg.subtitle_language.setCurrentText(" en-GB ")
     dlg.make()
     cid, p = e.calls[-1]
     assert cid == "dcpomatic.makeDcp"
     assert p["content"] == [{"path": str(tmp_path / "left.mov"), "eye": "left"}, {"path": str(tmp_path / "right.mov"), "eye": "right"}]
     assert p["output"] == str(tmp_path / "left") and p["threeD"] is True
     assert (p["container"], p["fps"], p["subtitles"], p["standard"]) == ("1.78", 25, [str(tmp_path / "en.srt")], "smpte")
+    assert (p["audioLanguage"], p["subtitleLanguage"]) == ("hu-HU", "en-GB")
     # a job's progress and its end, as jobs.list reports them
     dlg._started({"job": 7, "filmDir": str(tmp_path / "left")}, None)
     dlg._show_jobs([{"id": 7, "progress": 0.5, "status": "DCP-o-matic: making the DCP, 0 %", "finished": False}], None)
@@ -203,7 +214,7 @@ def fake_dcpomatic(d: Path) -> Path:
         f"""printf '%s\\n' "$@" > '{d}/create.args'
 out=""; prev=""
 for a in "$@"; do if [ "$prev" = "--output" ]; then out="$a"; fi; prev="$a"; done
-mkdir -p "$out" && echo '<Metadata/>' > "$out/metadata.xml\"""",
+mkdir -p "$out" && echo '<Metadata><Playlist><Content><Text><Use>1</Use></Text></Content></Playlist></Metadata>' > "$out/metadata.xml\"""",
     )
     _script(
         d / "dcpomatic2_cli",
@@ -270,6 +281,11 @@ def test_real_engine_makes_a_dcp_with_dcpomatic_from_the_queue(app: Any, tmp_pat
         film = tmp_path / "out" / "Film"
         (tmp_path / "out").mkdir()
         dlg.path.setText(str(film))
+        # CFA4-DCPOMATIC-002 K3: the package language row is on, and required
+        assert dlg.dcp_language.isEnabled()
+        dlg.dcp_language.setCurrentText("")
+        assert wait_until(app, lambda: not dlg.export_button.isEnabled(), 20_000)
+        dlg.dcp_language.setCurrentText("hu-HU")
         assert wait_until(app, lambda: "DCP-o-matic" in dlg.summary.text() and dlg.export_button.isEnabled(), 20_000), dlg.summary.text()
         dlg.export_button.click()
 
@@ -287,6 +303,7 @@ def test_real_engine_makes_a_dcp_with_dcpomatic_from_the_queue(app: Any, tmp_pat
         assert master.name == "master.mov" and master.parent.parent == film.parent
         assert not master.parent.exists(), "the working folder with the master is removed"
         assert "make-dcp" in (tools / "cli.args").read_text(encoding="utf-8")
+        assert "<AudioLanguage>hu-HU</AudioLanguage>" in (film / "metadata.xml").read_text(encoding="utf-8")
     finally:
         engine.stop()
         win.close()

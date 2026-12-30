@@ -20,10 +20,11 @@ from __future__ import annotations
 from typing import Any
 
 from PySide6.QtCore import QObject, Signal
-from PySide6.QtWidgets import QCheckBox, QComboBox, QFormLayout, QLabel, QSpinBox, QWidget
+from PySide6.QtWidgets import QCheckBox, QComboBox, QFormLayout, QLabel, QWidget
 
 from ..export_summary import size
 from ..i18n import N_, fmt, tr
+from ..interaction.spin import CalcSpinBox
 
 STANDARDS = (("smpte", "SMPTE"), ("interop", "Interop"))  # standard names, not translated
 # None: DCP-o-matic's choice (the channels of the content); the even counts a DCP holds
@@ -37,6 +38,9 @@ def unavailable_reason(status: Any) -> str:
         return tr("DCP-o-matic status is not known yet.")
     if status.get("available") is True:
         return ""
+    if status.get("notInThisPackage") is True:
+        # CFA4-DCPOMATIC-002 K5 (D6): the tar, AppImage and Flatpak carry no DCP-o-matic
+        return tr("DCP-o-matic is only available in CFA4's .deb package.")
     why = str(status.get("error") or "")
     where = str(status.get("dir") or "")
     text = tr("The DCP-o-matic that comes with CFA4 is missing or damaged.")
@@ -64,7 +68,7 @@ class DcpomaticRows(QObject):
         self.audio_channels.setObjectName(f"{prefix}.dcpomatic.audioChannels")
         for value, label in AUDIO_CHANNELS:
             self.audio_channels.addItem(tr(label), value)
-        self.bit_rate = QSpinBox(parent)
+        self.bit_rate = CalcSpinBox(parent)
         self.bit_rate.setObjectName(f"{prefix}.dcpomatic.videoBitRate")
         # the minimum minus one shows "Default": DCP-o-matic's own bit rate
         self.bit_rate.setRange(BIT_RATE_MIN - 1, BIT_RATE_MAX)

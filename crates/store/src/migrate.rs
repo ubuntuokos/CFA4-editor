@@ -17,7 +17,17 @@ pub struct Step {
 
 /// Every component and its steps, in the order they are applied.
 pub fn components() -> &'static [(&'static str, &'static [Step])] {
-    &[("tasks", TASKS), ("ai", AI), ("cache", CACHE), ("mi", MI), ("plan", PLAN)]
+    &[
+        ("tasks", TASKS),
+        ("ai", AI),
+        ("cache", CACHE),
+        ("mi", MI),
+        ("plan", PLAN),
+        ("story", STORY),
+        ("pmem", PMEM),
+        #[cfg(feature = "assurance")]
+        ("cfa4_assurance", ASSURANCE),
+    ]
 }
 
 const TASKS: &[Step] = &[
@@ -175,6 +185,62 @@ CREATE TABLE tasks.session_task (
 CREATE INDEX session_task_updated ON tasks.session_task (updated_at);
 "#,
         down: "DROP TABLE tasks.session_task;",
+    },
+    Step {
+        version: 7,
+        // CFA4-DONOR-UPSTASH-WORKFLOW-001 W1: the durable WorkPlan run (`cfa4-workforce-store`);
+        // one row per run and one per step attempt, results by reference only
+        up: r#"
+CREATE TABLE tasks.workplan_run (
+    run_id uuid PRIMARY KEY,
+    workplan_id text NOT NULL CHECK (length(workplan_id) BETWEEN 1 AND 256),
+    workplan_version bigint NOT NULL CHECK (workplan_version >= 0),
+    graph_digest text NOT NULL CHECK (length(graph_digest) = 64),
+    capability_digest text NOT NULL CHECK (length(capability_digest) = 64),
+    policy_digest text NOT NULL CHECK (length(policy_digest) = 64),
+    plan jsonb NOT NULL,
+    bindings jsonb NOT NULL,
+    profile jsonb NOT NULL,
+    profile_digest text NOT NULL CHECK (length(profile_digest) = 64),
+    state_schema integer NOT NULL,
+    state text NOT NULL CHECK (length(state) BETWEEN 1 AND 32),
+    wait_reason text,
+    state_doc jsonb NOT NULL,
+    hold text CHECK (hold IN ('pause', 'stop')),
+    parent_run_id uuid REFERENCES tasks.workplan_run (run_id),
+    parent_step_id text,
+    depth smallint NOT NULL DEFAULT 0 CHECK (depth BETWEEN 0 AND 2),
+    project_uuid text NOT NULL CHECK (length(project_uuid) BETWEEN 1 AND 256),
+    created_by text NOT NULL CHECK (length(created_by) BETWEEN 1 AND 256),
+    version bigint NOT NULL CHECK (version >= 0),
+    created_at timestamptz NOT NULL DEFAULT now(),
+    updated_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE INDEX workplan_run_open ON tasks.workplan_run (created_at)
+    WHERE state NOT IN ('SUCCEEDED', 'FAILED', 'CANCELLED');
+CREATE TABLE tasks.workplan_step (
+    run_id uuid NOT NULL REFERENCES tasks.workplan_run (run_id) ON DELETE CASCADE,
+    step_id text NOT NULL CHECK (length(step_id) BETWEEN 1 AND 256),
+    attempt integer NOT NULL CHECK (attempt BETWEEN 1 AND 16),
+    step_digest text NOT NULL CHECK (length(step_digest) = 64),
+    input_digest text NOT NULL CHECK (length(input_digest) = 64),
+    idempotency_key text NOT NULL CHECK (length(idempotency_key) BETWEEN 1 AND 256),
+    task_id text NOT NULL CHECK (length(task_id) BETWEEN 1 AND 256),
+    state text NOT NULL CHECK (length(state) BETWEEN 1 AND 32),
+    output_ref jsonb,
+    "override" jsonb,
+    failure_class text,
+    failure_code text CHECK (length(failure_code) <= 128),
+    failure_detail text CHECK (octet_length(failure_detail) <= 4096),
+    recovery jsonb,
+    superseded_by integer,
+    started_at timestamptz NOT NULL DEFAULT now(),
+    finished_at timestamptz,
+    PRIMARY KEY (run_id, step_id, attempt)
+);
+CREATE UNIQUE INDEX workplan_step_task ON tasks.workplan_step (task_id);
+"#,
+        down: "DROP TABLE tasks.workplan_step, tasks.workplan_run;",
     },
 ];
 
@@ -701,6 +767,138 @@ CREATE INDEX change_event_asset ON mi.change_event (asset_id, id);
     },
 ];
 
+/// Complementary Creative Workflow schema (CFA4-CREATIVE-AI-WORKFLOW-001 P0). Does not replace
+/// `backlot.production`, `workflow_definition`, `workflow_instance`, `task` or `cfa4_audit.*`.
+/// `production_id` is stored by value (no foreign key leaves this schema).
+const STORY: &[Step] = &[
+    Step {
+        version: 1,
+        up: r#"
+CREATE SCHEMA story;
+CREATE TABLE story.creative_project (
+    id text PRIMARY KEY CHECK (length(id) BETWEEN 1 AND 256),
+    title text NOT NULL CHECK (length(title) BETWEEN 1 AND 512),
+    goal text NOT NULL CHECK (length(goal) <= 4096),
+    state text NOT NULL CHECK (length(state) BETWEEN 1 AND 32),
+    revision integer NOT NULL CHECK (revision >= 1),
+    production_id text CHECK (production_id IS NULL OR length(production_id) BETWEEN 1 AND 64),
+    snapshot jsonb NOT NULL,
+    updated_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE TABLE story.creative_workflow (
+    project_id text NOT NULL REFERENCES story.creative_project (id) ON DELETE CASCADE,
+    workflow_id text NOT NULL CHECK (length(workflow_id) BETWEEN 1 AND 256),
+    name text NOT NULL CHECK (length(name) BETWEEN 1 AND 512),
+    definition jsonb NOT NULL,
+    PRIMARY KEY (project_id, workflow_id)
+);
+CREATE TABLE story.workflow_execution (
+    project_id text NOT NULL REFERENCES story.creative_project (id) ON DELETE CASCADE,
+    execution_id text NOT NULL CHECK (length(execution_id) BETWEEN 1 AND 256),
+    cancelled boolean NOT NULL,
+    paused boolean NOT NULL,
+    doc jsonb NOT NULL,
+    PRIMARY KEY (project_id, execution_id)
+);
+CREATE TABLE story.workflow_step (
+    project_id text NOT NULL REFERENCES story.creative_project (id) ON DELETE CASCADE,
+    step_id text NOT NULL CHECK (length(step_id) BETWEEN 1 AND 256),
+    mode text NOT NULL CHECK (length(mode) BETWEEN 1 AND 32),
+    state text NOT NULL CHECK (length(state) BETWEEN 1 AND 32),
+    doc jsonb NOT NULL,
+    PRIMARY KEY (project_id, step_id)
+);
+CREATE TABLE story.skill_version (
+    skill_id text NOT NULL CHECK (length(skill_id) BETWEEN 1 AND 256),
+    version integer NOT NULL CHECK (version >= 1),
+    state text NOT NULL CHECK (length(state) BETWEEN 1 AND 32),
+    content_hash text NOT NULL CHECK (content_hash ~ '^[0-9a-f]{64}$'),
+    doc jsonb NOT NULL,
+    PRIMARY KEY (skill_id, version)
+);
+CREATE TABLE story.canvas_object (
+    project_id text NOT NULL REFERENCES story.creative_project (id) ON DELETE CASCADE,
+    object_id text NOT NULL CHECK (length(object_id) BETWEEN 1 AND 256),
+    kind text NOT NULL CHECK (length(kind) BETWEEN 1 AND 32),
+    current_version integer NOT NULL CHECK (current_version >= 1),
+    PRIMARY KEY (project_id, object_id)
+);
+CREATE TABLE story.canvas_version (
+    project_id text NOT NULL,
+    object_id text NOT NULL,
+    version integer NOT NULL CHECK (version >= 1),
+    content_hash text NOT NULL CHECK (content_hash ~ '^[0-9a-f]{64}$'),
+    payload text NOT NULL,
+    PRIMARY KEY (project_id, object_id, version),
+    FOREIGN KEY (project_id, object_id) REFERENCES story.canvas_object (project_id, object_id) ON DELETE CASCADE
+);
+"#,
+        down: "DROP SCHEMA story CASCADE;",
+    },
+    // Creative studios (CFA4-CREATIVE-AI-WORKFLOW-001 phase A, ADR 0025): screenplay documents with
+    // branches and immutable revisions, versioned story entities, and the dependency edges between them
+    Step {
+        version: 2,
+        up: r#"
+CREATE TABLE story.screenplay (
+    story_id text PRIMARY KEY CHECK (length(story_id) BETWEEN 1 AND 80),
+    project_id text REFERENCES story.creative_project (id) ON DELETE SET NULL,
+    created_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE TABLE story.screenplay_branch (
+    story_id text NOT NULL REFERENCES story.screenplay (story_id) ON DELETE CASCADE,
+    branch_id text NOT NULL CHECK (length(branch_id) BETWEEN 1 AND 80),
+    parent_branch text CHECK (length(parent_branch) BETWEEN 1 AND 80),
+    parent_sha256 text CHECK (parent_sha256 ~ '^[0-9a-f]{64}$'),
+    head_revision bigint NOT NULL CHECK (head_revision >= 1),
+    PRIMARY KEY (story_id, branch_id)
+);
+CREATE TABLE story.screenplay_version (
+    story_id text NOT NULL,
+    branch_id text NOT NULL,
+    revision bigint NOT NULL CHECK (revision >= 1),
+    content_hash text NOT NULL CHECK (content_hash ~ '^[0-9a-f]{64}$'),
+    doc jsonb NOT NULL,
+    created_at timestamptz NOT NULL DEFAULT now(),
+    PRIMARY KEY (story_id, branch_id, revision),
+    FOREIGN KEY (story_id, branch_id) REFERENCES story.screenplay_branch (story_id, branch_id) ON DELETE CASCADE
+);
+CREATE TABLE story.entity (
+    story_id text NOT NULL REFERENCES story.screenplay (story_id) ON DELETE CASCADE,
+    entity_id text NOT NULL CHECK (length(entity_id) BETWEEN 1 AND 80),
+    kind text NOT NULL CHECK (kind IN ('CHARACTER', 'LOCATION', 'PROP')),
+    current_version integer NOT NULL CHECK (current_version >= 1),
+    PRIMARY KEY (story_id, entity_id)
+);
+CREATE TABLE story.entity_version (
+    story_id text NOT NULL,
+    entity_id text NOT NULL,
+    version integer NOT NULL CHECK (version >= 1),
+    content_hash text NOT NULL CHECK (content_hash ~ '^[0-9a-f]{64}$'),
+    doc jsonb NOT NULL,
+    PRIMARY KEY (story_id, entity_id, version),
+    FOREIGN KEY (story_id, entity_id) REFERENCES story.entity (story_id, entity_id) ON DELETE CASCADE
+);
+CREATE TABLE story.edge (
+    story_id text NOT NULL REFERENCES story.screenplay (story_id) ON DELETE CASCADE,
+    from_id text NOT NULL CHECK (length(from_id) BETWEEN 1 AND 80),
+    to_id text NOT NULL CHECK (length(to_id) BETWEEN 1 AND 80),
+    edge_type text NOT NULL CHECK (edge_type IN ('DEPENDS_ON', 'DERIVED_FROM', 'BINDS_MEDIA', 'CONTINUES_FROM',
+        'PROVIDES_CONTEXT', 'EDIT_SOURCE', 'REVISION_IMPACTS')),
+    invalidate_on_revision boolean NOT NULL,
+    PRIMARY KEY (story_id, from_id, to_id, edge_type)
+);
+"#,
+        down: "DROP TABLE story.edge, story.entity_version, story.entity, story.screenplay_version, \
+           story.screenplay_branch, story.screenplay;",
+    },
+];
+
+/// Central and repository audit (CFA4-AUDIT-PROJECT-001, plan ch. 5). The application role may only
+/// `INSERT` and `SELECT`: a change of state is a new row.
+#[cfg(feature = "assurance")]
+const ASSURANCE: &[Step] = &[Step { version: 1, up: include_str!("../sql/assurance/0001.sql"), down: "DROP SCHEMA cfa4_assurance CASCADE;" }];
+
 const LEDGER: &str = "CREATE SCHEMA IF NOT EXISTS cfa4_store;
 CREATE TABLE IF NOT EXISTS cfa4_store.migration (
     component text NOT NULL,
@@ -727,6 +925,11 @@ pub(crate) async fn up(store: &Store) -> Result<Vec<(String, u32)>, StoreError> 
     let mut client = store.client().await?;
     let mut done = Vec::new();
     for (component, steps) in components() {
+        // A cluster set up before `pmem` existed: without its roles the schema would belong to the
+        // login and row-level security could not be trusted. It waits for `cfa4-db-setup`.
+        if *component == "pmem" && !pmem_roles_ready(&client).await? {
+            continue;
+        }
         for step in *steps {
             let tx = client.transaction().await.map_err(StoreError::postgres)?;
             role::assume(&tx, LEDGER_OWNER).await?;
@@ -749,6 +952,10 @@ pub(crate) async fn up(store: &Store) -> Result<Vec<(String, u32)>, StoreError> 
         }
         if *component == "mi" {
             ensure_mi_vectors(&mut client).await?;
+            ensure_mi_lexical(&mut client).await?;
+        }
+        if *component == "pmem" {
+            ensure_pmem_search(&mut client).await?;
         }
         ensure_app_privileges(&mut client, component).await?;
     }
@@ -788,6 +995,53 @@ END
 $do$;
 "#;
 
+/// The word search of Hungarian text (CFA4-MEDIA-INTELLIGENCE-001 F0.7, variant V0): the text
+/// search configuration `mi.hu` is `simple` behind the `unaccent` dictionary, so "árvíztűrő" and
+/// "arvizturo" find each other and nothing is stemmed (one film mixes languages). Idempotent;
+/// without the extension the search stays accent-sensitive (`simple`) and everything works.
+const MI_LEXICAL: &str = r#"
+DO $do$
+BEGIN
+    IF NOT EXISTS (SELECT 1 FROM pg_extension WHERE extname = 'unaccent')
+       AND EXISTS (SELECT 1 FROM pg_available_extensions WHERE name = 'unaccent') THEN
+        BEGIN
+            CREATE EXTENSION unaccent SCHEMA public;
+        EXCEPTION WHEN insufficient_privilege THEN
+            NULL;
+        END;
+    END IF;
+    IF EXISTS (SELECT 1 FROM pg_extension WHERE extname = 'unaccent') THEN
+        IF NOT EXISTS (SELECT 1 FROM pg_ts_config c JOIN pg_namespace n ON n.oid = c.cfgnamespace WHERE n.nspname = 'mi' AND c.cfgname = 'hu') THEN
+            CREATE TEXT SEARCH CONFIGURATION mi.hu (COPY = pg_catalog.simple);
+            ALTER TEXT SEARCH CONFIGURATION mi.hu
+                ALTER MAPPING FOR asciiword, asciihword, hword_asciipart, word, hword, hword_part
+                WITH public.unaccent, pg_catalog.simple;
+            -- the column is generated from the text: rebuild it with the new configuration
+            DROP INDEX IF EXISTS mi.transcript_tsv;
+            ALTER TABLE mi.transcript DROP COLUMN tsv;
+            ALTER TABLE mi.transcript ADD COLUMN tsv tsvector GENERATED ALWAYS AS (to_tsvector('mi.hu'::regconfig, text)) STORED;
+            CREATE INDEX transcript_tsv ON mi.transcript USING gin (tsv);
+        END IF;
+    END IF;
+END
+$do$;
+"#;
+
+async fn ensure_mi_lexical(client: &mut Object) -> Result<(), StoreError> {
+    let tx = client.transaction().await.map_err(StoreError::postgres)?;
+    let row = tx.query_one("SELECT EXISTS (SELECT 1 FROM pg_namespace WHERE nspname = 'mi')", &[]).await.map_err(StoreError::postgres)?;
+    let ready: bool = row.try_get(0).map_err(StoreError::postgres)?;
+    if !ready {
+        tx.rollback().await.map_err(StoreError::postgres)?;
+        return Ok(());
+    }
+    role::assume(&tx, "cfa4_owner_mi").await?;
+    let fail = |e: tokio_postgres::Error| StoreError::Migration { component: "mi".into(), version: 0, detail: crate::postgres_detail(&e) };
+    tx.batch_execute(MI_LEXICAL).await.map_err(fail)?;
+    tx.commit().await.map_err(StoreError::postgres)?;
+    Ok(())
+}
+
 async fn ensure_mi_vectors(client: &mut Object) -> Result<(), StoreError> {
     let tx = client.transaction().await.map_err(StoreError::postgres)?;
     let row = tx.query_one("SELECT EXISTS (SELECT 1 FROM pg_namespace WHERE nspname = 'mi')", &[]).await.map_err(StoreError::postgres)?;
@@ -799,6 +1053,221 @@ async fn ensure_mi_vectors(client: &mut Object) -> Result<(), StoreError> {
     role::assume(&tx, "cfa4_owner_mi").await?;
     let fail = |e: tokio_postgres::Error| StoreError::Migration { component: "mi".into(), version: 0, detail: crate::postgres_detail(&e) };
     tx.batch_execute(MI_VECTORS).await.map_err(fail)?;
+    tx.commit().await.map_err(StoreError::postgres)?;
+    Ok(())
+}
+
+/// Project memory (CFA4-AGENTIC-INTELLIGENCE-001 6.3 and 6.5, E1 store part and E2). This is primary
+/// data, not derived. Every table has a project column and forced row-level security on the
+/// transaction setting `cfa4.project_uuid`: without a valid setting there is no row and no write.
+/// Composite keys make a relation across two memory spaces impossible. No foreign key leaves the
+/// schema. The vector index waits for the pgvector gate (PG-4); search is text until then.
+const PMEM: &[Step] = &[Step {
+    version: 1,
+    up: r#"
+CREATE SCHEMA pmem;
+CREATE FUNCTION pmem.uuid7() RETURNS uuid LANGUAGE sql VOLATILE AS $f$
+    SELECT encode(
+        set_bit(set_bit(
+            overlay(uuid_send(gen_random_uuid()) PLACING substring(int8send((extract(epoch FROM clock_timestamp()) * 1000)::bigint) FROM 3) FROM 1 FOR 6),
+            52, 1), 53, 1),
+        'hex')::uuid
+$f$;
+-- NULL for a missing or malformed setting: every policy then matches nothing
+CREATE FUNCTION pmem.current_project() RETURNS uuid LANGUAGE sql STABLE AS $f$
+    SELECT CASE WHEN current_setting('cfa4.project_uuid', true) ~ '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'
+        THEN current_setting('cfa4.project_uuid', true)::uuid END
+$f$;
+CREATE TABLE pmem.registry (
+    memory_space_uuid uuid PRIMARY KEY DEFAULT pmem.uuid7(),
+    project_uuid uuid NOT NULL UNIQUE,
+    state text NOT NULL DEFAULT 'active' CHECK (state IN ('active', 'awaiting_user')),
+    -- where the project file was last seen, and the second place while the user has not answered
+    project_path text NOT NULL CHECK (length(project_path) BETWEEN 1 AND 4096),
+    pending_path text CHECK (length(pending_path) BETWEEN 1 AND 4096),
+    storage_root text NOT NULL CHECK (length(storage_root) BETWEEN 1 AND 4096),
+    created_at timestamptz NOT NULL DEFAULT now(),
+    UNIQUE (memory_space_uuid, project_uuid),
+    CHECK ((state = 'awaiting_user') = (pending_path IS NOT NULL))
+);
+CREATE TABLE pmem.records (
+    memory_space_uuid uuid NOT NULL,
+    record_id uuid NOT NULL,
+    project_uuid uuid NOT NULL,
+    category text NOT NULL CHECK (category IN ('identity', 'requirement', 'architecture', 'decision', 'progress', 'technology_choice',
+        'asset', 'workflow', 'validation_result', 'blocker', 'history', 'origin')),
+    knowledge text NOT NULL CHECK (knowledge IN ('source_data', 'observation', 'inference', 'verified_fact', 'user_decision')),
+    state text NOT NULL CHECK (state IN ('GENERATED', 'PENDING_VALIDATION', 'VALIDATED', 'USER_CONFIRMED', 'REJECTED', 'CONFLICTED', 'SUPERSEDED')),
+    content text NOT NULL CHECK (octet_length(content) BETWEEN 1 AND 65536),
+    source text NOT NULL CHECK (octet_length(source) BETWEEN 1 AND 4096),
+    created_at timestamptz NOT NULL,
+    updated_at timestamptz NOT NULL,
+    valid_from timestamptz,
+    valid_to timestamptz,
+    superseded_by uuid,
+    version integer NOT NULL CHECK (version >= 1),
+    PRIMARY KEY (memory_space_uuid, record_id),
+    FOREIGN KEY (memory_space_uuid, project_uuid) REFERENCES pmem.registry (memory_space_uuid, project_uuid),
+    FOREIGN KEY (memory_space_uuid, superseded_by) REFERENCES pmem.records (memory_space_uuid, record_id),
+    CHECK (knowledge <> 'verified_fact' OR state IN ('VALIDATED', 'USER_CONFIRMED', 'SUPERSEDED')),
+    CHECK ((state = 'SUPERSEDED') = (superseded_by IS NOT NULL)),
+    CHECK (valid_from IS NULL OR valid_to IS NULL OR valid_from <= valid_to)
+);
+CREATE INDEX records_recent ON pmem.records (memory_space_uuid, updated_at DESC);
+CREATE TABLE pmem.links (
+    memory_space_uuid uuid NOT NULL,
+    project_uuid uuid NOT NULL,
+    from_id uuid NOT NULL,
+    to_id uuid NOT NULL,
+    PRIMARY KEY (memory_space_uuid, from_id, to_id),
+    FOREIGN KEY (memory_space_uuid, project_uuid) REFERENCES pmem.registry (memory_space_uuid, project_uuid),
+    FOREIGN KEY (memory_space_uuid, from_id) REFERENCES pmem.records (memory_space_uuid, record_id),
+    FOREIGN KEY (memory_space_uuid, to_id) REFERENCES pmem.records (memory_space_uuid, record_id),
+    CHECK (from_id <> to_id)
+);
+CREATE TABLE pmem.provenance (
+    memory_space_uuid uuid NOT NULL,
+    project_uuid uuid NOT NULL,
+    record_id uuid NOT NULL,
+    source_file text CHECK (octet_length(source_file) <= 4096),
+    source_hash text CHECK (octet_length(source_hash) <= 4096),
+    tool text CHECK (octet_length(tool) <= 4096),
+    model text CHECK (octet_length(model) <= 4096),
+    model_version text CHECK (octet_length(model_version) <= 4096),
+    run_id text CHECK (octet_length(run_id) <= 4096),
+    -- NULL when nothing calibrated it
+    confidence_milli integer CHECK (confidence_milli BETWEEN 0 AND 1000),
+    at timestamptz NOT NULL DEFAULT now(),
+    PRIMARY KEY (memory_space_uuid, record_id),
+    FOREIGN KEY (memory_space_uuid, project_uuid) REFERENCES pmem.registry (memory_space_uuid, project_uuid),
+    FOREIGN KEY (memory_space_uuid, record_id) REFERENCES pmem.records (memory_space_uuid, record_id)
+);
+-- every previous state of a record; append-only for the application role
+CREATE TABLE pmem.versions (
+    memory_space_uuid uuid NOT NULL,
+    project_uuid uuid NOT NULL,
+    record_id uuid NOT NULL,
+    version integer NOT NULL CHECK (version >= 1),
+    doc jsonb NOT NULL,
+    replaced_by_actor text NOT NULL CHECK (replaced_by_actor IN ('agent', 'system', 'validator', 'user')),
+    at timestamptz NOT NULL DEFAULT now(),
+    PRIMARY KEY (memory_space_uuid, record_id, version),
+    FOREIGN KEY (memory_space_uuid, project_uuid) REFERENCES pmem.registry (memory_space_uuid, project_uuid),
+    FOREIGN KEY (memory_space_uuid, record_id) REFERENCES pmem.records (memory_space_uuid, record_id)
+);
+CREATE TABLE pmem.index_state (
+    memory_space_uuid uuid NOT NULL,
+    project_uuid uuid NOT NULL,
+    embedding_model text NOT NULL CHECK (length(embedding_model) BETWEEN 1 AND 256),
+    dims integer NOT NULL CHECK (dims >= 1),
+    generation bigint NOT NULL CHECK (generation >= 1),
+    updated_at timestamptz NOT NULL DEFAULT now(),
+    PRIMARY KEY (memory_space_uuid, embedding_model),
+    FOREIGN KEY (memory_space_uuid, project_uuid) REFERENCES pmem.registry (memory_space_uuid, project_uuid)
+);
+-- the operation and the reference to the common hash-chained audit entry; not a second audit
+CREATE TABLE pmem.audit (
+    id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    memory_space_uuid uuid NOT NULL,
+    project_uuid uuid NOT NULL,
+    operation text NOT NULL CHECK (length(operation) BETWEEN 1 AND 64),
+    record_id uuid,
+    audit_ref text CHECK (length(audit_ref) <= 256),
+    at timestamptz NOT NULL DEFAULT now(),
+    FOREIGN KEY (memory_space_uuid, project_uuid) REFERENCES pmem.registry (memory_space_uuid, project_uuid)
+);
+CREATE TABLE pmem.agent_memory (
+    memory_space_uuid uuid NOT NULL,
+    project_uuid uuid NOT NULL,
+    agent text NOT NULL CHECK (length(agent) BETWEEN 1 AND 256),
+    version integer NOT NULL CHECK (version >= 1),
+    content text NOT NULL CHECK (octet_length(content) BETWEEN 1 AND 65536),
+    created_at timestamptz NOT NULL DEFAULT now(),
+    PRIMARY KEY (memory_space_uuid, agent, version),
+    FOREIGN KEY (memory_space_uuid, project_uuid) REFERENCES pmem.registry (memory_space_uuid, project_uuid)
+);
+-- an approved transfer: visible to both sides, written by the target
+CREATE TABLE pmem.transfer (
+    id uuid PRIMARY KEY DEFAULT pmem.uuid7(),
+    source_space_uuid uuid NOT NULL,
+    source_project_uuid uuid NOT NULL,
+    target_space_uuid uuid NOT NULL,
+    target_project_uuid uuid NOT NULL,
+    record_ids uuid[] NOT NULL CHECK (cardinality(record_ids) BETWEEN 1 AND 10000),
+    preview_hash bytea NOT NULL CHECK (octet_length(preview_hash) = 32),
+    approved_by text NOT NULL CHECK (approved_by = 'user'),
+    at timestamptz NOT NULL DEFAULT now(),
+    FOREIGN KEY (source_space_uuid, source_project_uuid) REFERENCES pmem.registry (memory_space_uuid, project_uuid),
+    FOREIGN KEY (target_space_uuid, target_project_uuid) REFERENCES pmem.registry (memory_space_uuid, project_uuid),
+    CHECK (source_project_uuid <> target_project_uuid)
+);
+DO $$
+DECLARE t text;
+BEGIN
+    FOREACH t IN ARRAY ARRAY['registry', 'records', 'links', 'provenance', 'versions', 'index_state', 'audit', 'agent_memory', 'transfer'] LOOP
+        EXECUTE format('ALTER TABLE pmem.%I ENABLE ROW LEVEL SECURITY', t);
+        EXECUTE format('ALTER TABLE pmem.%I FORCE ROW LEVEL SECURITY', t);
+        IF t <> 'transfer' THEN
+            EXECUTE format('CREATE POLICY project ON pmem.%I USING (project_uuid = pmem.current_project()) WITH CHECK (project_uuid = pmem.current_project())', t);
+        END IF;
+    END LOOP;
+END $$;
+CREATE POLICY project_read ON pmem.transfer FOR SELECT
+    USING (pmem.current_project() IN (source_project_uuid, target_project_uuid));
+CREATE POLICY project_write ON pmem.transfer FOR INSERT
+    WITH CHECK (target_project_uuid = pmem.current_project());
+"#,
+    down: "DROP SCHEMA pmem CASCADE;",
+}];
+
+/// What the application role may do in `pmem`: history, audit, transfers and agent experience are
+/// append-only, and nothing of a memory is ever deleted by the application except an index state.
+const PMEM_GRANTS: &str = "GRANT USAGE ON SCHEMA pmem TO cfa4_app_pmem;
+GRANT SELECT, INSERT ON ALL TABLES IN SCHEMA pmem TO cfa4_app_pmem;
+GRANT UPDATE ON pmem.registry, pmem.records, pmem.index_state TO cfa4_app_pmem;
+GRANT DELETE ON pmem.index_state TO cfa4_app_pmem;";
+
+/// Like [`CTX_SEARCH`], for the memory text search; the same two extensions.
+const PMEM_SEARCH: &str = r#"
+CREATE OR REPLACE FUNCTION pmem.fold(t text) RETURNS text
+    LANGUAGE sql IMMUTABLE PARALLEL SAFE STRICT
+    AS $f$ SELECT lower(public.unaccent('public.unaccent'::regdictionary, t)) $f$;
+CREATE INDEX IF NOT EXISTS records_trgm ON pmem.records USING gin (pmem.fold(content) public.gin_trgm_ops);
+"#;
+
+/// False only when the role model is installed and the `pmem` roles are missing from it.
+async fn pmem_roles_ready(client: &Object) -> Result<bool, StoreError> {
+    let row = client
+        .query_one(
+            "SELECT NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'cfa4_owner_cfa4_store') \
+                OR (SELECT count(*) FROM pg_roles WHERE rolname IN ('cfa4_owner_pmem', 'cfa4_app_pmem')) = 2",
+            &[],
+        )
+        .await
+        .map_err(StoreError::postgres)?;
+    row.try_get(0).map_err(StoreError::postgres)
+}
+
+/// `pmem.fold` and its trigram index, once `pg_trgm` and `unaccent` exist. Idempotent and not a
+/// migration version: a cluster without them searches with `lower` only.
+async fn ensure_pmem_search(client: &mut Object) -> Result<(), StoreError> {
+    let tx = client.transaction().await.map_err(StoreError::postgres)?;
+    let row = tx
+        .query_one(
+            "SELECT (SELECT EXISTS (SELECT 1 FROM pg_namespace WHERE nspname = 'pmem')) \
+                AND (SELECT count(*) FROM pg_extension WHERE extname IN ('pg_trgm', 'unaccent') AND extnamespace = 'public'::regnamespace) = 2",
+            &[],
+        )
+        .await
+        .map_err(StoreError::postgres)?;
+    let ready: bool = row.try_get(0).map_err(StoreError::postgres)?;
+    if !ready {
+        tx.rollback().await.map_err(StoreError::postgres)?;
+        return Ok(());
+    }
+    role::assume(&tx, "cfa4_owner_pmem").await?;
+    let fail = |e: tokio_postgres::Error| StoreError::Migration { component: "pmem".into(), version: 0, detail: crate::postgres_detail(&e) };
+    tx.batch_execute(PMEM_SEARCH).await.map_err(fail)?;
     tx.commit().await.map_err(StoreError::postgres)?;
     Ok(())
 }
@@ -822,6 +1291,10 @@ async fn ensure_app_privileges(client: &mut Object, component: &str) -> Result<(
         return Ok(());
     }
     role::assume(&tx, &owner).await?;
+    if component == "pmem" {
+        tx.batch_execute(PMEM_GRANTS).await.map_err(StoreError::postgres)?;
+        return tx.commit().await.map_err(StoreError::postgres);
+    }
     let row = tx
         .query_one(
             "SELECT format('GRANT USAGE ON SCHEMA %I TO %I; GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA %I TO %I; GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA %I TO %I;', $1::text, $2::text, $1::text, $2::text, $1::text, $2::text)",
@@ -846,6 +1319,9 @@ async fn ensure_app_privileges(client: &mut Object, component: &str) -> Result<(
         )
         .await
         .map_err(StoreError::postgres)?;
+    }
+    if component == "cfa4_assurance" {
+        tx.batch_execute("REVOKE UPDATE, DELETE ON ALL TABLES IN SCHEMA cfa4_assurance FROM cfa4_app_cfa4_assurance;").await.map_err(StoreError::postgres)?;
     }
     tx.commit().await.map_err(StoreError::postgres)?;
     Ok(())

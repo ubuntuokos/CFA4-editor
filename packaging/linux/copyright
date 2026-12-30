@@ -1,7 +1,7 @@
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: CFA4 (CinemaFundArchitecture4)
-Upstream-Contact: https://github.com/CFA4-video-editor/CinemaFundArchitecture4
-Source: https://github.com/CFA4-video-editor/CinemaFundArchitecture4
+Upstream-Contact: https://github.com/ubuntuokos/CFA4-editor
+Source: https://github.com/ubuntuokos/CFA4-editor
 Comment: Third-party material and upstream attributions are listed in NOTICE and
  ATTRIBUTION.md in this directory. Every third-party Rust crate in the programs,
  with its licence and the licence files it ships, is in THIRD-PARTY-LICENSES.txt
@@ -19,19 +19,30 @@ Copyright: CFA4 project owner (István Horváth)
 License: LicenseRef-CFA4-Logo
  See /usr/share/doc/cfa4/LICENSE-logo.txt.
 
+Files: crates/lineart (compiled into the cfa4 binaries)
+Copyright: 2026 JDhruv14 (the ported motion, gait, day/night and ink maths)
+License: MIT
+ See /usr/share/doc/cfa4/LICENSE-line-art-animation.
+
+Files: usr/share/icons/hicolor/scalable/apps/io.github.ubuntuokos.cfa4.credits.svg
+Copyright: CFA4 contributors
+License: GPL-3.0-or-later
+ The CFA4 Credits icon, an original drawing that is not part of the CFA4 logo.
+ See /usr/share/doc/cfa4/LICENSE.
+
 Files: fonts embedded in the cfa4 binaries (Inter, JetBrains Mono, Noto Serif)
 Copyright: The Inter Project Authors; The JetBrains Mono Project Authors;
  Google LLC / The Noto Project Authors
 License: OFL-1.1
  See /usr/share/doc/cfa4/OFL-Inter.txt, OFL-JetBrainsMono.txt and OFL-NotoSerif.txt.
 
-Files: opt/cfa4/ffmpeg-*/* (.deb), lib/cfa4/ffmpeg-*/* (tarball, AppImage, Flatpak)
+Files: opt/cfa4/ffmpeg-*/* (.deb), lib/cfa4/ffmpeg-*/* (tarball)
 Copyright: the FFmpeg developers
 License: GPL-3.0-or-later
  CFA4's own build of FFmpeg (ADR 0005; the version is in its BUILDINFO), configured with --enable-gpl
  --enable-version3, never --enable-nonfree, without x264 and x265. Its licences
  and BUILDINFO (the unmodified upstream source and the configure flags) are in
- share/doc/ffmpeg beside the libraries. In the tarball, AppImage and Flatpak the
+ share/doc/ffmpeg beside the libraries. In the tarball the
  third-party libraries it loads are bundled too; their copyright files are in
  lib/cfa4/ffmpeg-*/share/doc/third-party. It is compiled with the AMD AMF SDK headers
  (MIT, Copyright Advanced Micro Devices, Inc.; share/doc/ffmpeg/AMF-LICENSE.txt); the AMF runtime
@@ -52,6 +63,20 @@ Copyright: the FFmpeg developers; x264 and x265 come from Ubuntu's archive
 License: GPL-3.0-or-later
  The same FFmpeg build with x264 and x265, in the separate cfa4-restricted-extras
  package (docs/licensing.md section 7); never in the cfa4 package.
+
+Files: opt/cfa4/vvc/*, usr/share/doc/cfa4-restricted-extras/vvdec/* (cfa4-restricted-extras only)
+Copyright: Fraunhofer-Gesellschaft zur Foerderung der angewandten Forschung e.V. (Fraunhofer HHI) and the VVdeC and VVenC contributors
+License: BSD-3-Clause-Clear
+ VVdeC (H.266/VVC decoder), unmodified, built from the commit pinned in packaging/vvc-decode/vvdec.json.
+ CFA4 runs it in its own process through the helper cfa4-vvc-decode (GPL-3.0-or-later; CFA4's own C code
+ that links VVdeC and copies none of its source). Its licence text and source commit are in
+ /usr/share/doc/cfa4-restricted-extras/vvdec/. The BSD-3-Clause-Clear licence expressly grants no patent
+ rights: H.266/VVC is covered by patents, and checking whether its use is permitted is up to the user
+ (docs/licensing.md section 7, docs/patent-review.md). The FFmpeg libvvenc encoder (VVenC, same licence)
+ will join the FFmpeg build of this package with VVC-07f; it is not in the package yet. The helper is C
+ because the port to Rust is disproportionately long and it runs outside the editor process behind a
+ Rust interface (AGENTS.md R5.4); the measurement is in the G2 report of CFA4-VVC-PLAN-001.
+ Never in the cfa4 package.
 
 Files: usr/lib/cfa4/dcpomatic/* (.deb only)
 Copyright: Carl Hetherington and the DCP-o-matic contributors; John Hurst (asdcplib);

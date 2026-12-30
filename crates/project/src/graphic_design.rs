@@ -49,11 +49,50 @@ pub struct LayerExtra {
     /// transform and opacity apply on top of the layer's own, and its stagger delays the layer.
     #[serde(skip_serializing_if = "is_zero")]
     pub group: u64,
+    /// The layers a line's ends are tied to (CFA4-EXPLAINER-VIDEO-001 EX-1).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub connect: Option<Connector>,
+    /// The pen strokes of an Ink layer (CFA4-DIGITAL-DRAWING-001 D4): plain data, see `graphic_ink`.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub ink: Vec<crate::graphic_ink::InkStroke>,
+}
+
+/// A line's ties: each end may follow a layer of the same graphic.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Connector {
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub from: Option<LineEnd>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub to: Option<LineEnd>,
+}
+
+impl Connector {
+    pub fn any(&self) -> bool {
+        self.from.is_some() || self.to.is_some()
+    }
+}
+
+/// One tied end: the target layer and the edge of its box.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct LineEnd {
+    pub uid: u64,
+    /// Index into [`LINE_SIDE_OPTS`] (0 = the nearest edge).
+    #[serde(skip_serializing_if = "is_zero_side")]
+    pub side: u32,
+}
+
+/// Where on the target's box a line end sits (the middle of that edge).
+pub const LINE_SIDE_OPTS: &[&str] = &["Auto", "Left", "Top", "Right", "Bottom"];
+
+fn is_zero_side(v: &u32) -> bool {
+    *v == 0
 }
 
 impl LayerExtra {
     pub fn is_empty(&self) -> bool {
-        self.uid == 0 && self.runs.is_empty() && self.pin.is_none() && self.item.is_none() && self.group == 0
+        self.uid == 0 && self.runs.is_empty() && self.pin.is_none() && self.item.is_none() && self.group == 0 && self.connect.is_none()
     }
 }
 
@@ -247,8 +286,34 @@ pub struct PinNode {
 /// New bounds of every layer after pinning (same order as `nodes`). Targets are resolved before
 /// the layers pinned to them; pins in a cycle, or to a missing layer, are ignored.
 pub fn resolve_pins(nodes: &[PinNode], frame: [f64; 4]) -> Vec<[f64; 4]> {
+    resolve_pins_counting(nodes, frame, &mut 0)
+}
+
+/// [`resolve_pins`], adding to `steps` once per layer visited while following pins, so a test
+/// can bound the work without timing it.
+fn resolve_pins_counting(nodes: &[PinNode], frame: [f64; 4], steps: &mut usize) -> Vec<[f64; 4]> {
     let mut out: Vec<Option<[f64; 4]>> = vec![None; nodes.len()];
-    fn solve(i: usize, nodes: &[PinNode], frame: [f64; 4], out: &mut Vec<Option<[f64; 4]>>, visiting: &mut Vec<usize>) -> [f64; 4] {
+    // first layer with each uid, as the linear search found it
+    let mut by_uid = std::collections::HashMap::with_capacity(nodes.len());
+    for (j, n) in nodes.iter().enumerate() {
+        by_uid.entry(n.uid).or_insert(j);
+    }
+    struct Walk<'a> {
+        nodes: &'a [PinNode],
+        frame: [f64; 4],
+        by_uid: std::collections::HashMap<u64, usize>,
+        /// Layers on the current chain, and how long it is.
+        visiting: Vec<bool>,
+        depth: usize,
+        /// Times the chain-depth cutoff returned unpinned bounds; a result computed while this
+        /// moved depends on where the walk started, so it is not cached.
+        cuts: usize,
+        /// Layers visited while following pins.
+        steps: usize,
+    }
+    fn solve(i: usize, w: &mut Walk<'_>, out: &mut Vec<Option<[f64; 4]>>) -> [f64; 4] {
+        let (nodes, frame) = (w.nodes, w.frame);
+        w.steps = w.steps.saturating_add(1);
         if let Some(b) = out[i] {
             return b;
         }
@@ -258,15 +323,20 @@ pub fn resolve_pins(nodes: &[PinNode], frame: [f64; 4]) -> Vec<[f64; 4]> {
             out[i] = Some(own);
             return own;
         };
-        if visiting.contains(&i) {
-            return own; // cycle: this pin is ignored
+        // a cycle, or a chain deeper than any real template, is ignored like a missing target
+        if w.visiting[i] || w.depth >= MAX_PIN_CHAIN {
+            w.cuts += usize::from(!w.visiting[i]);
+            return own;
         }
-        visiting.push(i);
+        let cuts_before = w.cuts;
+        w.visiting[i] = true;
+        w.depth += 1;
         let target = match pin.to {
             PinTarget::Frame => Some(frame),
-            PinTarget::Layer(uid) => nodes.iter().position(|m| m.uid == uid && uid != 0).filter(|&j| j != i).map(|j| solve(j, nodes, frame, out, visiting)),
+            PinTarget::Layer(uid) => w.by_uid.get(&uid).copied().filter(|&j| uid != 0 && j != i).map(|j| solve(j, w, out)),
         };
-        visiting.pop();
+        w.depth -= 1;
+        w.visiting[i] = false;
         let Some(t) = target else {
             out[i] = Some(own);
             return own;
@@ -283,12 +353,20 @@ pub fn resolve_pins(nodes: &[PinNode], frame: [f64; 4]) -> Vec<[f64; 4]> {
         let (x0, x1) = axis(pin.left, pin.right, 0, 2);
         let (y0, y1) = axis(pin.top, pin.bottom, 1, 3);
         let b = [x0, y0, x1, y1];
-        out[i] = Some(b);
+        if w.cuts == cuts_before {
+            out[i] = Some(b);
+        }
         b
     }
-    let mut visiting = Vec::new();
-    (0..nodes.len()).map(|i| solve(i, nodes, frame, &mut out, &mut visiting)).collect()
+    let mut w = Walk { nodes, frame, by_uid, visiting: vec![false; nodes.len()], depth: 0, cuts: 0, steps: 0 };
+    let bounds = (0..nodes.len()).map(|i| solve(i, &mut w, &mut out)).collect();
+    *steps = steps.saturating_add(w.steps);
+    bounds
 }
+
+/// Longest chain of layers pinned to layers that [`resolve_pins`] follows (each link is a level
+/// of recursion; a template can supply any number of layers).
+const MAX_PIN_CHAIN: usize = 256;
 
 /// Roll / crawl direction (Responsive Design – Time ▸ Roll).
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, Serialize, Deserialize)]
@@ -415,6 +493,42 @@ pub struct GraphicMeta {
     /// A page of a credits sequence made from a spreadsheet (`graphics.credits.*`).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub credits: Option<Box<CreditsLink>>,
+    /// What a generator (a graphics template or an agent's scene) last wrote into the layers, so
+    /// an update can keep the values changed by hand (`graphics.template.update`,
+    /// `graphics.regenerate.apply`). Empty for graphics made without one.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub baseline: Vec<LayerBaseline>,
+    /// The local data file that fills the template's properties when the clip is a live cue
+    /// (`live.data.bind`).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub data: Option<Box<DataBinding>>,
+}
+
+/// One generated layer of [`GraphicMeta::baseline`].
+#[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(default, rename_all = "camelCase")]
+pub struct LayerBaseline {
+    /// The layer's uid in the clip.
+    pub uid: u64,
+    /// Its uid in the generator's content (they differ when the clip already used that uid).
+    pub source: u64,
+    /// Fingerprint of each unit (parameter id, `enabled`, `pin`, …) as generated.
+    pub units: std::collections::BTreeMap<String, u64>,
+}
+
+/// Binds a template graphic's editable properties to the fields of a local CSV or JSON file.
+/// Only the live cue's own copy of the clip takes the values; the clip itself does not change.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default, rename_all = "camelCase")]
+pub struct DataBinding {
+    /// The data file.
+    pub path: String,
+    /// 0-based row of the table.
+    pub row: u32,
+    /// Template control id → field (column) name.
+    pub fields: std::collections::BTreeMap<String, String>,
+    /// A change of the file also changes the picture on air (else only the preview).
+    pub auto: bool,
 }
 
 /// Links a credits page clip to its credits document, so the credits can be refreshed from
@@ -562,6 +676,55 @@ mod tests {
         // runs normalise and clamp
         let n = normalize_runs(&[StyleRun { start: 5, end: 50, style: bold() }, StyleRun { start: 0, end: 5, style: bold() }], 8);
         assert_eq!(n, vec![StyleRun { start: 0, end: 8, style: bold() }]);
+    }
+
+    #[test]
+    fn a_long_pin_chain_resolves_without_deep_recursion() {
+        // layer k is pinned to layer k + 1: an n-long acyclic chain from a template, resolved on a
+        // small stack, with the number of layers visited counted rather than the time taken
+        let resolve = |n: u64| {
+            let b = [0.0, 0.0, 10.0, 10.0];
+            let nodes: Vec<PinNode> = (1..=n)
+                .map(|uid| PinNode { uid, pin: (uid < n).then(|| Pin::new(PinTarget::Layer(uid + 1), [true; 4], b, b)), bounds: b, resizable: true })
+                .collect();
+            std::thread::Builder::new()
+                .stack_size(256 << 10)
+                .spawn(move || {
+                    let mut steps = 0;
+                    (resolve_pins_counting(&nodes, [0.0; 4], &mut steps), steps)
+                })
+                .unwrap()
+                .join()
+                .unwrap()
+        };
+        // Following the chain from every layer would take about n * n / 2 visits. The depth limit
+        // keeps each layer to about one chain's length, whatever the host's speed. The shorter
+        // chain comes first so that a quadratic walk fails here in seconds instead of stalling.
+        for n in [20_000u64, 200_000] {
+            let (out, steps) = resolve(n);
+            assert_eq!(out.len(), n as usize);
+            let per_layer = 2 * MAX_PIN_CHAIN;
+            assert!(steps <= per_layer * n as usize, "{steps} visits for {n} layers (at most {per_layer} each)");
+        }
+    }
+
+    #[test]
+    fn layers_within_the_chain_limit_follow_the_frame_whatever_is_resolved_first() {
+        // layer k is pinned to layer k + 1 and the last one to the frame: resolving layer 0 first
+        // hits the depth cutoff far from the frame, which must not leak into the shorter chains
+        let n = MAX_PIN_CHAIN as u64 + 44;
+        let b = [0.0, 0.0, 10.0, 10.0];
+        let frame = [100.0, 100.0, 110.0, 110.0];
+        let nodes: Vec<PinNode> = (1..=n)
+            .map(|uid| {
+                let to = if uid < n { PinTarget::Layer(uid + 1) } else { PinTarget::Frame };
+                PinNode { uid, pin: Some(Pin::new(to, [true; 4], b, b)), bounds: b, resizable: true }
+            })
+            .collect();
+        let out = resolve_pins(&nodes, frame);
+        for k in 0..MAX_PIN_CHAIN {
+            assert_eq!(out[n as usize - 1 - k], frame, "layer {} is {} links from the frame", n as usize - 1 - k, k + 1);
+        }
     }
 
     #[test]

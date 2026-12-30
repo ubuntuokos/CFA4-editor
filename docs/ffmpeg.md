@@ -46,10 +46,19 @@ projektre:
 - Ne másold a hash-t szét a projektekben: olvasd a `packaging/ffmpeg-version.env`-ből, vagy a CFA--ffmpeg
   kiadásának `.sha256` fájlából.
 
+## Csomagok és a gyorsítók
+
+(CFA4-FFMPEG-9.1-001 IX/e; csak leírás, kód nincs. A Flatpak és az AppImage nem része a terjesztésnek, tulajdonosi döntés 2026-12-29: csak `.deb` és `tar.gz` van.)
+
+- **`glslc`:** nem kell futáskor. A SPIR-V a kiadott FFmpeg-buildben már benne van; a `glslc` csak a
+  `scripts/dev/build-ffmpeg.sh` build-eszköze.
+- **Szoftverközpont-szövegek:** a metainfóból és a `.desktop` fájlból jönnek (fordításuk a P7 szerinti generált fájlból);
+  gettext-`<translation>` elemet nem adunk meg, mert az alkalmazás a saját `i18n/*.tsv` katalógusait tölti be.
+
 ## Új verzió vagy új build kiadása
 
 1. Előbb a terv: új verzióhoz vagy buildhez a tulajdonos jóváhagyott terve kell
-   ([`plans/CFA4-FFMPEG-9.1-001.md`](plans/CFA4-FFMPEG-9.1-001.md) mintájára, R1.1); addig semmi nem változik.
+   ([`plans/CFA4-FFMPEG-9.1-001.md`](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/CFA4-FFMPEG-9.1-001.md) mintájára, R1.1); addig semmi nem változik.
 2. Kiadott archívumot **soha nem cserélünk le**: változás esetén új címke (`ffmpeg-9.1-cfa4-2`,
    `ffmpeg-9.2-cfa4-1`).
 3. A kiadást csak itt, a CFA4-editorban lehet elkészíteni: ott a `packaging/ffmpeg-version.env`-ben állítsd be az új

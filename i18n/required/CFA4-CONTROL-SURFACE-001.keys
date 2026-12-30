@@ -1,0 +1,16 @@
+# Required interface strings of CFA4-CONTROL-SURFACE-001 (Settings > Control Surfaces, F1b).
+# One American-English source string per line (\n, \t and \\ escapes as in the catalogs). Every key listed
+# here must have an entry in ALL 32 full catalogs (i18n/<code>.tsv) - no partial translation
+# (owner decision 2026-12-19). Each PR adds its own lines, in the PR that introduces the text;
+# do not reorder or reformat lines (R1.10). Checked by python/tests/test_i18n_complete.py.
+Feedback out: {sent} sent, {dropped} dropped, {offline} offline, {errors} errors, {unsupported} not supported
+Bank {bank} of {banks}
+OSC remote control
+Allow other computers
+Allowed senders (one IP address per line)
+Other computers can control CFA4 only from the addresses listed here. Leave it off unless you trust your network.
+OSC on {address}: {messages} messages, {rejected} rejected, {malformed} malformed
+Show the timecode on the device display
+This profile does not say how to show a timecode, so the switch has no effect.
+The template must start with F0, end with F7 and contain exactly one TC marker.
+Digits

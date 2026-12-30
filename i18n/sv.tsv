@@ -126,6 +126,7 @@
 	Continuous Bezier	Kontinuerlig Bézier
 	Copy Paste Includes Sequence Markers	Kopiera och klistra in tar med sekvensmarkörer
 	Create Captions from Transcript…	Skapa undertexter från transkription…
+	Create Captions from Narration	Skapa undertexter från speakerrösten
 	Create Multi-Camera Source Sequence…	Skapa källsekvens för flera kameror…
 	Create Proxies…	Skapa proxyfiler…
 	Crossfade	Korstoning
@@ -698,6 +699,23 @@
 	Create Folder For Imported Projects	Skapa mapp för importerade projekt
 	Date Modified	Ändringsdatum
 	Edit Columns	Redigera kolumner
+	Artistic	Konstnärlig
+	Undistort	Ta bort distorsion
+	Brown-Conrady	Brown-Conrady
+	Radial K1	Radiell K1
+	Radial K2	Radiell K2
+	Radial K3	Radiell K3
+	Tangential P1	Tangentiell P1
+	Tangential P2	Tangentiell P2
+	Focal Length (px, 0 = frame width)	Brännvidd (px, 0 = bildbredd)
+	Principal Point	Huvudpunkt
+	Shadow/Reflection Catcher	Skugg-/reflexfångare
+	Unshadowed Brightness (0 = brightest surface)	Ljusstyrka utan skugga (0 = ljusaste yta)
+	Shadow Threshold	Skuggtröskel
+	Shadow Density	Skuggtäthet
+	Reflectivity	Reflektivitet
+	Add Reflection To Plate	Lägg till reflektion i inspelningen
+	Reflection	Reflektion
 	Edit Columns…	Redigera kolumner…
 	File Extension	Filändelse
 	File Types Displayed	Filtyper som visas
@@ -876,6 +894,7 @@
 	Pinned Edges	Fästa kanter
 	Point Text	Punkttext
 	Polygon Sides	Antal sidor i polygon
+	Trim Path	Beskär bana
 	Postroll	Efterrullning
 	Preroll	Förrullning
 	Responsive Design - Position	Responsiv design – position
@@ -1054,6 +1073,8 @@
 	Color Management · {n} item	Färghantering · {n} objekt
 	Color Management · {n} items	Färghantering · {n} objekt
 	Media colour space (from file metadata): {detected}	Mediets färgrymd (från filens metadata): {detected}
+	Camera metadata ({source}) suggests: {space}	Kamerans metadata ({source}) föreslår: {space}
+	Use suggested colour space	Använd den föreslagna färgrymden
 	Override media colour space:	Åsidosätt mediets färgrymd:
 	Decode Auro-3D height channels	Avkoda Auro-3D-höjdkanaler
 	Off: the file plays its own channels, as without an Auro-3D decoder.	Av: filen spelar sina egna kanaler, som utan en Auro-3D-avkodare.
@@ -1312,6 +1333,7 @@
 	Show Event Indicator	Visa händelseindikator
 	Show Home	Visa startsidan
 	Show Mask Tracker Preview	Visa förhandsvisning av maskspårning
+	Desktop notifications for long work and decisions	Skrivbordsaviseringar om långa jobb och beslut
 	Show Open Dialog	Visa dialogrutan Öppna
 	Show Project Load Error Dialog	Visa dialogruta för fel vid projektinläsning
 	Show Rich Tool Tips	Visa utförliga knappbeskrivningar
@@ -1657,6 +1679,7 @@
 	Apply Default Video Transition	Använd standardvideoövergång
 	Apply a cut at each detected cut point	Lägg ett klipp vid varje identifierad klipppunkt
 	At Unnumbered Markers	Vid onumrerade markörer
+	At Beat Markers	Vid taktslagsmarkörer
 	Audio Only	Endast ljud
 	Audio Previews:	Ljudförhandsvisningar:
 	Audio analysis:	Ljudanalys:
@@ -4334,6 +4357,8 @@ export.summary	Low	låg
 	No preview	Ingen förhandsvisning
 	Placing…	Placerar…
 	Placed {n} pages on the timeline.	{n} sidor placerades på tidslinjen.
+	Select Entire Credits	Markera hela eftertexten
+	Showing the credits selected on the timeline.	Visar eftertexterna som är markerade på tidslinjen.
 	Credits Page Picture	Bild av eftertextsida
 	Preview Credits	Förhandsvisa eftertexter
 	Credits Styles	Eftertextstilar
@@ -4815,6 +4840,7 @@ export.summary	Low	låg
 	Filter messages	Filtrera meddelanden
 	Idle	Vilande
 	Kernel dropped: {count}	Kärnan släppte: {count}
+	Feedback out: {sent} sent, {dropped} dropped, {offline} offline, {errors} errors, {unsupported} not supported	Utgående återkoppling: {sent} skickade, {dropped} kasserade, {offline} utan enhet, {errors} fel, {unsupported} stöds inte
 	Learn Assignments…	Lär tilldelningar…
 	Load profile	Läs in profil
 	MIDI Monitor…	MIDI-övervakning…
@@ -5281,6 +5307,8 @@ export.summary	Low	låg
 	Chapter menu	Kapitelmeny
 	DVD subtitles	DVD-undertexter
 	Subtitle language (en)	Undertextspråk (en)
+	Blu-ray subtitles	Blu-ray-undertexter
+	Subtitle language (eng)	Undertextspråk (eng)
 	System	System
 	Locations	Platser
 	External Programs	Externa program
@@ -6349,3 +6377,1286 @@ export.summary	Low	låg
 	Tip	Tips
 	{name} ({format}): {triangles} triangles, route {route}	{name} ({format}): {triangles} trianglar, väg {route}
 	{n} plans	{n} planer
+	Routes in use	Använda vägar
+	Runs on	Körs på
+	Then	Sedan
+	No job has chosen a route yet.	Ingen uppgift har valt en väg ännu.
+	Compositing (preview and export)	Sammansättning (förhandsvisning och export)
+	H.264 export encoding	H.264-exportkodning
+	H.265 export encoding	H.265-exportkodning
+	not enough free memory	inte tillräckligt med ledigt minne
+	the backend does not take this job here	backend tar inte den här uppgiften här
+	A note stays inside one section.	En anteckning stannar inom ett avsnitt.
+	Acceptance change	Ändrat acceptanskriterium
+	Accepted	Godkänd
+	Add note on selection	Lägg till anteckning på markeringen
+	Annotations	Anteckningar
+	Blocking issue	Blockerande problem
+	Comment {n}: {body}	Kommentar {n}: {body}
+	Compare versions	Jämför versioner
+	Compare with this version	Jämför med den här versionen
+	Decision	Beslut
+	Deferred	Uppskjuten
+	Dependency	Beroende
+	Missing requirement	Saknat krav
+	New version: {place}	Ny version: {place}
+	Place on selection	Placera på markeringen
+	Question	Fråga
+	Resolve	Lös
+	Risk	Riskpunkt
+	Save comment	Spara kommentaren
+	Scope violation	Överträdelse av omfattningen
+	Select some text first.	Markera först lite text.
+	The scope changed: {fields}	Omfattningen har ändrats: {fields}
+	The selection is not in text that can carry a note (tables and quotes can not).	Markeringen ligger inte i text som kan bära en anteckning (tabeller och citat kan inte).
+	The selection is too long for a note.	Markeringen är för lång för en anteckning.
+	The two versions have the same content.	De två versionerna har samma innehåll.
+	Version {n}: {title}	Version nr {n}: {title}
+	Withdraw	Dra tillbaka
+	Write a comment first.	Skriv först en kommentar.
+	You	Du
+	Your comment on the selected text	Din kommentar till den markerade texten
+	added	tillagd
+	answered by the agent	besvarad av agenten
+	carried here	förd hit
+	changed	ändrad
+	here	här
+	moved	flyttad
+	needs a new place	behöver en ny plats
+	no longer provided	anges inte längre
+	now provided	anges nu
+	open	öppen
+	placed by you	placerad av dig
+	removed	borttagen
+	resolved	löst
+	text not found	texten hittades inte
+	too large for a word comparison	för stor för en ordjämförelse
+	withdrawn	tillbakadragen
+	3DL LUT	3DL LUT
+	Calibration Noise	Kalibreringsbrus
+	Calibration noise written to {path}.	Kalibreringsbrus skrivet till {path}.
+	Common LUT Format	Gemensamt LUT-format
+	Create Calibration Noise	Skapa kalibreringsbrus
+	Create Calibration Noise…	Skapa kalibreringsbrus…
+	Cube LUT	Cube LUT
+	Export LUT	Exportera LUT
+	Export this LUT as a CLF, cube or 3DL file	Exportera denna LUT som en CLF-, cube- eller 3DL-fil
+	SMPTE ST 2095-1 band-limited pink noise, about -21.5 dBFS RMS, written as a 24-bit WAV file.	Bandbegränsat rosa brus enligt SMPTE ST 2095-1, cirka −21,5 dBFS RMS, skrivet som en 24-bitars WAV-fil.
+	Spectrogram	Spektrogram
+	No audio to show	Inget ljud att visa
+	Sequence mix	Sekvensmix
+	Create project	Skapa projekt
+	Creative Projects	Creative Projects
+	Creative Skill Library	Creative Skill Library
+	Intelligent Canvas	Intelligent Canvas
+	Approve project	Godkänn projekt
+	Cancel execution	Avbryt körning
+	Kill Switch	Nödstopp
+	No creative project yet.	Inget kreativt projekt ännu.
+	Project id	Projekt-ID
+	Project id and title are required.	Projekt-ID och titel krävs.
+	Waiting for approval	Väntar på godkännande
+	Waiting for approval: {ids}	Väntar på godkännande: {ids}
+	Active step: {id}	Aktivt steg: {id}
+	{title} · {state} · runtime {runtime}	{title} · {state} · körmiljö {runtime}
+	Manual	Manuell
+	Hybrid	Hybrid
+	Proposal	Förslag
+	No canvas yet.	Ingen arbetsyta ännu.
+	New payload	Nytt innehåll
+	Preview impact	Förhandsvisa påverkan
+	Apply to selected object	Tillämpa på markerat objekt
+	Restore version	Återställ version
+	Impact preview	Förhandsvisning av påverkan
+	Impact: {n} objects	Påverkan: {n} objekt
+	{n} canvas objects	{n} objekt på arbetsytan
+	No skills yet.	Inga färdigheter ännu.
+	Skill id	Färdighets-ID
+	Skill name	Färdighetens namn
+	Import skill	Importera färdighet
+	Review selected	Granska markerad
+	Make available	Gör tillgänglig
+	Skill id and name are required.	Färdighets-ID och namn krävs.
+	{n} skill versions, {blocked} blocked	{n} färdighetsversioner, {blocked} blockerade
+	Model recommendation	Modellrekommendation
+	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.	CFA4 distribuerar inga modeller. Du startar varje nedladdning själv. Bara du avgör om du accepterar en modellicens. Manuell redigering fungerar även utan modell.
+	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.	Funktion: {function}. Maskinvara: {hardware}. Källa: {source}. Licens: {license}.
+	Create Creative Project	Skapa kreativt projekt
+	List Creative Projects	Visa kreativa projekt
+	Load Creative Project	Läs in kreativt projekt
+	Creative Project State	Status för kreativt projekt
+	Change Creative Project State	Ändra det kreativa projektets status
+	Approve Creative Project	Godkänn kreativt projekt
+	Creative Project Snapshot	Ögonblicksbild av kreativt projekt
+	Add Creative Workflow Step	Add Creative Workflow Step
+	Creative Workflow State	Status för kreativt arbetsflöde
+	Start Creative Execution	Starta kreativ körning
+	Pause Creative Execution	Pausa kreativ körning
+	Resume Creative Execution	Återuppta kreativ körning
+	Cancel Creative Execution	Avbryt kreativ körning
+	Start Creative Step	Starta kreativt steg
+	Complete Creative Step	Slutför kreativt steg
+	Creative Kill Switch	Kreativt nödstopp
+	Submit Creative Proposal	Submit Creative Proposal
+	List Creative Proposals	Visa kreativa förslag
+	Approve Creative Proposal	Godkänn kreativt förslag
+	Import Creative Skill	Import Creative Skill
+	Review Creative Skill	Granska kreativ färdighet
+	Make Creative Skill Available	Gör kreativ färdighet tillgänglig
+	Run Creative Skill	Kör kreativ färdighet
+	List Creative Skills	Visa kreativa färdigheter
+	Creative Canvas State	Status för kreativ arbetsyta
+	Insert Canvas Object	Infoga objekt på arbetsytan
+	Link Canvas Objects	Länka objekt på arbetsytan
+	Preview Canvas Impact	Förhandsvisa påverkan på arbetsytan
+	Apply Canvas Change	Tillämpa ändring på arbetsytan
+	Apply Critical Canvas Change	Apply Critical Canvas Change
+	Undo Canvas Change	Ångra ändring på arbetsytan
+	Restore Canvas Version	Återställ arbetsytans version
+	Recommend Creative Model	Rekommendera kreativ modell
+	AI	Artificiell intelligens
+	Kind	Sort
+	Object	Objekt
+	Pause	Pausa
+	Resume	Återuppta
+	This job cannot be paused.	Det här jobbet kan inte pausas.
+	Skill	Färdighet
+	Step	Steg
+	Apply this edit plan?	Tillämpa den här redigeringsplanen?
+	Plan token	Plantoken
+	Base revision	Basrevision
+	Changes	Ändringar
+	No changes	Inga ändringar
+	The project changed; this plan was not applied.	Projektet ändrades; den här planen tillämpades inte.
+	H.266 (VVC)	H.266 (VVC)
+	Device choice	Val av enhet
+	Preview and compositing	Förhandsvisning och sammansättning
+	CPU only	Endast CPU
+	Allow vendor-specific backends (such as NVIDIA's decoder)	Tillåt tillverkarspecifika backends (som NVIDIA:s avkodare)
+	Reset to Automatic	Återställ till Automatiskt
+	A change applies after CFA4 restarts.	En ändring gäller efter att CFA4 startats om.
+	The saved choices cannot be used: {warning}	De sparade valen kan inte användas: {warning}
+	The choice was not saved: {error}	Valet sparades inte: {error}
+	Add 3D Light	Lägg till 3D-ljus
+	Add 3D Scene Node	Lägg till 3D-scennod
+	Add Virtual Camera	Lägg till virtuell kamera
+	Scene3d	3D-scen
+# CFA4-TITLE-CREDITS-001 1.1 §18 C25c: the credits desktop entry and MIME types (packaging/linux/l10n_entries.py writes them at packaging time; plain entries, as the Quick Clip entry)
+	CFA4 Credits	CFA4 Eftertexter
+	Credits Editor	Eftertextredigerare
+	Open a CFA4 credits file or credits template in the CFA4 Qt editor's Credits workspace	Öppna en CFA4-eftertextfil eller -eftertextmall i arbetsytan Eftertexter i CFA4:s Qt-redigerare
+	CFA4 credits file	CFA4-eftertextfil
+	CFA4 credits template	CFA4-eftertextmall
+# CFA4-DCPOMATIC-002 K3: the languages of a DCP-o-matic DCP
+	DCP-o-matic needs the package language: without it the sound would be marked as English (en-US).	DCP-o-matic behöver paketspråket: utan det skulle ljudet märkas som engelska (en-US).
+	Required (RFC 5646 tag, e.g. hu-HU)	Obligatoriskt (RFC 5646-tagg, t.ex. sv-SE)
+	As the sound (RFC 5646 tag, e.g. en-US)	Som ljudet (RFC 5646-tagg, t.ex. sv-SE)
+	Sound language	Ljudspråk
+	Choose the sound language: without it DCP-o-matic would mark the sound as English (en-US).	Välj ljudets språk: utan det skulle DCP-o-matic märka ljudet som engelska (en-US).
+	Smart Cut cancelled; nothing was written.	Smart klippning avbröts; inget skrevs.
+	The engine did not start the Smart Cut.	Motorn startade inte smart klippning.
+# CFA4-DCPOMATIC-002 K4 (N2): the DCP-o-matic engine command labels (crates/engine/src/dcpomatic.rs)
+	DCP-o-matic Status	DCP-o-matic-status
+	Make DCP with DCP-o-matic…	Skapa DCP med DCP-o-matic…
+	Make KDM with DCP-o-matic…	Skapa KDM med DCP-o-matic…
+# CFA4-DCPOMATIC-002 K5 (D6): a CFA4 package without DCP-o-matic (python/cfa4_qt/panels/dcpomatic_rows.py)
+	DCP-o-matic is only available in CFA4's .deb package.	DCP-o-matic finns bara i CFA4:s .deb-paket.
+# CFA4-HW-CONTROL-SURFACES-001 §6.1 tab 2 + AC-12: Connected devices, Device access (Qt step 5)
+	Connected devices	Anslutna enheter
+	What to do	Vad du kan göra
+	Device access	Åtkomst till enheter
+	Deck access (udev rule)	Åtkomst till decks (udev-regel)
+	The devices CFA4 reads now. A device that does not work shows what happened and what to do.	De enheter som CFA4 läser just nu. En enhet som inte fungerar visar vad som hände och vad du kan göra.
+	The device list could not be read: {error}	Enhetslistan kunde inte läsas: {error}
+	The udev rule that lets you open the AJAZZ / MiraBox decks without root. The .deb package installs it already; for an AppImage or a tarball install it here. Plan… shows the exact file.	Den udev-regel som gör att AJAZZ / MiraBox-decks kan öppnas utan root. .deb-paketet installerar den redan; för en AppImage eller tarball installerar du den här. Plan… visar den exakta filen.
+	The rule cannot be installed from this build. Copy 71-cfa4-deck-adapters.rules from the CFA4 archive (packaging/linux) to /etc/udev/rules.d/ on the host, reload udev and plug the device in again.	Regeln kan inte installeras från den här versionen. Kopiera 71-cfa4-deck-adapters.rules från CFA4-arkivet (packaging/linux) till /etc/udev/rules.d/ på värden, läs in udev på nytt och anslut enheten igen.
+	{pct} %  Paused	{pct} %  Pausad
+	Batch Shots from Markers…	Batchexportera tagningar från markörer…
+	CLF profile…	CLF-profil…
+	Check CLF profile	Kontrollera CLF-profil
+	Check a CLF file against the SMPTE ST 2136-10 broadcast profiles	Kontrollera en CLF-fil mot sändningsprofilerna i SMPTE ST 2136-10
+	Broadcast profile	Sändningsprofil
+	The profile the file declares	Profilen som filen deklarerar
+	{path}: conforms to {profile}	{path}: uppfyller {profile}
+	{path}: does not conform to {profile}	{path}: uppfyller inte {profile}
+	{path}: names no broadcast profile and does not conform	{path}: anger ingen sändningsprofil och uppfyller inte kraven
+# CFA4-CFA3-CREATIVE-001 0.4 F4: Quick Dub
+	Quick Dub	Snabbdubbning
+	Lower the original voice	Sänk originalrösten
+	Mute the original voice	Stäng av originalrösten
+	Keep the original voice	Behåll originalrösten
+	The transcript's language	Transkriptionens språk
+	Translation needs a translation model; none is installed, so the dub keeps the transcript's language	Översättning kräver en översättningsmodell; ingen är installerad, så dubbningen behåller transkriptionens språk
+	Dubbing…	Dubbar…
+	Dubbed: {count} sentences ({language})	Dubbat: {count} meningar ({language})
+	{count} sentences dubbed	{count} meningar dubbade
+	{count} too long: shorten them with Fit to Clip	{count} för långa: korta dem med ”Anpassa till klipp”
+	Transcribe the clip first: Captions ▸ Make Captions	Transkribera klippet först: Undertexter ▸ Skapa undertexter
+# DCP validation: rule titles, profile names and the English-details note (CFA4-DCP-VALIDATION-001 19, DCP-28)
+	The package has one readable asset map (ASSETMAP.xml or ASSETMAP)	Paketet har en läsbar tillgångskarta (ASSETMAP.xml eller ASSETMAP)
+	The asset map is well-formed and complete	Tillgångskartan är välformad och fullständig
+	Asset map ids are unique	ID:n i tillgångskartan är unika
+	Every chunk path is relative and stays inside the package	Varje chunk-sökväg är relativ och stannar inom paketet
+	Every chunk file exists and is a regular file	Varje chunk-fil finns och är en vanlig fil
+	The asset map declares at least one packing list	Tillgångskartan anger minst en packlista
+	Every packing list and composition playlist in the package folder is in the asset map	Varje packlista och kompositionsspellista i paketmappen finns i tillgångskartan
+	Every packing list is well-formed and complete	Varje packlista är välformad och fullständig
+	Every packing list asset is in the asset map	Varje tillgång i en packlista finns i tillgångskartan
+	Every file has the size its packing list declares	Varje fil har den storlek som dess packlista anger
+	Every file has the SHA-1 its packing list declares	Varje fil har den SHA-1 som dess packlista anger
+	Every composition playlist is well-formed and complete	Varje kompositionsspellista är välformad och fullständig
+	Every composition playlist is in a packing list	Varje kompositionsspellista finns i en packlista
+	Every reel asset is in a packing list (or the package is a VF)	Varje rulltillgång finns i en packlista (eller så är paketet en VF)
+	EntryPoint + Duration fit in IntrinsicDuration	EntryPoint + Duration ryms inom IntrinsicDuration
+	The assets of a reel have the same duration and edit rate	Tillgångarna i en rulle har samma längd och redigeringshastighet
+	Every document is of the profile's standard (SMPTE or Interop)	Varje dokument följer profilens standard (SMPTE eller Interop)
+	Track files are valid MXF of the declared kind	Spårfiler är giltiga MXF av angiven sort
+	Picture codestreams follow the DCI JPEG 2000 profiles	Bildkodströmmar följer DCI:s JPEG 2000-profiler
+	Picture size, aspect ratio and frame rate are of a cinema format	Bildstorlek, bildformat och bildfrekvens motsvarar ett biografformat
+	Sound track files are 24-bit 48/96 kHz PCM with a valid channel layout	Ljudspårfiler är 24-bitars PCM med 48/96 kHz och giltig kanalordning
+	Loudness and peaks are measured and within the profile	Ljudstyrka och toppar är uppmätta och ryms inom profilen
+	Immersive audio track files are valid IAB	Spårfiler för immersivt ljud är giltiga IAB
+	Auxiliary data track files (ST 429-14) are MXF files of the reel asset's rate and length; unknown data types are reported, not failed	Spårfiler för extra data (ST 429-14) är MXF med rullens tillgångs hastighet och längd; okända datatyper rapporteras, men underkänns inte
+	Subtitle and caption documents and their fonts are valid	Undertext- och textningsdokument och deras typsnitt är giltiga
+	The content title follows the ISDCF naming convention	Innehållstiteln följer ISDCF:s namnkonvention
+	Signatures of CPL and PKL verify	Signaturerna för CPL och PKL stämmer
+	The signer certificate chain is valid	Undertecknarens certifikatkedja är giltig
+	Composition markers are present and in range	Kompositionsmarkörer finns och ligger inom intervallet
+	Picture size, frame rate and 2D/3D are one of the RDD 52 Table 1 formats (no Full container)	Bildstorlek, bildfrekvens och 2D/3D motsvarar ett av formaten i RDD 52 tabell 1 (ingen Full-container)
+	Every picture frame has a TLM marker (RDD 52 section 10.2)	Varje bildruta har en TLM-markör (RDD 52, avsnitt 10.2)
+	Sound track files are sampled at 48 kHz (RDD 52 section 10.3)	Ljudspårfiler är samplade med 48 kHz (RDD 52, avsnitt 10.3)
+	The composition follows RDD 52 sections 8.1 to 8.5 and 8.7 (annotation, timed text entry point, hashes, markers, signature)	Kompositionen följer RDD 52 avsnitt 8.1 till 8.5 och 8.7 (anteckning, ingångspunkt för tidsstyrd text, hashar, markörer, signatur)
+	The packing list follows RDD 52 section 9 (annotation, signature)	Packlistan följer RDD 52 avsnitt 9 (anteckning, signatur)
+	When any track file of a composition is encrypted, all are (RDD 52 section 10.1)	Om någon spårfil i en komposition är krypterad är alla det (RDD 52, avsnitt 10.1)
+	The composition has a CompositionMetadataAsset (RDD 52 section 8.6.1)	Kompositionen har en CompositionMetadataAsset (RDD 52, avsnitt 8.6.1)
+	Encrypted track files carry the HMAC-SHA1 message integrity code (RDD 52 section 10.1)	Krypterade spårfiler har integritetskoden HMAC-SHA1 (RDD 52, avsnitt 10.1)
+	The composition has no MainCaption or ClosedSubtitle; subtitle and closed caption tracks are on every reel alike (RDD 52 section 8.3)	Kompositionen har varken MainCaption eller ClosedSubtitle; undertext- och textningsspår är lika på varje rulle (RDD 52, avsnitt 8.3)
+	Timed text follows RDD 52 sections 7.2 and 10.4 and, for closed captions, ISDCF Doc 9 (language, start time, spot lengths, no images, fades or overlaps)	Tidsstyrd text följer RDD 52 avsnitt 7.2 och 10.4 och, för textning, ISDCF Doc 9 (språk, starttid, visningslängder, inga bilder, toningar eller överlappningar)
+	Sound track files have Channel Configuration 4, MCA labels without group-of-soundfield-groups, no label on channels 9, 10 and 16, and the same layout in every reel (RDD 52 section 10.3)	Ljudspårfiler har Channel Configuration 4, MCA-etiketter utan grupp av ljudfältsgrupper, ingen etikett på kanal 9, 10 och 16 och samma layout på varje rulle (RDD 52, avsnitt 10.3)
+	Reference engine messages outside the catalogue rules	Meddelanden från referensmotorn utanför katalogreglerna
+	Quick Scan	Snabbgranskning
+	Full Integrity	Full integritet
+	SMPTE Cinema	SMPTE-bio
+	Interop Cinema	Interop-bio
+	Subtitle & Accessibility	Undertexter och tillgänglighet
+	Audio Quality	Ljudkvalitet
+	Delivery Preflight	Kontroll före leverans
+	The details of a finding are shown in English.	Detaljerna i ett fynd visas på engelska.
+# DCP validation: the language syntax rule (CFA4-DCP-VALIDATION-001 19, DCP-29)
+	Every Language value is a well-formed language tag (RFC 5646)	Varje Language-värde är en välformad språktagg (RFC 5646)
+	Rolling Shutter Repair	Rolling shutter-korrigering
+	Light Wrap	Ljusomslutning
+	Wrap Width	Omslutningsbredd
+	Wrap Intensity	Omslutningsstyrka
+	Encrypt for players (CENC)	Kryptera för spelare (CENC)
+	Key file (created if missing)	Nyckelfil (skapas om den saknas)
+	Anyone with the key file can play the video; keep it safe. No licence server, no DRM.	Alla som har nyckelfilen kan spela upp videon; förvara den säkert. Ingen licensserver, ingen DRM.
+	Choose a key file.	Välj en nyckelfil.
+# CFA4-DIGITAL-DRAWING-001 D2: drivers tab of Drawing Tablets
+	Driver research catalog	Forskningskatalog över drivrutiner
+	A research list, not a support list. CFA4 installs no driver: keep the driver your system already uses.	En forskningslista, inte en supportlista. CFA4 installerar ingen drivrutin: behåll den drivrutin som ditt system redan använder.
+	The driver catalog could not be read.	Drivrutinskatalogen kunde inte läsas.
+	The CompositionMetadataAsset names the DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 and gives a valid MainSoundConfiguration (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset anger DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 och ger en giltig MainSoundConfiguration (RDD 52, avsnitt 8.6, ST 429-16)
+	Cloner…	Kloner…
+	Aligned	Justerad
+	Clear All Strokes	Rensa alla drag
+	Clone source: {x}, {y}	Klonkälla: {x}, {y}
+	Ctrl+click on the picture to set the clone source.	Ctrl+klicka i bilden för att ange klonkällan.
+	Delete Stroke	Ta bort drag
+	Erase	Sudd
+	Flow	Flöde
+	Hardness	Hårdhet
+	Mirror source	Spegla källan
+	No clone source: Ctrl+click on the picture.	Ingen klonkälla: Ctrl+klicka i bilden.
+	Opacity follows pressure	Opaciteten följer trycket
+	Paint on monitor	Måla på monitorn
+	Paint this frame only	Måla bara på den här bildrutan
+	Sample earlier strokes	Sampla även tidigare drag
+	Show source under the pointer	Visa källan under pekaren
+	Size follows pressure	Storleken följer trycket
+	Source frame offset	Källans bildruteförskjutning
+	Source rotation	Källans rotation
+	Source scale	Källans skala
+	Spacing	Avstånd
+	Stroke {n}: {tool}	Drag {n}: {tool}
+	Strokes	Drag
+	The source is outside the picture: nothing is painted here.	Källan ligger utanför bilden: inget målas här.
+	Tool	Verktyg
+# CFA4-CFA3-CREATIVE-001 1.0 F4: activity indicator
+	TRANSCRIPT	TRANSKRIPTION
+	GENERATING	GENERERAR
+	ERROR	FEL
+	The CompositionMetadataAsset gives the stored and active picture area of the picture track file, and exactly one MCASubDescriptors element (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset anger bildspårsfilens lagrade och aktiva bildyta och exakt ett MCASubDescriptors-element (RDD 52, avsnitt 8.6, ST 429-16)
+# CFA4-CFA3-CREATIVE-001 1.0 F5: variants
+	Variants	Varianter
+	Hook	Krok
+	Call to action	Uppmaning till handling
+	Narrator	Berättare
+	Add Variant	Lägg till variant
+	Remove Variant	Ta bort variant
+	Queue for export	Lägg i exportkön
+	Make Variants	Skapa varianter
+	Every row becomes its own sequence from this clip: the media is shared, only the differences are new	Varje rad blir en egen sekvens från det här klippet: mediet delas, bara skillnaderna är nya
+	The quick clip's sound	Snabbklippets ljud
+	Same aspect	Samma bildformat
+	Making variants…	Skapar varianter…
+	{count} variants made	{count} varianter skapade
+	Fill in at least one row: a hook, a call to action, a narrator, a language or an aspect	Fyll i minst en rad: en krok, en uppmaning till handling, en berättare, ett språk eller ett bildformat
+	Quick Clip Variants	Snabbklippsvarianter
+	UI Font Size	Teckenstorlek i gränssnittet
+	Not recommended on this machine.	Rekommenderas inte på den här datorn.
+	Preparation needed.	Förberedelser krävs.
+	The VRAMShare module is loaded, but the copy between the cards is not verified: run the guide's copy test.	VRAMShare-modulen är inläst, men kopieringen mellan korten är inte verifierad: kör guidens kopieringstest.
+	Cannot be determined: some data cannot be read.	Kan inte avgöras: vissa data går inte att läsa.
+	The two cards are on two different processors, so a direct copy can be slower than going through system memory. With the machine switched off, move both cards into slots of the same processor.	De två korten sitter på två olika processorer, så en direkt kopiering kan vara långsammare än via systemminnet. Stäng av datorn och flytta båda korten till platser på samma processor.
+	Both cards are behind the chipset, where copies can be lost without an error. Put at least one card into a slot wired to the processor.	Båda korten sitter bakom kretsuppsättningen, där kopior kan försvinna utan felmeddelande. Sätt minst ett kort i en plats som är kopplad till processorn.
+	The memory window (BAR1) is small, so only small buffers can be shared. Turn on Above 4G Decoding and Resizable BAR in the BIOS, or see the guide.	Minnesfönstret (BAR1) är litet, så bara små buffertar kan delas. Slå på Above 4G Decoding och Resizable BAR i BIOS, eller se guiden.
+	Secure Boot is on, so a locally built module cannot be loaded unless you sign it with your own key.	Secure Boot är på, så en lokalt byggd modul kan bara läsas in om du signerar den med en egen nyckel.
+	The IOMMU is translating addresses: the guide needs the kernel option iommu=pt.	IOMMU översätter adresser: guiden kräver kärnalternativet iommu=pt.
+	This NVIDIA driver branch is not supported (supported: 580, 590, 595, 615, 620).	Den här NVIDIA-drivrutinsgrenen stöds inte (stöds: 580, 590, 595, 615, 620).
+	The VRAMShare module is not loaded.	VRAMShare-modulen är inte inläst.
+	Processor of each card	Varje korts processor
+	Slot wiring	Platsens anslutning
+	Memory window (BAR1)	Minnesfönster (BAR1)
+	NVIDIA driver version	NVIDIA-drivrutinens version
+	VRAMShare module	VRAMShare-modul
+	Not readable: {items}	Går inte att läsa: {items}
+	You do not have to do anything: data moves between the cards through system memory.	Du behöver inte göra något: data går mellan korten via systemminnet.
+	No CFA4 feature uses VRAMShare yet. Installing it only helps your own programs (llama.cpp, PyTorch, vLLM).	Ingen CFA4-funktion använder VRAMShare ännu. Att installera det hjälper bara dina egna program (llama.cpp, PyTorch, vLLM).
+	If your cards support CUDA P2P (check with nvidia-smi topo -p2p r), use that instead of VRAMShare.	Om dina kort stöder CUDA P2P (kontrollera med nvidia-smi topo -p2p r), använd det i stället för VRAMShare.
+	Warning: VRAMShare is experimental. It replaces an NVIDIA kernel module with a rebuilt one. The desktop session stops during the change, a driver or kernel fault can stop the machine and lose data, and support for your pair of cards is not guaranteed.	Varning: VRAMShare är experimentellt. Det ersätter en NVIDIA-kärnmodul med en ombyggd. Den grafiska sessionen stoppas under bytet, ett drivrutins- eller kärnfel kan stanna datorn och ge dataförlust, och stöd för ditt kortpar garanteras inte.
+	Setup guide of the VRAMShare project ({version})	VRAMShare-projektets installationsguide ({version})
+	Memory sharing between graphics cards (VRAMShare)	Minnesdelning mellan grafikkort (VRAMShare)
+	Apply Anyway	Tillämpa ändå
+	Correct clock drift (changes clip speed)	Korrigera klockdrift (ändrar klippets hastighet)
+	{name}: offset {seconds} s, reliable match	{name}: förskjutning {seconds} s, tillförlitlig matchning
+	{name}: offset {seconds} s, unreliable match. Check it, or use markers or In points.	{name}: förskjutning {seconds} s, otillförlitlig matchning. Kontrollera den eller använd markörer eller In-punkter.
+	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: klockdrift {ppm} ppm, {ms} ms över {minutes} min
+	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: driften är inte konstant (runt {times} s) och korrigeras därför inte automatiskt
+	Analyzing audio…	Analyserar ljud…
+	unknown	okänt
+	Free memory {free}, reserved {reserved}	Ledigt minne {free}, reserverat {reserved}
+	Processors reserved {reserved} of {budget}	Reserverade processorer {reserved} av {budget}
+	{gpu}: free VRAM {free}, reserved {reserved}	{gpu}: ledigt VRAM {free}, reserverat {reserved}
+	Waiting for your decision	Väntar på ditt beslut
+	External request: {who}	Extern begäran: {who}
+	Insert the selected words at the playhead	Infoga de markerade orden vid uppspelningshuvudet
+	Overwrite with the selected words at the playhead	Skriv över med de markerade orden vid uppspelningshuvudet
+	Show Source Transcript (Shift+Z)	Visa källans transkription (Shift+Z)
+	A subclip is inserted whole. Open its master clip to pick words.	Ett underklipp infogas i sin helhet. Öppna huvudklippet för att välja ord.
+	Transcribe clip	Transkribera klipp
+	Open a clip in the Source monitor to see its transcript.	Öppna ett klipp i källmonitorn för att se dess transkription.
+	Copy Keyframes	Kopiera nyckelbildrutor
+	Paste Keyframes	Klistra in nyckelbildrutor
+	Imported {imported}, skipped {skipped} (already there), refused {failed}	Importerade: {imported}, hoppade över: {skipped} (finns redan), avvisade: {failed}
+	Changed by hand	Ändrat för hand
+	Back to Template Value	Tillbaka till mallens värde
+	Changed by hand: {count}	Ändrat för hand: {count}
+	Update From Template	Uppdatera från mallen
+	Hand-changed values kept: {count}	Behållna handändrade värden: {count}
+	Reset to Template Value	Återställ till mallens värde
+	Apply New Version	Tillämpa ny version
+	Track Plane	Följ plan
+	Track plane backward and apply	Följ planet bakåt och tillämpa
+	Track plane forward and apply	Följ planet framåt och tillämpa
+	Tracking {done}/{total}	Följer {done}/{total}
+	Plane applied	Plan tillämpad
+# CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
+	Detected by the kernel	Upptäckt av kärnan
+	Kernel driver	Kärndrivrutin
+	Reported by the hardware, not measured.	Rapporterat av hårdvaran, inte mätt.
+	External source: {summary}	Extern källa: {summary}
+	{provider}, revision {revision}, {file}	{provider}, utgåva {revision}, {file}
+	{provider}, revision {revision}	{provider}, utgåva {revision}
+# CFA4-CFA3-CREATIVE-001 1.0 F2: reveals and stickers
+	Word by word	Ord för ord
+	Pop	Pop
+	No reveal	Ingen avslöjning
+	Yellow badge	Gul bricka
+	White bubble	Vit pratbubbla
+	Outlined text	Konturerad text
+	In the center	I mitten
+	Near the top	Nära toppen
+	Near the bottom	Nära botten
+	Reveals and Stickers	Avslöjanden och klistermärken
+	Start on the beat	Starta på taktslaget
+	Reveal Texts	Avslöja texter
+	Sticker text, e.g. NEW!	Klistermärkestext, t.ex. NY!
+	Add Sticker	Lägg till klistermärke
+	{count} texts revealed	{count} texter avslöjade
+	Quick Clip Reveal	Snabbklippets avslöjande
+	Quick Clip Sticker	Snabbklippets klistermärke
+	Render previews automatically when idle	Rendera förhandsvisningar automatiskt vid inaktivitet
+	Idle time before automatic rendering	Inaktiv tid före automatisk rendering
+	Disk limit for automatic previews	Diskgräns för automatiska förhandsvisningar
+	live data	livedata
+	Data Source…	Datakälla…
+	Fill the selected graphic cue's properties from a CSV or JSON file	Fyll den valda grafikposten med egenskaper från en CSV- eller JSON-fil
+	Data row	Datarad
+	Data files (*.csv *.json)	Datafiler (*.csv *.json)
+	Data Source	Datakälla
+	A change of the file also changes the picture on air	En ändring av filen ändrar även bilden i sändning
+	Data file	Datafil
+	Only a graphic made from a template can take data.	Endast grafik skapad från en mall kan ta emot data.
+	Bind Graphic Data	Koppla data till grafik
+	Read Graphic Data	Läs grafikdata
+	Review Notes	Granskningsanteckningar
+	Add Review Note	Lägg till granskningsanteckning
+	List Review Notes	Lista granskningsanteckningar
+	Remove Review Note	Ta bort granskningsanteckning
+	Write a note for this range…	Skriv en anteckning för det här området…
+	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Inga granskningsanteckningar. En anteckning hör till in/ut-området eller till bildrutan vid spelhuvudet.
+	Review notes are not saved with the project.	Granskningsanteckningar sparas inte med projektet.
+	{note} (changed since the note was made)	{note} (ändrat sedan anteckningen gjordes)
+	A file name cannot be used. Rename the file and try again.	Ett filnamn kan inte användas. Byt namn på filen och försök igen.
+	A file or folder was not accepted. See the details.	En fil eller mapp godtogs inte. Se detaljerna.
+	A limit was exceeded or something required is missing. See the details.	En gräns överskreds eller något som krävs saknas. Se detaljerna.
+	A source file changed during the run. Nothing was written.	En källfil ändrades under körningen. Ingenting skrevs.
+	Add at least one input file.	Lägg till minst en indatafil.
+	Audio peaks	Ljudtoppar
+	Black level limit	Gräns för svartnivå
+	CFA4's own FFmpeg	CFA4:s egen FFmpeg
+	Canceled	Avbruten
+	Check Installation	Kontrollera installationen
+	Check the content	Innehållskontroll
+	Choose a work folder.	Välj en arbetsmapp.
+	Choose an output file name.	Välj ett namn på utdatafilen.
+	Contact sheet file name	Kontaktkopians fil
+	Cut sensitivity	Klippkänslighet
+	Cut tolerance (s)	Klipptolerans (s)
+	Deep analysis	Extra mätningar
+	Delivery Check	Leveranskontroll
+	Detect Black Borders	Upptäckt av svarta kanter
+	EDL file name	EDL-fil
+	Elapsed	Förfluten tid
+	Export ProRes	Exportera som ProRes
+	FFmpeg license	FFmpeg-licens
+	FFmpeg or ffprobe was not found.	FFmpeg eller ffprobe hittades inte.
+	FFmpeg version	FFmpeg-version
+	Find Scenes	Scenigenkänning
+	Find beats	Upptäck taktslag
+	Follow the center of motion	Följ rörelse
+	Frame-accurate cut	Bildexakt klippning
+	Highlight ratio	Andel höjdpunkter
+	Ink-saving colors	Bläcksparande färger
+	Input files:	Indatafiler:
+	Job Monitor	Jobbövervakning
+	Keep the edit list	Behåll klipplistan
+	Largest file (MB)	Största storlek (MB)
+	List only	Endast lista
+	Longest duration (s)	Längsta längd (s)
+	Longest scene (s)	Längsta scen (s)
+	Loudness range (LU)	Ljudstyrkeomfång (LU)
+	Margin (s)	Marginal (s)
+	Measure only	Endast mätning
+	Media Operations	Mediaåtgärder
+	Media inspection tool (ffprobe)	Verktyg för mediagranskning (ffprobe)
+	Minimum confidence	Lägsta säkerhet
+	Most cuts	Högsta antal klipp
+	Normalize Loudness	Ljudstyrkekorrigering
+	Operation	Åtgärd
+	Operation:	Åtgärd:
+	Output file name:	Utdatafilens namn:
+	Platform	Plattform
+	Probe	Medieinformation
+	Python version	Python-version
+	Quarterly review of the skill version	Kvartalsvis granskning av mediaverktygens version
+	Rank by	Rangordna efter
+	Refused	Nekad
+	Round to (pixels)	Avrunda till (pixlar)
+	Run	Kör
+	Sample rate (Hz)	Samplingsfrekvens (Hz)
+	Sampled	Provtagen
+	Samples	Prover
+	Seconds to examine	Sekunder att skanna
+	Segments (START-END, …)	Segment (START-SLUT, …)
+	Sheet width (pixels)	Bredd (px)
+	Shortest piece to keep (s)	Kortaste stycke att behålla (s)
+	Shortest scene (s)	Kortaste scen (s)
+	Shortest silence (s)	Kortaste tystnad (s)
+	Shots	Tagningar
+	Silence threshold (dB)	Tystnadströskel (dB)
+	Skill folder	Mediaverktygens mapp
+	Skill scripts	Mediaverktygens skript
+	Skill version	Mediaverktygens version
+	Skip the loudness check	Hoppa över ljudstyrkekontrollen
+	Speech	Tal
+	Speech aware	Talmedveten
+	Target duration (s)	Mållängd (s)
+	Target loudness (LUFS)	Målljudstyrka (LUFS)
+	The answer of the tool could not be read, or the output file is missing.	Verktygets svar kunde inte läsas, eller så saknas utdatafilen.
+	The installation has a problem.	Installationen har ett problem.
+	The installation is ready.	Installationen är klar.
+	The list of operations is not available yet.	Listan över åtgärder är inte tillgänglig än.
+	The operation did not complete.	Åtgärden slutfördes inte.
+	The operation failed. The source files are unchanged.	Åtgärden misslyckades. Källfilerna är oförändrade.
+	The operation took too long and was stopped.	Åtgärden tog för lång tid och stoppades.
+	The operation used too much memory and was stopped.	Åtgärden använde för mycket minne och stoppades.
+	The operation was canceled. No output file was written.	Åtgärden avbröts. Ingen utdatafil skrevs.
+	The operation “{op}” has no setting “{key}”.	Åtgärden ”{op}” har ingen inställning ”{key}”.
+	The operation “{op}” is not available.	Åtgärden ”{op}” är inte tillgänglig.
+	The request could not be read.	Begäran kunde inte läsas.
+	The result did not pass the check. See the details.	Resultatet klarade inte kontrollen. Se detaljerna.
+	The setting “{key}” of “{op}” has an invalid value.	Inställningen ”{key}” för ”{op}” har ett ogiltigt värde.
+	Tiles (columns x rows)	Rutor (kolumner x rader)
+	Time map file name	Tidskartans fil
+	True peak limit (dBTP)	Gräns för True Peak (dBTP)
+	Variable frame rate guard	Skydd för variabel bildfrekvens
+	Waiting	Väntar
+	Work folder:	Arbetsmapp:
+	“{value}” is not a valid number for “{name}”.	”{value}” är inte ett giltigt tal för ”{name}”.
+	Click Lock: hold the button still to drag without holding it	Click Lock: håll knappen stilla för att dra utan att hålla den nedtryckt
+	Click Lock: click to drop, Esc to cancel	Click Lock: klicka för att släppa, Esc avbryter
+# CFA4-UNREAL PS-2 shot reference (machine pre-translation, not reviewed)
+	Shot Reference…	Tagningsreferens…
+	Shot Reference	Tagningsreferens
+	Shot UUID (empty removes the reference):	Tagningens UUID (tomt fält tar bort referensen):
+	Touch screen: detected	Pekskärm: hittad
+	Touch screen: not detected	Pekskärm: inte hittad
+	Touchpad gestures: detected	Styrplattegester: hittade
+	Touchpad gestures: not detected	Styrplattegester: inte hittade
+	Analyze the motion of this clip now; click again to stop	Analysera klippets rörelse nu; klicka igen för att stoppa
+	Analyzing {done}/{total}	Analyserar {done}/{total}
+	Analysis stopped	Analysen stoppad
+	Cached analyses: {files} ({size})	Cachade analyser: {files} ({size})
+	Position: follows only the shift of the picture. Fastest, fewest artifacts.	Position: följer bara bildens förskjutning. Snabbast, med minst artefakter.
+	Position, Scale, Rotation: also corrects tilt and zoom drift.	Position, Scale, Rotation: korrigerar även lutning och zoomdrift.
+	Perspective: corrects the turn of the camera as a whole. Good for most handheld shots.	Perspective: korrigerar kamerans vridning som helhet. Bra för de flesta handhållna tagningar.
+	Subspace Warp: bends the picture to remove parallax wobble too. Slowest; needs long, trackable shots.	Subspace Warp: böjer bilden för att även ta bort parallaxskakning. Långsammast; kräver långa, spårbara tagningar.
+# Media QC profiles: picker and editor (docs/media-qc.md, plan chapter 9)
+	Passes	Uppfyller
+	Warns	Varnar
+	Profile…	Profil…
+	Look at, copy or change the limits of this profile	Se, kopiera eller ändra gränserna för den här profilen
+	Quality Check Profile	Profil för kvalitetskontroll
+	Mandatory	Obligatorisk
+	Optional	Valfri
+	Ignore	Ignorera
+	Forbid	Förbjud
+	Require	Kräv
+	Warn	Varna
+	Name (id)	Namn (id)
+	Human review	Mänsklig granskning
+	Containers allowed	Tillåtna behållare
+	Video codecs	Videokodekar
+	Bit depth	Bitdjup
+	Chroma subsampling	Färgundersampling (chroma)
+	Alpha channel	Alfakanal
+	Audio codecs	Ljudkodekar
+	True peak at most (dBTP)	True peak högst (dBTP)
+	Programme loudness (LUFS)	Programmets ljudstyrka (LUFS)
+	A file with decode errors always fails.	En fil med avkodningsfel underkänns alltid.
+	Frame count may differ by	Antalet bilder får avvika med högst
+	Duration may differ by (ms)	Längden får avvika med högst (ms)
+	Audio and picture end apart by (ms)	Ljudets och bildens slut får avvika med högst (ms)
+	Streams the plan does not expect	Strömmar som planen inte väntar sig
+	Discard Changes	Förkasta ändringar
+	Saved.	Sparad.
+	Web delivery	Webbleverans
+	Broadcast (EBU R 128)	Sändning (EBU R 128)
+	Archive: FFV1 in Matroska	Arkiv: FFV1 i Matroska
+	Archive: ProRes in QuickTime	Arkiv: ProRes i QuickTime
+	Mezzanine	Mellanformat (mezzanine)
+	Blank (basic checks only)	Tom (bara grundkontroller)
+	Streaming and download files: loudness, peaks, picture and a clean decode.	Filer för streaming och nedladdning: ljudstyrka, toppar, bild och ren avkodning.
+	Broadcast delivery by EBU R 128: -23 LUFS, true peak, frame-exact length.	Leverans för sändning enligt EBU R 128: -23 LUFS, true peak, bildexakt längd.
+	Lossless archive: FFV1 in Matroska, 10 bit or more, PCM audio of 24 bit or more.	Förlustfritt arkiv: FFV1 i Matroska, minst 10 bitar, PCM-ljud på minst 24 bitar.
+	Archive or master: ProRes 422 HQ or 4444 in QuickTime, PCM audio.	Arkiv eller master: ProRes 422 HQ eller 4444 i QuickTime, PCM-ljud.
+	Working copy between steps: ProRes or DNxHR, PCM audio, review optional.	Arbetskopia mellan stegen: ProRes eller DNxHR, PCM-ljud, mänsklig granskning är valfri.
+	Only opens, decodes and counts frames: a starting point for your own limits.	Öppnar, avkodar och räknar bara bilder: en utgångspunkt för dina egna gränser.
+	from	från
+	to	till
+	Built-in	Inbyggd
+	Requirement	Krav
+	Passes from	Uppfyller från
+	Passes to	Uppfyller till
+	Warns outside	Varnar utanför
+	Container and video	Behållare och video
+	Checks	Kontroller
+	This is a built-in profile. Give it your own name and save it: the copy is yours to change.	Det här är en inbyggd profil. Ge den ett eget namn och spara den: kopian kan du ändra fritt.
+	Your own profile. Saving it raises its version.	Din egen profil. När du sparar höjs dess version.
+	Save as My Profile	Spara som min profil
+	Needed	Måste fyllas i
+	Not a valid value	Ogiltigt värde
+	Needed when a warning band is set	Krävs när ett varningsområde är angivet
+	Needed when a warning list is set	Krävs när en varningslista är angiven
+	Some values are not valid; they are marked next to the field.	Vissa värden är ogiltiga; de är markerade intill fältet.
+	Unknown	Okänd
+	LUT Information	LUT-information
+	Input Color Space	Indatans färgrymd
+	Output Color Space	Utdatans färgrymd
+	LUT Type	LUT-typ
+	The LUT expects {lut}, but the clip signal is {signal}.	LUT:en förväntar {lut}, men klippets signal är {signal}.
+	Double log conversion: the clip is already decoded from {space}.	Dubbel log-konvertering: klippet avkodas redan från {space}.
+	Halation	Halationsgloria
+	Dither 8-bit output	Dithra 8-bitars utdata
+	Reduces banding in smooth gradients; no effect on 10-bit and HDR output	Minskar bandning i mjuka toningar; påverkar inte 10-bitars och HDR-utdata
+	Monitor Assist	Bildskärmshjälp
+	Monitoring LUT	Visnings-LUT
+	False Color	Falska färger
+	Zebra Stripes	Zebraränder
+	Gamut and Clipping Warning	Varning för färgomfång och klippning
+	Assist Levels…	Nivåer för bildskärmshjälp…
+	SDR levels (IRE)	SDR-nivåer (IRE)
+	HDR levels (cd/m²)	HDR-nivåer (cd/m²)
+	False color level {n}	Nivå {n} för falska färger
+	Zebra low	Nedre zebra
+	Zebra high	Övre zebra
+	The levels must ascend.	Nivåerna måste vara stigande.
+	The monitoring LUT is no longer in the project.	Visnings-LUT:en finns inte längre i projektet.
+# CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
+	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	En krypterad Interop-komposition har sina undertexter okrypterade, eftersom Interop-undertexter inte kan krypteras (ISDCF Doc 14)
+	Note on Picture	Anteckning i bilden
+	Click or drag on the Program monitor	Klicka eller dra i programmonitorn
+	Write a note for this spot…	Skriv en anteckning för den här platsen…
+	Save Grade as LUT…	Spara färggradering som LUT…
+	Identity HaldCLUT…	Neutral HaldCLUT…
+	Import CDL…	Importera CDL…
+	Export CDL…	Exportera CDL…
+	Save the clip's color effects as a .cube or .clf LUT	Spara klippets färgeffekter som en .cube- eller .clf-LUT
+	LUT size	LUT-storlek
+	not a per-pixel color effect	inte en färgeffekt per pixel
+	masked effect	maskerad effekt
+	keyframed: current frame value used	med nyckelbildrutor: värdet för aktuell bildruta används
+	HSL Denoise	HSL-brusreducering
+	HSL Blur	HSL-oskärpa
+	HSL Show Mask	HSL-maskvisning
+	{path}: grade saved as LUT	{path}: graderingen sparad som LUT
+	Not in the LUT: {effect} ({reason})	Inte med i LUT: {effect} ({reason})
+	ASC CDL correction	ASC CDL-korrigering
+	LUT Library	LUT-bibliotek
+	User LUT folder	Mapp för egna LUT:ar
+	Validate…	Validera…
+	3D Asset Check	Kontroll av 3D-resurs
+	Skeleton:	Skelett:
+	Check results:	Kontrollresultat:
+	Save Report…	Spara rapport…
+	Not verifiable	Kan inte verifieras
+	Check error	Kontrollfel
+	The report was saved.	Rapporten har sparats.
+	Bank {bank} of {banks}	Bank {bank} av {banks}
+	Show the timecode on the device display	Visa tidskoden på enhetens display
+	This profile does not say how to show a timecode, so the switch has no effect.	Den här profilen anger inte hur en tidskod visas, så reglaget har ingen effekt.
+	The template must start with F0, end with F7 and contain exactly one TC marker.	Mallen måste börja med F0, sluta med F7 och innehålla exakt en TC-markör.
+	Digits	Siffror
+	OSC remote control	OSC-fjärrstyrning
+	Allow other computers	Tillåt andra datorer
+	Allowed senders (one IP address per line)	Tillåtna avsändare (en IP-adress per rad)
+	Other computers can control CFA4 only from the addresses listed here. Leave it off unless you trust your network.	Andra datorer kan styra CFA4 endast från adresserna i listan. Lämna det avstängt om du inte litar på ditt nätverk.
+	OSC on {address}: {messages} messages, {rejected} rejected, {malformed} malformed	OSC på {address}: {messages} meddelanden, {rejected} avvisade, {malformed} skadade
+	This codec cannot go into the chosen container.	Den här kodeken kan inte läggas i den valda behållaren.
+	This container is not supported for copying.	Den här behållaren stöds inte för kopiering.
+	This cut point cannot be copied without re-encoding.	Den här klippunkten kan inte kopieras utan omkodning.
+	The settings do not match the source.	Inställningarna stämmer inte med källan.
+	The source has invalid timestamps.	Källan har ogiltiga tidsstämplar.
+	This stream format cannot be copied unchanged.	Det här strömformatet kan inte kopieras oförändrat.
+	A bit-exact copy would need a change to the stream data.	En bitexakt kopia skulle kräva en ändring av strömdata.
+	This change is not allowed in this copy mode.	Den här ändringen är inte tillåten i det här kopieringsläget.
+	The bit-exact copy failed its check.	Den bitexakta kopian klarade inte kontrollen.
+	The compatible copy failed its check.	Den kompatibla kopian klarade inte kontrollen.
+	The source file changed during the copy.	Källfilen ändrades under kopieringen.
+	Reading or writing the file failed.	Det gick inte att läsa eller skriva filen.
+	Copy cancelled.	Kopieringen avbröts.
+	The output file could not be written safely.	Utdatafilen kunde inte skrivas säkert.
+	HFR Timecode	HFR-tidskod
+	HFR Timecode…	HFR-tidskod…
+	Frame count:	Antal bilder:
+	Codeword:	Kodord:
+	TLX Inspector	TLX-granskare
+	TLX Inspector…	TLX-granskare…
+	Inspect	Granska
+	Items:	Objekt:
+	Profiles:	Profiler:
+	MCA / MGA Labels	MCA / MGA Etiketter
+	MCA / MGA Labels…	MCA / MGA Etiketter…
+	Labels:	Etiketter:
+	ST 2046-1 Safe Areas	ST 2046-1 Säkra områden
+	Safe Area Preset:	Förinställning för säkert område:
+	3-D Camera	3D-kamera
+	Field of View	Synfält
+	3-D Camera: follows the real 3-D camera path, so shots with depth and a moving camera stay natural. Needs a camera that really moves; otherwise it uses the Subspace Warp.	3D-kamera: följer kamerans verkliga 3D-bana, så att bilder med djup och rörlig kamera förblir naturliga. Kräver en kamera som verkligen rör sig; annars används Subspace Warp.
+	List Cameras	Lista kameror
+	Get Camera	Hämta kamera
+	Set Camera	Ange kamera
+	Delete Camera	Ta bort kamera
+	Stopped with the engine	Stoppad tillsammans med motorn
+	No finished tasks yet.	Inga avslutade uppgifter ännu.
+	{n} unreadable records left out	{n} oläsbara poster utelämnade
+	Low priority	Låg prioritet
+	High priority	Hög prioritet
+	Move earlier in the queue	Flytta fram i kön
+	Move later in the queue	Flytta bak i kön
+# CFA4-DIGITAL-DRAWING-001 D2: live pen test
+	Draw here with the pen to test it.	Rita här med pennan för att testa den.
+	Copy the report	Kopiera rapporten
+# CFA4-DIGITAL-DRAWING-001 D6: manual setup guide
+	Manual setup. CFA4 runs none of these commands.	Manuell inställning. CFA4 kör inget av dessa kommandon.
+	Install preview (not run)	Förhandsvisning av installation (körs inte)
+	Undo preview (not run)	Förhandsvisning av ångra (körs inte)
+	Humanoid profile	Humanoid profil
+	Profile:	Profil:
+	Technical animation check, not a medical or biomechanical assessment.	Teknisk kontroll av animationen, inte en medicinsk eller biomekanisk bedömning.
+	Facing:	Riktning framåt:
+	Left/right length difference (%):	Längdskillnad vänster/höger (%):
+	Ignored bend (degrees):	Ignorerad böjning (grader):
+	Bone roles:	Benroller:
+	RP 2046-2 Protected Aspect Ratios	RP 2046-2 Skyddade bildformat
+	Paint	Måla
+	Add Paint Stroke	Lägg till penseldrag
+	Remove Paint Stroke	Ta bort penseldrag
+	Change Paint Stroke	Ändra penseldrag
+	Clear Paint Strokes	Rensa penseldrag
+	List Paint Strokes	Lista penseldrag
+	Camera controls…	Kamerakontroller…
+	Camera controls	Kamerakontroller
+	Reset to Defaults	Återställ till standardvärden
+	Restore when the camera is reconnected	Återställ när kameran ansluts igen
+	This camera has no controls.	Den här kameran har inga kontroller.
+	No camera found.	Ingen kamera hittades.
+	Remove the camera profile {name}?	Ta bort kameraprofilen {name}?
+	Some values were not applied:	Vissa värden tillämpades inte:
+	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	De kameror och capturekort som systemet rapporterar och anslutna kamerakort. CFA4 spelar inte in något här.
+	Build Explainer Video	Bygg förklaringsvideo
+	Update Explainer Video	Uppdatera förklaringsvideo
+	Cancel Explainer Video	Avbryt förklaringsvideo
+	Explainer Build	Bygge av förklaringsvideo
+	Explainer Update	Uppdatering av förklaringsvideo
+	Explainer Script	Manus till förklaringsvideo
+	Update	Uppdatera
+	Build	Bygg
+	Explainer video scenes: {count}	Scener i förklaringsvideon: {count}
+	Caption styles	Undertextstilar
+	Line spacing	Radavstånd
+	Margin	Marginal
+	Outline	Kontur
+	Database setup	Databasinställning
+	Don't ask again	Fråga inte igen
+	Install and set up	Installera och ställ in
+	Not now	Inte nu
+	Set up	Ställ in
+	The task queue and the AI features need a PostgreSQL database, which is not installed on this computer. Editing, playback and saving work without it.	Uppgiftskön och AI-funktionerna behöver en PostgreSQL-databas, som inte är installerad på den här datorn. Redigering, uppspelning och sparande fungerar även utan den.
+	The task queue and the AI features need the CFA4 database cluster, which is not set up for you yet. Editing, playback and saving work without it.	Uppgiftskön och AI-funktionerna behöver CFA4:s databaskluster, som ännu inte är inställt för dig. Redigering, uppspelning och sparande fungerar även utan det.
+	These commands run as administrator, only after you approve this plan and enter your password:	Dessa kommandon körs som administratör, först efter att du godkänt den här planen och angett ditt lösenord:
+	PostgreSQL older than 18 is installed. CFA4 does not change or upgrade it, so the task queue and the AI features stay off. Editing is not affected.	En PostgreSQL äldre än 18 är installerad. CFA4 ändrar eller uppgraderar den inte, så uppgiftskön och AI-funktionerna förblir avstängda. Redigering påverkas inte.
+	This caption track was changed by someone else after you loaded it. Your change was not applied.	Det här undertextspåret ändrades av någon annan efter att du läste in det. Din ändring tillämpades inte.
+	Camera control is not available in this package.	Kamerastyrning är inte tillgänglig i det här paketet.
+# CFA4-CREATIVE-AI-WORKFLOW-001: studios
+	The studio {name} could not be loaded: {error}	Studion {name} kunde inte läsas in: {error}
+	Audio Input	Ljudingång
+	Audio Output	Ljudutgång
+# DCP validation: the KDM rules (CFA4-DCP-VALIDATION-001 20, DCP-32)
+	The KDM is well-formed and names a composition, a validity window and keys (ST 430-1 section 6.3)	KDM:en är välformad och anger en komposition, en giltighetstid och nycklar (ST 430-1 avsnitt 6.3)
+	The KDM signature verifies and covers both authenticated parts (ST 430-1 section 8, ST 430-3)	KDM:ens signatur verifieras och täcker båda de autentiserade delarna (ST 430-1 avsnitt 8, ST 430-3)
+	The KDM validity window contains the time of the check (ST 430-1 sections 6.3.7 and 6.3.8)	KDM:ens giltighetstid omfattar tidpunkten för kontrollen (ST 430-1 avsnitt 6.3.7 och 6.3.8)
+	The KDM is for a composition of the package (ST 430-1 section 6.3.3)	KDM:en är avsedd för en komposition i paketet (ST 430-1 avsnitt 6.3.3)
+	The KDM has a key for every encrypted track file of its composition (ST 430-1 section 6.3.9)	KDM:en har en nyckel för varje krypterad spårfil i sin komposition (ST 430-1 avsnitt 6.3.9)
+	The KDM recipient is the given target certificate (ST 430-1 section 6.3.2)	KDM:ens mottagare är det angivna certifikatet för målenheten (ST 430-1 avsnitt 6.3.2)
+	The KDM has no key its composition does not use (ST 430-1 section 6.3.9)	KDM:en har ingen nyckel som dess komposition inte använder (ST 430-1 avsnitt 6.3.9)
+	KDM Delivery	KDM-leverans
+	Layers are blended in linear light, so soft edges and half-transparent layers can differ from the drawing program. Import merged to match the file exactly.	Lagren blandas i linjärt ljus, så mjuka kanter och halvgenomskinliga lager kan skilja sig från ritprogrammet. Importera sammanslaget för att matcha filen exakt.
+	The file stores no merged picture: it was built from the layers.	Filen lagrar ingen sammanslagen bild: den byggdes från lagren.
+	16 bits per channel were reduced to 8.	16 bitar per kanal minskades till 8.
+	Text came in as pixels and cannot be edited.	Text kom in som pixlar och kan inte redigeras.
+	A smart object came in as its stored pixels.	Ett smart objekt kom in med sina lagrade pixlar.
+	Layer effects were left out.	Lagereffekter utelämnades.
+	A vector mask was left out.	En vektormask utelämnades.
+	An adjustment or fill layer was left out.	Ett justerings- eller fyllningslager utelämnades.
+	Layer data that is not understood was skipped.	Lagerdata som inte förstås hoppades över.
+	A clipping mask was applied to the layer's transparency; moving the layer moves it away from its base.	En urklippsmask tillämpades på lagrets genomskinlighet; om lagret flyttas lämnar det sin bas.
+	Clipping to a group is not supported: the layer was imported unclipped.	Urklippning mot en grupp stöds inte: lagret importerades utan urklippning.
+	The svg:plus mode was imported as Linear Dodge (Add), which only approximates it.	Läget svg:plus importerades som Linear Dodge (Add), vilket bara är en approximation.
+	The blend mode is not supported and was imported as Normal.	Blandningsläget stöds inte och importerades som Normal.
+	A pass-through group with less than full opacity can look different.	En genomsläppande grupp med lägre än full opacitet kan se annorlunda ut.
+	An empty layer was left out.	Ett tomt lager utelämnades.
+	Music Score	Musikpartitur
+	New Score	Nytt partitur
+	Add Track	Lägg till spår
+	Remove Track	Ta bort spår
+	Piano Roll	Pianorulle
+	Sheet Music	Noter
+	Quantize	Kvantisera
+	Transpose Up	Transponera uppåt
+	Transpose Down	Transponera nedåt
+	This sequence has no score.	Den här sekvensen har inget partitur.
+	MIDI and MusicXML files	MIDI- och MusicXML-filer
+	Use for AI tasks	Använd för AI-uppgifter
+	This card drives the display, so a large AI task can make it stutter.	Det här kortet driver skärmen, så en stor AI-uppgift kan få den att hacka.
+	CFA4 cannot tell whether this card drives a display, so it is treated as if it did.	CFA4 kan inte avgöra om det här kortet driver en skärm, så det behandlas som om det gör det.
+	CFA4 cannot read this card’s memory size or address, so it cannot be set for AI tasks.	CFA4 kan inte läsa kortets minnesstorlek eller adress, så det kan inte ställas in för AI-uppgifter.
+	CFA4 lists the GPUs and NPUs the system reports and changes nothing on the system; “Use for AI tasks” is a setting of CFA4 only. Every job also runs on the CPU when no accelerator can take it.	CFA4 listar de GPU:er och NPU:er som systemet rapporterar och ändrar inget i systemet; ”Använd för AI-uppgifter” är en inställning enbart i CFA4. Varje jobb körs också på CPU:n när ingen accelerator kan ta det.
+	Automatic Switching…	Automatisk växling…
+	Automatic Switching	Automatisk växling
+	Separate microphones	Separata mikrofoner
+	Transcript speakers (less accurate)	Talare från transkriptet (mindre exakt)
+	Wide camera:	Totalkamera:
+	Shortest shot (s):	Kortaste tagning (s):
+	Cut before speech (s):	Klipp före tal (s):
+	Not a microphone	Inte en mikrofon
+	No camera	Ingen kamera
+	None (keep the shot)	Ingen (behåll tagningen)
+	The multi-camera source has no transcript with speakers.	Multikamerakällan har inget transkript med talare.
+	Starts on {camera}	Börjar på {camera}
+	No cuts: nobody speaks long enough to switch.	Inga klipp: ingen talar tillräckligt länge för att växla.
+	{n} cut(s)	{n} klipp
+# AC-16 (CFA4-MAGNITUDE-RUNTIME-ADOPTION-001): translated runtime error sentences
+	The local inference runtime is not installed.	Den lokala inferenskörmiljön är inte installerad.
+	The local inference runtime is not running. Turn it on first.	Den lokala inferenskörmiljön körs inte. Slå på den först.
+	Confirm the expert-use warning first.	Bekräfta först varningen för expertanvändning.
+	The inference engine did not answer or has stopped. Turn the runtime off and on again.	Inferensmotorn svarade inte eller har stoppats. Slå av och på körmiljön igen.
+	The runtime does not support this model or this engine version.	Körmiljön stöder inte den här modellen eller den här motorversionen.
+	The model files are missing or have changed. Check the model in the Model Manager.	Modellfilerna saknas eller har ändrats. Kontrollera modellen i Modellhanteraren.
+	The license of this model has not been accepted yet. Accept it in the Model Manager.	Licensen för den här modellen har inte godkänts ännu. Godkänn den i Modellhanteraren.
+	There is not enough memory, or the device is busy or unavailable. Try again later or choose a smaller model.	Det finns inte tillräckligt med minne, eller så är enheten upptagen eller otillgänglig. Försök igen senare eller välj en mindre modell.
+	The security policy refused the request.	Säkerhetspolicyn avvisade begäran.
+	The runtime could not complete the request. The details are in the diagnostics export.	Körmiljön kunde inte slutföra begäran. Detaljerna finns i diagnostikexporten.
+	Arrow	Pil
+	Straight	Rak
+	Elbow	Vinklad
+	Line Width	Linjebredd
+	Start Cap	Startände
+	End Cap	Slutände
+	Route	Sträckning
+	New Arrow	Ny pil
+	Connect Line	Anslut linje
+	Disconnect Line	Koppla från linje
+# CFA4-HUMANIZER-001
+	Accept	Godkänn
+	Added: {kind} “{value}”	Tillagt: {kind} ”{value}”
+	Check rewrite	Kontrollera omskrivningen
+	Formal and informal address are mixed	Du- och ni-tilltal blandas
+	Humanizer	Textförmänskligare
+	Long sentences: {words} words on average	Långa meningar: i snitt {words} ord
+	Missing or changed: {kind} “{value}”	Saknas eller ändrat: {kind} ”{value}”
+	No style hints	Inga stiltips
+	Nothing protected changed	Inget skyddat har ändrats
+	Number	Tal
+	Original	Originaltext
+	Pasted text	Inklistrad text
+	Protected content	Skyddat innehåll
+	Quotation	Citat
+	Rewrite	Omskrivning
+	Rewrite applied	Omskrivningen har tillämpats
+	Stock phrase: “{phrase}”	Sliten fras: ”{phrase}”
+	Style hints	Stiltips
+	Term	Fackterm
+	Text to Speech script	Manus för text till tal
+	Tidy up	Snygga till
+	{count} sentences start with “{word}”	{count} meningar börjar med ”{word}”
+	Blocked: not permitted	Blockerad: inte tillåten
+	Blocked: worker missing	Blockerad: arbetsprocess saknas
+	Compress	Komprimera
+	Compression job {job} started	Komprimeringsjobb {job} startades
+	GPU features, comma separated	GPU-funktioner, kommaseparerade
+	Manifest file	Manifestfil
+	Missing GPU features: {features}	Saknade GPU-funktioner: {features}
+	Not valid: {count} problems	Ogiltig: {count} problem
+	Other	Annat
+	Scratch directory	Tillfällig mapp
+	Source files, comma separated	Källfiler, kommaseparerade
+	Store directory	Lagringsmapp
+	Supported	Stöds
+	Supported with limitations	Stöds med begränsningar
+	Template manifest	Mallmanifest
+	Texture Compression…	Texturkomprimering…
+	Valid: {files} files checked	Giltig: {files} filer kontrollerade
+	H.266/VVC software encoding (VVenC)	H.266/VVC-programvarukodning (VVenC)
+	Import notes	Anmärkningar vid import
+	Export notes	Anmärkningar vid export
+	Caption files	Undertextfiler
+	No camera parallax: using the Subspace Warp	Ingen kameraparallax: Subspace Warp används
+	No camera pose found: using the Subspace Warp	Ingen kameraposition hittades: Subspace Warp används
+	Shows the 3-D Camera effect that was rendered last.	Visar den senast renderade 3D-kameraeffekten.
+	Do not change	Ändra inte
+# CFA4-DCP-VALIDATION-001 DCP-33 (KDM in the Qt panel)
+	KDM…	KDM…
+	Target certificate…	Målcertifikat…
+	Choose the KDM files	Välj KDM-filerna
+	KDM files (*.xml);;All files (*)	KDM-filer (*.xml);;Alla filer (*)
+	Choose the target device certificate	Välj målenhetens certifikat
+	Certificates (*.pem *.crt *.cer *.der);;All files (*)	Certifikat (*.pem *.crt *.cer *.der);;Alla filer (*)
+	No KDM selected	Ingen KDM vald
+	KDM files: {n}	KDM-filer: {n}
+	Target certificate: {name}	Målcertifikat: {name}
+	KDM checks	KDM-kontroller
+	All KDMs	Alla KDM:er
+	Choose Instrument…	Välj instrument…
+	Built-in synthesizer	Inbyggd synthesizer
+	Preset number	Förinställningens nummer
+	Render Audio…	Rendera ljud…
+	Export PDF…	Exportera PDF…
+	Instrument files	Instrumentfiler
+	Find Plugins	Sök insticksmoduler
+	Load Preset…	Läs in förinställning…
+	Looking for plugins…	Söker insticksmoduler…
+	No instrument plugin found.	Ingen instrumentinsticksmodul hittades.
+	Choose a plugin…	Välj en insticksmodul…
+	Preset files	Förinställningsfiler
+	PDF saved: {path}	PDF sparad: {path}
+	Could not write the PDF file.	PDF-filen kunde inte skrivas.
+	Time (s)	Tid (s)
+	Musical Note	Not
+	Key Velocity	Anslagsstyrka
+	Controller	Reglage
+	Pitch Bend	Tonhöjdsböjning
+	Aftertouch	Eftertryck
+	Controller number	Kontrollnummer
+	Delete Event	Ta bort händelse
+	Humanize	Förmänskliga
+	Event List	Händelselista
+	Record MIDI	Spela in MIDI
+	Stop Recording	Stoppa inspelningen
+	Bar number	Taktnummer
+	Beat number	Slagnummer
+	Add at Playhead	Lägg till vid spelhuvudet
+	Move to Playhead	Flytta till spelhuvudet
+	Remove Hit Point	Ta bort synkpunkt
+	Align Tempo	Anpassa tempot
+	Bar {bar}, beat {beat}: {seconds} s	Takt {bar}, slag {beat}: {seconds} s
+	Explainers	Förklaringar
+	Explainer – Process	Förklaring – process
+	Explainer – Comparison	Förklaring – jämförelse
+	Explainer – Timeline	Förklaring – tidslinje
+	Explainer – Big Number	Förklaring – stort tal
+	Explainer – List	Förklaring – lista
+	Explainer – Architecture	Förklaring – arkitektur
+	Three to six steps joined by arrows.	Tre till sex steg förbundna med pilar.
+	Two sides with a heading and three points each.	Två sidor med en rubrik och tre punkter var.
+	Up to five dated events down a line.	Upp till fem daterade händelser längs en linje.
+	A large figure with a heading and an explanation.	Ett stort tal med rubrik och förklaring.
+	Up to five points that can appear one by one.	Upp till fem punkter som kan visas en i taget.
+	Four boxes joined by connectors that follow them.	Fyra rutor förbundna med kopplingar som följer dem.
+	Step {n}	Steg {n}
+	Show Step {n}	Visa steg {n}
+	Event {n}	Händelse {n}
+	Show Event {n}	Visa händelse {n}
+	Point {n}	Punkt {n}
+	Show Point {n}	Visa punkt {n}
+	Box {n}	Ruta {n}
+	Show Box {n}	Visa ruta {n}
+	Left Heading	Vänster rubrik
+	Right Heading	Höger rubrik
+	Left Point {n}	Vänster punkt {n}
+	Right Point {n}	Höger punkt {n}
+	Number Color	Talets färg
+	Caption	Bildtext
+	Import layered image	Importera bild med lager
+	{name} has several layers. How should it be imported?	{name} har flera lager. Hur ska den importeras?
+	As layers	Som lager
+	Spatial Analysis	Rumslig analys
+	Objects	Objekt
+	Motion and Events	Rörelse och händelser
+	Object Boxes	Objektramar
+	There are no tracked objects in this project.	Det finns inga spårade objekt i projektet.
+	No class	Ingen klass
+	Zones	Zoner
+	Draw Zone	Rita zon
+	Draw Line	Rita linje
+	Click the corners on the Program monitor. Enter closes the zone, Esc cancels.	Klicka på hörnen i programmonitorn. Enter stänger zonen, Esc avbryter.
+	Click the two ends on the Program monitor. Esc cancels.	Klicka på de två ändarna i programmonitorn. Esc avbryter.
+	Shortest stay that is listed	Kortaste vistelse som visas
+	Enters	Går in
+	Leaves	Går ut
+	Stays	Stannar
+	Crosses	Korsar
+	The sequence changed since this analysis. Analyze again.	Sekvensen har ändrats sedan analysen. Analysera igen.
+	Set Zone	Ställ in zon
+	Remove Zone	Ta bort zon
+	List Zones	Lista zoner
+	Set Spatial Overlay	Ställ in rumsligt överlägg
+	Add Zone	Lägg till zon
+	Change Zone	Ändra zon
+	DVD titles	DVD-titlar
+	Tick the sequences to write as further titles of the DVD	Kryssa i de sekvenser som ska skrivas som ytterligare titlar på dvd:n
+	HDR Vivid Analysis…	HDR Vivid-analys…
+	HDR Vivid Analysis	HDR Vivid-analys
+	Sidecar file:	Följefil:
+	Frames to average:	Bildrutor att medelvärdesbilda:
+	An HDR picture track file and its composition signal HDR the same way (DCI HDR Addendum 1.2.2 section 7.2)	En HDR-bildspårsfil och dess komposition signalerar HDR på samma sätt (DCI HDR Addendum 1.2.2, avsnitt 7.2)
+	An HDR picture keeps the edit rates, size and codestream sizes of the DCI HDR Addendum 1.2.2 (tables 2, 3 and 5)	En HDR-bild håller bildfrekvenserna, storleken och kodströmsstorlekarna i DCI HDR Addendum 1.2.2 (tabell 2, 3 och 5)
+	A P-HFR picture track file (ISDCF 2012) is recognised and its rates are checked; it is not written	En P-HFR-bildspårsfil (ISDCF 2012) känns igen och dess frekvenser kontrolleras; den skrivs inte
+	Relations	Relationer
+	Trajectories	Rörelsebanor
+	Appears	Dyker upp
+	Disappears	Försvinner
+	Stops	Stannar
+	Gets closer to	Närmar sig
+	Stands still	Står stilla
+	Moves steadily	Rör sig jämnt
+	Speeds up	Ökar farten
+	Slows down	Saktar in
+	Turns	Svänger
+	Left of	Till vänster om
+	Right of	Till höger om
+	Overlaps	Överlappar
+	Moves away from	Avlägsnar sig från
+	Add Markers	Lägg till markörer
+	These may be the same object, hidden for a while:	Det kan vara samma objekt som var dolt en stund:
+	Join Objects	Slå ihop objekt
+	Motion on the picture: the movement of the camera is included.	Rörelse i bilden: kamerans rörelse är inräknad.
+	Too many objects to compare with each other. Analyze fewer at once.	För många objekt att jämföra med varandra. Analysera färre åt gången.
+	Analyze the tracked objects to see results here.	Analysera de spårade objekten för att se resultat här.
+	Nothing was found.	Inget hittades.
+	{shown} of {total} results	{shown} av {total} resultat
+	Analyze Tracked Objects	Analysera spårade objekt
+	Spatial Analysis Results	Resultat av rumslig analys
+	Apply Spatial Findings	Tillämpa rumsliga resultat
+	Add Spatial Markers	Lägg till rumsliga markörer
+# VVC-07d: the restricted codecs package in Settings ▸ Media Backends (CFA4-VVC-PLAN-001, 14.1)
+	H.266/VVC decoding (VVdeC)	H.266/VVC-avkodning (VVdeC)
+	H.266/VVC decoding (separate process)	H.266/VVC-avkodning (separat process)
+	The installed restricted codecs package ({extras}) does not match CFA4 ({base}). Update both together: {command}	Det installerade paketet med begränsade codecs ({extras}) matchar inte CFA4 ({base}). Uppdatera båda tillsammans: {command}
+	Narration script	Berättarmanus
+	Plan delivery	Planera framförandet
+	Phrase	Fras
+	Length scale	Längdfaktor
+	Pause in milliseconds	Paus (ms)
+	Pronunciations, one per line: written = spoken	Uttal, ett per rad: skrivet = uttalat
+	Target length (seconds)	Mållängd (sekunder)
+	Fit length	Anpassa längden
+	Save take	Spara tagning
+	Send to Text to Speech	Skicka till Text till tal
+	The length fits	Längden stämmer
+	Tempo adjusted to the length	Tempot anpassat till längden
+	A shorter text is needed	En kortare text behövs
+	A longer text is needed	En längre text behövs
+	Length scale and pause must be numbers	Längdfaktor och paus måste vara tal
+	{verdict}: {seconds} seconds	{verdict}: {seconds} s
+	Saved take {n}	Tagning {n}
+	Sign language video is on channel 15 with the SLVS label, a valid block header and the Sign Language Video metadata of the composition (RDD 52 section 10.3.3 and Annex A, ISDCF Doc 13)	Teckenspråksvideo ligger på kanal 15 med SLVS-etiketten, ett giltigt blockhuvud och kompositionens metadata Sign Language Video (RDD 52 avsnitt 10.3.3 och bilaga A, ISDCF Doc 13)
+	3D Reconstruction	3D-rekonstruktion
+	Check Dataset…	Kontrollera datauppsättning…
+	Choose the folder of a COLMAP dataset.	Välj mappen för en COLMAP-datauppsättning.
+	Starting a reconstruction is not available yet.	Det går ännu inte att starta en rekonstruktion.
+	Import Result…	Importera resultat…
+	There are no reconstructions in this project.	Det finns inga rekonstruktioner i det här projektet.
+	There is no 3D preview yet.	Det finns ingen 3D-förhandsvisning ännu.
+	COLMAP dataset folder	Mapp för COLMAP-datauppsättning
+	Reconstruction result folder	Mapp med rekonstruktionsresultat
+	{images} images, {cameras} cameras, {points} points	{images} bilder, {cameras} kameror, {points} punkter
+	Expected time: not measured	Förväntad tid: inte uppmätt
+	Gaussian points: {n}	Gausspunkter: {n}
+	Files are missing	Filer saknas
+	The size of the scene is not known.	Scenens storlek är inte känd.
+	Check Reconstruction Dataset	Kontrollera datauppsättning för rekonstruktion
+	Import Reconstruction	Importera rekonstruktion
+	List Reconstructions	Lista rekonstruktioner
+# CFA4-FFMPEG-9.1-001 P7 (R15): the texts of the launcher entries, the software-centre metadata and the polkit prompt (packaging/linux/l10n_entries.py)
+	Video Editor	Videoredigerare
+	Linux video editor under development	Videoredigerare för Linux under utveckling
+	video;editor;film;timeline;color;grading;nle;	video;redigerare;film;tidslinje;färg;färgkorrigering;nle;
+	short;vertical;reels;shorts;tiktok;clip;video;	kort;stående;reels;shorts;tiktok;klipp;video;
+	video;video editor;timeline;color grading;nle;	video;videoredigerare;tidslinje;färgkorrigering;nle;
+	CFA4 is a native video editor under development for Ubuntu 26.04 on AMD64 systems. It provides a timeline editing interface, local media import and export, and tools for working with picture and sound. The application is developed separately from its upstream parent, and this development build is not yet approved for general release.	CFA4 är en inbyggd videoredigerare under utveckling för Ubuntu 26.04 på AMD64-system. Den har ett redigeringsgränssnitt med tidslinje, lokal import och export av media och verktyg för bild och ljud. Programmet utvecklas separat från sitt ursprungsprojekt, och den här utvecklingsversionen är ännu inte godkänd för allmän utgivning.
+	Change system settings for CFA4 (GPU access, VA-API drivers, the udev rule of control surface decks, optional encrypted secret vault, the PostgreSQL server of the task queue and the AI features)	Ändra systeminställningar för CFA4 (GPU-åtkomst, VA-API-drivrutiner, udev-regeln för kontrollpaneler, valfritt krypterat hemlighetsvalv, PostgreSQL-servern för uppgiftskön och AI-funktionerna)
+	CFA4 needs your password to apply the change you approved	CFA4 behöver ditt lösenord för att genomföra ändringen du har godkänt
+	CFA4 Quick Clip	CFA4 Snabbklipp
+# CFA4-VFX-001 E5a: particle air resistance (machine translation, not reviewed by a native speaker)
+	Air Resistance	Luftmotstånd
+	Check narration	Kontrollera berättarrösten
+	The sequence has no narration clips	Sekvensen har inga berättarklipp
+	Narration {n}	Berättarklipp {n}
+	Partly	Delvis
+	Differs	Avviker
+	Cannot be checked	Kan inte kontrolleras
+	Captions and speech	Undertexter och tal
+	Speech length	Talets längd
+	Protected content in the audio	Skyddat innehåll i ljudet
+	Character voice	Rollfigurens röst
+	Audio and picture offset	Förskjutning mellan ljud och bild
+	The voice gave no word times	Rösten gav inga ordtider
+	There are no captions over the narration	Det finns inga undertexter över berättandet
+	The captions and the speech say different words	Undertexterna och talet säger olika ord
+	A caption starts more than 200 ms from its speech	En undertext börjar mer än 200 ms från sitt tal
+	The captions follow the speech	Undertexterna följer talet
+	The speech is within 5% of the target length	Talet ligger inom 5 % av mållängden
+	The speech misses the target length by more than 5%	Talet avviker mer än 5 % från mållängden
+	No target length was given	Ingen mållängd har angetts
+	The narration audio has no transcript	Berättarljudet har ingen transkription
+	Some protected content was not recognised in the audio	Visst skyddat innehåll kändes inte igen i ljudet
+	The protected content is recognised in the audio	Det skyddade innehållet känns igen i ljudet
+	There are no character voice profiles	Det finns inga röstprofiler för rollfigurer
+	Audio and picture offset needs a person to review it	Förskjutningen mellan ljud och bild måste bedömas av en människa
+	Explanation	Förklaring
+
+# CFA4-THREEJS-PLAN-001 G2: scene3d command labels
+	3D Scene Snapshot	Ögonblicksbild av 3D-scen
+	Evaluate 3D Scene	Utvärdera 3D-scen
+	Set Virtual Camera	Ange virtuell kamera
+	Remove Virtual Camera	Ta bort virtuell kamera
+	Set 3D Light	Ange 3D-ljus
+	Remove 3D Light	Ta bort 3D-ljus
+	Set 3D Scene Node	Ange 3D-scennod
+	Remove 3D Scene Node	Ta bort 3D-scennod
+	Add 3D Animation Track	Lägg till 3D-animationsspår
+	Set 3D Keyframe	Ange 3D-nyckelruta
+	Remove 3D Keyframe	Ta bort 3D-nyckelruta
+	Set 3D Viewport State	Ange 3D-vyports tillstånd
+	Set 3D Selection	Ange 3D-markering
+# CFA4-VFX-001 E5b: particle floor collision (machine translation, not reviewed by a native speaker)
+	Collide with Floor	Kollidera med golvet
+	Floor Position	Golvets läge
+	Bounciness	Studsighet
+	Friction	Friktion
+	This camera has no permanent identifier; its device number can change.	Den här kameran har ingen permanent identifierare; enhetsnumret kan ändras.
+# CFA4-VFX-001 E9: Minimax effect (machine translation, not reviewed by a native speaker)
+	Minimax	Minimax
+	Minimum then Maximum	Minimum sedan maximum
+	Maximum then Minimum	Maximum sedan minimum
+	Color and Alpha	Färg och alfa
+	Picture (lip sync)	Bild (läppsynk)
+	Lip sync is not available yet	Läppsynk är inte tillgänglig ännu
+	AI service: compute capability {version}	AI-tjänst: beräkningsförmåga {version}
+	Activate Skill	Aktivera skill
+	Deactivate Skill	Inaktivera skill
+	Delete Skill	Ta bort skill
+	Evaluate Skill Gate	Utvärdera skillens kvalitetsgrind
+	Import Skill…	Importera skill…
+	Install Skill into Harness	Installera skill i harness
+	Uninstall Skill from Harness	Avinstallera skill från harness
+	List Skills	Lista skills
+	Quarantine Skill	Sätt skill i karantän
+	Release Skill from Quarantine	Släpp skill från karantän
+	Scan Skill for Security Issues	Skanna skill efter säkerhetsproblem
+	Skill Report	Skillrapport
+	Skill State	Skillstatus
+	Validate Skill	Validera skill
+	Quarantined	I karantän
+skills.error	AUDIT_UNAVAILABLE	Granskningsloggen går inte att skriva till, så åtgärden kan inte utföras.
+skills.error	SCANNER_MISSING	Säkerhetsskannern är inte installerad; kontrollen kördes inte.
+skills.error	SKILLQA_BAD_ARGUMENTS	Ogiltiga parametrar.
+skills.error	SKILLQA_INTERNAL	Internt fel i skillkontrollen.
+skills.error	SKILLQA_OUTPUT_INVALID	Skillkontrollens utdata är ogiltiga och accepteras inte.
+skills.error	SKILLQA_POLICY_INVALID	Kvalitetsportens regelfil är ogiltig.
+skills.error	SKILLQA_REVIEW_INVALID	Granskningsintyget är ogiltigt.
+skills.error	SKILLQA_TIMEOUT	Skillkontrollen överskred tidsgränsen.
+skills.error	SKILL_AMBIGUOUS_ID	Id:t matchar flera skills; ange mer av det.
+skills.error	SKILL_BAD_TRANSITION	Åtgärden är inte tillåten från det nuvarande tillståndet.
+skills.error	SKILL_BLOCKED	Kvalitetsporten har blockerat skillen; den kan inte aktiveras.
+skills.error	SKILL_CONFIRM_REQUIRED	Åtgärden kräver uttryckligt godkännande.
+skills.error	SKILL_INVALID_ARCHIVE	Skillpaketet är ogiltigt eller oläsligt.
+skills.error	SKILL_IO_ERROR	Filåtgärd misslyckades vid hantering av skillen.
+skills.error	SKILL_LIMIT_EXCEEDED	Skillen överskrider tillåten storlek eller antal filer.
+skills.error	SKILL_NOT_FOUND	Skillen hittades inte.
+skills.error	SKILL_PATH_ESCAPE	Skillen skulle lämna sin egen katalog (förbjuden sökväg eller symbolisk länk).
+skills.error	SKILL_UNKNOWN_ID	Det finns ingen skill med det id:t i registret.
+	Files	Filer
+	Validated	Validerad
+	Reviewed	Granskad
+	Review queue	Granskningskö
+	Released	Frisläppt
+	Skill Manager	Skillhanteraren
+	Import File…	Importera fil…
+	Import Folder…	Importera mapp…
+	Finding	Fynd
+	Harness	Harness
+	Uninstall…	Avinstallera…
+	Installs	Installationer
+	Scan	Skanna
+	Evaluate gate	Utvärdera kvalitetsspärren
+	Deactivate	Inaktivera
+	Quarantine…	Sätt i karantän…
+	Activate…	Aktivera…
+	Release…	Släpp fri…
+	Release this skill from quarantine?	Släppa denna skill ur karantänen?
+	Delete this skill and its reports? This cannot be undone.	Ta bort denna skill och dess rapporter? Det går inte att ångra.
+	Working…	Arbetar…
+	No skills. Import a skill file or folder.	Inga skills. Importera en skillfil eller mapp.
+	The report shows the skill as it was when the report was made; evaluating the gate makes a new one.	Rapporten visar skillen som den var när rapporten skapades; en utvärdering av spärren skapar en ny.
+	Changes since the previous version:	Ändringar sedan förra versionen:
+	Allowed tools	Tillåtna verktyg
+	Reason for quarantine:	Skäl till karantän:
+	The gate did not pass. Give the reason for overriding it:	Spärren godkändes inte. Ange skälet till att gå förbi den:
+	Activate this skill?	Aktivera denna skill?
+	User folder	Användarmapp
+	Project folder	Projektmapp
+	Install for Claude Code into:	Installera för Claude Code i:
+	Skill Manager…	Skillhanteraren…
+skills.error	INSTALL_NOT_APPROVED	Skillen klarade inte kvalitetsspärren och kan inte installeras.
+skills.error	INSTALL_TARGET_UNSUPPORTED	Denna harness har ingen testad installationssökväg; endast Claude Codes skillmapp stöds.
+skills.error	INSTALL_EXISTS	En skill med det namnet är redan installerad; den skrivs bara över på uttrycklig begäran.
+skills.error	INSTALL_PATH_ESCAPE	Installationsmålet skulle hamna utanför den tillåtna skillmappen.
+skills.error	INSTALL_HASH_MISMATCH	Innehållet skiljer sig från det kontrollerade läget, åtgärden avbröts.
+skills.error	UNINSTALL_NOT_OURS	CFA4 installerade inte denna skill och tar därför inte bort den.
+skills.error	SKILL_INSTALL_LEFT_BEHIND	En installerad kopia finns kvar eftersom den ändrats eller inte kan tas bort. Kontrollera manuellt.
+skills.error	SKILL_STILL_INSTALLED	Skillen är fortfarande installerad och kan inte raderas. Avinstallera, inaktivera eller sätt i karantän först.
+skills.install	Dry run: would install the skill {name} into {target} ({count} files, {bytes} bytes). Nothing was written.	Testkörning: skill {name} skulle installeras i {target} ({count} filer, {bytes} byte). Inget skrevs.
+skills.install	Dry run: a skill already exists at {target}; it is replaced only on explicit request.	Testkörning: det finns redan en skill i {target}; den ersätts bara på uttrycklig begäran.
+skills.install	Install the skill {name} into {target}?	Installera skill {name} i {target}?
+skills.install	Installed the skill {name} into {target}.	Skill {name} installerad i {target}.
+skills.install	Dry run: would remove the skill {name} from {target}. Nothing was written.	Testkörning: skill {name} skulle tas bort från {target}. Inget skrevs.
+skills.install	Remove the skill {name} from {target}?	Ta bort skill {name} från {target}?
+skills.install	Removed the skill {name} from {target}.	Skill {name} borttagen från {target}.
+	Coverage	Täckning
+	Exact name	Exakt namn
+	New executables	Nya körbara filer
+	Origin	Ursprung
+	Policy version	Regelversion
+	Quality gate	Kvalitetsspärr
+# CFA4-BUI-ADAPTATION-001 N2: number field menu (machine translation, not reviewed by a native speaker)
+	Edit Value	Redigera värde
+	Steps waiting for approval: {steps}	Steg som väntar på godkännande: {steps}
+	Local AI Servers	Lokala AI-servrar
+	Mark a server only if it runs its models on this computer. CFA4 cannot check this, and text you send to it goes there.	Markera en server bara om den kör sina modeller på den här datorn. CFA4 kan inte kontrollera det, och text du skickar till den hamnar där.
+	Models: {list}	Modeller: {list}
+	No local server found.	Ingen lokal server hittades.
+	Only an address on this computer is accepted, for example http://127.0.0.1:11434	Endast en adress på den här datorn godtas, till exempel http://127.0.0.1:11434
+	Runs on this computer	Körs på den här datorn
+	Search for Local Servers	Sök efter lokala servrar
+	Show Models	Visa modeller
+	The program that talks to AI servers is not installed.	Programmet som kommunicerar med AI-servrar är inte installerat.
+	The request to the AI server failed.	Förfrågan till AI-servern misslyckades.
+	The server asks for a key, which is not supported yet.	Servern begär en nyckel, vilket inte stöds ännu.
+	The server does not answer.	Servern svarar inte.
+	{model} (runs in a cloud)	{model} (körs i ett moln)
+	Smoothing	Utjämning
+	Taper in (px)	Avsmalning i början (px)
+	Taper out (px)	Avsmalning i slutet (px)
+	Pressure curve	Tryckkurva
+	Symmetry centre X (%)	Symmetricentrum X (%)
+	Symmetry centre Y (%)	Symmetricentrum Y (%)
+	Mirror left to right	Spegla vänster till höger
+	Mirror top to bottom	Spegla uppifrån och ned
+	Symmetry	Symmetri
+	Radial copies	Radiella kopior
+	Shift+drag draws a straight line.	Skift+dra ritar en rak linje.
+	3D View…	3D-vy…
+	3D View	3D-vy
+	Project camera	Projektkamera
+	Time (s):	Tid (s):
+	Drag to rotate, scroll to zoom.	Dra för att rotera, rulla för att zooma.
+	No geometry to draw	Ingen geometri att rita
+	Shown without animation	Visas utan animering
+	The active animation is missing	Den aktiva animeringen saknas
+	Too large for the preview	För stort för förhandsvisningen
+# CFA4-VFX-001 E5c: particle sprite and trail (machine translation, not reviewed by a native speaker)
+	Sprite Source	Spritekälla
+	Trail Length (seconds)	Spårlängd (sekunder)
+# CFA4-BUI-ADAPTATION-001 C1: colour picker (machine translation, not reviewed by a native speaker)
+	Hue and saturation	Nyans och mättnad
+	Before	Före
+	After	Efter
+	The values are display (encoded) values.	Värdena är visningsvärden (kodade).
+	Hex value	Hexvärde
+	Recent colors	Senaste färgerna
+	This file is already in the project.	Filen finns redan i projektet.
+	Some scene objects refer to a removed asset.	Vissa scenobjekt hänvisar till en borttagen resurs.
+	Write Back Edits to Spreadsheet	Skriv tillbaka ändringar till kalkylbladet
+	Write Back Edits to Spreadsheet…	Skriv tillbaka ändringar till kalkylbladet…
+	Write Back Edits…	Skriv tillbaka ändringar…
+	Put the text you edited on the pages back into the credits' table, row by row	För tillbaka texten du ändrat på sidorna till eftertextens tabell, rad för rad
+	Also write the spreadsheet file (one that is not CSV gets a new CSV beside it)	Skriv även kalkylbladsfilen (en fil som inte är CSV får en ny CSV bredvid sig)
+	Your edits on the pages would change {n} rows of the credits' table. Untick what you do not want.	Dina ändringar på sidorna skulle ändra {n} rader i eftertextens tabell. Avmarkera det du inte vill ha.
+	None of your edits on the pages can be written back to the credits' table.	Ingen av dina ändringar på sidorna kan skrivas tillbaka till eftertextens tabell.
+	These edited layers stay on the pages only, because their text is not one cell of the sheet: {names}	Dessa ändrade lager stannar bara på sidorna, eftersom deras text inte är en enda cell i bladet: {names}
+	Writing back…	Skriver tillbaka…
+	Written back: {n} rows changed.	Tillbakaskrivet: {n} rader ändrade.
+	Saved to {file}.	Sparat i {file}.
+	Export Video…	Exportera video…
+	Make a video of the credits with the editor's export settings; no project is kept	Gör en video av eftertexterna med redigerarens exportinställningar; inget projekt sparas
+	Preparing the export…	Förbereder exporten…
+	Gradient Stops	Toningsstopp
+	Gradient stops	Toningsstopp
+	Stop position	Stoppets position
+	Stop color	Stoppets färg
+	Add stop	Lägg till stopp
+	Remove stop	Ta bort stopp

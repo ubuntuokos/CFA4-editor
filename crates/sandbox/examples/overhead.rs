@@ -10,8 +10,9 @@
 //! machine through `scripts/dev/security-overhead.sh`, which pins the cores and records `lscpu`
 //! (docs/development/reference-machine.md). Output: one JSON document on stdout.
 //!
-//! The D2 target (playback and export at most 5% slower through `cfa4-media-host`) is measured in
-//! phase B4, when that process exists; this is the baseline of the kernel mechanisms alone.
+//! The D2 target (playback and export at most 5% slower through `cfa4-media-host`) is the process
+//! isolation cost; this program measures the kernel mechanisms (`none`, `pluginHost`, `mediaHost`,
+//! `engine`) that B3/B4 apply. Run it on the reference machine for the 5% gate.
 
 use std::path::{Path, PathBuf};
 use std::process::Command;
@@ -52,10 +53,21 @@ fn round(dir: &Path, files: usize) -> Result<f64, String> {
     Ok(t.elapsed().as_nanos() as f64 / files.max(1) as f64)
 }
 
+/// One granted file, `files` times: the media-host profile cannot list the directory.
+fn round_one(path: &Path) -> Result<f64, String> {
+    let t = Instant::now();
+    let mut bytes = 0usize;
+    bytes += std::fs::read(path).map_err(|e| format!("read {}: {e}", path.display()))?.len();
+    std::fs::metadata(path).map_err(|e| format!("stat {}: {e}", path.display()))?;
+    std::hint::black_box(bytes);
+    Ok(t.elapsed().as_nanos() as f64)
+}
+
 fn child(case: &str, dir: &Path, files: usize, rounds: usize) -> Result<Value, String> {
     let profile = match case {
         "none" => None,
         "pluginHost" => Some(Profile::for_process(ProcessKind::PluginHost, &Context { plugin_dirs: vec![dir.to_path_buf()], ..Context::default() })),
+        "mediaHost" => Some(Profile::for_process(ProcessKind::MediaHost, &Context { media_file: Some(dir.join("f00000.bin")), ..Context::default() })),
         "engine" => {
             Some(Profile::for_process(ProcessKind::Engine, &Context { media: vec![dir.to_path_buf()], loopback_ports: vec![9876], ..Context::default() }))
         }
@@ -69,7 +81,12 @@ fn child(case: &str, dir: &Path, files: usize, rounds: usize) -> Result<Value, S
         None => None,
     };
     let apply_us = t.elapsed().as_nanos() as f64 / 1e3;
-    let per_file = (0..rounds).map(|_| round(dir, files)).collect::<Result<Vec<f64>, String>>()?;
+    // the media-host profile grants one file only: measure that open/read/stat loop
+    let per_file = if case == "mediaHost" {
+        (0..rounds).map(|_| round_one(&dir.join("f00000.bin"))).collect::<Result<Vec<f64>, String>>()?
+    } else {
+        (0..rounds).map(|_| round(dir, files)).collect::<Result<Vec<f64>, String>>()?
+    };
     Ok(json!({"case": case, "applyUs": apply_us, "nsPerFile": median(per_file), "enforcement": enforcement}))
 }
 
@@ -121,7 +138,7 @@ fn measure(dir: &Path, files: usize, rounds: usize) -> Result<(), String> {
     let mut cases = Vec::new();
     // interleave the cases so drift (thermal, other load) hits them alike
     for _ in 0..5 {
-        for case in ["none", "pluginHost", "engine"] {
+        for case in ["none", "pluginHost", "mediaHost", "engine"] {
             let out = Command::new(&exe)
                 .args(["--child", case, &dir.to_string_lossy(), &files.to_string(), &rounds.to_string()])
                 .output()
@@ -139,7 +156,7 @@ fn measure(dir: &Path, files: usize, rounds: usize) -> Result<(), String> {
         (!v.is_empty()).then(|| median(v))
     };
     let base = pick("none", "nsPerFile");
-    let summary: Vec<Value> = ["none", "pluginHost", "engine"]
+    let summary: Vec<Value> = ["none", "pluginHost", "mediaHost", "engine"]
         .iter()
         .map(|c| {
             let ns = pick(c, "nsPerFile");

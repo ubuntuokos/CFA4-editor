@@ -15,7 +15,7 @@
 //! no-download fallback, not the main voice.
 
 use crate::script::{self, Segment};
-use crate::{Audio, Gender, MAX_SECONDS, Params, SAMPLE_RATE, TtsError, Voice, VoiceInfo, check_text};
+use crate::{Audio, Gender, MAX_PACE, MAX_SECONDS, MIN_PACE, Params, SAMPLE_RATE, TtsError, Voice, VoiceInfo, check_text};
 
 /// A built-in voice: catalogue entry plus its speaking parameters.
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -82,23 +82,33 @@ impl Voice for FormantVoice {
 
     fn synthesize(&self, text: &str, params: &Params) -> Result<Audio, TtsError> {
         check_text(text)?;
+        // say and cue markers are silent (check_text has validated them)
+        let (text, says) = script::strip_says(text).map_err(TtsError::Invalid)?;
+        let (text, _) = script::strip_cues(&text).map_err(TtsError::Invalid)?;
+        let text = text.as_str();
         params.check()?;
         let segments = script::parse(text);
         // phones per speech segment, and the length check before anything is rendered
         let mut plan: Vec<Piece> = Vec::with_capacity(segments.len());
         let mut total_ms = 0.0f64;
         let mut spoken = false;
+        let mut local = 1.0f64;
         for seg in &segments {
             match seg {
                 Segment::Pause { millis } => {
                     total_ms += f64::from(*millis);
                     plan.push(Piece::Pause(*millis));
                 }
+                Segment::Pace { milli } => local = f64::from(*milli) / 1000.0,
                 Segment::Speech(s) => {
-                    let ph = phones(s);
+                    let pace = params.pace * local;
+                    if !(MIN_PACE..=MAX_PACE).contains(&pace) {
+                        return Err(TtsError::Invalid(format!("the pace times a [pace] marker must be between {MIN_PACE} and {MAX_PACE}")));
+                    }
+                    let ph = phones(&respell(s, &says));
                     spoken |= ph.iter().any(|p| p.kind != Kind::Silence);
-                    total_ms += ph.iter().map(|p| f64::from(p.dur_ms)).sum::<f64>() / params.pace;
-                    plan.push(Piece::Speech(ph));
+                    total_ms += ph.iter().map(|p| f64::from(p.dur_ms)).sum::<f64>() / pace;
+                    plan.push(Piece::Speech(ph, pace));
                 }
             }
             if total_ms > MAX_SECONDS * 1000.0 {
@@ -117,7 +127,7 @@ impl Voice for FormantVoice {
                     let n = (f64::from(*ms) / 1000.0 * f64::from(SAMPLE_RATE)).round() as usize;
                     out.resize(out.len().saturating_add(n), 0.0);
                 }
-                Piece::Speech(ph) => render(&self.spec, ph, params, &mut out),
+                Piece::Speech(ph, pace) => render(&self.spec, ph, &Params { pace: *pace, ..*params }, &mut out),
             }
         }
         // one gain for the whole narration so loudness doesn't jump between pieces
@@ -130,13 +140,37 @@ impl Voice for FormantVoice {
         } else if !peak.is_finite() {
             return Err(TtsError::Invalid("synthesis produced invalid samples".into()));
         }
-        Ok(Audio { samples: out, sample_rate: SAMPLE_RATE })
+        Ok(Audio { samples: out, sample_rate: SAMPLE_RATE, ..Audio::default() })
     }
+}
+
+/// `text` with each word of the pronunciation list replaced by how it should sound.
+fn respell(text: &str, says: &[(String, String)]) -> String {
+    if says.is_empty() {
+        return text.to_string();
+    }
+    let mut out = String::with_capacity(text.len());
+    let mut word = String::new();
+    let flush = |word: &mut String, out: &mut String| {
+        let spoken = says.iter().find(|(w, _)| w.to_lowercase() == word.to_lowercase());
+        out.push_str(spoken.map_or(word.as_str(), |(_, s)| s.as_str()));
+        word.clear();
+    };
+    for c in text.chars() {
+        if c.is_alphanumeric() || c == '\'' {
+            word.push(c);
+        } else {
+            flush(&mut word, &mut out);
+            out.push(c);
+        }
+    }
+    flush(&mut word, &mut out);
+    out
 }
 
 enum Piece {
     Pause(u32),
-    Speech(Vec<Phone>),
+    Speech(Vec<Phone>, f64),
 }
 
 // ------------------------------------------------------------------------------------- phones

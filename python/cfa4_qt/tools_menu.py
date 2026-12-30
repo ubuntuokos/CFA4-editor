@@ -24,11 +24,15 @@ from PySide6.QtGui import QAction
 from PySide6.QtWidgets import QMenu
 
 from .adm_swap import open_adm_swap
+from .hfr_timecode import open_hfr_timecode
+from .tlx_inspector import open_tlx_inspector
+from .mxf_labels import open_mxf_labels
 from .atrac_converter import open_atrac_converter
 from .dcpomatic_menu import add_publish_menu
 from .i18n import N_, tr
 from .panels.expr_panel import open_expr
 from .panels.scene3d_panel import open_scene3d
+from .panels.skills import open_skills
 from .silence_dialog import open_remove_silence
 from .stream_copy_dialog import open_stream_copy
 
@@ -122,6 +126,10 @@ def build_tools_menu(win: MainWindow, menu: QMenu) -> None:
         adm = audio.addAction(tr("Swap ADM Tracks…"))
         adm.setObjectName("tools.audio.admSwap")
         adm.triggered.connect(lambda _c=False: open_adm_swap(win))
+    if "mxf.audioLabels" in getattr(win.registry, "commands", {"mxf.audioLabels": None}):
+        labels = audio.addAction(tr("MCA / MGA Labels…"))
+        labels.setObjectName("tools.audio.mcaLabels")
+        labels.triggered.connect(lambda _c=False: open_mxf_labels(win))
     if "clip.removeSilence" in getattr(win.registry, "commands", {"clip.removeSilence": None}):
         silence = audio.addAction(tr("Remove Silence…"))
         silence.setObjectName("tools.audio.removeSilence")
@@ -135,6 +143,23 @@ def build_tools_menu(win: MainWindow, menu: QMenu) -> None:
         a.setObjectName(oid)
         a.triggered.connect(lambda _c=False, n=name: _show_dock(win, n))
 
+    if "timecode.hfr" in getattr(win.registry, "commands", {"timecode.hfr": None}):
+        # ST 12-3 calculator (plan CFA4-SMPTE-GAP-002 2.4 E2): enabled on a 72/96/100/120 fps sequence
+        hfr = menu.addAction(tr("HFR Timecode…"))
+        hfr.setObjectName("tools.timecode.hfr")
+        hfr.triggered.connect(lambda _c=False: open_hfr_timecode(win))
+
+        def hfr_shown() -> None:
+            cmd = getattr(win.registry, "commands", {}).get("timecode.hfr")
+            hfr.setEnabled(bool(getattr(cmd, "enabled", True)))
+
+        menu.aboutToShow.connect(hfr_shown)
+        hfr_shown()
+    if "tlx.inspect" in getattr(win.registry, "commands", {"tlx.inspect": None}):
+        tlx = menu.addAction(tr("TLX Inspector…"))
+        tlx.setObjectName("tools.tlx.inspect")
+        tlx.triggered.connect(lambda _c=False: open_tlx_inspector(win))
+
     if "scene3d.list" in getattr(win.registry, "commands", {"scene3d.list": None}):
         tools3d = menu.addMenu(tr("3D Tools"))
         tools3d.setObjectName("menu.Tools.3D")
@@ -142,10 +167,20 @@ def build_tools_menu(win: MainWindow, menu: QMenu) -> None:
         assets3d.setObjectName("tools.3d.assets")
         assets3d.triggered.connect(lambda _c=False: open_scene3d(win))
 
+    if "texture.backends" in getattr(win.registry, "commands", {"texture.backends": None}):
+        texture = menu.addAction(tr("Texture Compression…"))
+        texture.setObjectName("tools.textureCompression")
+        texture.triggered.connect(lambda _c=False: win.open_texture_compression())
+
     if "expr.list" in getattr(win.registry, "commands", {"expr.list": None}):
         expressions = menu.addAction(tr("Expressions…"))
         expressions.setObjectName("tools.expressions")
         expressions.triggered.connect(lambda _c=False: open_expr(win))
+
+    if "skill.list" in getattr(win.registry, "commands", {"skill.list": None}):
+        skills = menu.addAction(tr("Skill Manager…"))
+        skills.setObjectName("tools.skills")
+        skills.triggered.connect(lambda _c=False: open_skills(win, win.engine))
 
     publication = menu.addMenu(tr("Publication Tools"))
     publication.setObjectName("menu.Tools.Publication")

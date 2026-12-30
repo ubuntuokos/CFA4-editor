@@ -22,7 +22,7 @@ impl PlanBackend for StoreBackend {
     }
 }
 
-/// Install the backend only so that a refused `human_only` call is recorded (audit and inbox event, ADR 0017
+/// Install the backend only so that a refused `human_only` call is recorded (audit and inbox event, ADR 0026
 /// A-4) at the entry points that never run one: `cfa4-cli exec` and the headless MCP server. The GUI session id
 /// and the gate key are not installed here, so no decision can run in such a session.
 pub fn install_recorder(s: &mut Session) {

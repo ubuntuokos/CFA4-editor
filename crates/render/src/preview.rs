@@ -162,6 +162,13 @@ pub fn video_segments(project: &Project, seq_id: ItemId) -> Vec<Segment> {
         h.json(&(fb - fa));
         let mut clips = Vec::new();
         let mut absolute = false;
+        // a particle sprite track is read even when the track is switched off
+        for track in sprite_tracks(&layers).into_iter().filter_map(|i| seq.video_tracks.get(i)) {
+            match track.item_at(t) {
+                Some(it) => hash_item(&mut h, project, it, t, TrackKind::Video, 0),
+                None => h.json(&"none"),
+            }
+        }
         for l in &layers {
             match l {
                 Layer::Item(ti, it) => {
@@ -296,6 +303,22 @@ pub fn audio_segments(project: &Project, seq_id: ItemId) -> Vec<AudioSegment> {
     out
 }
 
+/// The video tracks the particle effects of these layers take their sprites from.
+fn sprite_tracks(layers: &[Layer<'_>]) -> Vec<usize> {
+    let items = layers.iter().flat_map(|l| match l {
+        Layer::Item(_, it) => vec![*it],
+        Layer::Transition(_, _, a, b) => [*a, *b].into_iter().flatten().collect(),
+    });
+    items
+        .flat_map(|it| it.effects.iter())
+        .filter(|e| e.enabled && e.effect == "particles")
+        .filter_map(|e| match e.param("sprite_source").map(|p| &p.value) {
+            Some(cfa4_project::ParamValue::Choice(n)) => (*n as usize).checked_sub(1),
+            _ => None,
+        })
+        .collect()
+}
+
 fn prints_time(it: &TrackItem) -> bool {
     it.effects.iter().any(|e| e.enabled && e.effect == "timecode")
 }
@@ -412,6 +435,7 @@ pub fn effect_cost_ms(id: &str) -> f64 {
         | "bokeh_blur"
         | "background_blur"
         | "background_replace"
+        | "light_wrap"
         | "compound_blur"
         | "focus_blur"
         | "rack_focus"
@@ -420,6 +444,7 @@ pub fn effect_cost_ms(id: &str) -> f64 {
         | "warp_stabilizer"
         | "auto_reframe"
         | "echo"
+        | "paint"
         | "slit_scan"
         | "time_displacement"
         | "temporal_denoise"
@@ -443,7 +468,14 @@ pub fn effect_cost_ms(id: &str) -> f64 {
     }
 }
 
+/// Source references [`decode_cost_ms`] follows before giving up (nested sequences stop at 8).
+const MAX_COST_DEPTH: u32 = 64;
+
 fn decode_cost_ms(project: &Project, id: ItemId, depth: u32) -> f64 {
+    // every source kind, not only sequences: subclip parents can form a cycle in a damaged project
+    if depth > MAX_COST_DEPTH {
+        return 0.0;
+    }
     let Some(pi) = project.item(id) else { return 0.0 };
     match &pi.kind {
         ItemKind::Media(m) => {

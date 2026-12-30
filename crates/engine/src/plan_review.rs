@@ -1,5 +1,5 @@
 //! The seven `human_only` commands of the Plan Review Approval Gate (CFA4-DEV-PLANNOTATOR-001 F3, plan ch. 15;
-//! ADR 0017, R5.12): `plan.approval.begin`, `plan.approve`, `plan.request_changes`, `plan.reject`,
+//! ADR 0026, R5.12): `plan.approval.begin`, `plan.approve`, `plan.request_changes`, `plan.reject`,
 //! `plan.approval.revoke`, `plan.execution.authorize`, `plan.execution.revoke`.
 //!
 //! They are registered like every command, but the shared entry point ([`Session::execute`]: the control
@@ -44,7 +44,7 @@ pub struct BackendError {
 pub trait PlanBackend: Send + Sync {
     /// Run one of the seven commands for the person described by `human`.
     fn call(&self, command: &str, params: &Value, human: &HumanContext) -> std::result::Result<Value, BackendError>;
-    /// A `human_only` Plan Review command was refused at a shared entry point: audit and inbox event (ADR 0017 A-4).
+    /// A `human_only` Plan Review command was refused at a shared entry point: audit and inbox event (ADR 0026 A-4).
     fn refused(&self, command: &str, channel: &str) -> std::result::Result<(), BackendError>;
 }
 
@@ -73,7 +73,7 @@ impl Session {
     }
 
     /// A `human_only` command was refused at an entry point (`channel`): tell the backend when it is one of
-    /// the Plan Review's seven, so that an audit event and an inbox event are written (ADR 0017 A-4).
+    /// the Plan Review's seven, so that an audit event and an inbox event are written (ADR 0026 A-4).
     ///
     /// The refusal itself is returned to the caller whatever happens here. A failure to record it (no
     /// database, a panic of the backend) is not discarded: it is a warning in the log next to the refusal.

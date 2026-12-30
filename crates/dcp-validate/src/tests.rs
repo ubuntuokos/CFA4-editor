@@ -326,7 +326,7 @@ fn qc_mapping() {
 #[test]
 fn builtin_profiles() {
     let all = Profile::all();
-    assert_eq!(all.len(), 9);
+    assert_eq!(all.len(), 10);
     for p in &all {
         let mut ids: Vec<&str> = p.rules.iter().map(|r| r.rule.as_str()).collect();
         for id in &ids {
@@ -1115,6 +1115,85 @@ fn rdd52_tracks_rule_arrived_with_profile_version_3() {
     assert_eq!(rules::find(RDD52_TRACKS).map(|r| r.task), Some("ISDCF-02"));
 }
 
+/// A `CompositionMetadataAsset` with the `Application` property `props` and `config`.
+fn meta_asset(n: u32, props: &[(&str, &str)], config: Option<&str>) -> String {
+    let list: String = props.iter().map(|(k, v)| format!("<m:Property><m:Name>{k}</m:Name><m:Value>{v}</m:Value></m:Property>")).collect();
+    let config = config.map(|c| format!("<m:MainSoundConfiguration>{c}</m:MainSoundConfiguration>")).unwrap_or_default();
+    format!(
+        "<m:CompositionMetadataAsset xmlns:m=\"http://www.smpte-ra.org/schemas/429-16/2014/CPL-Metadata\"><Id>{}</Id><EditRate>24 1</EditRate><IntrinsicDuration>1</IntrinsicDuration>{config}\
+         <m:ExtensionMetadataList><m:ExtensionMetadata scope=\"http://isdcf.com/ns/cplmd/app\"><m:Name>Application</m:Name><m:PropertyList>{list}</m:PropertyList></m:ExtensionMetadata></m:ExtensionMetadataList></m:CompositionMetadataAsset>",
+        uuid(n)
+    )
+}
+
+#[test]
+fn rdd52_composition_metadata_names_the_profile_and_a_valid_sound_configuration() {
+    let end = "</AssetList></Reel></ReelList>";
+    let run = |name: &str, asset: String| {
+        let r = rdd52_docs(name, vec![(end, format!("{asset}{end}"))], vec![]);
+        (messages(&r, RDD52_METADATA_FIELDS, Status::Fail), messages(&r, RDD52_METADATA_FIELDS, Status::Warning))
+    };
+    let good = [("DCP Constraints Profile", "SMPTE-RDD-52:2020-Bv2.1")];
+    let (f, w) = run("rdd52-meta-good", meta_asset(50, &good, Some("51/L,R,C,LFE,Ls,Rs")));
+    assert!(f.is_empty() && w.is_empty(), "{f:?} {w:?}");
+    let (f, _) = run("rdd52-meta-wrong-profile", meta_asset(51, &[("DCP Constraints Profile", "SMPTE-RDD-52:2020-Bv1")], None));
+    assert!(f.iter().any(|m| m.contains("is 'SMPTE-RDD-52:2020-Bv1'")), "{f:?}");
+    let (f, _) = run("rdd52-meta-no-profile", meta_asset(52, &[], None));
+    assert!(f.iter().any(|m| m.contains("has no DCP Constraints Profile")), "{f:?}");
+    let (f, w) = run("rdd52-meta-iab", meta_asset(53, &[("IAB Profile", "SMPTE-ST-2098-2:2019-P1")], None));
+    assert!(f.is_empty() && w.iter().any(|m| m.contains("IAB Profile")), "{f:?} {w:?}");
+    let (f, w) = run("rdd52-meta-bad-config", meta_asset(54, &good, Some("61/L,R,C,LFE")));
+    assert!(f.is_empty() && w.iter().any(|m| m.contains("soundfield '61'")), "{f:?} {w:?}");
+    let (f, _) = run("rdd52-meta-twice", meta_asset(55, &good, Some("51/L,R,C,L")));
+    assert!(f.iter().any(|m| m.contains("'L' twice")), "{f:?}");
+}
+
+#[test]
+fn rdd52_picture_areas_and_mca_sub_descriptors_of_the_composition_metadata() {
+    let end = "</AssetList></Reel></ReelList>";
+    let m = "xmlns:m=\"http://www.smpte-ra.org/schemas/429-16/2014/CPL-Metadata\"";
+    let asset = |n: u32, body: &str| {
+        format!(
+            "<m:CompositionMetadataAsset {m}><Id>{}</Id><EditRate>24 1</EditRate><IntrinsicDuration>1</IntrinsicDuration>{body}</m:CompositionMetadataAsset>{end}",
+            uuid(n)
+        )
+    };
+    let area = |name: &str, w: u32, h: u32| format!("<m:{name}><m:Width>{w}</m:Width><m:Height>{h}</m:Height></m:{name}>");
+    let run = |name: &str, body: String| {
+        let r = rdd52_docs(name, vec![(end, body)], vec![]);
+        (messages(&r, RDD52_AREAS, Status::Fail), messages(&r, RDD52_AREAS, Status::Warning))
+    };
+    // nothing given: the stored area is required, the active area and the MCA list are not
+    let (f, w) = run("rdd52-areas-none", asset(60, ""));
+    assert!(f.iter().any(|m| m.contains("no MainPictureStoredArea")), "{f:?}");
+    assert!(w.iter().any(|m| m.contains("no MainPictureActiveArea")), "{w:?}");
+    // an active area larger than the stored one
+    let body = format!("{}{}", area("MainPictureStoredArea", 1998, 1080), area("MainPictureActiveArea", 2048, 1080));
+    let (f, _) = run("rdd52-areas-active-larger", asset(61, &body));
+    assert!(f.iter().any(|m| m.contains("is larger than the MainPictureStoredArea 1998×1080")), "{f:?}");
+    // two MCASubDescriptors elements, and none
+    let mca = "<mca:MCASubDescriptors xmlns:mca=\"http://isdcf.com/ns/cplmd/mca\"/>";
+    let sound = format!("<MainSound><Id>{}</Id><EditRate>24 1</EditRate><IntrinsicDuration>1</IntrinsicDuration><Duration>1</Duration></MainSound>", uuid(63));
+    let r = rdd52_docs("rdd52-areas-two-mca", vec![(end, format!("{sound}{}", asset(62, &format!("{mca}{mca}"))))], vec![]);
+    assert!(messages(&r, RDD52_AREAS, Status::Fail).iter().any(|m| m.contains("has 2 MCASubDescriptors elements")), "{:?}", outcome(&r));
+    let r = rdd52_docs("rdd52-areas-no-mca", vec![(end, format!("{sound}{}", asset(64, "")))], vec![]);
+    assert!(messages(&r, RDD52_AREAS, Status::Warning).iter().any(|m| m.contains("no MCASubDescriptors element")), "{:?}", outcome(&r));
+}
+
+#[test]
+fn rdd52_areas_rule_arrived_with_profile_version_7() {
+    assert!(Profile::builtin("rdd52-bv21").unwrap().contains(RDD52_AREAS));
+    assert!(!Profile::builtin_version("rdd52-bv21", 6).unwrap().contains(RDD52_AREAS));
+    assert_eq!(rules::find(RDD52_AREAS).map(|r| r.task), Some("ISDCF-04"));
+}
+
+#[test]
+fn rdd52_metadata_fields_rule_arrived_with_profile_version_6() {
+    assert!(Profile::builtin("rdd52-bv21").unwrap().contains(RDD52_METADATA_FIELDS));
+    assert!(!Profile::builtin_version("rdd52-bv21", 5).unwrap().contains(RDD52_METADATA_FIELDS));
+    assert_eq!(rules::find(RDD52_METADATA_FIELDS).map(|r| r.task), Some("ISDCF-04"));
+}
+
 /// A 16-channel sound track file with `assignment` and the MCA `labels` (symbol, channel).
 fn mca_sound(assignment: Option<[u8; 16]>, labels: &[(&str, Option<u32>)]) -> Vec<u8> {
     const GROUP: [u8; 16] = [0x51; 16];
@@ -1257,4 +1336,405 @@ fn rdd52_profile_has_the_metadata_and_mic_rules() {
     // an unencrypted package has nothing to complain about
     let r = rdd52("rdd52-nomic", good_track_file(), vec![]);
     assert_eq!(statuses(&r, RDD52_MIC), [Status::Pass], "{:?}", outcome(&r));
+}
+
+/// The interface catalogues translate the English rule titles and profile names (DCP-28): every one
+/// must be a key of `i18n/required/CFA4-DCP-VALIDATION-001.keys`, (with the other `CFA4-DCP-VALIDATION-001*.keys` files), which the Python completeness gate
+/// then demands in all 32 full catalogues. A new or reworded rule title fails here until it is listed.
+#[test]
+fn every_rule_title_and_profile_name_is_a_required_translation_key() {
+    // every `CFA4-DCP-VALIDATION-001*.keys` file: a later work package of the project (DCP-29) lists
+    // the title of its own rule in a file of its own, so that the packages do not touch one file
+    let dir = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../i18n/required");
+    let mut text = String::new();
+    for entry in std::fs::read_dir(&dir).unwrap_or_else(|e| panic!("{}: {e}", dir.display())).flatten() {
+        let name = entry.file_name().to_string_lossy().into_owned();
+        if name.starts_with("CFA4-DCP-VALIDATION-001") && name.ends_with(".keys") {
+            text.push_str(&std::fs::read_to_string(entry.path()).unwrap_or_default());
+            text.push('\n');
+        }
+    }
+    assert!(!text.trim().is_empty(), "no CFA4-DCP-VALIDATION-001*.keys file in {}", dir.display());
+    let keys: std::collections::HashSet<&str> = text.lines().filter(|l| !l.is_empty() && !l.starts_with('#')).collect();
+    for rule in rules::RULES {
+        assert!(keys.contains(rule.title), "{}: the title {:?} is not in the required keys", rule.id, rule.title);
+    }
+    // `Security` is an existing interface word; the RDD 52 name is a standard's name that no language changes
+    let kept = ["Security", "SMPTE RDD 52 (Bv2.1)"];
+    for id in profile::BUILTIN {
+        let p = Profile::builtin(id).expect("a built-in profile");
+        assert!(kept.contains(&p.title.as_str()) || keys.contains(p.title.as_str()), "{id}: the name {:?} is not in the required keys", p.title);
+    }
+}
+
+// ---- DCP-32: DCP.KDM.001 to 007 (plan 20) ----
+
+const KDM_KEY: &str = "00000011-2222-4333-8444-555555555555";
+/// Stands for key material in a KDM's private part: it must never come out in a report.
+const KDM_SECRET: &str = "U0VDUkVULUtFWS1NQVRFUklBTC1ET05PVC1MRUFL";
+
+/// A KDM (unsigned) for composition `cpl` carrying `keys` in its key list.
+fn kdm_text(cpl: &str, keys: &[&str], from: &str, to: &str) -> String {
+    let typed: String = keys.iter().map(|k| format!("<TypedKeyId><KeyType>MDIK</KeyType><KeyId>urn:uuid:{k}</KeyId></TypedKeyId>")).collect();
+    format!(
+        r#"<?xml version="1.0" encoding="UTF-8"?>
+<DCinemaSecurityMessage xmlns="http://www.smpte-ra.org/schemas/430-3/2006/ETM" xmlns:dsig="http://www.w3.org/2000/09/xmldsig#">
+<AuthenticatedPublic Id="ID_AuthenticatedPublic"><MessageId>urn:uuid:22222222-2222-2222-2222-222222222222</MessageId><RequiredExtensions>
+<KDMRequiredExtensions xmlns="http://www.smpte-ra.org/schemas/430-1/2006/KDM">
+<Recipient><X509IssuerSerial><dsig:X509IssuerName>O=test,CN=SM.server</dsig:X509IssuerName><dsig:X509SerialNumber>7</dsig:X509SerialNumber></X509IssuerSerial><X509SubjectName>CN=SM.server,O=test</X509SubjectName></Recipient>
+<CompositionPlaylistId>{cpl}</CompositionPlaylistId><ContentTitleText>T</ContentTitleText>
+<ContentKeysNotValidBefore>{from}</ContentKeysNotValidBefore><ContentKeysNotValidAfter>{to}</ContentKeysNotValidAfter>
+<KeyIdList>{typed}</KeyIdList></KDMRequiredExtensions></RequiredExtensions></AuthenticatedPublic>
+<AuthenticatedPrivate Id="ID_AuthenticatedPrivate"><enc:EncryptedKey xmlns:enc="http://www.w3.org/2001/04/xmlenc#"><enc:CipherData><enc:CipherValue>{KDM_SECRET}</enc:CipherValue></enc:CipherData></enc:EncryptedKey></AuthenticatedPrivate>
+</DCinemaSecurityMessage>"#
+    )
+}
+
+fn kdm_at() -> chrono::DateTime<chrono::Utc> {
+    chrono::DateTime::parse_from_rfc3339("2026-11-12T08:00:00Z").unwrap().with_timezone(&chrono::Utc)
+}
+
+/// A package whose picture is encrypted with `KDM_KEY`, validated with `kdm-delivery` against `kdms`.
+fn kdm_run(name: &str, kdms: &[String], recipient: Option<&Path>) -> ValidationReport {
+    let d = dir(name);
+    let key = format!("<Duration>1</Duration><KeyId>urn:uuid:{KDM_KEY}</KeyId><FrameRate>");
+    package_with(&d, GOOD, Edit { cpl: vec![("<Duration>1</Duration><FrameRate>", key)], ..Edit::default() });
+    let paths: Vec<PathBuf> = kdms
+        .iter()
+        .enumerate()
+        .map(|(i, text)| {
+            let p = d.join(format!("../kdm-{name}-{i}.xml"));
+            std::fs::write(&p, text).unwrap();
+            p
+        })
+        .collect();
+    let mut req = ValidationRequest::new(&d, Profile::builtin("kdm-delivery").unwrap());
+    req.kdms = paths;
+    req.recipient_certificate = recipient.map(Path::to_path_buf);
+    req.at = Some(kdm_at());
+    NativeValidator.validate(&req, &ValidationControl::new()).unwrap()
+}
+
+fn good_kdm() -> String {
+    kdm_text(&uuid(2), &[KDM_KEY], "2026-11-01T00:00:00Z", "2026-12-01T00:00:00Z")
+}
+
+#[test]
+fn kdm_rules_are_skipped_without_a_kdm() {
+    let r = kdm_run("kdm-none", &[], None);
+    for rule in [KDM_DOCUMENT, KDM_SIGNATURE, KDM_WINDOW, KDM_COMPOSITION, KDM_KEYS, KDM_RECIPIENT, KDM_UNUSED_KEYS] {
+        assert_eq!(statuses(&r, rule), [Status::Skipped], "{rule}");
+    }
+    assert_eq!(r.verdict, Verdict::Incomplete, "{:?}", outcome(&r));
+}
+
+#[test]
+fn a_matching_unsigned_kdm_fails_only_on_the_signature() {
+    let r = kdm_run("kdm-good", &[good_kdm()], None);
+    assert_eq!(statuses(&r, KDM_DOCUMENT), [Status::Pass], "{:?}", outcome(&r));
+    assert_eq!(statuses(&r, KDM_SIGNATURE), [Status::Fail]);
+    assert_eq!(statuses(&r, KDM_WINDOW), [Status::Pass]);
+    assert_eq!(statuses(&r, KDM_COMPOSITION), [Status::Pass]);
+    assert_eq!(statuses(&r, KDM_KEYS), [Status::Pass]);
+    assert_eq!(statuses(&r, KDM_RECIPIENT), [Status::Skipped]);
+    assert_eq!(statuses(&r, KDM_UNUSED_KEYS), [Status::Pass]);
+    assert!(messages(&r, KDM_SIGNATURE, Status::Fail)[0].contains("not signed"));
+    assert_eq!(r.verdict, Verdict::Fail);
+    // the report names the KDM by file name, SHA-256 and the time of the check, never a key
+    let json = serde_json::to_string(&r).unwrap();
+    assert!(json.contains("SHA-256") && json.contains("2026-11-12T08:00:00Z"));
+    assert!(!json.contains(KDM_SECRET), "key material in the report");
+}
+
+#[test]
+fn a_kdm_for_another_composition_or_without_the_key_fails() {
+    let other = kdm_text(&uuid(77), &[KDM_KEY], "2026-11-01T00:00:00Z", "2026-12-01T00:00:00Z");
+    let r = kdm_run("kdm-other-cpl", &[other], None);
+    assert_eq!(statuses(&r, KDM_COMPOSITION), [Status::Fail]);
+    assert_eq!(statuses(&r, KDM_KEYS), [Status::Unchecked]);
+    assert_eq!(statuses(&r, KDM_UNUSED_KEYS), [Status::Unchecked]);
+    let nokey = kdm_text(&uuid(2), &["00000099-2222-4333-8444-555555555555"], "2026-11-01T00:00:00Z", "2026-12-01T00:00:00Z");
+    let r = kdm_run("kdm-no-key", &[nokey], None);
+    assert_eq!(statuses(&r, KDM_KEYS), [Status::Fail], "{:?}", outcome(&r));
+    assert!(messages(&r, KDM_KEYS, Status::Fail)[0].contains(KDM_KEY), "the missing key is named");
+    // a key the composition does not use is reported, informationally
+    assert!(messages(&r, KDM_UNUSED_KEYS, Status::Pass)[0].contains("00000099"));
+}
+
+#[test]
+fn the_validity_window_is_checked_at_the_given_time() {
+    let expired = kdm_text(&uuid(2), &[KDM_KEY], "2026-10-01T00:00:00Z", "2026-11-01T00:00:00Z");
+    assert_eq!(statuses(&kdm_run("kdm-expired", &[expired], None), KDM_WINDOW), [Status::Warning]);
+    let early = kdm_text(&uuid(2), &[KDM_KEY], "2026-12-01T00:00:00Z", "2026-12-31T00:00:00Z");
+    let r = kdm_run("kdm-early", &[early], None);
+    assert_eq!(statuses(&r, KDM_WINDOW), [Status::Warning]);
+    assert!(messages(&r, KDM_WINDOW, Status::Warning)[0].contains("not valid yet"));
+    let unreadable = good_kdm().replace("2026-11-01T00:00:00Z", "yesterday");
+    let r = kdm_run("kdm-bad-date", &[unreadable], None);
+    assert_eq!(statuses(&r, KDM_DOCUMENT), [Status::Fail]);
+    assert_eq!(statuses(&r, KDM_WINDOW), [Status::Unchecked]);
+}
+
+#[test]
+fn an_unreadable_kdm_fails_001_and_leaves_the_rest_unchecked() {
+    for (name, text) in [("kdm-junk", "this is not a KDM".to_string()), ("kdm-empty", String::new()), ("kdm-wrong-root", "<a/>".to_string())] {
+        let r = kdm_run(name, &[text], None);
+        assert_eq!(statuses(&r, KDM_DOCUMENT), [Status::Fail], "{name}: {:?}", outcome(&r));
+        for rule in [KDM_SIGNATURE, KDM_WINDOW, KDM_COMPOSITION, KDM_KEYS, KDM_UNUSED_KEYS] {
+            assert_eq!(statuses(&r, rule), [Status::Unchecked], "{name} {rule}");
+        }
+    }
+    // a missing file
+    let d = dir("kdm-missing");
+    package(&d, GOOD);
+    let mut req = ValidationRequest::new(&d, Profile::builtin("kdm-delivery").unwrap());
+    req.kdms = vec![d.join("nope.xml")];
+    let r = NativeValidator.validate(&req, &ValidationControl::new()).unwrap();
+    assert_eq!(statuses(&r, KDM_DOCUMENT), [Status::Fail]);
+}
+
+#[test]
+fn the_recipient_is_compared_by_issuer_and_serial() {
+    let dir_ = dir("kdm-cert");
+    let (key, pem) = (dir_.join("k.pem"), dir_.join("c.pem"));
+    let made = std::process::Command::new("openssl")
+        .args(["req", "-x509", "-newkey", "rsa:2048", "-nodes", "-subj", "/O=test/CN=SM.server", "-set_serial", "7", "-days", "30", "-keyout"])
+        .arg(&key)
+        .arg("-out")
+        .arg(&pem)
+        .output();
+    let Ok(made) = made else { return };
+    if !made.status.success() {
+        return;
+    }
+    let r = kdm_run("kdm-recipient-ok", &[good_kdm()], Some(&pem));
+    assert_eq!(statuses(&r, KDM_RECIPIENT), [Status::Pass], "{:?}", outcome(&r));
+    let r = kdm_run("kdm-recipient-serial", &[good_kdm().replace(">7<", ">8<")], Some(&pem));
+    assert_eq!(statuses(&r, KDM_RECIPIENT), [Status::Warning]);
+    assert!(messages(&r, KDM_RECIPIENT, Status::Warning)[0].contains("serial"));
+    let r = kdm_run("kdm-recipient-issuer", &[good_kdm().replace("O=test,CN=SM.server", "O=other,CN=SM.server")], Some(&pem));
+    assert_eq!(statuses(&r, KDM_RECIPIENT), [Status::Warning]);
+    // a certificate that is no certificate leaves the rule unchecked
+    std::fs::write(dir_.join("bad.pem"), "nonsense").unwrap();
+    let r = kdm_run("kdm-recipient-bad", &[good_kdm()], Some(&dir_.join("bad.pem")));
+    assert_eq!(statuses(&r, KDM_RECIPIENT), [Status::Unchecked]);
+}
+
+#[test]
+fn distinguished_names_compare_without_regard_to_attribute_order() {
+    assert_eq!(crate::kdm::name_values("CN=a,O=b"), crate::kdm::name_values("O=B , CN=A"));
+    assert_eq!(crate::kdm::name_values(r"CN=a\,b,O=c"), ["a,b", "c"]);
+    assert_ne!(crate::kdm::name_values("CN=a"), crate::kdm::name_values("CN=b"));
+}
+
+#[test]
+fn only_the_kdm_profile_has_the_kdm_rules() {
+    let p = Profile::builtin("kdm-delivery").unwrap();
+    assert!(p.rules.iter().filter(|r| r.rule.starts_with("DCP.KDM.")).count() == 7);
+    assert!(p.rules.iter().any(|r| r.rule == KDM_SIGNATURE && r.required));
+    assert!(p.rules.iter().any(|r| r.rule == KDM_RECIPIENT && !r.required));
+    for id in profile::BUILTIN.iter().filter(|i| **i != "kdm-delivery") {
+        assert!(!Profile::builtin(id).unwrap().contains(KDM_DOCUMENT), "{id}");
+    }
+}
+
+/// ISDCF-11: a picture track file with `label` as the value of the descriptor property `tag`.
+fn with_label(mut bytes: Vec<u8>, tag: u16, label: [u8; 16]) -> Vec<u8> {
+    let key = [(tag >> 8) as u8, (tag & 0xFF) as u8, 0x00, 0x10];
+    let mut n = 0;
+    let mut i = 0;
+    while i + 20 <= bytes.len() {
+        if bytes[i..i + 4] == key {
+            bytes[i + 4..i + 20].copy_from_slice(&label);
+            n += 1;
+            i += 20;
+        } else {
+            i += 1;
+        }
+    }
+    assert!(n > 0, "the descriptor has no property {tag:04x}");
+    bytes
+}
+
+/// A composition metadata asset with the `Image Encoding Parameters` ExtensionMetadata of the DCI HDR Addendum.
+fn hdr_asset(n: u32, eotf: Option<&str>) -> String {
+    // `None`: the metadata has a property, but not the EOTF
+    let (name, value) = eotf.map_or(("Gamut", "P3"), |v| ("EOTF", v));
+    let prop = format!("<m:Property><m:Name>{name}</m:Name><m:Value>{value}</m:Value></m:Property>");
+    format!(
+        "<m:CompositionMetadataAsset xmlns:m=\"http://www.smpte-ra.org/schemas/429-16/2014/CPL-Metadata\"><Id>{}</Id><EditRate>24 1</EditRate><IntrinsicDuration>1</IntrinsicDuration>\
+         <m:ExtensionMetadataList><m:ExtensionMetadata scope=\"http://www.dcimovies.com/schemas/2018/HDR-Metadata\"><m:Name>Image Encoding Parameters</m:Name><m:PropertyList>{prop}</m:PropertyList></m:ExtensionMetadata></m:ExtensionMetadataList></m:CompositionMetadataAsset>",
+        uuid(n)
+    )
+}
+
+fn hdr_run(name: &str, picture: Vec<u8>, eotf: Option<Option<&str>>) -> ValidationReport {
+    let end = "</AssetList></Reel></ReelList>";
+    let cpl = eotf.map(|e| vec![(end, format!("{}{end}", hdr_asset(60, e)))]).unwrap_or_default();
+    edited(name, Edit { picture: Some(picture), cpl, ..Edit::default() }, "smpte-cinema")
+}
+
+#[test]
+fn hdr_signalling_must_agree_between_the_track_file_and_the_composition() {
+    use cfa4_dcp::hdr::TRANSFER_ST2084;
+    let hdr_file = || with_label(good_track_file(), 0x3210, TRANSFER_ST2084);
+    // both signal HDR
+    let r = hdr_run("hdr-good", hdr_file(), Some(Some("ST 2084")));
+    assert_eq!(statuses(&r, HDR_SIGNAL), [Status::Pass], "{:?}", outcome(&r));
+    assert_eq!(statuses(&r, HDR_LIMITS), [Status::Pass], "{:?}", outcome(&r));
+    // neither does: not HDR, nothing to say
+    let r = hdr_run("hdr-sdr", good_track_file(), None);
+    assert_eq!(
+        (statuses(&r, HDR_SIGNAL), statuses(&r, HDR_LIMITS), statuses(&r, HDR_PHFR)),
+        (vec![Status::Pass], vec![Status::Pass], vec![Status::Pass]),
+        "{:?}",
+        outcome(&r)
+    );
+    // the label without the composition flag
+    let r = hdr_run("hdr-no-flag", hdr_file(), None);
+    assert!(messages(&r, HDR_SIGNAL, Status::Fail)[0].contains("composition has no \"Image Encoding Parameters\""), "{:?}", outcome(&r));
+    // the flag without the label
+    let r = hdr_run("hdr-no-label", good_track_file(), Some(Some("ST 2084")));
+    assert!(messages(&r, HDR_SIGNAL, Status::Fail)[0].contains("does not carry the ST 2084 TransferCharacteristic"), "{:?}", outcome(&r));
+    // another transfer function, and a metadata without the property
+    let r = hdr_run("hdr-other-eotf", hdr_file(), Some(Some("HLG")));
+    assert!(messages(&r, HDR_SIGNAL, Status::Fail)[0].contains("EOTF = \"HLG\""), "{:?}", outcome(&r));
+    let r = hdr_run("hdr-no-eotf", hdr_file(), Some(None));
+    assert!(messages(&r, HDR_SIGNAL, Status::Fail)[0].contains("no EOTF property"), "{:?}", outcome(&r));
+}
+
+#[test]
+fn hdr_pictures_keep_the_size_of_table_3() {
+    use cfa4_dcp::hdr::TRANSFER_ST2084;
+    let big = with_label(track_file(3, &[frame_2k()], 24, (4500, 2200)), 0x3210, TRANSFER_ST2084);
+    let r = hdr_run("hdr-big", big, Some(Some("ST 2084")));
+    assert!(messages(&r, HDR_LIMITS, Status::Fail)[0].contains("larger than the 4096 × 2160"), "{:?}", outcome(&r));
+}
+
+#[test]
+fn a_phfr_picture_is_recognised_and_never_written() {
+    use cfa4_dcp::hdr::PHFR_2K;
+    let r = hdr_run("phfr", with_label(good_track_file(), 0x3201, PHFR_2K), None);
+    let w = messages(&r, HDR_PHFR, Status::Warning);
+    assert!(w[0].contains("2K P-HFR picture") && w[0].contains("neither writes nor plays"), "{w:?}");
+    // 24 is not a P-HFR edit rate (48, 50 or 60)
+    assert!(messages(&r, HDR_PHFR, Status::Fail)[0].contains("not 48, 50 or 60"), "{:?}", outcome(&r));
+}
+
+#[test]
+fn the_hdr_rules_arrived_with_profile_versions_6_7_and_8() {
+    for (id, v) in [("smpte-cinema", 6), ("delivery-preflight", 7), ("rdd52-bv21", 8)] {
+        for rule in [HDR_SIGNAL, HDR_LIMITS, HDR_PHFR] {
+            let (now, before) = (Profile::builtin_version(id, v).unwrap(), Profile::builtin_version(id, v - 1).unwrap());
+            assert!(now.contains(rule) && !before.contains(rule), "{id} {rule}");
+            assert!(now.rules.iter().any(|r| r.rule == rule && !r.required), "{id} {rule} is optional");
+        }
+    }
+    assert_eq!(rules::find(HDR_SIGNAL).map(|r| r.task), Some("ISDCF-11"));
+}
+
+/// ISDCF-10: a 16-channel sound track file whose channel 15 starts with a sign language block header
+/// (`header`: the lengths of the VP9 segment, the block and the EBML header, and the EBML magic) and
+/// which has an SLVS channel label on `label_channel`.
+fn slv_sound(label_channel: Option<u32>, header: Option<(u32, u32, u32, bool)>) -> Vec<u8> {
+    let mut stream: Vec<u8> = Vec::new();
+    if let Some((vp9, block, ebml, magic)) = header {
+        stream.extend_from_slice(&[0xFF; 4]);
+        for v in [vp9, block, ebml] {
+            stream.extend_from_slice(&v.to_be_bytes());
+        }
+        stream.extend_from_slice(&[0xFF; 4]);
+        stream.extend_from_slice(if magic { &[0x1A, 0x45, 0xDF, 0xA3] } else { &[0, 0, 0, 0] });
+    }
+    let mut pcm = vec![0u8; 2000 * 16 * 3];
+    for (j, b) in stream.iter().enumerate() {
+        pcm[(j / 3) * 48 + 14 * 3 + j % 3] = *b;
+    }
+    dcinema_file(
+        |c| {
+            c.sound = vec![cfa4_mxf::SoundDesc { sample_rate: 48_000, channels: 16, bits: 24 }];
+            c.mca = label_channel
+                .map(|ch| cfa4_mxf::McaLabel {
+                    dictionary: [0x06, 0x0E, 0x2B, 0x34, 0x04, 0x01, 0x01, 0x0D, 0x0D, 0x0F, 0x03, 0x02, 0x01, 0x01, 0x00, 0x00],
+                    link: [0x61; 16],
+                    symbol: "SLVS".into(),
+                    name: "Sign Language Video Stream".into(),
+                    channel: Some(ch),
+                    language: None,
+                    group: None,
+                    titles: None,
+                })
+                .into_iter()
+                .collect();
+        },
+        |w| w.push_sound(0, &pcm).unwrap(),
+    )
+}
+
+/// The `Sign Language Video` metadata asset of RDD 52 Annex A.4 with the tag `tag` (`None`: no property).
+fn slv_meta(n: u32, tag: Option<&str>) -> String {
+    let prop = tag
+        .map(|v| format!("<m:Property><m:Name>Language Tag</m:Name><m:Value>{v}</m:Value></m:Property>"))
+        .unwrap_or_else(|| "<m:Property><m:Name>Other</m:Name><m:Value>x</m:Value></m:Property>".into());
+    format!(
+        "<m:CompositionMetadataAsset xmlns:m=\"http://www.smpte-ra.org/schemas/429-16/2014/CPL-Metadata\"><Id>{}</Id><EditRate>24 1</EditRate><IntrinsicDuration>1</IntrinsicDuration>\
+         <m:ExtensionMetadataList><m:ExtensionMetadata scope=\"http://isdcf.com/2017/10/SignLanguageVideo\"><m:Name>Sign Language Video</m:Name><m:PropertyList>{prop}</m:PropertyList></m:ExtensionMetadata></m:ExtensionMetadataList></m:CompositionMetadataAsset>",
+        uuid(n)
+    )
+}
+
+fn slv_run(name: &str, file: Vec<u8>, tag: Option<Option<&str>>) -> ValidationReport {
+    let end = "</AssetList></Reel></ReelList>";
+    let mut cpl = as_sound(1);
+    if let Some(t) = tag {
+        // the sound asset is rewritten by `as_sound`; the metadata asset goes before the end of the reel
+        cpl.push((end, format!("{}{end}", slv_meta(61, t))));
+    }
+    edited(name, Edit { picture: Some(file), cpl, ..Edit::default() }, "delivery-preflight")
+}
+
+#[test]
+fn sign_language_video_carriage_is_checked() {
+    let good = (1000, 288_000, 100, true);
+    // labelled, with a valid header and the composition metadata
+    let r = slv_run("slv-good", slv_sound(Some(15), Some(good)), Some(Some("ase")));
+    assert_eq!(statuses(&r, SLV_CARRIAGE), [Status::Pass], "{:?}", outcome(&r));
+    // no sign language at all
+    let r = slv_run("slv-none", slv_sound(None, None), None);
+    assert_eq!(statuses(&r, SLV_CARRIAGE), [Status::NotApplicable], "{:?}", outcome(&r));
+    // carried but the composition does not say so
+    let r = slv_run("slv-no-meta", slv_sound(Some(15), Some(good)), None);
+    assert!(messages(&r, SLV_CARRIAGE, Status::Fail)[0].contains("has no \"Sign Language Video\" ExtensionMetadata"), "{:?}", outcome(&r));
+    // announced but not carried
+    let r = slv_run("slv-announced", slv_sound(None, None), Some(Some("ase")));
+    assert!(messages(&r, SLV_CARRIAGE, Status::Warning)[0].contains("announces sign language video"), "{:?}", outcome(&r));
+    // the tag is not well formed, or missing
+    let r = slv_run("slv-bad-tag", slv_sound(Some(15), Some(good)), Some(Some("a-")));
+    assert!(messages(&r, SLV_CARRIAGE, Status::Fail)[0].contains("not a well-formed RFC 5646 tag"), "{:?}", outcome(&r));
+    let r = slv_run("slv-no-tag", slv_sound(Some(15), Some(good)), Some(None));
+    assert!(messages(&r, SLV_CARRIAGE, Status::Fail)[0].contains("has no Language Tag property"), "{:?}", outcome(&r));
+    // on the wrong channel
+    let r = slv_run("slv-ch14", slv_sound(Some(14), Some(good)), Some(Some("ase")));
+    assert!(messages(&r, SLV_CARRIAGE, Status::Fail).iter().any(|m| m.contains("labels channel 14")), "{:?}", outcome(&r));
+    // a label without any block on channel 15
+    let r = slv_run("slv-label-only", slv_sound(Some(15), None), Some(Some("ase")));
+    assert!(messages(&r, SLV_CARRIAGE, Status::Fail)[0].contains("hold no block header"), "{:?}", outcome(&r));
+    // a block without the label
+    let r = slv_run("slv-block-only", slv_sound(None, Some(good)), Some(Some("ase")));
+    assert!(messages(&r, SLV_CARRIAGE, Status::Warning)[0].contains("no SLVS channel label"), "{:?}", outcome(&r));
+    // wrong block length, no EBML magic
+    let r = slv_run("slv-bad-header", slv_sound(Some(15), Some((1000, 96_000, 100, false))), Some(Some("ase")));
+    let m = messages(&r, SLV_CARRIAGE, Status::Fail);
+    assert!(m.iter().any(|m| m.contains("the block length is 96000 bytes, not 288000")), "{m:?}");
+    assert!(m.iter().any(|m| m.contains("EBML magic")), "{m:?}");
+}
+
+#[test]
+fn the_sign_language_rule_arrived_with_profile_versions_7_8_and_9() {
+    for (id, v) in [("smpte-cinema", 7), ("delivery-preflight", 8), ("rdd52-bv21", 9)] {
+        let (now, before) = (Profile::builtin_version(id, v).unwrap(), Profile::builtin_version(id, v - 1).unwrap());
+        assert!(now.contains(SLV_CARRIAGE) && !before.contains(SLV_CARRIAGE), "{id}");
+        assert!(now.rules.iter().any(|r| r.rule == SLV_CARRIAGE && !r.required), "{id} is optional");
+    }
+    assert_eq!(rules::find(SLV_CARRIAGE).map(|r| r.task), Some("ISDCF-10"));
 }

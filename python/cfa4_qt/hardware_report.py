@@ -14,6 +14,7 @@ from pathlib import Path
 from typing import Any
 
 from .i18n import N_
+from .peer_sharing_report import PeerSharing
 
 PCI_IDS_PATHS = (Path("/usr/share/hwdata/pci.ids"), Path("/usr/share/misc/pci.ids"))
 MAX_PCI_IDS_BYTES = 8 * 1024 * 1024
@@ -27,6 +28,8 @@ SKIP_REASONS = {
     "vendor_locked": N_("vendor-locked backends are switched off"),
     "disabled": N_("switched off in the settings"),
     "failed": N_("failed while running"),
+    "not_enough_memory": N_("not enough free memory"),
+    "declined": N_("the backend does not take this job here"),
 }
 
 # cfa4_route::Family: the jobs the routing table plans
@@ -124,6 +127,46 @@ def _watchlist(raw: Any) -> tuple[UnlockWatch, ...]:
 
 
 @dataclass(frozen=True)
+class AiUse:
+    """``aiUse`` of one GPU in ``hardware.inventory`` (CFA4-ADAPTIVE-CAPABILITY-001 §8): whether it takes
+    AI work, and the user's switch for it (``setting`` None: not set)."""
+
+    key: str  # "" when the card cannot be identified, so nothing can be saved for it
+    enabled: bool
+    default: bool
+    setting: bool | None
+    reason: str = ""
+    drives_display: bool | None = None
+
+    @property
+    def checked(self) -> bool:
+        return self.default if self.setting is None else self.setting
+
+    @staticmethod
+    def parse(device: Any) -> AiUse | None:
+        raw = _obj(device).get("aiUse")
+        if not isinstance(raw, dict) or not isinstance(raw.get("enabled"), bool):
+            return None
+        setting = raw.get("setting")
+        display = _obj(device).get("drivesDisplay")
+        return AiUse(_str(raw.get("key")), raw["enabled"], raw.get("default") is True, setting if isinstance(setting, bool) else None,
+                     _str(raw.get("reason")), display if isinstance(display, bool) else None)
+
+
+def ai_compute(raw: Any) -> dict[str, str]:
+    """``aiRuntime.devices``: the NVIDIA compute capability the AI service reads, by PCI address."""
+    found: dict[str, str] = {}
+    devices = _obj(raw).get("devices")
+    for d in devices if isinstance(devices, list) else []:
+        pci = _obj(_obj(d).get("topology")).get("pci_bus_id")
+        sm = _obj(_obj(_obj(_obj(d).get("compute")).get("architecture")).get("NvidiaSm"))
+        major, minor = sm.get("major"), sm.get("minor")
+        if isinstance(pci, str) and isinstance(major, int) and isinstance(minor, int):
+            found[pci] = f"{major}.{minor}"
+    return found
+
+
+@dataclass(frozen=True)
 class Device:
     kind: str
     vendor: str
@@ -133,6 +176,7 @@ class Device:
     node: str
     name: str = ""
     gpu_unlock: GpuUnlock | None = None  # NVIDIA GPUs of an engine with the datasheet (CFA4-SETTINGS-HW-007)
+    ai_use: AiUse | None = None  # GPUs of an engine with the per-card AI switch
 
     @property
     def pci_id(self) -> str:
@@ -145,6 +189,104 @@ class Plan:
     chain: tuple[str, ...]
     skipped: tuple[tuple[str, str], ...] = ()
 
+
+# cfa4_route::TaskId: the jobs the engine routes while it runs (``perf.stats`` ``route.chains``)
+TASK_TITLES = {
+    "display.composite": N_("Compositing (preview and export)"),
+    "video.decode": N_("Video decoding"),
+    "video.encode.h264": N_("H.264 export encoding"),
+    "video.encode.hevc": N_("H.265 export encoding"),
+}
+MAX_LIVE_ROUTES = 256
+MAX_LIVE_DECLINED = 64
+
+
+def _declined_text(entry: dict[str, Any]) -> str:
+    """One passed-over route as words: ``backend@device: why``."""
+    reason = _obj(entry.get("reason"))
+    kind = _str(reason.get("kind"))
+    why = _str(reason.get("why")) if kind == "declined" else ""
+    if not why:
+        why = SKIP_REASONS.get(kind, kind or "?")
+    if kind == "not_enough_memory":
+        why = f"{why} ({_ident(reason.get('free_mb'))} / {_ident(reason.get('need_mb'))} MB)"
+    device = _str(entry.get("device"))
+    return f"{_str(entry.get('backend'))}{'@' + device if device else ''}: {why}"
+
+
+@dataclass(frozen=True)
+class LiveRoute:
+    """A routed task of the running engine: the route that runs first, its fallbacks and the routes
+    passed over (``perf.stats`` ``route.chains``)."""
+
+    task: str
+    backend: str
+    device: str
+    fallbacks: tuple[str, ...]
+    declined: tuple[str, ...]
+
+    @staticmethod
+    def parse_all(raw: Any) -> tuple[LiveRoute, ...]:
+        """The routes of a ``perf.stats`` answer; anything else (an older engine) is no routes."""
+        chains = _obj(_obj(raw).get("route")).get("chains")
+        routes: list[LiveRoute] = []
+        for c in chains if isinstance(chains, list) else []:
+            if not isinstance(c, dict) or not isinstance(c.get("task"), str) or len(routes) >= MAX_LIVE_ROUTES:
+                continue
+            hops = [
+                (_str(r.get("backend")), _str(r.get("device")))
+                for r in c.get("routes") or [] if isinstance(r, dict) and isinstance(r.get("backend"), str)
+            ]
+            declined = tuple(
+                _declined_text(d) for d in (c.get("declined") or [])[:MAX_LIVE_DECLINED] if isinstance(d, dict)
+            )
+            first = hops[0] if hops else ("none", "")
+            routes.append(LiveRoute(c["task"], first[0], first[1], tuple(f"{b}@{d}" for b, d in hops[1:]), declined))
+        return tuple(sorted(routes, key=lambda r: r.task))
+
+
+# cfa4_route::Family the user chooses a device for (``route.preferences``)
+CHOICE_TITLES = {
+    "display": N_("Preview and compositing"),
+    "codec_decode": N_("Video decoding"),
+}
+MAX_CHOICE_DEVICES = 64
+
+
+@dataclass(frozen=True)
+class FamilyChoice:
+    """One family's saved choice (``auto``, ``cpu`` or a device id) and the one in force since start."""
+
+    family: str
+    preference: str
+    applied: str | None
+
+
+@dataclass(frozen=True)
+class RouteChoices:
+    """``route.preferences``: the device choices saved in the user's file against the ones in force."""
+
+    families: tuple[FamilyChoice, ...]
+    allow_vendor_locked: bool
+    devices: tuple[tuple[str, str], ...]  # (id, name) of the GPUs a family may be pointed at
+    restart_required: bool
+    warning: str
+
+    @staticmethod
+    def parse(raw: Any) -> RouteChoices | None:
+        """The answer of ``route.preferences``; ``None`` when it is not one (an older engine)."""
+        if not isinstance(raw, dict) or not isinstance(raw.get("families"), list):
+            return None
+        families = tuple(
+            FamilyChoice(_str(f.get("family")), _str(f.get("preference"), "auto"), f["applied"] if isinstance(f.get("applied"), str) else None)
+            for f in raw["families"] if isinstance(f, dict) and _str(f.get("family")) in CHOICE_TITLES
+        )
+        devices = tuple(
+            (_str(d.get("id")), _str(d.get("name")) or _str(d.get("id")))
+            for d in (raw.get("devices") or [])[:MAX_CHOICE_DEVICES]
+            if isinstance(d, dict) and d.get("kind") == "gpu" and _str(d.get("id"))
+        ) if isinstance(raw.get("devices"), list) else ()
+        return RouteChoices(families, raw.get("allowVendorLocked") is not False, devices, raw.get("restartRequired") is True, _str(raw.get("warning")))
 
 AMD_AVAILABILITY = frozenset({"gpu_experimental", "cpu_only", "unavailable"})
 
@@ -174,6 +316,7 @@ class Hardware:
     notes: tuple[str, ...] = field(default_factory=tuple)
     gpu_unlock: UnlockSnapshot | None = None
     amd: Amd | None = None
+    peer_sharing: PeerSharing | None = None
 
     @staticmethod
     def parse(raw: Any) -> Hardware:
@@ -183,7 +326,7 @@ class Hardware:
         devices = tuple(
             Device(_str(d.get("kind"), "gpu"), _str(d.get("vendor"), "other"), _ident(d.get("pci_vendor")),
                    _ident(d.get("pci_device")), _str(d.get("driver")), _str(d.get("node")), _str(d.get("name")),
-                   GpuUnlock.parse(d.get("gpuUnlock")))
+                   GpuUnlock.parse(d.get("gpuUnlock")), AiUse.parse(d))
             for d in inv.get("devices") or [] if isinstance(d, dict)
         )
         plans = []
@@ -198,7 +341,8 @@ class Hardware:
             )
             plans.append(Plan(p["workload"], chain, skipped))
         notes = tuple(n for n in inv.get("notes") or [] if isinstance(n, str))
-        return Hardware(devices, tuple(plans), notes, UnlockSnapshot.parse(raw.get("gpuUnlock")), Amd.parse(raw.get("amd")))
+        return Hardware(devices, tuple(plans), notes, UnlockSnapshot.parse(raw.get("gpuUnlock")), Amd.parse(raw.get("amd")),
+                        PeerSharing.parse(raw.get("peerSharing")))
 
 
 @dataclass(frozen=True)

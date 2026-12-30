@@ -1,6 +1,6 @@
 # DeckLink donortriázs (F0.3)
 
-**Terv:** [CFA4-DECKLINK-001 FINAL 1.0](plans/CFA4-DECKLINK-001-FINAL-1.0.md) 7. fejezet. **Döntés dátuma:** 2026-12-07. **Állapot:** a 26 sor kész; kódátvételről az F0.3-ban egy sem döntött.
+**Terv:** [CFA4-DECKLINK-001 FINAL 1.0](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/CFA4-DECKLINK-001-FINAL-1.0.md) 7. fejezet. **Döntés dátuma:** 2026-12-07. **Állapot:** a 26 sor kész; kódátvételről az F0.3-ban egy sem döntött.
 
 ## Eredmény
 

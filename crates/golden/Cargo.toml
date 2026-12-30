@@ -22,6 +22,7 @@ sha2 = { workspace = true }
 
 [dev-dependencies]
 cfa4-testkit = { workspace = true }
+cfa4-lineart = { workspace = true }
 cfa4-color = { workspace = true }
 cfa4-frame = { workspace = true }
 cfa4-time = { workspace = true }
@@ -33,6 +34,6 @@ cfa4-format = { workspace = true }
 cfa4-render = { workspace = true }
 cfa4-text = { workspace = true }
 cfa4-gpu = { workspace = true }
-pollster = "0.4"
+pollster = "1.0"
 wgpu = { version = "30", features = ["wgsl", "vulkan", "gles"] }
 cfa4-export = { workspace = true }

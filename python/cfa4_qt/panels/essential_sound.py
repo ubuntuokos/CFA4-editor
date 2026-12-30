@@ -18,7 +18,6 @@ from PySide6.QtCore import QEvent, QPointF, QRectF, QSettings, Qt, QTimer, Signa
 from PySide6.QtGui import QColor, QFont, QKeyEvent, QMouseEvent, QPainter, QPainterPath, QPaintEvent, QPen
 from PySide6.QtWidgets import (
     QComboBox,
-    QDoubleSpinBox,
     QFrame,
     QHBoxLayout,
     QLabel,
@@ -33,9 +32,12 @@ from PySide6.QtWidgets import (
 )
 
 from .. import theme
+from ..design import scale
 from ..i18n import N_, fmt, tr
 from .effect_controls import SEND_DELAY_MS
 from .tab_ids import IdTabBar
+from ..design import content_panels as CP
+from ..interaction.spin import CalcDoubleSpinBox
 
 # (command id, label) of the four audio types, egui's order
 TYPES = (("dialogue", N_("Dialogue")), ("music", N_("Music")), ("sfx", N_("SFX")), ("ambience", N_("Ambience")))
@@ -83,9 +85,9 @@ BUILTIN_NAMES = (
     N_("Stone Church"),
     N_("Open Air"),
 )
-SWITCH_OFF = QColor(0x55, 0x55, 0x55)
-TRACK = QColor(0x6E, 0x6E, 0x6E)
-KNOB = QColor(0xB0, 0xB0, 0xB0)
+SWITCH_OFF = QColor(CP.SOUND_SWITCH_OFF)
+TRACK = QColor(CP.SOUND_TRACK)
+KNOB = QColor(CP.SOUND_KNOB)
 
 
 def snake(part: str) -> str:
@@ -154,7 +156,7 @@ class Switch(QWidget):
     def __init__(self, name: str, parent: QWidget | None = None) -> None:
         super().__init__(parent)
         self.setObjectName(name)
-        self.setFixedSize(34, 21)
+        self.setFixedSize(scale.px(34), scale.px(21))
         self.on = False
         self.setCursor(Qt.CursorShape.PointingHandCursor)
 
@@ -173,7 +175,7 @@ class Switch(QWidget):
             p.setPen(Qt.PenStyle.NoPen)
             p.setBrush(t.c("accent") if self.isEnabled() else SWITCH_OFF)
             p.drawRoundedRect(r, rad, rad)
-            p.setBrush(QColor("white"))
+            p.setBrush(QColor(CP.WHITE))
             p.drawEllipse(QPointF(r.right() - rad, r.center().y()), rad - 3, rad - 3)
         else:
             p.setPen(QPen(SWITCH_OFF if self.isEnabled() else t.c("separator"), 1.5))
@@ -201,9 +203,9 @@ class SoundSlider(QWidget):
         self.active = True
         self.dragging = False
         self.setObjectName(f"essentialSound.{key}")
-        self.setFixedHeight(46 if label else 26)
+        self.setFixedHeight(scale.px(46) if label else scale.px(26))
         self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
-        self.spin = QDoubleSpinBox(self)
+        self.spin = CalcDoubleSpinBox(self)
         self.spin.setObjectName(f"essentialSound.{key}.value")
         self.spin.setRange(lo, hi)
         self.spin.setDecimals(decimals)
@@ -211,7 +213,7 @@ class SoundSlider(QWidget):
         self.spin.setSuffix(suffix)
         self.spin.setKeyboardTracking(False)
         self.spin.setAlignment(Qt.AlignmentFlag.AlignRight)
-        self.spin.setFixedWidth(74)
+        self.spin.setFixedWidth(scale.px(74))
         self.spin.valueChanged.connect(lambda v: self.changed.emit(self.key, float(v), True))
         self._style = ""
 
@@ -298,7 +300,7 @@ class SectionHeader(QWidget):
         self.title = title
         self.open = False
         self.setObjectName(f"essentialSound.section.{title}")
-        self.setFixedHeight(44)
+        self.setFixedHeight(scale.px(44))
         self.switch: Switch | None = None
         if title in SECTION_KEYS:
             self.switch = Switch(f"essentialSound.section.{title}.toggle", self)
@@ -321,7 +323,7 @@ class SectionHeader(QWidget):
         else:
             p.drawPolygon([QPointF(7, mid - 5), QPointF(13, mid), QPointF(7, mid + 5)])
         font = QFont(self.font())
-        font.setPixelSize(13)
+        font.setPixelSize(scale.font_px(13))
         font.setWeight(QFont.Weight.DemiBold)
         p.setFont(font)
         p.setPen(t.c("text"))
@@ -340,9 +342,9 @@ class TypeButton(QPushButton):
         self.kind = kind
         self.label = label
         self.big = big
-        self.setFixedHeight(46 if big else 26)
+        self.setFixedHeight(scale.px(46) if big else scale.px(26))
         if not big:
-            self.setFixedWidth(30)
+            self.setFixedWidth(scale.px(30))
             self.setCheckable(True)
             self.setToolTip(label)
         self.setFlat(True)
@@ -360,7 +362,7 @@ class TypeButton(QPushButton):
             p.drawRoundedRect(r, 4, 4)
             paint_type(p, QRectF(15, self.height() / 2 - 11, 22, 22), self.kind, t.c("text"))
             font = QFont(self.font())
-            font.setPixelSize(13)
+            font.setPixelSize(scale.font_px(13))
             font.setWeight(QFont.Weight.DemiBold)
             p.setFont(font)
             p.setPen(t.c("text"))
@@ -433,12 +435,12 @@ class EssentialSoundPanel(QWidget):
         self.tabs.currentChanged.connect(self._tab_changed)
         self.browse = QWidget(self)
         self.browse_layout = QVBoxLayout(self.browse)
-        self.browse_layout.setContentsMargins(14, 4, 14, 14)
+        self.browse_layout.setContentsMargins(scale.px(14), scale.px(4), scale.px(14), scale.px(14))
         self.browse_scroll = self._scroll(self.browse)
         self.edit = QWidget(self)
         self.edit_layout = QVBoxLayout(self.edit)
-        self.edit_layout.setContentsMargins(14, 2, 12, 24)
-        self.edit_layout.setSpacing(2)
+        self.edit_layout.setContentsMargins(scale.px(14), scale.px(2), scale.px(12), scale.px(24))
+        self.edit_layout.setSpacing(scale.px(2))
         self.edit_scroll = self._scroll(self.edit)
         self.placeholder = QLabel(tr("Select audio clips to edit them here"), self)
         self.placeholder.setObjectName("essentialSound.placeholder")
@@ -457,7 +459,7 @@ class EssentialSoundPanel(QWidget):
         self.stack.addWidget(edit_page)
         self.stack.setCurrentIndex(1)
         lay = QVBoxLayout(self)
-        lay.setContentsMargins(6, 4, 0, 0)
+        lay.setContentsMargins(scale.px(6), scale.px(4), 0, 0)
         row = QHBoxLayout()
         row.addWidget(self.tabs)
         row.addStretch(1)
@@ -477,8 +479,8 @@ class EssentialSoundPanel(QWidget):
         w = QWidget(self)
         w.setObjectName("essentialSound.footer")
         v = QVBoxLayout(w)
-        v.setContentsMargins(14, 6, 14, 8)
-        v.setSpacing(2)
+        v.setContentsMargins(scale.px(14), scale.px(6), scale.px(14), scale.px(8))
+        v.setSpacing(scale.px(2))
         line = QFrame(w)
         line.setFrameShape(QFrame.Shape.HLine)
         line.setFrameShadow(QFrame.Shadow.Plain)
@@ -608,13 +610,15 @@ class EssentialSoundPanel(QWidget):
     def _clear(self, layout: QVBoxLayout) -> None:
         while layout.count():
             item = layout.takeAt(0)
+            if item is None:
+                break
             w = item.widget()
             if w is not None:
                 w.hide()  # gone now, not only at the next deferred delete
                 w.setParent(None)
                 w.deleteLater()
-            elif item.layout() is not None:
-                self._clear(item.layout())  # type: ignore[arg-type]
+            elif isinstance(sub := item.layout(), QVBoxLayout):
+                self._clear(sub)
 
     def _build_browse(self) -> None:
         lay = self.browse_layout
@@ -624,14 +628,17 @@ class EssentialSoundPanel(QWidget):
             lay.addWidget(_hint(tr("Select audio clips, then click a preset to apply it."), self.browse))
         for kind, label in TYPES:
             head = QWidget(self.browse)
-            head.setFixedHeight(30)
+            head.setFixedHeight(scale.px(30))
             hl = QHBoxLayout(head)
-            hl.setContentsMargins(24, 8, 0, 0)
+            hl.setContentsMargins(scale.px(24), scale.px(8), 0, 0)
             title = QLabel(tr(label), head)
             title.setStyleSheet("font-weight: 600;")
             hl.addWidget(title)
             hl.addStretch(1)
-            head.paintEvent = lambda _e, h=head, k=kind: self._paint_head(h, k)  # type: ignore[method-assign]
+            def paint_head(_e: QPaintEvent | None, h: QWidget = head, k: str = kind) -> None:
+                self._paint_head(h, k)
+
+            head.paintEvent = paint_head  # type: ignore[method-assign]
             lay.addWidget(head)
             for p in self.presets(kind):
                 name = str(p.get("name") or "")
@@ -662,7 +669,7 @@ class EssentialSoundPanel(QWidget):
         body = self.edit
         title = QLabel(tr("Multiple Clips Selected") if len(self.clips) > 1 else str(self.clips[0].get("name") or ""), body)
         title.setObjectName("essentialSound.title")
-        title.setStyleSheet("font-size: 14px; font-weight: 600;")
+        title.setStyleSheet(f"font-size: {scale.font_px(14)}px; font-weight: 600;")
         lay.addWidget(title)
         lay.addSpacing(6)
         kind = self.kind()
@@ -692,7 +699,7 @@ class EssentialSoundPanel(QWidget):
     def _row(self) -> QHBoxLayout:
         row = QHBoxLayout()
         row.setContentsMargins(0, 0, 0, 0)
-        row.setSpacing(6)
+        row.setSpacing(scale.px(6))
         self.edit_layout.addLayout(row)
         return row
 
@@ -702,8 +709,11 @@ class EssentialSoundPanel(QWidget):
         # the type badge and Clear Audio Type
         row = self._row()
         badge = QWidget(body)
-        badge.setFixedSize(22, 30)
-        badge.paintEvent = lambda _e, w=badge: self._paint_badge(w, kind)  # type: ignore[method-assign]
+        badge.setFixedSize(scale.px(22), scale.px(30))
+        def paint_badge(_e: QPaintEvent | None, w: QWidget = badge) -> None:
+            self._paint_badge(w, kind)
+
+        badge.paintEvent = paint_badge  # type: ignore[method-assign]
         row.addWidget(badge)
         row.addWidget(QLabel(tr(label), body))
         row.addStretch(1)
@@ -720,11 +730,11 @@ class EssentialSoundPanel(QWidget):
         combo.setSizeAdjustPolicy(QComboBox.SizeAdjustPolicy.AdjustToMinimumContentsLengthWithIcon)
         combo.setMinimumContentsLength(8)
         combo.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
-        combo.activated.connect(
-            lambda i: combo.itemData(i)
-            and combo.itemData(i) != self.st.get("preset")
-            and self.send("essentialSound.applyPreset", {"preset": combo.itemData(i)})
-        )
+        def apply_preset(i: int) -> None:
+            if combo.itemData(i) and combo.itemData(i) != self.st.get("preset"):
+                self.send("essentialSound.applyPreset", {"preset": combo.itemData(i)})
+
+        combo.activated.connect(apply_preset)
         row.addWidget(combo, 1)
         save = QToolButton(body)
         save.setObjectName("essentialSound.preset.save")
@@ -815,9 +825,14 @@ class EssentialSoundPanel(QWidget):
         head.twirled.connect(self._twirl)
         key = SECTION_KEYS.get(sec)
         if head.switch is not None and key is not None:
-            head.switch.clicked.connect(lambda k=key: self.set(k, not bool(setting(self.st, k))))
-            sw = head.switch
-            self._updaters.append(lambda st, s=sw, k=key: s.set_on(bool(setting(st, k))))
+            def toggle(k: str = key) -> None:
+                self.set(k, not bool(setting(self.st, k)))
+
+            def update_switch(st: dict[str, Any], s: Switch = head.switch, k: str = key) -> None:
+                s.set_on(bool(setting(st, k)))
+
+            head.switch.clicked.connect(toggle)
+            self._updaters.append(update_switch)
         self.edit_layout.addWidget(head)
         if not head.open:
             return
@@ -901,7 +916,7 @@ class EssentialSoundPanel(QWidget):
             b.setObjectName(f"essentialSound.{key}.{i}")
             b.setText(text)
             b.setCheckable(True)
-            b.setFixedSize(84, 22)
+            b.setFixedSize(scale.px(84), scale.px(22))
             b.clicked.connect(lambda _c=False, v=value: self.set(key, v))
             row.addWidget(b)
             buttons.append((b, value))
@@ -922,7 +937,11 @@ class EssentialSoundPanel(QWidget):
         combo.setMinimumContentsLength(8)
         for n in names:
             combo.addItem(tr(n), n)
-        combo.activated.connect(lambda i: combo.itemData(i) != setting(self.st, key) and self.set(key, combo.itemData(i)))
+        def choose(i: int) -> None:
+            if combo.itemData(i) != setting(self.st, key):
+                self.set(key, combo.itemData(i))
+
+        combo.activated.connect(choose)
         self.edit_layout.addWidget(combo)
 
         def update(st: dict[str, Any]) -> None:
@@ -976,7 +995,7 @@ class EssentialSoundPanel(QWidget):
         untagged.setObjectName("essentialSound.ducking.against.Untagged")
         untagged.setText(tr("Untagged"))
         untagged.setCheckable(True)
-        untagged.setFixedHeight(26)
+        untagged.setFixedHeight(scale.px(26))
         untagged.clicked.connect(lambda: self.set("ducking.againstUntyped", not bool(setting(self.st, "ducking.againstUntyped"))))
         row.addSpacing(4)
         row.addWidget(untagged)

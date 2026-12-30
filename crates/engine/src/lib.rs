@@ -13,23 +13,42 @@
 
 pub mod aaf_omf;
 mod adm_swap;
+pub mod agent_host;
+pub mod ai_jobs_approval;
+pub mod ai_jobs_commands;
+pub mod ai_provider;
 pub mod ai_runtime;
+pub mod ai_tools;
 pub mod as02_import;
 mod atrac_convert;
+pub mod auto_previews;
+#[cfg(test)]
+mod auto_previews_tests;
 pub mod autosave;
 pub mod background;
+mod background_fx;
+#[cfg(test)]
+mod background_fx_tests;
 pub mod beat_markers;
+pub mod calibration_noise;
+pub mod camera;
+pub mod camera_hw;
+pub mod camera_profiles;
 pub mod camera_proxies;
 pub mod caption_revision;
 pub mod captions;
 pub mod captions_titles;
 pub mod clip_ops;
+pub mod cloner;
 pub mod color;
+pub mod command_meta;
 pub mod commands;
 pub mod contact_sheet;
 pub mod control_surfaces;
 mod copy_commands;
+pub mod creative_workflow;
 pub mod credits;
+pub mod dcp_drive;
 pub mod dcp_export;
 pub mod dcp_import;
 pub mod dcp_package;
@@ -42,29 +61,56 @@ pub mod demo;
 pub mod dialog_defaults;
 pub mod doc_path;
 pub mod essential_sound;
+pub mod export_queue_store;
 pub mod export_tools;
 pub mod expr;
 pub mod external_approval;
+pub mod external_fetch_plan;
 pub mod external_import;
 pub mod external_log;
 pub mod external_prefs;
 mod eyedropper;
 mod fx_editor;
 pub mod gate;
+mod gesture;
 pub mod gesture_evdev;
 pub mod gesture_runtime;
 pub mod gesture_ui;
+mod graphic_describe;
+mod graphic_lines;
+mod graphic_merge;
+pub mod hdr_vivid_analyze;
+mod hfr_timecode;
+mod mxf_labels;
+pub mod particle_emitter;
+pub mod texture_cmds;
+mod tlx_inspect;
+pub use graphic_merge::manual_of as graphic_manual_of;
+pub mod explainer;
+#[cfg(test)]
+mod explainer_tests;
+pub mod grade_exchange;
+mod graphic_frames;
 pub mod graphic_templates;
 pub mod graphics;
+pub mod hardware_prefs;
 pub mod hte;
 pub mod human_gate;
+pub mod humanize;
+pub mod ingest;
 mod inspect_filter;
 pub mod interchange;
 mod kdm;
 pub mod keyboard;
+mod keyframe_clip;
 mod keyframe_move;
+mod layer_ids;
+mod layered_import;
+#[cfg(test)]
+mod layered_import_tests;
 pub mod legibility;
 pub mod live;
+mod live_data;
 pub mod ltc_read;
 mod marker_export;
 pub mod marker_exports;
@@ -76,21 +122,27 @@ pub mod media_route;
 pub mod media_watch;
 pub mod mixer;
 pub mod multicam;
+pub mod multicam_auto;
 pub mod narration;
 pub mod objects;
 pub mod objects_track;
 mod opatom;
 mod pack;
+pub mod paint;
 pub mod panels;
 pub mod paste_media;
 pub mod perf;
+pub mod pkg;
+pub mod plan;
 pub mod plan_review;
 pub mod plane_track;
+pub mod post_export;
 pub mod presets;
 pub mod previews;
 pub mod program_overlay;
 pub mod project_archive;
 pub mod project_check;
+pub(crate) mod project_id;
 pub mod project_manager;
 pub mod project_panel;
 pub mod project_tools;
@@ -98,20 +150,28 @@ pub mod proxies;
 pub mod qc;
 pub mod quick_clip;
 pub mod quick_clip_captions;
+pub mod quick_clip_dub;
 pub mod quick_clip_fit;
 pub mod quick_clip_reframe;
+pub mod quick_clip_reveal;
 pub mod quick_clip_suggest;
 pub mod quick_clip_template;
+pub mod quick_clip_variants;
 mod raw_adapter;
 pub mod recipes;
+pub mod recon;
 mod redline;
 pub mod relink;
 pub mod remix;
 pub mod render_events;
 pub mod render_job;
+mod route_cmd;
 pub mod scene3d;
+pub mod scene3d_core;
+mod scene3d_validate;
 pub mod scene_detect;
 pub mod scopes;
+pub mod score;
 pub mod security;
 pub mod segment_detect;
 mod segment_io;
@@ -124,7 +184,9 @@ pub mod sfx;
 pub mod short_clips;
 pub mod shortcut_presets;
 pub mod shortcuts;
+pub mod shots;
 pub mod silence;
+mod skills;
 pub mod smart_cut;
 mod smart_cut_mkv;
 mod smart_cut_mpeg;
@@ -132,20 +194,39 @@ mod smart_cut_ranges;
 mod smart_render;
 pub mod social;
 pub mod source_monitor;
+pub mod spatial;
+pub mod spatial_analysis;
+pub mod spatial_apply;
+pub mod spatial_zones;
+pub mod spectrogram;
+pub mod stabilizer_analyze;
 pub mod studio;
 pub mod styles;
+pub mod surface_builtin;
+pub mod surface_edit;
 pub mod surface_feedback;
+pub mod surface_osc_lan;
+pub mod surface_out;
 pub mod surface_profile;
+pub mod surface_project;
 pub mod surface_runtime;
 pub mod sync;
+pub mod tacks;
+mod task_history;
 pub mod task_host;
+pub mod text_extrude;
 pub mod timecode_sync;
+pub mod timeline_adapter;
 pub mod track_apply;
 pub mod transcript;
 pub mod trim;
+mod user_luts;
 pub mod variants;
 pub mod vdb;
+pub mod viewport3d;
+pub mod viewport3d_geometry;
 pub mod voiceover;
+pub mod youtube_chapters;
 
 use std::sync::Arc;
 
@@ -155,6 +236,7 @@ use cfa4_time::{FrameRate, Tick, TimeRange};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
+pub use cfa4_color::Lut;
 pub use cfa4_export as export;
 pub use cfa4_project as project;
 pub use cfa4_render as render;
@@ -175,6 +257,27 @@ pub trait DisplayRenderer {
         opts: cfa4_render::RenderOptions,
         sources: &dyn cfa4_render::SourceProvider,
     ) -> Option<(usize, usize, Vec<u8>, bool)>;
+
+    /// Draw the assist views of an SDR monitor frame (`w` pixels wide) in place. `false` leaves
+    /// `px` untouched for the CPU pass.
+    fn assist_rgba8(&mut self, _assist: &cfa4_render::assist::Assist, _lut: Option<&cfa4_color::Lut>, _w: usize, _px: &mut [u8]) -> bool {
+        false
+    }
+}
+
+/// [`Session::try_render_program_assist`]'s frame.
+pub struct AssistFrame {
+    pub w: usize,
+    pub h: usize,
+    pub px: Vec<u8>,
+    pub offline: Vec<media_pool::OfflineMedia>,
+    pub on_gpu: bool,
+    /// The unit the thresholds were read in: "ire" or "nits".
+    pub unit: &'static str,
+    /// The false-colour scale, when false colour is on.
+    pub legend: Vec<cfa4_render::assist::Zone>,
+    /// A monitoring LUT was asked for and is not there (removed from the project).
+    pub lut_missing: bool,
 }
 
 /// The OS temp folder; `/tmp` on wasm32, where `std::env::temp_dir()` panics ("no filesystem on
@@ -205,6 +308,44 @@ pub fn set_temp_dir(dir: Option<std::path::PathBuf>) -> std::path::PathBuf {
     temp_dir()
 }
 
+/// A folder under [`temp_dir`] that only this user can enter, created fresh the first time it is asked
+/// for and the same for the rest of the process (a new one if the cached folder was removed). Use it, not a fixed name in the shared temp folder:
+/// another local user can pre-create that name and plant links in it. An error when no folder could
+/// be created (a missing `TMPDIR`): callers must not fall back to creating the path themselves, which
+/// would make it with the default mode.
+pub fn private_temp_dir() -> std::io::Result<std::path::PathBuf> {
+    use std::hash::{BuildHasher, Hasher};
+    // The folder and the (device, inode) it was created with.
+    static DIR: std::sync::Mutex<Option<(std::path::PathBuf, Option<(u64, u64)>)>> = std::sync::Mutex::new(None);
+    fn identity(p: &std::path::Path) -> Option<(u64, u64)> {
+        use std::os::unix::fs::MetadataExt;
+        std::fs::symlink_metadata(p).ok().map(|m| (m.dev(), m.ino()))
+    }
+    let mut cached = DIR.lock().unwrap_or_else(|e| e.into_inner());
+    // A folder removed or swapped since (a temp cleaner, then another user's folder or link at the
+    // same name) is replaced by a new private one, not recreated by a caller with the default mode.
+    // shortcut: this is a check at reuse; a swap between the check and the write needs directory-handle I/O.
+    if let Some((d, _)) = cached.as_ref().filter(|(d, id)| std::fs::symlink_metadata(d).is_ok_and(|m| m.is_dir()) && identity(d) == *id) {
+        return Ok(d.clone());
+    }
+    let mut last = None;
+    for _ in 0..16 {
+        let nonce = std::collections::hash_map::RandomState::new().build_hasher().finish();
+        let path = temp_dir().join(format!("CFA4-{nonce:016x}"));
+        let mut dir = std::fs::DirBuilder::new();
+        std::os::unix::fs::DirBuilderExt::mode(&mut dir, 0o700);
+        // `create` fails when the name exists, so a folder someone else made is never accepted
+        match dir.create(&path) {
+            Ok(()) => {
+                *cached = Some((path.clone(), identity(&path)));
+                return Ok(path);
+            }
+            Err(e) => last = Some(e),
+        }
+    }
+    Err(last.unwrap_or_else(|| std::io::Error::other("no private temp folder")))
+}
+
 #[derive(Debug, thiserror::Error)]
 pub enum EngineError {
     #[error("unknown command `{0}`")]
@@ -213,7 +354,7 @@ pub enum EngineError {
     Disabled(String, String),
     #[error("invalid parameters for `{cmd}`: {msg}")]
     BadParams { cmd: String, msg: String },
-    /// A `human_only` command (ADR 0017, R5.12) reached the shared entry point.
+    /// A `human_only` command (ADR 0026, R5.12) reached the shared entry point.
     #[error("HUMAN_ONLY_REFUSED: command `{0}` can only be run from the GUI's own user-gesture path")]
     HumanOnlyRefused(String),
     /// `engine.executeHuman` was asked to run a command that is not `human_only` (use `engine.execute`).
@@ -222,11 +363,23 @@ pub enum EngineError {
     /// A `human_only` preference (DP-14: the external-source switches) reached the shared entry point.
     #[error("HUMAN_ONLY_REFUSED: preference `{0}` can only be set from the GUI's own user-gesture path")]
     HumanOnlyPrefRefused(String),
+    /// An `ai.job.approve` decision named a job step that is not in `PENDING_REVIEW` (WP5).
+    #[error("CONFLICT_STALE_VERSION: job `{id}` step {version} is {current}, not PENDING_REVIEW; nothing was changed")]
+    StaleVersion { id: String, version: u32, current: String },
     /// A caption command carried an `expectedRevision` that is not the track's revision (AC-16).
     #[error(
         "CONFLICT_STALE_REVISION: caption track {track} is at revision {current}, the command expected {expected}; nothing was changed. Changed since {expected}: {changes}"
     )]
     StaleRevision { track: u64, expected: u64, current: u64, changes: String },
+    /// F3.4: an external entry (CLI, control channel, MCP) ran a caption-changing command without
+    /// `expectedRevision` (AC-16).
+    #[error(
+        "EXPECTED_REVISION_REQUIRED: `{0}` changes a caption track, so it needs `expectedRevision` (the track's `revision` from `captions.list`), or `\"any\"` to overwrite knowingly; nothing was changed"
+    )]
+    ExpectedRevisionRequired(String),
+    /// E1: a prepared plan's `baseRevision` is not the project's current revision.
+    #[error("PLAN_REVISION_CONFLICT: plan expected revision {expected}, project is at {current}; nothing was changed")]
+    PlanRevisionConflict { expected: u64, current: u64 },
     #[error("no active sequence")]
     NoSequence,
     #[error("edit failed: {0}")]
@@ -242,6 +395,15 @@ pub type Result<T> = std::result::Result<T, EngineError>;
 /// Host services (file access, clipboard…) injected by the frontend.
 pub trait Services: Send + Sync {
     fn read_file(&self, path: &str) -> std::io::Result<Vec<u8>>;
+    /// Read a whole file, refusing one over `max` bytes. Hosts that can read natively override
+    /// this so an oversize file is refused before its bytes fill memory.
+    fn read_file_bounded(&self, path: &str, max: u64) -> std::io::Result<Vec<u8>> {
+        let bytes = self.read_file(path)?;
+        if bytes.len() as u64 > max {
+            return Err(std::io::Error::new(std::io::ErrorKind::InvalidData, format!("{path}: {} bytes is over the {max} byte limit", bytes.len())));
+        }
+        Ok(bytes)
+    }
     fn write_file(&self, path: &str, data: &[u8]) -> std::io::Result<()>;
     /// Publish a complete new file only when the final path is unoccupied. Publication must
     /// reject a concurrent collision; a prior existence check alone is insufficient.
@@ -303,6 +465,9 @@ pub struct FsServices;
 impl Services for FsServices {
     fn read_file(&self, path: &str) -> std::io::Result<Vec<u8>> {
         std::fs::read(path)
+    }
+    fn read_file_bounded(&self, path: &str, max: u64) -> std::io::Result<Vec<u8>> {
+        cfa4_media::reader::read_regular_file_bounded(std::path::Path::new(path), max)
     }
     fn write_file(&self, path: &str, data: &[u8]) -> std::io::Result<()> {
         // Atomic + durable: temp file in the same directory, fsync, rename, fsync the directory.
@@ -527,6 +692,9 @@ pub struct EditorState {
     /// selecting an effect clears the mask selection.
     #[serde(default)]
     pub selected_effect: Option<EffectSel>,
+    /// Zones and object boxes over the Program monitor's picture (`spatial.overlay.set`).
+    #[serde(default)]
+    pub spatial_overlay: spatial_analysis::SpatialOverlay,
     /// Multi-Camera Audio Follows Video: switching a multi-camera clip's angle switches its linked
     /// audio clips too.
     #[serde(default)]
@@ -567,6 +735,9 @@ pub struct EditorState {
     /// places whichever was copied last.
     #[serde(skip)]
     pub caption_clipboard: Vec<(usize, cfa4_project::Caption)>,
+    /// Keyframes copied in Effect Controls (`effects.copyKeyframes`), apart from the clip clipboard.
+    #[serde(skip)]
+    pub keyframe_clipboard: Vec<keyframe_clip::CopiedKeyframe>,
     /// The last Edit ▸ Find… (Find Next continues it).
     #[serde(default)]
     pub find: Option<project_tools::FindState>,
@@ -589,6 +760,8 @@ pub enum Event {
 }
 
 pub struct Session {
+    /// Set only while [`Session::execute_human`] runs; the audit names the person only then.
+    human_gesture: bool,
     pub project: Arc<Project>,
     pub history: History,
     pub revision: u64,
@@ -605,6 +778,8 @@ pub struct Session {
     /// Export job → the offline items it drew the slate for, filled when the export finishes
     /// (#1054; `offlineMedia` in `file.exportMedia` and queue results).
     pub export_offline: std::collections::HashMap<u64, Arc<std::sync::Mutex<Vec<media_pool::OfflineMedia>>>>,
+    /// The export jobs written batch by batch, which can hold between batches (`render.pause`).
+    pub export_pausable: std::collections::HashSet<u64>,
     /// User preferences (`prefs.*` commands) and where they persist (None = not persisted).
     pub prefs: autosave::Preferences,
     pub prefs_path: Option<std::path::PathBuf>,
@@ -616,8 +791,20 @@ pub struct Session {
     pub plan_review: plan_review::PlanReview,
     /// The key the GUI process hands to the engine for `engine.executeHuman` (memory only; `human_gate`).
     human_gate_key: Option<String>,
+    /// Prepared E1 edit plans waiting for `plan.commit` or `plan.discard` (memory only).
+    pub prepared_plans: plan::PlanStore,
+    /// Review notes on time ranges (`tack.*`); memory only, gone with the project.
+    pub tacks: tacks::TackBook,
     /// CFX sources this machine trusts, by SHA-256 (`expr.*`, X3); never in the project file.
     pub expr_trust: expr::Trust,
+    /// Approval ledger of the AI job steps (`ai.job.approve`, CFA4-AI-JOBS-001 WP5, D-G): the
+    /// `cfa4-approval` log, and the only place an `APPROVED` entry is written. Shared with the
+    /// `ApprovalPort` adapter (`ai_jobs_approval::LedgerApprovalPort`) that the job loop reads.
+    pub approvals: Arc<std::sync::Mutex<cfa4_approval::ApprovalLedger>>,
+    /// Hash chain of the `ai.job.approve` decisions (`cfa4-audit` rules, WP5).
+    pub ai_job_audit: ai_jobs_approval::AiJobAudit,
+    /// The session's AI jobs (`ai.job.submit|list|cancel`, CFA4-AI-JOBS-001 WP8) and their journal slot.
+    pub ai_jobs: ai_jobs_commands::AiJobs,
     /// Auto-save ring + crash-recovery journal (native frontends start it; None = off).
     pub persistence: Option<autosave::Persistence>,
     /// Schema version of the file at `path` as found on disk (older = upgraded on load; the first
@@ -637,6 +824,9 @@ pub struct Session {
     pub tts_preview: Option<Arc<cfa4_tts::Audio>>,
     /// Synthesized narrations (`tts.render` fills it from a background job).
     pub tts_cache: narration::SynthCache,
+    /// Set to stop a running `explainer.build` / `explainer.update` between two scenes. A host that
+    /// reads requests on another thread sets it on `explainer.cancel`; that command clears it.
+    pub explainer_cancel: Arc<std::sync::atomic::AtomicBool>,
     /// The recipe library the panel searches (`recipe.*` commands; F5).
     pub recipes: cfa4_recipe::Registry,
     /// The style library (`style.*` commands; F6c).
@@ -645,6 +835,8 @@ pub struct Session {
     pub sfx: Option<cfa4_sfx::Library>,
     /// Dynamic (J/K/L) trimming and trim-mode loop playback in progress.
     pub trim_play: trim::TrimPlayback,
+    /// Automatic background preview rendering (CG4).
+    pub auto_previews: auto_previews::AutoPreviews,
     /// Live graphics: cues, preview, program, the live page and the OBS link (`live.*`).
     pub live: live::LiveState,
     /// Keyboard shortcuts (active bindings, presets; `shortcuts.*` commands).
@@ -653,10 +845,16 @@ pub struct Session {
     pub offline: relink::OfflineState,
     /// Proxy / ingest / project-manager jobs whose results still have to be applied to the project.
     pub media_jobs: Vec<proxies::PendingJob>,
+    /// Recordings of the ingest core (`ingest.*`; plan CFA4-TV-INGEST-RUNDOWN-001), memory only.
+    pub ingest: ingest::IngestHub,
+    /// Files a recorder is still writing, and how much of each is durably on disk (`media_watch`).
+    pub growing: media_watch::GrowingFiles,
     /// Mask tracking jobs whose keyframes are still being written.
     pub mask_jobs: Vec<masks::PendingTrack>,
     /// Object tracking jobs whose samples are still being written.
     pub object_jobs: Vec<objects_track::PendingObjectTrack>,
+    /// The last zone analysis (`spatial.*`), memory only.
+    pub spatial: spatial_analysis::SpatialSession,
     /// Scene Edit Detection jobs whose results are applied when they finish.
     pub scene_jobs: Vec<scene_detect::PendingScene>,
     /// Segment analyses of a source (`segments.detect*`) and their proposals (the last few).
@@ -669,11 +867,15 @@ pub struct Session {
     pub export_presets: export_tools::ExportPresetLibrary,
     /// The export queue (session state, not saved with the project).
     pub export_queue: export_tools::ExportQueue,
+    /// Where the export queue is saved (CG3); `None` without a data directory.
+    pub queue_store: Option<export_queue_store::QueueStore>,
     /// The CFA4-wide task queue and resource manager this session's heavy work goes through
     /// (ACS-6; the export queue is its first client).
     pub tasks: task_host::TaskHost,
     /// The Hungarian Translation Engine's engines and finished translations (`translate.*`).
     pub hte: hte::HteState,
+    /// Creative Workflow workspace (`creative.*`). Session-local; PostgreSQL is optional.
+    pub creative: creative_workflow::CreativeSession,
     /// The Media Intelligence index (`mi.*` commands). `None` until the application injects one
     /// ([`Session::set_media_index`]); the commands then say it is not available, editing is
     /// unaffected.
@@ -684,6 +886,7 @@ pub struct Session {
     pub qc: qc::QcSession,
     /// DCP validation jobs and the latest report of each package (`dcp.validate*` commands).
     pub dcp_validation: dcp_validation::DcpValidationSession,
+    pub texture: texture_cmds::TextureSession,
     /// Snapshot and verification jobs of DCP repairs (`dcp.snapshot`, `dcp.manifest.verify`).
     pub dcp_repair: dcp_repair::DcpRepairSession,
     /// Exports run a batch at a time by [`Session::pump_jobs`] (hosts without threads: web).
@@ -691,17 +894,29 @@ pub struct Session {
     /// Speech recogniser for `transcript.generate` (None = the Whisper model named by the command,
     /// feature `whisper`). Hosts and tests install one here.
     pub transcriber: Option<Arc<dyn cfa4_speech::Transcriber>>,
+    /// Camera hardware backend for `devices.camera.*` (None: the commands say it is not available).
+    pub camera_host: Option<Arc<dyn camera_hw::CameraHost>>,
+    /// The camera profile file (`devices.camera.profile.*`; None: profiles are not available).
+    pub camera_profiles_path: Option<std::path::PathBuf>,
+    /// Cameras `devices.camera.profile.restore` has already seen (memory only).
+    pub camera_seen: std::collections::BTreeSet<String>,
     /// The Events panel log: failed commands, job results, auto-save errors, messages.
     pub log: panels::EventLog,
     /// Media Browser navigation (directory, back / forward history, selected files).
     pub browser: media_browser::BrowserState,
     /// Nesting depth of [`Session::execute`] (commands that run other commands).
     exec_depth: u32,
+    /// The last continuous gesture (`history.cancelGesture`).
+    gesture: Option<gesture::Gesture>,
+    /// Layer `ref` names of the running `plan.prepare` (None outside a plan).
+    pub(crate) layer_refs: Option<std::collections::BTreeMap<String, (cfa4_project::ClipId, u64)>>,
     /// Cue-level change log of the caption tracks (F2.5); session-local, bounded.
     pub caption_log: caption_revision::ChangeLog,
     /// Each media file's size and modification time when last seen (Settings ▸ Media ▸
     /// Automatically refresh growing files, [`media_watch`]).
     pub media_stamps: std::collections::HashMap<String, media_watch::Stamp>,
+    /// Media files that changed on disk this session, with their new identity.
+    pub(crate) media_changed: std::collections::HashMap<String, cfa4_project::MediaIdentity>,
     /// The stamps being taken on a worker thread ([`Session::start_media_scan`]).
     pub media_scan: Option<media_watch::MediaScan>,
 }
@@ -752,7 +967,7 @@ impl Default for Session {
 impl Session {
     pub fn new(services: Arc<dyn Services>) -> Self {
         Self {
-            project: Arc::new(Project::new("Untitled")),
+            project: Arc::new(project_id::untitled()),
             history: History { limit: 200, ..Default::default() },
             revision: 1,
             saved_revision: 1,
@@ -770,13 +985,19 @@ impl Session {
             journal: Vec::new(),
             jobs: Vec::new(),
             export_offline: Default::default(),
+            export_pausable: Default::default(),
             prefs: Default::default(),
             prefs_path: None,
             external_log_path: None,
             external_approvals: Default::default(),
             plan_review: Default::default(),
             human_gate_key: None,
+            prepared_plans: Default::default(),
+            tacks: Default::default(),
             expr_trust: Default::default(),
+            approvals: Arc::new(std::sync::Mutex::new(cfa4_approval::ApprovalLedger::new())),
+            ai_job_audit: ai_jobs_approval::AiJobAudit::new(),
+            ai_jobs: Default::default(),
             persistence: None,
             loaded_schema: cfa4_format::SCHEMA_VERSION,
             previews: Arc::new(previews::PreviewStore::temp()),
@@ -786,36 +1007,51 @@ impl Session {
             timecode_sync: Default::default(),
             tts_preview: None,
             tts_cache: Default::default(),
+            explainer_cancel: Default::default(),
             recipes: Default::default(),
             styles: Vec::new(),
             sfx: None,
             trim_play: Default::default(),
+            auto_previews: Default::default(),
             live: Default::default(),
             shortcuts: shortcuts::Shortcuts::new(),
             offline: Default::default(),
             media_jobs: Vec::new(),
+            ingest: Default::default(),
+            growing: Default::default(),
             mask_jobs: Vec::new(),
             object_jobs: Vec::new(),
+            spatial: Default::default(),
             scene_jobs: Vec::new(),
             segment_scans: Vec::new(),
             plane_tracks: Vec::new(),
             presets: Default::default(),
             export_presets: Default::default(),
             export_queue: Default::default(),
+            queue_store: None,
             tasks: Default::default(),
             hte: Default::default(),
+            creative: Default::default(),
             media_index: None,
             background: Default::default(),
             qc: Default::default(),
             dcp_validation: Default::default(),
+            texture: Default::default(),
             dcp_repair: Default::default(),
             stepped: Vec::new(),
             transcriber: None,
+            camera_host: None,
+            camera_profiles_path: None,
+            camera_seen: Default::default(),
             log: Default::default(),
             browser: Default::default(),
             exec_depth: 0,
+            human_gesture: false,
+            gesture: None,
+            layer_refs: None,
             caption_log: Default::default(),
             media_stamps: Default::default(),
+            media_changed: Default::default(),
             media_scan: None,
         }
     }
@@ -846,7 +1082,11 @@ impl Session {
                 break;
             }
         }
-        !self.stepped.is_empty() || self.export_queue.is_active() || !self.qc.pending.is_empty() || !self.dcp_validation.pending.is_empty()
+        !self.stepped.is_empty()
+            || self.export_queue.is_active()
+            || !self.qc.pending.is_empty()
+            || !self.dcp_validation.pending.is_empty()
+            || !self.texture.pending.is_empty()
     }
 
     /// Start auto-save and the crash-recovery journal (native frontends). Loads preferences from
@@ -855,6 +1095,7 @@ impl Session {
     pub fn start_autosave(&mut self, cfg: autosave::AutosaveConfig) -> std::io::Result<()> {
         let prefs_path = cfg.data_dir.join("preferences.json");
         self.prefs = autosave::Preferences::load(&prefs_path);
+        self.tasks.set_ai_gpus(&self.prefs.hardware.ai_gpus);
         for warning in crate::surface_profile::load_into(&mut self.prefs.control_surfaces, &crate::surface_profile::dir_for(&cfg.data_dir)) {
             self.log.push(crate::panels::Level::Warning, "surface", warning);
         }
@@ -865,6 +1106,7 @@ impl Session {
         self.export_presets.set_dir(&cfg.data_dir);
         self.prefs_path = Some(prefs_path);
         self.apply_media_cache();
+        export_queue_store::attach(self, &cfg.data_dir);
         // Auto Reframe follows faces once the YuNet model is downloaded (Quick Clip F2)
         crate::quick_clip_reframe::install_finder();
         self.persistence = Some(autosave::Persistence::start(&cfg, self.prefs.auto_save.clone())?);
@@ -902,6 +1144,12 @@ impl Session {
         p.last_sent = Some(cur);
     }
 
+    /// A host shows a frame, plays or otherwise works with the project: automatic preview
+    /// rendering gives way and waits for the next quiet time.
+    pub fn note_activity(&mut self) {
+        auto_previews::note_activity(self);
+    }
+
     /// Apply worker notifications (call regularly, e.g. once per UI frame). Also applies the
     /// results of finished proxy / ingest jobs.
     pub fn poll_persistence(&mut self) {
@@ -913,6 +1161,8 @@ impl Session {
         export_tools::pump_queue(self, false);
         qc::poll(self);
         dcp_validation::poll(self);
+        texture_cmds::poll(self);
+        auto_previews::poll(self);
         panels::log_jobs(self);
         let Some(p) = self.persistence.as_mut() else { return };
         for ev in p.drain_events() {
@@ -941,7 +1191,17 @@ impl Session {
     pub fn set_prefs(&mut self, p: autosave::Preferences) -> std::io::Result<()> {
         let cache_changed = self.prefs.media_cache != p.media_cache;
         let surfaces_changed = self.prefs.control_surfaces != p.control_surfaces;
+        let saved = match &self.prefs_path {
+            Some(path) => p.save(path),
+            None => Ok(()),
+        };
+        let mut p = p;
+        if saved.is_err() {
+            // an AI switch the disk did not take must not steer the scheduler
+            p.hardware = self.prefs.hardware.clone();
+        }
         self.prefs = p;
+        self.tasks.set_ai_gpus(&self.prefs.hardware.ai_gpus);
         self.prefs.apply_hardware_decoding();
         if cache_changed {
             self.apply_media_cache();
@@ -953,10 +1213,6 @@ impl Session {
         if let Some(w) = &self.persistence {
             w.set_prefs(self.prefs.auto_save.clone());
         }
-        let saved = match &self.prefs_path {
-            Some(path) => self.prefs.save(path),
-            None => Ok(()),
-        };
         if surfaces_changed
             && let Some(path) = &self.prefs_path
             && let Some(data) = path.parent()
@@ -1001,8 +1257,9 @@ impl Session {
             return Err(e);
         }
         // DP-14: the external-source switches are `human_only` preferences, whatever their value
+        // the per-card AI switch is one too (CFA4-ADAPTIVE-CAPABILITY-001 §8)
         if id == "prefs.set"
-            && let Some(key) = crate::external_prefs::switch_key_in(&params)
+            && let Some(key) = crate::external_prefs::switch_key_in(&params).or_else(|| crate::hardware_prefs::switch_key_in(&params))
         {
             let e = EngineError::HumanOnlyPrefRefused(key);
             self.log.push(panels::Level::Warning, id, e.to_string());
@@ -1011,14 +1268,22 @@ impl Session {
         self.execute_unchecked(id, params)
     }
 
-    /// The GUI's own user-gesture path for a `human_only` command (ADR 0017). Only the confirmation
-    /// dialog of the GUI process may call this; no wire method of `cfa4-cli serve` reaches it.
+    /// The GUI's own user-gesture path for a `human_only` command (ADR 0026). Only the confirmation
+    /// dialog of the GUI process may call this. `cfa4-cli serve` exposes it as `engine.executeHuman`
+    /// for the Qt parent process; `engine.execute`, the control channel, MCP and the CLI refuse it.
     pub fn execute_human(&mut self, id: &str, params: Value) -> Result<Value> {
-        self.execute_unchecked(id, params)
+        let previous = self.human_gesture;
+        self.human_gesture = true;
+        let result = self.execute_unchecked(id, params);
+        self.human_gesture = previous;
+        result
     }
 
     fn execute_unchecked(&mut self, id: &str, params: Value) -> Result<Value> {
         let spec = commands::find(id).ok_or_else(|| EngineError::UnknownCommand(id.to_string()))?;
+        if self.exec_depth == 0 && spec.journal && id != "jobs.cancel" {
+            auto_previews::note_activity(self);
+        }
         if self.exec_depth == 0 && spec.journal && self.trim_play.active() {
             self.settle_trim_playback(id);
         }
@@ -1037,6 +1302,8 @@ impl Session {
         }
         // the project before a top-level command: caption tracks it changes get a new revision
         let before = (self.exec_depth == 0 && !id.starts_with("file.") && caption_revision::any_caption_tracks(&self.project)).then(|| self.project.clone());
+        let revised_track = (self.exec_depth == 0 && caption_revision::is_guarded(id)).then(|| caption_revision::target_track(self, &params)).flatten();
+        let mark = self.undo_mark();
         self.exec_depth += 1;
         // Last-resort guard: a panic in a command (a bug that escaped the never-crash rules)
         // becomes an error for the caller (UI, CLI, control channel, MCP) instead of taking the
@@ -1044,11 +1311,28 @@ impl Session {
         let r = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| (spec.run)(self, &params)))
             .unwrap_or_else(|_| Err(EngineError::Other(format!("internal error in `{id}` (see the crash log); the command did not complete"))));
         self.exec_depth -= 1;
+        if self.exec_depth == 0 && r.is_ok() && spec.journal {
+            self.track_gesture(id, &params, mark);
+        }
+        if r.is_ok() && (matches!(id, "edit.undo" | "edit.redo") || id.starts_with("history.")) {
+            self.reapply_media_changes();
+        }
         if let (Some(before), true) = (&before, r.is_ok()) {
             caption_revision::bump_changed(before, &mut self.project, &mut self.caption_log, id);
         }
+        let mut r = r;
+        if let Ok(reply) = &mut r {
+            caption_revision::add_track_revision(self, revised_track, reply);
+        }
         if self.exec_depth == 0 {
             source_monitor::track_history(self);
+            if id.starts_with("export.") {
+                export_queue_store::save(self);
+            }
+        }
+        // every graphic layer keeps a stable id (opened projects, new and pasted layers)
+        if r.is_ok() && (spec.journal || id.starts_with("file.")) {
+            layer_ids::normalize(&mut self.project);
         }
         // source graphics: an edited instance updates the shared layers and the other instances
         if r.is_ok() && spec.journal && id.starts_with("graphics.") && !self.project.source_graphics.is_empty() {
@@ -1343,7 +1627,9 @@ impl Session {
             n += 1;
         }
         if let Some(prev) = earliest {
+            let id = self.project.project_uuid.clone();
             self.project = prev;
+            self.keep_project_identity(&id);
             self.history.merge_key = None;
             self.fix_state();
             self.bump();
@@ -1383,6 +1669,7 @@ impl Session {
         let (label, prev) = self.history.undo.pop()?;
         self.history.merge_key = None;
         let cur = std::mem::replace(&mut self.project, prev);
+        self.keep_project_identity(&cur.project_uuid);
         self.history.redo.push((label.clone(), cur));
         self.fix_state();
         self.bump();
@@ -1393,10 +1680,19 @@ impl Session {
         let (label, next) = self.history.redo.pop()?;
         self.history.merge_key = None;
         let cur = std::mem::replace(&mut self.project, next);
+        self.keep_project_identity(&cur.project_uuid);
         self.history.undo.push((label.clone(), cur));
         self.fix_state();
         self.bump();
         Some(label)
+    }
+
+    /// The project's identity is not an edit: after restoring an older snapshot (undo, redo,
+    /// cancelled drag or group) the current id stays.
+    pub(crate) fn keep_project_identity(&mut self, id: &str) {
+        if self.project.project_uuid != id {
+            Arc::make_mut(&mut self.project).project_uuid = id.to_owned();
+        }
     }
 
     /// Drop dangling references after undo/redo/delete.
@@ -1598,6 +1894,54 @@ impl Session {
         Ok((w, h, px, provider.offline_used(), false))
     }
 
+    /// The monitor's frame with its assist views (monitoring LUT, false colour, zebra, gamut
+    /// warning; [`cfa4_render::assist`]). These are view parameters of this frame only: nothing is
+    /// stored, and export, previews and scopes never see them. `keep_alpha` leaves the picture's
+    /// alpha in the fourth byte.
+    pub fn try_render_program_assist(
+        &self,
+        scale: f32,
+        t: Tick,
+        assist: &cfa4_render::assist::Assist,
+        keep_alpha: bool,
+        mut display: Option<&mut dyn DisplayRenderer>,
+    ) -> Result<AssistFrame> {
+        assist.check().map_err(EngineError::Other)?;
+        let seq = self.renderable_sequence(scale)?;
+        let sequence = self.project.sequence(seq).ok_or(EngineError::NoSequence)?;
+        let pipe = sequence.settings.color;
+        let lut = cfa4_render::luts::resolve(Some(&self.project), &assist.lut);
+        let lut_missing = !assist.lut.is_empty() && lut.is_none();
+        let frame = if !keep_alpha && !assist.needs_linear(&pipe) {
+            // the ordinary monitor frame (GPU or CPU), marked afterwards, on the GPU if it can
+            let renderer = display.as_mut().map(|d| &mut **d as &mut dyn DisplayRenderer);
+            let (w, h, mut px, offline, on_gpu) = self.try_render_program_rgba8_using(scale, t, renderer)?;
+            if !display.is_some_and(|d| d.assist_rgba8(assist, lut.as_deref(), w, &mut px)) {
+                cfa4_render::assist::apply_rgba8(assist, lut.as_deref(), w, &mut px);
+            }
+            (w, h, px, offline, on_gpu)
+        } else {
+            let provider = self.media.provider(self.project.clone(), self.services.clone()).recording();
+            let t = self.sequence_rate().snap(t.max(Tick::ZERO));
+            let opts = cfa4_render::RenderOptions { scale, captions: true, working_output: true, ..Default::default() };
+            let img = cfa4_render::render_sequence(&self.project, seq, t, opts, &provider);
+            let px = cfa4_render::assist::apply_linear(assist, lut.as_deref(), &pipe, &img, keep_alpha);
+            (img.w, img.h, px, provider.offline_used(), false)
+        };
+        let (w, h, px, offline, on_gpu) = frame;
+        let levels = assist.levels(&pipe);
+        Ok(AssistFrame {
+            w,
+            h,
+            px,
+            offline,
+            on_gpu,
+            unit: if pipe.working.is_hdr() { "nits" } else { "ire" },
+            legend: if assist.false_color { cfa4_render::assist::legend(&levels) } else { Vec::new() },
+            lut_missing,
+        })
+    }
+
     fn render_program_with(&self, scale: f32, t: Tick, provider: &dyn cfa4_render::SourceProvider) -> Result<cfa4_render::Image> {
         let seq = self.renderable_sequence(scale)?;
         let t = self.sequence_rate().snap(t.max(Tick::ZERO));
@@ -1696,6 +2040,14 @@ const MAX_SUBCLIP_CHAIN: usize = 16;
 #[cfg(test)]
 mod aaf_omf_tests;
 #[cfg(test)]
+mod agent_host_tests;
+#[cfg(test)]
+mod ai_jobs_approval_tests;
+#[cfg(test)]
+mod ai_jobs_approve_tests;
+#[cfg(test)]
+mod ai_jobs_commands_tests;
+#[cfg(test)]
 mod animated_image_tests;
 #[cfg(test)]
 mod as02_import_tests;
@@ -1712,17 +2064,25 @@ mod avi_import_tests;
 #[cfg(test)]
 mod beat_markers_tests;
 #[cfg(test)]
+mod calibration_noise_tests;
+#[cfg(test)]
 mod camera_proxies_tests;
+#[cfg(test)]
+mod camera_tests;
 #[cfg(test)]
 mod captions_titles_tests;
 #[cfg(test)]
 mod clip_ops_tests;
+#[cfg(test)]
+mod cloner_tests;
 #[cfg(test)]
 mod color_tests;
 #[cfg(test)]
 mod contact_sheet_tests;
 #[cfg(test)]
 mod copy_commands_tests;
+#[cfg(test)]
+mod creative_workflow_tests;
 #[cfg(test)]
 mod dcp_import_tests;
 #[cfg(test)]
@@ -1750,7 +2110,11 @@ mod gap_selection_tests;
 #[cfg(test)]
 mod gate_tests;
 #[cfg(test)]
+mod gesture_tests;
+#[cfg(test)]
 mod group_in_place_tests;
+#[cfg(test)]
+mod hdr_vivid_analyze_tests;
 #[cfg(test)]
 mod history_tests;
 #[cfg(test)]
@@ -1759,6 +2123,8 @@ mod human_only_tests;
 mod image_sequence_tests;
 #[cfg(test)]
 mod individual_selection_tests;
+#[cfg(test)]
+mod ingest_tests;
 #[cfg(test)]
 mod interchange_auto_points_tests;
 #[cfg(test)]
@@ -1812,9 +2178,15 @@ mod panels_tests;
 #[cfg(test)]
 mod par_tests;
 #[cfg(test)]
+mod particle_emitter_tests;
+#[cfg(test)]
 mod paste_media_tests;
 #[cfg(test)]
+mod pkg_tests;
+#[cfg(test)]
 mod place_items_tests;
+#[cfg(test)]
+mod plan_tests;
 #[cfg(test)]
 mod plane_track_tests;
 #[cfg(test)]
@@ -1828,6 +2200,8 @@ mod project_check_tests;
 #[cfg(test)]
 mod project_damage_tests;
 #[cfg(test)]
+mod project_id_tests;
+#[cfg(test)]
 mod project_manager_tests;
 #[cfg(test)]
 mod project_panel_tests;
@@ -1838,9 +2212,13 @@ mod qc_tests;
 #[cfg(test)]
 mod quick_clip_captions_tests;
 #[cfg(test)]
+mod quick_clip_dub_tests;
+#[cfg(test)]
 mod quick_clip_fit_tests;
 #[cfg(test)]
 mod quick_clip_reframe_tests;
+#[cfg(test)]
+mod quick_clip_reveal_tests;
 #[cfg(test)]
 mod quick_clip_suggest_tests;
 #[cfg(test)]
@@ -1848,7 +2226,11 @@ mod quick_clip_template_tests;
 #[cfg(test)]
 mod quick_clip_tests;
 #[cfg(test)]
+mod quick_clip_variants_tests;
+#[cfg(test)]
 mod recipes_tests;
+#[cfg(test)]
+mod recon_tests;
 #[cfg(test)]
 mod relink_tests;
 #[cfg(test)]
@@ -1865,6 +2247,8 @@ mod sc5_shotcut_tests;
 mod scene3d_tests;
 #[cfg(test)]
 mod scopes_tests;
+#[cfg(test)]
+mod score_tests;
 #[cfg(test)]
 mod segment_detect_tests;
 #[cfg(test)]
@@ -1892,6 +2276,8 @@ mod shortcuts_tests;
 #[cfg(test)]
 mod silence_tests;
 #[cfg(test)]
+mod smart_cut_bench_tests;
+#[cfg(test)]
 mod smart_cut_mkv_tests;
 #[cfg(test)]
 mod smart_cut_mpeg_tests;
@@ -1904,11 +2290,25 @@ mod smart_render_tests;
 #[cfg(test)]
 mod social_tests;
 #[cfg(test)]
+mod spatial_analysis_tests;
+#[cfg(test)]
+mod spatial_apply_tests;
+#[cfg(test)]
+mod spatial_tests;
+#[cfg(test)]
+mod spectrogram_tests;
+#[cfg(test)]
 mod split_edit_ripple_trim_tests;
+#[cfg(test)]
+mod stabilizer_analyze_tests;
 #[cfg(test)]
 mod stored_paths_tests;
 #[cfg(test)]
 mod styles_tests;
+#[cfg(test)]
+mod sync_drift_tests;
+#[cfg(test)]
+mod tacks_tests;
 #[cfg(test)]
 mod tests;
 #[cfg(test)]
@@ -1927,8 +2327,12 @@ mod vdb_tests;
 mod vfx_tests;
 #[cfg(test)]
 mod voiceover_tests;
+#[cfg(all(test, feature = "vvc-external"))]
+mod vvc_editing_tests;
 #[cfg(test)]
 mod work_area_tests;
+#[cfg(test)]
+mod youtube_chapters_tests;
 
 #[cfg(test)]
 mod source_placement_tests;
@@ -1937,3 +2341,15 @@ mod source_placement_tests;
 mod frame_export_tests;
 #[cfg(test)]
 mod wasm_clock_tests;
+
+#[cfg(test)]
+mod private_temp_dir_tests {
+    #[test]
+    fn the_private_temp_dir_is_new_owner_only_and_stable() {
+        use std::os::unix::fs::PermissionsExt;
+        let d = super::private_temp_dir().unwrap();
+        assert!(d.is_dir());
+        assert_eq!(std::fs::metadata(&d).unwrap().permissions().mode() & 0o777, 0o700);
+        assert_eq!(d, super::private_temp_dir().unwrap());
+    }
+}

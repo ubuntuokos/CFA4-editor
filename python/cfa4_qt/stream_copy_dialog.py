@@ -36,23 +36,60 @@ from PySide6.QtWidgets import (
     QListWidgetItem,
     QProgressBar,
     QPushButton,
-    QSpinBox,
     QVBoxLayout,
     QWidget,
 )
 
 from .i18n import N_, tr
+from .interaction.spin import CalcSpinBox
 
 GUARANTEES = (
     ("bit-exact", N_("Bit-exact")),
     ("compatible", N_("Compatible")),
 )
-CONTAINERS = (("mp4", "MP4"), ("mov", "QuickTime (MOV)"), ("ts", "MPEG-TS"), ("m2ts", "M2TS (BDAV)"))
+CONTAINERS = (
+    ("mp4", "MP4"),
+    ("mov", "QuickTime (MOV)"),
+    ("mkv", "Matroska (MKV)"),
+    ("webm", "WebM"),
+    ("ts", "MPEG-TS"),
+    ("m2ts", "M2TS (BDAV)"),
+)
 TS_CONTAINERS = ("ts", "m2ts")
 # acronyms and format names are not translated
 MUX_MODES = (("vbr", "VBR"), ("cbr", "CBR"))
 SYSTEMS = (("systemA", "DVB"), ("systemB", "ATSC"))
 TIMESTAMPS = (("shift", N_("Shift")), ("preserve", N_("Preserve")))
+# the stable error codes of the engine (`CopyErrorCode`), each with a short translated text;
+# an unknown code still shows the engine's own reason
+COPY_ERROR_TEXTS = {
+    "COPY_CODEC_UNSUPPORTED": N_("This codec cannot go into the chosen container."),
+    "COPY_CONTAINER_UNSUPPORTED": N_("This container is not supported for copying."),
+    "COPY_BOUNDARY_UNSAFE": N_("This cut point cannot be copied without re-encoding."),
+    "COPY_PARAMS_MISMATCH": N_("The settings do not match the source."),
+    "COPY_TIMESTAMP_INVALID": N_("The source has invalid timestamps."),
+    "COPY_BITSTREAM_UNSUPPORTED": N_("This stream format cannot be copied unchanged."),
+    "COPY_PAYLOAD_MODIFICATION_REQUIRED": N_("A bit-exact copy would need a change to the stream data."),
+    "COPY_TRANSFORMATION_NOT_ALLOWED": N_("This change is not allowed in this copy mode."),
+    "COPY_STRICT_VALIDATION_FAILED": N_("The bit-exact copy failed its check."),
+    "COPY_COMPATIBLE_VALIDATION_FAILED": N_("The compatible copy failed its check."),
+    "COPY_SOURCE_CHANGED": N_("The source file changed during the copy."),
+    "COPY_IO_FAILED": N_("Reading or writing the file failed."),
+    "COPY_CANCELLED": N_("Copy cancelled."),
+    "EXPORT_ATOMIC_COMMIT_FAILED": N_("The output file could not be written safely."),
+}
+
+
+def copy_error_text(code: object, reason: object = "") -> str:
+    """The translated text of an engine error code, with the code kept for support; an unknown
+    code shows ``code: reason`` as the engine sent it."""
+    key = str(code or "")
+    text = COPY_ERROR_TEXTS.get(key)
+    if text is None:
+        return f"{key}: {reason}" if reason else key
+    return f"{tr(text)} ({key})"
+
+
 ID_ROLE = int(Qt.ItemDataRole.UserRole)
 POLL_MS = 150
 # the CBR rate range of the engine's profile check, Mbit/s
@@ -60,7 +97,9 @@ CBR_MBIT = (1, 200)
 
 
 def extension(container: str) -> str:
-    return {"mp4": ".mp4", "mov": ".mov", "ts": ".ts", "m2ts": ".m2ts"}.get(container, "")
+    return {"mp4": ".mp4", "mov": ".mov", "mkv": ".mkv", "webm": ".webm", "ts": ".ts", "m2ts": ".m2ts"}.get(
+        container, ""
+    )
 
 
 def default_output(source: str, container: str) -> str:
@@ -92,6 +131,8 @@ class StreamCopyDialog(QDialog):
         self.setModal(False)
         self.resize(560, 700)
         self._analysis: dict[str, Any] | None = None
+        self._targets_stale = False  # the track selection changed while a copy was running
+        self._analyze_seq = 0  # numbers the first-pass analyses; a source change retires the one on its way
         self._plan: dict[str, Any] | None = None
         self._job: int | None = None
         self._timer = QTimer(self)
@@ -120,7 +161,7 @@ class StreamCopyDialog(QDialog):
         root.addWidget(QLabel(f"{tr('Tracks')}:"))
         self.tracks = QListWidget()
         self.tracks.setObjectName("streamCopy.tracks")
-        self.tracks.itemChanged.connect(lambda _i: self._invalidate_plan())
+        self.tracks.itemChanged.connect(lambda _i: self._tracks_changed())
         root.addWidget(self.tracks, 1)
 
         opts = QFormLayout()
@@ -175,7 +216,7 @@ class StreamCopyDialog(QDialog):
             self.mux.addItem(tr(label), key)
         self.mux.currentIndexChanged.connect(lambda _i: self._mux_changed())
         pf.addRow(f"{tr('Multiplex')}:", self.mux)
-        self.rate = QSpinBox()
+        self.rate = CalcSpinBox()
         self.rate.setObjectName("streamCopy.muxRate")
         self.rate.setRange(*CBR_MBIT)
         self.rate.setValue(20)
@@ -329,7 +370,9 @@ class StreamCopyDialog(QDialog):
 
     # ----- the form -----
     def browse_source(self) -> None:
-        path, _ = QFileDialog.getOpenFileName(self, tr("Source"), self.source.text(), "(*.mp4 *.m4v *.mov)")
+        path, _ = QFileDialog.getOpenFileName(
+            self, tr("Source"), self.source.text(), "(*.mp4 *.m4v *.mov *.mkv *.webm *.mka)"
+        )
         if path:
             self.source.setText(path)
 
@@ -340,11 +383,47 @@ class StreamCopyDialog(QDialog):
 
     def _source_changed(self, _text: str = "") -> None:
         self._analysis = None
+        self._analyze_seq += 1
+        if not self.running():
+            self.status.setText("")  # an analysis still on its way is for the old source
         self._invalidate_plan()
         self.tracks.clear()
         self._targets_changed()
         if not self.output.text().strip():
             self.output.setText(default_output(self.source.text().strip(), self.container_id()))
+
+    def _tracks_changed(self) -> None:
+        """The selection changes what each container allows: ask the engine again (targets only)."""
+        self._invalidate_plan()
+        if self._analysis is None:
+            return
+        if self.running():
+            self._targets_stale = True  # asked again when the copy finishes
+            return
+
+        asked = (self.source_params(), self.selected_tracks())
+
+        def got(result: Any, _blob: bytes | None) -> None:
+            # a late answer must describe the source and selection as they are now
+            if not isinstance(result, dict) or self._analysis is None:
+                return
+            if (self.source_params(), self.selected_tracks()) != asked:
+                return
+            self._analysis = {**self._analysis, "targets": result.get("targets")}
+            self._targets_changed()
+
+        self.engine.execute(
+            "export.analyze",
+            {"scope": "copy", **asked[0], "tracks": asked[1]},
+            on_reply=got,
+            on_error=lambda message: self._analyze_failed(asked, message),
+        )
+
+    def _analyze_failed(self, asked: tuple[Any, Any], message: str) -> None:
+        """A failed targets-only analysis only reports itself: it never touches a running copy."""
+        if (self.source_params(), self.selected_tracks()) != asked:
+            return  # an answer for an old selection
+        self.status.setText(message)
 
     def _invalidate_plan(self) -> None:
         self._plan = None
@@ -384,7 +463,7 @@ class StreamCopyDialog(QDialog):
                     break
             row = targets.get((g, self.container_id()))
         refused = [
-            f"{label}: {r.get('code', '')}"
+            f"{label}: {copy_error_text(r.get('code', ''), r.get('reason', ''))}"
             for i, (key, label) in enumerate(CONTAINERS)
             if (r := targets.get((g, key))) is not None and r.get("allowed") is not True
         ]
@@ -404,8 +483,13 @@ class StreamCopyDialog(QDialog):
     # ----- the commands -----
     def run_analyze(self) -> None:
         self.status.setText(tr("Analyzing…"))
+        asked = self.source_params()
+        self._analyze_seq += 1
+        seq = self._analyze_seq
 
         def got(result: Any, _blob: bytes | None) -> None:
+            if self.source_params() != asked or seq != self._analyze_seq:
+                return  # the answer is for a source (or an analysis) that is no longer current
             if not isinstance(result, dict):
                 self.status.setText(tr("Analysis failed."))
                 return
@@ -414,7 +498,15 @@ class StreamCopyDialog(QDialog):
             self._targets_changed()
             self.status.setText(tr("Done"))
 
-        self.engine.execute("export.analyze", {"scope": "copy", **self.source_params()}, on_reply=got, on_error=self._failed)
+        def failed(message: str) -> None:
+            if self.source_params() != asked or seq != self._analyze_seq:
+                return
+            if self.running():  # a copy is running: its own polling reports the end
+                self.status.setText(message)
+                return
+            self._failed(message)
+
+        self.engine.execute("export.analyze", {"scope": "copy", **asked}, on_reply=got, on_error=failed)
 
     def _fill_tracks(self, tracks: Any) -> None:
         self.tracks.blockSignals(True)
@@ -455,7 +547,7 @@ class StreamCopyDialog(QDialog):
                 lines.append(f"{tr('Track')} {tr_.get('track')}: {tr_.get('adapter')}")
         for b in plan.get("blockers", []) if isinstance(plan.get("blockers"), list) else []:
             if isinstance(b, dict):
-                lines.append(f"{b.get('code', '')}: {b.get('reason', '')}")
+                lines.append(copy_error_text(b.get("code", ""), b.get("reason", "")))
         profile = plan.get("tsProfile")
         if isinstance(profile, dict) and profile.get("valid") is False:
             lines.append(f"{tr('MPEG-TS profile')}: {profile.get('problem', '')}")
@@ -497,7 +589,11 @@ class StreamCopyDialog(QDialog):
         def got(result: Any, _blob: bytes | None) -> None:
             if self._job != job:
                 return
-            row = next((j for j in result if isinstance(j, dict) and j.get("id") == job), None) if isinstance(result, list) else None
+            row = (
+                next((j for j in result if isinstance(j, dict) and j.get("id") == job), None)
+                if isinstance(result, list)
+                else None
+            )
             if row is None:
                 return
             progress = row.get("progress")
@@ -516,10 +612,15 @@ class StreamCopyDialog(QDialog):
         if isinstance(result, dict) and "error" in result:
             self.status.setText(str(result["error"]))
         elif isinstance(result, dict):
-            self.status.setText(f"{tr('Done')}: {result.get('path', '')} ({result.get('bytes', 0)} B). {row.get('status', '')}")
+            self.status.setText(
+                f"{tr('Done')}: {result.get('path', '')} ({result.get('bytes', 0)} B). {row.get('status', '')}"
+            )
         else:
             self.status.setText(tr("Done"))
         self._refresh_buttons()
+        if self._targets_stale:
+            self._targets_stale = False
+            self._tracks_changed()
 
     def run_verify(self) -> None:
         def got(result: Any, _blob: bytes | None) -> None:
@@ -529,7 +630,7 @@ class StreamCopyDialog(QDialog):
                 v = result.get("validation")
                 self.status.setText(f"{tr('Verified')}: {v.get('result', '') if isinstance(v, dict) else ''}")
             else:
-                self.status.setText(f"{result.get('code', '')}: {result.get('reason', '')}")
+                self.status.setText(copy_error_text(result.get("code", ""), result.get("reason", "")))
 
         self.engine.execute("export.validate", self.params(), on_reply=got, on_error=self._failed)
 
@@ -539,6 +640,9 @@ class StreamCopyDialog(QDialog):
         self.progress.setVisible(False)
         self.status.setText(message)
         self._refresh_buttons()
+        if self._targets_stale:  # a selection changed while the copy ran: ask for the targets now
+            self._targets_stale = False
+            self._tracks_changed()
 
 
 def open_stream_copy(win: Any, item: int | None = None) -> StreamCopyDialog:

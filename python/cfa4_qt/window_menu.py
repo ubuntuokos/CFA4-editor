@@ -1,6 +1,6 @@
 """Window menu: every panel of the egui editor, in its order and with its shortcuts, plus
-Workspaces. A panel the Qt GUI does not have yet is listed disabled ("not yet in the Qt GUI"),
-so the menu shows the parity gap instead of hiding it (docs/qt-parity.md).
+Workspaces. A panel without a dock in this build is listed disabled ("not yet in the Qt GUI"),
+so a missing panel shows as an entry instead of disappearing (docs/qt-parity.md).
 
 Workspaces are saved dock layouts. "Editing" is the default layout; the user can save changes
 to the current workspace, save the layout as a new named one, and reset to the saved layout.
@@ -63,16 +63,25 @@ PANELS = (
     PanelEntry(N_("Essential Graphics")),
     PanelEntry(N_("Essential Sound")),
     PanelEntry(N_("Text to Speech")),
+    PanelEntry(N_("Humanizer")),
     PanelEntry(N_("Properties")),
     PanelEntry(N_("Text")),
     PanelEntry(N_("Events")),
     PanelEntry(N_("Progress")),
     PanelEntry(N_("Task Manager")),
     PanelEntry(N_("Plan Review")),
+    PanelEntry(N_("Creative Projects")),
+    PanelEntry(N_("Intelligent Canvas")),
+    PanelEntry(N_("Creative Skill Library")),
     PanelEntry(N_("Recipes")),
     PanelEntry(N_("Sound Effects")),
+    PanelEntry(N_("Spectrogram")),
     PanelEntry(N_("Production Board")),
     PanelEntry(N_("Object View")),
+    PanelEntry(N_("Review Notes")),
+    PanelEntry(N_("Music Score")),
+    PanelEntry(N_("Spatial Analysis")),
+    PanelEntry(N_("3D Reconstruction")),
     PanelEntry(N_("Reference Monitor")),
     PanelEntry(N_("Timecode")),
     PanelEntry(N_("Project Notes")),
@@ -273,7 +282,13 @@ def panel_action(window: QMainWindow, entry: PanelEntry, dock: QDockWidget | Non
     elif central is not None:  # the Program monitor is the central area: always open
         action.setCheckable(True)
         action.setChecked(True)
-        action.triggered.connect(lambda _c=False: (action.setChecked(True), central.setFocus()))
+        program: QWidget = central
+
+        def keep_open(_checked: bool = False) -> None:
+            action.setChecked(True)
+            program.setFocus()
+
+        action.triggered.connect(keep_open)
     else:
         action.setEnabled(False)
         action.setToolTip(tr(NOT_YET))

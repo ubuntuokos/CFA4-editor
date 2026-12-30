@@ -15,10 +15,18 @@ Each running or waiting job and export can be cancelled from its row (``jobs.can
 ``export.queue.cancel``). A task whose scheduled start was missed (the computer slept) asks the user
 on its row: run now, next slot or cancel (``tasks.decide``). The summary line on top says how many run, how many wait and the first
 reason one waits, so the user knows before a task starts why it does not start yet.
+
+The first group, Waiting for your decision, collects what waits for the user: missed starts
+(``tasks.list``), external requests (``external.approval.list``) and AI jobs with a step waiting for
+approval (``ai.job.list``). It approves nothing: a row only opens the place where the decision is
+made, and an AI job, which has no such place yet, is shown for information.
+The last group, History, is collapsed until the user opens it: the ended tasks of this and earlier
+sessions (``tasks.history``), read only. Without the CFA4 database it says that it is not available.
 """
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from datetime import datetime
 from typing import Any
 
@@ -27,10 +35,11 @@ from PySide6.QtWidgets import QCheckBox, QHBoxLayout, QLabel, QToolButton, QTree
 
 from ..i18n import N_, fmt, tr
 from .export import format_eta
+from ..design import scale
 
 COLUMNS = (N_("Task"), N_("State"), N_("Details"), N_("Time left"), "")
 ACTION_COL = 4
-GROUPS = (("jobs", N_("Background jobs")), ("exports", N_("Exports")), ("queue", N_("Shared task queue")))
+GROUPS = (("decisions", N_("Waiting for your decision")), ("jobs", N_("Background jobs")), ("exports", N_("Exports")), ("queue", N_("Shared task queue")), ("history", N_("History")))
 TASK_STATES = {
     "scheduled": N_("Scheduled"),
     "queued": N_("Queued"),
@@ -43,14 +52,25 @@ TASK_STATES = {
     "failed": N_("Failed"),
     "cancelled": N_("Cancelled"),
     "decide": N_("Needs your decision"),
+    "interrupted": N_("Stopped with the engine"),
 }
 TASK_CLASSES = {"interactive": N_("Interactive"), "background": N_("Background"), "speculative": N_("Speculative"), "finalRender": N_("Final render")}
 EXPORT_STATES = {"ready": N_("Ready"), "encoding": N_("Encoding"), "done": N_("Done"), "failed": N_("Failed"), "cancelled": N_("Cancelled")}
 WAITING = "waiting"
 # the user's choices on a task that has not started (``tasks.decide``), e.g. after a missed start
 DECISIONS = (("runNow", N_("Run now"), "▶"), ("nextSlot", N_("Next slot"), "⏭"), ("cancel", N_("Cancel"), "✕"))
+# tasks that have not started can be moved within their class (``tasks.setPriority``)
+NOT_STARTED = ("scheduled", "queued", "waiting", "paused", "blocked")
+PRIORITIES = ("low", "normal", "high")
+PRIORITY_NOTES = {"low": N_("Low priority"), "high": N_("High priority")}
+# the panel's own actions of the decision rows: they show, they never decide
+SHOW_TASK = "panel.showTask"
+OPEN_APPROVAL = "panel.openApproval"
 POLL_MS = 1000
 MAX_ROWS = 500  # per source: what an engine sends is untrusted
+HISTORY_ROWS = 100
+HISTORY_EVERY = 10  # polls: the history changes only when a task ends
+HISTORY_GROUP = "taskManager.group.history"
 
 
 def _strings(value: Any) -> list[str]:
@@ -86,6 +106,24 @@ def _cancel(cmd: str, params: dict[str, Any]) -> list[tuple[str, str, str, str, 
     return [("cancel", tr("Cancel"), "✕", cmd, params)]
 
 
+NOT_PAUSABLE = N_("This job cannot be paused.")
+
+
+def _hold(job: dict[str, Any], paused: bool) -> list[tuple[str, str, str, str, dict[str, Any]]]:
+    """The pause or resume action of a job the engine can hold (``pausable``; ``render.pause`` /
+    ``render.resume``). A job the engine says it cannot hold (``pausable`` is ``False``) gets a
+    disabled Pause that carries the reason (empty command, ``{"disabled": reason}``), so the user
+    learns before the click, not from an error after it; an engine that does not tell gets none."""
+    pausable = job.get("pausable")
+    if pausable is False:
+        return [("pause", tr("Pause"), "⏸", "", {"disabled": tr(NOT_PAUSABLE)})]
+    if pausable is not True:
+        return []
+    if paused:
+        return [("resume", tr("Resume"), "▶", "render.resume", {"job": job.get("id")})]
+    return [("pause", tr("Pause"), "⏸", "render.pause", {"job": job.get("id")})]
+
+
 def job_rows(jobs: Any) -> list[dict[str, Any]]:
     """``jobs.list`` as rows."""
     out = []
@@ -103,10 +141,11 @@ def job_rows(jobs: Any) -> list[dict[str, Any]]:
             state = "cancelled" if err and "cancel" in err.lower() else "failed" if err else "succeeded"
             detail = "" if state == "cancelled" else err or ""
         else:
-            state = WAITING if waiting else "running"
+            paused = j.get("paused") is True
+            state = "paused" if paused else WAITING if waiting else "running"
             frac = min(1.0, max(0.0, _number(j.get("progress")) or 0.0))
             reasons = status.removeprefix("Waiting:").strip()
-            detail = reasons if waiting else f"{frac * 100:.0f} %" + (f" · {status}" if status else "")
+            detail = reasons if waiting and not paused else f"{frac * 100:.0f} %" + (f" · {status}" if status else "")
         eta = _number(j.get("etaSeconds"))
         out.append({
             "kind": "job",
@@ -116,7 +155,7 @@ def job_rows(jobs: Any) -> list[dict[str, Any]]:
             "detail": detail,
             "eta": format_eta(eta) if eta is not None and eta >= 0 and state == "running" else "",
             "finished": done,
-            "actions": [] if done else _cancel("jobs.cancel", {"job": jid}),
+            "actions": [] if done else _hold(j, state == "paused") + _cancel("jobs.cancel", {"job": jid}),
         })
     return out
 
@@ -147,8 +186,22 @@ def export_rows(result: Any) -> list[dict[str, Any]]:
     return out
 
 
+def _moves(task: dict[str, Any]) -> list[tuple[str, str, str, str, dict[str, Any]]]:
+    """"Move earlier" and "Move later" for a task that has not started."""
+    priority, version, tid = str(task.get("priority") or ""), task.get("version"), task.get("id")
+    if task.get("state") not in NOT_STARTED or priority not in PRIORITIES or type(version) is not int or not isinstance(tid, str):
+        return []
+    at = PRIORITIES.index(priority)
+    out = []
+    for key, label, icon, to in (("earlier", N_("Move earlier in the queue"), "▲", at + 1), ("later", N_("Move later in the queue"), "▼", at - 1)):
+        if 0 <= to < len(PRIORITIES):
+            out.append((key, tr(label), icon, "tasks.setPriority", {"id": tid, "version": version, "priority": PRIORITIES[to]}))
+    return out
+
+
 def task_rows(tasks: Any) -> list[dict[str, Any]]:
-    """``tasks.list`` as rows (read only: the jobs and exports above own their tasks)."""
+    """``tasks.list`` as rows: the jobs and exports above own their tasks, so here the user only
+    decides about a missed start and reorders what has not started."""
     out = []
     for t in (tasks if isinstance(tasks, list) else [])[:MAX_ROWS]:
         if not isinstance(t, dict):
@@ -171,6 +224,9 @@ def task_rows(tasks: Any) -> list[dict[str, Any]]:
             detail = fmt("Starts at {time}", time=at)
         else:
             detail = "; ".join(waiting_for) if waiting_for else asked
+        note = PRIORITY_NOTES.get(str(t.get("priority") or ""))
+        if note:
+            detail = " · ".join(p for p in (tr(note), detail) if p)
         out.append({
             "kind": "task",
             "id": t.get("id"),
@@ -179,8 +235,106 @@ def task_rows(tasks: Any) -> list[dict[str, Any]]:
             "detail": detail,
             "eta": "",
             "finished": state in ("succeeded", "failed", "cancelled"),
-            "actions": [(key, tr(label), icon, "tasks.decide", {"id": t["id"], "action": key}) for key, label, icon in DECISIONS if key in offered] if decide else [],
+            "actions": [(key, tr(label), icon, "tasks.decide", {"id": t["id"], "action": key}) for key, label, icon in DECISIONS if key in offered] if decide else _moves(t),
         })
+    return out
+
+
+def _note(rid: str, text: str) -> dict[str, Any]:
+    return {"kind": "history", "id": rid, "name": text, "state": "", "detail": "", "eta": "", "finished": True, "actions": []}
+
+
+def history_rows(result: Any) -> list[dict[str, Any]]:
+    """``tasks.history`` as rows, newest first (read only)."""
+    reply = result if isinstance(result, dict) else {}
+    items = reply.get("entries")
+    out = []
+    for t in (items if isinstance(items, list) else [])[:MAX_ROWS]:
+        if not isinstance(t, dict):
+            continue
+        error = t.get("error") if isinstance(t.get("error"), str) else ""
+        out.append({
+            "kind": "history",
+            "id": f"{t.get('session')}.{t.get('id')}",
+            "name": str(t.get("name") or t.get("id") or "")[:200],
+            "state": str(t.get("state") or ""),
+            "detail": " · ".join(p for p in (_when(t.get("updatedAt")), str(error)[:500]) if p),
+            "eta": "",
+            "finished": True,
+            "actions": [],
+        })
+    skipped = _number(reply.get("skipped"))
+    if skipped is not None and skipped >= 1:
+        out.append(_note("skipped", fmt("{n} unreadable records left out", n=int(skipped))))
+    return out or [_note("none", tr("No finished tasks yet."))]
+
+
+def resources_line(result: Any) -> str:
+    """``tasks.resources`` as one line; what cannot be read says "unknown", never 0."""
+    r = result if isinstance(result, dict) else None
+    if r is None:
+        return ""
+
+    def size(value: Any) -> str:
+        n = _number(value)
+        if n is None or n < 0:
+            return tr("unknown")
+        return fmt("{n} GiB", n=f"{n / (1 << 30):.1f}")
+
+    def cpus(value: Any) -> str:
+        n = _number(value)
+        return tr("unknown") if n is None or n < 0 else f"{n / 1000:g}"
+
+    parts = [
+        fmt("Free memory {free}, reserved {reserved}", free=size(r.get("ramFreeBytes")), reserved=size(r.get("ramReservedBytes"))),
+        fmt("Processors reserved {reserved} of {budget}", reserved=cpus(r.get("cpuReservedMilli")), budget=cpus(r.get("cpuBudgetMilli"))),
+    ]
+    gpus = r.get("gpus")
+    for g in (gpus if isinstance(gpus, list) else [])[:8]:
+        if isinstance(g, dict):
+            parts.append(fmt("{gpu}: free VRAM {free}, reserved {reserved}", gpu=str(g.get("node") or "GPU")[:40], free=size(g.get("vramFreeBytes")), reserved=size(g.get("vramReservedBytes"))))
+    return " · ".join(parts)
+
+
+def _open(rid: str, name: str, detail: str, cmd: str, params: dict[str, Any]) -> dict[str, Any]:
+    return {"kind": "decision", "id": rid, "name": name, "state": "decide", "detail": detail, "eta": "", "finished": False,
+            "actions": [("open", tr("Open"), "↗", cmd, params)]}
+
+
+def missed_rows(tasks: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """The tasks of ``task_rows`` that ask the user, as rows that lead to them."""
+    return [
+        _open(f"task.{t['id']}", t["name"], t["detail"], SHOW_TASK, {"id": t["id"]})
+        for t in tasks if t["state"] == "decide" and isinstance(t["id"], str)
+    ]
+
+
+def approval_rows(result: Any) -> list[dict[str, Any]]:
+    """``external.approval.list`` as rows; the approval window shows the details and decides."""
+    pending = result.get("pending") if isinstance(result, dict) else None
+    out = []
+    for p in (pending if isinstance(pending, list) else [])[:MAX_ROWS]:
+        if not isinstance(p, dict) or not isinstance(p.get("request_id"), str):
+            continue
+        who = str(p.get("provider_name") or p.get("provider") or "")[:100]
+        out.append(_open(f"external.{p['request_id']}", fmt("External request: {who}", who=who), str(p.get("host") or "")[:200], OPEN_APPROVAL, {"requestId": p["request_id"]}))
+    return out
+
+
+def ai_job_rows(result: Any) -> list[dict[str, Any]]:
+    """``ai.job.list`` as rows: the jobs with a step that waits for a person. There is no approval
+    window for them yet, so a row has no action."""
+    jobs = result.get("jobs") if isinstance(result, dict) else None
+    out = []
+    for j in (jobs if isinstance(jobs, list) else [])[:MAX_ROWS]:
+        if not isinstance(j, dict) or not isinstance(j.get("id"), str) or j.get("state") in ("succeeded", "failed", "cancelled"):
+            continue
+        pending = j.get("pendingApprovals")
+        steps = [n for n in (pending if isinstance(pending, list) else [])[:MAX_ROWS] if type(n) is int]
+        if not steps:
+            continue
+        row = _open(f"ai.{j['id']}", str(j.get("label") or j["id"])[:200], fmt("Steps waiting for approval: {steps}", steps=", ".join(map(str, steps[:20]))), "", {})
+        out.append({**row, "actions": []})
     return out
 
 
@@ -209,7 +363,13 @@ class TaskTree(QTreeWidget):
         offset = self.viewport().pos()
         for g in range(self.topLevelItemCount()):
             group = self.topLevelItem(g)
-            if group is None or not group.isExpanded():
+            if group is None:
+                continue
+            if group.data(0, Qt.ItemDataRole.UserRole) == HISTORY_GROUP:  # collapsed: a click opens it
+                rect = self.visualItemRect(group).intersected(self.viewport().rect())
+                if rect.isValid():
+                    out.append((HISTORY_GROUP, rect.translated(offset), "expanded" if group.isExpanded() else "collapsed"))
+            if not group.isExpanded():
                 continue
             for i in range(group.childCount()):
                 item = group.child(i)
@@ -226,18 +386,24 @@ class TaskManagerPanel(QWidget):
     """Window ▸ Task Manager."""
 
     command = Signal(str, dict)
+    open_approval = Signal(str)
 
     def __init__(self, engine: Any, parent: QWidget | None = None) -> None:
         super().__init__(parent)
         self.setObjectName("panel.TaskManager")
         self.engine = engine
         self.settings: QSettings | None = None
-        self.sources: dict[str, list[dict[str, Any]]] = {"jobs": [], "exports": [], "queue": []}
+        self.sources: dict[str, list[dict[str, Any]]] = {**{key: [] for key, _label in GROUPS}, "approvals": [], "ai": []}
+        self.polls = 0
         self.unavailable: dict[str, str] = {}
         self.pending: set[str] = set()
         self.summary = QLabel(tr("Nothing is running."), self)
         self.summary.setObjectName("taskManager.summary")
         self.summary.setWordWrap(True)
+        self.resources = QLabel(self)
+        self.resources.setObjectName("taskManager.resources")
+        self.resources.setWordWrap(True)
+        self.resources.setVisible(False)
         self.finished = QCheckBox(tr("Show finished"), self)
         self.finished.setObjectName("taskManager.showFinished")
         self.finished.toggled.connect(self._toggled)
@@ -252,14 +418,20 @@ class TaskManagerPanel(QWidget):
             item = QTreeWidgetItem([tr(label)])
             item.setData(0, Qt.ItemDataRole.UserRole, f"taskManager.group.{key}")
             self.tree.addTopLevelItem(item)
-            item.setExpanded(True)
+            item.setExpanded(key != "history")
             self.groups[key] = item
+        history = self.groups["history"]
+        history.setChildIndicatorPolicy(QTreeWidgetItem.ChildIndicatorPolicy.ShowIndicator)
+        self.tree.itemExpanded.connect(self._expanded)
+        self.tree.itemClicked.connect(self._clicked)
+        self.groups["decisions"].setHidden(True)  # only there when something waits
         top = QHBoxLayout()
         top.addWidget(self.summary, 1)
         top.addWidget(self.finished)
         layout = QVBoxLayout(self)
-        layout.setContentsMargins(8, 6, 8, 6)
+        layout.setContentsMargins(scale.px(8), scale.px(6), scale.px(8), scale.px(6))
         layout.addLayout(top)
+        layout.addWidget(self.resources)
         layout.addWidget(self.tree, 1)
         self.poll = QTimer(self)
         self.poll.setInterval(POLL_MS)
@@ -275,10 +447,19 @@ class TaskManagerPanel(QWidget):
             self.settings.setValue("panels/taskManager/showFinished", bool(on))
         self.redraw()
 
+    def _clicked(self, item: QTreeWidgetItem, _column: int) -> None:
+        if item is self.groups["history"]:
+            item.setExpanded(not item.isExpanded())
+
+    def _expanded(self, item: QTreeWidgetItem) -> None:
+        if item is self.groups["history"]:
+            self._read_history()
+
     # ----- reading the engine -----
     def watch(self, shown: bool) -> None:
         """Poll while the panel is open."""
         if shown:
+            self.polls = 0
             self.refresh()
             self.poll.start()
         else:
@@ -287,22 +468,43 @@ class TaskManagerPanel(QWidget):
     def refresh(self) -> None:
         if not getattr(self.engine, "running", False):
             return
-        for key, cmd, parse in (("jobs", "jobs.list", job_rows), ("exports", "export.queue.list", export_rows), ("queue", "tasks.list", task_rows)):
-            if key in self.pending:
-                continue  # one request per source at a time
-            self.pending.add(key)
-            self.engine.execute(
-                cmd,
-                {},
-                on_reply=lambda r, _b, key=key, parse=parse: self.set_source(key, parse(r)),
-                on_error=lambda m, key=key: self.set_unavailable(key, str(m)),
-            )
+        for key, cmd, parse in (("jobs", "jobs.list", job_rows), ("exports", "export.queue.list", export_rows), ("queue", "tasks.list", task_rows), ("approvals", "external.approval.list", approval_rows), ("ai", "ai.job.list", ai_job_rows)):
+            self._read(key, cmd, {}, parse)
+        if "resources" not in self.pending:
+            self.pending.add("resources")
+            self.engine.execute("tasks.resources", {}, on_reply=lambda r, _b: self.set_resources(r), on_error=lambda _m: self.set_resources(None))
+        if self.polls % HISTORY_EVERY == 0 and self.groups["history"].isExpanded():
+            self._read_history()
+        self.polls += 1
+
+    def _read_history(self) -> None:
+        if getattr(self.engine, "running", False):
+            self._read("history", "tasks.history", {"limit": HISTORY_ROWS}, history_rows)
+
+    def _read(self, key: str, cmd: str, params: dict[str, Any], parse: Callable[[Any], list[dict[str, Any]]]) -> None:
+        if key in self.pending:
+            return  # one request per source at a time
+        self.pending.add(key)
+        self.engine.execute(
+            cmd,
+            params,
+            on_reply=lambda r, _b: self.set_source(key, parse(r)),
+            on_error=lambda m: self.set_unavailable(key, str(m)),
+        )
 
     def set_source(self, key: str, rows: list[dict[str, Any]]) -> None:
         self.pending.discard(key)
         self.unavailable.pop(key, None)
         self.sources[key] = rows
         self.redraw()
+
+    def set_resources(self, result: Any) -> None:
+        """The header line; hidden when the engine does not report resources."""
+        self.pending.discard("resources")
+        text = resources_line(result)
+        self.resources.setText(text)
+        self.resources.setAccessibleDescription(text)
+        self.resources.setVisible(bool(text))
 
     def set_unavailable(self, key: str, message: str) -> None:
         self.pending.discard(key)
@@ -313,9 +515,11 @@ class TaskManagerPanel(QWidget):
     # ----- drawing -----
     def redraw(self) -> None:
         show_finished = self.finished.isChecked()
+        decisions = missed_rows(self.sources["queue"]) + self.sources["approvals"] + self.sources["ai"]
         for key, _label in GROUPS:
             group = self.groups[key]
-            rows = [r for r in self.sources[key] if show_finished or not r["finished"]]
+            source = decisions if key == "decisions" else self.sources[key]
+            rows = [r for r in source if show_finished or key == "history" or not r["finished"]]
             if key in self.unavailable:
                 note = tr("Not reported by this engine yet.") if key == "queue" else fmt("Not available: {why}", why=self.unavailable[key])
                 rows = [{"kind": key, "id": "unavailable", "name": note, "state": "", "detail": "", "eta": "", "finished": False, "actions": []}]
@@ -330,8 +534,9 @@ class TaskManagerPanel(QWidget):
                 item = group.child(i)
                 if item is not None:
                     self._fill(item, r)
-            live = sum(1 for r in self.sources[key] if not r["finished"])
+            live = sum(1 for r in source if not r["finished"])
             group.setText(1, fmt("{n} active", n=live) if live else "")
+        self.groups["decisions"].setHidden(not decisions)
         self.summary.setText(summary(self.sources["jobs"] + self.sources["exports"]))
         self.summary.setAccessibleDescription(self.summary.text())
 
@@ -347,14 +552,15 @@ class TaskManagerPanel(QWidget):
             if current is not None:
                 self.tree.removeItemWidget(item, ACTION_COL)
             return
-        signature = f"{key}:" + ",".join(a[0] for a in actions)
+        # the parameters too: a button must send the task's current version
+        signature = f"{key}:" + ",".join(f"{a[0]}={a[4]}" for a in actions)
         if current is not None and current.property("signature") == signature:
             return
         cell = QWidget()
         cell.setProperty("signature", signature)
         lay = QHBoxLayout(cell)
         lay.setContentsMargins(0, 0, 0, 0)
-        lay.setSpacing(2)
+        lay.setSpacing(scale.px(2))
         for akey, label, icon, cmd, params in actions:
             b = QToolButton(cell)
             b.setObjectName(f"{key}.{akey}")
@@ -362,11 +568,34 @@ class TaskManagerPanel(QWidget):
             b.setAutoRaise(True)
             b.setToolTip(label)
             b.setAccessibleName(f"{label}: {r['name']}")
-            b.clicked.connect(lambda _c=False, cmd=cmd, params=params: self._act(cmd, params))
+            if not cmd:
+                # an action the engine says is not possible: shown disabled, with the reason
+                reason = str(params.get("disabled") or "")
+                b.setEnabled(False)
+                b.setToolTip(f"{label}: {reason}" if reason else label)
+                b.setAccessibleDescription(reason)
+            else:
+                b.clicked.connect(lambda _c=False, cmd=cmd, params=params: self._act(cmd, params))
             lay.addWidget(b)
         lay.addStretch(1)
         self.tree.setItemWidget(item, ACTION_COL, cell)
 
+    def _show_task(self, task_id: Any) -> None:
+        """Scroll to the task's row, where its decision buttons are."""
+        queue = self.groups["queue"]
+        queue.setExpanded(True)
+        for i in range(queue.childCount()):
+            item = queue.child(i)
+            if item is not None and item.data(0, Qt.ItemDataRole.UserRole) == f"taskManager.task.{task_id}":
+                self.tree.setCurrentItem(item)
+                self.tree.scrollToItem(item)
+
     def _act(self, cmd: str, params: dict[str, Any]) -> None:
+        if cmd == SHOW_TASK:
+            self._show_task(params.get("id"))
+            return
+        if cmd == OPEN_APPROVAL:
+            self.open_approval.emit(str(params.get("requestId") or ""))
+            return
         self.command.emit(cmd, dict(params))
         QTimer.singleShot(150, self.refresh)

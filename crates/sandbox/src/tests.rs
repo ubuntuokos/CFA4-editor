@@ -78,6 +78,18 @@ fn profiles_follow_plan_table() {
     assert!(mc.covers(&PathBuf::from("/tmp/m.safetensors")) && !mc.covers(&PathBuf::from("/tmp/other")), "only the output file");
     assert!(p(ProcessKind::PluginHost).write.is_empty());
 
+    // agent host (AI job tools): no network, no program start, reads the project, writes cache and
+    // runtime only (CFA4-AI-JOBS-001 D5)
+    let c2 = Context { runtime_dir: Some(PathBuf::from("/run/user/1000")), font_dirs: vec![PathBuf::from("/home/u/.fonts")], ..c.clone() };
+    let ah = Profile::for_process(ProcessKind::AgentHost, &c2);
+    assert_eq!(ah.network, Network::None);
+    assert!(ah.exec.is_empty() && ah.outputs.is_empty() && ah.devices.is_empty() && !ah.gpu);
+    assert_eq!(ah.read, vec![PathBuf::from("/opt/cfa4"), PathBuf::from("/work/film"), PathBuf::from("/media/rushes"), PathBuf::from("/home/u/.fonts")]);
+    assert_eq!(ah.write, vec![PathBuf::from("/home/u/.cache/cfa4"), PathBuf::from("/run/user/1000")]);
+    assert!(ah.covers(&PathBuf::from("/work/film/a.fcproj")) && !ah.write.contains(&PathBuf::from("/work/film")), "the project is read-only");
+    assert_eq!(ProcessKind::AgentHost.id(), "agentHost");
+    assert_eq!(ProcessKind::AgentHost.label(), "Agent host (AI job tools)");
+
     // only the studio host goes out to the network
     for k in ProcessKind::ALL {
         let any = p(k).network == Network::Any;
@@ -238,4 +250,14 @@ fn socket_rules_follow_the_network() {
     assert_eq!(n(Network::Loopback { ports: vec![9876] }), 1 + 2 * 2, "packet + IPv4/IPv6 x datagram/raw");
     assert_eq!(n(Network::Outbound { ports: vec![443] }), 1 + 2, "packet + IPv4/IPv6 raw");
     assert_eq!(n(Network::Any), 0);
+}
+
+#[test]
+fn the_provider_host_gets_its_ports_and_its_socket_directory_only() {
+    let ctx = Context { project_dirs: vec!["/p".into()], runtime_dir: Some("/run/x".into()), loopback_ports: vec![11434], ..Context::default() };
+    let p = Profile::for_process(ProcessKind::ProviderHost, &ctx);
+    assert!(matches!(&p.network, Network::Loopback { ports } if ports == &[11434]));
+    assert!(p.covers(std::path::Path::new("/run/x/provider.sock")));
+    assert!(!p.covers(std::path::Path::new("/p/project.fcproj")));
+    assert!(p.exec.is_empty());
 }

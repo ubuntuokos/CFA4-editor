@@ -22,6 +22,7 @@ from PySide6.QtWidgets import (
     QCheckBox,
     QComboBox,
     QDialog,
+    QFileDialog,
     QFormLayout,
     QHBoxLayout,
     QHeaderView,
@@ -38,8 +39,12 @@ from PySide6.QtWidgets import (
 )
 
 from ..engine import EngineClient
+from .qc_profiles import ProfilePicker
 from ..i18n import N_, fmt, tr
 from ..timecode import TICKS_PER_SECOND
+from ..design import content_panels as CP
+from ..design import scale
+from ..interaction.spin import CalcSpinBox
 
 JOB_POLL_MS = 400
 FRAME_WIDTH = 640  # the engine's thumbnail limit
@@ -54,7 +59,7 @@ QUESTION_TEXTS = (
     N_("Is there audible distortion?"),
     N_("Is there unwanted noise?"),
 )
-COLORS = {"PASS": "#3a9a50", "WARN": "#c8961e", "FAIL": "#c83c3c", "INCOMPLETE": "#7a7a7a", "NOT_RUN": "#7a7a7a"}
+COLORS = {"PASS": CP.QC_PASS, "WARN": CP.QC_WARN, "FAIL": CP.QC_FAIL, "INCOMPLETE": CP.QC_NONE, "NOT_RUN": CP.QC_NONE}
 
 
 def value_text(check: dict[str, Any]) -> str:
@@ -188,10 +193,11 @@ class QcDialog(QDialog):
         self.profile_label.setObjectName("qc.profile")
         self.reasons = QListWidget(self)
         self.reasons.setObjectName("qc.reasons")
-        self.reasons.setMaximumHeight(110)
+        self.reasons.setMaximumHeight(scale.px(110))
         self.run_button = QPushButton(tr("Check Now"), self)
         self.run_button.setObjectName("qc.run")
         self.run_button.clicked.connect(self.run_check)
+        self.profile_picker = ProfilePicker(engine, "qc.profilePicker", parent=self)
 
         # automatic results
         self.checks = QTableWidget(0, 5, self)
@@ -298,12 +304,40 @@ class QcDialog(QDialog):
         sb.addWidget(self.save_button)
         rv.addLayout(sb)
 
+        # calibration noise (SMPTE ST 2095-1) written to a WAV file: needs no checked file
+        noise = QWidget(self)
+        nv = QFormLayout(noise)
+        self.noise_rate = QComboBox(noise)
+        self.noise_rate.setObjectName("qc.noiseRate")
+        self.noise_rate.addItem("48 kHz", 48_000)
+        self.noise_rate.addItem("96 kHz", 96_000)
+        self.noise_channels = CalcSpinBox(noise)
+        self.noise_channels.setObjectName("qc.noiseChannels")
+        self.noise_channels.setRange(1, 64)
+        self.noise_channels.setValue(2)
+        self.noise_seconds = CalcSpinBox(noise)
+        self.noise_seconds.setObjectName("qc.noiseSeconds")
+        self.noise_seconds.setRange(1, 600)
+        self.noise_seconds.setValue(20)
+        self.noise_seconds.setSuffix(" s")
+        self.noise_create = QPushButton(tr("Create Calibration Noise…"), noise)
+        self.noise_create.setObjectName("qc.noiseCreate")
+        self.noise_create.clicked.connect(self.create_noise)
+        note = QLabel(tr("SMPTE ST 2095-1 band-limited pink noise, about -21.5 dBFS RMS, written as a 24-bit WAV file."), noise)
+        note.setWordWrap(True)
+        nv.addRow(note)
+        nv.addRow(tr("Sample rate"), self.noise_rate)
+        nv.addRow(tr("Channels"), self.noise_channels)
+        nv.addRow(tr("Length"), self.noise_seconds)
+        nv.addRow(self.noise_create)
+
         self.tabs = QTabWidget(self)
         self.tabs.setObjectName("qc.tabs")
         self.tabs.addTab(auto, tr("Automatic Checks"))
         self.tabs.addTab(sheet_page, tr("Contact Sheet"))
         self.tabs.addTab(review, tr("Human Review"))
         self.tabs.addTab(frame_page, tr("Frame"))
+        self.tabs.addTab(noise, tr("Calibration Noise"))
 
         self.message = QLabel(self)
         self.message.setObjectName("qc.message")
@@ -317,6 +351,7 @@ class QcDialog(QDialog):
         head.addWidget(self.run_button)
         layout = QVBoxLayout(self)
         layout.addWidget(self.file_label)
+        layout.addWidget(self.profile_picker)
         layout.addLayout(head)
         layout.addWidget(self.profile_label)
         layout.addWidget(self.reasons)
@@ -402,9 +437,34 @@ class QcDialog(QDialog):
             self._run_failed(tr("The engine is not running."))
             return
         params: dict[str, Any] = {"queueItem": self.queue_item} if self.queue_item is not None else {"path": self.media}
+        if self.profile_picker.current_id():
+            params["profile"] = self.profile_picker.current_id()
         self.run_button.setEnabled(False)
         self.verdict.setText(tr("Checking…"))
         self.engine.execute("qc.run", params, on_reply=self._current(self._on_started), on_error=self._current(self._run_failed))
+
+    def create_noise(self) -> None:
+        """``qc.generateCalibrationNoise``: asks for a WAV file name, then the engine writes the noise."""
+        if not self.engine.running:
+            self.message.setText(tr("The engine is not running."))
+            return
+        path, _filter = QFileDialog.getSaveFileName(self, tr("Create Calibration Noise"), "", "WAV (*.wav)")
+        if not path:
+            return
+        if not path.lower().endswith(".wav"):
+            path += ".wav"
+        params = {"path": path, "rate": self.noise_rate.currentData(), "channels": self.noise_channels.value(), "seconds": self.noise_seconds.value(), "overwrite": True}
+        self.noise_create.setEnabled(False)
+        self.engine.execute("qc.generateCalibrationNoise", params, on_reply=self._noise_done, on_error=self._noise_failed)
+
+    def _noise_done(self, result: Any, _b: bytes | None) -> None:
+        self.noise_create.setEnabled(True)
+        path = result.get("path") if isinstance(result, dict) else ""
+        self.message.setText(fmt(tr("Calibration noise written to {path}."), path=path))
+
+    def _noise_failed(self, message: str) -> None:
+        self.noise_create.setEnabled(True)
+        self.message.setText(message)
 
     def _on_started(self, result: Any, _b: bytes | None) -> None:
         job = result.get("job") if isinstance(result, dict) else None
@@ -452,7 +512,7 @@ class QcDialog(QDialog):
         self.save_button.setEnabled(True)
         verdict = str(result.get("verdict") or "")
         self.verdict.setText(tr(VERDICTS.get(verdict, verdict)))
-        self.verdict.setStyleSheet(f"font-weight: bold; color: {COLORS.get(verdict, '#7a7a7a')};")
+        self.verdict.setStyleSheet(f"font-weight: bold; color: {COLORS.get(verdict, CP.QC_NONE)};")
         profile = self.report.get("profile") or {}
         self.profile_label.setText(fmt("Profile: {id} v{version}", id=profile.get("id", ""), version=profile.get("version", "")))
         self.reasons.clear()
@@ -476,8 +536,8 @@ class QcDialog(QDialog):
             for col, text in enumerate((str(c.get("id") or ""), tr(STATUSES.get(status, status)), value_text(c), bounds_text(c), note)):
                 cell = QTableWidgetItem(text)
                 if col == 1:
-                    cell.setForeground(Qt.GlobalColor.white)
-                    cell.setBackground(QColor(COLORS.get(status, "#7a7a7a")))
+                    cell.setForeground(QColor(CP.WHITE))
+                    cell.setBackground(QColor(COLORS.get(status, CP.QC_NONE)))
                 if col == 4:
                     cell.setToolTip(note)
                 self.checks.setItem(row, col, cell)
@@ -655,10 +715,10 @@ class QcDialog(QDialog):
             description = text(row, 0)
             if not description:
                 continue
-            combo = self.findings.cellWidget(row, 1)
+            severity = self.findings.cellWidget(row, 1)
             finding: dict[str, Any] = {
                 "description": description,
-                "severity": combo.currentData() if isinstance(combo, QComboBox) else "minor",
+                "severity": severity.currentData() if isinstance(severity, QComboBox) else "minor",
                 "note": text(row, 3),
             }
             pos = parse_position(text(row, 2), rate)

@@ -1,4 +1,4 @@
-//! Frame ABI v0 side data (CFA4-RENDER-INTEGRATION-PLAN-001 phase C0, `docs/audit/render-c0/`).
+//! Frame ABI v0 side data (CFA4-RENDER-INTEGRATION-PLAN-001 phase C0, `CFA4-Plans docs/plans/CFA4-RENDER-INTEGRATION-PLAN-001/render-c0/`).
 //!
 //! The fields the contract needs beyond [`crate::VideoFrame`]: the source the frame came from, a
 //! display rotation, HDR static metadata and where the pixels live. They travel *next to* the
@@ -76,13 +76,32 @@ pub struct FrameSideData {
     /// Which source (media item, clip or generator) the frame was made from.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub source: Option<String>,
+    /// The source timecode of the frame (`HH:MM:SS:FF`, or `HH:MM:SS;FF` for drop-frame), kept as the
+    /// text the source carries so that a proxy frame maps back to its original (C0 spec 0.2, an
+    /// optional addition, same shape as `MatteFrame::timecode`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub timecode: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub rotation: Option<Rotation>,
     /// SMPTE ST 2086 / CTA-861.3 static metadata (the existing colour crate type).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub hdr: Option<HdrMetadata>,
+    /// Per-picture dynamic HDR metadata, kept as the bytes the stream carries so that a cut, a copy or
+    /// a re-export can hand it on unchanged. Absent unless the source has some (C0 spec 0.2, an
+    /// optional addition: a peer that does not know the field never sees it).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub dynamic_hdr: Option<DynamicHdr>,
     #[serde(default)]
     pub residency: Residency,
+}
+
+/// Dynamic HDR metadata of one picture.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(tag = "kind", rename_all = "camelCase")]
+pub enum DynamicHdr {
+    /// HDR Vivid (T/UWA 005): the `user_data_registered_itu_t_t35` payload without the country
+    /// code byte, i.e. what `cfa4_hdrvivid::T35Payload::parse` reads and `write` produces.
+    HdrVivid { payload: Vec<u8> },
 }
 
 impl FrameSideData {
@@ -147,8 +166,10 @@ mod tests {
         assert_eq!(serde_json::to_string(&FrameSideData::default()).unwrap(), r#"{"residency":{"kind":"cpu"}}"#);
         let s = FrameSideData {
             source: Some("clip-3".into()),
+            timecode: None,
             rotation: Some(Rotation::Cw90),
             hdr: Some(HdrMetadata { max_cll: Some(1000.0), ..Default::default() }),
+            dynamic_hdr: None,
             residency: Residency::Gpu { device: "card0".into(), fence: Some(7) },
         };
         let j = serde_json::to_string(&s).unwrap();
@@ -159,5 +180,15 @@ mod tests {
         assert_eq!(serde_json::from_str::<FrameSideData>(&j).unwrap(), s);
         // an old reader's JSON without any field is "nothing signalled"
         assert_eq!(serde_json::from_str::<FrameSideData>("{}").unwrap(), FrameSideData::default());
+    }
+
+    #[test]
+    fn dynamic_hdr_is_optional_and_round_trips() {
+        let s = FrameSideData { dynamic_hdr: Some(DynamicHdr::HdrVivid { payload: vec![0, 4, 0, 5, 1] }), ..Default::default() };
+        let j = serde_json::to_string(&s).unwrap();
+        assert_eq!(j, r#"{"dynamicHdr":{"kind":"hdrVivid","payload":[0,4,0,5,1]},"residency":{"kind":"cpu"}}"#);
+        assert_eq!(serde_json::from_str::<FrameSideData>(&j).unwrap(), s);
+        // nothing signalled stays off the wire, so a peer that does not know the field is unaffected
+        assert!(!serde_json::to_string(&FrameSideData::default()).unwrap().contains("dynamicHdr"));
     }
 }

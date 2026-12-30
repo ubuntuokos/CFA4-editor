@@ -51,6 +51,11 @@ pub(crate) fn load_profile(cmd: &str, arg: Option<&str>) -> Result<Profile> {
     Profile::builtin(arg).ok_or_else(|| bad(cmd, format!("no profile `{arg}` (built-in: {}; or a .json profile file)", profile::BUILTIN.join(", "))))
 }
 
+/// The English title of a catalogue rule, `None` for an id the catalogue does not know.
+fn rule_title(id: &str) -> Option<&'static str> {
+    cfa4_dcp_validate::rules::RULES.iter().find(|r| r.id == id).map(|r| r.title)
+}
+
 fn profile_json(p: &Profile) -> Value {
     let required = p.rules.iter().filter(|r| r.required).count();
     json!({
@@ -58,7 +63,8 @@ fn profile_json(p: &Profile) -> Value {
         "version": p.version,
         "title": p.title,
         "standard": p.standard,
-        "rules": p.rules.iter().map(|r| json!({"rule": r.rule, "required": r.required})).collect::<Vec<_>>(),
+        // the title is the catalogue's English text: the Qt window translates it (i18n/*.tsv)
+        "rules": p.rules.iter().map(|r| json!({"rule": r.rule, "required": r.required, "title": rule_title(&r.rule)})).collect::<Vec<_>>(),
         "required": required,
         "optional": p.rules.len() - required,
     })
@@ -91,11 +97,48 @@ fn validate(s: &mut Session, p: &Value) -> Result<Value> {
     let root = str_p(p, "root").ok_or_else(|| bad(cmd, "need `root` (the DCP folder)"))?.to_string();
     let wait = bool_p(p, "wait").unwrap_or(false);
     let profile = load_profile(cmd, str_p(p, "profile"))?;
-    start(s, cmd, root, profile, wait, None)
+    let kdm = kdm_args(cmd, p)?;
+    start_with(s, cmd, root, profile, kdm, wait, None)
+}
+
+/// The Key Delivery Messages of a `dcp.validate` call (DCP-32): their files, the target device
+/// certificate and the time the validity windows are checked at. No private key is ever taken.
+#[derive(Default)]
+pub(crate) struct KdmArgs {
+    kdms: Vec<std::path::PathBuf>,
+    recipient: Option<std::path::PathBuf>,
+    at: Option<chrono::DateTime<chrono::Utc>>,
+}
+
+fn kdm_args(cmd: &str, p: &Value) -> Result<KdmArgs> {
+    let mut out = KdmArgs::default();
+    match p.get("kdm") {
+        None | Some(Value::Null) => {}
+        Some(Value::String(one)) => out.kdms.push(one.into()),
+        Some(Value::Array(list)) => {
+            for v in list {
+                out.kdms.push(v.as_str().ok_or_else(|| bad(cmd, "`kdm` is a path or a list of paths"))?.into());
+            }
+        }
+        Some(_) => return Err(bad(cmd, "`kdm` is a path or a list of paths")),
+    }
+    out.recipient = str_p(p, "recipientCertificate").map(Into::into);
+    if let Some(at) = str_p(p, "at") {
+        let t = chrono::DateTime::parse_from_rfc3339(at).map_err(|_| bad(cmd, format!("`at` {at:?} is not an RFC 3339 time (2026-12-28T10:00:00Z)")))?;
+        out.at = Some(t.with_timezone(&chrono::Utc));
+    }
+    if out.kdms.len() > 64 {
+        return Err(bad(cmd, "at most 64 KDMs per validation"));
+    }
+    Ok(out)
 }
 
 /// Start the validation job of `root`; `queue_item` is the queued export it follows.
 pub(crate) fn start(s: &mut Session, cmd: &str, root: String, profile: Profile, wait: bool, queue_item: Option<u64>) -> Result<Value> {
+    start_with(s, cmd, root, profile, KdmArgs::default(), wait, queue_item)
+}
+
+fn start_with(s: &mut Session, cmd: &str, root: String, profile: Profile, kdm: KdmArgs, wait: bool, queue_item: Option<u64>) -> Result<Value> {
     if !std::path::Path::new(&root).is_dir() {
         return Err(bad(cmd, format!("{root}: not a folder")));
     }
@@ -109,7 +152,8 @@ pub(crate) fn start(s: &mut Session, cmd: &str, root: String, profile: Profile, 
     *lock(&job.progress.status) = format!("Validating {name} ({})", profile.id);
     let outcome: Outcome = Arc::default();
     let (prog, res, out) = (job.progress.clone(), job.result.clone(), outcome.clone());
-    let request = ValidationRequest::new(root.clone(), profile);
+    let mut request = ValidationRequest::new(root.clone(), profile);
+    (request.kdms, request.recipient_certificate, request.at) = (kdm.kdms, kdm.recipient, kdm.at);
     let run = move || {
         let t0 = web_time::Instant::now();
         let control = ValidationControl::new();
@@ -281,7 +325,12 @@ fn spec(id: &'static str, label: &'static str, params: &'static str, run: Run) -
 
 pub(crate) fn commands() -> Vec<CommandSpec> {
     vec![
-        spec("dcp.validate", "Validate DCP Package", r#"{"root":str,"profile":str?,"wait":bool=false}"#, validate),
+        spec(
+            "dcp.validate",
+            "Validate DCP Package",
+            r#"{"root":str,"profile":str?,"kdm":str|[str]?,"recipientCertificate":str?,"at":str?,"wait":bool=false}"#,
+            validate,
+        ),
         spec("dcp.validate.profiles", "List DCP Validation Profiles", "{}", profiles),
         spec("dcp.validate.report", "Get DCP Validation Report", r#"{"root":str}"#, report_get),
         spec("dcp.repair.plan", "Plan DCP Repairs", r#"{"root":str}"#, repair_plan),

@@ -647,6 +647,9 @@ pub struct ExportMetadata {
     pub copyright: String,
     pub description: String,
     pub comment: String,
+    /// Path of a JPEG or PNG picture written as the file's cover art (MP4, MOV and M4A; Kdenlive plan
+    /// KDN-15). Empty: none.
+    pub cover: String,
 }
 
 impl ExportMetadata {
@@ -885,7 +888,7 @@ impl ExportSettings {
         let px = r.width as f64 * r.height as f64;
         let video_bps = match self.video_format() {
             Format::Aac => 0.0,
-            Format::H264 | Format::Hevc | Format::Av1 | Format::WebM | Format::Hls | Format::Mpeg2 => r.target_kbps as f64 * 1000.0,
+            Format::H264 | Format::Hevc | Format::Vvc | Format::Av1 | Format::WebM | Format::Hls | Format::Mpeg2 => r.target_kbps as f64 * 1000.0,
             Format::ProRes => crate::prores_profile(&self.prores_profile).nominal_mbps_1080p30() * 1e6 * px / (1920.0 * 1080.0) * fps / 29.97,
             Format::DnxHr if crate::dnx_profile(&self.dnx_profile).hd_raster().is_some() => {
                 // DNxHD: a fixed frame size per ID
@@ -1054,6 +1057,15 @@ impl ExportSettings {
                     };
                     v += &format!(", keyframe every {} frames", r.keyint);
                 }
+                Format::Vvc => {
+                    v += &format!(", VVC Main 10 (VVenC), {}", self.bitrate_mode.label());
+                    v += &match self.bitrate_mode {
+                        BitrateMode::Cbr => format!(", {}", mbps(r.target_kbps)),
+                        BitrateMode::Crf => format!(" {}", self.crf),
+                        _ => format!(", Target {}", mbps(r.target_kbps)),
+                    };
+                    v += &format!(", keyframe every {} frames", r.keyint);
+                }
                 Format::Mpeg2 => {
                     v += if self.mpeg2_422 { ", MPEG-2 4:2:2 Profile" } else { ", MPEG-2 Main Profile 4:2:0" };
                     v += &match self.mpeg2_quantizer {
@@ -1106,7 +1118,14 @@ impl ExportSettings {
                     v += &format!(", {}", crate::cineform_label(f, crate::cineform_quality(&self.cineform_quality)))
                 }
                 Format::Mjpeg | Format::JpegSequence => v += &format!(", quality {}", self.quality),
-                Format::Dv => v += if crate::dv_out::dv_profile(&self.dv_profile) == cfa4_dv::Format::Dvcpro25 { ", DVCPRO 25" } else { ", DV" },
+                Format::Dv => {
+                    v += match crate::dv_out::dv_profile(&self.dv_profile) {
+                        cfa4_dv::Format::Dvcpro25 => ", DVCPRO 25",
+                        cfa4_dv::Format::Dvcpro50 => ", DVCPRO 50",
+                        cfa4_dv::Format::DvcproHd => ", DVCPRO HD",
+                        cfa4_dv::Format::Dv25 => ", DV",
+                    }
+                }
                 Format::DpxSequence => v += &format!(", {}-bit RGB{}", self.dpx_bit_depth, if self.keeps_alpha() { "A" } else { "" }),
                 Format::Dcp => {
                     let res = if crate::DcpResolution::of(self) == crate::DcpResolution::FourK { "4K" } else { "2K" };
@@ -1156,7 +1175,7 @@ impl ExportSettings {
         };
         let container = match self.format {
             Format::H264 | Format::Hevc if self.multiplexer == Multiplexer::Mov => "QuickTime",
-            Format::H264 | Format::Hevc | Format::Av1 => "MP4",
+            Format::H264 | Format::Hevc | Format::Vvc | Format::Av1 => "MP4",
             Format::Hls => "fragmented MP4 segments",
             Format::ProRes | Format::DnxHr | Format::Apv | Format::Cineform | Format::Mjpeg => "QuickTime",
             Format::Dv => match crate::dv_out::container(self) {

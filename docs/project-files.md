@@ -53,7 +53,16 @@ writing them is `crates/format` (`cfa4-format`); the engine's `file.*` commands 
 | 11 | M3.11 | search bins (`project.search_bins`), Flash Cue markers, Project Settings safe areas, capture format and scratch disks; no-op step |
 | 12 | M10.7 | graphics design data: `TrackItem::graphic` (roll / crawl, responsive time, template link), `EffectInstance::layer` (layer uid, per-character styles, responsive pins), `project.source_graphics`; no-op step |
 | 13 | Multi-stream audio | `MediaInfo::audio_streams` and `TrackItem::audio_stream`; older `audio` objects load as stream zero, missing clip indices default to zero; no-op step |
-| 18 | CFA4-VIDEO-EXTERNAL-SOURCES-001 F1 | external-source records (`project.external`: where imported data came from, per project item; `ExternalRecord` in `cfa4-project`, repaired on load); no-op step. The table stops at v13 (rows 14–17 are missing: a separate documentation fix, plan V-14) |
+| 14 | Text to Speech | narrations (`project.narrations`: the script and voice settings each generated WAV item was made from); no-op step |
+| 15 | Project Notes | project notes (`project.notes`, plain text kept with the project); no-op step |
+| 16 | CFA4-LIVE-STUDIO-001 S1 | the live studio's scenes and sources (`project.studio`); no-op step |
+| 17 | Object Mask | tracked objects (`project.objects`: object tracks per media item, media time); no-op step |
+| 18 | CFA4-VIDEO-EXTERNAL-SOURCES-001 F1 | external-source records (`project.external`: where imported data came from, per project item; `ExternalRecord` in `cfa4-project`, repaired on load); no-op step. Rows 14–17 were added later (plan V-14); rows from v19 to v21 are still missing |
+| 22 | CFA4-THREEJS-PLAN-001 G2 | scene core on `project.scene3d`: cameras, lights, nodes, Tick keyframes, viewport, stable UUIDs next to existing `u64` asset ids. v19 assets without a UUID receive a stable one on load. Older builds refuse v22 rather than dropping the new fields |
+| 25 | CFA4-AGENTIC-INTELLIGENCE-001 E1 | stable project identity (`project.project_uuid`, see [ADR 0024](adr/ADR-0024-project-identity.md)): new projects get it at creation, older files at their first save; Save As to another file, Save a Copy and exported projects get a new one; templates have none; no-op step |
+| 34 | CFA4-BUI-ADAPTATION-001 C2 | multi-stop gradient fills of graphic layers (`gradient_stops`); no-op step: older files keep their two-colour ramp. Older builds refuse v34 rather than drawing the gradient with two colours |
+
+**Schema owner (owner decision, István, 2026-12-23):** the `.fcproj` schema (`crates/format`, `crates/project`) is owned by the CFA4-editor merge host. Every schema bump is coordinated through a `Gazda: …` issue, and a version number is assigned only after the earlier schema PRs have merged, so migrations never collide (the next free version, with the host's approval).
 
 ### Migrations
 
@@ -383,6 +392,14 @@ Create Proxies dialog ids: `proxies.preset.<id>`, `proxies.destination`, `proxie
 `proxies.ok`, `proxies.cancel`. Monitor button: `program.transport.media.toggleProxies` (and
 `source.…`). It is lit while proxies are on.
 
+### Layered stills (PSD, OpenRaster)
+
+`file.import {paths, layered: "merged"|"layers"}` (default `merged`). `merged` imports the picture
+stored in the file; `layers` builds one sequence of the canvas size with a track per layer (the
+bottom layer on V1) and a nested sequence per group. `file.layeredInfo {paths}` answers
+`{files: [{path, layers}]}` for the `.psd` / `.ora` paths; the Qt6 window uses it and asks when a
+file has more than one layer. What does not come through is listed in the Import Report.
+
 ### Ingest settings
 
 `project.ingestSettings {enabled, action: copy|transcode|createProxies|copyAndCreateProxies,
@@ -477,3 +494,34 @@ description is taken are left out of the list. Commands: `sequenceProfiles.list`
 `sequenceProfiles.apply {description, scaleMotion?}`, which sets the active sequence's frame size,
 pixel aspect and frame rate in one undo step and lists in `notApplied` what CFA4 sequences can't
 take yet (`interlaced`, `spherical`).
+
+Two optional fields, `"sampleRate"` (whole Hz, 8000 to 384000) and `"workingSpace"` (`rec709`,
+`rec2100-pq` or `rec2100-hlg`), make a profile also set the audio sample rate and the working colour
+space; a profile without them leaves the sequence's own values alone, as do all built-in profiles.
+A profile that has either field is written as `"version": 2`; one that has neither stays
+`"version": 1`, so older builds keep reading it. A version 1 file or bundle never has the fields: if
+one is present anyway it is ignored. A value outside the range, a colour space CFA4 does not know,
+or a wrong type makes the profile invalid and it is skipped like any other bad profile. The New
+Sequence dialog fills in the rate and colour space of the picked profile, and what the dialog shows
+when OK is pressed is what the new sequence gets.
+
+Sharing: `sequenceProfiles.export {path, descriptions?, overwrite?}` writes the user's own profiles
+(or the named ones, built-in included) as one bundle,
+`{"format": "cfa4.sequence-profiles", "version": 1 or 2, "profiles": [{…}, …]}` (the version is 2 when any entry uses the two optional fields; each entry as in the
+file above, without `format` and `version`), and refuses to replace an existing file unless
+`overwrite` is true. `sequenceProfiles.import {path, onConflict?}` reads a bundle or a single
+`cfa4.sequence-profile` file (at most 2 MiB, at most 2048 profiles) and never overwrites: a profile
+whose description is taken is skipped (`onConflict: "skip"`, the default) or saved as
+“… (imported)”, “… (imported 2)”, … (`"rename"`). The reply lists `imported`, `skipped` and `failed`
+(a bad profile in a bundle is refused on its own; the others still come in). The Sequence Profiles
+dialog has Import… and Export… buttons for both.
+
+The built-in list (`builtin_profiles()`) holds the common delivery formats, all with square pixels
+unless noted: HD 1080p and UHD 2160p at 23.976, 24, 25, 29.97, 30, 50, 59.94 and 60 fps; HD 720p at
+25, 29.97, 50 and 59.94 fps; DCI 2K Flat (1998×1080), DCI 2K Scope (2048×858) and DCI 4K Full
+(4096×2160) at 24 fps; vertical 1080×1920 and square 1080×1080 at 30 fps; SD PAL and NTSC 16:9
+(non-square pixels, flagged `interlaced`); and 360° equirectangular 4K and 8K (flagged `spherical`).
+The NTSC-family rates are exact fractions
+(`24000/1001`, `30000/1001`, `60000/1001`), never rounded decimals. A user file with
+`version` above the one this build reads, or any unreadable, oversized (over 64 KiB) or malformed
+file, is skipped without an error dialog; it is never rewritten or deleted.

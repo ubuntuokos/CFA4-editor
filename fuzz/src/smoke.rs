@@ -76,6 +76,8 @@ fn builtin_seeds(target: &str) -> Vec<Vec<u8>> {
         "isobmff" | "heif" => &[b"\0\0\0\x18ftypisom\0\0\x02\0isomiso2\0\0\0\x08moov", b"\0\0\0\x18ftypheic\0\0\0\0mif1heic\0\0\0\x08meta"],
         "matroska" => &[b"\x1a\x45\xdf\xa3\x9f\x42\x86\x81\x01\x42\x82\x88matroska\x18\x53\x80\x67\x01\0\0\0\0\0\0\0"],
         "mxf" => &[b"\x06\x0e\x2b\x34\x02\x05\x01\x01\x0d\x01\x02\x01\x01\x02\x04\x00\x83\0\0\x58"],
+        // a skinned, morphed, animated triangle, so mutations reach the skeleton and pose readers
+        "model3d" => &[br#"{"asset":{"version":"2.0"},"scenes":[{"nodes":[0,2]}],"nodes":[{"name":"hips","children":[1]},{"name":"knee","translation":[0,1,0]},{"name":"Body","mesh":0,"skin":0}],"meshes":[{"weights":[0.5],"primitives":[{"attributes":{"POSITION":0,"JOINTS_0":1,"WEIGHTS_0":2},"targets":[{"POSITION":6}]}]}],"skins":[{"joints":[0,1],"inverseBindMatrices":3}],"animations":[{"samplers":[{"input":4,"output":5}],"channels":[{"sampler":0,"target":{"node":1,"path":"rotation"}}]}],"accessors":[{"bufferView":0,"componentType":5126,"type":"VEC3","count":3},{"bufferView":1,"componentType":5121,"type":"VEC4","count":3},{"bufferView":2,"componentType":5126,"type":"VEC4","count":3},{"bufferView":3,"componentType":5126,"type":"MAT4","count":2},{"bufferView":4,"componentType":5126,"type":"SCALAR","count":2},{"bufferView":5,"componentType":5126,"type":"VEC4","count":2},{"bufferView":6,"componentType":5126,"type":"VEC3","count":3}],"bufferViews":[{"buffer":0,"byteOffset":0,"byteLength":36},{"buffer":0,"byteOffset":36,"byteLength":12},{"buffer":0,"byteOffset":48,"byteLength":48},{"buffer":0,"byteOffset":96,"byteLength":128},{"buffer":0,"byteOffset":224,"byteLength":8},{"buffer":0,"byteOffset":232,"byteLength":32},{"buffer":0,"byteOffset":264,"byteLength":36}],"buffers":[{"byteLength":300,"uri":"data:application/octet-stream;base64,AAAAAAAAAAAAAAAAbxKDOgAAAAAAAAAAbxIDOwAAAAAAAAAAAAEAAAABAAAAAQAAAAAAPwAAAD8AAAAAAAAAAAAAAD8AAAA/AAAAAAAAAAAAAAA/AAAAPwAAAAAAAAAAAACAPwAAAAAAAAAAAAAAAAAAAAAAAIA/AAAAAAAAAAAAAAAAAAAAAAAAgD8AAAAAAAAAAAAAAAAAAAAAAACAPwAAgD8AAAAAAAAAAAAAAAAAAAAAAACAPwAAAAAAAAAAAAAAAAAAAAAAAIA/AAAAAAAAAAAAAAAAAAAAAAAAgD8AAAAAAACAPwAAAAAAAAAAAAAAAAAAgD8AAAAAAAAAAPMENT/zBDU/zczMPQAAAAAAAAAAzczMPQAAAAAAAAAAzczMPQAAAAAAAAAA"}]}"#],
         "avi" => &[b"RIFF\x40\0\0\0AVI LIST\x30\0\0\0hdrlavih\x38\0\0\0"],
         "mpegts" => &[&[0x47, 0x40, 0x00, 0x10, 0x00, 0x00, 0xb0, 0x0d, 0x00, 0x01, 0xc1, 0x00, 0x00]],
         "ogg" => &[b"OggS\0\x02\0\0\0\0\0\0\0\0\x01\0\0\0\0\0\0\0\0\0\0\0\x01\x13OpusHead\x01\x02\x38\x01\x80\xbb\0\0\0\0\0"],
@@ -88,6 +90,10 @@ fn builtin_seeds(target: &str) -> Vec<Vec<u8>> {
         "j2k" => &[&[0xff, 0x4f, 0xff, 0x51, 0, 0x29, 0, 0], b"\0\0\0\x0cjP  \r\n\x87\n"],
         "jxl" => &[&[0xff, 0x0a, 0xfa, 0x7f, 0x01, 0x90, 0x08], b"\0\0\0\x0cJXL \r\n\x87\n"],
         "dng" => &[b"II*\0\x08\0\0\0\x01\0\x00\x01\x03\0\x01\0\0\0\x10\0\0\0\0\0\0\0", b"MM\0*\0\0\0\x08"],
+        "audiovivid" => &[
+            &[0xff, 0xf2, 0x00, 0x54, 0xa0, 0x66, 0x3c, 0x00, 0x00, 0x00, 0x00],
+            &[0x41, 0x41, 0x53, 0x46, 0x00, 0x00, 0x0f, 0x00, 0x00, 0x03, 0xe8, 0x28, 0x00, 0x12, 0x60, 0x00, 0x00, 0x00, 0x00],
+        ],
         "ac3" => &[&[0x0b, 0x77, 0x00, 0x00, 0x14, 0x40, 0x43, 0xff]],
         "mpa" => &[&[0, 3, 0xff, 0xfb, 0x90, 0x64]],
         "dts" => &[&[0, 8, 0x7f, 0xfe, 0x80, 0x01, 0xfc, 0x3c, 0x7f, 0xff]],
@@ -105,11 +111,16 @@ fn builtin_seeds(target: &str) -> Vec<Vec<u8>> {
             b"\x01WEBVTT\n\n00:01.000 --> 00:02.000\nHi\n",
             b"\x05<tt xmlns=\"http://www.w3.org/ns/ttml\"><body><div><p begin=\"0s\" end=\"1s\">x</p></div></body></tt>",
         ],
+        "plan_review" => &[
+            b"\x00\x00\x00\x04# P\n\n## Goal\n\nship it\n\n- [ ] one\0# P\n\n## Goal\n\nship it now\n\n- [x] one\n",
+            "\u{0}\u{0}\u{0}\u{3}## e\u{301}\n\n\u{1F600} \u{1F600}\0## \u{e9}\n\n\u{1F600}\n".as_bytes(),
+        ],
         "credits" => &[b"Page,Role,Name\n1,Director,A\n", b"PK\x03\x04"],
         "recipe" => &[
             br#"{"schema_version":1,"id":"r","name":"R","category":"typography","summary":"s","duration":254016000000,"steps":[{"target":"title","start":0,"duration":254016000000,"property":"opacity","keys":[{"at":0,"value":0.0},{"at":254016000000,"value":1.0}]}],"license":{"spdx":"LicenseRef-CFA4-Own","source":"x"},"provenance":{"origin":"own","author":"a"}}"#,
             b"{",
         ],
+        "tsnc" => &[&[0x54, 0x53, 0x4e, 0x43, 0x02, 0x88, 0x77, 0x66, 0x55, 0x44, 0x33, 0x22, 0x11, 0x21, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x3f, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x80, 0x3f, 0x00, 0x00, 0x00, 0x00, 0x04, 0x00, 0x00, 0x00, 0x04, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00]],
         "dcp" => {
             &[b"<?xml version=\"1.0\"?><CompositionPlaylist xmlns=\"http://www.smpte-ra.org/schemas/429-7/2006/CPL\"><Id>urn:uuid:0</Id></CompositionPlaylist>"]
         }
@@ -123,6 +134,11 @@ fn builtin_seeds(target: &str) -> Vec<Vec<u8>> {
         "cfx" => {
             seeds.push(b"reads @density; writes @mask; @mask = @density > 0.5 ? 1.0 : 0.0;".to_vec());
             seeds.push(b"writes @color; param float s = 2.0; float a = 0.0; for i in 0..8 { a = a + noise(P * 0.1 + vec3(float(i))); } @color = vec3(a) * s;".to_vec());
+        }
+        "expr" => {
+            seeds.push(b"wiggle(2, 30) + value".to_vec());
+            seeds.push(b"var a = [value[0] * 2, 3]; loopOut(\"cycle\"); a".to_vec());
+            seeds.push(b"linear(time, 0, 1, 0, 100)".to_vec());
         }
         "hca" => seeds.push(hca_seed()),
         _ => {}
@@ -264,5 +280,28 @@ mod seed_tests {
         assert_eq!(cfa4_adx::decode_file(&adx).unwrap().1.len(), 2);
         let (_, planes, bad) = cfa4_hca::decode_file(&super::hca_seed(), None).unwrap();
         assert_eq!((planes.len(), bad), (1, 0));
+    }
+
+    #[test]
+    fn the_tsnc_seed_is_a_valid_bundle() {
+        let seeds = super::builtin_seeds("tsnc");
+        assert!(seeds.iter().any(|s| cfa4_tsnc::Bundle::parse(s).is_ok()));
+    }
+
+    #[test]
+    fn the_model3d_seed_reaches_the_pose_reader() {
+        let path = std::env::temp_dir().join(format!("cfa4-fuzz-seed-{}.gltf", std::process::id()));
+        let ok = super::builtin_seeds("model3d").iter().any(|s| {
+            std::fs::write(&path, s).is_ok() && cfa4_model3d::PoseAsset::load(&path, &cfa4_model3d::Limits::default()).is_ok()
+        });
+        let _ = std::fs::remove_file(&path);
+        assert!(ok);
+    }
+
+    #[test]
+    fn the_audiovivid_seeds_are_valid_headers() {
+        let seeds = super::builtin_seeds("audiovivid");
+        assert!(seeds.iter().any(|s| cfa4_audiovivid::parse_aatf_header(s).is_ok()));
+        assert!(seeds.iter().any(|s| cfa4_audiovivid::parse_aasf_header(s).is_ok()));
     }
 }
