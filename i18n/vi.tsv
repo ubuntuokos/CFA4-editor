@@ -7638,3 +7638,14 @@ skills.install	Removed the skill {name} from {target}.	Đã gỡ skill {name} kh
 	Recent colors	Màu gần đây
 	This file is already in the project.	Tệp này đã có trong dự án.
 	Some scene objects refer to a removed asset.	Một số đối tượng trong cảnh tham chiếu đến tài nguyên đã bị xóa.
+	Write Back Edits to Spreadsheet	Ghi lại chỉnh sửa vào bảng tính
+	Write Back Edits to Spreadsheet…	Ghi lại chỉnh sửa vào bảng tính…
+	Write Back Edits…	Ghi lại chỉnh sửa…
+	Put the text you edited on the pages back into the credits' table, row by row	Đưa văn bản bạn đã sửa trên các trang trở lại bảng phần giới thiệu, từng hàng một
+	Also write the spreadsheet file (one that is not CSV gets a new CSV beside it)	Ghi cả vào tệp bảng tính (tệp không phải CSV sẽ có một tệp CSV mới bên cạnh)
+	Your edits on the pages would change {n} rows of the credits' table. Untick what you do not want.	Các chỉnh sửa của bạn trên trang sẽ thay đổi {n} hàng của bảng phần giới thiệu. Bỏ chọn những gì bạn không muốn.
+	None of your edits on the pages can be written back to the credits' table.	Không chỉnh sửa nào của bạn trên trang có thể ghi lại vào bảng phần giới thiệu.
+	These edited layers stay on the pages only, because their text is not one cell of the sheet: {names}	Các lớp đã sửa này chỉ ở lại trên trang, vì văn bản của chúng không phải là một ô của bảng: {names}
+	Writing back…	Đang ghi lại…
+	Written back: {n} rows changed.	Đã ghi lại: {n} hàng thay đổi.
+	Saved to {file}.	Đã lưu vào {file}.

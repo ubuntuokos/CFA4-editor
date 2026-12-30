@@ -7638,3 +7638,14 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} odstraněn z
 	Recent colors	Nedávné barvy
 	This file is already in the project.	Tento soubor už v projektu je.
 	Some scene objects refer to a removed asset.	Některé objekty scény odkazují na odebraný prvek.
+	Write Back Edits to Spreadsheet	Zapsat úpravy zpět do tabulky
+	Write Back Edits to Spreadsheet…	Zapsat úpravy zpět do tabulky…
+	Write Back Edits…	Zapsat úpravy zpět…
+	Put the text you edited on the pages back into the credits' table, row by row	Vrátí text upravený na stránkách do tabulky titulků, řádek po řádku
+	Also write the spreadsheet file (one that is not CSV gets a new CSV beside it)	Zapsat i do souboru tabulky (u jiného formátu než CSV vznikne vedle nový CSV)
+	Your edits on the pages would change {n} rows of the credits' table. Untick what you do not want.	Vaše úpravy na stránkách by změnily {n} řádků tabulky titulků. Zrušte zaškrtnutí u toho, co nechcete.
+	None of your edits on the pages can be written back to the credits' table.	Žádnou z vašich úprav na stránkách nelze zapsat zpět do tabulky titulků.
+	These edited layers stay on the pages only, because their text is not one cell of the sheet: {names}	Tyto upravené vrstvy zůstanou jen na stránkách, protože jejich text není jedna buňka tabulky: {names}
+	Writing back…	Zapisuje se zpět…
+	Written back: {n} rows changed.	Zapsáno zpět: změněné řádky: {n}.
+	Saved to {file}.	Uloženo do {file}.

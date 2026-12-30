@@ -7643,3 +7643,14 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} supprimé de
 	Recent colors	Couleurs récentes
 	This file is already in the project.	Ce fichier est déjà dans le projet.
 	Some scene objects refer to a removed asset.	Certains objets de la scène renvoient à une ressource supprimée.
+	Write Back Edits to Spreadsheet	Réécrire les modifications dans le tableur
+	Write Back Edits to Spreadsheet…	Réécrire les modifications dans le tableur…
+	Write Back Edits…	Réécrire les modifications…
+	Put the text you edited on the pages back into the credits' table, row by row	Reporte le texte modifié sur les pages dans le tableau du générique, ligne par ligne
+	Also write the spreadsheet file (one that is not CSV gets a new CSV beside it)	Écrire aussi le fichier du tableur (un fichier qui n’est pas CSV reçoit un nouveau CSV à côté)
+	Your edits on the pages would change {n} rows of the credits' table. Untick what you do not want.	Vos modifications sur les pages changeraient {n} lignes du tableau du générique. Décochez ce que vous ne voulez pas.
+	None of your edits on the pages can be written back to the credits' table.	Aucune de vos modifications sur les pages ne peut être réécrite dans le tableau du générique.
+	These edited layers stay on the pages only, because their text is not one cell of the sheet: {names}	Ces calques modifiés restent seulement sur les pages, car leur texte n’est pas une seule cellule de la feuille : {names}
+	Writing back…	Réécriture…
+	Written back: {n} rows changed.	Réécrit : {n} lignes modifiées.
+	Saved to {file}.	Enregistré dans {file}.
