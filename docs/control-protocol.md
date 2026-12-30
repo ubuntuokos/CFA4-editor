@@ -370,3 +370,4 @@ writes the report (`--out`), the evidence files and, with `--save`, the database
 alerts) stored in `cfa4-secret-broker` as `assurance/github-token`, with the broker allowing this binary as a
 helper. Without it the calls are anonymous; `--offline` makes none. `--sarif <repo>=<file>` replaces the code
 scanning alerts.
+`--profile arch` selects the architecture, module, interface, database and Qt rules instead of the repository rules.

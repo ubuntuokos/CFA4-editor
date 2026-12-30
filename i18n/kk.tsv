@@ -7619,3 +7619,22 @@ skills.install	Removed the skill {name} from {target}.	{name} скиллі {targ
 	Symmetry	Симметрия
 	Radial copies	Радиалды көшірмелер
 	Shift+drag draws a straight line.	Shift+сүйреу түзу сызық сызады.
+	3D View…	3D көрінісі…
+	3D View	3D көрінісі
+	Project camera	Жоба камерасы
+	Time (s):	Уақыт (с):
+	Drag to rotate, scroll to zoom.	Бұру үшін сүйреңіз, масштабтау үшін айналдырыңыз.
+	No geometry to draw	Сызатын геометрия жоқ
+	Shown without animation	Анимациясыз көрсетілген
+	The active animation is missing	Белсенді анимация жоқ
+	Too large for the preview	Алдын ала қарау үшін тым үлкен
+# CFA4-VFX-001 E5c: particle sprite and trail (machine translation, not reviewed by a native speaker)
+	Sprite Source	Спрайт көзі
+	Trail Length (seconds)	Із ұзындығы (секунд)
+# CFA4-BUI-ADAPTATION-001 C1: colour picker (machine translation, not reviewed by a native speaker)
+	Hue and saturation	Реңк пен қанықтық
+	Before	Дейін
+	After	Кейін
+	The values are display (encoded) values.	Мәндер — көрсету (кодталған) мәндері.
+	Hex value	Он алтылық мән
+	Recent colors	Соңғы түстер

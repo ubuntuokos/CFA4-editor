@@ -7619,3 +7619,22 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} eemaldati as
 	Symmetry	Sümmeetria
 	Radial copies	Radiaalsed koopiad
 	Shift+drag draws a straight line.	Shift+lohistamine joonistab sirgjoone.
+	3D View…	3D-vaade…
+	3D View	3D-vaade
+	Project camera	Projekti kaamera
+	Time (s):	Aeg (s):
+	Drag to rotate, scroll to zoom.	Pööramiseks lohista, suumimiseks keri.
+	No geometry to draw	Joonistatav geomeetria puudub
+	Shown without animation	Näidatud ilma animatsioonita
+	The active animation is missing	Aktiivne animatsioon puudub
+	Too large for the preview	Eelvaate jaoks liiga suur
+# CFA4-VFX-001 E5c: particle sprite and trail (machine translation, not reviewed by a native speaker)
+	Sprite Source	Spraidi allikas
+	Trail Length (seconds)	Jälje pikkus (sekundites)
+# CFA4-BUI-ADAPTATION-001 C1: colour picker (machine translation, not reviewed by a native speaker)
+	Hue and saturation	Toon ja küllastus
+	Before	Enne
+	After	Pärast
+	The values are display (encoded) values.	Väärtused on kuvaväärtused (kodeeritud).
+	Hex value	Hex-väärtus
+	Recent colors	Hiljutised värvid

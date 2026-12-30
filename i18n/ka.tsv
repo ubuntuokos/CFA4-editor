@@ -7620,3 +7620,22 @@ skills.install	Removed the skill {name} from {target}.	სქილი {name} �
 	Symmetry	სიმეტრია
 	Radial copies	რადიალური ასლები
 	Shift+drag draws a straight line.	Shift+გადათრევა ხაზავს სწორ ხაზს.
+	3D View…	3D ხედი…
+	3D View	3D ხედი
+	Project camera	პროექტის კამერა
+	Time (s):	დრო (წმ):
+	Drag to rotate, scroll to zoom.	მოსატრიალებლად გადაათრიეთ, მასშტაბირებისთვის გადაახვიეთ.
+	No geometry to draw	დასახატი გეომეტრია არ არის
+	Shown without animation	ნაჩვენებია ანიმაციის გარეშე
+	The active animation is missing	აქტიური ანიმაცია აკლია
+	Too large for the preview	გადახედვისთვის მეტისმეტად დიდია
+# CFA4-VFX-001 E5c: particle sprite and trail (machine translation, not reviewed by a native speaker)
+	Sprite Source	სპრაიტის წყარო
+	Trail Length (seconds)	კვალის სიგრძე (წამები)
+# CFA4-BUI-ADAPTATION-001 C1: colour picker (machine translation, not reviewed by a native speaker)
+	Hue and saturation	ტონი და გაჯერება
+	Before	მანამდე
+	After	შემდეგ
+	The values are display (encoded) values.	მნიშვნელობები საჩვენებელი (კოდირებული) მნიშვნელობებია.
+	Hex value	თექვსმეტობითი მნიშვნელობა
+	Recent colors	ბოლო ფერები

@@ -7619,3 +7619,22 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} poistettu ko
 	Symmetry	Symmetria
 	Radial copies	Säteittäiset kopiot
 	Shift+drag draws a straight line.	Shift+veto piirtää suoran viivan.
+	3D View…	3D-näkymä…
+	3D View	3D-näkymä
+	Project camera	Projektin kamera
+	Time (s):	Aika (s):
+	Drag to rotate, scroll to zoom.	Kierrä vetämällä, zoomaa vierittämällä.
+	No geometry to draw	Ei piirrettävää geometriaa
+	Shown without animation	Näytetään ilman animaatiota
+	The active animation is missing	Aktiivinen animaatio puuttuu
+	Too large for the preview	Liian suuri esikatseluun
+# CFA4-VFX-001 E5c: particle sprite and trail (machine translation, not reviewed by a native speaker)
+	Sprite Source	Spriten lähde
+	Trail Length (seconds)	Jäljen pituus (sekunteina)
+# CFA4-BUI-ADAPTATION-001 C1: colour picker (machine translation, not reviewed by a native speaker)
+	Hue and saturation	Sävy ja kylläisyys
+	Before	Ennen
+	After	Jälkeen
+	The values are display (encoded) values.	Arvot ovat näyttöarvoja (koodattuja).
+	Hex value	Heksa-arvo
+	Recent colors	Viimeisimmät värit

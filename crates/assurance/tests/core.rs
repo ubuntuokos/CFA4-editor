@@ -113,7 +113,7 @@ fn bad_rule_sets_are_refused() {
 #[test]
 fn the_builtin_rules_and_profiles_load() {
     let rules = RuleSet::builtin().unwrap();
-    assert_eq!(rules.len(), 45);
+    assert_eq!(rules.len(), 48);
     assert_eq!(rules.selected("full").unwrap().len(), rules.len());
     assert!(!rules.selected("static").unwrap().is_empty());
     assert!(rules.selected("nope").is_err());

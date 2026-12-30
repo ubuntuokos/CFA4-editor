@@ -7619,3 +7619,22 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} borttagen fr
 	Symmetry	Symmetri
 	Radial copies	Radiella kopior
 	Shift+drag draws a straight line.	Skift+dra ritar en rak linje.
+	3D View…	3D-vy…
+	3D View	3D-vy
+	Project camera	Projektkamera
+	Time (s):	Tid (s):
+	Drag to rotate, scroll to zoom.	Dra för att rotera, rulla för att zooma.
+	No geometry to draw	Ingen geometri att rita
+	Shown without animation	Visas utan animering
+	The active animation is missing	Den aktiva animeringen saknas
+	Too large for the preview	För stort för förhandsvisningen
+# CFA4-VFX-001 E5c: particle sprite and trail (machine translation, not reviewed by a native speaker)
+	Sprite Source	Spritekälla
+	Trail Length (seconds)	Spårlängd (sekunder)
+# CFA4-BUI-ADAPTATION-001 C1: colour picker (machine translation, not reviewed by a native speaker)
+	Hue and saturation	Nyans och mättnad
+	Before	Före
+	After	Efter
+	The values are display (encoded) values.	Värdena är visningsvärden (kodade).
+	Hex value	Hexvärde
+	Recent colors	Senaste färgerna

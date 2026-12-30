@@ -7620,3 +7620,22 @@ skills.install	Removed the skill {name} from {target}.	Скилът {name} е п
 	Symmetry	Симетрия
 	Radial copies	Радиални копия
 	Shift+drag draws a straight line.	Shift+плъзгане чертае права линия.
+	3D View…	3D изглед…
+	3D View	3D изглед
+	Project camera	Камера на проекта
+	Time (s):	Време (s):
+	Drag to rotate, scroll to zoom.	Плъзнете за завъртане, превъртете за мащабиране.
+	No geometry to draw	Няма геометрия за изчертаване
+	Shown without animation	Показано без анимация
+	The active animation is missing	Активната анимация липсва
+	Too large for the preview	Твърде голямо за прегледа
+# CFA4-VFX-001 E5c: particle sprite and trail (machine translation, not reviewed by a native speaker)
+	Sprite Source	Източник на спрайт
+	Trail Length (seconds)	Дължина на следата (секунди)
+# CFA4-BUI-ADAPTATION-001 C1: colour picker (machine translation, not reviewed by a native speaker)
+	Hue and saturation	Оттенък и наситеност
+	Before	Преди
+	After	След
+	The values are display (encoded) values.	Стойностите са за показване (кодирани).
+	Hex value	Шестнадесетична стойност
+	Recent colors	Скорошни цветове

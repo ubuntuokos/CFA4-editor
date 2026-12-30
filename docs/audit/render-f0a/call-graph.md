@@ -188,7 +188,7 @@ graph LR
 | `cfa4-cli/serve_text.rs` | `cfa4-time` | `Tick` |
 | `cfa4-cli/serve_tts.rs` | `cfa4-engine` | `Session` |
 | `cfa4-cli/serve_viewport3d.rs` | `cfa4-engine` | `Session`, `viewport3d`, `viewport3d_geometry` |
-| `cfa4-cli/serve_viewport3d.rs` | `cfa4-gpu` | `Viewport3d` |
+| `cfa4-cli/serve_viewport3d.rs` | `cfa4-gpu` | `Orbit` |
 | `cfa4-cli/serve_viewport3d.rs` | `cfa4-time` | `Tick` |
 | `cfa4-cli/settings_cmd.rs` | `cfa4-engine` | `Session`, `autosave` |
 | `cfa4-cli/settings_cmd.rs` | `cfa4-media` | `set_backend_enabled` |
@@ -968,7 +968,7 @@ graph LR
 | `cfa4-render/plan.rs` | `cfa4-time` | `Tick`, `TimeDisplay`, `format_time` |
 | `cfa4-render/plane.rs` | `cfa4-geom` | `Vec2` |
 | `cfa4-render/preview.rs` | `cfa4-media` | `MediaKind` |
-| `cfa4-render/preview.rs` | `cfa4-project` | `ClipId`, `Label`, `MediaRef` |
+| `cfa4-render/preview.rs` | `cfa4-project` | `ClipId`, `Label`, `MediaRef`, `ParamValue` |
 | `cfa4-render/preview.rs` | `cfa4-time` | `FrameRate` |
 | `cfa4-render/remix.rs` | `cfa4-audio-dsp` | `remix` |
 | `cfa4-render/remix.rs` | `cfa4-frame` | `AudioBuffer` |
@@ -1165,7 +1165,7 @@ graph LR
 
 ## 4. Nyilvános típusok osztályonként
 
-A többi 1007 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
+A többi 1008 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
 
 ### Képkocka, kép, pixel (44)
 

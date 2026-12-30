@@ -7626,3 +7626,22 @@ skills.install	Removed the skill {name} from {target}.	スキル {name} を {tar
 	Symmetry	対称
 	Radial copies	放射状コピー
 	Shift+drag draws a straight line.	Shift+ドラッグで直線を描きます。
+	3D View…	3D ビュー…
+	3D View	3D ビュー
+	Project camera	プロジェクトのカメラ
+	Time (s):	時間（秒）：
+	Drag to rotate, scroll to zoom.	ドラッグで回転、スクロールでズーム。
+	No geometry to draw	描画するジオメトリがありません
+	Shown without animation	アニメーションなしで表示
+	The active animation is missing	有効なアニメーションがありません
+	Too large for the preview	プレビューには大きすぎます
+# CFA4-VFX-001 E5c: particle sprite and trail (machine translation, not reviewed by a native speaker)
+	Sprite Source	スプライトのソース
+	Trail Length (seconds)	軌跡の長さ（秒）
+# CFA4-BUI-ADAPTATION-001 C1: colour picker (machine translation, not reviewed by a native speaker)
+	Hue and saturation	色相と彩度
+	Before	変更前
+	After	変更後
+	The values are display (encoded) values.	値は表示用（エンコード済み）の値です。
+	Hex value	16進値
+	Recent colors	最近使った色

@@ -7937,3 +7937,22 @@ skills.install	Removed the skill {name} from {target}.	A(z) {name} skill eltávo
 	Symmetry	Szimmetria
 	Radial copies	Sugaras másolatok
 	Shift+drag draws a straight line.	Shift+húzás egyenes vonalat rajzol.
+	3D View…	3D nézet…
+	3D View	3D nézet
+	Project camera	Projektkamera
+	Time (s):	Idő (s):
+	Drag to rotate, scroll to zoom.	Húzással forgat, görgetéssel nagyít.
+	No geometry to draw	Nincs kirajzolható geometria
+	Shown without animation	Animáció nélkül látható
+	The active animation is missing	Az aktív animáció hiányzik
+	Too large for the preview	Túl nagy az előnézethez
+# CFA4-VFX-001 E5c: particle sprite and trail (machine translation, not reviewed by a native speaker)
+	Sprite Source	Sprite forrása
+	Trail Length (seconds)	Nyomvonal hossza (másodperc)
+# CFA4-BUI-ADAPTATION-001 C1: colour picker (machine translation, not reviewed by a native speaker)
+	Hue and saturation	Színárnyalat és telítettség
+	Before	Előtte
+	After	Utána
+	The values are display (encoded) values.	Az értékek megjelenítési (kódolt) értékek.
+	Hex value	Hexadecimális érték
+	Recent colors	Legutóbbi színek

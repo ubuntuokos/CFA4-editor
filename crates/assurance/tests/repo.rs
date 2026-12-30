@@ -97,3 +97,43 @@ fn only_fine_grained_tokens_are_accepted_and_never_shown() {
     let token = Token::new("github_pat_0123456789012345678901234").unwrap();
     assert_eq!(format!("{token:?}"), "Token(<secret>)");
 }
+
+#[test]
+fn architecture_rules_read_the_clone_and_a_block_stays_in_its_repository() {
+    let clone = tempfile::tempdir().unwrap();
+    git(clone.path(), &["init", "-q"]);
+    let write = |path: &str, text: &str| {
+        let path = clone.path().join(path);
+        std::fs::create_dir_all(path.parent().unwrap()).unwrap();
+        std::fs::write(path, text).unwrap();
+    };
+    write("Cargo.lock", "name = \"rusqlite\"\n");
+    write("crates/a/Cargo.toml", "[package]\nname = \"a\"\ndescription = \"d\"\n[dev-dependencies]\nb = { path = \"../b\" }\n");
+    write("crates/a/src/lib.rs", "#[cfg(test)]\nmod tests {}\n");
+    write("crates/b/Cargo.toml", "[package]\nname = \"b\"\n");
+    write("crates/b/src/lib.rs", "// nothing\n");
+    write("crates/s/src/x.sql", "CREATE SCHEMA IF NOT EXISTS s;\n");
+    write("python/cfa4_qt/x.py", "from PyQt5 import QtCore\n# .exec_( in a comment\n");
+    git(clone.path(), &["add", "-A"]);
+    git(clone.path(), &["commit", "-qm", "x"]);
+    let dir = tempfile::tempdir().unwrap();
+    let store = EvidenceStore::new(dir.path());
+    let meta = RunMeta { run_id: "r".into(), profile: "arch".into(), actor: "t".into(), started_at: "2026-12-30T00:00:00Z".into(), commits: BTreeMap::new() };
+    let clean = tempfile::tempdir().unwrap();
+    git(clean.path(), &["init", "-q"]);
+    git(clean.path(), &["commit", "-qm", "x", "--allow-empty"]);
+    let clones = BTreeMap::from([("CFA4-editor".to_owned(), clone.path().to_path_buf()), ("CFA4-sdk".to_owned(), clean.path().to_path_buf())]);
+    let sources = Sources { clones, github: None, sarif: BTreeMap::new() };
+    let names = ["CFA4-editor".to_owned(), "CFA4-sdk".to_owned()];
+    let done = run(&RuleSet::builtin().unwrap(), meta, &names, &sources, Recorder { store: &store, now: "2026-12-30T00:00:00Z" }).unwrap();
+    let of = |rule: &str, scope: &str| done.results.iter().find(|r| r.rule_id == rule && r.scope == scope).unwrap().outcome.clone();
+    for rule in ["CAR-MOD-001", "CAR-MOD-002", "CAR-DB-001", "CAR-QT-001"] {
+        assert_eq!(of(rule, "CFA4-editor").status(), Status::Fail, "{rule}");
+    }
+    // `b` is used by `a`; `a` itself is used by nothing.
+    let cfa4_assurance::Outcome::Fail { message, .. } = of("CAR-MOD-002", "CFA4-editor") else { panic!("orphan") };
+    assert!(message.contains("a: nothing") && !message.contains("b: nothing"), "{message}");
+    // The failed blocker stops the schema check of its own repository only.
+    let upstream = |scope| matches!(of("CAR-DB-002", scope), cfa4_assurance::Outcome::Blocked { reason: cfa4_assurance::Reason::UpstreamBlocker, .. });
+    assert!(upstream("CFA4-editor") && !upstream("CFA4-sdk"));
+}

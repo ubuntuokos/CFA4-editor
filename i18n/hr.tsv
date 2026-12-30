@@ -7619,3 +7619,22 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} uklonjen iz 
 	Symmetry	Simetrija
 	Radial copies	Radijalne kopije
 	Shift+drag draws a straight line.	Shift+povlačenje crta ravnu crtu.
+	3D View…	3D prikaz…
+	3D View	3D prikaz
+	Project camera	Kamera projekta
+	Time (s):	Vrijeme (s):
+	Drag to rotate, scroll to zoom.	Povucite za rotiranje, pomičite kotačić za zumiranje.
+	No geometry to draw	Nema geometrije za crtanje
+	Shown without animation	Prikazano bez animacije
+	The active animation is missing	Aktivna animacija nedostaje
+	Too large for the preview	Preveliko za pretpregled
+# CFA4-VFX-001 E5c: particle sprite and trail (machine translation, not reviewed by a native speaker)
+	Sprite Source	Izvor spritea
+	Trail Length (seconds)	Duljina traga (sekunde)
+# CFA4-BUI-ADAPTATION-001 C1: colour picker (machine translation, not reviewed by a native speaker)
+	Hue and saturation	Nijansa i zasićenost
+	Before	Prije
+	After	Poslije
+	The values are display (encoded) values.	Vrijednosti su prikazne (kodirane).
+	Hex value	Heksadecimalna vrijednost
+	Recent colors	Nedavne boje

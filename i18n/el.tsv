@@ -7619,3 +7619,22 @@ skills.install	Removed the skill {name} from {target}.	Το skill {name} αφα�
 	Symmetry	Συμμετρία
 	Radial copies	Ακτινικά αντίγραφα
 	Shift+drag draws a straight line.	Το Shift+σύρσιμο σχεδιάζει ευθεία γραμμή.
+	3D View…	Προβολή 3D…
+	3D View	Προβολή 3D
+	Project camera	Κάμερα έργου
+	Time (s):	Χρόνος (s):
+	Drag to rotate, scroll to zoom.	Σύρετε για περιστροφή, κυλήστε για ζουμ.
+	No geometry to draw	Δεν υπάρχει γεωμετρία για σχεδίαση
+	Shown without animation	Εμφανίζεται χωρίς κίνηση
+	The active animation is missing	Η ενεργή κίνηση λείπει
+	Too large for the preview	Πολύ μεγάλο για την προεπισκόπηση
+# CFA4-VFX-001 E5c: particle sprite and trail (machine translation, not reviewed by a native speaker)
+	Sprite Source	Πηγή sprite
+	Trail Length (seconds)	Μήκος ίχνους (δευτερόλεπτα)
+# CFA4-BUI-ADAPTATION-001 C1: colour picker (machine translation, not reviewed by a native speaker)
+	Hue and saturation	Απόχρωση και κορεσμός
+	Before	Πριν
+	After	Μετά
+	The values are display (encoded) values.	Οι τιμές είναι τιμές προβολής (κωδικοποιημένες).
+	Hex value	Δεκαεξαδική τιμή
+	Recent colors	Πρόσφατα χρώματα

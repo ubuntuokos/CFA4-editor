@@ -169,21 +169,23 @@ impl<'a> RunBuilder<'a> {
             }
         }
         // Rules are visited after their dependencies, so a block propagates along the whole chain.
-        let mut stopped: BTreeSet<&str> = BTreeSet::new();
+        // A block stays in its scope (repository); the scope `*` stands for all of them.
+        let mut stopped: BTreeSet<(&str, String)> = BTreeSet::new();
         for rule in self.rules.order()? {
-            let blocker = rule.depends_on.iter().find(|d| stopped.contains(d.as_str()));
-            if let Some(cause) = blocker {
-                stopped.insert(&rule.id);
-                for r in self.results.iter_mut().filter(|r| r.rule_id == rule.id) {
+            for r in self.results.iter_mut().filter(|r| r.rule_id == rule.id) {
+                let cause = rule
+                    .depends_on
+                    .iter()
+                    .find(|d| stopped.iter().any(|(id, scope)| *id == d.as_str() && (scope == &r.scope || scope == "*" || r.scope == "*")));
+                if let Some(cause) = cause {
+                    stopped.insert((&rule.id, r.scope.clone()));
                     // A real failure stays visible; anything else is blocked.
                     if r.outcome.status() != Status::Fail {
                         r.outcome = Outcome::Blocked { reason: Reason::UpstreamBlocker, detail: cause.clone() };
                     }
+                } else if rule.severity == Severity::Blocker && matches!(r.outcome.status(), Status::Fail | Status::Blocked) {
+                    stopped.insert((&rule.id, r.scope.clone()));
                 }
-            } else if rule.severity == Severity::Blocker
-                && self.results.iter().any(|r| r.rule_id == rule.id && matches!(r.outcome.status(), Status::Fail | Status::Blocked))
-            {
-                stopped.insert(&rule.id);
             }
         }
         self.results.sort_by(|a, b| (&a.rule_id, &a.scope).cmp(&(&b.rule_id, &b.scope)));

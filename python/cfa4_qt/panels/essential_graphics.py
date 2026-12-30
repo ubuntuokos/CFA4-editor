@@ -23,7 +23,6 @@ from PySide6.QtGui import QColor, QDrag, QFont, QIcon, QImage, QPainter, QPaintE
 from PySide6.QtWidgets import (
     QAbstractItemView,
     QCheckBox,
-    QColorDialog,
     QComboBox,
     QDialog,
     QDialogButtonBox,
@@ -47,6 +46,7 @@ from PySide6.QtWidgets import (
 from .. import theme
 from ..design import scale
 from ..hot_number import HotSpin
+from ..interaction.color import get_color, next_color_gesture
 from ..i18n import N_, fmt, tr
 from .tab_ids import IdTabBar
 from ..design import content_panels as CP
@@ -247,7 +247,12 @@ class SectionHeader(QWidget):
 
 
 class ColorButton(QPushButton):
+    """A colour swatch. ``picked`` is a choice made without a preview; a previewed choice comes as
+    ``previewed`` (colour, gesture key, first) and, when cancelled, ``cancelled`` (the key)."""
+
     picked = Signal(str)
+    previewed = Signal(str, str, bool)
+    cancelled = Signal(str)
 
     def __init__(self, name: str, parent: QWidget | None = None) -> None:
         super().__init__(parent)
@@ -263,10 +268,21 @@ class ColorButton(QPushButton):
             self.setStyleSheet(f"QPushButton {{ background: {self.color}; border: 1px solid {theme.current().field_border}; border-radius: 2px; }}")
 
     def _pick(self) -> None:
-        c = QColorDialog.getColor(QColor(self.color), self, tr("Color"))
+        key = next_color_gesture(self.objectName())
+        previewed: list[bool] = []
+
+        def preview(colour: QColor) -> None:
+            self.previewed.emit(colour.name(), key, not previewed)
+            previewed.append(True)
+
+        c = get_color(QColor(self.color), self.window(), tr("Color"), on_preview=preview,
+                      on_cancel=lambda: self.cancelled.emit(key))
         if c.isValid():
             self.set_color(c.name())
-            self.picked.emit(c.name())
+            if previewed:
+                self.previewed.emit(c.name(), key, False)
+            else:
+                self.picked.emit(c.name())
 
 
 class TextPropertiesDialog(QDialog):
@@ -648,7 +664,7 @@ class GraphicEditor(QWidget):
             params = {"clip": self.clip, "layer": self.layer, "start": chars[0], "end": chars[1], "style": {key: value}}
         if not begin:
             params.update(merge=merge, begin=False)
-        elif self.panel.scrubbing():
+        elif self.panel.scrubbing() or isinstance(merge, str):
             params.update(merge=merge, begin=True)
         monitor = getattr(self.window(), "monitor", None)
         if monitor is not None and getattr(monitor, "playing", False) and isinstance(getattr(monitor, "playhead", None), int):
@@ -836,6 +852,8 @@ class GraphicEditor(QWidget):
     def color(self, row: QHBoxLayout, pid: str) -> None:
         b = ColorButton(f"graphics.prop.{pid}", self.body)
         b.picked.connect(lambda c: self.set(pid, c))
+        b.previewed.connect(lambda c, key, first: self.set(pid, c, first, merge=key))
+        b.cancelled.connect(self.cancel_gesture)
         row.addWidget(b)
         self._updaters.append(lambda _d: b.set_color(self.param(pid)))
 
@@ -1499,6 +1517,8 @@ class GraphicEditor(QWidget):
             elif kind == "color":
                 b = ColorButton(oid, self.body)
                 b.picked.connect(lambda col, f=set_: f(col))
+                b.previewed.connect(lambda col, key, first, f=set_: f(col, merge=key, begin=first))
+                b.cancelled.connect(self.cancel_gesture)
                 row.addWidget(b)
                 self._updaters.append(lambda d, w=b, i=cid: w.set_color(value_of(d, i)))
             elif kind == "slider":
