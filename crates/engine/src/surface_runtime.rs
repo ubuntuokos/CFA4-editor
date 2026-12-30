@@ -727,7 +727,11 @@ pub fn feedback_poll(
         Some(c) => crate::surface_out::Snapshot { playing: c.playing && fresh, time: fresh.then_some(c.time), strips: c.strips.clone() },
         None => crate::surface_out::Snapshot::default(),
     };
-    let cfg = crate::surface_out::Config { enabled: dev.feedback_enabled, timecode: false };
+    // F-TC-B: the timecode goes out only when the person switched it on and the profile says how
+    if dev.timecode_feedback && dev.feedback_timecode.is_none() {
+        rt.fb_unsupported.insert("timecode".to_string());
+    }
+    let cfg = crate::surface_out::Config { enabled: dev.feedback_enabled, timecode: dev.timecode_feedback && dev.feedback_timecode.is_some() };
     let plan = crate::surface_out::plan(&dev, cfg, &snap, rt.planned.get(device), full, at);
     rt.planned.insert(device.to_string(), snap);
     rt.fb_produced = rt.fb_produced.saturating_add(plan.feedback.len() as u64);
@@ -804,6 +808,9 @@ fn device_state(rt: &Runtime, prefs: &ControlSurfacePrefs, id: &str) -> Value {
         "stalls": c.stalls,
         "gaps": c.gaps,
         "errors": c.errors,
+        // F-TC-B: the person's switch, and whether the profile says how to show a timecode
+        "timecodeFeedback": prefs.device(id).timecode_feedback,
+        "timecodeCarrier": prefs.device(id).feedback_timecode.is_some(),
     })
 }
 
