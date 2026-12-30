@@ -13,14 +13,17 @@ import math
 from typing import Any
 
 from PySide6.QtCore import QPointF, Qt
-from PySide6.QtGui import QImage, QMouseEvent, QPixmap, QWheelEvent
+from PySide6.QtGui import QColor, QImage, QKeyEvent, QMouseEvent, QPainter, QPaintEvent, QPen, QPixmap, QWheelEvent
 from PySide6.QtWidgets import QCheckBox, QDialog, QDoubleSpinBox, QHBoxLayout, QLabel, QPushButton, QVBoxLayout, QWidget
 
+from ..design import content_panels as CP
 from ..i18n import N_, tr
 from .scene3d_objects import Scene3dObjects
 
 TICKS_PER_SECOND = 254_016_000_000
 WIDTH, HEIGHT = 640, 360
+# drawn length of a move handle and how close a press must be to it, in pixels
+GIZMO_LENGTH, GIZMO_GRAB = 70.0, 10.0
 WARNINGS = {
     "unreadable": N_("Cannot be read"),
     "no-geometry": N_("No geometry to draw"),
@@ -30,22 +33,98 @@ WARNINGS = {
 }
 
 
+def point(value: Any) -> QPointF | None:
+    """``[x, y]`` in frame pixels, or None."""
+    if isinstance(value, list) and len(value) == 2:
+        if all(isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v) for v in value):
+            return QPointF(float(value[0]), float(value[1]))
+    return None
+
+
+class Gizmo:
+    """The move handles of the selected object, from the frame's ``gizmo`` metadata."""
+
+    def __init__(self, origin: QPointF, tips: list[QPointF | None], step: float) -> None:
+        self.origin = origin
+        # screen vector of ``step`` units along each axis; None when it cannot be dragged
+        self.vectors: list[QPointF | None] = []
+        for tip in tips:
+            v = None if tip is None else tip - origin
+            self.vectors.append(v if v is not None and math.hypot(v.x(), v.y()) >= 1.0 else None)
+        self.step = step
+
+    @staticmethod
+    def parse(value: Any) -> Gizmo | None:
+        if not isinstance(value, dict):
+            return None
+        origin, tips, step = point(value.get("origin")), value.get("tips"), value.get("step")
+        if origin is None or not isinstance(tips, list) or len(tips) != 3:
+            return None
+        if not isinstance(step, (int, float)) or not math.isfinite(step) or step <= 0.0:
+            return None
+        return Gizmo(origin, [point(t) for t in tips], float(step))
+
+    def handle(self, axis: int) -> QPointF | None:
+        v = self.vectors[axis]
+        if v is None:
+            return None
+        return self.origin + v * (GIZMO_LENGTH / math.hypot(v.x(), v.y()))
+
+    def hit(self, at: QPointF) -> int | None:
+        for axis in range(3):
+            h = self.handle(axis)
+            if h is not None and math.hypot(at.x() - h.x(), at.y() - h.y()) <= GIZMO_GRAB:
+                return axis
+        return None
+
+    def units(self, axis: int, moved: QPointF) -> float:
+        """How far the object moves along ``axis`` for a pointer movement of ``moved`` pixels."""
+        v = self.vectors[axis]
+        if v is None:
+            return 0.0
+        return (moved.x() * v.x() + moved.y() * v.y()) / (v.x() ** 2 + v.y() ** 2) * self.step
+
+
 class ViewSurface(QLabel):
-    """The frame; drag and wheel move the free view."""
+    """The frame; drag and wheel move the free view, dragging a handle moves the selected object."""
 
     def __init__(self, view: Scene3dViewDialog) -> None:
         super().__init__()
         self.view = view
+        self.gizmo: Gizmo | None = None
         self._last: QPointF | None = None
+        self._axis: int | None = None
+        self._from = QPointF()
+        self._moved = QPointF()
         self.setMinimumSize(WIDTH, HEIGHT)
         self.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.setWordWrap(True)
+        self.setFocusPolicy(Qt.FocusPolicy.ClickFocus)
+
+    def offset(self) -> QPointF:
+        """Where the centred frame starts inside the label."""
+        frame = self.pixmap().size()
+        return QPointF((self.width() - frame.width()) / 2, (self.height() - frame.height()) / 2)
+
+    def set_gizmo(self, gizmo: Gizmo | None) -> None:
+        self.gizmo, self._axis, self._moved = gizmo, None, QPointF()
+        self.update()
 
     def mousePressEvent(self, ev: QMouseEvent) -> None:
-        if ev.button() == Qt.MouseButton.LeftButton:
+        if ev.button() != Qt.MouseButton.LeftButton:
+            return
+        at = ev.position() - self.offset()
+        self._axis = None if self.gizmo is None else self.gizmo.hit(at)
+        if self._axis is None:
             self._last = ev.position()
+        else:
+            self._from = ev.position()
 
     def mouseMoveEvent(self, ev: QMouseEvent) -> None:
+        if self._axis is not None:
+            self._moved = ev.position() - self._from
+            self.update()
+            return
         if self._last is None:
             return
         moved = ev.position() - self._last
@@ -53,10 +132,43 @@ class ViewSurface(QLabel):
         self.view.turn(-moved.x() * 0.5, moved.y() * 0.5)
 
     def mouseReleaseEvent(self, ev: QMouseEvent) -> None:
-        self._last = None
+        axis, self._axis, self._last = self._axis, None, None
+        if axis is not None and self.gizmo is not None:
+            units = self.gizmo.units(axis, ev.position() - self._from)
+            self._moved = QPointF()
+            self.update()
+            self.view.objects.move_along(axis, units)  # one command, one undo step
+
+    def keyPressEvent(self, ev: QKeyEvent) -> None:
+        if ev.key() == Qt.Key.Key_Escape and self._axis is not None:
+            self._axis, self._moved = None, QPointF()  # the drag is dropped, nothing is sent
+            self.update()
+            return
+        super().keyPressEvent(ev)  # ignored there, so Escape still closes the dialog
 
     def wheelEvent(self, ev: QWheelEvent) -> None:
         self.view.zoom_by(math.pow(1.001, ev.angleDelta().y()))
+
+    def paintEvent(self, ev: QPaintEvent) -> None:
+        super().paintEvent(ev)
+        if self.gizmo is None or self.pixmap().isNull():
+            return
+        painter = QPainter(self)
+        painter.setRenderHint(QPainter.RenderHint.Antialiasing)
+        painter.translate(self.offset())
+        for axis, colour in enumerate(CP.GIZMO_AXES):
+            end = self.gizmo.handle(axis)
+            if end is None:
+                continue
+            start = self.gizmo.origin
+            if axis == self._axis and (v := self.gizmo.vectors[axis]) is not None:
+                slide = v * (self.gizmo.units(axis, self._moved) / self.gizmo.step)
+                start, end = start + slide, end + slide
+            painter.setPen(QPen(QColor(*colour), 3))
+            painter.setBrush(QColor(*colour))
+            painter.drawLine(start, end)
+            painter.drawEllipse(end, 5.0, 5.0)
+        painter.end()
 
 
 class Scene3dViewDialog(QDialog):
@@ -153,6 +265,7 @@ class Scene3dViewDialog(QDialog):
             if isinstance(w, int) and isinstance(h, int) and w > 0 and h > 0 and len(data) == w * h * 4:
                 image = QImage(data, w, h, w * 4, QImage.Format.Format_RGBA8888).copy()
                 self.surface.setPixmap(QPixmap.fromImage(image))
+                self.surface.set_gizmo(Gizmo.parse(result.get("gizmo")))
             found = result.get("warnings")
             lines = {
                 tr(WARNINGS[code])
@@ -164,6 +277,7 @@ class Scene3dViewDialog(QDialog):
 
     def _on_error(self, message: str) -> None:
         self._busy = False
+        self.surface.set_gizmo(None)
         self.surface.setText(message)
         self._pump()
 

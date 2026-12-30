@@ -13,7 +13,7 @@ import pytest
 
 pytest.importorskip("PySide6")
 
-from PySide6 import QtCore, QtWidgets  # noqa: E402
+from PySide6 import QtCore, QtTest, QtWidgets  # noqa: E402
 
 from cfa4_qt.panels.scene3d_panel import Scene3dPanel, open_scene3d  # noqa: E402
 from cfa4_qt.panels.scene3d_validate import Scene3dValidateDialog  # noqa: E402
@@ -315,3 +315,53 @@ def test_the_3d_view_places_selects_and_moves_objects(app: Any) -> None:
     assert objects.selected_uuid() is None and "selection" not in frames[-1]
     for name in ("list", "asset", "add", "visible", "remove", "translation.x"):
         assert view.findChild(QtWidgets.QWidget, f"scene3d.view.objects.{name}") is not None
+
+
+def test_dragging_a_gizmo_handle_moves_the_object_once(app: Any) -> None:
+    win = FakeWindow()
+    calls: list[tuple[str, dict[str, Any]]] = []
+    gizmo = {"origin": [320, 180], "tips": [[340, 180], [320, 160], None], "step": 2.0}
+
+    def execute(command: str, params: Any = None, on_reply: Any = None, on_error: Any = None) -> int:
+        calls.append((command, params))
+        nodes = [{"uuid": "n1", "name": "ship", "transform": {"translation": [1, 2, 3]}}]
+        if on_reply:
+            on_reply({"scene": {"nodes": nodes}} if command == "scene3d.snapshot" else {}, None)
+        return 0
+
+    def call(method: str, params: dict[str, Any], on_reply: Any = None, on_error: Any = None) -> int:
+        on_reply({"w": 640, "h": 360, "gizmo": gizmo}, bytes(640 * 360 * 4))
+        return 0
+
+    win.engine.execute = execute  # type: ignore[method-assign]
+    win.engine.call = call  # type: ignore[attr-defined]
+    view = Scene3dViewDialog(win)
+    view.reload()
+    view.objects.list.setCurrentRow(0)
+    surface = view.surface
+    assert surface.gizmo is not None and surface.gizmo.vectors[2] is None
+    view.show()
+    app.processEvents()
+    offset = surface.offset()
+
+    def drag(start: tuple[float, float], end: tuple[float, float], cancel: bool = False) -> None:
+        a = (offset + QtCore.QPointF(*start)).toPoint()
+        b = (offset + QtCore.QPointF(*end)).toPoint()
+        QtTest.QTest.mousePress(surface, QtCore.Qt.MouseButton.LeftButton, pos=a)
+        QtTest.QTest.mouseMove(surface, b)
+        if cancel:
+            QtTest.QTest.keyClick(surface, QtCore.Qt.Key.Key_Escape)
+        QtTest.QTest.mouseRelease(surface, QtCore.Qt.MouseButton.LeftButton, pos=b)
+
+    def moves() -> list[dict[str, Any]]:
+        return [p for c, p in calls if c == "scene3d.setNode"]
+
+    drag((390, 180), (410, 190), cancel=True)
+    assert moves() == [] and view.isVisible()
+    drag((390, 180), (410, 190))  # the X handle, 20 px along an axis of 20 px per 2 units
+    assert len(moves()) == 1 and moves()[0]["translation"] == pytest.approx([3.0, 2.0, 3.0])
+    drag((320, 110), (320, 130))  # the Y handle, downwards
+    assert moves()[-1]["translation"] == pytest.approx([1.0, 0.0, 3.0])
+    drag((100, 100), (120, 100))  # empty space turns the view
+    assert len(moves()) == 2 and view.yaw != 0.0
+    view.close()

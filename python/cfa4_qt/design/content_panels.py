@@ -156,3 +156,6 @@ DIFF_DIM_TEXT: Final[RGB] = (128, 128, 128)
 PLAN_MONO_BG: Final[RGBA] = (128, 128, 128, 40)  # the monospace spans of the Plan Review
 SPECTROGRAM_BG: Final[RGB] = (12, 14, 18)
 SPECTROGRAM_TEXT: Final[RGB] = (180, 180, 180)
+
+# --- 3D View move gizmo: X, Y, Z (CFA4-THREEJS-PLAN-001 G3) ----------------------------------------------------------
+GIZMO_AXES: Final[tuple[RGB, RGB, RGB]] = ((235, 90, 90), (105, 205, 105), (110, 160, 245))
