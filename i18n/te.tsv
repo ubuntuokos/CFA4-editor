@@ -7603,3 +7603,5 @@ skills.install	Removed the skill {name} from {target}.	స్కిల్ {name}
 	Stop color	స్టాప్ రంగు
 	Add stop	స్టాప్‌ను జోడించు
 	Remove stop	స్టాప్‌ను తీసివేయి
+# CFA4-VFX-001 E9: Bilateral Blur effect (machine translation, not reviewed by a native speaker)
+	Bilateral Blur	ద్విపార్శ్వ బ్లర్

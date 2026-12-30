@@ -7655,3 +7655,5 @@ skills.install	Removed the skill {name} from {target}.	已从 {target} 删除技
 	Stop color	色标颜色
 	Add stop	添加色标
 	Remove stop	删除色标
+# CFA4-VFX-001 E9: Bilateral Blur effect (machine translation, not reviewed by a native speaker)
+	Bilateral Blur	双边模糊

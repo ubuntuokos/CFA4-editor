@@ -7660,3 +7660,5 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} eemaldati as
 	Stop color	Värvipunkti värv
 	Add stop	Lisa värvipunkt
 	Remove stop	Eemalda värvipunkt
+# CFA4-VFX-001 E9: Bilateral Blur effect (machine translation, not reviewed by a native speaker)
+	Bilateral Blur	Bilateraalne hägu

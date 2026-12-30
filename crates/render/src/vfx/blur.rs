@@ -358,3 +358,57 @@ pub fn interlace_flicker(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
     let s = fv(e, "softness", cx) * cx.px_scale.max(0.25);
     gaussian(img, 0.0, s, true);
 }
+
+/// Most samples the bilateral window takes on each side of a pixel; a larger radius is sampled with
+/// a coarser step, so the cost stays bounded.
+const BILATERAL_TAPS: usize = 8;
+
+/// Bilateral Blur (CFA4-VFX-001, E9): a Gaussian-weighted average in which a neighbour counts less
+/// the more its display-encoded colour and alpha differ from the centre's, so edges stay sharp.
+/// Threshold sets how large a difference still blends.
+pub(super) fn bilateral(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
+    let radius = fv(e, "radius", cx) * cx.px_scale;
+    let radius = if radius.is_finite() { radius.clamp(0.0, 400.0).round() as usize } else { 0 };
+    let threshold = fv(e, "threshold", cx);
+    let threshold = if threshold.is_finite() { threshold.clamp(0.0, 100.0) / 100.0 } else { 0.0 };
+    let (w, h) = (img.w, img.h);
+    if radius == 0 || threshold <= 0.0 || w == 0 || h == 0 {
+        return;
+    }
+    let step = radius.div_ceil(BILATERAL_TAPS);
+    let taps = (radius / step) as isize;
+    let spatial: Vec<f32> = (-taps..=taps).map(|i| (-2.0 * (i as f32 * step as f32 / radius as f32).powi(2)).exp()).collect();
+    // encoded straight colour and alpha, computed once: what the difference is measured on
+    let guide: Vec<[f32; 4]> = img
+        .px
+        .par_chunks(4)
+        .map(|p| {
+            let &[r, g, b, a] = p else { return [0.0; 4] };
+            let c = if a > 1e-6 { enc([r / a, g / a, b / a]) } else { [0.0; 3] };
+            [c[0], c[1], c[2], a]
+        })
+        .collect();
+    let src = img.px.clone();
+    let k = -0.5 / (threshold * threshold);
+    img.px.par_chunks_mut(w * 4).enumerate().for_each(|(y, row)| {
+        for (x, p) in row.as_chunks_mut::<4>().0.iter_mut().enumerate() {
+            let Some(centre) = guide.get(y * w + x).copied() else { continue };
+            let (mut sum, mut total) = ([0.0f32; 4], 0.0f32);
+            for (j, wy) in (-taps..=taps).zip(&spatial) {
+                let Some(yy) = y.checked_add_signed(j * step as isize).filter(|v| *v < h) else { continue };
+                for (i, wx) in (-taps..=taps).zip(&spatial) {
+                    let Some(xx) = x.checked_add_signed(i * step as isize).filter(|v| *v < w) else { continue };
+                    let n = yy * w + xx;
+                    let (Some(g), Some(s)) = (guide.get(n), src.get(n * 4..n * 4 + 4)) else { continue };
+                    let d: f32 = g.iter().zip(&centre).map(|(a, b)| (a - b) * (a - b)).sum();
+                    let weight = wx * wy * (d * k).exp();
+                    sum.iter_mut().zip(s).for_each(|(acc, v)| *acc += v * weight);
+                    total += weight;
+                }
+            }
+            if total > 0.0 {
+                *p = sum.map(|v| v / total);
+            }
+        }
+    });
+}

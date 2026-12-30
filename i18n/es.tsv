@@ -7685,3 +7685,5 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} eliminado de
 	Stop color	Color de la parada
 	Add stop	Añadir parada
 	Remove stop	Quitar parada
+# CFA4-VFX-001 E9: Bilateral Blur effect (machine translation, not reviewed by a native speaker)
+	Bilateral Blur	Desenfoque bilateral

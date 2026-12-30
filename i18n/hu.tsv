@@ -7988,3 +7988,5 @@ skills.install	Removed the skill {name} from {target}.	A(z) {name} skill eltávo
 	Stop color	Megálló színe
 	Add stop	Megálló hozzáadása
 	Remove stop	Megálló törlése
+# CFA4-VFX-001 E9: Bilateral Blur effect (machine translation, not reviewed by a native speaker)
+	Bilateral Blur	Bilaterális elmosás

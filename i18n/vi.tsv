@@ -7658,3 +7658,5 @@ skills.install	Removed the skill {name} from {target}.	Đã gỡ skill {name} kh
 	Stop color	Màu điểm dừng
 	Add stop	Thêm điểm dừng
 	Remove stop	Xóa điểm dừng
+# CFA4-VFX-001 E9: Bilateral Blur effect (machine translation, not reviewed by a native speaker)
+	Bilateral Blur	Làm mờ song phương

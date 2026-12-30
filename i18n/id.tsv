@@ -7666,3 +7666,5 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} dihapus dari
 	Stop color	Warna perhentian
 	Add stop	Tambah perhentian
 	Remove stop	Hapus perhentian
+# CFA4-VFX-001 E9: Bilateral Blur effect (machine translation, not reviewed by a native speaker)
+	Bilateral Blur	Blur bilateral

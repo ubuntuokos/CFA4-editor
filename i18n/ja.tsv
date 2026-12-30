@@ -7667,3 +7667,5 @@ skills.install	Removed the skill {name} from {target}.	スキル {name} を {tar
 	Stop color	分岐点のカラー
 	Add stop	分岐点を追加
 	Remove stop	分岐点を削除
+# CFA4-VFX-001 E9: Bilateral Blur effect (machine translation, not reviewed by a native speaker)
+	Bilateral Blur	バイラテラルブラー

@@ -7661,3 +7661,5 @@ skills.install	Removed the skill {name} from {target}.	Скилът {name} е п
 	Stop color	Цвят на точката
 	Add stop	Добавяне на точка
 	Remove stop	Премахване на точката
+# CFA4-VFX-001 E9: Bilateral Blur effect (machine translation, not reviewed by a native speaker)
+	Bilateral Blur	Двустранно замъгляване

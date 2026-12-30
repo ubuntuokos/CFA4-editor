@@ -7658,3 +7658,5 @@ skills.install	Removed the skill {name} from {target}.	Usunięto skill {name} z 
 	Stop color	Kolor punktu
 	Add stop	Dodaj punkt
 	Remove stop	Usuń punkt
+# CFA4-VFX-001 E9: Bilateral Blur effect (machine translation, not reviewed by a native speaker)
+	Bilateral Blur	Rozmycie bilateralne

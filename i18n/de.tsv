@@ -7679,3 +7679,5 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} aus {target}
 	Stop color	Farbe des Stopps
 	Add stop	Stopp hinzufügen
 	Remove stop	Stopp entfernen
+# CFA4-VFX-001 E9: Bilateral Blur effect (machine translation, not reviewed by a native speaker)
+	Bilateral Blur	Bilateraler Weichzeichner
