@@ -152,7 +152,7 @@ class HumanizerPanel(QWidget):
     def reload(self) -> None:
         """List the captions of the active sequence as sources."""
 
-        def done(reply: Any) -> None:
+        def done(reply: Any, _binary: bytes | None = None) -> None:
             tracks = reply.get("tracks") if isinstance(reply, dict) else None
             self._fill_sources([c for t in tracks or [] for c in t.get("captions") or []])
             self.caption = None
@@ -184,7 +184,7 @@ class HumanizerPanel(QWidget):
         self.report.setPlainText(message)
 
     def analyze(self) -> None:
-        def done(reply: Any) -> None:
+        def done(reply: Any, _binary: bytes | None = None) -> None:
             hints = [hint_line(h) for h in reply.get("hints") or []] or [tr("No style hints")]
             protected = [f"{tr(KINDS.get(p.get('kind'), str(p.get('kind'))))}: {p.get('value')}" for p in reply.get("protected") or []]
             lines = [*hints, "", tr("Protected content"), *protected]
@@ -195,7 +195,7 @@ class HumanizerPanel(QWidget):
     def tidy(self) -> None:
         """Put the source with spacing and punctuation tidied into the rewrite box."""
 
-        def done(reply: Any) -> None:
+        def done(reply: Any, _binary: bytes | None = None) -> None:
             self.rewrite.setPlainText(str(reply.get("normalized") or ""))
 
         self.engine.execute("humanize.text.analyze", self._params(text=self.source.toPlainText()), done, self._failed)
@@ -203,7 +203,7 @@ class HumanizerPanel(QWidget):
     def verify(self) -> None:
         source, rewrite = self.source.toPlainText(), self.rewrite.toPlainText()
 
-        def done(reply: Any) -> None:
+        def done(reply: Any, _binary: bytes | None = None) -> None:
             if (source, rewrite) != (self.source.toPlainText(), self.rewrite.toPlainText()):
                 return  # edited while the engine was checking
             if reply.get("ok") is True:
@@ -229,7 +229,7 @@ class HumanizerPanel(QWidget):
         source, rewrite = self.verified
         if self.caption is not None:
             # the engine verifies again against the caption as it is now: one undo step
-            def done(_reply: Any) -> None:
+            def done(_reply: Any, _binary: bytes | None = None) -> None:
                 self.status.emit(tr("Rewrite applied"))
                 self.reload()
 
