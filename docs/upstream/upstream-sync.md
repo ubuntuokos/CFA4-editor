@@ -692,7 +692,7 @@ változásai nincsenek ebben a táblában, mert a D6 csak a craft-media bitstrea
 | 0.17.0 | #3839 | Handle sub-two 3D LUT sizes | C | átvesz | tisztán | U1-C11 | – | ágon, PR a #1931 után |
 | 0.17.0 | #3872 | Serialize bridge render_frame calls so parallel requests get their own frame (#3837) | C | átvesz | kézi port | U1-C13 | – | ágon, PR a #1931 után |
 | 0.17.0 | #3899 | engine: mask discard test checks the cancel flag, not the worker's timing | C | átvesz | kézi port | U1-C11 | – | ágon, PR a #1931 után |
-| 0.17.0 | #3926 | cli: --save runs on one project take turns, so no edit is lost | C | átvesz | kézi port | – | – | tervezett |
+| 0.17.0 | #3926 | cli: --save runs on one project take turns, so no edit is lost | C | átvesz | kézi port | U1-C20 | – | ágon, PR a #1931 után |
 | 0.17.0 | #3930 | Read decades like 1990s as plural years in TTS normalizer | C | átvesz | tisztán | U1-C11 | – | ágon, PR a #1931 után |
 | 0.17.0 | #3776 | History: each step shows the icon of the tool or command that made it | C+D | tulajdonosi döntés | kézi port | – | – | tervezett |
 | 0.17.0 | #3816 | Export: the time left counts down between batches; the status bar shows it once a second, in place | C+D | tulajdonosi döntés | tisztán | – | – | tervezett |

@@ -43,6 +43,7 @@ mod gpu_transfer;
 mod media_ops;
 mod mi_bench;
 mod probe;
+mod project_lock;
 mod qc;
 mod serve;
 mod serve_feedback;
@@ -239,7 +240,8 @@ SUBCOMMANDS
 OPTIONS
   --project <p.fcproj>          open this project first (headless)
   --demo                        open the built-in demo project (headless)
-  --save                        save the project back to --project when done
+  --save                        save the project back to --project when done; runs saving one
+                                project take turns, so each edits what the last one saved
   --save-as <p.fcproj>          save the project to this path when done
   --bridge <127.0.0.1:PORT>     send commands to the running app (`cfa4-qt --control PORT`)
   --data-dir <dir>              CFA4 data directory for user export presets (headless;
@@ -816,6 +818,7 @@ async fn cli() {
         "exec" => {
             let id = a.pos(1).unwrap_or_else(|| usage("exec <id> [key=value ...]"));
             let params = a.params_from(2).unwrap_or_else(|e| usage(e));
+            let _lock = project_lock::for_save(&a);
             let mut b = Backend::open(&a);
             cli_trace("exec command submitted");
             match b.exec(id, params).await {
@@ -839,6 +842,7 @@ async fn cli() {
             } else {
                 read_text(script).await.unwrap_or_else(|e| fail(format!("{script}: {e}")))
             };
+            let _lock = project_lock::for_save(&a);
             let mut b = Backend::open(&a);
             let mut failed = 0;
             for (n, line) in text.lines().enumerate().filter(|(_, l)| !l.trim().is_empty() && !l.trim_start().starts_with('#')) {
@@ -877,6 +881,7 @@ async fn cli() {
             if paths.is_empty() {
                 usage("import <file>...");
             }
+            let _lock = project_lock::for_save(&a);
             let mut b = Backend::open(&a);
             match b.exec("file.import", json!({"paths": paths})).await {
                 Ok(v) => print(&a, &v),
