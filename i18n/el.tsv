@@ -7674,3 +7674,7 @@ skills.install	Removed the skill {name} from {target}.	Το skill {name} αφα�
 	Edit in CFA4 Credits…	Επεξεργασία στο CFA4 Τίτλοι συντελεστών…
 	Opened in CFA4 Credits: {file}	Άνοιξε στο CFA4 Τίτλοι συντελεστών: {file}
 	CFA4 Credits could not be started.	Το CFA4 Τίτλοι συντελεστών δεν ξεκίνησε.
+	Zoom to Fit	Προσαρμογή στην προβολή
+	Lock this curve against dragging	Κλείδωμα της καμπύλης από σύρσιμο
+	Hide this curve	Απόκρυψη αυτής της καμπύλης
+	Show the other open curves here	Εμφάνιση των άλλων ανοιχτών καμπυλών εδώ

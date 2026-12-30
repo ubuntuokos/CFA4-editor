@@ -7671,3 +7671,7 @@ skills.install	Removed the skill {name} from {target}.	已從 {target} 移除技
 	Edit in CFA4 Credits…	在 CFA4 演職員表中編輯…
 	Opened in CFA4 Credits: {file}	已在 CFA4 演職員表中開啟:{file}
 	CFA4 Credits could not be started.	無法啟動 CFA4 演職員表。
+	Zoom to Fit	縮放至適合大小
+	Lock this curve against dragging	鎖定此曲線以防拖曳
+	Hide this curve	隱藏此曲線
+	Show the other open curves here	在此顯示其他已開啟的曲線

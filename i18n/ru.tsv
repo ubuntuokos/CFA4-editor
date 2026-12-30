@@ -7655,3 +7655,7 @@ skills.install	Removed the skill {name} from {target}.	Скилл {name} уда�
 	Edit in CFA4 Credits…	Править в CFA4 Титры…
 	Opened in CFA4 Credits: {file}	Открыто в CFA4 Титры: {file}
 	CFA4 Credits could not be started.	Не удалось запустить CFA4 Титры.
+	Zoom to Fit	Вписать в окно
+	Lock this curve against dragging	Запретить перетаскивание кривой
+	Hide this curve	Скрыть эту кривую
+	Show the other open curves here	Показать здесь другие открытые кривые

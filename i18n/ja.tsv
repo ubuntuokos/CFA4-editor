@@ -7681,3 +7681,7 @@ skills.install	Removed the skill {name} from {target}.	スキル {name} を {tar
 	Edit in CFA4 Credits…	CFA4 クレジットで編集…
 	Opened in CFA4 Credits: {file}	CFA4 クレジットで開きました: {file}
 	CFA4 Credits could not be started.	CFA4 クレジットを起動できませんでした。
+	Zoom to Fit	全体を表示
+	Lock this curve against dragging	このカーブをドラッグできないようにロック
+	Hide this curve	このカーブを隠す
+	Show the other open curves here	開いている他のカーブをここに表示

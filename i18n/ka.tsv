@@ -7675,3 +7675,7 @@ skills.install	Removed the skill {name} from {target}.	სქილი {name} �
 	Edit in CFA4 Credits…	რედაქტირება CFA4 ტიტრებში…
 	Opened in CFA4 Credits: {file}	გაიხსნა CFA4 ტიტრებში: {file}
 	CFA4 Credits could not be started.	CFA4 ტიტრების გაშვება ვერ მოხერხდა.
+	Zoom to Fit	ხედზე მორგება
+	Lock this curve against dragging	მრუდის ჩაკეტვა გადათრევისგან
+	Hide this curve	ამ მრუდის დამალვა
+	Show the other open curves here	სხვა ღია მრუდების აქ ჩვენება

@@ -7672,3 +7672,7 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} odstraněn z
 	Edit in CFA4 Credits…	Upravit v CFA4 Titulky tvůrců…
 	Opened in CFA4 Credits: {file}	Otevřeno v CFA4 Titulky tvůrců: {file}
 	CFA4 Credits could not be started.	CFA4 Titulky tvůrců nelze spustit.
+	Zoom to Fit	Přizpůsobit zobrazení
+	Lock this curve against dragging	Zamknout křivku proti přetažení
+	Hide this curve	Skrýt tuto křivku
+	Show the other open curves here	Zobrazit zde ostatní otevřené křivky

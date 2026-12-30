@@ -7672,3 +7672,7 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} rimossa da {
 	Edit in CFA4 Credits…	Modifica in CFA4 Titoli di coda…
 	Opened in CFA4 Credits: {file}	Aperto in CFA4 Titoli di coda: {file}
 	CFA4 Credits could not be started.	Impossibile avviare CFA4 Titoli di coda.
+	Zoom to Fit	Adatta alla vista
+	Lock this curve against dragging	Blocca la curva contro il trascinamento
+	Hide this curve	Nascondi questa curva
+	Show the other open curves here	Mostra qui le altre curve aperte

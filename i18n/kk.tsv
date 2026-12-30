@@ -7674,3 +7674,7 @@ skills.install	Removed the skill {name} from {target}.	{name} скиллі {targ
 	Edit in CFA4 Credits…	CFA4 Титрлерде өңдеу…
 	Opened in CFA4 Credits: {file}	CFA4 Титрлерде ашылды: {file}
 	CFA4 Credits could not be started.	CFA4 Титрлерді іске қосу мүмкін болмады.
+	Zoom to Fit	Көрініске сыйғызу
+	Lock this curve against dragging	Қисықты сүйреуден құлыптау
+	Hide this curve	Бұл қисықты жасыру
+	Show the other open curves here	Басқа ашық қисықтарды осында көрсету

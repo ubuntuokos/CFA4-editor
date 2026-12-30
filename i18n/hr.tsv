@@ -7674,3 +7674,7 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} uklonjen iz 
 	Edit in CFA4 Credits…	Uredi u CFA4 Odjavna špica…
 	Opened in CFA4 Credits: {file}	Otvoreno u CFA4 Odjavna špica: {file}
 	CFA4 Credits could not be started.	CFA4 Odjavna špica nije se mogla pokrenuti.
+	Zoom to Fit	Prilagodi prikazu
+	Lock this curve against dragging	Zaključaj krivulju od povlačenja
+	Hide this curve	Sakrij ovu krivulju
+	Show the other open curves here	Ovdje prikaži ostale otvorene krivulje

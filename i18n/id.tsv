@@ -7680,3 +7680,7 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} dihapus dari
 	Edit in CFA4 Credits…	Sunting di CFA4 Kredit…
 	Opened in CFA4 Credits: {file}	Dibuka di CFA4 Kredit: {file}
 	CFA4 Credits could not be started.	CFA4 Kredit tidak dapat dijalankan.
+	Zoom to Fit	Paskan ke tampilan
+	Lock this curve against dragging	Kunci kurva ini dari seretan
+	Hide this curve	Sembunyikan kurva ini
+	Show the other open curves here	Tampilkan kurva lain yang terbuka di sini

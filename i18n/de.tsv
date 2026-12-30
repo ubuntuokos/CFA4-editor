@@ -7693,3 +7693,7 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} aus {target}
 	Edit in CFA4 Credits…	In CFA4 Abspann bearbeiten…
 	Opened in CFA4 Credits: {file}	In CFA4 Abspann geöffnet: {file}
 	CFA4 Credits could not be started.	CFA4 Abspann konnte nicht gestartet werden.
+	Zoom to Fit	An Ansicht anpassen
+	Lock this curve against dragging	Kurve gegen Ziehen sperren
+	Hide this curve	Diese Kurve ausblenden
+	Show the other open curves here	Die anderen offenen Kurven hier zeigen

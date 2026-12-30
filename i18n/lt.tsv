@@ -7675,3 +7675,7 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} pašalintas 
 	Edit in CFA4 Credits…	Redaguoti CFA4 Titruose…
 	Opened in CFA4 Credits: {file}	Atverta CFA4 Titruose: {file}
 	CFA4 Credits could not be started.	Nepavyko paleisti CFA4 Titrų.
+	Zoom to Fit	Sutalpinti rodinyje
+	Lock this curve against dragging	Užrakinti kreivę nuo tempimo
+	Hide this curve	Slėpti šią kreivę
+	Show the other open curves here	Čia rodyti kitas atvertas kreives

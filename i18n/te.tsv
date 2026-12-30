@@ -7617,3 +7617,7 @@ skills.install	Removed the skill {name} from {target}.	స్కిల్ {name}
 	Edit in CFA4 Credits…	CFA4 క్రెడిట్స్‌లో సవరించు…
 	Opened in CFA4 Credits: {file}	CFA4 క్రెడిట్స్‌లో తెరవబడింది: {file}
 	CFA4 Credits could not be started.	CFA4 క్రెడిట్స్‌ను ప్రారంభించలేకపోయాము.
+	Zoom to Fit	వీక్షణకు సరిపోల్చు
+	Lock this curve against dragging	లాగకుండా ఈ వక్రరేఖను లాక్ చేయి
+	Hide this curve	ఈ వక్రరేఖను దాచు
+	Show the other open curves here	తెరిచిన ఇతర వక్రరేఖలను ఇక్కడ చూపు

@@ -7666,3 +7666,7 @@ skills.install	Removed the skill {name} from {target}.	스킬 {name}을(를) {ta
 	Edit in CFA4 Credits…	CFA4 크레딧에서 편집…
 	Opened in CFA4 Credits: {file}	CFA4 크레딧에서 열었습니다: {file}
 	CFA4 Credits could not be started.	CFA4 크레딧을 시작할 수 없습니다.
+	Zoom to Fit	보기에 맞추기
+	Lock this curve against dragging	이 곡선을 끌지 못하게 잠금
+	Hide this curve	이 곡선 숨기기
+	Show the other open curves here	열린 다른 곡선을 여기에 표시

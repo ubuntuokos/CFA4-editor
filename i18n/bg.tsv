@@ -7675,3 +7675,7 @@ skills.install	Removed the skill {name} from {target}.	Скилът {name} е п
 	Edit in CFA4 Credits…	Редактиране в CFA4 Надписи…
 	Opened in CFA4 Credits: {file}	Отворено в CFA4 Надписи: {file}
 	CFA4 Credits could not be started.	CFA4 Надписи не може да се стартира.
+	Zoom to Fit	Побиране в изгледа
+	Lock this curve against dragging	Заключване на кривата срещу влачене
+	Hide this curve	Скриване на тази крива
+	Show the other open curves here	Показване на другите отворени криви тук

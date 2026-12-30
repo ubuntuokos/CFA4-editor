@@ -7672,3 +7672,7 @@ skills.install	Removed the skill {name} from {target}.	Usunięto skill {name} z 
 	Edit in CFA4 Credits…	Edytuj w CFA4 Napisy końcowe…
 	Opened in CFA4 Credits: {file}	Otwarto w CFA4 Napisy końcowe: {file}
 	CFA4 Credits could not be started.	Nie udało się uruchomić CFA4 Napisy końcowe.
+	Zoom to Fit	Dopasuj do widoku
+	Lock this curve against dragging	Zablokuj krzywą przed przeciąganiem
+	Hide this curve	Ukryj tę krzywą
+	Show the other open curves here	Pokaż tutaj pozostałe otwarte krzywe

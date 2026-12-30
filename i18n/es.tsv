@@ -7699,3 +7699,7 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} eliminado de
 	Edit in CFA4 Credits…	Editar en CFA4 Créditos…
 	Opened in CFA4 Credits: {file}	Abierto en CFA4 Créditos: {file}
 	CFA4 Credits could not be started.	No se pudo iniciar CFA4 Créditos.
+	Zoom to Fit	Ajustar a la vista
+	Lock this curve against dragging	Bloquear esta curva contra el arrastre
+	Hide this curve	Ocultar esta curva
+	Show the other open curves here	Mostrar aquí las otras curvas abiertas

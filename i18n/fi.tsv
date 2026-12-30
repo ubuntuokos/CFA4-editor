@@ -7674,3 +7674,7 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} poistettu ko
 	Edit in CFA4 Credits…	Muokkaa sovelluksessa CFA4 Tekijätiedot…
 	Opened in CFA4 Credits: {file}	Avattu sovelluksessa CFA4 Tekijätiedot: {file}
 	CFA4 Credits could not be started.	CFA4 Tekijätietoja ei voitu käynnistää.
+	Zoom to Fit	Sovita näkymään
+	Lock this curve against dragging	Lukitse käyrä vetämistä vastaan
+	Hide this curve	Piilota tämä käyrä
+	Show the other open curves here	Näytä muut avoimet käyrät tässä
