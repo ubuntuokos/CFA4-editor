@@ -46,6 +46,7 @@ cfa4-codecs = { workspace = true }
 cfa4-project = { workspace = true }
 cfa4-st2110 = { workspace = true }
 cfa4-midi = { workspace = true }
+cfa4-plugin-host-client = { workspace = true }
 cfa4-camera-core = { workspace = true }
 cfa4-model3d = { workspace = true }
 cfa4-usd-import = { workspace = true }

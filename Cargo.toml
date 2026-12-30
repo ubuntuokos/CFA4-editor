@@ -218,6 +218,7 @@ rusty_ffmpeg = { version = "0.18.1", path = "vendor/ffmpeg-bindings/rusty_ffmpeg
 cfa4-metrics = { path = "crates/metrics" }
 cfa4-sandbox = { path = "crates/sandbox" }
 cfa4-media-host-client = { path = "crates/media-host" }
+cfa4-plugin-host-client = { path = "crates/plugin-host-client", version = "0.10.0" }
 cfa4-media-ops = { path = "crates/media-ops" }
 cfa4-vdb = { path = "crates/vdb" }
 cfa4-usd-probe = { path = "crates/usd-probe" }
