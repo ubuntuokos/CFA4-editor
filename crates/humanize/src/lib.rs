@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 the CFA4 contributors
 
-//! CFA4 Humanizer core (`CFA4-HUMANIZER-001` H1a text, H2 delivery). No model, no I/O: it checks that a
+//! CFA4 Humanizer core (`CFA4-HUMANIZER-001` H1a text, H2 delivery, H3 consistency). No model, no I/O: it checks that a
 //! rewritten text kept what must not change, gives advisory style hints, and tidies whitespace.
 //!
 //! The check is fail-closed: [`verify`] returns a [`VerifiedRewrite`] only when nothing protected
@@ -10,10 +10,12 @@
 
 #![cfg_attr(not(test), deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable))]
 
+mod check;
 mod delivery;
 mod protect;
 mod style;
 
+pub use check::{CheckInput, Finding, Timed, Verdict, check};
 pub use delivery::{DeliveryPlan, LENGTH_SCALE, Phrase, Refit, Say, plan_delivery};
 pub use protect::{Change, Kind, Span, VerifiedRewrite, Violation, extract_protected, verify};
 pub use style::{Hint, hints, normalize};

@@ -7443,3 +7443,28 @@ export.summary	Low	低
 	CFA4 Quick Clip	CFA4 快速剪輯
 # CFA4-VFX-001 E5a: particle air resistance (machine translation, not reviewed by a native speaker)
 	Air Resistance	空氣阻力
+	Check narration	檢查旁白
+	The sequence has no narration clips	序列中沒有旁白剪輯
+	Narration {n}	旁白 {n}
+	Partly	部分
+	Differs	不一致
+	Cannot be checked	無法檢查
+	Captions and speech	字幕與語音
+	Speech length	語音時長
+	Protected content in the audio	音訊中的受保護內容
+	Character voice	角色聲音
+	Audio and picture offset	聲畫偏移
+	The voice gave no word times	語音未提供詞語時間
+	There are no captions over the narration	旁白上沒有字幕
+	The captions and the speech say different words	字幕與語音的詞語不同
+	A caption starts more than 200 ms from its speech	某則字幕的起點與語音相差超過 200 毫秒
+	The captions follow the speech	字幕與語音一致
+	The speech is within 5% of the target length	語音與目標時長相差不超過 5%
+	The speech misses the target length by more than 5%	語音與目標時長相差超過 5%
+	No target length was given	未指定目標時長
+	The narration audio has no transcript	旁白音訊沒有逐字稿
+	Some protected content was not recognised in the audio	部分受保護內容未在音訊中辨識出
+	The protected content is recognised in the audio	受保護內容可在音訊中辨識
+	There are no character voice profiles	沒有角色聲音設定檔
+	Audio and picture offset needs a person to review it	聲畫偏移需要由人檢視
+	Explanation	說明

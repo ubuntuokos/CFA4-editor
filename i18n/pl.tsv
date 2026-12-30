@@ -7444,3 +7444,28 @@ export.summary	Low	niska
 	CFA4 Quick Clip	CFA4 Szybki klip
 # CFA4-VFX-001 E5a: particle air resistance (machine translation, not reviewed by a native speaker)
 	Air Resistance	Opór powietrza
+	Check narration	Sprawdź narrację
+	The sequence has no narration clips	W sekwencji nie ma klipów narracji
+	Narration {n}	Narracja {n}
+	Partly	Częściowo
+	Differs	Różni się
+	Cannot be checked	Nie można sprawdzić
+	Captions and speech	Napisy i mowa
+	Speech length	Długość mowy
+	Protected content in the audio	Chroniona treść w dźwięku
+	Character voice	Głos postaci
+	Audio and picture offset	Przesunięcie dźwięku względem obrazu
+	The voice gave no word times	Głos nie podał czasów słów
+	There are no captions over the narration	Nad narracją nie ma napisów
+	The captions and the speech say different words	Napisy i mowa zawierają różne słowa
+	A caption starts more than 200 ms from its speech	Napis zaczyna się ponad 200 ms od swojej mowy
+	The captions follow the speech	Napisy są zgodne z mową
+	The speech is within 5% of the target length	Mowa mieści się w 5% długości docelowej
+	The speech misses the target length by more than 5%	Mowa odbiega od długości docelowej o ponad 5%
+	No target length was given	Nie podano długości docelowej
+	The narration audio has no transcript	Dźwięk narracji nie ma transkrypcji
+	Some protected content was not recognised in the audio	Części chronionej treści nie rozpoznano w dźwięku
+	The protected content is recognised in the audio	Chroniona treść jest rozpoznawana w dźwięku
+	There are no character voice profiles	Brak profili głosu postaci
+	Audio and picture offset needs a person to review it	Przesunięcie dźwięku względem obrazu musi ocenić człowiek
+	Explanation	Objaśnienie

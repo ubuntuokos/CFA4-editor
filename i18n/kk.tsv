@@ -7446,3 +7446,28 @@ export.summary	Low	төмен
 	CFA4 Quick Clip	CFA4 Жылдам клип
 # CFA4-VFX-001 E5a: particle air resistance (machine translation, not reviewed by a native speaker)
 	Air Resistance	Ауа кедергісі
+	Check narration	Дыбыстауды тексеру
+	The sequence has no narration clips	Тізбекте дыбыстау клиптері жоқ
+	Narration {n}	Дыбыстау {n}
+	Partly	Ішінара
+	Differs	Сәйкес емес
+	Cannot be checked	Тексеру мүмкін емес
+	Captions and speech	Субтитрлер мен сөз
+	Speech length	Сөздің ұзақтығы
+	Protected content in the audio	Дыбыстағы қорғалған мазмұн
+	Character voice	Кейіпкер дауысы
+	Audio and picture offset	Дыбыс пен бейне ығысуы
+	The voice gave no word times	Дауыс сөздердің уақытын бермеді
+	There are no captions over the narration	Дыбыстау үстінде субтитр жоқ
+	The captions and the speech say different words	Субтитрлер мен сөзде әртүрлі сөздер бар
+	A caption starts more than 200 ms from its speech	Субтитр өз сөзінен 200 мс-тен артық ауытқып басталады
+	The captions follow the speech	Субтитрлер сөзге сәйкес
+	The speech is within 5% of the target length	Сөз мақсатты ұзақтықтан 5%-дан аспай ауытқиды
+	The speech misses the target length by more than 5%	Сөз мақсатты ұзақтықтан 5%-дан артық ауытқиды
+	No target length was given	Мақсатты ұзақтық берілмеген
+	The narration audio has no transcript	Дыбыстаудың мәтіндік жазбасы жоқ
+	Some protected content was not recognised in the audio	Қорғалған мазмұнның бір бөлігі дыбыста танылмады
+	The protected content is recognised in the audio	Қорғалған мазмұн дыбыста танылады
+	There are no character voice profiles	Кейіпкерлердің дауыс профильдері жоқ
+	Audio and picture offset needs a person to review it	Дыбыс пен бейне ығысуын адам тексеруі керек
+	Explanation	Түсініктеме

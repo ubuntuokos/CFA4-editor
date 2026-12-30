@@ -7447,3 +7447,28 @@ export.summary	Low	ниско
 	CFA4 Quick Clip	CFA4 Бърз клип
 # CFA4-VFX-001 E5a: particle air resistance (machine translation, not reviewed by a native speaker)
 	Air Resistance	Въздушно съпротивление
+	Check narration	Проверка на разказа
+	The sequence has no narration clips	Секвенцията няма клипове с разказ
+	Narration {n}	Разказ {n}
+	Partly	Частично
+	Differs	Различава се
+	Cannot be checked	Не може да се провери
+	Captions and speech	Субтитри и реч
+	Speech length	Дължина на речта
+	Protected content in the audio	Защитено съдържание в звука
+	Character voice	Глас на героя
+	Audio and picture offset	Отместване между звук и картина
+	The voice gave no word times	Гласът не даде времена на думите
+	There are no captions over the narration	Над разказа няма субтитри
+	The captions and the speech say different words	Субтитрите и речта съдържат различни думи
+	A caption starts more than 200 ms from its speech	Субтитър започва на повече от 200 ms от речта си
+	The captions follow the speech	Субтитрите следват речта
+	The speech is within 5% of the target length	Речта е в рамките на 5% от целевата дължина
+	The speech misses the target length by more than 5%	Речта се отклонява с повече от 5% от целевата дължина
+	No target length was given	Не е зададена целева дължина
+	The narration audio has no transcript	Звукът на разказа няма препис
+	Some protected content was not recognised in the audio	Част от защитеното съдържание не беше разпозната в звука
+	The protected content is recognised in the audio	Защитеното съдържание се разпознава в звука
+	There are no character voice profiles	Няма гласови профили на герои
+	Audio and picture offset needs a person to review it	Отместването между звук и картина трябва да се прегледа от човек
+	Explanation	Обяснение

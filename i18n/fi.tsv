@@ -7446,3 +7446,28 @@ export.summary	Low	matala
 	CFA4 Quick Clip	CFA4 Pikaleike
 # CFA4-VFX-001 E5a: particle air resistance (machine translation, not reviewed by a native speaker)
 	Air Resistance	Ilmanvastus
+	Check narration	Tarkista selostus
+	The sequence has no narration clips	Jaksossa ei ole selostusleikkeitä
+	Narration {n}	Selostus {n}
+	Partly	Osittain
+	Differs	Poikkeaa
+	Cannot be checked	Ei voi tarkistaa
+	Captions and speech	Tekstitykset ja puhe
+	Speech length	Puheen pituus
+	Protected content in the audio	Suojattu sisältö äänessä
+	Character voice	Hahmon ääni
+	Audio and picture offset	Äänen ja kuvan siirtymä
+	The voice gave no word times	Ääni ei antanut sanojen aikoja
+	There are no captions over the narration	Selostuksen päällä ei ole tekstityksiä
+	The captions and the speech say different words	Tekstityksissä ja puheessa on eri sanat
+	A caption starts more than 200 ms from its speech	Tekstitys alkaa yli 200 ms päässä puheestaan
+	The captions follow the speech	Tekstitykset seuraavat puhetta
+	The speech is within 5% of the target length	Puhe on enintään 5 % päässä tavoitepituudesta
+	The speech misses the target length by more than 5%	Puhe poikkeaa tavoitepituudesta yli 5 %
+	No target length was given	Tavoitepituutta ei annettu
+	The narration audio has no transcript	Selostuksen äänestä ei ole litterointia
+	Some protected content was not recognised in the audio	Osaa suojatusta sisällöstä ei tunnistettu äänestä
+	The protected content is recognised in the audio	Suojattu sisältö tunnistetaan äänestä
+	There are no character voice profiles	Hahmojen ääniprofiileja ei ole
+	Audio and picture offset needs a person to review it	Ihmisen on tarkistettava äänen ja kuvan siirtymä
+	Explanation	Selitys

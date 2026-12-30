@@ -7447,3 +7447,28 @@ export.summary	Low	nizka
 	CFA4 Quick Clip	CFA4 Hitri posnetek
 # CFA4-VFX-001 E5a: particle air resistance (machine translation, not reviewed by a native speaker)
 	Air Resistance	Zračni upor
+	Check narration	Preveri pripoved
+	The sequence has no narration clips	Sekvenca nima posnetkov pripovedi
+	Narration {n}	Pripoved {n}
+	Partly	Delno
+	Differs	Se razlikuje
+	Cannot be checked	Ni mogoče preveriti
+	Captions and speech	Podnapisi in govor
+	Speech length	Dolžina govora
+	Protected content in the audio	Zaščitena vsebina v zvoku
+	Character voice	Glas lika
+	Audio and picture offset	Zamik med zvokom in sliko
+	The voice gave no word times	Glas ni podal časov besed
+	There are no captions over the narration	Nad pripovedjo ni podnapisov
+	The captions and the speech say different words	Podnapisi in govor vsebujejo različne besede
+	A caption starts more than 200 ms from its speech	Podnapis se začne več kot 200 ms od svojega govora
+	The captions follow the speech	Podnapisi sledijo govoru
+	The speech is within 5% of the target length	Govor je znotraj 5 % ciljne dolžine
+	The speech misses the target length by more than 5%	Govor odstopa od ciljne dolžine za več kot 5 %
+	No target length was given	Ciljna dolžina ni podana
+	The narration audio has no transcript	Zvok pripovedi nima prepisa
+	Some protected content was not recognised in the audio	Del zaščitene vsebine v zvoku ni bil prepoznan
+	The protected content is recognised in the audio	Zaščitena vsebina je v zvoku prepoznana
+	There are no character voice profiles	Ni glasovnih profilov likov
+	Audio and picture offset needs a person to review it	Zamik med zvokom in sliko mora presoditi človek
+	Explanation	Razlaga

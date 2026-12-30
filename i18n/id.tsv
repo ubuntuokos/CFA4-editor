@@ -7452,3 +7452,28 @@
 	CFA4 Quick Clip	CFA4 Klip cepat
 # CFA4-VFX-001 E5a: particle air resistance (machine translation, not reviewed by a native speaker)
 	Air Resistance	Hambatan udara
+	Check narration	Periksa narasi
+	The sequence has no narration clips	Sekuens tidak memiliki klip narasi
+	Narration {n}	Narasi {n}
+	Partly	Sebagian
+	Differs	Berbeda
+	Cannot be checked	Tidak dapat diperiksa
+	Captions and speech	Takarir dan ucapan
+	Speech length	Durasi ucapan
+	Protected content in the audio	Konten terlindungi dalam audio
+	Character voice	Suara karakter
+	Audio and picture offset	Selisih audio dan gambar
+	The voice gave no word times	Suara tidak memberikan waktu kata
+	There are no captions over the narration	Tidak ada takarir di atas narasi
+	The captions and the speech say different words	Takarir dan ucapan berisi kata yang berbeda
+	A caption starts more than 200 ms from its speech	Sebuah takarir mulai lebih dari 200 md dari ucapannya
+	The captions follow the speech	Takarir mengikuti ucapan
+	The speech is within 5% of the target length	Ucapan berada dalam 5% dari durasi target
+	The speech misses the target length by more than 5%	Ucapan meleset lebih dari 5% dari durasi target
+	No target length was given	Durasi target tidak diberikan
+	The narration audio has no transcript	Audio narasi tidak memiliki transkrip
+	Some protected content was not recognised in the audio	Sebagian konten terlindungi tidak dikenali dalam audio
+	The protected content is recognised in the audio	Konten terlindungi dikenali dalam audio
+	There are no character voice profiles	Tidak ada profil suara karakter
+	Audio and picture offset needs a person to review it	Selisih audio dan gambar perlu ditinjau oleh orang
+	Explanation	Penjelasan

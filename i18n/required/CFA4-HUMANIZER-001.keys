@@ -41,3 +41,33 @@ Length scale and pause must be numbers
 Saved take {n}
 Voice
 Listen
+# H3: the Checks tab
+Checks
+Check narration
+Check
+Result
+Explanation
+The sequence has no narration clips
+Narration {n}
+Passed
+Partly
+Differs
+Cannot be checked
+Captions and speech
+Speech length
+Protected content in the audio
+Character voice
+Audio and picture offset
+The voice gave no word times
+There are no captions over the narration
+The captions and the speech say different words
+A caption starts more than 200 ms from its speech
+The captions follow the speech
+The speech is within 5% of the target length
+The speech misses the target length by more than 5%
+No target length was given
+The narration audio has no transcript
+Some protected content was not recognised in the audio
+The protected content is recognised in the audio
+There are no character voice profiles
+Audio and picture offset needs a person to review it

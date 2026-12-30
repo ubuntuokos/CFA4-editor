@@ -1,8 +1,10 @@
-//! `humanize.text.*` and `humanize.voice.*` commands (CFA4-HUMANIZER-001 H1a, H2): check a
-//! rewrite against its original, and plan how a narration is delivered. No language model is
+//! `humanize.*` commands (CFA4-HUMANIZER-001 H1a, H2, H3): check a rewrite against its original,
+//! plan how a narration is delivered, and check it against its captions. No language model is
 //! involved; the rules are in `cfa4-humanize`.
 
-use cfa4_humanize::{Change, DeliveryPlan, Hint, HumanizeError, Phrase, Refit, Say, Violation, extract_protected, hints, normalize, plan_delivery, verify};
+use cfa4_humanize::{
+    Change, CheckInput, DeliveryPlan, Hint, HumanizeError, Phrase, Refit, Say, Timed, Violation, extract_protected, hints, normalize, plan_delivery, verify,
+};
 use cfa4_project::ClipId;
 use serde_json::{Value, json};
 
@@ -194,12 +196,78 @@ fn voice_render(s: &mut Session, p: &Value) -> Result<Value> {
     s.execute(command, q)
 }
 
+/// Check the narration clips of the active sequence (or only `clip`) against their captions.
+fn consistency(s: &mut Session, p: &Value) -> Result<Value> {
+    let cmd = "humanize.check";
+    let only = match u64_p(p, "clip") {
+        Some(_) => Some(narration::target_clip(s, p).ok_or_else(|| bad(cmd, "no such narration clip"))?),
+        None => None,
+    };
+    let target = match p.get("target") {
+        None | Some(Value::Null) => None,
+        Some(v) => Some(Tick(v.as_i64().filter(|t| *t > 0).ok_or_else(|| bad(cmd, "`target` must be a positive number of ticks"))?)),
+    };
+    if target.is_some() && only.is_none() {
+        return Err(bad(cmd, "`target` needs `clip`"));
+    }
+    let terms = terms(cmd, p)?;
+    let seq = s.active_sequence().ok_or(EngineError::NoSequence)?;
+    let mut clips: Vec<_> = seq
+        .audio_tracks
+        .iter()
+        .flat_map(|t| &t.items)
+        .filter(|it| only.is_none_or(|c| c == it.id))
+        .filter_map(|it| Some((it, s.project.narrations.get(&it.item)?)))
+        .collect();
+    clips.sort_by_key(|(it, _)| it.start);
+    let mut out = Vec::new();
+    for (it, n) in clips {
+        // a reversed, held or unreadable speed has no word places: the checks then say so
+        let forward = !it.reverse && it.frame_hold.is_none() && it.speed.is_finite() && it.speed > 0.0;
+        let words = if forward { narration::timeline_words(n, it) } else { Vec::new() };
+        let mut captions: Vec<Timed> = seq
+            .caption_tracks
+            .first()
+            .into_iter()
+            .flat_map(|t| &t.captions)
+            .filter(|c| {
+                let middle = Tick(c.start.0.saturating_add(c.duration.0 / 2));
+                middle >= it.start && middle < it.end()
+            })
+            .map(|c| Timed { text: c.text.clone(), start: c.start, end: c.start + c.duration })
+            .collect();
+        captions.sort_by_key(|c| c.start);
+        let input = CheckInput {
+            words: words.into_iter().map(|w| Timed { text: w.text, start: w.start, end: w.end }).collect(),
+            captions,
+            script: n.text.clone(),
+            speech: if forward { Tick((n.speech_duration.0 as f64 / it.speed).round() as i64) } else { Tick::ZERO },
+            target,
+            heard: s.project.transcripts.get(&it.item).map(|t| t.words.iter().map(|w| w.text.as_str()).collect::<Vec<_>>().join(" ")),
+            terms: terms.clone(),
+        };
+        let findings = cfa4_humanize::check(&input).map_err(|e| bad(cmd, e.to_string()))?;
+        out.push(json!({
+            "clip": it.id.0,
+            "start": it.start.0,
+            "findings": findings.iter().map(|f| json!({
+                "check": f.check,
+                "verdict": f.verdict.id(),
+                "message": f.message_key,
+                "start": f.at.map(|a| a.0.0),
+            })).collect::<Vec<_>>(),
+        }));
+    }
+    Ok(json!({"clips": out}))
+}
+
 pub fn commands() -> Vec<CommandSpec> {
     let spec = |id, label, params, run, journal| CommandSpec { id, label, menu: &[], shortcut: None, params, enabled: always, run, journal };
     vec![
         spec("humanize.text.analyze", "Analyze Text", r#"{"text":str,"lang":str="hu-HU","terms":[str]?}"#, analyze, false),
         spec("humanize.text.verify", "Verify Rewrite", r#"{"source":str,"candidate":str,"terms":[str]?}"#, check, false),
         spec("humanize.text.apply", "Apply Rewrite", r#"{"text":str,"caption":id?,"clip":id?,"terms":[str]?}"#, apply, true),
+        spec("humanize.check", "Check Consistency", r#"{"clip":id?,"target":ticks?,"terms":[str]?}"#, consistency, false),
         spec("humanize.voice.plan", "Plan Delivery", r#"{"text":str}"#, voice_plan, false),
         spec(
             "humanize.voice.script",
@@ -262,6 +330,22 @@ mod tests {
         assert_eq!(fit["status"], "needsShorterText");
         plan["phrases"][0]["lengthScale"] = json!(2.0);
         assert!(s.execute("humanize.voice.script", json!({"phrases": plan["phrases"]})).is_err());
+    }
+
+    #[test]
+    fn a_narration_is_checked_against_its_captions() {
+        let mut s = Session::default();
+        s.execute("file.openDemoProject", json!({})).unwrap();
+        let made = s.execute("tts.create", json!({"text": "Hello there, my friend.", "at": 0})).unwrap();
+        let clip = made["clip"].clone();
+        let report = |s: &mut Session, p: Value| s.execute("humanize.check", p).unwrap()["clips"][0]["findings"].clone();
+        let r = report(&mut s, json!({"clip": clip}));
+        assert_eq!(r.as_array().unwrap().len(), 5);
+        assert_eq!(r[1]["verdict"], "notCheckable");
+        let r = report(&mut s, json!({"clip": clip, "target": made["speechDuration"]}));
+        assert_eq!(r[1]["verdict"], "pass");
+        assert_eq!(r[4]["verdict"], "notCheckable");
+        assert!(s.execute("humanize.check", json!({"target": 5})).is_err());
     }
 
     #[test]

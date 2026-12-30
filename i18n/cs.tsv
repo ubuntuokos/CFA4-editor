@@ -7444,3 +7444,28 @@ export.summary	Low	nízká
 	CFA4 Quick Clip	CFA4 Rychlý klip
 # CFA4-VFX-001 E5a: particle air resistance (machine translation, not reviewed by a native speaker)
 	Air Resistance	Odpor vzduchu
+	Check narration	Zkontrolovat komentář
+	The sequence has no narration clips	Sekvence nemá žádné klipy s komentářem
+	Narration {n}	Komentář {n}
+	Partly	Částečně
+	Differs	Liší se
+	Cannot be checked	Nelze zkontrolovat
+	Captions and speech	Titulky a řeč
+	Speech length	Délka řeči
+	Protected content in the audio	Chráněný obsah ve zvuku
+	Character voice	Hlas postavy
+	Audio and picture offset	Posun zvuku a obrazu
+	The voice gave no word times	Hlas neposkytl časy slov
+	There are no captions over the narration	Nad komentářem nejsou titulky
+	The captions and the speech say different words	Titulky a řeč obsahují různá slova
+	A caption starts more than 200 ms from its speech	Titulek začíná více než 200 ms od své řeči
+	The captions follow the speech	Titulky odpovídají řeči
+	The speech is within 5% of the target length	Řeč je do 5 % od cílové délky
+	The speech misses the target length by more than 5%	Řeč se od cílové délky liší o více než 5 %
+	No target length was given	Cílová délka nebyla zadána
+	The narration audio has no transcript	Zvuk komentáře nemá přepis
+	Some protected content was not recognised in the audio	Část chráněného obsahu nebyla ve zvuku rozpoznána
+	The protected content is recognised in the audio	Chráněný obsah je ve zvuku rozpoznán
+	There are no character voice profiles	Profily hlasu postav neexistují
+	Audio and picture offset needs a person to review it	Posun zvuku a obrazu musí posoudit člověk
+	Explanation	Vysvětlení

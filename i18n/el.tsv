@@ -7446,3 +7446,28 @@ export.summary	Low	χαμηλή
 	CFA4 Quick Clip	CFA4 Γρήγορο κλιπ
 # CFA4-VFX-001 E5a: particle air resistance (machine translation, not reviewed by a native speaker)
 	Air Resistance	Αντίσταση αέρα
+	Check narration	Έλεγχος αφήγησης
+	The sequence has no narration clips	Η ακολουθία δεν έχει κλιπ αφήγησης
+	Narration {n}	Αφήγηση {n}
+	Partly	Εν μέρει
+	Differs	Διαφέρει
+	Cannot be checked	Δεν μπορεί να ελεγχθεί
+	Captions and speech	Υπότιτλοι και ομιλία
+	Speech length	Διάρκεια ομιλίας
+	Protected content in the audio	Προστατευμένο περιεχόμενο στον ήχο
+	Character voice	Φωνή χαρακτήρα
+	Audio and picture offset	Απόκλιση ήχου και εικόνας
+	The voice gave no word times	Η φωνή δεν έδωσε χρόνους λέξεων
+	There are no captions over the narration	Δεν υπάρχουν υπότιτλοι πάνω από την αφήγηση
+	The captions and the speech say different words	Οι υπότιτλοι και η ομιλία λένε διαφορετικές λέξεις
+	A caption starts more than 200 ms from its speech	Ένας υπότιτλος ξεκινά πάνω από 200 ms μακριά από την ομιλία του
+	The captions follow the speech	Οι υπότιτλοι ακολουθούν την ομιλία
+	The speech is within 5% of the target length	Η ομιλία απέχει έως 5% από τη διάρκεια-στόχο
+	The speech misses the target length by more than 5%	Η ομιλία απέχει πάνω από 5% από τη διάρκεια-στόχο
+	No target length was given	Δεν δόθηκε διάρκεια-στόχος
+	The narration audio has no transcript	Ο ήχος της αφήγησης δεν έχει απομαγνητοφώνηση
+	Some protected content was not recognised in the audio	Μέρος του προστατευμένου περιεχομένου δεν αναγνωρίστηκε στον ήχο
+	The protected content is recognised in the audio	Το προστατευμένο περιεχόμενο αναγνωρίζεται στον ήχο
+	There are no character voice profiles	Δεν υπάρχουν φωνητικά προφίλ χαρακτήρων
+	Audio and picture offset needs a person to review it	Την απόκλιση ήχου και εικόνας πρέπει να την ελέγξει άνθρωπος
+	Explanation	Εξήγηση

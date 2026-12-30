@@ -7446,3 +7446,28 @@ export.summary	Low	niska
 	CFA4 Quick Clip	CFA4 Brzi isječak
 # CFA4-VFX-001 E5a: particle air resistance (machine translation, not reviewed by a native speaker)
 	Air Resistance	Otpor zraka
+	Check narration	Provjeri naraciju
+	The sequence has no narration clips	U sekvenci nema isječaka naracije
+	Narration {n}	Naracija {n}
+	Partly	Djelomično
+	Differs	Razlikuje se
+	Cannot be checked	Nije moguće provjeriti
+	Captions and speech	Titlovi i govor
+	Speech length	Duljina govora
+	Protected content in the audio	Zaštićeni sadržaj u zvuku
+	Character voice	Glas lika
+	Audio and picture offset	Pomak zvuka i slike
+	The voice gave no word times	Glas nije dao vremena riječi
+	There are no captions over the narration	Iznad naracije nema titlova
+	The captions and the speech say different words	Titlovi i govor sadrže različite riječi
+	A caption starts more than 200 ms from its speech	Titl počinje više od 200 ms od svog govora
+	The captions follow the speech	Titlovi prate govor
+	The speech is within 5% of the target length	Govor je unutar 5 % ciljne duljine
+	The speech misses the target length by more than 5%	Govor odstupa od ciljne duljine više od 5 %
+	No target length was given	Ciljna duljina nije zadana
+	The narration audio has no transcript	Zvuk naracije nema prijepis
+	Some protected content was not recognised in the audio	Dio zaštićenog sadržaja nije prepoznat u zvuku
+	The protected content is recognised in the audio	Zaštićeni sadržaj prepoznaje se u zvuku
+	There are no character voice profiles	Nema glasovnih profila likova
+	Audio and picture offset needs a person to review it	Pomak zvuka i slike mora ocijeniti čovjek
+	Explanation	Objašnjenje

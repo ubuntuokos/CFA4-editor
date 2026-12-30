@@ -16,6 +16,7 @@ pytest.importorskip("PySide6")
 from PySide6 import QtWidgets  # noqa: E402
 
 from cfa4_qt.panels.humanizer import HumanizerPanel, diff_html, hint_line  # noqa: E402
+from cfa4_qt.panels.humanizer_check import CheckTab  # noqa: E402
 from cfa4_qt.panels.humanizer_voice import VoiceTab, parse_lexicon  # noqa: E402
 
 
@@ -38,7 +39,8 @@ class FakeEngine:
         elif command == "humanize.text.verify":
             ok = "50%" in (params or {})["candidate"]
             reply = {"ok": ok, "violations": [] if ok else [{"change": "missing", "kind": "number", "value": "50%"}]}
-        on_reply(reply, None)  # the real Engine passes the binary part too
+        if on_reply:
+            on_reply(reply, None)  # the real Engine passes the binary part too
         return 1
 
 
@@ -114,7 +116,7 @@ def test_voice_tab_edits_the_plan_and_reads_the_lexicon(app: Any) -> None:
     assert cell(tab).text() == "1.20"
 
 
-def test_real_engine_text_and_voice_tabs(app: Any) -> None:
+def test_real_engine_drives_the_tabs(app: Any) -> None:
     """Regression: the reply callbacks must take what the real EngineClient passes."""
     from cfa4_qt.engine import EngineClient, locate_engine
 
@@ -141,5 +143,21 @@ def test_real_engine_text_and_voice_tabs(app: Any) -> None:
         panel.voice_tab.source.setPlainText("Hello there. Bye.")
         panel.voice_tab.plan()
         wait(lambda: panel.voice_tab.table.rowCount() == 2)
+        engine.execute("tts.create", {"text": "Hello there.", "at": 0, "wait": True})
+        panel.check_tab.run_checks()
+        wait(lambda: panel.check_tab.tree.topLevelItemCount() == 1)
     finally:
         engine.stop()
+
+
+def test_check_report_moves_the_playhead(app: Any) -> None:
+    engine = FakeEngine()
+    tab = CheckTab(engine)
+    finding = {"check": "C1", "verdict": "drift", "message": "The captions follow the speech", "start": 42}
+    tab.show_report({"clips": [{"clip": 3, "start": 7, "findings": [finding]}]})
+    top = tab.tree.topLevelItem(0)
+    assert top is not None
+    row = top.child(0)
+    assert row is not None
+    tab._go(row, 0)
+    assert engine.calls[-1] == ("playhead.set", {"time": 42})

@@ -7454,3 +7454,28 @@
 	CFA4 Quick Clip	CFA4 Clipe rápido
 # CFA4-VFX-001 E5a: particle air resistance (machine translation, not reviewed by a native speaker)
 	Air Resistance	Resistência do ar
+	Check narration	Verificar narração
+	The sequence has no narration clips	A sequência não tem clipes de narração
+	Narration {n}	Narração {n}
+	Partly	Em parte
+	Differs	Diverge
+	Cannot be checked	Não é possível verificar
+	Captions and speech	Legendas e fala
+	Speech length	Duração da fala
+	Protected content in the audio	Conteúdo protegido no áudio
+	Character voice	Voz do personagem
+	Audio and picture offset	Defasagem entre áudio e imagem
+	The voice gave no word times	A voz não informou os tempos das palavras
+	There are no captions over the narration	Não há legendas sobre a narração
+	The captions and the speech say different words	As legendas e a fala dizem palavras diferentes
+	A caption starts more than 200 ms from its speech	Uma legenda começa a mais de 200 ms da fala
+	The captions follow the speech	As legendas acompanham a fala
+	The speech is within 5% of the target length	A fala está a menos de 5% da duração desejada
+	The speech misses the target length by more than 5%	A fala difere mais de 5% da duração desejada
+	No target length was given	Nenhuma duração desejada informada
+	The narration audio has no transcript	O áudio da narração não tem transcrição
+	Some protected content was not recognised in the audio	Parte do conteúdo protegido não foi reconhecida no áudio
+	The protected content is recognised in the audio	O conteúdo protegido é reconhecido no áudio
+	There are no character voice profiles	Não há perfis de voz de personagens
+	Audio and picture offset needs a person to review it	A defasagem entre áudio e imagem precisa de revisão humana
+	Explanation	Explicação
