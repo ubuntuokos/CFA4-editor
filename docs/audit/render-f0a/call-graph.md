@@ -1165,7 +1165,7 @@ graph LR
 
 ## 4. Nyilvános típusok osztályonként
 
-A többi 1008 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
+A többi 1009 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
 
 ### Képkocka, kép, pixel (44)
 
