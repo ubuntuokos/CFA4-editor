@@ -108,6 +108,16 @@ class Scene3dObjects(QWidget):
         item = self.list.currentItem()
         return None if item is None else str(item.data(UUID_ROLE))
 
+    def move_along(self, axis: int, units: float) -> None:
+        """Adds ``units`` to one translation coordinate of the selected node (the gizmo drag)."""
+        node = self._nodes.get(self.selected_uuid() or "")
+        if node is None or axis not in (0, 1, 2) or not math.isfinite(units) or units == 0.0:
+            return
+        raw = node.get("transform")
+        value = numbers(raw.get("translation") if isinstance(raw, dict) else None, 3, 0.0)
+        value[axis] += units
+        self._set({"translation": value})
+
     def reload(self) -> None:
         self.engine.execute("scene3d.snapshot", {}, on_reply=self._loaded, on_error=self._failed)
 
