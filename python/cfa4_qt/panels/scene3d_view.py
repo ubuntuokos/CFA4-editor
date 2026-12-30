@@ -1,6 +1,7 @@
 """3D View (CFA4-THREEJS-PLAN-001 G3): the project's 3D assets drawn by the engine's
 ``viewport3d.render``. Drag turns the free view, the wheel zooms it; "Project camera" looks through
-the project's camera instead. The window holds no 3D logic and changes nothing in the project.
+the project's camera instead. The object list places assets as scene nodes and moves, rotates,
+scales and hides them with ``scene3d.*`` commands (undoable); the selection only highlights.
 
 Every widget has an automation id (``scene3d.view.*``) and the state reads and sets as JSON
 (``ui_state`` / ``set_ui_state``).
@@ -16,6 +17,7 @@ from PySide6.QtGui import QImage, QMouseEvent, QPixmap, QWheelEvent
 from PySide6.QtWidgets import QCheckBox, QDialog, QDoubleSpinBox, QHBoxLayout, QLabel, QPushButton, QVBoxLayout, QWidget
 
 from ..i18n import N_, tr
+from .scene3d_objects import Scene3dObjects
 
 TICKS_PER_SECOND = 254_016_000_000
 WIDTH, HEIGHT = 640, 360
@@ -68,7 +70,11 @@ class Scene3dViewDialog(QDialog):
         self._busy = False
         self._again = False
 
-        root = QVBoxLayout(self)
+        columns = QHBoxLayout(self)
+        root = QVBoxLayout()
+        columns.addLayout(root, 1)
+        self.objects = Scene3dObjects(win, self.refresh)
+        columns.addWidget(self.objects)
         self.surface = ViewSurface(self)
         self.surface.setObjectName("scene3d.view.surface")
         root.addWidget(self.surface, 1)
@@ -95,13 +101,18 @@ class Scene3dViewDialog(QDialog):
         row.addWidget(self.time)
         self.refresh_button = QPushButton(tr("Refresh"))
         self.refresh_button.setObjectName("scene3d.view.refresh")
-        self.refresh_button.clicked.connect(lambda _c=False: self.refresh())
+        self.refresh_button.clicked.connect(lambda _c=False: self.reload())
         row.addWidget(self.refresh_button)
         close = QPushButton(tr("Close"))
         close.setObjectName("scene3d.view.close")
         close.clicked.connect(self.close)
         row.addWidget(close)
         root.addLayout(row)
+
+    def reload(self) -> None:
+        """Reads the project's objects again (after an edit elsewhere) and draws."""
+        self.objects.reload()
+        self.refresh()
 
     def turn(self, yaw: float, pitch: float) -> None:
         self.yaw = math.fmod(self.yaw + yaw, 360.0)
@@ -121,6 +132,8 @@ class Scene3dViewDialog(QDialog):
 
     def params(self) -> dict[str, Any]:
         p: dict[str, Any] = {"width": WIDTH, "height": HEIGHT, "time": round(self.time.value() * TICKS_PER_SECOND)}
+        if self.objects.selected_uuid() is not None:
+            p["selection"] = [self.objects.selected_uuid()]
         if not self.project_camera.isChecked():
             p["orbit"] = {"yaw": self.yaw, "pitch": self.pitch, "zoom": self.zoom}
         return p

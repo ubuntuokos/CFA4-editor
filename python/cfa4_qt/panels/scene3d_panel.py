@@ -290,7 +290,7 @@ class Scene3dPanel(QDialog):
         dlg.show()
         dlg.raise_()
         dlg.activateWindow()
-        dlg.refresh()
+        dlg.reload()
 
     def open_validate(self) -> Scene3dValidateDialog | None:
         cid = self.current_id()

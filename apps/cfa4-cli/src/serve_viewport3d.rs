@@ -57,20 +57,26 @@ pub fn render(s: &mut Session, params: &Value) -> Result<(Value, Vec<u8>), Strin
         let number = |key: &str, or: f64| o.get(key).and_then(Value::as_f64).unwrap_or(or);
         Orbit { yaw: number("yaw", 0.0).to_radians(), pitch: number("pitch", 0.0).to_radians(), zoom: number("zoom", 1.0) }
     });
+    // the nodes to highlight; a view setting, not stored in the project
+    let selection: Vec<String> = params
+        .get("selection")
+        .and_then(Value::as_array)
+        .map(|a| a.iter().take(64).filter_map(|v| v.as_str().map(str::to_string)).collect())
+        .unwrap_or_default();
     let mut evaluated = s.project.scene3d.evaluate(time);
     // the viewport's chosen camera draws; without a choice the first one does
     let chosen = s.project.scene3d.viewport.camera_uuid.as_deref();
     if let Some(i) = chosen.and_then(|u| evaluated.cameras.iter().position(|c| c.uuid == u)) {
         evaluated.cameras.swap(0, i);
     }
-    let drawn = ASSETS.with(|a| scene_meshes(s, &evaluated, time, &mut a.borrow_mut()));
+    let drawn = ASSETS.with(|a| scene_meshes(s, &evaluated, time, &mut a.borrow_mut(), &selection));
     let pixels = GPU.with(|slot| {
         let mut gpu = slot.borrow_mut();
         if gpu.is_none() {
             *gpu = Some(Viewport3d::open()?);
         }
         match gpu.as_mut() {
-            Some(v) => v.draw(&evaluated, &drawn.meshes, orbit, width, height),
+            Some(v) => v.draw(&evaluated, &drawn.meshes, &drawn.selected, orbit, width, height),
             None => Err("viewport GPU missing".into()),
         }
     })?;
