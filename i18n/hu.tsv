@@ -7750,6 +7750,7 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Move up	Feljebb
 	Move down	Lejjebb
 	Show in text	Megjelenítés a szövegben
+	Not saved automatically: use Save to review what would be lost.	Nem történt automatikus mentés: a Mentés gombbal nézze át, mi veszne el.
 # CFA4-VFX-001 E5a: particle air resistance (machine translation, not reviewed by a native speaker)
 	Air Resistance	Légellenállás
 	Check narration	Narráció ellenőrzése
