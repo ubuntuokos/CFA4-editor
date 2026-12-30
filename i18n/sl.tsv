@@ -7661,3 +7661,7 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} odstranjen i
 	Stop color	Barva točke
 	Add stop	Dodaj točko
 	Remove stop	Odstrani točko
+	Emitter Shape	Oblika oddajnika
+	Emitter Width	Širina oddajnika
+	Emitter Height	Višina oddajnika
+	Point	Točka

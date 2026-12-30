@@ -34,6 +34,8 @@ pub const PIXELATE_SHAPES: &[&str] = &["Square", "Hexagon", "Circle", "Diamond",
 pub const ECHO_OPERATORS: &[&str] = &["Add", "Maximum", "Minimum", "Screen", "Composite In Back", "Composite In Front", "Blend"];
 /// Particles: how a particle is drawn (`cfa4_render` `vfx::stylize::particles`, in this order).
 pub const PARTICLE_SHAPES: &[&str] = &["Sprite", "Point"];
+/// Particles: where around the emitter position a particle is born (VFX-6.1).
+pub const PARTICLE_AREAS: &[&str] = &["Point", "Line", "Circle", "Box"];
 pub const PARTICLE_SOURCES: &[&str] = &["None", "Video 1", "Video 2", "Video 3", "Video 4"];
 pub const SIMPLE_BLEND: &[&str] = &["Normal", "Add", "Screen", "Multiply", "Overlay"];
 
@@ -567,6 +569,9 @@ pub(super) fn defs() -> Vec<EffectDef> {
             GENERATE,
             vec![
                 pt("emitter", "Emitter Position", f64::NAN, f64::NAN),
+                ch("area", "Emitter Shape", PARTICLE_AREAS, 0),
+                px("area_width", "Emitter Width", 100.0, 5000.0, 1000.0),
+                px("area_height", "Emitter Height", 100.0, 5000.0, 1000.0),
                 fs("rate", "Birth Rate", 40.0, (0.0, 500.0), (0.0, 200.0), "/s", 1),
                 fs("life", "Lifetime (seconds)", 2.0, (0.05, 10.0), (0.05, 5.0), "", 2),
                 ang("direction", "Direction", 0.0),

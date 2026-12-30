@@ -7660,3 +7660,7 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} eemaldati as
 	Stop color	Värvipunkti värv
 	Add stop	Lisa värvipunkt
 	Remove stop	Eemalda värvipunkt
+	Emitter Shape	Emitteri kuju
+	Emitter Width	Emitteri laius
+	Emitter Height	Emitteri kõrgus
+	Point	Punkt

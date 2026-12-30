@@ -7655,3 +7655,7 @@ skills.install	Removed the skill {name} from {target}.	已从 {target} 删除技
 	Stop color	色标颜色
 	Add stop	添加色标
 	Remove stop	删除色标
+	Emitter Shape	发射器形状
+	Emitter Width	发射器宽度
+	Emitter Height	发射器高度
+	Point	点

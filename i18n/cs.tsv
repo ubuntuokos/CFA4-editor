@@ -7658,3 +7658,7 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} odstraněn z
 	Stop color	Barva zarážky
 	Add stop	Přidat zarážku
 	Remove stop	Odebrat zarážku
+	Emitter Shape	Tvar emitoru
+	Emitter Width	Šířka emitoru
+	Emitter Height	Výška emitoru
+	Point	Bod

@@ -7666,3 +7666,7 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} dihapus dari
 	Stop color	Warna perhentian
 	Add stop	Tambah perhentian
 	Remove stop	Hapus perhentian
+	Emitter Shape	Bentuk emitor
+	Emitter Width	Lebar emitor
+	Emitter Height	Tinggi emitor
+	Point	Titik

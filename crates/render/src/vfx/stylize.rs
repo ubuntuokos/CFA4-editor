@@ -476,7 +476,7 @@ const MAX_PARTICLE_WORK: f64 = 4.0e7;
 /// A video track can be the sprite, and each particle can leave a fading trail (E5c). A sprite track
 /// the sequence does not have draws magenta squares, so the mistake is seen and not exported quietly.
 pub fn particles(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
-    use cfa4_motion::{ParticleEmitter, ParticleFloor, ParticleShape};
+    use cfa4_motion::{ParticleArea, ParticleEmitter, ParticleFloor, ParticleShape};
     let finite = |v: f32, lo: f32, hi: f32, def: f32| if v.is_finite() { v.clamp(lo, hi) } else { def };
     let k = if cx.px_scale.is_finite() && cx.px_scale > 0.0 { cx.px_scale } else { 1.0 } as f64;
     let emitter = pv(e, "emitter", cx, img);
@@ -486,6 +486,14 @@ pub fn particles(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
     let end_mix = finite(fv(e, "size_end", cx), 0.0, 400.0, 100.0) as f64 / 100.0;
     let em = ParticleEmitter {
         origin: Vec2::new(emitter.x.clamp(-1.0e6, 1.0e6), emitter.y.clamp(-1.0e6, 1.0e6)),
+        area: match chv(e, "area") {
+            1 => ParticleArea::Line,
+            2 => ParticleArea::Circle,
+            3 => ParticleArea::Box,
+            _ => ParticleArea::Point,
+        },
+        area_width: finite(fv(e, "area_width", cx), 0.0, 5000.0, 100.0) as f64 * k,
+        area_height: finite(fv(e, "area_height", cx), 0.0, 5000.0, 100.0) as f64 * k,
         rate: finite(fv(e, "rate", cx), 0.0, 500.0, 0.0) as f64,
         life: finite(fv(e, "life", cx), 0.05, 10.0, 2.0) as f64,
         direction_deg: finite(fv(e, "direction", cx), -1.0e6, 1.0e6, 0.0) as f64,

@@ -7660,3 +7660,7 @@ skills.install	Removed the skill {name} from {target}.	{name} скиллі {targ
 	Stop color	Нүктенің түсі
 	Add stop	Нүкте қосу
 	Remove stop	Нүктені жою
+	Emitter Shape	Эмиттер пішіні
+	Emitter Width	Эмиттер ені
+	Emitter Height	Эмиттер биіктігі
+	Point	Нүкте

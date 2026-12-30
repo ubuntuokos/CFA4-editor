@@ -7661,3 +7661,7 @@ skills.install	Removed the skill {name} from {target}.	Скилът {name} е п
 	Stop color	Цвят на точката
 	Add stop	Добавяне на точка
 	Remove stop	Премахване на точката
+	Emitter Shape	Форма на емитера
+	Emitter Width	Ширина на емитера
+	Emitter Height	Височина на емитера
+	Point	Точка

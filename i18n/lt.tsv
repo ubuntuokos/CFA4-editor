@@ -7661,3 +7661,7 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} pašalintas 
 	Stop color	Taško spalva
 	Add stop	Pridėti tašką
 	Remove stop	Pašalinti tašką
+	Emitter Shape	Emiterio forma
+	Emitter Width	Emiterio plotis
+	Emitter Height	Emiterio aukštis
+	Point	Taškas

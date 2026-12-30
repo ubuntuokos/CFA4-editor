@@ -7663,3 +7663,7 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} supprimé de
 	Stop color	Couleur du point
 	Add stop	Ajouter un point
 	Remove stop	Supprimer le point
+	Emitter Shape	Forme de l'émetteur
+	Emitter Width	Largeur de l'émetteur
+	Emitter Height	Hauteur de l'émetteur
+	Point	Point

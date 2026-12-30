@@ -23,6 +23,8 @@ const CMD: &str = "motion.particles";
 
 /// (JSON key, effect parameter id, lowest, highest): the numbers of the effect.
 const NUMBERS: &[(&str, &str, f64, f64)] = &[
+    ("areaWidth", "area_width", 0.0, 5000.0),
+    ("areaHeight", "area_height", 0.0, 5000.0),
     ("rate", "rate", 0.0, 500.0),
     ("life", "life", 0.05, 10.0),
     ("direction", "direction", -1.0e6, 1.0e6),
@@ -102,6 +104,18 @@ pub(crate) fn plan(p: &Value) -> Result<Vec<(&'static str, ParamValue)>> {
         Some("sprite") => out.push(("shape", ParamValue::Choice(0))),
         Some("point") => out.push(("shape", ParamValue::Choice(1))),
         Some(other) => return Err(bad(CMD, format!("`shape` must be \"sprite\" or \"point\", got `{other}`"))),
+    }
+    match p.get("area").and_then(Value::as_str) {
+        None => {
+            if p.get("area").is_some_and(|v| !v.is_null()) {
+                return Err(bad(CMD, "`area` must be \"point\", \"line\", \"circle\" or \"box\""));
+            }
+        }
+        Some("point") => out.push(("area", ParamValue::Choice(0))),
+        Some("line") => out.push(("area", ParamValue::Choice(1))),
+        Some("circle") => out.push(("area", ParamValue::Choice(2))),
+        Some("box") => out.push(("area", ParamValue::Choice(3))),
+        Some(other) => return Err(bad(CMD, format!("`area` must be \"point\", \"line\", \"circle\" or \"box\", got `{other}`"))),
     }
     if let Some(c) = colour(p, "color")? {
         out.push(("color", ParamValue::Color(c)));

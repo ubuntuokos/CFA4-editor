@@ -7685,3 +7685,7 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} eliminado de
 	Stop color	Color de la parada
 	Add stop	Añadir parada
 	Remove stop	Quitar parada
+	Emitter Shape	Forma del emisor
+	Emitter Width	Ancho del emisor
+	Emitter Height	Alto del emisor
+	Point	Punto

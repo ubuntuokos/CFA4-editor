@@ -7658,3 +7658,7 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} verwijderd u
 	Stop color	Kleur van de stop
 	Add stop	Stop toevoegen
 	Remove stop	Stop verwijderen
+	Emitter Shape	Emittervorm
+	Emitter Width	Emitterbreedte
+	Emitter Height	Emitterhoogte
+	Point	Punt

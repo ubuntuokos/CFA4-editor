@@ -7661,3 +7661,7 @@ skills.install	Removed the skill {name} from {target}.	სქილი {name} �
 	Stop color	წერტილის ფერი
 	Add stop	წერტილის დამატება
 	Remove stop	წერტილის წაშლა
+	Emitter Shape	ემიტერის ფორმა
+	Emitter Width	ემიტერის სიგანე
+	Emitter Height	ემიტერის სიმაღლე
+	Point	წერტილი

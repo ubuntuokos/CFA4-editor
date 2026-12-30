@@ -7659,3 +7659,7 @@ skills.install	Removed the skill {name} from {target}.	{name} skill {target} kon
 	Stop color	Durak rengi
 	Add stop	Durak ekle
 	Remove stop	Durağı kaldır
+	Emitter Shape	Yayıcı şekli
+	Emitter Width	Yayıcı genişliği
+	Emitter Height	Yayıcı yüksekliği
+	Point	Nokta

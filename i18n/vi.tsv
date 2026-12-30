@@ -7658,3 +7658,7 @@ skills.install	Removed the skill {name} from {target}.	Đã gỡ skill {name} kh
 	Stop color	Màu điểm dừng
 	Add stop	Thêm điểm dừng
 	Remove stop	Xóa điểm dừng
+	Emitter Shape	Hình dạng bộ phát
+	Emitter Width	Chiều rộng bộ phát
+	Emitter Height	Chiều cao bộ phát
+	Point	Điểm

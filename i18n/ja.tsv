@@ -7667,3 +7667,7 @@ skills.install	Removed the skill {name} from {target}.	スキル {name} を {tar
 	Stop color	分岐点のカラー
 	Add stop	分岐点を追加
 	Remove stop	分岐点を削除
+	Emitter Shape	エミッターの形状
+	Emitter Width	エミッターの幅
+	Emitter Height	エミッターの高さ
+	Point	点

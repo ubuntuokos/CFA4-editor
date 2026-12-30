@@ -7679,3 +7679,6 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} aus {target}
 	Stop color	Farbe des Stopps
 	Add stop	Stopp hinzufügen
 	Remove stop	Stopp entfernen
+	Emitter Shape	Emitterform
+	Emitter Width	Emitterbreite
+	Emitter Height	Emitterhöhe

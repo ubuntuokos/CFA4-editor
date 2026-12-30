@@ -7980,3 +7980,6 @@ skills.install	Removed the skill {name} from {target}.	A(z) {name} skill eltávo
 	Stop color	Megálló színe
 	Add stop	Megálló hozzáadása
 	Remove stop	Megálló törlése
+	Emitter Shape	Kibocsátó alakja
+	Emitter Width	Kibocsátó szélessége
+	Emitter Height	Kibocsátó magassága

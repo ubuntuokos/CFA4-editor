@@ -7603,3 +7603,7 @@ skills.install	Removed the skill {name} from {target}.	స్కిల్ {name}
 	Stop color	స్టాప్ రంగు
 	Add stop	స్టాప్‌ను జోడించు
 	Remove stop	స్టాప్‌ను తీసివేయి
+	Emitter Shape	ఎమిటర్ ఆకారం
+	Emitter Width	ఎమిటర్ వెడల్పు
+	Emitter Height	ఎమిటర్ ఎత్తు
+	Point	బిందువు
