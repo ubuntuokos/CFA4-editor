@@ -161,3 +161,15 @@ def test_check_report_moves_the_playhead(app: Any) -> None:
     assert row is not None
     tab._go(row, 0)
     assert engine.calls[-1] == ("playhead.set", {"time": 42})
+
+
+def test_check_target_applies_to_one_clip_and_picture_tab_is_off(app: Any) -> None:
+    engine = FakeEngine()
+    tab = CheckTab(engine)
+    tab.target.setValue(2.0)
+    assert tab.params() == {}, "no narration known yet"
+    tab.show_report({"clips": [{"clip": 3, "start": 0, "findings": []}]})
+    assert tab.params() == {"clip": 3, "target": 2 * 254_016_000_000}
+    panel = HumanizerPanel(FakeEngine())
+    assert panel.tabs.count() == 4
+    assert not panel.tabs.isTabEnabled(2)

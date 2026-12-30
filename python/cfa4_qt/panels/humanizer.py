@@ -135,6 +135,10 @@ class HumanizerPanel(QWidget):
         self.voice_tab.to_narration.connect(self.to_narration)
         self.voice_tab.status.connect(self.status)
         self.tabs.addTab(self.voice_tab, tr("Voice"))
+        # H4 (picture) waits for a video lip sync model; the tab says so instead of being missing
+        picture = self.tabs.addTab(QWidget(self), tr("Picture (lip sync)"))
+        self.tabs.setTabEnabled(picture, False)
+        self.tabs.setTabToolTip(picture, tr("Lip sync is not available yet"))
         self.check_tab = CheckTab(engine, self)
         self.check_tab.status.connect(self.status)
         self.tabs.addTab(self.check_tab, tr("Checks"))
