@@ -6011,6 +6011,13 @@
    "crate": "cfa4-gpu",
    "kind": "struct",
    "module": "viewport3d.rs",
+   "name": "Gizmo"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-gpu",
+   "kind": "struct",
+   "module": "viewport3d.rs",
    "name": "Orbit"
   },
   {
@@ -11736,6 +11743,11 @@
   },
   {
    "from": "cfa4-engine/commands.rs",
+   "item": "remap_parents",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/commands.rs",
    "item": "sane_par",
    "to": "cfa4-project"
   },
@@ -12156,7 +12168,7 @@
   },
   {
    "from": "cfa4-engine/delivery_check.rs",
-   "item": "motion_matrix",
+   "item": "placement_matrix",
    "to": "cfa4-render"
   },
   {
@@ -13101,7 +13113,7 @@
   },
   {
    "from": "cfa4-engine/graphics.rs",
-   "item": "motion_matrix",
+   "item": "placement_matrix",
    "to": "cfa4-render"
   },
   {
@@ -14370,6 +14382,16 @@
    "to": "cfa4-time"
   },
   {
+   "from": "cfa4-engine/parenting.rs",
+   "item": "ClipId",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/parenting.rs",
+   "item": "Tick",
+   "to": "cfa4-time"
+  },
+  {
    "from": "cfa4-engine/particle_emitter.rs",
    "item": "Vec2",
    "to": "cfa4-geom"
@@ -14611,7 +14633,7 @@
   },
   {
    "from": "cfa4-engine/program_overlay.rs",
-   "item": "motion_matrix",
+   "item": "placement_matrix",
    "to": "cfa4-render"
   },
   {
@@ -15466,6 +15488,11 @@
   },
   {
    "from": "cfa4-engine/sequence_tools.rs",
+   "item": "remap_parents",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/sequence_tools.rs",
    "item": "FrameRate",
    "to": "cfa4-time"
   },
@@ -15976,7 +16003,7 @@
   },
   {
    "from": "cfa4-engine/spatial_analysis.rs",
-   "item": "motion_matrix",
+   "item": "placement_matrix",
    "to": "cfa4-render"
   },
   {
@@ -16171,7 +16198,7 @@
   },
   {
    "from": "cfa4-engine/tacks.rs",
-   "item": "motion_matrix",
+   "item": "placement_matrix",
    "to": "cfa4-render"
   },
   {
