@@ -7654,3 +7654,9 @@ skills.install	Removed the skill {name} from {target}.	Το skill {name} αφα�
 	Export Video…	Εξαγωγή βίντεο…
 	Make a video of the credits with the editor's export settings; no project is kept	Δημιουργεί βίντεο από τους τίτλους με τις ρυθμίσεις εξαγωγής του επεξεργαστή· δεν κρατιέται έργο
 	Preparing the export…	Προετοιμασία της εξαγωγής…
+	Gradient Stops	Στάσεις διαβάθμισης
+	Gradient stops	Στάσεις διαβάθμισης
+	Stop position	Θέση στάσης
+	Stop color	Χρώμα στάσης
+	Add stop	Προσθήκη στάσης
+	Remove stop	Αφαίρεση στάσης

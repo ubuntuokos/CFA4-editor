@@ -7673,3 +7673,9 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} aus {target}
 	Export Video…	Video exportieren…
 	Make a video of the credits with the editor's export settings; no project is kept	Erstellt ein Video des Abspanns mit den Exporteinstellungen des Editors; es bleibt kein Projekt zurück
 	Preparing the export…	Export wird vorbereitet…
+	Gradient Stops	Verlaufsstopps
+	Gradient stops	Verlaufsstopps
+	Stop position	Position des Stopps
+	Stop color	Farbe des Stopps
+	Add stop	Stopp hinzufügen
+	Remove stop	Stopp entfernen

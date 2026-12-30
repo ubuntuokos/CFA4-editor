@@ -7657,3 +7657,9 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} supprimé de
 	Export Video…	Exporter la vidéo…
 	Make a video of the credits with the editor's export settings; no project is kept	Crée une vidéo du générique avec les réglages d’exportation de l’éditeur ; aucun projet n’est conservé
 	Preparing the export…	Préparation de l’exportation…
+	Gradient Stops	Points de couleur du dégradé
+	Gradient stops	Points de couleur du dégradé
+	Stop position	Position du point
+	Stop color	Couleur du point
+	Add stop	Ajouter un point
+	Remove stop	Supprimer le point

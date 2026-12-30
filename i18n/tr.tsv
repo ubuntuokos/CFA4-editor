@@ -7653,3 +7653,9 @@ skills.install	Removed the skill {name} from {target}.	{name} skill {target} kon
 	Export Video…	Videoyu dışa aktar…
 	Make a video of the credits with the editor's export settings; no project is kept	Düzenleyicinin dışa aktarma ayarlarıyla jeneriğin videosunu yapar; proje saklanmaz
 	Preparing the export…	Dışa aktarma hazırlanıyor…
+	Gradient Stops	Gradyan durakları
+	Gradient stops	Gradyan durakları
+	Stop position	Durak konumu
+	Stop color	Durak rengi
+	Add stop	Durak ekle
+	Remove stop	Durağı kaldır

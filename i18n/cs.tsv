@@ -7652,3 +7652,9 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} odstraněn z
 	Export Video…	Exportovat video…
 	Make a video of the credits with the editor's export settings; no project is kept	Vytvoří video z titulků s nastavením exportu editoru; žádný projekt se neuchová
 	Preparing the export…	Příprava exportu…
+	Gradient Stops	Zarážky přechodu
+	Gradient stops	Zarážky přechodu
+	Stop position	Pozice zarážky
+	Stop color	Barva zarážky
+	Add stop	Přidat zarážku
+	Remove stop	Odebrat zarážku

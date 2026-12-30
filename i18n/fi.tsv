@@ -7654,3 +7654,9 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} poistettu ko
 	Export Video…	Vie video…
 	Make a video of the credits with the editor's export settings; no project is kept	Tekee lopputeksteistä videon editorin vientiasetuksilla; projektia ei säilytetä
 	Preparing the export…	Valmistellaan vientiä…
+	Gradient Stops	Liukuvärin väripisteet
+	Gradient stops	Liukuvärin väripisteet
+	Stop position	Väripisteen sijainti
+	Stop color	Väripisteen väri
+	Add stop	Lisää väripiste
+	Remove stop	Poista väripiste

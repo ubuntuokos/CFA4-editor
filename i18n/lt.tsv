@@ -7655,3 +7655,9 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} pašalintas 
 	Export Video…	Eksportuoti vaizdo įrašą…
 	Make a video of the credits with the editor's export settings; no project is kept	Sukuria titrų vaizdo įrašą su redaktoriaus eksporto nustatymais; projektas nesaugomas
 	Preparing the export…	Ruošiamas eksportas…
+	Gradient Stops	Perėjimo taškai
+	Gradient stops	Perėjimo taškai
+	Stop position	Taško padėtis
+	Stop color	Taško spalva
+	Add stop	Pridėti tašką
+	Remove stop	Pašalinti tašką

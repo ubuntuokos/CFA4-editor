@@ -7655,3 +7655,9 @@ skills.install	Removed the skill {name} from {target}.	სქილი {name} �
 	Export Video…	ვიდეოს ექსპორტი…
 	Make a video of the credits with the editor's export settings; no project is kept	ქმნის ტიტრების ვიდეოს რედაქტორის ექსპორტის პარამეტრებით; პროექტი არ ინახება
 	Preparing the export…	ექსპორტის მომზადება…
+	Gradient Stops	გრადიენტის წერტილები
+	Gradient stops	გრადიენტის წერტილები
+	Stop position	წერტილის მდებარეობა
+	Stop color	წერტილის ფერი
+	Add stop	წერტილის დამატება
+	Remove stop	წერტილის წაშლა

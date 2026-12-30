@@ -7662,3 +7662,9 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} removida de 
 	Export Video…	Exportar vídeo…
 	Make a video of the credits with the editor's export settings; no project is kept	Cria um vídeo dos créditos com as configurações de exportação do editor; nenhum projeto é mantido
 	Preparing the export…	Preparando a exportação…
+	Gradient Stops	Paradas do degradê
+	Gradient stops	Paradas do degradê
+	Stop position	Posição da parada
+	Stop color	Cor da parada
+	Add stop	Adicionar parada
+	Remove stop	Remover parada

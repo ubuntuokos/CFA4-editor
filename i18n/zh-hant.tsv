@@ -7651,3 +7651,9 @@ skills.install	Removed the skill {name} from {target}.	已從 {target} 移除技
 	Export Video…	匯出影片…
 	Make a video of the credits with the editor's export settings; no project is kept	用編輯器的匯出設定把字幕做成影片;不保留任何專案
 	Preparing the export…	正在準備匯出…
+	Gradient Stops	漸層色標
+	Gradient stops	漸層色標
+	Stop position	色標位置
+	Stop color	色標顏色
+	Add stop	新增色標
+	Remove stop	移除色標

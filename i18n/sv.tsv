@@ -7654,3 +7654,9 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} borttagen fr
 	Export Video…	Exportera video…
 	Make a video of the credits with the editor's export settings; no project is kept	Gör en video av eftertexterna med redigerarens exportinställningar; inget projekt sparas
 	Preparing the export…	Förbereder exporten…
+	Gradient Stops	Toningsstopp
+	Gradient stops	Toningsstopp
+	Stop position	Stoppets position
+	Stop color	Stoppets färg
+	Add stop	Lägg till stopp
+	Remove stop	Ta bort stopp

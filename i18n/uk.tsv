@@ -7635,3 +7635,9 @@ skills.install	Removed the skill {name} from {target}.	Скіл {name} вида�
 	Export Video…	Експортувати відео…
 	Make a video of the credits with the editor's export settings; no project is kept	Створює відео титрів із налаштуваннями експорту редактора; проєкт не зберігається
 	Preparing the export…	Підготовка експорту…
+	Gradient Stops	Опорні точки градієнта
+	Gradient stops	Опорні точки градієнта
+	Stop position	Положення точки
+	Stop color	Колір точки
+	Add stop	Додати точку
+	Remove stop	Видалити точку

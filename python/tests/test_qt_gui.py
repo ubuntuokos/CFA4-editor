@@ -17355,3 +17355,42 @@ def test_lumetri_shows_lut_warnings_and_asks_about_an_imported_lut(app, monkeypa
     monkeypatch.setattr(lm.QDialog, "exec", lambda _d: QtWidgets.QDialog.DialogCode.Rejected)
     panel._lut("input_lut", combo.findData("__browse__"))  # cancelled: nothing is sent
     assert sent == [("lumetri.setInputLut", {"clip": 7, "path": "/tmp/a.cube", "inputSpace": "rec709"})]
+
+
+@pytest.mark.skipif(REAL is None, reason="cfa4-cli is not built")
+def test_graphics_gradient_stops(app, tmp_path: Path):
+    """CFA4-BUI-ADAPTATION-001 C2: a gradient fill's stops are edited on a bar; a click adds one,
+    saved in ``gradient_stops``, and one undo takes it back."""
+    from cfa4_qt.interaction.gradient import GradientBar
+    from cfa4_qt.main_window import MainWindow
+
+    settings = QtCore.QSettings(str(tmp_path / "s.ini"), QtCore.QSettings.Format.IniFormat)
+    engine = EngineClient(REAL, ["--demo", "--data-dir", str(tmp_path / "data")])
+    win = MainWindow(engine, settings)
+    win.resize(1600, 1000)
+    win.show()
+    engine.start()
+    eg = win.essential_graphics
+    try:
+        assert wait_until(app, lambda: win.sequence is not None and len(win.registry.commands) > 100, 60_000)
+        win.docks["Essential Graphics"].raise_()
+        win.execute("graphics.newRectangle", {})
+        assert wait_until(app, lambda: eg.editor.clip is not None and eg.editor.data.get("kind") == "shape", 20_000), eg.editor.data
+        win.execute("graphics.set", {"props": {"fill": True, "fill_kind": 1}})
+
+        def bar() -> GradientBar | None:
+            return eg.findChild(GradientBar, "graphics.gradient.bar")
+
+        assert wait_until(app, lambda: bar() is not None and len(bar().stops) == 2, 10_000)
+        assert bar().stops[0] == [0.0, 1.0, 1.0, 1.0, 1.0] and bar().stops[1][0] == 1.0 and bar().stops[1][1] < 0.2, "the ends of the plain ramp"
+        eg.editor.scroll.ensureWidgetVisible(bar())
+        app.processEvents()
+        steps = win.history.list.count()
+        QtTest.QTest.mouseClick(bar(), QtCore.Qt.MouseButton.LeftButton, pos=QtCore.QPoint(bar().width() // 2, 8))
+        assert wait_until(app, lambda: len(eg.editor.param("gradient_stops") or []) == 3, 10_000), eg.editor.param("gradient_stops")
+        assert wait_until(app, lambda: win.history.list.count() == steps + 1, 10_000)
+        win.execute("edit.undo")
+        assert wait_until(app, lambda: not eg.editor.param("gradient_stops") and bar() is not None and len(bar().stops) == 2, 10_000)
+    finally:
+        engine.stop()
+        win.close()

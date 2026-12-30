@@ -98,6 +98,7 @@ fn appearance() -> Vec<ParamDef> {
         chc("fill_kind", "Fill Type", FILL_KIND_OPTS, 0, A),
         co("gradient_start", "Gradient Start", [1.0, 1.0, 1.0, 1.0], A),
         co("gradient_end", "Gradient End", [0.15, 0.15, 0.15, 1.0], A),
+        p("gradient_stops", "Gradient Stops", ParamKind::Gradient, ParamValue::Gradient(Vec::new()), false, A),
         p("gradient_angle", "Gradient Angle", ParamKind::Angle, ParamValue::Float(0.0), true, A),
         bo("stroke", "Stroke", false, A),
         co("stroke_color", "Stroke Color", [0.0, 0.0, 0.0, 1.0], A),
@@ -327,6 +328,24 @@ pub struct LinearGradient {
     pub start: [f32; 4],
     pub end: [f32; 4],
     pub angle: f32,
+    /// Two to [`GRADIENT_STOPS_MAX`] colour stops `[position, r, g, b, a]` sorted by position;
+    /// empty: the ramp from `start` to `end`.
+    pub stops: Vec<[f32; 5]>,
+}
+
+/// The most colour stops a gradient holds.
+pub const GRADIENT_STOPS_MAX: usize = 32;
+
+/// `stops` made safe to draw: finite, inside 0..1, sorted by position, at most
+/// [`GRADIENT_STOPS_MAX`]; fewer than two usable stops give none (a damaged or hand-edited file).
+pub fn usable_stops(stops: &[[f32; 5]]) -> Vec<[f32; 5]> {
+    let mut out: Vec<[f32; 5]> =
+        stops.iter().filter(|s| s.iter().all(|v| v.is_finite())).take(GRADIENT_STOPS_MAX).map(|s| s.map(|v| v.clamp(0.0, 1.0))).collect();
+    out.sort_by(|a, b| a[0].total_cmp(&b[0]));
+    if out.len() < 2 {
+        out.clear();
+    }
+    out
 }
 
 /// Fill / strokes / background / shadow of a layer (colours are sRGB-encoded straight RGBA).
@@ -770,6 +789,7 @@ fn eval(e: &EffectInstance, t: Tick, frame: (u32, u32), animate: bool) -> Option
                 start: cc(e, "gradient_start", t),
                 end: cc(e, "gradient_end", t),
                 angle: ff(e, "gradient_angle", t),
+                stops: usable_stops(val(e, "gradient_stops", t).as_gradient().unwrap_or(&[])),
             }),
             strokes,
             background,

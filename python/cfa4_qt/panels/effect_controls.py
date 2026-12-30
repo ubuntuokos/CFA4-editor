@@ -90,7 +90,7 @@ EASING_PRESETS = (
     ("elastic", N_("Elastic")),
     ("bounce", N_("Bounce")),
 )
-UNEDITABLE = {"curve", "wheel", "path"}
+UNEDITABLE = {"curve", "wheel", "path", "gradient"}
 ROW_H = 24
 HEAD_H = 18
 RULER_H = 20
@@ -175,6 +175,8 @@ def param_text(info: dict[str, Any], value: Any) -> str:
         if not value or value == [[0.0, 0.0], [1.0, 1.0]]:
             return tr("Default")
         return fmt("Custom ({n} points)", n=len(value))
+    if kind == "gradient" and isinstance(value, list):
+        return fmt("Custom ({n} points)", n=len(value)) if value else tr("Default")
     if isinstance(value, str):
         return value or tr("None")
     return tr("Edited in the Lumetri and mask tools (not yet in the Qt GUI)")
