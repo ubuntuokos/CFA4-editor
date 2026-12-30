@@ -75,7 +75,8 @@ class TimePage(QWidget):
         self.running = QLabel()
         self.running.setObjectName("backlot.time.running")
         top = QHBoxLayout()
-        for w in (QLabel(tr(N_("Category:"))), self.category, QLabel(tr(N_("Task:"))), self.task, self.note, self.start_btn, self.stop_btn, self.discard_btn):
+        top_widgets: list[QWidget] = [QLabel(tr(N_("Category:"))), self.category, QLabel(tr(N_("Task:"))), self.task, self.note, self.start_btn, self.stop_btn, self.discard_btn]
+        for w in top_widgets:
             top.addWidget(w)
         # the timesheet
         self.prev_btn = QPushButton("<")
