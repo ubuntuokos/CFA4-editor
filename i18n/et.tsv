@@ -7693,3 +7693,18 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} eemaldati as
 	Lock this curve against dragging	Lukusta see kõver lohistamise vastu
 	Hide this curve	Peida see kõver
 	Show the other open curves here	Näita siin teisi avatud kõveraid
+	Original status	Algne olek
+	Today	Täna
+	Validity	Kehtivus
+	Work without the network	Tööta ilma võrguta
+	New run…	Uus käivitus…
+	Record judgement	Salvesta hinnang
+	Folder with the clones	Kloonidega kaust
+	Started	Alustatud
+	The audit could not run: {reason}	Auditit ei saanud käivitada: {reason}
+	Expired	Aegunud
+	Judgement	Hinnang
+	Evidence file	Tõendifail
+	Runs	Käivitused
+	Earlier audits	Varasemad auditid
+	Audit	Audit ja kontroll

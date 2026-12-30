@@ -7694,3 +7694,18 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} pašalintas 
 	Lock this curve against dragging	Užrakinti kreivę nuo tempimo
 	Hide this curve	Slėpti šią kreivę
 	Show the other open curves here	Čia rodyti kitas atvertas kreives
+	Original status	Pradinė būsena
+	Today	Šiandien
+	Validity	Galiojimas
+	Work without the network	Dirbti be tinklo
+	New run…	Naujas paleidimas…
+	Record judgement	Įrašyti įvertinimą
+	Folder with the clones	Aplankas su klonais
+	Started	Pradėta
+	The audit could not run: {reason}	Nepavyko atlikti audito: {reason}
+	Expired	Nebegalioja
+	Judgement	Įvertinimas
+	Evidence file	Įrodymo failas
+	Runs	Paleidimai
+	Earlier audits	Ankstesni auditai
+	Audit	Auditas

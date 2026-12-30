@@ -7691,3 +7691,18 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} rimossa da {
 	Lock this curve against dragging	Blocca la curva contro il trascinamento
 	Hide this curve	Nascondi questa curva
 	Show the other open curves here	Mostra qui le altre curve aperte
+	Original status	Stato originale
+	Today	Oggi
+	Validity	Validità
+	Work without the network	Lavora senza rete
+	New run…	Nuova esecuzione…
+	Record judgement	Registra giudizio
+	Folder with the clones	Cartella con i cloni
+	Started	Avviato
+	The audit could not run: {reason}	Impossibile eseguire la verifica: {reason}
+	Expired	Scaduto
+	Judgement	Giudizio
+	Evidence file	File di prova
+	Runs	Esecuzioni
+	Earlier audits	Verifiche precedenti
+	Audit	Verifica

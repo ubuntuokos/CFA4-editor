@@ -8047,3 +8047,18 @@ skills.install	Removed the skill {name} from {target}.	A(z) {name} skill eltávo
 	Lock this curve against dragging	Görbe zárolása húzás ellen
 	Hide this curve	Görbe elrejtése
 	Show the other open curves here	A többi megnyitott görbe megjelenítése itt
+	Original status	Eredeti állapot
+	Today	Ma
+	Validity	Érvényesség
+	Work without the network	Munka hálózat nélkül
+	New run…	Új futás…
+	Record judgement	Ítélet rögzítése
+	Folder with the clones	Mappa a klónokkal
+	Started	Elindítva
+	The audit could not run: {reason}	Az audit nem futott le: {reason}
+	Expired	Lejárt
+	Judgement	Ítélet
+	Evidence file	Bizonyítékfájl
+	Runs	Futások
+	Earlier audits	Korábbi auditok
+	Audit	Ellenőrzés

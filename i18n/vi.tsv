@@ -7691,3 +7691,18 @@ skills.install	Removed the skill {name} from {target}.	Đã gỡ skill {name} kh
 	Lock this curve against dragging	Khóa đường cong này, không cho kéo
 	Hide this curve	Ẩn đường cong này
 	Show the other open curves here	Hiện các đường cong đang mở khác tại đây
+	Original status	Trạng thái ban đầu
+	Today	Hôm nay
+	Validity	Hiệu lực
+	Work without the network	Làm việc không cần mạng
+	New run…	Lần chạy mới…
+	Record judgement	Ghi nhận đánh giá
+	Folder with the clones	Thư mục chứa các bản sao
+	Started	Bắt đầu lúc
+	The audit could not run: {reason}	Không chạy được kiểm toán: {reason}
+	Expired	Hết hạn
+	Judgement	Đánh giá
+	Evidence file	Tệp bằng chứng
+	Runs	Các lần chạy
+	Earlier audits	Các lần kiểm toán trước
+	Audit	Kiểm toán

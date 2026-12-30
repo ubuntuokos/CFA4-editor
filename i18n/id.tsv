@@ -7699,3 +7699,18 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} dihapus dari
 	Lock this curve against dragging	Kunci kurva ini dari seretan
 	Hide this curve	Sembunyikan kurva ini
 	Show the other open curves here	Tampilkan kurva lain yang terbuka di sini
+	Original status	Status asli
+	Today	Hari ini
+	Validity	Keabsahan
+	Work without the network	Bekerja tanpa jaringan
+	New run…	Proses baru…
+	Record judgement	Catat penilaian
+	Folder with the clones	Folder berisi klona
+	Started	Dimulai
+	The audit could not run: {reason}	Audit tidak dapat dijalankan: {reason}
+	Expired	Kedaluwarsa
+	Judgement	Penilaian
+	Evidence file	Berkas bukti
+	Runs	Proses
+	Earlier audits	Audit sebelumnya
+	Audit	Pemeriksaan

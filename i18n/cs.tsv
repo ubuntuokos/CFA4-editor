@@ -7691,3 +7691,18 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} odstraněn z
 	Lock this curve against dragging	Zamknout křivku proti přetažení
 	Hide this curve	Skrýt tuto křivku
 	Show the other open curves here	Zobrazit zde ostatní otevřené křivky
+	Original status	Původní stav
+	Today	Dnes
+	Validity	Platnost
+	Work without the network	Pracovat bez sítě
+	New run…	Nové spuštění…
+	Record judgement	Zaznamenat posouzení
+	Folder with the clones	Složka s klony
+	Started	Spuštěno
+	The audit could not run: {reason}	Audit se nepodařilo spustit: {reason}
+	Expired	Vypršelo
+	Judgement	Posouzení
+	Evidence file	Soubor s důkazem
+	Runs	Spuštění
+	Earlier audits	Dřívější audity
+	Audit	Prověrka

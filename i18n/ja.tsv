@@ -7700,3 +7700,18 @@ skills.install	Removed the skill {name} from {target}.	スキル {name} を {tar
 	Lock this curve against dragging	このカーブをドラッグできないようにロック
 	Hide this curve	このカーブを隠す
 	Show the other open curves here	開いている他のカーブをここに表示
+	Original status	元のステータス
+	Today	今日の扱い
+	Validity	有効性
+	Work without the network	ネットワークなしで作業
+	New run…	新しい実行…
+	Record judgement	判定を記録
+	Folder with the clones	クローンのあるフォルダー
+	Started	開始日時
+	The audit could not run: {reason}	監査を実行できませんでした: {reason}
+	Expired	期限切れ
+	Judgement	判定
+	Evidence file	証拠ファイル
+	Runs	実行履歴
+	Earlier audits	過去の監査
+	Audit	監査

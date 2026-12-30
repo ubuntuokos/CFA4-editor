@@ -7693,3 +7693,18 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} borttagen fr
 	Lock this curve against dragging	Lås kurvan mot dragning
 	Hide this curve	Dölj denna kurva
 	Show the other open curves here	Visa de andra öppna kurvorna här
+	Original status	Ursprunglig status
+	Today	I dag
+	Validity	Giltighet
+	Work without the network	Arbeta utan nätverk
+	New run…	Ny körning…
+	Record judgement	Registrera bedömning
+	Folder with the clones	Mapp med klonerna
+	Started	Startad
+	The audit could not run: {reason}	Granskningen kunde inte köras: {reason}
+	Expired	Utgången
+	Judgement	Bedömning
+	Evidence file	Beviset (fil)
+	Runs	Körningar
+	Earlier audits	Tidigare granskningar
+	Audit	Granskning

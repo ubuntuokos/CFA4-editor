@@ -7692,3 +7692,18 @@ skills.install	Removed the skill {name} from {target}.	{name} skill {target} kon
 	Lock this curve against dragging	Bu eğriyi sürüklemeye karşı kilitle
 	Hide this curve	Bu eğriyi gizle
 	Show the other open curves here	Açık diğer eğrileri burada göster
+	Original status	Özgün durum
+	Today	Bugün
+	Validity	Geçerlilik
+	Work without the network	Ağ olmadan çalış
+	New run…	Yeni çalıştırma…
+	Record judgement	Kararı kaydet
+	Folder with the clones	Klonların bulunduğu klasör
+	Started	Başlatıldı
+	The audit could not run: {reason}	Denetim çalıştırılamadı: {reason}
+	Expired	Süresi doldu
+	Judgement	Karar
+	Evidence file	Kanıt dosyası
+	Runs	Çalıştırmalar
+	Earlier audits	Önceki denetimler
+	Audit	Denetim

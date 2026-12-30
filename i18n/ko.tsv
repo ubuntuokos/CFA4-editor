@@ -7685,3 +7685,18 @@ skills.install	Removed the skill {name} from {target}.	스킬 {name}을(를) {ta
 	Lock this curve against dragging	이 곡선을 끌지 못하게 잠금
 	Hide this curve	이 곡선 숨기기
 	Show the other open curves here	열린 다른 곡선을 여기에 표시
+	Original status	원래 상태
+	Today	현재
+	Validity	유효성
+	Work without the network	네트워크 없이 작업
+	New run…	새 실행…
+	Record judgement	판정 기록
+	Folder with the clones	클론이 있는 폴더
+	Started	시작 시각
+	The audit could not run: {reason}	감사를 실행할 수 없습니다: {reason}
+	Expired	만료됨
+	Judgement	판정
+	Evidence file	증거 파일
+	Runs	실행 목록
+	Earlier audits	이전 감사
+	Audit	감사

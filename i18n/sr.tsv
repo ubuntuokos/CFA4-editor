@@ -7691,3 +7691,18 @@ skills.install	Removed the skill {name} from {target}.	Скилл {name} укл�
 	Lock this curve against dragging	Закључај криву од превлачења
 	Hide this curve	Сакриј ову криву
 	Show the other open curves here	Овде прикажи остале отворене криве
+	Original status	Првобитни статус
+	Today	Данас
+	Validity	Важење
+	Work without the network	Рад без мреже
+	New run…	Ново покретање…
+	Record judgement	Забележи оцену
+	Folder with the clones	Фасцикла са клоновима
+	Started	Покренуто
+	The audit could not run: {reason}	Провера није могла да се покрене: {reason}
+	Expired	Истекло
+	Judgement	Оцена
+	Evidence file	Датотека доказа
+	Runs	Покретања
+	Earlier audits	Раније провере
+	Audit	Провера

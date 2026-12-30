@@ -7693,3 +7693,18 @@ skills.install	Removed the skill {name} from {target}.	Το skill {name} αφα�
 	Lock this curve against dragging	Κλείδωμα της καμπύλης από σύρσιμο
 	Hide this curve	Απόκρυψη αυτής της καμπύλης
 	Show the other open curves here	Εμφάνιση των άλλων ανοιχτών καμπυλών εδώ
+	Original status	Αρχική κατάσταση
+	Today	Σήμερα
+	Validity	Εγκυρότητα
+	Work without the network	Εργασία χωρίς δίκτυο
+	New run…	Νέα εκτέλεση…
+	Record judgement	Καταγραφή κρίσης
+	Folder with the clones	Φάκελος με τους κλώνους
+	Started	Ξεκίνησε
+	The audit could not run: {reason}	Δεν ήταν δυνατή η εκτέλεση του ελέγχου: {reason}
+	Expired	Έληξε
+	Judgement	Κρίση
+	Evidence file	Αρχείο τεκμηρίου
+	Runs	Εκτελέσεις
+	Earlier audits	Προηγούμενοι έλεγχοι
+	Audit	Έλεγχος

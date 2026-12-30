@@ -2,7 +2,7 @@
 //! evidence descriptions and earlier audits. Rows are only added.
 
 use cfa4_assurance::legacy::{self, LegacyRecord};
-use cfa4_assurance::{Outcome, RuleSet, Run, Status, report};
+use cfa4_assurance::{Evidence, Outcome, RuleSet, Run, Status, report};
 use serde_json::Value;
 use tokio_postgres::Transaction;
 
@@ -19,6 +19,43 @@ pub struct RunRow {
     pub profile: String,
     pub started_at: String,
     pub status: String,
+}
+
+/// A finding with its newest state.
+#[derive(Debug, Clone, PartialEq, Eq, serde::Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct FindingRow {
+    pub finding_id: String,
+    pub rule_id: String,
+    pub scope: String,
+    pub severity: String,
+    pub location: String,
+    pub message: String,
+    pub state: String,
+}
+
+/// A person's judgement of a manual rule.
+#[derive(Debug, Clone, PartialEq, Eq, serde::Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct VerdictRow {
+    pub rule_id: String,
+    pub scope: String,
+    pub status: String,
+    pub note: String,
+    pub evidence: String,
+    pub actor: String,
+}
+
+/// What a person judged, with the evidence already in the evidence store.
+#[derive(Debug, Clone)]
+pub struct NewVerdict<'a> {
+    pub run_id: &'a str,
+    pub rule_id: &'a str,
+    pub scope: &'a str,
+    pub status: Status,
+    pub note: &'a str,
+    pub actor: &'a str,
+    pub evidence: &'a Evidence,
 }
 
 #[derive(Clone)]
@@ -181,10 +218,105 @@ impl AssuranceStore {
         Ok(added)
     }
 
+    /// Record a judgement of a manual rule about one result of a stored run. Only the GUI's own
+    /// `human_only` path calls this (R5.12).
+    pub async fn record_verdict(&self, rules: &RuleSet, v: &NewVerdict<'_>) -> Result<(), StoreError> {
+        let rule = rules.get(v.rule_id).map_err(refused)?;
+        if !rule.manual {
+            return Err(refused(format!("{} is judged by the engine, not by a person", v.rule_id)));
+        }
+        if !matches!(v.status, Status::Pass | Status::Fail) || v.evidence.level < rule.required_level {
+            return Err(refused("a judgement is PASS or FAIL, with evidence of the required level"));
+        }
+        let mut client = self.store.client().await?;
+        let tx = client.transaction().await.map_err(StoreError::postgres)?;
+        let e = v.evidence;
+        let bytes = i64::try_from(e.bytes).unwrap_or(i64::MAX);
+        tx.execute(
+            "INSERT INTO cfa4_assurance.evidence (sha256, level, kind, source, bytes, captured_at) \
+             VALUES ($1, $2, $3, $4, $5, $6) ON CONFLICT DO NOTHING",
+            &[&e.sha256, &e.level.as_str(), &e.kind, &e.source, &bytes, &e.captured_at],
+        )
+        .await
+        .map_err(StoreError::postgres)?;
+        tx.execute(
+            "INSERT INTO cfa4_assurance.verdict (run_id, rule_id, scope, status, note, evidence, actor) \
+             VALUES ($1::text::uuid, $2, $3, $4, $5, $6, $7)",
+            &[&v.run_id, &v.rule_id, &v.scope, &v.status.as_str(), &v.note, &e.sha256, &v.actor],
+        )
+        .await
+        .map_err(StoreError::postgres)?;
+        tx.commit().await.map_err(StoreError::postgres)
+    }
+
+    /// The judgements about a run, oldest first: the last one for a rule and scope counts.
+    pub async fn verdicts(&self, run_id: &str) -> Result<Vec<VerdictRow>, StoreError> {
+        let client = self.store.client().await?;
+        let rows = client
+            .query("SELECT rule_id, scope, status, note, evidence, actor FROM cfa4_assurance.verdict WHERE run_id::text = $1 ORDER BY id", &[&run_id])
+            .await
+            .map_err(StoreError::postgres)?;
+        rows.iter()
+            .map(|r| {
+                Ok(VerdictRow {
+                    rule_id: r.try_get(0).map_err(StoreError::postgres)?,
+                    scope: r.try_get(1).map_err(StoreError::postgres)?,
+                    status: r.try_get(2).map_err(StoreError::postgres)?,
+                    note: r.try_get(3).map_err(StoreError::postgres)?,
+                    evidence: r.try_get(4).map_err(StoreError::postgres)?,
+                    actor: r.try_get(5).map_err(StoreError::postgres)?,
+                })
+            })
+            .collect()
+    }
+
+    /// Every finding with its newest state.
+    pub async fn findings(&self) -> Result<Vec<FindingRow>, StoreError> {
+        let client = self.store.client().await?;
+        let rows = client
+            .query(
+                "SELECT f.finding_id, f.rule_id, f.scope, f.severity, f.location, f.message, \
+                 (SELECT e.state FROM cfa4_assurance.finding_event e WHERE e.finding_id = f.finding_id ORDER BY e.id DESC LIMIT 1) \
+                 FROM cfa4_assurance.finding f ORDER BY f.rule_id, f.scope, f.finding_id LIMIT $1",
+                &[&MAX_LIST],
+            )
+            .await
+            .map_err(StoreError::postgres)?;
+        rows.iter()
+            .map(|r| {
+                Ok(FindingRow {
+                    finding_id: r.try_get(0).map_err(StoreError::postgres)?,
+                    rule_id: r.try_get(1).map_err(StoreError::postgres)?,
+                    scope: r.try_get(2).map_err(StoreError::postgres)?,
+                    severity: r.try_get(3).map_err(StoreError::postgres)?,
+                    location: r.try_get(4).map_err(StoreError::postgres)?,
+                    message: r.try_get(5).map_err(StoreError::postgres)?,
+                    state: r.try_get::<_, Option<String>>(6).map_err(StoreError::postgres)?.unwrap_or_default(),
+                })
+            })
+            .collect()
+    }
+
     /// The original records of the imported earlier audits, ordered by content hash.
     pub async fn legacy_originals(&self) -> Result<Vec<Value>, StoreError> {
         let client = self.store.client().await?;
         let rows = client.query("SELECT original FROM cfa4_assurance.legacy_record ORDER BY sha256, key", &[]).await.map_err(StoreError::postgres)?;
+        rows.iter().map(|r| r.try_get(0).map_err(StoreError::postgres)).collect()
+    }
+
+    /// The imported earlier audits with what each counts as today next to its own status.
+    pub async fn legacy_rows(&self) -> Result<Vec<serde_json::Value>, StoreError> {
+        let client = self.store.client().await?;
+        let rows = client
+            .query(
+                "SELECT jsonb_build_object('label', original->>'label', \
+                 'path', concat_ws(' / ', original->'instances'->0->>'repo', original->'instances'->0->>'path'), \
+                 'originalStatus', original_status, 'mapped', mapped, 'validity', validity) \
+                 FROM cfa4_assurance.legacy_record ORDER BY sha256, key LIMIT $1",
+                &[&MAX_LIST],
+            )
+            .await
+            .map_err(StoreError::postgres)?;
         rows.iter().map(|r| r.try_get(0).map_err(StoreError::postgres)).collect()
     }
 }
@@ -208,8 +340,9 @@ async fn add_event(tx: &Transaction<'_>, finding: &str, state: &str, run_id: &st
 mod tests {
     use std::collections::BTreeMap;
 
-    use cfa4_assurance::{Evidence, EvidenceLevel, Outcome, RuleSet, RunBuilder, RunMeta, legacy, report};
+    use cfa4_assurance::{Evidence, EvidenceLevel, Outcome, RuleSet, RunBuilder, RunMeta, Status, legacy, report};
 
+    use super::NewVerdict;
     use crate::testdb::{count, setup};
 
     fn run_of(rules: &RuleSet, n: u8, outcome: Outcome) -> cfa4_assurance::Run {
@@ -266,6 +399,38 @@ mod tests {
     }
 
     #[tokio::test]
+    async fn only_a_manual_rule_of_a_stored_run_takes_a_judgement() {
+        let Some((_db, store)) = setup().await else { return };
+        let rules = RuleSet::builtin().unwrap();
+        let meta = RunMeta {
+            run_id: "01944f5e-7b1c-7000-8000-000000000009".into(),
+            profile: "full".into(),
+            actor: "test".into(),
+            started_at: "2026-12-30T00:00:09Z".into(),
+            commits: BTreeMap::new(),
+        };
+        let mut run = RunBuilder::new(&rules, meta, ["CAR-ARCH-002".to_owned(), "CAR-SEC-001".to_owned()]).unwrap();
+        run.add("CAR-SEC-001", "r", Outcome::Pass { evidence: evidence() }, None).unwrap();
+        let run = run.finish().unwrap();
+        let assurance = store.assurance();
+        assurance.save_run(&rules, &run).await.unwrap();
+        let proof = evidence().remove(0);
+        let verdict = |rule_id| NewVerdict {
+            run_id: &run.meta.run_id,
+            rule_id,
+            scope: "*",
+            status: Status::Pass,
+            note: "read the vision",
+            actor: "owner",
+            evidence: &proof,
+        };
+        assert!(assurance.record_verdict(&rules, &verdict("CAR-SEC-001")).await.is_err());
+        assert!(assurance.record_verdict(&rules, &verdict("CAR-INT-001")).await.is_err(), "not part of the run");
+        assurance.record_verdict(&rules, &verdict("CAR-ARCH-002")).await.unwrap();
+        assert_eq!(assurance.verdicts(&run.meta.run_id).await.unwrap().len(), 1);
+    }
+
+    #[tokio::test]
     async fn earlier_audits_round_trip_and_import_once() {
         let Some((_db, store)) = setup().await else { return };
         let original = serde_json::json!({"sha256": "d".repeat(64), "original_status": "HOLD", "validity": "unknown", "label": "gpu"});
@@ -275,5 +440,7 @@ mod tests {
         assert_eq!(assurance.import_legacy(&records).await.unwrap(), 1);
         assert_eq!(assurance.import_legacy(&records).await.unwrap(), 0);
         assert_eq!(assurance.legacy_originals().await.unwrap(), vec![original]);
+        let row = assurance.legacy_rows().await.unwrap().remove(0);
+        assert!(row.get("mapped").and_then(|m| m.as_str()).is_some());
     }
 }

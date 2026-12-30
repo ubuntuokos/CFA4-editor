@@ -7694,3 +7694,18 @@ skills.install	Removed the skill {name} from {target}.	Скилът {name} е п
 	Lock this curve against dragging	Заключване на кривата срещу влачене
 	Hide this curve	Скриване на тази крива
 	Show the other open curves here	Показване на другите отворени криви тук
+	Original status	Първоначално състояние
+	Today	Днес
+	Validity	Валидност
+	Work without the network	Работа без мрежа
+	New run…	Ново изпълнение…
+	Record judgement	Записване на преценка
+	Folder with the clones	Папка с клонингите
+	Started	Стартирано
+	The audit could not run: {reason}	Одитът не можа да се изпълни: {reason}
+	Expired	Изтекло
+	Judgement	Преценка
+	Evidence file	Файл с доказателство
+	Runs	Изпълнения
+	Earlier audits	Предишни одити
+	Audit	Одит

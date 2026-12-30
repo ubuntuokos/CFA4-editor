@@ -7693,3 +7693,18 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} uklonjen iz 
 	Lock this curve against dragging	Zaključaj krivulju od povlačenja
 	Hide this curve	Sakrij ovu krivulju
 	Show the other open curves here	Ovdje prikaži ostale otvorene krivulje
+	Original status	Izvorni status
+	Today	Danas
+	Validity	Valjanost
+	Work without the network	Rad bez mreže
+	New run…	Novo pokretanje…
+	Record judgement	Zabilježi ocjenu
+	Folder with the clones	Mapa s klonovima
+	Started	Pokrenuto
+	The audit could not run: {reason}	Revizija se nije mogla pokrenuti: {reason}
+	Expired	Isteklo
+	Judgement	Ocjena
+	Evidence file	Datoteka dokaza
+	Runs	Pokretanja
+	Earlier audits	Ranije revizije
+	Audit	Revizija

@@ -7691,3 +7691,18 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} verwijderd u
 	Lock this curve against dragging	Deze curve vergrendelen tegen slepen
 	Hide this curve	Deze curve verbergen
 	Show the other open curves here	De andere open curven hier tonen
+	Original status	Oorspronkelijke status
+	Today	Vandaag
+	Validity	Geldigheid
+	Work without the network	Werken zonder netwerk
+	New run…	Nieuwe uitvoering…
+	Record judgement	Oordeel vastleggen
+	Folder with the clones	Map met de klonen
+	Started	Gestart
+	The audit could not run: {reason}	De controle kon niet worden uitgevoerd: {reason}
+	Expired	Verlopen
+	Judgement	Oordeel
+	Evidence file	Bewijsbestand
+	Runs	Uitvoeringen
+	Earlier audits	Eerdere controles
+	Audit	Controle

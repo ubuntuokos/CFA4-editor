@@ -7674,3 +7674,18 @@ skills.install	Removed the skill {name} from {target}.	Скіл {name} вида�
 	Lock this curve against dragging	Заборонити перетягування кривої
 	Hide this curve	Сховати цю криву
 	Show the other open curves here	Показати тут інші відкриті криві
+	Original status	Початковий стан
+	Today	Сьогодні
+	Validity	Чинність
+	Work without the network	Працювати без мережі
+	New run…	Новий запуск…
+	Record judgement	Записати висновок
+	Folder with the clones	Тека з клонами
+	Started	Запущено
+	The audit could not run: {reason}	Не вдалося виконати аудит: {reason}
+	Expired	Прострочено
+	Judgement	Висновок
+	Evidence file	Файл доказу
+	Runs	Запуски
+	Earlier audits	Попередні аудити
+	Audit	Аудит

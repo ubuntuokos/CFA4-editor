@@ -7696,3 +7696,18 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} supprimé de
 	Lock this curve against dragging	Verrouiller cette courbe contre le glissement
 	Hide this curve	Masquer cette courbe
 	Show the other open curves here	Afficher ici les autres courbes ouvertes
+	Original status	Statut d’origine
+	Today	Aujourd’hui
+	Validity	Validité
+	Work without the network	Travailler sans réseau
+	New run…	Nouvelle exécution…
+	Record judgement	Enregistrer le jugement
+	Folder with the clones	Dossier contenant les clones
+	Started	Démarré
+	The audit could not run: {reason}	L’audit n’a pas pu s’exécuter : {reason}
+	Expired	Expiré
+	Judgement	Jugement
+	Evidence file	Fichier de preuve
+	Runs	Exécutions
+	Earlier audits	Audits précédents
+	Audit	Contrôle

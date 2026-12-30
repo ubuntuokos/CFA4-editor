@@ -7690,3 +7690,18 @@ skills.install	Removed the skill {name} from {target}.	已從 {target} 移除技
 	Lock this curve against dragging	鎖定此曲線以防拖曳
 	Hide this curve	隱藏此曲線
 	Show the other open curves here	在此顯示其他已開啟的曲線
+	Original status	原始狀態
+	Today	目前
+	Validity	有效性
+	Work without the network	不連網工作
+	New run…	新的執行…
+	Record judgement	記錄判定
+	Folder with the clones	含有複本的資料夾
+	Started	開始時間
+	The audit could not run: {reason}	稽核無法執行：{reason}
+	Expired	已過期
+	Judgement	判定
+	Evidence file	證據檔案
+	Runs	執行紀錄
+	Earlier audits	過往稽核
+	Audit	稽核

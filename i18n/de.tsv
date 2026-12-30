@@ -7712,3 +7712,18 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} aus {target}
 	Lock this curve against dragging	Kurve gegen Ziehen sperren
 	Hide this curve	Diese Kurve ausblenden
 	Show the other open curves here	Die anderen offenen Kurven hier zeigen
+	Original status	Ursprünglicher Status
+	Today	Heute
+	Validity	Gültigkeit
+	Work without the network	Ohne Netzwerk arbeiten
+	New run…	Neuer Lauf…
+	Record judgement	Urteil festhalten
+	Folder with the clones	Ordner mit den Klonen
+	Started	Gestartet
+	The audit could not run: {reason}	Die Prüfung konnte nicht laufen: {reason}
+	Expired	Abgelaufen
+	Judgement	Urteil
+	Evidence file	Nachweisdatei
+	Runs	Läufe
+	Earlier audits	Frühere Prüfungen
+	Audit	Prüfung

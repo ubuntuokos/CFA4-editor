@@ -7691,3 +7691,18 @@ skills.install	Removed the skill {name} from {target}.	Usunięto skill {name} z 
 	Lock this curve against dragging	Zablokuj krzywą przed przeciąganiem
 	Hide this curve	Ukryj tę krzywą
 	Show the other open curves here	Pokaż tutaj pozostałe otwarte krzywe
+	Original status	Pierwotny status
+	Today	Dzisiaj
+	Validity	Ważność
+	Work without the network	Pracuj bez sieci
+	New run…	Nowe uruchomienie…
+	Record judgement	Zapisz ocenę
+	Folder with the clones	Folder z klonami
+	Started	Uruchomiono
+	The audit could not run: {reason}	Nie udało się przeprowadzić audytu: {reason}
+	Expired	Wygasło
+	Judgement	Ocena
+	Evidence file	Plik dowodowy
+	Runs	Uruchomienia
+	Earlier audits	Wcześniejsze audyty
+	Audit	Audyt

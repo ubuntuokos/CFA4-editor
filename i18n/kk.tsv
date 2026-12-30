@@ -7693,3 +7693,18 @@ skills.install	Removed the skill {name} from {target}.	{name} скиллі {targ
 	Lock this curve against dragging	Қисықты сүйреуден құлыптау
 	Hide this curve	Бұл қисықты жасыру
 	Show the other open curves here	Басқа ашық қисықтарды осында көрсету
+	Original status	Бастапқы күй
+	Today	Бүгін
+	Validity	Жарамдылық
+	Work without the network	Желісіз жұмыс істеу
+	New run…	Жаңа іске қосу…
+	Record judgement	Бағаны жазу
+	Folder with the clones	Клондар бар қалта
+	Started	Басталған уақыты
+	The audit could not run: {reason}	Аудитті орындау мүмкін болмады: {reason}
+	Expired	Мерзімі өткен
+	Judgement	Баға
+	Evidence file	Дәлел файлы
+	Runs	Іске қосулар
+	Earlier audits	Бұрынғы аудиттер
+	Audit	Тексеру
