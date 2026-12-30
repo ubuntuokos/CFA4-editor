@@ -219,6 +219,7 @@ mod user_luts;
 pub mod variants;
 pub mod vdb;
 pub mod viewport3d;
+pub mod viewport3d_geometry;
 pub mod voiceover;
 pub mod youtube_chapters;
 

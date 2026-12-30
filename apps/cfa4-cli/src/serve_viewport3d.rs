@@ -6,6 +6,7 @@
 
 use cfa4_engine::Session;
 use cfa4_engine::viewport3d::{self, AdapterState};
+use cfa4_engine::viewport3d_geometry::{GeometryCache, scene_meshes};
 use cfa4_gpu::Viewport3d;
 use serde_json::{Value, json};
 
@@ -16,6 +17,7 @@ pub fn enabled() -> bool {
 
 thread_local! {
     static STATE: std::cell::RefCell<AdapterState> = std::cell::RefCell::new(AdapterState::default());
+    static ASSETS: std::cell::RefCell<GeometryCache> = std::cell::RefCell::new(GeometryCache::default());
     static GPU: std::cell::RefCell<Option<Viewport3d>> = const { std::cell::RefCell::new(None) };
 }
 
@@ -38,6 +40,7 @@ pub fn restart() -> Result<Value, String> {
     }
     STATE.with(|st| st.borrow_mut().restart());
     GPU.with(|g| *g.borrow_mut() = None);
+    ASSETS.with(|a| *a.borrow_mut() = GeometryCache::default());
     Ok(json!({"restarted": true}))
 }
 
@@ -49,14 +52,20 @@ pub fn render(s: &mut Session, params: &Value) -> Result<(Value, Vec<u8>), Strin
     let width = params.get("width").and_then(Value::as_u64).unwrap_or(640) as u32;
     let height = params.get("height").and_then(Value::as_u64).unwrap_or(360) as u32;
     let time = params.get("time").and_then(Value::as_i64).map(cfa4_time::Tick).unwrap_or(s.project.scene3d.viewport.time);
-    let evaluated = s.project.scene3d.evaluate(time);
+    let mut evaluated = s.project.scene3d.evaluate(time);
+    // the viewport's chosen camera draws; without a choice the first one does
+    let chosen = s.project.scene3d.viewport.camera_uuid.as_deref();
+    if let Some(i) = chosen.and_then(|u| evaluated.cameras.iter().position(|c| c.uuid == u)) {
+        evaluated.cameras.swap(0, i);
+    }
+    let drawn = ASSETS.with(|a| scene_meshes(s, &evaluated, time, &mut a.borrow_mut()));
     let pixels = GPU.with(|slot| {
         let mut gpu = slot.borrow_mut();
         if gpu.is_none() {
             *gpu = Some(Viewport3d::open()?);
         }
         match gpu.as_mut() {
-            Some(v) => v.draw(&evaluated, width, height),
+            Some(v) => v.draw(&evaluated, &drawn.meshes, width, height),
             None => Err("viewport GPU missing".into()),
         }
     })?;
@@ -67,6 +76,7 @@ pub fn render(s: &mut Session, params: &Value) -> Result<(Value, Vec<u8>), Strin
         "revision": s.project.scene3d.revision,
         "time": time.0,
         "preview": true,
+        "warnings": drawn.warnings.iter().map(|(asset, code)| json!({"asset": asset, "code": code})).collect::<Vec<_>>(),
     });
     Ok((meta, pixels))
 }
