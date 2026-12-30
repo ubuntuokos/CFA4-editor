@@ -7712,3 +7712,4 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} aus {target}
 	Lock this curve against dragging	Kurve gegen Ziehen sperren
 	Hide this curve	Diese Kurve ausblenden
 	Show the other open curves here	Die anderen offenen Kurven hier zeigen
+	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	Jedes Bild jeder unverschlüsselten Bild-Track-Datei lässt sich vollständig dekodieren, in der Größe des Bilddeskriptors und mit drei 12-Bit-Komponenten (Abspielprüfung, ISDCF-12)

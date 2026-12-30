@@ -7693,3 +7693,4 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} uklonjen iz 
 	Lock this curve against dragging	Zaključaj krivulju od povlačenja
 	Hide this curve	Sakrij ovu krivulju
 	Show the other open curves here	Ovdje prikaži ostale otvorene krivulje
+	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	Svaki okvir svake nešifrirane slikovne datoteke dekodira se u cijelosti, na veličinu opisnika slike i s tri 12-bitne komponente (provjera reprodukcije, ISDCF-12)

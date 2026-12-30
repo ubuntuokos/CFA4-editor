@@ -4162,6 +4162,8 @@ fn export_here(project: &Arc<Project>, seq: ItemId, settings: &ExportSettings, s
             let deep = matches!(settings.format, Format::DpxSequence | Format::ExrSequence);
             let pipe = pipeline::Pipeline::new(project.clone(), seq, settings, false)?.with_deep_sdr(deep);
             let batch = pipe.render_batch_limit(batch);
+            // F3-7b (feature flag, numbered stills only): resume after an interruption
+            let pipe = pipe.with_render_graph(job::render_graph_flag() && settings.format != Format::Gif);
             let (f0, f1) = frame_span(pipe.rate, range);
             let count = (f1 - f0) as u64;
             let (w, h) = (pipe.w, pipe.h);
@@ -4170,6 +4172,10 @@ fn export_here(project: &Arc<Project>, seq: ItemId, settings: &ExportSettings, s
                 progress.set_status(format!("Exporting {count} frames ({})", settings.format.label()));
             }
             let mut total = 0u64;
+            let resume = still_resume::StillResume::open(settings, &pipe, count);
+            let skip = resume.skip_and_total(settings, count);
+            total = total.saturating_add(skip.1);
+            progress.done.fetch_add(skip.0, Ordering::Relaxed);
             let gif_buf = SharedBuf::default();
             let mut gif = if settings.format == Format::Gif {
                 let mut enc = image::codecs::gif::GifEncoder::new_with_speed(gif_buf.clone(), 10);
@@ -4178,7 +4184,7 @@ fn export_here(project: &Arc<Project>, seq: ItemId, settings: &ExportSettings, s
             } else {
                 None
             };
-            let mut f = f0;
+            let mut f = f0.saturating_add(i64::try_from(skip.0).unwrap_or(0)).min(f1);
             while f < f1 {
                 if cancelled() {
                     return Err(ExportError::Cancelled);
@@ -4228,7 +4234,9 @@ fn export_here(project: &Arc<Project>, seq: ItemId, settings: &ExportSettings, s
                 }
                 progress.done.fetch_add((end - f) as u64, Ordering::Relaxed);
                 f = end;
+                resume.save((f - f0) as u64, total);
             }
+            resume.finish();
             if let Some(enc) = gif {
                 let buf = gif_buf.clone();
                 drop(enc);
@@ -4308,6 +4316,8 @@ mod determinism_tests;
 
 #[cfg(test)]
 mod hdr_tests;
+
+mod still_resume;
 
 #[cfg(test)]
 mod deep_sdr_tests;

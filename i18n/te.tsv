@@ -7637,3 +7637,4 @@ skills.install	Removed the skill {name} from {target}.	స్కిల్ {name}
 	Lock this curve against dragging	లాగకుండా ఈ వక్రరేఖను లాక్ చేయి
 	Hide this curve	ఈ వక్రరేఖను దాచు
 	Show the other open curves here	తెరిచిన ఇతర వక్రరేఖలను ఇక్కడ చూపు
+	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	గుప్తీకరించని ప్రతి చిత్ర ఫైల్‌లోని ప్రతి ఫ్రేమ్ చిత్ర డిస్క్రిప్టర్ పరిమాణానికి మరియు మూడు 12-బిట్ భాగాలతో పూర్తిగా డీకోడ్ అవుతుంది (ప్లేబ్యాక్ తనిఖీ, ISDCF-12)
