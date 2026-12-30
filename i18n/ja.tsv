@@ -7645,3 +7645,5 @@ skills.install	Removed the skill {name} from {target}.	スキル {name} を {tar
 	The values are display (encoded) values.	値は表示用（エンコード済み）の値です。
 	Hex value	16進値
 	Recent colors	最近使った色
+	This file is already in the project.	このファイルはすでにプロジェクトにあります。
+	Some scene objects refer to a removed asset.	削除されたアセットを参照しているシーンオブジェクトがあります。

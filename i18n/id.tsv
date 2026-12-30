@@ -7644,3 +7644,5 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} dihapus dari
 	The values are display (encoded) values.	Nilai-nilai ini adalah nilai tampilan (terenkode).
 	Hex value	Nilai heksa
 	Recent colors	Warna terbaru
+	This file is already in the project.	Berkas ini sudah ada di proyek.
+	Some scene objects refer to a removed asset.	Beberapa objek adegan merujuk ke aset yang sudah dihapus.

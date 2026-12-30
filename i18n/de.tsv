@@ -7657,3 +7657,5 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} aus {target}
 	The values are display (encoded) values.	Die Werte sind Anzeigewerte (kodiert).
 	Hex value	Hex-Wert
 	Recent colors	Zuletzt verwendete Farben
+	This file is already in the project.	Diese Datei ist bereits im Projekt.
+	Some scene objects refer to a removed asset.	Einige Szenenobjekte verweisen auf ein entferntes Asset.

@@ -7636,3 +7636,5 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} odstraněn z
 	The values are display (encoded) values.	Hodnoty jsou zobrazovací (kódované).
 	Hex value	Hexadecimální hodnota
 	Recent colors	Nedávné barvy
+	This file is already in the project.	Tento soubor už v projektu je.
+	Some scene objects refer to a removed asset.	Některé objekty scény odkazují na odebraný prvek.

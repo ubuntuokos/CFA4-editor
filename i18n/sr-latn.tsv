@@ -7638,3 +7638,5 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} uklonjen iz 
 	The values are display (encoded) values.	Vrednosti su prikazne (kodirane).
 	Hex value	Heksadecimalna vrednost
 	Recent colors	Nedavne boje
+	This file is already in the project.	Ova datoteka je već u projektu.
+	Some scene objects refer to a removed asset.	Neki objekti scene upućuju na uklonjen resurs.

@@ -7637,3 +7637,5 @@ skills.install	Removed the skill {name} from {target}.	{name} skill {target} kon
 	The values are display (encoded) values.	Değerler görüntüleme (kodlanmış) değerleridir.
 	Hex value	Onaltılık değer
 	Recent colors	Son kullanılan renkler
+	This file is already in the project.	Bu dosya zaten projede.
+	Some scene objects refer to a removed asset.	Bazı sahne nesneleri kaldırılmış bir varlığa başvuruyor.
