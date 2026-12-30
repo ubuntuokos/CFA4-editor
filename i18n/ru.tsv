@@ -7467,3 +7467,8 @@
 	Remove 3D Keyframe	Удалить 3D-ключевой кадр
 	Set 3D Viewport State	Задать состояние 3D-вида
 	Set 3D Selection	Задать 3D-выделение
+# CFA4-VFX-001 E5b: particle floor collision (machine translation, not reviewed by a native speaker)
+	Collide with Floor	Столкновение с полом
+	Floor Position	Положение пола
+	Bounciness	Упругость
+	Friction	Трение

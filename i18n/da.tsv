@@ -7486,3 +7486,8 @@ export.summary	Low	lav
 	Remove 3D Keyframe	Fjern 3D-nøglebillede
 	Set 3D Viewport State	Angiv 3D-visningsvinduets tilstand
 	Set 3D Selection	Angiv 3D-markering
+# CFA4-VFX-001 E5b: particle floor collision (machine translation, not reviewed by a native speaker)
+	Collide with Floor	Kollider med gulv
+	Floor Position	Gulvets position
+	Bounciness	Elasticitet
+	Friction	Friktion

@@ -7483,3 +7483,8 @@ export.summary	Low	低
 	Remove 3D Keyframe	移除 3D 關鍵影格
 	Set 3D Viewport State	設定 3D 視埠狀態
 	Set 3D Selection	設定 3D 選取
+# CFA4-VFX-001 E5b: particle floor collision (machine translation, not reviewed by a native speaker)
+	Collide with Floor	與地面碰撞
+	Floor Position	地面位置
+	Bounciness	彈性
+	Friction	摩擦

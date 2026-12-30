@@ -7484,3 +7484,8 @@ export.summary	Low	низак
 	Remove 3D Keyframe	Уклони 3D кључни кадар
 	Set 3D Viewport State	Подеси стање 3D приказа
 	Set 3D Selection	Подеси 3D избор
+# CFA4-VFX-001 E5b: particle floor collision (machine translation, not reviewed by a native speaker)
+	Collide with Floor	Судар са подом
+	Floor Position	Положај пода
+	Bounciness	Еластичност
+	Friction	Трење

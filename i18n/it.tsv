@@ -7484,3 +7484,8 @@
 	Remove 3D Keyframe	Rimuovi fotogramma chiave 3D
 	Set 3D Viewport State	Imposta stato della vista 3D
 	Set 3D Selection	Imposta selezione 3D
+# CFA4-VFX-001 E5b: particle floor collision (machine translation, not reviewed by a native speaker)
+	Collide with Floor	Collisione con il pavimento
+	Floor Position	Posizione del pavimento
+	Bounciness	Elasticità
+	Friction	Attrito

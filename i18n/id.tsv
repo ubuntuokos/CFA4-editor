@@ -7492,3 +7492,8 @@
 	Remove 3D Keyframe	Hapus bingkai kunci 3D
 	Set 3D Viewport State	Atur status viewport 3D
 	Set 3D Selection	Atur seleksi 3D
+# CFA4-VFX-001 E5b: particle floor collision (machine translation, not reviewed by a native speaker)
+	Collide with Floor	Bertabrakan dengan lantai
+	Floor Position	Posisi lantai
+	Bounciness	Daya pantul
+	Friction	Gesekan

@@ -472,8 +472,9 @@ const MAX_PARTICLE_WORK: f64 = 4.0e7;
 /// `i / rate` seconds into the clip and flies on a seeded path under gravity, wind and air resistance until its
 /// lifetime ends, so every frame is a pure function of time. Size and colour follow a start→end curve
 /// (the defaults keep both constant, as before), and the shape is a soft sprite or a one-pixel point.
+/// An optional floor, placed as a share of the frame height, makes the particles bounce (E5b).
 pub fn particles(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
-    use cfa4_motion::{ParticleEmitter, ParticleShape};
+    use cfa4_motion::{ParticleEmitter, ParticleFloor, ParticleShape};
     let finite = |v: f32, lo: f32, hi: f32, def: f32| if v.is_finite() { v.clamp(lo, hi) } else { def };
     let k = if cx.px_scale.is_finite() && cx.px_scale > 0.0 { cx.px_scale } else { 1.0 } as f64;
     let emitter = pv(e, "emitter", cx, img);
@@ -491,6 +492,12 @@ pub fn particles(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
         speed_random: finite(fv(e, "speed_random", cx), 0.0, 100.0, 30.0) as f64 / 100.0,
         gravity: Vec2::new(finite(fv(e, "wind", cx), -5000.0, 5000.0, 0.0) as f64 * k, finite(fv(e, "gravity", cx), -5000.0, 5000.0, 200.0) as f64 * k),
         drag: finite(fv(e, "drag", cx), 0.0, 20.0, 0.0) as f64,
+        // the floor height is a share of the frame, so it does not depend on the render resolution
+        floor: bv(e, "floor").then(|| ParticleFloor {
+            y: finite(fv(e, "floor_height", cx), 0.0, 100.0, 90.0) as f64 / 100.0 * img.h as f64,
+            bounce: finite(fv(e, "bounce", cx), 0.0, 100.0, 50.0) as f64 / 100.0,
+            friction: finite(fv(e, "friction", cx), 0.0, 100.0, 20.0) as f64 / 100.0,
+        }),
         size_start: size,
         size_end: size * end_mix,
         color_start: color,

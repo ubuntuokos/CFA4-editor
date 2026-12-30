@@ -7493,3 +7493,8 @@
 	Remove 3D Keyframe	3Dキーフレームを削除
 	Set 3D Viewport State	3Dビューポート状態を設定
 	Set 3D Selection	3D選択を設定
+# CFA4-VFX-001 E5b: particle floor collision (machine translation, not reviewed by a native speaker)
+	Collide with Floor	床と衝突
+	Floor Position	床の位置
+	Bounciness	弾性
+	Friction	摩擦

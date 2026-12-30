@@ -7486,3 +7486,8 @@ export.summary	Low	төмен
 	Remove 3D Keyframe	3D негізгі кадрды жою
 	Set 3D Viewport State	3D көрініс күйін орнату
 	Set 3D Selection	3D таңдауды орнату
+# CFA4-VFX-001 E5b: particle floor collision (machine translation, not reviewed by a native speaker)
+	Collide with Floor	Еденмен соқтығысу
+	Floor Position	Еденнің орны
+	Bounciness	Серпімділік
+	Friction	Үйкеліс

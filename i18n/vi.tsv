@@ -7484,3 +7484,8 @@ export.summary	Low	thấp
 	Remove 3D Keyframe	Gỡ khung hình khóa 3D
 	Set 3D Viewport State	Đặt trạng thái khung nhìn 3D
 	Set 3D Selection	Đặt vùng chọn 3D
+# CFA4-VFX-001 E5b: particle floor collision (machine translation, not reviewed by a native speaker)
+	Collide with Floor	Va chạm với sàn
+	Floor Position	Vị trí sàn
+	Bounciness	Độ nảy
+	Friction	Ma sát

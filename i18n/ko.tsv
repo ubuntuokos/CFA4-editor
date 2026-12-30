@@ -7478,3 +7478,8 @@
 	Remove 3D Keyframe	3D 키프레임 제거
 	Set 3D Viewport State	3D 뷰포트 상태 설정
 	Set 3D Selection	3D 선택 설정
+# CFA4-VFX-001 E5b: particle floor collision (machine translation, not reviewed by a native speaker)
+	Collide with Floor	바닥과 충돌
+	Floor Position	바닥 위치
+	Bounciness	탄성
+	Friction	마찰

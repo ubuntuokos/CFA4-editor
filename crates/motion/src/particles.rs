@@ -12,6 +12,11 @@
 //! with `drag = k > 0` the path is the exact solution of `dv/dt = gravity - k v`, so it stays a closed
 //! form. Directions: 0° is up, positive turns clockwise (screen y grows down).
 //!
+//! An optional [`Floor`] (CFA4-VFX-001, E5b) is a horizontal line the particles bounce off. It keeps
+//! the emitter stateless: each particle's impact times are found by bisection from its birth, so a
+//! frame still does not depend on the frames before it. After [`MAX_BOUNCES`] bounces, or when the
+//! rebound is slower than [`REST_SPEED`], the particle stays on the floor and only slides.
+//!
 //! Every number is checked first ([`Emitter::validate`]): non-finite or out-of-range values are an error,
 //! never a panic, and one frame returns at most [`MAX_PARTICLES`] particles (the newest ones).
 
@@ -23,6 +28,12 @@ use crate::limits::{MAX_COORD, MAX_DRAG, MAX_LIFE, MAX_PARTICLES, MAX_RATE};
 
 /// Drag smaller than this (per second) is treated as none.
 const MIN_DRAG: f64 = 1.0e-6;
+/// Most bounces one particle makes before it rests.
+pub const MAX_BOUNCES: u32 = 16;
+/// A rebound slower than this (pixels per second) ends the bouncing.
+const REST_SPEED: f64 = 1.0;
+/// Halvings per bisection; the interval is at most `MAX_LIFE` seconds long.
+const BISECT_STEPS: u32 = 40;
 
 /// How one particle is drawn.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Default)]
@@ -32,6 +43,17 @@ pub enum Shape {
     /// A soft round sprite whose diameter follows the size curve.
     #[default]
     Sprite,
+}
+
+/// A horizontal floor (y grows down) that particles cannot fall through.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct Floor {
+    /// Height of the floor line, pixels.
+    pub y: f64,
+    /// Share of the vertical speed kept after a bounce, 0..=1.
+    pub bounce: f64,
+    /// Share of the horizontal speed lost at each bounce, 0..=1.
+    pub friction: f64,
 }
 
 /// The emitter: all numbers are in pixels, seconds and degrees.
@@ -54,6 +76,8 @@ pub struct Emitter {
     pub gravity: Vec2,
     /// Air resistance, per second (0 = none).
     pub drag: f64,
+    /// The floor particles bounce off (none = they fall forever).
+    pub floor: Option<Floor>,
     /// Sprite diameter at birth and at death, pixels.
     pub size_start: f64,
     pub size_end: f64,
@@ -92,6 +116,7 @@ impl Default for Emitter {
             speed_random: 0.3,
             gravity: Vec2::new(0.0, 200.0),
             drag: 0.0,
+            floor: None,
             size_start: 6.0,
             size_end: 6.0,
             color_start: [1.0, 0.85, 0.4, 1.0],
@@ -144,6 +169,11 @@ impl Emitter {
         ok("gravity.x", self.gravity.x, -1.0e5, 1.0e5)?;
         ok("gravity.y", self.gravity.y, -1.0e5, 1.0e5)?;
         ok("drag", self.drag, 0.0, MAX_DRAG)?;
+        if let Some(f) = self.floor {
+            ok("floor.y", f.y, -MAX_COORD, MAX_COORD)?;
+            ok("floor.bounce", f.bounce, 0.0, 1.0)?;
+            ok("floor.friction", f.friction, 0.0, 1.0)?;
+        }
         ok("size_start", self.size_start, 0.0, MAX_COORD)?;
         ok("size_end", self.size_end, 0.0, MAX_COORD)?;
         for (name, c) in [("color_start", self.color_start), ("color_end", self.color_end)] {
@@ -173,6 +203,71 @@ impl Emitter {
         (run, (age - run) / self.drag)
     }
 
+    /// Vertical speed `tau` seconds after leaving with `vy`.
+    fn vy_after(&self, vy: f64, tau: f64) -> f64 {
+        let (run, _) = self.travel(tau);
+        let decay = if self.drag < MIN_DRAG { 1.0 } else { (-self.drag * tau).exp() };
+        vy * decay + self.gravity.y * run
+    }
+
+    /// The first time in `(0, span]` at which a particle at height `y` with vertical speed `vy`
+    /// reaches the floor moving down. The vertical speed changes monotonically, so the time spent
+    /// moving down is one interval and the height rises monotonically inside it.
+    fn impact(&self, y: f64, vy: f64, floor: f64, span: f64) -> Option<f64> {
+        // the point where `after` turns from false to true in `(lo, hi]`
+        let bisect = |mut lo: f64, mut hi: f64, after: &dyn Fn(f64) -> bool| {
+            for _ in 0..BISECT_STEPS {
+                let mid = 0.5 * (lo + hi);
+                if after(mid) {
+                    hi = mid;
+                } else {
+                    lo = mid;
+                }
+            }
+            hi
+        };
+        let height = |t: f64| {
+            let (run, fall) = self.travel(t);
+            y + vy * run + self.gravity.y * fall
+        };
+        let (from, to) = match (vy > 0.0, self.vy_after(vy, span) > 0.0) {
+            (true, true) => (0.0, span),
+            (false, true) => (bisect(0.0, span, &|t| self.vy_after(vy, t) > 0.0), span),
+            (true, false) => (0.0, bisect(0.0, span, &|t| self.vy_after(vy, t) <= 0.0)),
+            (false, false) => return None,
+        };
+        (height(to) >= floor).then(|| bisect(from, to, &|t| height(t) >= floor))
+    }
+
+    /// Where a particle that left the origin with `velocity` is after `age` seconds.
+    fn position(&self, velocity: Vec2, age: f64) -> Vec2 {
+        let mut p = self.origin;
+        let mut v = velocity;
+        let mut left = age;
+        let Some(floor) = self.floor else {
+            let (run, fall) = self.travel(left);
+            return Vec2::new(p.x + v.x * run + self.gravity.x * fall, p.y + v.y * run + self.gravity.y * fall);
+        };
+        p.y = p.y.min(floor.y);
+        for bounce in 0..MAX_BOUNCES {
+            let Some(hit) = self.impact(p.y, v.y, floor.y, left) else {
+                let (run, fall) = self.travel(left);
+                return Vec2::new(p.x + v.x * run + self.gravity.x * fall, (p.y + v.y * run + self.gravity.y * fall).min(floor.y));
+            };
+            let (run, fall) = self.travel(hit);
+            let decay = if self.drag < MIN_DRAG { 1.0 } else { (-self.drag * hit).exp() };
+            p = Vec2::new(p.x + v.x * run + self.gravity.x * fall, floor.y);
+            v = Vec2::new((v.x * decay + self.gravity.x * run) * (1.0 - floor.friction), -self.vy_after(v.y, hit) * floor.bounce);
+            left -= hit;
+            if -v.y < REST_SPEED || bounce + 1 == MAX_BOUNCES || left <= 0.0 {
+                break;
+            }
+        }
+        // resting: slide along the floor
+        let (run, fall) = self.travel(left.max(0.0));
+        Vec2::new(p.x + v.x * run + self.gravity.x * fall, floor.y)
+    }
+
     /// The particles alive at `now`, oldest first, at most `limit` of them (the newest ones; `limit` is
     /// itself capped at [`MAX_PARTICLES`]). Before time 0, or with a rate of 0, there are none.
     pub fn particles_at(&self, now: Tick, limit: usize) -> Result<Vec<Particle>, MotionError> {
@@ -197,9 +292,7 @@ impl Emitter {
             let mut rng = Rng(self.seed.wrapping_mul(0x2545_F491_4F6C_DD1D) ^ (i as u64).wrapping_mul(0x9E37_79B9));
             let a = dir + spread * (rng.next() - 0.5);
             let v = self.speed * (1.0 + self.speed_random * rng.signed()).max(0.0);
-            // how far a unit start speed and a unit acceleration carry a particle in `age` seconds
-            let (run, fall) = self.travel(age);
-            let pos = Vec2::new(self.origin.x + a.sin() * v * run + self.gravity.x * fall, self.origin.y - a.cos() * v * run + self.gravity.y * fall);
+            let pos = self.position(Vec2::new(a.sin() * v, -a.cos() * v), age);
             let u = age / self.life;
             let mut color = [0.0f32; 4];
             for (k, c) in color.iter_mut().enumerate() {
@@ -287,6 +380,40 @@ mod tests {
     }
 
     #[test]
+    fn the_floor_bounces_and_nothing_falls_through() {
+        let floor = Floor { y: 200.0, bounce: 0.5, friction: 0.0 };
+        let e = Emitter { speed: 0.0, gravity: Vec2::new(0.0, 200.0), floor: Some(floor), rate: 0.01, life: 100.0, ..base() };
+        let y = |e: Emitter, s: f64| e.particles_at(secs(s), 10).unwrap()[0].pos.y;
+        // 100 px of fall takes exactly 1 s; before that the floor changes nothing
+        assert_eq!(y(e, 0.9), y(Emitter { floor: None, ..e }, 0.9));
+        assert!((y(e, 1.0) - 200.0).abs() < 1e-6);
+        // rebounds with half the speed: the top of the first hop is a quarter of the drop
+        assert!((y(e, 1.5) - 175.0).abs() < 1e-6, "{}", y(e, 1.5));
+        // it comes to rest and stays
+        assert_eq!(y(e, 50.0), 200.0);
+        assert_eq!(y(Emitter { floor: Some(Floor { bounce: 0.0, ..floor }), ..e }, 1.5), 200.0);
+        // never below the floor, whatever the drag, the wind or the direction of gravity
+        for (gy, drag, speed) in [(200.0, 0.0, 300.0), (200.0, 3.0, 300.0), (-200.0, 1.0, 400.0), (0.0, 0.0, 400.0), (5000.0, 0.0, 5000.0)] {
+            let e = Emitter { spread_deg: 360.0, speed, drag, gravity: Vec2::new(40.0, gy), rate: 50.0, life: 5.0, floor: Some(floor), ..base() };
+            for s in [0.1, 0.7, 1.9, 4.9] {
+                assert!(e.particles_at(secs(s), 500).unwrap().iter().all(|p| p.pos.y <= 200.0 + 1e-6 && p.pos.x.is_finite()), "gy {gy} drag {drag} at {s}");
+            }
+        }
+        // born below the floor: put on it
+        assert!(y(Emitter { origin: Vec2::new(0.0, 500.0), ..e }, 0.5) <= 200.0);
+        // friction takes horizontal speed at each bounce
+        let side = |friction| {
+            let e = Emitter { direction_deg: 90.0, speed: 50.0, floor: Some(Floor { friction, ..floor }), ..e };
+            e.particles_at(secs(2.0), 10).unwrap()[0].pos.x
+        };
+        assert!(side(0.5) < side(0.0));
+        // the same frame whatever was sampled before
+        let at = e.particles_at(secs(2.0), 10).unwrap();
+        e.particles_at(secs(10.0), 10).unwrap();
+        assert_eq!(at, e.particles_at(secs(2.0), 10).unwrap());
+    }
+
+    #[test]
     fn is_a_pure_function_of_time_and_seed() {
         let e = Emitter { spread_deg: 120.0, speed_random: 0.5, seed: 7, ..base() };
         let a = e.particles_at(secs(0.95), 100).unwrap();
@@ -344,6 +471,14 @@ mod tests {
                 let mut e = base();
                 f(&mut e, bad);
                 assert!(e.particles_at(secs(1.0), 10).is_err(), "{bad}");
+            }
+        }
+        for bad in [f64::NAN, -2.0, 1.0e300] {
+            for floor in
+                [Floor { y: bad, bounce: 0.5, friction: 0.0 }, Floor { y: 0.0, bounce: bad, friction: 0.0 }, Floor { y: 0.0, bounce: 0.5, friction: bad }]
+            {
+                // -2 is a fine floor height but not a fine share
+                assert_eq!(Emitter { floor: Some(floor), ..base() }.validate().is_err(), !(floor.y == -2.0), "{floor:?}");
             }
         }
         let e = Emitter { color_end: [f32::NAN, 0.0, 0.0, 1.0], ..base() };

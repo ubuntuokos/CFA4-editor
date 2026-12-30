@@ -7484,3 +7484,8 @@ export.summary	Low	laag
 	Remove 3D Keyframe	3D-keyframe verwijderen
 	Set 3D Viewport State	Status van 3D-viewport instellen
 	Set 3D Selection	3D-selectie instellen
+# CFA4-VFX-001 E5b: particle floor collision (machine translation, not reviewed by a native speaker)
+	Collide with Floor	Botsen met vloer
+	Floor Position	Vloerpositie
+	Bounciness	Stuitering
+	Friction	Wrijving

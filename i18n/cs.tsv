@@ -7484,3 +7484,8 @@ export.summary	Low	nízká
 	Remove 3D Keyframe	Odebrat 3D klíčový snímek
 	Set 3D Viewport State	Nastavit stav 3D pohledu
 	Set 3D Selection	Nastavit 3D výběr
+# CFA4-VFX-001 E5b: particle floor collision (machine translation, not reviewed by a native speaker)
+	Collide with Floor	Kolize s podlahou
+	Floor Position	Poloha podlahy
+	Bounciness	Pružnost
+	Friction	Tření

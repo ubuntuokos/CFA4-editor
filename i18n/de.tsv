@@ -7505,3 +7505,8 @@
 	Remove 3D Keyframe	3D-Keyframe entfernen
 	Set 3D Viewport State	3D-Ansichtsfensterzustand festlegen
 	Set 3D Selection	3D-Auswahl festlegen
+# CFA4-VFX-001 E5b: particle floor collision (machine translation, not reviewed by a native speaker)
+	Collide with Floor	Mit Boden kollidieren
+	Floor Position	Bodenposition
+	Bounciness	Sprungkraft
+	Friction	Reibung

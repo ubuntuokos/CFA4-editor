@@ -7485,3 +7485,8 @@ export.summary	Low	düşük
 	Remove 3D Keyframe	3B ana kareyi kaldır
 	Set 3D Viewport State	3B görünüm durumunu ayarla
 	Set 3D Selection	3B seçimi ayarla
+# CFA4-VFX-001 E5b: particle floor collision (machine translation, not reviewed by a native speaker)
+	Collide with Floor	Zeminle çarpış
+	Floor Position	Zemin konumu
+	Bounciness	Sıçrama
+	Friction	Sürtünme
