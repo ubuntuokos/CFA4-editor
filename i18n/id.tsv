@@ -7644,3 +7644,6 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} dihapus dari
 	The values are display (encoded) values.	Nilai-nilai ini adalah nilai tampilan (terenkode).
 	Hex value	Nilai heksa
 	Recent colors	Warna terbaru
+	Export Video…	Ekspor video…
+	Make a video of the credits with the editor's export settings; no project is kept	Membuat video dari kredit dengan pengaturan ekspor editor; tidak ada proyek yang disimpan
+	Preparing the export…	Menyiapkan ekspor…

@@ -7637,3 +7637,6 @@ skills.install	Removed the skill {name} from {target}.	{name} skill {target} kon
 	The values are display (encoded) values.	Değerler görüntüleme (kodlanmış) değerleridir.
 	Hex value	Onaltılık değer
 	Recent colors	Son kullanılan renkler
+	Export Video…	Videoyu dışa aktar…
+	Make a video of the credits with the editor's export settings; no project is kept	Düzenleyicinin dışa aktarma ayarlarıyla jeneriğin videosunu yapar; proje saklanmaz
+	Preparing the export…	Dışa aktarma hazırlanıyor…

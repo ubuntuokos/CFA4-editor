@@ -7638,3 +7638,6 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} uklonjen iz 
 	The values are display (encoded) values.	Vrijednosti su prikazne (kodirane).
 	Hex value	Heksadecimalna vrijednost
 	Recent colors	Nedavne boje
+	Export Video…	Izvezi video…
+	Make a video of the credits with the editor's export settings; no project is kept	Izrađuje video odjavne špice s postavkama izvoza uređivača; projekt se ne čuva
+	Preparing the export…	Priprema izvoza…

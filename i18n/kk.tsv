@@ -7638,3 +7638,6 @@ skills.install	Removed the skill {name} from {target}.	{name} скиллі {targ
 	The values are display (encoded) values.	Мәндер — көрсету (кодталған) мәндері.
 	Hex value	Он алтылық мән
 	Recent colors	Соңғы түстер
+	Export Video…	Бейнені экспорттау…
+	Make a video of the credits with the editor's export settings; no project is kept	Редактордың экспорт баптауларымен титрлердің бейнесін жасайды; жоба сақталмайды
+	Preparing the export…	Экспорт дайындалуда…

@@ -16032,6 +16032,53 @@ def test_real_engine_media_files_from_the_command_line_are_imported(app, tmp_pat
 
 
 @pytest.mark.skipif(REAL is None, reason="Rust engine not built (cargo build -p cfa4-cli)")
+def test_real_engine_credits_app_works_without_a_project(app, tmp_path: Path):
+    """C23b: ``cfa4-qt --credits`` without a project: the Credits workspace on its own, the
+    editor hidden; a spreadsheet, saved as a credits file, opened again, exported through a
+    scratch project; closing the window quits."""
+    from cfa4_qt.main_window import MainWindow
+
+    sheet = tmp_path / "credits.csv"
+    sheet.write_text("Head,Body\nDirected by,Jordan Lee\n", encoding="utf-8")
+    settings = QtCore.QSettings(str(tmp_path / "s.ini"), QtCore.QSettings.Format.IniFormat)
+    engine = EngineClient(REAL, ["--data-dir", str(tmp_path / "data")])
+    win = MainWindow(engine, settings)
+    engine.start()
+    try:
+        assert wait_until(app, lambda: "graphics.credits.save" in win.registry.commands, 60_000)
+        win.enter_credits_app(None)
+        dlg = win.credits_dialog
+        assert dlg is not None and dlg.isVisible() and dlg.standalone and dlg.full_view
+        assert not win.isVisible()
+        assert dlg.windowTitle() == "CFA4 Credits"
+        assert dlg.export_button.isVisibleTo(dlg) and not dlg.import_button.isVisibleTo(dlg)
+        assert not dlg.view_button.isVisibleTo(dlg) and not any(b.isVisibleTo(dlg) for b in dlg.tools)
+        dlg.path.setText(str(sheet))
+        assert wait_until(app, lambda: dlg.pages.rowCount() == 1 and dlg.save_button.isEnabled(), 30_000), dlg.status.text()
+        saved = tmp_path / "film.cfa4credits"
+        dlg.save_to(str(saved))
+        assert wait_until(app, saved.is_file, 20_000), dlg.status.text()
+        # opened again, as from the file manager
+        dlg.path.setText("")
+        assert wait_until(app, lambda: dlg.pages.rowCount() == 0, 20_000)
+        win.enter_credits_app(str(saved))
+        assert wait_until(app, lambda: dlg.pages.rowCount() == 1 and dlg.path.text() == str(saved), 30_000), dlg.status.text()
+        assert dlg.isVisible() and not win.isVisible()
+        # export: the editor's export window, for a scratch project that is not a file
+        win.export_from_credits_app()
+        assert wait_until(app, lambda: win.export_dialog is not None and win.export_dialog.isVisible(), 30_000), dlg.status.text()
+        assert not (win.project or {}).get("path") and not win.isVisible()
+        win.export_dialog.close()
+        # closing the credits window quits CFA4
+        dlg.close()
+        assert wait_until(app, lambda: win._quit_confirmed, 10_000)
+    finally:
+        win._quit_confirmed = True
+        win.close()
+        engine.stop()
+
+
+@pytest.mark.skipif(REAL is None, reason="Rust engine not built (cargo build -p cfa4-cli)")
 def test_real_engine_credits_file_and_template_open_in_the_workspace(app, tmp_path: Path):
     """C9: a credits file or template handed over by the file manager opens in the full Credits
     workspace; a template with no spreadsheet brings its sample."""

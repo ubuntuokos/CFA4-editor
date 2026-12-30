@@ -7619,3 +7619,6 @@ skills.install	Removed the skill {name} from {target}.	Скилл {name} уда�
 	The values are display (encoded) values.	Значения — отображаемые (кодированные).
 	Hex value	Шестнадцатеричное значение
 	Recent colors	Недавние цвета
+	Export Video…	Экспорт видео…
+	Make a video of the credits with the editor's export settings; no project is kept	Создаёт видео титров с настройками экспорта редактора; проект не сохраняется
+	Preparing the export…	Подготовка экспорта…

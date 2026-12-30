@@ -7638,3 +7638,6 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} poistettu ko
 	The values are display (encoded) values.	Arvot ovat näyttöarvoja (koodattuja).
 	Hex value	Heksa-arvo
 	Recent colors	Viimeisimmät värit
+	Export Video…	Vie video…
+	Make a video of the credits with the editor's export settings; no project is kept	Tekee lopputeksteistä videon editorin vientiasetuksilla; projektia ei säilytetä
+	Preparing the export…	Valmistellaan vientiä…

@@ -7956,3 +7956,6 @@ skills.install	Removed the skill {name} from {target}.	A(z) {name} skill eltávo
 	The values are display (encoded) values.	Az értékek megjelenítési (kódolt) értékek.
 	Hex value	Hexadecimális érték
 	Recent colors	Legutóbbi színek
+	Export Video…	Videó exportálása…
+	Make a video of the credits with the editor's export settings; no project is kept	Videót készít a stáblistából a szerkesztő exportbeállításaival; projekt nem marad meg
+	Preparing the export…	Az exportálás előkészítése…

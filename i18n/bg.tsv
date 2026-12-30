@@ -7639,3 +7639,6 @@ skills.install	Removed the skill {name} from {target}.	Скилът {name} е п
 	The values are display (encoded) values.	Стойностите са за показване (кодирани).
 	Hex value	Шестнадесетична стойност
 	Recent colors	Скорошни цветове
+	Export Video…	Експорт на видео…
+	Make a video of the credits with the editor's export settings; no project is kept	Създава видео от надписите с настройките за експорт на редактора; не се пази проект
+	Preparing the export…	Подготовка на експорта…

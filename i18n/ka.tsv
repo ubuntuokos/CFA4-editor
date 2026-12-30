@@ -7639,3 +7639,6 @@ skills.install	Removed the skill {name} from {target}.	სქილი {name} �
 	The values are display (encoded) values.	მნიშვნელობები საჩვენებელი (კოდირებული) მნიშვნელობებია.
 	Hex value	თექვსმეტობითი მნიშვნელობა
 	Recent colors	ბოლო ფერები
+	Export Video…	ვიდეოს ექსპორტი…
+	Make a video of the credits with the editor's export settings; no project is kept	ქმნის ტიტრების ვიდეოს რედაქტორის ექსპორტის პარამეტრებით; პროექტი არ ინახება
+	Preparing the export…	ექსპორტის მომზადება…

@@ -7645,3 +7645,6 @@ skills.install	Removed the skill {name} from {target}.	スキル {name} を {tar
 	The values are display (encoded) values.	値は表示用（エンコード済み）の値です。
 	Hex value	16進値
 	Recent colors	最近使った色
+	Export Video…	ビデオを書き出し…
+	Make a video of the credits with the editor's export settings; no project is kept	エディターの書き出し設定でクレジットのビデオを作成します。プロジェクトは残りません
+	Preparing the export…	書き出しを準備中…

@@ -7635,3 +7635,6 @@ skills.install	Removed the skill {name} from {target}.	已從 {target} 移除技
 	The values are display (encoded) values.	這些值是顯示（編碼）值。
 	Hex value	十六進位值
 	Recent colors	最近使用的色彩
+	Export Video…	匯出影片…
+	Make a video of the credits with the editor's export settings; no project is kept	用編輯器的匯出設定把字幕做成影片;不保留任何專案
+	Preparing the export…	正在準備匯出…

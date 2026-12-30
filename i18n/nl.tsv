@@ -7636,3 +7636,6 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} verwijderd u
 	The values are display (encoded) values.	De waarden zijn weergavewaarden (gecodeerd).
 	Hex value	Hex-waarde
 	Recent colors	Recente kleuren
+	Export Video…	Video exporteren…
+	Make a video of the credits with the editor's export settings; no project is kept	Maakt een video van de aftiteling met de exportinstellingen van de editor; er blijft geen project bewaard
+	Preparing the export…	Export voorbereiden…

@@ -7619,3 +7619,6 @@ skills.install	Removed the skill {name} from {target}.	Скіл {name} вида�
 	The values are display (encoded) values.	Значення є екранними (кодованими).
 	Hex value	Шістнадцяткове значення
 	Recent colors	Нещодавні кольори
+	Export Video…	Експортувати відео…
+	Make a video of the credits with the editor's export settings; no project is kept	Створює відео титрів із налаштуваннями експорту редактора; проєкт не зберігається
+	Preparing the export…	Підготовка експорту…

@@ -7638,3 +7638,6 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} eemaldati as
 	The values are display (encoded) values.	Väärtused on kuvaväärtused (kodeeritud).
 	Hex value	Hex-väärtus
 	Recent colors	Hiljutised värvid
+	Export Video…	Ekspordi video…
+	Make a video of the credits with the editor's export settings; no project is kept	Teeb tiitritest video redaktori ekspordiseadetega; projekti ei säilitata
+	Preparing the export…	Eksporti ettevalmistamine…

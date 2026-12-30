@@ -7639,3 +7639,6 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} pašalintas 
 	The values are display (encoded) values.	Reikšmės yra rodymo (užkoduotos) reikšmės.
 	Hex value	Šešioliktainė reikšmė
 	Recent colors	Naujausios spalvos
+	Export Video…	Eksportuoti vaizdo įrašą…
+	Make a video of the credits with the editor's export settings; no project is kept	Sukuria titrų vaizdo įrašą su redaktoriaus eksporto nustatymais; projektas nesaugomas
+	Preparing the export…	Ruošiamas eksportas…

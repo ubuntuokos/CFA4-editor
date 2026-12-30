@@ -517,6 +517,17 @@ with `cfa4-qt --credits [FILE]` (a spreadsheet works too; `cfa4-qt FILE` opens a
 well): the full Credits workspace, with the file, or empty when started from the menu; a template is chosen as the template and, with no spreadsheet yet, its
 sample sheet opens.
 
+**The credits app on its own (F10-C23b).** Started without a project (no `.fcproj` and no `--demo`),
+the Credits workspace is a window of its own, *CFA4 Credits*, and the editor stays hidden: no
+project is opened or made. Opening a spreadsheet or a `.cfa4credits` file, *New Spreadsheet from
+Template…*, the template manager, the page picture and the checks, and *Save as Credits File…*
+work as in the editor. The pages are laid out on a scratch sequence (1920×1080, 23.976 fps) of a
+project that is never kept. Instead of *Place at Playhead* there is **Export Video…**: the scratch
+project starts afresh, the credits go on its sequence from the start, and the editor's export
+window opens for it. The editor's credits tools (they work on its timeline) are not shown. Closing
+the window quits CFA4; the scratch project is closed without asking, with its recovery snapshot.
+With a project (`cfa4-qt PROJECT.fcproj --credits …`) the workspace opens in the editor as before.
+
 The entry's name, generic name and comment and the two types' descriptions are translated in every
 finished CFA4 language from the shared catalogs (`i18n/*.tsv`, plain entries, as the Quick Clip
 entry's): the files in `packaging/linux/` hold the English text only, and

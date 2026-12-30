@@ -7657,3 +7657,6 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} aus {target}
 	The values are display (encoded) values.	Die Werte sind Anzeigewerte (kodiert).
 	Hex value	Hex-Wert
 	Recent colors	Zuletzt verwendete Farben
+	Export Video…	Video exportieren…
+	Make a video of the credits with the editor's export settings; no project is kept	Erstellt ein Video des Abspanns mit den Exporteinstellungen des Editors; es bleibt kein Projekt zurück
+	Preparing the export…	Export wird vorbereitet…
