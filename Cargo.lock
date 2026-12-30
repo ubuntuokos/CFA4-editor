@@ -1224,6 +1224,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "cfa4-account"
+version = "0.10.0"
+dependencies = [
+ "cfa4-account-client",
+ "cfa4-secret-broker",
+ "tempfile",
+]
+
+[[package]]
 name = "cfa4-account-client"
 version = "0.10.0"
 dependencies = [
