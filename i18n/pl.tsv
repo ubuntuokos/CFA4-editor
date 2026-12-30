@@ -7691,3 +7691,5 @@ skills.install	Removed the skill {name} from {target}.	Usunięto skill {name} z 
 	Lock this curve against dragging	Zablokuj krzywą przed przeciąganiem
 	Hide this curve	Ukryj tę krzywą
 	Show the other open curves here	Pokaż tutaj pozostałe otwarte krzywe
+	Link offset (µs)	Przesunięcie łącza (µs)
+	The file could not be read.	Nie można odczytać pliku.

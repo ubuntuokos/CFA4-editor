@@ -7693,3 +7693,5 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} borttagen fr
 	Lock this curve against dragging	Lås kurvan mot dragning
 	Hide this curve	Dölj denna kurva
 	Show the other open curves here	Visa de andra öppna kurvorna här
+	Link offset (µs)	Länkoffset (µs)
+	The file could not be read.	Filen kunde inte läsas.

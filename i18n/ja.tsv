@@ -7700,3 +7700,5 @@ skills.install	Removed the skill {name} from {target}.	スキル {name} を {tar
 	Lock this curve against dragging	このカーブをドラッグできないようにロック
 	Hide this curve	このカーブを隠す
 	Show the other open curves here	開いている他のカーブをここに表示
+	Link offset (µs)	リンクオフセット (µs)
+	The file could not be read.	ファイルを読み込めませんでした。

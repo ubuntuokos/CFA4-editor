@@ -7693,3 +7693,5 @@ skills.install	Removed the skill {name} from {target}.	Το skill {name} αφα�
 	Lock this curve against dragging	Κλείδωμα της καμπύλης από σύρσιμο
 	Hide this curve	Απόκρυψη αυτής της καμπύλης
 	Show the other open curves here	Εμφάνιση των άλλων ανοιχτών καμπυλών εδώ
+	Link offset (µs)	Μετατόπιση συνδέσμου (µs)
+	The file could not be read.	Δεν ήταν δυνατή η ανάγνωση του αρχείου.

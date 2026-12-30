@@ -7693,3 +7693,5 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} eemaldati as
 	Lock this curve against dragging	Lukusta see kõver lohistamise vastu
 	Hide this curve	Peida see kõver
 	Show the other open curves here	Näita siin teisi avatud kõveraid
+	Link offset (µs)	Lingi nihe (µs)
+	The file could not be read.	Faili ei õnnestunud lugeda.

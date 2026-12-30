@@ -7693,3 +7693,5 @@ skills.install	Removed the skill {name} from {target}.	{name} скиллі {targ
 	Lock this curve against dragging	Қисықты сүйреуден құлыптау
 	Hide this curve	Бұл қисықты жасыру
 	Show the other open curves here	Басқа ашық қисықтарды осында көрсету
+	Link offset (µs)	Байланыс жылжуы (µs)
+	The file could not be read.	Файлды оқу мүмкін болмады.

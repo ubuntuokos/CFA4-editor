@@ -7694,3 +7694,5 @@ skills.install	Removed the skill {name} from {target}.	სქილი {name} �
 	Lock this curve against dragging	მრუდის ჩაკეტვა გადათრევისგან
 	Hide this curve	ამ მრუდის დამალვა
 	Show the other open curves here	სხვა ღია მრუდების აქ ჩვენება
+	Link offset (µs)	ბმულის წანაცვლება (µs)
+	The file could not be read.	ფაილის წაკითხვა ვერ მოხერხდა.

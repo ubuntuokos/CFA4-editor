@@ -7689,3 +7689,5 @@ skills.install	Removed the skill {name} from {target}.	已从 {target} 删除技
 	Lock this curve against dragging	锁定此曲线以防拖动
 	Hide this curve	隐藏此曲线
 	Show the other open curves here	在此显示其他已打开的曲线
+	Link offset (µs)	链路偏移 (µs)
+	The file could not be read.	无法读取该文件。

@@ -7674,3 +7674,5 @@ skills.install	Removed the skill {name} from {target}.	Скіл {name} вида�
 	Lock this curve against dragging	Заборонити перетягування кривої
 	Hide this curve	Сховати цю криву
 	Show the other open curves here	Показати тут інші відкриті криві
+	Link offset (µs)	Зміщення каналу (µs)
+	The file could not be read.	Не вдалося прочитати файл.

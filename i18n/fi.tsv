@@ -7693,3 +7693,5 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} poistettu ko
 	Lock this curve against dragging	Lukitse käyrä vetämistä vastaan
 	Hide this curve	Piilota tämä käyrä
 	Show the other open curves here	Näytä muut avoimet käyrät tässä
+	Link offset (µs)	Linkin siirtymä (µs)
+	The file could not be read.	Tiedostoa ei voitu lukea.

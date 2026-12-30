@@ -8047,3 +8047,5 @@ skills.install	Removed the skill {name} from {target}.	A(z) {name} skill eltávo
 	Lock this curve against dragging	Görbe zárolása húzás ellen
 	Hide this curve	Görbe elrejtése
 	Show the other open curves here	A többi megnyitott görbe megjelenítése itt
+	Link offset (µs)	Kapcsolati eltolás (µs)
+	The file could not be read.	A fájl nem olvasható.

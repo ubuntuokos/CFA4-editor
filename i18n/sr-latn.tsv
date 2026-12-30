@@ -7693,3 +7693,5 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} uklonjen iz 
 	Lock this curve against dragging	Zaključaj krivu od prevlačenja
 	Hide this curve	Sakrij ovu krivu
 	Show the other open curves here	Ovde prikaži ostale otvorene krive
+	Link offset (µs)	Pomak veze (µs)
+	The file could not be read.	Datoteku nije moguće pročitati.

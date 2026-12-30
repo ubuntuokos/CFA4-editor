@@ -7637,3 +7637,5 @@ skills.install	Removed the skill {name} from {target}.	స్కిల్ {name}
 	Lock this curve against dragging	లాగకుండా ఈ వక్రరేఖను లాక్ చేయి
 	Hide this curve	ఈ వక్రరేఖను దాచు
 	Show the other open curves here	తెరిచిన ఇతర వక్రరేఖలను ఇక్కడ చూపు
+	Link offset (µs)	లింక్ ఆఫ్‌సెట్ (µs)
+	The file could not be read.	ఫైల్‌ను చదవడం సాధ్యం కాలేదు.

@@ -7691,3 +7691,5 @@ skills.install	Removed the skill {name} from {target}.	Đã gỡ skill {name} kh
 	Lock this curve against dragging	Khóa đường cong này, không cho kéo
 	Hide this curve	Ẩn đường cong này
 	Show the other open curves here	Hiện các đường cong đang mở khác tại đây
+	Link offset (µs)	Độ lệch liên kết (µs)
+	The file could not be read.	Không thể đọc tệp.

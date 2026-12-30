@@ -7718,3 +7718,5 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} eliminado de
 	Lock this curve against dragging	Bloquear esta curva contra el arrastre
 	Hide this curve	Ocultar esta curva
 	Show the other open curves here	Mostrar aquí las otras curvas abiertas
+	Link offset (µs)	Desfase del enlace (µs)
+	The file could not be read.	No se pudo leer el archivo.
