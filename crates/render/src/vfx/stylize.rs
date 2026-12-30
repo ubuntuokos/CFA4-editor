@@ -454,7 +454,7 @@ pub fn linear_wipe(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
 const MAX_PARTICLE_WORK: f64 = 4.0e7;
 
 /// Particles (CFA4): the basic emitter of `cfa4_motion::particles` (N-7). Particle `i` is born at
-/// `i / rate` seconds into the clip and flies on a seeded path under gravity and wind until its
+/// `i / rate` seconds into the clip and flies on a seeded path under gravity, wind and air resistance until its
 /// lifetime ends, so every frame is a pure function of time. Size and colour follow a start→end curve
 /// (the defaults keep both constant, as before), and the shape is a soft sprite or a one-pixel point.
 pub fn particles(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
@@ -475,6 +475,7 @@ pub fn particles(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
         speed: finite(fv(e, "speed", cx), 0.0, 5000.0, 300.0) as f64 * k,
         speed_random: finite(fv(e, "speed_random", cx), 0.0, 100.0, 30.0) as f64 / 100.0,
         gravity: Vec2::new(finite(fv(e, "wind", cx), -5000.0, 5000.0, 0.0) as f64 * k, finite(fv(e, "gravity", cx), -5000.0, 5000.0, 200.0) as f64 * k),
+        drag: finite(fv(e, "drag", cx), 0.0, 20.0, 0.0) as f64,
         size_start: size,
         size_end: size * end_mix,
         color_start: color,

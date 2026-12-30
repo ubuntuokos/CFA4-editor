@@ -7666,3 +7666,5 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Spatial Analysis Results	Térbeli elemzés eredményei
 	Apply Spatial Findings	Térbeli eredmények alkalmazása
 	Add Spatial Markers	Térbeli jelölők hozzáadása
+# CFA4-VFX-001 E5a: particle air resistance (machine translation, not reviewed by a native speaker)
+	Air Resistance	Légellenállás
