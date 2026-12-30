@@ -7775,3 +7775,7 @@ gesture.error	{key} is required	{key} megadása kötelező
 	History…	Előzmények…
 	Earlier states	Korábbi állapotok
 	current	jelenlegi
+# Story & Screenplay studio of CFA4 AI modules: links (CFA4-CREATIVE-AI-WORKFLOW-001 B)
+	Shares scenes with: {list}	Közös jelenet: {list}
+	Appears at: {list}	Helyszínei: {list}
+	Who is here: {list}	Itt szerepel: {list}
