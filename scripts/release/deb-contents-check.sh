@@ -81,6 +81,8 @@ cp -R "$ROOT/python/cfa4_qt" "$STAGE/usr/lib/cfa4/python/"
 mkdir -p "$STAGE/usr/lib/cfa4/python/cfa4_qt/i18n"
 cp "$ROOT"/i18n/*.tsv "$ROOT"/i18n/*.tsv.attribution "$STAGE/usr/lib/cfa4/python/cfa4_qt/i18n/"
 find "$STAGE/usr/lib/cfa4/python" -name __pycache__ -type d -prune -exec rm -rf {} +
+# the skill-QA entry point and the scanner installer, as package.sh stages them (SKILLEVALUATOR-001 PK-1..PK-3)
+bash "$HERE/stage-skillqa.sh" "$ROOT" "$STAGE/usr"
 python3 "$HERE/l10n_entries.py" desktop --strict --i18n "$ROOT/i18n" \
   "$HERE/$APP_ID.desktop" "$STAGE/usr/share/applications/$APP_ID.desktop"
 # the credits entry, as package.sh stages it (C25c, C25d: verify_deb requires it)
