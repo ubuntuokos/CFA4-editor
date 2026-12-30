@@ -7769,6 +7769,10 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Dialogue style	Dialógusstílus
 	Historical background	Történeti háttér
 	Environment	Környezet
+	Three-act structure	Háromfelvonásos szerkezet
+	Act I: Setup	I. felvonás: expozíció
+	Act II: Confrontation	II. felvonás: konfrontáció
+	Act III: Resolution	III. felvonás: megoldás
 	Not saved automatically: use Save to review what would be lost.	Nem történt automatikus mentés: a Mentés gombbal nézze át, mi veszne el.
 # CFA4-VFX-001 E5a: particle air resistance (machine translation, not reviewed by a native speaker)
 	Air Resistance	Légellenállás
