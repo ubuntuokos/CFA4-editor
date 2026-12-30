@@ -17440,6 +17440,7 @@ def test_time_view_zooms_about_a_point_and_stays_inside_the_clip():
     assert (lo, hi) == (2.5, 7.5)
 
 
+@pytest.mark.skipif(REAL is None, reason="Rust engine not built (cargo build -p cfa4-cli)")
 def test_real_engine_effect_controls_graph_view_and_handles(app, tmp_path: Path):
     """CFA4-BUI-ADAPTATION-001 G: the time axis zooms and fits, arrows edit the selected
     keyframes, a locked curve cannot be dragged, and a Bezier handle dragged up makes a free
