@@ -2923,6 +2923,13 @@
    "class": "other",
    "crate": "cfa4-cli",
    "kind": "enum",
+   "module": "assurance_cmd.rs",
+   "name": "Refusal"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-cli",
+   "kind": "enum",
    "module": "crypt_cmd.rs",
    "name": "Refusal"
   },
