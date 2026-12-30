@@ -416,3 +416,11 @@ class ScheduleShiftBlocked(BacklotError):
 
 class CalendarNoWorkDay(BacklotError):
     code = "CALENDAR_NO_WORK_DAY"
+
+
+class CalendarHolidaysUnavailable(BacklotError):
+    code = "CALENDAR_HOLIDAYS_UNAVAILABLE"
+
+
+class CalendarCountryUnknown(BacklotError):
+    code = "CALENDAR_COUNTRY_UNKNOWN"

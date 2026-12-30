@@ -181,3 +181,28 @@ def test_a_holiday_moves_the_shift(engine: Engine) -> None:
     ok(engine, "backlot.calendar.production.set", {"production_id": str(pid), "calendar_id": cal["id"]})
     out: Any = ok(engine, "backlot.schedule.shift", {"production_id": str(pid), "task_id": str(a), "working_days": 3})
     assert next(m for m in out["moves"] if m["task_id"] == str(b))["start"] == d(8).isoformat()  # Monday is a holiday
+
+
+# ---- holidays
+
+def test_holidays_are_generated_once_and_change_the_capacity(engine: Engine) -> None:
+    pytest.importorskip("holidays")
+    cal = ok(engine, "backlot.calendar.create", {"code": "hu", "name": "HU", "weekly_minutes": [480, 480, 480, 480, 480, 0, 0], "country": "HU"})
+    prev = ok(engine, "backlot.calendar.holidays.generate", {"calendar_id": cal["id"], "years": [2027]})
+    assert prev["dry_run"] is True and "2027-03-15" in [x["date"] for x in prev["added"]]
+    assert ok(engine, "backlot.calendar.exception.list", {"calendar_id": cal["id"], "date_from": "2027-01-01", "date_to": "2027-12-31"}) == []
+    done = ok(engine, "backlot.calendar.holidays.generate", {"calendar_id": cal["id"], "years": [2027], "dry_run": False})
+    again = ok(engine, "backlot.calendar.holidays.generate", {"calendar_id": cal["id"], "years": [2027], "dry_run": False})
+    assert len(done["added"]) > 5 and again["added"] == [] and again["already_present"] == len(done["added"])
+    got = ok(engine, "backlot.calendar.exception.list", {"calendar_id": cal["id"], "date_from": "2027-03-15", "date_to": "2027-03-15"})
+    assert got[0]["kind"] == "holiday" and got[0]["source"] == "generated"
+
+
+def test_holidays_refuse_bad_input(engine: Engine) -> None:
+    pytest.importorskip("holidays")
+    cal = ok(engine, "backlot.calendar.create", {"code": "xx", "name": "XX", "weekly_minutes": [480] * 5 + [0, 0]})["id"]
+    assert err(engine, "backlot.calendar.holidays.generate", {"calendar_id": cal, "years": [2027]}) == "CALENDAR_COUNTRY_UNKNOWN"  # no country at all
+    assert err(engine, "backlot.calendar.holidays.generate", {"calendar_id": cal, "years": [2027], "country": "ZZ"}) == "CALENDAR_COUNTRY_UNKNOWN"
+    assert err(engine, "backlot.calendar.holidays.generate", {"calendar_id": cal, "years": [], "country": "HU"}) == "INPUT_INVALID"
+    assert err(engine, "backlot.calendar.holidays.generate", {"calendar_id": cal, "years": [1500], "country": "HU"}) == "INPUT_INVALID"
+    assert err(engine, "backlot.calendar.holidays.generate", {"calendar_id": cal, "years": list(range(2000, 2012)), "country": "HU"}) == "INPUT_INVALID"

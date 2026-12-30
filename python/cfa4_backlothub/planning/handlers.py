@@ -111,3 +111,7 @@ def schedule_check(engine: Engine, actor: Actor | None, p: Params) -> Any:
 
 def production_calendar_set(engine: Engine, actor: Actor | None, p: Params) -> Any:
     return schedule.set_production_calendar(engine, p, actor)
+
+
+def holidays_generate(engine: Engine, actor: Actor | None, p: Params) -> Any:
+    return calendars.generate_holidays(engine, p, actor)

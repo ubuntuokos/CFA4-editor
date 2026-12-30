@@ -274,3 +274,55 @@ def day_capacity(engine: Engine, resource_id: uuid.UUID, day: date) -> int:
             return int(conn.execute(text("SELECT backlot.resource_day_capacity(:r, :d)"), {"r": resource_id, "d": day}).scalar_one())
     except DBAPIError as exc:
         raise _guard_db(exc) from exc
+
+
+_YEARS_MAX = 11
+
+
+def generate_holidays(engine: Engine, params: Mapping[str, Any], actor: Actor | None = None) -> dict[str, Any]:
+    """``backlot.calendar.holidays.generate``: public holidays of a country (``holidays`` package, MIT) as ``holiday`` exceptions of a
+    calendar. ``calendar_id``, ``years`` (at most 11), ``country`` (default: the calendar's), ``subdivision`` (optional),
+    ``dry_run`` (default true: only the preview). Days the calendar already has as a holiday are left alone (so it can be re-run)."""
+    from ..errors import CalendarCountryUnknown, CalendarHolidaysUnavailable
+
+    actor = actor or os_actor()
+    calendar_id = params.get("calendar_id")
+    if not isinstance(calendar_id, uuid.UUID):
+        raise InvalidInput("calendar_id must be a uuid")
+    years = params.get("years")
+    if not isinstance(years, list) or not 1 <= len(years) <= _YEARS_MAX or not all(isinstance(y, int) and not isinstance(y, bool) and 1900 <= y <= 2100 for y in years):
+        raise InvalidInput(f"years must be 1..{_YEARS_MAX} years between 1900 and 2100")
+    dry = params.get("dry_run", True)
+    if not isinstance(dry, bool):
+        raise InvalidInput("dry_run must be true or false")
+    subdiv = None if params.get("subdivision") is None else _text("subdivision", params["subdivision"], max_len=16)
+    try:
+        import holidays as _holidays
+    except ImportError as exc:  # the optional package is not installed
+        raise CalendarHolidaysUnavailable("the holidays package is not installed") from exc
+    try:
+        with uow(engine, actor) as u:
+            cal = _calendar(u.conn, calendar_id)
+            country = params.get("country", cal["country"])
+            if not isinstance(country, str) or country.upper() not in _holidays.list_supported_countries():
+                raise CalendarCountryUnknown(str(country))
+            try:
+                found = _holidays.country_holidays(country.upper(), subdiv=subdiv, years=sorted(set(years)))
+            except (NotImplementedError, KeyError, ValueError) as exc:
+                raise CalendarCountryUnknown(f"{country} {subdiv or ''}".strip()) from exc
+            have = {r[0] for r in u.conn.execute(text("SELECT date_from FROM backlot.calendar_exception WHERE calendar_id = :c AND kind = 'holiday' AND date_from = date_to"), {"c": calendar_id})}
+            new = [(d, str(n)[:200]) for d, n in sorted(found.items()) if d not in have]
+            if not dry:
+                now = func.now()
+                for d, name in new:
+                    u.conn.execute(
+                        insert(t.calendar_exception).values(
+                            id=uuid7(), calendar_id=calendar_id, resource_id=None, date_from=d, date_to=d, kind="holiday", minutes_override=None,
+                            label=name, source="generated", created_at=now, updated_at=now, created_by=actor.ref, updated_by=actor.ref, row_version=1,
+                        )
+                    )  # fmt: skip
+                if new:
+                    u.audit("calendar.holidays_generated", "work_calendar", calendar_id, change={"country": country.upper(), "years": sorted(set(years)), "added": len(new)}, command_id="backlot.calendar.holidays.generate")
+            return {"dry_run": dry, "country": country.upper(), "added": [{"date": d.isoformat(), "label": n} for d, n in new], "already_present": len(found) - len(new)}
+    except (IntegrityError, DBAPIError) as exc:
+        raise _guard_db(exc) from exc
