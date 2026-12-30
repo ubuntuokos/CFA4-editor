@@ -168,3 +168,39 @@ fn ai_components_never_pass_and_excluded_packages_fail() {
     let cfa4_assurance::Outcome::NotTested { detail, .. } = of("CAR-MEDIA-001", "CFA4-editor") else { panic!("media") };
     assert!(detail.contains("crates/a/src/lib.rs:2"), "{detail}");
 }
+
+#[test]
+fn a_secret_is_located_without_its_value_and_an_old_pass_expires() {
+    let clone = tempfile::tempdir().unwrap();
+    git(clone.path(), &["init", "-q"]);
+    // Built at run time, so that this file itself holds nothing that looks like a secret.
+    let token = format!("ghp_{}", "a1".repeat(18));
+    // Joined here for the same reason: a suppression marker without its reason.
+    std::fs::write(clone.path().join("a.py"), format!("T = \"{token}\"\nx = 1  {} nosec\n", '#')).unwrap();
+    std::fs::create_dir_all(clone.path().join("docs")).unwrap();
+    std::fs::write(clone.path().join("docs/patent-review.md"), "| Formátum | Irány | Komponens | Csomag | Eredmény | Dátum | Vizsgáló / forrás |\n|---|---|---|---|---|---|---|\n| X | dec | y | alap | függőben |  |  |\n").unwrap();
+    git(clone.path(), &["add", "-A"]);
+    git(clone.path(), &["commit", "-qm", "x"]);
+    let dir = tempfile::tempdir().unwrap();
+    let store = EvidenceStore::new(dir.path());
+    let meta =
+        RunMeta { run_id: "r".into(), profile: "security".into(), actor: "t".into(), started_at: "2026-12-30T00:00:00Z".into(), commits: BTreeMap::new() };
+    let clones = BTreeMap::from([("CFA4-editor".to_owned(), clone.path().to_path_buf())]);
+    let sources = Sources { clones, github: None, sarif: BTreeMap::new() };
+    let rules = RuleSet::builtin().unwrap();
+    let done = run(&rules, meta, &["CFA4-editor".to_owned()], &sources, Recorder { store: &store, now: "2026-12-30T00:00:00Z" }).unwrap();
+    let of = |rule: &str| done.results.iter().find(|r| r.rule_id == rule).unwrap().outcome.clone();
+    let cfa4_assurance::Outcome::Fail { message, .. } = of("CAR-SEC-002") else { panic!("secret") };
+    assert!(message.contains("a.py:1") && !message.contains(&token), "{message}");
+    assert_eq!(of("CAR-SEC-004").status(), Status::Fail);
+    assert_eq!(of("CAR-LIC-003").status(), Status::NotTested);
+    let written = std::fs::read_dir(dir.path()).unwrap().filter_map(|e| std::fs::read_to_string(e.unwrap().path()).ok()).any(|t| t.contains(&token));
+    assert!(!written, "the value reached the evidence");
+
+    let report = serde_json::json!({ "run": { "started_at": "2026-12-30T00:00:00Z", "results": [
+        { "rule_id": "CAR-SEC-001", "scope": "r", "status": "PASS" },
+        { "rule_id": "CAR-SEC-002", "scope": "r", "status": "PASS" } ] } });
+    let at = |t: &str| chrono::DateTime::parse_from_rfc3339(t).unwrap().to_utc();
+    assert!(cfa4_assurance::report::expired(&report, &rules, at("2026-12-30T23:00:00Z")).is_empty());
+    assert_eq!(cfa4_assurance::report::expired(&report, &rules, at("2026-12-31T01:00:00Z")), ["CAR-SEC-001 r"]);
+}

@@ -6,7 +6,7 @@ use std::path::PathBuf;
 
 use serde::Deserialize;
 
-use crate::collect::{Recorder, ai, blocked, database, hardware, interfaces, media, models, modules, not_applicable, not_tested, qt};
+use crate::collect::{Recorder, ai, blocked, database, hardware, interfaces, license, media, models, modules, not_applicable, not_tested, qt, security};
 use crate::github::Transport;
 use crate::{AssuranceError, Outcome, Reason, RuleSet, Run, RunBuilder, RunMeta, ci_import, repo, sarif};
 
@@ -27,6 +27,16 @@ pub struct RepoConfig {
     /// The CI jobs that run the `human_only` tests.
     #[serde(default)]
     pub human_only_jobs: Vec<String>,
+    /// The CI steps that run `cargo deny` for advisories and for licences.
+    #[serde(default)]
+    pub advisory_jobs: Vec<String>,
+    #[serde(default)]
+    pub licence_jobs: Vec<String>,
+    #[serde(default)]
+    pub clippy_jobs: Vec<String>,
+    /// The CI step that runs `cargo xtask assets`.
+    #[serde(default)]
+    pub asset_jobs: Vec<String>,
     /// The plans repository.
     #[serde(default)]
     pub plans: bool,
@@ -181,6 +191,22 @@ fn check(id: &str, context: &Context<'_>, sources: &Sources<'_>, rec: Recorder<'
         "CAR-GPU-002" => Ok(not_tested(Reason::NotRun, "device detection has to run on the reference machine")),
         "CAR-PERF-001" => Ok(not_tested(Reason::NotRun, "performance measurements come from the reference machine")),
         "CAR-PERF-002" => clone.map_or_else(no_clone, |c| hardware::deferred_tests(c, rec)),
+        "CAR-SEC-001" => vulnerabilities(&full, clone, sources, &config.advisory_jobs, rec),
+        "CAR-SEC-002" => clone.map_or_else(no_clone, |c| security::no_secrets(c, rec)),
+        "CAR-SEC-003" => match clone {
+            Some(c) if !c.has("Cargo.toml") => Ok(not_applicable("no Rust code")),
+            _ if config.clippy_jobs.is_empty() => Ok(not_tested(Reason::NotImplemented, "no Clippy job is configured for this repository")),
+            _ => ci_rule(&full, clone, sources, &config.clippy_jobs, "Clippy", rec).map(security::no_panics),
+        },
+        "CAR-SEC-004" => clone.map_or_else(no_clone, |c| security::suppressions(c, rec)),
+        "CAR-LIC-001" => match clone {
+            Some(c) if !c.has("Cargo.lock") && !license::has_python_dependencies(c) => Ok(not_applicable("no dependency")),
+            _ if config.licence_jobs.is_empty() => Ok(not_tested(Reason::NotImplemented, "no licence job is configured for this repository")),
+            _ => ci_rule(&full, clone, sources, &config.licence_jobs, "dependency licences", rec)
+                .map(|o| license::dependency_licences(o, clone.is_some_and(license::has_python_dependencies))),
+        },
+        "CAR-LIC-002" => ci_rule(&full, clone, sources, &config.asset_jobs, "assets", rec),
+        "CAR-LIC-003" => clone.map_or_else(no_clone, |c| license::patent_register(c, rec)),
         _ => Ok(not_tested(Reason::NotImplemented, "no collector for this rule yet")),
     }
 }
@@ -206,6 +232,34 @@ fn ci_rule(
     let parent = clone.same_tree_parent();
     let commits: Vec<&str> = std::iter::once(clone.head.as_str()).chain(parent.as_deref()).collect();
     ci_import::jobs_passed(transport, full, &commits, jobs, location, rec)
+}
+
+/// CAR-SEC-001: no open alert with a fix, and the advisory check of `cargo deny` where there is one.
+fn vulnerabilities(full: &str, clone: Option<&repo::Clone>, sources: &Sources<'_>, jobs: &[String], rec: Recorder<'_>) -> Result<Outcome, AssuranceError> {
+    let Some(c) = clone else {
+        return Ok(blocked(Reason::NoAccess, "there is no local clone"));
+    };
+    if !c.has("Cargo.lock") && !license::has_python_dependencies(c) {
+        return Ok(not_applicable("no dependency"));
+    }
+    let Some(transport) = sources.github else {
+        return Ok(blocked(Reason::NoAccess, "the run has no GitHub access"));
+    };
+    let advisories = if jobs.is_empty() { None } else { Some(ci_rule(full, clone, sources, jobs, "advisories", rec)?) };
+    // A failed advisory check stays a failure whether or not the alerts can be read.
+    if let Some(failed @ Outcome::Fail { .. }) = advisories {
+        return Ok(failed);
+    }
+    let alerts = match security::fixable_alerts(transport, full) {
+        Ok(v) => v,
+        Err(o) => return Ok(o),
+    };
+    if alerts.is_empty()
+        && let Some(other) = advisories.filter(|o| !matches!(o, Outcome::Pass { .. }))
+    {
+        return Ok(other);
+    }
+    rec.verdict("report", &format!("{full} dependabot alerts"), "open alerts with a fixed version", &alerts, "vulnerabilities")
 }
 
 fn sarif_result(files: &[String], commit: &str, rec: Recorder<'_>) -> Result<Outcome, AssuranceError> {
