@@ -7469,3 +7469,8 @@ export.summary	Low	laag
 	There are no character voice profiles	Er zijn geen stemprofielen voor personages
 	Audio and picture offset needs a person to review it	De verschuiving tussen geluid en beeld moet door een mens worden beoordeeld
 	Explanation	Toelichting
+# CFA4-VFX-001 E9: Minimax effect (machine translation, not reviewed by a native speaker)
+	Minimax	Minimax
+	Minimum then Maximum	Eerst minimum, dan maximum
+	Maximum then Minimum	Eerst maximum, dan minimum
+	Color and Alpha	Kleur en alfa

@@ -7466,3 +7466,8 @@
 	There are no character voice profiles	没有角色声音配置
 	Audio and picture offset needs a person to review it	音画偏移需要人工审核
 	Explanation	说明
+# CFA4-VFX-001 E9: Minimax effect (machine translation, not reviewed by a native speaker)
+	Minimax	极值滤镜
+	Minimum then Maximum	先最小后最大
+	Maximum then Minimum	先最大后最小
+	Color and Alpha	颜色和 Alpha

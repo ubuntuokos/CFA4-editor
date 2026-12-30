@@ -7471,3 +7471,8 @@ export.summary	Low	matala
 	There are no character voice profiles	Hahmojen ääniprofiileja ei ole
 	Audio and picture offset needs a person to review it	Ihmisen on tarkistettava äänen ja kuvan siirtymä
 	Explanation	Selitys
+# CFA4-VFX-001 E9: Minimax effect (machine translation, not reviewed by a native speaker)
+	Minimax	Minimax
+	Minimum then Maximum	Ensin minimi, sitten maksimi
+	Maximum then Minimum	Ensin maksimi, sitten minimi
+	Color and Alpha	Väri ja alfa

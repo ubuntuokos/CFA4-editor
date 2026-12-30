@@ -7469,3 +7469,8 @@ export.summary	Low	niska
 	There are no character voice profiles	Brak profili głosu postaci
 	Audio and picture offset needs a person to review it	Przesunięcie dźwięku względem obrazu musi ocenić człowiek
 	Explanation	Objaśnienie
+# CFA4-VFX-001 E9: Minimax effect (machine translation, not reviewed by a native speaker)
+	Minimax	Minimax
+	Minimum then Maximum	Najpierw minimum, potem maksimum
+	Maximum then Minimum	Najpierw maksimum, potem minimum
+	Color and Alpha	Kolor i alfa

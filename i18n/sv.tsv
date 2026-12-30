@@ -7471,3 +7471,8 @@ export.summary	Low	låg
 	There are no character voice profiles	Det finns inga röstprofiler för rollfigurer
 	Audio and picture offset needs a person to review it	Förskjutningen mellan ljud och bild måste bedömas av en människa
 	Explanation	Förklaring
+# CFA4-VFX-001 E9: Minimax effect (machine translation, not reviewed by a native speaker)
+	Minimax	Minimax
+	Minimum then Maximum	Minimum sedan maximum
+	Maximum then Minimum	Maximum sedan minimum
+	Color and Alpha	Färg och alfa

@@ -7471,3 +7471,8 @@ export.summary	Low	χαμηλή
 	There are no character voice profiles	Δεν υπάρχουν φωνητικά προφίλ χαρακτήρων
 	Audio and picture offset needs a person to review it	Την απόκλιση ήχου και εικόνας πρέπει να την ελέγξει άνθρωπος
 	Explanation	Εξήγηση
+# CFA4-VFX-001 E9: Minimax effect (machine translation, not reviewed by a native speaker)
+	Minimax	Minimax
+	Minimum then Maximum	Ελάχιστο και μετά μέγιστο
+	Maximum then Minimum	Μέγιστο και μετά ελάχιστο
+	Color and Alpha	Χρώμα και άλφα

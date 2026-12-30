@@ -7470,3 +7470,8 @@ export.summary	Low	düşük
 	There are no character voice profiles	Karakter sesi profili yok
 	Audio and picture offset needs a person to review it	Ses ile görüntü kaymasını bir insan incelemeli
 	Explanation	Açıklama
+# CFA4-VFX-001 E9: Minimax effect (machine translation, not reviewed by a native speaker)
+	Minimax	Minimax
+	Minimum then Maximum	Önce en küçük, sonra en büyük
+	Maximum then Minimum	Önce en büyük, sonra en küçük
+	Color and Alpha	Renk ve alfa

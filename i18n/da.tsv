@@ -7471,3 +7471,8 @@ export.summary	Low	lav
 	There are no character voice profiles	Der er ingen stemmeprofiler for figurer
 	Audio and picture offset needs a person to review it	Forskydningen mellem lyd og billede skal vurderes af et menneske
 	Explanation	Forklaring
+# CFA4-VFX-001 E9: Minimax effect (machine translation, not reviewed by a native speaker)
+	Minimax	Minimax
+	Minimum then Maximum	Minimum derefter maksimum
+	Maximum then Minimum	Maksimum derefter minimum
+	Color and Alpha	Farve og alfa
