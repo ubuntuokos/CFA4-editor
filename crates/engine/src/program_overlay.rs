@@ -15,6 +15,12 @@
 //!   expansion and feather contours, vertices and Bezier handles, the feather / expansion handles
 //!   and the corner-roundness handle, in clip pixels (`toFrame` maps them). Drags send
 //!   `masks.translate` / `masks.moveVertex` / `masks.set` / `masks.roundCorners`.
+//! * `cornerPin`: the four corners while Corner Pin is the selected effect of a selected clip under
+//!   the playhead (`toFrame`: clip pixels → frame; `points`: Upper Left, Upper Right, Lower Right,
+//!   Lower Left in clip pixels, "auto" corners resolved). Drags send `effects.setParam`.
+//! * `motionPaths`: for each selected clip under the playhead with two or more Position keyframes,
+//!   the keyframes in frame pixels (`hold`: nothing travels on the leg that starts there), whether
+//!   the clip plays backwards, and the position at the playhead (`now`). Display only.
 //! * `clipToFrame` for the `clip` asked for (the pen draws a new mask's points on it).
 //! * `graphics`: the graphic layers in the picture at the playhead, front-most first (egui's
 //!   `visible_layers`: `toFrame` layer pixels → frame, `canvasToFrame` graphic canvas → frame,
@@ -30,7 +36,7 @@
 
 use cfa4_geom::{Affine, Vec2};
 use cfa4_project::graphic::{self, LayerContent, layer_display_name, layer_indices};
-use cfa4_project::{ClipId, EffectInstance, ItemKind, MaskPath, TrackItem};
+use cfa4_project::{ClipId, EffectInstance, Interpolation, ItemKind, MaskPath, TrackItem};
 use cfa4_render::graphic_clip::{item_layer_specs, layer_local_bounds, layer_matrix, text_layout};
 use cfa4_time::Tick;
 use serde_json::{Value, json};
@@ -127,6 +133,10 @@ fn overlay(s: &mut Session, p: &Value) -> Result<Value> {
     if let Some(c) = crop(s, frame) {
         out["crop"] = c;
     }
+    if let Some(c) = corner_pin(s, frame) {
+        out["cornerPin"] = c;
+    }
+    out["motionPaths"] = motion_paths(s, frame);
     if let Some(m) = mask(s, frame, f64_p(p, "roundRadius")) {
         out["mask"] = m;
     }
@@ -389,6 +399,81 @@ fn crop(s: &Session, frame: (u32, u32)) -> Option<Value> {
         "bottom": bottom,
         "zoom": e.param("zoom").and_then(|p| p.value.as_bool()).unwrap_or(false),
     }))
+}
+
+/// Corner Pin's parameters, in the order of the outline: TL, TR, BR, BL.
+const PIN_CORNERS: [&str; 4] = ["upper_left", "upper_right", "lower_right", "lower_left"];
+
+/// The selected effect's corners while it is Corner Pin of a selected clip under the playhead. The
+/// render warps the clip's own pixels before Motion places them.
+fn corner_pin(s: &Session, frame: (u32, u32)) -> Option<Value> {
+    let sel = s.state.selected_effect.as_ref()?;
+    if !s.state.selection.contains(&sel.clip) {
+        return None;
+    }
+    let seq = s.active_sequence()?;
+    let ph = s.playhead();
+    let (_, it) = seq.find_item(sel.clip)?;
+    if !it.range().contains(ph) {
+        return None;
+    }
+    let index = sel.index(&it.effects)?;
+    let e = it.effects.get(index).filter(|e| e.enabled && e.effect == "corner_pin")?;
+    let mt = it.effect_time_at(ph);
+    let (to_frame, size) = clip_to_frame(s, it, mt, frame)?;
+    let (w, h) = (f64::from(size.0), f64::from(size.1));
+    let corners = PIN_CORNERS.map(|id| {
+        let v = e.param(id).map_or(Vec2::new(f64::NAN, f64::NAN), |p| p.vec2_at(mt));
+        // "auto" points (NaN) are the clip's corners, where the render puts them
+        let (fx, fy) = cfa4_project::effect::auto_point("corner_pin", id).unwrap_or((0.5, 0.5));
+        Vec2::new(if v.x.is_nan() { w * fx } else { v.x }, if v.y.is_nan() { h * fy } else { v.y })
+    });
+    if !corners.iter().all(|c| c.x.is_finite() && c.y.is_finite()) {
+        return None;
+    }
+    Some(json!({
+        "clip": sel.clip.0,
+        "effect": index,
+        "toFrame": matrix(&to_frame)?,
+        "points": points(&corners),
+    }))
+}
+
+/// Keyframes past this many are left out, so a hostile project cannot bloat the reply.
+const MAX_PATH_KEYFRAMES: usize = 512;
+
+/// The route Motion > Position takes through its keyframes, for the selected clips under the
+/// playhead. Interpolation eases both components alike, so every leg is a straight line.
+fn motion_paths(s: &Session, frame: (u32, u32)) -> Value {
+    let Some(seq) = s.active_sequence() else { return json!([]) };
+    let ph = s.playhead();
+    let centre = Vec2::new(f64::from(frame.0) / 2.0, f64::from(frame.1) / 2.0);
+    let resolved = |v: Vec2| Vec2::new(if v.x.is_nan() { centre.x } else { v.x }, if v.y.is_nan() { centre.y } else { v.y });
+    let mut out = Vec::new();
+    for clip in &s.state.selection {
+        let Some((_, it)) = seq.find_item(*clip) else { continue };
+        if !it.range().contains(ph) {
+            continue;
+        }
+        let Some(motion) = it.effect("motion").filter(|m| m.enabled) else { continue };
+        let Some(param) = motion.param("position").filter(|p| p.keyframes.len() >= 2) else { continue };
+        let keys: Vec<Value> = param
+            .keyframes
+            .iter()
+            .take(MAX_PATH_KEYFRAMES)
+            .filter_map(|k| {
+                let p = pt(resolved(k.value.as_vec2()?));
+                (!p.is_null()).then(|| json!({"at": p, "time": k.time.0, "hold": k.interp == Interpolation::Hold}))
+            })
+            .collect();
+        out.push(json!({
+            "clip": clip.0,
+            "keys": keys,
+            "reverse": it.reverse,
+            "now": pt(resolved(motion.vec2_at("position", it.effect_time_at(ph)))),
+        }));
+    }
+    Value::Array(out)
 }
 
 /// A sharp corner `masks.roundCorners` can fillet: its point, the unit bisector pointing to the

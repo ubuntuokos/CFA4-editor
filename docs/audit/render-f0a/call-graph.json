@@ -14504,6 +14504,11 @@
   },
   {
    "from": "cfa4-engine/program_overlay.rs",
+   "item": "effect",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/program_overlay.rs",
    "item": "graphic",
    "to": "cfa4-project"
   },

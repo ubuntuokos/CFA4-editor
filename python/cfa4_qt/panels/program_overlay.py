@@ -41,6 +41,7 @@ from PySide6.QtGui import QColor, QKeyEvent, QMouseEvent, QPainter, QPainterPath
 from PySide6.QtWidgets import QWidget
 
 from .. import theme
+from . import program_motion
 from .guides import SNAP_COLOR, snap_move
 from .program_graphics import DRAW_TOOLS, GraphicsTools
 from .program_paint import PaintTool
@@ -461,6 +462,20 @@ class ProgramOverlay(QObject):
     def hit(self, name: str) -> QPointF | None:
         """Where a named handle is on the view (for tests and agents)."""
         kind, _, rest = name.partition(".")
+        if kind == "cornerPin":
+            pg = program_motion.pin_geometry(self)
+            if pg is None:
+                return None
+            if rest == "box":
+                return _as_point((pg["at"][0] + pg["at"][2]) / 2)
+            what, _, n = rest.partition(".")
+            return _as_point(pg["handles"][int(n)]) if what == "handle" and n in ("0", "1", "2", "3") else None
+        if kind == "motionPath":
+            clip, _, key = rest.partition(".keyframe.")
+            for path in program_motion.paths(self):
+                if str(path["clip"]) == clip and key.isdigit() and int(key) < len(path["keys"]):
+                    return _as_point(path["keys"][int(key)][0])
+            return None
         if kind == "transform":
             pl = self.placement()
             if pl is None:
@@ -527,6 +542,7 @@ class ProgramOverlay(QObject):
         elif self.brush.active:
             self.brush.paint(p)
         else:
+            program_motion.paint(self, p)
             pl = self.placement()
             if pl is not None:
                 self._paint_transform(p, pl)
@@ -1009,6 +1025,7 @@ class ProgramOverlay(QObject):
         draw = self.graphics.tool in DRAW_TOOLS
         if getattr(self.monitor, "playing", False) and (
             draw or self.placement() is not None or self.mask_geometry() is not None or self.crop_geometry() is not None
+            or program_motion.pin_geometry(self) is not None
             or bool(self.graphics.layers())
         ):
             # the boxes and the engine's playhead are where playback started: stop on the shown frame
@@ -1075,6 +1092,14 @@ class ProgramOverlay(QObject):
             self.drag = {"kind": "marquee", "press": at, "cur": None, "shift": shift, "target": target,
                          "vertices": [QPointF(v["p"]) for v in g["vertices"]]}
             return True
+        pg = program_motion.pin_geometry(self)
+        if pg is not None:
+            corner = program_motion.pin_grab(pg, at)
+            if corner is not None:
+                self.drag = {"kind": "cornerPin", "n": corner if isinstance(corner, int) else None, "press": at,
+                             "clip": pg["clip"], "toScreen": pg["toScreen"], "target": pg["c"], "sent": {},
+                             "begin": True}
+                return True
         cg = self.crop_geometry()
         if cg is not None:
             grab = self._crop_grab(cg, at)
@@ -1150,6 +1175,8 @@ class ProgramOverlay(QObject):
                     self.send("masks.moveVertex", {**params, **which})
                 else:
                     self.send("masks.translate", params)
+        elif kind == "cornerPin":
+            program_motion.pin_move(d, at, self.send)
         elif kind == "marquee":
             d["cur"] = at
         elif kind == "tangent":
@@ -1437,6 +1464,12 @@ class ProgramOverlay(QObject):
         return snap_move(mv, self._picture_rect(), full, box, moved)
 
     def _hover_cursor(self, at: QPointF) -> None:
+        pg = program_motion.pin_geometry(self)
+        corner = program_motion.pin_grab(pg, at) if pg is not None else None
+        if pg is not None and corner is not None:
+            self.view.setCursor(handle_cursor(pg["at"], corner) if isinstance(corner, int)
+                                else Qt.CursorShape.SizeAllCursor)
+            return
         cg = self.crop_geometry()
         crop_grab = self._crop_grab(cg, at) if cg is not None else None
         if crop_grab is not None:

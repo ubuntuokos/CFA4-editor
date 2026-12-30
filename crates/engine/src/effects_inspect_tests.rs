@@ -686,3 +686,52 @@ fn a_mask_reveal_transition_is_drawn_through_its_own_mask() {
     s.execute("masks.select", json!({"none": true})).unwrap();
     assert!(s.state.selected_transition_mask.is_none());
 }
+
+#[test]
+fn program_overlay_reports_the_corner_pins_of_the_selected_corner_pin() {
+    let mut s = demo();
+    let it = v1_clip(&s);
+    let c = it.id.0;
+    s.execute("playhead.set", json!({"time": it.start.0 + it.duration.0 / 2})).unwrap();
+    s.execute("timeline.select", json!({"clips": [c]})).unwrap();
+    s.execute("effects.apply", json!({"clips": [c], "effect": "corner_pin"})).unwrap();
+    s.execute("effects.select", json!({"none": true})).unwrap();
+    assert!(s.execute("program.overlay", json!({})).unwrap()["cornerPin"].is_null());
+    s.execute("effects.select", json!({"clip": c, "effect": "corner_pin"})).unwrap();
+    let pins = |s: &mut Session| s.execute("program.overlay", json!({})).unwrap()["cornerPin"].clone();
+    let v = pins(&mut s);
+    assert_eq!(v["clip"].as_u64(), Some(c));
+    let size = cfa4_render::source_size(&s.project, it.item).unwrap_or((1920, 1080));
+    let (w, h) = (f64::from(size.0), f64::from(size.1));
+    // untouched corners are the picture's own
+    assert_eq!(v["points"], json!([[0.0, 0.0], [w, 0.0], [w, h], [0.0, h]]));
+    let effect = v["effect"].as_u64().unwrap();
+    s.execute("effects.setParam", json!({"clip": c, "effect": effect, "param": "lower_right", "value": [w - 10.0, h - 20.0]})).unwrap();
+    assert_eq!(pins(&mut s)["points"][2], json!([w - 10.0, h - 20.0]));
+    s.execute("playhead.set", json!({"time": it.end().0 + 1})).unwrap();
+    assert!(pins(&mut s).is_null());
+}
+
+#[test]
+fn program_overlay_reports_the_motion_path_of_an_animated_position() {
+    let mut s = demo();
+    let it = v1_clip(&s);
+    let c = it.id.0;
+    s.execute("timeline.select", json!({"clips": [c]})).unwrap();
+    let paths = |s: &mut Session| s.execute("program.overlay", json!({})).unwrap()["motionPaths"].clone();
+    s.execute("playhead.set", json!({"time": it.start.0})).unwrap();
+    // one value, nowhere to travel
+    assert_eq!(paths(&mut s), json!([]));
+    let index = it.effects.iter().position(|e| e.effect == "motion").unwrap();
+    s.execute("effects.toggleAnimation", json!({"clip": c, "effect": index, "param": "position"})).unwrap();
+    s.execute("effects.setParam", json!({"clip": c, "effect": index, "param": "position", "value": [100.0, 200.0]})).unwrap();
+    s.execute("playhead.set", json!({"time": it.start.0 + it.duration.0 / 2})).unwrap();
+    s.execute("effects.setParam", json!({"clip": c, "effect": index, "param": "position", "value": [300.0, 200.0]})).unwrap();
+    let v = paths(&mut s);
+    assert_eq!(v[0]["clip"].as_u64(), Some(c));
+    assert_eq!(v[0]["reverse"], json!(false));
+    let ats: Vec<_> = v[0]["keys"].as_array().unwrap().iter().map(|k| k["at"].clone()).collect();
+    assert_eq!(ats, vec![json!([100.0, 200.0]), json!([300.0, 200.0])]);
+    assert_eq!(v[0]["keys"][0]["hold"], json!(false));
+    assert_eq!(v[0]["now"], json!([300.0, 200.0]));
+}

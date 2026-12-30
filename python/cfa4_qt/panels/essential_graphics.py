@@ -246,27 +246,47 @@ class SectionHeader(QWidget):
             self.twirled.emit(self.title)
 
 
+def from_hex(text: str) -> QColor:
+    """The engine's ``#rrggbb[aa]`` (Qt's own 8-digit form puts the alpha first)."""
+    if len(text) == 9 and text.startswith("#"):
+        c = QColor(text[:7])
+        try:
+            c.setAlpha(int(text[7:], 16))
+        except ValueError:
+            return QColor()
+        return c
+    return QColor(text)
+
+
+def to_hex(c: QColor, alpha: bool) -> str:
+    """``#rrggbb``, or ``#rrggbbaa`` when ``alpha`` is kept and the colour is not fully opaque."""
+    return f"{c.name()}{c.alpha():02x}" if alpha and c.alpha() != 255 else c.name()
+
+
 class ColorButton(QPushButton):
     picked = Signal(str)
 
-    def __init__(self, name: str, parent: QWidget | None = None) -> None:
+    def __init__(self, name: str, parent: QWidget | None = None, alpha: bool = False) -> None:
         super().__init__(parent)
         self.setObjectName(name)
         self.setFixedSize(scale.px(34), scale.px(20))
+        self.alpha = alpha  # the colour carries its own opacity (gradient stops)
         self.color = CP.WHITE
         self.clicked.connect(self._pick)
 
     def set_color(self, color: Any) -> None:
-        c = QColor(str(color or CP.WHITE))
-        if c.isValid() and c.name() != self.color:
-            self.color = c.name()
-            self.setStyleSheet(f"QPushButton {{ background: {self.color}; border: 1px solid {theme.current().field_border}; border-radius: 2px; }}")
+        c = from_hex(str(color or CP.WHITE))
+        if c.isValid() and to_hex(c, self.alpha) != self.color:
+            self.color = to_hex(c, self.alpha)
+            fill = f"rgba({c.red()}, {c.green()}, {c.blue()}, {c.alpha()})" if self.alpha else c.name()
+            self.setStyleSheet(f"QPushButton {{ background: {fill}; border: 1px solid {theme.current().field_border}; border-radius: 2px; }}")
 
     def _pick(self) -> None:
-        c = QColorDialog.getColor(QColor(self.color), self, tr("Color"))
+        options = QColorDialog.ColorDialogOption.ShowAlphaChannel if self.alpha else QColorDialog.ColorDialogOption(0)
+        c = QColorDialog.getColor(from_hex(self.color), self, tr("Color"), options)
         if c.isValid():
-            self.set_color(c.name())
-            self.picked.emit(c.name())
+            self.set_color(to_hex(c, self.alpha))
+            self.picked.emit(to_hex(c, self.alpha))
 
 
 class TextPropertiesDialog(QDialog):
@@ -829,7 +849,7 @@ class GraphicEditor(QWidget):
         return box
 
     def color(self, row: QHBoxLayout, pid: str) -> None:
-        b = ColorButton(f"graphics.prop.{pid}", self.body)
+        b = ColorButton(f"graphics.prop.{pid}", self.body, alpha=pid.startswith("gradient_"))
         b.picked.connect(lambda c: self.set(pid, c))
         row.addWidget(b)
         self._updaters.append(lambda _d: b.set_color(self.param(pid)))
