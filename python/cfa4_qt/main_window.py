@@ -4118,6 +4118,78 @@ class MainWindow(QMainWindow):
         if self.credits_dialog is not None:
             self.credits_dialog.set_full_view(True)
 
+    def enter_credits_app(self, path: str | None = None) -> None:
+        """F10-C23b, ``cfa4-qt --credits [FILE]`` (the CFA4 Credits menu entry, a credits file from
+        the file manager) without a project: the Credits workspace as a window of its own, the
+        editor hidden. Save, open, preview and templates work as in the editor; the pages are laid
+        out on a scratch sequence (1920×1080) of a project that is never kept, and *Export
+        Video…* puts them on it for the editor's export window."""
+        self.open_credits()
+        dlg = self.credits_dialog
+        if dlg is None:
+            return
+        if not dlg.standalone:
+            dlg.export_requested.connect(self.export_from_credits_app)
+            dlg.standalone_closed.connect(self.quit_from_credits_app)
+        dlg.set_standalone(True)
+        self.hide()
+
+        def show(_r: Any = None, _b: bytes | None = None) -> None:
+            if path:
+                self.open_credits_file(path)
+            else:
+                self.open_credits_workspace()
+
+        if self.sequence is None:
+            self._credits_scratch(show, dlg.status.setText)
+        else:
+            show()
+
+    def _credits_scratch(self, then: Callable[[Any, bytes | None], None], failed: Callable[[str], None]) -> None:
+        """An empty scratch project with one sequence, for the credits app (nothing of it is
+        kept: it is closed without asking, which also clears its recovery snapshot)."""
+
+        def sequence(_r: Any, _b: bytes | None) -> None:
+            self.engine.execute("file.newSequence", {"name": "Credits"}, on_reply=then, on_error=failed)
+
+        self.engine.execute("file.closeProject", {"force": True}, on_reply=sequence, on_error=failed)
+
+    def export_from_credits_app(self) -> None:
+        """The credits app's *Export Video…*: a fresh scratch project, the credits on its sequence
+        from the start, and the editor's export window for it."""
+        dlg = self.credits_dialog
+        if dlg is None or not (dlg.preview or {}).get("pages"):
+            return
+        params = dlg.params()
+        dlg.export_button.setEnabled(False)
+        dlg.status.setText(tr("Preparing the export…"))
+
+        def failed(message: str) -> None:
+            dlg.export_button.setEnabled(True)
+            dlg.status.setText(message)
+
+        def placed(_r: Any, _b: bytes | None) -> None:
+            dlg.export_button.setEnabled(True)
+            dlg.status.setText("")
+            self.refresh()
+            # replies come in order: after this one the sequence above is the new one
+            self.engine.execute("sequence.inspect", {}, on_reply=lambda _r2, _b2: self.open_export(), on_error=failed)
+
+        def place(_r: Any, _b: bytes | None) -> None:
+            self.engine.execute("graphics.credits.import", params, on_reply=placed, on_error=failed)
+
+        self._credits_scratch(place, failed)
+
+    def quit_from_credits_app(self) -> None:
+        """The credits app's window was closed: quit CFA4. The scratch project is closed without
+        asking (it is never a project of the user's), which also clears its recovery snapshot."""
+        if self._closing:
+            return
+        if self.engine.running:
+            self.engine.execute("file.closeProject", {"force": True})
+        self._quit_confirmed = True
+        self.close()
+
     def open_credits_file(self, path: str) -> None:
         """A credits file, template or spreadsheet opened from the file manager or the command
         line: the full Credits workspace with it (a template is chosen, with its sample sheet)."""

@@ -202,6 +202,9 @@ class CreditsDialog(QDialog):
     # a command of the editor the workspace offers (refresh, fit to music, apply a template): the
     # main window runs it as from its menu
     tool_requested = Signal(str)
+    # F10-C23b, the credits app on its own (no editor shown): Export Video… and the window closed
+    export_requested = Signal()
+    standalone_closed = Signal()
 
     def __init__(self, engine: EngineClient, parent: QWidget | None = None) -> None:
         super().__init__(parent)
@@ -216,6 +219,7 @@ class CreditsDialog(QDialog):
         self.full_view = False
         # the placed credits shown instead of the spreadsheet: a page of them (its clip id)
         self.placed: int | None = None
+        self.standalone = False
 
         # ----- source -----
         self.path = QLineEdit(self)
@@ -410,6 +414,11 @@ class CreditsDialog(QDialog):
         self.import_button.setObjectName("credits.import")
         self.import_button.setDefault(True)
         self.import_button.clicked.connect(self.place)
+        self.export_button = QPushButton(tr("Export Video…"), self)
+        self.export_button.setObjectName("credits.export")
+        self.export_button.setToolTip(tr("Make a video of the credits with the editor's export settings; no project is kept"))
+        self.export_button.clicked.connect(self.export_requested.emit)
+        self.export_button.setVisible(False)
         close = QPushButton(tr("Close"), self)
         close.setObjectName("credits.close")
         close.clicked.connect(self.close)
@@ -417,6 +426,7 @@ class CreditsDialog(QDialog):
         buttons.addWidget(self.status, 1)
         buttons.addWidget(self.save_button)
         buttons.addWidget(self.import_button)
+        buttons.addWidget(self.export_button)
         buttons.addWidget(close)
 
         layout = QVBoxLayout(self)
@@ -453,14 +463,35 @@ class CreditsDialog(QDialog):
         self.view_button.setText(tr("Compact View") if self.full_view else tr("Full View"))
         for row in (2, 3, 4):  # pictures, template, styling
             self.form.setRowVisible(row, self.full_view)
-        for w in (self.blocks, self.blocks_label, self.properties, self.timeline, self.warnings, self.warnings_label, *self.tools):
+        for w in (self.blocks, self.blocks_label, self.properties, self.timeline, self.warnings, self.warnings_label):
             w.setVisible(self.full_view)
+        # the tools work on the editor's timeline: not in the credits app on its own
+        for tool in self.tools:
+            tool.setVisible(self.full_view and not self.standalone)
         if self.full_view:
             if self.isVisible() and self.width() < 1280:
                 self.resize(1280, max(self.height(), 720))
             # the pages' columns, the picture, the properties
             width = max(self.width(), 1280) - 40
             self.split.setSizes([width * 32 // 100, width * 46 // 100, width * 22 // 100])
+
+    def set_standalone(self, on: bool) -> None:
+        """F10-C23b: the credits app on its own, without a project and with the editor hidden:
+        the full workspace, *Export Video…* instead of *Place at Playhead*, and closing the
+        window quits."""
+        self.standalone = bool(on)
+        self.setWindowFlag(Qt.WindowType.Window, True)
+        self.setWindowTitle(tr("CFA4 Credits") if self.standalone else tr("Credits from a Spreadsheet"))
+        self.import_button.setVisible(not self.standalone)
+        self.export_button.setVisible(self.standalone)
+        self.view_button.setVisible(not self.standalone)
+        self.set_full_view(True if self.standalone else self.full_view)
+
+    def reject(self) -> None:
+        """Close, Escape or the window's close box (QDialog closes through here)."""
+        super().reject()
+        if self.standalone:
+            self.standalone_closed.emit()
 
     # ----- pages and blocks -----
     def current_page(self) -> dict[str, Any] | None:
@@ -828,6 +859,7 @@ class CreditsDialog(QDialog):
         )
         self.import_button.setEnabled(bool(pages) and self.placed is None)
         self.save_button.setEnabled(bool(pages))
+        self.export_button.setEnabled(bool(pages) and self.placed is None)
         if error:
             self.status.setText(error)
         elif pages:
