@@ -36,7 +36,7 @@ from PySide6.QtWidgets import (
 
 from .. import theme
 from ..design import scale
-from ..hardware_report import CHOICE_TITLES, TASK_TITLES, WORKLOAD_TITLES, Codecs, Hardware, LiveRoute, ReportError, RouteChoices, pci_name
+from ..hardware_report import CHOICE_TITLES, TASK_TITLES, WORKLOAD_TITLES, Codecs, Hardware, LiveRoute, ReportError, RouteChoices, ai_compute, pci_name
 from ..human_only import HUMAN_ONLY_PROPERTY
 from ..i18n import N_, fmt, tr
 from .settings_gpu_unlock import accelerator_line
@@ -214,6 +214,8 @@ class HardwarePages:
         self.hardware: Hardware | None = None
         self.hardware_error = ""
         self.ai_use_error = ""
+        # compute capability by PCI address, from a running AI service; empty without one
+        self.ai_compute: dict[str, str] = {}
         self.codecs: Codecs | None = None
         self.codecs_error = ""
         # the routes the running engine chose (perf.stats), None until they arrive
@@ -238,6 +240,7 @@ class HardwarePages:
         if page == ACCELERATORS_PAGE:
             self._load_live()
             self._load_choices()
+            self._load_ai_devices()
         method = "hardware.inventory" if page == ACCELERATORS_PAGE else "codecs.capabilities"
         if refresh:
             if page == ACCELERATORS_PAGE:
@@ -267,6 +270,21 @@ class HardwarePages:
             self.changed(ACCELERATORS_PAGE)
 
         call("perf.stats", {}, got, failed)
+
+    def _load_ai_devices(self) -> None:
+        """Ask the AI service for its devices; without a running service the page shows nothing of it."""
+        execute = getattr(self.engine, "execute", None)
+        if execute is None:
+            return
+
+        def got(result: Any, _b: Any = None) -> None:
+            self.ai_compute = ai_compute(result)
+            self.changed(ACCELERATORS_PAGE)
+
+        def failed(_m: Any) -> None:
+            self.ai_compute = {}
+
+        execute("aiRuntime.devices", {}, got, failed)
 
     def _load_choices(self) -> None:
         """Ask for the saved device choices (``route.preferences``); an engine without them hides the box."""
@@ -451,6 +469,10 @@ class HardwarePages:
         check.setEnabled(not unknown and callable(getattr(self.engine, "execute_human", None)))
         check.clicked.connect(lambda on, key=use.key: self._set_ai_use(key, on))
         col.addWidget(check)
+        capability = self.ai_compute.get(use.key.split("/", 1)[0])
+        if capability:
+            col.addWidget(_label(box, fmt("AI service: compute capability {version}", version=capability),
+                                 "settings.accelerators.aiUse.compute", dim=True))
         if unknown:
             col.addWidget(_label(box, tr("CFA4 cannot read this card’s memory size or address, so it cannot be set for AI tasks."),
                                  "settings.accelerators.aiUse.unknown", dim=True))

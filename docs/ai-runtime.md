@@ -9,6 +9,7 @@ The editor reaches the local inference runtime only through three engine command
 | `aiRuntime.status` | `notInstalled`, `stopped`, `running` (with the service's own status), `unreachable`. |
 | `aiRuntime.start` | Starts the separate `cfa4-ai-service` process (loopback only, private random token). Needs `confirmExpert: true`, the user's yes to the expert-use warning. |
 | `aiRuntime.stop` | Closes the service's stdin, which stops it; kills it after 5 s if it does not. |
+| `aiRuntime.devices` | The running service's device profiles (`POST /v1/hardware`), with the per-card AI switch of the preferences applied. The Accelerators page shows each NVIDIA card's compute capability from it. |
 
 The service and its installation are found only through `CFA4_AI_SERVICE` (the `cfa4-ai-service` binary) and `CFA4_MAGNITUDE_INSTALLATION` (its `installation.json`), both from the CFA4-AI_modules repository. Without both, the status is `notInstalled` and start refuses. Nothing is downloaded and nothing leaves this computer; the service environment is cleared except its token.
 

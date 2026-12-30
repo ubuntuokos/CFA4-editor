@@ -7775,3 +7775,4 @@ gesture.error	{key} is required	{key} megadása kötelező
 	History…	Előzmények…
 	Earlier states	Korábbi állapotok
 	current	jelenlegi
+	AI service: compute capability {version}	MI-szolgáltatás: számítási képesség {version}

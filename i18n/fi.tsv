@@ -7471,3 +7471,4 @@ export.summary	Low	matala
 	There are no character voice profiles	Hahmojen ääniprofiileja ei ole
 	Audio and picture offset needs a person to review it	Ihmisen on tarkistettava äänen ja kuvan siirtymä
 	Explanation	Selitys
+	AI service: compute capability {version}	Tekoälypalvelu: laskentakyky {version}
