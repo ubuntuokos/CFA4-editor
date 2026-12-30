@@ -9454,6 +9454,13 @@
    "class": "render",
    "crate": "cfa4-engine",
    "kind": "enum",
+   "module": "external_fetch_plan.rs",
+   "name": "FetchPlanError"
+  },
+  {
+   "class": "render",
+   "crate": "cfa4-engine",
+   "kind": "enum",
    "module": "gesture_evdev.rs",
    "name": "HandSource"
   },
