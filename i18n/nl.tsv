@@ -7651,3 +7651,16 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} verwijderd u
 	The values are display (encoded) values.	De waarden zijn weergavewaarden (gecodeerd).
 	Hex value	Hex-waarde
 	Recent colors	Recente kleuren
+	This file is already in the project.	Dit bestand staat al in het project.
+	Some scene objects refer to a removed asset.	Sommige objecten in de scène verwijzen naar een verwijderd onderdeel.
+	Write Back Edits to Spreadsheet	Bewerkingen terugschrijven naar het werkblad
+	Write Back Edits to Spreadsheet…	Bewerkingen terugschrijven naar het werkblad…
+	Write Back Edits…	Bewerkingen terugschrijven…
+	Put the text you edited on the pages back into the credits' table, row by row	Zet de tekst die je op de pagina’s hebt bewerkt rij voor rij terug in de tabel van de aftiteling
+	Also write the spreadsheet file (one that is not CSV gets a new CSV beside it)	Ook het werkbladbestand schrijven (een bestand dat geen CSV is krijgt een nieuwe CSV ernaast)
+	Your edits on the pages would change {n} rows of the credits' table. Untick what you do not want.	Je bewerkingen op de pagina’s zouden {n} rijen van de aftitelingstabel veranderen. Vink uit wat je niet wilt.
+	None of your edits on the pages can be written back to the credits' table.	Geen van je bewerkingen op de pagina’s kan worden teruggeschreven naar de aftitelingstabel.
+	These edited layers stay on the pages only, because their text is not one cell of the sheet: {names}	Deze bewerkte lagen blijven alleen op de pagina’s, omdat hun tekst niet één cel van het werkblad is: {names}
+	Writing back…	Terugschrijven…
+	Written back: {n} rows changed.	Teruggeschreven: {n} rijen gewijzigd.
+	Saved to {file}.	Opgeslagen in {file}.

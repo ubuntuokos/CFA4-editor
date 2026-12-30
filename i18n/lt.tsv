@@ -7654,3 +7654,16 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} pašalintas 
 	The values are display (encoded) values.	Reikšmės yra rodymo (užkoduotos) reikšmės.
 	Hex value	Šešioliktainė reikšmė
 	Recent colors	Naujausios spalvos
+	This file is already in the project.	Šis failas jau yra projekte.
+	Some scene objects refer to a removed asset.	Kai kurie scenos objektai nurodo į pašalintą išteklių.
+	Write Back Edits to Spreadsheet	Įrašyti pakeitimus atgal į skaičiuoklę
+	Write Back Edits to Spreadsheet…	Įrašyti pakeitimus atgal į skaičiuoklę…
+	Write Back Edits…	Įrašyti pakeitimus atgal…
+	Put the text you edited on the pages back into the credits' table, row by row	Puslapiuose pakeistą tekstą eilutė po eilutės grąžina į titrų lentelę
+	Also write the spreadsheet file (one that is not CSV gets a new CSV beside it)	Įrašyti ir į skaičiuoklės failą (ne CSV failui šalia sukuriamas naujas CSV)
+	Your edits on the pages would change {n} rows of the credits' table. Untick what you do not want.	Jūsų pakeitimai puslapiuose pakeistų {n} titrų lentelės eilutes. Nuimkite žymę nuo to, ko nenorite.
+	None of your edits on the pages can be written back to the credits' table.	Nė vieno jūsų pakeitimo puslapiuose negalima įrašyti atgal į titrų lentelę.
+	These edited layers stay on the pages only, because their text is not one cell of the sheet: {names}	Šie pakeisti sluoksniai lieka tik puslapiuose, nes jų tekstas nėra vienas lentelės langelis: {names}
+	Writing back…	Įrašoma atgal…
+	Written back: {n} rows changed.	Įrašyta atgal: pakeista eilučių: {n}.
+	Saved to {file}.	Įrašyta į {file}.

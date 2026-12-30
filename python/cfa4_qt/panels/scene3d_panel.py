@@ -231,7 +231,12 @@ class Scene3dPanel(QDialog):
             self.run_import(path)
 
     def run_import(self, path: str) -> None:
-        self._command("scene3d.import", {"path": path}, tr("The 3D asset was imported."))
+        def done(result: Any, _blob: bytes | None) -> None:
+            existing = isinstance(result, dict) and result.get("existing") is True
+            self.status.setText(tr("This file is already in the project.") if existing else tr("The 3D asset was imported."))
+            self.refresh()
+
+        self.engine.execute("scene3d.import", {"path": path}, on_reply=done, on_error=self._failed)
 
     def _route_chosen(self, _index: int = 0) -> None:
         cid = self.current_id()
@@ -246,9 +251,10 @@ class Scene3dPanel(QDialog):
                 if rid is not None:
                     self._status[rid] = str(r.get("status", ""))
             bad = [s for s in self._status.values() if s != "ok"]
-            self.status.setText(
-                tr("All files are as imported.") if not bad else tr("Some files changed or are missing.")
-            )
+            text = tr("All files are as imported.") if not bad else tr("Some files changed or are missing.")
+            if isinstance(result, dict) and result.get("danglingNodes"):
+                text += " " + tr("Some scene objects refer to a removed asset.")
+            self.status.setText(text)
             self._fill(self._assets)
 
         self.engine.execute("scene3d.check", {}, on_reply=got, on_error=self._failed)

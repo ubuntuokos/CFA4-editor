@@ -255,3 +255,27 @@ fn t04_undo_redo_and_stale_revision() {
     assert!(s.undo().is_some());
     assert!(s.project.scene3d.cameras.is_empty());
 }
+
+#[test]
+fn the_same_content_is_imported_once_and_removed_assets_are_reported() {
+    let d = temp_dir("dedup");
+    let (mut s, id, path) = session_with_asset(&d);
+    let again = s.execute("scene3d.import", json!({"path": path, "name": "other"})).unwrap();
+    assert_eq!((again["id"].as_u64(), again["existing"].as_bool()), (Some(id), Some(true)));
+    assert_eq!(s.project.scene3d.assets.len(), 1);
+
+    // the same file next to different dependencies is another asset
+    let copy = d.join("copy");
+    std::fs::create_dir_all(&copy).unwrap();
+    std::fs::write(copy.join("tri.obj"), OBJ).unwrap();
+    std::fs::write(copy.join("m.mtl"), "newmtl b\n").unwrap();
+    let other = s.execute("scene3d.import", json!({"path": copy.join("tri.obj").to_string_lossy()})).unwrap();
+    assert_ne!(other["id"].as_u64(), Some(id));
+
+    let uuid = s.project.scene3d.assets[0].uuid.clone();
+    let node = s.execute("scene3d.addNode", json!({"assetUuid": uuid})).unwrap()["uuid"].clone();
+    assert_eq!(s.execute("scene3d.check", json!({})).unwrap()["danglingNodes"], json!([]));
+    s.execute("scene3d.remove", json!({"id": id})).unwrap();
+    assert_eq!(s.execute("scene3d.check", json!({})).unwrap()["danglingNodes"], json!([node]));
+    let _ = std::fs::remove_dir_all(&d);
+}

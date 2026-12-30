@@ -499,6 +499,19 @@ pages in place with the ticked changes, as one undo step:
 
 Trailing empty rows are not changes; empty rows inside the sheet are (they are gaps).
 
+**Writing edits back.** The other way, only when you ask: **Graphics and Titles ▸ Write Back Edits
+to Spreadsheet…** (or *Write Back Edits…* in the Credits window) takes the text you edited on the
+pages back into the credits' table. It lists, **row by row**, what your edits would change, with a
+tick for each; *Apply* takes the ticked rows into the credits and lays the pages out anew (one undo
+step; your other hand edits are kept). A changed line of a layer is written back when its old text
+is the whole text of exactly one cell of its block (a cell's inline styles stay); a layer whose
+lines were added or removed, or whose text is in several cells or in none, stays an edit on the
+page only, and the window names it. With *Also write the spreadsheet file*, a CSV is written over
+(with its own delimiter), and any other spreadsheet (`.ods`, `.xlsx`, `.tsv`, a Cinecred project)
+is left as it is: the rows go to a new `<name>-cfa4.csv` beside it, which the credits refresh
+from then on. The file is written only if the spreadsheet has not changed since the credits were
+placed (refresh first otherwise), so a refresh after writing back finds nothing to change.
+
 Hand edits are carried over as what you changed: a layer whose text or colour you edited keeps
 your text or colour, but moves to where the new layout puts it, unless you moved it yourself. A
 block that appears twice (e.g. the same heading on two pages) is two blocks: editing one does
@@ -645,6 +658,7 @@ CFA4) and the running order (rundown) follow in their own plan,
 | `graphics.credits.save` | Credits window: *Save as Credits File…* | `to` (.cfa4credits), and `clip` (placed credits, with their hand edits; default the selection) or `from` {import parameters} → `{path, rows, edits}` |
 | `graphics.credits.diff` | (query) | `clip`?, `source`? (the spreadsheet's new place) → `{group, clip (a page of the group), source, changes: [{id, kind: added/removed/changed, oldRows, newRows (1-based), before, after}], manual: [{key, page, layer, text, survivesAll}]}` |
 | `graphics.credits.refresh` | Graphics and Titles ▸ Refresh Credits from Spreadsheet… | `clip`?, `source`?, `accept` ("all" / "none" / [ids], default all), `keepManual` (default true), `styling`? → `{clips, group, accepted, changes, keptEdits, lostEdits, warnings}`; one undo step. The pages are new clips: `group` (the first page) names the credits for the next command |
+| `graphics.credits.writeBack` | Graphics and Titles ▸ Write Back Edits to Spreadsheet… | `clip`?, `accept` ("all" / "none" / [ids]; without it only what would change), `toSource` (default false) → without `accept`: `{group, clip, source, changes, written, unresolved}`; with it: `{clips, group, end, accepted, changes, written, unresolved, file, keptEdits, warnings}` (`file`: the CSV written, or null); one undo step (the file write is not undone) |
 | `graphics.credits.styles` | (query) | `styling` → style names, inline style names, column names and a starter styling |
 | `graphics.credits.templates` | (query) | `kind`?, `genre`?, `category`? (`builtin`, `user`, `project`), `query`? → `{templates: [{id, name, description, category, source, license, path, pages, fit, kinds, genres, genreNames, graphics}]}` |
 | `graphics.credits.template.kinds` | (query) | → `{kinds: [{id, name}]}` (the ten content kinds) |

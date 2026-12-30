@@ -1593,3 +1593,72 @@ fn placed_credits_are_previewed_from_their_clip() {
     assert!(s.execute("graphics.credits.preview", json!({"clip": u64::MAX})).is_err());
     assert!(s.execute("graphics.credits.preview", json!({})).is_err());
 }
+
+#[test]
+fn edited_text_writes_back_to_the_table_and_the_csv() {
+    let mut s = demo("credits-writeback");
+    let dir = tmp_dir("credits-writeback");
+    let sheet = dir.join("credits.csv");
+    std::fs::write(&sheet, SHEET).unwrap();
+    let v = s.execute("graphics.credits.import", json!({"path": sheet})).unwrap();
+    let roll = ClipId(v["clips"][1]["clip"].as_u64().unwrap());
+    hand_edit(&mut s, roll, "Cast", "Szereplők");
+    // a line added: it cannot be one cell, so it stays on the page only
+    hand_edit(&mut s, roll, "Ann Smith\nBob Jones", "Ann Smith\nBob Jones\nCyd Park");
+
+    // first only what would change
+    let undo = s.history.undo.len();
+    let w = s.execute("graphics.credits.writeBack", json!({"clip": roll.0})).unwrap();
+    assert_eq!(w["changes"].as_array().unwrap().len(), 1, "{w}");
+    assert_eq!(w["changes"][0]["after"][0][0], "Szereplők");
+    assert_eq!((w["written"].as_array().unwrap().len(), w["unresolved"].as_array().unwrap().len()), (1, 1), "{w}");
+    assert_eq!(s.history.undo.len(), undo, "a preview changes nothing");
+    assert_eq!(std::fs::read_to_string(&sheet).unwrap(), SHEET);
+
+    // accepted, into the CSV too: one undo step, the page keeps the text, the other edit stays
+    let r = s.execute("graphics.credits.writeBack", json!({"clip": roll.0, "accept": "all", "toSource": true})).unwrap();
+    assert_eq!((r["accepted"].as_u64(), r["file"].as_str()), (Some(1), sheet.to_str()), "{r}");
+    assert_eq!(s.history.undo.len(), undo + 1);
+    let csv = std::fs::read_to_string(&sheet).unwrap();
+    assert!(csv.contains("Szereplők,Ann Smith") && !csv.contains("Cast,"), "{csv}");
+    let pages = group_pages(&s, r["group"].as_u64().unwrap());
+    let t = texts(&s, pages[1].id);
+    assert!(t.contains(&"Szereplők".to_string()) && t.contains(&"Ann Smith\nBob Jones\nCyd Park".to_string()), "{t:?}");
+    // the refresh finds nothing to change, and only the edit that could not be written is left
+    let d = s.execute("graphics.credits.diff", json!({"clip": pages[1].id.0})).unwrap();
+    assert_eq!(d["changes"].as_array().unwrap().len(), 0, "{d}");
+    assert_eq!(d["manual"].as_array().unwrap().len(), 1, "{d}");
+
+    // the spreadsheet changed meanwhile: it is not written over
+    hand_edit(&mut s, pages[1].id, "Szereplők", "Cast");
+    std::fs::write(&sheet, csv.replace("Jordan Lee", "Jordan Lee-Park")).unwrap();
+    assert!(s.execute("graphics.credits.writeBack", json!({"clip": pages[1].id.0, "accept": "all", "toSource": true})).is_err());
+    assert!(std::fs::read_to_string(&sheet).unwrap().contains("Jordan Lee-Park,"));
+}
+
+#[test]
+fn a_spreadsheet_that_is_not_csv_gets_a_new_csv_beside_it() {
+    let mut s = demo("credits-writeback-tsv");
+    let dir = tmp_dir("credits-writeback-tsv");
+    let sheet = dir.join("credits.tsv");
+    let tsv = SHEET.replace(',', "\t");
+    std::fs::write(&sheet, &tsv).unwrap();
+    let v = s.execute("graphics.credits.import", json!({"path": sheet})).unwrap();
+    let roll = ClipId(v["clips"][1]["clip"].as_u64().unwrap());
+    hand_edit(&mut s, roll, "Cast", "Szereplők");
+    let r = s.execute("graphics.credits.writeBack", json!({"clip": roll.0, "accept": [0], "toSource": true})).unwrap();
+    let file = dir.join("credits-cfa4.csv");
+    assert_eq!(r["file"].as_str(), file.to_str(), "{r}");
+    assert_eq!(std::fs::read_to_string(&sheet).unwrap(), tsv, "the original is not written over");
+    assert!(std::fs::read_to_string(&file).unwrap().contains("Szereplők,Ann Smith"));
+    // the credits now refresh from the new CSV, which has nothing new
+    let pages = group_pages(&s, r["group"].as_u64().unwrap());
+    let d = s.execute("graphics.credits.diff", json!({"clip": pages[1].id.0})).unwrap();
+    assert_eq!((d["changes"].as_array().unwrap().len(), d["source"].as_str()), (0, file.to_str()), "{d}");
+    // the table only (no file): the document changes, the CSV stays as it is
+    hand_edit(&mut s, pages[1].id, "Szereplők", "Cast");
+    let r = s.execute("graphics.credits.writeBack", json!({"clip": pages[1].id.0, "accept": "all"})).unwrap();
+    assert_eq!((r["accepted"].as_u64(), r["file"].is_null()), (Some(1), true), "{r}");
+    assert!(std::fs::read_to_string(&file).unwrap().contains("Szereplők,"));
+    assert!(s.execute("graphics.credits.writeBack", json!({"clip": pages[1].id.0, "accept": 7})).is_err());
+}

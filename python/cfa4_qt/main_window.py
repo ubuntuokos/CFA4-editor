@@ -435,6 +435,7 @@ class MainWindow(QMainWindow):
         self.live_dialog: LiveDialog | None = None
         self.live_studio: StudioWorkspace | None = None
         self.credits_refresh: CreditsRefreshDialog | None = None
+        self.credits_write_back: CreditsRefreshDialog | None = None
         self.credits_fit: CreditsFitDialog | None = None
         # the monitor that keyboard commands with a `target` act on (the focused panel, as egui)
         self.active_monitor = "program"
@@ -2868,6 +2869,10 @@ class MainWindow(QMainWindow):
             # the row-by-row review window; an agent's parameters refresh directly
             self.open_credits_refresh()
             return True
+        if cid == "graphics.credits.writeBack" and not params:
+            # the same row-by-row window, the other way; an agent's parameters run directly
+            self.open_credits_write_back()
+            return True
         if cid == "history.deleteRedoable" and not params:
             # the History panel menu or its key asks for OK first, as in Premiere (upstream #3075);
             # with parameters (an agent) the command runs as it is
@@ -4175,6 +4180,13 @@ class MainWindow(QMainWindow):
             self.credits_refresh = CreditsRefreshDialog(self.engine, self)
             self.credits_refresh.refreshed.connect(lambda _r: self.schedule_refresh())
         self.credits_refresh.open_for(clip)
+
+    def open_credits_write_back(self, clip: int | None = None) -> None:
+        """Graphics and Titles ▸ Write Back Edits to Spreadsheet…: the rows the edits would change."""
+        if self.credits_write_back is None:
+            self.credits_write_back = CreditsRefreshDialog(self.engine, self, write_back=True)
+            self.credits_write_back.refreshed.connect(lambda _r: self.schedule_refresh())
+        self.credits_write_back.open_for(clip)
 
     def choose_credits_template(self) -> None:
         """Graphics and Titles ▸ Apply Credits Template…: pick a template for the selected

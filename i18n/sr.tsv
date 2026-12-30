@@ -7651,3 +7651,16 @@ skills.install	Removed the skill {name} from {target}.	Скилл {name} укл�
 	The values are display (encoded) values.	Вредности су приказне (кодиране).
 	Hex value	Хексадецимална вредност
 	Recent colors	Недавне боје
+	This file is already in the project.	Ова датотека је већ у пројекту.
+	Some scene objects refer to a removed asset.	Неки објекти сцене упућују на уклоњен ресурс.
+	Write Back Edits to Spreadsheet	Врати измене у табелу
+	Write Back Edits to Spreadsheet…	Врати измене у табелу…
+	Write Back Edits…	Врати измене…
+	Put the text you edited on the pages back into the credits' table, row by row	Враћа текст измењен на страницама у табелу одјавне шпице, ред по ред
+	Also write the spreadsheet file (one that is not CSV gets a new CSV beside it)	Упиши и у датотеку табеле (датотека која није CSV добија нови CSV поред себе)
+	Your edits on the pages would change {n} rows of the credits' table. Untick what you do not want.	Ваше измене на страницама промениле би редова табеле одјавне шпице: {n}. Уклоните ознаку са онога што не желите.
+	None of your edits on the pages can be written back to the credits' table.	Ниједна ваша измена на страницама не може да се врати у табелу одјавне шпице.
+	These edited layers stay on the pages only, because their text is not one cell of the sheet: {names}	Ови измењени слојеви остају само на страницама јер њихов текст није једна ћелија табеле: {names}
+	Writing back…	Враћање…
+	Written back: {n} rows changed.	Враћено: промењених редова: {n}.
+	Saved to {file}.	Сачувано у {file}.

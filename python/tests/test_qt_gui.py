@@ -15576,6 +15576,52 @@ def test_real_engine_credits_save_and_refresh(app, tmp_path: Path):
         win.close()
 
 
+def test_credits_write_back_window_shows_the_rows_and_sends_the_choices(app):
+    """C22c: the Refresh window the other way: the rows the edits would change, ticked one by
+    one, what stays on the pages only, and on request the spreadsheet file too."""
+    from cfa4_qt.panels.credits_refresh import CreditsRefreshDialog
+
+    calls: list[tuple[str, dict]] = []
+
+    class Engine:
+        def execute(self, cid, params, on_reply=None, on_error=None):
+            calls.append((cid, dict(params)))
+            if "accept" in params:
+                on_reply({"accepted": len(params["accept"]), "file": "/x/credits-cfa4.csv", "clips": [{"clip": 9}]}, None)
+            else:
+                on_reply(
+                    {
+                        "clip": 7,
+                        "source": "/x/credits.xlsx",
+                        "changes": [
+                            {"id": 0, "kind": "changed", "oldRows": [4, 4], "newRows": [4, 4], "before": [["Cast", "Ann"]], "after": [["Szereplők", "Ann"]]},
+                            {"id": 1, "kind": "changed", "oldRows": [6, 6], "newRows": [6, 6], "before": [["Crew", "Bo"]], "after": [["Stáb", "Bo"]]},
+                        ],
+                        "written": [{"text": "Szereplők"}, {"text": "Stáb"}],
+                        "unresolved": [{"text": "Ann\nBob\nCyd"}],
+                    },
+                    None,
+                )
+
+    dlg = CreditsRefreshDialog(Engine(), None, write_back=True)
+    try:
+        dlg.open_for(5)
+        assert calls[0] == ("graphics.credits.writeBack", {"clip": 5})
+        assert dlg.objectName() == "dialog.creditsWriteBack"
+        assert dlg.changes.rowCount() == 2 and "Szereplők" in dlg.changes.item(0, 3).text()
+        assert "2" in dlg.heading.text() and "Cyd" in dlg.manual.text()
+        assert dlg.to_source.isVisibleTo(dlg) and not dlg.keep_manual.isVisibleTo(dlg)
+        # only the second row, into the file too
+        dlg.changes.cellWidget(0, 0).findChild(QtWidgets.QCheckBox).setChecked(False)
+        dlg.to_source.setChecked(True)
+        dlg.apply()
+        assert calls[1] == ("graphics.credits.writeBack", {"clip": 7, "accept": [1], "toSource": True})
+        # after writing, it compares again for the new pages
+        assert calls[2] == ("graphics.credits.writeBack", {"clip": 9})
+    finally:
+        dlg.close()
+
+
 def test_credits_issue_text_is_worded_from_code_and_values():
     from cfa4_qt.panels.credits import ISSUE_TEXT, issue_text
 

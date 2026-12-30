@@ -7634,3 +7634,16 @@ skills.install	Removed the skill {name} from {target}.	Скіл {name} вида�
 	The values are display (encoded) values.	Значення є екранними (кодованими).
 	Hex value	Шістнадцяткове значення
 	Recent colors	Нещодавні кольори
+	This file is already in the project.	Цей файл уже є в проєкті.
+	Some scene objects refer to a removed asset.	Деякі об’єкти сцени посилаються на вилучений ресурс.
+	Write Back Edits to Spreadsheet	Записати правки назад у таблицю
+	Write Back Edits to Spreadsheet…	Записати правки назад у таблицю…
+	Write Back Edits…	Записати правки назад…
+	Put the text you edited on the pages back into the credits' table, row by row	Переносить текст, виправлений на сторінках, назад у таблицю титрів, рядок за рядком
+	Also write the spreadsheet file (one that is not CSV gets a new CSV beside it)	Записати й у файл таблиці (поруч із файлом не в CSV з’являється новий CSV)
+	Your edits on the pages would change {n} rows of the credits' table. Untick what you do not want.	Ваші правки на сторінках змінили б рядків таблиці титрів: {n}. Зніміть позначку з того, чого не хочете.
+	None of your edits on the pages can be written back to the credits' table.	Жодну з ваших правок на сторінках не можна записати назад у таблицю титрів.
+	These edited layers stay on the pages only, because their text is not one cell of the sheet: {names}	Ці змінені шари лишаються тільки на сторінках, бо їхній текст — не одна клітинка таблиці: {names}
+	Writing back…	Запис назад…
+	Written back: {n} rows changed.	Записано назад: змінено рядків: {n}.
+	Saved to {file}.	Збережено у {file}.

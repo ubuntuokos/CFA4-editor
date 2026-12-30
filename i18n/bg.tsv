@@ -7654,3 +7654,16 @@ skills.install	Removed the skill {name} from {target}.	Скилът {name} е п
 	The values are display (encoded) values.	Стойностите са за показване (кодирани).
 	Hex value	Шестнадесетична стойност
 	Recent colors	Скорошни цветове
+	This file is already in the project.	Този файл вече е в проекта.
+	Some scene objects refer to a removed asset.	Някои обекти в сцената сочат към премахнат ресурс.
+	Write Back Edits to Spreadsheet	Връщане на редакциите в таблицата
+	Write Back Edits to Spreadsheet…	Връщане на редакциите в таблицата…
+	Write Back Edits…	Връщане на редакциите…
+	Put the text you edited on the pages back into the credits' table, row by row	Връща текста, редактиран по страниците, в таблицата на надписите, ред по ред
+	Also write the spreadsheet file (one that is not CSV gets a new CSV beside it)	Записване и във файла на таблицата (ако не е CSV, до него се създава нов CSV)
+	Your edits on the pages would change {n} rows of the credits' table. Untick what you do not want.	Редакциите ви по страниците ще променят {n} реда от таблицата на надписите. Махнете отметката от това, което не искате.
+	None of your edits on the pages can be written back to the credits' table.	Никоя от редакциите ви по страниците не може да се върне в таблицата на надписите.
+	These edited layers stay on the pages only, because their text is not one cell of the sheet: {names}	Тези редактирани слоеве остават само на страниците, защото текстът им не е една клетка от таблицата: {names}
+	Writing back…	Връщане…
+	Written back: {n} rows changed.	Върнато: променени редове: {n}.
+	Saved to {file}.	Записано в {file}.

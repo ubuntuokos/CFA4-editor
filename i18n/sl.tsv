@@ -7654,3 +7654,16 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} odstranjen i
 	The values are display (encoded) values.	Vrednosti so prikazne (kodirane).
 	Hex value	Šestnajstiška vrednost
 	Recent colors	Nedavne barve
+	This file is already in the project.	Ta datoteka je že v projektu.
+	Some scene objects refer to a removed asset.	Nekateri predmeti prizora kažejo na odstranjeno sredstvo.
+	Write Back Edits to Spreadsheet	Zapiši popravke nazaj v preglednico
+	Write Back Edits to Spreadsheet…	Zapiši popravke nazaj v preglednico…
+	Write Back Edits…	Zapiši popravke nazaj…
+	Put the text you edited on the pages back into the credits' table, row by row	Besedilo, popravljeno na straneh, vrne v tabelo odjavne špice, vrstico za vrstico
+	Also write the spreadsheet file (one that is not CSV gets a new CSV beside it)	Zapiši tudi v datoteko preglednice (datoteka, ki ni CSV, dobi poleg nov CSV)
+	Your edits on the pages would change {n} rows of the credits' table. Untick what you do not want.	Vaši popravki na straneh bi spremenili toliko vrstic tabele odjavne špice: {n}. Odznačite, česar ne želite.
+	None of your edits on the pages can be written back to the credits' table.	Nobenega vašega popravka na straneh ni mogoče zapisati nazaj v tabelo odjavne špice.
+	These edited layers stay on the pages only, because their text is not one cell of the sheet: {names}	Ti popravljeni sloji ostanejo samo na straneh, ker njihovo besedilo ni ena celica preglednice: {names}
+	Writing back…	Zapisovanje nazaj…
+	Written back: {n} rows changed.	Zapisano nazaj: spremenjenih vrstic: {n}.
+	Saved to {file}.	Shranjeno v {file}.
