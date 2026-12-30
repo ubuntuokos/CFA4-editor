@@ -88,7 +88,7 @@ impl Viewport3d {
             multiview_mask: None,
             cache: None,
         });
-        let mesh = MeshGpu::upload(&device, &queue, &merge(&cube_geometry()?.meshes)?.ok_or("empty cube")?)?;
+        let mesh = MeshGpu::upload(&device, &queue, &merge(&cube_geometry()?.meshes.iter().collect::<Vec<_>>())?.ok_or("empty cube")?)?;
         Ok(Self {
             device,
             queue,
@@ -103,11 +103,23 @@ impl Viewport3d {
 
     /// Draw `meshes` (world coordinates) from the first camera of `scene` into packed RGBA8.
     /// Without a camera the view is framed around the meshes.
-    /// With `orbit` the view circles the meshes instead of using the scene's camera.
-    pub fn draw(&mut self, scene: &EvaluatedScene, meshes: &[MeshGeometry], orbit: Option<Orbit>, width: u32, height: u32) -> Result<Vec<u8>, String> {
+    /// With `orbit` the view circles the meshes instead of using the scene's camera. The
+    /// `selected` meshes are drawn too, in the highlight colour.
+    pub fn draw(
+        &mut self,
+        scene: &EvaluatedScene,
+        meshes: &[MeshGeometry],
+        selected: &[MeshGeometry],
+        orbit: Option<Orbit>,
+        width: u32,
+        height: u32,
+    ) -> Result<Vec<u8>, String> {
         let width = width.clamp(16, 1920);
         let height = height.clamp(16, 1080);
-        let merged = merge(meshes)?;
+        let all: Vec<&MeshGeometry> = meshes.iter().chain(selected).collect();
+        // the index where the selected triangles start
+        let split = meshes.iter().filter(|m| m.indices.len() >= 3).fold(0u64, |n, m| n.saturating_add(m.indices.len() as u64));
+        let merged = merge(&all)?;
         let camera = match (orbit, scene.cameras.first()) {
             (None, Some(camera)) => camera.clone(),
             (orbit, _) => framing(merged.as_ref(), orbit.unwrap_or_default()),
@@ -117,10 +129,12 @@ impl Viewport3d {
             Some(mesh) => Some(MeshGpu::upload(&self.device, &self.queue, &mesh)?),
             None => None,
         };
-        self.draw_camera(uploaded.as_ref().unwrap_or(&self.mesh), &camera, light, width, height)
+        let drawn = uploaded.as_ref().unwrap_or(&self.mesh);
+        let split = if uploaded.is_some() { u32::try_from(split).unwrap_or(u32::MAX).min(drawn.index_count) } else { drawn.index_count };
+        self.draw_camera(drawn, split, &camera, light, width, height)
     }
 
-    fn draw_camera(&self, mesh: &MeshGpu, camera: &Camera, light: Option<&Light>, width: u32, height: u32) -> Result<Vec<u8>, String> {
+    fn draw_camera(&self, mesh: &MeshGpu, split: u32, camera: &Camera, light: Option<&Light>, width: u32, height: u32) -> Result<Vec<u8>, String> {
         let color = self.device.create_texture(&wgpu::TextureDescriptor {
             label: Some("viewport3d-color"),
             size: wgpu::Extent3d { width, height, depth_or_array_layers: 1 },
@@ -179,7 +193,9 @@ impl Viewport3d {
             pass.set_bind_group(0, &bind, &[]);
             pass.set_vertex_buffer(0, mesh.vertices.slice(..));
             pass.set_index_buffer(mesh.indices.slice(..), wgpu::IndexFormat::Uint32);
-            pass.draw_indexed(0..mesh.index_count, 0, 0..1);
+            // instance 1 marks the selection for the shader
+            pass.draw_indexed(0..split, 0, 0..1);
+            pass.draw_indexed(split..mesh.index_count, 0, 1..2);
         }
         let row = width.saturating_mul(4).div_ceil(256).saturating_mul(256);
         let buf_size = u64::from(row).saturating_mul(u64::from(height));
@@ -289,7 +305,7 @@ impl Orbit {
 const MAX_VERTICES: usize = 4_000_000;
 
 /// All meshes as one; `None` when there is no triangle.
-fn merge(meshes: &[MeshGeometry]) -> Result<Option<MeshGeometry>, String> {
+fn merge(meshes: &[&MeshGeometry]) -> Result<Option<MeshGeometry>, String> {
     let mut out = MeshGeometry::default();
     for m in meshes.iter().filter(|m| m.indices.len() >= 3) {
         if out.positions.len().saturating_add(m.positions.len()) > MAX_VERTICES || out.indices.len().saturating_add(m.indices.len()) > MAX_VERTICES * 6 {
@@ -450,18 +466,20 @@ fn normalize(v: [f32; 3]) -> [f32; 3] {
 const SHADER: &str = r#"
 struct Ubo { mvp: mat4x4<f32>, light: vec4<f32> }
 @group(0) @binding(0) var<uniform> u: Ubo;
-struct VsOut { @builtin(position) pos: vec4<f32>, @location(0) p: vec3<f32> }
-@vertex fn vs(@location(0) p: vec3<f32>) -> VsOut {
+struct VsOut { @builtin(position) pos: vec4<f32>, @location(0) p: vec3<f32>, @location(1) @interpolate(flat) selected: u32 }
+@vertex fn vs(@location(0) p: vec3<f32>, @builtin(instance_index) instance: u32) -> VsOut {
     var o: VsOut;
     o.pos = u.mvp * vec4<f32>(p, 1.0);
     o.p = p;
+    o.selected = instance;
     return o;
 }
 @fragment fn fs(i: VsOut) -> @location(0) vec4<f32> {
     // flat face normal from the screen derivatives; the sign does not matter
     let n = normalize(cross(dpdx(i.p), dpdy(i.p)));
     let ndl = max(abs(dot(n, normalize(u.light.xyz))), 0.15);
-    return vec4<f32>(vec3<f32>(0.85, 0.55, 0.25) * ndl, 1.0);
+    let base = select(vec3<f32>(0.85, 0.55, 0.25), vec3<f32>(0.3, 0.65, 1.0), i.selected == 1u);
+    return vec4<f32>(base * ndl, 1.0);
 }
 "#;
 
@@ -489,21 +507,26 @@ mod tests {
         cam.transform.translation = [0.0, 0.0, 2.2];
         scene.cameras.push(cam);
         let ev = scene.evaluate(Tick::ZERO);
-        let px = gpu.draw(&ev, &[], None, 64, 64).expect("draw");
+        let px = gpu.draw(&ev, &[], &[], None, 64, 64).expect("draw");
         let lit = px.chunks_exact(4).filter(|p| p[0] > 40).count();
         assert!(lit > 10, "expected a visible preview, lit={lit}");
 
         // a triangle far from the origin and no camera: the view is framed around it
         let tri = MeshGeometry { positions: vec![[99.0, 99.0, 0.0], [101.0, 99.0, 0.0], [100.0, 101.0, 0.0]], indices: vec![0, 1, 2] };
         let empty = Scene3d::default().evaluate(Tick::ZERO);
-        let px = gpu.draw(&empty, std::slice::from_ref(&tri), None, 64, 64).expect("draw");
+        let px = gpu.draw(&empty, std::slice::from_ref(&tri), &[], None, 64, 64).expect("draw");
         let center = px.get((32 * 64 + 32) * 4).copied().unwrap_or(0);
         assert!(center > 25, "expected the framed triangle in the middle, {center}");
 
         // the free view turned a little still sees it, also with a project camera in the scene
         let orbit = Orbit { yaw: 0.6, pitch: 0.4, zoom: 1.0 };
-        let px = gpu.draw(&ev, &[tri], Some(orbit), 64, 64).expect("draw");
+        let px = gpu.draw(&ev, std::slice::from_ref(&tri), &[], Some(orbit), 64, 64).expect("draw");
         let center = px.get((32 * 64 + 32) * 4).copied().unwrap_or(0);
         assert!(center > 25, "expected the orbited triangle in the middle, {center}");
+
+        // a selected mesh is drawn bluer than red
+        let px = gpu.draw(&empty, &[], &[tri], None, 64, 64).expect("draw");
+        let i = (32 * 64 + 32) * 4;
+        assert!(px.get(i + 2) > px.get(i), "expected the highlight colour");
     }
 }

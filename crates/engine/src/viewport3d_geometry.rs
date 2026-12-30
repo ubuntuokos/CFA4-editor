@@ -34,6 +34,8 @@ pub struct GeometryCache(HashMap<Key, Rc<Loaded>>);
 #[derive(Debug, Default, PartialEq)]
 pub struct Drawn {
     pub meshes: Vec<MeshGeometry>,
+    /// The meshes of the selected scene nodes (and of the nodes under them), drawn highlighted.
+    pub selected: Vec<MeshGeometry>,
     /// Asset id and what was left out: `unreadable`, `no-geometry`, `static-pose`,
     /// `no-animation`, `too-large`.
     pub warnings: Vec<(u64, &'static str)>,
@@ -41,7 +43,7 @@ pub struct Drawn {
 
 /// The triangles of every asset of the project at `time`. `scene` is the evaluated scene of the
 /// same time.
-pub fn scene_meshes(session: &Session, scene: &EvaluatedScene, time: Tick, cache: &mut GeometryCache) -> Drawn {
+pub fn scene_meshes(session: &Session, scene: &EvaluatedScene, time: Tick, cache: &mut GeometryCache, selection: &[String]) -> Drawn {
     let mut out = Drawn::default();
     let mut used = HashMap::new();
     let mut vertices = 0usize;
@@ -56,14 +58,15 @@ pub fn scene_meshes(session: &Session, scene: &EvaluatedScene, time: Tick, cache
             Some(m) => m,
             None => continue,
         };
-        for placement in placements(asset, &scene.nodes) {
+        for (placement, selected) in placements(asset, &scene.nodes, selection) {
             let count: usize = meshes.iter().map(|m| m.positions.len()).sum();
             vertices = vertices.saturating_add(count);
             if vertices > MAX_VERTICES {
                 out.warnings.push((asset.id, "too-large"));
                 break;
             }
-            out.meshes.extend(meshes.iter().map(|m| placed(m, placement.as_ref())));
+            let list = if selected { &mut out.selected } else { &mut out.meshes };
+            list.extend(meshes.iter().map(|m| placed(m, placement.as_ref())));
         }
     }
     cache.0 = used;
@@ -128,25 +131,27 @@ fn posed(asset: &Scene3dAsset, loaded: &Loaded, time: Tick, warnings: &mut Vec<(
 }
 
 /// Where the asset is drawn: one matrix per visible scene node that places it, or a single
-/// unmoved copy when no node names it.
-fn placements(asset: &Scene3dAsset, nodes: &[SceneNode]) -> Vec<Option<[f64; 16]>> {
+/// unmoved copy when no node names it. The flag says whether the node or one above it is selected.
+fn placements(asset: &Scene3dAsset, nodes: &[SceneNode], selection: &[String]) -> Vec<(Option<[f64; 16]>, bool)> {
     let mine: Vec<&SceneNode> = nodes.iter().filter(|n| !asset.uuid.is_empty() && n.asset_uuid.as_deref() == Some(asset.uuid.as_str())).collect();
     if mine.is_empty() {
-        return vec![None];
+        return vec![(None, false)];
     }
     let parent = |n: &&SceneNode| n.parent.as_ref().and_then(|u| nodes.iter().find(|p| &p.uuid == u));
     mine.into_iter()
         .take(MAX_INSTANCES)
         .filter_map(|node| {
             let mut matrix = None;
+            let mut selected = false;
             for n in std::iter::successors(Some(node), &parent).take(MAX_INSTANCES) {
                 if !n.visible {
                     return None;
                 }
+                selected |= selection.contains(&n.uuid);
                 let local = trs(n);
                 matrix = Some(matrix.map_or(local, |m| mul(&local, &m)));
             }
-            Some(matrix)
+            Some((matrix, selected))
         })
         .collect()
 }
@@ -241,7 +246,7 @@ mod tests {
     }
 
     fn draw(s: &Session, time: Tick, cache: &mut GeometryCache) -> Drawn {
-        scene_meshes(s, &s.project.scene3d.evaluate(time), time, cache)
+        scene_meshes(s, &s.project.scene3d.evaluate(time), time, cache, &[])
     }
 
     #[test]
@@ -276,6 +281,11 @@ mod tests {
         }
         let two = draw(&s, Tick::ZERO, &mut cache);
         assert_eq!(two.meshes.iter().map(|m| m.positions[0][0]).collect::<Vec<_>>(), [-5.0, 5.0]);
+
+        let right = s.project.scene3d.nodes.last().unwrap().uuid.clone();
+        let one = scene_meshes(&s, &s.project.scene3d.evaluate(Tick::ZERO), Tick::ZERO, &mut cache, &[right]);
+        assert_eq!((one.meshes.len(), one.selected.len()), (1, 1));
+        assert_eq!(one.selected[0].positions[0][0], 5.0);
 
         std::fs::write(&file, b"broken").unwrap();
         assert_eq!(draw(&s, Tick::ZERO, &mut cache).warnings, [(id, "unreadable")]);
