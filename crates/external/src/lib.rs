@@ -1,9 +1,10 @@
-//! CFA4 external video sources (CFA4-VIDEO-EXTERNAL-SOURCES-001, phase F1): the provider descriptor
-//! schema with its validator (plan §4.5), and the banned categories (plan §6).
+//! CFA4 external video sources (CFA4-VIDEO-EXTERNAL-SOURCES-001; layer L2): the provider
+//! descriptor schema with its validator (plan §4.5), the banned categories (plan §6), and the
+//! descriptor-backed `FetchPlan` / `ExternalProvider` types (plan DP-4).
 //!
 //! This crate opens no connection and reads no file: a descriptor arrives as text, and the caller
-//! (the engine, later) owns the reading. The `ExternalProvider` and `LocalImporter` traits and the
-//! fetch-plan types are not here yet; they belong to phase F3 (F1 plan, N-1).
+//! (the engine) owns the reading and maps a validated [`FetchPlan`] to `cfa4-fetch-client`
+//! requests and approval dialogs.
 //!
 //! The v1.0 package ships **no** provider descriptor: one can only be added by an F2 legal decision.
 
@@ -11,6 +12,11 @@
 
 pub mod ban;
 pub mod descriptor;
+pub mod plan;
 
 pub use ban::{BannedCategory, banned_category, banned_host};
 pub use descriptor::{DescriptorError, ProviderDescriptor, TosStatus, validate_descriptor};
+pub use plan::{
+    DescriptorProvider, ExternalProvider, FetchKind, FetchPlan, MAX_OEMBED_BYTES, MAX_PLAN_FILES, MAX_PLAN_TEXT_BYTES, MAX_URL_BYTES, PlanError, PlanRequest,
+    PlanTarget, PlannedFile, valid_file_name,
+};

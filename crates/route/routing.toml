@@ -25,6 +25,12 @@ compute = ["wgpu-compute", "ktx2", "cpu"]
 order = ["burn-cuda", "burn-vulkan", "candle-cpu"]
 min_free_vram_mb = 2048
 
+# Kokoro's decoder and vocoder convolutions (R3.3). CUDA is postponed (D14), so the GPU route is
+# Burn on Vulkan; the same video-memory budget as Whisper.
+[compute.task."ai.tts.kokoro"]
+order = ["burn-vulkan", "candle-cpu"]
+min_free_vram_mb = 1024
+
 # Media QC's second opinion (docs/plans/MEDIA-QC-FFMPEG-KERESZTELLENORZES-2026-11-28.md, X2): a
 # second, independent reader of the file. Only FFmpeg does it; leaving it out of a user table
 # switches the cross-check off.
@@ -34,7 +40,8 @@ order = ["ffmpeg"]
 # H.266/VVC (docs/adr/ADR-0013-vvc-integration.md, VVC-02). VVdeC runs in its own process and comes
 # with the cfa4-restricted-extras package; FFmpeg's native vvc decoder takes the file when it is
 # not there. A hardware VVC path is added after a runtime test on a device that has one (the
-# plan's VVC-05); until then no VA-API row.
+# plan's VVC-05); until then no VA-API row. `cfa4_platform::vaapi::va::vvc_hardware_decode()` says
+# whether a driver offers VVC Main 10 decoding (NOT SUPPORTED on NVIDIA and Intel Battlemage).
 [compute.task."video.decode.vvc"]
 order = ["vvdec", "ffmpeg"]
 

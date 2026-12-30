@@ -31,8 +31,9 @@ const MAX_ANSWER: usize = 1024 * 1024;
 const COMPONENTS: &[&str] = &["gpu-access", "vaapi-drivers", "npu-check"];
 /// Components that are not on the Settings root page: a client asks for one by id (`system.components`
 /// with `component`, `system.plan`, `system.apply`, `system.disable`). The deck udev rule (AC-12,
-/// AC-09) belongs to the Controller Devices page.
-const ON_DEMAND: &[&str] = &["deck-udev-rule"];
+/// AC-09) belongs to the Controller Devices page. The `postgresql` component (CFA4-DATA-PG-001 §2.8 PG-V3):
+/// the server the task queue and the AI features need, asked for by id.
+const ON_DEMAND: &[&str] = &["deck-udev-rule", "postgresql"];
 
 /// The plans shown to the user, by `component` + `undo`: (text, digest).
 static PLANS: Mutex<Option<HashMap<String, (String, String)>>> = Mutex::new(None);

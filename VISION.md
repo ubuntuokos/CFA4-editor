@@ -63,7 +63,7 @@ támogatási idő. A CFA4 **önkéntes adománnyal** támogatható. A licencszab
    csomagjával együtt települ: külön kódbázis vagy külön motor nem készül. A munka egy lépésben
    átadható a külön indított rész és a CFA4 között, oda és vissza. Hogy a külön alkalmazás saját
    programfájl vagy a `cfa4` program saját indítási módja legyen, az adott terület terve dönti el.
-   Első alkalmazása: a feliratozó terve (`docs/plans/SUBTITLE-STUDIO-PLAN-001-FINAL-1.2.md`, D1).
+   Első alkalmazása: a feliratozó terve ([`SUBTITLE-STUDIO-PLAN-001-FINAL-1.2`](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/SUBTITLE-STUDIO-PLAN-001-FINAL-1.2.md), D1).
 
 ## 3. Célplatform: minden grafikus Ubuntu-változat
 
@@ -87,7 +87,7 @@ vesszük fel, ha LTS-kiadásuk lesz.
 
 Minden változaton ellenőrizendő: telepítés és eltávolítás, menübejegyzés és ikon,
 fájltársítás, megnyitás/mentés párbeszédablak, hang, GPU-gyorsítás és CPU-s tartalék.
-Csomagformátumok: `.deb`, AppImage, Flatpak, `tar.gz` (lásd F3–F6 auditok).
+Csomagformátumok: `.deb` és `tar.gz`. Az AppImage és a Flatpak nem része a terjesztésnek (tulajdonosi döntés, 2026-12-29).
 
 ## 4. Egyesítendő programok és képességeik
 
@@ -123,7 +123,7 @@ További, eddig hiányzó területek:
 - **Publikálás:** kész videó előkészítése és feltöltése videómegosztókra, platformonkénti előbeállításokkal.
 - **Szinkronizálás:** átirat → fordítás → helyi gépi hang vagy saját felvétel → időzítés az eredeti szájmozgáshoz és vágáshoz.
 - **3D animáció:** 3D-s jelenetek, címek és animáció (a pontos mélység külön döntés).
-- **3D karakter-assetek:** importált, csontvázas 3D-modellek beolvasása, ellenőrzése és lejátszása a videóprojektben; karakterszerkesztő, rig/IK, retargeting és mocap nem cél.
+- **3D karakter-assetek:** importált, csontvázas 3D-modellek beolvasása, ellenőrzése és lejátszása a videóprojektben; a karakterszerkesztés (rig, IK, retargeting, mocap) a 3D Studio (`CFA4-THREEJS-PLAN-001` 3D-07) hatóköre.
 - **Élő adás:** a CFA4 grafikái (stáblista, alsó harmad, címek, szponzorkártya) élő
   műsorban is használhatók: előnézet és program, előre felkészített elemek (cue-k) betöltése,
   indítása (TAKE), léptetése (NEXT) és levétele (OUT), élő adatfrissítés (C10). Amíg a CFA4 élő
@@ -132,7 +132,7 @@ További, eddig hiányzó területek:
   Tulajdonosi döntés (2026-11-09): az **OBS Studio képességeit teljesen átveszi** a CFA4 egy
   önálló „Élő” munkaterületen (jelenetek, források, stúdió mód, műsorterv, kimenetek, kódolók),
   most a libobs-szal külön folyamatban, később részenként saját Rust kódra cserélve. Terv és
-  ütemezés: [`docs/plans/CFA4-LIVE-STUDIO-001.md`](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/CFA4-LIVE-STUDIO-001.md).
+  ütemezés: [`CFA4-LIVE-STUDIO-001`](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-LIVE-STUDIO-001.md).
 
 ## 5. MI-funkciók (alapvetően helyi)
 

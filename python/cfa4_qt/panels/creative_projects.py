@@ -2,7 +2,7 @@
 
 Shows the active step, execution mode (Manual / AI / Hybrid), waiting approvals, and
 manual override plus Kill Switch. Manual editing stays available when the AI runtime is
-stopped. Approval buttons are ``human_only`` and have no automation ids (ADR 0017).
+stopped. Approval buttons are ``human_only`` and have no automation ids (ADR 0026).
 """
 
 from __future__ import annotations
@@ -83,7 +83,7 @@ class CreativeProjectsPanel(QWidget):
         self.kill_btn.setObjectName("creativeProjects.killSwitch")
         self.kill_btn.clicked.connect(lambda: self.command.emit("creative.killSwitch", {}))
         self.approve_btn = QPushButton(tr("Approve project"), self)
-        # human_only: no automation id (ADR 0017 §3)
+        # human_only: no automation id (ADR 0026 §3)
         self.approve_btn.clicked.connect(lambda: self.human_command.emit("creative.project.approve", {"confirmed": True, "user": "gui"}))
 
         self.tree = QTreeWidget(self)

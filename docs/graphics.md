@@ -228,7 +228,8 @@ explicit values and keyframes are retained and scaled.
 packages): Install refuses `.mogrt` paths without opening them, and the reader rejects ZIP
 archives. Built-in templates are original designs made for CFA4 in code (no image, font or
 template files): lower thirds (Slab, Rule, Ticker crawl), titles (Centered, Boxed), end credits
-(Roll) and callouts (Pointer, Tag), with the bundled Inter font. Thumbnails are rendered by the
+(Roll), callouts (Pointer, Tag) and explainer scenes (Process, Comparison, Timeline, Big Number,
+List, Architecture; see [`explainer.md`](explainer.md#templates)), with the bundled Inter font. Thumbnails are rendered by the
 engine at runtime.
 
 | Command | Menu | Params |
@@ -347,6 +348,24 @@ five times above. With `background: true` it is a job that `jobs.cancel` stops b
 
 The built-in text guide "Write and check a graphic scene" is added with
 `creative.skill.import {"builtin": "graphics-scene"}` and then follows the usual skill review and release.
+
+## Lines, arrows and connectors
+
+A shape layer of kind `line` is an open polyline (2 to 64 points, layer pixels) with `line_width`,
+`start_cap` / `end_cap` (none, arrow, circle) and `route` (straight, elbow: a two-point line turns
+at right angles). Its outline takes the usual fill, strokes, shadow, glow and reveal; the fill
+colour is the line's colour. An end may be tied to a text, shape or media layer of the same graphic
+(never to a line, so ties cannot form a circle): it sits on the middle of a named or the nearest
+edge of that layer's box, after pins, groups and the camera, so it follows the target as it moves.
+Deleting the target leaves the end where it was.
+
+* `graphics.newLine {points?, width?, startCap?, endCap?, route?, from?, to?, fromSide?, toSide?, clip?}`
+* `graphics.connect {clip?, uid (the line), from?, to?, fromSide?, toSide?}`
+* `graphics.disconnect {clip?, uid, end?: start|end|both, point?}`
+
+`points` and `point` are graphic canvas pixels. In the Program monitor a selected line shows a
+handle on each end: drop it on a layer to tie it, anywhere else to free it. The project stores the
+ties in the layer's `connect` field; projects without lines are unchanged.
 
 ## Not yet
 

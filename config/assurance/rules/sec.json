@@ -1,0 +1,37 @@
+{
+  "schema": "cfa4-assurance-rules-v1",
+  "rules": [
+    {
+      "id": "CAR-SEC-001",
+      "version": 1,
+      "title": "nincs ismert javítható sérülékenység",
+      "severity": "HIGH",
+      "required_level": "tested",
+      "source": "meglévő: cargo-deny, OSV, riasztások"
+    },
+    {
+      "id": "CAR-SEC-002",
+      "version": 1,
+      "title": "nincs titok a tárolóban",
+      "severity": "BLOCKER",
+      "required_level": "tested",
+      "source": "új, a gyűjtő értéket nem rögzít"
+    },
+    {
+      "id": "CAR-SEC-003",
+      "version": 1,
+      "title": "teszten kívül nincs unwrap/panic!/unsafe (R2.2, R2.3)",
+      "severity": "HIGH",
+      "required_level": "tested",
+      "source": "meglévő: Clippy"
+    },
+    {
+      "id": "CAR-SEC-004",
+      "version": 1,
+      "title": "minden elnyomásnak van indoka",
+      "severity": "MEDIUM",
+      "required_level": "tested",
+      "source": "meglévő: cfa4-gate suppressions"
+    }
+  ]
+}

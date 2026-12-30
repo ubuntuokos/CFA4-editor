@@ -22,6 +22,9 @@ from typing import Any
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import (
     QAbstractItemView,
+    QCheckBox,
+    QComboBox,
+    QHBoxLayout,
     QHeaderView,
     QLabel,
     QPushButton,
@@ -33,7 +36,8 @@ from PySide6.QtWidgets import (
 
 from .. import theme
 from ..design import scale
-from ..hardware_report import TASK_TITLES, WORKLOAD_TITLES, Codecs, Hardware, LiveRoute, ReportError, pci_name
+from ..hardware_report import CHOICE_TITLES, TASK_TITLES, WORKLOAD_TITLES, Codecs, Hardware, LiveRoute, ReportError, RouteChoices, ai_compute, pci_name
+from ..human_only import HUMAN_ONLY_PROPERTY
 from ..i18n import N_, fmt, tr
 from .settings_gpu_unlock import accelerator_line
 from .settings_peer_sharing import peer_sharing_section
@@ -43,6 +47,7 @@ from .settings_surfaces import SURFACES_PAGE, SURFACES_TITLE
 from .settings_inputs import MIDI_PAGE, MIDI_TITLE, TABLETS_PAGE, TABLETS_TITLE
 from .settings_devices import DISPLAYS_PAGE, DISPLAYS_TITLE, STORAGE_PAGE, STORAGE_TITLE
 from .settings_overview import OVERVIEW_PAGE, OVERVIEW_TITLE
+from .settings_ai_servers import AI_SERVERS_PAGE, AI_SERVERS_TITLE
 from .settings_runtime import RUNTIME_PAGE, RUNTIME_TITLE
 from .settings_diagnostics import VERSIONS_PAGE, VERSIONS_TITLE
 from .settings_system import SYSTEM_PAGE, SYSTEM_TITLE
@@ -51,7 +56,7 @@ ACCELERATORS_PAGE = "accelerators"
 DECODING_PAGE = "decoding"
 # the pages without a prefs.schema category of their own (Displays, Storage Devices and Cameras have one
 # since CFA4-SETTINGS-HW-009; against an older engine their page carries "qtOnly" instead)
-QT_ONLY_PAGES = frozenset({OVERVIEW_PAGE, ACCELERATORS_PAGE, TABLETS_PAGE, MIDI_PAGE, SURFACES_PAGE, DECODING_PAGE, SYSTEM_PAGE, RUNTIME_PAGE, VERSIONS_PAGE})
+QT_ONLY_PAGES = frozenset({OVERVIEW_PAGE, ACCELERATORS_PAGE, TABLETS_PAGE, MIDI_PAGE, SURFACES_PAGE, DECODING_PAGE, SYSTEM_PAGE, RUNTIME_PAGE, AI_SERVERS_PAGE, VERSIONS_PAGE})
 # the schema's custom rows of the device pages: the device list, drawn by the Qt page of that name
 DEVICE_ROWS = {"displayDevices": DISPLAYS_PAGE, "storageDevices": STORAGE_PAGE, "cameraDevices": CAMERAS_PAGE}
 DECODING_FIELDS = ("playback.hardwareDecoding", "playback.draftDecode")
@@ -106,6 +111,11 @@ def _system_page() -> dict[str, Any]:
             "rows": [{"type": "custom", "id": "system"}]}
 
 
+def _ai_servers_page() -> dict[str, Any]:
+    return {"id": AI_SERVERS_PAGE, "title": AI_SERVERS_TITLE, "group": "ai", "qtOnly": True,
+            "rows": [{"type": "custom", "id": AI_SERVERS_PAGE}]}
+
+
 def _runtime_page() -> dict[str, Any]:
     return {"id": RUNTIME_PAGE, "title": RUNTIME_TITLE, "group": "ai", "qtOnly": True,
             "rows": [{"type": "custom", "id": RUNTIME_PAGE}]}
@@ -153,6 +163,7 @@ def arrange(schema: Any) -> list[tuple[dict[str, Any] | None, list[dict[str, Any
                             _device_page(SURFACES_PAGE, SURFACES_TITLE)]
             members.append(_system_page())
         if g["id"] == "ai":
+            members.append(_ai_servers_page())
             members.append(_runtime_page())
         if g["id"] == "system":
             members.append(_versions_page())
@@ -209,10 +220,16 @@ class HardwarePages:
         self.changed = changed
         self.hardware: Hardware | None = None
         self.hardware_error = ""
+        self.ai_use_error = ""
+        # compute capability by PCI address, from a running AI service; empty without one
+        self.ai_compute: dict[str, str] = {}
         self.codecs: Codecs | None = None
         self.codecs_error = ""
         # the routes the running engine chose (perf.stats), None until they arrive
         self.live: tuple[LiveRoute, ...] | None = None
+        # the device choices saved for the next start (route.preferences), None for an engine without them
+        self.choices: RouteChoices | None = None
+        self.choice_error = ""
         self._asked: set[str] = set()
         # the device chosen on each device page, kept across rebuilds
         self.selected: dict[str, str] = {}
@@ -229,6 +246,8 @@ class HardwarePages:
         self._asked.add(page)
         if page == ACCELERATORS_PAGE:
             self._load_live()
+            self._load_choices()
+            self._load_ai_devices()
         method = "hardware.inventory" if page == ACCELERATORS_PAGE else "codecs.capabilities"
         if refresh:
             if page == ACCELERATORS_PAGE:
@@ -258,6 +277,60 @@ class HardwarePages:
             self.changed(ACCELERATORS_PAGE)
 
         call("perf.stats", {}, got, failed)
+
+    def _load_ai_devices(self) -> None:
+        """Ask the AI service for its devices; without a running service the page shows nothing of it."""
+        execute = getattr(self.engine, "execute", None)
+        if execute is None:
+            return
+
+        def got(result: Any, _b: Any = None) -> None:
+            self.ai_compute = ai_compute(result)
+            self.changed(ACCELERATORS_PAGE)
+
+        def failed(_m: Any) -> None:
+            self.ai_compute = {}
+
+        execute("aiRuntime.devices", {}, got, failed)
+
+    def _load_choices(self) -> None:
+        """Ask for the saved device choices (``route.preferences``); an engine without them hides the box."""
+        self._send_choices([("route.preferences", {})])
+
+    def set_choice(self, family: str, preference: str) -> None:
+        """Save one family's device choice (``auto``, ``cpu`` or a device id); it applies at the next start."""
+        self._send_choices([("route.setPreference", {"family": family, "preference": preference})])
+
+    def set_vendor_locked(self, allowed: bool) -> None:
+        self._send_choices([("route.setPreference", {"allowVendorLocked": allowed})])
+
+    def reset_choices(self) -> None:
+        """Back to Automatic everywhere, vendor-specific backends allowed."""
+        steps = [("route.setPreference", {"family": f, "preference": "auto"}) for f in CHOICE_TITLES]
+        self._send_choices([*steps, ("route.setPreference", {"allowVendorLocked": True})])
+
+    def _send_choices(self, steps: list[tuple[str, dict[str, Any]]]) -> None:
+        """Run the engine calls one after the other; the last answer is the page's choices."""
+        call = getattr(self.engine, "call", None)
+        if call is None or not steps:
+            return
+        (method, params), rest = steps[0], steps[1:]
+
+        def got(result: Any, _b: Any = None) -> None:
+            if rest:
+                self._send_choices(rest)
+                return
+            self.choices, self.choice_error = RouteChoices.parse(result), ""
+            self.changed(ACCELERATORS_PAGE)
+
+        def failed(message: Any) -> None:
+            if method == "route.preferences":  # an engine without the command: no box
+                self.choices = None
+            else:
+                self.choice_error = str(message) or tr("no answer")
+            self.changed(ACCELERATORS_PAGE)
+
+        call(method, params, got, failed)
 
     def _loaded(self, page: str, result: Any) -> None:
         try:
@@ -300,7 +373,7 @@ class HardwarePages:
         col = QVBoxLayout(box)
         col.setContentsMargins(0, 0, 0, 0)
         col.setSpacing(scale.px(8))
-        col.addWidget(_label(box, tr("Read-only: CFA4 lists the GPUs and NPUs the system reports and changes nothing here. Every job also runs on the CPU when no accelerator can take it."), dim=True))
+        col.addWidget(_label(box, tr("CFA4 lists the GPUs and NPUs the system reports and changes nothing on the system; “Use for AI tasks” is a setting of CFA4 only. Every job also runs on the CPU when no accelerator can take it."), dim=True))
         col.addWidget(self._refresh_button(box, "settings.accelerators.refresh", ACCELERATORS_PAGE), 0, Qt.AlignmentFlag.AlignLeft)
         if self.system_attention():
             col.addWidget(self.system_link(box, "settings.accelerators.systemLink",
@@ -336,14 +409,15 @@ class HardwarePages:
             # GPU Unlock datasheet line on NVIDIA GPUs (CFA4-SETTINGS-HW-007 L2)
             line = accelerator_line(parent, d, self.system_link)
             amd = self._amd_line(parent, d, hw)
-            if line is None and amd is None:
+            ai = self._ai_use(parent, d)
+            if ai is None and line is None and amd is None:
                 return rows
             box = QWidget(parent)
             col = QVBoxLayout(box)
             col.setContentsMargins(0, 0, 0, 0)
             rows.setParent(box)
             col.addWidget(rows)
-            for extra in (line, amd):
+            for extra in (ai, line, amd):
                 if extra is not None:
                     extra.setParent(box)
                     col.addWidget(extra)
@@ -369,6 +443,8 @@ class HardwarePages:
             _fit(plans)
             col.addWidget(plans)
             col.addWidget(self._live_routes(box))
+            if self.choices is not None:
+                col.addWidget(self._choices_box(box, hw))
             return box
         if key == "drivers":
             box = QWidget(parent)
@@ -381,6 +457,61 @@ class HardwarePages:
             return box
         notes = "\n".join(hw.notes) or tr("Nothing to report.")
         return _label(parent, notes, "settings.accelerators.notes")
+
+    # ----- the per-card AI switch (CFA4-ADAPTIVE-CAPABILITY-001 §8) -----
+    def _ai_use(self, parent: QWidget, d: Any) -> QWidget | None:
+        """"Use for AI tasks" of a GPU. ``human_only`` (R5.12): only the person's own click writes it."""
+        use = d.ai_use
+        if d.kind != "gpu" or use is None:
+            return None
+        box = QWidget(parent)
+        col = QVBoxLayout(box)
+        col.setContentsMargins(6, 0, 6, 0)
+        check = QCheckBox(tr("Use for AI tasks"), box)
+        check.setObjectName(f"settings.accelerators.aiUse.{d.node.removeprefix('gpu:')}")
+        # the control channel refuses input on it
+        check.setProperty(HUMAN_ONLY_PROPERTY, True)
+        check.setChecked(use.checked)
+        unknown = not use.key or use.reason == "vramUnknown"
+        check.setEnabled(not unknown and callable(getattr(self.engine, "execute_human", None)))
+        check.clicked.connect(lambda on, key=use.key: self._set_ai_use(key, on))
+        col.addWidget(check)
+        capability = self.ai_compute.get(use.key.split("/", 1)[0])
+        if capability:
+            col.addWidget(_label(box, fmt("AI service: compute capability {version}", version=capability),
+                                 "settings.accelerators.aiUse.compute", dim=True))
+        if unknown:
+            col.addWidget(_label(box, tr("CFA4 cannot read this card’s memory size or address, so it cannot be set for AI tasks."),
+                                 "settings.accelerators.aiUse.unknown", dim=True))
+        elif use.drives_display is True:
+            col.addWidget(_label(box, tr("This card drives the display, so a large AI task can make it stutter."),
+                                 "settings.accelerators.aiUse.display", dim=True))
+        elif use.drives_display is None:
+            col.addWidget(_label(box, tr("CFA4 cannot tell whether this card drives a display, so it is treated as if it did."),
+                                 "settings.accelerators.aiUse.display", dim=True))
+        if self.ai_use_error:
+            col.addWidget(_label(box, self.ai_use_error, "settings.accelerators.aiUse.error"))
+        return box
+
+    def _set_ai_use(self, key: str, on: bool) -> None:
+        run = getattr(self.engine, "execute_human", None)
+        if not key or not callable(run):
+            return
+
+        def done(_r: Any = None, _b: Any = None) -> None:
+            self.ai_use_error = ""
+            self._reload_accelerators()
+
+        def failed(message: Any) -> None:
+            self.ai_use_error = str(message)
+            self.changed(ACCELERATORS_PAGE)
+
+        run("prefs.set", {"key": f"hardware.aiGpus.{key}", "value": bool(on)}, done, failed)
+
+    def _reload_accelerators(self) -> None:
+        """Ask for the report again without probing the machine again."""
+        self._asked.discard(ACCELERATORS_PAGE)
+        self.load(ACCELERATORS_PAGE)
 
     def _live_routes(self, box: QWidget) -> QWidget:
         """The routes the engine runs now: job, the route that runs first, its fallbacks, what was passed over."""
@@ -406,6 +537,52 @@ class HardwarePages:
         _read_only(table)
         _fit(table)
         col.addWidget(table)
+        return wrap
+
+    def _choices_box(self, box: QWidget, hw: Hardware) -> QWidget:
+        """The device choice per family: Automatic, CPU only, or (for the compositor) one GPU. Saved for the next start."""
+        choices = self.choices
+        wrap = QWidget(box)
+        col = QVBoxLayout(wrap)
+        col.setContentsMargins(0, 8, 0, 0)
+        col.addWidget(_label(wrap, tr("Device choice"), bold=True))
+        if choices is None:
+            return wrap
+        for f in choices.families:
+            row = QWidget(wrap)
+            line = QHBoxLayout(row)
+            line.setContentsMargins(0, 0, 0, 0)
+            line.addWidget(_label(row, tr(CHOICE_TITLES[f.family])))
+            combo = QComboBox(row)
+            combo.setObjectName(f"settings.accelerators.choice.{f.family}")
+            options = [("auto", tr("Automatic")), ("cpu", tr("CPU only"))]
+            # the decoder opens the first device of its vendor: only the compositor can be pointed at one GPU
+            if f.family == "display":
+                options += [(dev_id, f"{name} ({dev_id})") for dev_id, name in choices.devices]
+            for value, text in options:
+                combo.addItem(text, value)
+            index = combo.findData(f.preference)
+            combo.setCurrentIndex(max(index, 0))
+            combo.activated.connect(lambda i, c=combo, fam=f.family: self.set_choice(fam, str(c.itemData(i))))
+            line.addWidget(combo)
+            line.addStretch(1)
+            col.addWidget(row)
+        vendor = QCheckBox(tr("Allow vendor-specific backends (such as NVIDIA's decoder)"), wrap)
+        vendor.setObjectName("settings.accelerators.choice.vendorLocked")
+        vendor.setChecked(choices.allow_vendor_locked)
+        vendor.clicked.connect(lambda on: self.set_vendor_locked(bool(on)))
+        col.addWidget(vendor)
+        reset = QPushButton(tr("Reset to Automatic"), wrap)
+        reset.setObjectName("settings.accelerators.choice.reset")
+        reset.setAutoDefault(False)
+        reset.clicked.connect(lambda _c=False: self.reset_choices())
+        col.addWidget(reset, 0, Qt.AlignmentFlag.AlignLeft)
+        if choices.restart_required:
+            col.addWidget(_label(wrap, tr("A change applies after CFA4 restarts."), "settings.accelerators.choice.restart", dim=True))
+        if choices.warning:
+            col.addWidget(_label(wrap, fmt("The saved choices cannot be used: {warning}", warning=choices.warning), "settings.accelerators.choice.warning"))
+        if self.choice_error:
+            col.addWidget(_label(wrap, fmt("The choice was not saved: {error}", error=self.choice_error), "settings.accelerators.choice.error"))
         return wrap
 
     @staticmethod

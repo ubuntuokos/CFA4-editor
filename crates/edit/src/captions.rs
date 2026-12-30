@@ -5,7 +5,7 @@
 //! whole edit. Locked caption tracks refuse edits. Sync-locked caption tracks follow insert and
 //! extract edits on the media tracks (see [`crate::insert`] / [`crate::extract`]).
 
-use cfa4_project::{Caption, CaptionTrack, ClipId, Sequence, TrackId};
+use cfa4_project::{Caption, CaptionStyle, CaptionTrack, ClipId, CueExt, MAX_NAMED_STYLES, NamedStyle, Sequence, TrackId, new_cue_uuid};
 use cfa4_time::{Tick, TimeRange};
 
 use crate::{Edge, EditCtx, EditError, Result};
@@ -63,7 +63,7 @@ pub fn add_caption(seq: &mut Sequence, track: TrackId, start: Tick, duration: Ti
         speaker: None,
         cue_id: None,
         settings: String::new(),
-        ext: Default::default(),
+        ext: CueExt { cue_uuid: new_cue_uuid(), ..Default::default() },
     });
     t.sort();
     Ok(id)
@@ -86,7 +86,11 @@ pub fn split_caption(seq: &mut Sequence, id: ClipId, t: Tick, ctx: &mut EditCtx<
     right.start = t;
     right.duration = c.end() - t;
     right.cue_id = None;
-    c.duration = t - c.start;
+    let left_len = t - c.start;
+    right.ext.renew_uuid();
+    right.ext.clip_words(left_len, right.duration);
+    c.ext.clip_words(Tick::ZERO, left_len);
+    c.duration = left_len;
     tr.captions.push(right);
     tr.sort();
     Ok(new_id)
@@ -132,9 +136,15 @@ pub fn merge_captions(seq: &mut Sequence, ids: &[ClipId]) -> Result<ClipId> {
     let end = tr.captions[last].end();
     let text: Vec<String> = idx.iter().map(|&i| tr.captions[i].text.trim().to_string()).filter(|t| !t.is_empty()).collect();
     let keep = tr.captions[first].id;
+    let first_start = tr.captions[first].start;
+    let joined: Vec<(Tick, Vec<cfa4_project::WordTime>)> =
+        (first + 1..=last).map(|i| (tr.captions[i].start - first_start, tr.captions[i].ext.word_times.clone())).collect();
     let c = &mut tr.captions[first];
     c.duration = end - c.start;
     c.text = text.join("\n");
+    for (by, w) in &joined {
+        c.ext.append_words(w, *by);
+    }
     tr.captions.drain(first + 1..=last);
     Ok(keep)
 }
@@ -203,6 +213,75 @@ pub fn set_caption_meta(seq: &mut Sequence, id: ClipId, meta: &CueMeta) -> Resul
     Ok(())
 }
 
+/// Longest accepted named-style name, in characters.
+pub const MAX_STYLE_NAME: usize = 128;
+
+/// A style name ASS can carry: not empty, bounded, no control characters and no comma (ASS lines
+/// are comma separated).
+fn check_style_name(name: &str) -> Result<()> {
+    if name.trim().is_empty() || name.trim() != name {
+        return Err(EditError::Other("style name must not be empty or padded with spaces".into()));
+    }
+    if name.chars().count() > MAX_STYLE_NAME || name.chars().any(|c| c.is_control() || c == ',') {
+        return Err(EditError::Other("style name is too long or has a comma or control character".into()));
+    }
+    Ok(())
+}
+
+/// Add a named style to a track. The name must be new.
+pub fn add_named_style(seq: &mut Sequence, track: TrackId, name: &str, style: CaptionStyle) -> Result<()> {
+    check_style_name(name)?;
+    let tr = track_mut(seq, track)?;
+    if tr.styles.iter().any(|s| s.name == name) {
+        return Err(EditError::Other(format!("a style named `{name}` already exists")));
+    }
+    if tr.styles.len() >= MAX_NAMED_STYLES {
+        return Err(EditError::Other("too many named styles".into()));
+    }
+    tr.styles.push(NamedStyle { name: name.to_string(), style });
+    Ok(())
+}
+
+/// Replace a named style's values and optionally rename it; cues that use it follow the new name
+/// (an edit-locked cue keeps its content, only the reference moves with the name).
+pub fn replace_named_style(seq: &mut Sequence, track: TrackId, name: &str, new_name: Option<&str>, style: CaptionStyle) -> Result<()> {
+    let tr = track_mut(seq, track)?;
+    let i = tr.styles.iter().position(|s| s.name == name).ok_or_else(|| EditError::Other(format!("no style named `{name}` on this track")))?;
+    if let Some(n) = new_name.filter(|n| *n != name) {
+        check_style_name(n)?;
+        if tr.styles.iter().any(|s| s.name == n) {
+            return Err(EditError::Other(format!("a style named `{n}` already exists")));
+        }
+        for c in &mut tr.captions {
+            if c.ext.style_name.as_deref() == Some(name) {
+                c.ext.style_name = Some(n.to_string());
+            }
+        }
+        tr.styles[i].name = n.to_string();
+    }
+    tr.styles[i].style = style;
+    Ok(())
+}
+
+/// Delete a named style. Cues that used it fall back to the track style; the call is refused when
+/// an edit-locked cue uses it. Returns how many cues were reassigned.
+pub fn delete_named_style(seq: &mut Sequence, track: TrackId, name: &str) -> Result<usize> {
+    let tr = track_mut(seq, track)?;
+    let i = tr.styles.iter().position(|s| s.name == name).ok_or_else(|| EditError::Other(format!("no style named `{name}` on this track")))?;
+    if tr.captions.iter().any(|c| c.ext.edit_lock && c.ext.style_name.as_deref() == Some(name)) {
+        return Err(EditError::Other("an edit-locked caption uses this style".into()));
+    }
+    let mut n = 0;
+    for c in &mut tr.captions {
+        if c.ext.style_name.as_deref() == Some(name) {
+            c.ext.style_name = None;
+            n += 1;
+        }
+    }
+    tr.styles.remove(i);
+    Ok(n)
+}
+
 /// Set a caption's in and out points directly (Captions panel timecode fields).
 pub fn set_caption_times(seq: &mut Sequence, id: ClipId, start: Tick, end: Tick, ctx: &EditCtx<'_>) -> Result<()> {
     let tid = owner(seq, id)?;
@@ -217,6 +296,7 @@ pub fn set_caption_times(seq: &mut Sequence, id: ClipId, start: Tick, end: Tick,
     let c = tr.caption_mut(id).ok_or(EditError::NoItem(id))?;
     c.start = start;
     c.duration = end - start;
+    c.ext.clip_words(Tick::ZERO, c.duration);
     tr.sort();
     Ok(())
 }
@@ -241,8 +321,12 @@ pub fn trim_caption(seq: &mut Sequence, id: ClipId, edge: Edge, delta: Tick, ctx
         Edge::In => {
             c.start += d;
             c.duration -= d;
+            c.ext.clip_words(d, c.duration);
         }
-        Edge::Out => c.duration += d,
+        Edge::Out => {
+            c.duration += d;
+            c.ext.clip_words(Tick::ZERO, c.duration);
+        }
     }
     Ok(d)
 }
@@ -311,6 +395,8 @@ pub fn overwrite_captions(seq: &mut Sequence, track: TrackId, captions: &[Captio
     for c in &mut placed {
         c.id = ClipId(ctx.alloc());
         c.cue_id = None;
+        // a pasted or duplicated cue is a new cue
+        c.ext.renew_uuid();
     }
     for c in &placed {
         clear_range(tr, c.start, c.end(), min, ctx);
@@ -335,6 +421,7 @@ fn clear_range(tr: &mut CaptionTrack, a: Tick, b: Tick, min: Tick, ctx: &mut Edi
         if s < a && a - s >= min {
             let mut l = c.clone();
             l.duration = a - s;
+            l.ext.clip_words(Tick::ZERO, l.duration);
             out.push(l);
             kept_left = true;
         }
@@ -343,7 +430,9 @@ fn clear_range(tr: &mut CaptionTrack, a: Tick, b: Tick, min: Tick, ctx: &mut Edi
             if kept_left {
                 r.id = ClipId(ctx.alloc());
                 r.cue_id = None;
+                r.ext.renew_uuid();
             }
+            r.ext.clip_words(b - s, e - b);
             r.start = b;
             r.duration = e - b;
             out.push(r);
@@ -396,8 +485,11 @@ pub fn insert_gap(tr: &mut CaptionTrack, at: Tick, dur: Tick, ctx: &mut EditCtx<
         right.start = at;
         right.duration = c.end() - at;
         right.cue_id = None;
+        right.ext.renew_uuid();
+        right.ext.clip_words(at - c.start, right.duration);
         if let Some(l) = tr.caption_mut(c.id) {
             l.duration = at - c.start;
+            l.ext.clip_words(Tick::ZERO, l.duration);
         }
         tr.captions.push(right);
         tr.sort();
@@ -422,6 +514,12 @@ pub fn extract_range(tr: &mut CaptionTrack, range: TimeRange) {
             let left = (a - s).max(Tick::ZERO);
             let right = (e - b).max(Tick::ZERO);
             if left + right > Tick::ZERO {
+                let mut joined = c.ext.clone();
+                joined.clip_words(Tick::ZERO, left);
+                let mut tail = c.ext.clone();
+                tail.clip_words(b - s, right);
+                joined.append_words(&tail.word_times, left);
+                c.ext.word_times = joined.word_times;
                 c.start = s.min(a);
                 c.duration = left + right;
                 out.push(c);
@@ -494,6 +592,37 @@ mod tests {
         assert!(merge_captions(&mut seq, &[ClipId(1000), ClipId(1002)]).is_err());
     }
 
+    /// F3.3: named styles are added, renamed (cues follow), replaced and deleted (cues fall back).
+    #[test]
+    fn named_styles_add_rename_delete() {
+        let (mut seq, tid) = seq_with(&[(0, 10, "a"), (20, 10, "b")]);
+        let top = CaptionStyle { size: 30.0, ..Default::default() };
+        add_named_style(&mut seq, tid, "Top", top.clone()).unwrap();
+        assert!(add_named_style(&mut seq, tid, "Top", top.clone()).is_err(), "duplicate");
+        for bad in ["", " x", "a,b", "a\nb"] {
+            assert!(add_named_style(&mut seq, tid, bad, top.clone()).is_err(), "{bad:?}");
+        }
+        set_caption_meta(&mut seq, ClipId(1000), &CueMeta { style: Some(Some("Top".into())), ..Default::default() }).unwrap();
+        set_caption_meta(&mut seq, ClipId(1001), &CueMeta { style: Some(Some("Top".into())), edit_lock: Some(true), ..Default::default() }).unwrap();
+        add_named_style(&mut seq, tid, "Sign", top.clone()).unwrap();
+        assert!(replace_named_style(&mut seq, tid, "Top", Some("Sign"), top.clone()).is_err(), "rename onto an existing name");
+        replace_named_style(&mut seq, tid, "Top", Some("Up"), CaptionStyle { size: 44.0, ..Default::default() }).unwrap();
+        let t = seq.caption_track(tid).unwrap();
+        assert_eq!(t.styles[0].name, "Up");
+        assert_eq!(t.styles[0].style.size, 44.0);
+        assert!(t.captions.iter().all(|c| c.ext.style_name.as_deref() == Some("Up")), "locked cue follows the rename too");
+        assert!(t.check_model().is_ok());
+        assert!(replace_named_style(&mut seq, tid, "Nope", None, top.clone()).is_err());
+        assert!(delete_named_style(&mut seq, tid, "Up").is_err(), "a locked cue uses it");
+        set_caption_meta(&mut seq, ClipId(1001), &CueMeta { edit_lock: Some(false), ..Default::default() }).unwrap();
+        assert_eq!(delete_named_style(&mut seq, tid, "Up").unwrap(), 2);
+        let t = seq.caption_track(tid).unwrap();
+        assert!(t.captions.iter().all(|c| c.ext.style_name.is_none()) && t.styles.len() == 1);
+        assert!(t.check_model().is_ok());
+        seq.caption_track_mut(tid).unwrap().locked = true;
+        assert!(add_named_style(&mut seq, tid, "X", top).is_err(), "locked track");
+    }
+
     #[test]
     fn trim_and_move_clamp() {
         let (mut seq, tid) = seq_with(&[(0, 100, "a"), (150, 50, "b"), (300, 50, "c")]);
@@ -510,6 +639,70 @@ mod tests {
         assert_eq!(move_captions(&mut seq, &[ClipId(1001), ClipId(1002)], Tick(5)).unwrap(), Tick(5));
         assert_eq!(spans(&seq, tid)[1..], [(105, 115, "b".into()), (115, 165, "c".into())]);
         assert!(seq.check().is_ok());
+    }
+
+    fn with_words(seq: &mut Sequence, tid: TrackId, id: u64, uuid: &str, words: &[(i64, i64)]) {
+        let c = seq.caption_track_mut(tid).unwrap().caption_mut(ClipId(id)).unwrap();
+        c.ext.cue_uuid = uuid.into();
+        c.ext.word_times = words.iter().map(|(s, e)| cfa4_project::WordTime { start: Tick(*s), end: Tick(*e), confidence: 1.0 }).collect();
+    }
+
+    fn words_of(seq: &Sequence, tid: TrackId, id: u64) -> Vec<(i64, i64)> {
+        seq.caption_track(tid).unwrap().caption(ClipId(id)).unwrap().ext.word_times.iter().map(|w| (w.start.0, w.end.0)).collect()
+    }
+
+    #[test]
+    fn split_gives_the_new_half_its_own_uuid_and_divides_the_word_times() {
+        let (mut seq, tid) = seq_with(&[(0, 100, "hello world")]);
+        with_words(&mut seq, tid, 1000, "A", &[(0, 30), (30, 70), (70, 100)]);
+        let mut n = 1;
+        let r = split_caption(&mut seq, ClipId(1000), Tick(50), &mut ctx(&mut n)).unwrap();
+        let tr = seq.caption_track(tid).unwrap();
+        assert_eq!(tr.caption(ClipId(1000)).unwrap().ext.cue_uuid, "A", "the left half keeps the identity");
+        let right = &tr.caption(r).unwrap().ext.cue_uuid;
+        assert!(!right.is_empty() && right != "A");
+        // the word across the cut is clamped into both halves; offsets are from each cue's start
+        assert_eq!(words_of(&seq, tid, 1000), vec![(0, 30), (30, 50)]);
+        assert_eq!(words_of(&seq, tid, r.0), vec![(0, 20), (20, 50)]);
+        assert!(seq.check().is_ok());
+    }
+
+    #[test]
+    fn merge_joins_the_word_times_and_trim_moves_them() {
+        let (mut seq, tid) = seq_with(&[(0, 40, "a"), (40, 60, "b")]);
+        with_words(&mut seq, tid, 1000, "A", &[(0, 40)]);
+        with_words(&mut seq, tid, 1001, "B", &[(10, 20), (20, 60)]);
+        merge_captions(&mut seq, &[ClipId(1000), ClipId(1001)]).unwrap();
+        assert_eq!(words_of(&seq, tid, 1000), vec![(0, 40), (50, 60), (60, 100)]);
+        assert_eq!(seq.caption_track(tid).unwrap().caption(ClipId(1000)).unwrap().ext.cue_uuid, "A");
+        let n = &mut 1;
+        // trimming the in point by 55 drops the first words and rebases the rest
+        trim_caption(&mut seq, ClipId(1000), Edge::In, Tick(55), &ctx(n)).unwrap();
+        assert_eq!(words_of(&seq, tid, 1000), vec![(0, 5), (5, 45)]);
+        trim_caption(&mut seq, ClipId(1000), Edge::Out, Tick(-20), &ctx(n)).unwrap();
+        assert_eq!(words_of(&seq, tid, 1000), vec![(0, 5), (5, 25)]);
+    }
+
+    #[test]
+    fn pasted_copies_are_new_cues_and_a_cut_right_piece_too() {
+        let (mut seq, tid) = seq_with(&[(0, 100, "a")]);
+        with_words(&mut seq, tid, 1000, "A", &[(0, 100)]);
+        let mut copy = seq.caption_track(tid).unwrap().captions[0].clone();
+        copy.start = Tick(300);
+        let mut n = 1;
+        let ids = overwrite_captions(&mut seq, tid, &[copy], &mut ctx(&mut n)).unwrap();
+        let pasted = seq.caption_track(tid).unwrap().caption(ids[0]).unwrap().ext.cue_uuid.clone();
+        assert!(!pasted.is_empty() && pasted != "A");
+        // a copy laid over the middle of a cue splits it: the right piece is a new cue
+        let (mut seq, tid) = seq_with(&[(0, 100, "a")]);
+        with_words(&mut seq, tid, 1000, "A", &[(0, 100)]);
+        let mut over = seq.caption_track(tid).unwrap().captions[0].clone();
+        over.start = Tick(40);
+        over.duration = Tick(20);
+        overwrite_captions(&mut seq, tid, &[over], &mut ctx(&mut n)).unwrap();
+        let uu: std::collections::HashSet<String> = seq.caption_track(tid).unwrap().captions.iter().map(|c| c.ext.cue_uuid.clone()).collect();
+        assert_eq!(uu.len(), 3, "left piece, pasted cue and right piece are three different cues");
+        assert_eq!(words_of(&seq, tid, 1000), vec![(0, 40)]);
     }
 
     #[test]

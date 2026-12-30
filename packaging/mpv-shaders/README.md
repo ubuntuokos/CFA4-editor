@@ -28,8 +28,7 @@ mpv --vo=gpu-next --glsl-shader=/path/to/cfa4-black-bar-filler.glsl \
 ```
 
 The CFA4 packages install the shaders with this README in `/usr/share/cfa4/mpv-shaders/` (the `.deb`; the
-tarball in `<prefix>/share/cfa4/mpv-shaders/`, the AppImage in `usr/share/cfa4/mpv-shaders/` inside the image)
-and, in the Flatpak, in `/app/share/cfa4/mpv-shaders/`.
+tarball in `<prefix>/share/cfa4/mpv-shaders/`).
 
 The shaders need mpv's **`gpu-next`** video output (mpv 0.35 or newer; libplacebo): their
 parameters are `//!PARAM` blocks, which the older `--vo=gpu` does not understand, so editing the

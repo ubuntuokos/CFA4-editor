@@ -47,6 +47,7 @@ mod dsd_out;
 mod dv_out;
 pub mod dvd_menu;
 mod dvd_subtitle;
+mod dvd_titles;
 pub mod encrypted;
 mod hls_out;
 mod hls_vtt;
@@ -167,8 +168,9 @@ pub enum Format {
     /// QuickTime, Motion-JPEG + PCM.
     #[serde(rename = "mjpeg", alias = "Mjpeg")]
     Mjpeg,
-    /// QuickTime, DV / DVCAM or DVCPRO 25 ([`ExportSettings::dv_profile`]) by CFA4's own encoder
-    /// + PCM: 720 × 480 at 29.97 fps or 720 × 576 at 25 fps.
+    /// QuickTime, DV / DVCAM, DVCPRO 25, DVCPRO 50 or DVCPRO HD ([`ExportSettings::dv_profile`])
+    /// by CFA4's own encoder + PCM: 720 × 480 at 29.97 fps or 720 × 576 at 25 fps (DVCPRO HD:
+    /// 1280 × 1080 at 29.97, 1440 × 1080 at 25, 960 × 720 at 59.94 or 50).
     #[serde(rename = "dv", alias = "Dv")]
     Dv,
     /// Numbered PNG stills ([`image_sequence_path`]).
@@ -574,7 +576,7 @@ pub struct ExportSettings {
     /// (empty = Film Scan 1).
     #[serde(default)]
     pub cineform_quality: String,
-    /// DV flavour: `dv` (DV / DVCAM) or `dvcpro` (DVCPRO 25) (empty = DV).
+    /// DV flavour: `dv` (DV / DVCAM), `dvcpro` (DVCPRO 25), `dvcpro50` or `dvcprohd` (empty = DV).
     #[serde(default)]
     pub dv_profile: String,
     /// DV exported to a `.avi` path: 1 = type 1 (one `iavs` stream, the sound in the DIF frames);
@@ -662,6 +664,18 @@ pub struct ExportSettings {
     /// DVD-Video export (`mpeg2_container` `dvd`): the disc menu (title menu, and a chapter menu
     /// for several chapters). `None`: no menu, the title plays at once.
     pub dvd_menu: Option<dvd_menu::DvdMenu>,
+    /// DVD-Video export: further sequences (item ids) written as titles 2, 3, … of the same disc,
+    /// each as its own title set with its own chapters. With a menu, the title menu lists them.
+    /// At most 98 (a disc holds 99 titles). Empty: a one-title disc, as before.
+    #[serde(default)]
+    pub dvd_titles: Vec<u64>,
+    /// Internal: the number (1 and up) of the title being exported into a multi-title disc.
+    #[serde(skip)]
+    pub dvd_title: u32,
+    /// Internal: where the titles of a multi-title disc are collected.
+    #[serde(skip)]
+    #[doc(hidden)]
+    pub dvd_collect: dvd_titles::Collect,
     /// DVD-Video export: the sequence's first caption track as a switchable subtitle stream
     /// (sub-pictures, not burned in). Off by default; the output is then unchanged.
     #[serde(default)]
@@ -1128,6 +1142,9 @@ impl Default for ExportSettings {
             mpeg2_container: String::new(),
             dvd_pulldown: String::new(),
             dvd_menu: None,
+            dvd_titles: Vec::new(),
+            dvd_title: 0,
+            dvd_collect: dvd_titles::Collect::default(),
             dvd_subtitles: false,
             dvd_subtitle_language: String::new(),
             bd_subtitles: false,
@@ -1513,6 +1530,14 @@ impl ExportSettings {
             let lang = self.dvd_subtitle_language.trim();
             if !lang.is_empty() && !(lang.len() == 2 && lang.bytes().all(|b| b.is_ascii_lowercase())) {
                 return Err(ExportError::Unsupported(format!("dvdSubtitleLanguage {lang:?}: two lowercase letters (ISO 639-1), for example en")));
+            }
+            if !self.dvd_titles.is_empty() {
+                if self.format != Format::Mpeg2 || Mpeg2Container::from_name(&self.mpeg2_container) != Some(Mpeg2Container::Dvd) {
+                    return Err(ExportError::Unsupported("DVD titles (dvdTitles) need the DVD-Video container (mpeg2Container dvd)".into()));
+                }
+                if self.dvd_titles.len() > cfa4_dvd::MAX_TITLES - 1 {
+                    return Err(ExportError::Unsupported(format!("dvdTitles: a disc holds at most {} titles", cfa4_dvd::MAX_TITLES)));
+                }
             }
             if self.format == Format::Mpeg2 && self.dvd_menu.is_some() && Mpeg2Container::from_name(&self.mpeg2_container) != Some(Mpeg2Container::Dvd) {
                 return Err(ExportError::Unsupported("a DVD menu needs the DVD-Video container (mpeg2Container dvd)".into()));
@@ -3915,6 +3940,9 @@ pub fn export(project: &Arc<Project>, seq: ItemId, settings: &ExportSettings, so
             return Err(ExportError::Unsupported(format!("AS-02: version {} names a sequence that does not exist", i + 2)));
         }
     }
+    if !settings.dvd_titles.is_empty() {
+        return export_dvd_titles(project, seq, settings, &one);
+    }
     if let Some(plan) = as02_plan(project, seq, settings)? {
         return export_shared_bundle(plan, settings, &one);
     }
@@ -3931,6 +3959,54 @@ pub fn export(project: &Arc<Project>, seq: ItemId, settings: &ExportSettings, so
         report.seconds += r.seconds;
         report.extra_files.extend(r.extra_files);
     }
+    Ok(report)
+}
+
+/// A DVD-Video disc with several titles (`dvdTitles`): each sequence is exported as one title set
+/// into a staged VOB, then the disc is written with `cfa4-dvd`.
+fn export_dvd_titles(project: &Project, seq: ItemId, settings: &ExportSettings, one: &dyn Fn(ItemId, &ExportSettings) -> Result<Report>) -> Result<Report> {
+    let ids: Vec<ItemId> = std::iter::once(seq).chain(settings.dvd_titles.iter().map(|i| ItemId(*i))).collect();
+    for (i, id) in ids.iter().enumerate() {
+        if project.sequence(*id).is_none() {
+            return Err(ExportError::Unsupported(format!("DVD title {} names a sequence that does not exist", i + 1)));
+        }
+    }
+    let collect = dvd_titles::Collect::new();
+    let mut report: Option<Report> = None;
+    for (i, id) in ids.iter().enumerate() {
+        let mut s = settings.clone();
+        s.dvd_titles.clear();
+        s.dvd_menu = None;
+        s.dvd_title = i as u32 + 1;
+        s.dvd_collect = collect.clone();
+        if i > 0 {
+            s.range = None;
+        }
+        let r = one(*id, &s);
+        match (r, report.as_mut()) {
+            (Err(e), _) => {
+                dvd_titles::remove_staged(&collect);
+                return Err(e);
+            }
+            (Ok(r), None) => report = Some(r),
+            (Ok(r), Some(total)) => {
+                total.frames += r.frames;
+                total.seconds += r.seconds;
+                total.extra_files.extend(r.extra_files);
+            }
+        }
+    }
+    let mut report = report.ok_or_else(|| ExportError::Encode("internal: no DVD title was exported".into()))?;
+    let staged = collect.take();
+    let names: Vec<String> = ids.iter().map(|id| project.item(*id).map(|i| i.name.clone()).unwrap_or_default()).collect();
+    let dir = std::path::PathBuf::from(&settings.path);
+    let authored = dvd_titles::write_disc(&dir, &staged, &names, settings.dvd_menu.as_ref());
+    // the staged VOBs are gone whether or not authoring worked
+    for t in &staged {
+        let _ = std::fs::remove_file(&t.vob);
+    }
+    authored?;
+    report.bytes = dvd_titles::folder_bytes(&dir.join("VIDEO_TS"));
     Ok(report)
 }
 
@@ -4235,6 +4311,8 @@ mod hdr_tests;
 
 #[cfg(test)]
 mod deep_sdr_tests;
+#[cfg(test)]
+mod render_graph_flag_tests;
 
 #[cfg(test)]
 mod convert_tests {

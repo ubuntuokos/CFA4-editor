@@ -387,6 +387,26 @@ fn j2k_like(i: usize) -> Vec<u8> {
     v
 }
 
+/// ISDCF-11b: a D-Cinema HDR picture track file carries the ST 2084 transfer characteristic, a
+/// plain one still the DCDM label, and the writer reads both back unchanged.
+#[test]
+fn dcinema_hdr_picture_carries_the_st2084_transfer_characteristic() {
+    let make = |pd: PictureDesc| {
+        let mut ids = PackageIds::from_seed("dcp-pic", "Reel 1");
+        ids.file = Umid::dcinema([0x12; 16]);
+        let mut cfg = WriterConfig::new(Pattern::DCinema, Rational::new(24, 1), ids);
+        cfg.picture = Some(pd);
+        let mut w = MxfWriter::new(Cursor::new(Vec::new()), cfg).unwrap();
+        w.push_picture(&j2k_like(0), FrameInfo::intra()).unwrap();
+        w.finish().unwrap().into_inner()
+    };
+    let transfer = |f: &[u8]| open(f).unwrap().tracks[0].picture.as_ref().unwrap().transfer_characteristic.map(|u| u.0);
+    let hdr = make(PictureDesc::dcinema_hdr(3, 1998, 1080));
+    assert!(open(&hdr).unwrap().warnings.is_empty());
+    assert_eq!(transfer(&hdr), Some(super::labels::TC_ST2084));
+    assert_eq!(transfer(&make(PictureDesc::dcinema(3, 1998, 1080))), Some(super::labels::TC_DCDM));
+}
+
 /// #115: a D-Cinema picture track file (ST 429-4): OP-Atom, frame-wrapped J2K, RGBA descriptor
 /// with a JPEG 2000 sub-descriptor, closed complete header and no metadata in the footer.
 #[test]

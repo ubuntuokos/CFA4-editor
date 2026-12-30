@@ -3,7 +3,7 @@
 //! glTF 2.0 defines them). Pure CPU code, no renderer. The same asset and [`Tick`] give the same
 //! result. Unlike the validator it refuses an asset whose data it cannot read completely.
 
-use crate::gltf::{arr, check_count, glb_chunks, idx, load_buffers, local_matrix, mat_mul};
+use crate::gltf::{arr, check_count, glb_chunks, idx, load_buffers, local_matrix, mat_mul, primitive_triangles};
 use crate::rig::{Channel, Path as Target, Reader, Rig};
 use crate::{Error, Format, IDENTITY, Limits, invalid};
 use cfa4_time::Tick;
@@ -17,6 +17,8 @@ pub struct PosedMesh {
     pub mesh: usize,
     /// All primitives of the mesh, one after the other.
     pub positions: Vec<[f32; 3]>,
+    /// Triangles into `positions`; points and lines have none.
+    pub indices: Vec<u32>,
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -44,12 +46,15 @@ struct Primitive {
     /// Empty when the primitive is not skinned.
     joints: Vec<[u32; 4]>,
     weights: Vec<[f64; 4]>,
+    triangles: Vec<u32>,
 }
 
 struct Mesh {
     primitives: Vec<Primitive>,
     weights: Vec<f64>,
 }
+
+pub(crate) type NodeState = (Vec<[f64; 16]>, Vec<Option<Vec<f64>>>);
 
 /// An asset read once, to be posed at any number of times.
 pub struct PoseAsset {
@@ -78,7 +83,7 @@ fn vectors(r: &mut Reader<'_>, a: usize, count: usize, format: Format) -> Result
     Ok(values.chunks_exact(3).filter_map(|c| <[f64; 3]>::try_from(c).ok()).collect())
 }
 
-fn read_mesh(m: &Value, root: &Value, r: &mut Reader<'_>, format: Format) -> Result<Mesh, Error> {
+fn read_mesh(m: &Value, root: &Value, r: &mut Reader<'_>, buffers: &[Vec<u8>], limits: &Limits, format: Format) -> Result<Mesh, Error> {
     let mut primitives = Vec::new();
     let mut target_count = None;
     for p in arr(m, "primitives") {
@@ -112,7 +117,8 @@ fn read_mesh(m: &Value, root: &Value, r: &mut Reader<'_>, format: Format) -> Res
             }
             _ => (Vec::new(), Vec::new()),
         };
-        primitives.push(Primitive { positions, targets, joints, weights });
+        let triangles = primitive_triangles(p, positions.len(), root, buffers, limits, format)?;
+        primitives.push(Primitive { positions, targets, joints, weights, triangles });
     }
     let targets = target_count.unwrap_or(0);
     let mut weights: Vec<f64> = arr(m, "weights").iter().filter_map(Value::as_f64).filter(|x| x.is_finite()).collect();
@@ -155,7 +161,7 @@ impl PoseAsset {
         }
         let times = rig.channels.iter().map(|c| c.times.iter().map(|&s| Tick::from_seconds_f64(s)).collect()).collect();
         let mut reader = Reader::new(&root, &buffers, limits, format);
-        let meshes = arr(&root, "meshes").iter().map(|m| read_mesh(m, &root, &mut reader, format)).collect::<Result<Vec<_>, _>>()?;
+        let meshes = arr(&root, "meshes").iter().map(|m| read_mesh(m, &root, &mut reader, &buffers, limits, format)).collect::<Result<Vec<_>, _>>()?;
         let nodes: Vec<Node> = arr(&root, "nodes")
             .iter()
             .enumerate()
@@ -203,6 +209,36 @@ impl PoseAsset {
     /// # Errors
     /// No such animation, a wrong skin or joint reference, or too many vertices.
     pub fn evaluate(&self, animation: Option<usize>, tick: Tick) -> Result<Pose, Error> {
+        self.evaluate_overridden(animation, tick, &[])
+    }
+
+    /// [`Self::evaluate`] with the local matrix of some nodes replaced (the project's node
+    /// overrides); an override wins over the animation.
+    ///
+    /// # Errors
+    /// As [`Self::evaluate`].
+    pub fn evaluate_overridden(&self, animation: Option<usize>, tick: Tick, local: &[(usize, [f64; 16])]) -> Result<Pose, Error> {
+        let (world, weights) = self.nodes_at_with(animation, tick, local)?;
+        self.deform(world, &weights)
+    }
+
+    pub fn parent(&self, node: usize) -> Option<usize> {
+        self.nodes.get(node).and_then(|n| n.parent)
+    }
+
+    /// The key times of one animation, sorted, each once.
+    pub(crate) fn key_times(&self, animation: usize) -> Vec<Tick> {
+        let set: std::collections::BTreeSet<Tick> =
+            self.rig.channels.iter().zip(&self.times).filter(|(c, _)| c.clip == animation).flat_map(|(_, t)| t.iter().copied()).collect();
+        set.into_iter().collect()
+    }
+
+    /// World matrices and animated morph weights of every node.
+    pub(crate) fn nodes_at(&self, animation: Option<usize>, tick: Tick) -> Result<NodeState, Error> {
+        self.nodes_at_with(animation, tick, &[])
+    }
+
+    fn nodes_at_with(&self, animation: Option<usize>, tick: Tick, replaced: &[(usize, [f64; 16])]) -> Result<NodeState, Error> {
         let bad = |m: &str| invalid(self.format, m);
         let count = self.nodes.len();
         let mut translation: Vec<[f64; 3]> = self.nodes.iter().map(|n| n.translation).collect();
@@ -248,7 +284,9 @@ impl PoseAsset {
         let mut world = vec![IDENTITY; count];
         for &i in &self.order {
             let Some(n) = self.nodes.get(i) else { continue };
-            let local = if moved.get(i) == Some(&true) {
+            let local = if let Some(&(_, m)) = replaced.iter().find(|(n, _)| *n == i) {
+                m
+            } else if moved.get(i) == Some(&true) {
                 match (translation.get(i), rotation.get(i), scale.get(i)) {
                     (Some(&t), Some(&r), Some(&s)) => compose(t, r, s),
                     _ => n.matrix,
@@ -261,6 +299,11 @@ impl PoseAsset {
                 *slot = global;
             }
         }
+        Ok((world, weights))
+    }
+
+    fn deform(&self, world: Vec<[f64; 16]>, weights: &[Option<Vec<f64>>]) -> Result<Pose, Error> {
+        let bad = |m: &str| invalid(self.format, m);
         let mut meshes = Vec::new();
         let mut vertices = 0u64;
         for (i, n) in self.nodes.iter().enumerate() {
@@ -289,7 +332,10 @@ impl PoseAsset {
             let morph = weights.get(i).and_then(Option::as_ref).unwrap_or(&mesh.weights);
             let node_world = world.get(i).copied().unwrap_or(IDENTITY);
             let mut positions = Vec::new();
+            let mut indices = Vec::new();
             for p in &mesh.primitives {
+                let base = u32::try_from(positions.len()).map_err(|_| bad("too many vertices"))?;
+                indices.extend(p.triangles.iter().map(|&i| i.saturating_add(base)));
                 for (v, base) in p.positions.iter().enumerate() {
                     let mut q = *base;
                     for (w, deltas) in morph.iter().zip(&p.targets) {
@@ -318,7 +364,7 @@ impl PoseAsset {
                     positions.push(out.map(|x| x as f32));
                 }
             }
-            meshes.push(PosedMesh { node: i, mesh: m, positions });
+            meshes.push(PosedMesh { node: i, mesh: m, positions, indices });
         }
         Ok(Pose { world, meshes })
     }

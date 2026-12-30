@@ -1003,6 +1003,7 @@
 	Pinned Edges	Prisegti kraštai
 	Point Text	Taško tekstas
 	Polygon Sides	Daugiakampio kraštinės
+	Trim Path	Kelio apkirpimas
 	Postroll	Po įrašo
 	Preroll	Prieš įrašą
 	Responsive Design - Position	Prisitaikantis dizainas – padėtis
@@ -1470,6 +1471,7 @@
 	Show Event Indicator	Rodyti įvykių indikatorių
 	Show Home	Rodyti pradžios ekraną
 	Show Mask Tracker Preview	Rodyti kaukės sekimo peržiūrą
+	Desktop notifications for long work and decisions	Darbalaukio pranešimai apie ilgus darbus ir sprendimus
 	Show Open Dialog	Rodyti atidarymo dialogą
 	Show Project Load Error Dialog	Rodyti projekto įkėlimo klaidos dialogą
 	Show Rich Tool Tips	Rodyti išsamius patarimus
@@ -6447,77 +6449,75 @@ export.summary	Low	žema
 	Spectrogram	Spektrograma
 	No audio to show	Nėra rodytino garso
 	Sequence mix	Sekos miksas
-	Create project	Create project
+	Create project	Sukurti projektą
 	Creative Projects	Creative Projects
 	Creative Skill Library	Creative Skill Library
 	Intelligent Canvas	Intelligent Canvas
-	Approve project	Approve project
-	Cancel execution	Cancel execution
-	Kill Switch	Kill Switch
-	No creative project yet.	No creative project yet.
-	Project id	Project id
-	Project id and title are required.	Project id and title are required.
-	Waiting for approval	Waiting for approval
-	Waiting for approval: {ids}	Waiting for approval: {ids}
-	Active step: {id}	Active step: {id}
-	{title} · {state} · runtime {runtime}	{title} · {state} · runtime {runtime}
-	Manual	Manual
-	Hybrid	Hybrid
-	Proposal	Proposal
-	No canvas yet.	No canvas yet.
-	New payload	New payload
-	Preview impact	Preview impact
-	Apply to selected object	Apply to selected object
-	Restore version	Restore version
-	Impact preview	Impact preview
-	Impact: {n} objects	Impact: {n} objects
-	{n} canvas objects	{n} canvas objects
-	No skills yet.	No skills yet.
-	Skill id	Skill id
-	Skill name	Skill name
-	Import skill	Import skill
-	Review selected	Review selected
-	Make available	Make available
-	Skill id and name are required.	Skill id and name are required.
-	{n} skill versions, {blocked} blocked	{n} skill versions, {blocked} blocked
-	Model recommendation	Model recommendation
-	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.
-	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.
-	Create Creative Project	Create Creative Project
-	List Creative Projects	List Creative Projects
-	Load Creative Project	Load Creative Project
-	Creative Project State	Creative Project State
-	Change Creative Project State	Change Creative Project State
-	Approve Creative Project	Approve Creative Project
-	Creative Project Snapshot	Creative Project Snapshot
+	Approve project	Patvirtinti projektą
+	Cancel execution	Atšaukti vykdymą
+	Kill Switch	Avarinis stabdymas
+	No creative project yet.	Kūrybinio projekto dar nėra.
+	Project id	Projekto ID
+	Project id and title are required.	Būtini projekto ID ir pavadinimas.
+	Waiting for approval	Laukiama patvirtinimo
+	Waiting for approval: {ids}	Laukiama patvirtinimo: {ids}
+	Active step: {id}	Aktyvus žingsnis: {id}
+	{title} · {state} · runtime {runtime}	{title} · {state} · vykdymo aplinka {runtime}
+	Manual	Rankinis
+	Hybrid	Mišrus
+	Proposal	Pasiūlymas
+	No canvas yet.	Drobės dar nėra.
+	New payload	Naujas turinys
+	Preview impact	Peržiūrėti poveikį
+	Apply to selected object	Taikyti pažymėtam objektui
+	Restore version	Atkurti versiją
+	Impact preview	Poveikio peržiūra
+	Impact: {n} objects	Paveikiama objektų: {n}
+	{n} canvas objects	Drobės objektų: {n}
+	No skills yet.	Įgūdžių dar nėra.
+	Skill id	Įgūdžio ID
+	Skill name	Įgūdžio pavadinimas
+	Import skill	Importuoti įgūdį
+	Review selected	Peržiūrėti pažymėtą
+	Make available	Padaryti prieinamą
+	Skill id and name are required.	Būtini įgūdžio ID ir pavadinimas.
+	{n} skill versions, {blocked} blocked	Įgūdžių versijų: {n}, užblokuota: {blocked}
+	Model recommendation	Modelio rekomendacija
+	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.	CFA4 neplatina modelių. Kiekvieną atsisiuntimą pradedate patys. Tik jūs sprendžiate, ar priimti modelio licenciją. Rankinis montažas veikia ir be modelio.
+	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.	Funkcija: {function}. Aparatinė įranga: {hardware}. Šaltinis: {source}. Licencija: {license}.
+	Create Creative Project	Sukurti kūrybinį projektą
+	List Creative Projects	Rodyti kūrybinius projektus
+	Load Creative Project	Įkelti kūrybinį projektą
+	Creative Project State	Kūrybinio projekto būsena
+	Change Creative Project State	Keisti kūrybinio projekto būseną
+	Approve Creative Project	Patvirtinti kūrybinį projektą
+	Creative Project Snapshot	Kūrybinio projekto momentinė kopija
 	Add Creative Workflow Step	Add Creative Workflow Step
-	Creative Workflow State	Creative Workflow State
-	Start Creative Execution	Start Creative Execution
-	Pause Creative Execution	Pause Creative Execution
-	Resume Creative Execution	Resume Creative Execution
-	Cancel Creative Execution	Cancel Creative Execution
-	Start Creative Step	Start Creative Step
-	Complete Creative Step	Complete Creative Step
-	Creative Kill Switch	Creative Kill Switch
+	Creative Workflow State	Kūrybinės darbo eigos būsena
+	Start Creative Execution	Pradėti kūrybinį vykdymą
+	Pause Creative Execution	Pristabdyti kūrybinį vykdymą
+	Resume Creative Execution	Tęsti kūrybinį vykdymą
+	Cancel Creative Execution	Atšaukti kūrybinį vykdymą
+	Start Creative Step	Pradėti kūrybinį žingsnį
+	Complete Creative Step	Užbaigti kūrybinį žingsnį
+	Creative Kill Switch	Kūrybinis avarinis stabdymas
 	Submit Creative Proposal	Submit Creative Proposal
-	List Creative Proposals	List Creative Proposals
-	Approve Creative Proposal	Approve Creative Proposal
+	List Creative Proposals	Rodyti kūrybinius pasiūlymus
+	Approve Creative Proposal	Patvirtinti kūrybinį pasiūlymą
 	Import Creative Skill	Import Creative Skill
-	Review Creative Skill	Review Creative Skill
-	Make Creative Skill Available	Make Creative Skill Available
-	Run Creative Skill	Run Creative Skill
-	List Creative Skills	List Creative Skills
-	Creative Canvas State	Creative Canvas State
-	Insert Canvas Object	Insert Canvas Object
-	Link Canvas Objects	Link Canvas Objects
-	Preview Canvas Impact	Preview Canvas Impact
-	Apply Canvas Change	Apply Canvas Change
+	Review Creative Skill	Peržiūrėti kūrybinį įgūdį
+	Make Creative Skill Available	Padaryti kūrybinį įgūdį prieinamą
+	Run Creative Skill	Vykdyti kūrybinį įgūdį
+	List Creative Skills	Rodyti kūrybinius įgūdžius
+	Creative Canvas State	Kūrybinės drobės būsena
+	Insert Canvas Object	Įterpti objektą į drobę
+	Link Canvas Objects	Susieti drobės objektus
+	Preview Canvas Impact	Peržiūrėti poveikį drobei
+	Apply Canvas Change	Taikyti drobės pakeitimą
 	Apply Critical Canvas Change	Apply Critical Canvas Change
-	Undo Canvas Change	Undo Canvas Change
-	Restore Canvas Version	Restore Canvas Version
-	Recommend Creative Model	Recommend Creative Model
-	Download Creative Model	Download Creative Model
-	Accept Creative Model License	Accept Creative Model License
+	Undo Canvas Change	Anuliuoti drobės pakeitimą
+	Restore Canvas Version	Atkurti drobės versiją
+	Recommend Creative Model	Rekomenduoti kūrybinį modelį
 	AI	DI
 	Kind	Rūšis
 	Object	Objektas
@@ -6533,6 +6533,14 @@ export.summary	Low	žema
 	No changes	Pakeitimų nėra
 	The project changed; this plan was not applied.	Projektas pasikeitė; šis planas nebuvo pritaikytas.
 	H.266 (VVC)	H.266 (VVC)
+	Device choice	Įrenginio pasirinkimas
+	Preview and compositing	Peržiūra ir kompozicija
+	CPU only	Tik CPU
+	Allow vendor-specific backends (such as NVIDIA's decoder)	Leisti gamintojui būdingus užnugarius (pvz., NVIDIA dekoderį)
+	Reset to Automatic	Atkurti į Automatinis
+	A change applies after CFA4 restarts.	Pakeitimas įsigalioja iš naujo paleidus CFA4.
+	The saved choices cannot be used: {warning}	Išsaugotų pasirinkimų naudoti negalima: {warning}
+	The choice was not saved: {error}	Pasirinkimas neišsaugotas: {error}
 	Add 3D Light	Pridėti 3D šviesą
 	Add 3D Scene Node	Pridėti 3D scenos mazgą
 	Add Virtual Camera	Pridėti virtualią kamerą
@@ -6654,6 +6662,30 @@ export.summary	Low	žema
 	The driver catalog could not be read.	Nepavyko perskaityti tvarkyklių katalogo.
 	The CompositionMetadataAsset names the DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 and gives a valid MainSoundConfiguration (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset nurodo DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 ir pateikia tinkamą MainSoundConfiguration (RDD 52, 8.6 skyrius, ST 429-16)
 	Cloner…	Klonuotojas…
+	Aligned	Sulygiuota
+	Clear All Strokes	Išvalyti visus potėpius
+	Clone source: {x}, {y}	Klonavimo šaltinis: {x}, {y}
+	Ctrl+click on the picture to set the clone source.	Norėdami nustatyti klonavimo šaltinį, spustelėkite vaizdą laikydami Ctrl.
+	Delete Stroke	Ištrinti potėpį
+	Erase	Trintukas
+	Flow	Srautas
+	Hardness	Kietumas
+	Mirror source	Atspindėti šaltinį
+	No clone source: Ctrl+click on the picture.	Nėra klonavimo šaltinio: spustelėkite vaizdą laikydami Ctrl.
+	Opacity follows pressure	Nepermatomumas priklauso nuo spaudimo
+	Paint on monitor	Piešti monitoriuje
+	Paint this frame only	Piešti tik šiame kadre
+	Sample earlier strokes	Imti mėginį ir iš ankstesnių potėpių
+	Show source under the pointer	Rodyti šaltinį po žymekliu
+	Size follows pressure	Dydis priklauso nuo spaudimo
+	Source frame offset	Šaltinio kadro poslinkis
+	Source rotation	Šaltinio pasukimas
+	Source scale	Šaltinio mastelis
+	Spacing	Tarpas
+	Stroke {n}: {tool}	Potėpis {n}: {tool}
+	Strokes	Potėpiai
+	The source is outside the picture: nothing is painted here.	Šaltinis yra už vaizdo ribų: čia niekas nepiešiama.
+	Tool	Įrankis
 # CFA4-CFA3-CREATIVE-001 1.0 F4: activity indicator
 	TRANSCRIPT	TRANSKRIPCIJA
 	GENERATING	GENERAVIMAS
@@ -6706,6 +6738,12 @@ export.summary	Low	žema
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: laikrodžio nuokrypis {ppm} ppm, {ms} ms per {minutes} min.
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: nuokrypis nepastovus (apie {times} s), todėl automatiškai netaisomas
 	Analyzing audio…	Analizuojamas garsas…
+	unknown	nežinoma
+	Free memory {free}, reserved {reserved}	Laisva atmintis {free}, rezervuota {reserved}
+	Processors reserved {reserved} of {budget}	Rezervuota procesorių {reserved} iš {budget}
+	{gpu}: free VRAM {free}, reserved {reserved}	{gpu}: laisva VRAM {free}, rezervuota {reserved}
+	Waiting for your decision	Laukia jūsų sprendimo
+	External request: {who}	Išorinė užklausa: {who}
 	Insert the selected words at the playhead	Įterpti pažymėtus žodžius ties atkūrimo galvute
 	Overwrite with the selected words at the playhead	Perrašyti pažymėtais žodžiais ties atkūrimo galvute
 	Show Source Transcript (Shift+Z)	Rodyti šaltinio transkripciją (Shift+Z)
@@ -6727,6 +6765,10 @@ export.summary	Low	žema
 	Track plane forward and apply	Sekti plokštumą pirmyn ir pritaikyti
 	Tracking {done}/{total}	Sekama {done}/{total}
 	Plane applied	Plokštuma pritaikyta
+# CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
+	Detected by the kernel	Aptiko branduolys
+	Kernel driver	Branduolio tvarkyklė
+	Reported by the hardware, not measured.	Pranešė aparatinė įranga, neišmatuota.
 	External source: {summary}	Išorinis šaltinis: {summary}
 	{provider}, revision {revision}, {file}	{provider}, versija {revision}, {file}
 	{provider}, revision {revision}	{provider}, versija {revision}
@@ -6967,9 +7009,6 @@ export.summary	Low	žema
 	The levels must ascend.	Lygiai turi būti didėjantys.
 	The monitoring LUT is no longer in the project.	Stebėjimo LUT projekte nebėra.
 # CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
-	Detected by the kernel	Aptiko branduolys
-	Kernel driver	Branduolio tvarkyklė
-	Reported by the hardware, not measured.	Pranešė aparatinė įranga, neišmatuota.
 	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	Užšifruota Interop kompozicija turi nešifruotus subtitrus, nes Interop subtitrų užšifruoti negalima (ISDCF Doc 14)
 	Note on Picture	Pastaba vaizde
 	Click or drag on the Program monitor	Spustelėkite arba vilkite programos monitoriuje
@@ -7000,6 +7039,15 @@ export.summary	Low	žema
 	Check error	Patikros klaida
 	The report was saved.	Ataskaita įrašyta.
 	Bank {bank} of {banks}	Bankas {bank} iš {banks}
+	Show the timecode on the device display	Rodyti laiko kodą įrenginio ekrane
+	This profile does not say how to show a timecode, so the switch has no effect.	Šiame profilyje nenurodyta, kaip rodyti laiko kodą, todėl jungiklis neturi poveikio.
+	The template must start with F0, end with F7 and contain exactly one TC marker.	Šablonas turi prasidėti F0, baigtis F7 ir turėti lygiai vieną TC žymeklį.
+	Digits	Skaitmenys
+	OSC remote control	OSC nuotolinis valdymas
+	Allow other computers	Leisti kitus kompiuterius
+	Allowed senders (one IP address per line)	Leidžiami siuntėjai (vienas IP adresas eilutėje)
+	Other computers can control CFA4 only from the addresses listed here. Leave it off unless you trust your network.	Kiti kompiuteriai gali valdyti CFA4 tik iš čia išvardytų adresų. Palikite išjungtą, jei nepasitikite savo tinklu.
+	OSC on {address}: {messages} messages, {rejected} rejected, {malformed} malformed	OSC adresu {address}: {messages} pranešimų, {rejected} atmesta, {malformed} sugadinta
 	This codec cannot go into the chosen container.	Šio kodeko negalima įdėti į pasirinktą konteinerį.
 	This container is not supported for copying.	Šis konteineris kopijuojant nepalaikomas.
 	This cut point cannot be copied without re-encoding.	Šio kirpimo taško negalima nukopijuoti be perkodavimo.
@@ -7035,3 +7083,526 @@ export.summary	Low	žema
 	Get Camera	Gauti kamerą
 	Set Camera	Nustatyti kamerą
 	Delete Camera	Ištrinti kamerą
+	Stopped with the engine	Sustabdyta kartu su varikliu
+	No finished tasks yet.	Baigtų užduočių dar nėra.
+	{n} unreadable records left out	Praleista neįskaitomų įrašų: {n}
+	Low priority	Žemas prioritetas
+	High priority	Aukštas prioritetas
+	Move earlier in the queue	Perkelti eilėje į priekį
+	Move later in the queue	Perkelti eilėje atgal
+# CFA4-DIGITAL-DRAWING-001 D2: live pen test
+	Draw here with the pen to test it.	Išbandykite rašikliu čia nupiešdami.
+	Copy the report	Kopijuoti ataskaitą
+# CFA4-DIGITAL-DRAWING-001 D6: manual setup guide
+	Manual setup. CFA4 runs none of these commands.	Rankinis nustatymas. CFA4 nevykdo nė vienos iš šių komandų.
+	Install preview (not run)	Diegimo peržiūra (nevykdoma)
+	Undo preview (not run)	Atšaukimo peržiūra (nevykdoma)
+	Humanoid profile	Humanoido profilis
+	Profile:	Profilis:
+	Technical animation check, not a medical or biomechanical assessment.	Techninis animacijos patikrinimas, o ne medicininis ar biomechaninis įvertinimas.
+	Facing:	Kryptis į priekį:
+	Left/right length difference (%):	Kairės ir dešinės ilgio skirtumas (%):
+	Ignored bend (degrees):	Nepaisomas sulenkimas (laipsniais):
+	Bone roles:	Kaulų vaidmenys:
+	RP 2046-2 Protected Aspect Ratios	RP 2046-2 Apsaugoti vaizdo formatai
+	Paint	Piešimas
+	Add Paint Stroke	Pridėti teptuko potėpį
+	Remove Paint Stroke	Pašalinti teptuko potėpį
+	Change Paint Stroke	Keisti teptuko potėpį
+	Clear Paint Strokes	Išvalyti teptuko potėpius
+	List Paint Strokes	Išvardyti teptuko potėpius
+	Camera controls…	Kameros valdikliai…
+	Camera controls	Kameros valdikliai
+	Reset to Defaults	Atkurti numatytąsias reikšmes
+	Restore when the camera is reconnected	Atkurti, kai kamera vėl prijungiama
+	This camera has no controls.	Ši kamera neturi valdiklių.
+	No camera found.	Kamera nerasta.
+	Remove the camera profile {name}?	Pašalinti kameros profilį {name}?
+	Some values were not applied:	Kai kurios reikšmės nebuvo pritaikytos:
+	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Sistemos nurodytos kameros ir įrašymo plokštės bei prijungtos kamerų kortelės. CFA4 čia nieko neįrašo.
+	Build Explainer Video	Sukurti aiškinamąjį vaizdo įrašą
+	Update Explainer Video	Atnaujinti aiškinamąjį vaizdo įrašą
+	Cancel Explainer Video	Atšaukti aiškinamąjį vaizdo įrašą
+	Explainer Build	Aiškinamojo vaizdo įrašo kūrimas
+	Explainer Update	Aiškinamojo vaizdo įrašo atnaujinimas
+	Explainer Script	Aiškinamojo vaizdo įrašo scenarijus
+	Update	Atnaujinti
+	Build	Sukurti
+	Explainer video scenes: {count}	Aiškinamojo vaizdo įrašo scenos: {count}
+	Caption styles	Subtitrų stiliai
+	Line spacing	Eilučių tarpai
+	Margin	Paraštė
+	Outline	Kontūras
+	Database setup	Duomenų bazės nustatymas
+	Don't ask again	Daugiau neklausti
+	Install and set up	Įdiegti ir nustatyti
+	Not now	Ne dabar
+	Set up	Nustatyti
+	The task queue and the AI features need a PostgreSQL database, which is not installed on this computer. Editing, playback and saving work without it.	Užduočių eilei ir DI funkcijoms reikia PostgreSQL duomenų bazės, kurios šiame kompiuteryje nėra. Montavimas, atkūrimas ir įrašymas veikia ir be jos.
+	The task queue and the AI features need the CFA4 database cluster, which is not set up for you yet. Editing, playback and saving work without it.	Užduočių eilei ir DI funkcijoms reikia CFA4 duomenų bazės klasterio, kuris dar nenustatytas jums. Montavimas, atkūrimas ir įrašymas veikia ir be jo.
+	These commands run as administrator, only after you approve this plan and enter your password:	Šios komandos vykdomos kaip administratorius, tik jums patvirtinus šį planą ir įvedus slaptažodį:
+	PostgreSQL older than 18 is installed. CFA4 does not change or upgrade it, so the task queue and the AI features stay off. Editing is not affected.	Įdiegta senesnė nei 18 PostgreSQL versija. CFA4 jos nekeičia ir neatnaujina, todėl užduočių eilė ir DI funkcijos lieka išjungtos. Montavimui tai įtakos neturi.
+	This caption track was changed by someone else after you loaded it. Your change was not applied.	Šį subtitrų takelį kažkas kitas pakeitė, kai jį įkėlėte. Jūsų pakeitimas nebuvo pritaikytas.
+	Camera control is not available in this package.	Kameros valdymas šiame pakete neprieinamas.
+# CFA4-CREATIVE-AI-WORKFLOW-001: studios
+	The studio {name} could not be loaded: {error}	Nepavyko įkelti studijos {name}: {error}
+	Audio Input	Garso įvestis
+	Audio Output	Garso išvestis
+# DCP validation: the KDM rules (CFA4-DCP-VALIDATION-001 20, DCP-32)
+	The KDM is well-formed and names a composition, a validity window and keys (ST 430-1 section 6.3)	KDM tinkamai sudarytas ir nurodo kompoziciją, galiojimo laikotarpį ir raktus (ST 430-1 skyrius 6.3)
+	The KDM signature verifies and covers both authenticated parts (ST 430-1 section 8, ST 430-3)	KDM parašas patikrinamas ir apima abi autentifikuotas dalis (ST 430-1 skyrius 8, ST 430-3)
+	The KDM validity window contains the time of the check (ST 430-1 sections 6.3.7 and 6.3.8)	KDM galiojimo laikotarpis apima patikros momentą (ST 430-1 skyriai 6.3.7 ir 6.3.8)
+	The KDM is for a composition of the package (ST 430-1 section 6.3.3)	KDM skirtas paketo kompozicijai (ST 430-1 skyrius 6.3.3)
+	The KDM has a key for every encrypted track file of its composition (ST 430-1 section 6.3.9)	KDM turi raktą kiekvienam savo kompozicijos užšifruotam takelio failui (ST 430-1 skyrius 6.3.9)
+	The KDM recipient is the given target certificate (ST 430-1 section 6.3.2)	KDM gavėjas yra nurodytas tikslinio įrenginio sertifikatas (ST 430-1 skyrius 6.3.2)
+	The KDM has no key its composition does not use (ST 430-1 section 6.3.9)	KDM neturi rakto, kurio jo kompozicija nenaudoja (ST 430-1 skyrius 6.3.9)
+	KDM Delivery	KDM pristatymas
+	Layers are blended in linear light, so soft edges and half-transparent layers can differ from the drawing program. Import merged to match the file exactly.	Sluoksniai maišomi tiesinėje šviesoje, todėl minkšti kraštai ir pusiau skaidrūs sluoksniai gali skirtis nuo piešimo programos. Kad tiksliai atitiktų failą, importuokite sujungtą.
+	The file stores no merged picture: it was built from the layers.	Faile nėra sujungto vaizdo: jis sukurtas iš sluoksnių.
+	16 bits per channel were reduced to 8.	16 bitų kanalui sumažinta iki 8.
+	Text came in as pixels and cannot be edited.	Tekstas perkeltas kaip pikseliai ir jo redaguoti negalima.
+	A smart object came in as its stored pixels.	Išmanusis objektas perkeltas su išsaugotais pikseliais.
+	Layer effects were left out.	Sluoksnio efektai praleisti.
+	A vector mask was left out.	Vektorinė kaukė praleista.
+	An adjustment or fill layer was left out.	Koregavimo arba užpildo sluoksnis praleistas.
+	Layer data that is not understood was skipped.	Nesuprantami sluoksnio duomenys praleisti.
+	A clipping mask was applied to the layer's transparency; moving the layer moves it away from its base.	Apkarpymo kaukė pritaikyta sluoksnio skaidrumui; perkeliant sluoksnį jis atsiskiria nuo pagrindo.
+	Clipping to a group is not supported: the layer was imported unclipped.	Apkarpymas pagal grupę nepalaikomas: sluoksnis importuotas neapkarpytas.
+	The svg:plus mode was imported as Linear Dodge (Add), which only approximates it.	Režimas svg:plus importuotas kaip Linear Dodge (Add), kuris jį tik apytiksliai atitinka.
+	The blend mode is not supported and was imported as Normal.	Maišymo režimas nepalaikomas ir importuotas kaip Normal.
+	A pass-through group with less than full opacity can look different.	Praleidžianti grupė su mažesniu nei visu nepermatomumu gali atrodyti kitaip.
+	An empty layer was left out.	Tuščias sluoksnis praleistas.
+	Music Score	Muzikos partitūra
+	New Score	Nauja partitūra
+	Add Track	Pridėti takelį
+	Remove Track	Šalinti takelį
+	Piano Roll	Pianino ritinys
+	Sheet Music	Natų lapas
+	Quantize	Kvantuoti
+	Transpose Up	Transponuoti aukštyn
+	Transpose Down	Transponuoti žemyn
+	This sequence has no score.	Ši seka neturi partitūros.
+	MIDI and MusicXML files	MIDI ir MusicXML failai
+	Use for AI tasks	Naudoti DI užduotims
+	This card drives the display, so a large AI task can make it stutter.	Ši plokštė valdo ekraną, todėl didelė DI užduotis gali sukelti trūkčiojimą.
+	CFA4 cannot tell whether this card drives a display, so it is treated as if it did.	CFA4 negali nustatyti, ar ši plokštė valdo ekraną, todėl su ja elgiamasi taip, lyg valdytų.
+	CFA4 cannot read this card’s memory size or address, so it cannot be set for AI tasks.	CFA4 negali nuskaityti šios plokštės atminties dydžio ar adreso, todėl jos negalima nustatyti DI užduotims.
+	CFA4 lists the GPUs and NPUs the system reports and changes nothing on the system; “Use for AI tasks” is a setting of CFA4 only. Every job also runs on the CPU when no accelerator can take it.	CFA4 išvardija sistemos pranešamus GPU ir NPU ir nieko nekeičia sistemoje; „Naudoti DI užduotims“ yra tik CFA4 nustatymas. Kiekvienas darbas vykdomas ir procesoriuje, kai jo negali perimti joks spartintuvas.
+	Automatic Switching…	Automatinis perjungimas…
+	Automatic Switching	Automatinis perjungimas
+	Separate microphones	Atskiri mikrofonai
+	Transcript speakers (less accurate)	Kalbėtojai iš transkripcijos (mažiau tikslu)
+	Wide camera:	Bendro plano kamera:
+	Shortest shot (s):	Trumpiausias kadras (s):
+	Cut before speech (s):	Pjūvis prieš kalbą (s):
+	Not a microphone	Ne mikrofonas
+	No camera	Be kameros
+	None (keep the shot)	Nėra (palikti kadrą)
+	The multi-camera source has no transcript with speakers.	Kelių kamerų šaltinis neturi transkripcijos su kalbėtojais.
+	Starts on {camera}	Pradedama nuo {camera}
+	No cuts: nobody speaks long enough to switch.	Pjūvių nėra: niekas nekalba pakankamai ilgai, kad būtų perjungta.
+	{n} cut(s)	{n} pjūvis(-iai)
+# AC-16 (CFA4-MAGNITUDE-RUNTIME-ADOPTION-001): translated runtime error sentences
+	The local inference runtime is not installed.	Vietinė išvadų vykdymo aplinka neįdiegta.
+	The local inference runtime is not running. Turn it on first.	Vietinė išvadų vykdymo aplinka neveikia. Pirmiausia ją įjunkite.
+	Confirm the expert-use warning first.	Pirmiausia patvirtinkite įspėjimą apie naudojimą ekspertams.
+	The inference engine did not answer or has stopped. Turn the runtime off and on again.	Išvadų variklis neatsakė arba sustojo. Išjunkite vykdymo aplinką ir vėl ją įjunkite.
+	The runtime does not support this model or this engine version.	Vykdymo aplinka nepalaiko šio modelio ar šios variklio versijos.
+	The model files are missing or have changed. Check the model in the Model Manager.	Modelio failų nėra arba jie pasikeitė. Patikrinkite modelį Modelių tvarkytuvėje.
+	The license of this model has not been accepted yet. Accept it in the Model Manager.	Šio modelio licencija dar nepriimta. Priimkite ją Modelių tvarkytuvėje.
+	There is not enough memory, or the device is busy or unavailable. Try again later or choose a smaller model.	Nepakanka atminties arba įrenginys užimtas ar nepasiekiamas. Pabandykite vėliau arba pasirinkite mažesnį modelį.
+	The security policy refused the request.	Saugumo politika atmetė užklausą.
+	The runtime could not complete the request. The details are in the diagnostics export.	Vykdymo aplinka negalėjo užbaigti užklausos. Išsami informacija pateikta diagnostikos eksporte.
+	Arrow	Rodyklė
+	Straight	Tiesi
+	Elbow	Kampinė
+	Line Width	Linijos storis
+	Start Cap	Pradžios antgalis
+	End Cap	Pabaigos antgalis
+	Route	Maršrutas
+	New Arrow	Nauja rodyklė
+	Connect Line	Prijungti liniją
+	Disconnect Line	Atjungti liniją
+# CFA4-HUMANIZER-001
+	Accept	Priimti
+	Added: {kind} “{value}”	Pridėta: {kind} „{value}“
+	Check rewrite	Tikrinti perrašytą tekstą
+	Formal and informal address are mixed	Sumaišyti kreipiniai „tu“ ir „jūs“
+	Humanizer	Teksto sužmogintojas
+	Long sentences: {words} words on average	Ilgi sakiniai: vidutiniškai {words} žodž.
+	Missing or changed: {kind} “{value}”	Trūksta arba pakeista: {kind} „{value}“
+	No style hints	Stiliaus pastabų nėra
+	Nothing protected changed	Niekas, kas apsaugota, nepakeista
+	Number	Skaičius
+	Original	Originalas
+	Pasted text	Įklijuotas tekstas
+	Protected content	Apsaugotas turinys
+	Quotation	Citata
+	Rewrite	Perrašytas tekstas
+	Rewrite applied	Perrašytas tekstas pritaikytas
+	Stock phrase: “{phrase}”	Nuvalkiota frazė: „{phrase}“
+	Style hints	Stiliaus pastabos
+	Term	Terminas
+	Text to Speech script	Teksto įgarsinimo scenarijus
+	Tidy up	Sutvarkyti
+	{count} sentences start with “{word}”	Sakinių, prasidedančių žodžiu „{word}“: {count}
+	Blocked: not permitted	Užblokuota: neleidžiama
+	Blocked: worker missing	Užblokuota: trūksta darbinio proceso
+	Compress	Suspausti
+	Compression job {job} started	Suspaudimo užduotis {job} pradėta
+	GPU features, comma separated	GPU funkcijos, atskirtos kableliais
+	Manifest file	Manifesto failas
+	Missing GPU features: {features}	Trūkstamos GPU funkcijos: {features}
+	Not valid: {count} problems	Netinkama: {count} problemų
+	Other	Kita
+	Scratch directory	Darbinis aplankas
+	Source files, comma separated	Šaltinio failai, atskirti kableliais
+	Store directory	Saugyklos aplankas
+	Supported	Palaikoma
+	Supported with limitations	Palaikoma su apribojimais
+	Template manifest	Šablono manifestas
+	Texture Compression…	Tekstūrų suspaudimas…
+	Valid: {files} files checked	Tinkama: patikrinta failų: {files}
+	H.266/VVC software encoding (VVenC)	H.266/VVC programinis kodavimas (VVenC)
+	Import notes	Importavimo pastabos
+	Export notes	Eksportavimo pastabos
+	Caption files	Subtitrų failai
+	No camera parallax: using the Subspace Warp	Nėra kameros paralaksės: naudojamas Subspace Warp
+	No camera pose found: using the Subspace Warp	Kameros padėtis nerasta: naudojamas Subspace Warp
+	Shows the 3-D Camera effect that was rendered last.	Rodo paskutinį atvaizduotą 3D kameros efektą.
+	Do not change	Nekeisti
+# CFA4-DCP-VALIDATION-001 DCP-33 (KDM in the Qt panel)
+	KDM…	KDM…
+	Target certificate…	Tikslinis sertifikatas…
+	Choose the KDM files	Pasirinkite KDM failus
+	KDM files (*.xml);;All files (*)	KDM failai (*.xml);;Visi failai (*)
+	Choose the target device certificate	Pasirinkite tikslinio įrenginio sertifikatą
+	Certificates (*.pem *.crt *.cer *.der);;All files (*)	Sertifikatai (*.pem *.crt *.cer *.der);;Visi failai (*)
+	No KDM selected	KDM nepasirinktas
+	KDM files: {n}	KDM failai: {n}
+	Target certificate: {name}	Tikslinis sertifikatas: {name}
+	KDM checks	KDM patikros
+	All KDMs	Visi KDM
+	Choose Instrument…	Instrumentas…
+	Built-in synthesizer	Įtaisytasis sintezatorius
+	Preset number	Išankstinės nuostatos numeris
+	Render Audio…	Atvaizduoti garsą…
+	Export PDF…	Eksportuoti PDF…
+	Instrument files	Instrumentų failai
+	PDF saved: {path}	PDF įrašytas: {path}
+	Could not write the PDF file.	Nepavyko įrašyti PDF failo.
+	Time (s)	Laikas (s)
+	Musical Note	Muzikinė nata
+	Key Velocity	Paspaudimo jėga
+	Controller	Valdiklis
+	Pitch Bend	Tono lenkimas
+	Aftertouch	Papildomas spaudimas
+	Controller number	Valdiklio numeris
+	Delete Event	Šalinti įvykį
+	Humanize	Sužmoginti
+	Event List	Įvykių sąrašas
+	Record MIDI	Įrašyti MIDI
+	Stop Recording	Stabdyti įrašymą
+	Bar number	Takto numeris
+	Beat number	Dūžio numeris
+	Add at Playhead	Pridėti ties atkūrimo žymekliu
+	Move to Playhead	Perkelti ties atkūrimo žymekliu
+	Remove Hit Point	Pašalinti sinchronizacijos tašką
+	Align Tempo	Sulygiuoti tempą
+	Bar {bar}, beat {beat}: {seconds} s	{bar} taktas, {beat} dūžis: {seconds} s
+	Explainers	Aiškinamieji
+	Explainer – Process	Paaiškinimas – procesas
+	Explainer – Comparison	Paaiškinimas – palyginimas
+	Explainer – Timeline	Paaiškinimas – laiko juosta
+	Explainer – Big Number	Paaiškinimas – didelis skaičius
+	Explainer – List	Paaiškinimas – sąrašas
+	Explainer – Architecture	Paaiškinimas – architektūra
+	Three to six steps joined by arrows.	Nuo trijų iki šešių rodyklėmis sujungtų žingsnių.
+	Two sides with a heading and three points each.	Dvi pusės su antrašte ir trimis punktais.
+	Up to five dated events down a line.	Iki penkių datuotų įvykių išilgai linijos.
+	A large figure with a heading and an explanation.	Didelis skaičius su antrašte ir paaiškinimu.
+	Up to five points that can appear one by one.	Iki penkių punktų, galinčių pasirodyti po vieną.
+	Four boxes joined by connectors that follow them.	Keturi langeliai, sujungti juos sekančiomis jungtimis.
+	Step {n}	Žingsnis {n}
+	Show Step {n}	Rodyti žingsnį {n}
+	Event {n}	Įvykis {n}
+	Show Event {n}	Rodyti įvykį {n}
+	Point {n}	Punktas {n}
+	Show Point {n}	Rodyti punktą {n}
+	Box {n}	Langelis {n}
+	Show Box {n}	Rodyti langelį {n}
+	Left Heading	Kairioji antraštė
+	Right Heading	Dešinioji antraštė
+	Left Point {n}	Kairysis punktas {n}
+	Right Point {n}	Dešinysis punktas {n}
+	Number Color	Skaičiaus spalva
+	Caption	Antraštė po vaizdu
+	Import layered image	Importuoti sluoksniuotą vaizdą
+	{name} has several layers. How should it be imported?	{name} turi kelis sluoksnius. Kaip jį importuoti?
+	As layers	Kaip sluoksnius
+	Spatial Analysis	Erdvinė analizė
+	Objects	Objektai
+	Motion and Events	Judesys ir įvykiai
+	Object Boxes	Objektų rėmeliai
+	There are no tracked objects in this project.	Šiame projekte nėra sekamų objektų.
+	No class	Be klasės
+	Zones	Zonos
+	Draw Zone	Piešti zoną
+	Draw Line	Piešti liniją
+	Click the corners on the Program monitor. Enter closes the zone, Esc cancels.	Spustelėkite kampus programos monitoriuje. „Enter“ uždaro zoną, „Esc“ atšaukia.
+	Click the two ends on the Program monitor. Esc cancels.	Spustelėkite abu galus programos monitoriuje. „Esc“ atšaukia.
+	Shortest stay that is listed	Trumpiausias rodomas buvimas
+	Enters	Įeina
+	Leaves	Išeina
+	Stays	Būna
+	Crosses	Kerta
+	The sequence changed since this analysis. Analyze again.	Po šios analizės seka pasikeitė. Analizuokite iš naujo.
+	Set Zone	Nustatyti zoną
+	Remove Zone	Pašalinti zoną
+	List Zones	Išvardyti zonas
+	Set Spatial Overlay	Nustatyti erdvinę perdangą
+	Add Zone	Pridėti zoną
+	Change Zone	Keisti zoną
+	DVD titles	DVD pavadinimai
+	Tick the sequences to write as further titles of the DVD	Pažymėkite sekas, kurios bus įrašytos kaip papildomi DVD pavadinimai
+	HDR Vivid Analysis…	HDR Vivid analizė…
+	HDR Vivid Analysis	HDR Vivid analizė
+	Sidecar file:	Palydimasis failas:
+	Frames to average:	Vidurkinami kadrai:
+	An HDR picture track file and its composition signal HDR the same way (DCI HDR Addendum 1.2.2 section 7.2)	HDR vaizdo takelio failas ir jo kompozicija HDR žymi vienodai (DCI HDR Addendum 1.2.2, 7.2 skyrius)
+	An HDR picture keeps the edit rates, size and codestream sizes of the DCI HDR Addendum 1.2.2 (tables 2, 3 and 5)	HDR vaizdas laikosi DCI HDR Addendum 1.2.2 kadrų dažnių, dydžio ir kodo srauto dydžių (2, 3 ir 5 lentelės)
+	A P-HFR picture track file (ISDCF 2012) is recognised and its rates are checked; it is not written	P-HFR vaizdo takelio failas (ISDCF 2012) atpažįstamas ir jo dažniai tikrinami; jis nerašomas
+	Relations	Ryšiai
+	Trajectories	Judėjimo trajektorijos
+	Appears	Pasirodo
+	Disappears	Dingsta
+	Stops	Sustoja
+	Gets closer to	Artėja prie
+	Stands still	Stovi vietoje
+	Moves steadily	Juda tolygiai
+	Speeds up	Greitėja
+	Slows down	Lėtėja
+	Turns	Suka
+	Left of	Kairėje nuo
+	Right of	Dešinėje nuo
+	Overlaps	Persidengia su
+	Moves away from	Tolsta nuo
+	Add Markers	Pridėti žymeklius
+	These may be the same object, hidden for a while:	Tai gali būti tas pats kurį laiką paslėptas objektas:
+	Join Objects	Sujungti objektus
+	Motion on the picture: the movement of the camera is included.	Judėjimas vaizde: kameros judėjimas įskaičiuotas.
+	Too many objects to compare with each other. Analyze fewer at once.	Per daug objektų palyginti tarpusavyje. Analizuokite mažiau vienu metu.
+	Analyze the tracked objects to see results here.	Išanalizuokite sekamus objektus, kad čia matytumėte rezultatus.
+	Nothing was found.	Nieko nerasta.
+	{shown} of {total} results	{shown} iš {total} rezultatų
+	Analyze Tracked Objects	Analizuoti sekamus objektus
+	Spatial Analysis Results	Erdvinės analizės rezultatai
+	Apply Spatial Findings	Taikyti erdvinius rezultatus
+	Add Spatial Markers	Pridėti erdvinius žymeklius
+# VVC-07d: the restricted codecs package in Settings ▸ Media Backends (CFA4-VVC-PLAN-001, 14.1)
+	H.266/VVC decoding (VVdeC)	H.266/VVC dekodavimas (VVdeC)
+	H.266/VVC decoding (separate process)	H.266/VVC dekodavimas (atskiras procesas)
+	The installed restricted codecs package ({extras}) does not match CFA4 ({base}). Update both together: {command}	Įdiegtas ribotų kodekų paketas ({extras}) neatitinka CFA4 ({base}). Atnaujinkite abu kartu: {command}
+	Narration script	Pasakojimo tekstas
+	Plan delivery	Planuoti skaitymą
+	Phrase	Frazė
+	Length scale	Trukmės daugiklis
+	Pause in milliseconds	Pauzė (ms)
+	Pronunciations, one per line: written = spoken	Tarimas, po vieną eilutėje: parašyta = tariama
+	Target length (seconds)	Siekiama trukmė (sekundėmis)
+	Fit length	Pritaikyti trukmę
+	Save take	Įrašyti variantą
+	Send to Text to Speech	Siųsti į teksto įgarsinimą
+	The length fits	Trukmė tinka
+	Tempo adjusted to the length	Tempas pritaikytas trukmei
+	A shorter text is needed	Reikia trumpesnio teksto
+	A longer text is needed	Reikia ilgesnio teksto
+	Length scale and pause must be numbers	Trukmės daugiklis ir pauzė turi būti skaičiai
+	{verdict}: {seconds} seconds	{verdict}: {seconds} s
+	Saved take {n}	Variantas {n}
+	Sign language video is on channel 15 with the SLVS label, a valid block header and the Sign Language Video metadata of the composition (RDD 52 section 10.3.3 and Annex A, ISDCF Doc 13)	Gestų kalbos vaizdas yra 15 kanale su SLVS žyma, tinkama bloko antrašte ir kompozicijos metaduomenimis Sign Language Video (RDD 52 10.3.3 skyrius ir A priedas, ISDCF Doc 13)
+	3D Reconstruction	3D rekonstrukcija
+	Check Dataset…	Tikrinti duomenų rinkinį…
+	Choose the folder of a COLMAP dataset.	Pasirinkite COLMAP duomenų rinkinio aplanką.
+	Starting a reconstruction is not available yet.	Rekonstrukcijos dar negalima pradėti.
+	Import Result…	Importuoti rezultatą…
+	There are no reconstructions in this project.	Šiame projekte nėra rekonstrukcijų.
+	There is no 3D preview yet.	3D peržiūros dar nėra.
+	COLMAP dataset folder	COLMAP duomenų rinkinio aplankas
+	Reconstruction result folder	Rekonstrukcijos rezultato aplankas
+	{images} images, {cameras} cameras, {points} points	{images} vaizdų, {cameras} kamerų, {points} taškų
+	Expected time: not measured	Numatoma trukmė: neišmatuota
+	Gaussian points: {n}	Gauso taškai: {n}
+	Files are missing	Trūksta failų
+	The size of the scene is not known.	Scenos dydis nežinomas.
+	Check Reconstruction Dataset	Tikrinti rekonstrukcijos duomenų rinkinį
+	Import Reconstruction	Importuoti rekonstrukciją
+	List Reconstructions	Rodyti rekonstrukcijas
+# CFA4-FFMPEG-9.1-001 P7 (R15): the texts of the launcher entries, the software-centre metadata and the polkit prompt (packaging/linux/l10n_entries.py)
+	Video Editor	Vaizdo redaktorius
+	Linux video editor under development	Kuriamas „Linux“ vaizdo redaktorius
+	video;editor;film;timeline;color;grading;nle;	vaizdo įrašas;redaktorius;filmas;laiko juosta;spalva;korekcija;nle;
+	short;vertical;reels;shorts;tiktok;clip;video;	trumpas;vertikalus;reels;shorts;tiktok;klipas;vaizdo įrašas;
+	video;video editor;timeline;color grading;nle;	vaizdo įrašas;vaizdo redaktorius;laiko juosta;spalvų korekcija;nle;
+	CFA4 is a native video editor under development for Ubuntu 26.04 on AMD64 systems. It provides a timeline editing interface, local media import and export, and tools for working with picture and sound. The application is developed separately from its upstream parent, and this development build is not yet approved for general release.	CFA4 yra kuriamas Ubuntu 26.04 skirtas gimtasis vaizdo redaktorius AMD64 sistemoms. Jis siūlo montavimo sąsają su laiko juosta, vietinį medijos importą ir eksportą bei įrankius darbui su vaizdu ir garsu. Programa kuriama atskirai nuo pirminio projekto, o ši kūrimo versija dar nepatvirtinta bendram išleidimui.
+	Change system settings for CFA4 (GPU access, VA-API drivers, the udev rule of control surface decks, optional encrypted secret vault, the PostgreSQL server of the task queue and the AI features)	Keisti CFA4 sistemos nustatymus (prieiga prie GPU, VA-API tvarkyklės, valdymo pultų udev taisyklė, pasirenkama šifruota paslapčių saugykla, užduočių eilės PostgreSQL serveris ir dirbtinio intelekto funkcijos)
+	CFA4 needs your password to apply the change you approved	CFA4 reikia jūsų slaptažodžio, kad pritaikytų jūsų patvirtintą pakeitimą
+	CFA4 Quick Clip	CFA4 Greitasis klipas
+# CFA4-VFX-001 E5a: particle air resistance (machine translation, not reviewed by a native speaker)
+	Air Resistance	Oro pasipriešinimas
+	Check narration	Tikrinti pasakojimą
+	The sequence has no narration clips	Sekoje nėra pasakojimo klipų
+	Narration {n}	Pasakojimas {n}
+	Partly	Iš dalies
+	Differs	Skiriasi
+	Cannot be checked	Neįmanoma patikrinti
+	Captions and speech	Subtitrai ir kalba
+	Speech length	Kalbos trukmė
+	Protected content in the audio	Saugomas turinys garse
+	Character voice	Veikėjo balsas
+	Audio and picture offset	Garso ir vaizdo poslinkis
+	The voice gave no word times	Balsas nepateikė žodžių laikų
+	There are no captions over the narration	Virš pasakojimo nėra subtitrų
+	The captions and the speech say different words	Subtitruose ir kalboje skirtingi žodžiai
+	A caption starts more than 200 ms from its speech	Subtitras prasideda daugiau nei 200 ms nuo savo kalbos
+	The captions follow the speech	Subtitrai atitinka kalbą
+	The speech is within 5% of the target length	Kalba nuo siekiamos trukmės skiriasi ne daugiau kaip 5 %
+	The speech misses the target length by more than 5%	Kalba nuo siekiamos trukmės skiriasi daugiau kaip 5 %
+	No target length was given	Siekiama trukmė nenurodyta
+	The narration audio has no transcript	Pasakojimo garsas neturi transkripcijos
+	Some protected content was not recognised in the audio	Dalis saugomo turinio garse neatpažinta
+	The protected content is recognised in the audio	Saugomas turinys garse atpažįstamas
+	There are no character voice profiles	Nėra veikėjų balso profilių
+	Audio and picture offset needs a person to review it	Garso ir vaizdo poslinkį turi įvertinti žmogus
+	Explanation	Paaiškinimas
+
+# CFA4-THREEJS-PLAN-001 G2: scene3d command labels
+	3D Scene Snapshot	3D scenos momentinė kopija
+	Evaluate 3D Scene	Įvertinti 3D sceną
+	Set Virtual Camera	Nustatyti virtualią kamerą
+	Remove Virtual Camera	Pašalinti virtualią kamerą
+	Set 3D Light	Nustatyti 3D šviesą
+	Remove 3D Light	Pašalinti 3D šviesą
+	Set 3D Scene Node	Nustatyti 3D scenos mazgą
+	Remove 3D Scene Node	Pašalinti 3D scenos mazgą
+	Add 3D Animation Track	Pridėti 3D animacijos takelį
+	Set 3D Keyframe	Nustatyti 3D rakto kadrą
+	Remove 3D Keyframe	Pašalinti 3D rakto kadrą
+	Set 3D Viewport State	Nustatyti 3D rodinio būseną
+	Set 3D Selection	Nustatyti 3D žymėjimą
+# CFA4-VFX-001 E5b: particle floor collision (machine translation, not reviewed by a native speaker)
+	Collide with Floor	Susidurti su grindimis
+	Floor Position	Grindų padėtis
+	Bounciness	Tamprumas
+	Friction	Trintis
+	This camera has no permanent identifier; its device number can change.	Ši kamera neturi nuolatinio identifikatoriaus; įrenginio numeris gali pasikeisti.
+# CFA4-VFX-001 E9: Minimax effect (machine translation, not reviewed by a native speaker)
+	Minimax	Minimax
+	Minimum then Maximum	Minimumas, tada maksimumas
+	Maximum then Minimum	Maksimumas, tada minimumas
+	Color and Alpha	Spalva ir alfa
+	Picture (lip sync)	Vaizdas (lūpų sinchronizacija)
+	Lip sync is not available yet	Lūpų sinchronizacija dar negalima
+	AI service: compute capability {version}	DI paslauga: skaičiavimo galimybės {version}
+	Activate Skill	Aktyvuoti skill
+	Deactivate Skill	Išjungti skill
+	Delete Skill	Ištrinti skill
+	Evaluate Skill Gate	Įvertinti skill kokybės vartus
+	Import Skill…	Importuoti skill…
+	Install Skill into Harness	Įdiegti skill į harness
+	Uninstall Skill from Harness	Pašalinti skill iš harness
+	List Skills	Rodyti skill sąrašą
+	Quarantine Skill	Pateikti skill į karantiną
+	Release Skill from Quarantine	Išimti skill iš karantino
+	Scan Skill for Security Issues	Tikrinti skill saugumą
+	Skill Report	Skill ataskaita
+	Skill State	Įgūdžio būsena
+	Validate Skill	Patikrinti skill
+	Quarantined	Karantine
+skills.error	AUDIT_UNAVAILABLE	Audito žurnalo rašyti negalima, todėl veiksmo atlikti nepavyksta.
+skills.error	SCANNER_MISSING	Saugos skaitytuvas neįdiegtas; patikra nevykdyta.
+skills.error	SKILLQA_BAD_ARGUMENTS	Netinkami parametrai.
+skills.error	SKILLQA_INTERNAL	Vidinė skillo patikros klaida.
+skills.error	SKILLQA_OUTPUT_INVALID	Skillo patikros išvestis netinkama ir nepriimama.
+skills.error	SKILLQA_POLICY_INVALID	Kokybės vartų taisyklių failas netinkamas.
+skills.error	SKILLQA_REVIEW_INVALID	Peržiūros sertifikatas netinkamas.
+skills.error	SKILLQA_TIMEOUT	Skillo patikra viršijo laiko ribą.
+skills.error	SKILL_AMBIGUOUS_ID	Identifikatorius atitinka kelis skillus; nurodykite daugiau.
+skills.error	SKILL_BAD_TRANSITION	Šis veiksmas iš dabartinės būsenos neleidžiamas.
+skills.error	SKILL_BLOCKED	Kokybės vartai užblokavo skillą; jo aktyvuoti negalima.
+skills.error	SKILL_CONFIRM_REQUIRED	Veiksmui reikia aiškaus patvirtinimo.
+skills.error	SKILL_INVALID_ARCHIVE	Skillo paketas netinkamas arba neperskaitomas.
+skills.error	SKILL_IO_ERROR	Failo operacija nepavyko tvarkant skillą.
+skills.error	SKILL_LIMIT_EXCEEDED	Skillas viršija leidžiamą dydį arba failų skaičių.
+skills.error	SKILL_NOT_FOUND	Skillas nerastas.
+skills.error	SKILL_PATH_ESCAPE	Skillas išeitų iš savo katalogo (draudžiamas kelias arba simbolinė nuoroda).
+skills.error	SKILL_UNKNOWN_ID	Registre nėra skillo su šiuo identifikatoriumi.
+	Files	Failai
+	Validated	Patikrinta
+	Reviewed	Peržiūrėta
+	Review queue	Peržiūros eilė
+	Released	Paleista
+	Skill Manager	Skill tvarkytuvė
+	Import File…	Importuoti failą…
+	Import Folder…	Importuoti aplanką…
+	Finding	Radinys
+	Harness	Harness
+	Uninstall…	Išdiegti…
+	Installs	Įdiegimai
+	Scan	Nuskaityti
+	Evaluate gate	Įvertinti kokybės vartus
+	Deactivate	Išjungti
+	Quarantine…	Perkelti į karantiną…
+	Activate…	Aktyvinti…
+	Release…	Paleisti…
+	Release this skill from quarantine?	Paleisti šį skill iš karantino?
+	Delete this skill and its reports? This cannot be undone.	Ištrinti šį skill ir jo ataskaitas? Šio veiksmo atšaukti negalima.
+	Working…	Vykdoma…
+	No skills. Import a skill file or folder.	Skill nėra. Importuokite skill failą arba aplanką.
+	The report shows the skill as it was when the report was made; evaluating the gate makes a new one.	Ataskaita rodo, koks skill buvo ją kuriant; įvertinus vartus sukuriama nauja.
+	Changes since the previous version:	Pakeitimai nuo ankstesnės versijos:
+	Allowed tools	Leidžiami įrankiai
+	Reason for quarantine:	Karantino priežastis:
+	The gate did not pass. Give the reason for overriding it:	Vartai nepraeiti. Nurodykite, kodėl jų nepaisote:
+	Activate this skill?	Aktyvinti šį skill?
+	User folder	Naudotojo aplankas
+	Project folder	Projekto aplankas
+	Install for Claude Code into:	Įdiegti Claude Code į:
+	Skill Manager…	Skill tvarkytuvė…
+skills.error	INSTALL_NOT_APPROVED	Skill nepraėjo kokybės vartų ir negali būti įdiegtas.
+skills.error	INSTALL_TARGET_UNSUPPORTED	Šis harness neturi išbandyto diegimo kelio; palaikomas tik Claude Code skill aplankas.
+skills.error	INSTALL_EXISTS	Tokio pavadinimo skill jau įdiegtas; jis perrašomas tik aiškiai paprašius.
+skills.error	INSTALL_PATH_ESCAPE	Diegimo vieta būtų už leidžiamo skill aplanko ribų.
+skills.error	INSTALL_HASH_MISMATCH	Turinys skiriasi nuo patikrintos būsenos, veiksmas sustabdytas.
+skills.error	UNINSTALL_NOT_OURS	CFA4 šio skill neįdiegė, todėl jo nešalina.
+skills.error	SKILL_INSTALL_LEFT_BEHIND	Įdiegta kopija liko, nes ji pakeista arba jos negalima pašalinti. Patikrinkite rankiniu būdu.
+skills.error	SKILL_STILL_INSTALLED	Skill vis dar įdiegtas ir jo ištrinti negalima. Pirma išdiekite, išjunkite arba perkelkite į karantiną.
+skills.install	Dry run: would install the skill {name} into {target} ({count} files, {bytes} bytes). Nothing was written.	Bandymas: skill {name} būtų įdiegtas į {target} ({count} failų, {bytes} baitų). Nieko neįrašyta.
+skills.install	Dry run: a skill already exists at {target}; it is replaced only on explicit request.	Bandymas: {target} jau yra skill; jis pakeičiamas tik aiškiai paprašius.
+skills.install	Install the skill {name} into {target}?	Įdiegti skill {name} į {target}?
+skills.install	Installed the skill {name} into {target}.	Skill {name} įdiegtas į {target}.
+skills.install	Dry run: would remove the skill {name} from {target}. Nothing was written.	Bandymas: skill {name} būtų pašalintas iš {target}. Nieko neįrašyta.
+skills.install	Remove the skill {name} from {target}?	Pašalinti skill {name} iš {target}?
+skills.install	Removed the skill {name} from {target}.	Skill {name} pašalintas iš {target}.
+	Coverage	Aprėptis
+	Exact name	Tikslus pavadinimas
+	New executables	Nauji vykdomieji failai
+	Origin	Kilmė
+	Policy version	Taisyklių versija
+	Quality gate	Kokybės vartai
+# CFA4-BUI-ADAPTATION-001 N2: number field menu (machine translation, not reviewed by a native speaker)
+	Edit Value	Keisti reikšmę
+	Steps waiting for approval: {steps}	Patvirtinimo laukiantys žingsniai: {steps}
+	Local AI Servers	Vietiniai DI serveriai
+	Mark a server only if it runs its models on this computer. CFA4 cannot check this, and text you send to it goes there.	Pažymėkite serverį tik jei jis savo modelius vykdo šiame kompiuteryje. CFA4 to patikrinti negali, o jam siunčiamas tekstas patenka ten.
+	Models: {list}	Modeliai: {list}
+	No local server found.	Vietinis serveris nerastas.
+	Only an address on this computer is accepted, for example http://127.0.0.1:11434	Priimamas tik šio kompiuterio adresas, pavyzdžiui, http://127.0.0.1:11434
+	Runs on this computer	Veikia šiame kompiuteryje
+	Search for Local Servers	Ieškoti vietinių serverių
+	Show Models	Rodyti modelius
+	The program that talks to AI servers is not installed.	Su DI serveriais bendraujanti programa neįdiegta.
+	The request to the AI server failed.	Užklausa DI serveriui nepavyko.
+	The server asks for a key, which is not supported yet.	Serveris prašo rakto, o tai dar nepalaikoma.
+	The server does not answer.	Serveris neatsako.
+	{model} (runs in a cloud)	{model} (veikia debesyje)

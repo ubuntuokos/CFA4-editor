@@ -1,0 +1,21 @@
+{
+  "schema": "cfa4-assurance-rules-v1",
+  "rules": [
+    {
+      "id": "CAR-MEDIA-001",
+      "version": 1,
+      "title": "háttérmotort csak a cfa4-route hív (R5.2)",
+      "severity": "HIGH",
+      "required_level": "tested",
+      "source": "új"
+    },
+    {
+      "id": "CAR-MEDIA-002",
+      "version": 1,
+      "title": "média-képességstátusz érvényes",
+      "severity": "MEDIUM",
+      "required_level": "tested",
+      "source": "meglévő: f7-media-capability-status.json"
+    }
+  ]
+}

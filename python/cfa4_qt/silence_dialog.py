@@ -26,7 +26,6 @@ from PySide6.QtWidgets import (
     QCheckBox,
     QComboBox,
     QDialog,
-    QDoubleSpinBox,
     QFormLayout,
     QHBoxLayout,
     QLabel,
@@ -40,6 +39,7 @@ from PySide6.QtWidgets import (
 
 from .i18n import N_, fmt, tr
 from .timecode import TICKS_PER_SECOND
+from .interaction.spin import CalcDoubleSpinBox
 
 SCOPES = (
     ("selection", N_("Selected clips")),
@@ -114,14 +114,14 @@ class RemoveSilenceDialog(QDialog):
         self.auto_threshold.setChecked(True)
         self.auto_threshold.toggled.connect(self._auto_toggled)
         form.addRow("", self.auto_threshold)
-        self.threshold = QDoubleSpinBox()
+        self.threshold = CalcDoubleSpinBox()
         self.threshold.setObjectName("removeSilence.threshold")
         self.threshold.setRange(-120.0, 0.0)
         self.threshold.setValue(-40.0)
         self.threshold.setSuffix(" dB")
         self.threshold.setEnabled(False)
         form.addRow(tr("Threshold:"), self.threshold)
-        self.min_silence = QDoubleSpinBox()
+        self.min_silence = CalcDoubleSpinBox()
         self.min_silence.setObjectName("removeSilence.minSilence")
         self.min_silence.setRange(0.0, 3600.0)
         self.min_silence.setDecimals(2)
@@ -129,7 +129,7 @@ class RemoveSilenceDialog(QDialog):
         self.min_silence.setValue(0.5)
         self.min_silence.setSuffix(" s")
         form.addRow(tr("Minimum silence:"), self.min_silence)
-        self.padding = QDoubleSpinBox()
+        self.padding = CalcDoubleSpinBox()
         self.padding.setObjectName("removeSilence.padding")
         self.padding.setRange(0.0, 60.0)
         self.padding.setDecimals(2)

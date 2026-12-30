@@ -17,7 +17,6 @@ from PySide6.QtWidgets import (
     QCheckBox,
     QComboBox,
     QDialog,
-    QDoubleSpinBox,
     QFormLayout,
     QHBoxLayout,
     QLabel,
@@ -31,6 +30,7 @@ from ..engine import EngineClient
 from ..i18n import N_, tr
 from ..timecode import TICKS_PER_SECOND
 from .credits import format_seconds, local_number
+from ..interaction.spin import CalcDoubleSpinBox
 
 SUGGESTIONS = {
     "musicLength": N_("The whole music ({time})"),
@@ -74,7 +74,7 @@ class CreditsFitDialog(QDialog):
         self.choice_box = QVBoxLayout()
         self.custom = QRadioButton(tr("Length:"), self)
         self.custom.setObjectName("creditsFit.custom")
-        self.seconds = QDoubleSpinBox(self)
+        self.seconds = CalcDoubleSpinBox(self)
         self.seconds.setObjectName("creditsFit.seconds")
         self.seconds.setRange(0.1, 86_400.0)
         self.seconds.setDecimals(2)

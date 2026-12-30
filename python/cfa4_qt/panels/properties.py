@@ -95,6 +95,8 @@ class PropRow:
             spin = HotSpin(box, lo, hi, decimals, speed, f" {axis}" if axis else suffix)
             spin.setObjectName(f"{name}.{axis.lower()}" if axis else name)
             spin.edited.connect(lambda v, begin, i=i: self._edited(i, v, begin))
+            spin.cancelled.connect(panel.cancel_gesture)
+            spin.setAccessibleName(f"{tr(label)} {axis}".strip())
             self.spins.append(spin)
             h.addWidget(spin)
         h.addStretch(1)
@@ -142,6 +144,9 @@ class PropRow:
         for i, (spin, x) in enumerate(zip(self.spins, values, strict=False)):
             fallback = auto[i] if i < len(auto) and isinstance(auto[i], (int, float)) else 0.0
             spin.set_value(x if isinstance(x, (int, float)) else fallback)
+            default = (self.info or {}).get("default")
+            spin.set_default(default[i] if isinstance(default, list) and i < len(default) else default)
+            spin.set_animated(bool((self.info or {}).get("animated")))
         if self.add is None:
             return
         keys = [k for k in (self.info or {}).get("keyframes") or [] if isinstance(k, dict)]
@@ -187,7 +192,7 @@ class PropRow:
         if self.kind == "point":
             out = [s.value() for s in self.spins]
             out[i] = value
-        self.panel.set_param(clip, self.effect, self.param, out)
+        self.panel.set_param(clip, self.effect, self.param, out, self.spins[i].merge)
 
 
 class PropertiesPanel(QWidget):
@@ -483,15 +488,22 @@ class PropertiesPanel(QWidget):
             return int(monitor.playhead)
         return None
 
-    def set_param(self, clip: dict[str, Any], effect: str, param: str, value: Any) -> None:
+    def set_param(self, clip: dict[str, Any], effect: str, param: str, value: Any, merge: str | bool = True) -> None:
         self.ensure_effect(clip, effect)
         self._pending[(int(clip["clip"]), effect, param, self.playing_at())] = value
+        self._merge = merge
         self._send_timer.start()
 
     def new_gesture(self) -> None:
         """The next value starts its own undo step, however soon it follows the last one."""
         self.flush()
         self._new_gesture = True
+
+    def cancel_gesture(self, key: str) -> None:
+        """Esc during a drag: the unsent values are dropped and the sent ones taken back."""
+        self._send_timer.stop()
+        self._pending.clear()
+        self.command.emit("history.cancelGesture", {"key": key})
 
     def send(self, command: str, params: dict[str, Any]) -> None:
         self.flush()
@@ -502,10 +514,13 @@ class PropertiesPanel(QWidget):
         self._send_timer.stop()
         if not self._pending:
             return
-        begin = self._new_gesture or not self._last_send.isValid() or self._last_send.elapsed() > GESTURE_GAP_MS
+        merge = getattr(self, "_merge", True)
+        idle = not self._last_send.isValid() or self._last_send.elapsed() > GESTURE_GAP_MS
+        # a drag with its own key stays one step however long the pointer rests
+        begin = self._new_gesture or (merge is True and idle)
         self._new_gesture = False
         for (clip, effect, param, at), value in self._pending.items():
-            params = {"clip": clip, "effect": effect, "param": param, "value": value, "merge": True, "begin": begin}
+            params = {"clip": clip, "effect": effect, "param": param, "value": value, "merge": merge, "begin": begin}
             if at is not None:
                 params["time"] = at
             self.command.emit("effects.setParam", params)
