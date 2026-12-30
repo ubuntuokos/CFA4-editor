@@ -7701,3 +7701,23 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} rimossa da {
 	Swirl	Vortice
 	Link offset (µs)	Offset del collegamento (µs)
 	The file could not be read.	Impossibile leggere il file.
+	Compatibility Report…	Rapporto di compatibilità…
+	Save Compatibility Report	Salva rapporto di compatibilità
+	The report could not be saved: {error}	Impossibile salvare il rapporto: {error}
+	Dedicated	Dedicata
+	Integrated	Integrata
+	Display connected	Schermo collegato
+	Video memory	Memoria video
+	Compute capability	Capacità di calcolo
+	Support level	Livello di supporto
+	T0: detected only	T0: solo rilevato
+	T1: a driver starts on this device	T1: un driver si avvia su questo dispositivo
+	Driver version	Versione del driver
+	Shader precision	Precisione shader
+	Hardware encoding	Codifica hardware
+	Backends	Backend
+	JSON files (*.json)	File JSON (*.json)
+	GPU type	Tipo di GPU
+	needs an NVIDIA GPU on the proprietary driver	richiede una GPU NVIDIA con il driver proprietario
+	needs another vendor's GPU	richiede la GPU di un altro produttore
+	needs a GPU with a VA-API driver	richiede una GPU con driver VA-API

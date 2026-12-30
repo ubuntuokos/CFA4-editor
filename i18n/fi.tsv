@@ -7703,3 +7703,23 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} poistettu ko
 	Swirl	Pyörre
 	Link offset (µs)	Linkin siirtymä (µs)
 	The file could not be read.	Tiedostoa ei voitu lukea.
+	Compatibility Report…	Yhteensopivuusraportti…
+	Save Compatibility Report	Tallenna yhteensopivuusraportti
+	The report could not be saved: {error}	Raporttia ei voitu tallentaa: {error}
+	Dedicated	Erillinen
+	Integrated	Integroitu
+	Display connected	Näyttö kytketty
+	Video memory	Näyttömuisti
+	Compute capability	Laskentakyky
+	Support level	Tukitaso
+	T0: detected only	T0: vain tunnistettu
+	T1: a driver starts on this device	T1: ajuri käynnistyy tällä laitteella
+	Driver version	Ajurin versio
+	Shader precision	Varjostimen tarkkuus
+	Hardware encoding	Laitteistokoodaus
+	Backends	Taustajärjestelmät
+	JSON files (*.json)	JSON-tiedostot (*.json)
+	GPU type	GPU:n tyyppi
+	needs an NVIDIA GPU on the proprietary driver	vaatii NVIDIA-GPU:n ja valmistajan ajurin
+	needs another vendor's GPU	vaatii toisen valmistajan GPU:n
+	needs a GPU with a VA-API driver	vaatii GPU:n, jolla on VA-API-ajuri

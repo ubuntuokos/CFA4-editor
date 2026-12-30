@@ -7703,3 +7703,23 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} borttagen fr
 	Swirl	Virvel
 	Link offset (µs)	Länkoffset (µs)
 	The file could not be read.	Filen kunde inte läsas.
+	Compatibility Report…	Kompatibilitetsrapport…
+	Save Compatibility Report	Spara kompatibilitetsrapport
+	The report could not be saved: {error}	Rapporten kunde inte sparas: {error}
+	Dedicated	Dedikerat
+	Integrated	Integrerat
+	Display connected	Skärm ansluten
+	Video memory	Grafikminne
+	Compute capability	Beräkningsförmåga
+	Support level	Stödnivå
+	T0: detected only	T0: endast upptäckt
+	T1: a driver starts on this device	T1: en drivrutin startar på enheten
+	Driver version	Drivrutinsversion
+	Shader precision	Shaderprecision
+	Hardware encoding	Hårdvarukodning
+	Backends	Bakgrundssystem
+	JSON files (*.json)	JSON-filer (*.json)
+	GPU type	GPU-typ
+	needs an NVIDIA GPU on the proprietary driver	kräver en NVIDIA-GPU med den proprietära drivrutinen
+	needs another vendor's GPU	kräver en GPU från en annan tillverkare
+	needs a GPU with a VA-API driver	kräver en GPU med VA-API-drivrutin

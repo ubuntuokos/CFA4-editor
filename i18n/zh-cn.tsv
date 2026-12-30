@@ -7699,3 +7699,23 @@ skills.install	Removed the skill {name} from {target}.	已从 {target} 删除技
 	Swirl	旋涡
 	Link offset (µs)	链路偏移 (µs)
 	The file could not be read.	无法读取该文件。
+	Compatibility Report…	兼容性报告…
+	Save Compatibility Report	保存兼容性报告
+	The report could not be saved: {error}	无法保存报告：{error}
+	Dedicated	独立
+	Integrated	集成
+	Display connected	已连接显示器
+	Video memory	显存
+	Compute capability	计算能力
+	Support level	支持级别
+	T0: detected only	T0：仅检测到
+	T1: a driver starts on this device	T1：驱动可在此设备上启动
+	Driver version	驱动版本
+	Shader precision	着色器精度
+	Hardware encoding	硬件编码
+	Backends	后端
+	JSON files (*.json)	JSON 文件 (*.json)
+	GPU type	GPU 类型
+	needs an NVIDIA GPU on the proprietary driver	需要使用专有驱动的 NVIDIA GPU
+	needs another vendor's GPU	需要其他厂商的 GPU
+	needs a GPU with a VA-API driver	需要带 VA-API 驱动的 GPU

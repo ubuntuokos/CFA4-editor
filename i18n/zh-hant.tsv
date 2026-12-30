@@ -7700,3 +7700,23 @@ skills.install	Removed the skill {name} from {target}.	已從 {target} 移除技
 	Swirl	漩渦
 	Link offset (µs)	連結偏移 (µs)
 	The file could not be read.	無法讀取該檔案。
+	Compatibility Report…	相容性報告…
+	Save Compatibility Report	儲存相容性報告
+	The report could not be saved: {error}	無法儲存報告：{error}
+	Dedicated	獨立
+	Integrated	內建
+	Display connected	已連接顯示器
+	Video memory	視訊記憶體
+	Compute capability	運算能力
+	Support level	支援層級
+	T0: detected only	T0：僅偵測到
+	T1: a driver starts on this device	T1：驅動程式可在此裝置上啟動
+	Driver version	驅動程式版本
+	Shader precision	著色器精度
+	Hardware encoding	硬體編碼
+	Backends	後端
+	JSON files (*.json)	JSON 檔案 (*.json)
+	GPU type	GPU 類型
+	needs an NVIDIA GPU on the proprietary driver	需要使用專有驅動程式的 NVIDIA GPU
+	needs another vendor's GPU	需要其他廠商的 GPU
+	needs a GPU with a VA-API driver	需要具備 VA-API 驅動程式的 GPU

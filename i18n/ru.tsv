@@ -7684,3 +7684,23 @@ skills.install	Removed the skill {name} from {target}.	Скилл {name} уда�
 	Swirl	Вихрь
 	Link offset (µs)	Смещение канала (µs)
 	The file could not be read.	Не удалось прочитать файл.
+	Compatibility Report…	Отчёт о совместимости…
+	Save Compatibility Report	Сохранить отчёт о совместимости
+	The report could not be saved: {error}	Не удалось сохранить отчёт: {error}
+	Dedicated	Дискретная
+	Integrated	Встроенная
+	Display connected	Дисплей подключён
+	Video memory	Видеопамять
+	Compute capability	Вычислительные возможности
+	Support level	Уровень поддержки
+	T0: detected only	T0: только обнаружено
+	T1: a driver starts on this device	T1: на этом устройстве запускается драйвер
+	Driver version	Версия драйвера
+	Shader precision	Точность шейдеров
+	Hardware encoding	Аппаратное кодирование
+	Backends	Бэкенды
+	JSON files (*.json)	Файлы JSON (*.json)
+	GPU type	Тип GPU
+	needs an NVIDIA GPU on the proprietary driver	нужен GPU NVIDIA с проприетарным драйвером
+	needs another vendor's GPU	нужен GPU другого производителя
+	needs a GPU with a VA-API driver	нужен GPU с драйвером VA-API

@@ -7704,3 +7704,23 @@ skills.install	Removed the skill {name} from {target}.	სქილი {name} �
 	Swirl	გრიგალი
 	Link offset (µs)	ბმულის წანაცვლება (µs)
 	The file could not be read.	ფაილის წაკითხვა ვერ მოხერხდა.
+	Compatibility Report…	თავსებადობის ანგარიში…
+	Save Compatibility Report	თავსებადობის ანგარიშის შენახვა
+	The report could not be saved: {error}	ანგარიშის შენახვა ვერ მოხერხდა: {error}
+	Dedicated	დისკრეტული
+	Integrated	ინტეგრირებული
+	Display connected	ეკრანი მიერთებულია
+	Video memory	ვიდეომეხსიერება
+	Compute capability	გამოთვლითი შესაძლებლობა
+	Support level	მხარდაჭერის დონე
+	T0: detected only	T0: მხოლოდ აღმოჩენილი
+	T1: a driver starts on this device	T1: დრაივერი ეშვება ამ მოწყობილობაზე
+	Driver version	დრაივერის ვერსია
+	Shader precision	შეიდერის სიზუსტე
+	Hardware encoding	აპარატული კოდირება
+	Backends	ბექენდები
+	JSON files (*.json)	JSON ფაილები (*.json)
+	GPU type	GPU-ს ტიპი
+	needs an NVIDIA GPU on the proprietary driver	საჭიროა NVIDIA GPU მწარმოებლის დრაივერით
+	needs another vendor's GPU	საჭიროა სხვა მწარმოებლის GPU
+	needs a GPU with a VA-API driver	საჭიროა GPU VA-API დრაივერით

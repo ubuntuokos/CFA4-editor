@@ -7703,3 +7703,23 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} eemaldati as
 	Swirl	Keeris
 	Link offset (µs)	Lingi nihe (µs)
 	The file could not be read.	Faili ei õnnestunud lugeda.
+	Compatibility Report…	Ühilduvusaruanne…
+	Save Compatibility Report	Salvesta ühilduvusaruanne
+	The report could not be saved: {error}	Aruannet ei saanud salvestada: {error}
+	Dedicated	Eraldiseisev
+	Integrated	Integreeritud
+	Display connected	Ekraan ühendatud
+	Video memory	Videomälu
+	Compute capability	Arvutusvõime
+	Support level	Toe tase
+	T0: detected only	T0: ainult tuvastatud
+	T1: a driver starts on this device	T1: draiver käivitub sellel seadmel
+	Driver version	Draiveri versioon
+	Shader precision	Varjutaja täpsus
+	Hardware encoding	Riistvaraline kodeerimine
+	Backends	Taustasüsteemid
+	JSON files (*.json)	JSON-failid (*.json)
+	GPU type	GPU tüüp
+	needs an NVIDIA GPU on the proprietary driver	vajab NVIDIA GPU-d koos tootja draiveriga
+	needs another vendor's GPU	vajab teise tootja GPU-d
+	needs a GPU with a VA-API driver	vajab VA-API draiveriga GPU-d

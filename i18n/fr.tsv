@@ -7706,3 +7706,23 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} supprimé de
 	Swirl	Tourbillon
 	Link offset (µs)	Décalage de liaison (µs)
 	The file could not be read.	Le fichier n'a pas pu être lu.
+	Compatibility Report…	Rapport de compatibilité…
+	Save Compatibility Report	Enregistrer le rapport de compatibilité
+	The report could not be saved: {error}	Impossible d’enregistrer le rapport : {error}
+	Dedicated	Dédié
+	Integrated	Intégré
+	Display connected	Écran connecté
+	Video memory	Mémoire vidéo
+	Compute capability	Capacité de calcul
+	Support level	Niveau de prise en charge
+	T0: detected only	T0 : détecté seulement
+	T1: a driver starts on this device	T1 : un pilote démarre sur ce périphérique
+	Driver version	Version du pilote
+	Shader precision	Précision des shaders
+	Hardware encoding	Encodage matériel
+	Backends	Moteurs
+	JSON files (*.json)	Fichiers JSON (*.json)
+	GPU type	Type de GPU
+	needs an NVIDIA GPU on the proprietary driver	nécessite un GPU NVIDIA avec le pilote propriétaire
+	needs another vendor's GPU	nécessite un GPU d’un autre fabricant
+	needs a GPU with a VA-API driver	nécessite un GPU avec un pilote VA-API

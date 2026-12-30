@@ -880,6 +880,31 @@ impl Session {
         self.state().arrays.is_some()
     }
 }
+/// What the first CUDA device decodes in hardware, as `cuvidGetDecoderCaps` says (4:2:0), and
+/// the PCI address of that device. No decoder is created and no video is parsed.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct DecodeSupport {
+    pub pci: Option<String>,
+    /// Codec name and whether the driver decodes it.
+    pub codecs: Vec<(&'static str, bool)>,
+}
+
+/// See [`DecodeSupport`].
+pub fn decode_support() -> Result<DecodeSupport, String> {
+    let (api, _library) = Api::load()?;
+    let device = Device::new()?;
+    let pci = device.pci_bus_id();
+    let _current = device.push_current()?;
+    let mut codecs = Vec::new();
+    for (name, codec, bits) in [("h264", cudaVideoCodec_H264, 8), ("hevc", cudaVideoCodec_HEVC, 8), ("hevc-10bit", cudaVideoCodec_HEVC, 10)] {
+        let mut capabilities = caps(codec, bits);
+        // SAFETY: capabilities is a live writable C struct, and the CUDA context is current.
+        status(unsafe { (api.caps)(&mut capabilities) }, "cuvidGetDecoderCaps")?;
+        codecs.push((name, capabilities.bIsSupported != 0));
+    }
+    Ok(DecodeSupport { pci, codecs })
+}
+
 /// Load both drivers and retain a primary context; does not create a decoder or parse video.
 pub fn probe() -> Result<String, String> {
     let (_api, _library) = Api::load()?;

@@ -7701,3 +7701,23 @@ skills.install	Removed the skill {name} from {target}.	Đã gỡ skill {name} kh
 	Swirl	Xoáy
 	Link offset (µs)	Độ lệch liên kết (µs)
 	The file could not be read.	Không thể đọc tệp.
+	Compatibility Report…	Báo cáo tương thích…
+	Save Compatibility Report	Lưu báo cáo tương thích
+	The report could not be saved: {error}	Không thể lưu báo cáo: {error}
+	Dedicated	Rời
+	Integrated	Tích hợp
+	Display connected	Đã nối màn hình
+	Video memory	Bộ nhớ video
+	Compute capability	Khả năng tính toán
+	Support level	Mức hỗ trợ
+	T0: detected only	T0: chỉ phát hiện
+	T1: a driver starts on this device	T1: trình điều khiển khởi động được trên thiết bị này
+	Driver version	Phiên bản trình điều khiển
+	Shader precision	Độ chính xác shader
+	Hardware encoding	Mã hóa phần cứng
+	Backends	Phần phụ trợ
+	JSON files (*.json)	Tệp JSON (*.json)
+	GPU type	Loại GPU
+	needs an NVIDIA GPU on the proprietary driver	cần GPU NVIDIA dùng trình điều khiển độc quyền
+	needs another vendor's GPU	cần GPU của hãng khác
+	needs a GPU with a VA-API driver	cần GPU có trình điều khiển VA-API
