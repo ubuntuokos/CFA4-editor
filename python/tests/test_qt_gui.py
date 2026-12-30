@@ -6228,6 +6228,11 @@ def test_workspaces_save_switch_and_reset(app, fake_engine: Path, tmp_path: Path
         assert ws.names() == ["Vágás"]
         ws.switch(DEFAULT_WORKSPACE, win.restore_layout)
         assert wait_until(app, lambda: not win.docks["History"].isHidden(), 2_000)
+        ws.switch("Vertical", win.restore_layout)
+        monitor = win.centralWidget()
+        # the Program monitor is beside every dock, the Timeline under the left groups only
+        assert wait_until(app, lambda: not win.docks["Source"].isHidden() and win.docks["Timeline"].geometry().right() < monitor.geometry().left(), 2_000)
+        assert win.docks["Essential Sound"].isHidden() and monitor.height() > win.docks["Source"].height()
         ws.switch("Audio", win.restore_layout)
         assert wait_until(app, lambda: win.docks["History"].isHidden() and not win.docks["Essential Sound"].isHidden(), 2_000)
         builtin["window.workspace.AllPanels"].trigger()
@@ -6238,7 +6243,7 @@ def test_workspaces_save_switch_and_reset(app, fake_engine: Path, tmp_path: Path
 
         dlg = EditWorkspacesDialog(ws, win)
         names = [dlg.list.item(i).data(QtCore.Qt.ItemDataRole.UserRole) for i in range(dlg.list.count())]
-        assert names[:7] == ["Editing", "Assembly", "Color", "Effects", "Audio", "Captions and Graphics", "All Panels"] and names[7:] == ["Vágás"]
+        assert names[:8] == ["Editing", "Assembly", "Color", "Effects", "Audio", "Captions and Graphics", "Vertical", "All Panels"] and names[8:] == ["Vágás"]
         dlg.list.setCurrentRow(names.index("Color"))
         assert not dlg.name.isEnabled() and not dlg.delete_button.isEnabled(), "a built-in workspace stays"
         dlg.list.setCurrentRow(names.index("Audio"))

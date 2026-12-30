@@ -102,6 +102,7 @@ EGUI_WORKSPACES = (
     (N_("Effects"), "Alt+Shift+4"),
     (N_("Audio"), "Alt+Shift+5"),
     (N_("Captions and Graphics"), "Alt+Shift+6"),
+    (N_("Vertical"), ""),  # 9:16 editing: the Program monitor runs the full height (upstream #2412)
 )
 ALL_PANELS = N_("All Panels")
 # Settings ▸ General ▸ Interface ▸ Simple: its own built-in workspace, not on the Window menu

@@ -266,6 +266,14 @@ WORKSPACE_LAYOUTS: dict[str, dict[str, Any]] = {
         "right": [(["Essential Graphics", "Properties"], 0)],
         "rightWidth": 330,
     },
+    # 9:16 editing (upstream #2412): the Program monitor runs the full height on the right,
+    # beside the source and project panels with the timeline under them
+    "Vertical": {
+        "left": [(["Source", "Effect Controls", "Audio Clip Mixer", "Metadata"], 0), (["Project", "Media Browser", "Effects", "Info", "Markers", "History"], 0)],
+        "leftSplit": Qt.Orientation.Horizontal,
+        "right": [],
+        "fullHeightMonitor": True,
+    },
     # Settings ▸ General ▸ Interface ▸ Simple: the Project panel, the Source and Program monitors
     # and the Timeline (Export is the header's button); the other panels stay on the Window menu
     "Simple": {
@@ -835,6 +843,10 @@ class MainWindow(QMainWindow):
                 else:
                     win.splitDockWidget(prev, first, split)
                 first.show()
+                if prev is None and tall and area == Qt.DockWidgetArea.LeftDockWidgetArea:
+                    # the bottom strips stay under the left groups, so the monitor beside them
+                    # keeps the window's height; split before the groups are tabbed
+                    win.splitDockWidget(first, d["Tools"], Qt.Orientation.Vertical)
                 prev = first
             for names, active in groups:
                 for a, b in pairwise(names):
@@ -843,9 +855,11 @@ class MainWindow(QMainWindow):
                 placed.update(names)
                 d[names[min(active, len(names) - 1)]].raise_()
 
+        tall = bool(spec.get("fullHeightMonitor"))
         column(spec["left"], Qt.DockWidgetArea.LeftDockWidgetArea, spec.get("leftSplit", Qt.Orientation.Vertical))
         column(spec["right"], Qt.DockWidgetArea.RightDockWidgetArea, Qt.Orientation.Vertical)
-        win.addDockWidget(Qt.DockWidgetArea.BottomDockWidgetArea, d["Tools"])
+        if not tall:
+            win.addDockWidget(Qt.DockWidgetArea.BottomDockWidgetArea, d["Tools"])
         win.splitDockWidget(d["Tools"], d["Timeline"], Qt.Orientation.Horizontal)
         win.splitDockWidget(d["Timeline"], d["Audio Meters"], Qt.Orientation.Horizontal)
         placed.update(("Tools", "Timeline", "Audio Meters"))
@@ -912,6 +926,7 @@ class MainWindow(QMainWindow):
     TIMELINE_SHARE = 0.42
     LEFT_SHARE = 0.30
     RIGHT_SHARE = 0.16
+    VERTICAL_SHARE = 0.75  # the Vertical workspace: the width left of the Program monitor
 
     def fit_default_sizes(self) -> None:
         """Size the default layout's docks in proportion to the window: fixed pixel sizes left
@@ -931,6 +946,9 @@ class MainWindow(QMainWindow):
         h = max(1, self.height())
         self.resizeDocks([self.docks["Timeline"]], [int(h * self.TIMELINE_SHARE)], Qt.Orientation.Vertical)
         self.resizeDocks([self.docks["Tools"], self.docks["Audio Meters"]], [TOOLS_W, METERS_W], Qt.Orientation.Horizontal)
+        if WORKSPACE_LAYOUTS.get(self.workspaces.current, {}).get("fullHeightMonitor"):
+            w = max(1, self.width())
+            self.resizeDocks([self.docks["Source"], self.docks["Project"]], [int(w * self.VERTICAL_SHARE / 2)] * 2, Qt.Orientation.Horizontal)
 
     def showEvent(self, e: QShowEvent) -> None:
         super().showEvent(e)
