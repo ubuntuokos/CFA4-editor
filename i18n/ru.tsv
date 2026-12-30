@@ -7467,3 +7467,16 @@
 	Remove 3D Keyframe	Удалить 3D-ключевой кадр
 	Set 3D Viewport State	Задать состояние 3D-вида
 	Set 3D Selection	Задать 3D-выделение
+	Local AI Servers	Локальные серверы ИИ
+	Mark a server only if it runs its models on this computer. CFA4 cannot check this, and text you send to it goes there.	Отмечайте сервер, только если он запускает свои модели на этом компьютере. CFA4 не может это проверить, и отправленный ему текст попадёт туда.
+	Models: {list}	Модели: {list}
+	No local server found.	Локальный сервер не найден.
+	Only an address on this computer is accepted, for example http://127.0.0.1:11434	Принимается только адрес на этом компьютере, например http://127.0.0.1:11434
+	Runs on this computer	Работает на этом компьютере
+	Search for Local Servers	Найти локальные серверы
+	Show Models	Показать модели
+	The program that talks to AI servers is not installed.	Программа для связи с серверами ИИ не установлена.
+	The request to the AI server failed.	Запрос к серверу ИИ не выполнен.
+	The server asks for a key, which is not supported yet.	Сервер требует ключ, а это пока не поддерживается.
+	The server does not answer.	Сервер не отвечает.
+	{model} (runs in a cloud)	{model} (работает в облаке)

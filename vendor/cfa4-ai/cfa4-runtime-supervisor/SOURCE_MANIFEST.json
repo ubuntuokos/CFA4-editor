@@ -1,0 +1,24 @@
+{
+  "source_repository": "https://github.com/ubuntuokos/CFA4-AI_modules",
+  "source_commit": "d1fb01cebffa645b861ed67c3d04af2758bd6f96",
+  "original_crate_manifest_blob_sha1": "8a8d3d5ef3433fa9c840f02b730d877f3d71152b",
+  "note": "Sources and README copied byte-for-byte from the pinned upstream commit by scripts/dev/vendor_ai_jobs.py; Cargo.toml adapted (workspace fields resolved, no workspace crate as local paths, no test targets). Used by cfa4-engine and cfa4-provider-host for the local AI servers (CFA4-AG-UI-INTEGRATION-001 F5).",
+  "files": {
+    "README.md": "ec1fda60d52c0cf5f6dc87a3b90ca901f819daa8",
+    "src/audio.rs": "29b57ab6ac3d3609bff65a6cd15f29cecbbe6227",
+    "src/backend.rs": "2431ea9b603608d19e4dd2fccba6102156f5169a",
+    "src/floor.rs": "91ef283ffcaae12cd6d1dbd5f6ca3e9485ace354",
+    "src/lib.rs": "52e283311c2789436556ddcc179ecd95b3fdf2b3",
+    "src/process.rs": "d4a72dd42811f55031e740b2b597dbc20982ed98",
+    "src/token.rs": "8922fa3118e4f26a734c772811777056898ef7c2"
+  },
+  "sha256": {
+    "README.md": "c0040da175a88a83191dde6e0f45923fd39c89bbe26aa3470ebd335ba7cdcdda",
+    "src/audio.rs": "0d37df4b5a478c3cd8e714d34bc5dfab32a0c06b10aaa36e2e2258254970959a",
+    "src/backend.rs": "b530223c0f7de92ad1ae9702d1ea2ec7819ed2f0435b695d4bcb6f7e1861c31f",
+    "src/floor.rs": "a43b3cc4abcdd9aba20b148316fd760fa9e75ebb73811da028e99590ac3d05da",
+    "src/lib.rs": "e6d45b9b6d7bfe3c590d29d736caa88bc4b6fd5861e4f89d55642a3fe757b808",
+    "src/process.rs": "2f4ab988249c544d8ec184d462d377164c1d007e2a837b7403ce399ae511ea0d",
+    "src/token.rs": "5ac96da497e6ce6254cfa7f01a603981d978175260b5f1b037306798fd7ece20"
+  }
+}

@@ -7487,3 +7487,16 @@ export.summary	Low	nizka
 	Remove 3D Keyframe	Odstrani 3D ključni kader
 	Set 3D Viewport State	Nastavi stanje 3D pogleda
 	Set 3D Selection	Nastavi 3D izbor
+	Local AI Servers	Krajevni strežniki UI
+	Mark a server only if it runs its models on this computer. CFA4 cannot check this, and text you send to it goes there.	Strežnik označite le, če svoje modele izvaja v tem računalniku. CFA4 tega ne more preveriti in besedilo, ki mu ga pošljete, gre tja.
+	Models: {list}	Modeli: {list}
+	No local server found.	Krajevnega strežnika ni bilo mogoče najti.
+	Only an address on this computer is accepted, for example http://127.0.0.1:11434	Sprejet je le naslov v tem računalniku, na primer http://127.0.0.1:11434
+	Runs on this computer	Teče v tem računalniku
+	Search for Local Servers	Poišči krajevne strežnike
+	Show Models	Pokaži modele
+	The program that talks to AI servers is not installed.	Program, ki komunicira s strežniki UI, ni nameščen.
+	The request to the AI server failed.	Zahteva strežniku UI ni uspela.
+	The server asks for a key, which is not supported yet.	Strežnik zahteva ključ, kar še ni podprto.
+	The server does not answer.	Strežnik se ne odziva.
+	{model} (runs in a cloud)	{model} (teče v oblaku)

@@ -24,7 +24,7 @@ class NoEguiInPackagesTests(unittest.TestCase):
         # (cfa4-store's cfa4-db-setup, CFA4-DATA-PG-001 PG-V3), none of which has a GUI
         self.assertTrue(any("-p cfa4-cli" in build for build in builds), builds)
         for build in builds:
-            self.assertRegex(build, r"-p (cfa4-cli|cfa4-system-helper|cfa4-fetch|cfa4-studio-host|cfa4-store)(\s|\)|$)", build)
+            self.assertRegex(build, r"-p (cfa4-cli|cfa4-system-helper|cfa4-fetch|cfa4-provider-host-bin|cfa4-studio-host|cfa4-store)(\s|\)|$)", build)
             self.assertNotRegex(build, r"-p cfa4(\s|$)", build)
             self.assertNotIn("cfa4/", build.replace("cfa4-cli/", ""), build)
         self.assertNotIn('"$BIN/cfa4"', script)

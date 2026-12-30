@@ -37,6 +37,8 @@ chmod 755 "$STAGE/usr/bin/cfa4-cli"
 # stand-in for the sandboxed model downloader (gaps.md G19)
 printf '#!/bin/sh\necho "cfa4-fetch (deb-contents-check stand-in)"\n' >"$STAGE/usr/bin/cfa4-fetch"
 chmod 755 "$STAGE/usr/bin/cfa4-fetch"
+printf '#!/bin/sh\necho "cfa4-provider-host (deb-contents-check stand-in)"\n' >"$STAGE/usr/bin/cfa4-provider-host"
+chmod 755 "$STAGE/usr/bin/cfa4-provider-host"
 # stand-in for the root helper of the Settings root page (ADR-0018)
 install -d "$STAGE/usr/libexec/cfa4"
 printf '#!/bin/sh\necho "cfa4-system-helper (deb-contents-check stand-in)"\n' >"$STAGE/usr/libexec/cfa4/cfa4-system-helper"

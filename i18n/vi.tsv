@@ -7484,3 +7484,16 @@ export.summary	Low	thấp
 	Remove 3D Keyframe	Gỡ khung hình khóa 3D
 	Set 3D Viewport State	Đặt trạng thái khung nhìn 3D
 	Set 3D Selection	Đặt vùng chọn 3D
+	Local AI Servers	Máy chủ AI cục bộ
+	Mark a server only if it runs its models on this computer. CFA4 cannot check this, and text you send to it goes there.	Chỉ đánh dấu máy chủ nếu nó chạy mô hình trên máy tính này. CFA4 không thể kiểm tra điều đó, và văn bản bạn gửi sẽ đến đó.
+	Models: {list}	Mô hình: {list}
+	No local server found.	Không tìm thấy máy chủ cục bộ.
+	Only an address on this computer is accepted, for example http://127.0.0.1:11434	Chỉ chấp nhận địa chỉ trên máy tính này, ví dụ http://127.0.0.1:11434
+	Runs on this computer	Chạy trên máy tính này
+	Search for Local Servers	Tìm máy chủ cục bộ
+	Show Models	Hiện mô hình
+	The program that talks to AI servers is not installed.	Chương trình giao tiếp với máy chủ AI chưa được cài đặt.
+	The request to the AI server failed.	Yêu cầu tới máy chủ AI đã thất bại.
+	The server asks for a key, which is not supported yet.	Máy chủ yêu cầu khóa, hiện chưa được hỗ trợ.
+	The server does not answer.	Máy chủ không phản hồi.
+	{model} (runs in a cloud)	{model} (chạy trên đám mây)

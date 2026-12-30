@@ -7486,3 +7486,16 @@ export.summary	Low	төмен
 	Remove 3D Keyframe	3D негізгі кадрды жою
 	Set 3D Viewport State	3D көрініс күйін орнату
 	Set 3D Selection	3D таңдауды орнату
+	Local AI Servers	Жергілікті ЖИ серверлері
+	Mark a server only if it runs its models on this computer. CFA4 cannot check this, and text you send to it goes there.	Серверді модельдерін осы компьютерде іске қосса ғана белгілеңіз. CFA4 мұны тексере алмайды, ал оған жіберген мәтін сонда барады.
+	Models: {list}	Модельдер: {list}
+	No local server found.	Жергілікті сервер табылмады.
+	Only an address on this computer is accepted, for example http://127.0.0.1:11434	Тек осы компьютердегі мекенжай қабылданады, мысалы http://127.0.0.1:11434
+	Runs on this computer	Осы компьютерде жұмыс істейді
+	Search for Local Servers	Жергілікті серверлерді іздеу
+	Show Models	Модельдерді көрсету
+	The program that talks to AI servers is not installed.	ЖИ серверлерімен байланысатын бағдарлама орнатылмаған.
+	The request to the AI server failed.	ЖИ серверіне сұрау сәтсіз аяқталды.
+	The server asks for a key, which is not supported yet.	Сервер кілт сұрайды, бұған әзірге қолдау жоқ.
+	The server does not answer.	Сервер жауап бермейді.
+	{model} (runs in a cloud)	{model} (бұлтта жұмыс істейді)

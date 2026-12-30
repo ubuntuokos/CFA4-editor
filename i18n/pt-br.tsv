@@ -7494,3 +7494,16 @@
 	Remove 3D Keyframe	Remover quadro-chave 3D
 	Set 3D Viewport State	Definir estado da viewport 3D
 	Set 3D Selection	Definir seleção 3D
+	Local AI Servers	Servidores de IA locais
+	Mark a server only if it runs its models on this computer. CFA4 cannot check this, and text you send to it goes there.	Marque um servidor somente se ele executa os modelos neste computador. O CFA4 não consegue verificar isso, e o texto que você enviar vai para lá.
+	Models: {list}	Modelos: {list}
+	No local server found.	Nenhum servidor local encontrado.
+	Only an address on this computer is accepted, for example http://127.0.0.1:11434	Só é aceito um endereço neste computador, por exemplo http://127.0.0.1:11434
+	Runs on this computer	Executado neste computador
+	Search for Local Servers	Procurar servidores locais
+	Show Models	Mostrar modelos
+	The program that talks to AI servers is not installed.	O programa que se comunica com os servidores de IA não está instalado.
+	The request to the AI server failed.	A solicitação ao servidor de IA falhou.
+	The server asks for a key, which is not supported yet.	O servidor pede uma chave, o que ainda não é compatível.
+	The server does not answer.	O servidor não responde.
+	{model} (runs in a cloud)	{model} (executado em nuvem)

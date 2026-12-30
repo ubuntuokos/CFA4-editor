@@ -7486,3 +7486,16 @@ export.summary	Low	matala
 	Remove 3D Keyframe	Poista 3D-avainruutu
 	Set 3D Viewport State	Aseta 3D-näkymän tila
 	Set 3D Selection	Aseta 3D-valinta
+	Local AI Servers	Paikalliset tekoälypalvelimet
+	Mark a server only if it runs its models on this computer. CFA4 cannot check this, and text you send to it goes there.	Merkitse palvelin vain, jos se suorittaa mallinsa tällä tietokoneella. CFA4 ei voi tarkistaa tätä, ja sille lähettämäsi teksti päätyy sinne.
+	Models: {list}	Mallit: {list}
+	No local server found.	Paikallista palvelinta ei löytynyt.
+	Only an address on this computer is accepted, for example http://127.0.0.1:11434	Vain tämän tietokoneen osoite hyväksytään, esimerkiksi http://127.0.0.1:11434
+	Runs on this computer	Toimii tällä tietokoneella
+	Search for Local Servers	Etsi paikallisia palvelimia
+	Show Models	Näytä mallit
+	The program that talks to AI servers is not installed.	Tekoälypalvelimien kanssa viestivää ohjelmaa ei ole asennettu.
+	The request to the AI server failed.	Pyyntö tekoälypalvelimelle epäonnistui.
+	The server asks for a key, which is not supported yet.	Palvelin pyytää avainta, mitä ei vielä tueta.
+	The server does not answer.	Palvelin ei vastaa.
+	{model} (runs in a cloud)	{model} (toimii pilvessä)

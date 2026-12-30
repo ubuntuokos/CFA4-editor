@@ -7484,3 +7484,16 @@ export.summary	Low	laag
 	Remove 3D Keyframe	3D-keyframe verwijderen
 	Set 3D Viewport State	Status van 3D-viewport instellen
 	Set 3D Selection	3D-selectie instellen
+	Local AI Servers	Lokale AI-servers
+	Mark a server only if it runs its models on this computer. CFA4 cannot check this, and text you send to it goes there.	Markeer een server alleen als hij zijn modellen op deze computer uitvoert. CFA4 kan dit niet controleren, en tekst die u ernaar stuurt komt daar terecht.
+	Models: {list}	Modellen: {list}
+	No local server found.	Geen lokale server gevonden.
+	Only an address on this computer is accepted, for example http://127.0.0.1:11434	Alleen een adres op deze computer wordt geaccepteerd, bijvoorbeeld http://127.0.0.1:11434
+	Runs on this computer	Draait op deze computer
+	Search for Local Servers	Lokale servers zoeken
+	Show Models	Modellen tonen
+	The program that talks to AI servers is not installed.	Het programma dat met AI-servers communiceert, is niet geïnstalleerd.
+	The request to the AI server failed.	Het verzoek aan de AI-server is mislukt.
+	The server asks for a key, which is not supported yet.	De server vraagt om een sleutel, wat nog niet wordt ondersteund.
+	The server does not answer.	De server antwoordt niet.
+	{model} (runs in a cloud)	{model} (draait in een cloud)

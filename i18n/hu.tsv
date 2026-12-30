@@ -7790,3 +7790,16 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Remove 3D Keyframe	3D kulcskocka eltávolítása
 	Set 3D Viewport State	3D nézetablak állapotának beállítása
 	Set 3D Selection	3D kijelölés beállítása
+	Local AI Servers	Helyi MI-szerverek
+	Mark a server only if it runs its models on this computer. CFA4 cannot check this, and text you send to it goes there.	Csak akkor jelöld meg a szervert, ha a modelljei ezen a számítógépen futnak. A CFA4 ezt nem tudja ellenőrizni, és a neki küldött szöveg oda kerül.
+	Models: {list}	Modellek: {list}
+	No local server found.	Nem található helyi szerver.
+	Only an address on this computer is accepted, for example http://127.0.0.1:11434	Csak ezen a számítógépen lévő cím adható meg, például http://127.0.0.1:11434
+	Runs on this computer	Ezen a számítógépen fut
+	Search for Local Servers	Helyi szerverek keresése
+	Show Models	Modellek megjelenítése
+	The program that talks to AI servers is not installed.	Az MI-szerverekkel kommunikáló program nincs telepítve.
+	The request to the AI server failed.	Az MI-szervernek küldött kérés nem sikerült.
+	The server asks for a key, which is not supported yet.	A szerver kulcsot kér, ez még nem támogatott.
+	The server does not answer.	A szerver nem válaszol.
+	{model} (runs in a cloud)	{model} (felhőben fut)

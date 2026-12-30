@@ -7487,3 +7487,16 @@ export.summary	Low	ниско
 	Remove 3D Keyframe	Премахване на 3D ключов кадър
 	Set 3D Viewport State	Задаване на състоянието на 3D изгледа
 	Set 3D Selection	Задаване на 3D селекция
+	Local AI Servers	Локални сървъри с ИИ
+	Mark a server only if it runs its models on this computer. CFA4 cannot check this, and text you send to it goes there.	Отбелязвайте сървър само ако изпълнява моделите си на този компютър. CFA4 не може да провери това и изпратеният му текст отива там.
+	Models: {list}	Модели: {list}
+	No local server found.	Не е намерен локален сървър.
+	Only an address on this computer is accepted, for example http://127.0.0.1:11434	Приема се само адрес на този компютър, например http://127.0.0.1:11434
+	Runs on this computer	Работи на този компютър
+	Search for Local Servers	Търсене на локални сървъри
+	Show Models	Показване на моделите
+	The program that talks to AI servers is not installed.	Програмата, която комуникира със сървърите с ИИ, не е инсталирана.
+	The request to the AI server failed.	Заявката към сървъра с ИИ е неуспешна.
+	The server asks for a key, which is not supported yet.	Сървърът иска ключ, което още не се поддържа.
+	The server does not answer.	Сървърът не отговаря.
+	{model} (runs in a cloud)	{model} (работи в облак)

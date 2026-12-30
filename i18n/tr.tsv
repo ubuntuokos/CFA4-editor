@@ -7485,3 +7485,16 @@ export.summary	Low	düşük
 	Remove 3D Keyframe	3B ana kareyi kaldır
 	Set 3D Viewport State	3B görünüm durumunu ayarla
 	Set 3D Selection	3B seçimi ayarla
+	Local AI Servers	Yerel yapay zekâ sunucuları
+	Mark a server only if it runs its models on this computer. CFA4 cannot check this, and text you send to it goes there.	Bir sunucuyu yalnızca modellerini bu bilgisayarda çalıştırıyorsa işaretleyin. CFA4 bunu denetleyemez ve ona gönderdiğiniz metin oraya gider.
+	Models: {list}	Modeller: {list}
+	No local server found.	Yerel sunucu bulunamadı.
+	Only an address on this computer is accepted, for example http://127.0.0.1:11434	Yalnızca bu bilgisayardaki bir adres kabul edilir, örneğin http://127.0.0.1:11434
+	Runs on this computer	Bu bilgisayarda çalışıyor
+	Search for Local Servers	Yerel sunucuları ara
+	Show Models	Modelleri göster
+	The program that talks to AI servers is not installed.	Yapay zekâ sunucularıyla iletişim kuran program kurulu değil.
+	The request to the AI server failed.	Yapay zekâ sunucusuna yapılan istek başarısız oldu.
+	The server asks for a key, which is not supported yet.	Sunucu bir anahtar istiyor; bu henüz desteklenmiyor.
+	The server does not answer.	Sunucu yanıt vermiyor.
+	{model} (runs in a cloud)	{model} (bulutta çalışıyor)

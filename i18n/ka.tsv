@@ -7487,3 +7487,16 @@ export.summary	Low	დაბალი
 	Remove 3D Keyframe	3D საკვანძო კადრის წაშლა
 	Set 3D Viewport State	3D ხედის მდგომარეობის დაყენება
 	Set 3D Selection	3D მონიშვნის დაყენება
+	Local AI Servers	ლოკალური AI სერვერები
+	Mark a server only if it runs its models on this computer. CFA4 cannot check this, and text you send to it goes there.	მონიშნეთ სერვერი მხოლოდ მაშინ, თუ ის თავის მოდელებს ამ კომპიუტერზე უშვებს. CFA4 ამას ვერ ამოწმებს და მისთვის გაგზავნილი ტექსტი იქ მიდის.
+	Models: {list}	მოდელები: {list}
+	No local server found.	ლოკალური სერვერი ვერ მოიძებნა.
+	Only an address on this computer is accepted, for example http://127.0.0.1:11434	მიიღება მხოლოდ ამ კომპიუტერის მისამართი, მაგალითად http://127.0.0.1:11434
+	Runs on this computer	მუშაობს ამ კომპიუტერზე
+	Search for Local Servers	ლოკალური სერვერების ძებნა
+	Show Models	მოდელების ჩვენება
+	The program that talks to AI servers is not installed.	AI სერვერებთან დამაკავშირებელი პროგრამა დაყენებული არ არის.
+	The request to the AI server failed.	AI სერვერისთვის გაგზავნილი მოთხოვნა ვერ შესრულდა.
+	The server asks for a key, which is not supported yet.	სერვერი ითხოვს გასაღებს, რაც ჯერ არ არის მხარდაჭერილი.
+	The server does not answer.	სერვერი არ პასუხობს.
+	{model} (runs in a cloud)	{model} (მუშაობს ღრუბელში)

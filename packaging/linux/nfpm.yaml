@@ -101,6 +101,10 @@ contents:
   - src: ${STAGE}/usr/bin/cfa4-fetch
     dst: /usr/bin/cfa4-fetch
     file_info: { mode: 0755 }
+  # the sandboxed process that talks to local AI servers, next to cfa4-cli (AG-UI F5)
+  - src: ${STAGE}/usr/bin/cfa4-provider-host
+    dst: /usr/bin/cfa4-provider-host
+    file_info: { mode: 0755 }
   - src: ${STAGE}/usr/bin/cfa4-qt
     dst: /usr/bin/cfa4-qt
     file_info: { mode: 0755 }
