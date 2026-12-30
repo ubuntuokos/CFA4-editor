@@ -12,7 +12,7 @@ use serde_json::{Value, json};
 
 use crate::args::Args;
 
-const USAGE: &str = "assurance run --root <folder of the clones> [--profile repo|arch] [--repo name]... [--sarif name=file]... \
+const USAGE: &str = "assurance run --root <folder of the clones> [--profile repo|arch|ai-gpu] [--repo name]... [--sarif name=file]... \
                      [--broker-socket path | --offline] [--out report.json] [--save]";
 /// The name of the read-only fine-grained token in `cfa4-secret-broker`.
 const TOKEN_KEY: &str = "assurance/github-token";

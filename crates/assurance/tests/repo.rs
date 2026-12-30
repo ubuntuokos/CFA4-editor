@@ -137,3 +137,34 @@ fn architecture_rules_read_the_clone_and_a_block_stays_in_its_repository() {
     let upstream = |scope| matches!(of("CAR-DB-002", scope), cfa4_assurance::Outcome::Blocked { reason: cfa4_assurance::Reason::UpstreamBlocker, .. });
     assert!(upstream("CFA4-editor") && !upstream("CFA4-sdk"));
 }
+
+#[test]
+fn ai_components_never_pass_and_excluded_packages_fail() {
+    let clone = tempfile::tempdir().unwrap();
+    git(clone.path(), &["init", "-q"]);
+    let write = |path: &str, text: &str| {
+        let path = clone.path().join(path);
+        std::fs::create_dir_all(path.parent().unwrap()).unwrap();
+        std::fs::write(path, text).unwrap();
+    };
+    write("requirements/x.txt", "moviepy==2.0\n");
+    write("crates/a/src/lib.rs", "// vulkan\nfn f() { Command::new(\"ffmpeg\"); }\n");
+    write("crates/a/model.onnx", "w");
+    git(clone.path(), &["add", "-A"]);
+    git(clone.path(), &["commit", "-qm", "x"]);
+    let dir = tempfile::tempdir().unwrap();
+    let store = EvidenceStore::new(dir.path());
+    let meta = RunMeta { run_id: "r".into(), profile: "ai-gpu".into(), actor: "t".into(), started_at: "2026-12-30T00:00:00Z".into(), commits: BTreeMap::new() };
+    let clones = BTreeMap::from([("CFA4-editor".to_owned(), clone.path().to_path_buf())]);
+    let sources = Sources { clones, github: None, sarif: BTreeMap::new() };
+    let done = run(&RuleSet::builtin().unwrap(), meta, &["CFA4-editor".to_owned()], &sources, Recorder { store: &store, now: "2026-12-30T00:00:00Z" }).unwrap();
+    let of = |rule: &str, scope: &str| done.results.iter().find(|r| r.rule_id == rule && r.scope == scope).unwrap().outcome.clone();
+    assert_eq!(of("CAR-AI-001", "Vulkan").status(), Status::NotTested);
+    // Without a plans clone an absent component cannot be called not applicable.
+    assert_eq!(of("CAR-AI-001", "vLLM").status(), Status::Blocked);
+    assert!(done.results.iter().filter(|r| r.rule_id == "CAR-AI-001").all(|r| r.outcome.status() != Status::Pass));
+    assert_eq!(of("CAR-AI-002", "CFA4-editor").status(), Status::Fail);
+    assert_eq!(of("CAR-MODEL-001", "CFA4-editor").status(), Status::Fail);
+    let cfa4_assurance::Outcome::NotTested { detail, .. } = of("CAR-MEDIA-001", "CFA4-editor") else { panic!("media") };
+    assert!(detail.contains("crates/a/src/lib.rs:2"), "{detail}");
+}
