@@ -7489,3 +7489,6 @@
 	Remove 3D Keyframe	Supprimer l'image clé 3D
 	Set 3D Viewport State	Définir l'état de la vue 3D
 	Set 3D Selection	Définir la sélection 3D
+# CFA4-VFX-001 E9: Channel Math effect (machine translation, not reviewed by a native speaker)
+	Channel Math	Calcul de couches
+	Second Layer	Second calque

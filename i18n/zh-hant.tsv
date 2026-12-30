@@ -7483,3 +7483,6 @@ export.summary	Low	低
 	Remove 3D Keyframe	移除 3D 關鍵影格
 	Set 3D Viewport State	設定 3D 視埠狀態
 	Set 3D Selection	設定 3D 選取
+# CFA4-VFX-001 E9: Channel Math effect (machine translation, not reviewed by a native speaker)
+	Channel Math	色版運算
+	Second Layer	第二圖層

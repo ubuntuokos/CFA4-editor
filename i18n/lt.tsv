@@ -7487,3 +7487,6 @@ export.summary	Low	žema
 	Remove 3D Keyframe	Pašalinti 3D rakto kadrą
 	Set 3D Viewport State	Nustatyti 3D rodinio būseną
 	Set 3D Selection	Nustatyti 3D žymėjimą
+# CFA4-VFX-001 E9: Channel Math effect (machine translation, not reviewed by a native speaker)
+	Channel Math	Kanalų aritmetika
+	Second Layer	Antrasis sluoksnis

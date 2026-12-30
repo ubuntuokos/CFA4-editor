@@ -7484,3 +7484,6 @@ export.summary	Low	laag
 	Remove 3D Keyframe	3D-keyframe verwijderen
 	Set 3D Viewport State	Status van 3D-viewport instellen
 	Set 3D Selection	3D-selectie instellen
+# CFA4-VFX-001 E9: Channel Math effect (machine translation, not reviewed by a native speaker)
+	Channel Math	Kanaalberekening
+	Second Layer	Tweede laag

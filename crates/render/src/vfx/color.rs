@@ -362,3 +362,72 @@ pub fn noise(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
         }
     });
 }
+
+/// Channel Math (CFA4-VFX-001, E9), on the display-encoded straight colour, alpha kept. First each
+/// colour channel is read from its own offset (edges repeat); then it is combined with a constant,
+/// or, if a second video track is chosen, with that track's same channel where this layer lands in
+/// the frame. A track that cannot be read leaves the picture as it is.
+pub(super) fn channel_math(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
+    let layer = chv(e, "layer") as usize;
+    let other = if layer > 0 {
+        let Some(env) = cx.env else { return };
+        let Some(track) = env.track(layer - 1) else { return };
+        Some((track, env.layer_to_output()))
+    } else {
+        None
+    };
+    let finite = |v: f64| if v.is_finite() { v.clamp(-1.0e6, 1.0e6) as f32 } else { 0.0 };
+    let offsets = ["red_offset", "green_offset", "blue_offset"].map(|id| {
+        let o = offv(e, id, cx);
+        (finite(o.x), finite(o.y))
+    });
+    let values = ["red", "green", "blue"].map(|id| {
+        let v = fv(e, id, cx);
+        if v.is_finite() { v.clamp(-200.0, 200.0) / 100.0 } else { 0.0 }
+    });
+    let operation = chv(e, "operation");
+    let w = img.w;
+    if w == 0 {
+        return;
+    }
+    let shifted = offsets.iter().any(|o| *o != (0.0, 0.0));
+    let source = shifted.then(|| img.clone());
+    let encoded = |s: [f32; 4]| if s[3] > 1e-6 { enc([s[0] / s[3], s[1] / s[3], s[2] / s[3]]) } else { [0.0; 3] };
+    img.px.par_chunks_mut(w * 4).enumerate().for_each(|(y, row)| {
+        for (x, p) in row.as_chunks_mut::<4>().0.iter_mut().enumerate() {
+            let a = p[3];
+            if a <= 1e-6 {
+                continue;
+            }
+            let mut c = encoded(*p);
+            if let Some(src) = &source {
+                for (k, (channel, (dx, dy))) in c.iter_mut().zip(offsets).enumerate() {
+                    let s = src.sample_bilinear_clamped(x as f32 + 0.5 - dx, y as f32 + 0.5 - dy);
+                    *channel = encoded(s).get(k).copied().unwrap_or(0.0);
+                }
+            }
+            let b = match &other {
+                Some((t, m)) => {
+                    let o = m.apply(Vec2::new(x as f64 + 0.5, y as f64 + 0.5));
+                    encoded(t.sample_bilinear(o.x as f32, o.y as f32))
+                }
+                None => values,
+            };
+            for (v, b) in c.iter_mut().zip(b) {
+                *v = match operation {
+                    1 => *v - b,
+                    // a constant of 0 % would blank the frame, so it counts as a gain around 100 %
+                    2 => *v * if other.is_some() { b } else { 1.0 + b },
+                    3 => (*v - b).abs(),
+                    4 => v.min(if other.is_some() { b } else { 1.0 + b }),
+                    5 => v.max(b),
+                    6 => 1.0 - (1.0 - v.clamp(0.0, 1.0)) * (1.0 - b.clamp(0.0, 1.0)),
+                    _ => *v + b,
+                }
+                .clamp(0.0, 1.0);
+            }
+            let lin = dec(c);
+            *p = [lin[0] * a, lin[1] * a, lin[2] * a, a];
+        }
+    });
+}

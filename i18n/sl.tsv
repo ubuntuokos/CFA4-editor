@@ -7487,3 +7487,6 @@ export.summary	Low	nizka
 	Remove 3D Keyframe	Odstrani 3D ključni kader
 	Set 3D Viewport State	Nastavi stanje 3D pogleda
 	Set 3D Selection	Nastavi 3D izbor
+# CFA4-VFX-001 E9: Channel Math effect (machine translation, not reviewed by a native speaker)
+	Channel Math	Računanje s kanali
+	Second Layer	Drugi sloj

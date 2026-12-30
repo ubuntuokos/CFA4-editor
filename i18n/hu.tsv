@@ -7790,3 +7790,6 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Remove 3D Keyframe	3D kulcskocka eltávolítása
 	Set 3D Viewport State	3D nézetablak állapotának beállítása
 	Set 3D Selection	3D kijelölés beállítása
+# CFA4-VFX-001 E9: Channel Math effect (machine translation, not reviewed by a native speaker)
+	Channel Math	Csatornaműveletek
+	Second Layer	Második réteg

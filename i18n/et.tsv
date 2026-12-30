@@ -7486,3 +7486,6 @@ export.summary	Low	madal
 	Remove 3D Keyframe	Eemalda 3D-võtmekaader
 	Set 3D Viewport State	Määra 3D-vaate olek
 	Set 3D Selection	Määra 3D-valik
+# CFA4-VFX-001 E9: Channel Math effect (machine translation, not reviewed by a native speaker)
+	Channel Math	Kanaliarvutus
+	Second Layer	Teine kiht

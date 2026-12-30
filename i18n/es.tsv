@@ -7511,3 +7511,6 @@
 	Remove 3D Keyframe	Quitar fotograma clave 3D
 	Set 3D Viewport State	Establecer estado del visor 3D
 	Set 3D Selection	Establecer selección 3D
+# CFA4-VFX-001 E9: Channel Math effect (machine translation, not reviewed by a native speaker)
+	Channel Math	Aritmética de canales
+	Second Layer	Segunda capa

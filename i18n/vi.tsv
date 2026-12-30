@@ -7484,3 +7484,6 @@ export.summary	Low	thấp
 	Remove 3D Keyframe	Gỡ khung hình khóa 3D
 	Set 3D Viewport State	Đặt trạng thái khung nhìn 3D
 	Set 3D Selection	Đặt vùng chọn 3D
+# CFA4-VFX-001 E9: Channel Math effect (machine translation, not reviewed by a native speaker)
+	Channel Math	Phép tính kênh
+	Second Layer	Lớp thứ hai

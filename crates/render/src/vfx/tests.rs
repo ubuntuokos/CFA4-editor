@@ -64,6 +64,7 @@ fn max_diff(a: &Image, b: &Image) -> f32 {
 const NEW_IDS: &[&str] = &[
     "fill",
     "lighting_effects",
+    "channel_math",
     "duotone",
     "gradient_map",
     "night_vision",
@@ -2978,4 +2979,28 @@ fn camera_3d_plan_time_is_measured_on_a_300_frame_clip() {
         path.rotations.len()
     );
     assert!(sub.is_finite() && cam.is_finite() && est.is_finite());
+}
+
+#[test]
+fn channel_math_combines_and_offsets() {
+    let img = solid(4, 4, [0.6, 0.4, 0.2]);
+    let with = |operation: u32, red: f64| {
+        let mut e = inst("channel_math");
+        e.params.get_mut("operation").unwrap().value = ParamValue::Choice(operation);
+        setf(&mut e, "red", red);
+        enc_px(&run("channel_math", &e, &img, &cx()), 0, 0)
+    };
+    for (operation, red, want) in
+        [(0, 20.0, 0.8), (1, 20.0, 0.4), (2, 0.0, 0.6), (2, -50.0, 0.3), (3, 100.0, 0.4), (4, 0.0, 0.6), (5, 90.0, 0.9), (6, 50.0, 0.8), (0, 500.0, 1.0)]
+    {
+        let p = with(operation, red);
+        assert!(close(p[0], want, 3e-3), "op {operation} {red}: {p:?}");
+    }
+    // the red channel alone moves one pixel to the right, the edge repeats
+    let mut img = solid(4, 1, [0.0, 0.0, 0.0]);
+    img.px[0] = 1.0;
+    let mut e = inst("channel_math");
+    e.params.get_mut("red_offset").unwrap().value = ParamValue::Vec2(Vec2::new(1.0, 0.0));
+    let out = run("channel_math", &e, &img, &cx());
+    assert_eq!([out.px[0], out.px[4], out.px[8]].map(|v| v > 0.5), [true, true, false]);
 }
