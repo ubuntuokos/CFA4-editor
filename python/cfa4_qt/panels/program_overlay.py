@@ -777,6 +777,7 @@ class ProgramOverlay(QObject):
             self.brush.stop()
             self.drag = None
             self.view.setCursor(Qt.CursorShape.CrossCursor)
+            self.view.setFocus(Qt.FocusReason.OtherFocusReason)  # Esc
         else:
             self.view.unsetCursor()
         self.view.update()
