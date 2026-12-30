@@ -7751,6 +7751,14 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Number scenes	Jelenetek számozása
 	Move down	Lejjebb
 	Show in text	Megjelenítés a szövegben
+	Inner traits	Belső tulajdonságok
+	Motivation	Motiváció
+	Goals	Célok
+	Conflicts	Konfliktusok
+	Character arc	Karakterív
+	Dialogue style	Dialógusstílus
+	Historical background	Történeti háttér
+	Environment	Környezet
 	Not saved automatically: use Save to review what would be lost.	Nem történt automatikus mentés: a Mentés gombbal nézze át, mi veszne el.
 # CFA4-VFX-001 E5a: particle air resistance (machine translation, not reviewed by a native speaker)
 	Air Resistance	Légellenállás
