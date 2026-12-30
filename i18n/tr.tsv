@@ -7092,6 +7092,21 @@ export.summary	Low	düşük
 	Manual setup. CFA4 runs none of these commands.	Elle kurulum. CFA4 bu komutların hiçbirini çalıştırmaz.
 	Install preview (not run)	Kurulum önizlemesi (çalıştırılmaz)
 	Undo preview (not run)	Geri alma önizlemesi (çalıştırılmaz)
+	Ticked attributes are removed.	İşaretli öznitelikler kaldırılır.
+	Three-Way Color Corrector	Üç Yönlü Renk Düzeltici
+	Tonal Range	Ton Aralığı
+	Shadow Hue	Gölgeler: Renk Tonu
+	Shadow Balance	Gölgeler: Denge
+	Shadow Level	Gölgeler: Seviye
+	Shadow Softness	Gölgeler: Yumuşaklık
+	Midtone Hue	Orta tonlar: Renk Tonu
+	Midtone Balance	Orta tonlar: Denge
+	Midtone Level	Orta tonlar: Seviye
+	Highlight Hue	Parlak Tonlar: Renk Tonu
+	Highlight Balance	Parlak Tonlar: Denge
+	Highlight Level	Parlak Tonlar: Seviye
+	Highlight Softness	Parlak Tonlar: Yumuşaklık
+	Maintain Audio Pitch	Ses Perdesini Koru
 	Humanoid profile	İnsansı profili
 	Profile:	Profil:
 	Technical animation check, not a medical or biomechanical assessment.	Teknik bir animasyon denetimidir; tıbbi veya biyomekanik bir değerlendirme değildir.

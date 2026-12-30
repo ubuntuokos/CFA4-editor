@@ -7091,6 +7091,21 @@
 	Manual setup. CFA4 runs none of these commands.	Configurazione manuale. CFA4 non esegue nessuno di questi comandi.
 	Install preview (not run)	Anteprima dell'installazione (non eseguita)
 	Undo preview (not run)	Anteprima dell'annullamento (non eseguita)
+	Ticked attributes are removed.	Gli attributi selezionati vengono rimossi.
+	Three-Way Color Corrector	Correttore colore a tre vie
+	Tonal Range	Intervallo tonale
+	Shadow Hue	Ombre: Tonalità
+	Shadow Balance	Ombre: Bilanciamento
+	Shadow Level	Ombre: Livello
+	Shadow Softness	Ombre: Morbidezza
+	Midtone Hue	Toni medi: Tonalità
+	Midtone Balance	Toni medi: Bilanciamento
+	Midtone Level	Toni medi: Livello
+	Highlight Hue	Luci: Tonalità
+	Highlight Balance	Luci: Bilanciamento
+	Highlight Level	Luci: Livello
+	Highlight Softness	Luci: Morbidezza
+	Maintain Audio Pitch	Mantieni intonazione audio
 	Humanoid profile	Profilo umanoide
 	Profile:	Profilo:
 	Technical animation check, not a medical or biomechanical assessment.	Controllo tecnico dell’animazione, non una valutazione medica o biomeccanica.

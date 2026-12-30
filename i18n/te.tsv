@@ -7036,6 +7036,22 @@ export.summary	Low	తక్కువ
 	Manual setup. CFA4 runs none of these commands.	మాన్యువల్ సెటప్. CFA4 ఈ ఆదేశాలలో ఏదీ అమలు చేయదు.
 	Install preview (not run)	ఇన్‌స్టాలేషన్ ప్రివ్యూ (అమలు చేయబడదు)
 	Undo preview (not run)	రద్దు ప్రివ్యూ (అమలు చేయబడదు)
+	Ticked attributes are removed.	టిక్ చేసిన లక్షణాలు తీసివేయబడతాయి.
+	Three-Way Color Corrector	మూడు-మార్గాల రంగు సవరణ
+	Tonal Range	టోనల్ పరిధి
+	Shadow Hue	నీడలు: హ్యూ
+	Shadow Balance	నీడలు: బ్యాలెన్స్
+	Shadow Level	నీడలు: స్థాయి
+	Shadow Softness	నీడలు: మెత్తదనం
+	Shadow Threshold	నీడలు: థ్రెషోల్డ్
+	Midtone Hue	మిడ్‌టోన్స్: హ్యూ
+	Midtone Balance	మిడ్‌టోన్స్: బ్యాలెన్స్
+	Midtone Level	మిడ్‌టోన్స్: స్థాయి
+	Highlight Hue	హైలైట్స్: హ్యూ
+	Highlight Balance	హైలైట్స్: బ్యాలెన్స్
+	Highlight Level	హైలైట్స్: స్థాయి
+	Highlight Softness	హైలైట్స్: మెత్తదనం
+	Maintain Audio Pitch	ఆడియో పిచ్‌ను నిలిపి ఉంచు
 	Humanoid profile	మానవాకృతి ప్రొఫైల్
 	Profile:	ప్రొఫైల్:
 	Technical animation check, not a medical or biomechanical assessment.	ఇది యానిమేషన్ సాంకేతిక తనిఖీ మాత్రమే, వైద్య లేదా జీవయాంత్రిక మూల్యాంకనం కాదు.

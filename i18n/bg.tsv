@@ -7094,6 +7094,21 @@ export.summary	Low	ниско
 	Manual setup. CFA4 runs none of these commands.	Ръчна настройка. CFA4 не изпълнява нито една от тези команди.
 	Install preview (not run)	Преглед на инсталирането (не се изпълнява)
 	Undo preview (not run)	Преглед на отмяната (не се изпълнява)
+	Ticked attributes are removed.	Отметнатите атрибути се премахват.
+	Three-Way Color Corrector	Трипътен цветен коректор
+	Tonal Range	Тонален диапазон
+	Shadow Hue	Сенки: Оттенък
+	Shadow Balance	Сенки: Баланс
+	Shadow Level	Сенки: Ниво
+	Shadow Softness	Сенки: Мекота
+	Midtone Hue	Средни тонове: Оттенък
+	Midtone Balance	Средни тонове: Баланс
+	Midtone Level	Средни тонове: Ниво
+	Highlight Hue	Светли тонове: Оттенък
+	Highlight Balance	Светли тонове: Баланс
+	Highlight Level	Светли тонове: Ниво
+	Highlight Softness	Светли тонове: Мекота
+	Maintain Audio Pitch	Запазване на височината на звука
 	Humanoid profile	Хуманоиден профил
 	Profile:	Профил:
 	Technical animation check, not a medical or biomechanical assessment.	Техническа проверка на анимацията, а не медицинска или биомеханична оценка.

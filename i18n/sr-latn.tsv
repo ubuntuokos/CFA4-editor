@@ -7093,6 +7093,21 @@ export.summary	Low	nizak
 	Manual setup. CFA4 runs none of these commands.	Ručno podešavanje. CFA4 ne pokreće nijednu od ovih komandi.
 	Install preview (not run)	Pregled instalacije (ne izvršava se)
 	Undo preview (not run)	Pregled poništavanja (ne izvršava se)
+	Ticked attributes are removed.	Označeni atributi se uklanjaju.
+	Three-Way Color Corrector	Trosmerni korektor boja
+	Tonal Range	Tonski opseg
+	Shadow Hue	Senke: Nijansa
+	Shadow Balance	Senke: Balans
+	Shadow Level	Senke: Nivo
+	Shadow Softness	Senke: Mekoća
+	Midtone Hue	Srednji tonovi: Nijansa
+	Midtone Balance	Srednji tonovi: Balans
+	Midtone Level	Srednji tonovi: Nivo
+	Highlight Hue	Svetli tonovi: Nijansa
+	Highlight Balance	Svetli tonovi: Balans
+	Highlight Level	Svetli tonovi: Nivo
+	Highlight Softness	Svetli tonovi: Mekoća
+	Maintain Audio Pitch	Zadrži visinu tona
 	Humanoid profile	Humanoidni profil
 	Profile:	Profil:
 	Technical animation check, not a medical or biomechanical assessment.	Tehnička provera animacije, a ne medicinska ili biomehanička procena.

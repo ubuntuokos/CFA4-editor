@@ -7088,6 +7088,22 @@
 	Manual setup. CFA4 runs none of these commands.	手动设置。CFA4 不会运行其中任何命令。
 	Install preview (not run)	安装预览（不会运行）
 	Undo preview (not run)	撤销预览（不会运行）
+	Ticked attributes are removed.	勾选的属性将被移除。
+	Three-Way Color Corrector	三向颜色校正器
+	Tonal Range	色调范围
+	Shadow Hue	阴影：色相
+	Shadow Balance	阴影：平衡
+	Shadow Level	阴影：级别
+	Shadow Softness	阴影：柔和度
+	Shadow Threshold	阴影：阈值
+	Midtone Hue	中间调：色相
+	Midtone Balance	中间调：平衡
+	Midtone Level	中间调：级别
+	Highlight Hue	高光：色相
+	Highlight Balance	高光：平衡
+	Highlight Level	高光：级别
+	Highlight Softness	高光：柔和度
+	Maintain Audio Pitch	保持音频音调
 	Humanoid profile	人形配置
 	Profile:	配置：
 	Technical animation check, not a medical or biomechanical assessment.	这是动画技术检查，并非医学或生物力学评估。

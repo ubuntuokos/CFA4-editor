@@ -7085,6 +7085,21 @@
 	Manual setup. CFA4 runs none of these commands.	수동 설정입니다. CFA4는 이 명령을 하나도 실행하지 않습니다.
 	Install preview (not run)	설치 미리보기(실행되지 않음)
 	Undo preview (not run)	되돌리기 미리보기(실행되지 않음)
+	Ticked attributes are removed.	선택한 속성은 제거됩니다.
+	Three-Way Color Corrector	3방향 색상 교정
+	Tonal Range	톤 범위
+	Shadow Hue	어두운 영역: 색조
+	Shadow Balance	어두운 영역: 밸런스
+	Shadow Level	어두운 영역: 레벨
+	Shadow Softness	어두운 영역: 부드러움
+	Midtone Hue	중간 톤: 색조
+	Midtone Balance	중간 톤: 밸런스
+	Midtone Level	중간 톤: 레벨
+	Highlight Hue	밝은 영역: 색조
+	Highlight Balance	밝은 영역: 밸런스
+	Highlight Level	밝은 영역: 레벨
+	Highlight Softness	밝은 영역: 부드러움
+	Maintain Audio Pitch	오디오 피치 유지
 	Humanoid profile	휴머노이드 프로필
 	Profile:	프로필:
 	Technical animation check, not a medical or biomechanical assessment.	기술적인 애니메이션 검사이며 의학적 또는 생체역학적 평가가 아닙니다.
