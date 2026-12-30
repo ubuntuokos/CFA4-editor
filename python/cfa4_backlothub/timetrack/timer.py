@@ -78,7 +78,11 @@ def start(engine: Engine, params: Mapping[str, Any], actor: Actor | None = None)
             row = _running(conn, person_id)
             assert row is not None  # noqa: S101
             return {"timer": _view(row, started, _stale_after(params)), "stopped": stopped}  # the start is no audited fact (section 4.2)
-    except (IntegrityError, DBAPIError) as exc:
+    except IntegrityError as exc:
+        if "time_timer_pkey" in str(exc.orig):  # two starts at once: the second one lost the race
+            raise TimeTimerRunning("another timer was started at the same moment") from exc
+        raise _guard_db(exc) from exc
+    except DBAPIError as exc:
         raise _guard_db(exc) from exc
 
 
