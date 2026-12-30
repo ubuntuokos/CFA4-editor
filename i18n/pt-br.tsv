@@ -7627,3 +7627,14 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} removida de 
 	Symmetry	Simetria
 	Radial copies	Cópias radiais
 	Shift+drag draws a straight line.	Shift+arrastar desenha uma linha reta.
+	Write Back Edits to Spreadsheet	Gravar as edições de volta na planilha
+	Write Back Edits to Spreadsheet…	Gravar as edições de volta na planilha…
+	Write Back Edits…	Gravar as edições de volta…
+	Put the text you edited on the pages back into the credits' table, row by row	Leva o texto que você editou nas páginas de volta à tabela dos créditos, linha por linha
+	Also write the spreadsheet file (one that is not CSV gets a new CSV beside it)	Gravar também o arquivo da planilha (um arquivo que não é CSV ganha um novo CSV ao lado)
+	Your edits on the pages would change {n} rows of the credits' table. Untick what you do not want.	Suas edições nas páginas mudariam {n} linhas da tabela dos créditos. Desmarque o que não quiser.
+	None of your edits on the pages can be written back to the credits' table.	Nenhuma das suas edições nas páginas pode ser gravada de volta na tabela dos créditos.
+	These edited layers stay on the pages only, because their text is not one cell of the sheet: {names}	Estas camadas editadas ficam só nas páginas, porque o texto delas não é uma única célula da planilha: {names}
+	Writing back…	Gravando de volta…
+	Written back: {n} rows changed.	Gravado de volta: {n} linhas alteradas.
+	Saved to {file}.	Salvo em {file}.
