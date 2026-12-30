@@ -7631,3 +7631,10 @@ skills.install	Removed the skill {name} from {target}.	Το skill {name} αφα�
 # CFA4-VFX-001 E5c: particle sprite and trail (machine translation, not reviewed by a native speaker)
 	Sprite Source	Πηγή sprite
 	Trail Length (seconds)	Μήκος ίχνους (δευτερόλεπτα)
+# CFA4-BUI-ADAPTATION-001 C1: colour picker (machine translation, not reviewed by a native speaker)
+	Hue and saturation	Απόχρωση και κορεσμός
+	Before	Πριν
+	After	Μετά
+	The values are display (encoded) values.	Οι τιμές είναι τιμές προβολής (κωδικοποιημένες).
+	Hex value	Δεκαεξαδική τιμή
+	Recent colors	Πρόσφατα χρώματα

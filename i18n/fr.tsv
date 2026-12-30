@@ -7634,3 +7634,10 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} supprimé de
 # CFA4-VFX-001 E5c: particle sprite and trail (machine translation, not reviewed by a native speaker)
 	Sprite Source	Source du sprite
 	Trail Length (seconds)	Longueur de la traînée (secondes)
+# CFA4-BUI-ADAPTATION-001 C1: colour picker (machine translation, not reviewed by a native speaker)
+	Hue and saturation	Teinte et saturation
+	Before	Avant
+	After	Après
+	The values are display (encoded) values.	Les valeurs sont des valeurs d’affichage (encodées).
+	Hex value	Valeur hexadécimale
+	Recent colors	Couleurs récentes

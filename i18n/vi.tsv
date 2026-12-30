@@ -7629,3 +7629,10 @@ skills.install	Removed the skill {name} from {target}.	Đã gỡ skill {name} kh
 # CFA4-VFX-001 E5c: particle sprite and trail (machine translation, not reviewed by a native speaker)
 	Sprite Source	Nguồn sprite
 	Trail Length (seconds)	Độ dài vệt (giây)
+# CFA4-BUI-ADAPTATION-001 C1: colour picker (machine translation, not reviewed by a native speaker)
+	Hue and saturation	Sắc độ và độ bão hòa
+	Before	Trước
+	After	Sau
+	The values are display (encoded) values.	Các giá trị là giá trị hiển thị (đã mã hóa).
+	Hex value	Giá trị hex
+	Recent colors	Màu gần đây

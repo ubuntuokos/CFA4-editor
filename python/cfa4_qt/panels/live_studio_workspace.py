@@ -19,7 +19,6 @@ from PySide6.QtCore import QSignalBlocker, Qt, QTimer
 from PySide6.QtGui import QColor
 from PySide6.QtWidgets import (
     QCheckBox,
-    QColorDialog,
     QComboBox,
     QDoubleSpinBox,
     QFileDialog,
@@ -40,6 +39,7 @@ from PySide6.QtWidgets import (
 )
 
 from ..engine import EngineClient
+from ..interaction.color import get_color
 from ..i18n import tr
 from .camera_controls import controls_dialog
 from .live_studio import LiveStudioPreview
@@ -822,12 +822,7 @@ class StudioWorkspace(QWidget):
         if src is None:
             return
         kind_data = as_dict(src.get("kind"))
-        color = QColorDialog.getColor(
-            color_of(kind_data.get("color")),
-            self,
-            tr("Color"),
-            QColorDialog.ColorDialogOption.ShowAlphaChannel,
-        )
+        color = get_color(color_of(kind_data.get("color")), self, tr("Color"), alpha=True)
         if color.isValid():
             self._set_source({"color": color_hex(color)})
 

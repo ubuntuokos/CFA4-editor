@@ -7629,3 +7629,10 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} odstraněn z
 # CFA4-VFX-001 E5c: particle sprite and trail (machine translation, not reviewed by a native speaker)
 	Sprite Source	Zdroj spritu
 	Trail Length (seconds)	Délka stopy (sekundy)
+# CFA4-BUI-ADAPTATION-001 C1: colour picker (machine translation, not reviewed by a native speaker)
+	Hue and saturation	Odstín a sytost
+	Before	Před
+	After	Po
+	The values are display (encoded) values.	Hodnoty jsou zobrazovací (kódované).
+	Hex value	Hexadecimální hodnota
+	Recent colors	Nedávné barvy

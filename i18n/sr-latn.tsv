@@ -7631,3 +7631,10 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} uklonjen iz 
 # CFA4-VFX-001 E5c: particle sprite and trail (machine translation, not reviewed by a native speaker)
 	Sprite Source	Izvor sprajta
 	Trail Length (seconds)	Dužina traga (sekunde)
+# CFA4-BUI-ADAPTATION-001 C1: colour picker (machine translation, not reviewed by a native speaker)
+	Hue and saturation	Nijansa i zasićenost
+	Before	Pre
+	After	Posle
+	The values are display (encoded) values.	Vrednosti su prikazne (kodirane).
+	Hex value	Heksadecimalna vrednost
+	Recent colors	Nedavne boje

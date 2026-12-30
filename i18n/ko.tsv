@@ -7623,3 +7623,10 @@ skills.install	Removed the skill {name} from {target}.	스킬 {name}을(를) {ta
 # CFA4-VFX-001 E5c: particle sprite and trail (machine translation, not reviewed by a native speaker)
 	Sprite Source	스프라이트 소스
 	Trail Length (seconds)	궤적 길이(초)
+# CFA4-BUI-ADAPTATION-001 C1: colour picker (machine translation, not reviewed by a native speaker)
+	Hue and saturation	색조와 채도
+	Before	이전
+	After	이후
+	The values are display (encoded) values.	값은 표시용(인코딩된) 값입니다.
+	Hex value	16진수 값
+	Recent colors	최근 색상

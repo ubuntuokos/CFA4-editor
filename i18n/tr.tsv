@@ -7630,3 +7630,10 @@ skills.install	Removed the skill {name} from {target}.	{name} skill {target} kon
 # CFA4-VFX-001 E5c: particle sprite and trail (machine translation, not reviewed by a native speaker)
 	Sprite Source	Sprite kaynağı
 	Trail Length (seconds)	İz uzunluğu (saniye)
+# CFA4-BUI-ADAPTATION-001 C1: colour picker (machine translation, not reviewed by a native speaker)
+	Hue and saturation	Renk tonu ve doygunluk
+	Before	Önce
+	After	Sonra
+	The values are display (encoded) values.	Değerler görüntüleme (kodlanmış) değerleridir.
+	Hex value	Onaltılık değer
+	Recent colors	Son kullanılan renkler

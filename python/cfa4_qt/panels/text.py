@@ -24,7 +24,6 @@ from PySide6.QtWidgets import (
     QAbstractItemView,
     QApplication,
     QCheckBox,
-    QColorDialog,
     QComboBox,
     QHBoxLayout,
     QHeaderView,
@@ -44,6 +43,7 @@ from PySide6.QtWidgets import (
 from .. import theme
 from ..caption_conflict import CaptionRevisions
 from ..design import scale
+from ..interaction.color import get_color
 from ..i18n import N_, fmt, tr
 from .tab_ids import IdTabBar
 from ..design import content_panels as CP
@@ -678,7 +678,7 @@ class CaptionsTab(QWidget):
 
     def _pick_color(self) -> None:
         current = QColor(str(self.color.property("cfa4_color") or CP.WHITE))
-        color = QColorDialog.getColor(current, self, tr("Text colour"))
+        color = get_color(current, self, tr("Text colour"))
         if color.isValid():
             self._style({"color": [color.red(), color.green(), color.blue(), 255]})
 
