@@ -7283,6 +7283,12 @@ export.summary	Low	nízká
 	Render Audio…	Vykreslit zvuk…
 	Export PDF…	Exportovat PDF…
 	Instrument files	Soubory nástrojů
+	Find Plugins	Najít pluginy
+	Load Preset…	Načíst předvolbu…
+	Looking for plugins…	Hledání pluginů…
+	No instrument plugin found.	Nebyl nalezen žádný nástrojový plugin.
+	Choose a plugin…	Vyberte plugin…
+	Preset files	Soubory předvoleb
 	PDF saved: {path}	PDF uloženo: {path}
 	Could not write the PDF file.	Soubor PDF se nepodařilo zapsat.
 	Time (s)	Čas (s)
@@ -7600,3 +7606,14 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} odstraněn z
 	The server asks for a key, which is not supported yet.	Server vyžaduje klíč, což zatím není podporováno.
 	The server does not answer.	Server neodpovídá.
 	{model} (runs in a cloud)	{model} (běží v cloudu)
+	Smoothing	Vyhlazení
+	Taper in (px)	Zúžení na začátku (px)
+	Taper out (px)	Zúžení na konci (px)
+	Pressure curve	Křivka přítlaku
+	Symmetry centre X (%)	Střed symetrie X (%)
+	Symmetry centre Y (%)	Střed symetrie Y (%)
+	Mirror left to right	Zrcadlit zleva doprava
+	Mirror top to bottom	Zrcadlit shora dolů
+	Symmetry	Symetrie
+	Radial copies	Radiální kopie
+	Shift+drag draws a straight line.	Shift+tažení nakreslí přímku.

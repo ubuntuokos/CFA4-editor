@@ -7283,6 +7283,12 @@
 	Render Audio…	Genera audio…
 	Export PDF…	Esporta in PDF…
 	Instrument files	File di strumenti
+	Find Plugins	Cerca plugin
+	Load Preset…	Carica preset…
+	Looking for plugins…	Ricerca dei plugin…
+	No instrument plugin found.	Nessun plugin strumento trovato.
+	Choose a plugin…	Scegli un plugin…
+	Preset files	File di preset
 	PDF saved: {path}	PDF salvato: {path}
 	Could not write the PDF file.	Impossibile scrivere il file PDF.
 	Time (s)	Tempo (s)
@@ -7600,3 +7606,14 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} rimossa da {
 	The server asks for a key, which is not supported yet.	Il server richiede una chiave, funzione non ancora supportata.
 	The server does not answer.	Il server non risponde.
 	{model} (runs in a cloud)	{model} (eseguito in un cloud)
+	Smoothing	Levigatura
+	Taper in (px)	Affusolatura iniziale (px)
+	Taper out (px)	Affusolatura finale (px)
+	Pressure curve	Curva di pressione
+	Symmetry centre X (%)	Centro di simmetria X (%)
+	Symmetry centre Y (%)	Centro di simmetria Y (%)
+	Mirror left to right	Specchia da sinistra a destra
+	Mirror top to bottom	Specchia dall'alto in basso
+	Symmetry	Simmetria
+	Radial copies	Copie radiali
+	Shift+drag draws a straight line.	Maiusc+trascinamento disegna una linea retta.

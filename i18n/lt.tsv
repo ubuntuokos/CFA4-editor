@@ -7286,6 +7286,12 @@ export.summary	Low	žema
 	Render Audio…	Atvaizduoti garsą…
 	Export PDF…	Eksportuoti PDF…
 	Instrument files	Instrumentų failai
+	Find Plugins	Ieškoti įskiepių
+	Load Preset…	Įkelti ruošinį…
+	Looking for plugins…	Ieškoma įskiepių…
+	No instrument plugin found.	Instrumentų įskiepių nerasta.
+	Choose a plugin…	Pasirinkite įskiepį…
+	Preset files	Ruošinių failai
 	PDF saved: {path}	PDF įrašytas: {path}
 	Could not write the PDF file.	Nepavyko įrašyti PDF failo.
 	Time (s)	Laikas (s)
@@ -7603,3 +7609,14 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} pašalintas 
 	The server asks for a key, which is not supported yet.	Serveris prašo rakto, o tai dar nepalaikoma.
 	The server does not answer.	Serveris neatsako.
 	{model} (runs in a cloud)	{model} (veikia debesyje)
+	Smoothing	Glotninimas
+	Taper in (px)	Smailėjimas pradžioje (px)
+	Taper out (px)	Smailėjimas pabaigoje (px)
+	Pressure curve	Spaudimo kreivė
+	Symmetry centre X (%)	Simetrijos centras X (%)
+	Symmetry centre Y (%)	Simetrijos centras Y (%)
+	Mirror left to right	Atspindėti iš kairės į dešinę
+	Mirror top to bottom	Atspindėti iš viršaus į apačią
+	Symmetry	Simetrija
+	Radial copies	Spindulinės kopijos
+	Shift+drag draws a straight line.	Shift+vilkimas nubrėžia tiesią liniją.

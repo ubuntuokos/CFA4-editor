@@ -7285,6 +7285,12 @@ export.summary	Low	lav
 	Render Audio…	Gengiv lyd…
 	Export PDF…	Eksportér PDF…
 	Instrument files	Instrumentfiler
+	Find Plugins	Find plugins
+	Load Preset…	Indlæs forudindstilling…
+	Looking for plugins…	Søger efter plugins…
+	No instrument plugin found.	Intet instrumentplugin fundet.
+	Choose a plugin…	Vælg et plugin…
+	Preset files	Forudindstillingsfiler
 	PDF saved: {path}	PDF gemt: {path}
 	Could not write the PDF file.	PDF-filen kunne ikke skrives.
 	Time (s)	Tid (s)
@@ -7602,3 +7608,14 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} fjernet fra 
 	The server asks for a key, which is not supported yet.	Serveren beder om en nøgle, hvilket ikke understøttes endnu.
 	The server does not answer.	Serveren svarer ikke.
 	{model} (runs in a cloud)	{model} (kører i en sky)
+	Smoothing	Udjævning
+	Taper in (px)	Tilspidsning i starten (px)
+	Taper out (px)	Tilspidsning til sidst (px)
+	Pressure curve	Trykkurve
+	Symmetry centre X (%)	Symmetricentrum X (%)
+	Symmetry centre Y (%)	Symmetricentrum Y (%)
+	Mirror left to right	Spejl venstre til højre
+	Mirror top to bottom	Spejl top til bund
+	Symmetry	Symmetri
+	Radial copies	Radiale kopier
+	Shift+drag draws a straight line.	Shift+træk tegner en lige linje.

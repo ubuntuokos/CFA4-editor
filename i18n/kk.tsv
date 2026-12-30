@@ -7285,6 +7285,12 @@ export.summary	Low	төмен
 	Render Audio…	Аудионы рендерлеу…
 	Export PDF…	PDF экспорттау…
 	Instrument files	Аспап файлдары
+	Find Plugins	Плагиндерді іздеу
+	Load Preset…	Пресетті жүктеу…
+	Looking for plugins…	Плагиндер ізделуде…
+	No instrument plugin found.	Аспап плагині табылмады.
+	Choose a plugin…	Плагинді таңдаңыз…
+	Preset files	Пресет файлдары
 	PDF saved: {path}	PDF сақталды: {path}
 	Could not write the PDF file.	PDF файлын жазу мүмкін болмады.
 	Time (s)	Уақыт (с)
@@ -7602,3 +7608,14 @@ skills.install	Removed the skill {name} from {target}.	{name} скиллі {targ
 	The server asks for a key, which is not supported yet.	Сервер кілт сұрайды, бұған әзірге қолдау жоқ.
 	The server does not answer.	Сервер жауап бермейді.
 	{model} (runs in a cloud)	{model} (бұлтта жұмыс істейді)
+	Smoothing	Тегістеу
+	Taper in (px)	Басында жіңішкерту (px)
+	Taper out (px)	Соңында жіңішкерту (px)
+	Pressure curve	Қысым қисығы
+	Symmetry centre X (%)	Симметрия орталығы X (%)
+	Symmetry centre Y (%)	Симметрия орталығы Y (%)
+	Mirror left to right	Солдан оңға айналау
+	Mirror top to bottom	Жоғарыдан төменге айналау
+	Symmetry	Симметрия
+	Radial copies	Радиалды көшірмелер
+	Shift+drag draws a straight line.	Shift+сүйреу түзу сызық сызады.

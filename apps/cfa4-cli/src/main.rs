@@ -31,6 +31,8 @@ macro_rules! out {
 }
 
 mod args;
+#[cfg(feature = "assurance")]
+mod assurance_cmd;
 mod binaural;
 mod camera_host;
 mod codecs_cmd;
@@ -599,10 +601,18 @@ async fn surfaces(a: &Args) {
     }
 }
 
-/// `cfa4-cli assurance rules | runs | report <runId> | legacy-import <inventory.json>`
+/// `cfa4-cli assurance run | rules | runs | report <runId> | legacy-import <inventory.json>`
 /// (CFA4-AUDIT-PROJECT-001): the same `assurance.*` methods `serve` offers.
 #[cfg(feature = "assurance")]
 fn assurance(a: &Args) {
+    if a.pos(1) == Some("run") {
+        match assurance_cmd::run(a) {
+            Ok(v) => print(a, &v),
+            Err(assurance_cmd::Refusal::Usage(e)) => usage(e),
+            Err(assurance_cmd::Refusal::Failed(e)) => fail(format!("assurance run: {e}")),
+        }
+        return;
+    }
     if let Some(opt) = a.unknown_opt(&["--compact"]) {
         usage(format!("unknown assurance option `{opt}`"));
     }
@@ -612,7 +622,7 @@ fn assurance(a: &Args) {
         Some("runs") => ("assurance.runs", json!({})),
         Some("report") => ("assurance.report", json!({ "runId": need("runId") })),
         Some("legacy-import") => ("assurance.legacyImport", json!({ "path": need("inventory.json") })),
-        _ => usage("assurance rules | runs | report <runId> | legacy-import <inventory.json>"),
+        _ => usage("assurance run | rules | runs | report <runId> | legacy-import <inventory.json>"),
     };
     match cfa4_store::assurance_api::handle(method, &params) {
         Ok(v) => print(a, &v),

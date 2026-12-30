@@ -2923,6 +2923,13 @@
    "class": "other",
    "crate": "cfa4-cli",
    "kind": "enum",
+   "module": "assurance_cmd.rs",
+   "name": "Refusal"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-cli",
+   "kind": "enum",
    "module": "crypt_cmd.rs",
    "name": "Refusal"
   },
@@ -7461,6 +7468,20 @@
    "kind": "enum",
    "module": "paint.rs",
    "name": "PaintTool"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "struct",
+   "module": "paint.rs",
+   "name": "Symmetry"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "enum",
+   "module": "paint.rs",
+   "name": "SymmetryMode"
   },
   {
    "class": "other",

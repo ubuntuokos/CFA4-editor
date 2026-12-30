@@ -20,6 +20,12 @@ pub const MAX_DIAMETER: f32 = 2_000.0;
 pub const MAX_COORD: f32 = 1_000_000.0;
 /// Scale range of a clone source.
 pub const CLONE_SCALE: (f32, f32) = (0.01, 100.0);
+/// Longest taper at either end of a stroke, source pixels.
+pub const MAX_TAPER: f32 = 100_000.0;
+/// Range of the pressure curve: the exponent applied to the pen pressure.
+pub const PRESSURE_CURVE: (f32, f32) = (0.1, 10.0);
+/// Range of the copies of a radial symmetry.
+pub const RADIAL_COPIES: (u32, u32) = (2, 32);
 
 /// The strokes of one Paint effect, in drawing order.
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
@@ -45,6 +51,27 @@ pub struct PaintStroke {
     pub clone: Option<CloneSource>,
     #[serde(default = "yes")]
     pub enabled: bool,
+    /// Mirrored or rotated copies of the stroke, drawn with it.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub symmetry: Option<Symmetry>,
+}
+
+/// The copies a symmetric stroke draws, around `center` (source pixels).
+#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
+pub struct Symmetry {
+    pub center: [f32; 2],
+    pub mode: SymmetryMode,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum SymmetryMode {
+    /// Mirrored left to right.
+    Horizontal,
+    /// Mirrored top to bottom.
+    Vertical,
+    /// This many copies in total, turned evenly around the centre.
+    Radial(u32),
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -72,11 +99,35 @@ pub struct PaintBrush {
     pub pressure_size: bool,
     #[serde(default)]
     pub pressure_opacity: bool,
+    /// Exponent on the pen pressure: below 1 reacts to a light touch, above 1 needs a firm one.
+    #[serde(default = "full", skip_serializing_if = "is_full")]
+    pub pressure_curve: f32,
+    /// How much the path is evened out (0..=1).
+    #[serde(default, skip_serializing_if = "is_zero")]
+    pub smoothing: f32,
+    /// The size grows from nothing over this length at the start, source pixels.
+    #[serde(default, skip_serializing_if = "is_zero")]
+    pub taper_in: f32,
+    /// The size shrinks to nothing over this length at the end, source pixels.
+    #[serde(default, skip_serializing_if = "is_zero")]
+    pub taper_out: f32,
 }
 
 impl Default for PaintBrush {
     fn default() -> Self {
-        Self { size: 40.0, hardness: 0.5, opacity: 1.0, flow: 1.0, spacing: 0.15, pressure_size: false, pressure_opacity: false }
+        Self {
+            size: 40.0,
+            hardness: 0.5,
+            opacity: 1.0,
+            flow: 1.0,
+            spacing: 0.15,
+            pressure_size: false,
+            pressure_opacity: false,
+            pressure_curve: 1.0,
+            smoothing: 0.0,
+            taper_in: 0.0,
+            taper_out: 0.0,
+        }
     }
 }
 
@@ -144,4 +195,10 @@ fn yes() -> bool {
 }
 fn full() -> f32 {
     1.0
+}
+fn is_full(v: &f32) -> bool {
+    *v == 1.0
+}
+fn is_zero(v: &f32) -> bool {
+    *v == 0.0
 }

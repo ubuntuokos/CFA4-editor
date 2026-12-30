@@ -7285,6 +7285,12 @@ export.summary	Low	låg
 	Render Audio…	Rendera ljud…
 	Export PDF…	Exportera PDF…
 	Instrument files	Instrumentfiler
+	Find Plugins	Sök insticksmoduler
+	Load Preset…	Läs in förinställning…
+	Looking for plugins…	Söker insticksmoduler…
+	No instrument plugin found.	Ingen instrumentinsticksmodul hittades.
+	Choose a plugin…	Välj en insticksmodul…
+	Preset files	Förinställningsfiler
 	PDF saved: {path}	PDF sparad: {path}
 	Could not write the PDF file.	PDF-filen kunde inte skrivas.
 	Time (s)	Tid (s)
@@ -7602,3 +7608,14 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} borttagen fr
 	The server asks for a key, which is not supported yet.	Servern begär en nyckel, vilket inte stöds ännu.
 	The server does not answer.	Servern svarar inte.
 	{model} (runs in a cloud)	{model} (körs i ett moln)
+	Smoothing	Utjämning
+	Taper in (px)	Avsmalning i början (px)
+	Taper out (px)	Avsmalning i slutet (px)
+	Pressure curve	Tryckkurva
+	Symmetry centre X (%)	Symmetricentrum X (%)
+	Symmetry centre Y (%)	Symmetricentrum Y (%)
+	Mirror left to right	Spegla vänster till höger
+	Mirror top to bottom	Spegla uppifrån och ned
+	Symmetry	Symmetri
+	Radial copies	Radiella kopior
+	Shift+drag draws a straight line.	Skift+dra ritar en rak linje.

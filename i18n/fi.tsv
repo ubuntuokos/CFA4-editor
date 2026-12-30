@@ -7285,6 +7285,12 @@ export.summary	Low	matala
 	Render Audio…	Renderöi ääni…
 	Export PDF…	Vie PDF…
 	Instrument files	Soitintiedostot
+	Find Plugins	Etsi liitännäiset
+	Load Preset…	Lataa esiasetus…
+	Looking for plugins…	Etsitään liitännäisiä…
+	No instrument plugin found.	Instrumenttiliitännäisiä ei löytynyt.
+	Choose a plugin…	Valitse liitännäinen…
+	Preset files	Esiasetustiedostot
 	PDF saved: {path}	PDF tallennettu: {path}
 	Could not write the PDF file.	PDF-tiedostoa ei voitu kirjoittaa.
 	Time (s)	Aika (s)
@@ -7602,3 +7608,14 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} poistettu ko
 	The server asks for a key, which is not supported yet.	Palvelin pyytää avainta, mitä ei vielä tueta.
 	The server does not answer.	Palvelin ei vastaa.
 	{model} (runs in a cloud)	{model} (toimii pilvessä)
+	Smoothing	Tasoitus
+	Taper in (px)	Kavennus alussa (px)
+	Taper out (px)	Kavennus lopussa (px)
+	Pressure curve	Painekäyrä
+	Symmetry centre X (%)	Symmetrian keskipiste X (%)
+	Symmetry centre Y (%)	Symmetrian keskipiste Y (%)
+	Mirror left to right	Peilaa vasemmalta oikealle
+	Mirror top to bottom	Peilaa ylhäältä alas
+	Symmetry	Symmetria
+	Radial copies	Säteittäiset kopiot
+	Shift+drag draws a straight line.	Shift+veto piirtää suoran viivan.

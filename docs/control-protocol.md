@@ -362,3 +362,11 @@ user packages). `assurance.rules` → `{rulesetSha256, rules}`; `assurance.runs`
 the canonical JSON report with its SHA-256; `assurance.legacyImport {path}` → `{records, added}`. The same methods:
 `cfa4-cli assurance rules|runs|report <runId>|legacy-import <inventory.json>`. They need the CFA4 PostgreSQL cluster.
 No method records a person's verdict (R5.12).
+
+`cfa4-cli assurance run --root <folder of the clones>` (not a `serve` method) is the repository audit of the
+repositories in `config/assurance/repos.json`: it reads `HEAD` of each local clone and GitHub with `GET` only, and
+writes the report (`--out`), the evidence files and, with `--save`, the database rows. A private repository needs
+`--broker-socket`: a fine-grained read-only token (Metadata, Contents, Pull requests, Issues, Actions, Code scanning
+alerts) stored in `cfa4-secret-broker` as `assurance/github-token`, with the broker allowing this binary as a
+helper. Without it the calls are anonymous; `--offline` makes none. `--sarif <repo>=<file>` replaces the code
+scanning alerts.

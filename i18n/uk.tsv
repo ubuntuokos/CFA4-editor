@@ -7266,6 +7266,12 @@
 	Render Audio…	Відрендерити аудіо…
 	Export PDF…	Експорт у PDF…
 	Instrument files	Файли інструментів
+	Find Plugins	Знайти плагіни
+	Load Preset…	Завантажити пресет…
+	Looking for plugins…	Пошук плагінів…
+	No instrument plugin found.	Плагінів інструментів не знайдено.
+	Choose a plugin…	Виберіть плагін…
+	Preset files	Файли пресетів
 	PDF saved: {path}	PDF збережено: {path}
 	Could not write the PDF file.	Не вдалося записати файл PDF.
 	Time (s)	Час (с)
@@ -7583,3 +7589,14 @@ skills.install	Removed the skill {name} from {target}.	Скіл {name} вида�
 	The server asks for a key, which is not supported yet.	Сервер вимагає ключ, а це ще не підтримується.
 	The server does not answer.	Сервер не відповідає.
 	{model} (runs in a cloud)	{model} (працює в хмарі)
+	Smoothing	Згладжування
+	Taper in (px)	Звуження на початку (px)
+	Taper out (px)	Звуження в кінці (px)
+	Pressure curve	Крива натиску
+	Symmetry centre X (%)	Центр симетрії X (%)
+	Symmetry centre Y (%)	Центр симетрії Y (%)
+	Mirror left to right	Віддзеркалити зліва направо
+	Mirror top to bottom	Віддзеркалити згори донизу
+	Symmetry	Симетрія
+	Radial copies	Радіальні копії
+	Shift+drag draws a straight line.	Shift+перетягування малює пряму лінію.

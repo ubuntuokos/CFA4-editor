@@ -7228,6 +7228,12 @@ export.summary	Low	తక్కువ
 	Render Audio…	ఆడియో రెండర్ చేయి…
 	Export PDF…	PDF ఎగుమతి చేయి…
 	Instrument files	వాద్య ఫైళ్లు
+	Find Plugins	ప్లగిన్‌లను కనుగొను
+	Load Preset…	ప్రీసెట్ లోడ్ చేయి…
+	Looking for plugins…	ప్లగిన్‌ల కోసం వెతుకుతోంది…
+	No instrument plugin found.	వాయిద్య ప్లగిన్ ఏదీ కనబడలేదు.
+	Choose a plugin…	ప్లగిన్‌ను ఎంచుకోండి…
+	Preset files	ప్రీసెట్ ఫైల్‌లు
 	PDF saved: {path}	PDF సేవ్ అయింది: {path}
 	Could not write the PDF file.	PDF ఫైల్‌ను వ్రాయలేకపోయాం.
 	Time (s)	సమయం (సె)
@@ -7545,3 +7551,14 @@ skills.install	Removed the skill {name} from {target}.	స్కిల్ {name}
 	The server asks for a key, which is not supported yet.	సర్వర్ కీ అడుగుతోంది, దానికి ఇంకా మద్దతు లేదు.
 	The server does not answer.	సర్వర్ స్పందించడం లేదు.
 	{model} (runs in a cloud)	{model} (క్లౌడ్‌లో నడుస్తుంది)
+	Smoothing	నునుపు చేయడం
+	Taper in (px)	ప్రారంభంలో సన్నబడటం (px)
+	Taper out (px)	చివర సన్నబడటం (px)
+	Pressure curve	ఒత్తిడి వక్రరేఖ
+	Symmetry centre X (%)	సౌష్ఠవ కేంద్రం X (%)
+	Symmetry centre Y (%)	సౌష్ఠవ కేంద్రం Y (%)
+	Mirror left to right	ఎడమ నుండి కుడికి ప్రతిబింబం
+	Mirror top to bottom	పై నుండి కిందికి ప్రతిబింబం
+	Symmetry	సౌష్ఠవం
+	Radial copies	వృత్తాకార ప్రతులు
+	Shift+drag draws a straight line.	Shift+లాగడం సరళ రేఖను గీస్తుంది.

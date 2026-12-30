@@ -7291,6 +7291,12 @@
 	Render Audio…	Render audio…
 	Export PDF…	Ekspor PDF…
 	Instrument files	Berkas instrumen
+	Find Plugins	Cari plugin
+	Load Preset…	Muat preset…
+	Looking for plugins…	Mencari plugin…
+	No instrument plugin found.	Plugin instrumen tidak ditemukan.
+	Choose a plugin…	Pilih plugin…
+	Preset files	Berkas preset
 	PDF saved: {path}	PDF disimpan: {path}
 	Could not write the PDF file.	Berkas PDF tidak dapat ditulis.
 	Time (s)	Waktu (dtk)
@@ -7608,3 +7614,14 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} dihapus dari
 	The server asks for a key, which is not supported yet.	Server meminta kunci, yang belum didukung.
 	The server does not answer.	Server tidak menjawab.
 	{model} (runs in a cloud)	{model} (berjalan di cloud)
+	Smoothing	Penghalusan
+	Taper in (px)	Penirisan awal (px)
+	Taper out (px)	Penirisan akhir (px)
+	Pressure curve	Kurva tekanan
+	Symmetry centre X (%)	Pusat simetri X (%)
+	Symmetry centre Y (%)	Pusat simetri Y (%)
+	Mirror left to right	Cerminkan kiri ke kanan
+	Mirror top to bottom	Cerminkan atas ke bawah
+	Symmetry	Simetri
+	Radial copies	Salinan radial
+	Shift+drag draws a straight line.	Shift+seret menggambar garis lurus.

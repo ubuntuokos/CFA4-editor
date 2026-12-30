@@ -7286,6 +7286,12 @@ export.summary	Low	nizka
 	Render Audio…	Upodobi zvok…
 	Export PDF…	Izvozi PDF…
 	Instrument files	Datoteke glasbil
+	Find Plugins	Poišči vtičnike
+	Load Preset…	Naloži prednastavitev…
+	Looking for plugins…	Iskanje vtičnikov…
+	No instrument plugin found.	Vtičnik za glasbilo ni bil najden.
+	Choose a plugin…	Izberite vtičnik…
+	Preset files	Datoteke prednastavitev
 	PDF saved: {path}	PDF shranjen: {path}
 	Could not write the PDF file.	Datoteke PDF ni bilo mogoče zapisati.
 	Time (s)	Čas (s)
@@ -7603,3 +7609,14 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} odstranjen i
 	The server asks for a key, which is not supported yet.	Strežnik zahteva ključ, kar še ni podprto.
 	The server does not answer.	Strežnik se ne odziva.
 	{model} (runs in a cloud)	{model} (teče v oblaku)
+	Smoothing	Glajenje
+	Taper in (px)	Zoženje na začetku (px)
+	Taper out (px)	Zoženje na koncu (px)
+	Pressure curve	Krivulja pritiska
+	Symmetry centre X (%)	Središče simetrije X (%)
+	Symmetry centre Y (%)	Središče simetrije Y (%)
+	Mirror left to right	Zrcali od leve proti desni
+	Mirror top to bottom	Zrcali od zgoraj navzdol
+	Symmetry	Simetrija
+	Radial copies	Radialne kopije
+	Shift+drag draws a straight line.	Shift+vlečenje nariše ravno črto.

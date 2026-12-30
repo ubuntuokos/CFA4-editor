@@ -10,7 +10,7 @@ use std::fmt::Write as _;
 use std::os::unix::ffi::OsStrExt;
 use std::path::Path;
 
-use cfa4_plugin_host_client::Request;
+use cfa4_plugin_host_client::{PluginInfo, Request};
 use livi::event::LV2AtomSequence;
 use livi::{FeaturesBuilder, PortConnections, World};
 
@@ -36,11 +36,29 @@ fn bundle_uri(path: &Path) -> String {
     uri
 }
 
-pub(crate) fn render(request: &Request) -> Result<[Vec<f32>; 2], String> {
+fn load(request: &Request) -> Result<World, String> {
     if !request.path.is_dir() {
         return Err("an LV2 plugin is a .lv2 folder".into());
     }
-    let world = World::with_load_bundle(&bundle_uri(&request.path));
+    Ok(World::with_load_bundle(&bundle_uri(&request.path)))
+}
+
+/// The instruments of the bundle: a MIDI input, audio out and no audio in.
+pub(crate) fn list(request: &Request) -> Result<Vec<PluginInfo>, String> {
+    let text = |s: String| s.chars().take(200).collect::<String>();
+    Ok(load(request)?
+        .iter_plugins()
+        .filter(|p| {
+            let c = p.port_counts();
+            c.atom_sequence_inputs > 0 && c.audio_outputs > 0 && c.audio_inputs == 0
+        })
+        .map(|p| PluginInfo { id: text(p.uri()), name: text(p.name()) })
+        .take(256)
+        .collect())
+}
+
+pub(crate) fn render(request: &Request) -> Result<[Vec<f32>; 2], String> {
+    let world = load(request)?;
     let plugin = world
         .iter_plugins()
         .find(|p| match &request.plugin {
@@ -60,6 +78,12 @@ pub(crate) fn render(request: &Request) -> Result<[Vec<f32>; 2], String> {
     // SAFETY: instantiating a plugin runs foreign native code, which cannot be checked. This process
     // exists to contain it: it is confined before this call and holds nothing but this render.
     let mut instance = unsafe { plugin.instantiate(features.clone(), f64::from(request.rate)) }.map_err(|e| format!("cannot start the plugin: {e}"))?;
+
+    if let Some(preset) = &request.preset {
+        let turtle = std::str::from_utf8(preset).map_err(|_| "an LV2 preset is a Turtle text file")?;
+        let state = world.state_from_string(&features, turtle).map_err(|e| format!("cannot read the preset: {e}"))?;
+        instance.restore_state(&state).map_err(|e| format!("cannot load the preset: {e}"))?;
+    }
 
     let audio = |n: usize| vec![vec![0.0f32; BLOCK]; n];
     let (audio_in, mut audio_out) = (audio(counts.audio_inputs), audio(counts.audio_outputs));

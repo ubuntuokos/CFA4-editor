@@ -7,9 +7,10 @@
 
 use std::ffi::CString;
 
-use cfa4_plugin_host_client::Request;
+use cfa4_plugin_host_client::{PluginInfo, Request};
 use clack_extensions::audio_ports::{AudioPortInfoBuffer, PluginAudioPorts};
 use clack_extensions::note_ports::{NoteDialect, NoteDialects, NotePortInfoBuffer, PluginNotePorts};
+use clack_extensions::state::PluginState;
 use clack_host::events::event_types::{MidiEvent, NoteOffEvent, NoteOnEvent};
 use clack_host::prelude::*;
 
@@ -72,10 +73,27 @@ fn push(buffer: &mut EventBuffer, time: u32, status: u8, data1: u8, data2: u8, m
     }
 }
 
-pub(crate) fn render(request: &Request) -> Result<[Vec<f32>; 2], String> {
+fn load(request: &Request) -> Result<PluginEntry, String> {
     // SAFETY: loading a plugin runs foreign native code, which cannot be checked. This process
     // exists to contain it: it is confined before this call and holds nothing but this render.
-    let entry = unsafe { PluginEntry::load(&request.path) }.map_err(|e| format!("cannot load the plugin: {e}"))?;
+    unsafe { PluginEntry::load(&request.path) }.map_err(|e| format!("cannot load the plugin: {e}"))
+}
+
+/// The instruments of the file.
+pub(crate) fn list(request: &Request) -> Result<Vec<PluginInfo>, String> {
+    let entry = load(request)?;
+    let factory = entry.get_plugin_factory().ok_or("the file has no plugin factory")?;
+    let text = |s: &std::ffi::CStr| s.to_string_lossy().chars().take(200).collect::<String>();
+    Ok(factory
+        .plugin_descriptors()
+        .filter(|d| d.features().any(|f| f.to_bytes() == b"instrument"))
+        .filter_map(|d| d.id().map(|id| PluginInfo { id: text(id), name: text(d.name().unwrap_or(id)) }))
+        .take(256)
+        .collect())
+}
+
+pub(crate) fn render(request: &Request) -> Result<[Vec<f32>; 2], String> {
+    let entry = load(request)?;
     let factory = entry.get_plugin_factory().ok_or("the file has no plugin factory")?;
     let id: CString = factory
         .plugin_descriptors()
@@ -91,6 +109,10 @@ pub(crate) fn render(request: &Request) -> Result<[Vec<f32>; 2], String> {
         return Err("the plugin has no audio output".into());
     }
     let midi_only = midi_only(&mut instance);
+    if let Some(preset) = &request.preset {
+        let state = instance.plugin_shared_handle().get_extension::<PluginState>().ok_or("the plugin takes no preset")?;
+        state.load(&instance.plugin_handle(), &mut preset.as_slice()).map_err(|_| "the plugin refused the preset")?;
+    }
     let configuration = PluginAudioConfiguration { sample_rate: f64::from(request.rate), min_frames_count: 1, max_frames_count: BLOCK as u32 };
     let stopped = instance.activate(|_, _| (), configuration).map_err(|e| format!("cannot activate the plugin: {e}"))?;
     let mut processor = stopped.start_processing().map_err(|e| format!("cannot start processing: {e}"))?;

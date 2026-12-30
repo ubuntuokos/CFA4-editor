@@ -7283,6 +7283,12 @@ export.summary	Low	низак
 	Render Audio…	Рендеруј звук…
 	Export PDF…	Извези PDF…
 	Instrument files	Датотеке инструмената
+	Find Plugins	Пронађи додатке
+	Load Preset…	Учитај пресет…
+	Looking for plugins…	Тражење додатака…
+	No instrument plugin found.	Није пронађен ниједан додатак инструмента.
+	Choose a plugin…	Изаберите додатак…
+	Preset files	Датотеке пресета
 	PDF saved: {path}	PDF је сачуван: {path}
 	Could not write the PDF file.	PDF датотека није могла да се упише.
 	Time (s)	Време (s)
@@ -7600,3 +7606,14 @@ skills.install	Removed the skill {name} from {target}.	Скилл {name} укл�
 	The server asks for a key, which is not supported yet.	Сервер тражи кључ, што још није подржано.
 	The server does not answer.	Сервер не одговара.
 	{model} (runs in a cloud)	{model} (ради у облаку)
+	Smoothing	Ублажавање
+	Taper in (px)	Сужавање на почетку (px)
+	Taper out (px)	Сужавање на крају (px)
+	Pressure curve	Крива притиска
+	Symmetry centre X (%)	Центар симетрије X (%)
+	Symmetry centre Y (%)	Центар симетрије Y (%)
+	Mirror left to right	Пресликај слева надесно
+	Mirror top to bottom	Пресликај одозго надоле
+	Symmetry	Симетрија
+	Radial copies	Радијалне копије
+	Shift+drag draws a straight line.	Shift+превлачење црта праву линију.

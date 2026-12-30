@@ -7283,6 +7283,12 @@ export.summary	Low	laag
 	Render Audio…	Audio renderen…
 	Export PDF…	PDF exporteren…
 	Instrument files	Instrumentbestanden
+	Find Plugins	Plug-ins zoeken
+	Load Preset…	Preset laden…
+	Looking for plugins…	Plug-ins zoeken…
+	No instrument plugin found.	Geen instrumentplug-in gevonden.
+	Choose a plugin…	Kies een plug-in…
+	Preset files	Presetbestanden
 	PDF saved: {path}	PDF opgeslagen: {path}
 	Could not write the PDF file.	Het PDF-bestand kon niet worden geschreven.
 	Time (s)	Tijd (s)
@@ -7600,3 +7606,14 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} verwijderd u
 	The server asks for a key, which is not supported yet.	De server vraagt om een sleutel, wat nog niet wordt ondersteund.
 	The server does not answer.	De server antwoordt niet.
 	{model} (runs in a cloud)	{model} (draait in een cloud)
+	Smoothing	Afvlakking
+	Taper in (px)	Versmalling aan begin (px)
+	Taper out (px)	Versmalling aan einde (px)
+	Pressure curve	Drukcurve
+	Symmetry centre X (%)	Symmetriecentrum X (%)
+	Symmetry centre Y (%)	Symmetriecentrum Y (%)
+	Mirror left to right	Spiegelen van links naar rechts
+	Mirror top to bottom	Spiegelen van boven naar beneden
+	Symmetry	Symmetrie
+	Radial copies	Radiale kopieën
+	Shift+drag draws a straight line.	Shift+slepen tekent een rechte lijn.
