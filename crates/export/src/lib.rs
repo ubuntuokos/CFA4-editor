@@ -63,6 +63,8 @@ mod pcm;
 mod pipeline;
 pub mod presets;
 mod raster;
+#[cfg(test)]
+mod sce_conformance_tests;
 pub mod settings;
 pub mod smart_cut;
 pub mod smart_cut_cross;
