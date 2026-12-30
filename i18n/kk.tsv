@@ -7471,3 +7471,14 @@ export.summary	Low	төмен
 	There are no character voice profiles	Кейіпкерлердің дауыс профильдері жоқ
 	Audio and picture offset needs a person to review it	Дыбыс пен бейне ығысуын адам тексеруі керек
 	Explanation	Түсініктеме
+	Smoothing	Тегістеу
+	Taper in (px)	Басында жіңішкерту (px)
+	Taper out (px)	Соңында жіңішкерту (px)
+	Pressure curve	Қысым қисығы
+	Symmetry centre X (%)	Симметрия орталығы X (%)
+	Symmetry centre Y (%)	Симметрия орталығы Y (%)
+	Mirror left to right	Солдан оңға айналау
+	Mirror top to bottom	Жоғарыдан төменге айналау
+	Symmetry	Симметрия
+	Radial copies	Радиалды көшірмелер
+	Shift+drag draws a straight line.	Shift+сүйреу түзу сызық сызады.

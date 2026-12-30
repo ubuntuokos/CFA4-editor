@@ -7490,3 +7490,14 @@
 	There are no character voice profiles	Es gibt keine Stimmprofile für Figuren
 	Audio and picture offset needs a person to review it	Den Versatz zwischen Ton und Bild muss ein Mensch prüfen
 	Explanation	Erläuterung
+	Smoothing	Glättung
+	Taper in (px)	Verjüngung am Anfang (px)
+	Taper out (px)	Verjüngung am Ende (px)
+	Pressure curve	Druckkurve
+	Symmetry centre X (%)	Symmetriezentrum X (%)
+	Symmetry centre Y (%)	Symmetriezentrum Y (%)
+	Mirror left to right	Links nach rechts spiegeln
+	Mirror top to bottom	Oben nach unten spiegeln
+	Symmetry	Symmetrie
+	Radial copies	Radiale Kopien
+	Shift+drag draws a straight line.	Umschalt+Ziehen zeichnet eine gerade Linie.

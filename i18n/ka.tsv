@@ -7472,3 +7472,14 @@ export.summary	Low	დაბალი
 	There are no character voice profiles	პერსონაჟების ხმის პროფილები არ არის
 	Audio and picture offset needs a person to review it	ხმისა და გამოსახულების აცდენა ადამიანმა უნდა შეამოწმოს
 	Explanation	განმარტება
+	Smoothing	მოსწორება
+	Taper in (px)	დავიწროება დასაწყისში (px)
+	Taper out (px)	დავიწროება ბოლოში (px)
+	Pressure curve	წნევის მრუდი
+	Symmetry centre X (%)	სიმეტრიის ცენტრი X (%)
+	Symmetry centre Y (%)	სიმეტრიის ცენტრი Y (%)
+	Mirror left to right	სარკისებრად მარცხნიდან მარჯვნივ
+	Mirror top to bottom	სარკისებრად ზემოდან ქვემოთ
+	Symmetry	სიმეტრია
+	Radial copies	რადიალური ასლები
+	Shift+drag draws a straight line.	Shift+გადათრევა ხაზავს სწორ ხაზს.

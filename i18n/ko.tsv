@@ -7463,3 +7463,14 @@
 	There are no character voice profiles	등장인물 음성 프로필이 없습니다
 	Audio and picture offset needs a person to review it	음성과 영상의 어긋남은 사람이 검토해야 합니다
 	Explanation	설명
+	Smoothing	부드럽게
+	Taper in (px)	시작 가늘게 (px)
+	Taper out (px)	끝 가늘게 (px)
+	Pressure curve	필압 곡선
+	Symmetry centre X (%)	대칭 중심 X (%)
+	Symmetry centre Y (%)	대칭 중심 Y (%)
+	Mirror left to right	좌우 반전
+	Mirror top to bottom	상하 반전
+	Symmetry	대칭
+	Radial copies	방사형 복사본
+	Shift+drag draws a straight line.	Shift+드래그로 직선을 그립니다.

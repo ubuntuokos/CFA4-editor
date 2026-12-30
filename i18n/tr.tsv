@@ -7470,3 +7470,14 @@ export.summary	Low	düşük
 	There are no character voice profiles	Karakter sesi profili yok
 	Audio and picture offset needs a person to review it	Ses ile görüntü kaymasını bir insan incelemeli
 	Explanation	Açıklama
+	Smoothing	Yumuşatma
+	Taper in (px)	Başta inceltme (px)
+	Taper out (px)	Sonda inceltme (px)
+	Pressure curve	Basınç eğrisi
+	Symmetry centre X (%)	Simetri merkezi X (%)
+	Symmetry centre Y (%)	Simetri merkezi Y (%)
+	Mirror left to right	Soldan sağa yansıt
+	Mirror top to bottom	Yukarıdan aşağıya yansıt
+	Symmetry	Simetri
+	Radial copies	Dairesel kopyalar
+	Shift+drag draws a straight line.	Shift+sürükleme düz bir çizgi çizer.

@@ -7466,3 +7466,14 @@
 	There are no character voice profiles	没有角色声音配置
 	Audio and picture offset needs a person to review it	音画偏移需要人工审核
 	Explanation	说明
+	Smoothing	平滑
+	Taper in (px)	起笔渐细 (px)
+	Taper out (px)	收笔渐细 (px)
+	Pressure curve	压力曲线
+	Symmetry centre X (%)	对称中心 X (%)
+	Symmetry centre Y (%)	对称中心 Y (%)
+	Mirror left to right	左右镜像
+	Mirror top to bottom	上下镜像
+	Symmetry	对称
+	Radial copies	放射状副本
+	Shift+drag draws a straight line.	按住 Shift 拖动可画直线。

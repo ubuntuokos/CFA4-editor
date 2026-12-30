@@ -7414,3 +7414,14 @@ export.summary	Low	తక్కువ
 	There are no character voice profiles	పాత్రల స్వర ప్రొఫైళ్లు లేవు
 	Audio and picture offset needs a person to review it	ధ్వని, చిత్రం మధ్య తేడాను ఒక వ్యక్తి సమీక్షించాలి
 	Explanation	వివరణ
+	Smoothing	నునుపు చేయడం
+	Taper in (px)	ప్రారంభంలో సన్నబడటం (px)
+	Taper out (px)	చివర సన్నబడటం (px)
+	Pressure curve	ఒత్తిడి వక్రరేఖ
+	Symmetry centre X (%)	సౌష్ఠవ కేంద్రం X (%)
+	Symmetry centre Y (%)	సౌష్ఠవ కేంద్రం Y (%)
+	Mirror left to right	ఎడమ నుండి కుడికి ప్రతిబింబం
+	Mirror top to bottom	పై నుండి కిందికి ప్రతిబింబం
+	Symmetry	సౌష్ఠవం
+	Radial copies	వృత్తాకార ప్రతులు
+	Shift+drag draws a straight line.	Shift+లాగడం సరళ రేఖను గీస్తుంది.

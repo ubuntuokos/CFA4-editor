@@ -7469,3 +7469,14 @@ export.summary	Low	nízká
 	There are no character voice profiles	Profily hlasu postav neexistují
 	Audio and picture offset needs a person to review it	Posun zvuku a obrazu musí posoudit člověk
 	Explanation	Vysvětlení
+	Smoothing	Vyhlazení
+	Taper in (px)	Zúžení na začátku (px)
+	Taper out (px)	Zúžení na konci (px)
+	Pressure curve	Křivka přítlaku
+	Symmetry centre X (%)	Střed symetrie X (%)
+	Symmetry centre Y (%)	Střed symetrie Y (%)
+	Mirror left to right	Zrcadlit zleva doprava
+	Mirror top to bottom	Zrcadlit shora dolů
+	Symmetry	Symetrie
+	Radial copies	Radiální kopie
+	Shift+drag draws a straight line.	Shift+tažení nakreslí přímku.

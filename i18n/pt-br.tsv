@@ -7479,3 +7479,14 @@
 	There are no character voice profiles	Não há perfis de voz de personagens
 	Audio and picture offset needs a person to review it	A defasagem entre áudio e imagem precisa de revisão humana
 	Explanation	Explicação
+	Smoothing	Suavização
+	Taper in (px)	Afinamento inicial (px)
+	Taper out (px)	Afinamento final (px)
+	Pressure curve	Curva de pressão
+	Symmetry centre X (%)	Centro de simetria X (%)
+	Symmetry centre Y (%)	Centro de simetria Y (%)
+	Mirror left to right	Espelhar da esquerda para a direita
+	Mirror top to bottom	Espelhar de cima para baixo
+	Symmetry	Simetria
+	Radial copies	Cópias radiais
+	Shift+drag draws a straight line.	Shift+arrastar desenha uma linha reta.

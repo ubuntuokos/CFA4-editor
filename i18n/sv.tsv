@@ -7471,3 +7471,14 @@ export.summary	Low	låg
 	There are no character voice profiles	Det finns inga röstprofiler för rollfigurer
 	Audio and picture offset needs a person to review it	Förskjutningen mellan ljud och bild måste bedömas av en människa
 	Explanation	Förklaring
+	Smoothing	Utjämning
+	Taper in (px)	Avsmalning i början (px)
+	Taper out (px)	Avsmalning i slutet (px)
+	Pressure curve	Tryckkurva
+	Symmetry centre X (%)	Symmetricentrum X (%)
+	Symmetry centre Y (%)	Symmetricentrum Y (%)
+	Mirror left to right	Spegla vänster till höger
+	Mirror top to bottom	Spegla uppifrån och ned
+	Symmetry	Symmetri
+	Radial copies	Radiella kopior
+	Shift+drag draws a straight line.	Skift+dra ritar en rak linje.

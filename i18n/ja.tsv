@@ -7478,3 +7478,14 @@
 	There are no character voice profiles	登場人物の声のプロファイルがありません
 	Audio and picture offset needs a person to review it	音声と映像のずれは人が確認する必要があります
 	Explanation	説明
+	Smoothing	スムージング
+	Taper in (px)	入り抜き：始点（px）
+	Taper out (px)	入り抜き：終点（px）
+	Pressure curve	筆圧カーブ
+	Symmetry centre X (%)	対称の中心 X（%）
+	Symmetry centre Y (%)	対称の中心 Y（%）
+	Mirror left to right	左右反転
+	Mirror top to bottom	上下反転
+	Symmetry	対称
+	Radial copies	放射状コピー
+	Shift+drag draws a straight line.	Shift+ドラッグで直線を描きます。

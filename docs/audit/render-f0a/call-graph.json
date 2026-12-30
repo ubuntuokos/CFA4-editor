@@ -7445,6 +7445,20 @@
    "class": "other",
    "crate": "cfa4-project",
    "kind": "struct",
+   "module": "paint.rs",
+   "name": "Symmetry"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "enum",
+   "module": "paint.rs",
+   "name": "SymmetryMode"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "struct",
    "module": "reconstruction.rs",
    "name": "Reconstruction"
   },

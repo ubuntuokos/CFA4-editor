@@ -7471,3 +7471,14 @@ export.summary	Low	madal
 	There are no character voice profiles	Tegelaste hääleprofiile pole
 	Audio and picture offset needs a person to review it	Heli ja pildi nihet peab kontrollima inimene
 	Explanation	Selgitus
+	Smoothing	Silumine
+	Taper in (px)	Ahenemine alguses (px)
+	Taper out (px)	Ahenemine lõpus (px)
+	Pressure curve	Survekõver
+	Symmetry centre X (%)	Sümmeetriakese X (%)
+	Symmetry centre Y (%)	Sümmeetriakese Y (%)
+	Mirror left to right	Peegelda vasakult paremale
+	Mirror top to bottom	Peegelda ülalt alla
+	Symmetry	Sümmeetria
+	Radial copies	Radiaalsed koopiad
+	Shift+drag draws a straight line.	Shift+lohistamine joonistab sirgjoone.

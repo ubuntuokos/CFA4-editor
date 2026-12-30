@@ -7472,3 +7472,14 @@ export.summary	Low	ниско
 	There are no character voice profiles	Няма гласови профили на герои
 	Audio and picture offset needs a person to review it	Отместването между звук и картина трябва да се прегледа от човек
 	Explanation	Обяснение
+	Smoothing	Изглаждане
+	Taper in (px)	Изтъняване в началото (px)
+	Taper out (px)	Изтъняване в края (px)
+	Pressure curve	Крива на натиска
+	Symmetry centre X (%)	Център на симетрия X (%)
+	Symmetry centre Y (%)	Център на симетрия Y (%)
+	Mirror left to right	Огледално отляво надясно
+	Mirror top to bottom	Огледално отгоре надолу
+	Symmetry	Симетрия
+	Radial copies	Радиални копия
+	Shift+drag draws a straight line.	Shift+плъзгане чертае права линия.

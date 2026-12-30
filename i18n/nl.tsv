@@ -7469,3 +7469,14 @@ export.summary	Low	laag
 	There are no character voice profiles	Er zijn geen stemprofielen voor personages
 	Audio and picture offset needs a person to review it	De verschuiving tussen geluid en beeld moet door een mens worden beoordeeld
 	Explanation	Toelichting
+	Smoothing	Afvlakking
+	Taper in (px)	Versmalling aan begin (px)
+	Taper out (px)	Versmalling aan einde (px)
+	Pressure curve	Drukcurve
+	Symmetry centre X (%)	Symmetriecentrum X (%)
+	Symmetry centre Y (%)	Symmetriecentrum Y (%)
+	Mirror left to right	Spiegelen van links naar rechts
+	Mirror top to bottom	Spiegelen van boven naar beneden
+	Symmetry	Symmetrie
+	Radial copies	Radiale kopieën
+	Shift+drag draws a straight line.	Shift+slepen tekent een rechte lijn.

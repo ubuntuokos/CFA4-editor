@@ -7468,3 +7468,14 @@ export.summary	Low	低
 	There are no character voice profiles	沒有角色聲音設定檔
 	Audio and picture offset needs a person to review it	聲畫偏移需要由人檢視
 	Explanation	說明
+	Smoothing	平滑
+	Taper in (px)	起筆漸細 (px)
+	Taper out (px)	收筆漸細 (px)
+	Pressure curve	壓力曲線
+	Symmetry centre X (%)	對稱中心 X (%)
+	Symmetry centre Y (%)	對稱中心 Y (%)
+	Mirror left to right	左右鏡像
+	Mirror top to bottom	上下鏡像
+	Symmetry	對稱
+	Radial copies	放射狀複本
+	Shift+drag draws a straight line.	按住 Shift 拖曳可畫直線。

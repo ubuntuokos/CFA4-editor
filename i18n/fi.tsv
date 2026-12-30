@@ -7471,3 +7471,14 @@ export.summary	Low	matala
 	There are no character voice profiles	Hahmojen ääniprofiileja ei ole
 	Audio and picture offset needs a person to review it	Ihmisen on tarkistettava äänen ja kuvan siirtymä
 	Explanation	Selitys
+	Smoothing	Tasoitus
+	Taper in (px)	Kavennus alussa (px)
+	Taper out (px)	Kavennus lopussa (px)
+	Pressure curve	Painekäyrä
+	Symmetry centre X (%)	Symmetrian keskipiste X (%)
+	Symmetry centre Y (%)	Symmetrian keskipiste Y (%)
+	Mirror left to right	Peilaa vasemmalta oikealle
+	Mirror top to bottom	Peilaa ylhäältä alas
+	Symmetry	Symmetria
+	Radial copies	Säteittäiset kopiot
+	Shift+drag draws a straight line.	Shift+veto piirtää suoran viivan.

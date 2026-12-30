@@ -7471,3 +7471,14 @@ export.summary	Low	lav
 	There are no character voice profiles	Der er ingen stemmeprofiler for figurer
 	Audio and picture offset needs a person to review it	Forskydningen mellem lyd og billede skal vurderes af et menneske
 	Explanation	Forklaring
+	Smoothing	Udjævning
+	Taper in (px)	Tilspidsning i starten (px)
+	Taper out (px)	Tilspidsning til sidst (px)
+	Pressure curve	Trykkurve
+	Symmetry centre X (%)	Symmetricentrum X (%)
+	Symmetry centre Y (%)	Symmetricentrum Y (%)
+	Mirror left to right	Spejl venstre til højre
+	Mirror top to bottom	Spejl top til bund
+	Symmetry	Symmetri
+	Radial copies	Radiale kopier
+	Shift+drag draws a straight line.	Shift+træk tegner en lige linje.

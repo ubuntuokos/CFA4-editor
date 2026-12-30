@@ -17,7 +17,7 @@ from PySide6 import QtCore, QtGui, QtWidgets  # noqa: E402
 from cfa4_qt.panels.monitor import FrameView  # noqa: E402
 from cfa4_qt.panels.paint_controls import PaintControls  # noqa: E402
 from cfa4_qt.panels.program_overlay import ProgramOverlay  # noqa: E402
-from cfa4_qt.panels.program_paint import BrushSettings, clone_map, stroke_params  # noqa: E402
+from cfa4_qt.panels.program_paint import BrushSettings, clone_map, stroke_params, symmetry_copies  # noqa: E402
 
 LEFT = QtCore.Qt.MouseButton.LeftButton
 NONE = QtCore.Qt.MouseButton.NoButton
@@ -221,3 +221,48 @@ def test_the_stroke_list_skips_junk_and_toggles_strokes(app: QtWidgets.QApplicat
     w.strokes.setCurrentRow(1)
     w.delete.click()
     assert sent[-1] == ("paint.removeStroke", {"clip": 7, "effect": 1, "id": 2})
+
+
+def test_shift_drag_sends_a_straight_line_with_the_brush_shape(app: QtWidgets.QApplication) -> None:
+    o, sent, _v = overlay(app)
+    s = o.brush.settings
+    s.tool, s.smoothing, s.taper_in, s.taper_out, s.pressure_curve = "erase", 0.5, 8.0, 4.0, 2.0
+    shift = QtCore.Qt.KeyboardModifier.ShiftModifier
+    assert o.press(mouse(QtCore.QEvent.Type.MouseButtonPress, 20, 20, shift))
+    for x, y in ((40, 60), (60, 10), (80, 40)):
+        o.move(mouse(QtCore.QEvent.Type.MouseMove, x, y))
+    o.release(mouse(QtCore.QEvent.Type.MouseButtonRelease, 100, 20, buttons=NONE))
+    ((_command, params),) = sent
+    assert [p[:2] for p in params["points"]] == [[20.0, 20.0], [100.0, 20.0]]
+    assert (params["smoothing"], params["taperIn"], params["taperOut"], params["pressureCurve"]) == (0.5, 8.0, 4.0, 2.0)
+    assert "symmetry" not in params
+
+
+def test_symmetry_is_sent_around_the_chosen_centre_and_drawn(app: QtWidgets.QApplication) -> None:
+    o, sent, view = overlay(app)
+    s = o.brush.settings
+    s.tool, s.symmetry, s.copies, s.center_x, s.center_y = "erase", "radial", 5, 25.0, 50.0
+    drag(o, (20, 20), (40, 20))
+    params = sent[0][1]
+    # the picture is 200 × 100 clip pixels (the quad is twice clipToFrame's inverse)
+    assert (params["symmetry"], params["center"], params["copies"]) == ("radial", [50.0, 50.0], 5)
+    s.symmetry = "horizontal"
+    drag(o, (20, 20), (40, 20))
+    assert sent[1][1]["symmetry"] == "horizontal" and "copies" not in sent[1][1]
+    image = QtGui.QImage(200, 100, QtGui.QImage.Format.Format_ARGB32)
+    painter = QtGui.QPainter(image)
+    for mode in ("radial", "horizontal", "vertical"):
+        s.symmetry = mode
+        o.brush.press(mouse(QtCore.QEvent.Type.MouseButtonPress, 20, 20))
+        o.brush.paint(painter)
+        o.brush.tracker.cancel()
+    painter.end()
+
+
+def test_the_symmetry_copies_match_the_renderer() -> None:
+    center = QtCore.QPointF(32, 16)
+    mirrored = symmetry_copies("horizontal", 6, center)[1].map(QtCore.QPointF(10, 8))
+    assert (mirrored.x(), mirrored.y()) == pytest.approx((54.0, 8.0))
+    turned = symmetry_copies("radial", 4, center)[1].map(QtCore.QPointF(42, 16))
+    assert (turned.x(), turned.y()) == pytest.approx((32.0, 26.0))  # clockwise on screen
+    assert len(symmetry_copies("radial", 4, center)) == 4 and len(symmetry_copies("none", 4, center)) == 1

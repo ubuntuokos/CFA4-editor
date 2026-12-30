@@ -7472,3 +7472,14 @@ export.summary	Low	nizka
 	There are no character voice profiles	Ni glasovnih profilov likov
 	Audio and picture offset needs a person to review it	Zamik med zvokom in sliko mora presoditi človek
 	Explanation	Razlaga
+	Smoothing	Glajenje
+	Taper in (px)	Zoženje na začetku (px)
+	Taper out (px)	Zoženje na koncu (px)
+	Pressure curve	Krivulja pritiska
+	Symmetry centre X (%)	Središče simetrije X (%)
+	Symmetry centre Y (%)	Središče simetrije Y (%)
+	Mirror left to right	Zrcali od leve proti desni
+	Mirror top to bottom	Zrcali od zgoraj navzdol
+	Symmetry	Simetrija
+	Radial copies	Radialne kopije
+	Shift+drag draws a straight line.	Shift+vlečenje nariše ravno črto.

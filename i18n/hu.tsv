@@ -7775,3 +7775,14 @@ gesture.error	{key} is required	{key} megadása kötelező
 	History…	Előzmények…
 	Earlier states	Korábbi állapotok
 	current	jelenlegi
+	Smoothing	Simítás
+	Taper in (px)	Vékonyítás az elején (px)
+	Taper out (px)	Vékonyítás a végén (px)
+	Pressure curve	Nyomásgörbe
+	Symmetry centre X (%)	Szimmetria középpontja X (%)
+	Symmetry centre Y (%)	Szimmetria középpontja Y (%)
+	Mirror left to right	Tükrözés balról jobbra
+	Mirror top to bottom	Tükrözés fentről lefelé
+	Symmetry	Szimmetria
+	Radial copies	Sugaras másolatok
+	Shift+drag draws a straight line.	Shift+húzás egyenes vonalat rajzol.

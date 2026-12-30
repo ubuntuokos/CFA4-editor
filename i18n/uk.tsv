@@ -7452,3 +7452,14 @@
 	There are no character voice profiles	Голосових профілів персонажів немає
 	Audio and picture offset needs a person to review it	Зсув звуку та зображення має перевірити людина
 	Explanation	Пояснення
+	Smoothing	Згладжування
+	Taper in (px)	Звуження на початку (px)
+	Taper out (px)	Звуження в кінці (px)
+	Pressure curve	Крива натиску
+	Symmetry centre X (%)	Центр симетрії X (%)
+	Symmetry centre Y (%)	Центр симетрії Y (%)
+	Mirror left to right	Віддзеркалити зліва направо
+	Mirror top to bottom	Віддзеркалити згори донизу
+	Symmetry	Симетрія
+	Radial copies	Радіальні копії
+	Shift+drag draws a straight line.	Shift+перетягування малює пряму лінію.

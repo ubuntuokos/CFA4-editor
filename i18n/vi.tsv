@@ -7469,3 +7469,14 @@ export.summary	Low	thấp
 	There are no character voice profiles	Không có hồ sơ giọng nhân vật
 	Audio and picture offset needs a person to review it	Cần người xem xét độ lệch giữa âm thanh và hình
 	Explanation	Giải thích
+	Smoothing	Làm mượt
+	Taper in (px)	Vuốt nhọn đầu nét (px)
+	Taper out (px)	Vuốt nhọn cuối nét (px)
+	Pressure curve	Đường cong lực nhấn
+	Symmetry centre X (%)	Tâm đối xứng X (%)
+	Symmetry centre Y (%)	Tâm đối xứng Y (%)
+	Mirror left to right	Lật trái sang phải
+	Mirror top to bottom	Lật trên xuống dưới
+	Symmetry	Đối xứng
+	Radial copies	Bản sao toả tròn
+	Shift+drag draws a straight line.	Shift+kéo để vẽ đường thẳng.

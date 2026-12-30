@@ -7471,3 +7471,14 @@ export.summary	Low	χαμηλή
 	There are no character voice profiles	Δεν υπάρχουν φωνητικά προφίλ χαρακτήρων
 	Audio and picture offset needs a person to review it	Την απόκλιση ήχου και εικόνας πρέπει να την ελέγξει άνθρωπος
 	Explanation	Εξήγηση
+	Smoothing	Εξομάλυνση
+	Taper in (px)	Λέπτυνση στην αρχή (px)
+	Taper out (px)	Λέπτυνση στο τέλος (px)
+	Pressure curve	Καμπύλη πίεσης
+	Symmetry centre X (%)	Κέντρο συμμετρίας X (%)
+	Symmetry centre Y (%)	Κέντρο συμμετρίας Y (%)
+	Mirror left to right	Κατοπτρισμός αριστερά προς δεξιά
+	Mirror top to bottom	Κατοπτρισμός πάνω προς κάτω
+	Symmetry	Συμμετρία
+	Radial copies	Ακτινικά αντίγραφα
+	Shift+drag draws a straight line.	Το Shift+σύρσιμο σχεδιάζει ευθεία γραμμή.

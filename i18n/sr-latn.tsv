@@ -7471,3 +7471,14 @@ export.summary	Low	nizak
 	There are no character voice profiles	Nema glasovnih profila likova
 	Audio and picture offset needs a person to review it	Pomak zvuka i slike mora da oceni čovek
 	Explanation	Objašnjenje
+	Smoothing	Ublažavanje
+	Taper in (px)	Sužavanje na početku (px)
+	Taper out (px)	Sužavanje na kraju (px)
+	Pressure curve	Kriva pritiska
+	Symmetry centre X (%)	Centar simetrije X (%)
+	Symmetry centre Y (%)	Centar simetrije Y (%)
+	Mirror left to right	Preslikaj sleva nadesno
+	Mirror top to bottom	Preslikaj odozgo nadole
+	Symmetry	Simetrija
+	Radial copies	Radijalne kopije
+	Shift+drag draws a straight line.	Shift+prevlačenje crta pravu liniju.
