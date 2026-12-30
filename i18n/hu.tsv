@@ -7548,6 +7548,16 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Instrument files	Hangszerfájlok
 	PDF saved: {path}	PDF mentve: {path}
 	Could not write the PDF file.	A PDF-fájlt nem sikerült megírni.
+	Time (s)	Idő (mp)
+	Musical Note	Hangjegy
+	Key Velocity	Billentés erőssége
+	Controller	Vezérlő
+	Pitch Bend	Hangmagasság-hajlítás
+	Aftertouch	Utónyomás
+	Controller number	Vezérlő száma
+	Delete Event	Esemény törlése
+	Humanize	Emberivé tétel
+	Event List	Eseménylista
 	Record MIDI	MIDI-felvétel
 	Stop Recording	Felvétel leállítása
 	Bar number	Ütem sorszáma

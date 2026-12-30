@@ -4,6 +4,7 @@ Accept only for a rewrite the engine passed, and Reject leaves the project alone
 from __future__ import annotations
 
 import os
+import time
 from typing import Any
 
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
@@ -37,7 +38,7 @@ class FakeEngine:
         elif command == "humanize.text.verify":
             ok = "50%" in (params or {})["candidate"]
             reply = {"ok": ok, "violations": [] if ok else [{"change": "missing", "kind": "number", "value": "50%"}]}
-        on_reply(reply)
+        on_reply(reply, None)  # the real Engine passes the binary part too
         return 1
 
 
@@ -111,3 +112,34 @@ def test_voice_tab_edits_the_plan_and_reads_the_lexicon(app: Any) -> None:
     assert len(engine.calls) == 1, "a value that is not a number is not sent"
     tab._pick_take(0)
     assert cell(tab).text() == "1.20"
+
+
+def test_real_engine_text_and_voice_tabs(app: Any) -> None:
+    """Regression: the reply callbacks must take what the real EngineClient passes."""
+    from cfa4_qt.engine import EngineClient, locate_engine
+
+    exe = locate_engine()
+    if exe is None:
+        pytest.skip("no cfa4-cli engine built")
+    engine = EngineClient(exe)
+    engine.start()
+
+    def wait(ready: Any) -> None:
+        end = time.monotonic() + 30
+        while not ready():
+            assert time.monotonic() < end, "no reply from the engine"
+            app.processEvents()
+            time.sleep(0.01)
+
+    try:
+        engine.execute("file.openDemoProject", {})
+        panel = HumanizerPanel(engine)
+        panel.source.setPlainText("Ez 50% volt.")
+        panel.rewrite.setPlainText("Ez 50% lett.")
+        panel.verify()
+        wait(panel.accept_button.isEnabled)
+        panel.voice_tab.source.setPlainText("Hello there. Bye.")
+        panel.voice_tab.plan()
+        wait(lambda: panel.voice_tab.table.rowCount() == 2)
+    finally:
+        engine.stop()

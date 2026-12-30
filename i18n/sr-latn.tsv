@@ -7283,6 +7283,16 @@ export.summary	Low	nizak
 	Instrument files	Datoteke instrumenata
 	PDF saved: {path}	PDF je sačuvan: {path}
 	Could not write the PDF file.	PDF datoteka nije mogla da se upiše.
+	Time (s)	Vreme (s)
+	Musical Note	Muzička nota
+	Key Velocity	Jačina udarca
+	Controller	Kontroler
+	Pitch Bend	Savijanje visine tona
+	Aftertouch	Naknadni pritisak
+	Controller number	Broj kontrolera
+	Delete Event	Izbriši događaj
+	Humanize	Učini ljudskim
+	Event List	Spisak događaja
 	Record MIDI	Snimi MIDI
 	Stop Recording	Zaustavi snimanje
 	Bar number	Broj takta

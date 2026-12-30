@@ -7283,6 +7283,16 @@ export.summary	Low	matala
 	Instrument files	Soitintiedostot
 	PDF saved: {path}	PDF tallennettu: {path}
 	Could not write the PDF file.	PDF-tiedostoa ei voitu kirjoittaa.
+	Time (s)	Aika (s)
+	Musical Note	Nuotti
+	Key Velocity	Iskuvoimakkuus
+	Controller	Säädin
+	Pitch Bend	Sävelkorkeuden taivutus
+	Aftertouch	Jälkipaine
+	Controller number	Säätimen numero
+	Delete Event	Poista tapahtuma
+	Humanize	Inhimillistä
+	Event List	Tapahtumaluettelo
 	Record MIDI	Äänitä MIDI
 	Stop Recording	Lopeta tallennus
 	Bar number	Tahdin numero

@@ -25,12 +25,17 @@ thread_local! {
     static TAKE: RefCell<Option<Take>> = const { RefCell::new(None) };
 }
 
-/// The note-on and note-off messages of `messages`, as `score.recordTake` reads them.
+/// The notes, controllers, pitch bends and aftertouch of `messages`, as `score.recordTake` reads
+/// them.
 fn keys(messages: &[MidiMessage], events: &mut Vec<[u64; 4]>) {
     for m in messages {
-        let &[status, key, velocity] = m.raw.as_slice() else { continue };
-        if matches!(status & 0xf0, 0x80 | 0x90) && events.len() < cfa4_midi::MAX_TAKE_EVENTS {
-            events.push([m.at.0, u64::from(status), u64::from(key), u64::from(velocity)]);
+        let (status, one, two) = match *m.raw.as_slice() {
+            [status, one, two] if matches!(status & 0xf0, 0x80 | 0x90 | 0xa0 | 0xb0 | 0xe0) => (status, one, two),
+            [status, one] if status & 0xf0 == 0xd0 => (status, one, 0),
+            _ => continue,
+        };
+        if events.len() < cfa4_midi::MAX_TAKE_EVENTS {
+            events.push([m.at.0, u64::from(status), u64::from(one), u64::from(two)]);
         }
     }
 }
@@ -89,7 +94,7 @@ mod tests {
     use super::*;
 
     #[test]
-    fn only_notes_are_kept() {
+    fn only_playing_messages_are_kept() {
         let message = |raw: &[u8]| MidiMessage {
             device: cfa4_surface_model::DeviceId("midi:k".into()),
             at: cfa4_surface_model::MonoNs(7),
@@ -99,7 +104,7 @@ mod tests {
         };
         let mut events = Vec::new();
         keys(&[message(&[0x90, 60, 90]), message(&[0xf8]), message(&[0xb0, 1, 2]), message(&[0x80, 60, 0])], &mut events);
-        assert_eq!(events, vec![[7, 0x90, 60, 90], [7, 0x80, 60, 0]]);
+        assert_eq!(events, vec![[7, 0x90, 60, 90], [7, 0xb0, 1, 2], [7, 0x80, 60, 0]]);
     }
 
     #[test]

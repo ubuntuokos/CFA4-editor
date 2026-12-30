@@ -7290,6 +7290,16 @@
 	Instrument files	音源ファイル
 	PDF saved: {path}	PDF を保存しました: {path}
 	Could not write the PDF file.	PDF ファイルを書き込めませんでした。
+	Time (s)	時間（秒）
+	Musical Note	音符
+	Key Velocity	打鍵の強さ
+	Controller	コントローラー
+	Pitch Bend	ピッチベンド
+	Aftertouch	アフタータッチ
+	Controller number	コントローラー番号
+	Delete Event	イベントを削除
+	Humanize	人間らしくする
+	Event List	イベントリスト
 	Record MIDI	MIDIを録音
 	Stop Recording	録音を停止
 	Bar number	小節番号

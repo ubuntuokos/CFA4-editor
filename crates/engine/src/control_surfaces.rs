@@ -60,6 +60,9 @@ pub struct DeviceSetting {
     /// The profile's `feedback.timecode` (F-TC-A): how this device shows the timecode, as a SysEx template.
     /// `None` = it cannot show one; the F-TC-B switch has no effect then.
     pub feedback_timecode: Option<cfa4_surface_model::timecode_out::TimecodeCarrier>,
+    /// F-TC-B: the user's switch for sending the timecode to this device (default off). It does nothing
+    /// while the profile gives no carrier. A setting of the person, not of the profile.
+    pub timecode_feedback: bool,
 }
 
 fn is_false(value: &bool) -> bool {
@@ -93,6 +96,7 @@ impl Default for DeviceSetting {
             feedback_min_interval_ms: None,
             feedback_echo_suppress_ms: None,
             feedback_timecode: None,
+            timecode_feedback: false,
         }
     }
 }
@@ -168,6 +172,8 @@ struct RawDeviceSetting {
     feedback_echo_suppress_ms: Option<u32>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     feedback_timecode: Option<cfa4_surface_model::timecode_out::TimecodeCarrier>,
+    #[serde(default, skip_serializing_if = "is_false")]
+    timecode_feedback: bool,
 }
 
 fn default_true() -> bool {
@@ -210,6 +216,7 @@ impl Default for RawDeviceSetting {
             feedback_min_interval_ms: None,
             feedback_echo_suppress_ms: None,
             feedback_timecode: None,
+            timecode_feedback: false,
         }
     }
 }
@@ -239,6 +246,7 @@ impl From<RawDeviceSetting> for DeviceSetting {
             feedback_min_interval_ms: r.feedback_min_interval_ms,
             feedback_echo_suppress_ms: r.feedback_echo_suppress_ms,
             feedback_timecode: r.feedback_timecode,
+            timecode_feedback: r.timecode_feedback,
         }
     }
 }
@@ -260,6 +268,7 @@ impl From<DeviceSetting> for RawDeviceSetting {
             feedback_min_interval_ms: d.feedback_min_interval_ms,
             feedback_echo_suppress_ms: d.feedback_echo_suppress_ms,
             feedback_timecode: d.feedback_timecode,
+            timecode_feedback: d.timecode_feedback,
         }
     }
 }

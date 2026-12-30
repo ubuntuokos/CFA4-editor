@@ -7284,6 +7284,16 @@ export.summary	Low	ниско
 	Instrument files	Файлове с инструменти
 	PDF saved: {path}	PDF е записан: {path}
 	Could not write the PDF file.	PDF файлът не можа да бъде записан.
+	Time (s)	Време (s)
+	Musical Note	Музикална нота
+	Key Velocity	Сила на удара
+	Controller	Контролер
+	Pitch Bend	Изменение на височината
+	Aftertouch	Натиск след удар
+	Controller number	Номер на контролера
+	Delete Event	Изтриване на събитието
+	Humanize	Очовечаване
+	Event List	Списък на събитията
 	Record MIDI	MIDI запис
 	Stop Recording	Спиране на записа
 	Bar number	Номер на такта

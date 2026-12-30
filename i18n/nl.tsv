@@ -7281,6 +7281,16 @@ export.summary	Low	laag
 	Instrument files	Instrumentbestanden
 	PDF saved: {path}	PDF opgeslagen: {path}
 	Could not write the PDF file.	Het PDF-bestand kon niet worden geschreven.
+	Time (s)	Tijd (s)
+	Musical Note	Muzieknoot
+	Key Velocity	Aanslagsterkte
+	Controller	Regelaar
+	Pitch Bend	Toonhoogtebuiging
+	Aftertouch	Nadruk
+	Controller number	Controllernummer
+	Delete Event	Gebeurtenis verwijderen
+	Humanize	Vermenselijken
+	Event List	Gebeurtenissenlijst
 	Record MIDI	MIDI opnemen
 	Stop Recording	Opname stoppen
 	Bar number	Maatnummer

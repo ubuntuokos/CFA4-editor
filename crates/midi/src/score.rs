@@ -30,6 +30,10 @@ pub struct MidiTrack {
     pub channel: Channel,
     pub notes: Vec<MidiNote>,
     pub controls: Vec<ControlChange>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub bends: Vec<PitchBend>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub pressures: Vec<Pressure>,
 }
 
 /// A sounding note. `duration` is exclusive of the end tick (`start + duration`).
@@ -48,6 +52,24 @@ pub struct ControlChange {
     pub at: Tick,
     pub channel: Channel,
     pub controller: u8,
+    pub value: u8,
+}
+
+/// A pitch-bend event, `value` from -8192 to 8191 (0 is the centre).
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct PitchBend {
+    pub at: Tick,
+    pub channel: Channel,
+    pub value: i16,
+}
+
+/// Aftertouch: of one `key`, or of the whole channel when `key` is `None`.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Pressure {
+    pub at: Tick,
+    pub channel: Channel,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub key: Option<u8>,
     pub value: u8,
 }
 
@@ -154,7 +176,7 @@ impl ScoreDocument {
             if track.notes.len() > MAX_NOTES_PER_TRACK {
                 return Err(MidiError::range("notes per track", track.notes.len().to_string()));
             }
-            events = events.saturating_add(track.notes.len()).saturating_add(track.controls.len());
+            events = [track.notes.len(), track.controls.len(), track.bends.len(), track.pressures.len()].iter().fold(events, |a, n| a.saturating_add(*n));
             if events > MAX_EVENTS {
                 return Err(MidiError::range("event count", events.to_string()));
             }
@@ -164,6 +186,16 @@ impl ScoreDocument {
             for cc in &track.controls {
                 if cc.channel > 15 || cc.controller > 127 || cc.value > 127 {
                     return Err(MidiError::range("control change", format!("{}/{}/{}", cc.channel, cc.controller, cc.value)));
+                }
+            }
+            for bend in &track.bends {
+                if bend.channel > 15 || !(-8192..=8191).contains(&bend.value) || bend.at.0 < 0 {
+                    return Err(MidiError::range("pitch bend", format!("{}/{}", bend.channel, bend.value)));
+                }
+            }
+            for pressure in &track.pressures {
+                if pressure.channel > 15 || pressure.value > 127 || pressure.key.is_some_and(|k| k > 127) || pressure.at.0 < 0 {
+                    return Err(MidiError::range("aftertouch", format!("{}/{}", pressure.channel, pressure.value)));
                 }
             }
         }
@@ -178,8 +210,8 @@ impl ScoreDocument {
             for note in &track.notes {
                 end = end.max(note.end());
             }
-            for cc in &track.controls {
-                end = end.max(cc.at);
+            for at in track.controls.iter().map(|c| c.at).chain(track.bends.iter().map(|b| b.at)).chain(track.pressures.iter().map(|a| a.at)) {
+                end = end.max(at);
             }
         }
         end
@@ -188,6 +220,6 @@ impl ScoreDocument {
 
 impl MidiTrack {
     pub fn new(name: impl Into<String>, channel: Channel) -> Self {
-        Self { name: name.into(), channel, notes: Vec::new(), controls: Vec::new() }
+        Self { name: name.into(), channel, notes: Vec::new(), controls: Vec::new(), bends: Vec::new(), pressures: Vec::new() }
     }
 }
