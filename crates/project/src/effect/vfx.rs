@@ -556,6 +556,8 @@ pub(super) fn defs() -> Vec<EffectDef> {
                 blend_orig(),
             ],
         ),
+        // CFA4-VFX-001 E9: one colour over the layer, its alpha kept.
+        video("fill", "Fill", GENERATE, vec![col("color", "Color", [1.0, 0.0, 0.0, 1.0]), pct("opacity", "Opacity", 100.0)]),
         // CFA4's own (not in Premiere's bin): a seeded particle fountain, computed from the clip time
         // alone so any frame renders the same without simulating the frames before it.
         video(
@@ -1610,6 +1612,7 @@ pub(super) fn apply_badges(v: &mut [EffectDef]) {
                 | "magnify"
                 | "twirl"
                 | "gradient"
+                | "fill"
                 | "channel_mix"
                 | "rounded_crop"
                 | "logo_cutout"
@@ -1634,7 +1637,7 @@ pub(super) fn apply_badges(v: &mut [EffectDef]) {
             Some("Legacy") => !matches!(id, "camera_blur"),
             _ if folder == "Obsolete" => false,
             // CFA4's own CPU-only effects get no badge
-            _ => !matches!(id, "clone" | "stroke" | "temporal_denoise"),
+            _ => !matches!(id, "clone" | "stroke" | "temporal_denoise" | "fill"),
         };
         e.accelerated = accel;
         e.float32 = a32;
