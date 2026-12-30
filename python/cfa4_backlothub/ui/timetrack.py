@@ -41,7 +41,7 @@ def _table(columns: tuple[str, ...], name: str) -> QTableWidget:
 def _cell(value: Any) -> QTableWidgetItem:
     item = QTableWidgetItem("" if value is None else str(value))
     if isinstance(value, int):
-        item.setTextAlignment(int(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter))
+        item.setTextAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
     return item
 
 
