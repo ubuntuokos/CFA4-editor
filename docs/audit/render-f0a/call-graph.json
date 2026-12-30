@@ -17172,6 +17172,26 @@
    "to": "cfa4-time"
   },
   {
+   "from": "cfa4-export/still_resume.rs",
+   "item": "ItemId",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-export/still_resume.rs",
+   "item": "Project",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-export/still_resume.rs",
+   "item": "checkpoint",
+   "to": "cfa4-render"
+  },
+  {
+   "from": "cfa4-export/still_resume.rs",
+   "item": "graph",
+   "to": "cfa4-render"
+  },
+  {
    "from": "cfa4-export/timeline_audio.rs",
    "item": "ItemId",
    "to": "cfa4-project"
