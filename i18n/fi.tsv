@@ -7446,3 +7446,8 @@ export.summary	Low	matala
 	CFA4 Quick Clip	CFA4 Pikaleike
 # CFA4-VFX-001 E5a: particle air resistance (machine translation, not reviewed by a native speaker)
 	Air Resistance	Ilmanvastus
+# CFA4-VFX-001 E5b: particle floor collision (machine translation, not reviewed by a native speaker)
+	Collide with Floor	Törmää lattiaan
+	Floor Position	Lattian sijainti
+	Bounciness	Kimmoisuus
+	Friction	Kitka

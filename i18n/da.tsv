@@ -7446,3 +7446,8 @@ export.summary	Low	lav
 	CFA4 Quick Clip	CFA4 Hurtigklip
 # CFA4-VFX-001 E5a: particle air resistance (machine translation, not reviewed by a native speaker)
 	Air Resistance	Luftmodstand
+# CFA4-VFX-001 E5b: particle floor collision (machine translation, not reviewed by a native speaker)
+	Collide with Floor	Kollider med gulv
+	Floor Position	Gulvets position
+	Bounciness	Elasticitet
+	Friction	Friktion

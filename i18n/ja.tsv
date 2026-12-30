@@ -7453,3 +7453,8 @@
 	CFA4 Quick Clip	CFA4 クイッククリップ
 # CFA4-VFX-001 E5a: particle air resistance (machine translation, not reviewed by a native speaker)
 	Air Resistance	空気抵抗
+# CFA4-VFX-001 E5b: particle floor collision (machine translation, not reviewed by a native speaker)
+	Collide with Floor	床と衝突
+	Floor Position	床の位置
+	Bounciness	弾性
+	Friction	摩擦

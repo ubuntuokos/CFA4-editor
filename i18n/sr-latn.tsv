@@ -7446,3 +7446,8 @@ export.summary	Low	nizak
 	CFA4 Quick Clip	CFA4 Brzi klip
 # CFA4-VFX-001 E5a: particle air resistance (machine translation, not reviewed by a native speaker)
 	Air Resistance	Otpor vazduha
+# CFA4-VFX-001 E5b: particle floor collision (machine translation, not reviewed by a native speaker)
+	Collide with Floor	Sudar sa podom
+	Floor Position	Položaj poda
+	Bounciness	Elastičnost
+	Friction	Trenje

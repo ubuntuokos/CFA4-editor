@@ -7444,3 +7444,8 @@ export.summary	Low	laag
 	CFA4 Quick Clip	CFA4 Snelle clip
 # CFA4-VFX-001 E5a: particle air resistance (machine translation, not reviewed by a native speaker)
 	Air Resistance	Luchtweerstand
+# CFA4-VFX-001 E5b: particle floor collision (machine translation, not reviewed by a native speaker)
+	Collide with Floor	Botsen met vloer
+	Floor Position	Vloerpositie
+	Bounciness	Stuitering
+	Friction	Wrijving

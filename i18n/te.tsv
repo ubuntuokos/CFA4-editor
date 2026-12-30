@@ -7389,3 +7389,8 @@ export.summary	Low	తక్కువ
 	CFA4 Quick Clip	CFA4 త్వరిత క్లిప్
 # CFA4-VFX-001 E5a: particle air resistance (machine translation, not reviewed by a native speaker)
 	Air Resistance	గాలి నిరోధం
+# CFA4-VFX-001 E5b: particle floor collision (machine translation, not reviewed by a native speaker)
+	Collide with Floor	నేలను ఢీకొట్టు
+	Floor Position	నేల స్థానం
+	Bounciness	ఎగిరే గుణం
+	Friction	ఘర్షణ

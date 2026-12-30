@@ -7746,3 +7746,8 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Show in text	Megjelenítés a szövegben
 # CFA4-VFX-001 E5a: particle air resistance (machine translation, not reviewed by a native speaker)
 	Air Resistance	Légellenállás
+# CFA4-VFX-001 E5b: particle floor collision (machine translation, not reviewed by a native speaker)
+	Collide with Floor	Ütközés a padlóval
+	Floor Position	Padló helyzete
+	Bounciness	Rugalmasság
+	Friction	Súrlódás
