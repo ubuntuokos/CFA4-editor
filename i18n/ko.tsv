@@ -7478,3 +7478,4 @@
 	Remove 3D Keyframe	3D 키프레임 제거
 	Set 3D Viewport State	3D 뷰포트 상태 설정
 	Set 3D Selection	3D 선택 설정
+	Steps waiting for approval: {steps}	승인 대기 중인 단계: {steps}

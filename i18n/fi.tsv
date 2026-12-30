@@ -7486,3 +7486,4 @@ export.summary	Low	matala
 	Remove 3D Keyframe	Poista 3D-avainruutu
 	Set 3D Viewport State	Aseta 3D-näkymän tila
 	Set 3D Selection	Aseta 3D-valinta
+	Steps waiting for approval: {steps}	Hyväksyntää odottavat vaiheet: {steps}

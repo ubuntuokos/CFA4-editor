@@ -7483,3 +7483,4 @@ export.summary	Low	低
 	Remove 3D Keyframe	移除 3D 關鍵影格
 	Set 3D Viewport State	設定 3D 視埠狀態
 	Set 3D Selection	設定 3D 選取
+	Steps waiting for approval: {steps}	等待核准的步驟：{steps}

@@ -7484,3 +7484,4 @@
 	Remove 3D Keyframe	Rimuovi fotogramma chiave 3D
 	Set 3D Viewport State	Imposta stato della vista 3D
 	Set 3D Selection	Imposta selezione 3D
+	Steps waiting for approval: {steps}	Passaggi in attesa di approvazione: {steps}

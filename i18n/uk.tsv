@@ -7467,3 +7467,4 @@
 	Remove 3D Keyframe	Вилучити 3D-ключовий кадр
 	Set 3D Viewport State	Задати стан 3D-перегляду
 	Set 3D Selection	Задати 3D-виділення
+	Steps waiting for approval: {steps}	Кроки, що очікують схвалення: {steps}

@@ -7484,3 +7484,4 @@ export.summary	Low	laag
 	Remove 3D Keyframe	3D-keyframe verwijderen
 	Set 3D Viewport State	Status van 3D-viewport instellen
 	Set 3D Selection	3D-selectie instellen
+	Steps waiting for approval: {steps}	Stappen die op goedkeuring wachten: {steps}

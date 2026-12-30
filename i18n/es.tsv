@@ -7511,3 +7511,4 @@
 	Remove 3D Keyframe	Quitar fotograma clave 3D
 	Set 3D Viewport State	Establecer estado del visor 3D
 	Set 3D Selection	Establecer selección 3D
+	Steps waiting for approval: {steps}	Pasos pendientes de aprobación: {steps}

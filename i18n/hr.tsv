@@ -7486,3 +7486,4 @@ export.summary	Low	niska
 	Remove 3D Keyframe	Ukloni 3D ključni kadar
 	Set 3D Viewport State	Postavi stanje 3D prikaza
 	Set 3D Selection	Postavi 3D odabir
+	Steps waiting for approval: {steps}	Koraci koji čekaju odobrenje: {steps}

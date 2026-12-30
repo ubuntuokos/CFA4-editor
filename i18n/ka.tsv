@@ -7487,3 +7487,4 @@ export.summary	Low	დაბალი
 	Remove 3D Keyframe	3D საკვანძო კადრის წაშლა
 	Set 3D Viewport State	3D ხედის მდგომარეობის დაყენება
 	Set 3D Selection	3D მონიშვნის დაყენება
+	Steps waiting for approval: {steps}	დამტკიცების მოლოდინში მყოფი ნაბიჯები: {steps}

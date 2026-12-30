@@ -7492,3 +7492,4 @@
 	Remove 3D Keyframe	Hapus bingkai kunci 3D
 	Set 3D Viewport State	Atur status viewport 3D
 	Set 3D Selection	Atur seleksi 3D
+	Steps waiting for approval: {steps}	Langkah yang menunggu persetujuan: {steps}

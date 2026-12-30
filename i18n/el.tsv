@@ -7486,3 +7486,4 @@ export.summary	Low	χαμηλή
 	Remove 3D Keyframe	Αφαίρεση καρέ-κλειδιού 3D
 	Set 3D Viewport State	Ορισμός κατάστασης προβολής 3D
 	Set 3D Selection	Ορισμός επιλογής 3D
+	Steps waiting for approval: {steps}	Βήματα που περιμένουν έγκριση: {steps}

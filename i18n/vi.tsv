@@ -7484,3 +7484,4 @@ export.summary	Low	thấp
 	Remove 3D Keyframe	Gỡ khung hình khóa 3D
 	Set 3D Viewport State	Đặt trạng thái khung nhìn 3D
 	Set 3D Selection	Đặt vùng chọn 3D
+	Steps waiting for approval: {steps}	Các bước đang chờ phê duyệt: {steps}

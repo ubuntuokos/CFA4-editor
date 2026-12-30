@@ -7467,3 +7467,4 @@
 	Remove 3D Keyframe	Удалить 3D-ключевой кадр
 	Set 3D Viewport State	Задать состояние 3D-вида
 	Set 3D Selection	Задать 3D-выделение
+	Steps waiting for approval: {steps}	Шаги, ожидающие одобрения: {steps}

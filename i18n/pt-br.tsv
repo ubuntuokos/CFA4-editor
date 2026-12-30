@@ -7494,3 +7494,4 @@
 	Remove 3D Keyframe	Remover quadro-chave 3D
 	Set 3D Viewport State	Definir estado da viewport 3D
 	Set 3D Selection	Definir seleção 3D
+	Steps waiting for approval: {steps}	Etapas aguardando aprovação: {steps}

@@ -7493,3 +7493,4 @@
 	Remove 3D Keyframe	3Dキーフレームを削除
 	Set 3D Viewport State	3Dビューポート状態を設定
 	Set 3D Selection	3D選択を設定
+	Steps waiting for approval: {steps}	承認待ちのステップ: {steps}

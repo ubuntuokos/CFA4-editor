@@ -7429,3 +7429,4 @@ export.summary	Low	తక్కువ
 	Remove 3D Keyframe	3D కీఫ్రేమ్‌ను తీసివేయి
 	Set 3D Viewport State	3D వ్యూపోర్ట్ స్థితిని సెట్ చేయి
 	Set 3D Selection	3D ఎంపికను సెట్ చేయి
+	Steps waiting for approval: {steps}	ఆమోదం కోసం వేచి ఉన్న దశలు: {steps}

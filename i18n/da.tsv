@@ -7486,3 +7486,4 @@ export.summary	Low	lav
 	Remove 3D Keyframe	Fjern 3D-nøglebillede
 	Set 3D Viewport State	Angiv 3D-visningsvinduets tilstand
 	Set 3D Selection	Angiv 3D-markering
+	Steps waiting for approval: {steps}	Trin, der venter på godkendelse: {steps}

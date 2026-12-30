@@ -7485,3 +7485,4 @@ export.summary	Low	düşük
 	Remove 3D Keyframe	3B ana kareyi kaldır
 	Set 3D Viewport State	3B görünüm durumunu ayarla
 	Set 3D Selection	3B seçimi ayarla
+	Steps waiting for approval: {steps}	Onay bekleyen adımlar: {steps}

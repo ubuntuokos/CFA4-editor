@@ -7484,3 +7484,4 @@ export.summary	Low	nízká
 	Remove 3D Keyframe	Odebrat 3D klíčový snímek
 	Set 3D Viewport State	Nastavit stav 3D pohledu
 	Set 3D Selection	Nastavit 3D výběr
+	Steps waiting for approval: {steps}	Kroky čekající na schválení: {steps}

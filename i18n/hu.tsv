@@ -7790,3 +7790,4 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Remove 3D Keyframe	3D kulcskocka eltávolítása
 	Set 3D Viewport State	3D nézetablak állapotának beállítása
 	Set 3D Selection	3D kijelölés beállítása
+	Steps waiting for approval: {steps}	Jóváhagyásra váró lépések: {steps}
