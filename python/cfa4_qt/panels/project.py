@@ -1561,8 +1561,8 @@ class BinView(QWidget):
         else:
             header.setSortIndicator(-1, Qt.SortOrder.AscendingOrder)
         thumbs = bool(self.panel.view.get("thumbnails")) and not self.data.get("fallback")
-        row_h = int(max(44, self.font_points * 3.6)) if thumbs else 0
-        tree.setIconSize(QSize(int(row_h * 16 / 9), row_h) if thumbs else QSize(36, 16))
+        row_h = int(max(scale.px(44), self.font_points * 3.6)) if thumbs else 0
+        tree.setIconSize(QSize(int(row_h * 16 / 9), row_h) if thumbs else QSize(scale.px(36), scale.px(16)))
         parents: list[QTreeWidgetItem] = []
         reselect: list[QTreeWidgetItem] = []
         for row in rows:
