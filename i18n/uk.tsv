@@ -7641,3 +7641,4 @@ skills.install	Removed the skill {name} from {target}.	Скіл {name} вида�
 	Stop color	Колір точки
 	Add stop	Додати точку
 	Remove stop	Видалити точку
+	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	Кожен кадр кожного нешифрованого файла зображення повністю декодується до розміру дескриптора зображення та з трьома 12-бітними компонентами (перевірка відтворення, ISDCF-12)

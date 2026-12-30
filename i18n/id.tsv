@@ -7666,3 +7666,4 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} dihapus dari
 	Stop color	Warna perhentian
 	Add stop	Tambah perhentian
 	Remove stop	Hapus perhentian
+	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	Setiap bingkai dari setiap berkas gambar yang tidak dienkripsi didekode sepenuhnya, ke ukuran deskriptor gambar dan tiga komponen 12-bit (pemeriksaan pemutaran, ISDCF-12)

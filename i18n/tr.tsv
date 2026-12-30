@@ -7659,3 +7659,4 @@ skills.install	Removed the skill {name} from {target}.	{name} skill {target} kon
 	Stop color	Durak rengi
 	Add stop	Durak ekle
 	Remove stop	Durağı kaldır
+	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	Şifrelenmemiş her görüntü dosyasının her kare, görüntü tanımlayıcısının boyutunda ve üç 12 bitlik bileşenle tamamen çözülür (oynatma denetimi, ISDCF-12)

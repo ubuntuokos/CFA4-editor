@@ -7661,3 +7661,4 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} pašalintas 
 	Stop color	Taško spalva
 	Add stop	Pridėti tašką
 	Remove stop	Pašalinti tašką
+	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	Kiekvienas neužšifruoto vaizdo failo kadras visiškai dekoduojamas į vaizdo deskriptoriaus dydį ir tris 12 bitų komponentus (atkūrimo patikra, ISDCF-12)

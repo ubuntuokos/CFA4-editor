@@ -7679,3 +7679,4 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} aus {target}
 	Stop color	Farbe des Stopps
 	Add stop	Stopp hinzufügen
 	Remove stop	Stopp entfernen
+	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	Jedes Bild jeder unverschlüsselten Bild-Track-Datei lässt sich vollständig dekodieren, in der Größe des Bilddeskriptors und mit drei 12-Bit-Komponenten (Abspielprüfung, ISDCF-12)

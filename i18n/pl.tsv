@@ -7658,3 +7658,4 @@ skills.install	Removed the skill {name} from {target}.	Usunięto skill {name} z 
 	Stop color	Kolor punktu
 	Add stop	Dodaj punkt
 	Remove stop	Usuń punkt
+	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	Każda klatka każdego niezaszyfrowanego pliku obrazu dekoduje się w całości, do rozmiaru deskryptora obrazu i z trzema 12-bitowymi składowymi (kontrola odtwarzania, ISDCF-12)
