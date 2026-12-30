@@ -7112,6 +7112,7 @@ export.summary	Low	nízká
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Kamery a záznamové karty hlášené systémem a připojené paměťové karty z kamer. CFA4 zde nic nenahrává.
 	Build Explainer Video	Vytvořit vysvětlující video
 	Update Explainer Video	Aktualizovat vysvětlující video
+	Cancel Explainer Video	Zrušit vysvětlující video
 	Explainer Build	Vytvoření vysvětlujícího videa
 	Explainer Update	Aktualizace vysvětlujícího videa
 	Explainer Script	Scénář vysvětlujícího videa

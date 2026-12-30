@@ -7095,6 +7095,7 @@
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Камеры и платы захвата, о которых сообщает система, и подключённые карты из камер. CFA4 здесь ничего не записывает.
 	Build Explainer Video	Создать объясняющее видео
 	Update Explainer Video	Обновить объясняющее видео
+	Cancel Explainer Video	Отменить объясняющее видео
 	Explainer Build	Создание объясняющего видео
 	Explainer Update	Обновление объясняющего видео
 	Explainer Script	Сценарий объясняющего видео

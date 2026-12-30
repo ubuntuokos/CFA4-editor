@@ -7114,6 +7114,7 @@ export.summary	Low	matala
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Järjestelmän ilmoittamat kamerat ja kaappauskortit sekä liitetyt kameran muistikortit. CFA4 ei tallenna täällä mitään.
 	Build Explainer Video	Luo selitysvideo
 	Update Explainer Video	Päivitä selitysvideo
+	Cancel Explainer Video	Peruuta selitysvideo
 	Explainer Build	Selitysvideon luonti
 	Explainer Update	Selitysvideon päivitys
 	Explainer Script	Selitysvideon käsikirjoitus

@@ -7121,6 +7121,7 @@
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	システムが報告するカメラとキャプチャカード、および接続されたカメラのメモリカード。CFA4 はここでは何も録画しません。
 	Build Explainer Video	解説ビデオを作成
 	Update Explainer Video	解説ビデオを更新
+	Cancel Explainer Video	解説ビデオをキャンセル
 	Explainer Build	解説ビデオの作成
 	Explainer Update	解説ビデオの更新
 	Explainer Script	解説ビデオの台本

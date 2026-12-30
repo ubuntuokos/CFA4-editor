@@ -7117,6 +7117,7 @@
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Les caméras et cartes d’acquisition signalées par le système, et les cartes de caméra connectées. CFA4 n’enregistre rien ici.
 	Build Explainer Video	Créer la vidéo explicative
 	Update Explainer Video	Mettre à jour la vidéo explicative
+	Cancel Explainer Video	Annuler la vidéo explicative
 	Explainer Build	Création de la vidéo explicative
 	Explainer Update	Mise à jour de la vidéo explicative
 	Explainer Script	Script de la vidéo explicative

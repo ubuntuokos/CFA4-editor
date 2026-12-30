@@ -7114,6 +7114,7 @@ export.summary	Low	madal
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Süsteemi teatatud kaamerad ja hõivekaardid ning ühendatud kaamera mälukaardid. CFA4 ei salvesta siin midagi.
 	Build Explainer Video	Loo selgitav video
 	Update Explainer Video	Uuenda selgitavat videot
+	Cancel Explainer Video	Katkesta selgitusvideo
 	Explainer Build	Selgitava video loomine
 	Explainer Update	Selgitava video uuendamine
 	Explainer Script	Selgitava video stsenaarium

@@ -7111,6 +7111,7 @@ export.summary	Low	低
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	系統回報的攝影機與擷取卡，以及已連接的攝影機記憶卡。CFA4 在此不錄製任何內容。
 	Build Explainer Video	建立解說影片
 	Update Explainer Video	更新解說影片
+	Cancel Explainer Video	取消解說影片
 	Explainer Build	建立解說影片
 	Explainer Update	更新解說影片
 	Explainer Script	解說影片腳本

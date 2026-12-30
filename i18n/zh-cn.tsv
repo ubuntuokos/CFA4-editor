@@ -7109,6 +7109,7 @@
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	系统报告的摄像头和采集卡，以及已连接的摄像机存储卡。CFA4 在此处不录制任何内容。
 	Build Explainer Video	构建讲解视频
 	Update Explainer Video	更新讲解视频
+	Cancel Explainer Video	取消讲解视频
 	Explainer Build	构建讲解视频
 	Explainer Update	更新讲解视频
 	Explainer Script	讲解视频脚本

@@ -7115,6 +7115,7 @@ export.summary	Low	nizka
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Kamere in zajemne kartice, ki jih sporoča sistem, ter priključene pomnilniške kartice iz kamer. CFA4 tukaj ničesar ne snema.
 	Build Explainer Video	Izdelaj pojasnjevalni video
 	Update Explainer Video	Posodobi pojasnjevalni video
+	Cancel Explainer Video	Prekliči pojasnjevalni video
 	Explainer Build	Izdelava pojasnjevalnega videa
 	Explainer Update	Posodobitev pojasnjevalnega videa
 	Explainer Script	Scenarij pojasnjevalnega videa

@@ -21,7 +21,8 @@
 use cfa4_engine::{Event, Session};
 use serde_json::{Value, json};
 use std::io::{BufRead, Read, Write};
-use std::sync::mpsc;
+use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::{Arc, mpsc};
 use std::time::Duration;
 
 /// Protocol version, bumped on incompatible changes. The Qt client checks it in `hello`.
@@ -67,7 +68,7 @@ impl Reply {
 
 /// Reads stdin on its own thread so the main loop can keep pumping export jobs and the auto-save
 /// worker between requests.
-fn spawn_reader() -> mpsc::Receiver<Incoming> {
+fn spawn_reader(explainer_cancel: Arc<AtomicBool>) -> mpsc::Receiver<Incoming> {
     let (tx, rx) = mpsc::channel();
     std::thread::spawn(move || {
         let stdin = std::io::stdin();
@@ -96,12 +97,20 @@ fn spawn_reader() -> mpsc::Receiver<Incoming> {
                 }
                 continue;
             }
+            // the main loop is busy while it builds: the stop request must be seen here
+            if stops_explainer(&buf) {
+                explainer_cancel.store(true, Ordering::Relaxed);
+            }
             if tx.send(Incoming::Line(buf)).is_err() {
                 return;
             }
         }
     });
     rx
+}
+
+fn stops_explainer(line: &[u8]) -> bool {
+    parse_request(line).is_ok_and(|(_, method, params)| method == "engine.execute" && params.get("command").and_then(Value::as_str) == Some("explainer.cancel"))
 }
 
 fn write_reply(out: &mut dyn Write, r: &Reply) -> std::io::Result<()> {
@@ -1248,7 +1257,7 @@ fn hardware_report(params: &Value, cache: &std::sync::Mutex<Option<Value>>, prob
 pub fn run(mut s: Session) {
     // the task queue sees NVIDIA's VRAM too (NVML lives above the engine layer)
     s.tasks.set_sampler(std::sync::Arc::new(cfa4_platform::nvml::sample));
-    let rx = spawn_reader();
+    let rx = spawn_reader(s.explainer_cancel.clone());
     // open the GPU compositor's device now, so the monitor's first frame does not wait for it
     let _ = std::thread::Builder::new().name("cfa4-display-gpu".into()).spawn(|| {
         display_renderer();
@@ -1995,6 +2004,14 @@ mod tests {
         let head: Value = serde_json::from_slice(&buf[..nl]).expect("json");
         assert_eq!(head["binary"], json!(4));
         assert_eq!(&buf[nl + 1..], &[1, 2, 3, 4]);
+    }
+
+    #[test]
+    fn only_a_cancel_request_stops_the_explainer() {
+        assert!(stops_explainer(br#"{"id":1,"method":"engine.execute","params":{"command":"explainer.cancel","params":{}}}"#));
+        assert!(!stops_explainer(br#"{"id":1,"method":"engine.execute","params":{"command":"explainer.build","params":{"path":"explainer.cancel"}}}"#));
+        assert!(!stops_explainer(br#"{"id":1,"method":"explainer.cancel"}"#));
+        assert!(!stops_explainer(b"explainer.cancel"));
     }
 
     #[test]

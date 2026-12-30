@@ -55,3 +55,28 @@ def test_preview_picks_build_or_update() -> None:
     assert dialog.update_button.isEnabled()
     parent.deleteLater()
     app.processEvents()
+
+
+class Busy(Engine):
+    """A build that has not answered yet."""
+
+    def execute(self, command: str, params: dict[str, Any], on_reply: Any = None, on_error: Any = None) -> None:
+        if command == "explainer.cancel" or not params.get("dryRun"):
+            self.calls.append((command, False))
+            return
+        super().execute(command, params, on_reply=on_reply, on_error=on_error)
+
+
+def test_cancel_stops_a_running_build() -> None:
+    app = QApplication.instance() or QApplication([])
+    parent, engine = QWidget(), Busy()
+    dialog = ExplainerDialog(parent, engine, lambda _m: None)  # type: ignore[arg-type]
+    dialog.path.setText("list.json")
+    dialog.preview()
+    assert not dialog.cancel_button.isEnabled()
+    dialog.build_button.click()
+    dialog.cancel_button.click()
+    assert engine.calls[-1] == ("explainer.cancel", False)
+    assert not dialog.cancel_button.isEnabled()
+    parent.deleteLater()
+    app.processEvents()

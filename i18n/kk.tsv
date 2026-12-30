@@ -7114,6 +7114,7 @@ export.summary	Low	төмен
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Жүйе хабарлаған камералар мен түсіру карталары және қосылған камера карталары. CFA4 мұнда ештеңе жазбайды.
 	Build Explainer Video	Түсіндірме бейне жасау
 	Update Explainer Video	Түсіндірме бейнені жаңарту
+	Cancel Explainer Video	Түсіндірме бейнеден бас тарту
 	Explainer Build	Түсіндірме бейне жасау
 	Explainer Update	Түсіндірме бейнені жаңарту
 	Explainer Script	Түсіндірме бейне сценарийі
