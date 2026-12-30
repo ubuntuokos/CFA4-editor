@@ -8047,3 +8047,28 @@ skills.install	Removed the skill {name} from {target}.	A(z) {name} skill eltávo
 	Lock this curve against dragging	Görbe zárolása húzás ellen
 	Hide this curve	Görbe elrejtése
 	Show the other open curves here	A többi megnyitott görbe megjelenítése itt
+	Task:	Feladat:
+	(no task)	(nincs feladat)
+	No timer running.	Nem fut stopper.
+	Running: {t}	Fut: {t}
+	The timer is more than {h} hours old: discard it and add the entry by hand.	A stopper {h} óránál régebbi: vesd el, és vidd fel kézzel a bejegyzést.
+	Submit timesheet	Időlap beküldése
+	Date	Dátum
+	Minutes	Perc
+	Category	Kategória
+	Add entry	Bejegyzés hozzáadása
+	Timesheet	Időlap
+	Time report	Időriport
+	Group by:	Csoportosítás:
+	Entries	Bejegyzések
+	Week of {d}	{d} hete
+	Total: {m} min	Összesen: {m} perc
+	Status: {s}	Állapot: {s}
+	This time entry cannot be saved as it is.	Ez az időbejegyzés így nem menthető.
+	The time is shorter than half a minute.	Az idő rövidebb fél percnél.
+	This overlaps another entry of yours.	Ez átfedi egy másik bejegyzésedet.
+	A timer is already running.	Már fut egy stopper.
+	The timer is too old to stop; discard it and add the entry by hand.	A stopper túl régi a leállításhoz: vesd el, és vidd fel kézzel a bejegyzést.
+	No timer is running.	Nem fut stopper.
+	The timesheet is submitted or approved and cannot be changed.	Az időlap be van küldve vagy jóvá van hagyva, nem módosítható.
+	This task is retired.	Ez a feladat ki van vezetve.
