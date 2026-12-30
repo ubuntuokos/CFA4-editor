@@ -437,7 +437,7 @@ impl Cfa4Mcp {
     async fn ui(&self, method: &str, params: Value) -> Result<CallToolResult, McpError> {
         match self.bridge_client() {
             Some(b) => wrap(b.call(method, params).await),
-            None => Ok(fail("this tool drives the live app: run `cfa4-cli mcp --bridge 127.0.0.1:<port>` with the app started as `cfa4 --control <port>`")),
+            None => Ok(fail("this tool drives the live app: run `cfa4-cli mcp --bridge 127.0.0.1:<port>` with the app started as `cfa4-qt --control <port>`")),
         }
     }
 }

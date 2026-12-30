@@ -124,7 +124,7 @@ impl BridgeClient {
             .await
             .map_err(|_| AutomationError::Bridge(format!("timed out connecting to {}", self.addr)))?
             .map_err(|e| AutomationError::Bridge(format!(
-                "cannot connect to {} ({e}); start the app with `cfa4 --control <port>` and set CFA4_CONTROL_TOKEN to the same 64-hex-character value on both sides (see docs/control-protocol.md)",
+                "cannot connect to {} ({e}); start the app with `cfa4-qt --control <port>` and set CFA4_CONTROL_TOKEN to the same 64-hex-character value on both sides (see docs/control-protocol.md)",
                 self.addr
             )))?;
         let (r, w) = s.into_split();

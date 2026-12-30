@@ -241,7 +241,7 @@ OPTIONS
   --demo                        open the built-in demo project (headless)
   --save                        save the project back to --project when done
   --save-as <p.fcproj>          save the project to this path when done
-  --bridge <127.0.0.1:PORT>     send commands to the running app (`cfa4 --control PORT`)
+  --bridge <127.0.0.1:PORT>     send commands to the running app (`cfa4-qt --control PORT`)
   --data-dir <dir>              CFA4 data directory for user export presets (headless;
                                 default: the app's data directory)
   --keep-going                  `run`: report failing lines and continue

@@ -88,7 +88,7 @@ Sorrend: kiadás (legújabb elöl), azon belül kategória, majd PR-szám. A „
 | 0.15.0 | #3607 | render: convert the CPU monitor frame to sRGB bytes in vectorised batches | B | átvesz | kézi port | U0-C, U0-D (a #3608-cal) | #705 | lezárva |
 | 0.15.0 | #3627 | fix(engine): accept time objects for timeline.place sourceIn and duration | B | átvesz | tisztán | U0-B1 | #458 | lezárva |
 | 0.15.0 | #3637 | Free decoder frame caches and plane pools when an export ends | B | átvesz | kézi port | U0-B2b | #535 | lezárva |
-| 0.15.0 | #3535 | control: say why the control server is not serving (#3436) | C | átvesz | kézi port | – | #593 | tervezett |
+| 0.15.0 | #3535 | control: say why the control server is not serving (#3436) | C | átvesz | kézi port | U1-C19 | #593 | ágon, PR a #1931 után |
 | 0.15.0 | #3631 | Add timeline.delete alias and document headless clip removal | C | már megvan | kézi port | – | #537 | lezárva |
 | 0.15.0 | #3402 | #3364: warn about one-frame In/Out exports | C+D | átvesz (motor + Qt6) | kézi port | U0-C, U0-D | #538 | lezárva |
 | 0.15.0 | #3433 | feat(text): strikethrough for graphic text | C+D | átvesz (motor + Qt6) | kézi port | U0-C, U0-D | #541 | lezárva |
