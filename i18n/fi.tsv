@@ -7638,3 +7638,5 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} poistettu ko
 	The values are display (encoded) values.	Arvot ovat näyttöarvoja (koodattuja).
 	Hex value	Heksa-arvo
 	Recent colors	Viimeisimmät värit
+	This file is already in the project.	Tiedosto on jo projektissa.
+	Some scene objects refer to a removed asset.	Jotkin näkymän objektit viittaavat poistettuun resurssiin.

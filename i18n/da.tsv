@@ -7638,3 +7638,5 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} fjernet fra 
 	The values are display (encoded) values.	Værdierne er visningsværdier (kodede).
 	Hex value	Hex-værdi
 	Recent colors	Seneste farver
+	This file is already in the project.	Filen er allerede i projektet.
+	Some scene objects refer to a removed asset.	Nogle objekter i scenen henviser til et fjernet aktiv.

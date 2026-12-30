@@ -7663,3 +7663,5 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} eliminado de
 	The values are display (encoded) values.	Los valores son de visualización (codificados).
 	Hex value	Valor hexadecimal
 	Recent colors	Colores recientes
+	This file is already in the project.	Este archivo ya está en el proyecto.
+	Some scene objects refer to a removed asset.	Algunos objetos de la escena remiten a un recurso eliminado.

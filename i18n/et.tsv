@@ -7638,3 +7638,5 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} eemaldati as
 	The values are display (encoded) values.	Väärtused on kuvaväärtused (kodeeritud).
 	Hex value	Hex-väärtus
 	Recent colors	Hiljutised värvid
+	This file is already in the project.	See fail on juba projektis.
+	Some scene objects refer to a removed asset.	Mõned stseeni objektid viitavad eemaldatud varale.

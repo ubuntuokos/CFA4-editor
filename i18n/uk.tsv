@@ -7619,3 +7619,5 @@ skills.install	Removed the skill {name} from {target}.	Скіл {name} вида�
 	The values are display (encoded) values.	Значення є екранними (кодованими).
 	Hex value	Шістнадцяткове значення
 	Recent colors	Нещодавні кольори
+	This file is already in the project.	Цей файл уже є в проєкті.
+	Some scene objects refer to a removed asset.	Деякі об’єкти сцени посилаються на вилучений ресурс.

@@ -7630,3 +7630,5 @@ skills.install	Removed the skill {name} from {target}.	스킬 {name}을(를) {ta
 	The values are display (encoded) values.	값은 표시용(인코딩된) 값입니다.
 	Hex value	16진수 값
 	Recent colors	최근 색상
+	This file is already in the project.	이 파일은 이미 프로젝트에 있습니다.
+	Some scene objects refer to a removed asset.	일부 장면 개체가 제거된 에셋을 참조합니다.

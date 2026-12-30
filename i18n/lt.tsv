@@ -7639,3 +7639,5 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} pašalintas 
 	The values are display (encoded) values.	Reikšmės yra rodymo (užkoduotos) reikšmės.
 	Hex value	Šešioliktainė reikšmė
 	Recent colors	Naujausios spalvos
+	This file is already in the project.	Šis failas jau yra projekte.
+	Some scene objects refer to a removed asset.	Kai kurie scenos objektai nurodo į pašalintą išteklių.

@@ -7638,3 +7638,5 @@ skills.install	Removed the skill {name} from {target}.	Το skill {name} αφα�
 	The values are display (encoded) values.	Οι τιμές είναι τιμές προβολής (κωδικοποιημένες).
 	Hex value	Δεκαεξαδική τιμή
 	Recent colors	Πρόσφατα χρώματα
+	This file is already in the project.	Το αρχείο υπάρχει ήδη στο έργο.
+	Some scene objects refer to a removed asset.	Ορισμένα αντικείμενα της σκηνής αναφέρονται σε στοιχείο που αφαιρέθηκε.

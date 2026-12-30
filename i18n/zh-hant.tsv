@@ -7635,3 +7635,5 @@ skills.install	Removed the skill {name} from {target}.	已從 {target} 移除技
 	The values are display (encoded) values.	這些值是顯示（編碼）值。
 	Hex value	十六進位值
 	Recent colors	最近使用的色彩
+	This file is already in the project.	此檔案已在專案中。
+	Some scene objects refer to a removed asset.	部分場景物件參照了已移除的素材。

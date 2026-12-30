@@ -7638,3 +7638,5 @@ skills.install	Removed the skill {name} from {target}.	{name} скиллі {targ
 	The values are display (encoded) values.	Мәндер — көрсету (кодталған) мәндері.
 	Hex value	Он алтылық мән
 	Recent colors	Соңғы түстер
+	This file is already in the project.	Бұл файл жобада бар.
+	Some scene objects refer to a removed asset.	Кейбір сахна нысандары жойылған ресурсқа сілтейді.

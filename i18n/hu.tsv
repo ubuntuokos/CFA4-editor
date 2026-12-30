@@ -7958,3 +7958,5 @@ skills.install	Removed the skill {name} from {target}.	A(z) {name} skill eltávo
 	The values are display (encoded) values.	Az értékek megjelenítési (kódolt) értékek.
 	Hex value	Hexadecimális érték
 	Recent colors	Legutóbbi színek
+	This file is already in the project.	Ez a fájl már a projektben van.
+	Some scene objects refer to a removed asset.	Egyes jelenetobjektumok eltávolított elemre hivatkoznak.

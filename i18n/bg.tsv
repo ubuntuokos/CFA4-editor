@@ -7639,3 +7639,5 @@ skills.install	Removed the skill {name} from {target}.	Скилът {name} е п
 	The values are display (encoded) values.	Стойностите са за показване (кодирани).
 	Hex value	Шестнадесетична стойност
 	Recent colors	Скорошни цветове
+	This file is already in the project.	Този файл вече е в проекта.
+	Some scene objects refer to a removed asset.	Някои обекти в сцената сочат към премахнат ресурс.

@@ -7636,3 +7636,5 @@ skills.install	Removed the skill {name} from {target}.	Đã gỡ skill {name} kh
 	The values are display (encoded) values.	Các giá trị là giá trị hiển thị (đã mã hóa).
 	Hex value	Giá trị hex
 	Recent colors	Màu gần đây
+	This file is already in the project.	Tệp này đã có trong dự án.
+	Some scene objects refer to a removed asset.	Một số đối tượng trong cảnh tham chiếu đến tài nguyên đã bị xóa.

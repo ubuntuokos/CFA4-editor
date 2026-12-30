@@ -7619,3 +7619,5 @@ skills.install	Removed the skill {name} from {target}.	Скилл {name} уда�
 	The values are display (encoded) values.	Значения — отображаемые (кодированные).
 	Hex value	Шестнадцатеричное значение
 	Recent colors	Недавние цвета
+	This file is already in the project.	Этот файл уже есть в проекте.
+	Some scene objects refer to a removed asset.	Некоторые объекты сцены ссылаются на удалённый ресурс.
