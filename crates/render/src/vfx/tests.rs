@@ -62,6 +62,7 @@ fn max_diff(a: &Image, b: &Image) -> f32 {
 
 /// The ids this milestone added or rebuilt.
 const NEW_IDS: &[&str] = &[
+    "fill",
     "lighting_effects",
     "duotone",
     "gradient_map",
@@ -233,6 +234,23 @@ fn every_effect_is_finite_in_range_and_deterministic() {
             }
         }
     }
+}
+
+#[test]
+fn fill_replaces_colour_and_keeps_alpha() {
+    let img = picture(32, 24);
+    let mut e = inst("fill");
+    set(&mut e, "color", ParamValue::Color([0.0, 1.0, 0.0, 1.0]));
+    let full = run("fill", &e, &img, &cx());
+    for (o, s) in full.px.as_chunks::<4>().0.iter().zip(img.px.as_chunks::<4>().0) {
+        assert_eq!(o[3], s[3], "alpha changed");
+        assert!(o[0].abs() < 1e-4 && o[2].abs() < 1e-4 && (o[1] - o[3]).abs() < 1e-4, "{o:?}");
+    }
+    setf(&mut e, "opacity", 0.0);
+    assert_eq!(run("fill", &e, &img, &cx()).px, img.px);
+    set(&mut e, "color", ParamValue::Color([f32::NAN, 2.0, -1.0, f32::INFINITY]));
+    setf(&mut e, "opacity", f64::NAN);
+    assert!(run("fill", &e, &img, &cx()).px.iter().all(|v| v.is_finite()));
 }
 
 #[test]
