@@ -7474,3 +7474,8 @@
 	There are no character voice profiles	Aucun profil de voix de personnage
 	Audio and picture offset needs a person to review it	Le décalage entre son et image doit être vérifié par une personne
 	Explanation	Explication
+# CFA4-VFX-001 E9: Remove Color Matting effect (machine translation, not reviewed by a native speaker)
+	Remove Color Matting	Supprimer la couleur du cache
+	Matte Color	Couleur du cache
+	Remove Matte Color	Retirer la couleur du cache
+	Color to Alpha	Couleur vers alpha

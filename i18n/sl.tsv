@@ -7472,3 +7472,8 @@ export.summary	Low	nizka
 	There are no character voice profiles	Ni glasovnih profilov likov
 	Audio and picture offset needs a person to review it	Zamik med zvokom in sliko mora presoditi človek
 	Explanation	Razlaga
+# CFA4-VFX-001 E9: Remove Color Matting effect (machine translation, not reviewed by a native speaker)
+	Remove Color Matting	Odstranitev barve podlage
+	Matte Color	Barva podlage
+	Remove Matte Color	Odstrani barvo podlage
+	Color to Alpha	Barva v alfo

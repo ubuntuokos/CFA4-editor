@@ -588,6 +588,12 @@ pub(super) fn defs() -> Vec<EffectDef> {
         ),
         // ---- Image Control ----
         video(
+            "remove_matte",
+            "Remove Color Matting",
+            IMAGE_CONTROL,
+            vec![ch("mode", "Mode", &["Remove Matte Color", "Color to Alpha"], 0), col("color", "Matte Color", [0.0, 0.0, 0.0, 1.0])],
+        ),
+        video(
             "channel_mix",
             "Channel Mix",
             IMAGE_CONTROL,
@@ -1615,6 +1621,7 @@ pub(super) fn apply_badges(v: &mut [EffectDef]) {
                 | "fill"
                 | "channel_mix"
                 | "rounded_crop"
+                | "remove_matte"
                 | "logo_cutout"
                 | "luma_key"
                 | "track_matte"
@@ -1637,7 +1644,7 @@ pub(super) fn apply_badges(v: &mut [EffectDef]) {
             Some("Legacy") => !matches!(id, "camera_blur"),
             _ if folder == "Obsolete" => false,
             // CFA4's own CPU-only effects get no badge
-            _ => !matches!(id, "clone" | "stroke" | "temporal_denoise" | "fill"),
+            _ => !matches!(id, "clone" | "stroke" | "temporal_denoise" | "fill" | "remove_matte"),
         };
         e.accelerated = accel;
         e.float32 = a32;

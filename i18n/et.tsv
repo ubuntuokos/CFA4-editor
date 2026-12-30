@@ -7471,3 +7471,8 @@ export.summary	Low	madal
 	There are no character voice profiles	Tegelaste hääleprofiile pole
 	Audio and picture offset needs a person to review it	Heli ja pildi nihet peab kontrollima inimene
 	Explanation	Selgitus
+# CFA4-VFX-001 E9: Remove Color Matting effect (machine translation, not reviewed by a native speaker)
+	Remove Color Matting	Mati värvi eemaldamine
+	Matte Color	Mati värv
+	Remove Matte Color	Eemalda mati värv
+	Color to Alpha	Värv alfaks

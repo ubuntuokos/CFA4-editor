@@ -7472,3 +7472,8 @@ export.summary	Low	დაბალი
 	There are no character voice profiles	პერსონაჟების ხმის პროფილები არ არის
 	Audio and picture offset needs a person to review it	ხმისა და გამოსახულების აცდენა ადამიანმა უნდა შეამოწმოს
 	Explanation	განმარტება
+# CFA4-VFX-001 E9: Remove Color Matting effect (machine translation, not reviewed by a native speaker)
+	Remove Color Matting	ფერადი მატის მოცილება
+	Matte Color	მატის ფერი
+	Remove Matte Color	მატის ფერის მოცილება
+	Color to Alpha	ფერი ალფად

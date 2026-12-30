@@ -7469,3 +7469,8 @@ export.summary	Low	nízká
 	There are no character voice profiles	Profily hlasu postav neexistují
 	Audio and picture offset needs a person to review it	Posun zvuku a obrazu musí posoudit člověk
 	Explanation	Vysvětlení
+# CFA4-VFX-001 E9: Remove Color Matting effect (machine translation, not reviewed by a native speaker)
+	Remove Color Matting	Odstranění barvy podkladu
+	Matte Color	Barva podkladu
+	Remove Matte Color	Odstranit barvu podkladu
+	Color to Alpha	Barva na alfu

@@ -362,3 +362,37 @@ pub fn noise(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
         }
     });
 }
+
+/// Remove Color Matting (CFA4-VFX-001, E9), in the linear working space so that putting the
+/// result back over the matte colour gives the source again. "Remove Matte Color" takes a known
+/// alpha and undoes the blend with the matte in the colour. "Color to Alpha" derives the alpha: the
+/// smallest one for which a colour within 0..=1 over the matte gives the pixel (on black: the
+/// brightest channel).
+pub(super) fn remove_matte(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
+    let matte = lin(cv(e, "color", cx)).map(|v| if v.is_finite() { v.clamp(0.0, 1.0) } else { 0.0 });
+    let derive = chv(e, "mode") == 1;
+    img.px.par_chunks_mut(4).for_each(|p| {
+        let [r, g, b, a] = p else { return };
+        if *a <= 1e-6 {
+            return;
+        }
+        let c = [*r / *a, *g / *a, *b / *a];
+        let cover = if derive {
+            (0..3).fold(0.0f32, |acc, k| {
+                let (c, m) = (c[k], matte[k]);
+                let need = if c > m { (c - m) / (1.0 - m).max(1e-6) } else { (m - c) / m.max(1e-6) };
+                acc.max(need)
+            })
+        } else {
+            *a
+        }
+        .clamp(0.0, 1.0);
+        let alpha = if derive { *a * cover } else { *a };
+        if cover <= 1e-6 {
+            (*r, *g, *b, *a) = (0.0, 0.0, 0.0, 0.0);
+            return;
+        }
+        let f = |k: usize| ((c[k] - (1.0 - cover) * matte[k]) / cover).max(0.0) * alpha;
+        (*r, *g, *b, *a) = (f(0), f(1), f(2), alpha);
+    });
+}

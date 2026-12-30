@@ -7471,3 +7471,8 @@ export.summary	Low	låg
 	There are no character voice profiles	Det finns inga röstprofiler för rollfigurer
 	Audio and picture offset needs a person to review it	Förskjutningen mellan ljud och bild måste bedömas av en människa
 	Explanation	Förklaring
+# CFA4-VFX-001 E9: Remove Color Matting effect (machine translation, not reviewed by a native speaker)
+	Remove Color Matting	Ta bort mattfärg
+	Matte Color	Mattfärg
+	Remove Matte Color	Ta bort mattens färg
+	Color to Alpha	Färg till alfa

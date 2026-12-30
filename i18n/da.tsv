@@ -7471,3 +7471,8 @@ export.summary	Low	lav
 	There are no character voice profiles	Der er ingen stemmeprofiler for figurer
 	Audio and picture offset needs a person to review it	Forskydningen mellem lyd og billede skal vurderes af et menneske
 	Explanation	Forklaring
+# CFA4-VFX-001 E9: Remove Color Matting effect (machine translation, not reviewed by a native speaker)
+	Remove Color Matting	Fjern farvemattering
+	Matte Color	Mattefarve
+	Remove Matte Color	Fjern mattefarve
+	Color to Alpha	Farve til alfa

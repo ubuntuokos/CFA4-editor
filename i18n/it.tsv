@@ -7469,3 +7469,8 @@
 	There are no character voice profiles	Non ci sono profili vocali dei personaggi
 	Audio and picture offset needs a person to review it	Lo sfasamento tra audio e immagine va controllato da una persona
 	Explanation	Spiegazione
+# CFA4-VFX-001 E9: Remove Color Matting effect (machine translation, not reviewed by a native speaker)
+	Remove Color Matting	Rimuovi colore del mascherino
+	Matte Color	Colore del mascherino
+	Remove Matte Color	Togli il colore del mascherino
+	Color to Alpha	Colore in alfa

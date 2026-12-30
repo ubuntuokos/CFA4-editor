@@ -7775,3 +7775,8 @@ gesture.error	{key} is required	{key} megadása kötelező
 	History…	Előzmények…
 	Earlier states	Korábbi állapotok
 	current	jelenlegi
+# CFA4-VFX-001 E9: Remove Color Matting effect (machine translation, not reviewed by a native speaker)
+	Remove Color Matting	Mattaszín eltávolítása
+	Matte Color	Mattaszín
+	Remove Matte Color	A mattaszín kivonása
+	Color to Alpha	Szín alfává
