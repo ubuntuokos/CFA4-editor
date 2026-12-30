@@ -7584,3 +7584,5 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} verwijderd u
 	Origin	Herkomst
 	Policy version	Beleidsversie
 	Quality gate	Kwaliteitspoort
+# CFA4-BUI-ADAPTATION-001 N2: number field menu (machine translation, not reviewed by a native speaker)
+	Edit Value	Waarde bewerken

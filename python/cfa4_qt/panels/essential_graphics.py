@@ -637,7 +637,7 @@ class GraphicEditor(QWidget):
         self.set_state(self.data)
 
     # ----- sending -----
-    def set(self, pid: str, value: Any, begin: bool = True) -> None:
+    def set(self, pid: str, value: Any, begin: bool = True, merge: str | bool = True) -> None:
         """A layer property; a scrub's later steps merge into its first undo step."""
         if self.layer is None:
             return
@@ -647,13 +647,17 @@ class GraphicEditor(QWidget):
             # a Type-tool selection: the selected characters take it (egui's Ctx::set)
             params = {"clip": self.clip, "layer": self.layer, "start": chars[0], "end": chars[1], "style": {key: value}}
         if not begin:
-            params.update(merge=True, begin=False)
+            params.update(merge=merge, begin=False)
         elif self.panel.scrubbing():
-            params.update(merge=True, begin=True)
+            params.update(merge=merge, begin=True)
         monitor = getattr(self.window(), "monitor", None)
         if monitor is not None and getattr(monitor, "playing", False) and isinstance(getattr(monitor, "playhead", None), int):
             params["time"] = monitor.playhead  # the shown frame: the engine's playhead stays where playback started
         self.panel.send("graphics.setCharStyle" if "style" in params else "graphics.set", params)
+
+    def cancel_gesture(self, key: str) -> None:
+        """Esc during a drag of a number: its edits are taken back."""
+        self.panel.send("history.cancelGesture", {"key": key})
 
     # ----- building -----
     def _clear(self) -> None:
@@ -793,13 +797,14 @@ class GraphicEditor(QWidget):
 
         def edited(v: float, begin: bool) -> None:
             if index is None:
-                self.set(pid, v, begin)
+                self.set(pid, v, begin, spin.merge)
             else:
                 cur = list(self.param(pid) or [0.0, 0.0])
                 cur[index] = v
-                self.set(pid, cur, begin)
+                self.set(pid, cur, begin, spin.merge)
 
         spin.edited.connect(edited)
+        spin.cancelled.connect(self.cancel_gesture)
         row.addWidget(spin)
 
         def update(_d: dict[str, Any]) -> None:
@@ -1057,15 +1062,24 @@ class GraphicEditor(QWidget):
             row.mousePressEvent = lambda _e, n=li: self.panel.send("graphics.selectLayer", {"clip": clip, "layers": [n]})  # type: ignore[method-assign]
             self.lay.addWidget(row)
 
+    def _frames(self, spin: HotSpin) -> None:
+        """A frame-count field reads seconds and timecode at the shown sequence's rate."""
+        monitor = getattr(self.window(), "monitor", None)
+        if monitor is not None:
+            spin.frame_ticks, spin.drop_frame = monitor.frame(), monitor.drop_frame()
+
     def _time(self) -> None:
         clip = self.clip
         for key, label in (("intro", tr("Intro Duration")), ("outro", tr("Outro Duration"))):
             row = self._row(label)
             spin = HotSpin(self.body, 0, 100_000, 0, 0.2, " fr")
             spin.setObjectName(f"graphics.time.{key}")
-            spin.edited.connect(lambda v, _b, k=key: self.panel.send("graphics.setResponsiveTime", {"clip": clip, f"{k}Frames": round(v)}))
+            spin.edited.connect(lambda v, begin, k=key, s=spin: self.panel.send(
+                "graphics.setResponsiveTime", {"clip": clip, f"{k}Frames": round(v), "merge": s.merge, "begin": begin}))
+            spin.cancelled.connect(self.cancel_gesture)
             row.addWidget(spin)
             row.addStretch(1)
+            self._frames(spin)
             self._updaters.append(lambda d, s=spin, k=key: s.set_value((d.get("time") or {}).get(k)))
         row = self._row(tr("Roll"))
         combo = QComboBox(self.body)
@@ -1093,9 +1107,12 @@ class GraphicEditor(QWidget):
             row = self._row(label)
             spin = HotSpin(self.body, 0, 100_000, 0, 0.2, " fr")
             spin.setObjectName(f"graphics.roll.{key}")
-            spin.edited.connect(lambda v, _b, k=key: self.panel.send("graphics.setRoll", {"clip": clip, f"{k}Frames": round(v)}))
+            spin.edited.connect(lambda v, begin, k=key, s=spin: self.panel.send(
+                "graphics.setRoll", {"clip": clip, f"{k}Frames": round(v), "merge": s.merge, "begin": begin}))
+            spin.cancelled.connect(self.cancel_gesture)
             row.addWidget(spin)
             row.addStretch(1)
+            self._frames(spin)
             self._updaters.append(lambda d, s=spin, k=key: s.set_value((d.get("roll") or {}).get(k)))
 
     def _position(self) -> None:
@@ -1429,10 +1446,10 @@ class GraphicEditor(QWidget):
 
         def setter(cid: Any) -> Callable[..., None]:
             # merge: the values of one drag are one undo step; begin starts the next one
-            def send(v: Any, merge: bool = False, begin: bool = False) -> None:
+            def send(v: Any, merge: str | bool = False, begin: bool = False) -> None:
                 params = {"clip": clip, "control": cid, "value": v}
                 if merge:
-                    params.update({"merge": True, "begin": begin})
+                    params.update({"merge": merge, "begin": begin})
                 self.panel.send("graphics.template.set", params)
 
             return send
@@ -1506,7 +1523,8 @@ class GraphicEditor(QWidget):
 
                 slider.valueChanged.connect(dragged)
                 slider.sliderReleased.connect(released)
-                spin.edited.connect(lambda v, begin, f=set_: f(v, merge=True, begin=bool(begin)))
+                spin.edited.connect(lambda v, begin, f=set_, s=spin: f(v, merge=s.merge, begin=bool(begin)))
+                spin.cancelled.connect(self.cancel_gesture)
                 row.addWidget(slider, 1)
                 row.addWidget(spin)
 
@@ -1543,13 +1561,14 @@ class GraphicEditor(QWidget):
                     sp = HotSpin(self.body, -100_000, 100_000, 1, 1.0, f" {axis}")
                     sp.setObjectName(f"{oid}.{axis.lower()}")
 
-                    def edited(v: float, _b: bool, k: int = k, i: Any = cid, f: Callable[[Any], None] = set_) -> None:
+                    def edited(v: float, begin: bool, k: int = k, i: Any = cid, f: Callable[..., None] = set_, s: HotSpin = sp) -> None:
                         cur = value_of(self.data, i)
                         cur = list(cur) if isinstance(cur, list) and len(cur) == 2 else [0.0, 0.0]
                         cur[k] = v
-                        f(cur)
+                        f(cur, merge=s.merge, begin=begin)
 
                     sp.edited.connect(edited)
+                    sp.cancelled.connect(self.cancel_gesture)
                     row.addWidget(sp)
                     spins.append(sp)
                 self._updaters.append(

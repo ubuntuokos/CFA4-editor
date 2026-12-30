@@ -2706,7 +2706,7 @@ fn build() -> Vec<CommandSpec> {
             "Edit Transition Settings",
             [],
             None,
-            r#"{"transition":id,"params":{param:value}?,"reverse":bool?,"reset":bool?,"duration":ticks?|"frames":n?|"timecode":"hh:mm:ss:ff"?,"align":"center"|"start"|"end"?|"start":ticks?|"drag":{"edge":"in"|"out"|null,"delta":ticks,"start":ticks,"duration":ticks}?,"merge":bool?,"begin":bool?}"#,
+            r#"{"transition":id,"params":{param:value}?,"reverse":bool?,"reset":bool?,"duration":ticks?|"frames":n?|"timecode":"hh:mm:ss:ff"?,"align":"center"|"start"|"end"?|"start":ticks?|"drag":{"edge":"in"|"out"|null,"delta":ticks,"start":ticks,"duration":ticks}?,"merge":bool|key?,"begin":bool?}"#,
             has_seq,
             set_transition
         ),
@@ -5570,10 +5570,7 @@ fn set_transition(s: &mut Session, p: &Value) -> Result<Value> {
         cur.reverse = r;
     }
     let name = cur.effect.def().map_or("Transition", |d| d.name).to_string();
-    if bool_p(p, "begin").unwrap_or(false) {
-        s.history.merge_key = None;
-    }
-    let merge = bool_p(p, "merge").unwrap_or(false).then(|| format!("setTransition:{id}"));
+    let merge = s.merge_from(p, || format!("setTransition:{id}"));
     let after = s.edit_sequence_as(&format!("Edit {name}"), merge.as_deref(), |q, _, _| {
         if let Some((st, d)) = span {
             edit::transitions::set_span(q, tid, st, d, frame, frame)?;

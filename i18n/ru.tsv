@@ -7567,3 +7567,5 @@ skills.install	Removed the skill {name} from {target}.	Скилл {name} уда�
 	Origin	Происхождение
 	Policy version	Версия правил
 	Quality gate	Контроль качества
+# CFA4-BUI-ADAPTATION-001 N2: number field menu (machine translation, not reviewed by a native speaker)
+	Edit Value	Изменить значение

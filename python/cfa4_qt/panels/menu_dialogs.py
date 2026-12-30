@@ -38,7 +38,6 @@ from PySide6.QtWidgets import (
     QPushButton,
     QRadioButton,
     QSlider,
-    QSpinBox,
     QStackedWidget,
     QToolButton,
     QVBoxLayout,
@@ -50,6 +49,7 @@ from ..safe_areas import ST2046_ACTION_SAFE, ST2046_TITLE_SAFE, is_st2046
 from .clip_dialogs import ClipDialog, _num
 from ..design import content_panels as CP
 from ..design import scale
+from ..interaction.spin import CalcDoubleSpinBox, CalcSpinBox
 
 # command -> (title, automation prefix, OK text)
 MENU_DIALOGS: dict[str, tuple[str, str, str]] = {
@@ -406,7 +406,7 @@ class MenuDialog(ClipDialog):
         for key, label in (("titleSafe", N_("Title Safe Area")), ("actionSafe", N_("Action Safe Area"))):
             row = self._row(label)
             for i, axis in enumerate(("horizontal", "vertical")):
-                s = QDoubleSpinBox(self)
+                s = CalcDoubleSpinBox(self)
                 spins[(key, i)] = s
                 s.setObjectName(f"projectSettings.{key}.{axis}")
                 s.setRange(0.0, 50.0)
@@ -594,7 +594,7 @@ class MenuDialog(ClipDialog):
         row.addWidget(e, 1)
         row.addWidget(browse)
         row = self._row(N_("Frames to average:"))
-        n = QSpinBox(self)
+        n = CalcSpinBox(self)
         n.setObjectName("hdrVivid.filter")
         n.setRange(1, 64)
         n.setValue(max(1, min(64, round(_num(self.params.get("filter"), 8.0)))))

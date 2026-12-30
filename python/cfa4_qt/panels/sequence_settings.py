@@ -46,6 +46,7 @@ from PySide6.QtWidgets import (
 
 from ..i18n import N_, fmt, tr
 from ..design import scale
+from ..interaction.spin import CalcSpinBox
 
 NOT_YET = N_("Not supported in CFA4 yet")
 LINEAR = N_("CFA4 always composites in linear light")
@@ -425,7 +426,7 @@ class SequenceSettingsDialog(QDialog):
         lay.addStretch(1)
 
     def _spin(self, name: str, lo: int, hi: int, value: int, slot: Callable[[int], None]) -> QSpinBox:
-        s = QSpinBox(self)
+        s = CalcSpinBox(self)
         s.setRange(lo, hi)
         s.setValue(max(lo, min(hi, value)))
         s.setKeyboardTracking(False)

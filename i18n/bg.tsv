@@ -7587,3 +7587,5 @@ skills.install	Removed the skill {name} from {target}.	Скилът {name} е п
 	Origin	Произход
 	Policy version	Версия на правилата
 	Quality gate	Качествена бариера
+# CFA4-BUI-ADAPTATION-001 N2: number field menu (machine translation, not reviewed by a native speaker)
+	Edit Value	Редактиране на стойността

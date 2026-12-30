@@ -133,6 +133,7 @@ class Slider(QWidget):
 
     changed = Signal(str, float, bool)  # param id, value, immediate
     gesture = Signal()  # a new undo step starts: a press on the track, a scrub, a typed value
+    cancelled = Signal(str, float, str)  # Esc in a scrub: param id, the value to go back to, gesture key
 
     def __init__(self, pid: str, label: str, gradient: str | None, parent: QWidget | None = None) -> None:
         super().__init__(parent)
@@ -151,6 +152,8 @@ class Slider(QWidget):
         self.spin.setFixedWidth(scale.px(VALUE_W) - scale.px(4))
         # a typed value applies at once; a scrub is sent like a drag of the track (one undo step)
         self.spin.edited.connect(self._edited)
+        self.spin.cancelled.connect(self._cancelled)
+        self.spin.setAccessibleName(label)
         row = QHBoxLayout(self)
         row.setContentsMargins(0, scale.px(3), 0, scale.px(3))
         row.addStretch(1)
@@ -163,8 +166,15 @@ class Slider(QWidget):
             self.gesture.emit()
         self.changed.emit(self.pid, value, begin and not self.spin._scrubbing)
 
+    def _cancelled(self, key: str) -> None:
+        self.value = self.spin.value()
+        self.update()
+        self.cancelled.emit(self.pid, self.value, key)
+
     def set_info(self, info: dict[str, Any]) -> None:
         self.info = info
+        self.spin.set_default(info.get("default"))
+        self.spin.set_animated(bool(info.get("animated")))
         self.spin.restyle()
         decimals = int(finite(info.get("decimals"), 1))
         self.spin.blockSignals(True)
@@ -695,8 +705,9 @@ class LumetriColorPanel(QWidget):
 
     def _slider(self, v: QVBoxLayout, pid: str, label: str, gradient: str | None = None) -> Slider:
         s = Slider(pid, tr(label), gradient)
-        s.changed.connect(lambda p, val, now: self.set_param(p, val, now))
+        s.changed.connect(lambda p, val, now, row=s: self.set_param(p, val, now, row.spin.merge))
         s.gesture.connect(self.new_gesture)
+        s.cancelled.connect(self.cancel_gesture)
         v.addWidget(s)
         self.sliders[pid] = s
         return s
@@ -1250,11 +1261,12 @@ class LumetriColorPanel(QWidget):
             return None
         return max(start, min(ph, max(start, end - 1)))
 
-    def set_param(self, pid: str, value: Any, immediate: bool = False) -> None:
+    def set_param(self, pid: str, value: Any, immediate: bool = False, merge: str | bool = True) -> None:
         """A new value; drags are coalesced into one undo step (as Effect Controls)."""
         if self.clip_id is None or self.effect is None:
             return
         self._pending[(self.clip_id, self.effect, pid, self._edit_time(pid))] = value
+        self._merge = merge
         if pid in self.params:
             self.params[pid]["value"] = value
         if immediate:
@@ -1267,6 +1279,14 @@ class LumetriColorPanel(QWidget):
         self.flush()
         self._new_gesture = True
 
+    def cancel_gesture(self, pid: str, value: float, key: str) -> None:
+        """Esc during a drag: the unsent values are dropped and the sent ones taken back."""
+        self._send_timer.stop()
+        self._pending.clear()
+        if pid in self.params:
+            self.params[pid]["value"] = value
+        self.command.emit("history.cancelGesture", {"key": key})
+
     def send(self, command: str, params: dict[str, Any]) -> None:
         self.flush()
         self.command.emit(command, params)
@@ -1275,10 +1295,13 @@ class LumetriColorPanel(QWidget):
         self._send_timer.stop()
         if not self._pending:
             return
-        begin = getattr(self, "_new_gesture", False) or not self._last_send.isValid() or self._last_send.elapsed() > GESTURE_GAP_MS
+        merge = getattr(self, "_merge", True)
+        idle = not self._last_send.isValid() or self._last_send.elapsed() > GESTURE_GAP_MS
+        # a drag with its own key stays one step however long the pointer rests
+        begin = getattr(self, "_new_gesture", False) or (merge is True and idle)
         self._new_gesture = False
         for (clip, effect, param, at), value in self._pending.items():
-            params: dict[str, Any] = {"clip": clip, "effect": effect, "param": param, "value": value, "merge": True, "begin": begin}
+            params: dict[str, Any] = {"clip": clip, "effect": effect, "param": param, "value": value, "merge": merge, "begin": begin}
             if at is not None:
                 params["time"] = at
             self.command.emit("effects.setParam", params)

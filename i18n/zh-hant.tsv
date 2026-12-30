@@ -7583,3 +7583,5 @@ skills.install	Removed the skill {name} from {target}.	已從 {target} 移除技
 	Origin	來源
 	Policy version	政策版本
 	Quality gate	品質關卡
+# CFA4-BUI-ADAPTATION-001 N2: number field menu (machine translation, not reviewed by a native speaker)
+	Edit Value	編輯數值

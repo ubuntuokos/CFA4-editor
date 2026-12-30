@@ -7578,3 +7578,5 @@ skills.install	Removed the skill {name} from {target}.	스킬 {name}을(를) {ta
 	Origin	출처
 	Policy version	정책 버전
 	Quality gate	품질 게이트
+# CFA4-BUI-ADAPTATION-001 N2: number field menu (machine translation, not reviewed by a native speaker)
+	Edit Value	값 편집

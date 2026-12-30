@@ -7894,3 +7894,5 @@ skills.install	Removed the skill {name} from {target}.	A(z) {name} skill eltávo
 	Origin	Eredet
 	Policy version	Szabályverzió
 	Quality gate	Minőségi kapu
+# CFA4-BUI-ADAPTATION-001 N2: number field menu (machine translation, not reviewed by a native speaker)
+	Edit Value	Érték szerkesztése

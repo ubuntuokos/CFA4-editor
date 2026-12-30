@@ -7586,3 +7586,5 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} uklonjen iz 
 	Origin	Poreklo
 	Policy version	Verzija pravila
 	Quality gate	Kapija kvaliteta
+# CFA4-BUI-ADAPTATION-001 N2: number field menu (machine translation, not reviewed by a native speaker)
+	Edit Value	Uredi vrednost

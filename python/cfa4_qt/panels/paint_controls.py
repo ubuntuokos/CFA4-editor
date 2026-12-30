@@ -23,7 +23,6 @@ from PySide6.QtWidgets import (
     QListWidget,
     QListWidgetItem,
     QPushButton,
-    QSpinBox,
     QVBoxLayout,
     QWidget,
 )
@@ -31,6 +30,7 @@ from PySide6.QtWidgets import (
 from ..design import scale
 from ..i18n import N_, fmt, tr
 from .program_paint import MAX_SIZE, BrushSettings
+from ..interaction.spin import CalcDoubleSpinBox, CalcSpinBox
 
 # (settings field, label, lowest, highest, step, decimals)
 NUMBERS: tuple[tuple[str, str, float, float, float, int], ...] = (
@@ -92,7 +92,7 @@ class PaintControls(QWidget):
         form.addRow(tr("Tool"), self.tool)
         self.numbers: dict[str, QDoubleSpinBox] = {}
         for field, label, lo, hi, step, decimals in NUMBERS:
-            box = QDoubleSpinBox(self)
+            box = CalcDoubleSpinBox(self)
             box.setObjectName(f"{name}.paint.{field}")
             box.setRange(lo, hi)
             box.setDecimals(decimals)
@@ -102,7 +102,7 @@ class PaintControls(QWidget):
             box.valueChanged.connect(lambda value, f=field: self._set(f, float(value)))
             form.addRow(tr(label), box)
             self.numbers[field] = box
-        self.offset = QSpinBox(self)
+        self.offset = CalcSpinBox(self)
         self.offset.setObjectName(f"{name}.paint.frame_offset")
         self.offset.setRange(-100_000, 100_000)
         self.offset.setKeyboardTracking(False)

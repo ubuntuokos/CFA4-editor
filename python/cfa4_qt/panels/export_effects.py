@@ -33,6 +33,7 @@ from PySide6.QtWidgets import (
 
 from ..i18n import N_, tr
 from ..design import scale
+from ..interaction.spin import CalcDoubleSpinBox
 
 CAPTION_MODES = (("none", N_("None")), ("burn", N_("Burn Captions Into Video")), ("sidecar", N_("Create Sidecar File")))
 CAPTION_FORMATS = (("srt", N_("SubRip Subtitle (.srt)")), ("vtt", N_("WebVTT (.vtt)")))
@@ -62,7 +63,7 @@ def caption_mode(settings: dict[str, Any]) -> tuple[str, str]:
 
 
 def _spin(parent: QWidget, name: str, lo: float, hi: float, step: float, suffix: str, decimals: int) -> QDoubleSpinBox:
-    s = QDoubleSpinBox(parent)
+    s = CalcDoubleSpinBox(parent)
     s.setObjectName(name)
     s.setRange(lo, hi)
     s.setSingleStep(step)

@@ -7605,3 +7605,5 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} aus {target}
 	Origin	Herkunft
 	Policy version	Regelversion
 	Quality gate	Prüfschranke
+# CFA4-BUI-ADAPTATION-001 N2: number field menu (machine translation, not reviewed by a native speaker)
+	Edit Value	Wert bearbeiten
