@@ -26,7 +26,6 @@ from PySide6.QtWidgets import (
     QCheckBox,
     QColorDialog,
     QComboBox,
-    QDoubleSpinBox,
     QHBoxLayout,
     QHeaderView,
     QLabel,
@@ -48,6 +47,7 @@ from ..design import scale
 from ..i18n import N_, fmt, tr
 from .tab_ids import IdTabBar
 from ..design import content_panels as CP
+from ..interaction.spin import CalcDoubleSpinBox
 
 TABS = (("Transcript", N_("Transcript")), ("Captions", N_("Captions")), ("Graphics", N_("Graphics")))
 ID_ROLE = Qt.ItemDataRole.UserRole
@@ -409,7 +409,7 @@ class CaptionsTab(QWidget):
         self.font_box.setMinimumContentsLength(4)
         self.font_box.setSizeAdjustPolicy(QComboBox.SizeAdjustPolicy.AdjustToMinimumContentsLengthWithIcon)
         self.font_box.activated.connect(lambda _i: self._style({"font": self.font_box.currentText()}))
-        self.size_box = QDoubleSpinBox(self.body)
+        self.size_box = CalcDoubleSpinBox(self.body)
         self.size_box.setObjectName("text.captions.style.size")
         self.size_box.setRange(8, 200)
         self.size_box.setSingleStep(0.5)

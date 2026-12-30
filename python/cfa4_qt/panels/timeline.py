@@ -59,8 +59,8 @@ from PySide6.QtWidgets import (
 from .. import theme
 from ..design import scale
 from ..design import content
-from ..calc import evaluate
 from ..i18n import N_, fmt, tr
+from ..interaction.units import evaluate_in_unit
 from ..timecode import TICKS_PER_SECOND, drop_frame, format_timecode, frame_ticks, parse_timecode
 from . import timeline_menus
 from .effects import EFFECT_MIME, dropped_effect
@@ -467,7 +467,7 @@ def duration_frames(text: str, current: int, frame: int, drop: bool) -> int | No
     tc = parse_timecode(t, frame, drop)
     if tc is not None:
         return tc
-    v = evaluate(t, float(current))
+    v = evaluate_in_unit(t, float(current), "frame", frame=frame, drop=drop)  # 2s, 500ms
     return None if v is None else round(v)
 
 

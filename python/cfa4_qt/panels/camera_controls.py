@@ -33,7 +33,6 @@ from PySide6.QtWidgets import (
     QPushButton,
     QScrollArea,
     QSlider,
-    QSpinBox,
     QVBoxLayout,
     QWidget,
 )
@@ -41,6 +40,7 @@ from shiboken6 import isValid
 
 from ..design import scale
 from ..i18n import fmt, tr
+from ..interaction.spin import CalcSpinBox
 
 INT32 = 2**31 - 1
 RESTORE_SETTLE_MS = 1500  # a camera shows up as several nodes, one after another
@@ -315,7 +315,7 @@ class CameraControlsPanel(QWidget):
         row = QHBoxLayout(box)
         row.setContentsMargins(0, 0, 0, 0)
         slider = QSlider(Qt.Orientation.Horizontal, box)
-        spin = QSpinBox(box)
+        spin = CalcSpinBox(box)
         for w in (slider, spin):
             w.setRange(low, high)
             w.setSingleStep(step)

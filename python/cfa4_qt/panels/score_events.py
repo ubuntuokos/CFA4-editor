@@ -14,7 +14,6 @@ from PySide6.QtWidgets import (
     QHBoxLayout,
     QHeaderView,
     QPushButton,
-    QSpinBox,
     QTableWidget,
     QTableWidgetItem,
     QVBoxLayout,
@@ -24,6 +23,7 @@ from PySide6.QtWidgets import (
 from ..i18n import tr
 from .score_time import TICKS_PER_SECOND, quarters, ticks
 from .score_views import _ScoreView
+from ..interaction.spin import CalcSpinBox
 
 # lane or list kind -> (label, lowest value, highest value)
 KINDS = {
@@ -76,12 +76,12 @@ class EventList(QWidget):
         self.kind.setObjectName("score.events.kind")
         for kind in ("cc", "bend", "pressure"):
             self.kind.addItem(tr(KINDS[kind][0]), kind)
-        self.number = QSpinBox(self)
+        self.number = CalcSpinBox(self)
         self.number.setObjectName("score.events.number")
         self.number.setRange(0, 127)
         self.number.setValue(64)  # the sustain pedal
         self.number.setToolTip(tr("Controller number"))
-        self.value = QSpinBox(self)
+        self.value = CalcSpinBox(self)
         self.value.setObjectName("score.events.value")
         self.value.setToolTip(tr("Value"))
         self.kind.currentIndexChanged.connect(lambda _i: self._range())

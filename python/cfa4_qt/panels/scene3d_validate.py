@@ -15,7 +15,6 @@ from typing import Any
 from PySide6.QtWidgets import (
     QComboBox,
     QDialog,
-    QDoubleSpinBox,
     QFileDialog,
     QFormLayout,
     QHBoxLayout,
@@ -28,6 +27,7 @@ from PySide6.QtWidgets import (
 )
 
 from ..i18n import N_, tr
+from ..interaction.spin import CalcDoubleSpinBox
 
 STATUS_TEXT = {
     "PASS": N_("Passed"),
@@ -105,12 +105,12 @@ class Scene3dValidateDialog(QDialog):
         for label, vector in FORWARD:
             self.forward.addItem(label, vector)
         form.addRow(tr("Facing:"), self.forward)
-        self.symmetry = QDoubleSpinBox()
+        self.symmetry = CalcDoubleSpinBox()
         self.symmetry.setObjectName("scene3dValidate.symmetry")
         self.symmetry.setRange(0.0, 100.0)
         self.symmetry.setValue(DEFAULT_SYMMETRY_PERCENT)
         form.addRow(tr("Left/right length difference (%):"), self.symmetry)
-        self.bend = QDoubleSpinBox()
+        self.bend = CalcDoubleSpinBox()
         self.bend.setObjectName("scene3dValidate.bend")
         self.bend.setRange(0.0, 180.0)
         self.bend.setValue(DEFAULT_BEND_DEGREES)

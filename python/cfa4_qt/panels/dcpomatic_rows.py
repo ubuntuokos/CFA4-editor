@@ -20,10 +20,11 @@ from __future__ import annotations
 from typing import Any
 
 from PySide6.QtCore import QObject, Signal
-from PySide6.QtWidgets import QCheckBox, QComboBox, QFormLayout, QLabel, QSpinBox, QWidget
+from PySide6.QtWidgets import QCheckBox, QComboBox, QFormLayout, QLabel, QWidget
 
 from ..export_summary import size
 from ..i18n import N_, fmt, tr
+from ..interaction.spin import CalcSpinBox
 
 STANDARDS = (("smpte", "SMPTE"), ("interop", "Interop"))  # standard names, not translated
 # None: DCP-o-matic's choice (the channels of the content); the even counts a DCP holds
@@ -67,7 +68,7 @@ class DcpomaticRows(QObject):
         self.audio_channels.setObjectName(f"{prefix}.dcpomatic.audioChannels")
         for value, label in AUDIO_CHANNELS:
             self.audio_channels.addItem(tr(label), value)
-        self.bit_rate = QSpinBox(parent)
+        self.bit_rate = CalcSpinBox(parent)
         self.bit_rate.setObjectName(f"{prefix}.dcpomatic.videoBitRate")
         # the minimum minus one shows "Default": DCP-o-matic's own bit rate
         self.bit_rate.setRange(BIT_RATE_MIN - 1, BIT_RATE_MAX)

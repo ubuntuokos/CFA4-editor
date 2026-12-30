@@ -10810,6 +10810,14 @@ def test_audio_track_mixer(app, tmp_path: Path, monkeypatch):
             QtTest.QTest.mouseMove(pan, QtCore.QPoint(x, y))
         QtTest.QTest.mouseRelease(pan, Qt.MouseButton.LeftButton, Qt.KeyboardModifier.NoModifier, QtCore.QPoint(45, y))
         assert wait_until(app, lambda: abs(strip("A1")["pan"] - 25) < 0.01, 10_000), strip("A1")["pan"]
+        # Esc takes a running drag back (CFA4-BUI-ADAPTATION-001 N2)
+        QtTest.QTest.mousePress(pan, Qt.MouseButton.LeftButton, Qt.KeyboardModifier.NoModifier, QtCore.QPoint(20, y))
+        for x in (35, 50):
+            QtTest.QTest.mouseMove(pan, QtCore.QPoint(x, y))
+        assert wait_until(app, lambda: strip("A1")["pan"] > 40, 10_000), strip("A1")["pan"]
+        QtTest.QTest.keyClick(pan, Qt.Key.Key_Escape)
+        QtTest.QTest.mouseRelease(pan, Qt.MouseButton.LeftButton, Qt.KeyboardModifier.NoModifier, QtCore.QPoint(50, y))
+        assert wait_until(app, lambda: abs(strip("A1")["pan"] - 25) < 0.01, 10_000), strip("A1")["pan"]
         # routed to a 5.1 submix: egui's 5.1 panner (puck, double-click front centre, Center, LFE)
         win.execute("mixer.addSubmix", {"name": "Surround", "channels": "5.1"})
         assert wait_until(app, lambda: any(s.get("kind") == "submix" for s in mixer.strips_data), 10_000)

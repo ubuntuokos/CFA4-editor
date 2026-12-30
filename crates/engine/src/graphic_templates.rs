@@ -791,10 +791,7 @@ fn set_char_style(s: &mut Session, p: &Value) -> Result<Value> {
     let tl = s.playhead();
     let (start, end) = (u64_p(p, "start").map(|v| v as usize), u64_p(p, "end").map(|v| v as usize));
     // A pointer gesture shares one undo step only within the same clip, layer and range.
-    let merge = bool_p(p, "merge").unwrap_or(false).then(|| format!("graphics.setCharStyle:{}:{ei}:{start:?}:{end:?}", clip.0));
-    if bool_p(p, "begin").unwrap_or(false) {
-        s.history.merge_key = None;
-    }
+    let merge = s.merge_from(p, || format!("graphics.setCharStyle:{}:{ei}:{start:?}:{end:?}", clip.0));
     let runs = s.edit_sequence_as("Character Style", merge.as_deref(), move |q, _, _| {
         let (_, it) = q.find_item_mut(clip).ok_or(cfa4_edit::EditError::NoItem(clip))?;
         let mt = it.source_time_at(tl.clamp(it.start, it.end() - Tick(1)));
@@ -1185,7 +1182,7 @@ pub fn commands() -> Vec<CommandSpec> {
             "graphics.template.set",
             "Set Template Property",
             &[],
-            r#"{"clip":id?,"control":id|name,"value":any} or {"clip":id?,"values":{control: value}}, "merge":bool? (a drag is one undo step), "begin":bool? (starts a new one)"#,
+            r#"{"clip":id?,"control":id|name,"value":any} or {"clip":id?,"values":{control: value}}, "merge":bool|key? (a drag is one undo step), "begin":bool? (starts a new one)"#,
             has_graphic,
             |s, p| {
                 let clip = target_clip(s, p).ok_or_else(|| bad("graphics.template.set", "no graphic clip"))?;
@@ -1200,10 +1197,7 @@ pub fn commands() -> Vec<CommandSpec> {
                 // starts a new one
                 let mut keys: Vec<&String> = vals.keys().collect();
                 keys.sort();
-                let merge = bool_p(p, "merge").unwrap_or(false).then(|| format!("graphics.template.set:{}:{keys:?}", clip.0));
-                if bool_p(p, "begin").unwrap_or(false) {
-                    s.history.merge_key = None;
-                }
+                let merge = s.merge_from(p, || format!("graphics.template.set:{}:{keys:?}", clip.0));
                 let before = s.history.undo.len();
                 let n = set_controls(s, clip, &vals, merge.as_deref());
                 fold_undo(s, before, "Change Template Property");
@@ -1245,7 +1239,7 @@ pub fn commands() -> Vec<CommandSpec> {
             "graphics.setCharStyle",
             "Character Style",
             &[],
-            r##"{"clip":id?,"layer":n|name?,"start":char=0,"end":char=len,"style":{"font":str,"fontStyle":str,"size":px,"color":"#rrggbb","bold":bool,"italic":bool,"underline":bool,"strikethrough":bool,"tracking":n,"baselineShift":px,"caps":"normal|all caps|small caps"},"clear":bool? (remove styles from the range),"merge":bool?,"begin":bool? (start a new undo gesture)}"##,
+            r##"{"clip":id?,"layer":n|name?,"start":char=0,"end":char=len,"style":{"font":str,"fontStyle":str,"size":px,"color":"#rrggbb","bold":bool,"italic":bool,"underline":bool,"strikethrough":bool,"tracking":n,"baselineShift":px,"caps":"normal|all caps|small caps"},"clear":bool? (remove styles from the range),"merge":bool|key?,"begin":bool? (start a new undo gesture)}"##,
             has_graphic,
             set_char_style,
         ),

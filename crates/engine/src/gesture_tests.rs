@@ -87,3 +87,34 @@ fn graphic_timing_drags_are_one_step_and_can_be_cancelled() {
         assert_eq!(s.history.undo.len(), steps, "{id}");
     }
 }
+
+#[test]
+fn string_keyed_layer_and_transition_drags_can_be_cancelled() {
+    let mut s = demo();
+    let clip = s.execute("graphics.newText", json!({"text": "xyz"})).unwrap()["clip"].as_u64().unwrap();
+    let drags = [
+        ("graphics.set", json!({"clip": clip, "layer": 0, "props": {"opacity": 50}}), json!({"clip": clip, "layer": 0, "props": {"opacity": 40}})),
+        (
+            "graphics.setCharStyle",
+            json!({"clip": clip, "layer": 0, "start": 0, "end": 2, "style": {"size": 50}}),
+            json!({"clip": clip, "layer": 0, "start": 0, "end": 2, "style": {"size": 60}}),
+        ),
+        (
+            "effects.setParam",
+            json!({"clip": clip, "effect": "motion", "param": "scale", "value": 90}),
+            json!({"clip": clip, "effect": "motion", "param": "scale", "value": 80}),
+        ),
+        ("sequence.setTransition", json!({"transition": 900_003, "frames": 10}), json!({"transition": 900_003, "frames": 12})),
+    ];
+    for (id, first, second) in drags {
+        let steps = s.history.undo.len();
+        for (mut p, begin) in [(first, true), (second, false)] {
+            p["merge"] = json!("k");
+            p["begin"] = json!(begin);
+            s.execute(id, p).unwrap();
+        }
+        assert_eq!(s.history.undo.len(), steps + 1, "{id}");
+        assert_eq!(cancel(&mut s, "k"), json!({"cancelled": 1}), "{id}");
+        assert_eq!(s.history.undo.len(), steps, "{id}");
+    }
+}
