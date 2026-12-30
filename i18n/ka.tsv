@@ -7694,3 +7694,5 @@ skills.install	Removed the skill {name} from {target}.	სქილი {name} �
 	Lock this curve against dragging	მრუდის ჩაკეტვა გადათრევისგან
 	Hide this curve	ამ მრუდის დამალვა
 	Show the other open curves here	სხვა ღია მრუდების აქ ჩვენება
+	DVD regions	DVD-ს რეგიონები
+	Tick the regions the disc may play in; all ticked plays everywhere	მონიშნეთ რეგიონები, სადაც დისკის დაკვრა შეიძლება; ყველა მონიშნული ნიშნავს ყველგან

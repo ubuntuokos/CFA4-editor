@@ -7692,3 +7692,5 @@ skills.install	Removed the skill {name} from {target}.	{name} skill {target} kon
 	Lock this curve against dragging	Bu eğriyi sürüklemeye karşı kilitle
 	Hide this curve	Bu eğriyi gizle
 	Show the other open curves here	Açık diğer eğrileri burada göster
+	DVD regions	DVD bölgeleri
+	Tick the regions the disc may play in; all ticked plays everywhere	Diskin oynatılabileceği bölgeleri işaretleyin; hepsi işaretliyse her yerde oynatılır

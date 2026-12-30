@@ -7689,3 +7689,5 @@ skills.install	Removed the skill {name} from {target}.	已从 {target} 删除技
 	Lock this curve against dragging	锁定此曲线以防拖动
 	Hide this curve	隐藏此曲线
 	Show the other open curves here	在此显示其他已打开的曲线
+	DVD regions	DVD区域
+	Tick the regions the disc may play in; all ticked plays everywhere	勾选光盘可以播放的区域；全部勾选表示任何地区都可播放

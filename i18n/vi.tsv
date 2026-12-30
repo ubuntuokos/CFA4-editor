@@ -7691,3 +7691,5 @@ skills.install	Removed the skill {name} from {target}.	Đã gỡ skill {name} kh
 	Lock this curve against dragging	Khóa đường cong này, không cho kéo
 	Hide this curve	Ẩn đường cong này
 	Show the other open curves here	Hiện các đường cong đang mở khác tại đây
+	DVD regions	Vùng DVD
+	Tick the regions the disc may play in; all ticked plays everywhere	Đánh dấu các vùng mà đĩa được phép phát; đánh dấu tất cả nghĩa là phát ở mọi nơi

@@ -7693,3 +7693,5 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} eemaldati as
 	Lock this curve against dragging	Lukusta see kõver lohistamise vastu
 	Hide this curve	Peida see kõver
 	Show the other open curves here	Näita siin teisi avatud kõveraid
+	DVD regions	DVD regioonid
+	Tick the regions the disc may play in; all ticked plays everywhere	Märkige regioonid, kus ketast tohib esitada; kõik märgitud tähendab kõikjal

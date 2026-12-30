@@ -7685,3 +7685,5 @@ skills.install	Removed the skill {name} from {target}.	스킬 {name}을(를) {ta
 	Lock this curve against dragging	이 곡선을 끌지 못하게 잠금
 	Hide this curve	이 곡선 숨기기
 	Show the other open curves here	열린 다른 곡선을 여기에 표시
+	DVD regions	DVD 지역
+	Tick the regions the disc may play in; all ticked plays everywhere	디스크를 재생할 수 있는 지역을 선택하세요. 모두 선택하면 어디서나 재생됩니다

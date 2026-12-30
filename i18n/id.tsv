@@ -7699,3 +7699,5 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} dihapus dari
 	Lock this curve against dragging	Kunci kurva ini dari seretan
 	Hide this curve	Sembunyikan kurva ini
 	Show the other open curves here	Tampilkan kurva lain yang terbuka di sini
+	DVD regions	Wilayah DVD
+	Tick the regions the disc may play in; all ticked plays everywhere	Centang wilayah tempat cakram boleh diputar; semua tercentang berarti di mana saja

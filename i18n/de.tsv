@@ -7712,3 +7712,5 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} aus {target}
 	Lock this curve against dragging	Kurve gegen Ziehen sperren
 	Hide this curve	Diese Kurve ausblenden
 	Show the other open curves here	Die anderen offenen Kurven hier zeigen
+	DVD regions	DVD-Regionen
+	Tick the regions the disc may play in; all ticked plays everywhere	Haken Sie die Regionen an, in denen die Disc abgespielt werden darf; alle angehakt heißt überall

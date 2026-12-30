@@ -7693,3 +7693,5 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} poistettu ko
 	Lock this curve against dragging	Lukitse käyrä vetämistä vastaan
 	Hide this curve	Piilota tämä käyrä
 	Show the other open curves here	Näytä muut avoimet käyrät tässä
+	DVD regions	DVD-alueet
+	Tick the regions the disc may play in; all ticked plays everywhere	Valitse alueet, joilla levyä saa toistaa; kaikki valittuina toistuu kaikkialla

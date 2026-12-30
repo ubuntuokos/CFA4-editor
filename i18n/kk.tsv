@@ -7693,3 +7693,5 @@ skills.install	Removed the skill {name} from {target}.	{name} скиллі {targ
 	Lock this curve against dragging	Қисықты сүйреуден құлыптау
 	Hide this curve	Бұл қисықты жасыру
 	Show the other open curves here	Басқа ашық қисықтарды осында көрсету
+	DVD regions	DVD аймақтары
+	Tick the regions the disc may play in; all ticked plays everywhere	Диск ойнатылатын аймақтарды белгілеңіз; барлығы белгіленсе, барлық жерде ойнатылады

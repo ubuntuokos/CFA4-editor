@@ -7694,3 +7694,5 @@ skills.install	Removed the skill {name} from {target}.	Скилът {name} е п
 	Lock this curve against dragging	Заключване на кривата срещу влачене
 	Hide this curve	Скриване на тази крива
 	Show the other open curves here	Показване на другите отворени криви тук
+	DVD regions	DVD региони
+	Tick the regions the disc may play in; all ticked plays everywhere	Отбележете регионите, в които дискът може да се възпроизвежда; всички отбелязани означава навсякъде

@@ -7693,3 +7693,5 @@ skills.install	Removed the skill {name} from {target}.	Το skill {name} αφα�
 	Lock this curve against dragging	Κλείδωμα της καμπύλης από σύρσιμο
 	Hide this curve	Απόκρυψη αυτής της καμπύλης
 	Show the other open curves here	Εμφάνιση των άλλων ανοιχτών καμπυλών εδώ
+	DVD regions	Περιοχές DVD
+	Tick the regions the disc may play in; all ticked plays everywhere	Επιλέξτε τις περιοχές όπου επιτρέπεται η αναπαραγωγή του δίσκου· όλες επιλεγμένες σημαίνει παντού

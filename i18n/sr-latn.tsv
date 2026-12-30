@@ -7693,3 +7693,5 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} uklonjen iz 
 	Lock this curve against dragging	Zaključaj krivu od prevlačenja
 	Hide this curve	Sakrij ovu krivu
 	Show the other open curves here	Ovde prikaži ostale otvorene krive
+	DVD regions	DVD regioni
+	Tick the regions the disc may play in; all ticked plays everywhere	Označite regione u kojima disk sme da se reprodukuje; sve označeno znači svuda

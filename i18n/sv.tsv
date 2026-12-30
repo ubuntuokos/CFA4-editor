@@ -7693,3 +7693,5 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} borttagen fr
 	Lock this curve against dragging	Lås kurvan mot dragning
 	Hide this curve	Dölj denna kurva
 	Show the other open curves here	Visa de andra öppna kurvorna här
+	DVD regions	DVD-regioner
+	Tick the regions the disc may play in; all ticked plays everywhere	Kryssa i de regioner där skivan får spelas upp; alla ikryssade betyder överallt

@@ -7637,3 +7637,5 @@ skills.install	Removed the skill {name} from {target}.	స్కిల్ {name}
 	Lock this curve against dragging	లాగకుండా ఈ వక్రరేఖను లాక్ చేయి
 	Hide this curve	ఈ వక్రరేఖను దాచు
 	Show the other open curves here	తెరిచిన ఇతర వక్రరేఖలను ఇక్కడ చూపు
+	DVD regions	DVD ప్రాంతాలు
+	Tick the regions the disc may play in; all ticked plays everywhere	డిస్క్ ప్లే కావలసిన ప్రాంతాలను టిక్ చేయండి; అన్నీ టిక్ చేస్తే ప్రతిచోటా ప్లే అవుతుంది
