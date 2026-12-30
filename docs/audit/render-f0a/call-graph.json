@@ -4939,6 +4939,20 @@
    "class": "other",
    "crate": "cfa4-engine",
    "kind": "struct",
+   "module": "viewport3d_geometry.rs",
+   "name": "Drawn"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "viewport3d_geometry.rs",
+   "name": "GeometryCache"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
    "module": "voiceover.rs",
    "name": "HostInput"
   },
@@ -10858,6 +10872,11 @@
   },
   {
    "from": "cfa4-cli/serve_viewport3d.rs",
+   "item": "viewport3d_geometry",
+   "to": "cfa4-engine"
+  },
+  {
+   "from": "cfa4-cli/serve_viewport3d.rs",
    "item": "Viewport3d",
    "to": "cfa4-gpu"
   },
@@ -16243,6 +16262,16 @@
   },
   {
    "from": "cfa4-engine/viewport3d.rs",
+   "item": "Tick",
+   "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-engine/viewport3d_geometry.rs",
+   "item": "scene3d",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/viewport3d_geometry.rs",
    "item": "Tick",
    "to": "cfa4-time"
   },
