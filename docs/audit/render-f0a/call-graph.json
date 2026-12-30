@@ -3273,6 +3273,13 @@
    "class": "other",
    "crate": "cfa4-engine",
    "kind": "struct",
+   "module": "ai_provider.rs",
+   "name": "AiProviderPrefs"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
    "module": "atrac_convert.rs",
    "name": "Outcome"
   },
