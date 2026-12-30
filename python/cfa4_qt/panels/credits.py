@@ -300,6 +300,7 @@ class CreditsDialog(QDialog):
         tools_row.addStretch(1)
         for cid, label, tip in (
             ("graphics.credits.refresh", N_("Refresh Placed Credits…"), N_("Compare the selected credits on the timeline with their spreadsheet, row by row")),
+            ("graphics.credits.writeBack", N_("Write Back Edits…"), N_("Put the text you edited on the pages back into the credits' table, row by row")),
             ("graphics.credits.fit", N_("Fit to Music…"), N_("Fit the selected credits to the music under them")),
             ("graphics.credits.template.apply", N_("Apply Template…"), N_("Give the selected credits on the timeline another template")),
         ):

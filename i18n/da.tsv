@@ -7638,3 +7638,16 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} fjernet fra 
 	The values are display (encoded) values.	Værdierne er visningsværdier (kodede).
 	Hex value	Hex-værdi
 	Recent colors	Seneste farver
+	This file is already in the project.	Filen er allerede i projektet.
+	Some scene objects refer to a removed asset.	Nogle objekter i scenen henviser til et fjernet aktiv.
+	Write Back Edits to Spreadsheet	Skriv rettelser tilbage til regnearket
+	Write Back Edits to Spreadsheet…	Skriv rettelser tilbage til regnearket…
+	Write Back Edits…	Skriv rettelser tilbage…
+	Put the text you edited on the pages back into the credits' table, row by row	Sætter teksten, du har rettet på siderne, tilbage i rulletekstens tabel, række for række
+	Also write the spreadsheet file (one that is not CSV gets a new CSV beside it)	Skriv også regnearksfilen (en fil, der ikke er CSV, får en ny CSV ved siden af)
+	Your edits on the pages would change {n} rows of the credits' table. Untick what you do not want.	Dine rettelser på siderne ville ændre {n} rækker i rulletekstens tabel. Fjern fluebenet ved det, du ikke vil have.
+	None of your edits on the pages can be written back to the credits' table.	Ingen af dine rettelser på siderne kan skrives tilbage til rulletekstens tabel.
+	These edited layers stay on the pages only, because their text is not one cell of the sheet: {names}	Disse rettede lag bliver kun på siderne, fordi deres tekst ikke er én celle i arket: {names}
+	Writing back…	Skriver tilbage…
+	Written back: {n} rows changed.	Skrevet tilbage: {n} rækker ændret.
+	Saved to {file}.	Gemt i {file}.

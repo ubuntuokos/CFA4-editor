@@ -7638,3 +7638,16 @@ skills.install	Removed the skill {name} from {target}.	Το skill {name} αφα�
 	The values are display (encoded) values.	Οι τιμές είναι τιμές προβολής (κωδικοποιημένες).
 	Hex value	Δεκαεξαδική τιμή
 	Recent colors	Πρόσφατα χρώματα
+	This file is already in the project.	Το αρχείο υπάρχει ήδη στο έργο.
+	Some scene objects refer to a removed asset.	Ορισμένα αντικείμενα της σκηνής αναφέρονται σε στοιχείο που αφαιρέθηκε.
+	Write Back Edits to Spreadsheet	Επιστροφή αλλαγών στο υπολογιστικό φύλλο
+	Write Back Edits to Spreadsheet…	Επιστροφή αλλαγών στο υπολογιστικό φύλλο…
+	Write Back Edits…	Επιστροφή αλλαγών…
+	Put the text you edited on the pages back into the credits' table, row by row	Επιστρέφει το κείμενο που άλλαξες στις σελίδες στον πίνακα των τίτλων, γραμμή προς γραμμή
+	Also write the spreadsheet file (one that is not CSV gets a new CSV beside it)	Εγγραφή και στο αρχείο του φύλλου (ένα αρχείο που δεν είναι CSV παίρνει δίπλα ένα νέο CSV)
+	Your edits on the pages would change {n} rows of the credits' table. Untick what you do not want.	Οι αλλαγές σου στις σελίδες θα άλλαζαν {n} γραμμές του πίνακα των τίτλων. Ξετίκαρε ό,τι δεν θέλεις.
+	None of your edits on the pages can be written back to the credits' table.	Καμία από τις αλλαγές σου στις σελίδες δεν μπορεί να επιστρέψει στον πίνακα των τίτλων.
+	These edited layers stay on the pages only, because their text is not one cell of the sheet: {names}	Αυτά τα επεξεργασμένα επίπεδα μένουν μόνο στις σελίδες, επειδή το κείμενό τους δεν είναι ένα κελί του φύλλου: {names}
+	Writing back…	Επιστροφή…
+	Written back: {n} rows changed.	Επιστράφηκαν: άλλαξαν {n} γραμμές.
+	Saved to {file}.	Αποθηκεύτηκε στο {file}.

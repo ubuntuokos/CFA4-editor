@@ -7638,3 +7638,16 @@ skills.install	Removed the skill {name} from {target}.	{name} скиллі {targ
 	The values are display (encoded) values.	Мәндер — көрсету (кодталған) мәндері.
 	Hex value	Он алтылық мән
 	Recent colors	Соңғы түстер
+	This file is already in the project.	Бұл файл жобада бар.
+	Some scene objects refer to a removed asset.	Кейбір сахна нысандары жойылған ресурсқа сілтейді.
+	Write Back Edits to Spreadsheet	Өзгерістерді кестеге қайта жазу
+	Write Back Edits to Spreadsheet…	Өзгерістерді кестеге қайта жазу…
+	Write Back Edits…	Өзгерістерді қайта жазу…
+	Put the text you edited on the pages back into the credits' table, row by row	Беттерде өңделген мәтінді титрлер кестесіне жол-жолымен қайтарады
+	Also write the spreadsheet file (one that is not CSV gets a new CSV beside it)	Кесте файлына да жазу (CSV емес файлдың жанында жаңа CSV жасалады)
+	Your edits on the pages would change {n} rows of the credits' table. Untick what you do not want.	Беттердегі өзгерістеріңіз титрлер кестесінің {n} жолын өзгертеді. Қаламайтыныңыздан белгіні алыңыз.
+	None of your edits on the pages can be written back to the credits' table.	Беттердегі өзгерістеріңіздің ешқайсысын титрлер кестесіне қайта жазу мүмкін емес.
+	These edited layers stay on the pages only, because their text is not one cell of the sheet: {names}	Бұл өңделген қабаттар тек беттерде қалады, себебі олардың мәтіні кестенің бір ұяшығы емес: {names}
+	Writing back…	Қайта жазылуда…
+	Written back: {n} rows changed.	Қайта жазылды: {n} жол өзгерді.
+	Saved to {file}.	{file} ішіне сақталды.

@@ -7630,3 +7630,16 @@ skills.install	Removed the skill {name} from {target}.	스킬 {name}을(를) {ta
 	The values are display (encoded) values.	값은 표시용(인코딩된) 값입니다.
 	Hex value	16진수 값
 	Recent colors	최근 색상
+	This file is already in the project.	이 파일은 이미 프로젝트에 있습니다.
+	Some scene objects refer to a removed asset.	일부 장면 개체가 제거된 에셋을 참조합니다.
+	Write Back Edits to Spreadsheet	편집 내용을 스프레드시트에 다시 쓰기
+	Write Back Edits to Spreadsheet…	편집 내용을 스프레드시트에 다시 쓰기…
+	Write Back Edits…	편집 내용 다시 쓰기…
+	Put the text you edited on the pages back into the credits' table, row by row	페이지에서 편집한 텍스트를 크레딧 표에 행별로 다시 넣습니다
+	Also write the spreadsheet file (one that is not CSV gets a new CSV beside it)	스프레드시트 파일에도 쓰기(CSV가 아닌 파일은 옆에 새 CSV가 생깁니다)
+	Your edits on the pages would change {n} rows of the credits' table. Untick what you do not want.	페이지의 편집 내용이 크레딧 표의 {n}개 행을 바꿉니다. 원하지 않는 것은 선택을 해제하세요.
+	None of your edits on the pages can be written back to the credits' table.	페이지의 편집 내용 중 크레딧 표에 다시 쓸 수 있는 것이 없습니다.
+	These edited layers stay on the pages only, because their text is not one cell of the sheet: {names}	이 편집된 레이어는 텍스트가 시트의 한 셀이 아니므로 페이지에만 남습니다: {names}
+	Writing back…	다시 쓰는 중…
+	Written back: {n} rows changed.	다시 썼습니다: {n}개 행이 바뀌었습니다.
+	Saved to {file}.	{file}에 저장했습니다.

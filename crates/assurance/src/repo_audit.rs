@@ -6,7 +6,7 @@ use std::path::PathBuf;
 
 use serde::Deserialize;
 
-use crate::collect::{Recorder, blocked, database, interfaces, modules, not_applicable, not_tested, qt};
+use crate::collect::{Recorder, ai, blocked, database, hardware, interfaces, media, models, modules, not_applicable, not_tested, qt};
 use crate::github::Transport;
 use crate::{AssuranceError, Outcome, Reason, RuleSet, Run, RunBuilder, RunMeta, ci_import, repo, sarif};
 
@@ -48,6 +48,8 @@ pub fn repos() -> Result<Repos, AssuranceError> {
     serde_json::from_str(include_str!("../../../config/assurance/repos.json")).map_err(|e| AssuranceError::BadRule(format!("repos.json: {e}")))
 }
 
+const COMPONENTS: &str = "CAR-AI-001";
+
 /// What a run looks at.
 #[derive(Default)]
 pub struct Sources<'a> {
@@ -79,8 +81,15 @@ pub fn run(rules: &RuleSet, mut meta: RunMeta, names: &[String], sources: &Sourc
     let (sdk, plans) = (open("CFA4-sdk"), open("CFA4-Plans"));
     let selected = rules.selected(&meta.profile)?;
     let mut builder = RunBuilder::new(rules, meta, selected.clone())?;
+    // The component matrix is one for the whole system, not one per repository.
+    if selected.iter().any(|id| id == COMPONENTS) {
+        let code: Vec<(&str, &repo::Clone)> = chosen.iter().filter(|r| !r.plans).filter_map(|r| Some((r.name.as_str(), clones.get(&r.name)?))).collect();
+        for (name, outcome) in ai::components(&code, plans.as_ref())? {
+            builder.add(COMPONENTS, &name, outcome, None)?;
+        }
+    }
     for repo_config in chosen {
-        for id in &selected {
+        for id in selected.iter().filter(|id| *id != COMPONENTS) {
             let context = Context { owner: &config.owner, config: repo_config, clone: clones.get(&repo_config.name), sdk: sdk.as_ref(), plans: plans.as_ref() };
             let outcome = check(id, &context, sources, rec)?;
             let fingerprint = None;
@@ -163,6 +172,15 @@ fn check(id: &str, context: &Context<'_>, sources: &Sources<'_>, rec: Recorder<'
         "CAR-DB-002" => clone.map_or_else(no_clone, |c| database::schema_map(c, plans, rec)),
         "CAR-DB-003" => clone.map_or_else(no_clone, |c| database::devtool_engines(c, rec)),
         "CAR-QT-001" => clone.map_or_else(no_clone, |c| qt::qt6_only(c, rec)),
+        "CAR-AI-002" => clone.map_or_else(no_clone, |c| ai::excluded(c, rec)),
+        "CAR-MEDIA-001" => clone.map_or_else(no_clone, media::route_only),
+        "CAR-MEDIA-002" => clone.map_or_else(no_clone, |c| media::capability_status(c, rec)),
+        "CAR-MODEL-001" => clone.map_or_else(no_clone, |c| models::no_weights(c, rec)),
+        "CAR-MODEL-002" => clone.map_or_else(no_clone, |c| models::pinned(c, rec)),
+        "CAR-GPU-001" => clone.map_or_else(no_clone, hardware::vendor_neutral),
+        "CAR-GPU-002" => Ok(not_tested(Reason::NotRun, "device detection has to run on the reference machine")),
+        "CAR-PERF-001" => Ok(not_tested(Reason::NotRun, "performance measurements come from the reference machine")),
+        "CAR-PERF-002" => clone.map_or_else(no_clone, |c| hardware::deferred_tests(c, rec)),
         _ => Ok(not_tested(Reason::NotImplemented, "no collector for this rule yet")),
     }
 }

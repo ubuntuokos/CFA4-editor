@@ -7633,3 +7633,16 @@ skills.install	Removed the skill {name} from {target}.	已从 {target} 删除技
 	The values are display (encoded) values.	这些值是显示（编码）值。
 	Hex value	十六进制值
 	Recent colors	最近使用的颜色
+	This file is already in the project.	此文件已在项目中。
+	Some scene objects refer to a removed asset.	部分场景对象引用了已移除的素材。
+	Write Back Edits to Spreadsheet	将编辑写回电子表格
+	Write Back Edits to Spreadsheet…	将编辑写回电子表格…
+	Write Back Edits…	写回编辑…
+	Put the text you edited on the pages back into the credits' table, row by row	把你在页面上编辑的文字逐行写回字幕表格
+	Also write the spreadsheet file (one that is not CSV gets a new CSV beside it)	同时写入电子表格文件(非 CSV 文件会在旁边生成新的 CSV)
+	Your edits on the pages would change {n} rows of the credits' table. Untick what you do not want.	你在页面上的编辑会更改字幕表格中的 {n} 行。取消勾选你不需要的内容。
+	None of your edits on the pages can be written back to the credits' table.	你在页面上的编辑都无法写回字幕表格。
+	These edited layers stay on the pages only, because their text is not one cell of the sheet: {names}	这些已编辑的图层只保留在页面上,因为它们的文字不是表格中的单个单元格:{names}
+	Writing back…	正在写回…
+	Written back: {n} rows changed.	已写回:更改了 {n} 行。
+	Saved to {file}.	已保存到 {file}。

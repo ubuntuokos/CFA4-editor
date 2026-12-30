@@ -246,3 +246,22 @@ def test_the_3d_view_asks_for_frames_and_shows_them(app: Any) -> None:
     assert view.ui_state()["yaw"] == 10.0 and view.ui_state()["zoom"] == 20.0
     for name in ("surface", "projectCamera", "time", "refresh", "close"):
         assert view.findChild(QtWidgets.QWidget, f"scene3d.view.{name}") is not None
+
+
+def test_a_repeated_import_and_removed_references_are_told(app: Any) -> None:
+    win = FakeWindow()
+    replies = {"scene3d.import": {"id": 5, "existing": True}, "scene3d.check": {"results": [], "danglingNodes": ["n"]}}
+    real = win.engine.execute
+
+    def execute(command: str, params: Any = None, on_reply: Any = None, on_error: Any = None) -> int:
+        if command in replies:
+            on_reply(replies[command], None)
+            return 0
+        return real(command, params, on_reply, on_error)
+
+    win.engine.execute = execute  # type: ignore[method-assign]
+    panel = open_scene3d(win)
+    panel.run_import("/a.glb")
+    assert panel.status.text() == "This file is already in the project."
+    panel.run_check()
+    assert panel.status.text().endswith("Some scene objects refer to a removed asset.")

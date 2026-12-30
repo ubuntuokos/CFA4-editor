@@ -7636,3 +7636,16 @@ skills.install	Removed the skill {name} from {target}.	Usunięto skill {name} z 
 	The values are display (encoded) values.	Wartości są wartościami wyświetlania (zakodowanymi).
 	Hex value	Wartość szesnastkowa
 	Recent colors	Ostatnie kolory
+	This file is already in the project.	Ten plik jest już w projekcie.
+	Some scene objects refer to a removed asset.	Niektóre obiekty sceny odwołują się do usuniętego zasobu.
+	Write Back Edits to Spreadsheet	Zapisz zmiany z powrotem w arkuszu
+	Write Back Edits to Spreadsheet…	Zapisz zmiany z powrotem w arkuszu…
+	Write Back Edits…	Zapisz zmiany z powrotem…
+	Put the text you edited on the pages back into the credits' table, row by row	Przenosi tekst zmieniony na stronach z powrotem do tabeli napisów, wiersz po wierszu
+	Also write the spreadsheet file (one that is not CSV gets a new CSV beside it)	Zapisz też plik arkusza (plik inny niż CSV dostaje obok nowy CSV)
+	Your edits on the pages would change {n} rows of the credits' table. Untick what you do not want.	Twoje zmiany na stronach zmieniłyby {n} wierszy tabeli napisów. Odznacz to, czego nie chcesz.
+	None of your edits on the pages can be written back to the credits' table.	Żadnej z twoich zmian na stronach nie można zapisać z powrotem w tabeli napisów.
+	These edited layers stay on the pages only, because their text is not one cell of the sheet: {names}	Te zmienione warstwy zostają tylko na stronach, bo ich tekst nie jest jedną komórką arkusza: {names}
+	Writing back…	Zapisywanie z powrotem…
+	Written back: {n} rows changed.	Zapisano z powrotem: zmienione wiersze: {n}.
+	Saved to {file}.	Zapisano w {file}.
