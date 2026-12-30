@@ -289,6 +289,8 @@ pub const TONE_CURVES: &[&str] = &["BT.2390", "ACES Filmic", "Soft Filmic"];
 pub const CFA4_FOLDERS: &[&str] = &["Stereoscopic 3D", "Creative Looks", "Enhance", "Glitch"];
 /// CFA4's own effects that sit in one of Premiere's folders or in the Glitch folder.
 pub const CFA4_OWN: &[&str] = &[
+    "fill",
+    "minimax",
     "paint",
     "slit_scan",
     "time_displacement",

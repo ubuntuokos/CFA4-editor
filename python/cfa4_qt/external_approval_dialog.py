@@ -5,11 +5,11 @@ provider, the purpose, the exact address and host, what leaves the machine, the 
 licence note, the terms source and date, and the target. Two buttons only: "I allow this one
 request" and "Cancel"; **Cancel is the default** and there is no "always allow".
 
-The decision is a ``human_only`` command (ADR 0017, R5.12): only the GUI's own user-gesture path may
+The decision is a ``human_only`` command (ADR 0026, R5.12): only the GUI's own user-gesture path may
 run ``external.approval.decide``. That path (the ``human_execute`` callable of the window) is the
 PLANNOTATOR project's work and is not on main yet; until the window has it, the approve button is
 disabled and says so, and Cancel only closes the window (the request stays waiting, nothing is
-sent). ADR 0017 §3: no widget here has an automation id, so ``ui.elements`` does not list them and
+sent). ADR 0026 §3: no widget here has an automation id, so ``ui.elements`` does not list them and
 ``ui.click`` cannot reach them.
 """
 

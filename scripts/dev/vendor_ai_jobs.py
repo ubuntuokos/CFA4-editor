@@ -3,7 +3,7 @@
 """Vendors the `cfa4-ai-jobs` crate, its `cfa4-ai-runtime-api` dependency and the spatial data
 contract `cfa4-spatial-model` from `CFA4-AI_modules` into `vendor/cfa4-ai/`, byte-for-byte from the
 pinned upstream commit of each crate, with the provenance ledger `python/cfa4_devtools/dependency_audit.py` verifies (F1-02: no Cargo Git
-sources).
+sources). The spatial contract ledger also carries the SHA-256 of every copied file.
 
     python3 scripts/dev/vendor_ai_jobs.py /path/to/CFA4-AI_modules
 
@@ -30,14 +30,29 @@ DEST = ROOT / "vendor" / "cfa4-ai"
 
 URL = "https://github.com/ubuntuokos/CFA4-AI_modules"
 AI_JOBS_REV = "e9484245725a759fb1ba5c6e889e05d599e3230d"
-# CFA4-AI_modules #631 (SMI-1)
-SPATIAL_REV = "bb053605adea84eed527d12ac33f96bb056160f9"
+# CFA4-AI_modules #631 (SMI-1) merge commit
+SPATIAL_REV = "49b167b2e2827cad619d144187153e35f5a2d038"
+# CFA4-AI_modules #669 (SMI-6) merge commit
+SPATIAL_OPS_REV = "971b8c6761d76e61a3644dc846fd7163f784dab7"
+# CFA4-AI_modules #690 (SMI-11)
+RECON_REV = "dc0f7125a71fc943454ff6222c3666725f9e3b9b"
+# CFA4-AI_modules #784 (AGUI-F5) is in this main commit
+PROVIDER_REV = "d1fb01cebffa645b861ed67c3d04af2758bd6f96"
+
+# Crates whose ledger also carries a SHA-256 per copied source file. The older snapshots keep the
+# Git blob SHA-1 ledger until they are re-pinned.
+SHA256_CRATES = {"cfa4-spatial", "cfa4-spatial-model", "cfa4-recon", "cfa4-provider", "cfa4-provider-host", "cfa4-runtime-supervisor"}
 
 # The pinned commit of each crate; a crate moves to a newer commit without touching the others.
 REVS = {
-    "cfa4-ai-runtime-api": AI_JOBS_REV,
+    "cfa4-ai-runtime-api": PROVIDER_REV,
     "cfa4-ai-jobs": AI_JOBS_REV,
     "cfa4-spatial-model": SPATIAL_REV,
+    "cfa4-spatial": SPATIAL_OPS_REV,
+    "cfa4-recon": RECON_REV,
+    "cfa4-runtime-supervisor": PROVIDER_REV,
+    "cfa4-provider": PROVIDER_REV,
+    "cfa4-provider-host": PROVIDER_REV,
 }
 
 # name: (upstream crate directory, copied entries, path overrides of workspace dependencies)
@@ -59,9 +74,40 @@ CRATES = {
             "cfa4-geom": {"path": "../../../crates/geom"},
         },
     ),
+    "cfa4-spatial": (
+        "crates/spatial",
+        ["src", "README.md"],
+        {
+            "cfa4-spatial-model": {"path": "../cfa4-spatial-model"},
+            "cfa4-time": {"path": "../../../crates/time"},
+            "cfa4-geom": {"path": "../../../crates/geom"},
+            "cfa4-objtrack": {"path": "../../../crates/objtrack"},
+        },
+    ),
+    "cfa4-recon": (
+        "crates/recon",
+        ["src", "README.md"],
+        {
+            "cfa4-spatial-model": {"path": "../cfa4-spatial-model"},
+            "cfa4-time": {"path": "../../../crates/time"},
+        },
+    ),
+    "cfa4-runtime-supervisor": ("crates/runtime-supervisor", ["src", "README.md"], {}),
+    "cfa4-provider": ("crates/provider", ["src"], {}),
+    "cfa4-provider-host": (
+        "crates/provider-host",
+        ["src"],
+        {
+            "cfa4-provider": {"path": "../cfa4-provider"},
+            "cfa4-ai-runtime-api": {"path": "../cfa4-ai-runtime-api"},
+            "cfa4-runtime-supervisor": {"path": "../cfa4-runtime-supervisor"},
+            "cfa4-sandbox": {"path": "../../../crates/sandbox"},
+        },
+    ),
 }
 
 AI_JOBS_USE = "Used only by cfa4-engine for the ApprovalPort adapter (CFA4-AI-JOBS-001 WP5, D-I)."
+PROVIDER_USE = "Used by cfa4-engine and cfa4-provider-host for the local AI servers (CFA4-AG-UI-INTEGRATION-001 F5)."
 # Which local paths replace workspace dependencies, and what uses the crate.
 NOTES = {
     "cfa4-ai-runtime-api": ("cfa4-ai-runtime-api and cfa4-audit", AI_JOBS_USE),
@@ -70,6 +116,17 @@ NOTES = {
         "cfa4-time and cfa4-geom",
         "Used only by cfa4-engine for the spatial analysis (CFA4-SPATIAL-MOTION-INTELLIGENCE-001 SMI-2).",
     ),
+    "cfa4-spatial": (
+        "cfa4-spatial-model, cfa4-time, cfa4-geom and cfa4-objtrack",
+        "Used only by cfa4-engine for the spatial analysis (CFA4-SPATIAL-MOTION-INTELLIGENCE-001 SMI-4, SMI-7).",
+    ),
+    "cfa4-recon": (
+        "cfa4-spatial-model and cfa4-time",
+        "Used only by cfa4-engine for the reconstruction commands (CFA4-SPATIAL-MOTION-INTELLIGENCE-001 SMI-13).",
+    ),
+    "cfa4-runtime-supervisor": ("no workspace crate", PROVIDER_USE),
+    "cfa4-provider": ("no workspace crate", PROVIDER_USE),
+    "cfa4-provider-host": ("cfa4-provider, cfa4-ai-runtime-api, cfa4-runtime-supervisor and cfa4-sandbox", PROVIDER_USE),
 }
 
 
@@ -136,6 +193,7 @@ def vendor(name: str, checkout: Path) -> None:
         shutil.rmtree(out)
     out.mkdir(parents=True)
     files: dict[str, str] = {}
+    sha256: dict[str, str] = {}
     listing = git(checkout, "ls-tree", "-r", "--name-only", rev).decode().splitlines()
     for path in listing:
         if not path.startswith(crate_dir + "/"):
@@ -144,10 +202,13 @@ def vendor(name: str, checkout: Path) -> None:
         if top not in entries:
             continue
         data = git(checkout, "show", f"{rev}:{path}")
-        target = out / path[len(crate_dir) + 1:]
+        rel = path[len(crate_dir) + 1:]
+        target = out / rel
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(data)
-        files[path[len(crate_dir) + 1:]] = blob(data)
+        files[rel] = blob(data)
+        if name in SHA256_CRATES:
+            sha256[rel] = hashlib.sha256(data).hexdigest()
     original_bytes = git(checkout, "show", f"{rev}:{crate_dir}/Cargo.toml")
     (out / "Cargo.toml").write_text(manifest(name, tomllib.loads(original_bytes.decode()), workspace), encoding="utf-8")
     ledger = {
@@ -159,7 +220,12 @@ def vendor(name: str, checkout: Path) -> None:
                 f"{local} as local paths, no test targets). {use}",
         "files": dict(sorted(files.items())),
     }
+    if name in SHA256_CRATES:
+        ledger["sha256"] = dict(sorted(sha256.items()))
     (out / "SOURCE_MANIFEST.json").write_text(json.dumps(ledger, indent=2) + "\n", encoding="utf-8")
+    for rel, expected in sha256.items():
+        if hashlib.sha256((out / rel).read_bytes()).hexdigest() != expected:
+            raise SystemExit(f"{name}: {rel}: written SHA-256 differs")
     print(f"{name}: {len(files)} files from {URL} @ {rev}")
 
 

@@ -556,6 +556,25 @@ impl TaskHost {
         self.settings = settings;
         self.sampled = None;
     }
+
+    /// Read the machine with `sampler` from now on (the application installs one that also reads
+    /// NVIDIA's VRAM, which lives above this layer).
+    pub fn set_sampler(&mut self, sampler: Sampler) {
+        self.sampler = sampler;
+        self.sampled = None;
+    }
+
+    /// The user's per-card AI switches (`hardware.aiGpus`). Running tasks keep their reservation;
+    /// new ones are planned with the new switches.
+    pub fn set_ai_gpus(&mut self, ai_gpus: &std::collections::BTreeMap<String, bool>) {
+        if self.settings.ai_gpus != *ai_gpus {
+            self.set_settings(BudgetSettings { ai_gpus: ai_gpus.clone(), ..self.settings.clone() });
+        }
+    }
+
+    pub fn settings(&self) -> &BudgetSettings {
+        &self.settings
+    }
 }
 
 #[cfg(test)]
@@ -707,6 +726,8 @@ mod tests {
             driver: "amdgpu".into(),
             vram_total_bytes: total,
             drives_display: Some(false),
+            pci: None,
+            pci_id: None,
         };
         let mut h = TaskHost::new(Arc::new(move || {
             count.fetch_add(1, std::sync::atomic::Ordering::Relaxed);

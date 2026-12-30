@@ -13,8 +13,12 @@
 
 pub mod aaf_omf;
 mod adm_swap;
+pub mod agent_host;
 pub mod ai_jobs_approval;
+pub mod ai_jobs_commands;
+pub mod ai_provider;
 pub mod ai_runtime;
+pub mod ai_tools;
 pub mod as02_import;
 mod atrac_convert;
 pub mod auto_previews;
@@ -22,6 +26,9 @@ pub mod auto_previews;
 mod auto_previews_tests;
 pub mod autosave;
 pub mod background;
+mod background_fx;
+#[cfg(test)]
+mod background_fx_tests;
 pub mod beat_markers;
 pub mod calibration_noise;
 pub mod camera;
@@ -58,17 +65,21 @@ pub mod export_queue_store;
 pub mod export_tools;
 pub mod expr;
 pub mod external_approval;
+pub mod external_fetch_plan;
 pub mod external_import;
 pub mod external_log;
 pub mod external_prefs;
 mod eyedropper;
 mod fx_editor;
 pub mod gate;
+mod gesture;
 pub mod gesture_evdev;
 pub mod gesture_runtime;
 pub mod gesture_ui;
 mod graphic_describe;
+mod graphic_lines;
 mod graphic_merge;
+pub mod hdr_vivid_analyze;
 mod hfr_timecode;
 mod mxf_labels;
 pub mod particle_emitter;
@@ -82,7 +93,9 @@ pub mod grade_exchange;
 mod graphic_frames;
 pub mod graphic_templates;
 pub mod graphics;
+pub mod hardware_prefs;
 pub mod hte;
+pub mod humanize;
 pub mod ingest;
 mod inspect_filter;
 pub mod interchange;
@@ -91,6 +104,9 @@ pub mod keyboard;
 mod keyframe_clip;
 mod keyframe_move;
 mod layer_ids;
+mod layered_import;
+#[cfg(test)]
+mod layered_import_tests;
 pub mod legibility;
 pub mod live;
 mod live_data;
@@ -105,6 +121,7 @@ pub mod media_route;
 pub mod media_watch;
 pub mod mixer;
 pub mod multicam;
+pub mod multicam_auto;
 pub mod narration;
 pub mod objects;
 pub mod objects_track;
@@ -140,6 +157,7 @@ pub mod quick_clip_template;
 pub mod quick_clip_variants;
 mod raw_adapter;
 pub mod recipes;
+pub mod recon;
 mod redline;
 pub mod relink;
 pub mod remix;
@@ -151,6 +169,7 @@ pub mod scene3d_core;
 mod scene3d_validate;
 pub mod scene_detect;
 pub mod scopes;
+pub mod score;
 pub mod security;
 pub mod segment_detect;
 mod segment_io;
@@ -165,6 +184,7 @@ pub mod shortcut_presets;
 pub mod shortcuts;
 pub mod shots;
 pub mod silence;
+mod skills;
 pub mod smart_cut;
 mod smart_cut_mkv;
 mod smart_cut_mpeg;
@@ -173,6 +193,9 @@ mod smart_render;
 pub mod social;
 pub mod source_monitor;
 pub mod spatial;
+pub mod spatial_analysis;
+pub mod spatial_apply;
+pub mod spatial_zones;
 pub mod spectrogram;
 pub mod stabilizer_analyze;
 pub mod studio;
@@ -180,6 +203,7 @@ pub mod styles;
 pub mod surface_builtin;
 pub mod surface_edit;
 pub mod surface_feedback;
+pub mod surface_osc_lan;
 pub mod surface_out;
 pub mod surface_profile;
 pub mod surface_project;
@@ -198,6 +222,7 @@ mod user_luts;
 pub mod variants;
 pub mod vdb;
 pub mod viewport3d;
+pub mod viewport3d_geometry;
 pub mod voiceover;
 pub mod youtube_chapters;
 
@@ -327,7 +352,7 @@ pub enum EngineError {
     Disabled(String, String),
     #[error("invalid parameters for `{cmd}`: {msg}")]
     BadParams { cmd: String, msg: String },
-    /// A `human_only` command (ADR 0017, R5.12) reached the shared entry point.
+    /// A `human_only` command (ADR 0026, R5.12) reached the shared entry point.
     #[error("HUMAN_ONLY_REFUSED: command `{0}` can only be run from the GUI's own user-gesture path")]
     HumanOnlyRefused(String),
     /// A `human_only` preference (DP-14: the external-source switches) reached the shared entry point.
@@ -662,6 +687,9 @@ pub struct EditorState {
     /// selecting an effect clears the mask selection.
     #[serde(default)]
     pub selected_effect: Option<EffectSel>,
+    /// Zones and object boxes over the Program monitor's picture (`spatial.overlay.set`).
+    #[serde(default)]
+    pub spatial_overlay: spatial_analysis::SpatialOverlay,
     /// Multi-Camera Audio Follows Video: switching a multi-camera clip's angle switches its linked
     /// audio clips too.
     #[serde(default)]
@@ -727,6 +755,8 @@ pub enum Event {
 }
 
 pub struct Session {
+    /// Set only while [`Session::execute_human`] runs; the audit names the person only then.
+    human_gesture: bool,
     pub project: Arc<Project>,
     pub history: History,
     pub revision: u64,
@@ -764,6 +794,8 @@ pub struct Session {
     pub approvals: Arc<std::sync::Mutex<cfa4_approval::ApprovalLedger>>,
     /// Hash chain of the `ai.job.approve` decisions (`cfa4-audit` rules, WP5).
     pub ai_job_audit: ai_jobs_approval::AiJobAudit,
+    /// The session's AI jobs (`ai.job.submit|list|cancel`, CFA4-AI-JOBS-001 WP8) and their journal slot.
+    pub ai_jobs: ai_jobs_commands::AiJobs,
     /// Auto-save ring + crash-recovery journal (native frontends start it; None = off).
     pub persistence: Option<autosave::Persistence>,
     /// Schema version of the file at `path` as found on disk (older = upgraded on load; the first
@@ -783,6 +815,9 @@ pub struct Session {
     pub tts_preview: Option<Arc<cfa4_tts::Audio>>,
     /// Synthesized narrations (`tts.render` fills it from a background job).
     pub tts_cache: narration::SynthCache,
+    /// Set to stop a running `explainer.build` / `explainer.update` between two scenes. A host that
+    /// reads requests on another thread sets it on `explainer.cancel`; that command clears it.
+    pub explainer_cancel: Arc<std::sync::atomic::AtomicBool>,
     /// The recipe library the panel searches (`recipe.*` commands; F5).
     pub recipes: cfa4_recipe::Registry,
     /// The style library (`style.*` commands; F6c).
@@ -809,6 +844,8 @@ pub struct Session {
     pub mask_jobs: Vec<masks::PendingTrack>,
     /// Object tracking jobs whose samples are still being written.
     pub object_jobs: Vec<objects_track::PendingObjectTrack>,
+    /// The last zone analysis (`spatial.*`), memory only.
+    pub spatial: spatial_analysis::SpatialSession,
     /// Scene Edit Detection jobs whose results are applied when they finish.
     pub scene_jobs: Vec<scene_detect::PendingScene>,
     /// Segment analyses of a source (`segments.detect*`) and their proposals (the last few).
@@ -860,6 +897,8 @@ pub struct Session {
     pub browser: media_browser::BrowserState,
     /// Nesting depth of [`Session::execute`] (commands that run other commands).
     exec_depth: u32,
+    /// The last continuous gesture (`history.cancelGesture`).
+    gesture: Option<gesture::Gesture>,
     /// Layer `ref` names of the running `plan.prepare` (None outside a plan).
     pub(crate) layer_refs: Option<std::collections::BTreeMap<String, (cfa4_project::ClipId, u64)>>,
     /// Cue-level change log of the caption tracks (F2.5); session-local, bounded.
@@ -947,6 +986,7 @@ impl Session {
             expr_trust: Default::default(),
             approvals: Arc::new(std::sync::Mutex::new(cfa4_approval::ApprovalLedger::new())),
             ai_job_audit: ai_jobs_approval::AiJobAudit::new(),
+            ai_jobs: Default::default(),
             persistence: None,
             loaded_schema: cfa4_format::SCHEMA_VERSION,
             previews: Arc::new(previews::PreviewStore::temp()),
@@ -956,6 +996,7 @@ impl Session {
             timecode_sync: Default::default(),
             tts_preview: None,
             tts_cache: Default::default(),
+            explainer_cancel: Default::default(),
             recipes: Default::default(),
             styles: Vec::new(),
             sfx: None,
@@ -969,6 +1010,7 @@ impl Session {
             growing: Default::default(),
             mask_jobs: Vec::new(),
             object_jobs: Vec::new(),
+            spatial: Default::default(),
             scene_jobs: Vec::new(),
             segment_scans: Vec::new(),
             plane_tracks: Vec::new(),
@@ -993,6 +1035,8 @@ impl Session {
             log: Default::default(),
             browser: Default::default(),
             exec_depth: 0,
+            human_gesture: false,
+            gesture: None,
             layer_refs: None,
             caption_log: Default::default(),
             media_stamps: Default::default(),
@@ -1040,6 +1084,7 @@ impl Session {
     pub fn start_autosave(&mut self, cfg: autosave::AutosaveConfig) -> std::io::Result<()> {
         let prefs_path = cfg.data_dir.join("preferences.json");
         self.prefs = autosave::Preferences::load(&prefs_path);
+        self.tasks.set_ai_gpus(&self.prefs.hardware.ai_gpus);
         for warning in crate::surface_profile::load_into(&mut self.prefs.control_surfaces, &crate::surface_profile::dir_for(&cfg.data_dir)) {
             self.log.push(crate::panels::Level::Warning, "surface", warning);
         }
@@ -1135,7 +1180,17 @@ impl Session {
     pub fn set_prefs(&mut self, p: autosave::Preferences) -> std::io::Result<()> {
         let cache_changed = self.prefs.media_cache != p.media_cache;
         let surfaces_changed = self.prefs.control_surfaces != p.control_surfaces;
+        let saved = match &self.prefs_path {
+            Some(path) => p.save(path),
+            None => Ok(()),
+        };
+        let mut p = p;
+        if saved.is_err() {
+            // an AI switch the disk did not take must not steer the scheduler
+            p.hardware = self.prefs.hardware.clone();
+        }
         self.prefs = p;
+        self.tasks.set_ai_gpus(&self.prefs.hardware.ai_gpus);
         self.prefs.apply_hardware_decoding();
         if cache_changed {
             self.apply_media_cache();
@@ -1147,10 +1202,6 @@ impl Session {
         if let Some(w) = &self.persistence {
             w.set_prefs(self.prefs.auto_save.clone());
         }
-        let saved = match &self.prefs_path {
-            Some(path) => self.prefs.save(path),
-            None => Ok(()),
-        };
         if surfaces_changed
             && let Some(path) = &self.prefs_path
             && let Some(data) = path.parent()
@@ -1194,8 +1245,9 @@ impl Session {
             return Err(e);
         }
         // DP-14: the external-source switches are `human_only` preferences, whatever their value
+        // the per-card AI switch is one too (CFA4-ADAPTIVE-CAPABILITY-001 §8)
         if id == "prefs.set"
-            && let Some(key) = crate::external_prefs::switch_key_in(&params)
+            && let Some(key) = crate::external_prefs::switch_key_in(&params).or_else(|| crate::hardware_prefs::switch_key_in(&params))
         {
             let e = EngineError::HumanOnlyPrefRefused(key);
             self.log.push(panels::Level::Warning, id, e.to_string());
@@ -1204,11 +1256,15 @@ impl Session {
         self.execute_unchecked(id, params)
     }
 
-    /// The GUI's own user-gesture path for a `human_only` command (ADR 0017). Only the confirmation
+    /// The GUI's own user-gesture path for a `human_only` command (ADR 0026). Only the confirmation
     /// dialog of the GUI process may call this. `cfa4-cli serve` exposes it as `engine.executeHuman`
     /// for the Qt parent process; `engine.execute`, the control channel, MCP and the CLI refuse it.
     pub fn execute_human(&mut self, id: &str, params: Value) -> Result<Value> {
-        self.execute_unchecked(id, params)
+        let previous = self.human_gesture;
+        self.human_gesture = true;
+        let result = self.execute_unchecked(id, params);
+        self.human_gesture = previous;
+        result
     }
 
     fn execute_unchecked(&mut self, id: &str, params: Value) -> Result<Value> {
@@ -1235,6 +1291,7 @@ impl Session {
         // the project before a top-level command: caption tracks it changes get a new revision
         let before = (self.exec_depth == 0 && !id.starts_with("file.") && caption_revision::any_caption_tracks(&self.project)).then(|| self.project.clone());
         let revised_track = (self.exec_depth == 0 && caption_revision::is_guarded(id)).then(|| caption_revision::target_track(self, &params)).flatten();
+        let mark = self.undo_mark();
         self.exec_depth += 1;
         // Last-resort guard: a panic in a command (a bug that escaped the never-crash rules)
         // becomes an error for the caller (UI, CLI, control channel, MCP) instead of taking the
@@ -1242,6 +1299,9 @@ impl Session {
         let r = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| (spec.run)(self, &params)))
             .unwrap_or_else(|_| Err(EngineError::Other(format!("internal error in `{id}` (see the crash log); the command did not complete"))));
         self.exec_depth -= 1;
+        if self.exec_depth == 0 && r.is_ok() && spec.journal {
+            self.track_gesture(id, &params, mark);
+        }
         if r.is_ok() && (matches!(id, "edit.undo" | "edit.redo") || id.starts_with("history.")) {
             self.reapply_media_changes();
         }
@@ -1968,9 +2028,13 @@ const MAX_SUBCLIP_CHAIN: usize = 16;
 #[cfg(test)]
 mod aaf_omf_tests;
 #[cfg(test)]
+mod agent_host_tests;
+#[cfg(test)]
 mod ai_jobs_approval_tests;
 #[cfg(test)]
 mod ai_jobs_approve_tests;
+#[cfg(test)]
+mod ai_jobs_commands_tests;
 #[cfg(test)]
 mod animated_image_tests;
 #[cfg(test)]
@@ -2034,7 +2098,11 @@ mod gap_selection_tests;
 #[cfg(test)]
 mod gate_tests;
 #[cfg(test)]
+mod gesture_tests;
+#[cfg(test)]
 mod group_in_place_tests;
+#[cfg(test)]
+mod hdr_vivid_analyze_tests;
 #[cfg(test)]
 mod history_tests;
 #[cfg(test)]
@@ -2150,6 +2218,8 @@ mod quick_clip_variants_tests;
 #[cfg(test)]
 mod recipes_tests;
 #[cfg(test)]
+mod recon_tests;
+#[cfg(test)]
 mod relink_tests;
 #[cfg(test)]
 mod remix_tests;
@@ -2165,6 +2235,8 @@ mod sc5_shotcut_tests;
 mod scene3d_tests;
 #[cfg(test)]
 mod scopes_tests;
+#[cfg(test)]
+mod score_tests;
 #[cfg(test)]
 mod segment_detect_tests;
 #[cfg(test)]
@@ -2192,6 +2264,8 @@ mod shortcuts_tests;
 #[cfg(test)]
 mod silence_tests;
 #[cfg(test)]
+mod smart_cut_bench_tests;
+#[cfg(test)]
 mod smart_cut_mkv_tests;
 #[cfg(test)]
 mod smart_cut_mpeg_tests;
@@ -2203,6 +2277,10 @@ mod smart_cut_tests;
 mod smart_render_tests;
 #[cfg(test)]
 mod social_tests;
+#[cfg(test)]
+mod spatial_analysis_tests;
+#[cfg(test)]
+mod spatial_apply_tests;
 #[cfg(test)]
 mod spatial_tests;
 #[cfg(test)]

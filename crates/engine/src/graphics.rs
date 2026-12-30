@@ -62,7 +62,7 @@ pub fn target_clip(s: &Session, p: &Value) -> Option<ClipId> {
     seq.video_tracks.iter().rev().filter_map(|tr| tr.item_at(t)).map(|it| it.id).find(|c| is_graphic(s, seq, *c))
 }
 
-fn has_graphic(s: &Session) -> std::result::Result<(), String> {
+pub(crate) fn has_graphic(s: &Session) -> std::result::Result<(), String> {
     has_seq(s)?;
     target_clip(s, &Value::Null).map(|_| ()).ok_or_else(|| "select a graphic clip".into())
 }
@@ -119,7 +119,7 @@ fn listed_layers(s: &Session, clip: ClipId, p: &Value) -> Result<Option<Vec<usiz
 }
 
 /// The `ref` a creating command was given, checked before anything changes.
-fn ref_p<'a>(s: &Session, cmd: &str, p: &'a Value) -> Result<Option<&'a str>> {
+pub(crate) fn ref_p<'a>(s: &Session, cmd: &str, p: &'a Value) -> Result<Option<&'a str>> {
     let Some(v) = p.get("ref").filter(|v| !v.is_null()) else { return Ok(None) };
     let name = v.as_str().filter(|n| !n.is_empty() && n.len() <= 64).ok_or_else(|| bad(cmd, "`ref` must be 1 … 64 bytes of text"))?;
     let Some(refs) = s.layer_refs.as_ref() else { return Err(bad(cmd, "`ref` works only inside `plan.prepare`")) };
@@ -130,7 +130,7 @@ fn ref_p<'a>(s: &Session, cmd: &str, p: &'a Value) -> Result<Option<&'a str>> {
 }
 
 /// What a creating command returns: the clip, the layer's index and uid; records its `ref`.
-fn created(s: &mut Session, clip: ClipId, layer: usize, name: Option<&str>) -> Value {
+pub(crate) fn created(s: &mut Session, clip: ClipId, layer: usize, name: Option<&str>) -> Value {
     let uid = s
         .active_sequence()
         .and_then(|q| q.find_item(clip))
@@ -160,7 +160,7 @@ pub(crate) fn graphic_source(p: &mut cfa4_project::Project, w: u32, h: u32, rate
 
 /// Place a new graphic clip holding `layer` at the playhead: on the first video track above the
 /// topmost clip at the playhead that is free for the duration (a track is added if needed).
-fn new_graphic_clip(s: &mut Session, cmd: &str, layer: cfa4_project::EffectInstance, name: &str, p: &Value) -> Result<ClipId> {
+pub(crate) fn new_graphic_clip(s: &mut Session, cmd: &str, layer: cfa4_project::EffectInstance, name: &str, p: &Value) -> Result<ClipId> {
     let mut layer = layer;
     layer.layer.get_or_insert_with(Default::default).uid = 1;
     let seconds = f64_p(p, "seconds").unwrap_or(5.0).max(0.01);
@@ -237,7 +237,7 @@ pub(crate) fn place_video_clip(
 }
 
 /// Add a layer to an existing graphic clip; returns the new layer index.
-fn add_layer(s: &mut Session, clip: ClipId, mut layer: cfa4_project::EffectInstance) -> Result<usize> {
+pub(crate) fn add_layer(s: &mut Session, clip: ClipId, mut layer: cfa4_project::EffectInstance) -> Result<usize> {
     let frame = s.active_sequence().map(|q| (q.settings.width, q.settings.height)).unwrap_or((1920, 1080));
     cfa4_project::resolve_auto_points(&mut layer, frame, frame);
     s.edit_sequence("Add Graphic Layer", |q, _, st| {
@@ -319,6 +319,8 @@ pub(crate) fn choice_opts(id: &str) -> &'static [&'static str] {
         "anim" => cfa4_project::text_animator::ANIMATOR_OPTS,
         "shape" => SHAPE_OPTS,
         "fit" => graphic::FIT_OPTS,
+        "start_cap" | "end_cap" => graphic::LINE_CAP_OPTS,
+        "route" => graphic::LINE_ROUTE_OPTS,
         _ => &[],
     }
 }
@@ -543,6 +545,7 @@ fn list_layers(s: &Session, clip: ClipId) -> Result<Value> {
                 LayerContent::Media(_) => ("media", None),
                 LayerContent::Group(_) => ("group", None),
                 LayerContent::Camera(_) => ("camera", None),
+                LayerContent::Ink(_) => ("ink", None),
             };
             // point text has no box; paragraph text wraps in one and hides what does not fit
             let (text_type, text_box, overflow) = match &sp.content {
@@ -550,7 +553,7 @@ fn list_layers(s: &Session, clip: ClipId) -> Result<Value> {
                     (Some("paragraph"), Some([t.box_width, t.box_height]), Some(text_layout(t).overflow))
                 }
                 LayerContent::Text(_) => (Some("point"), None, None),
-                LayerContent::Shape(_) | LayerContent::Media(_) | LayerContent::Group(_) | LayerContent::Camera(_) => (None, None, None),
+                LayerContent::Shape(_) | LayerContent::Media(_) | LayerContent::Group(_) | LayerContent::Camera(_) | LayerContent::Ink(_) => (None, None, None),
             };
             Some(json!({
                 "layer": i,
@@ -567,6 +570,7 @@ fn list_layers(s: &Session, clip: ClipId) -> Result<Value> {
                 "scale": sp.transform.scale.y * 100.0,
                 "scaleWidth": sp.transform.scale.x * 100.0,
                 "uid": extra.map_or(0, |x| x.uid),
+                "connect": extra.and_then(|x| x.connect.as_ref()).map(|c| serde_json::to_value(c).unwrap_or_default()),
                 "group": group,
                 "depth": sp.depth,
                 "pin": extra.and_then(|x| x.pin.as_ref()).map(|p| serde_json::to_value(p).unwrap_or_default()),
@@ -1218,7 +1222,7 @@ pub fn commands() -> Vec<CommandSpec> {
             "Shape",
             &[],
             None,
-            r#"{"shape":"rectangle|ellipse|polygon|path","position":[x,y]? (the shape's centre),"size":[w,h]=[400,200],"points":[[x,y],…]?,"clip":id? (add the shape to this graphic),"ref":str?,"seconds":f64=5,"track":index?,"time":ticks?}"#,
+            r#"{"shape":"rectangle|ellipse|polygon|path|line" (arrows and connectors: graphics.newLine),"position":[x,y]? (the shape's centre),"size":[w,h]=[400,200],"points":[[x,y],…]?,"clip":id? (add the shape to this graphic),"ref":str?,"seconds":f64=5,"track":index?,"time":ticks?}"#,
             has_seq,
             |s, p| {
                 let shape = str_p(p, "shape").unwrap_or("rectangle").to_ascii_lowercase();
@@ -1236,6 +1240,9 @@ pub fn commands() -> Vec<CommandSpec> {
                     .unwrap_or_default();
                 if k == 3 && points.len() < 3 {
                     return Err(bad("graphics.newShape", "a path needs at least 3 points"));
+                }
+                if k == graphic::SHAPE_LINE && !points.is_empty() && !(2..=graphic::LINE_MAX_POINTS).contains(&points.len()) {
+                    return Err(bad("graphics.newShape", "a line takes 2 to 64 points"));
                 }
                 let layer = new_shape_layer(k, pos, size, points);
                 let layer_ref = ref_p(s, "graphics.newShape", p)?;
@@ -1316,7 +1323,7 @@ pub fn commands() -> Vec<CommandSpec> {
             "Set Graphic Properties",
             &[],
             None,
-            r##"{"clip":id?,"layer":n|name?,"uid":uid?,"props":{"font":"Inter","font_style":"Bold","size":120,"align":"center","tracking":50,"leading":0,"fill_color":"#ffcc00","stroke":true,"stroke_width":6,"background":true,"shadow":true,"position":[x,y],"scale":100,"rotation":0,"opacity":100,…},"time":ticks?,"merge":bool?,"begin":bool?,"shown":bool? (true: `position` is where the layer is shown, after its pins: a monitor drag)}"##,
+            r##"{"clip":id?,"layer":n|name?,"uid":uid?,"props":{"font":"Inter","font_style":"Bold","size":120,"align":"center","tracking":50,"leading":0,"fill_color":"#ffcc00","stroke":true,"stroke_width":6,"background":true,"shadow":true,"position":[x,y],"scale":100,"rotation":0,"opacity":100,…},"time":ticks?,"merge":bool|key?,"begin":bool?,"shown":bool? (true: `position` is where the layer is shown, after its pins: a monitor drag)}"##,
             has_graphic,
             |s, p| {
                 let clip = target_clip(s, p).ok_or_else(|| bad("graphics.set", "no graphic clip"))?;
@@ -1328,10 +1335,7 @@ pub fn commands() -> Vec<CommandSpec> {
                     pinned_position(s, clip, ei, &mut props, tl);
                 }
                 // `merge`: a drag of a property is one undo step; `begin` starts a new one (#201)
-                let merge = bool_p(p, "merge").unwrap_or(false).then(|| format!("graphics.set:{}:{ei}", clip.0));
-                if bool_p(p, "begin").unwrap_or(false) {
-                    s.history.merge_key = None;
-                }
+                let merge = s.merge_from(p, || format!("graphics.set:{}:{ei}", clip.0));
                 set_props(s, clip, ei, &props, tl, "Change Graphic Property", merge.as_deref())?;
                 Ok(Value::Null)
             },
@@ -1355,8 +1359,10 @@ pub fn commands() -> Vec<CommandSpec> {
         spec("graphics.deleteLayer", "Delete Graphic Layer", &[], None, r#"{"clip":id?,"layer":n?,"uid":uid?}"#, has_graphic, |s, p| {
             let clip = target_clip(s, p).ok_or_else(|| bad("graphics.deleteLayer", "no graphic clip"))?;
             let (_, ei) = layer_effect_index(s, clip, p)?;
+            let (size, at) = (crate::graphic_lines::canvas_of(s, clip), s.playhead());
             s.edit_sequence("Delete Graphic Layer", |q, _, st| {
                 let (_, it) = q.find_item_mut(clip).ok_or(cfa4_edit::EditError::NoItem(clip))?;
+                crate::graphic_lines::release_ties_to(it, ei, size, at);
                 it.effects.remove(ei);
                 st.graphic_layers.clear();
                 Ok(())
@@ -1467,6 +1473,59 @@ pub fn commands() -> Vec<CommandSpec> {
             },
         ),
         spec(
+            "graphics.addInkStroke",
+            "Add Ink Stroke",
+            &[],
+            None,
+            r##"{"clip":id?,"uid":uid?|"layer":n? (an Ink layer; default: the front-most Ink layer of the graphic, or a new one),"stroke":{"color":"#rrggbb","width":px,"opacity":0..1,"brush":"pen"|"eraser"?,"start":ticks?,"points":[{"x":px,"y":px,"pressure":0..1?,"tilt":[deg,deg]?}]}} (one pen stroke in image coordinates: one command, one undo step; bad points are dropped, a layer holds at most 5000 strokes and a stroke 20000 points; returns the clip, layer, uid and the stroke's id)"##,
+            has_graphic,
+            |s, p| {
+                let clip = target_clip(s, p).ok_or_else(|| bad("graphics.addInkStroke", "no graphic clip"))?;
+                let stroke: cfa4_project::graphic_ink::InkStroke = serde_json::from_value(p.get("stroke").cloned().unwrap_or(Value::Null))
+                    .map_err(|e| bad("graphics.addInkStroke", format!("`stroke` is not a valid stroke: {e}")))?;
+                // refuse a bad stroke before anything is changed
+                stroke.sanitize().map_err(|e| bad("graphics.addInkStroke", e.to_string()))?;
+                let wanted = if p.get("uid").is_some_and(|v| !v.is_null()) || p.get("layer").is_some_and(|v| !v.is_null()) {
+                    let (_, ei) = layer_effect_index(s, clip, p)?;
+                    Some(ei)
+                } else {
+                    None
+                };
+                let (n, id) = s.edit_sequence("Draw Stroke", |q, _, st| {
+                    let (_, it) = q.find_item_mut(clip).ok_or(cfa4_edit::EditError::NoItem(clip))?;
+                    let ei = match wanted {
+                        Some(ei) => {
+                            if it.effects.get(ei).is_none_or(|e| e.effect != graphic::INK_LAYER) {
+                                return Err(bad("graphics.addInkStroke", "the layer is not an Ink layer"));
+                            }
+                            ei
+                        }
+                        None => match it.effects.iter().rposition(|e| e.effect == graphic::INK_LAYER) {
+                            Some(ei) => ei,
+                            None => {
+                                // the first stroke makes the layer, in front, in the same undo step
+                                let mut layer = graphic::new_ink_layer();
+                                let pos = layer_indices(&it.effects).last().map_or(it.effects.len(), |l| l + 1);
+                                layer.layer.get_or_insert_with(Default::default).uid = crate::layer_ids::next_uid(&it.effects);
+                                it.effects.insert(pos, layer);
+                                pos
+                            }
+                        },
+                    };
+                    let e = it.effects.get_mut(ei).ok_or(cfa4_edit::EditError::NoItem(clip))?;
+                    let strokes = &mut e.layer.get_or_insert_with(Default::default).ink;
+                    let id = cfa4_project::graphic_ink::push_stroke(strokes, &stroke).map_err(|e| bad("graphics.addInkStroke", e.to_string()))?;
+                    let n = layer_indices(&it.effects).iter().position(|&x| x == ei).unwrap_or(0);
+                    st.selection = vec![clip];
+                    st.graphic_layers = vec![n];
+                    Ok((n, id))
+                })?;
+                let mut out = created(s, clip, n, None);
+                out["stroke"] = json!(id);
+                Ok(out)
+            },
+        ),
+        spec(
             "graphics.ungroup",
             "Ungroup",
             &[],
@@ -1560,3 +1619,7 @@ pub fn commands() -> Vec<CommandSpec> {
 #[cfg(test)]
 #[path = "graphics_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "graphic_ink_tests.rs"]
+mod ink_tests;

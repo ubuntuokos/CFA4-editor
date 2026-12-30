@@ -92,6 +92,16 @@ if let Some(image) = rx.pop() { /* image.data, image.complete */ }
   counts the loss, the image is incomplete). At most 8192 packets are held; a jump of more than 65536 in the
   sequence restarts the stream; malformed datagrams are counted, never fatal. `stats()` reports received and
   delivered per leg, duplicates, malformed, lost, reordered, restarts and images (complete or not).
+- **UDP** (`net`, T3): `Stream::start(format, legs, link_offset_us)` opens one socket per leg (one or two; a multicast
+  group is joined on the given interface, `SO_REUSEADDR`, an 8 MiB receive buffer whose granted size is reported),
+  one thread per leg with a 2 ms receive timeout (so a quiet network still gives up a gap), all feeding one
+  `Receiver`. `take_image()` returns the newest finished image; images a newer one replaced are counted
+  (`missed_by_consumer`), so the receive threads never wait for the consumer. A panicking thread is caught and
+  reported (`failed`); socket errors are counted. Tests run over loopback unicast.
+- **SDP in** (`net::from_sdp`, T3): the sender's SDP (checked by `validate`) gives the `VideoFormat` and the leg
+  addresses (one `video` section, or the two of a `DUP` pair).
+- **To RGBA** (`rgba`, T3): `to_rgba8` shows Y′C′BC′R 4:4:4 / 4:2:2 and RGB, 8 to 16 bit, narrow or full range, BT.601 /
+  709 / 2020 matrices, as encoded (no tone mapping): SDR only; `PQ`, `HLG`, interlaced and 4:2:0 are refused with a reason.
 
 ## Tests
 

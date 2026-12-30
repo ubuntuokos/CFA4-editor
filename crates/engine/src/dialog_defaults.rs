@@ -13,7 +13,7 @@ use crate::{Result, Session};
 
 /// The commands that have a dialog: egui's `clip_dialogs` (Edit / Clip / File) and
 /// `menu_dialogs` (the menu long tail).
-pub const DIALOGS: [&str; 27] = [
+pub const DIALOGS: [&str; 28] = [
     "edit.pasteAttributes",
     "edit.removeAttributes",
     "file.newOfflineFile",
@@ -36,6 +36,7 @@ pub const DIALOGS: [&str; 27] = [
     "clip.updateMetadata",
     "clip.automateToSequence",
     "clip.sceneEditDetection",
+    "clip.hdrVividAnalyze",
     "sequence.normalizeMixTrack",
     "sequence.simplify",
     "sequence.transcribe",
@@ -162,6 +163,7 @@ fn menu_defaults(s: &mut Session, id: &str, p: &Value) -> Result<(Value, Value)>
             json!({"sequence": s.active_sequence().map(|_| s.state.active_sequence.and_then(|q| s.project.item(q)).map(|i| i.name.clone()).unwrap_or_default())}),
         ),
         "clip.sceneEditDetection" => (json!({"applyCuts": true, "createSubclips": false, "generateMarkers": false, "sensitivity": 50.0}), Value::Null),
+        "clip.hdrVividAnalyze" => (json!({"path": "", "filter": 8, "sensitivity": 50.0}), Value::Null),
         "sequence.normalizeMixTrack" => (json!({"db": 0.0}), Value::Null),
         "sequence.simplify" => {
             let name = s.state.active_sequence.and_then(|q| s.project.item(q)).map(|i| format!("{} (Simplified)", i.name)).unwrap_or_default();

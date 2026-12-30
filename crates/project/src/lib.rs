@@ -19,6 +19,7 @@ pub mod external;
 pub mod find;
 pub mod graphic;
 pub mod graphic_design;
+pub mod graphic_ink;
 pub mod gtemplate;
 pub mod keyframe;
 pub mod legacy;
@@ -28,12 +29,14 @@ pub mod multicam;
 mod narration;
 pub mod object;
 pub mod paint;
+pub mod reconstruction;
 pub mod scene3d;
 pub mod shared;
 pub mod studio;
 pub mod text_animator;
 pub mod transcript;
 pub mod vtransition;
+pub mod zone;
 
 use std::collections::BTreeMap;
 
@@ -210,6 +213,21 @@ pub struct Interpretation {
     /// (FFmpeg's conventions for video FFmpeg encoded).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub dnx_conventions: Option<DnxConventions>,
+    /// The one layer of a PSD or OpenRaster file this item shows (CFA4-IMAGE-INTELLIGENCE-001
+    /// K1.5). None = the whole picture.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub layer: Option<LayerRef>,
+}
+
+/// Names one raster layer of a layered still image: by the file's own layer id when it has one
+/// (PSD `lyid`), otherwise by the names of its groups and itself and, among equals, its position.
+#[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub struct LayerRef {
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub id: Option<u32>,
+    pub path: Vec<String>,
+    #[serde(default)]
+    pub index: u32,
 }
 
 /// How DNx (VC-3) video is decoded: SMPTE ST 2019-1 (inverse quantisation by equation 8.1, the
@@ -1179,6 +1197,9 @@ pub struct Sequence {
     /// Split In/Out points (Markers ▸ Mark Split): per-channel overrides of `mark_in`/`mark_out`.
     #[serde(default, skip_serializing_if = "SplitMarks::is_empty")]
     pub split: SplitMarks,
+    /// Zones and lines on the picture, for the spatial analysis. Schema v25. Never rendered.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub zones: Vec<zone::Zone>,
     /// Metadata other programs stored on this object in an interchange file (the OTIO `metadata`
     /// keys other than CFA4's own), written back unchanged on export. Empty for CFA4's own work.
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
@@ -1296,6 +1317,7 @@ impl Sequence {
         {
             return Err("sequence marks or work area are outside supported time bounds".into());
         }
+        zone::check_list(&self.zones)?;
         for t in self.all_tracks() {
             t.check_bounds()?;
         }
@@ -1470,6 +1492,9 @@ pub struct Project {
     /// the project item it belongs to. Schema v18.
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     pub external: BTreeMap<ItemId, Vec<external::ExternalRecord>>,
+    /// Finished 3D reconstructions, keyed by their result id (schema v31).
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub reconstructions: BTreeMap<String, reconstruction::Reconstruction>,
     /// 3D assets (glTF, OBJ, STL references with their import report and node overrides) and the
     /// G2 scene core (cameras, lights, Tick animation, viewport); absent when the project has none.
     /// Schema v19 (CFA4-OPENUSD-3D-001, U1), extended in v22 (CFA4-THREEJS-PLAN-001 G2).
@@ -1490,6 +1515,10 @@ pub struct Project {
     /// none. Schema v25. Additive: missing in old projects.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub surface_profile: Option<serde_json::Value>,
+    /// Musical scores (AUDIO-LAYER M4; `score.*`), keyed by the sequence they are written for.
+    /// Shared (`Arc`) so undo snapshots don't copy them. Schema v29.
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub scores: BTreeMap<ItemId, std::sync::Arc<cfa4_midi::ScoreDocument>>,
 }
 
 /// How a sequence is shown in the Timeline panel: its zoom, scroll position and track heights.
@@ -1604,11 +1633,13 @@ impl Project {
             source_graphics: BTreeMap::new(),
             narrations: BTreeMap::new(),
             explainers: Vec::new(),
+            scores: BTreeMap::new(),
             notes: String::new(),
             credits_templates: Vec::new(),
             studio: LiveStudio::default(),
             objects: BTreeMap::new(),
             external: BTreeMap::new(),
+            reconstructions: BTreeMap::new(),
             scene3d: scene3d::Scene3d::default(),
             expressions: expr::Expressions::default(),
             camera: camera::CameraProject::default(),
@@ -1666,6 +1697,7 @@ impl Project {
                 ItemKind::Subclip { parent, .. } => see(parent.0),
                 ItemKind::Sequence(s) => {
                     s.markers.iter().for_each(|mk| see(mk.id.0));
+                    s.zones.iter().for_each(|z| see(z.id.0));
                     mixer(&s.master_mixer).for_each(&mut see);
                     for t in s.all_tracks().chain(s.submix_tracks.iter().map(|t| &**t)) {
                         see(t.id.0);
@@ -1864,6 +1896,7 @@ impl Project {
             multicam: None,
             merged: None,
             split: SplitMarks::default(),
+            zones: Vec::new(),
         };
         for i in 0..v {
             let id = TrackId(self.alloc_id());

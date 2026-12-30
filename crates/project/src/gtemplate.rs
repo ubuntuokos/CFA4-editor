@@ -46,6 +46,8 @@ use crate::graphic::{self, new_shape_layer, new_text_layer};
 use crate::graphic_design::{GraphicMeta, LayerExtra, Pin, PinTarget, Roll, RollMode};
 use crate::keyframe::{Param, ParamValue};
 
+mod explainer;
+
 pub const TEMPLATE_FORMAT: &str = "cfa4.graphicsTemplate";
 pub const TEMPLATE_VERSION: u32 = 1;
 pub const TEMPLATE_EXTENSION: &str = "fcgt";
@@ -318,10 +320,12 @@ impl GraphicsTemplate {
     /// Uniform Scale is off. The result links back to the template.
     pub fn instantiate(&self, canvas: (u32, u32)) -> (Vec<EffectInstance>, GraphicMeta) {
         let (w, h) = (canvas.0 as f64, canvas.1 as f64);
-        let (tw, th) = (self.canvas[0] as f64, self.canvas[1] as f64);
+        // a built-in with its own portrait layout uses that on a portrait frame
+        let portrait = if h > w { explainer::portrait_layers(&self.id) } else { None };
+        let (tw, th) = if portrait.is_some() { (self.canvas[1] as f64, self.canvas[0] as f64) } else { (self.canvas[0] as f64, self.canvas[1] as f64) };
         let s = (w / tw).min(h / th);
         let off = Vec2::new((w - tw * s) / 2.0, (h - th * s) / 2.0);
-        let mut layers = self.layers.clone();
+        let mut layers = portrait.unwrap_or_else(|| self.layers.clone());
         if (s - 1.0).abs() > 1e-9 || off.x.abs() > 1e-9 || off.y.abs() > 1e-9 {
             for l in &mut layers {
                 // Imported layers can omit parameters and rely on definition defaults. Make
@@ -333,14 +337,19 @@ impl GraphicsTemplate {
                         }
                     }
                 }
-                if let Some(p) = l.params.get_mut("position") {
-                    p.map_values(|v| match v {
-                        ParamValue::Vec2(q) if !q.x.is_nan() => ParamValue::Vec2(Vec2::new(q.x * s + off.x, q.y * s + off.y)),
-                        o => o,
-                    });
+                // a group is a transform about its anchor: moving position and anchor alike keeps it
+                // neutral, and its members are fitted one by one
+                let group = l.effect == graphic::GROUP_LAYER;
+                for key in if group { &["position", "anchor"][..] } else { &["position"][..] } {
+                    if let Some(p) = l.params.get_mut(*key) {
+                        p.map_values(|v| match v {
+                            ParamValue::Vec2(q) if !q.x.is_nan() => ParamValue::Vec2(Vec2::new(q.x * s + off.x, q.y * s + off.y)),
+                            o => o,
+                        });
+                    }
                 }
-                for key in ["scale", "scale_width"] {
-                    if let Some(p) = l.params.get_mut(key) {
+                for key in if group { &[][..] } else { &["scale", "scale_width"][..] } {
+                    if let Some(p) = l.params.get_mut(*key) {
                         p.map_values(|v| match v {
                             ParamValue::Float(x) => ParamValue::Float(x * s),
                             o => o,
@@ -484,7 +493,7 @@ fn builtin(
 }
 
 /// The built-in templates: original CFA4 designs (lower thirds, titles, end credits,
-/// callouts, a ticker), defined here in code. Designed at 1920×1080 with the bundled Inter font.
+/// callouts, a ticker, explainer scenes), defined here in code. Designed at 1920×1080 with the bundled Inter font.
 pub fn builtin_templates() -> Vec<GraphicsTemplate> {
     let mut v = Vec::new();
 
@@ -711,12 +720,27 @@ pub fn builtin_templates() -> Vec<GraphicsTemplate> {
         t.graphic.roll = Roll { mode: RollMode::CrawlLeft, start_off_screen: true, end_off_screen: true, ..Default::default() };
         v.push(t);
     }
+    v.extend(explainer::templates());
     v
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn fitting_keeps_a_group_neutral() {
+        let t = builtin_templates().into_iter().find(|t| t.id == "builtin:explain-process").unwrap();
+        for canvas in [(1280, 720), (1440, 1080), (720, 1280)] {
+            let (layers, _) = t.instantiate(canvas);
+            for g in layers.iter().filter(|l| l.effect == graphic::GROUP_LAYER) {
+                // position = anchor and scale 100 %: the group moves none of its members
+                let value = |k: &str| g.params.get(k).map(|p| p.value.clone());
+                assert_eq!(value("position"), value("anchor"), "{canvas:?}");
+                assert!(matches!(value("scale"), None | Some(ParamValue::Float(100.0))), "{canvas:?}");
+            }
+        }
+    }
 
     #[test]
     fn base64_round_trip() {

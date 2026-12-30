@@ -102,16 +102,16 @@ async fn an_index_request_hashes_and_reads_the_facts_in_the_background() {
     let mut done = None;
     for _ in 0..100 {
         let found = store.mi().asset(&status.asset_id).await.expect("asset");
-        if found.as_ref().is_some_and(|a| a.index_state == IndexState::Indexing && a.hash.is_some() && a.duration_ticks.is_some()) {
+        if found.as_ref().is_some_and(|a| a.index_state == IndexState::Indexed && a.hash.is_some() && a.duration_ticks.is_some()) {
             done = found;
             break;
         }
         tokio::time::sleep(Duration::from_millis(100)).await;
     }
-    let asset = done.expect("the indexer finished the hash and metadata stages");
+    let asset = done.expect("the indexer finished its stages and activated the generation");
     assert!(asset.duration_ticks.is_some_and(|d| d > 0));
-    // a second request of an asset that is being indexed starts nothing new
+    // a second request of an asset that is already indexed starts nothing new
     let again = tokio::task::spawn_blocking(move || index.request_index(&path, IndexPriority::Idle)).await.expect("join").expect("again");
-    assert_eq!((again.asset_id, again.state), (status.asset_id, IndexState::Indexing));
+    assert_eq!((again.asset_id, again.state), (status.asset_id, IndexState::Indexed));
     let _ = std::fs::remove_dir_all(&dir);
 }

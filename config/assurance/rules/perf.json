@@ -1,0 +1,21 @@
+{
+  "schema": "cfa4-assurance-rules-v1",
+  "rules": [
+    {
+      "id": "CAR-PERF-001",
+      "version": 1,
+      "title": "teljesítménykapu mérése megvan",
+      "severity": "HIGH",
+      "required_level": "tested",
+      "source": "meglévő mérési naplók"
+    },
+    {
+      "id": "CAR-PERF-002",
+      "version": 1,
+      "title": "elhalasztott fizikai tesztek listája",
+      "severity": "MEDIUM",
+      "required_level": "tested",
+      "source": "meglévő: deferred-physical-tests.md"
+    }
+  ]
+}

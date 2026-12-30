@@ -304,11 +304,12 @@ fn ac06_a_late_audio_start_is_reported_and_kept() {
     assert!(((start("audio") - start("video")) - skew).abs() <= 0.042, "reported skew {skew}, file {probe}");
 }
 
-/// AC-06 (a), many audio tracks: every audio stream of the input must be in the output unless the operation's
-/// contract leaves it out. The skill's `cut` and `loudness` map the first audio stream only, and its contract does
-/// not say so. Waiting for a decision (see the PR); run with `--ignored` to see it.
+/// AC-06 (a), many audio tracks (plan 1.5, D-7): every audio stream of the input is in the output. The skill's
+/// `cut` and `loudness` keep only the first one, so the adapter has to run the skill per track and join the tracks
+/// with stream copy (`audio_tracks`, `drop_tracks`; not built yet, it goes with F5). Remove the `#[ignore]` when
+/// that adapter extension is on main.
 #[test]
-#[ignore = "AC-06 (a): the skill keeps only the first audio stream of a multi-track input; awaiting the owner's decision"]
+#[ignore = "AC-06 (a), plan 1.5 / D-7: the adapter's per-track run and stream-copy join (audio_tracks, drop_tracks) is not built yet"]
 fn ac06_every_audio_track_survives() {
     let env = env_or_skip!("ac06m");
     let pink2 = "anoisesrc=d=12:c=brown:r=48000:a=0.2:seed=9";

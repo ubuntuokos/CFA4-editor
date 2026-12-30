@@ -39,6 +39,7 @@ from ..i18n import N_, fmt, tr
 from .device_page import CAPABILITIES, DETAILS, DIAGNOSTICS, SETTINGS, DeviceEntry, DevicePage, rows_widget
 from .settings_overview import EXTRA_ROWS, Row
 from ..design import scale
+from ..interaction.spin import CalcSpinBox
 
 DISPLAYS_PAGE = "displays"
 STORAGE_PAGE = "storage"
@@ -457,7 +458,7 @@ class DevicePages(QObject):
                 schema_spin.setSpecialValueText(tr("Auto"))
         else:
             form = QFormLayout()
-            spin = QSpinBox(box)
+            spin = CalcSpinBox(box)
             spin.setObjectName("settings.storage.lowSpaceGb")
             spin.setRange(0, LOW_SPACE_GB_MAX)
             spin.setSuffix(" GB")

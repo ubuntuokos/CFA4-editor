@@ -65,6 +65,17 @@ install -m755 -- "$source_dir/bin/cfa4-qt" "$prefix/bin/cfa4-qt"
 rm -rf -- "$prefix/lib/cfa4/python/cfa4_qt"
 mkdir -p -- "$prefix/lib/cfa4/python"
 cp -R -- "$source_dir/lib/cfa4/python/cfa4_qt" "$prefix/lib/cfa4/python/"
+# The skill manager, when this tarball carries it: its Python entry point, the audit library (needs Ubuntu's
+# python3-psycopg) and the script that installs its scanner.
+for part in cfa4_devtools cfa4_audit; do
+  if [ -d "$source_dir/lib/cfa4/python/$part" ]; then
+    rm -rf -- "$prefix/lib/cfa4/python/$part"
+    cp -R -- "$source_dir/lib/cfa4/python/$part" "$prefix/lib/cfa4/python/"
+  fi
+done
+if [ -f "$source_dir/lib/cfa4/skills/install-scanner" ]; then
+  install -Dm755 -- "$source_dir/lib/cfa4/skills/install-scanner" "$prefix/lib/cfa4/skills/install-scanner"
+fi
 # CFA4's FFmpeg (ADR 0005): the binaries find it in ../lib/cfa4/ffmpeg-VERSION ($ORIGIN RUNPATH)
 # when /opt/cfa4 has none. The tarball carries exactly one such directory (package.sh, the version
 # of packaging/ffmpeg-version.env). Replaced as a whole, so no library of an older build stays behind.

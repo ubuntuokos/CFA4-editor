@@ -1,4 +1,4 @@
-//! The render job contract of CFA4-RENDER-INTEGRATION-PLAN-001 phase C0 (`docs/audit/render-c0/`).
+//! The render job contract of CFA4-RENDER-INTEGRATION-PLAN-001 phase C0 (`CFA4-Plans docs/plans/CFA4-RENDER-INTEGRATION-PLAN-001/render-c0/`).
 //!
 //! A render is a [`crate::Class::FinalRender`] task in the one [`crate::Queue`]: there is no second
 //! queue or state machine. This module holds only what the render client adds on top: the plan's

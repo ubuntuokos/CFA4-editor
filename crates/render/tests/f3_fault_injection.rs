@@ -1,7 +1,7 @@
 //! Fault injection for the F3 render pieces (CFA4-RENDER-INTEGRATION-PLAN-001, F3-5): memory
 //! pressure on the scheduler, damaged checkpoints, and SIGKILL while a checkpoint is written.
 //! Slow I/O needs a slow file system and is a deferred physical test (see
-//! `docs/audit/render-f3/F3-fault-injection.md`).
+//! `CFA4-Plans docs/plans/CFA4-RENDER-INTEGRATION-PLAN-001/render-f3/F3-fault-injection.md`).
 
 use std::path::PathBuf;
 use std::process::{Command, Stdio};

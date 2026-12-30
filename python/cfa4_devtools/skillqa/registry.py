@@ -142,3 +142,213 @@ def list_skills(root: Path) -> list[dict[str, Any]]:
             }
         )
     return rows
+
+
+STATE_VALIDATED = "validated"
+VALIDATIONS_FILE = "validations.jsonl"
+
+
+def same_name(directory: Path) -> list[Path]:
+    """The other entries of the registry whose front matter ``name`` is this one's (name only, not similarity)."""
+    name = manifest(directory).get("name")
+    if not isinstance(name, str) or not name:
+        return []
+    root = directory.parent
+    return [root / row["input_sha256"] for row in list_skills(root) if row["name"] == name and row["input_sha256"] != directory.name]
+
+
+def resolve_id(root: Path, ident: str) -> Path:
+    """Registry directory of a full ``input_sha256`` or a unique prefix of at least 8 hex characters."""
+    from .errors import SKILL_AMBIGUOUS_ID, SKILL_UNKNOWN_ID
+
+    ident = ident.lower()
+    if len(ident) < 8 or len(ident) > 64 or any(c not in "0123456789abcdef" for c in ident):
+        raise SkillQaError(SKILL_UNKNOWN_ID, "not a skill directory and not an id (8-64 hex characters)")
+    try:
+        hits = sorted(p for p in root.iterdir() if p.is_dir() and p.name.startswith(ident))
+    except OSError:
+        hits = []
+    if not hits:
+        raise SkillQaError(SKILL_UNKNOWN_ID, "no imported skill has this id")
+    if len(hits) > 1:
+        raise SkillQaError(SKILL_AMBIGUOUS_ID, "the id prefix matches more than one skill")
+    return hits[0]
+
+
+def executable_paths(directory: Path) -> set[str]:
+    """Paths that had the execute bit in the original (the registry copy never keeps the bit)."""
+    try:
+        manifest = json.loads((directory / "manifest.json").read_text(encoding="utf-8"))
+        return {f["path"] for f in manifest["files"] if f.get("executable_in_source") is True}
+    except (OSError, ValueError, KeyError, TypeError):
+        return set()
+
+
+def last_validation(directory: Path) -> dict[str, Any] | None:
+    try:
+        lines = (directory / VALIDATIONS_FILE).read_text(encoding="utf-8").splitlines()
+    except OSError:
+        return None
+    for line in reversed(lines):
+        try:
+            value = json.loads(line)
+        except ValueError:
+            continue
+        if isinstance(value, dict):
+            return value
+    return None
+
+
+def record_validation(directory: Path, result: dict[str, Any]) -> None:
+    """Append the result (append-only) and the ``validated`` state. Only full and revalidate runs are recorded."""
+    line = json.dumps({**result, "at": _now()}, sort_keys=True, ensure_ascii=True) + "\n"
+    try:
+        fd = os.open(directory / VALIDATIONS_FILE, os.O_WRONLY | os.O_CREAT | os.O_APPEND | os.O_CLOEXEC, 0o600)
+        try:
+            os.write(fd, line.encode("ascii"))
+            os.fsync(fd)
+        finally:
+            os.close(fd)
+        seq = len(read_states(directory)) + 1
+        _append_state(directory, {"seq": seq, "state": STATE_VALIDATED, "at": _now(), "actor_kind": "os_user",
+                                  "mode": result.get("mode"), "rules_version": result.get("rules_version")})
+    except OSError as exc:
+        raise SkillQaError(SKILL_IO_ERROR, f"cannot record the validation: {exc.strerror}") from exc
+
+
+STATE_REVIEWED = "reviewed"
+REVIEWS_FILE = "reviews.jsonl"
+REVIEW_VERDICTS = ("APPROVE", "CAUTION", "REJECT")
+MAX_NOTE_CHARS = 2000
+MAX_REVIEWER_CHARS = 80
+
+
+def _clean(text: str) -> str:
+    return "".join(c for c in text if c == "\n" or (c.isprintable()))
+
+
+def last_review(directory: Path) -> dict[str, Any] | None:
+    """Newest review attestation of this exact content (``input_sha256`` is the directory name), or None."""
+    try:
+        lines = (directory / REVIEWS_FILE).read_text(encoding="utf-8").splitlines()
+    except OSError:
+        return None
+    for line in reversed(lines):
+        try:
+            value = json.loads(line)
+        except ValueError:
+            continue
+        if isinstance(value, dict) and value.get("input_sha256") == directory.name:
+            return value
+    return None
+
+
+def record_review(directory: Path, reviewer: str, verdict: str, note: str) -> dict[str, Any]:
+    """Append a review attestation (D3b, mandatory check ``review`` of the gate). Append-only, owner-only file."""
+    from .errors import SKILLQA_REVIEW_INVALID
+
+    reviewer = _clean(reviewer).strip()
+    note = _clean(note).strip()
+    if verdict not in REVIEW_VERDICTS:
+        raise SkillQaError(SKILLQA_REVIEW_INVALID, "verdict must be APPROVE, CAUTION or REJECT")
+    if not reviewer or len(reviewer) > MAX_REVIEWER_CHARS:
+        raise SkillQaError(SKILLQA_REVIEW_INVALID, f"reviewer is required, at most {MAX_REVIEWER_CHARS} characters")
+    if not note or len(note) > MAX_NOTE_CHARS:
+        raise SkillQaError(SKILLQA_REVIEW_INVALID, f"note is required, at most {MAX_NOTE_CHARS} characters")
+    entry = {"input_sha256": directory.name, "reviewer": reviewer, "verdict": verdict, "note": note, "at": _now()}
+    line = json.dumps(entry, sort_keys=True, ensure_ascii=True) + "\n"
+    try:
+        fd = os.open(directory / REVIEWS_FILE, os.O_WRONLY | os.O_CREAT | os.O_APPEND | os.O_CLOEXEC, 0o600)
+        try:
+            os.write(fd, line.encode("ascii"))
+            os.fsync(fd)
+        finally:
+            os.close(fd)
+        seq = len(read_states(directory)) + 1
+        _append_state(directory, {"seq": seq, "state": STATE_REVIEWED, "at": entry["at"], "actor_kind": "os_user",
+                                  "verdict": verdict})
+    except OSError as exc:
+        raise SkillQaError(SKILL_IO_ERROR, f"cannot record the review: {exc.strerror}") from exc
+    return entry
+
+
+SCANS_FILE = "scans.jsonl"
+
+
+def _append_line(path: Path, entry: dict[str, Any]) -> None:
+    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_APPEND | os.O_CLOEXEC, 0o600)
+    try:
+        os.write(fd, (json.dumps(entry, sort_keys=True, ensure_ascii=True) + "\n").encode("ascii"))
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+
+
+def _last_line(path: Path) -> dict[str, Any] | None:
+    try:
+        lines = path.read_text(encoding="utf-8").splitlines()
+    except OSError:
+        return None
+    for line in reversed(lines):
+        try:
+            value = json.loads(line)
+        except ValueError:
+            continue
+        if isinstance(value, dict):
+            return value
+    return None
+
+
+def record_scan(directory: Path, scan: dict[str, Any]) -> None:
+    """Append a scan result (needed by the gate; ``scan --record``). Append-only, owner-only."""
+    try:
+        _append_line(directory / SCANS_FILE, {**scan, "input_sha256": directory.name, "at": _now()})
+    except OSError as exc:
+        raise SkillQaError(SKILL_IO_ERROR, f"cannot record the scan: {exc.strerror}") from exc
+
+
+def last_scan(directory: Path) -> dict[str, Any] | None:
+    return _last_line(directory / SCANS_FILE)
+
+
+def append_lifecycle(directory: Path, state: str, **fields: Any) -> dict[str, Any]:
+    """Append a lifecycle state entry (D4b). The caller has already checked the transition and audited it."""
+    entry = {"seq": len(read_states(directory)) + 1, "state": state, "at": _now(), **fields}
+    try:
+        _append_state(directory, entry)
+    except OSError as exc:
+        raise SkillQaError(SKILL_IO_ERROR, f"cannot record the state: {exc.strerror}") from exc
+    return entry
+
+
+def manifest(directory: Path) -> dict[str, Any]:
+    try:
+        value = json.loads((directory / "manifest.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    return value if isinstance(value, dict) else {}
+
+
+TOMBSTONES = ".deleted"
+
+
+def delete_skill(root: Path, directory: Path, actor_kind: str, previous_state: str, reason: str | None) -> Path:
+    """Remove a skill's whole registry entry and leave a content-free tombstone (GDPR erasure, plan 15.5).
+
+    The tombstone keeps only the hash, the time, the actor kind and the previous state: no name, no content, no report.
+    The directory must be a real (non-symlink) child of ``root``; the tombstone is written before the removal, so an
+    interrupted removal is finished by running the verb again.
+    """
+    if directory.is_symlink() or not directory.is_dir() or directory.resolve().parent != root.resolve():
+        raise SkillQaError(SKILL_IO_ERROR, "the registry entry is not a plain directory of the registry")
+    tomb_dir = root / TOMBSTONES
+    entry = {"actor_kind": actor_kind, "deleted_at": _now(), "input_sha256": directory.name, "previous_state": previous_state}
+    if reason:
+        entry["reason"] = reason
+    try:
+        tomb_dir.mkdir(mode=0o700, exist_ok=True)
+        _append_line(tomb_dir / "tombstones.jsonl", entry)
+        shutil.rmtree(directory)
+    except OSError as exc:
+        raise SkillQaError(SKILL_IO_ERROR, f"cannot delete the skill completely ({exc.strerror}); run the verb again") from exc
+    return directory

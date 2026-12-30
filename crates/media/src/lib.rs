@@ -295,7 +295,7 @@ pub type SharedSource = Arc<dyn MediaSource>;
 
 /// File extensions we recognise at import (the media browser filters on these).
 pub const STILL_EXTENSIONS: &[&str] =
-    &["png", "jpg", "jpeg", "mpo", "gif", "webp", "heic", "heif", "hif", "tif", "tiff", "bmp", "tga", "dpx", "exr", "hdr", "jxl", "dng", "rw2"];
+    &["png", "jpg", "jpeg", "mpo", "gif", "webp", "heic", "heif", "hif", "tif", "tiff", "bmp", "tga", "dpx", "exr", "hdr", "jxl", "dng", "rw2", "psd", "ora"];
 /// Stills that only an optional backend decodes (RW2 through FFmpeg): imported one by one, never
 /// as image-sequence frames, which the built-in raster decoder reads.
 pub const BACKEND_STILL_EXTENSIONS: &[&str] = &["rw2"];
@@ -309,7 +309,10 @@ pub const VIDEO_EXTENSIONS: &[&str] = &[
     "dv", "dif", "obu", "ivf", "vvc", "266", "h266", "rm", "rmvb", "bik", "thp", "moflex", "smk", "roq", "mve", "amv",
 ];
 
-pub use backends::{BackendEntry, BackendReport, RestrictedItem, backend_enabled, backend_reports, register_backend, set_backend_enabled};
+pub use backends::{
+    BASE_PACKAGE, BackendEntry, BackendReport, RestrictedItem, backend_enabled, backend_reports, installed_package_version, register_backend,
+    set_backend_enabled,
+};
 pub use fallback::{
     Fallback, audio_extensions, fallback_order, fallbacks, importable_extensions, open_with_fallback, opened_by_fallback, register_fallback,
     registered_fallbacks, set_fallback_order, video_extensions,

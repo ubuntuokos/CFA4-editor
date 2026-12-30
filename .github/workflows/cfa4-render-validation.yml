@@ -1,6 +1,6 @@
 name: CFA4 render validation tiers (F0V)
 
-# Tiers of docs/audit/render-f0v/F0V-ci-tiers.md.
+# Tiers of CFA4-Plans docs/plans/CFA4-RENDER-INTEGRATION-PLAN-001/render-f0v/F0V-ci-tiers.md.
 #   smoke    : path-filtered pull requests; no compiling (the repo gates compiling jobs behind the
 #              `cfa4-full-validation` label, see ci-linux.yml), so only the fixture generator's tests and list.
 #   nightly  : once a day and on workflow_dispatch; CPU only; builds and runs the harness and the A/V drift scene.

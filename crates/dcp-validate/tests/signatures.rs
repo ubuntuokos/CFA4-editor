@@ -38,10 +38,18 @@ fn signature_block() -> String {
     )
 }
 
+/// The test chains are valid from the moment they are made, so the documents are issued now
+/// (ISDCF Doc 5 Annex A rule 9 checks the chain at the `IssueDate`).
+fn issue_now() -> String {
+    let secs = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_secs());
+    chrono::DateTime::from_timestamp(i64::try_from(secs).unwrap_or(0), 0).unwrap_or_default().format("%Y-%m-%dT%H:%M:%SZ").to_string()
+}
+
 fn cpl(signed: bool, title: &str) -> String {
+    let issue = issue_now();
     format!(
         r#"<?xml version="1.0" encoding="UTF-8"?>
-<CompositionPlaylist xmlns="http://www.smpte-ra.org/schemas/429-7/2006/CPL" xmlns:dsig="{DSIG}"><Id>urn:uuid:{}</Id><IssueDate>2026-11-15T00:00:00Z</IssueDate><ContentTitleText>{title}</ContentTitleText><ContentKind>test</ContentKind><ReelList><Reel><Id>urn:uuid:{}</Id><AssetList>
+<CompositionPlaylist xmlns="http://www.smpte-ra.org/schemas/429-7/2006/CPL" xmlns:dsig="{DSIG}"><Id>urn:uuid:{}</Id><IssueDate>{issue}</IssueDate><ContentTitleText>{title}</ContentTitleText><ContentKind>test</ContentKind><ReelList><Reel><Id>urn:uuid:{}</Id><AssetList>
 <MainMarkers><Id>urn:uuid:{}</Id><EditRate>24 1</EditRate><IntrinsicDuration>1</IntrinsicDuration><MarkerList><Marker><Label>FFOC</Label><Offset>0</Offset></Marker><Marker><Label>LFOC</Label><Offset>0</Offset></Marker></MarkerList></MainMarkers>
 </AssetList></Reel></ReelList>{}</CompositionPlaylist>
 "#,
@@ -54,9 +62,10 @@ fn cpl(signed: bool, title: &str) -> String {
 
 fn pkl(cpl: &str, signed: bool) -> String {
     let digest = cfa4_dcp::sha1::base64(&cfa4_dcp::sha1::sha1(cpl.as_bytes()));
+    let issue = issue_now();
     format!(
         r#"<?xml version="1.0" encoding="UTF-8"?>
-<PackingList xmlns="http://www.smpte-ra.org/schemas/429-8/2007/PKL" xmlns:dsig="{DSIG}"><Id>urn:uuid:{}</Id><IssueDate>2026-11-15T00:00:00Z</IssueDate><Issuer>t</Issuer><Creator>t</Creator><AssetList><Asset><Id>urn:uuid:{}</Id><Hash>{digest}</Hash><Size>{}</Size><Type>text/xml</Type></Asset></AssetList>{}</PackingList>
+<PackingList xmlns="http://www.smpte-ra.org/schemas/429-8/2007/PKL" xmlns:dsig="{DSIG}"><Id>urn:uuid:{}</Id><IssueDate>{issue}</IssueDate><Issuer>t</Issuer><Creator>t</Creator><AssetList><Asset><Id>urn:uuid:{}</Id><Hash>{digest}</Hash><Size>{}</Size><Type>text/xml</Type></Asset></AssetList>{}</PackingList>
 "#,
         uuid(1),
         uuid(2),
@@ -168,4 +177,37 @@ fn a_signer_without_a_signature_and_a_signature_that_is_not_one_fail() {
     assert!(f.iter().any(|(st, m)| *st == Status::Fail && m == "composition playlist 'cpl.xml' has a Signer but no Signature"), "{f:?}");
     assert!(f.iter().any(|(st, m)| *st == Status::Fail && m.starts_with("packing list 'pkl.xml': the signature does not verify: ")), "{f:?}");
     assert!(findings(&r, SIG_CERTIFICATES).iter().all(|(st, _)| *st == Status::Unchecked));
+}
+
+/// ISDCF Doc 5 Annex A rule 8: only the signer of an SMPTE composition playlist must be a content
+/// signer; a packing list accepts any roles.
+#[test]
+fn only_the_smpte_composition_signer_must_be_a_content_signer() {
+    let Some(s) = Signed::with_leaf_name("dcp-sig-roles", "SM.signer") else { return };
+    // a signed packing list, an unsigned composition playlist
+    let d = dir("roles-pkl");
+    let c = cpl(false, "Unsigned");
+    write(&d, &c, &s.sign(&pkl(&c, true)));
+    let r = validate(&d, "delivery-preflight");
+    assert_eq!(findings(&r, SIG_CERTIFICATES), [(Status::Pass, "1 certificate chains keep ST 430-2".to_string())]);
+    // a signed SMPTE composition playlist: the role is required
+    let d = dir("roles-cpl");
+    let c = s.sign(&cpl(true, "Signed"));
+    write(&d, &c, &pkl(&c, false));
+    let r = validate(&d, "delivery-preflight");
+    let f = findings(&r, SIG_CERTIFICATES);
+    assert!(f.iter().any(|(st, m)| *st == Status::Fail && m.contains("has not the content signer role")), "{f:?}");
+}
+
+/// Annex A rule 9: the chain is checked at the document's `IssueDate`, so a document issued before
+/// the certificates existed is not signed by a valid chain.
+#[test]
+fn the_chain_is_checked_at_the_issue_date() {
+    let Some(s) = Signed::new("dcp-sig-issued") else { return };
+    let d = dir("issued");
+    let c = s.sign(&cpl(true, "Signed").replace(&issue_now(), "2020-01-01T00:00:00Z"));
+    write(&d, &c, &pkl(&c, false));
+    let r = validate(&d, "delivery-preflight");
+    let f = findings(&r, SIG_CERTIFICATES);
+    assert!(f.iter().any(|(st, m)| *st == Status::Fail && m.contains("is not valid at 2020-01-01")), "{f:?}");
 }

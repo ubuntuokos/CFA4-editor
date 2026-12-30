@@ -407,6 +407,13 @@ fn menu_pgci_ut(spec: &TitleSetSpec, m: &MenuIfo<'_>, entry_id: u8) -> Vec<u8> {
 /// VIDEO_TS.IFO of a one-title disc whose title set starts after the menu (if any). Without a
 /// menu the first-play command is `JumpTT 1` and the file is what it always was.
 pub(crate) fn build_vmg(spec: &TitleSetSpec, chapters: usize, vts_ifo: &[u8], menu: Option<&MenuIfo<'_>>) -> Vec<u8> {
+    build_vmg_titles(spec, &[(chapters, vts_ifo)], menu)
+}
+
+/// VIDEO_TS.IFO of a disc with one title per title set: `titles` holds, for title set `k + 1`,
+/// its number of chapters and its `VTS_kk_0.IFO`. `spec` is the first title's (the menus use its
+/// video attributes; all titles share the video standard).
+pub(crate) fn build_vmg_titles(spec: &TitleSetSpec, titles: &[(usize, &[u8])], menu: Option<&MenuIfo<'_>>) -> Vec<u8> {
     // sector 0: MAT and the first-play PGC; 1: TT_SRPT; 2: VMG_VTS_ATRT; then the menu tables
     let mut tail: Vec<Vec<u8>> = Vec::new();
     let pgci_ut = menu.map(|m| menu_pgci_ut(spec, m, 0x82));
@@ -416,6 +423,7 @@ pub(crate) fn build_vmg(spec: &TitleSetSpec, chapters: usize, vts_ifo: &[u8], me
     let n = 3 + tail.iter().map(|t| sectors(t)).sum::<u32>();
     let menu_sectors = menu.map_or(0, |m| m.vob_sectors);
     let vts_sector = 2 * n + menu_sectors;
+    let count = titles.len().clamp(1, 99);
     let mut fp = vec![0u8; 0xEC];
     // first play: the menu if there is one, else the title, as the one pre command
     let mut table = vec![0u8; 8];
@@ -434,7 +442,7 @@ pub(crate) fn build_vmg(spec: &TitleSetSpec, chapters: usize, vts_ifo: &[u8], me
     put16(&mut mat, 0x26, 1);
     put16(&mut mat, 0x28, 1);
     mat[0x2A] = 1;
-    put16(&mut mat, 0x3E, 1);
+    put16(&mut mat, 0x3E, count as u16);
     mat[0x40..0x40 + 8].copy_from_slice(b"CFA4    ");
     put32(&mut mat, 0x80, n * SECTOR as u32 - 1);
     put32(&mut mat, 0x84, 0x400);
@@ -453,28 +461,37 @@ pub(crate) fn build_vmg(spec: &TitleSetSpec, chapters: usize, vts_ifo: &[u8], me
         put16(&mut mat, 0x154, 1);
     }
     mat[0x400..0x400 + fp.len()].copy_from_slice(&fp);
-    // TT_SRPT: one title
+    // TT_SRPT: one title per title set; the title sets follow each other on the disc, each as
+    // long as its own IFO says (its MAT's last sector of the title set, 0x0C, plus one)
     let mut tt = vec![0u8; 8];
-    put16(&mut tt, 0, 1);
-    let mut e = [0u8; 12];
-    e[0] = 0x03;
-    e[1] = 1;
-    e[2..4].copy_from_slice(&(chapters as u16).to_be_bytes());
-    e[6] = 1;
-    e[7] = 1;
-    e[8..12].copy_from_slice(&vts_sector.to_be_bytes());
-    tt.extend_from_slice(&e);
+    put16(&mut tt, 0, count as u16);
+    let mut start = vts_sector;
+    for (k, (chapters, vts_ifo)) in titles.iter().take(count).enumerate() {
+        let mut e = [0u8; 12];
+        e[0] = 0x03;
+        e[1] = 1;
+        e[2..4].copy_from_slice(&(*chapters as u16).to_be_bytes());
+        e[6] = k as u8 + 1;
+        e[7] = 1;
+        e[8..12].copy_from_slice(&start.to_be_bytes());
+        tt.extend_from_slice(&e);
+        let last = vts_ifo.get(0x0C..0x10).map_or(0, |b| u32::from_be_bytes([b[0], b[1], b[2], b[3]]));
+        start = start.saturating_add(last).saturating_add(1);
+    }
     let end = (tt.len() - 1) as u32;
     put32(&mut tt, 4, end);
     pad_to_sector(&mut tt);
-    // VMG_VTS_ATRT: a copy of the VTS attributes
-    let mut at = vec![0u8; 8];
-    put16(&mut at, 0, 1);
-    put32(&mut at, 8, 12);
-    let mut vts = vec![0u8; 8];
-    put32(&mut vts, 0, 7 + 0x300);
-    vts.extend_from_slice(&vts_ifo.get(0x100..0x400).map_or_else(|| vts_attributes(spec), <[u8]>::to_vec));
-    at.extend_from_slice(&vts);
+    // VMG_VTS_ATRT: a copy of each title set's attributes
+    let mut at = vec![0u8; 8 + 4 * count];
+    put16(&mut at, 0, count as u16);
+    for (k, (_, vts_ifo)) in titles.iter().take(count).enumerate() {
+        let entry_at = at.len() as u32;
+        put32(&mut at, 8 + 4 * k, entry_at);
+        let mut vts = vec![0u8; 8];
+        put32(&mut vts, 0, 7 + 0x300);
+        vts.extend_from_slice(&vts_ifo.get(0x100..0x400).map_or_else(|| vts_attributes(spec), <[u8]>::to_vec));
+        at.extend_from_slice(&vts);
+    }
     let end = (at.len() - 1) as u32;
     put32(&mut at, 4, end);
     pad_to_sector(&mut at);

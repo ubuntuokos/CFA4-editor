@@ -24,7 +24,7 @@ class FakeEngine:
     running = True
 
     def __init__(self) -> None:
-        self.replies: dict[str, Any] = {"jobs.list": [], "export.queue.list": {"items": []}, "tasks.list": [], "external.approval.list": {"pending": []}, "prefs.get": True}
+        self.replies: dict[str, Any] = {"jobs.list": [], "export.queue.list": {"items": []}, "tasks.list": [], "external.approval.list": {"pending": []}, "ai.job.list": {"jobs": []}, "prefs.get": True}
         self.missing: set[str] = set()
 
     def execute(self, command: str, params: dict[str, Any], on_reply: Callable[..., None] | None = None, on_error: Callable[[str], None] | None = None) -> int:
@@ -121,6 +121,14 @@ def test_new_decisions_once_and_a_missing_command_leaves_the_others(app: Any) ->
     rig.at(10)
     rig.at(15)
     assert rig.sent[1:] == [("cfa4-task.t1", "Night render", "Needs your decision")]
+
+
+def test_an_ai_step_to_approve_is_announced_once(app: Any) -> None:
+    rig = Rig()
+    rig.engine.replies["ai.job.list"] = {"jobs": [{"id": "ai-1", "label": "Matte", "state": "waiting", "pendingApprovals": [1]}]}
+    rig.at(0)
+    rig.at(5)
+    assert rig.sent == [("cfa4-ai.ai-1", "Matte", "Needs your decision")]
 
 
 def test_a_decision_seen_while_active_is_not_repeated(app: Any) -> None:

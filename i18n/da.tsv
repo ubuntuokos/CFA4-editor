@@ -6529,6 +6529,14 @@ export.summary	Low	lav
 	No changes	Ingen ændringer
 	The project changed; this plan was not applied.	Projektet blev ændret; denne plan blev ikke anvendt.
 	H.266 (VVC)	H.266 (VVC)
+	Device choice	Valg af enhed
+	Preview and compositing	Forhåndsvisning og sammensætning
+	CPU only	Kun CPU
+	Allow vendor-specific backends (such as NVIDIA's decoder)	Tillad producentspecifikke backends (som NVIDIA's dekoder)
+	Reset to Automatic	Nulstil til Automatisk
+	A change applies after CFA4 restarts.	En ændring træder i kraft, når CFA4 genstartes.
+	The saved choices cannot be used: {warning}	De gemte valg kan ikke bruges: {warning}
+	The choice was not saved: {error}	Valget blev ikke gemt: {error}
 	Add 3D Light	Tilføj 3D-lys
 	Add 3D Scene Node	Tilføj 3D-scenenode
 	Add Virtual Camera	Tilføj virtuelt kamera
@@ -7027,6 +7035,15 @@ export.summary	Low	lav
 	Check error	Fejl i kontrollen
 	The report was saved.	Rapporten blev gemt.
 	Bank {bank} of {banks}	Bank {bank} af {banks}
+	Show the timecode on the device display	Vis timecoden på enhedens display
+	This profile does not say how to show a timecode, so the switch has no effect.	Denne profil angiver ikke, hvordan en timecode vises, så kontakten har ingen virkning.
+	The template must start with F0, end with F7 and contain exactly one TC marker.	Skabelonen skal starte med F0, slutte med F7 og indeholde præcis én TC-markør.
+	Digits	Cifre
+	OSC remote control	OSC-fjernstyring
+	Allow other computers	Tillad andre computere
+	Allowed senders (one IP address per line)	Tilladte afsendere (én IP-adresse pr. linje)
+	Other computers can control CFA4 only from the addresses listed here. Leave it off unless you trust your network.	Andre computere kan kun styre CFA4 fra adresserne på listen. Lad den være slået fra, medmindre du stoler på dit netværk.
+	OSC on {address}: {messages} messages, {rejected} rejected, {malformed} malformed	OSC på {address}: {messages} beskeder, {rejected} afvist, {malformed} ødelagt
 	This codec cannot go into the chosen container.	Denne codec kan ikke lægges i den valgte container.
 	This container is not supported for copying.	Denne container understøttes ikke til kopiering.
 	This cut point cannot be copied without re-encoding.	Dette klippepunkt kan ikke kopieres uden omkodning.
@@ -7101,6 +7118,7 @@ export.summary	Low	lav
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	De kameraer og optagekort, systemet rapporterer, og de tilsluttede kamerakort. CFA4 optager intet her.
 	Build Explainer Video	Byg forklaringsvideo
 	Update Explainer Video	Opdater forklaringsvideo
+	Cancel Explainer Video	Annuller forklaringsvideo
 	Explainer Build	Opbygning af forklaringsvideo
 	Explainer Update	Opdatering af forklaringsvideo
 	Explainer Script	Manuskript til forklaringsvideo
@@ -7126,3 +7144,461 @@ export.summary	Low	lav
 	The studio {name} could not be loaded: {error}	Studiet {name} kunne ikke indlæses: {error}
 	Audio Input	Lydindgang
 	Audio Output	Lydudgang
+# DCP validation: the KDM rules (CFA4-DCP-VALIDATION-001 20, DCP-32)
+	The KDM is well-formed and names a composition, a validity window and keys (ST 430-1 section 6.3)	KDM'en er velformet og angiver en komposition, en gyldighedsperiode og nøgler (ST 430-1 afsnit 6.3)
+	The KDM signature verifies and covers both authenticated parts (ST 430-1 section 8, ST 430-3)	KDM'ens signatur kan verificeres og dækker begge godkendte dele (ST 430-1 afsnit 8, ST 430-3)
+	The KDM validity window contains the time of the check (ST 430-1 sections 6.3.7 and 6.3.8)	KDM'ens gyldighedsperiode omfatter tidspunktet for kontrollen (ST 430-1 afsnit 6.3.7 og 6.3.8)
+	The KDM is for a composition of the package (ST 430-1 section 6.3.3)	KDM'en er til en komposition i pakken (ST 430-1 afsnit 6.3.3)
+	The KDM has a key for every encrypted track file of its composition (ST 430-1 section 6.3.9)	KDM'en har en nøgle til hver krypteret sporfil i sin komposition (ST 430-1 afsnit 6.3.9)
+	The KDM recipient is the given target certificate (ST 430-1 section 6.3.2)	KDM'ens modtager er det angivne certifikat for målenheden (ST 430-1 afsnit 6.3.2)
+	The KDM has no key its composition does not use (ST 430-1 section 6.3.9)	KDM'en har ingen nøgle, som dens komposition ikke bruger (ST 430-1 afsnit 6.3.9)
+	KDM Delivery	KDM-levering
+	Layers are blended in linear light, so soft edges and half-transparent layers can differ from the drawing program. Import merged to match the file exactly.	Lag blandes i lineært lys, så bløde kanter og halvgennemsigtige lag kan afvige fra tegneprogrammet. Importér flettet for at matche filen præcist.
+	The file stores no merged picture: it was built from the layers.	Filen gemmer intet flettet billede: det blev dannet af lagene.
+	16 bits per channel were reduced to 8.	16 bit pr. kanal blev reduceret til 8.
+	Text came in as pixels and cannot be edited.	Tekst kom ind som pixels og kan ikke redigeres.
+	A smart object came in as its stored pixels.	Et intelligent objekt kom ind med sine gemte pixels.
+	Layer effects were left out.	Lageffekter blev udeladt.
+	A vector mask was left out.	En vektormaske blev udeladt.
+	An adjustment or fill layer was left out.	Et justerings- eller udfyldningslag blev udeladt.
+	Layer data that is not understood was skipped.	Lagdata, der ikke forstås, blev sprunget over.
+	A clipping mask was applied to the layer's transparency; moving the layer moves it away from its base.	En beskæringsmaske blev anvendt på lagets gennemsigtighed; flyttes laget, fjernes det fra sin basis.
+	Clipping to a group is not supported: the layer was imported unclipped.	Beskæring til en gruppe understøttes ikke: laget blev importeret uden beskæring.
+	The svg:plus mode was imported as Linear Dodge (Add), which only approximates it.	Tilstanden svg:plus blev importeret som Linear Dodge (Add), som kun tilnærmer den.
+	The blend mode is not supported and was imported as Normal.	Blandingstilstanden understøttes ikke og blev importeret som Normal.
+	A pass-through group with less than full opacity can look different.	En gennemgående gruppe med mindre end fuld opacitet kan se anderledes ud.
+	An empty layer was left out.	Et tomt lag blev udeladt.
+	Music Score	Musikpartitur
+	New Score	Nyt partitur
+	Add Track	Tilføj spor
+	Remove Track	Fjern spor
+	Piano Roll	Klaverrulle
+	Sheet Music	Noder
+	Quantize	Kvantisér
+	Transpose Up	Transponér op
+	Transpose Down	Transponér ned
+	This sequence has no score.	Denne sekvens har intet partitur.
+	MIDI and MusicXML files	MIDI- og MusicXML-filer
+	Use for AI tasks	Brug til AI-opgaver
+	This card drives the display, so a large AI task can make it stutter.	Dette kort styrer skærmen, så en stor AI-opgave kan få den til at hakke.
+	CFA4 cannot tell whether this card drives a display, so it is treated as if it did.	CFA4 kan ikke afgøre, om dette kort styrer en skærm, så det behandles, som om det gør.
+	CFA4 cannot read this card’s memory size or address, so it cannot be set for AI tasks.	CFA4 kan ikke læse kortets hukommelsesstørrelse eller adresse, så det kan ikke indstilles til AI-opgaver.
+	CFA4 lists the GPUs and NPUs the system reports and changes nothing on the system; “Use for AI tasks” is a setting of CFA4 only. Every job also runs on the CPU when no accelerator can take it.	CFA4 viser de GPU'er og NPU'er, systemet rapporterer, og ændrer intet på systemet; „Brug til AI-opgaver“ er kun en indstilling i CFA4. Hvert job kører også på CPU'en, når ingen accelerator kan tage det.
+	Automatic Switching…	Automatisk skift…
+	Automatic Switching	Automatisk skift
+	Separate microphones	Separate mikrofoner
+	Transcript speakers (less accurate)	Talere fra udskriften (mindre nøjagtigt)
+	Wide camera:	Totalkamera:
+	Shortest shot (s):	Korteste indstilling (s):
+	Cut before speech (s):	Klip før tale (s):
+	Not a microphone	Ikke en mikrofon
+	No camera	Intet kamera
+	None (keep the shot)	Ingen (behold indstillingen)
+	The multi-camera source has no transcript with speakers.	Multikamerakilden har ingen udskrift med talere.
+	Starts on {camera}	Starter på {camera}
+	No cuts: nobody speaks long enough to switch.	Ingen klip: ingen taler længe nok til at skifte.
+	{n} cut(s)	{n} klip
+# AC-16 (CFA4-MAGNITUDE-RUNTIME-ADOPTION-001): translated runtime error sentences
+	The local inference runtime is not installed.	Den lokale inferenskørsel er ikke installeret.
+	The local inference runtime is not running. Turn it on first.	Den lokale inferenskørsel kører ikke. Slå den til først.
+	Confirm the expert-use warning first.	Bekræft først advarslen om ekspertbrug.
+	The inference engine did not answer or has stopped. Turn the runtime off and on again.	Inferensmotoren svarede ikke eller er stoppet. Slå kørslen fra og til igen.
+	The runtime does not support this model or this engine version.	Kørslen understøtter ikke denne model eller denne motorversion.
+	The model files are missing or have changed. Check the model in the Model Manager.	Modelfilerne mangler eller er ændret. Tjek modellen i Modelstyringen.
+	The license of this model has not been accepted yet. Accept it in the Model Manager.	Licensen til denne model er endnu ikke accepteret. Accepter den i Modelstyringen.
+	There is not enough memory, or the device is busy or unavailable. Try again later or choose a smaller model.	Der er ikke nok hukommelse, eller enheden er optaget eller utilgængelig. Prøv igen senere, eller vælg en mindre model.
+	The security policy refused the request.	Sikkerhedspolitikken afviste anmodningen.
+	The runtime could not complete the request. The details are in the diagnostics export.	Kørslen kunne ikke gennemføre anmodningen. Detaljerne står i diagnoseeksporten.
+	Arrow	Pil
+	Straight	Lige
+	Elbow	Vinklet
+	Line Width	Stregtykkelse
+	Start Cap	Startende
+	End Cap	Slutende
+	Route	Forløb
+	New Arrow	Ny pil
+	Connect Line	Forbind linje
+	Disconnect Line	Afbryd linje
+# CFA4-HUMANIZER-001
+	Accept	Accepter
+	Added: {kind} “{value}”	Tilføjet: {kind} “{value}”
+	Check rewrite	Kontrollér omskrivningen
+	Formal and informal address are mixed	Formel og uformel tiltale er blandet
+	Humanizer	Tekstmenneskeliggører
+	Long sentences: {words} words on average	Lange sætninger: {words} ord i gennemsnit
+	Missing or changed: {kind} “{value}”	Mangler eller er ændret: {kind} “{value}”
+	No style hints	Ingen stilforslag
+	Nothing protected changed	Intet beskyttet er ændret
+	Number	Tal
+	Original	Originaltekst
+	Pasted text	Indsat tekst
+	Protected content	Beskyttet indhold
+	Quotation	Citat
+	Rewrite	Omskrivning
+	Rewrite applied	Omskrivningen er anvendt
+	Stock phrase: “{phrase}”	Fortærsket vending: “{phrase}”
+	Style hints	Stilforslag
+	Term	Fagterm
+	Text to Speech script	Manuskript til tekst til tale
+	Tidy up	Ryd op
+	{count} sentences start with “{word}”	{count} sætninger begynder med “{word}”
+	Blocked: not permitted	Blokeret: ikke tilladt
+	Blocked: worker missing	Blokeret: arbejdsproces mangler
+	Compress	Komprimér
+	Compression job {job} started	Komprimeringsjob {job} er startet
+	GPU features, comma separated	GPU-funktioner, adskilt med komma
+	Manifest file	Manifestfil
+	Missing GPU features: {features}	Manglende GPU-funktioner: {features}
+	Not valid: {count} problems	Ugyldig: {count} problemer
+	Other	Andet
+	Scratch directory	Midlertidig mappe
+	Source files, comma separated	Kildefiler, adskilt med komma
+	Store directory	Lagermappe
+	Supported	Understøttet
+	Supported with limitations	Understøttet med begrænsninger
+	Template manifest	Skabelonmanifest
+	Texture Compression…	Teksturkomprimering…
+	Valid: {files} files checked	Gyldig: {files} filer kontrolleret
+	H.266/VVC software encoding (VVenC)	H.266/VVC-softwarekodning (VVenC)
+	Import notes	Noter om import
+	Export notes	Noter om eksport
+	Caption files	Undertekstfiler
+	No camera parallax: using the Subspace Warp	Ingen kameraparallakse: Subspace Warp bruges
+	No camera pose found: using the Subspace Warp	Ingen kameraposition fundet: Subspace Warp bruges
+	Shows the 3-D Camera effect that was rendered last.	Viser den 3D-kameraeffekt, der blev gengivet senest.
+	Do not change	Ændr ikke
+# CFA4-DCP-VALIDATION-001 DCP-33 (KDM in the Qt panel)
+	KDM…	KDM…
+	Target certificate…	Målcertifikat…
+	Choose the KDM files	Vælg KDM-filerne
+	KDM files (*.xml);;All files (*)	KDM-filer (*.xml);;Alle filer (*)
+	Choose the target device certificate	Vælg målenhedens certifikat
+	Certificates (*.pem *.crt *.cer *.der);;All files (*)	Certifikater (*.pem *.crt *.cer *.der);;Alle filer (*)
+	No KDM selected	Ingen KDM valgt
+	KDM files: {n}	KDM-filer: {n}
+	Target certificate: {name}	Målcertifikat: {name}
+	KDM checks	KDM-kontroller
+	All KDMs	Alle KDM'er
+	Choose Instrument…	Vælg instrument…
+	Built-in synthesizer	Indbygget synthesizer
+	Preset number	Forindstillingens nummer
+	Render Audio…	Gengiv lyd…
+	Export PDF…	Eksportér PDF…
+	Instrument files	Instrumentfiler
+	PDF saved: {path}	PDF gemt: {path}
+	Could not write the PDF file.	PDF-filen kunne ikke skrives.
+	Time (s)	Tid (s)
+	Musical Note	Node
+	Key Velocity	Anslagsstyrke
+	Controller	Kontrolenhed
+	Pitch Bend	Tonehøjdebøjning
+	Aftertouch	Efteranslag
+	Controller number	Controllernummer
+	Delete Event	Slet hændelse
+	Humanize	Menneskeliggør
+	Event List	Hændelsesliste
+	Record MIDI	Optag MIDI
+	Stop Recording	Stop optagelse
+	Bar number	Taktnummer
+	Beat number	Slagnummer
+	Add at Playhead	Tilføj ved afspilningshovedet
+	Move to Playhead	Flyt til afspilningshovedet
+	Remove Hit Point	Fjern synkpunkt
+	Align Tempo	Tilpas tempo
+	Bar {bar}, beat {beat}: {seconds} s	Takt {bar}, slag {beat}: {seconds} s
+	Explainers	Forklaringer
+	Explainer – Process	Forklaring – proces
+	Explainer – Comparison	Forklaring – sammenligning
+	Explainer – Timeline	Forklaring – tidslinje
+	Explainer – Big Number	Forklaring – stort tal
+	Explainer – List	Forklaring – liste
+	Explainer – Architecture	Forklaring – arkitektur
+	Three to six steps joined by arrows.	Tre til seks trin forbundet med pile.
+	Two sides with a heading and three points each.	To sider med en overskrift og tre punkter hver.
+	Up to five dated events down a line.	Op til fem daterede begivenheder langs en linje.
+	A large figure with a heading and an explanation.	Et stort tal med en overskrift og en forklaring.
+	Up to five points that can appear one by one.	Op til fem punkter, der kan dukke op et ad gangen.
+	Four boxes joined by connectors that follow them.	Fire bokse forbundet med forbindelseslinjer, der følger dem.
+	Step {n}	Trin {n}
+	Show Step {n}	Vis trin {n}
+	Event {n}	Begivenhed {n}
+	Show Event {n}	Vis begivenhed {n}
+	Point {n}	Punkt {n}
+	Show Point {n}	Vis punkt {n}
+	Box {n}	Boks {n}
+	Show Box {n}	Vis boks {n}
+	Left Heading	Venstre overskrift
+	Right Heading	Højre overskrift
+	Left Point {n}	Venstre punkt {n}
+	Right Point {n}	Højre punkt {n}
+	Number Color	Tallets farve
+	Caption	Billedtekst
+	Import layered image	Importér billede med lag
+	{name} has several layers. How should it be imported?	{name} har flere lag. Hvordan skal den importeres?
+	As layers	Som lag
+	Spatial Analysis	Rumlig analyse
+	Objects	Objekter
+	Motion and Events	Bevægelse og hændelser
+	Object Boxes	Objektrammer
+	There are no tracked objects in this project.	Der er ingen sporede objekter i dette projekt.
+	No class	Ingen klasse
+	Zones	Zoner
+	Draw Zone	Tegn zone
+	Draw Line	Tegn linje
+	Click the corners on the Program monitor. Enter closes the zone, Esc cancels.	Klik på hjørnerne i programmonitoren. Enter lukker zonen, Esc annullerer.
+	Click the two ends on the Program monitor. Esc cancels.	Klik på de to ender i programmonitoren. Esc annullerer.
+	Shortest stay that is listed	Korteste ophold, der vises
+	Enters	Går ind
+	Leaves	Går ud
+	Stays	Bliver
+	Crosses	Krydser
+	The sequence changed since this analysis. Analyze again.	Sekvensen er ændret siden denne analyse. Analysér igen.
+	Set Zone	Indstil zone
+	Remove Zone	Fjern zone
+	List Zones	Vis zoner på liste
+	Set Spatial Overlay	Indstil rumligt overlejringslag
+	Add Zone	Tilføj zone
+	Change Zone	Skift zone
+	DVD titles	DVD-titler
+	Tick the sequences to write as further titles of the DVD	Afkryds de sekvenser, der skal skrives som yderligere titler på dvd'en
+	HDR Vivid Analysis…	HDR Vivid-analyse…
+	HDR Vivid Analysis	HDR Vivid-analyse
+	Sidecar file:	Ledsagefil:
+	Frames to average:	Billeder til gennemsnit:
+	An HDR picture track file and its composition signal HDR the same way (DCI HDR Addendum 1.2.2 section 7.2)	En HDR-billedsporfil og dens komposition signalerer HDR på samme måde (DCI HDR Addendum 1.2.2, afsnit 7.2)
+	An HDR picture keeps the edit rates, size and codestream sizes of the DCI HDR Addendum 1.2.2 (tables 2, 3 and 5)	Et HDR-billede overholder billedhastigheder, størrelse og kodestrømstørrelser i DCI HDR Addendum 1.2.2 (tabel 2, 3 og 5)
+	A P-HFR picture track file (ISDCF 2012) is recognised and its rates are checked; it is not written	En P-HFR-billedsporfil (ISDCF 2012) genkendes, og dens hastigheder kontrolleres; den skrives ikke
+	Relations	Relationer
+	Trajectories	Bevægelsesbaner
+	Appears	Dukker op
+	Disappears	Forsvinder
+	Stops	Standser
+	Gets closer to	Nærmer sig
+	Stands still	Står stille
+	Moves steadily	Bevæger sig jævnt
+	Speeds up	Sætter farten op
+	Slows down	Sætter farten ned
+	Turns	Drejer
+	Left of	Til venstre for
+	Right of	Til højre for
+	Overlaps	Overlapper
+	Moves away from	Fjerner sig fra
+	Add Markers	Tilføj markører
+	These may be the same object, hidden for a while:	Det kan være det samme objekt, der var skjult et stykke tid:
+	Join Objects	Saml objekter
+	Motion on the picture: the movement of the camera is included.	Bevægelse i billedet: kameraets bevægelse er medregnet.
+	Too many objects to compare with each other. Analyze fewer at once.	Der er for mange objekter at sammenligne. Analysér færre ad gangen.
+	Analyze the tracked objects to see results here.	Analysér de sporede objekter for at se resultater her.
+	Nothing was found.	Intet fundet.
+	{shown} of {total} results	{shown} af {total} resultater
+	Analyze Tracked Objects	Analysér sporede objekter
+	Spatial Analysis Results	Resultater af rumlig analyse
+	Apply Spatial Findings	Anvend rumlige resultater
+	Add Spatial Markers	Tilføj rumlige markører
+# VVC-07d: the restricted codecs package in Settings ▸ Media Backends (CFA4-VVC-PLAN-001, 14.1)
+	H.266/VVC decoding (VVdeC)	H.266/VVC-afkodning (VVdeC)
+	H.266/VVC decoding (separate process)	H.266/VVC-afkodning (separat proces)
+	The installed restricted codecs package ({extras}) does not match CFA4 ({base}). Update both together: {command}	Den installerede pakke med begrænsede codecs ({extras}) passer ikke til CFA4 ({base}). Opdater begge sammen: {command}
+	Narration script	Speakermanuskript
+	Plan delivery	Planlæg fremførelsen
+	Phrase	Sætningsled
+	Length scale	Længdefaktor
+	Pause in milliseconds	Pause (ms)
+	Pronunciations, one per line: written = spoken	Udtaler, én pr. linje: skrevet = udtalt
+	Target length (seconds)	Mållængde (sekunder)
+	Fit length	Tilpas længden
+	Save take	Gem take
+	Send to Text to Speech	Send til Tekst til tale
+	The length fits	Længden passer
+	Tempo adjusted to the length	Tempoet er tilpasset længden
+	A shorter text is needed	Der kræves en kortere tekst
+	A longer text is needed	Der kræves en længere tekst
+	Length scale and pause must be numbers	Længdefaktor og pause skal være tal
+	{verdict}: {seconds} seconds	{verdict}: {seconds} s
+	Saved take {n}	Take {n}
+	Sign language video is on channel 15 with the SLVS label, a valid block header and the Sign Language Video metadata of the composition (RDD 52 section 10.3.3 and Annex A, ISDCF Doc 13)	Tegnsprogsvideo ligger på kanal 15 med SLVS-etiketten, en gyldig blokhoved og kompositionens metadata Sign Language Video (RDD 52 afsnit 10.3.3 og bilag A, ISDCF Doc 13)
+	3D Reconstruction	3D-rekonstruktion
+	Check Dataset…	Kontrollér datasæt…
+	Choose the folder of a COLMAP dataset.	Vælg mappen med et COLMAP-datasæt.
+	Starting a reconstruction is not available yet.	Det er endnu ikke muligt at starte en rekonstruktion.
+	Import Result…	Importér resultat…
+	There are no reconstructions in this project.	Der er ingen rekonstruktioner i dette projekt.
+	There is no 3D preview yet.	Der er endnu ingen 3D-forhåndsvisning.
+	COLMAP dataset folder	Mappe med COLMAP-datasæt
+	Reconstruction result folder	Mappe med rekonstruktionsresultat
+	{images} images, {cameras} cameras, {points} points	{images} billeder, {cameras} kameraer, {points} punkter
+	Expected time: not measured	Forventet tid: ikke målt
+	Gaussian points: {n}	Gaussiske punkter: {n}
+	Files are missing	Der mangler filer
+	The size of the scene is not known.	Scenens størrelse er ikke kendt.
+	Check Reconstruction Dataset	Kontrollér rekonstruktionsdatasæt
+	Import Reconstruction	Importér rekonstruktion
+	List Reconstructions	Vis rekonstruktioner
+# CFA4-FFMPEG-9.1-001 P7 (R15): the texts of the launcher entries, the software-centre metadata and the polkit prompt (packaging/linux/l10n_entries.py)
+	Video Editor	Videoeditor
+	Linux video editor under development	Videoeditor til Linux under udvikling
+	video;editor;film;timeline;color;grading;nle;	video;editor;film;tidslinje;farve;gradering;nle;
+	short;vertical;reels;shorts;tiktok;clip;video;	kort;lodret;reels;shorts;tiktok;klip;video;
+	video;video editor;timeline;color grading;nle;	video;videoeditor;tidslinje;farvegradering;nle;
+	CFA4 is a native video editor under development for Ubuntu 26.04 on AMD64 systems. It provides a timeline editing interface, local media import and export, and tools for working with picture and sound. The application is developed separately from its upstream parent, and this development build is not yet approved for general release.	CFA4 er en indbygget videoeditor under udvikling til Ubuntu 26.04 på AMD64-systemer. Den har en tidslinjebaseret redigeringsflade, lokal import og eksport af medier og værktøjer til arbejde med billede og lyd. Programmet udvikles adskilt fra sit oprindelige projekt, og denne udviklingsversion er endnu ikke godkendt til almindelig udgivelse.
+	Change system settings for CFA4 (GPU access, VA-API drivers, the udev rule of control surface decks, optional encrypted secret vault, the PostgreSQL server of the task queue and the AI features)	Ændring af systemindstillinger for CFA4 (GPU-adgang, VA-API-drivere, udev-reglen til kontrolpaneler, valgfrit krypteret hemmelighedsvalv, PostgreSQL-serveren til opgavekøen og AI-funktionerne)
+	CFA4 needs your password to apply the change you approved	CFA4 skal bruge din adgangskode for at gennemføre den ændring, du har godkendt
+	CFA4 Quick Clip	CFA4 Hurtigklip
+# CFA4-VFX-001 E5a: particle air resistance (machine translation, not reviewed by a native speaker)
+	Air Resistance	Luftmodstand
+	Check narration	Kontrollér fortællingen
+	The sequence has no narration clips	Sekvensen har ingen fortælleklip
+	Narration {n}	Fortælling {n}
+	Partly	Delvist
+	Differs	Afviger
+	Cannot be checked	Kan ikke kontrolleres
+	Captions and speech	Undertekster og tale
+	Speech length	Talens længde
+	Protected content in the audio	Beskyttet indhold i lyden
+	Character voice	Figurens stemme
+	Audio and picture offset	Forskydning mellem lyd og billede
+	The voice gave no word times	Stemmen gav ingen ordtider
+	There are no captions over the narration	Der er ingen undertekster over fortællingen
+	The captions and the speech say different words	Underteksterne og talen siger forskellige ord
+	A caption starts more than 200 ms from its speech	En undertekst begynder mere end 200 ms fra talen
+	The captions follow the speech	Underteksterne følger talen
+	The speech is within 5% of the target length	Talen er inden for 5 % af mållængden
+	The speech misses the target length by more than 5%	Talen afviger mere end 5 % fra mållængden
+	No target length was given	Der er ikke angivet en mållængde
+	The narration audio has no transcript	Fortællingens lyd har ingen udskrift
+	Some protected content was not recognised in the audio	Noget beskyttet indhold blev ikke genkendt i lyden
+	The protected content is recognised in the audio	Det beskyttede indhold genkendes i lyden
+	There are no character voice profiles	Der er ingen stemmeprofiler for figurer
+	Audio and picture offset needs a person to review it	Forskydningen mellem lyd og billede skal vurderes af et menneske
+	Explanation	Forklaring
+
+# CFA4-THREEJS-PLAN-001 G2: scene3d command labels
+	3D Scene Snapshot	Øjebliksbillede af 3D-scene
+	Evaluate 3D Scene	Evaluer 3D-scene
+	Set Virtual Camera	Angiv virtuelt kamera
+	Remove Virtual Camera	Fjern virtuelt kamera
+	Set 3D Light	Angiv 3D-lys
+	Remove 3D Light	Fjern 3D-lys
+	Set 3D Scene Node	Angiv 3D-scenenode
+	Remove 3D Scene Node	Fjern 3D-scenenode
+	Add 3D Animation Track	Tilføj 3D-animationsspor
+	Set 3D Keyframe	Angiv 3D-nøglebillede
+	Remove 3D Keyframe	Fjern 3D-nøglebillede
+	Set 3D Viewport State	Angiv 3D-visningsvinduets tilstand
+	Set 3D Selection	Angiv 3D-markering
+# CFA4-VFX-001 E5b: particle floor collision (machine translation, not reviewed by a native speaker)
+	Collide with Floor	Kollider med gulv
+	Floor Position	Gulvets position
+	Bounciness	Elasticitet
+	Friction	Friktion
+	This camera has no permanent identifier; its device number can change.	Dette kamera har ingen permanent identifikator; enhedsnummeret kan ændre sig.
+# CFA4-VFX-001 E9: Minimax effect (machine translation, not reviewed by a native speaker)
+	Minimax	Minimax
+	Minimum then Maximum	Minimum derefter maksimum
+	Maximum then Minimum	Maksimum derefter minimum
+	Color and Alpha	Farve og alfa
+	Picture (lip sync)	Billede (læbesynk)
+	Lip sync is not available yet	Læbesynkronisering er ikke tilgængelig endnu
+	AI service: compute capability {version}	AI-tjeneste: beregningsevne {version}
+	Activate Skill	Aktivér skill
+	Deactivate Skill	Deaktivér skill
+	Delete Skill	Slet skill
+	Evaluate Skill Gate	Evaluer skillens kvalitetsport
+	Import Skill…	Importér skill…
+	Install Skill into Harness	Installér skill i harness
+	Uninstall Skill from Harness	Afinstallér skill fra harness
+	List Skills	Vis skills
+	Quarantine Skill	Sæt skill i karantæne
+	Release Skill from Quarantine	Frigiv skill fra karantæne
+	Scan Skill for Security Issues	Scan skill for sikkerhedsproblemer
+	Skill Report	Skill-rapport
+	Skill State	Skill-status
+	Validate Skill	Valider skill
+	Quarantined	I karantæne
+skills.error	AUDIT_UNAVAILABLE	Revisionsloggen kan ikke skrives til, så handlingen kan ikke udføres.
+skills.error	SCANNER_MISSING	Sikkerhedsscanneren er ikke installeret; kontrollen blev ikke kørt.
+skills.error	SKILLQA_BAD_ARGUMENTS	Ugyldige parametre.
+skills.error	SKILLQA_INTERNAL	Intern fejl i skillkontrollen.
+skills.error	SKILLQA_OUTPUT_INVALID	Skillkontrollens output er ugyldigt og accepteres ikke.
+skills.error	SKILLQA_POLICY_INVALID	Kvalitetsportens regelfil er ugyldig.
+skills.error	SKILLQA_REVIEW_INVALID	Gennemgangscertifikatet er ugyldigt.
+skills.error	SKILLQA_TIMEOUT	Skillkontrollen overskred tidsgrænsen.
+skills.error	SKILL_AMBIGUOUS_ID	Id'et passer til flere skills; angiv mere af det.
+skills.error	SKILL_BAD_TRANSITION	Handlingen er ikke tilladt fra den aktuelle tilstand.
+skills.error	SKILL_BLOCKED	Kvalitetsporten har blokeret skillen; den kan ikke aktiveres.
+skills.error	SKILL_CONFIRM_REQUIRED	Handlingen kræver udtrykkelig bekræftelse.
+skills.error	SKILL_INVALID_ARCHIVE	Skillpakken er ugyldig eller ulæselig.
+skills.error	SKILL_IO_ERROR	Filhandling mislykkedes under håndtering af skillen.
+skills.error	SKILL_LIMIT_EXCEEDED	Skillen overskrider den tilladte størrelse eller det tilladte antal filer.
+skills.error	SKILL_NOT_FOUND	Skillen blev ikke fundet.
+skills.error	SKILL_PATH_ESCAPE	Skillen ville forlade sin egen mappe (forbudt sti eller symbolsk link).
+skills.error	SKILL_UNKNOWN_ID	Der er ingen skill med det id i registret.
+	Files	Filer
+	Validated	Valideret
+	Reviewed	Gennemgået
+	Review queue	Gennemgangskø
+	Released	Frigivet
+	Skill Manager	Skillhåndtering
+	Import File…	Importér fil…
+	Import Folder…	Importér mappe…
+	Finding	Fund
+	Harness	Harness
+	Uninstall…	Afinstaller…
+	Installs	Installationer
+	Scan	Scan
+	Evaluate gate	Vurder kvalitetsporten
+	Deactivate	Deaktiver
+	Quarantine…	Sæt i karantæne…
+	Activate…	Aktivér…
+	Release…	Frigiv…
+	Release this skill from quarantine?	Frigiv denne skill fra karantænen?
+	Delete this skill and its reports? This cannot be undone.	Slet denne skill og dens rapporter? Det kan ikke fortrydes.
+	Working…	Arbejder…
+	No skills. Import a skill file or folder.	Ingen skills. Importér en skillfil eller -mappe.
+	The report shows the skill as it was when the report was made; evaluating the gate makes a new one.	Rapporten viser skillen, som den var, da rapporten blev lavet; en vurdering af porten laver en ny.
+	Changes since the previous version:	Ændringer siden forrige version:
+	Allowed tools	Tilladte værktøjer
+	Reason for quarantine:	Årsag til karantæne:
+	The gate did not pass. Give the reason for overriding it:	Porten blev ikke bestået. Angiv årsagen til at tilsidesætte den:
+	Activate this skill?	Aktivér denne skill?
+	User folder	Brugermappe
+	Project folder	Projektmappe
+	Install for Claude Code into:	Installer til Claude Code i:
+	Skill Manager…	Skillhåndtering…
+skills.error	INSTALL_NOT_APPROVED	Skillen bestod ikke kvalitetsporten og kan ikke installeres.
+skills.error	INSTALL_TARGET_UNSUPPORTED	Denne harness har ingen testet installationssti; kun Claude Codes skillmappe understøttes.
+skills.error	INSTALL_EXISTS	En skill med det navn er allerede installeret; den overskrives kun efter udtrykkeligt ønske.
+skills.error	INSTALL_PATH_ESCAPE	Installationsmålet ville ligge uden for den tilladte skillmappe.
+skills.error	INSTALL_HASH_MISMATCH	Indholdet afviger fra den kontrollerede tilstand, handlingen blev stoppet.
+skills.error	UNINSTALL_NOT_OURS	CFA4 har ikke installeret denne skill og fjerner den derfor ikke.
+skills.error	SKILL_INSTALL_LEFT_BEHIND	En installeret kopi er blevet, fordi den er ændret eller ikke kan fjernes. Kontrollér manuelt.
+skills.error	SKILL_STILL_INSTALLED	Skillen er stadig installeret og kan ikke slettes. Afinstaller, deaktiver eller sæt i karantæne først.
+skills.install	Dry run: would install the skill {name} into {target} ({count} files, {bytes} bytes). Nothing was written.	Prøvekørsel: skill {name} ville blive installeret i {target} ({count} filer, {bytes} byte). Intet blev skrevet.
+skills.install	Dry run: a skill already exists at {target}; it is replaced only on explicit request.	Prøvekørsel: der findes allerede en skill i {target}; den erstattes kun efter udtrykkeligt ønske.
+skills.install	Install the skill {name} into {target}?	Installer skill {name} i {target}?
+skills.install	Installed the skill {name} into {target}.	Skill {name} installeret i {target}.
+skills.install	Dry run: would remove the skill {name} from {target}. Nothing was written.	Prøvekørsel: skill {name} ville blive fjernet fra {target}. Intet blev skrevet.
+skills.install	Remove the skill {name} from {target}?	Fjern skill {name} fra {target}?
+skills.install	Removed the skill {name} from {target}.	Skill {name} fjernet fra {target}.
+	Coverage	Dækning
+	Exact name	Nøjagtigt navn
+	New executables	Nye eksekverbare filer
+	Origin	Oprindelse
+	Policy version	Regelversion
+	Quality gate	Kvalitetsport
+# CFA4-BUI-ADAPTATION-001 N2: number field menu (machine translation, not reviewed by a native speaker)
+	Edit Value	Rediger værdi
+	Steps waiting for approval: {steps}	Trin, der venter på godkendelse: {steps}
+	Local AI Servers	Lokale AI-servere
+	Mark a server only if it runs its models on this computer. CFA4 cannot check this, and text you send to it goes there.	Markér kun en server, hvis den kører sine modeller på denne computer. CFA4 kan ikke kontrollere det, og tekst, du sender til den, havner dér.
+	Models: {list}	Modeller: {list}
+	No local server found.	Der blev ikke fundet nogen lokal server.
+	Only an address on this computer is accepted, for example http://127.0.0.1:11434	Kun en adresse på denne computer accepteres, for eksempel http://127.0.0.1:11434
+	Runs on this computer	Kører på denne computer
+	Search for Local Servers	Søg efter lokale servere
+	Show Models	Vis modeller
+	The program that talks to AI servers is not installed.	Programmet, der kommunikerer med AI-servere, er ikke installeret.
+	The request to the AI server failed.	Anmodningen til AI-serveren mislykkedes.
+	The server asks for a key, which is not supported yet.	Serveren beder om en nøgle, hvilket ikke understøttes endnu.
+	The server does not answer.	Serveren svarer ikke.
+	{model} (runs in a cloud)	{model} (kører i en sky)

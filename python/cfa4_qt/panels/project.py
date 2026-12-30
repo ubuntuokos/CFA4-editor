@@ -64,7 +64,6 @@ from PySide6.QtWidgets import (
     QPushButton,
     QScrollArea,
     QSlider,
-    QSpinBox,
     QStackedWidget,
     QStyle,
     QStyledItemDelegate,
@@ -87,6 +86,7 @@ from .media_browser import FILES_MIME, dropped_files
 from .monitor_view import SOURCE_MIME
 from .timeline import ITEM_MIME, LABEL_COLORS
 from .timeline_media import TimelineMedia
+from ..interaction.spin import CalcSpinBox
 
 ITEM_ROLE = Qt.ItemDataRole.UserRole
 BIN_ROLE = Qt.ItemDataRole.UserRole + 1
@@ -1561,8 +1561,8 @@ class BinView(QWidget):
         else:
             header.setSortIndicator(-1, Qt.SortOrder.AscendingOrder)
         thumbs = bool(self.panel.view.get("thumbnails")) and not self.data.get("fallback")
-        row_h = int(max(44, self.font_points * 3.6)) if thumbs else 0
-        tree.setIconSize(QSize(int(row_h * 16 / 9), row_h) if thumbs else QSize(36, 16))
+        row_h = int(max(scale.px(44), self.font_points * 3.6)) if thumbs else 0
+        tree.setIconSize(QSize(int(row_h * 16 / 9), row_h) if thumbs else QSize(scale.px(36), scale.px(16)))
         parents: list[QTreeWidgetItem] = []
         reselect: list[QTreeWidgetItem] = []
         for row in rows:
@@ -2123,11 +2123,11 @@ class FreeformOptionsDialog(QDialog):
             v = opts.get(key)
             return float(v) if isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v) else default
 
-        self.grid = QSpinBox(self)
+        self.grid = CalcSpinBox(self)
         self.grid.setObjectName("project.freeformOptions.grid")
         self.grid.setRange(*self.RANGES["grid"])
         self.grid.setValue(int(min(200, max(4, num("grid", 20)))))
-        self.card = QSpinBox(self)
+        self.card = CalcSpinBox(self)
         self.card.setObjectName("project.freeformOptions.cardSize")
         self.card.setRange(*self.RANGES["cardSize"])
         self.card.setValue(int(min(480, max(48, num("cardSize", 128)))))

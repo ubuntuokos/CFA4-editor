@@ -15,6 +15,11 @@ exclude = [
     "vendor/cfa4-ai/cfa4-ai-jobs",
     "vendor/cfa4-ai/cfa4-ai-runtime-api",
     "vendor/cfa4-ai/cfa4-spatial-model",
+    "vendor/cfa4-ai/cfa4-spatial",
+    "vendor/cfa4-ai/cfa4-recon",
+    "vendor/cfa4-ai/cfa4-runtime-supervisor",
+    "vendor/cfa4-ai/cfa4-provider",
+    "vendor/cfa4-ai/cfa4-provider-host",
 ]
 
 [workspace.package]
@@ -34,6 +39,7 @@ cfa4-tasks = { path = "crates/tasks" }
 cfa4-store = { path = "crates/store" }
 cfa4-plan-review = { path = "crates/plan-review" }
 cfa4-audit = { path = "crates/audit" }
+cfa4-assurance = { path = "crates/assurance" }
 cfa4-adapters = { path = "crates/adapters" }
 cfa4-geom = { path = "crates/geom" }
 cfa4-motion = { path = "crates/motion" }
@@ -170,6 +176,7 @@ cfa4-preview = { path = "crates/preview" }
 cfa4-edit = { path = "crates/edit" }
 cfa4-interchange = { path = "crates/interchange" }
 cfa4-text = { path = "crates/text" }
+cfa4-lineart = { path = "crates/lineart" }
 cfa4-captions = { path = "crates/captions" }
 cfa4-credits = { path = "crates/credits" }
 cfa4-live = { path = "crates/live" }
@@ -178,7 +185,9 @@ cfa4-face = { path = "crates/face" }
 cfa4-ai-workers = { path = "crates/ai-workers" }
 # CFA4-sdk worker protocol, vendored snapshot (vendor/cfa4-sdk/cfa4-ai-protocol/SOURCE_MANIFEST.json)
 cfa4-ai-protocol = { version = "0.2.0", path = "vendor/cfa4-sdk/cfa4-ai-protocol" }
+cfa4-ai-runtime = { path = "crates/ai-runtime" }
 cfa4-tts = { path = "crates/tts" }
+cfa4-humanize = { path = "crates/humanize" }
 cfa4-tts-text = { path = "crates/tts-text" }
 cfa4-hte = { path = "crates/hte" }
 cfa4-render = { path = "crates/render" }
@@ -189,6 +198,7 @@ cfa4-mi = { path = "crates/mi" }
 cfa4-recipe = { path = "crates/recipe" }
 cfa4-style = { path = "crates/style" }
 cfa4-sfx = { path = "crates/sfx" }
+cfa4-skills = { path = "crates/skills" }
 cfa4-gate = { path = "crates/gate" }
 cfa4-pack = { path = "crates/pack" }
 cfa4-ctx = { path = "crates/ctx" }
@@ -213,6 +223,7 @@ rusty_ffmpeg = { version = "0.18.1", path = "vendor/ffmpeg-bindings/rusty_ffmpeg
 cfa4-metrics = { path = "crates/metrics" }
 cfa4-sandbox = { path = "crates/sandbox" }
 cfa4-media-host-client = { path = "crates/media-host" }
+cfa4-plugin-host-client = { path = "crates/plugin-host-client", version = "0.10.0" }
 cfa4-media-ops = { path = "crates/media-ops" }
 cfa4-vdb = { path = "crates/vdb" }
 cfa4-usd-probe = { path = "crates/usd-probe" }
@@ -269,6 +280,11 @@ cfa4-ai-jobs = { version = "0.10.0", path = "vendor/cfa4-ai/cfa4-ai-jobs" }
 cfa4-ai-runtime-api = { version = "0.10.0", path = "vendor/cfa4-ai/cfa4-ai-runtime-api" }
 # the spatial data contract (CFA4-SPATIAL-MOTION-INTELLIGENCE-001), vendored the same way
 cfa4-spatial-model = { version = "0.10.0", path = "vendor/cfa4-ai/cfa4-spatial-model" }
+cfa4-spatial = { version = "0.10.0", path = "vendor/cfa4-ai/cfa4-spatial" }
+cfa4-recon = { version = "0.10.0", path = "vendor/cfa4-ai/cfa4-recon" }
+cfa4-runtime-supervisor = { version = "0.10.0", path = "vendor/cfa4-ai/cfa4-runtime-supervisor" }
+cfa4-provider = { version = "0.10.0", path = "vendor/cfa4-ai/cfa4-provider" }
+cfa4-provider-host = { version = "0.10.0", path = "vendor/cfa4-ai/cfa4-provider-host" }
 
 [workspace.lints.rust]
 unsafe_code = "forbid"

@@ -1,0 +1,3 @@
+# Required interface strings of CFA4-AMPERITE-INTEGRATION-001 (plan 3.6, SZ2).
+# One American-English source string per line; every key has an entry in all full catalogs.
+AI service: compute capability {version}

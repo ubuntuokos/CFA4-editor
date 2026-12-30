@@ -6529,6 +6529,14 @@ export.summary	Low	төмен
 	No changes	Өзгеріс жоқ
 	The project changed; this plan was not applied.	Жоба өзгерді; бұл жоспар қолданылмады.
 	H.266 (VVC)	H.266 (VVC)
+	Device choice	Құрылғыны таңдау
+	Preview and compositing	Алдын ала қарау және композиция
+	CPU only	Тек CPU
+	Allow vendor-specific backends (such as NVIDIA's decoder)	Өндірушіге тән бэкендтерге рұқсат беру (мысалы, NVIDIA декодері)
+	Reset to Automatic	Автоматты күйге қайтару
+	A change applies after CFA4 restarts.	Өзгеріс CFA4 қайта іске қосылғаннан кейін қолданылады.
+	The saved choices cannot be used: {warning}	Сақталған таңдауды пайдалану мүмкін емес: {warning}
+	The choice was not saved: {error}	Таңдау сақталмады: {error}
 	Add 3D Light	3D жарықты қосу
 	Add 3D Scene Node	3D сахна түйінін қосу
 	Add Virtual Camera	Виртуалды камераны қосу
@@ -7027,6 +7035,15 @@ export.summary	Low	төмен
 	Check error	Тексеру қатесі
 	The report was saved.	Есеп сақталды.
 	Bank {bank} of {banks}	Банк {bank} / {banks}
+	Show the timecode on the device display	Уақыт кодын құрылғы дисплейінде көрсету
+	This profile does not say how to show a timecode, so the switch has no effect.	Бұл профильде уақыт кодын қалай көрсету керектігі көрсетілмеген, сондықтан ауыстырғыштың әсері жоқ.
+	The template must start with F0, end with F7 and contain exactly one TC marker.	Үлгі F0-ден басталып, F7-мен аяқталуы және дәл бір TC белгісін қамтуы керек.
+	Digits	Цифрлар
+	OSC remote control	OSC қашықтан басқару
+	Allow other computers	Басқа компьютерлерге рұқсат беру
+	Allowed senders (one IP address per line)	Рұқсат етілген жіберушілер (әр жолға бір IP мекенжайы)
+	Other computers can control CFA4 only from the addresses listed here. Leave it off unless you trust your network.	Басқа компьютерлер CFA4-ті тек осы жерде көрсетілген мекенжайлардан басқара алады. Желіге сенбесеңіз, өшірулі қалдырыңыз.
+	OSC on {address}: {messages} messages, {rejected} rejected, {malformed} malformed	OSC {address} мекенжайында: {messages} хабар, {rejected} қабылданбады, {malformed} бүлінген
 	This codec cannot go into the chosen container.	Бұл кодекті таңдалған контейнерге салу мүмкін емес.
 	This container is not supported for copying.	Бұл контейнер көшіру үшін қолдау таппайды.
 	This cut point cannot be copied without re-encoding.	Бұл қию нүктесін қайта кодтаусыз көшіру мүмкін емес.
@@ -7101,6 +7118,7 @@ export.summary	Low	төмен
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Жүйе хабарлаған камералар мен түсіру карталары және қосылған камера карталары. CFA4 мұнда ештеңе жазбайды.
 	Build Explainer Video	Түсіндірме бейне жасау
 	Update Explainer Video	Түсіндірме бейнені жаңарту
+	Cancel Explainer Video	Түсіндірме бейнеден бас тарту
 	Explainer Build	Түсіндірме бейне жасау
 	Explainer Update	Түсіндірме бейнені жаңарту
 	Explainer Script	Түсіндірме бейне сценарийі
@@ -7126,3 +7144,461 @@ export.summary	Low	төмен
 	The studio {name} could not be loaded: {error}	{name} студиясын жүктеу мүмкін болмады: {error}
 	Audio Input	Аудио кіріс
 	Audio Output	Аудио шығыс
+# DCP validation: the KDM rules (CFA4-DCP-VALIDATION-001 20, DCP-32)
+	The KDM is well-formed and names a composition, a validity window and keys (ST 430-1 section 6.3)	KDM дұрыс құрылған және композицияны, жарамдылық мерзімін және кілттерді көрсетеді (ST 430-1 бөлім 6.3)
+	The KDM signature verifies and covers both authenticated parts (ST 430-1 section 8, ST 430-3)	KDM қолтаңбасы расталады және екі аутентификацияланған бөлікті де қамтиды (ST 430-1 бөлім 8, ST 430-3)
+	The KDM validity window contains the time of the check (ST 430-1 sections 6.3.7 and 6.3.8)	KDM жарамдылық мерзімі тексеру сәтін қамтиды (ST 430-1 бөлімдер 6.3.7 және 6.3.8)
+	The KDM is for a composition of the package (ST 430-1 section 6.3.3)	KDM пакеттегі композицияға арналған (ST 430-1 бөлім 6.3.3)
+	The KDM has a key for every encrypted track file of its composition (ST 430-1 section 6.3.9)	KDM-де композицияның әрбір шифрланған трек файлына кілт бар (ST 430-1 бөлім 6.3.9)
+	The KDM recipient is the given target certificate (ST 430-1 section 6.3.2)	KDM алушысы – көрсетілген мақсатты құрылғының сертификаты (ST 430-1 бөлім 6.3.2)
+	The KDM has no key its composition does not use (ST 430-1 section 6.3.9)	KDM-де композиция қолданбайтын кілт жоқ (ST 430-1 бөлім 6.3.9)
+	KDM Delivery	KDM жеткізу
+	Layers are blended in linear light, so soft edges and half-transparent layers can differ from the drawing program. Import merged to match the file exactly.	Қабаттар сызықтық жарықта араластырылады, сондықтан жұмсақ жиектер мен жартылай мөлдір қабаттар сурет салу бағдарламасынан өзгеше болуы мүмкін. Файлға дәл сәйкес болу үшін біріктірілген күйде импорттаңыз.
+	The file stores no merged picture: it was built from the layers.	Файлда біріктірілген сурет жоқ: ол қабаттардан құрастырылды.
+	16 bits per channel were reduced to 8.	Арнаға 16 бит 8 битке дейін азайтылды.
+	Text came in as pixels and cannot be edited.	Мәтін пиксель ретінде енгізілді және оны өңдеу мүмкін емес.
+	A smart object came in as its stored pixels.	Смарт нысан сақталған пиксельдерімен енгізілді.
+	Layer effects were left out.	Қабат әсерлері қалдырылды.
+	A vector mask was left out.	Векторлық маска қалдырылды.
+	An adjustment or fill layer was left out.	Түзету немесе толтыру қабаты қалдырылды.
+	Layer data that is not understood was skipped.	Танылмаған қабат деректері өткізіп жіберілді.
+	A clipping mask was applied to the layer's transparency; moving the layer moves it away from its base.	Қию маскасы қабаттың мөлдірлігіне қолданылды; қабатты жылжытса, ол негізінен ажырайды.
+	Clipping to a group is not supported: the layer was imported unclipped.	Топқа қию қолдау таппайды: қабат қиылмай импортталды.
+	The svg:plus mode was imported as Linear Dodge (Add), which only approximates it.	svg:plus режимі Linear Dodge (Add) ретінде импортталды, бұл тек жуық мән.
+	The blend mode is not supported and was imported as Normal.	Араластыру режимі қолдау таппайды және Normal ретінде импортталды.
+	A pass-through group with less than full opacity can look different.	Толық емес мөлдірсіздігі бар өткізгіш топ басқаша көрінуі мүмкін.
+	An empty layer was left out.	Бос қабат қалдырылды.
+	Music Score	Музыкалық партитура
+	New Score	Жаңа партитура
+	Add Track	Жол қосу
+	Remove Track	Жолды өшіру
+	Piano Roll	Фортепиано орамы
+	Sheet Music	Нота жазбасы
+	Quantize	Кванттау
+	Transpose Up	Жоғары транспозициялау
+	Transpose Down	Төмен транспозициялау
+	This sequence has no score.	Бұл тізбекте партитура жоқ.
+	MIDI and MusicXML files	MIDI және MusicXML файлдары
+	Use for AI tasks	AI тапсырмаларына пайдалану
+	This card drives the display, so a large AI task can make it stutter.	Бұл карта экранды басқарады, сондықтан үлкен AI тапсырмасы кескіннің кідіруіне әкелуі мүмкін.
+	CFA4 cannot tell whether this card drives a display, so it is treated as if it did.	CFA4 бұл картаның экранды басқаратынын анықтай алмайды, сондықтан оны басқарады деп есептейді.
+	CFA4 cannot read this card’s memory size or address, so it cannot be set for AI tasks.	CFA4 бұл картаның жад көлемін немесе мекенжайын оқи алмайды, сондықтан оны AI тапсырмаларына орнату мүмкін емес.
+	CFA4 lists the GPUs and NPUs the system reports and changes nothing on the system; “Use for AI tasks” is a setting of CFA4 only. Every job also runs on the CPU when no accelerator can take it.	CFA4 жүйе хабарлайтын GPU мен NPU тізімін көрсетеді және жүйеде ештеңені өзгертпейді; «AI тапсырмаларына пайдалану» — тек CFA4 параметрі. Ешбір үдеткіш алмаса, әр тапсырма CPU-да да орындалады.
+	Automatic Switching…	Автоматты ауыстыру…
+	Automatic Switching	Автоматты ауыстыру
+	Separate microphones	Бөлек микрофондар
+	Transcript speakers (less accurate)	Транскрипттегі сөйлеушілер (дәлдігі төмен)
+	Wide camera:	Жалпы жоспар камерасы:
+	Shortest shot (s):	Ең қысқа кадр (с):
+	Cut before speech (s):	Сөз алдындағы кесу (с):
+	Not a microphone	Микрофон емес
+	No camera	Камерасыз
+	None (keep the shot)	Жоқ (кадр қалсын)
+	The multi-camera source has no transcript with speakers.	Көпкамералы дереккөзде сөйлеушілері бар транскрипт жоқ.
+	Starts on {camera}	{camera} камерасынан басталады
+	No cuts: nobody speaks long enough to switch.	Кесу жоқ: ауыстыруға жететіндей ұзақ ешкім сөйлемейді.
+	{n} cut(s)	{n} кесу
+# AC-16 (CFA4-MAGNITUDE-RUNTIME-ADOPTION-001): translated runtime error sentences
+	The local inference runtime is not installed.	Жергілікті қорытынды орындау ортасы орнатылмаған.
+	The local inference runtime is not running. Turn it on first.	Жергілікті қорытынды орындау ортасы жұмыс істеп тұрған жоқ. Алдымен оны қосыңыз.
+	Confirm the expert-use warning first.	Алдымен сарапшыларға арналған ескертуді растаңыз.
+	The inference engine did not answer or has stopped. Turn the runtime off and on again.	Қорытынды қозғалтқышы жауап бермеді немесе тоқтап қалды. Орындау ортасын өшіріп, қайта қосыңыз.
+	The runtime does not support this model or this engine version.	Орындау ортасы бұл модельді немесе қозғалтқыштың бұл нұсқасын қолдамайды.
+	The model files are missing or have changed. Check the model in the Model Manager.	Модель файлдары жоқ немесе өзгерген. Модельді Модель менеджерінде тексеріңіз.
+	The license of this model has not been accepted yet. Accept it in the Model Manager.	Бұл модельдің лицензиясы әлі қабылданбаған. Оны Модель менеджерінде қабылдаңыз.
+	There is not enough memory, or the device is busy or unavailable. Try again later or choose a smaller model.	Жады жеткіліксіз немесе құрылғы бос емес не қолжетімсіз. Кейінірек қайталап көріңіз немесе кішірек модельді таңдаңыз.
+	The security policy refused the request.	Қауіпсіздік саясаты сұрауды қабылдамады.
+	The runtime could not complete the request. The details are in the diagnostics export.	Орындау ортасы сұрауды аяқтай алмады. Мәліметтер диагностика экспортында.
+	Arrow	Көрсеткі
+	Straight	Түзу
+	Elbow	Бұрышты
+	Line Width	Сызық қалыңдығы
+	Start Cap	Бастапқы ұшы
+	End Cap	Соңғы ұшы
+	Route	Бағыт
+	New Arrow	Жаңа көрсеткі
+	Connect Line	Сызықты жалғау
+	Disconnect Line	Сызықты ажырату
+# CFA4-HUMANIZER-001
+	Accept	Қабылдау
+	Added: {kind} “{value}”	Қосылған: {kind} «{value}»
+	Check rewrite	Қайта жазылғанды тексеру
+	Formal and informal address are mixed	«Сен» мен «сіз» араласып кеткен
+	Humanizer	Мәтінді табиғиландыру
+	Long sentences: {words} words on average	Ұзын сөйлемдер: орташа есеппен {words} сөз
+	Missing or changed: {kind} “{value}”	Жоқ немесе өзгерген: {kind} «{value}»
+	No style hints	Стиль бойынша ескерту жоқ
+	Nothing protected changed	Қорғалған ештеңе өзгермеген
+	Number	Сан
+	Original	Түпнұсқа
+	Pasted text	Қойылған мәтін
+	Protected content	Қорғалған мазмұн
+	Quotation	Дәйексөз
+	Rewrite	Қайта жазылған нұсқа
+	Rewrite applied	Қайта жазылған нұсқа қолданылды
+	Stock phrase: “{phrase}”	Жаттанды тіркес: «{phrase}»
+	Style hints	Стиль ескертулері
+	Term	Термин
+	Text to Speech script	Мәтінді дыбыстау сценарийі
+	Tidy up	Ретке келтіру
+	{count} sentences start with “{word}”	{count} сөйлем «{word}» сөзінен басталады
+	Blocked: not permitted	Бұғатталған: рұқсат етілмейді
+	Blocked: worker missing	Бұғатталған: жұмыс процесі жоқ
+	Compress	Сығу
+	Compression job {job} started	{job} сығу тапсырмасы басталды
+	GPU features, comma separated	GPU мүмкіндіктері, үтірмен бөлінген
+	Manifest file	Манифест файлы
+	Missing GPU features: {features}	Жоқ GPU мүмкіндіктері: {features}
+	Not valid: {count} problems	Жарамсыз: {count} мәселе
+	Other	Басқа
+	Scratch directory	Уақытша қалта
+	Source files, comma separated	Бастапқы файлдар, үтірмен бөлінген
+	Store directory	Сақтау қалтасы
+	Supported	Қолдау көрсетіледі
+	Supported with limitations	Шектеулермен қолдау көрсетіледі
+	Template manifest	Үлгі манифесті
+	Texture Compression…	Текстураларды сығу…
+	Valid: {files} files checked	Жарамды: {files} файл тексерілді
+	H.266/VVC software encoding (VVenC)	H.266/VVC бағдарламалық кодтау (VVenC)
+	Import notes	Импорт ескертпелері
+	Export notes	Экспорт ескертпелері
+	Caption files	Субтитр файлдары
+	No camera parallax: using the Subspace Warp	Камера параллаксы жоқ: Subspace Warp қолданылады
+	No camera pose found: using the Subspace Warp	Камера қалпы табылмады: Subspace Warp қолданылады
+	Shows the 3-D Camera effect that was rendered last.	Соңғы рет рендерленген 3D камера эффектісін көрсетеді.
+	Do not change	Өзгертпеу
+# CFA4-DCP-VALIDATION-001 DCP-33 (KDM in the Qt panel)
+	KDM…	KDM…
+	Target certificate…	Мақсатты сертификат…
+	Choose the KDM files	KDM файлдарын таңдаңыз
+	KDM files (*.xml);;All files (*)	KDM файлдары (*.xml);;Барлық файлдар (*)
+	Choose the target device certificate	Мақсатты құрылғы сертификатын таңдаңыз
+	Certificates (*.pem *.crt *.cer *.der);;All files (*)	Сертификаттар (*.pem *.crt *.cer *.der);;Барлық файлдар (*)
+	No KDM selected	KDM таңдалмаған
+	KDM files: {n}	KDM файлдары: {n}
+	Target certificate: {name}	Мақсатты сертификат: {name}
+	KDM checks	KDM тексерулері
+	All KDMs	Барлық KDM
+	Choose Instrument…	Аспап…
+	Built-in synthesizer	Кіріктірілген синтезатор
+	Preset number	Пресет нөмірі
+	Render Audio…	Аудионы рендерлеу…
+	Export PDF…	PDF экспорттау…
+	Instrument files	Аспап файлдары
+	PDF saved: {path}	PDF сақталды: {path}
+	Could not write the PDF file.	PDF файлын жазу мүмкін болмады.
+	Time (s)	Уақыт (с)
+	Musical Note	Музыкалық нота
+	Key Velocity	Басу күші
+	Controller	Басқару тетігі
+	Pitch Bend	Дыбыс биіктігін ию
+	Aftertouch	Қосымша қысым
+	Controller number	Тетік нөмірі
+	Delete Event	Оқиғаны жою
+	Humanize	Адамша ету
+	Event List	Оқиғалар тізімі
+	Record MIDI	MIDI жазу
+	Stop Recording	Жазуды тоқтату
+	Bar number	Такт нөмірі
+	Beat number	Соғу нөмірі
+	Add at Playhead	Ойнату басы тұсына қосу
+	Move to Playhead	Ойнату басына жылжыту
+	Remove Hit Point	Синхрондау нүктесін жою
+	Align Tempo	Қарқынды туралау
+	Bar {bar}, beat {beat}: {seconds} s	{bar}-такт, {beat}-соғу: {seconds} с
+	Explainers	Түсіндірме
+	Explainer – Process	Түсіндірме – үдеріс
+	Explainer – Comparison	Түсіндірме – салыстыру
+	Explainer – Timeline	Түсіндірме – уақыт шкаласы
+	Explainer – Big Number	Түсіндірме – үлкен сан
+	Explainer – List	Түсіндірме – тізім
+	Explainer – Architecture	Түсіндірме – архитектура
+	Three to six steps joined by arrows.	Көрсеткілермен жалғанған үштен алтыға дейін қадам.
+	Two sides with a heading and three points each.	Әрқайсысында тақырып пен үш тармағы бар екі жақ.
+	Up to five dated events down a line.	Сызық бойындағы күні көрсетілген бес оқиғаға дейін.
+	A large figure with a heading and an explanation.	Тақырыбы мен түсіндірмесі бар үлкен сан.
+	Up to five points that can appear one by one.	Бір-бірден пайда бола алатын бес тармаққа дейін.
+	Four boxes joined by connectors that follow them.	Соңынан еретін байланыстармен жалғанған төрт жәшік.
+	Step {n}	{n}-қадам
+	Show Step {n}	{n}-қадамды көрсету
+	Event {n}	{n}-оқиға
+	Show Event {n}	{n}-оқиғаны көрсету
+	Point {n}	{n}-тармақ
+	Show Point {n}	{n}-тармақты көрсету
+	Box {n}	{n}-жәшік
+	Show Box {n}	{n}-жәшікті көрсету
+	Left Heading	Сол жақ тақырып
+	Right Heading	Оң жақ тақырып
+	Left Point {n}	Сол жақ {n}-тармақ
+	Right Point {n}	Оң жақ {n}-тармақ
+	Number Color	Сан түсі
+	Caption	Жазба
+	Import layered image	Қабатты кескінді импорттау
+	{name} has several layers. How should it be imported?	{name} файлында бірнеше қабат бар. Қалай импортталсын?
+	As layers	Қабаттар ретінде
+	Spatial Analysis	Кеңістіктік талдау
+	Objects	Нысандар
+	Motion and Events	Қозғалыс және оқиғалар
+	Object Boxes	Нысан жақтаулары
+	There are no tracked objects in this project.	Бұл жобада бақыланған нысандар жоқ.
+	No class	Сыныпсыз
+	Zones	Аймақтар
+	Draw Zone	Аймақ сызу
+	Draw Line	Сызық сызу
+	Click the corners on the Program monitor. Enter closes the zone, Esc cancels.	Бағдарлама мониторында бұрыштарды басыңыз. Enter аймақты жабады, Esc бас тартады.
+	Click the two ends on the Program monitor. Esc cancels.	Бағдарлама мониторында екі ұшын басыңыз. Esc бас тартады.
+	Shortest stay that is listed	Тізімдегі ең қысқа болу уақыты
+	Enters	Кіреді
+	Leaves	Шығады
+	Stays	Болады
+	Crosses	Кесіп өтеді
+	The sequence changed since this analysis. Analyze again.	Осы талдаудан кейін тізбек өзгерді. Қайта талдаңыз.
+	Set Zone	Аймақты орнату
+	Remove Zone	Аймақты жою
+	List Zones	Аймақтар тізімі
+	Set Spatial Overlay	Кеңістіктік қабатты орнату
+	Add Zone	Аймақ қосу
+	Change Zone	Аймақты өзгерту
+	DVD titles	DVD атаулары
+	Tick the sequences to write as further titles of the DVD	DVD-дің қосымша атаулары ретінде жазылатын тізбектерді белгілеңіз
+	HDR Vivid Analysis…	HDR Vivid талдауы…
+	HDR Vivid Analysis	HDR Vivid талдауы
+	Sidecar file:	Қосымша файл:
+	Frames to average:	Орташаланатын кадрлар:
+	An HDR picture track file and its composition signal HDR the same way (DCI HDR Addendum 1.2.2 section 7.2)	HDR кескін трегінің файлы мен оның композициясы HDR-ді бірдей тәсілмен белгілейді (DCI HDR Addendum 1.2.2, 7.2 бөлімі)
+	An HDR picture keeps the edit rates, size and codestream sizes of the DCI HDR Addendum 1.2.2 (tables 2, 3 and 5)	HDR кескіні DCI HDR Addendum 1.2.2 кадр жиіліктерін, өлшемін және код ағынының өлшемдерін сақтайды (2, 3 және 5 кестелер)
+	A P-HFR picture track file (ISDCF 2012) is recognised and its rates are checked; it is not written	P-HFR кескін трегінің файлы (ISDCF 2012) танылады, оның жиіліктері тексеріледі; ол жазылмайды
+	Relations	Қатынастар
+	Trajectories	Қозғалыс жолдары
+	Appears	Пайда болады
+	Disappears	Жоғалады
+	Stops	Тоқтайды
+	Gets closer to	Жақындайды
+	Stands still	Орнында тұр
+	Moves steadily	Бірқалыпты қозғалады
+	Speeds up	Жылдамдайды
+	Slows down	Баяулайды
+	Turns	Бұрылады
+	Left of	Сол жағында
+	Right of	Оң жағында
+	Overlaps	Қабаттасады
+	Moves away from	Алыстайды
+	Add Markers	Маркерлер қосу
+	These may be the same object, hidden for a while:	Бұл біраз уақыт жасырын болған сол бір нысан болуы мүмкін:
+	Join Objects	Нысандарды біріктіру
+	Motion on the picture: the movement of the camera is included.	Кадрдағы қозғалыс: камераның қозғалысы да кіреді.
+	Too many objects to compare with each other. Analyze fewer at once.	Өзара салыстыру үшін нысандар тым көп. Бір жолы азырақ талдаңыз.
+	Analyze the tracked objects to see results here.	Нәтижелерді осында көру үшін бақыланған нысандарды талдаңыз.
+	Nothing was found.	Ештеңе табылмады.
+	{shown} of {total} results	{total} нәтиженің {shown} көрсетілді
+	Analyze Tracked Objects	Бақыланған нысандарды талдау
+	Spatial Analysis Results	Кеңістіктік талдау нәтижелері
+	Apply Spatial Findings	Кеңістіктік нәтижелерді қолдану
+	Add Spatial Markers	Кеңістіктік маркерлер қосу
+# VVC-07d: the restricted codecs package in Settings ▸ Media Backends (CFA4-VVC-PLAN-001, 14.1)
+	H.266/VVC decoding (VVdeC)	H.266/VVC декодтау (VVdeC)
+	H.266/VVC decoding (separate process)	H.266/VVC декодтау (бөлек процесс)
+	The installed restricted codecs package ({extras}) does not match CFA4 ({base}). Update both together: {command}	Орнатылған шектеулі кодектер бумасы ({extras}) CFA4 нұсқасына ({base}) сәйкес келмейді. Екеуін бірге жаңартыңыз: {command}
+	Narration script	Дыбыстау мәтіні
+	Plan delivery	Айтылуын жоспарлау
+	Phrase	Сөйлем бөлігі
+	Length scale	Ұзақтық коэффициенті
+	Pause in milliseconds	Үзіліс (мс)
+	Pronunciations, one per line: written = spoken	Айтылымдар, әр жолда біреуден: жазылуы = айтылуы
+	Target length (seconds)	Мақсатты ұзақтық (секунд)
+	Fit length	Ұзақтыққа келтіру
+	Save take	Дубльді сақтау
+	Send to Text to Speech	Мәтінді сөйлеуге жіберу
+	The length fits	Ұзақтық сәйкес
+	Tempo adjusted to the length	Қарқын ұзақтыққа бейімделді
+	A shorter text is needed	Қысқарақ мәтін керек
+	A longer text is needed	Ұзынырақ мәтін керек
+	Length scale and pause must be numbers	Ұзақтық коэффициенті мен үзіліс сан болуы керек
+	{verdict}: {seconds} seconds	{verdict}: {seconds} с
+	Saved take {n}	{n}-дубль
+	Sign language video is on channel 15 with the SLVS label, a valid block header and the Sign Language Video metadata of the composition (RDD 52 section 10.3.3 and Annex A, ISDCF Doc 13)	Ым-ишара тілі бейнесі 15-арнада SLVS белгісімен, жарамды блок тақырыбымен және композицияның Sign Language Video метадеректерімен беріледі (RDD 52, 10.3.3 бөлімі және A қосымшасы, ISDCF Doc 13)
+	3D Reconstruction	3D қайта құру
+	Check Dataset…	Деректер жинағын тексеру…
+	Choose the folder of a COLMAP dataset.	COLMAP деректер жинағының қалтасын таңдаңыз.
+	Starting a reconstruction is not available yet.	Қайта құруды бастау әзірге қолжетімсіз.
+	Import Result…	Нәтижені импорттау…
+	There are no reconstructions in this project.	Бұл жобада қайта құрулар жоқ.
+	There is no 3D preview yet.	3D алдын ала қарау әзірге жоқ.
+	COLMAP dataset folder	COLMAP деректер жинағының қалтасы
+	Reconstruction result folder	Қайта құру нәтижесінің қалтасы
+	{images} images, {cameras} cameras, {points} points	{images} кескін, {cameras} камера, {points} нүкте
+	Expected time: not measured	Күтілетін уақыт: өлшенбеген
+	Gaussian points: {n}	Гаусс нүктелері: {n}
+	Files are missing	Файлдар жоқ
+	The size of the scene is not known.	Көріністің өлшемі белгісіз.
+	Check Reconstruction Dataset	Қайта құру деректер жинағын тексеру
+	Import Reconstruction	Қайта құруды импорттау
+	List Reconstructions	Қайта құрулар тізімі
+# CFA4-FFMPEG-9.1-001 P7 (R15): the texts of the launcher entries, the software-centre metadata and the polkit prompt (packaging/linux/l10n_entries.py)
+	Video Editor	Бейне редакторы
+	Linux video editor under development	Әзірленіп жатқан Linux бейне редакторы
+	video;editor;film;timeline;color;grading;nle;	бейне;редактор;фильм;уақыт шкаласы;түс;түзету;nle;
+	short;vertical;reels;shorts;tiktok;clip;video;	қысқа;тік;reels;shorts;tiktok;клип;бейне;
+	video;video editor;timeline;color grading;nle;	бейне;бейне редакторы;уақыт шкаласы;түс түзету;nle;
+	CFA4 is a native video editor under development for Ubuntu 26.04 on AMD64 systems. It provides a timeline editing interface, local media import and export, and tools for working with picture and sound. The application is developed separately from its upstream parent, and this development build is not yet approved for general release.	CFA4 — AMD64 жүйелеріндегі Ubuntu 26.04 үшін әзірленіп жатқан төл бейне редакторы. Ол уақыт шкаласы бар монтаж интерфейсін, медиафайлдарды жергілікті импорттау мен экспорттауды және кескін мен дыбыспен жұмыс істеуге арналған құралдарды ұсынады. Қолданба бастапқы жобасынан бөлек әзірленеді, ал бұл әзірлеу нұсқасы жалпы шығарылымға әлі бекітілмеген.
+	Change system settings for CFA4 (GPU access, VA-API drivers, the udev rule of control surface decks, optional encrypted secret vault, the PostgreSQL server of the task queue and the AI features)	CFA4 үшін жүйе параметрлерін өзгерту (GPU-ға қолжетімділік, VA-API драйверлері, басқару пульттерінің udev ережесі, міндетті емес шифрланған құпиялар қоймасы, тапсырмалар кезегінің PostgreSQL серверi және жасанды интеллект функциялары)
+	CFA4 needs your password to apply the change you approved	CFA4 сіз бекіткен өзгерісті қолдану үшін құпиясөзіңізді қажет етеді
+	CFA4 Quick Clip	CFA4 Жылдам клип
+# CFA4-VFX-001 E5a: particle air resistance (machine translation, not reviewed by a native speaker)
+	Air Resistance	Ауа кедергісі
+	Check narration	Дыбыстауды тексеру
+	The sequence has no narration clips	Тізбекте дыбыстау клиптері жоқ
+	Narration {n}	Дыбыстау {n}
+	Partly	Ішінара
+	Differs	Сәйкес емес
+	Cannot be checked	Тексеру мүмкін емес
+	Captions and speech	Субтитрлер мен сөз
+	Speech length	Сөздің ұзақтығы
+	Protected content in the audio	Дыбыстағы қорғалған мазмұн
+	Character voice	Кейіпкер дауысы
+	Audio and picture offset	Дыбыс пен бейне ығысуы
+	The voice gave no word times	Дауыс сөздердің уақытын бермеді
+	There are no captions over the narration	Дыбыстау үстінде субтитр жоқ
+	The captions and the speech say different words	Субтитрлер мен сөзде әртүрлі сөздер бар
+	A caption starts more than 200 ms from its speech	Субтитр өз сөзінен 200 мс-тен артық ауытқып басталады
+	The captions follow the speech	Субтитрлер сөзге сәйкес
+	The speech is within 5% of the target length	Сөз мақсатты ұзақтықтан 5%-дан аспай ауытқиды
+	The speech misses the target length by more than 5%	Сөз мақсатты ұзақтықтан 5%-дан артық ауытқиды
+	No target length was given	Мақсатты ұзақтық берілмеген
+	The narration audio has no transcript	Дыбыстаудың мәтіндік жазбасы жоқ
+	Some protected content was not recognised in the audio	Қорғалған мазмұнның бір бөлігі дыбыста танылмады
+	The protected content is recognised in the audio	Қорғалған мазмұн дыбыста танылады
+	There are no character voice profiles	Кейіпкерлердің дауыс профильдері жоқ
+	Audio and picture offset needs a person to review it	Дыбыс пен бейне ығысуын адам тексеруі керек
+	Explanation	Түсініктеме
+
+# CFA4-THREEJS-PLAN-001 G2: scene3d command labels
+	3D Scene Snapshot	3D сахна лездік суреті
+	Evaluate 3D Scene	3D сахнаны есептеу
+	Set Virtual Camera	Виртуалды камераны орнату
+	Remove Virtual Camera	Виртуалды камераны жою
+	Set 3D Light	3D жарықты орнату
+	Remove 3D Light	3D жарықты жою
+	Set 3D Scene Node	3D сахна түйінін орнату
+	Remove 3D Scene Node	3D сахна түйінін жою
+	Add 3D Animation Track	3D анимация жолын қосу
+	Set 3D Keyframe	3D негізгі кадрды орнату
+	Remove 3D Keyframe	3D негізгі кадрды жою
+	Set 3D Viewport State	3D көрініс күйін орнату
+	Set 3D Selection	3D таңдауды орнату
+# CFA4-VFX-001 E5b: particle floor collision (machine translation, not reviewed by a native speaker)
+	Collide with Floor	Еденмен соқтығысу
+	Floor Position	Еденнің орны
+	Bounciness	Серпімділік
+	Friction	Үйкеліс
+	This camera has no permanent identifier; its device number can change.	Бұл камераның тұрақты идентификаторы жоқ; құрылғы нөмірі өзгеруі мүмкін.
+# CFA4-VFX-001 E9: Minimax effect (machine translation, not reviewed by a native speaker)
+	Minimax	Минимакс
+	Minimum then Maximum	Алдымен минимум, сосын максимум
+	Maximum then Minimum	Алдымен максимум, сосын минимум
+	Color and Alpha	Түс және альфа
+	Picture (lip sync)	Бейне (ерін синхроны)
+	Lip sync is not available yet	Ерін синхрондау әзірге қолжетімсіз
+	AI service: compute capability {version}	ЖИ қызметі: есептеу мүмкіндігі {version}
+	Activate Skill	Skill-ді белсендіру
+	Deactivate Skill	Skill-ді өшіру
+	Delete Skill	Skill-ді жою
+	Evaluate Skill Gate	Skill сапа қақпасын бағалау
+	Import Skill…	Skill импорттау…
+	Install Skill into Harness	Skill-ді harness-ке орнату
+	Uninstall Skill from Harness	Skill-ді harness-тен жою
+	List Skills	Skill тізімі
+	Quarantine Skill	Skill-ді карантинге қою
+	Release Skill from Quarantine	Skill-ді карантиннен шығару
+	Scan Skill for Security Issues	Skill қауіпсіздігін сканерлеу
+	Skill Report	Skill есебі
+	Skill State	Дағды күйі
+	Validate Skill	Skill тексеру
+	Quarantined	Карантинде
+skills.error	AUDIT_UNAVAILABLE	Аудит журналына жазу мүмкін емес, сондықтан әрекетті орындау мүмкін емес.
+skills.error	SCANNER_MISSING	Қауіпсіздік сканері орнатылмаған; сканерлеу орындалмады.
+skills.error	SKILLQA_BAD_ARGUMENTS	Жарамсыз параметрлер.
+skills.error	SKILLQA_INTERNAL	Скилді тексерудегі ішкі қате.
+skills.error	SKILLQA_OUTPUT_INVALID	Скилді тексеру нәтижесі жарамсыз және қабылданбайды.
+skills.error	SKILLQA_POLICY_INVALID	Сапа қақпасының ереже файлы жарамсыз.
+skills.error	SKILLQA_REVIEW_INVALID	Қарау сертификаты жарамсыз.
+skills.error	SKILLQA_TIMEOUT	Скилді тексеру уақыт шегінен асты.
+skills.error	SKILL_AMBIGUOUS_ID	Идентификатор бірнеше скилге сәйкес келеді; көбірек көрсетіңіз.
+skills.error	SKILL_BAD_TRANSITION	Бұл әрекетке ағымдағы күйден рұқсат етілмейді.
+skills.error	SKILL_BLOCKED	Сапа қақпасы скилді бұғаттады; оны белсендіруге болмайды.
+skills.error	SKILL_CONFIRM_REQUIRED	Әрекетке нақты растау қажет.
+skills.error	SKILL_INVALID_ARCHIVE	Скил пакеті жарамсыз немесе оқылмайды.
+skills.error	SKILL_IO_ERROR	Скилді басқару кезінде файл операциясы сәтсіз аяқталды.
+skills.error	SKILL_LIMIT_EXCEEDED	Скил рұқсат етілген өлшемнен немесе файл санынан асады.
+skills.error	SKILL_NOT_FOUND	Скил табылмады.
+skills.error	SKILL_PATH_ESCAPE	Скил өз каталогынан шығып кетер еді (тыйым салынған жол немесе символдық сілтеме).
+skills.error	SKILL_UNKNOWN_ID	Тізілімде мұндай идентификаторы бар скил жоқ.
+	Files	Файлдар
+	Validated	Тексерілді
+	Reviewed	Қарап шығылды
+	Review queue	Қарау кезегі
+	Released	Босатылды
+	Skill Manager	Скилл менеджері
+	Import File…	Файлды импорттау…
+	Import Folder…	Қалтаны импорттау…
+	Finding	Табылған мәселе
+	Harness	Harness
+	Uninstall…	Жою (орнатуды)…
+	Installs	Орнатулар
+	Scan	Сканерлеу
+	Evaluate gate	Сапа шлюзін бағалау
+	Deactivate	Өшіру
+	Quarantine…	Карантинге қою…
+	Activate…	Белсендіру…
+	Release…	Босату…
+	Release this skill from quarantine?	Бұл скиллді карантиннен босату керек пе?
+	Delete this skill and its reports? This cannot be undone.	Бұл скилл мен оның есептерін жою керек пе? Бұл әрекетті қайтару мүмкін емес.
+	Working…	Орындалуда…
+	No skills. Import a skill file or folder.	Скиллдер жоқ. Скилл файлын немесе қалтасын импорттаңыз.
+	The report shows the skill as it was when the report was made; evaluating the gate makes a new one.	Есеп скиллдің есеп жасалған кездегі күйін көрсетеді; шлюзді бағалау жаңасын жасайды.
+	Changes since the previous version:	Алдыңғы нұсқадан өзгерістер:
+	Allowed tools	Рұқсат етілген құралдар
+	Reason for quarantine:	Карантин себебі:
+	The gate did not pass. Give the reason for overriding it:	Шлюзден өтпеді. Елемеу себебін жазыңыз:
+	Activate this skill?	Бұл скиллді белсендіру керек пе?
+	User folder	Пайдаланушы қалтасы
+	Project folder	Жоба қалтасы
+	Install for Claude Code into:	Claude Code үшін мында орнату:
+	Skill Manager…	Скилл менеджері…
+skills.error	INSTALL_NOT_APPROVED	Скилл сапа шлюзінен өтпеді, сондықтан орнатылмайды.
+skills.error	INSTALL_TARGET_UNSUPPORTED	Бұл harness үшін тексерілген орнату жолы жоқ; тек Claude Code скилл қалтасына қолдау бар.
+skills.error	INSTALL_EXISTS	Осы атаумен скилл орнатылып қойған; тек анық сұралса ғана қайта жазылады.
+skills.error	INSTALL_PATH_ESCAPE	Орнату орны рұқсат етілген скилл қалтасынан шығып кетер еді.
+skills.error	INSTALL_HASH_MISMATCH	Мазмұны тексерілген күйден өзгеше, әрекет тоқтатылды.
+skills.error	UNINSTALL_NOT_OURS	Бұл скиллді CFA4 орнатпаған, сондықтан жойылмайды.
+skills.error	SKILL_INSTALL_LEFT_BEHIND	Орнатылған көшірме қалды, себебі ол өзгертілген немесе жойылмайды. Қолмен тексеріңіз.
+skills.error	SKILL_STILL_INSTALLED	Скилл әлі орнатулы, оны жою мүмкін емес. Алдымен орнатуды жойыңыз, өшіріңіз немесе карантинге қойыңыз.
+skills.install	Dry run: would install the skill {name} into {target} ({count} files, {bytes} bytes). Nothing was written.	Сынақ: {name} скиллі {target} орнына орнатылар еді ({count} файл, {bytes} байт). Ештеңе жазылмады.
+skills.install	Dry run: a skill already exists at {target}; it is replaced only on explicit request.	Сынақ: {target} орнында скилл бар; тек анық сұралса ғана ауыстырылады.
+skills.install	Install the skill {name} into {target}?	{name} скиллін {target} орнына орнату керек пе?
+skills.install	Installed the skill {name} into {target}.	{name} скиллі {target} орнына орнатылды.
+skills.install	Dry run: would remove the skill {name} from {target}. Nothing was written.	Сынақ: {name} скиллі {target} орнынан жойылар еді. Ештеңе жазылмады.
+skills.install	Remove the skill {name} from {target}?	{name} скиллін {target} орнынан жою керек пе?
+skills.install	Removed the skill {name} from {target}.	{name} скиллі {target} орнынан жойылды.
+	Coverage	Қамту
+	Exact name	Дәл атауы
+	New executables	Жаңа орындалатын файлдар
+	Origin	Шығу тегі
+	Policy version	Саясат нұсқасы
+	Quality gate	Сапа шлюзі
+# CFA4-BUI-ADAPTATION-001 N2: number field menu (machine translation, not reviewed by a native speaker)
+	Edit Value	Мәнді өңдеу
+	Steps waiting for approval: {steps}	Мақұлдауды күтіп тұрған қадамдар: {steps}
+	Local AI Servers	Жергілікті ЖИ серверлері
+	Mark a server only if it runs its models on this computer. CFA4 cannot check this, and text you send to it goes there.	Серверді модельдерін осы компьютерде іске қосса ғана белгілеңіз. CFA4 мұны тексере алмайды, ал оған жіберген мәтін сонда барады.
+	Models: {list}	Модельдер: {list}
+	No local server found.	Жергілікті сервер табылмады.
+	Only an address on this computer is accepted, for example http://127.0.0.1:11434	Тек осы компьютердегі мекенжай қабылданады, мысалы http://127.0.0.1:11434
+	Runs on this computer	Осы компьютерде жұмыс істейді
+	Search for Local Servers	Жергілікті серверлерді іздеу
+	Show Models	Модельдерді көрсету
+	The program that talks to AI servers is not installed.	ЖИ серверлерімен байланысатын бағдарлама орнатылмаған.
+	The request to the AI server failed.	ЖИ серверіне сұрау сәтсіз аяқталды.
+	The server asks for a key, which is not supported yet.	Сервер кілт сұрайды, бұған әзірге қолдау жоқ.
+	The server does not answer.	Сервер жауап бермейді.
+	{model} (runs in a cloud)	{model} (бұлтта жұмыс істейді)
