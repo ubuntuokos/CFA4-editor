@@ -18,6 +18,7 @@ else:
 
 from cfa4_qt.panels.settings_hardware import QT_ONLY_PAGES, arrange  # noqa: E402
 from cfa4_qt.panels.settings import PreferencesDialog  # noqa: E402
+from cfa4_qt.panels.settings_ai_servers import AI_SERVERS_PAGE  # noqa: E402
 from cfa4_qt.panels.settings_runtime import RUNTIME_PAGE  # noqa: E402
 
 from test_qt_settings_overview import StubEngine, audio, find  # noqa: E402
@@ -47,7 +48,7 @@ def app() -> Any:
 
 def test_the_page_is_added_last_to_the_local_ai_group_and_is_qt_only() -> None:
     groups = {g["id"]: [c["id"] for c in pages] for g, pages in arrange(SCHEMA) if g is not None}
-    assert groups["ai"] == ["mediaAnalysis", RUNTIME_PAGE]
+    assert groups["ai"] == ["mediaAnalysis", AI_SERVERS_PAGE, RUNTIME_PAGE]
     assert RUNTIME_PAGE in QT_ONLY_PAGES
 
 

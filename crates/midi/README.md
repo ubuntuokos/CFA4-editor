@@ -19,3 +19,7 @@ No `unsafe`, no panics on hostile input.
 `write_wav`). It plays key and velocity ranges, root key, tuning, attenuation, pan, loops and the
 envelope's attack and release; filters, LFOs, modulators and the other envelope stages are not
 applied. SFZ samples must be WAV files below the SFZ file's folder.
+
+Both offline synths follow channel automation: CC 7 (volume), CC 10 (pan), CC 11 (expression),
+CC 64 (sustain pedal) and pitch bend (±2 semitones). Aftertouch and other controllers are kept in
+the score and exported, but do not change the built-in sound.

@@ -8,8 +8,8 @@
 use std::sync::Arc;
 
 use cfa4_project::paint::{
-    CLONE_SCALE, CloneSource, CloneTime, MAX_COORD, MAX_DIAMETER, MAX_POINTS_PER_STROKE, MAX_STROKES, PAINT_VERSION, PaintBrush, PaintData, PaintPoint,
-    PaintRange, PaintStroke, PaintTool,
+    CLONE_SCALE, CloneSource, CloneTime, MAX_COORD, MAX_DIAMETER, MAX_POINTS_PER_STROKE, MAX_STROKES, MAX_TAPER, PAINT_VERSION, PRESSURE_CURVE, PaintBrush,
+    PaintData, PaintPoint, PaintRange, PaintStroke, PaintTool, RADIAL_COPIES, Symmetry, SymmetryMode,
 };
 use cfa4_project::{ClipId, EffectInstance, TrackItem, TrackKind};
 use cfa4_time::Tick;
@@ -31,14 +31,14 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
         spec(
             "paint.addStroke",
             "Add Paint Stroke",
-            r#"{"clip":id?,"effect":index|"paint"?,"tool":"clone"|"erase"?,"points":[[x,y,pressure?,ticks?]],"source":[x,y] (clone),"anchor":[x,y]?,"size":px?,"hardness":0..1?,"opacity":0..1?,"flow":0..1?,"spacing":0.01..10?,"pressureSize":bool?,"pressureOpacity":bool?,"scale":n?,"rotation":deg?,"mirror":bool?,"frameOffset":n?,"sourceTime":ticks?,"includeStrokes":bool?,"range":"clip"|"frame"|{"start":ticks,"end":ticks}?}"#,
+            r#"{"clip":id?,"effect":index|"paint"?,"tool":"clone"|"erase"?,"points":[[x,y,pressure?,ticks?]],"source":[x,y] (clone),"anchor":[x,y]?,"size":px?,"hardness":0..1?,"opacity":0..1?,"flow":0..1?,"spacing":0.01..10?,"pressureSize":bool?,"pressureOpacity":bool?,"pressureCurve":0.1..10?,"smoothing":0..1?,"taperIn":px?,"taperOut":px?,"symmetry":"none"|"horizontal"|"vertical"|"radial"?,"center":[x,y] (symmetry),"copies":2..32 (radial)?,"scale":n?,"rotation":deg?,"mirror":bool?,"frameOffset":n?,"sourceTime":ticks?,"includeStrokes":bool?,"range":"clip"|"frame"|{"start":ticks,"end":ticks}?}"#,
             add,
         ),
         spec("paint.removeStroke", "Remove Paint Stroke", r#"{"clip":id?,"effect":index|"paint"?,"id":n}"#, remove),
         spec(
             "paint.setStroke",
             "Change Paint Stroke",
-            r#"{"clip":id?,"effect":index|"paint"?,"id":n,"enabled":bool?,"size":px?,"hardness":0..1?,"opacity":0..1?,"flow":0..1?,"spacing":0.01..10?,"pressureSize":bool?,"pressureOpacity":bool?,"range":"clip"|"frame"|{"start":ticks,"end":ticks}?}"#,
+            r#"{"clip":id?,"effect":index|"paint"?,"id":n,"enabled":bool?,"size":px?,"hardness":0..1?,"opacity":0..1?,"flow":0..1?,"spacing":0.01..10?,"pressureSize":bool?,"pressureOpacity":bool?,"pressureCurve":0.1..10?,"smoothing":0..1?,"taperIn":px?,"taperOut":px?,"symmetry":"none"|"horizontal"|"vertical"|"radial"?,"center":[x,y] (symmetry),"copies":2..32 (radial)?,"range":"clip"|"frame"|{"start":ticks,"end":ticks}?}"#,
             set,
         ),
         spec("paint.clear", "Clear Paint Strokes", r#"{"clip":id?,"effect":index|"paint"?}"#, clear),
@@ -152,7 +152,51 @@ fn brush_of(p: &Value, b: PaintBrush, cmd: &str) -> Result<PaintBrush> {
         spacing: number(p, "spacing", (0.01, 10.0), b.spacing, cmd)?,
         pressure_size: flag(p, "pressureSize", b.pressure_size, cmd)?,
         pressure_opacity: flag(p, "pressureOpacity", b.pressure_opacity, cmd)?,
+        pressure_curve: number(p, "pressureCurve", PRESSURE_CURVE, b.pressure_curve, cmd)?,
+        smoothing: number(p, "smoothing", (0.0, 1.0), b.smoothing, cmd)?,
+        taper_in: number(p, "taperIn", (0.0, MAX_TAPER), b.taper_in, cmd)?,
+        taper_out: number(p, "taperOut", (0.0, MAX_TAPER), b.taper_out, cmd)?,
     })
+}
+
+/// The symmetry after `p`: `or` when `p` does not speak of it. A change of `center` or `copies`
+/// alone keeps the mode.
+fn symmetry_of(p: &Value, or: Option<Symmetry>, cmd: &str) -> Result<Option<Symmetry>> {
+    let copies = match p.get("copies") {
+        None => None,
+        Some(v) => Some(
+            v.as_u64()
+                .and_then(|n| u32::try_from(n).ok())
+                .filter(|n| (RADIAL_COPIES.0..=RADIAL_COPIES.1).contains(n))
+                .ok_or_else(|| bad(cmd, format!("`copies` must be a whole number in {}..={}", RADIAL_COPIES.0, RADIAL_COPIES.1)))?,
+        ),
+    };
+    let center = p.get("center").map(|v| position(v).ok_or_else(|| bad(cmd, "`center` must be [x, y]"))).transpose()?;
+    let radial = |copies: Option<u32>| {
+        let keep = match or.map(|s| s.mode) {
+            Some(SymmetryMode::Radial(n)) => n,
+            _ => 6,
+        };
+        SymmetryMode::Radial(copies.unwrap_or(keep))
+    };
+    let mode = match p.get("symmetry").map(|v| v.as_str()) {
+        None => match or {
+            None if center.is_none() && copies.is_none() => return Ok(None),
+            None => return Err(bad(cmd, "`center` and `copies` need `symmetry`")),
+            Some(Symmetry { mode: SymmetryMode::Radial(_), .. }) => radial(copies),
+            Some(s) => s.mode,
+        },
+        Some(Some("none")) => return Ok(None),
+        Some(Some("horizontal")) => SymmetryMode::Horizontal,
+        Some(Some("vertical")) => SymmetryMode::Vertical,
+        Some(Some("radial")) => radial(copies),
+        _ => return Err(bad(cmd, "`symmetry` must be \"none\", \"horizontal\", \"vertical\" or \"radial\"")),
+    };
+    if copies.is_some() && !matches!(mode, SymmetryMode::Radial(_)) {
+        return Err(bad(cmd, "`copies` is for radial symmetry"));
+    }
+    let center = center.or(or.map(|s| s.center)).ok_or_else(|| bad(cmd, "symmetry needs `center`: [x, y]"))?;
+    Ok(Some(Symmetry { center, mode }))
 }
 
 fn coord(v: Option<&Value>) -> Option<f32> {
@@ -240,6 +284,7 @@ fn add(s: &mut Session, p: &Value) -> Result<Value> {
         PaintTool::Erase => None,
     };
     let brush = brush_of(p, PaintBrush::default(), CMD)?;
+    let symmetry = symmetry_of(p, None, CMD)?;
     let (index, id) = edit_clip(s, p, CMD, "Add Paint Stroke", |it, now| {
         let range = range_of(p, now, None, CMD)?;
         let index = match effect_index(&it.effects, p, CMD)? {
@@ -257,7 +302,7 @@ fn add(s: &mut Session, p: &Value) -> Result<Value> {
         }
         let id = data.next_id.max(1);
         data.next_id = id.saturating_add(1);
-        data.strokes.push(Arc::new(PaintStroke { id, tool, brush, points, range, clone, enabled: true }));
+        data.strokes.push(Arc::new(PaintStroke { id, tool, brush, points, range, clone, enabled: true, symmetry }));
         Ok((index, id))
     })?;
     Ok(json!({"effect": index, "id": id}))
@@ -285,8 +330,9 @@ fn set(s: &mut Session, p: &Value) -> Result<Value> {
         let brush = brush_of(p, stroke.brush, CMD)?;
         let range = range_of(p, now, stroke.range, CMD)?;
         let enabled = flag(p, "enabled", stroke.enabled, CMD)?;
+        let symmetry = symmetry_of(p, stroke.symmetry, CMD)?;
         let stroke = Arc::make_mut(stroke);
-        (stroke.brush, stroke.range, stroke.enabled) = (brush, range, enabled);
+        (stroke.brush, stroke.range, stroke.enabled, stroke.symmetry) = (brush, range, enabled, symmetry);
         Ok(json!({"id": stroke.id}))
     })
 }
@@ -310,7 +356,7 @@ fn list(s: &mut Session, p: &Value) -> Result<Value> {
     let strokes: Vec<Value> = data
         .into_iter()
         .flat_map(|d| &d.strokes)
-        .map(|s| json!({"id": s.id, "tool": s.tool, "enabled": s.enabled, "points": s.points.len(), "brush": s.brush, "range": s.range, "clone": s.clone}))
+        .map(|s| json!({"id": s.id, "tool": s.tool, "enabled": s.enabled, "points": s.points.len(), "brush": s.brush, "range": s.range, "clone": s.clone, "symmetry": s.symmetry}))
         .collect();
     Ok(json!({"clip": clip.0, "effect": index, "strokes": strokes}))
 }

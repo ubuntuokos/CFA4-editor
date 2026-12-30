@@ -7038,6 +7038,15 @@
 	Check error	Erreur de vérification
 	The report was saved.	Le rapport a été enregistré.
 	Bank {bank} of {banks}	Banque {bank} sur {banks}
+	Show the timecode on the device display	Afficher le timecode sur l'écran de l'appareil
+	This profile does not say how to show a timecode, so the switch has no effect.	Ce profil n'indique pas comment afficher un timecode ; l'interrupteur est donc sans effet.
+	The template must start with F0, end with F7 and contain exactly one TC marker.	Le modèle doit commencer par F0, finir par F7 et contenir exactement un marqueur TC.
+	Digits	Chiffres
+	OSC remote control	Télécommande OSC
+	Allow other computers	Autoriser d’autres ordinateurs
+	Allowed senders (one IP address per line)	Expéditeurs autorisés (une adresse IP par ligne)
+	Other computers can control CFA4 only from the addresses listed here. Leave it off unless you trust your network.	D’autres ordinateurs ne peuvent piloter CFA4 que depuis les adresses listées ici. Laissez désactivé si vous ne faites pas confiance à votre réseau.
+	OSC on {address}: {messages} messages, {rejected} rejected, {malformed} malformed	OSC sur {address} : {messages} messages, {rejected} rejetés, {malformed} corrompus
 	This codec cannot go into the chosen container.	Ce codec ne peut pas aller dans le conteneur choisi.
 	This container is not supported for copying.	Ce conteneur n'est pas pris en charge pour la copie.
 	This cut point cannot be copied without re-encoding.	Ce point de coupe ne peut pas être copié sans réencodage.
@@ -7127,6 +7136,7 @@
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Les caméras et cartes d’acquisition signalées par le système, et les cartes de caméra connectées. CFA4 n’enregistre rien ici.
 	Build Explainer Video	Créer la vidéo explicative
 	Update Explainer Video	Mettre à jour la vidéo explicative
+	Cancel Explainer Video	Annuler la vidéo explicative
 	Explainer Build	Création de la vidéo explicative
 	Explainer Update	Mise à jour de la vidéo explicative
 	Explainer Script	Script de la vidéo explicative
@@ -7293,8 +7303,26 @@
 	Render Audio…	Générer l’audio…
 	Export PDF…	Exporter en PDF…
 	Instrument files	Fichiers d’instrument
+	Find Plugins	Rechercher des plugins
+	Load Preset…	Charger un préréglage…
+	Looking for plugins…	Recherche de plugins…
+	No instrument plugin found.	Aucun plugin d’instrument trouvé.
+	Choose a plugin…	Choisir un plugin…
+	Preset files	Fichiers de préréglage
 	PDF saved: {path}	PDF enregistré : {path}
 	Could not write the PDF file.	Impossible d’écrire le fichier PDF.
+	Time (s)	Temps (s)
+	Musical Note	Note de musique
+	Key Velocity	Vélocité de frappe
+	Controller	Contrôleur
+	Pitch Bend	Variation de hauteur
+	Aftertouch	Pression après frappe
+	Controller number	Numéro de contrôleur
+	Delete Event	Supprimer l’événement
+	Humanize	Humaniser
+	Event List	Liste des événements
+	Record MIDI	Enregistrer le MIDI
+	Stop Recording	Arrêter l’enregistrement
 	Bar number	Numéro de mesure
 	Beat number	Numéro de temps
 	Add at Playhead	Ajouter à la tête de lecture
@@ -7348,15 +7376,10 @@
 	Leaves	Sort
 	Stays	Reste
 	Crosses	Traverse
-	Draw a zone or a line, then analyze the tracked objects.	Dessinez une zone ou une ligne, puis analysez les objets suivis.
 	The sequence changed since this analysis. Analyze again.	La séquence a changé depuis cette analyse. Relancez l'analyse.
-	No object reached a zone or a line.	Aucun objet n'a atteint une zone ou une ligne.
-	{shown} of {total} events	{shown} événements sur {total}
 	Set Zone	Définir une zone
 	Remove Zone	Supprimer la zone
 	List Zones	Lister les zones
-	Analyze Zones	Analyser les zones
-	Zone Analysis Results	Résultats de l'analyse des zones
 	Set Spatial Overlay	Régler le calque spatial
 	Add Zone	Ajouter une zone
 	Change Zone	Modifier la zone
@@ -7366,3 +7389,270 @@
 	HDR Vivid Analysis	Analyse HDR Vivid
 	Sidecar file:	Fichier annexe :
 	Frames to average:	Images à moyenner :
+	An HDR picture track file and its composition signal HDR the same way (DCI HDR Addendum 1.2.2 section 7.2)	Un fichier de piste image HDR et sa composition signalent le HDR de la même manière (DCI HDR Addendum 1.2.2, section 7.2)
+	An HDR picture keeps the edit rates, size and codestream sizes of the DCI HDR Addendum 1.2.2 (tables 2, 3 and 5)	Une image HDR respecte les cadences, la taille et les tailles de flux de code du DCI HDR Addendum 1.2.2 (tableaux 2, 3 et 5)
+	A P-HFR picture track file (ISDCF 2012) is recognised and its rates are checked; it is not written	Un fichier de piste image P-HFR (ISDCF 2012) est reconnu et ses cadences sont vérifiées ; il n'est pas écrit
+	Relations	Relations entre objets
+	Trajectories	Trajectoires
+	Appears	Apparaît
+	Disappears	Disparaît
+	Stops	S’arrête
+	Gets closer to	Se rapproche de
+	Stands still	Reste immobile
+	Moves steadily	Avance régulièrement
+	Speeds up	Accélère
+	Slows down	Ralentit
+	Turns	Tourne
+	Left of	À gauche de
+	Right of	À droite de
+	Overlaps	Chevauche
+	Moves away from	S’éloigne de
+	Add Markers	Ajouter des marqueurs
+	These may be the same object, hidden for a while:	Il peut s’agir du même objet, masqué un moment :
+	Join Objects	Réunir les objets
+	Motion on the picture: the movement of the camera is included.	Mouvement dans l’image : le mouvement de la caméra est inclus.
+	Too many objects to compare with each other. Analyze fewer at once.	Trop d’objets à comparer entre eux. Analysez-en moins à la fois.
+	Analyze the tracked objects to see results here.	Analysez les objets suivis pour voir les résultats ici.
+	Nothing was found.	Aucun résultat trouvé.
+	{shown} of {total} results	{shown} résultats sur {total}
+	Analyze Tracked Objects	Analyser les objets suivis
+	Spatial Analysis Results	Résultats de l’analyse spatiale
+	Apply Spatial Findings	Appliquer les résultats spatiaux
+	Add Spatial Markers	Ajouter des marqueurs spatiaux
+# VVC-07d: the restricted codecs package in Settings ▸ Media Backends (CFA4-VVC-PLAN-001, 14.1)
+	H.266/VVC decoding (VVdeC)	Décodage H.266/VVC (VVdeC)
+	H.266/VVC decoding (separate process)	Décodage H.266/VVC (processus séparé)
+	The installed restricted codecs package ({extras}) does not match CFA4 ({base}). Update both together: {command}	Le paquet de codecs restreints installé ({extras}) ne correspond pas à CFA4 ({base}). Mettez les deux à jour ensemble : {command}
+	Narration script	Script de narration
+	Plan delivery	Planifier la diction
+	Phrase	Segment
+	Length scale	Facteur de durée
+	Pause in milliseconds	Pause (ms)
+	Pronunciations, one per line: written = spoken	Prononciations, une par ligne : écrit = prononcé
+	Target length (seconds)	Durée visée (secondes)
+	Fit length	Ajuster la durée
+	Save take	Enregistrer la prise
+	Send to Text to Speech	Envoyer à la synthèse vocale
+	The length fits	La durée convient
+	Tempo adjusted to the length	Tempo ajusté à la durée
+	A shorter text is needed	Un texte plus court est nécessaire
+	A longer text is needed	Un texte plus long est nécessaire
+	Length scale and pause must be numbers	Le facteur de durée et la pause doivent être des nombres
+	{verdict}: {seconds} seconds	{verdict} : {seconds} s
+	Saved take {n}	Prise {n}
+	Sign language video is on channel 15 with the SLVS label, a valid block header and the Sign Language Video metadata of the composition (RDD 52 section 10.3.3 and Annex A, ISDCF Doc 13)	La vidéo en langue des signes est sur le canal 15 avec l'étiquette SLVS, un en-tête de bloc valide et les métadonnées Sign Language Video de la composition (RDD 52 section 10.3.3 et annexe A, ISDCF Doc 13)
+	3D Reconstruction	Reconstruction 3D
+	Check Dataset…	Vérifier le jeu de données…
+	Choose the folder of a COLMAP dataset.	Choisissez le dossier d’un jeu de données COLMAP.
+	Starting a reconstruction is not available yet.	Le lancement d’une reconstruction n’est pas encore disponible.
+	Import Result…	Importer un résultat…
+	There are no reconstructions in this project.	Ce projet ne contient aucune reconstruction.
+	There is no 3D preview yet.	Il n’y a pas encore d’aperçu 3D.
+	COLMAP dataset folder	Dossier du jeu de données COLMAP
+	Reconstruction result folder	Dossier du résultat de reconstruction
+	{images} images, {cameras} cameras, {points} points	{images} images, {cameras} caméras, {points} points
+	Expected time: not measured	Durée prévue : non mesurée
+	Gaussian points: {n}	Points gaussiens : {n}
+	Files are missing	Des fichiers sont manquants
+	The size of the scene is not known.	La taille de la scène n’est pas connue.
+	Check Reconstruction Dataset	Vérifier le jeu de données de reconstruction
+	Import Reconstruction	Importer une reconstruction
+	List Reconstructions	Lister les reconstructions
+# CFA4-FFMPEG-9.1-001 P7 (R15): the texts of the launcher entries, the software-centre metadata and the polkit prompt (packaging/linux/l10n_entries.py)
+	Video Editor	Éditeur vidéo
+	Linux video editor under development	Éditeur vidéo pour Linux en développement
+	video;editor;film;timeline;color;grading;nle;	vidéo;éditeur;film;montage;timeline;couleur;étalonnage;nle;
+	short;vertical;reels;shorts;tiktok;clip;video;	court;vertical;reels;shorts;tiktok;clip;vidéo;
+	video;video editor;timeline;color grading;nle;	vidéo;éditeur vidéo;timeline;étalonnage;nle;
+	CFA4 is a native video editor under development for Ubuntu 26.04 on AMD64 systems. It provides a timeline editing interface, local media import and export, and tools for working with picture and sound. The application is developed separately from its upstream parent, and this development build is not yet approved for general release.	CFA4 est un éditeur vidéo natif en cours de développement pour Ubuntu 26.04 sur les systèmes AMD64. Il propose une interface de montage avec timeline, l’import et l’export local de médias, ainsi que des outils pour travailler l’image et le son. L’application est développée séparément de son projet d’origine, et cette version de développement n’est pas encore approuvée pour une diffusion générale.
+	Change system settings for CFA4 (GPU access, VA-API drivers, the udev rule of control surface decks, optional encrypted secret vault, the PostgreSQL server of the task queue and the AI features)	Modifier les réglages système pour CFA4 (accès au GPU, pilotes VA-API, règle udev des surfaces de contrôle, coffre-fort de secrets chiffré optionnel, serveur PostgreSQL de la file de tâches et fonctions d’IA)
+	CFA4 needs your password to apply the change you approved	CFA4 a besoin de votre mot de passe pour appliquer la modification que vous avez approuvée
+	CFA4 Quick Clip	CFA4 Clip rapide
+# CFA4-VFX-001 E5a: particle air resistance (machine translation, not reviewed by a native speaker)
+	Air Resistance	Résistance de l’air
+	Check narration	Vérifier la narration
+	The sequence has no narration clips	La séquence n’a aucun clip de narration
+	Narration {n}	Narration n° {n}
+	Partly	En partie
+	Differs	Différent
+	Cannot be checked	Impossible à vérifier
+	Captions and speech	Sous-titres et parole
+	Speech length	Durée de la parole
+	Protected content in the audio	Contenu protégé dans l’audio
+	Character voice	Voix du personnage
+	Audio and picture offset	Décalage entre son et image
+	The voice gave no word times	La voix n’a pas donné les temps des mots
+	There are no captions over the narration	Aucun sous-titre sur la narration
+	The captions and the speech say different words	Les sous-titres et la parole disent des mots différents
+	A caption starts more than 200 ms from its speech	Un sous-titre commence à plus de 200 ms de sa parole
+	The captions follow the speech	Les sous-titres suivent la parole
+	The speech is within 5% of the target length	La parole est à moins de 5 % de la durée visée
+	The speech misses the target length by more than 5%	La parole s’écarte de plus de 5 % de la durée visée
+	No target length was given	Aucune durée visée indiquée
+	The narration audio has no transcript	L’audio de la narration n’a pas de transcription
+	Some protected content was not recognised in the audio	Certains contenus protégés n’ont pas été reconnus dans l’audio
+	The protected content is recognised in the audio	Le contenu protégé est reconnu dans l’audio
+	There are no character voice profiles	Aucun profil de voix de personnage
+	Audio and picture offset needs a person to review it	Le décalage entre son et image doit être vérifié par une personne
+	Explanation	Explication
+
+# CFA4-THREEJS-PLAN-001 G2: scene3d command labels
+	3D Scene Snapshot	Instantané de scène 3D
+	Evaluate 3D Scene	Évaluer la scène 3D
+	Set Virtual Camera	Définir la caméra virtuelle
+	Remove Virtual Camera	Supprimer la caméra virtuelle
+	Set 3D Light	Définir la lumière 3D
+	Remove 3D Light	Supprimer la lumière 3D
+	Set 3D Scene Node	Définir le nœud de scène 3D
+	Remove 3D Scene Node	Supprimer le nœud de scène 3D
+	Add 3D Animation Track	Ajouter une piste d'animation 3D
+	Set 3D Keyframe	Définir l'image clé 3D
+	Remove 3D Keyframe	Supprimer l'image clé 3D
+	Set 3D Viewport State	Définir l'état de la vue 3D
+	Set 3D Selection	Définir la sélection 3D
+# CFA4-VFX-001 E5b: particle floor collision (machine translation, not reviewed by a native speaker)
+	Collide with Floor	Collision avec le sol
+	Floor Position	Position du sol
+	Bounciness	Rebondissement
+	Friction	Frottement
+	This camera has no permanent identifier; its device number can change.	Cette caméra n’a pas d’identifiant permanent ; son numéro de périphérique peut changer.
+# CFA4-VFX-001 E9: Minimax effect (machine translation, not reviewed by a native speaker)
+	Minimax	Minimax
+	Minimum then Maximum	Minimum puis maximum
+	Maximum then Minimum	Maximum puis minimum
+	Color and Alpha	Couleur et alpha
+	Picture (lip sync)	Image (synchro labiale)
+	Lip sync is not available yet	La synchronisation labiale n’est pas encore disponible
+	AI service: compute capability {version}	Service d’IA : capacité de calcul {version}
+	Activate Skill	Activer le skill
+	Deactivate Skill	Désactiver le skill
+	Delete Skill	Supprimer le skill
+	Evaluate Skill Gate	Évaluer la porte qualité du skill
+	Import Skill…	Importer un skill…
+	Install Skill into Harness	Installer un skill dans le harness
+	Uninstall Skill from Harness	Désinstaller un skill du harness
+	List Skills	Lister les skills
+	Quarantine Skill	Mettre le skill en quarantaine
+	Release Skill from Quarantine	Sortir le skill de la quarantaine
+	Scan Skill for Security Issues	Analyser la sécurité du skill
+	Skill Report	Rapport du skill
+	Skill State	État de la compétence
+	Validate Skill	Valider le skill
+	Quarantined	En quarantaine
+skills.error	AUDIT_UNAVAILABLE	Le journal d'audit n'est pas accessible en écriture, l'action ne peut donc pas être exécutée.
+skills.error	SCANNER_MISSING	Le scanner de sécurité n'est pas installé ; l'analyse n'a pas été exécutée.
+skills.error	SKILLQA_BAD_ARGUMENTS	Paramètres non valides.
+skills.error	SKILLQA_INTERNAL	Erreur interne lors de l'analyse du skill.
+skills.error	SKILLQA_OUTPUT_INVALID	La sortie de l'analyse du skill n'est pas valide et n'est pas acceptée.
+skills.error	SKILLQA_POLICY_INVALID	Le fichier de règles de la porte qualité n'est pas valide.
+skills.error	SKILLQA_REVIEW_INVALID	Le certificat de revue n'est pas valide.
+skills.error	SKILLQA_TIMEOUT	L'analyse du skill a dépassé le délai.
+skills.error	SKILL_AMBIGUOUS_ID	L'identifiant correspond à plusieurs skills ; donnez-en davantage.
+skills.error	SKILL_BAD_TRANSITION	Cette action n'est pas autorisée depuis l'état actuel.
+skills.error	SKILL_BLOCKED	La porte qualité a bloqué le skill ; il ne peut pas être activé.
+skills.error	SKILL_CONFIRM_REQUIRED	L'action nécessite une confirmation explicite.
+skills.error	SKILL_INVALID_ARCHIVE	Le paquet du skill n'est pas valide ou illisible.
+skills.error	SKILL_IO_ERROR	Échec d'une opération sur fichier pendant la gestion du skill.
+skills.error	SKILL_LIMIT_EXCEEDED	Le skill dépasse la limite de taille ou de nombre de fichiers autorisée.
+skills.error	SKILL_NOT_FOUND	Skill introuvable.
+skills.error	SKILL_PATH_ESCAPE	Le skill sortirait de son propre répertoire (chemin interdit ou lien symbolique).
+skills.error	SKILL_UNKNOWN_ID	Aucun skill avec cet identifiant dans le registre.
+	Files	Fichiers
+	Validated	Validé
+	Reviewed	Relu
+	Review queue	File de relecture
+	Released	Libéré
+	Skill Manager	Gestionnaire de skills
+	Import File…	Importer un fichier…
+	Import Folder…	Importer un dossier…
+	Finding	Constat
+	Harness	Harnais
+	Uninstall…	Désinstaller…
+	Installs	Installations
+	Scan	Analyser
+	Evaluate gate	Évaluer le contrôle qualité
+	Deactivate	Désactiver
+	Quarantine…	Mettre en quarantaine…
+	Activate…	Activer…
+	Release…	Libérer…
+	Release this skill from quarantine?	Libérer ce skill de la quarantaine ?
+	Delete this skill and its reports? This cannot be undone.	Supprimer ce skill et ses rapports ? Cette action est irréversible.
+	Working…	Traitement en cours…
+	No skills. Import a skill file or folder.	Aucun skill. Importez un fichier ou un dossier de skill.
+	The report shows the skill as it was when the report was made; evaluating the gate makes a new one.	Le rapport montre le skill tel qu’il était à sa création ; l’évaluation du contrôle qualité en crée un nouveau.
+	Changes since the previous version:	Changements depuis la version précédente :
+	Allowed tools	Outils autorisés
+	Reason for quarantine:	Motif de la quarantaine :
+	The gate did not pass. Give the reason for overriding it:	Le contrôle qualité a échoué. Indiquez le motif pour passer outre :
+	Activate this skill?	Activer ce skill ?
+	User folder	Dossier utilisateur
+	Project folder	Dossier du projet
+	Install for Claude Code into:	Installer pour Claude Code dans :
+	Skill Manager…	Gestionnaire de skills…
+skills.error	INSTALL_NOT_APPROVED	Le skill n’a pas réussi le contrôle qualité et ne peut pas être installé.
+skills.error	INSTALL_TARGET_UNSUPPORTED	Ce harnais n’a pas de chemin d’installation testé ; seul le dossier de skills de Claude Code est pris en charge.
+skills.error	INSTALL_EXISTS	Un skill de ce nom est déjà installé ; il n’est remplacé que sur demande explicite.
+skills.error	INSTALL_PATH_ESCAPE	La cible d’installation sortirait du dossier de skills autorisé.
+skills.error	INSTALL_HASH_MISMATCH	Le contenu diffère de l’état vérifié, l’opération a été arrêtée.
+skills.error	UNINSTALL_NOT_OURS	CFA4 n’a pas installé ce skill, il n’est donc pas supprimé.
+skills.error	SKILL_INSTALL_LEFT_BEHIND	Une copie installée est restée, car elle a été modifiée ou ne peut pas être supprimée. Vérifiez-la à la main.
+skills.error	SKILL_STILL_INSTALLED	Le skill est encore installé et ne peut pas être supprimé. Désinstallez-le, désactivez-le ou mettez-le en quarantaine d’abord.
+skills.install	Dry run: would install the skill {name} into {target} ({count} files, {bytes} bytes). Nothing was written.	Simulation : le skill {name} serait installé dans {target} ({count} fichiers, {bytes} octets). Rien n’a été écrit.
+skills.install	Dry run: a skill already exists at {target}; it is replaced only on explicit request.	Simulation : un skill existe déjà dans {target} ; il n’est remplacé que sur demande explicite.
+skills.install	Install the skill {name} into {target}?	Installer le skill {name} dans {target} ?
+skills.install	Installed the skill {name} into {target}.	Skill {name} installé dans {target}.
+skills.install	Dry run: would remove the skill {name} from {target}. Nothing was written.	Simulation : le skill {name} serait supprimé de {target}. Rien n’a été écrit.
+skills.install	Remove the skill {name} from {target}?	Supprimer le skill {name} de {target} ?
+skills.install	Removed the skill {name} from {target}.	Skill {name} supprimé de {target}.
+	Coverage	Couverture
+	Exact name	Nom exact
+	New executables	Nouveaux exécutables
+	Origin	Origine
+	Policy version	Version des règles
+	Quality gate	Contrôle qualité
+# CFA4-BUI-ADAPTATION-001 N2: number field menu (machine translation, not reviewed by a native speaker)
+	Edit Value	Modifier la valeur
+	Steps waiting for approval: {steps}	Étapes en attente d’approbation : {steps}
+	Local AI Servers	Serveurs d’IA locaux
+	Mark a server only if it runs its models on this computer. CFA4 cannot check this, and text you send to it goes there.	Ne cochez un serveur que s’il exécute ses modèles sur cet ordinateur. CFA4 ne peut pas le vérifier, et le texte que vous lui envoyez part là-bas.
+	Models: {list}	Modèles : {list}
+	No local server found.	Aucun serveur local trouvé.
+	Only an address on this computer is accepted, for example http://127.0.0.1:11434	Seule une adresse sur cet ordinateur est acceptée, par exemple http://127.0.0.1:11434
+	Runs on this computer	S’exécute sur cet ordinateur
+	Search for Local Servers	Rechercher des serveurs locaux
+	Show Models	Afficher les modèles
+	The program that talks to AI servers is not installed.	Le programme qui communique avec les serveurs d’IA n’est pas installé.
+	The request to the AI server failed.	La requête au serveur d’IA a échoué.
+	The server asks for a key, which is not supported yet.	Le serveur demande une clé, ce qui n’est pas encore pris en charge.
+	The server does not answer.	Le serveur ne répond pas.
+	{model} (runs in a cloud)	{model} (s’exécute dans un cloud)
+	Smoothing	Lissage
+	Taper in (px)	Effilage au début (px)
+	Taper out (px)	Effilage à la fin (px)
+	Pressure curve	Courbe de pression
+	Symmetry centre X (%)	Centre de symétrie X (%)
+	Symmetry centre Y (%)	Centre de symétrie Y (%)
+	Mirror left to right	Miroir de gauche à droite
+	Mirror top to bottom	Miroir de haut en bas
+	Symmetry	Symétrie
+	Radial copies	Copies radiales
+	Shift+drag draws a straight line.	Maj+glisser trace une ligne droite.
+	3D View…	Vue 3D…
+	3D View	Vue 3D
+	Project camera	Caméra du projet
+	Time (s):	Temps (s) :
+	Drag to rotate, scroll to zoom.	Glissez pour pivoter, faites défiler pour zoomer.
+	No geometry to draw	Aucune géométrie à dessiner
+	Shown without animation	Affiché sans animation
+	The active animation is missing	L’animation active est absente
+	Too large for the preview	Trop volumineux pour l’aperçu
+# CFA4-VFX-001 E5c: particle sprite and trail (machine translation, not reviewed by a native speaker)
+	Sprite Source	Source du sprite
+	Trail Length (seconds)	Longueur de la traînée (secondes)
+# CFA4-BUI-ADAPTATION-001 C1: colour picker (machine translation, not reviewed by a native speaker)
+	Hue and saturation	Teinte et saturation
+	Before	Avant
+	After	Après
+	The values are display (encoded) values.	Les valeurs sont des valeurs d’affichage (encodées).
+	Hex value	Valeur hexadécimale
+	Recent colors	Couleurs récentes

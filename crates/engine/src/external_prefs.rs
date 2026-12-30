@@ -13,7 +13,7 @@
 //! whether the `cfa4-fetch` program is installed (the build-level switch: without it nothing starts
 //! and everything else works).
 //!
-//! The three switches are `human_only` (R5.12, ADR 0017; DP-14, Horváth István, 2026-12-13 20:41):
+//! The three switches are `human_only` (R5.12, ADR 0026; DP-14, Horváth István, 2026-12-13 20:41):
 //! the shared entry point (`Session::execute`: control channel, MCP, CLI, automation) refuses a
 //! `prefs.set` that names any of them with `HUMAN_ONLY_REFUSED`; only the GUI's own user-gesture
 //! path (`Session::execute_human`) sets them.

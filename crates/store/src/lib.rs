@@ -21,6 +21,10 @@
 
 #![deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable)]
 
+#[cfg(feature = "assurance")]
+pub mod assurance;
+#[cfg(feature = "assurance")]
+pub mod assurance_api;
 pub mod audit;
 pub mod backend;
 pub mod cache;

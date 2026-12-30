@@ -34,9 +34,10 @@ pub fn models_dir() -> Option<std::path::PathBuf> {
     crate::autosave::default_data_dir().map(|d| d.join("models"))
 }
 
-/// Whether this build can transcribe with Whisper (feature `whisper`).
+/// Whether speech-to-text can run: the speech worker (AI-MOVE phase 4: the editor has no model
+/// inference of its own) is configured.
 pub fn speech_available() -> bool {
-    cfa4_speech::available()
+    worker_configured()
 }
 
 /// The speech worker program (`CFA4_SPEECH_WORKER`, built from the CFA4-AI_modules repository) exists.
@@ -62,8 +63,7 @@ fn has_transcripts(s: &Session) -> std::result::Result<(), String> {
 }
 
 /// Why speech-to-text can't run in this build (no installed transcriber, built without `whisper`).
-pub(crate) const NO_SPEECH: &str =
-    "speech-to-text is not available in this build (built without the `whisper` feature); import a transcript with transcript.set instead";
+pub(crate) const NO_SPEECH: &str = "speech-to-text is not available: no speech worker is configured (set `CFA4_SPEECH_WORKER` to the worker built from CFA4-AI_modules); import a transcript with transcript.set instead";
 
 /// `transcript.generate` can run: a host installed a transcriber or the build has speech-to-text
 /// (#97: it reported enabled and then always failed).
@@ -143,15 +143,12 @@ fn transcriber(s: &Session, p: &Value) -> Result<Arc<dyn Transcriber>> {
         return Err(speech_err(SpeechError::UnknownModel(model.into())));
     }
     let dir = models_dir().ok_or_else(|| EngineError::Other("no data directory for speech models".into()))?;
-    // The AI worker process (AI-MOVE phase 3): the model runs outside the editor. The built-in
-    // inference below stays until phase 4 removes it.
-    if let Some(w) = cfa4_ai_workers::WorkerTranscriber::from_env(dir.clone(), model) {
-        return Ok(Arc::new(w));
+    // The AI worker process (AI-MOVE phases 3 and 4): the model runs outside the editor, which has
+    // no inference of its own.
+    match cfa4_ai_workers::WorkerTranscriber::from_env(dir, model) {
+        Some(w) => Ok(Arc::new(w)),
+        None => Err(EngineError::Other(NO_SPEECH.into())),
     }
-    if !cfa4_speech::available() {
-        return Err(EngineError::Other(NO_SPEECH.into()));
-    }
-    cfa4_speech::load(&dir, model).map_err(speech_err)
 }
 
 fn generate(s: &mut Session, p: &Value) -> Result<Value> {
@@ -479,7 +476,7 @@ fn create_captions(s: &mut Session, p: &Value) -> Result<Value> {
 fn models(_: &mut Session, _: &Value) -> Result<Value> {
     let dir = models_dir();
     Ok(json!({
-        "available": cfa4_speech::available(),
+        "available": speech_available(),
         "default": cfa4_speech::models::DEFAULT_MODEL,
         "dir": dir.as_ref().map(|d| d.to_string_lossy().to_string()),
         "models": cfa4_speech::models::catalogue().iter().map(|m| json!({

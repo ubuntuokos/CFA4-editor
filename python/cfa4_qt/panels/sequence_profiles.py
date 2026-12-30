@@ -43,6 +43,7 @@ from PySide6.QtWidgets import (
 from ..i18n import fmt, tr
 from ..design import content_panels as CP
 from .sequence_settings import SAMPLE_RATES, WORKING_SPACES
+from ..interaction.spin import CalcSpinBox
 
 MAX_FRAME_SIDE = 32_768  # cfa4_project::MAX_FRAME_SIDE
 SAMPLE_RATE_MIN, SAMPLE_RATE_MAX = 8_000, 384_000  # cfa4_engine::sequence_profiles
@@ -273,7 +274,7 @@ class ProfileEditor(QDialog):
         self._sync()
 
     def _spin(self, name: str, lo: int = 1, hi: int = MAX_TERM) -> QSpinBox:
-        s = QSpinBox(self)
+        s = CalcSpinBox(self)
         s.setObjectName(f"profileEditor.{name}")
         s.setRange(lo, hi)
         s.setKeyboardTracking(False)

@@ -58,6 +58,7 @@ from ..design import content_panels as CP
 from .. import theme
 from ..i18n import N_, fmt, tr
 from ..design import scale
+from ..interaction.spin import CalcDoubleSpinBox
 
 ALL = "all"
 CATEGORIES = {
@@ -795,7 +796,7 @@ class RecipeBrowserPanel(QWidget):
         k = kind.get("type")
         w: QWidget
         if k == "number" and all(_number(kind.get(x)) is not None for x in ("min", "max", "default")):
-            sp = QDoubleSpinBox(self.form_host)
+            sp = CalcDoubleSpinBox(self.form_host)
             sp.setDecimals(3)
             sp.setRange(float(kind["min"]), float(kind["max"]))
             sp.setValue(float(kind["default"]))
@@ -804,7 +805,7 @@ class RecipeBrowserPanel(QWidget):
             w = sp
         elif k == "duration" and all(_number(kind.get(x)) is not None for x in ("min", "max", "default")):
             tps = float(self.ticks_per_second)
-            sp = QDoubleSpinBox(self.form_host)
+            sp = CalcDoubleSpinBox(self.form_host)
             sp.setDecimals(3)
             sp.setSuffix(" s")
             sp.setRange(float(kind["min"]) / tps, float(kind["max"]) / tps)

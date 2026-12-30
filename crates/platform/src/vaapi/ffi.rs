@@ -72,6 +72,8 @@ pub const VAProfileH264High: VAProfile = 7;
 pub const VAProfileH264ConstrainedBaseline: VAProfile = 13;
 pub const VAProfileHEVCMain: VAProfile = 17;
 pub const VAProfileHEVCMain10: VAProfile = 18;
+/// `VAProfileVVCMain10` (libva 2.22 and later; the 2.20 headers of Ubuntu 24.04 lack it).
+pub const VAProfileVVCMain10: VAProfile = 37;
 pub const VAEntrypointVLD: VAEntrypoint = 1;
 
 pub const VAConfigAttribRTFormat: VAConfigAttribType = 0;

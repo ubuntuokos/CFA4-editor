@@ -7,7 +7,7 @@ click inserts a call), save and remove (one undo step each), and **Run on a volu
 ``.vdb`` in, a new ``.vdb`` out, never over the input). It holds no language logic and stores nothing itself.
 
 Approval is not here. The trust of a source is a per-machine decision that ``expr.approve`` (``human_only``,
-R5.12) records, and the GUI's own confirmation path for it (ADR 0017) is not on ``main`` yet, so the panel only
+R5.12) records, and the GUI's own confirmation path for it (ADR 0026) is not on ``main`` yet, so the panel only
 *shows* whether this machine trusts the source. The render-path preview (``expr.run_preview``) waits for the
 N2 preview path; until then **Run on a volume…** is the way to see a result.
 

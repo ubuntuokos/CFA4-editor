@@ -1,5 +1,5 @@
 use super::*;
-use cfa4_project::paint::{PAINT_VERSION, PaintBrush, PaintData, PaintRange};
+use cfa4_project::paint::{PAINT_VERSION, PaintBrush, PaintData, PaintRange, Symmetry, SymmetryMode};
 use cfa4_time::Tick;
 use std::sync::Arc;
 
@@ -31,7 +31,7 @@ fn clone_from(anchor: [f32; 2], source: [f32; 2]) -> CloneSource {
 }
 
 fn stroke(tool: PaintTool, at: (f32, f32), clone: Option<CloneSource>) -> PaintStroke {
-    PaintStroke { id: 1, tool, brush: brush(8.0), points: vec![point(at.0, at.1)], range: None, clone, enabled: true }
+    PaintStroke { id: 1, tool, brush: brush(8.0), points: vec![point(at.0, at.1)], range: None, clone, enabled: true, symmetry: None }
 }
 
 fn effect(strokes: Vec<PaintStroke>) -> EffectInstance {
@@ -242,7 +242,16 @@ fn hostile_numbers_neither_panic_nor_run_away() {
     let img = ramp(0.25);
     let mut s = stroke(PaintTool::Clone, (f32::NAN, f32::INFINITY), Some(clone_from([f32::NAN, 0.0], [f32::MAX, f32::MIN])));
     s.points.extend([point(-1.0e6, -1.0e6), point(1.0e6, 1.0e6), point(1.0e30, 0.0), point(32.0, 16.0)]);
-    s.brush = PaintBrush { size: f32::MAX, hardness: f32::NAN, opacity: 9.0, flow: -1.0, spacing: 0.0, pressure_size: true, pressure_opacity: true };
+    s.brush = PaintBrush {
+        size: f32::MAX,
+        hardness: f32::NAN,
+        opacity: 9.0,
+        flow: -1.0,
+        spacing: 0.0,
+        pressure_size: true,
+        pressure_opacity: true,
+        ..PaintBrush::default()
+    };
     draw(vec![s.clone()], &img);
     s.brush = PaintBrush { size: 1.0e9, spacing: f32::NAN, ..brush(8.0) };
     let c = CloneSource { scale: 0.0, rotation: f32::INFINITY, time: CloneTime::Offset(i32::MIN), ..clone_from([0.0, 0.0], [0.0, 0.0]) };
@@ -253,4 +262,117 @@ fn hostile_numbers_neither_panic_nor_run_away() {
     s.brush = brush(0.1);
     s.clone = Some(clone_from([0.0, 0.0], [1.0, 0.0]));
     draw(vec![s], &img);
+}
+
+/// Paint `points` with a clone reading far below them.
+fn painted(img: &Image, points: Vec<PaintPoint>, b: PaintBrush, symmetry: Option<Symmetry>) -> Image {
+    let mut s = stroke(PaintTool::Clone, (0.0, 0.0), None);
+    s.clone = points.first().map(|p| clone_from([p.x, p.y], [p.x, p.y + 100.0]));
+    s.points = points;
+    s.brush = b;
+    s.symmetry = symmetry;
+    draw(vec![s], img)
+}
+
+/// A black top half and a white bottom half to clone from.
+fn halves() -> Image {
+    let mut img = Image::new(W, 2 * H);
+    for (i, p) in img.px.chunks_exact_mut(4).enumerate() {
+        let v = if i / W < H { 0.0 } else { 1.0 };
+        p.copy_from_slice(&[v, v, v, 1.0]);
+    }
+    img
+}
+
+/// Draw on the black top half, reading the white bottom half.
+fn white_on_black(points: &[(f32, f32)], b: PaintBrush, symmetry: Option<Symmetry>) -> Image {
+    let mut s = stroke(PaintTool::Clone, points[0], None);
+    s.points = points.iter().map(|&(x, y)| point(x, y)).collect();
+    s.clone = Some(clone_from([points[0].0, points[0].1], [points[0].0, points[0].1 + H as f32]));
+    s.brush = b;
+    s.symmetry = symmetry;
+    draw(vec![s], &halves())
+}
+
+fn white(img: &Image, x: usize, y: usize) -> bool {
+    img.get(x, y)[0] > 0.5
+}
+
+#[test]
+fn a_mirrored_stroke_is_drawn_on_both_sides() {
+    let sym = Symmetry { center: [32.0, 16.0], mode: SymmetryMode::Horizontal };
+    let out = white_on_black(&[(10.0, 8.0)], brush(6.0), Some(sym));
+    assert!(white(&out, 10, 8) && white(&out, 53, 7));
+    assert!(!white(&out, 32, 8) && !white(&out, 10, 24 - 1));
+    let sym = Symmetry { center: [32.0, 16.0], mode: SymmetryMode::Vertical };
+    let out = white_on_black(&[(10.0, 8.0)], brush(6.0), Some(sym));
+    assert!(white(&out, 10, 8) && white(&out, 10, 23));
+}
+
+#[test]
+fn a_radial_stroke_is_drawn_at_every_turn() {
+    let sym = Symmetry { center: [32.0, 16.0], mode: SymmetryMode::Radial(4) };
+    let out = white_on_black(&[(42.0, 16.0)], brush(4.0), Some(sym));
+    for (x, y) in [(41, 16), (31, 25), (22, 15), (32, 6)] {
+        assert!(white(&out, x, y), "{x},{y}");
+    }
+    assert!(!white(&out, 32, 16));
+}
+
+#[test]
+fn a_symmetric_clone_reads_the_mirrored_source() {
+    let img = ramp(0.25);
+    let sym = Symmetry { center: [32.0, 16.0], mode: SymmetryMode::Horizontal };
+    let mut s = stroke(PaintTool::Clone, (10.0, 10.0), Some(clone_from([10.0, 10.0], [20.0, 10.0])));
+    s.symmetry = Some(sym);
+    let out = draw(vec![s], &img);
+    // the drawn side shows the pixels 10 px to the right, the other side their mirror image
+    assert_eq!(out.get(10, 10), img.get(20, 10));
+    assert_eq!(out.get(53, 10), img.get(20, 10));
+}
+
+#[test]
+fn tapering_thins_the_ends_but_not_the_middle() {
+    let b = PaintBrush { taper_in: 20.0, taper_out: 20.0, ..brush(10.0) };
+    let out = white_on_black(&[(4.0, 16.0), (60.0, 16.0)], b, None);
+    let height = |x: usize| (0..H).filter(|&y| white(&out, x, y)).count();
+    assert!(height(32) >= 9, "{}", height(32));
+    assert!(height(8) < height(32) && height(56) < height(32));
+    // a single click has no length to taper over
+    let out = white_on_black(&[(10.0, 16.0)], b, None);
+    assert!(white(&out, 10, 16));
+}
+
+#[test]
+fn smoothing_flattens_a_jagged_path_and_keeps_its_ends() {
+    let zigzag: Vec<(f32, f32)> = (0..15).map(|i| (4.0 + 4.0 * i as f32, if i % 2 == 0 { 8.0 } else { 24.0 })).collect();
+    let rough = white_on_black(&zigzag, brush(3.0), None);
+    let smooth = white_on_black(&zigzag, PaintBrush { smoothing: 1.0, ..brush(3.0) }, None);
+    let top = |img: &Image| (16..48).filter(|&x| white(img, x, 8)).count();
+    assert!(top(&rough) > 0 && top(&smooth) == 0);
+    assert!(white(&smooth, 4, 8) && white(&smooth, 60, 8));
+}
+
+#[test]
+fn the_pressure_curve_changes_the_width_of_a_light_touch() {
+    let width = |curve: f32| {
+        let b = PaintBrush { pressure_size: true, pressure_curve: curve, ..brush(20.0) };
+        let mut s = stroke(PaintTool::Clone, (32.0, 8.0), Some(clone_from([32.0, 8.0], [32.0, 40.0])));
+        s.brush = b;
+        s.points[0].pressure = 0.5;
+        let out = draw(vec![s], &halves());
+        (0..W).filter(|&x| white(&out, x, 8)).count()
+    };
+    assert!(width(0.25) > width(1.0) && width(1.0) > width(4.0));
+}
+
+#[test]
+fn hostile_brush_and_symmetry_numbers_neither_panic_nor_run_away() {
+    let bad = [f32::NAN, f32::INFINITY, -1.0e30, 1.0e30];
+    for v in bad {
+        let b = PaintBrush { pressure_curve: v, smoothing: v, taper_in: v, taper_out: v, ..brush(8.0) };
+        for mode in [SymmetryMode::Horizontal, SymmetryMode::Radial(u32::MAX), SymmetryMode::Radial(0)] {
+            let _ = painted(&ramp(0.0), vec![point(3.0, 3.0), point(v, v), point(40.0, 20.0)], b, Some(Symmetry { center: [v, v], mode }));
+        }
+    }
 }

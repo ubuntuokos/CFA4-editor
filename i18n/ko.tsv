@@ -7027,6 +7027,15 @@
 	Check error	검사 오류
 	The report was saved.	보고서를 저장했습니다.
 	Bank {bank} of {banks}	뱅크 {bank} / {banks}
+	Show the timecode on the device display	장치 디스플레이에 타임코드 표시
+	This profile does not say how to show a timecode, so the switch has no effect.	이 프로필에는 타임코드를 표시하는 방법이 없으므로 스위치는 아무 효과가 없습니다.
+	The template must start with F0, end with F7 and contain exactly one TC marker.	템플릿은 F0으로 시작하고 F7로 끝나며 TC 표시자를 정확히 하나 포함해야 합니다.
+	Digits	숫자
+	OSC remote control	OSC 원격 제어
+	Allow other computers	다른 컴퓨터 허용
+	Allowed senders (one IP address per line)	허용된 발신자(한 줄에 IP 주소 하나)
+	Other computers can control CFA4 only from the addresses listed here. Leave it off unless you trust your network.	다른 컴퓨터는 여기에 나열된 주소에서만 CFA4를 제어할 수 있습니다. 네트워크를 신뢰할 수 없으면 꺼 두세요.
+	OSC on {address}: {messages} messages, {rejected} rejected, {malformed} malformed	{address}에서 OSC 작동 중: 메시지 {messages}개, 거부 {rejected}개, 손상 {malformed}개
 	This codec cannot go into the chosen container.	이 코덱은 선택한 컨테이너에 넣을 수 없습니다.
 	This container is not supported for copying.	이 컨테이너는 복사를 지원하지 않습니다.
 	This cut point cannot be copied without re-encoding.	이 컷 지점은 다시 인코딩하지 않고는 복사할 수 없습니다.
@@ -7116,6 +7125,7 @@
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	시스템이 보고하는 카메라와 캡처 카드, 그리고 연결된 카메라 카드입니다. CFA4는 여기에서 아무것도 녹화하지 않습니다.
 	Build Explainer Video	설명 영상 만들기
 	Update Explainer Video	설명 영상 업데이트
+	Cancel Explainer Video	설명 동영상 취소
 	Explainer Build	설명 영상 만들기
 	Explainer Update	설명 영상 업데이트
 	Explainer Script	설명 영상 대본
@@ -7282,8 +7292,26 @@
 	Render Audio…	오디오 렌더링…
 	Export PDF…	PDF 내보내기…
 	Instrument files	악기 파일
+	Find Plugins	플러그인 찾기
+	Load Preset…	프리셋 불러오기…
+	Looking for plugins…	플러그인 찾는 중…
+	No instrument plugin found.	악기 플러그인이 없습니다.
+	Choose a plugin…	플러그인 선택…
+	Preset files	프리셋 파일
 	PDF saved: {path}	PDF 저장됨: {path}
 	Could not write the PDF file.	PDF 파일을 쓸 수 없습니다.
+	Time (s)	시간(초)
+	Musical Note	음표
+	Key Velocity	타건 세기
+	Controller	컨트롤러
+	Pitch Bend	피치 벤드
+	Aftertouch	애프터터치
+	Controller number	컨트롤러 번호
+	Delete Event	이벤트 삭제
+	Humanize	사람 연주처럼
+	Event List	이벤트 목록
+	Record MIDI	MIDI 녹음
+	Stop Recording	녹음 중지
 	Bar number	마디 번호
 	Beat number	박 번호
 	Add at Playhead	재생헤드 위치에 추가
@@ -7337,15 +7365,10 @@
 	Leaves	나감
 	Stays	머무름
 	Crosses	가로지름
-	Draw a zone or a line, then analyze the tracked objects.	영역이나 선을 그린 다음 추적된 개체를 분석하세요.
 	The sequence changed since this analysis. Analyze again.	이 분석 이후 시퀀스가 변경되었습니다. 다시 분석하세요.
-	No object reached a zone or a line.	영역이나 선에 도달한 개체가 없습니다.
-	{shown} of {total} events	이벤트 {total}개 중 {shown}개
 	Set Zone	영역 설정
 	Remove Zone	영역 제거
 	List Zones	영역 목록
-	Analyze Zones	영역 분석
-	Zone Analysis Results	영역 분석 결과
 	Set Spatial Overlay	공간 오버레이 설정
 	Add Zone	영역 추가
 	Change Zone	영역 변경
@@ -7355,3 +7378,270 @@
 	HDR Vivid Analysis	HDR Vivid 분석
 	Sidecar file:	사이드카 파일:
 	Frames to average:	평균할 프레임 수:
+	An HDR picture track file and its composition signal HDR the same way (DCI HDR Addendum 1.2.2 section 7.2)	HDR 픽처 트랙 파일과 해당 컴포지션은 같은 방식으로 HDR을 표시합니다(DCI HDR Addendum 1.2.2, 7.2절)
+	An HDR picture keeps the edit rates, size and codestream sizes of the DCI HDR Addendum 1.2.2 (tables 2, 3 and 5)	HDR 이미지는 DCI HDR Addendum 1.2.2의 프레임 속도, 크기, 코드스트림 크기를 지킵니다(표 2, 3, 5)
+	A P-HFR picture track file (ISDCF 2012) is recognised and its rates are checked; it is not written	P-HFR 픽처 트랙 파일(ISDCF 2012)은 인식되고 속도가 검사되며, 작성하지는 않습니다
+	Relations	관계
+	Trajectories	이동 궤적
+	Appears	나타남
+	Disappears	사라짐
+	Stops	멈춤
+	Gets closer to	가까워지는 대상
+	Stands still	정지 상태
+	Moves steadily	일정하게 이동
+	Speeds up	빨라짐
+	Slows down	느려짐
+	Turns	방향 전환
+	Left of	왼쪽에 있음(기준)
+	Right of	오른쪽에 있음(기준)
+	Overlaps	겹침
+	Moves away from	멀어지는 대상
+	Add Markers	마커 추가하기
+	These may be the same object, hidden for a while:	한동안 가려졌던 같은 개체일 수 있습니다:
+	Join Objects	개체 합치기
+	Motion on the picture: the movement of the camera is included.	화면상의 움직임: 카메라의 움직임이 포함되어 있습니다.
+	Too many objects to compare with each other. Analyze fewer at once.	서로 비교하기에는 개체가 너무 많습니다. 한 번에 더 적게 분석하세요.
+	Analyze the tracked objects to see results here.	추적한 개체를 분석하면 여기에 결과가 표시됩니다.
+	Nothing was found.	찾은 결과가 없습니다.
+	{shown} of {total} results	결과 {total}개 중 {shown}개
+	Analyze Tracked Objects	추적한 개체 분석
+	Spatial Analysis Results	공간 분석 결과
+	Apply Spatial Findings	공간 분석 결과 적용
+	Add Spatial Markers	공간 마커 추가
+# VVC-07d: the restricted codecs package in Settings ▸ Media Backends (CFA4-VVC-PLAN-001, 14.1)
+	H.266/VVC decoding (VVdeC)	H.266/VVC 디코딩 (VVdeC)
+	H.266/VVC decoding (separate process)	H.266/VVC 디코딩 (별도 프로세스)
+	The installed restricted codecs package ({extras}) does not match CFA4 ({base}). Update both together: {command}	설치된 제한된 코덱 패키지({extras})가 CFA4({base})와 일치하지 않습니다. 둘을 함께 업데이트하세요: {command}
+	Narration script	내레이션 대본
+	Plan delivery	읽기 계획
+	Phrase	구절
+	Length scale	길이 배율
+	Pause in milliseconds	쉼 (ms)
+	Pronunciations, one per line: written = spoken	발음, 한 줄에 하나씩: 표기 = 발음
+	Target length (seconds)	목표 길이(초)
+	Fit length	길이 맞추기
+	Save take	테이크 저장
+	Send to Text to Speech	텍스트 음성 변환으로 보내기
+	The length fits	길이가 맞습니다
+	Tempo adjusted to the length	길이에 맞게 속도를 조정했습니다
+	A shorter text is needed	더 짧은 글이 필요합니다
+	A longer text is needed	더 긴 글이 필요합니다
+	Length scale and pause must be numbers	길이 배율과 쉼은 숫자여야 합니다
+	{verdict}: {seconds} seconds	{verdict}: {seconds}초
+	Saved take {n}	테이크 {n}
+	Sign language video is on channel 15 with the SLVS label, a valid block header and the Sign Language Video metadata of the composition (RDD 52 section 10.3.3 and Annex A, ISDCF Doc 13)	수어 영상은 SLVS 레이블, 유효한 블록 헤더, 컴포지션의 Sign Language Video 메타데이터와 함께 채널 15에 있습니다(RDD 52 10.3.3절 및 부록 A, ISDCF Doc 13)
+	3D Reconstruction	3D 재구성
+	Check Dataset…	데이터세트 확인…
+	Choose the folder of a COLMAP dataset.	COLMAP 데이터세트 폴더를 선택하세요.
+	Starting a reconstruction is not available yet.	재구성 시작은 아직 사용할 수 없습니다.
+	Import Result…	결과 가져오기…
+	There are no reconstructions in this project.	이 프로젝트에는 재구성이 없습니다.
+	There is no 3D preview yet.	아직 3D 미리보기가 없습니다.
+	COLMAP dataset folder	COLMAP 데이터세트 폴더
+	Reconstruction result folder	재구성 결과 폴더
+	{images} images, {cameras} cameras, {points} points	이미지 {images}개, 카메라 {cameras}대, 점 {points}개
+	Expected time: not measured	예상 시간: 측정되지 않음
+	Gaussian points: {n}	가우시안 점: {n}
+	Files are missing	파일이 없습니다
+	The size of the scene is not known.	장면의 크기를 알 수 없습니다.
+	Check Reconstruction Dataset	재구성 데이터세트 확인
+	Import Reconstruction	재구성 가져오기
+	List Reconstructions	재구성 목록
+# CFA4-FFMPEG-9.1-001 P7 (R15): the texts of the launcher entries, the software-centre metadata and the polkit prompt (packaging/linux/l10n_entries.py)
+	Video Editor	동영상 편집기
+	Linux video editor under development	개발 중인 Linux 동영상 편집기
+	video;editor;film;timeline;color;grading;nle;	동영상;비디오;편집기;영화;타임라인;색;보정;nle;
+	short;vertical;reels;shorts;tiktok;clip;video;	짧은;세로;릴스;shorts;tiktok;클립;동영상;
+	video;video editor;timeline;color grading;nle;	동영상;동영상 편집기;타임라인;색보정;nle;
+	CFA4 is a native video editor under development for Ubuntu 26.04 on AMD64 systems. It provides a timeline editing interface, local media import and export, and tools for working with picture and sound. The application is developed separately from its upstream parent, and this development build is not yet approved for general release.	CFA4는 AMD64 시스템의 Ubuntu 26.04용으로 개발 중인 네이티브 동영상 편집기입니다. 타임라인 편집 화면, 로컬 미디어 가져오기와 내보내기, 영상과 소리를 다루는 도구를 제공합니다. 이 애플리케이션은 원래 프로젝트와 별도로 개발되며, 이 개발 빌드는 아직 일반 배포용으로 승인되지 않았습니다.
+	Change system settings for CFA4 (GPU access, VA-API drivers, the udev rule of control surface decks, optional encrypted secret vault, the PostgreSQL server of the task queue and the AI features)	CFA4의 시스템 설정을 변경합니다(GPU 접근, VA-API 드라이버, 컨트롤 서피스의 udev 규칙, 선택적 암호화 비밀 보관소, 작업 대기열의 PostgreSQL 서버, AI 기능)
+	CFA4 needs your password to apply the change you approved	승인한 변경을 적용하려면 CFA4에 암호가 필요합니다
+	CFA4 Quick Clip	CFA4 빠른 클립
+# CFA4-VFX-001 E5a: particle air resistance (machine translation, not reviewed by a native speaker)
+	Air Resistance	공기 저항
+	Check narration	내레이션 점검
+	The sequence has no narration clips	시퀀스에 내레이션 클립이 없습니다
+	Narration {n}	내레이션 {n}
+	Partly	일부
+	Differs	불일치
+	Cannot be checked	점검할 수 없음
+	Captions and speech	자막과 음성
+	Speech length	발화 길이
+	Protected content in the audio	오디오의 보호 내용
+	Character voice	등장인물 목소리
+	Audio and picture offset	음성과 영상의 어긋남
+	The voice gave no word times	음성이 단어 시간을 제공하지 않았습니다
+	There are no captions over the narration	내레이션 위에 자막이 없습니다
+	The captions and the speech say different words	자막과 음성의 단어가 다릅니다
+	A caption starts more than 200 ms from its speech	자막 시작이 음성과 200ms 넘게 어긋납니다
+	The captions follow the speech	자막이 음성을 따라갑니다
+	The speech is within 5% of the target length	발화가 목표 길이의 5% 이내입니다
+	The speech misses the target length by more than 5%	발화가 목표 길이에서 5% 넘게 벗어납니다
+	No target length was given	목표 길이가 지정되지 않았습니다
+	The narration audio has no transcript	내레이션 오디오의 받아쓰기가 없습니다
+	Some protected content was not recognised in the audio	보호 내용 일부가 오디오에서 인식되지 않았습니다
+	The protected content is recognised in the audio	보호 내용이 오디오에서 인식됩니다
+	There are no character voice profiles	등장인물 음성 프로필이 없습니다
+	Audio and picture offset needs a person to review it	음성과 영상의 어긋남은 사람이 검토해야 합니다
+	Explanation	설명
+
+# CFA4-THREEJS-PLAN-001 G2: scene3d command labels
+	3D Scene Snapshot	3D 장면 스냅샷
+	Evaluate 3D Scene	3D 장면 평가
+	Set Virtual Camera	가상 카메라 설정
+	Remove Virtual Camera	가상 카메라 제거
+	Set 3D Light	3D 조명 설정
+	Remove 3D Light	3D 조명 제거
+	Set 3D Scene Node	3D 장면 노드 설정
+	Remove 3D Scene Node	3D 장면 노드 제거
+	Add 3D Animation Track	3D 애니메이션 트랙 추가
+	Set 3D Keyframe	3D 키프레임 설정
+	Remove 3D Keyframe	3D 키프레임 제거
+	Set 3D Viewport State	3D 뷰포트 상태 설정
+	Set 3D Selection	3D 선택 설정
+# CFA4-VFX-001 E5b: particle floor collision (machine translation, not reviewed by a native speaker)
+	Collide with Floor	바닥과 충돌
+	Floor Position	바닥 위치
+	Bounciness	탄성
+	Friction	마찰
+	This camera has no permanent identifier; its device number can change.	이 카메라에는 고정 식별자가 없습니다. 장치 번호가 바뀔 수 있습니다.
+# CFA4-VFX-001 E9: Minimax effect (machine translation, not reviewed by a native speaker)
+	Minimax	미니맥스
+	Minimum then Maximum	최소 후 최대
+	Maximum then Minimum	최대 후 최소
+	Color and Alpha	색상 및 알파
+	Picture (lip sync)	영상(립싱크)
+	Lip sync is not available yet	립싱크는 아직 사용할 수 없습니다
+	AI service: compute capability {version}	AI 서비스: 연산 성능 등급 {version}
+	Activate Skill	스킬 활성화
+	Deactivate Skill	스킬 비활성화
+	Delete Skill	스킬 삭제
+	Evaluate Skill Gate	스킬 품질 게이트 평가
+	Import Skill…	스킬 가져오기…
+	Install Skill into Harness	스킬을 하네스에 설치
+	Uninstall Skill from Harness	스킬을 하네스에서 제거
+	List Skills	스킬 목록
+	Quarantine Skill	스킬 격리
+	Release Skill from Quarantine	스킬 격리 해제
+	Scan Skill for Security Issues	스킬 보안 문제 검사
+	Skill Report	스킬 보고서
+	Skill State	스킬 상태
+	Validate Skill	스킬 검증
+	Quarantined	격리됨
+skills.error	AUDIT_UNAVAILABLE	감사 로그에 쓸 수 없으므로 작업을 실행할 수 없습니다.
+skills.error	SCANNER_MISSING	보안 스캐너가 설치되어 있지 않아 검사가 실행되지 않았습니다.
+skills.error	SKILLQA_BAD_ARGUMENTS	잘못된 매개변수입니다.
+skills.error	SKILLQA_INTERNAL	스킬 검사 중 내부 오류가 발생했습니다.
+skills.error	SKILLQA_OUTPUT_INVALID	스킬 검사 출력이 올바르지 않아 허용되지 않습니다.
+skills.error	SKILLQA_POLICY_INVALID	품질 게이트 규칙 파일이 올바르지 않습니다.
+skills.error	SKILLQA_REVIEW_INVALID	검토 인증서가 올바르지 않습니다.
+skills.error	SKILLQA_TIMEOUT	스킬 검사가 제한 시간을 초과했습니다.
+skills.error	SKILL_AMBIGUOUS_ID	식별자가 여러 스킬과 일치합니다. 더 자세히 입력하세요.
+skills.error	SKILL_BAD_TRANSITION	현재 상태에서는 이 작업이 허용되지 않습니다.
+skills.error	SKILL_BLOCKED	품질 게이트가 스킬을 차단했습니다. 활성화할 수 없습니다.
+skills.error	SKILL_CONFIRM_REQUIRED	이 작업에는 명시적 확인이 필요합니다.
+skills.error	SKILL_INVALID_ARCHIVE	스킬 패키지가 올바르지 않거나 읽을 수 없습니다.
+skills.error	SKILL_IO_ERROR	스킬을 관리하는 중 파일 작업에 실패했습니다.
+skills.error	SKILL_LIMIT_EXCEEDED	스킬이 허용된 크기 또는 파일 수 한도를 초과합니다.
+skills.error	SKILL_NOT_FOUND	스킬을 찾을 수 없습니다.
+skills.error	SKILL_PATH_ESCAPE	스킬이 자체 디렉터리를 벗어나려 합니다(금지된 경로 또는 심볼릭 링크).
+skills.error	SKILL_UNKNOWN_ID	레지스트리에 이 식별자의 스킬이 없습니다.
+	Files	파일
+	Validated	검증됨
+	Reviewed	검토됨
+	Review queue	검토 대기
+	Released	해제됨
+	Skill Manager	스킬 관리자
+	Import File…	파일 가져오기…
+	Import Folder…	폴더 가져오기…
+	Finding	발견 항목
+	Harness	하네스
+	Uninstall…	설치 제거…
+	Installs	설치 위치
+	Scan	검사
+	Evaluate gate	품질 게이트 평가
+	Deactivate	비활성화
+	Quarantine…	격리…
+	Activate…	활성화…
+	Release…	해제…
+	Release this skill from quarantine?	이 스킬을 격리에서 해제할까요?
+	Delete this skill and its reports? This cannot be undone.	이 스킬과 보고서를 삭제할까요? 되돌릴 수 없습니다.
+	Working…	작업 중…
+	No skills. Import a skill file or folder.	스킬이 없습니다. 스킬 파일이나 폴더를 가져오세요.
+	The report shows the skill as it was when the report was made; evaluating the gate makes a new one.	보고서는 작성 시점의 스킬을 보여 줍니다. 게이트를 평가하면 새 보고서가 만들어집니다.
+	Changes since the previous version:	이전 버전 대비 변경 사항:
+	Allowed tools	허용된 도구
+	Reason for quarantine:	격리 사유:
+	The gate did not pass. Give the reason for overriding it:	게이트를 통과하지 못했습니다. 무시하는 사유를 입력하세요:
+	Activate this skill?	이 스킬을 활성화할까요?
+	User folder	사용자 폴더
+	Project folder	프로젝트 폴더
+	Install for Claude Code into:	Claude Code용 설치 위치:
+	Skill Manager…	스킬 관리자…
+skills.error	INSTALL_NOT_APPROVED	스킬이 품질 게이트를 통과하지 못해 설치할 수 없습니다.
+skills.error	INSTALL_TARGET_UNSUPPORTED	이 하네스에는 검증된 설치 경로가 없습니다. Claude Code 스킬 폴더만 지원합니다.
+skills.error	INSTALL_EXISTS	같은 이름의 스킬이 이미 설치되어 있습니다. 명시적으로 요청할 때만 덮어씁니다.
+skills.error	INSTALL_PATH_ESCAPE	설치 대상이 허용된 스킬 폴더를 벗어납니다.
+skills.error	INSTALL_HASH_MISMATCH	내용이 확인된 상태와 달라 작업을 중지했습니다.
+skills.error	UNINSTALL_NOT_OURS	CFA4가 설치한 스킬이 아니므로 제거하지 않습니다.
+skills.error	SKILL_INSTALL_LEFT_BEHIND	변경되었거나 제거할 수 없어 설치된 사본이 남았습니다. 직접 확인하세요.
+skills.error	SKILL_STILL_INSTALLED	스킬이 아직 설치되어 있어 삭제할 수 없습니다. 먼저 설치 제거, 비활성화 또는 격리하세요.
+skills.install	Dry run: would install the skill {name} into {target} ({count} files, {bytes} bytes). Nothing was written.	시험 실행: 스킬 {name}을(를) {target}에 설치합니다(파일 {count}개, {bytes}바이트). 아무것도 기록하지 않았습니다.
+skills.install	Dry run: a skill already exists at {target}; it is replaced only on explicit request.	시험 실행: {target}에 이미 스킬이 있습니다. 명시적으로 요청할 때만 교체합니다.
+skills.install	Install the skill {name} into {target}?	스킬 {name}을(를) {target}에 설치할까요?
+skills.install	Installed the skill {name} into {target}.	스킬 {name}을(를) {target}에 설치했습니다.
+skills.install	Dry run: would remove the skill {name} from {target}. Nothing was written.	시험 실행: 스킬 {name}을(를) {target}에서 제거합니다. 아무것도 기록하지 않았습니다.
+skills.install	Remove the skill {name} from {target}?	스킬 {name}을(를) {target}에서 제거할까요?
+skills.install	Removed the skill {name} from {target}.	스킬 {name}을(를) {target}에서 제거했습니다.
+	Coverage	검사 범위
+	Exact name	정확한 이름
+	New executables	새 실행 파일
+	Origin	출처
+	Policy version	정책 버전
+	Quality gate	품질 게이트
+# CFA4-BUI-ADAPTATION-001 N2: number field menu (machine translation, not reviewed by a native speaker)
+	Edit Value	값 편집
+	Steps waiting for approval: {steps}	승인 대기 중인 단계: {steps}
+	Local AI Servers	로컬 AI 서버
+	Mark a server only if it runs its models on this computer. CFA4 cannot check this, and text you send to it goes there.	모델을 이 컴퓨터에서 실행하는 서버만 표시하세요. CFA4는 이를 확인할 수 없으며, 보낸 텍스트는 그 서버로 전달됩니다.
+	Models: {list}	모델: {list}
+	No local server found.	로컬 서버를 찾지 못했습니다.
+	Only an address on this computer is accepted, for example http://127.0.0.1:11434	이 컴퓨터의 주소만 사용할 수 있습니다. 예: http://127.0.0.1:11434
+	Runs on this computer	이 컴퓨터에서 실행됨
+	Search for Local Servers	로컬 서버 검색
+	Show Models	모델 보기
+	The program that talks to AI servers is not installed.	AI 서버와 통신하는 프로그램이 설치되어 있지 않습니다.
+	The request to the AI server failed.	AI 서버에 대한 요청이 실패했습니다.
+	The server asks for a key, which is not supported yet.	서버가 키를 요구하지만 아직 지원되지 않습니다.
+	The server does not answer.	서버가 응답하지 않습니다.
+	{model} (runs in a cloud)	{model} (클라우드에서 실행)
+	Smoothing	부드럽게
+	Taper in (px)	시작 가늘게 (px)
+	Taper out (px)	끝 가늘게 (px)
+	Pressure curve	필압 곡선
+	Symmetry centre X (%)	대칭 중심 X (%)
+	Symmetry centre Y (%)	대칭 중심 Y (%)
+	Mirror left to right	좌우 반전
+	Mirror top to bottom	상하 반전
+	Symmetry	대칭
+	Radial copies	방사형 복사본
+	Shift+drag draws a straight line.	Shift+드래그로 직선을 그립니다.
+	3D View…	3D 보기…
+	3D View	3D 보기
+	Project camera	프로젝트 카메라
+	Time (s):	시간(초):
+	Drag to rotate, scroll to zoom.	드래그하여 회전하고 스크롤하여 확대/축소합니다.
+	No geometry to draw	그릴 지오메트리가 없습니다
+	Shown without animation	애니메이션 없이 표시됨
+	The active animation is missing	활성 애니메이션이 없습니다
+	Too large for the preview	미리보기에는 너무 큽니다
+# CFA4-VFX-001 E5c: particle sprite and trail (machine translation, not reviewed by a native speaker)
+	Sprite Source	스프라이트 소스
+	Trail Length (seconds)	궤적 길이(초)
+# CFA4-BUI-ADAPTATION-001 C1: colour picker (machine translation, not reviewed by a native speaker)
+	Hue and saturation	색조와 채도
+	Before	이전
+	After	이후
+	The values are display (encoded) values.	값은 표시용(인코딩된) 값입니다.
+	Hex value	16진수 값
+	Recent colors	최근 색상

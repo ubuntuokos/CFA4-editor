@@ -1,0 +1,25 @@
+{
+  "schema": "cfa4-assurance-repos-v1",
+  "owner": "ubuntuokos",
+  "repos": [
+    {
+      "name": "CFA4-editor",
+      "required_checks": ["cargo-check", "full-validation-gate"],
+      "layer_jobs": ["Rust architecture and asset gates (Ubuntu)"],
+      "human_only_jobs": ["Rust workspace (Ubuntu)", "Python and Qt 6 (Ubuntu)"],
+      "quality_jobs": ["Rust formatting (CFA4-owned crates)", "Python lint (Ruff)", "Python typing (mypy)", "Rust workspace (Ubuntu)"]
+    },
+    {
+      "name": "CFA4-AI_modules",
+      "required_checks": ["cargo-check", "full-validation-gate"],
+      "layer_jobs": ["Rust architecture and asset gates (Ubuntu)"],
+      "human_only_jobs": ["Rust workspace (Ubuntu)", "Python and Qt 6 (Ubuntu)"],
+      "quality_jobs": ["Rust formatting (CFA4-owned crates)", "Python lint (Ruff)", "Python typing (mypy)", "Rust workspace (Ubuntu)"]
+    },
+    { "name": "CFA4-sdk", "required_checks": ["cfa4-gate"], "quality_jobs": ["Rust SDK (fmt, clippy, tests, licences)", "Python lint and workflow security"] },
+    { "name": "CFA4-Codecs", "required_checks": ["Agent rules core (AGENTS.md)"] },
+    { "name": "CFA--ffmpeg", "required_checks": ["cargo-check", "cfa4-full-validation"] },
+    { "name": "CFA4-Plans", "plans": true },
+    { "name": "CFA4-private", "structure_only": true }
+  ]
+}

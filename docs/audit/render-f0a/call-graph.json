@@ -2930,6 +2930,13 @@
    "class": "other",
    "crate": "cfa4-cli",
    "kind": "enum",
+   "module": "assurance_cmd.rs",
+   "name": "Refusal"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-cli",
+   "kind": "enum",
    "module": "crypt_cmd.rs",
    "name": "Refusal"
   },
@@ -3275,6 +3282,13 @@
    "kind": "struct",
    "module": "ai_jobs_approval.rs",
    "name": "LedgerApprovalPort"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "ai_provider.rs",
+   "name": "AiProviderPrefs"
   },
   {
    "class": "other",
@@ -4939,6 +4953,20 @@
    "class": "other",
    "crate": "cfa4-engine",
    "kind": "struct",
+   "module": "viewport3d_geometry.rs",
+   "name": "Drawn"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "viewport3d_geometry.rs",
+   "name": "GeometryCache"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
    "module": "voiceover.rs",
    "name": "HostInput"
   },
@@ -5977,6 +6005,13 @@
    "kind": "struct",
    "module": "transfer/staging.rs",
    "name": "HostStaging"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-gpu",
+   "kind": "struct",
+   "module": "viewport3d.rs",
+   "name": "Orbit"
   },
   {
    "class": "other",
@@ -7461,6 +7496,34 @@
    "kind": "enum",
    "module": "paint.rs",
    "name": "PaintTool"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "struct",
+   "module": "paint.rs",
+   "name": "Symmetry"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "enum",
+   "module": "paint.rs",
+   "name": "SymmetryMode"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "struct",
+   "module": "reconstruction.rs",
+   "name": "Reconstruction"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "struct",
+   "module": "reconstruction.rs",
+   "name": "ReconstructionFile"
   },
   {
    "class": "other",
@@ -9461,6 +9524,13 @@
    "class": "render",
    "crate": "cfa4-engine",
    "kind": "enum",
+   "module": "external_fetch_plan.rs",
+   "name": "FetchPlanError"
+  },
+  {
+   "class": "render",
+   "crate": "cfa4-engine",
+   "kind": "enum",
    "module": "gesture_evdev.rs",
    "name": "HandSource"
   },
@@ -9974,6 +10044,13 @@
    "kind": "struct",
    "module": "av2.rs",
    "name": "Source"
+  },
+  {
+   "class": "time",
+   "crate": "cfa4-cli",
+   "kind": "struct",
+   "module": "serve_feedback.rs",
+   "name": "TimecodeBase"
   },
   {
    "class": "time",
@@ -10508,6 +10585,16 @@
    "to": "cfa4-engine"
   },
   {
+   "from": "cfa4-cli/serve_feedback.rs",
+   "item": "FrameRate",
+   "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-cli/serve_feedback.rs",
+   "item": "frames_to_fields",
+   "to": "cfa4-time"
+  },
+  {
    "from": "cfa4-cli/serve_graphics.rs",
    "item": "Session",
    "to": "cfa4-engine"
@@ -10723,6 +10810,11 @@
    "to": "cfa4-time"
   },
   {
+   "from": "cfa4-cli/serve_record.rs",
+   "item": "Session",
+   "to": "cfa4-engine"
+  },
+  {
    "from": "cfa4-cli/serve_scopes.rs",
    "item": "Session",
    "to": "cfa4-engine"
@@ -10829,7 +10921,12 @@
   },
   {
    "from": "cfa4-cli/serve_viewport3d.rs",
-   "item": "Viewport3d",
+   "item": "viewport3d_geometry",
+   "to": "cfa4-engine"
+  },
+  {
+   "from": "cfa4-cli/serve_viewport3d.rs",
+   "item": "Orbit",
    "to": "cfa4-gpu"
   },
   {
@@ -13063,6 +13160,11 @@
    "to": "cfa4-project"
   },
   {
+   "from": "cfa4-engine/humanize.rs",
+   "item": "Tick",
+   "to": "cfa4-time"
+  },
+  {
    "from": "cfa4-engine/ingest.rs",
    "item": "Tick",
    "to": "cfa4-time"
@@ -15018,6 +15120,11 @@
    "to": "cfa4-time"
   },
   {
+   "from": "cfa4-engine/recon.rs",
+   "item": "reconstruction",
+   "to": "cfa4-project"
+  },
+  {
    "from": "cfa4-engine/redline.rs",
    "item": "Report",
    "to": "cfa4-export"
@@ -15201,6 +15308,11 @@
    "from": "cfa4-engine/score.rs",
    "item": "ItemId",
    "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/score.rs",
+   "item": "TICKS_PER_SECOND",
+   "to": "cfa4-time"
   },
   {
    "from": "cfa4-engine/score.rs",
@@ -15883,6 +15995,26 @@
    "to": "cfa4-time"
   },
   {
+   "from": "cfa4-engine/spatial_apply.rs",
+   "item": "Label",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/spatial_apply.rs",
+   "item": "mask",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/spatial_apply.rs",
+   "item": "object",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/spatial_apply.rs",
+   "item": "Tick",
+   "to": "cfa4-time"
+  },
+  {
    "from": "cfa4-engine/spatial_zones.rs",
    "item": "Vec2",
    "to": "cfa4-geom"
@@ -16184,6 +16316,16 @@
   },
   {
    "from": "cfa4-engine/viewport3d.rs",
+   "item": "Tick",
+   "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-engine/viewport3d_geometry.rs",
+   "item": "scene3d",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/viewport3d_geometry.rs",
    "item": "Tick",
    "to": "cfa4-time"
   },
@@ -19235,6 +19377,11 @@
   {
    "from": "cfa4-render/preview.rs",
    "item": "MediaRef",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-render/preview.rs",
+   "item": "ParamValue",
    "to": "cfa4-project"
   },
   {

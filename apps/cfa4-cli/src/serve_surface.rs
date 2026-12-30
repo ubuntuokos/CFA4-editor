@@ -693,7 +693,7 @@ pub fn state(s: &Session) -> Value {
             o.insert("osc".into(), osc);
         }
         if let Some(w) = STATE.with(|st| st.borrow().feedback.stats()) {
-            o.insert("midiOut".into(), json!({"sent": w.sent, "dropped": w.dropped, "offline": w.offline, "errors": w.errors}));
+            o.insert("midiOut".into(), json!({"sent": w.sent, "dropped": w.dropped, "offline": w.offline, "errors": w.errors, "timecode": STATE.with(|st| st.borrow().feedback.timecode_sent())}));
         }
     }
     v
@@ -733,6 +733,9 @@ pub fn upkeep(s: &Session) -> Vec<Value> {
     STATE.with(|st| {
         let mut st = st.borrow_mut();
         let now = Instant::now();
+        st.feedback.set_timecode_base(
+            s.active_sequence().map(|q| crate::serve_feedback::TimecodeBase { rate: q.settings.frame_rate, drop_frame: q.settings.drop_frame }),
+        );
         let mut out = midi_upkeep(&mut st, prefs, now);
         let leftover = st.keep_hid(prefs, now);
         let mut inputs: Vec<Queued> = st.hid.values().flat_map(|r| r.drain(cfa4_surface::lane::TRIGGER_CAPACITY)).chain(leftover).collect();

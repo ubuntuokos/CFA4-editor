@@ -65,7 +65,7 @@ ignore = [
     { id = "RUSTSEC-2026-0367", reason = "zip extract() SUID bits; extract() is never called" },
     { id = "RUSTSEC-2026-0368", reason = "zip extract() symlink escape; extract() is never called" },
     { id = "RUSTSEC-2026-0369", reason = "zip extract() permissions via symlink; extract() is never called" },
-    # Optional `whisper` / `neural-voices` only (candle-core); unmaintained, no known vulnerability.
+    # Optional `neural-voices` only (candle-core); unmaintained, no known vulnerability.
     { id = "RUSTSEC-2024-0436", reason = "paste unmaintained; via candle-core, upstream-dependent" },
     # chrono is a direct workspace dependency by owner decision (2026-11-03, CLAUDE.md "Calendar
     # time goes through chrono"). Unmaintained only, no known vulnerability, no patched version.

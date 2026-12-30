@@ -63,7 +63,7 @@ támogatási idő. A CFA4 **önkéntes adománnyal** támogatható. A licencszab
    csomagjával együtt települ: külön kódbázis vagy külön motor nem készül. A munka egy lépésben
    átadható a külön indított rész és a CFA4 között, oda és vissza. Hogy a külön alkalmazás saját
    programfájl vagy a `cfa4` program saját indítási módja legyen, az adott terület terve dönti el.
-   Első alkalmazása: a feliratozó terve (`docs/plans/SUBTITLE-STUDIO-PLAN-001-FINAL-1.2.md`, D1).
+   Első alkalmazása: a feliratozó terve ([`SUBTITLE-STUDIO-PLAN-001-FINAL-1.2`](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/SUBTITLE-STUDIO-PLAN-001-FINAL-1.2.md), D1).
 
 ## 3. Célplatform: minden grafikus Ubuntu-változat
 
@@ -132,7 +132,7 @@ További, eddig hiányzó területek:
   Tulajdonosi döntés (2026-11-09): az **OBS Studio képességeit teljesen átveszi** a CFA4 egy
   önálló „Élő” munkaterületen (jelenetek, források, stúdió mód, műsorterv, kimenetek, kódolók),
   most a libobs-szal külön folyamatban, később részenként saját Rust kódra cserélve. Terv és
-  ütemezés: [`docs/plans/CFA4-LIVE-STUDIO-001.md`](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/CFA4-LIVE-STUDIO-001.md).
+  ütemezés: [`CFA4-LIVE-STUDIO-001`](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-LIVE-STUDIO-001.md).
 
 ## 5. MI-funkciók (alapvetően helyi)
 

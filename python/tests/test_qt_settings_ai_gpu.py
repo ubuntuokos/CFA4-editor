@@ -36,11 +36,21 @@ class Engine:
         self.devices = devices
         self.human: list[tuple[str, Any]] = []
         self.reports = 0
+        self.compute: tuple[int, int] | None = None
 
     def call(self, method: str, _params: Any, on_reply: Any, _on_error: Any) -> None:
         if method == "hardware.inventory":
             self.reports += 1
             on_reply({"inventory": {"devices": self.devices}, "plans": []})
+
+    def execute(self, command: str, _params: Any, on_reply: Any, on_error: Any) -> None:
+        if command == "aiRuntime.devices":
+            if self.compute is None:
+                on_error("NOT_RUNNING")
+                return
+            major, minor = self.compute
+            on_reply({"devices": [{"topology": {"pci_bus_id": "0000:07:00.0"},
+                                   "compute": {"architecture": {"NvidiaSm": {"major": major, "minor": minor}}}}]}, None)
 
     def execute_human(self, command: str, params: Any, on_reply: Any, _on_error: Any) -> None:
         self.human.append((command, params))
@@ -94,3 +104,15 @@ def test_no_switch_without_a_gpu_or_from_an_older_engine(app: Any) -> None:
         _pages, _parent, check = switch(Engine(devices), "renderd128")
         assert check is None
     assert Hardware.parse({"inventory": {"devices": [old]}}).devices[0].ai_use is None
+
+
+def test_the_card_shows_what_a_running_ai_service_reads(app: Any) -> None:
+    for compute, shown in (((8, 6), True), (None, False)):
+        engine = Engine([gpu("renderd128", display=False)])
+        engine.compute = compute
+        _pages, parent, check = switch(engine, "renderd128")
+        assert check is not None, "the switch works with and without the service"
+        label = parent.findChild(QtWidgets.QLabel, "settings.accelerators.aiUse.compute")
+        assert (label is not None) is shown
+        if label is not None:
+            assert "8.6" in label.text()

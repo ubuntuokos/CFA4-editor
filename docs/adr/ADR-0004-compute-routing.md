@@ -29,10 +29,10 @@ háttér melyik eszközön (GPU, NPU, CPU) végzi a munkát. Ugyanaz a minta, mi
    valamit (Vulkan Video, VP9 és AV1 hardveresen), vagy ahol mérés igazolja, hogy jobb.
 2. **Gyártófüggetlen alap.** Minden családnak van útja, amely bármelyik gyártó GPU-ján fut
    (Vulkan, wgpu, VA-API). A gyártói gyorsító (CUDA, NVENC, OpenVINO) csak gyorsabb kiegészítő.
-3. **Mindig van CPU-tartalék.** Minden család sorrendje CPU-úttal zárul. A
-   `Router::families_without_cpu_route` ezt ellenőrzi, a beépített tábla tesztje őrzi. Egyetlen
-   kivétel a valós idejű MI-előnézet: GPU nélkül kikapcsol, de ugyanaz a funkció exportkor CPU-n
-   fut.
+3. **A CPU-tartalék a médiafeldolgozásra kötelező.** Minden család sorrendje CPU-úttal zárul. A
+   `Router::families_without_cpu_route` ezt ellenőrzi, a beépített tábla tesztje őrzi. AI-nál a CPU
+   csak a GPU melletti igazolt út: GPU nélküli AI-út nincs (VISION.md 5. fejezet, tulajdonosi döntés,
+   2026-11-07). A valós idejű MI-előnézet GPU nélkül kikapcsol.
 4. **Futásidejű felmérés.** A kiadott csomag minden gépre ugyanaz; a választás az induláskori
    eszközfelmérésből (`cfa4_route::probe`) és a hátterek saját képességvizsgálatából jön.
 5. **Bizonyíték, nem feltételezés** (VISION.md 2.5). Két képes út közül mérés dönti el az
@@ -128,7 +128,7 @@ A `cfa4-route` az L1 rétegben van, munkaterületi függősége nincs (`serde`, 
 | 0 | ADR 0004, `cfa4-route`: típusok, tábla, választás, tartalék, `/sys`-felmérés, álháttér-tesztek | CI zöld GPU nélkül | ez a PR |
 | 1 | A mai utak átköltöztetése: platform-gyársorrend, NVENC-kapcsoló, wgpu-adapterválasztás, #632 | a mai tesztek változatlanul zöldek | kész (CFA4-ACCEL-G5-IV1-001): a Linux hardveres dekóder, az NVENC-export és a GPU-s kompozitor (`display.composite`) a routeren át, `perf.stats` → `route`; szoftveres adapteren az export a CPU-renderert használja (#632) |
 | 2 | MI GPU-n: Burn Vulkan-háttér a Whisperhez (kódoló) és a Kokoróhoz (dekódoló, vokóder); a CUDA-háttér elhalasztva (CFA4-ACCEL-G5-REMAINING-001 D14) | az MI-küszöbök teljesülnek a referenciagép RTX A4000-én (≥3×, szó szerinti egyezés, SNR ≥ 40 dB, VRAM ≤ 2 GiB) | megvalósítva (feature `whisper-burn`, `kokoro-burn`, alapból ki; a betöltők a routeren át választanak, `engine` feature `gpu-ai`); a referenciagépes mérés hátra |
-| 3 | Saját VA-API kódolás AMD-n és Intelen; kiegészítőként az FFmpeg 9, majd a GStreamer (ADR 0002, 3. lépés) | mérés Intel vagy AMD GPU-n | tervezett |
+| 3 | Saját VA-API kódolás AMD-n és Intelen; kiegészítőként az FFmpeg 9, majd a GStreamer (ADR 0002, 3. lépés) | mérés Intel vagy AMD GPU-n | megvalósítva, kísérleti (H.264 és HEVC Main; a Main 10 nincs; valódi Intel/AMD gépen még nem próbált, `docs/development/deferred-physical-tests.md`) |
 | 4 | Intel NPU OpenVINO-val; AMD NPU egyelőre csak felismerés | teszt Intel NPU-s gépen | tervezett |
 | 5 | Felület: Beállítások ▸ Teljesítmény, haladó útvonal-nézet (Qt6) | kiadható, kísérleti jelölésekkel | tervezett |
 
@@ -136,8 +136,8 @@ A 2–4. fázis egymástól független. Minden fázis külön PR, tesztekkel.
 
 ## Döntések (elfogadva 2026-10-25)
 
-1. Kötelező CPU-tartalék minden funkcióhoz: **igen**; kivétel csak a valós idejű MI-előnézet,
-   amely GPU nélkül kikapcsol, de exportkor ugyanaz a funkció CPU-n fut.
+1. A CPU-tartalék a médiafeldolgozásra kötelező: **igen**; AI-nál a CPU csak a GPU melletti igazolt
+   út, GPU nélküli AI-út nincs (VISION.md 5. fejezet; igazítva a 2026-11-07-i döntéshez, 2026-12-30).
 2. „Ugyanúgy használható” jelentése: ugyanazok a funkciók minden gyártónál, családonkénti
    mércével (dekódolás bitre azonos, kódolás PSNR-küszöb, MI a 2. fázisban rögzített küszöb).
 3. NPU: első körben Intel (az Intel NPU Driver 1.38 hivatalosan támogatja az Ubuntu 26.04-et).

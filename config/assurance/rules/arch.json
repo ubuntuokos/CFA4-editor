@@ -1,0 +1,22 @@
+{
+  "schema": "cfa4-assurance-rules-v1",
+  "rules": [
+    {
+      "id": "CAR-ARCH-001",
+      "version": 1,
+      "title": "L5 alatt nincs tiltott felületi függőség (R5.9)",
+      "severity": "HIGH",
+      "required_level": "tested",
+      "source": "meglévő: cargo xtask layers"
+    },
+    {
+      "id": "CAR-ARCH-002",
+      "version": 1,
+      "title": "VISION-megfelelés",
+      "severity": "MEDIUM",
+      "required_level": "tested",
+      "source": "kézi (human_only)",
+      "manual": true
+    }
+  ]
+}

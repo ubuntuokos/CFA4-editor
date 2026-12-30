@@ -7013,6 +7013,15 @@
 	Check error	检查错误
 	The report was saved.	报告已保存。
 	Bank {bank} of {banks}	第 {bank} 组，共 {banks} 组
+	Show the timecode on the device display	在设备显示屏上显示时间码
+	This profile does not say how to show a timecode, so the switch has no effect.	此配置文件未说明如何显示时间码，因此该开关不起作用。
+	The template must start with F0, end with F7 and contain exactly one TC marker.	模板必须以 F0 开头、以 F7 结尾，并且恰好包含一个 TC 标记。
+	Digits	数字
+	OSC remote control	OSC 远程控制
+	Allow other computers	允许其他计算机
+	Allowed senders (one IP address per line)	允许的发送方(每行一个 IP 地址)
+	Other computers can control CFA4 only from the addresses listed here. Leave it off unless you trust your network.	其他计算机只能从此处列出的地址控制 CFA4。如果不信任你的网络,请保持关闭。
+	OSC on {address}: {messages} messages, {rejected} rejected, {malformed} malformed	{address} 上的 OSC:{messages} 条消息,{rejected} 条被拒绝,{malformed} 条已损坏
 	This codec cannot go into the chosen container.	此编解码器无法放入所选容器。
 	This container is not supported for copying.	此容器不支持复制。
 	This cut point cannot be copied without re-encoding.	此剪辑点无法在不重新编码的情况下复制。
@@ -7120,6 +7129,7 @@
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	系统报告的摄像头和采集卡，以及已连接的摄像机存储卡。CFA4 在此处不录制任何内容。
 	Build Explainer Video	构建讲解视频
 	Update Explainer Video	更新讲解视频
+	Cancel Explainer Video	取消讲解视频
 	Explainer Build	构建讲解视频
 	Explainer Update	更新讲解视频
 	Explainer Script	讲解视频脚本
@@ -7286,8 +7296,26 @@
 	Render Audio…	渲染音频…
 	Export PDF…	导出 PDF…
 	Instrument files	乐器文件
+	Find Plugins	查找插件
+	Load Preset…	加载预设…
+	Looking for plugins…	正在查找插件…
+	No instrument plugin found.	未找到乐器插件。
+	Choose a plugin…	选择插件…
+	Preset files	预设文件
 	PDF saved: {path}	PDF 已保存：{path}
 	Could not write the PDF file.	无法写入 PDF 文件。
+	Time (s)	时间（秒）
+	Musical Note	音符
+	Key Velocity	按键力度
+	Controller	控制器
+	Pitch Bend	弯音
+	Aftertouch	触后
+	Controller number	控制器编号
+	Delete Event	删除事件
+	Humanize	人性化
+	Event List	事件列表
+	Record MIDI	录制 MIDI
+	Stop Recording	停止录制
 	Bar number	小节号
 	Beat number	拍号位置
 	Add at Playhead	在播放头处添加
@@ -7341,15 +7369,10 @@
 	Leaves	离开
 	Stays	停留
 	Crosses	越过
-	Draw a zone or a line, then analyze the tracked objects.	先绘制区域或线条，然后分析已跟踪的对象。
 	The sequence changed since this analysis. Analyze again.	此次分析后序列已更改。请重新分析。
-	No object reached a zone or a line.	没有对象到达区域或线条。
-	{shown} of {total} events	{total} 个事件中的 {shown} 个
 	Set Zone	设置区域
 	Remove Zone	移除区域
 	List Zones	列出区域
-	Analyze Zones	分析区域
-	Zone Analysis Results	区域分析结果
 	Set Spatial Overlay	设置空间叠加层
 	Add Zone	添加区域
 	Change Zone	更改区域
@@ -7359,3 +7382,270 @@
 	HDR Vivid Analysis	HDR Vivid 分析
 	Sidecar file:	附属文件:
 	Frames to average:	平均帧数:
+	An HDR picture track file and its composition signal HDR the same way (DCI HDR Addendum 1.2.2 section 7.2)	HDR画面轨道文件及其合成以相同方式标示HDR(DCI HDR Addendum 1.2.2,第7.2节)
+	An HDR picture keeps the edit rates, size and codestream sizes of the DCI HDR Addendum 1.2.2 (tables 2, 3 and 5)	HDR画面遵守DCI HDR Addendum 1.2.2的帧率、尺寸和码流大小(表2、3和5)
+	A P-HFR picture track file (ISDCF 2012) is recognised and its rates are checked; it is not written	识别P-HFR画面轨道文件(ISDCF 2012)并检查其帧率;不写出此类文件
+	Relations	关系
+	Trajectories	运动轨迹
+	Appears	出现
+	Disappears	消失
+	Stops	停下
+	Gets closer to	靠近
+	Stands still	静止不动
+	Moves steadily	匀速移动
+	Speeds up	加速
+	Slows down	减速
+	Turns	转弯
+	Left of	位于其左侧
+	Right of	位于其右侧
+	Overlaps	重叠
+	Moves away from	远离
+	Add Markers	添加多个标记
+	These may be the same object, hidden for a while:	这些可能是被遮挡了一段时间的同一对象:
+	Join Objects	合并对象
+	Motion on the picture: the movement of the camera is included.	画面中的运动:包含摄像机的运动。
+	Too many objects to compare with each other. Analyze fewer at once.	要相互比较的对象过多。请一次分析较少的对象。
+	Analyze the tracked objects to see results here.	分析跟踪的对象后,结果会显示在这里。
+	Nothing was found.	未找到任何结果。
+	{shown} of {total} results	{total} 个结果中的 {shown} 个
+	Analyze Tracked Objects	分析跟踪的对象
+	Spatial Analysis Results	空间分析结果
+	Apply Spatial Findings	应用空间分析结果
+	Add Spatial Markers	添加空间标记
+# VVC-07d: the restricted codecs package in Settings ▸ Media Backends (CFA4-VVC-PLAN-001, 14.1)
+	H.266/VVC decoding (VVdeC)	H.266/VVC 解码 (VVdeC)
+	H.266/VVC decoding (separate process)	H.266/VVC 解码 (独立进程)
+	The installed restricted codecs package ({extras}) does not match CFA4 ({base}). Update both together: {command}	已安装的受限编解码器包 ({extras}) 与 CFA4 ({base}) 不匹配。请同时更新两者: {command}
+	Narration script	旁白稿
+	Plan delivery	规划朗读
+	Phrase	短语
+	Length scale	时长系数
+	Pause in milliseconds	停顿（毫秒）
+	Pronunciations, one per line: written = spoken	读音，每行一条：书写 = 读法
+	Target length (seconds)	目标时长（秒）
+	Fit length	匹配时长
+	Save take	保存版本
+	Send to Text to Speech	发送到文本转语音
+	The length fits	时长合适
+	Tempo adjusted to the length	已按时长调整语速
+	A shorter text is needed	需要更短的文本
+	A longer text is needed	需要更长的文本
+	Length scale and pause must be numbers	时长系数和停顿必须是数字
+	{verdict}: {seconds} seconds	{verdict}：{seconds} 秒
+	Saved take {n}	版本 {n}
+	Sign language video is on channel 15 with the SLVS label, a valid block header and the Sign Language Video metadata of the composition (RDD 52 section 10.3.3 and Annex A, ISDCF Doc 13)	手语视频位于第15声道,带有SLVS标签、有效的块头和合成的Sign Language Video元数据(RDD 52第10.3.3节和附录A,ISDCF Doc 13)
+	3D Reconstruction	3D 重建
+	Check Dataset…	检查数据集…
+	Choose the folder of a COLMAP dataset.	请选择 COLMAP 数据集的文件夹。
+	Starting a reconstruction is not available yet.	暂时无法开始重建。
+	Import Result…	导入结果…
+	There are no reconstructions in this project.	此项目中没有重建。
+	There is no 3D preview yet.	暂无 3D 预览。
+	COLMAP dataset folder	COLMAP 数据集文件夹
+	Reconstruction result folder	重建结果文件夹
+	{images} images, {cameras} cameras, {points} points	{images} 张图像，{cameras} 台相机，{points} 个点
+	Expected time: not measured	预计时间：未测量
+	Gaussian points: {n}	高斯点：{n}
+	Files are missing	缺少文件
+	The size of the scene is not known.	场景尺寸未知。
+	Check Reconstruction Dataset	检查重建数据集
+	Import Reconstruction	导入重建
+	List Reconstructions	列出重建
+# CFA4-FFMPEG-9.1-001 P7 (R15): the texts of the launcher entries, the software-centre metadata and the polkit prompt (packaging/linux/l10n_entries.py)
+	Video Editor	视频编辑器
+	Linux video editor under development	开发中的 Linux 视频编辑器
+	video;editor;film;timeline;color;grading;nle;	视频;编辑器;电影;时间线;颜色;调色;nle;
+	short;vertical;reels;shorts;tiktok;clip;video;	短;竖屏;reels;shorts;tiktok;剪辑;视频;
+	video;video editor;timeline;color grading;nle;	视频;视频编辑器;时间线;调色;nle;
+	CFA4 is a native video editor under development for Ubuntu 26.04 on AMD64 systems. It provides a timeline editing interface, local media import and export, and tools for working with picture and sound. The application is developed separately from its upstream parent, and this development build is not yet approved for general release.	CFA4 是为 AMD64 系统上的 Ubuntu 26.04 开发中的原生视频编辑器。它提供带时间线的剪辑界面、本地媒体导入与导出，以及处理图像和声音的工具。该应用与其上游项目分开开发，此开发版本尚未获准正式发布。
+	Change system settings for CFA4 (GPU access, VA-API drivers, the udev rule of control surface decks, optional encrypted secret vault, the PostgreSQL server of the task queue and the AI features)	更改 CFA4 的系统设置（GPU 访问、VA-API 驱动、控制面板的 udev 规则、可选的加密机密保管库、任务队列的 PostgreSQL 服务器以及 AI 功能）
+	CFA4 needs your password to apply the change you approved	CFA4 需要您的密码才能应用您已批准的更改
+	CFA4 Quick Clip	CFA4 快速剪辑
+# CFA4-VFX-001 E5a: particle air resistance (machine translation, not reviewed by a native speaker)
+	Air Resistance	空气阻力
+	Check narration	检查旁白
+	The sequence has no narration clips	序列中没有旁白剪辑
+	Narration {n}	旁白 {n}
+	Partly	部分
+	Differs	不一致
+	Cannot be checked	无法检查
+	Captions and speech	字幕与语音
+	Speech length	语音时长
+	Protected content in the audio	音频中的受保护内容
+	Character voice	角色声音
+	Audio and picture offset	音画偏移
+	The voice gave no word times	语音未提供词语时间
+	There are no captions over the narration	旁白上没有字幕
+	The captions and the speech say different words	字幕与语音的词语不同
+	A caption starts more than 200 ms from its speech	某条字幕的起点与语音相差超过 200 毫秒
+	The captions follow the speech	字幕与语音一致
+	The speech is within 5% of the target length	语音与目标时长相差不超过 5%
+	The speech misses the target length by more than 5%	语音与目标时长相差超过 5%
+	No target length was given	未给出目标时长
+	The narration audio has no transcript	旁白音频没有转写稿
+	Some protected content was not recognised in the audio	部分受保护内容未在音频中识别出
+	The protected content is recognised in the audio	受保护内容可在音频中识别
+	There are no character voice profiles	没有角色声音配置
+	Audio and picture offset needs a person to review it	音画偏移需要人工审核
+	Explanation	说明
+
+# CFA4-THREEJS-PLAN-001 G2: scene3d command labels
+	3D Scene Snapshot	3D 场景快照
+	Evaluate 3D Scene	评估 3D 场景
+	Set Virtual Camera	设置虚拟摄像机
+	Remove Virtual Camera	移除虚拟摄像机
+	Set 3D Light	设置 3D 灯光
+	Remove 3D Light	移除 3D 灯光
+	Set 3D Scene Node	设置 3D 场景节点
+	Remove 3D Scene Node	移除 3D 场景节点
+	Add 3D Animation Track	添加 3D 动画轨道
+	Set 3D Keyframe	设置 3D 关键帧
+	Remove 3D Keyframe	移除 3D 关键帧
+	Set 3D Viewport State	设置 3D 视口状态
+	Set 3D Selection	设置 3D 选择
+# CFA4-VFX-001 E5b: particle floor collision (machine translation, not reviewed by a native speaker)
+	Collide with Floor	与地面碰撞
+	Floor Position	地面位置
+	Bounciness	弹性
+	Friction	摩擦
+	This camera has no permanent identifier; its device number can change.	此摄像机没有固定标识符；其设备编号可能会改变。
+# CFA4-VFX-001 E9: Minimax effect (machine translation, not reviewed by a native speaker)
+	Minimax	极值滤镜
+	Minimum then Maximum	先最小后最大
+	Maximum then Minimum	先最大后最小
+	Color and Alpha	颜色和 Alpha
+	Picture (lip sync)	画面（口型同步）
+	Lip sync is not available yet	口型同步尚不可用
+	AI service: compute capability {version}	AI 服务：计算能力 {version}
+	Activate Skill	激活技能
+	Deactivate Skill	停用技能
+	Delete Skill	删除技能
+	Evaluate Skill Gate	评估技能质量关卡
+	Import Skill…	导入技能…
+	Install Skill into Harness	将技能安装到 harness
+	Uninstall Skill from Harness	从 harness 卸载技能
+	List Skills	列出技能
+	Quarantine Skill	隔离技能
+	Release Skill from Quarantine	解除技能隔离
+	Scan Skill for Security Issues	扫描技能的安全问题
+	Skill Report	技能报告
+	Skill State	技能状态
+	Validate Skill	验证技能
+	Quarantined	已隔离
+skills.error	AUDIT_UNAVAILABLE	审计日志不可写，因此无法执行该操作。
+skills.error	SCANNER_MISSING	未安装安全扫描器；未运行扫描。
+skills.error	SKILLQA_BAD_ARGUMENTS	参数无效。
+skills.error	SKILLQA_INTERNAL	技能检查发生内部错误。
+skills.error	SKILLQA_OUTPUT_INVALID	技能检查的输出无效，不予接受。
+skills.error	SKILLQA_POLICY_INVALID	质量关卡的规则文件无效。
+skills.error	SKILLQA_REVIEW_INVALID	审查证书无效。
+skills.error	SKILLQA_TIMEOUT	技能检查超时。
+skills.error	SKILL_AMBIGUOUS_ID	该标识符匹配多个技能；请提供更多字符。
+skills.error	SKILL_BAD_TRANSITION	当前状态下不允许此操作。
+skills.error	SKILL_BLOCKED	质量关卡已阻止该技能；无法激活。
+skills.error	SKILL_CONFIRM_REQUIRED	此操作需要明确确认。
+skills.error	SKILL_INVALID_ARCHIVE	技能包无效或无法读取。
+skills.error	SKILL_IO_ERROR	管理技能时文件操作失败。
+skills.error	SKILL_LIMIT_EXCEEDED	技能超出允许的大小或文件数量限制。
+skills.error	SKILL_NOT_FOUND	未找到技能。
+skills.error	SKILL_PATH_ESCAPE	技能将离开其自身目录（禁止的路径或符号链接）。
+skills.error	SKILL_UNKNOWN_ID	注册表中没有此标识符的技能。
+	Files	文件
+	Validated	已验证
+	Reviewed	已审阅
+	Review queue	待审阅队列
+	Released	已解除隔离
+	Skill Manager	技能管理器
+	Import File…	导入文件…
+	Import Folder…	导入文件夹…
+	Finding	发现项
+	Harness	运行框架
+	Uninstall…	卸载…
+	Installs	安装位置
+	Scan	扫描
+	Evaluate gate	评估质量门禁
+	Deactivate	停用
+	Quarantine…	隔离…
+	Activate…	启用…
+	Release…	解除隔离…
+	Release this skill from quarantine?	要将此技能解除隔离吗？
+	Delete this skill and its reports? This cannot be undone.	要删除此技能及其报告吗？此操作无法撤销。
+	Working…	处理中…
+	No skills. Import a skill file or folder.	没有技能。请导入技能文件或文件夹。
+	The report shows the skill as it was when the report was made; evaluating the gate makes a new one.	报告显示生成报告时的技能状态；评估门禁会生成新报告。
+	Changes since the previous version:	与上一版本相比的变化：
+	Allowed tools	允许的工具
+	Reason for quarantine:	隔离原因：
+	The gate did not pass. Give the reason for overriding it:	未通过门禁。请输入覆盖原因：
+	Activate this skill?	要启用此技能吗？
+	User folder	用户文件夹
+	Project folder	项目文件夹
+	Install for Claude Code into:	为 Claude Code 安装到：
+	Skill Manager…	技能管理器…
+skills.error	INSTALL_NOT_APPROVED	该技能未通过质量门禁，无法安装。
+skills.error	INSTALL_TARGET_UNSUPPORTED	该运行框架没有经过测试的安装路径；仅支持 Claude Code 的技能文件夹。
+skills.error	INSTALL_EXISTS	同名技能已安装；仅在明确要求时覆盖。
+skills.error	INSTALL_PATH_ESCAPE	安装目标会超出允许的技能文件夹。
+skills.error	INSTALL_HASH_MISMATCH	内容与已检查的状态不同，操作已停止。
+skills.error	UNINSTALL_NOT_OURS	该技能不是由 CFA4 安装的，因此不会删除。
+skills.error	SKILL_INSTALL_LEFT_BEHIND	已安装的副本被保留，因为它已被修改或无法删除。请手动检查。
+skills.error	SKILL_STILL_INSTALLED	该技能仍处于安装状态，无法删除。请先卸载、停用或隔离。
+skills.install	Dry run: would install the skill {name} into {target} ({count} files, {bytes} bytes). Nothing was written.	试运行：技能 {name} 将安装到 {target}（{count} 个文件，{bytes} 字节）。未写入任何内容。
+skills.install	Dry run: a skill already exists at {target}; it is replaced only on explicit request.	试运行：{target} 已存在技能；仅在明确要求时替换。
+skills.install	Install the skill {name} into {target}?	要将技能 {name} 安装到 {target} 吗？
+skills.install	Installed the skill {name} into {target}.	已将技能 {name} 安装到 {target}。
+skills.install	Dry run: would remove the skill {name} from {target}. Nothing was written.	试运行：将从 {target} 删除技能 {name}。未写入任何内容。
+skills.install	Remove the skill {name} from {target}?	要从 {target} 删除技能 {name} 吗？
+skills.install	Removed the skill {name} from {target}.	已从 {target} 删除技能 {name}。
+	Coverage	覆盖范围
+	Exact name	精确名称
+	New executables	新增可执行文件
+	Origin	来源
+	Policy version	策略版本
+	Quality gate	质量门禁
+# CFA4-BUI-ADAPTATION-001 N2: number field menu (machine translation, not reviewed by a native speaker)
+	Edit Value	编辑数值
+	Steps waiting for approval: {steps}	等待批准的步骤：{steps}
+	Local AI Servers	本地 AI 服务器
+	Mark a server only if it runs its models on this computer. CFA4 cannot check this, and text you send to it goes there.	仅当服务器在本机运行其模型时才勾选。CFA4 无法核实这一点，您发送给它的文本会到达该服务器。
+	Models: {list}	模型：{list}
+	No local server found.	未找到本地服务器。
+	Only an address on this computer is accepted, for example http://127.0.0.1:11434	只接受本机地址，例如 http://127.0.0.1:11434
+	Runs on this computer	在本机运行
+	Search for Local Servers	搜索本地服务器
+	Show Models	显示模型
+	The program that talks to AI servers is not installed.	未安装与 AI 服务器通信的程序。
+	The request to the AI server failed.	向 AI 服务器发送的请求失败。
+	The server asks for a key, which is not supported yet.	服务器要求提供密钥，目前尚不支持。
+	The server does not answer.	服务器没有响应。
+	{model} (runs in a cloud)	{model}（在云端运行）
+	Smoothing	平滑
+	Taper in (px)	起笔渐细 (px)
+	Taper out (px)	收笔渐细 (px)
+	Pressure curve	压力曲线
+	Symmetry centre X (%)	对称中心 X (%)
+	Symmetry centre Y (%)	对称中心 Y (%)
+	Mirror left to right	左右镜像
+	Mirror top to bottom	上下镜像
+	Symmetry	对称
+	Radial copies	放射状副本
+	Shift+drag draws a straight line.	按住 Shift 拖动可画直线。
+	3D View…	3D 视图…
+	3D View	3D 视图
+	Project camera	项目摄像机
+	Time (s):	时间（秒）：
+	Drag to rotate, scroll to zoom.	拖动旋转，滚动缩放。
+	No geometry to draw	没有可绘制的几何体
+	Shown without animation	显示时不含动画
+	The active animation is missing	缺少当前动画
+	Too large for the preview	对预览来说过大
+# CFA4-VFX-001 E5c: particle sprite and trail (machine translation, not reviewed by a native speaker)
+	Sprite Source	精灵图来源
+	Trail Length (seconds)	拖尾长度（秒）
+# CFA4-BUI-ADAPTATION-001 C1: colour picker (machine translation, not reviewed by a native speaker)
+	Hue and saturation	色相和饱和度
+	Before	之前
+	After	之后
+	The values are display (encoded) values.	这些值是显示（编码）值。
+	Hex value	十六进制值
+	Recent colors	最近使用的颜色

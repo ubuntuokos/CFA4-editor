@@ -22,5 +22,7 @@ pub const MAX_EFFECTOR_KEYS: usize = 64;
 pub const MAX_PARTICLES: usize = 20_000;
 /// Highest birth rate of an emitter, particles per second.
 pub const MAX_RATE: f64 = 1000.0;
+/// Strongest air resistance of an emitter, per second.
+pub const MAX_DRAG: f64 = 20.0;
 /// Longest particle lifetime, seconds.
 pub const MAX_LIFE: f64 = 3600.0;

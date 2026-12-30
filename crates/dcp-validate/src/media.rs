@@ -86,6 +86,9 @@ struct Track {
     /// Picture size (stored) and frames as (offset, size).
     size: Option<(u32, u32)>,
     frames: Vec<(u64, u32)>,
+    /// The `TransferCharacteristic` and `PictureEssenceCoding` labels of the picture descriptor.
+    transfer: Option<[u8; 16]>,
+    coding: Option<[u8; 16]>,
 }
 
 fn rational(r: cfa4_mxf::Rational) -> Rational {
@@ -117,6 +120,8 @@ fn read_track(path: &Path) -> Result<Option<Track>, String> {
             warnings: t.warnings,
             size: None,
             frames: Vec::new(),
+            transfer: None,
+            coding: None,
         }));
     }
     let f = cfa4_mxf::open(&src).map_err(|e| format!("is not a readable MXF track file: {e}"))?;
@@ -142,6 +147,8 @@ fn read_track(path: &Path) -> Result<Option<Track>, String> {
             warnings: f.warnings,
             size: None,
             frames: Vec::new(),
+            transfer: None,
+            coding: None,
         }));
     };
     let essence = match (t.kind, t.codec) {
@@ -162,6 +169,8 @@ fn read_track(path: &Path) -> Result<Option<Track>, String> {
         warnings: f.warnings.clone(),
         size: t.picture.as_ref().map(|p| (p.stored_width, p.stored_height)),
         frames: t.samples.iter().map(|s| (s.offset, s.size)).collect(),
+        transfer: t.picture.as_ref().and_then(|p| p.transfer_characteristic).map(|u| u.0),
+        coding: t.picture.as_ref().and_then(|p| p.picture_coding).map(|u| u.0),
     }))
 }
 
@@ -171,6 +180,8 @@ struct Use<'a> {
     standard: Standard,
     reel: usize,
     asset: &'a ReelAsset,
+    /// What the composition's `ExtensionMetadata` says about HDR.
+    flag: &'a cfa4_dcp::hdr::CplFlag,
 }
 
 impl Use<'_> {
@@ -212,6 +223,8 @@ pub(crate) struct Media {
     pub rdd52_pic: Option<(Vec<Finding>, String)>,
     pub rdd52_tlm: Option<(Vec<Finding>, String)>,
     pub rdd52_mic: Option<(Vec<Finding>, String)>,
+    /// `DCP.HDR.001` to `003`; `None` when the profile does not have them.
+    pub hdr: [Option<(Vec<Finding>, String)>; 3],
 }
 
 /// A picture track file to check frame by frame.
@@ -227,7 +240,14 @@ struct Picture<'a> {
 
 /// Checks the track files of `cpls`; `None` when cancelled.
 /// `rdd52` asks for the RDD 52 rules (`DCP.RDD52.001`, `DCP.RDD52.002`).
-pub(crate) fn check(cpls: &[(String, Composition)], files: &Files, codestreams: bool, rdd52: (bool, bool, bool), control: &ValidationControl) -> Option<Media> {
+pub(crate) fn check(
+    cpls: &[(String, Composition)],
+    files: &Files,
+    codestreams: bool,
+    rdd52: (bool, bool, bool),
+    hdr: [bool; 3],
+    control: &ValidationControl,
+) -> Option<Media> {
     let mut mxf = Vec::new();
     let mut pic = Vec::new();
     let mut rdd52_pic = Vec::new();
@@ -239,13 +259,23 @@ pub(crate) fn check(cpls: &[(String, Composition)], files: &Files, codestreams: 
     let mut seen_picture: BTreeMap<Uuid, bool> = BTreeMap::new();
     let mut unreadable = Vec::new();
     let mut uses = Vec::new();
-    for (path, c) in cpls {
+    // the HDR flag of each composition: its `Image Encoding Parameters` ExtensionMetadata (ISDCF-11)
+    let flags: Vec<cfa4_dcp::hdr::CplFlag> = cpls
+        .iter()
+        .map(|(_, c)| {
+            let props: Vec<cfa4_dcp::ExtensionProperty> =
+                c.reels.iter().flat_map(|r| r.assets.iter()).flat_map(|a| a.extension_properties.iter().cloned()).collect();
+            cfa4_dcp::hdr::cpl_flag(&props)
+        })
+        .collect();
+    for ((path, c), flag) in cpls.iter().zip(&flags) {
         for (r, reel) in c.reels.iter().enumerate() {
             for a in &reel.assets {
-                uses.push(Use { cpl: path, standard: c.standard, reel: r, asset: a });
+                uses.push(Use { cpl: path, standard: c.standard, reel: r, asset: a, flag });
             }
         }
     }
+    let mut hdr_out: [Vec<Finding>; 3] = [Vec::new(), Vec::new(), Vec::new()];
     let mut checked = 0usize;
     let total = uses.len() as u64;
     for (k, u) in uses.iter().enumerate() {
@@ -349,6 +379,12 @@ pub(crate) fn check(cpls: &[(String, Composition)], files: &Files, codestreams: 
         if rdd52.0 {
             rdd52_pic.extend(rdd52_picture(u, file_path, t));
         }
+        if hdr.iter().any(|h| *h) && picture {
+            let [a, b, c] = hdr_picture(u, file_path, t, hdr);
+            hdr_out[0].extend(a);
+            hdr_out[1].extend(b);
+            hdr_out[2].extend(c);
+        }
         if rdd52.1 && t.key.is_none() && !rdd52_files.iter().any(|(p, _, _)| p == file_path) {
             rdd52_files.push((file_path.clone(), file.to_path_buf(), t.frames.clone()));
         }
@@ -391,6 +427,15 @@ pub(crate) fn check(cpls: &[(String, Composition)], files: &Files, codestreams: 
         pic: (pic, format!("{pictures_seen} picture track files in a cinema format")),
         rdd52_pic: rdd52.0.then(|| (rdd52_pic, format!("{pictures_seen} picture track files in an RDD 52 Table 1 format"))),
         rdd52_tlm,
+        hdr: {
+            let [a, b, c] = hdr_out;
+            let n = pictures_seen;
+            [
+                hdr[0].then(|| (a, format!("{n} picture track files and their compositions signal HDR the same way"))),
+                hdr[1].then(|| (b, format!("{n} picture track files within the HDR limits where they are HDR"))),
+                hdr[2].then(|| (c, format!("{n} picture track files, none of them a P-HFR picture that is unchecked"))),
+            ]
+        },
         rdd52_mic: rdd52.2.then(|| (rdd52_mic, "every encrypted picture and sound track file has its message integrity code".to_string())),
     })
 }
@@ -483,6 +528,85 @@ fn rdd52_picture(u: &Use<'_>, file_path: &str, t: &Track) -> Vec<Finding> {
     let allowed: &[i64] = if four_k { &[24] } else { &[24, 25, 48] };
     if !fps.is_some_and(|f| allowed.contains(&f)) {
         push(format!("the edit rate {rate} is not an RDD 52 Table 1 frame rate for {} ({:?} fps)", if four_k { "4K" } else { "2K" }, allowed));
+    }
+    out
+}
+
+/// `DCP.HDR.001` to `003` for one picture reel asset (ISDCF-11): the signalling of an HDR DCP and
+/// its limits (DCI HDR Addendum 1.2.2 sections 6.1, 7.2, 7.3), and a P-HFR picture, which is only
+/// recognised (ISDCF 2012).
+fn hdr_picture(u: &Use<'_>, file_path: &str, t: &Track, on: [bool; 3]) -> [Vec<Finding>; 3] {
+    use cfa4_dcp::hdr::{CplFlag, Phfr, TRANSFER_ST2084, codestream_limits, edit_rates, phfr_edit_rate_problem, phfr_label};
+    let mut out: [Vec<Finding>; 3] = [Vec::new(), Vec::new(), Vec::new()];
+    let carries = t.transfer == Some(TRANSFER_ST2084);
+    if on[0] {
+        let mut push = |st: Status, m: String| out[0].push(Finding::new(HDR_SIGNAL, st, m).at(u.at()));
+        match (carries, u.flag) {
+            (true, CplFlag::St2084) | (false, CplFlag::Absent) => {}
+            (true, CplFlag::Absent) => push(
+                Status::Fail,
+                format!(
+                    "'{file_path}' carries the ST 2084 TransferCharacteristic, but the composition has no \"Image Encoding Parameters\" ExtensionMetadata with EOTF = ST 2084"
+                ),
+            ),
+            (false, CplFlag::St2084) => {
+                push(Status::Fail, format!("the composition signals EOTF = ST 2084, but '{file_path}' does not carry the ST 2084 TransferCharacteristic"))
+            }
+            (_, CplFlag::Other(v)) => push(
+                Status::Fail,
+                format!(
+                    "the \"Image Encoding Parameters\" ExtensionMetadata has {}, not EOTF = ST 2084",
+                    v.as_ref().map_or("no EOTF property".to_string(), |v| format!("EOTF = {v:?}"))
+                ),
+            ),
+        }
+    }
+    if on[1] && carries {
+        let mut push = |m: String| out[1].push(Finding::new(HDR_LIMITS, Status::Fail, m).at(u.at()));
+        let stereo = u.asset.kind == AssetKind::MainStereoscopicPicture;
+        let four_k = t.size.is_some_and(|(w, h)| w > 2048 || h > 1080);
+        if let Some((w, h)) = t.size
+            && (w > 4096 || h > 2160)
+        {
+            push(format!("'{file_path}' is {w} × {h}, larger than the 4096 × 2160 of an HDR DCDM (Table 3)"));
+        }
+        let fps = u.asset.edit_rate.and_then(|r| (r.den > 0 && r.num % r.den == 0).then(|| r.num / r.den));
+        if !fps.is_some_and(|f| edit_rates(four_k, stereo).contains(&f)) {
+            push(format!(
+                "the edit rate {} is not an HDR edit rate for {}{} (Table 2: {:?})",
+                u.asset.edit_rate.map_or("(none)".to_string(), |r| r.to_string()),
+                if four_k { "4K" } else { "2K" },
+                if stereo { " stereoscopic" } else { "" },
+                edit_rates(four_k, stereo)
+            ));
+        }
+        // the largest codestream of the file against Table 5 (encrypted frames are not told apart)
+        if t.key.is_none()
+            && let Some(l) = u.asset.edit_rate.and_then(|r| codestream_limits(r, stereo))
+            && let Some(&(_, size)) = t.frames.iter().max_by_key(|(_, s)| *s)
+            && u64::from(size) > l.total
+        {
+            push(format!("'{file_path}' has a codestream of {size} bytes, over the {} bytes of Table 5", l.total));
+        }
+    }
+    if on[2]
+        && let Some(kind) = t.coding.as_ref().and_then(phfr_label)
+    {
+        let mut push = |st: Status, m: String| out[2].push(Finding::new(HDR_PHFR, st, m).at(u.at()));
+        push(
+            Status::Warning,
+            format!(
+                "'{file_path}' is a {} P-HFR picture (ISDCF 2012, experimental): recognised, but CFA4 neither writes nor plays it",
+                if kind == Phfr::K2 { "2K" } else { "4K" }
+            ),
+        );
+        if kind == Phfr::K4 {
+            push(Status::Fail, format!("'{file_path}' uses the 4K P-HFR label, which the document defines but does not use"));
+        }
+        // the descriptor's SampleRate is not told by the reader: only the edit rate is checked
+        if let Some(p) = phfr_edit_rate_problem(t.edit_rate) {
+            push(Status::Fail, format!("'{file_path}': {p}"));
+        }
     }
     out
 }

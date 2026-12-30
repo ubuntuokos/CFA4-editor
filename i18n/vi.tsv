@@ -7033,6 +7033,15 @@ export.summary	Low	thấp
 	Check error	Lỗi kiểm tra
 	The report was saved.	Đã lưu báo cáo.
 	Bank {bank} of {banks}	Ngân hàng {bank} / {banks}
+	Show the timecode on the device display	Hiển thị mã thời gian trên màn hình thiết bị
+	This profile does not say how to show a timecode, so the switch has no effect.	Hồ sơ này không nêu cách hiển thị mã thời gian, nên công tắc không có tác dụng.
+	The template must start with F0, end with F7 and contain exactly one TC marker.	Mẫu phải bắt đầu bằng F0, kết thúc bằng F7 và chứa đúng một dấu TC.
+	Digits	Chữ số
+	OSC remote control	Điều khiển từ xa OSC
+	Allow other computers	Cho phép máy tính khác
+	Allowed senders (one IP address per line)	Người gửi được phép (mỗi dòng một địa chỉ IP)
+	Other computers can control CFA4 only from the addresses listed here. Leave it off unless you trust your network.	Máy tính khác chỉ có thể điều khiển CFA4 từ các địa chỉ liệt kê ở đây. Hãy để tắt nếu bạn không tin tưởng mạng của mình.
+	OSC on {address}: {messages} messages, {rejected} rejected, {malformed} malformed	OSC tại {address}: {messages} thông điệp, {rejected} bị từ chối, {malformed} bị hỏng
 	This codec cannot go into the chosen container.	Bộ mã hóa này không thể đưa vào vùng chứa đã chọn.
 	This container is not supported for copying.	Vùng chứa này không được hỗ trợ để sao chép.
 	This cut point cannot be copied without re-encoding.	Điểm cắt này không thể sao chép mà không mã hóa lại.
@@ -7122,6 +7131,7 @@ export.summary	Low	thấp
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Các máy quay và card ghi hình mà hệ thống báo cáo, cùng các thẻ nhớ máy quay đã kết nối. CFA4 không ghi gì ở đây.
 	Build Explainer Video	Dựng video giải thích
 	Update Explainer Video	Cập nhật video giải thích
+	Cancel Explainer Video	Hủy video giải thích
 	Explainer Build	Dựng video giải thích
 	Explainer Update	Cập nhật video giải thích
 	Explainer Script	Kịch bản video giải thích
@@ -7288,8 +7298,26 @@ export.summary	Low	thấp
 	Render Audio…	Kết xuất âm thanh…
 	Export PDF…	Xuất PDF…
 	Instrument files	Tệp nhạc cụ
+	Find Plugins	Tìm plugin
+	Load Preset…	Nạp preset…
+	Looking for plugins…	Đang tìm plugin…
+	No instrument plugin found.	Không tìm thấy plugin nhạc cụ.
+	Choose a plugin…	Chọn một plugin…
+	Preset files	Tệp preset
 	PDF saved: {path}	Đã lưu PDF: {path}
 	Could not write the PDF file.	Không thể ghi tệp PDF.
+	Time (s)	Thời gian (giây)
+	Musical Note	Nốt nhạc
+	Key Velocity	Lực nhấn
+	Controller	Bộ điều khiển
+	Pitch Bend	Uốn cao độ
+	Aftertouch	Lực đè sau
+	Controller number	Số bộ điều khiển
+	Delete Event	Xóa sự kiện
+	Humanize	Làm tự nhiên
+	Event List	Danh sách sự kiện
+	Record MIDI	Ghi MIDI
+	Stop Recording	Dừng ghi
 	Bar number	Số ô nhịp
 	Beat number	Số phách
 	Add at Playhead	Thêm tại đầu phát
@@ -7343,15 +7371,10 @@ export.summary	Low	thấp
 	Leaves	Rời đi
 	Stays	Ở lại
 	Crosses	Băng qua
-	Draw a zone or a line, then analyze the tracked objects.	Vẽ một vùng hoặc đường, rồi phân tích các đối tượng được theo dõi.
 	The sequence changed since this analysis. Analyze again.	Chuỗi đã thay đổi kể từ lần phân tích này. Hãy phân tích lại.
-	No object reached a zone or a line.	Không có đối tượng nào đến vùng hoặc đường.
-	{shown} of {total} events	{shown} trên {total} sự kiện
 	Set Zone	Đặt vùng
 	Remove Zone	Xóa vùng
 	List Zones	Liệt kê vùng
-	Analyze Zones	Phân tích vùng
-	Zone Analysis Results	Kết quả phân tích vùng
 	Set Spatial Overlay	Đặt lớp phủ không gian
 	Add Zone	Thêm vùng
 	Change Zone	Thay đổi vùng
@@ -7361,3 +7384,270 @@ export.summary	Low	thấp
 	HDR Vivid Analysis	Phân tích HDR Vivid
 	Sidecar file:	Tệp đi kèm:
 	Frames to average:	Số khung hình lấy trung bình:
+	An HDR picture track file and its composition signal HDR the same way (DCI HDR Addendum 1.2.2 section 7.2)	Tệp rãnh hình ảnh HDR và thành phẩm của nó báo hiệu HDR theo cùng một cách (DCI HDR Addendum 1.2.2, mục 7.2)
+	An HDR picture keeps the edit rates, size and codestream sizes of the DCI HDR Addendum 1.2.2 (tables 2, 3 and 5)	Hình ảnh HDR giữ đúng tốc độ khung, kích thước và kích thước luồng mã của DCI HDR Addendum 1.2.2 (bảng 2, 3 và 5)
+	A P-HFR picture track file (ISDCF 2012) is recognised and its rates are checked; it is not written	Tệp rãnh hình ảnh P-HFR (ISDCF 2012) được nhận diện và tốc độ của nó được kiểm tra; không ghi ra
+	Relations	Quan hệ
+	Trajectories	Quỹ đạo
+	Appears	Xuất hiện
+	Disappears	Biến mất
+	Stops	Dừng lại
+	Gets closer to	Tiến gần đến
+	Stands still	Đứng yên
+	Moves steadily	Di chuyển đều
+	Speeds up	Tăng tốc
+	Slows down	Giảm tốc
+	Turns	Rẽ hướng
+	Left of	Bên trái của
+	Right of	Bên phải của
+	Overlaps	Chồng lên
+	Moves away from	Rời xa khỏi
+	Add Markers	Thêm các điểm đánh dấu
+	These may be the same object, hidden for a while:	Đây có thể là cùng một đối tượng bị che trong một lúc:
+	Join Objects	Nối các đối tượng
+	Motion on the picture: the movement of the camera is included.	Chuyển động trên hình: bao gồm cả chuyển động của máy quay.
+	Too many objects to compare with each other. Analyze fewer at once.	Quá nhiều đối tượng để so sánh với nhau. Hãy phân tích ít hơn mỗi lần.
+	Analyze the tracked objects to see results here.	Hãy phân tích các đối tượng được theo dõi để xem kết quả tại đây.
+	Nothing was found.	Không tìm thấy gì.
+	{shown} of {total} results	{shown} trên {total} kết quả
+	Analyze Tracked Objects	Phân tích đối tượng được theo dõi
+	Spatial Analysis Results	Kết quả phân tích không gian
+	Apply Spatial Findings	Áp dụng kết quả không gian
+	Add Spatial Markers	Thêm điểm đánh dấu không gian
+# VVC-07d: the restricted codecs package in Settings ▸ Media Backends (CFA4-VVC-PLAN-001, 14.1)
+	H.266/VVC decoding (VVdeC)	Giải mã H.266/VVC (VVdeC)
+	H.266/VVC decoding (separate process)	Giải mã H.266/VVC (tiến trình riêng)
+	The installed restricted codecs package ({extras}) does not match CFA4 ({base}). Update both together: {command}	Gói codec bị hạn chế đã cài ({extras}) không khớp với CFA4 ({base}). Hãy cập nhật cả hai cùng lúc: {command}
+	Narration script	Lời thuyết minh
+	Plan delivery	Lập kế hoạch đọc
+	Phrase	Cụm từ
+	Length scale	Hệ số độ dài
+	Pause in milliseconds	Ngắt (ms)
+	Pronunciations, one per line: written = spoken	Cách phát âm, mỗi dòng một mục: viết = đọc
+	Target length (seconds)	Độ dài mục tiêu (giây)
+	Fit length	Khớp độ dài
+	Save take	Lưu bản đọc
+	Send to Text to Speech	Gửi sang Chuyển văn bản thành giọng nói
+	The length fits	Độ dài đã khớp
+	Tempo adjusted to the length	Đã chỉnh tốc độ theo độ dài
+	A shorter text is needed	Cần văn bản ngắn hơn
+	A longer text is needed	Cần văn bản dài hơn
+	Length scale and pause must be numbers	Hệ số độ dài và thời gian ngắt phải là số
+	{verdict}: {seconds} seconds	{verdict}: {seconds} giây
+	Saved take {n}	Bản đọc {n}
+	Sign language video is on channel 15 with the SLVS label, a valid block header and the Sign Language Video metadata of the composition (RDD 52 section 10.3.3 and Annex A, ISDCF Doc 13)	Video ngôn ngữ ký hiệu nằm trên kênh 15 với nhãn SLVS, tiêu đề khối hợp lệ và siêu dữ liệu Sign Language Video của thành phẩm (RDD 52 mục 10.3.3 và phụ lục A, ISDCF Doc 13)
+	3D Reconstruction	Tái dựng 3D
+	Check Dataset…	Kiểm tra bộ dữ liệu…
+	Choose the folder of a COLMAP dataset.	Chọn thư mục của một bộ dữ liệu COLMAP.
+	Starting a reconstruction is not available yet.	Chưa thể bắt đầu tái dựng.
+	Import Result…	Nhập kết quả…
+	There are no reconstructions in this project.	Dự án này không có bản tái dựng nào.
+	There is no 3D preview yet.	Chưa có bản xem trước 3D.
+	COLMAP dataset folder	Thư mục bộ dữ liệu COLMAP
+	Reconstruction result folder	Thư mục kết quả tái dựng
+	{images} images, {cameras} cameras, {points} points	{images} ảnh, {cameras} máy quay, {points} điểm
+	Expected time: not measured	Thời gian dự kiến: chưa đo
+	Gaussian points: {n}	Điểm Gauss: {n}
+	Files are missing	Thiếu tệp
+	The size of the scene is not known.	Không biết kích thước của cảnh.
+	Check Reconstruction Dataset	Kiểm tra bộ dữ liệu tái dựng
+	Import Reconstruction	Nhập bản tái dựng
+	List Reconstructions	Liệt kê bản tái dựng
+# CFA4-FFMPEG-9.1-001 P7 (R15): the texts of the launcher entries, the software-centre metadata and the polkit prompt (packaging/linux/l10n_entries.py)
+	Video Editor	Trình chỉnh sửa video
+	Linux video editor under development	Trình chỉnh sửa video cho Linux đang phát triển
+	video;editor;film;timeline;color;grading;nle;	video;trình chỉnh sửa;phim;dòng thời gian;màu;chỉnh màu;nle;
+	short;vertical;reels;shorts;tiktok;clip;video;	ngắn;dọc;reels;shorts;tiktok;clip;video;
+	video;video editor;timeline;color grading;nle;	video;trình chỉnh sửa video;dòng thời gian;chỉnh màu;nle;
+	CFA4 is a native video editor under development for Ubuntu 26.04 on AMD64 systems. It provides a timeline editing interface, local media import and export, and tools for working with picture and sound. The application is developed separately from its upstream parent, and this development build is not yet approved for general release.	CFA4 là trình chỉnh sửa video gốc đang được phát triển cho Ubuntu 26.04 trên hệ thống AMD64. Ứng dụng cung cấp giao diện dựng phim với dòng thời gian, nhập và xuất phương tiện cục bộ, cùng các công cụ làm việc với hình ảnh và âm thanh. Ứng dụng được phát triển tách biệt với dự án gốc, và bản phát triển này chưa được duyệt để phát hành rộng rãi.
+	Change system settings for CFA4 (GPU access, VA-API drivers, the udev rule of control surface decks, optional encrypted secret vault, the PostgreSQL server of the task queue and the AI features)	Thay đổi cài đặt hệ thống cho CFA4 (quyền truy cập GPU, trình điều khiển VA-API, quy tắc udev của bảng điều khiển, kho bí mật mã hóa tùy chọn, máy chủ PostgreSQL của hàng đợi tác vụ và các tính năng AI)
+	CFA4 needs your password to apply the change you approved	CFA4 cần mật khẩu của bạn để áp dụng thay đổi mà bạn đã duyệt
+	CFA4 Quick Clip	CFA4 Clip nhanh
+# CFA4-VFX-001 E5a: particle air resistance (machine translation, not reviewed by a native speaker)
+	Air Resistance	Lực cản không khí
+	Check narration	Kiểm tra lời thuyết minh
+	The sequence has no narration clips	Chuỗi không có đoạn thuyết minh nào
+	Narration {n}	Thuyết minh {n}
+	Partly	Một phần
+	Differs	Sai khác
+	Cannot be checked	Không kiểm tra được
+	Captions and speech	Phụ đề và lời nói
+	Speech length	Độ dài lời nói
+	Protected content in the audio	Nội dung được bảo vệ trong âm thanh
+	Character voice	Giọng nhân vật
+	Audio and picture offset	Độ lệch giữa âm thanh và hình
+	The voice gave no word times	Giọng đọc không cung cấp thời điểm của từ
+	There are no captions over the narration	Không có phụ đề trên đoạn thuyết minh
+	The captions and the speech say different words	Phụ đề và lời nói có từ khác nhau
+	A caption starts more than 200 ms from its speech	Một phụ đề bắt đầu lệch hơn 200 ms so với lời nói
+	The captions follow the speech	Phụ đề khớp với lời nói
+	The speech is within 5% of the target length	Lời nói lệch không quá 5% so với độ dài mục tiêu
+	The speech misses the target length by more than 5%	Lời nói lệch hơn 5% so với độ dài mục tiêu
+	No target length was given	Chưa đặt độ dài mục tiêu
+	The narration audio has no transcript	Âm thanh thuyết minh chưa có bản chép lời
+	Some protected content was not recognised in the audio	Một số nội dung được bảo vệ không được nhận ra trong âm thanh
+	The protected content is recognised in the audio	Nội dung được bảo vệ được nhận ra trong âm thanh
+	There are no character voice profiles	Không có hồ sơ giọng nhân vật
+	Audio and picture offset needs a person to review it	Cần người xem xét độ lệch giữa âm thanh và hình
+	Explanation	Giải thích
+
+# CFA4-THREEJS-PLAN-001 G2: scene3d command labels
+	3D Scene Snapshot	Ảnh chụp cảnh 3D
+	Evaluate 3D Scene	Đánh giá cảnh 3D
+	Set Virtual Camera	Đặt camera ảo
+	Remove Virtual Camera	Gỡ camera ảo
+	Set 3D Light	Đặt đèn 3D
+	Remove 3D Light	Gỡ đèn 3D
+	Set 3D Scene Node	Đặt nút cảnh 3D
+	Remove 3D Scene Node	Gỡ nút cảnh 3D
+	Add 3D Animation Track	Thêm rãnh hoạt họa 3D
+	Set 3D Keyframe	Đặt khung hình khóa 3D
+	Remove 3D Keyframe	Gỡ khung hình khóa 3D
+	Set 3D Viewport State	Đặt trạng thái khung nhìn 3D
+	Set 3D Selection	Đặt vùng chọn 3D
+# CFA4-VFX-001 E5b: particle floor collision (machine translation, not reviewed by a native speaker)
+	Collide with Floor	Va chạm với sàn
+	Floor Position	Vị trí sàn
+	Bounciness	Độ nảy
+	Friction	Ma sát
+	This camera has no permanent identifier; its device number can change.	Máy ảnh này không có mã định danh cố định; số thiết bị có thể thay đổi.
+# CFA4-VFX-001 E9: Minimax effect (machine translation, not reviewed by a native speaker)
+	Minimax	Minimax
+	Minimum then Maximum	Cực tiểu rồi cực đại
+	Maximum then Minimum	Cực đại rồi cực tiểu
+	Color and Alpha	Màu và alpha
+	Picture (lip sync)	Hình ảnh (khớp môi)
+	Lip sync is not available yet	Chưa có tính năng khớp môi
+	AI service: compute capability {version}	Dịch vụ AI: khả năng tính toán {version}
+	Activate Skill	Kích hoạt skill
+	Deactivate Skill	Vô hiệu hóa skill
+	Delete Skill	Xóa skill
+	Evaluate Skill Gate	Đánh giá cổng chất lượng của skill
+	Import Skill…	Nhập skill…
+	Install Skill into Harness	Cài skill vào harness
+	Uninstall Skill from Harness	Gỡ skill khỏi harness
+	List Skills	Liệt kê skill
+	Quarantine Skill	Cách ly skill
+	Release Skill from Quarantine	Gỡ skill khỏi diện cách ly
+	Scan Skill for Security Issues	Quét skill để tìm vấn đề bảo mật
+	Skill Report	Báo cáo skill
+	Skill State	Trạng thái kỹ năng
+	Validate Skill	Xác thực skill
+	Quarantined	Đang cách ly
+skills.error	AUDIT_UNAVAILABLE	Không ghi được vào nhật ký kiểm toán nên không thể thực hiện thao tác.
+skills.error	SCANNER_MISSING	Trình quét bảo mật chưa được cài đặt; chưa chạy quét.
+skills.error	SKILLQA_BAD_ARGUMENTS	Tham số không hợp lệ.
+skills.error	SKILLQA_INTERNAL	Lỗi nội bộ khi kiểm tra skill.
+skills.error	SKILLQA_OUTPUT_INVALID	Kết quả kiểm tra skill không hợp lệ và không được chấp nhận.
+skills.error	SKILLQA_POLICY_INVALID	Tệp quy tắc của cổng chất lượng không hợp lệ.
+skills.error	SKILLQA_REVIEW_INVALID	Chứng chỉ rà soát không hợp lệ.
+skills.error	SKILLQA_TIMEOUT	Việc kiểm tra skill đã vượt quá thời gian cho phép.
+skills.error	SKILL_AMBIGUOUS_ID	Mã định danh khớp với nhiều skill; hãy nhập đầy đủ hơn.
+skills.error	SKILL_BAD_TRANSITION	Thao tác này không được phép ở trạng thái hiện tại.
+skills.error	SKILL_BLOCKED	Cổng chất lượng đã chặn skill; không thể kích hoạt.
+skills.error	SKILL_CONFIRM_REQUIRED	Thao tác này cần xác nhận rõ ràng.
+skills.error	SKILL_INVALID_ARCHIVE	Gói skill không hợp lệ hoặc không đọc được.
+skills.error	SKILL_IO_ERROR	Thao tác tệp thất bại khi quản lý skill.
+skills.error	SKILL_LIMIT_EXCEEDED	Skill vượt quá giới hạn kích thước hoặc số tệp cho phép.
+skills.error	SKILL_NOT_FOUND	Không tìm thấy skill.
+skills.error	SKILL_PATH_ESCAPE	Skill sẽ thoát khỏi thư mục của chính nó (đường dẫn bị cấm hoặc liên kết tượng trưng).
+skills.error	SKILL_UNKNOWN_ID	Không có skill nào với mã định danh này trong sổ đăng ký.
+	Files	Tệp
+	Validated	Đã xác thực
+	Reviewed	Đã xem xét
+	Review queue	Hàng đợi xem xét
+	Released	Đã giải phóng
+	Skill Manager	Trình quản lý skill
+	Import File…	Nhập tệp…
+	Import Folder…	Nhập thư mục…
+	Finding	Phát hiện
+	Harness	Harness
+	Uninstall…	Gỡ cài đặt…
+	Installs	Bản cài đặt
+	Scan	Quét
+	Evaluate gate	Đánh giá cổng chất lượng
+	Deactivate	Tắt
+	Quarantine…	Cách ly…
+	Activate…	Kích hoạt…
+	Release…	Giải phóng…
+	Release this skill from quarantine?	Giải phóng skill này khỏi khu cách ly?
+	Delete this skill and its reports? This cannot be undone.	Xóa skill này và các báo cáo của nó? Không thể hoàn tác.
+	Working…	Đang xử lý…
+	No skills. Import a skill file or folder.	Chưa có skill. Hãy nhập tệp hoặc thư mục skill.
+	The report shows the skill as it was when the report was made; evaluating the gate makes a new one.	Báo cáo cho thấy skill tại thời điểm lập báo cáo; đánh giá cổng sẽ tạo báo cáo mới.
+	Changes since the previous version:	Thay đổi so với phiên bản trước:
+	Allowed tools	Công cụ được phép
+	Reason for quarantine:	Lý do cách ly:
+	The gate did not pass. Give the reason for overriding it:	Không qua được cổng. Nêu lý do bỏ qua:
+	Activate this skill?	Kích hoạt skill này?
+	User folder	Thư mục người dùng
+	Project folder	Thư mục dự án
+	Install for Claude Code into:	Cài cho Claude Code vào:
+	Skill Manager…	Trình quản lý skill…
+skills.error	INSTALL_NOT_APPROVED	Skill không qua được cổng chất lượng nên không thể cài đặt.
+skills.error	INSTALL_TARGET_UNSUPPORTED	Harness này chưa có đường dẫn cài đặt đã kiểm thử; chỉ hỗ trợ thư mục skill của Claude Code.
+skills.error	INSTALL_EXISTS	Đã cài một skill cùng tên; chỉ ghi đè khi có yêu cầu rõ ràng.
+skills.error	INSTALL_PATH_ESCAPE	Đích cài đặt sẽ nằm ngoài thư mục skill được phép.
+skills.error	INSTALL_HASH_MISMATCH	Nội dung khác với trạng thái đã kiểm tra, thao tác đã dừng.
+skills.error	UNINSTALL_NOT_OURS	CFA4 không cài skill này nên không gỡ.
+skills.error	SKILL_INSTALL_LEFT_BEHIND	Một bản đã cài vẫn còn vì đã bị sửa hoặc không gỡ được. Hãy kiểm tra thủ công.
+skills.error	SKILL_STILL_INSTALLED	Skill vẫn đang được cài nên không thể xóa. Hãy gỡ cài đặt, tắt hoặc cách ly trước.
+skills.install	Dry run: would install the skill {name} into {target} ({count} files, {bytes} bytes). Nothing was written.	Chạy thử: skill {name} sẽ được cài vào {target} ({count} tệp, {bytes} byte). Chưa ghi gì.
+skills.install	Dry run: a skill already exists at {target}; it is replaced only on explicit request.	Chạy thử: tại {target} đã có skill; chỉ thay khi có yêu cầu rõ ràng.
+skills.install	Install the skill {name} into {target}?	Cài skill {name} vào {target}?
+skills.install	Installed the skill {name} into {target}.	Đã cài skill {name} vào {target}.
+skills.install	Dry run: would remove the skill {name} from {target}. Nothing was written.	Chạy thử: skill {name} sẽ được gỡ khỏi {target}. Chưa ghi gì.
+skills.install	Remove the skill {name} from {target}?	Gỡ skill {name} khỏi {target}?
+skills.install	Removed the skill {name} from {target}.	Đã gỡ skill {name} khỏi {target}.
+	Coverage	Độ bao phủ
+	Exact name	Tên chính xác
+	New executables	Tệp thực thi mới
+	Origin	Nguồn gốc
+	Policy version	Phiên bản chính sách
+	Quality gate	Cổng chất lượng
+# CFA4-BUI-ADAPTATION-001 N2: number field menu (machine translation, not reviewed by a native speaker)
+	Edit Value	Sửa giá trị
+	Steps waiting for approval: {steps}	Các bước đang chờ phê duyệt: {steps}
+	Local AI Servers	Máy chủ AI cục bộ
+	Mark a server only if it runs its models on this computer. CFA4 cannot check this, and text you send to it goes there.	Chỉ đánh dấu máy chủ nếu nó chạy mô hình trên máy tính này. CFA4 không thể kiểm tra điều đó, và văn bản bạn gửi sẽ đến đó.
+	Models: {list}	Mô hình: {list}
+	No local server found.	Không tìm thấy máy chủ cục bộ.
+	Only an address on this computer is accepted, for example http://127.0.0.1:11434	Chỉ chấp nhận địa chỉ trên máy tính này, ví dụ http://127.0.0.1:11434
+	Runs on this computer	Chạy trên máy tính này
+	Search for Local Servers	Tìm máy chủ cục bộ
+	Show Models	Hiện mô hình
+	The program that talks to AI servers is not installed.	Chương trình giao tiếp với máy chủ AI chưa được cài đặt.
+	The request to the AI server failed.	Yêu cầu tới máy chủ AI đã thất bại.
+	The server asks for a key, which is not supported yet.	Máy chủ yêu cầu khóa, hiện chưa được hỗ trợ.
+	The server does not answer.	Máy chủ không phản hồi.
+	{model} (runs in a cloud)	{model} (chạy trên đám mây)
+	Smoothing	Làm mượt
+	Taper in (px)	Vuốt nhọn đầu nét (px)
+	Taper out (px)	Vuốt nhọn cuối nét (px)
+	Pressure curve	Đường cong lực nhấn
+	Symmetry centre X (%)	Tâm đối xứng X (%)
+	Symmetry centre Y (%)	Tâm đối xứng Y (%)
+	Mirror left to right	Lật trái sang phải
+	Mirror top to bottom	Lật trên xuống dưới
+	Symmetry	Đối xứng
+	Radial copies	Bản sao toả tròn
+	Shift+drag draws a straight line.	Shift+kéo để vẽ đường thẳng.
+	3D View…	Khung nhìn 3D…
+	3D View	Khung nhìn 3D
+	Project camera	Máy quay của dự án
+	Time (s):	Thời gian (giây):
+	Drag to rotate, scroll to zoom.	Kéo để xoay, cuộn để thu phóng.
+	No geometry to draw	Không có hình học để vẽ
+	Shown without animation	Hiển thị không có hoạt ảnh
+	The active animation is missing	Thiếu hoạt ảnh đang dùng
+	Too large for the preview	Quá lớn để xem trước
+# CFA4-VFX-001 E5c: particle sprite and trail (machine translation, not reviewed by a native speaker)
+	Sprite Source	Nguồn sprite
+	Trail Length (seconds)	Độ dài vệt (giây)
+# CFA4-BUI-ADAPTATION-001 C1: colour picker (machine translation, not reviewed by a native speaker)
+	Hue and saturation	Sắc độ và độ bão hòa
+	Before	Trước
+	After	Sau
+	The values are display (encoded) values.	Các giá trị là giá trị hiển thị (đã mã hóa).
+	Hex value	Giá trị hex
+	Recent colors	Màu gần đây

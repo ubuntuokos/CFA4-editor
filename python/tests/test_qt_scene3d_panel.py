@@ -17,6 +17,7 @@ from PySide6 import QtCore, QtWidgets  # noqa: E402
 
 from cfa4_qt.panels.scene3d_panel import Scene3dPanel, open_scene3d  # noqa: E402
 from cfa4_qt.panels.scene3d_validate import Scene3dValidateDialog  # noqa: E402
+from cfa4_qt.panels.scene3d_view import TICKS_PER_SECOND  # noqa: E402
 
 
 @pytest.fixture(scope="module")
@@ -206,3 +207,42 @@ def test_humanoid_profile_assigns_roles_and_stores_them_before_checking_again(ap
     assert params["roles"] == {"hips": None, "head": 1} and params["forward"] == [0.0, 0.0, 1.0]
     assert engine.calls[2][0] == "scene3d.validate"
     dlg.close()
+
+
+def test_the_3d_view_asks_for_frames_and_shows_them(app: Any) -> None:
+    win = FakeWindow()
+    frames: list[tuple[dict[str, Any], Any]] = []
+
+    def call(method: str, params: dict[str, Any], on_reply: Any = None, on_error: Any = None) -> int:
+        assert method == "viewport3d.render"
+        frames.append((params, on_reply))
+        return 0
+
+    win.engine.call = call  # type: ignore[attr-defined]
+    panel = open_scene3d(win)
+    panel.view_button.click()
+    view = panel.view_dialog
+    assert view is not None and view.objectName() == "dialog.scene3d.view"
+    assert frames[0][0]["orbit"] == {"yaw": 0.0, "pitch": 0.0, "zoom": 1.0}
+
+    # while a frame is on its way only the newest wish is sent afterwards
+    view.turn(10.0, 500.0)
+    view.zoom_by(2.0)
+    view.time.setValue(1.5)
+    assert len(frames) == 1
+    reply = {"w": 16, "h": 16, "warnings": [{"asset": 1, "code": "static-pose"}, {"code": "unknown"}, "junk"]}
+    frames[0][1](reply, bytes([200]) * (16 * 16 * 4))
+    assert view.surface.pixmap().width() == 16
+    assert view.warnings.text() == "Shown without animation"
+    assert len(frames) == 2
+    assert frames[1][0]["orbit"] == {"yaw": 10.0, "pitch": 85.0, "zoom": 2.0}
+    assert frames[1][0]["time"] == round(1.5 * TICKS_PER_SECOND)
+
+    frames[1][1]({"w": 4, "h": 4}, b"short")  # a wrong size draws nothing
+    view.project_camera.setChecked(True)
+    assert "orbit" not in frames[2][0]
+    frames[2][1]({}, None)
+    view.set_ui_state({"yaw": float("nan"), "zoom": 99, "projectCamera": False})
+    assert view.ui_state()["yaw"] == 10.0 and view.ui_state()["zoom"] == 20.0
+    for name in ("surface", "projectCamera", "time", "refresh", "close"):
+        assert view.findChild(QtWidgets.QWidget, f"scene3d.view.{name}") is not None

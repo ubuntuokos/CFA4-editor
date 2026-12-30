@@ -12,17 +12,19 @@ use std::collections::{BTreeMap, BTreeSet};
 
 use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value, json};
+use std::sync::atomic::Ordering;
 
 use cfa4_project::graphic::{self, layer_display_name};
 use cfa4_project::gtemplate::layer_uid;
 use cfa4_project::{ClipId, ExplainerBuild, ExplainerScene, Interpolation, Keyframe, Narration, ParamValue, TrackId, TrackKind};
 use cfa4_time::Tick;
 
-use crate::commands::{CommandSpec, bad, has_seq, str_p, time_p};
+use crate::commands::{CommandSpec, always, bad, has_seq, str_p, time_p};
 use crate::{EngineError, Result, Session};
 
 const BUILD: &str = "explainer.build";
 const UPDATE: &str = "explainer.update";
+const CANCEL: &str = "explainer.cancel";
 /// The only build list version.
 pub const VERSION: u64 = 1;
 pub const MAX_SCENES: usize = 200;
@@ -160,11 +162,25 @@ fn track_index(s: &Session, name: &str, kind: TrackKind) -> Option<usize> {
     (i < tracks.len()).then_some(i)
 }
 
+/// An error once the host asked to stop; the caller's edit group then rolls everything back.
+fn stop_if_cancelled(s: &Session, cmd: &str) -> Result<()> {
+    if s.explainer_cancel.load(Ordering::Relaxed) {
+        return Err(bad(cmd, "cancelled"));
+    }
+    Ok(())
+}
+
+fn cancel(s: &mut Session, _: &Value) -> Result<Value> {
+    s.explainer_cancel.store(false, Ordering::Relaxed);
+    Ok(json!({}))
+}
+
 /// Check every name in the list and measure every scene, changing nothing.
 fn plan(s: &Session, cmd: &str, script: &Script) -> Result<Vec<Planned>> {
     let rate = s.sequence_rate();
     let mut out = Vec::new();
     for sc in &script.scenes {
+        stop_if_cancelled(s, cmd)?;
         let here = |m: String| bad(cmd, format!("scene `{}`: {m}", sc.id));
         let t = crate::graphic_templates::find_template(s, &sc.template).map_err(|e| here(e.to_string()))?.template;
         for key in sc.values.keys() {
@@ -455,6 +471,7 @@ fn build(s: &mut Session, p: &Value) -> Result<Value> {
         let mut scenes: Vec<ExplainerScene> = Vec::new();
         let mut warnings = BTreeMap::new();
         for (sc, planned) in script.scenes.iter().zip(&plan) {
+            stop_if_cancelled(s, BUILD)?;
             let mut made = make_clips(s, BUILD, &script, sc, planned, at, &mut video, &mut audio)?.scene;
             let mut w = Vec::new();
             reveal(s, made.graphic, sc, planned, &[], &mut w)?;
@@ -590,6 +607,7 @@ fn update(s: &mut Session, p: &Value) -> Result<Value> {
         park = s.sequence_rate().snap(Tick(park.0.saturating_add(Tick::from_seconds_f64(3600.0).0)));
         let mut scenes = Vec::new();
         for ((sc, planned), action) in script.scenes.iter().zip(&plan).zip(&actions) {
+            stop_if_cancelled(s, UPDATE)?;
             let entry = match made(&sc.id) {
                 Some(m) => {
                     if *action == "speak" {
@@ -726,5 +744,7 @@ pub fn commands() -> Vec<CommandSpec> {
             build as fn(&mut Session, &Value) -> Result<Value>,
         ),
         spec(UPDATE, "Update Explainer Video", r#"{"script":{…}|"path":str,"dryRun":bool?}"#, update),
+        // stopping must work whatever the project holds
+        CommandSpec { enabled: always, journal: false, ..spec(CANCEL, "Cancel Explainer Video", "{}", cancel) },
     ]
 }

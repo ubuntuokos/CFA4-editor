@@ -1,0 +1,208 @@
+//! The repository audit: which check gives the result of which rule, for the configured
+//! repositories (`config/assurance/repos.json`, plan 6.1).
+
+use std::collections::BTreeMap;
+use std::path::PathBuf;
+
+use serde::Deserialize;
+
+use crate::collect::{Recorder, blocked, database, interfaces, modules, not_applicable, not_tested, qt};
+use crate::github::Transport;
+use crate::{AssuranceError, Outcome, Reason, RuleSet, Run, RunBuilder, RunMeta, ci_import, repo, sarif};
+
+/// The profile of the repository audit; `arch` selects the architecture and module groups.
+pub const PROFILE: &str = "repo";
+
+#[derive(Debug, Clone, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RepoConfig {
+    pub name: String,
+    #[serde(default)]
+    pub required_checks: Vec<String>,
+    #[serde(default)]
+    pub quality_jobs: Vec<String>,
+    /// The CI job that runs `cargo xtask layers`.
+    #[serde(default)]
+    pub layer_jobs: Vec<String>,
+    /// The CI jobs that run the `human_only` tests.
+    #[serde(default)]
+    pub human_only_jobs: Vec<String>,
+    /// The plans repository.
+    #[serde(default)]
+    pub plans: bool,
+    /// Only visibility: no content, path or extract of it may reach a report.
+    #[serde(default)]
+    pub structure_only: bool,
+}
+
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Repos {
+    pub schema: String,
+    pub owner: String,
+    pub repos: Vec<RepoConfig>,
+}
+
+/// The built-in repository list.
+pub fn repos() -> Result<Repos, AssuranceError> {
+    serde_json::from_str(include_str!("../../../config/assurance/repos.json")).map_err(|e| AssuranceError::BadRule(format!("repos.json: {e}")))
+}
+
+/// What a run looks at.
+#[derive(Default)]
+pub struct Sources<'a> {
+    /// Repository name to its local clone.
+    pub clones: BTreeMap<String, PathBuf>,
+    /// `None` runs without the network.
+    pub github: Option<&'a dyn Transport>,
+    /// Repository name to the text of SARIF files of its `HEAD`.
+    pub sarif: BTreeMap<String, Vec<String>>,
+}
+
+/// Every rule of the profile gets one result per repository named in `names`.
+pub fn run(rules: &RuleSet, mut meta: RunMeta, names: &[String], sources: &Sources<'_>, rec: Recorder<'_>) -> Result<Run, AssuranceError> {
+    let config = repos()?;
+    let mut chosen = Vec::new();
+    for name in names {
+        let found = config.repos.iter().find(|r| &r.name == name).ok_or_else(|| AssuranceError::BadRule(format!("unknown repository {name}")))?;
+        chosen.push(found);
+    }
+    let mut clones = BTreeMap::new();
+    for repo_config in chosen.iter().filter(|r| !r.structure_only) {
+        if let Some(clone) = sources.clones.get(&repo_config.name).and_then(|dir| repo::Clone::open(dir)) {
+            meta.commits.insert(repo_config.name.clone(), clone.head.clone());
+            clones.insert(repo_config.name.clone(), clone);
+        }
+    }
+    // The two clones other repositories are compared with, whether or not they are audited.
+    let open = |name: &str| sources.clones.get(name).and_then(|dir| repo::Clone::open(dir));
+    let (sdk, plans) = (open("CFA4-sdk"), open("CFA4-Plans"));
+    let selected = rules.selected(&meta.profile)?;
+    let mut builder = RunBuilder::new(rules, meta, selected.clone())?;
+    for repo_config in chosen {
+        for id in &selected {
+            let context = Context { owner: &config.owner, config: repo_config, clone: clones.get(&repo_config.name), sdk: sdk.as_ref(), plans: plans.as_ref() };
+            let outcome = check(id, &context, sources, rec)?;
+            let fingerprint = None;
+            builder.add(id, &repo_config.name, outcome, fingerprint)?;
+        }
+    }
+    builder.finish()
+}
+
+/// What one repository's checks look at.
+struct Context<'a> {
+    owner: &'a str,
+    config: &'a RepoConfig,
+    clone: Option<&'a repo::Clone>,
+    sdk: Option<&'a repo::Clone>,
+    plans: Option<&'a repo::Clone>,
+}
+
+fn check(id: &str, context: &Context<'_>, sources: &Sources<'_>, rec: Recorder<'_>) -> Result<Outcome, AssuranceError> {
+    let Context { owner, config, clone, sdk, plans } = *context;
+    let full = format!("{owner}/{}", config.name);
+    if config.structure_only && id != "CAR-REPO-010" {
+        return Ok(not_applicable("only the visibility of this repository is examined"));
+    }
+    let offline = || Ok(blocked(Reason::NoAccess, "the run has no GitHub access"));
+    let no_clone = || Ok(blocked(Reason::NoAccess, "there is no local clone"));
+    match id {
+        "CAR-REPO-001" => match sources.github {
+            Some(t) => ci_import::ruleset(t, &full, &config.required_checks, rec),
+            None => offline(),
+        },
+        "CAR-REPO-002" => clone.map_or_else(no_clone, |c| repo::pinned_actions(c, rec)),
+        "CAR-REPO-003" => match sources.github {
+            Some(t) => ci_import::session_lines(t, &full, rec),
+            None => offline(),
+        },
+        "CAR-REPO-004" => clone.map_or_else(no_clone, |c| repo::structure(c, rec)),
+        "CAR-REPO-005" => match (sources.github, clone) {
+            (Some(t), Some(c)) => {
+                let parent = c.same_tree_parent();
+                let commits: Vec<&str> = std::iter::once(c.head.as_str()).chain(parent.as_deref()).collect();
+                ci_import::jobs_passed(t, &full, &commits, &config.quality_jobs, "quality jobs", rec)
+            }
+            (None, _) => offline(),
+            (_, None) => no_clone(),
+        },
+        "CAR-REPO-006" => {
+            let Some(c) = clone else { return no_clone() };
+            match (sources.sarif.get(&config.name), sources.github) {
+                (Some(files), _) => sarif_result(files, &c.head, rec),
+                (None, Some(t)) => ci_import::scanning_alerts(t, &full, &c.head, rec),
+                (None, None) => offline(),
+            }
+        }
+        "CAR-REPO-007" => clone.map_or_else(no_clone, |c| repo::ffmpeg_pin(c, rec)),
+        "CAR-REPO-008" => match sources.github {
+            Some(t) => ci_import::gazda_issues(t, &full, rec),
+            None => offline(),
+        },
+        "CAR-REPO-009" => Ok(not_tested(Reason::ManualReview, "which workflows may compile on a pull request is judged by a person (R6.2)")),
+        "CAR-REPO-010" if config.structure_only => match sources.github {
+            Some(t) => ci_import::private_visibility(t, &full, rec),
+            None => offline(),
+        },
+        "CAR-REPO-010" => Ok(not_applicable("not a private repository")),
+        "CAR-DOC-001" => clone.map_or_else(no_clone, |c| repo::dead_links(c, rec)),
+        "CAR-DOC-002" if config.plans => Ok(not_applicable("this is the plans repository")),
+        "CAR-DOC-002" => clone.map_or_else(no_clone, |c| repo::plans_elsewhere(c, rec)),
+        "CAR-DOC-003" if config.plans => clone.map_or_else(no_clone, |c| repo::one_plan_per_project(c, rec)),
+        "CAR-DOC-003" => Ok(not_applicable("plan files live in the plans repository")),
+        "CAR-ARCH-001" => ci_rule(&full, clone, sources, &config.layer_jobs, "layers", rec),
+        "CAR-API-001" => ci_rule(&full, clone, sources, &config.human_only_jobs, "human_only tests", rec),
+        "CAR-ARCH-002" => Ok(not_tested(Reason::ManualReview, "agreement with VISION.md is judged by a person")),
+        "CAR-INT-001" => Ok(not_tested(Reason::ManualReview, "the R8.1–R8.7 evidence of the integration plans is judged by a person")),
+        "CAR-QT-002" => Ok(not_tested(Reason::ManualReview, "that every interactive widget has an automation id is judged by a person")),
+        "CAR-MOD-001" => clone.map_or_else(no_clone, |c| modules::described_and_tested(c, rec)),
+        "CAR-MOD-002" => clone.map_or_else(no_clone, |c| modules::no_orphans(c, rec)),
+        "CAR-API-002" => clone.map_or_else(no_clone, |c| interfaces::protocol_version(c, sdk, rec)),
+        "CAR-DB-001" => clone.map_or_else(no_clone, |c| database::one_engine(c, rec)),
+        "CAR-DB-002" => clone.map_or_else(no_clone, |c| database::schema_map(c, plans, rec)),
+        "CAR-DB-003" => clone.map_or_else(no_clone, |c| database::devtool_engines(c, rec)),
+        "CAR-QT-001" => clone.map_or_else(no_clone, |c| qt::qt6_only(c, rec)),
+        _ => Ok(not_tested(Reason::NotImplemented, "no collector for this rule yet")),
+    }
+}
+
+/// A rule whose evidence is a CI job on the examined content; nothing is built here.
+fn ci_rule(
+    full: &str,
+    clone: Option<&repo::Clone>,
+    sources: &Sources<'_>,
+    jobs: &[String],
+    location: &str,
+    rec: Recorder<'_>,
+) -> Result<Outcome, AssuranceError> {
+    if jobs.is_empty() {
+        return Ok(not_applicable("no CI job is configured for this repository"));
+    }
+    let Some(transport) = sources.github else {
+        return Ok(blocked(Reason::NoAccess, "the run has no GitHub access"));
+    };
+    let Some(clone) = clone else {
+        return Ok(blocked(Reason::NoAccess, "there is no local clone"));
+    };
+    let parent = clone.same_tree_parent();
+    let commits: Vec<&str> = std::iter::once(clone.head.as_str()).chain(parent.as_deref()).collect();
+    ci_import::jobs_passed(transport, full, &commits, jobs, location, rec)
+}
+
+fn sarif_result(files: &[String], commit: &str, rec: Recorder<'_>) -> Result<Outcome, AssuranceError> {
+    let mut all = sarif::Sarif::default();
+    for text in files {
+        match sarif::parse(text) {
+            Ok(one) => {
+                all.tools.extend(one.tools);
+                all.errors = all.errors.saturating_add(one.errors);
+                all.others = all.others.saturating_add(one.others);
+            }
+            Err(e) => return Ok(blocked(Reason::Partial, e.to_string())),
+        }
+    }
+    let checked = format!("SARIF of {commit}: tools {:?}, {} error(s), {} other result(s)", all.tools, all.errors, all.others);
+    let problems: Vec<String> = if all.errors == 0 { Vec::new() } else { vec![format!("{} result(s) of level error", all.errors)] };
+    rec.verdict("sarif", "SARIF files", &checked, &problems, "SARIF")
+}

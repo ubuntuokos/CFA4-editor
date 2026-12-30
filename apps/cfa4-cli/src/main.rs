@@ -31,6 +31,8 @@ macro_rules! out {
 }
 
 mod args;
+#[cfg(feature = "assurance")]
+mod assurance_cmd;
 mod binaural;
 mod camera_host;
 mod codecs_cmd;
@@ -57,6 +59,7 @@ mod serve_media_browser;
 mod serve_monitor;
 mod serve_multicam;
 mod serve_project;
+mod serve_record;
 mod serve_scopes;
 mod serve_shm;
 mod serve_shuttle;
@@ -598,6 +601,35 @@ async fn surfaces(a: &Args) {
     }
 }
 
+/// `cfa4-cli assurance run | rules | runs | report <runId> | legacy-import <inventory.json>`
+/// (CFA4-AUDIT-PROJECT-001): the same `assurance.*` methods `serve` offers.
+#[cfg(feature = "assurance")]
+fn assurance(a: &Args) {
+    if a.pos(1) == Some("run") {
+        match assurance_cmd::run(a) {
+            Ok(v) => print(a, &v),
+            Err(assurance_cmd::Refusal::Usage(e)) => usage(e),
+            Err(assurance_cmd::Refusal::Failed(e)) => fail(format!("assurance run: {e}")),
+        }
+        return;
+    }
+    if let Some(opt) = a.unknown_opt(&["--compact"]) {
+        usage(format!("unknown assurance option `{opt}`"));
+    }
+    let need = |what: &str| a.pos(2).unwrap_or_else(|| usage(format!("assurance {} <{what}>", a.pos(1).unwrap_or_default())));
+    let (method, params) = match a.pos(1) {
+        Some("rules") => ("assurance.rules", json!({})),
+        Some("runs") => ("assurance.runs", json!({})),
+        Some("report") => ("assurance.report", json!({ "runId": need("runId") })),
+        Some("legacy-import") => ("assurance.legacyImport", json!({ "path": need("inventory.json") })),
+        _ => usage("assurance run | rules | runs | report <runId> | legacy-import <inventory.json>"),
+    };
+    match cfa4_store::assurance_api::handle(method, &params) {
+        Ok(v) => print(a, &v),
+        Err(e) => fail(format!("{}: {}", e.code, e.message)),
+    }
+}
+
 async fn cli() {
     // `std::env::args` panics on an argument that is not Unicode (a Linux file name in Latin-1)
     let a = Args::parse(std::env::args_os().skip(1).map(|a| a.to_string_lossy().into_owned()));
@@ -620,6 +652,12 @@ async fn cli() {
     // a control surface adapter child process: it loads nothing of the media stack
     if a.pos(0) == Some("surfaces") {
         surfaces(&a).await;
+        return;
+    }
+    // the audit tool loads nothing of the media stack
+    #[cfg(feature = "assurance")]
+    if a.pos(0) == Some("assurance") {
+        assurance(&a);
         return;
     }
     register_hardware_decoders();

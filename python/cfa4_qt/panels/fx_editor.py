@@ -514,6 +514,7 @@ class FxSlider(QWidget):
         self.spin.setObjectName(f"fxEditor.{ed.fx}.param.{pid}.value")
         self.spin.edited.connect(self._edited)
         self.spin.released.connect(lambda: ed.release([pid]))
+        self.spin.cancelled.connect(lambda _key: ed.cancel([pid]))
         h.addWidget(self.spin)
         text = QLabel(f"{label} {unit}".strip(), self)
         h.addWidget(text)
@@ -537,6 +538,7 @@ class FxSlider(QWidget):
 
     def sync(self) -> None:
         self.spin.set_value(self.ed.v(self.pid))
+        self.spin.set_default(self.ed.info(self.pid).get("default"))
         self.update()
 
     def _edited(self, value: float, begin: bool) -> None:

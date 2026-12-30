@@ -7036,6 +7036,15 @@ export.summary	Low	დაბალი
 	Check error	შემოწმების შეცდომა
 	The report was saved.	ანგარიში შენახულია.
 	Bank {bank} of {banks}	ბანკი {bank} / {banks}
+	Show the timecode on the device display	დროის კოდის ჩვენება მოწყობილობის ეკრანზე
+	This profile does not say how to show a timecode, so the switch has no effect.	ამ პროფილში არ არის მითითებული, როგორ უნდა ჩანდეს დროის კოდი, ამიტომ გადამრთველს ეფექტი არ აქვს.
+	The template must start with F0, end with F7 and contain exactly one TC marker.	შაბლონი უნდა იწყებოდეს F0-ით, მთავრდებოდეს F7-ით და შეიცავდეს ზუსტად ერთ TC მარკერს.
+	Digits	ციფრები
+	OSC remote control	OSC დისტანციური მართვა
+	Allow other computers	სხვა კომპიუტერების დაშვება
+	Allowed senders (one IP address per line)	დაშვებული გამგზავნები (თითო IP მისამართი ხაზზე)
+	Other computers can control CFA4 only from the addresses listed here. Leave it off unless you trust your network.	სხვა კომპიუტერებს CFA4-ის მართვა მხოლოდ აქ ჩამოთვლილი მისამართებიდან შეუძლიათ. თუ თქვენს ქსელს არ ენდობით, გამორთული დატოვეთ.
+	OSC on {address}: {messages} messages, {rejected} rejected, {malformed} malformed	OSC მისამართზე {address}: {messages} შეტყობინება, {rejected} უარყოფილი, {malformed} დაზიანებული
 	This codec cannot go into the chosen container.	ამ კოდეკის არჩეულ კონტეინერში ჩადება შეუძლებელია.
 	This container is not supported for copying.	ეს კონტეინერი კოპირებისთვის მხარდაჭერილი არ არის.
 	This cut point cannot be copied without re-encoding.	ამ ჭრის წერტილის კოპირება ხელახალი კოდირების გარეშე შეუძლებელია.
@@ -7125,6 +7134,7 @@ export.summary	Low	დაბალი
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	სისტემის მიერ ნაჩვენები კამერები და ჩაწერის ბარათები, ასევე მიერთებული კამერის ბარათები. CFA4 აქ არაფერს იწერს.
 	Build Explainer Video	ამხსნელი ვიდეოს შექმნა
 	Update Explainer Video	ამხსნელი ვიდეოს განახლება
+	Cancel Explainer Video	ამხსნელი ვიდეოს გაუქმება
 	Explainer Build	ამხსნელი ვიდეოს შექმნა
 	Explainer Update	ამხსნელი ვიდეოს განახლება
 	Explainer Script	ამხსნელი ვიდეოს სცენარი
@@ -7291,8 +7301,26 @@ export.summary	Low	დაბალი
 	Render Audio…	აუდიოს რენდერი…
 	Export PDF…	PDF-ის ექსპორტი…
 	Instrument files	ინსტრუმენტის ფაილები
+	Find Plugins	მოდულების ძებნა
+	Load Preset…	პრესეტის ჩატვირთვა…
+	Looking for plugins…	მიმდინარეობს მოდულების ძებნა…
+	No instrument plugin found.	ინსტრუმენტის მოდული ვერ მოიძებნა.
+	Choose a plugin…	აირჩიეთ მოდული…
+	Preset files	პრესეტის ფაილები
 	PDF saved: {path}	PDF შენახულია: {path}
 	Could not write the PDF file.	PDF ფაილის ჩაწერა ვერ მოხერხდა.
+	Time (s)	დრო (წმ)
+	Musical Note	მუსიკალური ნოტი
+	Key Velocity	დარტყმის ძალა
+	Controller	კონტროლერი
+	Pitch Bend	ტონის მოღუნვა
+	Aftertouch	შემდგომი წნევა
+	Controller number	კონტროლერის ნომერი
+	Delete Event	მოვლენის წაშლა
+	Humanize	გაადამიანურება
+	Event List	მოვლენების სია
+	Record MIDI	MIDI-ის ჩაწერა
+	Stop Recording	ჩაწერის შეჩერება
 	Bar number	ტაქტის ნომერი
 	Beat number	დარტყმის ნომერი
 	Add at Playhead	დამატება საკრავ თავთან
@@ -7346,15 +7374,10 @@ export.summary	Low	დაბალი
 	Leaves	გადის
 	Stays	რჩება
 	Crosses	კვეთს
-	Draw a zone or a line, then analyze the tracked objects.	დახაზეთ ზონა ან ხაზი, შემდეგ გააანალიზეთ თვალყურდევნებული ობიექტები.
 	The sequence changed since this analysis. Analyze again.	ამ ანალიზის შემდეგ მიმდევრობა შეიცვალა. გააანალიზეთ ხელახლა.
-	No object reached a zone or a line.	არცერთმა ობიექტმა არ მიაღწია ზონას ან ხაზს.
-	{shown} of {total} events	{shown} მოვლენა {total}-დან
 	Set Zone	ზონის დაყენება
 	Remove Zone	ზონის წაშლა
 	List Zones	ზონების ჩამონათვალი
-	Analyze Zones	ზონების ანალიზი
-	Zone Analysis Results	ზონების ანალიზის შედეგები
 	Set Spatial Overlay	სივრცითი ფენის დაყენება
 	Add Zone	ზონის დამატება
 	Change Zone	ზონის შეცვლა
@@ -7364,3 +7387,270 @@ export.summary	Low	დაბალი
 	HDR Vivid Analysis	HDR Vivid ანალიზი
 	Sidecar file:	თანმხლები ფაილი:
 	Frames to average:	საშუალოდ გასაანგარიშებელი კადრები:
+	An HDR picture track file and its composition signal HDR the same way (DCI HDR Addendum 1.2.2 section 7.2)	HDR გამოსახულების ტრეკის ფაილი და მისი კომპოზიცია HDR-ს ერთნაირად აღნიშნავს (DCI HDR Addendum 1.2.2, ნაწილი 7.2)
+	An HDR picture keeps the edit rates, size and codestream sizes of the DCI HDR Addendum 1.2.2 (tables 2, 3 and 5)	HDR გამოსახულება იცავს DCI HDR Addendum 1.2.2-ის კადრების სიხშირეს, ზომას და კოდური ნაკადის ზომებს (ცხრილები 2, 3 და 5)
+	A P-HFR picture track file (ISDCF 2012) is recognised and its rates are checked; it is not written	P-HFR გამოსახულების ტრეკის ფაილი (ISDCF 2012) ამოიცნობა და მისი სიხშირეები მოწმდება; ის არ იწერება
+	Relations	კავშირები
+	Trajectories	ტრაექტორიები
+	Appears	ჩნდება
+	Disappears	ქრება
+	Stops	ჩერდება
+	Gets closer to	უახლოვდება
+	Stands still	უძრავად დგას
+	Moves steadily	თანაბრად მოძრაობს
+	Speeds up	აჩქარებს
+	Slows down	ანელებს
+	Turns	უხვევს
+	Left of	მარცხნივ მდებარეობს
+	Right of	მარჯვნივ მდებარეობს
+	Overlaps	ფარავს ნაწილობრივ
+	Moves away from	შორდება
+	Add Markers	მარკერების დამატება
+	These may be the same object, hidden for a while:	ეს შეიძლება იყოს ერთი და იგივე ობიექტი, რომელიც დროებით დაფარული იყო:
+	Join Objects	ობიექტების გაერთიანება
+	Motion on the picture: the movement of the camera is included.	მოძრაობა კადრში: კამერის მოძრაობაც შედის.
+	Too many objects to compare with each other. Analyze fewer at once.	შესადარებლად ძალიან ბევრი ობიექტია. ერთდროულად ნაკლები გააანალიზეთ.
+	Analyze the tracked objects to see results here.	გააანალიზეთ თვალმიდევნებული ობიექტები, რომ შედეგები აქ ნახოთ.
+	Nothing was found.	ვერაფერი მოიძებნა.
+	{shown} of {total} results	{shown} შედეგი {total}-დან
+	Analyze Tracked Objects	თვალმიდევნებული ობიექტების ანალიზი
+	Spatial Analysis Results	სივრცითი ანალიზის შედეგები
+	Apply Spatial Findings	სივრცითი შედეგების გამოყენება
+	Add Spatial Markers	სივრცითი მარკერების დამატება
+# VVC-07d: the restricted codecs package in Settings ▸ Media Backends (CFA4-VVC-PLAN-001, 14.1)
+	H.266/VVC decoding (VVdeC)	H.266/VVC დეკოდირება (VVdeC)
+	H.266/VVC decoding (separate process)	H.266/VVC დეკოდირება (ცალკე პროცესი)
+	The installed restricted codecs package ({extras}) does not match CFA4 ({base}). Update both together: {command}	დაყენებული შეზღუდული კოდეკების პაკეტი ({extras}) არ ემთხვევა CFA4-ს ({base}). განაახლეთ ორივე ერთად: {command}
+	Narration script	ნარაციის ტექსტი
+	Plan delivery	წარმოთქმის დაგეგმვა
+	Phrase	ფრაზა
+	Length scale	ხანგრძლივობის კოეფიციენტი
+	Pause in milliseconds	პაუზა (მწ)
+	Pronunciations, one per line: written = spoken	წარმოთქმები, თითო ხაზზე: დაწერილი = წარმოთქმული
+	Target length (seconds)	სამიზნე ხანგრძლივობა (წამი)
+	Fit length	ხანგრძლივობაზე მორგება
+	Save take	დუბლის შენახვა
+	Send to Text to Speech	ტექსტის გახმოვანებაში გაგზავნა
+	The length fits	ხანგრძლივობა ეხამება
+	Tempo adjusted to the length	ტემპი ხანგრძლივობას მოერგო
+	A shorter text is needed	საჭიროა უფრო მოკლე ტექსტი
+	A longer text is needed	საჭიროა უფრო გრძელი ტექსტი
+	Length scale and pause must be numbers	კოეფიციენტი და პაუზა რიცხვები უნდა იყოს
+	{verdict}: {seconds} seconds	{verdict}: {seconds} წმ
+	Saved take {n}	დუბლი {n}
+	Sign language video is on channel 15 with the SLVS label, a valid block header and the Sign Language Video metadata of the composition (RDD 52 section 10.3.3 and Annex A, ISDCF Doc 13)	ჟესტური ენის ვიდეო არის არხზე 15 SLVS ეტიკეტით, სწორი ბლოკის სათაურით და კომპოზიციის Sign Language Video მეტამონაცემებით (RDD 52, ნაწილი 10.3.3 და დანართი A, ISDCF Doc 13)
+	3D Reconstruction	3D რეკონსტრუქცია
+	Check Dataset…	მონაცემთა ნაკრების შემოწმება…
+	Choose the folder of a COLMAP dataset.	აირჩიეთ COLMAP მონაცემთა ნაკრების საქაღალდე.
+	Starting a reconstruction is not available yet.	რეკონსტრუქციის დაწყება ჯერ მიუწვდომელია.
+	Import Result…	შედეგის იმპორტი…
+	There are no reconstructions in this project.	ამ პროექტში რეკონსტრუქციები არ არის.
+	There is no 3D preview yet.	3D გადახედვა ჯერ არ არის.
+	COLMAP dataset folder	COLMAP მონაცემთა ნაკრების საქაღალდე
+	Reconstruction result folder	რეკონსტრუქციის შედეგის საქაღალდე
+	{images} images, {cameras} cameras, {points} points	{images} სურათი, {cameras} კამერა, {points} წერტილი
+	Expected time: not measured	მოსალოდნელი დრო: არ არის გაზომილი
+	Gaussian points: {n}	გაუსის წერტილები: {n}
+	Files are missing	ფაილები აკლია
+	The size of the scene is not known.	სცენის ზომა უცნობია.
+	Check Reconstruction Dataset	რეკონსტრუქციის მონაცემთა ნაკრების შემოწმება
+	Import Reconstruction	რეკონსტრუქციის იმპორტი
+	List Reconstructions	რეკონსტრუქციების სია
+# CFA4-FFMPEG-9.1-001 P7 (R15): the texts of the launcher entries, the software-centre metadata and the polkit prompt (packaging/linux/l10n_entries.py)
+	Video Editor	ვიდეო რედაქტორი
+	Linux video editor under development	Linux-ის ვიდეო რედაქტორი დამუშავების პროცესში
+	video;editor;film;timeline;color;grading;nle;	ვიდეო;რედაქტორი;ფილმი;დროის ღერძი;ფერი;გრედინგი;nle;
+	short;vertical;reels;shorts;tiktok;clip;video;	მოკლე;ვერტიკალური;reels;shorts;tiktok;კლიპი;ვიდეო;
+	video;video editor;timeline;color grading;nle;	ვიდეო;ვიდეო რედაქტორი;დროის ღერძი;ფერთა გრედინგი;nle;
+	CFA4 is a native video editor under development for Ubuntu 26.04 on AMD64 systems. It provides a timeline editing interface, local media import and export, and tools for working with picture and sound. The application is developed separately from its upstream parent, and this development build is not yet approved for general release.	CFA4 არის Ubuntu 26.04-ისთვის AMD64 სისტემებზე დამუშავების პროცესში მყოფი ნატიური ვიდეო რედაქტორი. ის გთავაზობთ დროის ღერძზე დაფუძნებულ მონტაჟის ინტერფეისს, მედიის ლოკალურ იმპორტსა და ექსპორტს და სურათთან და ხმასთან სამუშაო ინსტრუმენტებს. აპლიკაცია მისი საწყისი პროექტისგან განცალკევებით მუშავდება და ეს სადეველოპმენტო ვერსია ჯერ არ არის დამტკიცებული ზოგადი გამოშვებისთვის.
+	Change system settings for CFA4 (GPU access, VA-API drivers, the udev rule of control surface decks, optional encrypted secret vault, the PostgreSQL server of the task queue and the AI features)	CFA4-ის სისტემური პარამეტრების შეცვლა (GPU-ზე წვდომა, VA-API დრაივერები, მართვის პულტების udev წესი, არასავალდებულო დაშიფრული საიდუმლოებების საცავი, ამოცანების რიგის PostgreSQL სერვერი და ხელოვნური ინტელექტის ფუნქციები)
+	CFA4 needs your password to apply the change you approved	CFA4-ს სჭირდება თქვენი პაროლი, რომ დამტკიცებული ცვლილება გამოიყენოს
+	CFA4 Quick Clip	CFA4 სწრაფი კლიპი
+# CFA4-VFX-001 E5a: particle air resistance (machine translation, not reviewed by a native speaker)
+	Air Resistance	ჰაერის წინააღმდეგობა
+	Check narration	ნარაციის შემოწმება
+	The sequence has no narration clips	სეკვენციაში ნარაციის კლიპები არ არის
+	Narration {n}	ნარაცია {n}
+	Partly	ნაწილობრივ
+	Differs	განსხვავდება
+	Cannot be checked	შემოწმება შეუძლებელია
+	Captions and speech	სუბტიტრები და მეტყველება
+	Speech length	მეტყველების ხანგრძლივობა
+	Protected content in the audio	დაცული შიგთავსი ხმაში
+	Character voice	პერსონაჟის ხმა
+	Audio and picture offset	ხმისა და გამოსახულების აცდენა
+	The voice gave no word times	ხმამ სიტყვების დრო არ მოგვცა
+	There are no captions over the narration	ნარაციის თავზე სუბტიტრები არ არის
+	The captions and the speech say different words	სუბტიტრებსა და მეტყველებაში სხვადასხვა სიტყვაა
+	A caption starts more than 200 ms from its speech	სუბტიტრი მეტყველებიდან 200 მწ-ზე მეტი აცდენით იწყება
+	The captions follow the speech	სუბტიტრები მეტყველებას მიჰყვება
+	The speech is within 5% of the target length	მეტყველება სამიზნე ხანგრძლივობიდან 5%-ის ფარგლებშია
+	The speech misses the target length by more than 5%	მეტყველება სამიზნე ხანგრძლივობას 5%-ზე მეტით სცდება
+	No target length was given	სამიზნე ხანგრძლივობა მითითებული არ არის
+	The narration audio has no transcript	ნარაციის ხმას ტრანსკრიპტი არ აქვს
+	Some protected content was not recognised in the audio	დაცული შიგთავსის ნაწილი ხმაში ვერ ამოიცნო
+	The protected content is recognised in the audio	დაცული შიგთავსი ხმაში ამოიცნობა
+	There are no character voice profiles	პერსონაჟების ხმის პროფილები არ არის
+	Audio and picture offset needs a person to review it	ხმისა და გამოსახულების აცდენა ადამიანმა უნდა შეამოწმოს
+	Explanation	განმარტება
+
+# CFA4-THREEJS-PLAN-001 G2: scene3d command labels
+	3D Scene Snapshot	3D სცენის სწრაფი კადრი
+	Evaluate 3D Scene	3D სცენის შეფასება
+	Set Virtual Camera	ვირტუალური კამერის დაყენება
+	Remove Virtual Camera	ვირტუალური კამერის წაშლა
+	Set 3D Light	3D განათების დაყენება
+	Remove 3D Light	3D განათების წაშლა
+	Set 3D Scene Node	3D სცენის კვანძის დაყენება
+	Remove 3D Scene Node	3D სცენის კვანძის წაშლა
+	Add 3D Animation Track	3D ანიმაციის ბილიკის დამატება
+	Set 3D Keyframe	3D საკვანძო კადრის დაყენება
+	Remove 3D Keyframe	3D საკვანძო კადრის წაშლა
+	Set 3D Viewport State	3D ხედის მდგომარეობის დაყენება
+	Set 3D Selection	3D მონიშვნის დაყენება
+# CFA4-VFX-001 E5b: particle floor collision (machine translation, not reviewed by a native speaker)
+	Collide with Floor	იატაკთან შეჯახება
+	Floor Position	იატაკის მდებარეობა
+	Bounciness	ელასტიკურობა
+	Friction	ხახუნი
+	This camera has no permanent identifier; its device number can change.	ამ კამერას მუდმივი იდენტიფიკატორი არ აქვს; მოწყობილობის ნომერი შეიძლება შეიცვალოს.
+# CFA4-VFX-001 E9: Minimax effect (machine translation, not reviewed by a native speaker)
+	Minimax	მინიმაქსი
+	Minimum then Maximum	ჯერ მინიმუმი, შემდეგ მაქსიმუმი
+	Maximum then Minimum	ჯერ მაქსიმუმი, შემდეგ მინიმუმი
+	Color and Alpha	ფერი და ალფა
+	Picture (lip sync)	გამოსახულება (ტუჩების სინქრონი)
+	Lip sync is not available yet	ტუჩების სინქრონიზაცია ჯერ მიუწვდომელია
+	AI service: compute capability {version}	ხელოვნური ინტელექტის სერვისი: გამოთვლითი შესაძლებლობა {version}
+	Activate Skill	სკილის გააქტიურება
+	Deactivate Skill	სკილის დეაქტივაცია
+	Delete Skill	სკილის წაშლა
+	Evaluate Skill Gate	სკილის ხარისხის კარიბჭის შეფასება
+	Import Skill…	სკილის იმპორტი…
+	Install Skill into Harness	სკილის ინსტალაცია harness-ში
+	Uninstall Skill from Harness	სკილის წაშლა harness-იდან
+	List Skills	სკილების სია
+	Quarantine Skill	სკილის კარანტინში მოთავსება
+	Release Skill from Quarantine	სკილის კარანტინიდან გამოყვანა
+	Scan Skill for Security Issues	სკილის უსაფრთხოების სკანირება
+	Skill Report	სკილის ანგარიში
+	Skill State	უნარის მდგომარეობა
+	Validate Skill	სკილის შემოწმება
+	Quarantined	კარანტინშია
+skills.error	AUDIT_UNAVAILABLE	აუდიტის ჟურნალში ჩაწერა შეუძლებელია, ამიტომ მოქმედება ვერ სრულდება.
+skills.error	SCANNER_MISSING	უსაფრთხოების სკანერი დაყენებული არ არის; სკანირება არ შესრულებულა.
+skills.error	SKILLQA_BAD_ARGUMENTS	არასწორი პარამეტრები.
+skills.error	SKILLQA_INTERNAL	სკილის შემოწმების შიდა შეცდომა.
+skills.error	SKILLQA_OUTPUT_INVALID	სკილის შემოწმების გამოსავალი არასწორია და არ მიიღება.
+skills.error	SKILLQA_POLICY_INVALID	ხარისხის კარიბჭის წესების ფაილი არასწორია.
+skills.error	SKILLQA_REVIEW_INVALID	განხილვის სერტიფიკატი არასწორია.
+skills.error	SKILLQA_TIMEOUT	სკილის შემოწმებამ დროის ლიმიტი გადააჭარბა.
+skills.error	SKILL_AMBIGUOUS_ID	იდენტიფიკატორი რამდენიმე სკილს ემთხვევა; მიუთითეთ მეტი.
+skills.error	SKILL_BAD_TRANSITION	ეს მოქმედება მიმდინარე მდგომარეობიდან დაუშვებელია.
+skills.error	SKILL_BLOCKED	ხარისხის კარიბჭემ სკილი დაბლოკა; მისი გააქტიურება შეუძლებელია.
+skills.error	SKILL_CONFIRM_REQUIRED	მოქმედებას აშკარა დადასტურება სჭირდება.
+skills.error	SKILL_INVALID_ARCHIVE	სკილის პაკეტი არასწორია ან წაუკითხავია.
+skills.error	SKILL_IO_ERROR	ფაილური ოპერაცია ვერ შესრულდა სკილის მართვისას.
+skills.error	SKILL_LIMIT_EXCEEDED	სკილი აჭარბებს დაშვებულ ზომას ან ფაილების რაოდენობას.
+skills.error	SKILL_NOT_FOUND	სკილი ვერ მოიძებნა.
+skills.error	SKILL_PATH_ESCAPE	სკილი თავისი დირექტორიიდან გავიდოდა (აკრძალული გზა ან სიმბოლური ბმული).
+skills.error	SKILL_UNKNOWN_ID	რეესტრში ამ იდენტიფიკატორით სკილი არ არის.
+	Files	ფაილები
+	Validated	დადასტურებული
+	Reviewed	განხილული
+	Review queue	განხილვის რიგი
+	Released	გათავისუფლებული
+	Skill Manager	სქილების მმართველი
+	Import File…	ფაილის იმპორტი…
+	Import Folder…	საქაღალდის იმპორტი…
+	Finding	მიგნება
+	Harness	Harness
+	Uninstall…	დეინსტალაცია…
+	Installs	ინსტალაციები
+	Scan	სკანირება
+	Evaluate gate	ხარისხის ბარიერის შეფასება
+	Deactivate	გამორთვა
+	Quarantine…	კარანტინში მოთავსება…
+	Activate…	გააქტიურება…
+	Release…	გათავისუფლება…
+	Release this skill from quarantine?	გათავისუფლდეს ეს სქილი კარანტინიდან?
+	Delete this skill and its reports? This cannot be undone.	წაიშალოს ეს სქილი და მისი ანგარიშები? ეს ვერ გაუქმდება.
+	Working…	მუშავდება…
+	No skills. Import a skill file or folder.	სქილები არ არის. შემოიტანეთ სქილის ფაილი ან საქაღალდე.
+	The report shows the skill as it was when the report was made; evaluating the gate makes a new one.	ანგარიში აჩვენებს სქილს მისი შექმნის დროს; ბარიერის შეფასება ახალს ქმნის.
+	Changes since the previous version:	ცვლილებები წინა ვერსიასთან შედარებით:
+	Allowed tools	ნებადართული ხელსაწყოები
+	Reason for quarantine:	კარანტინის მიზეზი:
+	The gate did not pass. Give the reason for overriding it:	ბარიერი ვერ გაიარა. მიუთითეთ უგულებელყოფის მიზეზი:
+	Activate this skill?	გააქტიურდეს ეს სქილი?
+	User folder	მომხმარებლის საქაღალდე
+	Project folder	პროექტის საქაღალდე
+	Install for Claude Code into:	Claude Code-ისთვის ინსტალაცია აქ:
+	Skill Manager…	სქილების მმართველი…
+skills.error	INSTALL_NOT_APPROVED	სქილმა ხარისხის ბარიერი ვერ გაიარა და ვერ დაინსტალირდება.
+skills.error	INSTALL_TARGET_UNSUPPORTED	ამ harness-ს არ აქვს შემოწმებული საინსტალაციო გზა; მხარდაჭერილია მხოლოდ Claude Code-ის სქილების საქაღალდე.
+skills.error	INSTALL_EXISTS	ამ სახელის სქილი უკვე დაინსტალირებულია; გადაიწერება მხოლოდ მკაფიო მოთხოვნით.
+skills.error	INSTALL_PATH_ESCAPE	საინსტალაციო ადგილი ნებადართულ საქაღალდეს გასცდებოდა.
+skills.error	INSTALL_HASH_MISMATCH	შიგთავსი შემოწმებული მდგომარეობისგან განსხვავდება, ოპერაცია შეჩერდა.
+skills.error	UNINSTALL_NOT_OURS	ეს სქილი CFA4-ს არ დაუინსტალირებია, ამიტომ არ იშლება.
+skills.error	SKILL_INSTALL_LEFT_BEHIND	დაინსტალირებული ასლი დარჩა, რადგან შეიცვალა ან ვერ იშლება. შეამოწმეთ ხელით.
+skills.error	SKILL_STILL_INSTALLED	სქილი ჯერ კიდევ დაინსტალირებულია და ვერ წაიშლება. ჯერ გააუქმეთ ინსტალაცია, გამორთეთ ან კარანტინში მოათავსეთ.
+skills.install	Dry run: would install the skill {name} into {target} ({count} files, {bytes} bytes). Nothing was written.	საცდელი გაშვება: სქილი {name} დაინსტალირდებოდა აქ: {target} ({count} ფაილი, {bytes} ბაიტი). არაფერი ჩაწერილა.
+skills.install	Dry run: a skill already exists at {target}; it is replaced only on explicit request.	საცდელი გაშვება: აქ {target} უკვე არის სქილი; შეიცვლება მხოლოდ მკაფიო მოთხოვნით.
+skills.install	Install the skill {name} into {target}?	დაინსტალირდეს სქილი {name} აქ: {target}?
+skills.install	Installed the skill {name} into {target}.	სქილი {name} დაინსტალირდა აქ: {target}.
+skills.install	Dry run: would remove the skill {name} from {target}. Nothing was written.	საცდელი გაშვება: სქილი {name} წაიშლებოდა აქედან: {target}. არაფერი ჩაწერილა.
+skills.install	Remove the skill {name} from {target}?	წაიშალოს სქილი {name} აქედან: {target}?
+skills.install	Removed the skill {name} from {target}.	სქილი {name} წაიშალა აქედან: {target}.
+	Coverage	დაფარვა
+	Exact name	ზუსტი სახელი
+	New executables	ახალი გამშვები ფაილები
+	Origin	წარმომავლობა
+	Policy version	წესების ვერსია
+	Quality gate	ხარისხის ბარიერი
+# CFA4-BUI-ADAPTATION-001 N2: number field menu (machine translation, not reviewed by a native speaker)
+	Edit Value	მნიშვნელობის რედაქტირება
+	Steps waiting for approval: {steps}	დამტკიცების მოლოდინში მყოფი ნაბიჯები: {steps}
+	Local AI Servers	ლოკალური AI სერვერები
+	Mark a server only if it runs its models on this computer. CFA4 cannot check this, and text you send to it goes there.	მონიშნეთ სერვერი მხოლოდ მაშინ, თუ ის თავის მოდელებს ამ კომპიუტერზე უშვებს. CFA4 ამას ვერ ამოწმებს და მისთვის გაგზავნილი ტექსტი იქ მიდის.
+	Models: {list}	მოდელები: {list}
+	No local server found.	ლოკალური სერვერი ვერ მოიძებნა.
+	Only an address on this computer is accepted, for example http://127.0.0.1:11434	მიიღება მხოლოდ ამ კომპიუტერის მისამართი, მაგალითად http://127.0.0.1:11434
+	Runs on this computer	მუშაობს ამ კომპიუტერზე
+	Search for Local Servers	ლოკალური სერვერების ძებნა
+	Show Models	მოდელების ჩვენება
+	The program that talks to AI servers is not installed.	AI სერვერებთან დამაკავშირებელი პროგრამა დაყენებული არ არის.
+	The request to the AI server failed.	AI სერვერისთვის გაგზავნილი მოთხოვნა ვერ შესრულდა.
+	The server asks for a key, which is not supported yet.	სერვერი ითხოვს გასაღებს, რაც ჯერ არ არის მხარდაჭერილი.
+	The server does not answer.	სერვერი არ პასუხობს.
+	{model} (runs in a cloud)	{model} (მუშაობს ღრუბელში)
+	Smoothing	მოსწორება
+	Taper in (px)	დავიწროება დასაწყისში (px)
+	Taper out (px)	დავიწროება ბოლოში (px)
+	Pressure curve	წნევის მრუდი
+	Symmetry centre X (%)	სიმეტრიის ცენტრი X (%)
+	Symmetry centre Y (%)	სიმეტრიის ცენტრი Y (%)
+	Mirror left to right	სარკისებრად მარცხნიდან მარჯვნივ
+	Mirror top to bottom	სარკისებრად ზემოდან ქვემოთ
+	Symmetry	სიმეტრია
+	Radial copies	რადიალური ასლები
+	Shift+drag draws a straight line.	Shift+გადათრევა ხაზავს სწორ ხაზს.
+	3D View…	3D ხედი…
+	3D View	3D ხედი
+	Project camera	პროექტის კამერა
+	Time (s):	დრო (წმ):
+	Drag to rotate, scroll to zoom.	მოსატრიალებლად გადაათრიეთ, მასშტაბირებისთვის გადაახვიეთ.
+	No geometry to draw	დასახატი გეომეტრია არ არის
+	Shown without animation	ნაჩვენებია ანიმაციის გარეშე
+	The active animation is missing	აქტიური ანიმაცია აკლია
+	Too large for the preview	გადახედვისთვის მეტისმეტად დიდია
+# CFA4-VFX-001 E5c: particle sprite and trail (machine translation, not reviewed by a native speaker)
+	Sprite Source	სპრაიტის წყარო
+	Trail Length (seconds)	კვალის სიგრძე (წამები)
+# CFA4-BUI-ADAPTATION-001 C1: colour picker (machine translation, not reviewed by a native speaker)
+	Hue and saturation	ტონი და გაჯერება
+	Before	მანამდე
+	After	შემდეგ
+	The values are display (encoded) values.	მნიშვნელობები საჩვენებელი (კოდირებული) მნიშვნელობებია.
+	Hex value	თექვსმეტობითი მნიშვნელობა
+	Recent colors	ბოლო ფერები
