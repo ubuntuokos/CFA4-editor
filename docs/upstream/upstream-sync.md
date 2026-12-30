@@ -612,7 +612,7 @@ változásai nincsenek ebben a táblában, mert a D6 csak a craft-media bitstrea
 | 0.18.0 | #3343 | feat(web): a host bridge for embedding pages, ?host=parent and data-host="page" | C | kihagy: webes beágyazás, nem célplatform (R5.1) | a fájl nincs a CFA4-ben | – | – | lezárva |
 | 0.18.0 | #3844 | Preserve same-second autosave snapshots | C | átvesz | tisztán | U1-C4 | – | ágon, PR a #1931 után |
 | 0.18.0 | #3936 | Only decode percent escapes made of hex digits in file URLs | C | átvesz | kézi port | U1-C4 | – | ágon, PR a #1931 után |
-| 0.18.0 | #3946 | cli: a missing project stops a save in place before it opens | C | átvesz: függ a #3926-tól | a fájl nincs a CFA4-ben | – | – | tervezett |
+| 0.18.0 | #3946 | cli: a missing project stops a save in place before it opens | C | átvesz: függ a #3926-tól | a fájl nincs a CFA4-ben | U1-C21 | – | ágon, PR a #1931 után |
 | 0.18.0 | #3949 | #3948: Time interpolation applies when a clip's frame rate differs from the sequence's | C | átvesz | kézi port | U1-C5 | – | ágon, PR a #1931 után |
 | 0.18.0 | #3959 | #626: unsupported H.264 fails as unsupported at any slice QP | C | már megvan | kézi port | – | – | lezárva |
 | 0.18.0 | #3983 | Read TTS fractions with denominator 1 as "over one" | C | átvesz | kézi port | U1-C5 | – | ágon, PR a #1931 után |
