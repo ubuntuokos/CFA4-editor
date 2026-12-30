@@ -7637,3 +7637,9 @@ skills.install	Removed the skill {name} from {target}.	{name} skill {target} kon
 	The values are display (encoded) values.	Değerler görüntüleme (kodlanmış) değerleridir.
 	Hex value	Onaltılık değer
 	Recent colors	Son kullanılan renkler
+	Gradient Stops	Gradyan durakları
+	Gradient stops	Gradyan durakları
+	Stop position	Durak konumu
+	Stop color	Durak rengi
+	Add stop	Durak ekle
+	Remove stop	Durağı kaldır

@@ -7635,3 +7635,9 @@ skills.install	Removed the skill {name} from {target}.	已從 {target} 移除技
 	The values are display (encoded) values.	這些值是顯示（編碼）值。
 	Hex value	十六進位值
 	Recent colors	最近使用的色彩
+	Gradient Stops	漸層色標
+	Gradient stops	漸層色標
+	Stop position	色標位置
+	Stop color	色標顏色
+	Add stop	新增色標
+	Remove stop	移除色標

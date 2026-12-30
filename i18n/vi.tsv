@@ -7636,3 +7636,9 @@ skills.install	Removed the skill {name} from {target}.	Đã gỡ skill {name} kh
 	The values are display (encoded) values.	Các giá trị là giá trị hiển thị (đã mã hóa).
 	Hex value	Giá trị hex
 	Recent colors	Màu gần đây
+	Gradient Stops	Điểm dừng chuyển màu
+	Gradient stops	Điểm dừng chuyển màu
+	Stop position	Vị trí điểm dừng
+	Stop color	Màu điểm dừng
+	Add stop	Thêm điểm dừng
+	Remove stop	Xóa điểm dừng

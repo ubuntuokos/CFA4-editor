@@ -7619,3 +7619,9 @@ skills.install	Removed the skill {name} from {target}.	Скіл {name} вида�
 	The values are display (encoded) values.	Значення є екранними (кодованими).
 	Hex value	Шістнадцяткове значення
 	Recent colors	Нещодавні кольори
+	Gradient Stops	Опорні точки градієнта
+	Gradient stops	Опорні точки градієнта
+	Stop position	Положення точки
+	Stop color	Колір точки
+	Add stop	Додати точку
+	Remove stop	Видалити точку

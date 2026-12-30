@@ -7645,3 +7645,9 @@ skills.install	Removed the skill {name} from {target}.	スキル {name} を {tar
 	The values are display (encoded) values.	値は表示用（エンコード済み）の値です。
 	Hex value	16進値
 	Recent colors	最近使った色
+	Gradient Stops	グラデーションの分岐点
+	Gradient stops	グラデーションの分岐点
+	Stop position	分岐点の位置
+	Stop color	分岐点のカラー
+	Add stop	分岐点を追加
+	Remove stop	分岐点を削除

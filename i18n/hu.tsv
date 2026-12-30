@@ -7956,3 +7956,9 @@ skills.install	Removed the skill {name} from {target}.	A(z) {name} skill eltávo
 	The values are display (encoded) values.	Az értékek megjelenítési (kódolt) értékek.
 	Hex value	Hexadecimális érték
 	Recent colors	Legutóbbi színek
+	Gradient Stops	Színátmenet megállói
+	Gradient stops	Színátmenet megállói
+	Stop position	Megálló helye
+	Stop color	Megálló színe
+	Add stop	Megálló hozzáadása
+	Remove stop	Megálló törlése

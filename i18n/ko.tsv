@@ -7630,3 +7630,9 @@ skills.install	Removed the skill {name} from {target}.	스킬 {name}을(를) {ta
 	The values are display (encoded) values.	값은 표시용(인코딩된) 값입니다.
 	Hex value	16진수 값
 	Recent colors	최근 색상
+	Gradient Stops	그라디언트 정지점
+	Gradient stops	그라디언트 정지점
+	Stop position	정지점 위치
+	Stop color	정지점 색상
+	Add stop	정지점 추가
+	Remove stop	정지점 제거

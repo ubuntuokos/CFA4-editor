@@ -7638,3 +7638,9 @@ skills.install	Removed the skill {name} from {target}.	{name} скиллі {targ
 	The values are display (encoded) values.	Мәндер — көрсету (кодталған) мәндері.
 	Hex value	Он алтылық мән
 	Recent colors	Соңғы түстер
+	Gradient Stops	Градиент нүктелері
+	Gradient stops	Градиент нүктелері
+	Stop position	Нүктенің орны
+	Stop color	Нүктенің түсі
+	Add stop	Нүкте қосу
+	Remove stop	Нүктені жою

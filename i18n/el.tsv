@@ -7638,3 +7638,9 @@ skills.install	Removed the skill {name} from {target}.	Το skill {name} αφα�
 	The values are display (encoded) values.	Οι τιμές είναι τιμές προβολής (κωδικοποιημένες).
 	Hex value	Δεκαεξαδική τιμή
 	Recent colors	Πρόσφατα χρώματα
+	Gradient Stops	Στάσεις διαβάθμισης
+	Gradient stops	Στάσεις διαβάθμισης
+	Stop position	Θέση στάσης
+	Stop color	Χρώμα στάσης
+	Add stop	Προσθήκη στάσης
+	Remove stop	Αφαίρεση στάσης

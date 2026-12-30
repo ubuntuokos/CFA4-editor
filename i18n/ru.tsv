@@ -7619,3 +7619,9 @@ skills.install	Removed the skill {name} from {target}.	Скилл {name} уда�
 	The values are display (encoded) values.	Значения — отображаемые (кодированные).
 	Hex value	Шестнадцатеричное значение
 	Recent colors	Недавние цвета
+	Gradient Stops	Опорные точки градиента
+	Gradient stops	Опорные точки градиента
+	Stop position	Положение точки
+	Stop color	Цвет точки
+	Add stop	Добавить точку
+	Remove stop	Удалить точку

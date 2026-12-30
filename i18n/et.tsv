@@ -7638,3 +7638,9 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} eemaldati as
 	The values are display (encoded) values.	Väärtused on kuvaväärtused (kodeeritud).
 	Hex value	Hex-väärtus
 	Recent colors	Hiljutised värvid
+	Gradient Stops	Ülemineku värvipunktid
+	Gradient stops	Ülemineku värvipunktid
+	Stop position	Värvipunkti asukoht
+	Stop color	Värvipunkti värv
+	Add stop	Lisa värvipunkt
+	Remove stop	Eemalda värvipunkt

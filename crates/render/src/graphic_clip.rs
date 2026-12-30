@@ -317,6 +317,7 @@ fn over_linear_gradient(px: &mut [f32], msk: &Mask, grad: &LinearGradient, lb: [
     let half = corners.iter().map(|(x, y)| ((x - cx) * ax + (y - cy) * ay).abs()).fold(1e-3_f32, f32::max);
     let w = msk.w;
     let (start, end) = (grad.start, grad.end);
+    let stops = grad.stops.as_slice();
     px.par_chunks_mut(4 * w).enumerate().for_each(|(row, dest)| {
         let py = origin.1 as f32 + row as f32 + 0.5;
         let mrow = &msk.a[row * w..(row + 1) * w];
@@ -326,13 +327,32 @@ fn over_linear_gradient(px: &mut [f32], msk: &Mask, grad: &LinearGradient, lb: [
             }
             let (lx, ly) = apply(inv, origin.0 as f32 + col as f32 + 0.5, py);
             let t = (((((lx - cx) * ax + (ly - cy) * ay) / half) + 1.0) * 0.5).clamp(0.0, 1.0);
-            let c = premul_linear_lerp(start, end, t);
+            let c = gradient_at(stops, start, end, t);
             let k = 1.0 - c[3] * cov;
             for i in 0..4 {
                 p[i] = c[i] * cov + p[i] * k;
             }
         }
     });
+}
+
+/// The ramp's colour at `t` (premultiplied linear): between the two stops around `t`, the end
+/// stops' colours outside them; without stops, from `start` to `end`.
+fn gradient_at(stops: &[[f32; 5]], start: [f32; 4], end: [f32; 4], t: f32) -> [f32; 4] {
+    let Some((first, rest)) = stops.split_first() else {
+        return premul_linear_lerp(start, end, t);
+    };
+    let rgba = |s: &[f32; 5]| [s[1], s[2], s[3], s[4]];
+    let mut below = first;
+    for above in rest {
+        if t < above[0] {
+            let span = above[0] - below[0];
+            let f = if span > 1e-6 { ((t - below[0]) / span).clamp(0.0, 1.0) } else { 1.0 };
+            return premul_linear_lerp(rgba(below), rgba(above), f);
+        }
+        below = above;
+    }
+    premul_linear(rgba(below))
 }
 
 /// Solid fill, one mask per distinct colour when text runs carry their own.
@@ -1615,6 +1635,30 @@ mod tests {
         }
         assert!(ln > 30.0 && rn > 30.0, "ink on both ends of the title: {ln} {rn} x {minx}..{maxx}");
         assert!(ls / ln > rs / rn + 0.15, "text ramps from red to blue: {} {}", ls / ln, rs / rn);
+    }
+
+    #[test]
+    fn a_gradient_with_stops_passes_through_every_stop() {
+        let mut shape = new_shape_layer(0, Vec2::new(100.0, 100.0), Vec2::new(80.0, 40.0), vec![]);
+        set(&mut shape, "fill_kind", ParamValue::Choice(1));
+        // red, green in the middle, blue: the stops win over gradient_start / gradient_end
+        set(&mut shape, "gradient_start", ParamValue::Color([1.0, 1.0, 1.0, 1.0]));
+        let stops = vec![[0.0, 1.0, 0.0, 0.0, 1.0], [0.5, 0.0, 1.0, 0.0, 1.0], [1.0, 0.0, 0.0, 1.0, 1.0]];
+        shape.params.insert("gradient_stops".into(), cfa4_project::Param::new(ParamValue::Gradient(stops)));
+        let mut img = Image::new(200, 200);
+        render_graphic_layers(&[shape.clone()], Tick::ZERO, (200, 200), &Affine::IDENTITY, &mut img);
+        let (left, mid, right) = (img.get(62, 100), img.get(100, 100), img.get(138, 100));
+        assert!(left[0] > 0.8 && left[2] < 0.05, "red first {left:?}");
+        assert!(mid[1] > 0.9 && mid[0] < 0.05 && mid[2] < 0.05, "green in the middle {mid:?}");
+        assert!(right[2] > 0.8 && right[0] < 0.05, "blue last {right:?}");
+
+        // one stop, or numbers that are not numbers, draw the two-colour ramp instead of failing
+        for bad in [vec![[0.5, 0.0, 1.0, 0.0, 1.0]], vec![[f32::NAN; 5], [f32::INFINITY; 5]]] {
+            shape.params.insert("gradient_stops".into(), cfa4_project::Param::new(ParamValue::Gradient(bad)));
+            let mut img = Image::new(200, 200);
+            render_graphic_layers(&[shape.clone()], Tick::ZERO, (200, 200), &Affine::IDENTITY, &mut img);
+            assert!(img.get(62, 100)[2] > 0.5, "white-to-grey ramp: {:?}", img.get(62, 100));
+        }
     }
 
     #[test]

@@ -7636,3 +7636,9 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} odstraněn z
 	The values are display (encoded) values.	Hodnoty jsou zobrazovací (kódované).
 	Hex value	Hexadecimální hodnota
 	Recent colors	Nedávné barvy
+	Gradient Stops	Zarážky přechodu
+	Gradient stops	Zarážky přechodu
+	Stop position	Pozice zarážky
+	Stop color	Barva zarážky
+	Add stop	Přidat zarážku
+	Remove stop	Odebrat zarážku

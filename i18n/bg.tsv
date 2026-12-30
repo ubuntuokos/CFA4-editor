@@ -7639,3 +7639,9 @@ skills.install	Removed the skill {name} from {target}.	Скилът {name} е п
 	The values are display (encoded) values.	Стойностите са за показване (кодирани).
 	Hex value	Шестнадесетична стойност
 	Recent colors	Скорошни цветове
+	Gradient Stops	Цветови точки на прелива
+	Gradient stops	Цветови точки на прелива
+	Stop position	Позиция на точката
+	Stop color	Цвят на точката
+	Add stop	Добавяне на точка
+	Remove stop	Премахване на точката

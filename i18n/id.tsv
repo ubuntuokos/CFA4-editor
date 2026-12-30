@@ -7644,3 +7644,9 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} dihapus dari
 	The values are display (encoded) values.	Nilai-nilai ini adalah nilai tampilan (terenkode).
 	Hex value	Nilai heksa
 	Recent colors	Warna terbaru
+	Gradient Stops	Perhentian gradien
+	Gradient stops	Perhentian gradien
+	Stop position	Posisi perhentian
+	Stop color	Warna perhentian
+	Add stop	Tambah perhentian
+	Remove stop	Hapus perhentian

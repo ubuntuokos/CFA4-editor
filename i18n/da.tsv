@@ -7638,3 +7638,9 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} fjernet fra 
 	The values are display (encoded) values.	Værdierne er visningsværdier (kodede).
 	Hex value	Hex-værdi
 	Recent colors	Seneste farver
+	Gradient Stops	Forløbsstop
+	Gradient stops	Forløbsstop
+	Stop position	Stoppets position
+	Stop color	Stoppets farve
+	Add stop	Tilføj stop
+	Remove stop	Fjern stop

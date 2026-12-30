@@ -7638,3 +7638,9 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} uklonjen iz 
 	The values are display (encoded) values.	Vrijednosti su prikazne (kodirane).
 	Hex value	Heksadecimalna vrijednost
 	Recent colors	Nedavne boje
+	Gradient Stops	Točke prijelaza
+	Gradient stops	Točke prijelaza
+	Stop position	Položaj točke
+	Stop color	Boja točke
+	Add stop	Dodaj točku
+	Remove stop	Ukloni točku

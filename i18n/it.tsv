@@ -7636,3 +7636,9 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} rimossa da {
 	The values are display (encoded) values.	I valori sono valori di visualizzazione (codificati).
 	Hex value	Valore esadecimale
 	Recent colors	Colori recenti
+	Gradient Stops	Punti del gradiente
+	Gradient stops	Punti del gradiente
+	Stop position	Posizione del punto
+	Stop color	Colore del punto
+	Add stop	Aggiungi punto
+	Remove stop	Rimuovi punto

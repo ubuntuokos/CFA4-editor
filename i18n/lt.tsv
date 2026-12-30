@@ -7639,3 +7639,9 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} pašalintas 
 	The values are display (encoded) values.	Reikšmės yra rodymo (užkoduotos) reikšmės.
 	Hex value	Šešioliktainė reikšmė
 	Recent colors	Naujausios spalvos
+	Gradient Stops	Perėjimo taškai
+	Gradient stops	Perėjimo taškai
+	Stop position	Taško padėtis
+	Stop color	Taško spalva
+	Add stop	Pridėti tašką
+	Remove stop	Pašalinti tašką

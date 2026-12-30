@@ -7638,3 +7638,9 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} poistettu ko
 	The values are display (encoded) values.	Arvot ovat näyttöarvoja (koodattuja).
 	Hex value	Heksa-arvo
 	Recent colors	Viimeisimmät värit
+	Gradient Stops	Liukuvärin väripisteet
+	Gradient stops	Liukuvärin väripisteet
+	Stop position	Väripisteen sijainti
+	Stop color	Väripisteen väri
+	Add stop	Lisää väripiste
+	Remove stop	Poista väripiste

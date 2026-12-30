@@ -7581,3 +7581,9 @@ skills.install	Removed the skill {name} from {target}.	స్కిల్ {name}
 	The values are display (encoded) values.	విలువలు ప్రదర్శన (ఎన్‌కోడ్ చేసిన) విలువలు.
 	Hex value	హెక్స్ విలువ
 	Recent colors	ఇటీవలి రంగులు
+	Gradient Stops	గ్రేడియంట్ స్టాప్‌లు
+	Gradient stops	గ్రేడియంట్ స్టాప్‌లు
+	Stop position	స్టాప్ స్థానం
+	Stop color	స్టాప్ రంగు
+	Add stop	స్టాప్‌ను జోడించు
+	Remove stop	స్టాప్‌ను తీసివేయి
