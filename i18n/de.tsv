@@ -7490,3 +7490,89 @@
 	There are no character voice profiles	Es gibt keine Stimmprofile für Figuren
 	Audio and picture offset needs a person to review it	Den Versatz zwischen Ton und Bild muss ein Mensch prüfen
 	Explanation	Erläuterung
+	Activate Skill	Skill aktivieren
+	Deactivate Skill	Skill deaktivieren
+	Delete Skill	Skill löschen
+	Evaluate Skill Gate	Qualitätstor des Skills auswerten
+	Import Skill…	Skill importieren…
+	Install Skill into Harness	Skill im Harness installieren
+	Uninstall Skill from Harness	Skill aus dem Harness entfernen
+	List Skills	Skills auflisten
+	Quarantine Skill	Skill unter Quarantäne stellen
+	Release Skill from Quarantine	Skill aus der Quarantäne holen
+	Scan Skill for Security Issues	Skill auf Sicherheitsprobleme prüfen
+	Skill Report	Skill-Bericht
+	Skill State	Skill-Status
+	Validate Skill	Skill validieren
+	Quarantined	In Quarantäne
+skills.error	AUDIT_UNAVAILABLE	Das Audit-Protokoll ist nicht beschreibbar, daher kann die Aktion nicht ausgeführt werden.
+skills.error	SCANNER_MISSING	Der Sicherheitsscanner ist nicht installiert; die Prüfung wurde nicht ausgeführt.
+skills.error	SKILLQA_BAD_ARGUMENTS	Ungültige Parameter.
+skills.error	SKILLQA_INTERNAL	Interner Fehler bei der Skill-Prüfung.
+skills.error	SKILLQA_OUTPUT_INVALID	Die Ausgabe der Skill-Prüfung ist ungültig und wird nicht akzeptiert.
+skills.error	SKILLQA_POLICY_INVALID	Die Regeldatei des Qualitätstors ist ungültig.
+skills.error	SKILLQA_REVIEW_INVALID	Das Prüfzertifikat ist ungültig.
+skills.error	SKILLQA_TIMEOUT	Die Skill-Prüfung hat das Zeitlimit überschritten.
+skills.error	SKILL_AMBIGUOUS_ID	Die Kennung passt auf mehrere Skills; gib mehr davon an.
+skills.error	SKILL_BAD_TRANSITION	Diese Aktion ist aus dem aktuellen Zustand nicht erlaubt.
+skills.error	SKILL_BLOCKED	Das Qualitätstor hat den Skill gesperrt; er kann nicht aktiviert werden.
+skills.error	SKILL_CONFIRM_REQUIRED	Die Aktion erfordert eine ausdrückliche Bestätigung.
+skills.error	SKILL_INVALID_ARCHIVE	Das Skill-Paket ist ungültig oder nicht lesbar.
+skills.error	SKILL_IO_ERROR	Dateivorgang beim Verwalten des Skills fehlgeschlagen.
+skills.error	SKILL_LIMIT_EXCEEDED	Der Skill überschreitet das erlaubte Größen- oder Dateianzahllimit.
+skills.error	SKILL_NOT_FOUND	Der Skill wurde nicht gefunden.
+skills.error	SKILL_PATH_ESCAPE	Der Skill würde sein eigenes Verzeichnis verlassen (verbotener Pfad oder symbolischer Link).
+skills.error	SKILL_UNKNOWN_ID	Im Register gibt es keinen Skill mit dieser Kennung.
+	Files	Dateien
+	Validated	Validiert
+	Reviewed	Geprüft
+	Review queue	Prüfwarteschlange
+	Released	Freigegeben
+	Skill Manager	Skill-Verwaltung
+	Import File…	Datei importieren…
+	Import Folder…	Ordner importieren…
+	Finding	Befund
+	Harness	Harness
+	Uninstall…	Deinstallieren…
+	Installs	Installationen
+	Scan	Scannen
+	Evaluate gate	Prüfschranke auswerten
+	Deactivate	Deaktivieren
+	Quarantine…	In Quarantäne…
+	Activate…	Aktivieren…
+	Release…	Freigeben…
+	Release this skill from quarantine?	Diesen Skill aus der Quarantäne freigeben?
+	Delete this skill and its reports? This cannot be undone.	Diesen Skill und seine Berichte löschen? Das kann nicht rückgängig gemacht werden.
+	Working…	Wird ausgeführt…
+	No skills. Import a skill file or folder.	Keine Skills. Importieren Sie eine Skill-Datei oder einen Ordner.
+	The report shows the skill as it was when the report was made; evaluating the gate makes a new one.	Der Bericht zeigt den Skill zum Zeitpunkt seiner Erstellung; die Auswertung der Prüfschranke erzeugt einen neuen.
+	Changes since the previous version:	Änderungen gegenüber der vorherigen Version:
+	Allowed tools	Erlaubte Werkzeuge
+	Reason for quarantine:	Grund für die Quarantäne:
+	The gate did not pass. Give the reason for overriding it:	Die Prüfschranke wurde nicht bestanden. Begründen Sie das Übergehen:
+	Activate this skill?	Diesen Skill aktivieren?
+	User folder	Benutzerordner
+	Project folder	Projektordner
+	Install for Claude Code into:	Für Claude Code installieren in:
+	Skill Manager…	Skill-Verwaltung…
+skills.error	INSTALL_NOT_APPROVED	Der Skill hat die Prüfschranke nicht bestanden und kann nicht installiert werden.
+skills.error	INSTALL_TARGET_UNSUPPORTED	Für diesen Harness gibt es keinen getesteten Installationspfad; nur der Skill-Ordner von Claude Code wird unterstützt.
+skills.error	INSTALL_EXISTS	Ein Skill dieses Namens ist bereits installiert; er wird nur auf ausdrücklichen Wunsch überschrieben.
+skills.error	INSTALL_PATH_ESCAPE	Das Installationsziel läge außerhalb des erlaubten Skill-Ordners.
+skills.error	INSTALL_HASH_MISMATCH	Der Inhalt weicht vom geprüften Stand ab, der Vorgang wurde abgebrochen.
+skills.error	UNINSTALL_NOT_OURS	CFA4 hat diesen Skill nicht installiert, daher wird er nicht entfernt.
+skills.error	SKILL_INSTALL_LEFT_BEHIND	Eine installierte Kopie ist geblieben, weil sie verändert wurde oder nicht entfernt werden kann. Bitte von Hand prüfen.
+skills.error	SKILL_STILL_INSTALLED	Der Skill ist noch installiert und kann nicht gelöscht werden. Zuerst deinstallieren, deaktivieren oder unter Quarantäne stellen.
+skills.install	Dry run: would install the skill {name} into {target} ({count} files, {bytes} bytes). Nothing was written.	Probelauf: Der Skill {name} würde in {target} installiert ({count} Dateien, {bytes} Bytes). Nichts wurde geschrieben.
+skills.install	Dry run: a skill already exists at {target}; it is replaced only on explicit request.	Probelauf: Unter {target} gibt es bereits einen Skill; er wird nur auf ausdrücklichen Wunsch ersetzt.
+skills.install	Install the skill {name} into {target}?	Den Skill {name} in {target} installieren?
+skills.install	Installed the skill {name} into {target}.	Skill {name} in {target} installiert.
+skills.install	Dry run: would remove the skill {name} from {target}. Nothing was written.	Probelauf: Der Skill {name} würde aus {target} entfernt. Nichts wurde geschrieben.
+skills.install	Remove the skill {name} from {target}?	Den Skill {name} aus {target} entfernen?
+skills.install	Removed the skill {name} from {target}.	Skill {name} aus {target} entfernt.
+	Coverage	Abdeckung
+	Exact name	Genauer Name
+	New executables	Neue ausführbare Dateien
+	Origin	Herkunft
+	Policy version	Regelversion
+	Quality gate	Prüfschranke

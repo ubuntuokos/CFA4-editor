@@ -158,6 +158,9 @@ install -Dm755 "$HERE/cfa4-qt" "$STAGE/usr/bin/cfa4"
 QT_PY="$STAGE/usr/lib/cfa4/python"
 mkdir -p "$QT_PY"
 cp -R "$ROOT/python/cfa4_qt" "$QT_PY/"
+# The skill manager (CFA4-SKILLS-PLAN-001 chapter 16, D55/D56): the entry point the engine runs, its audit
+# library, policy, schemas and the pinned scanner installer (the scanner itself only on the user's request).
+bash "$HERE/stage-skillqa.sh" "$ROOT" "$STAGE/usr"
 find "$QT_PY" -name __pycache__ -type d -prune -exec rm -rf {} +
 mkdir -p "$QT_PY/cfa4_qt/i18n"
 cp "$ROOT"/i18n/*.tsv "$ROOT"/i18n/*.tsv.attribution "$QT_PY/cfa4_qt/i18n/"

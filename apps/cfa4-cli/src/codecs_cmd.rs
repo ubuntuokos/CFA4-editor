@@ -398,6 +398,7 @@ const NOT_CODECS: &[&str] = &[
     "tts",
     "tts-text",
     "sfx",
+    "skills",
     "face",
 ];
 

@@ -7471,3 +7471,89 @@ export.summary	Low	nizak
 	There are no character voice profiles	Nema glasovnih profila likova
 	Audio and picture offset needs a person to review it	Pomak zvuka i slike mora da oceni čovek
 	Explanation	Objašnjenje
+	Activate Skill	Aktiviraj skill
+	Deactivate Skill	Deaktiviraj skill
+	Delete Skill	Izbriši skill
+	Evaluate Skill Gate	Proceni kapiju kvaliteta skilla
+	Import Skill…	Uvezi skill…
+	Install Skill into Harness	Instaliraj skill u harness
+	Uninstall Skill from Harness	Ukloni skill iz harnessa
+	List Skills	Prikaži skillove
+	Quarantine Skill	Stavi skill u karantin
+	Release Skill from Quarantine	Izvadi skill iz karantina
+	Scan Skill for Security Issues	Skeniraj skill zbog bezbednosnih problema
+	Skill Report	Izveštaj o skillu
+	Skill State	Stanje veštine
+	Validate Skill	Proveri skill
+	Quarantined	U karantinu
+skills.error	AUDIT_UNAVAILABLE	U dnevnik revizije nije moguće pisati, pa se radnja ne može izvršiti.
+skills.error	SCANNER_MISSING	Bezbednosni skener nije instaliran; provera nije pokrenuta.
+skills.error	SKILLQA_BAD_ARGUMENTS	Neispravni parametri.
+skills.error	SKILLQA_INTERNAL	Interna greška provere skila.
+skills.error	SKILLQA_OUTPUT_INVALID	Izlaz provere skila je neispravan i ne prihvata se.
+skills.error	SKILLQA_POLICY_INVALID	Datoteka pravila kontrole kvaliteta je neispravna.
+skills.error	SKILLQA_REVIEW_INVALID	Potvrda pregleda je neispravna.
+skills.error	SKILLQA_TIMEOUT	Provera skila je prekoračila vremensko ograničenje.
+skills.error	SKILL_AMBIGUOUS_ID	Identifikator odgovara većem broju skilova; navedi ga potpunije.
+skills.error	SKILL_BAD_TRANSITION	Ova radnja nije dozvoljena iz trenutnog stanja.
+skills.error	SKILL_BLOCKED	Kontrola kvaliteta je blokirala skil; ne može se aktivirati.
+skills.error	SKILL_CONFIRM_REQUIRED	Radnja zahteva izričitu potvrdu.
+skills.error	SKILL_INVALID_ARCHIVE	Paket skila je neispravan ili nečitljiv.
+skills.error	SKILL_IO_ERROR	Radnja nad datotekom nije uspela pri upravljanju skilom.
+skills.error	SKILL_LIMIT_EXCEEDED	Skil prekoračuje dozvoljenu veličinu ili broj datoteka.
+skills.error	SKILL_NOT_FOUND	Skil nije pronađen.
+skills.error	SKILL_PATH_ESCAPE	Skil bi izašao iz sopstvenog direktorijuma (zabranjena putanja ili simbolička veza).
+skills.error	SKILL_UNKNOWN_ID	U registru nema skila sa tim identifikatorom.
+	Files	Datoteke
+	Validated	Provereno
+	Reviewed	Pregledano
+	Review queue	Red za pregled
+	Released	Pušteno
+	Skill Manager	Upravljač skillovima
+	Import File…	Uvezi datoteku…
+	Import Folder…	Uvezi fasciklu…
+	Finding	Nalaz
+	Harness	Harness
+	Uninstall…	Deinstaliraj…
+	Installs	Instalacije
+	Scan	Skeniraj
+	Evaluate gate	Oceni kapiju kvaliteta
+	Deactivate	Deaktiviraj
+	Quarantine…	Stavi u karantin…
+	Activate…	Aktiviraj…
+	Release…	Pusti…
+	Release this skill from quarantine?	Pustiti ovaj skill iz karantina?
+	Delete this skill and its reports? This cannot be undone.	Obrisati ovaj skill i njegove izveštaje? Ovo se ne može opozvati.
+	Working…	Radim…
+	No skills. Import a skill file or folder.	Nema skillova. Uvezite datoteku ili fasciklu skilla.
+	The report shows the skill as it was when the report was made; evaluating the gate makes a new one.	Izveštaj prikazuje skill kakav je bio pri izradi izveštaja; ocena kapije pravi novi.
+	Changes since the previous version:	Izmene u odnosu na prethodnu verziju:
+	Allowed tools	Dozvoljeni alati
+	Reason for quarantine:	Razlog karantina:
+	The gate did not pass. Give the reason for overriding it:	Kapija nije prošla. Navedite razlog zaobilaženja:
+	Activate this skill?	Aktivirati ovaj skill?
+	User folder	Korisnička fascikla
+	Project folder	Fascikla projekta
+	Install for Claude Code into:	Instaliraj za Claude Code u:
+	Skill Manager…	Upravljač skillovima…
+skills.error	INSTALL_NOT_APPROVED	Skill nije prošao kapiju kvaliteta i ne može se instalirati.
+skills.error	INSTALL_TARGET_UNSUPPORTED	Ovaj harness nema proverenu putanju instalacije; podržana je samo fascikla skillova za Claude Code.
+skills.error	INSTALL_EXISTS	Skill sa tim nazivom već je instaliran; prepisuje se samo na izričit zahtev.
+skills.error	INSTALL_PATH_ESCAPE	Odredište instalacije izašlo bi iz dozvoljene fascikle skillova.
+skills.error	INSTALL_HASH_MISMATCH	Sadržaj se razlikuje od proverenog stanja, radnja je zaustavljena.
+skills.error	UNINSTALL_NOT_OURS	CFA4 nije instalirao ovaj skill pa ga ne uklanja.
+skills.error	SKILL_INSTALL_LEFT_BEHIND	Ostala je instalirana kopija jer je izmenjena ili se ne može ukloniti. Proverite ručno.
+skills.error	SKILL_STILL_INSTALLED	Skill je još instaliran i ne može se obrisati. Najpre ga deinstalirajte, deaktivirajte ili stavite u karantin.
+skills.install	Dry run: would install the skill {name} into {target} ({count} files, {bytes} bytes). Nothing was written.	Proba: skill {name} bi se instalirao u {target} (datoteka: {count}, bajtova: {bytes}). Ništa nije upisano.
+skills.install	Dry run: a skill already exists at {target}; it is replaced only on explicit request.	Proba: u {target} već postoji skill; zamenjuje se samo na izričit zahtev.
+skills.install	Install the skill {name} into {target}?	Instalirati skill {name} u {target}?
+skills.install	Installed the skill {name} into {target}.	Skill {name} instaliran u {target}.
+skills.install	Dry run: would remove the skill {name} from {target}. Nothing was written.	Proba: skill {name} bi se uklonio iz {target}. Ništa nije upisano.
+skills.install	Remove the skill {name} from {target}?	Ukloniti skill {name} iz {target}?
+skills.install	Removed the skill {name} from {target}.	Skill {name} uklonjen iz {target}.
+	Coverage	Pokrivenost
+	Exact name	Tačan naziv
+	New executables	Nove izvršne datoteke
+	Origin	Poreklo
+	Policy version	Verzija pravila
+	Quality gate	Kapija kvaliteta

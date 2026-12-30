@@ -7469,3 +7469,89 @@ export.summary	Low	niska
 	There are no character voice profiles	Brak profili głosu postaci
 	Audio and picture offset needs a person to review it	Przesunięcie dźwięku względem obrazu musi ocenić człowiek
 	Explanation	Objaśnienie
+	Activate Skill	Aktywuj skill
+	Deactivate Skill	Dezaktywuj skill
+	Delete Skill	Usuń skill
+	Evaluate Skill Gate	Oceń bramkę jakości skilla
+	Import Skill…	Importuj skill…
+	Install Skill into Harness	Zainstaluj skill w harnessie
+	Uninstall Skill from Harness	Odinstaluj skill z harnessu
+	List Skills	Wyświetl skille
+	Quarantine Skill	Przenieś skill do kwarantanny
+	Release Skill from Quarantine	Zwolnij skill z kwarantanny
+	Scan Skill for Security Issues	Przeskanuj skill pod kątem bezpieczeństwa
+	Skill Report	Raport skilla
+	Skill State	Stan umiejętności
+	Validate Skill	Zweryfikuj skill
+	Quarantined	W kwarantannie
+skills.error	AUDIT_UNAVAILABLE	Dziennik audytu jest tylko do odczytu, więc nie można wykonać akcji.
+skills.error	SCANNER_MISSING	Skaner bezpieczeństwa nie jest zainstalowany; skanowanie nie zostało wykonane.
+skills.error	SKILLQA_BAD_ARGUMENTS	Nieprawidłowe parametry.
+skills.error	SKILLQA_INTERNAL	Błąd wewnętrzny kontroli skilla.
+skills.error	SKILLQA_OUTPUT_INVALID	Wynik kontroli skilla jest nieprawidłowy i nie zostaje przyjęty.
+skills.error	SKILLQA_POLICY_INVALID	Plik reguł bramki jakości jest nieprawidłowy.
+skills.error	SKILLQA_REVIEW_INVALID	Certyfikat przeglądu jest nieprawidłowy.
+skills.error	SKILLQA_TIMEOUT	Kontrola skilla przekroczyła limit czasu.
+skills.error	SKILL_AMBIGUOUS_ID	Identyfikator pasuje do kilku skilli; podaj go dokładniej.
+skills.error	SKILL_BAD_TRANSITION	Ta akcja nie jest dozwolona w obecnym stanie.
+skills.error	SKILL_BLOCKED	Bramka jakości zablokowała skill; nie można go aktywować.
+skills.error	SKILL_CONFIRM_REQUIRED	Akcja wymaga wyraźnego potwierdzenia.
+skills.error	SKILL_INVALID_ARCHIVE	Pakiet skilla jest nieprawidłowy lub nieczytelny.
+skills.error	SKILL_IO_ERROR	Operacja na pliku nie powiodła się podczas obsługi skilla.
+skills.error	SKILL_LIMIT_EXCEEDED	Skill przekracza dozwolony limit rozmiaru lub liczby plików.
+skills.error	SKILL_NOT_FOUND	Nie znaleziono skilla.
+skills.error	SKILL_PATH_ESCAPE	Skill wyszedłby poza własny katalog (zabroniona ścieżka lub dowiązanie symboliczne).
+skills.error	SKILL_UNKNOWN_ID	W rejestrze nie ma skilla o takim identyfikatorze.
+	Files	Pliki
+	Validated	Zwalidowany
+	Reviewed	Przejrzany
+	Review queue	Kolejka przeglądu
+	Released	Zwolniony
+	Skill Manager	Menedżer skilli
+	Import File…	Importuj plik…
+	Import Folder…	Importuj folder…
+	Finding	Znalezisko
+	Harness	Harness
+	Uninstall…	Odinstaluj…
+	Installs	Instalacje
+	Scan	Skanuj
+	Evaluate gate	Oceń bramkę jakości
+	Deactivate	Dezaktywuj
+	Quarantine…	Poddaj kwarantannie…
+	Activate…	Aktywuj…
+	Release…	Zwolnij…
+	Release this skill from quarantine?	Zwolnić ten skill z kwarantanny?
+	Delete this skill and its reports? This cannot be undone.	Usunąć ten skill i jego raporty? Tej operacji nie można cofnąć.
+	Working…	Trwa praca…
+	No skills. Import a skill file or folder.	Brak skilli. Zaimportuj plik lub folder skilla.
+	The report shows the skill as it was when the report was made; evaluating the gate makes a new one.	Raport pokazuje skill z chwili utworzenia raportu; ocena bramki tworzy nowy.
+	Changes since the previous version:	Zmiany względem poprzedniej wersji:
+	Allowed tools	Dozwolone narzędzia
+	Reason for quarantine:	Powód kwarantanny:
+	The gate did not pass. Give the reason for overriding it:	Bramka nie została zaliczona. Podaj powód jej pominięcia:
+	Activate this skill?	Aktywować ten skill?
+	User folder	Folder użytkownika
+	Project folder	Folder projektu
+	Install for Claude Code into:	Zainstaluj dla Claude Code w:
+	Skill Manager…	Menedżer skilli…
+skills.error	INSTALL_NOT_APPROVED	Skill nie przeszedł bramki jakości i nie można go zainstalować.
+skills.error	INSTALL_TARGET_UNSUPPORTED	Ten harness nie ma sprawdzonej ścieżki instalacji; obsługiwany jest tylko folder skilli Claude Code.
+skills.error	INSTALL_EXISTS	Skill o tej nazwie jest już zainstalowany; zostanie nadpisany tylko na wyraźne żądanie.
+skills.error	INSTALL_PATH_ESCAPE	Cel instalacji wyszedłby poza dozwolony folder skilli.
+skills.error	INSTALL_HASH_MISMATCH	Zawartość różni się od sprawdzonego stanu, operację przerwano.
+skills.error	UNINSTALL_NOT_OURS	CFA4 nie instalował tego skilla, więc go nie usuwa.
+skills.error	SKILL_INSTALL_LEFT_BEHIND	Została zainstalowana kopia, bo ją zmieniono lub nie da się jej usunąć. Sprawdź ręcznie.
+skills.error	SKILL_STILL_INSTALLED	Skill jest nadal zainstalowany i nie można go usunąć. Najpierw odinstaluj, dezaktywuj lub poddaj kwarantannie.
+skills.install	Dry run: would install the skill {name} into {target} ({count} files, {bytes} bytes). Nothing was written.	Próba: skill {name} zostałby zainstalowany w {target} (pliki: {count}, bajty: {bytes}). Nic nie zapisano.
+skills.install	Dry run: a skill already exists at {target}; it is replaced only on explicit request.	Próba: w {target} jest już skill; zostanie zastąpiony tylko na wyraźne żądanie.
+skills.install	Install the skill {name} into {target}?	Zainstalować skill {name} w {target}?
+skills.install	Installed the skill {name} into {target}.	Zainstalowano skill {name} w {target}.
+skills.install	Dry run: would remove the skill {name} from {target}. Nothing was written.	Próba: skill {name} zostałby usunięty z {target}. Nic nie zapisano.
+skills.install	Remove the skill {name} from {target}?	Usunąć skill {name} z {target}?
+skills.install	Removed the skill {name} from {target}.	Usunięto skill {name} z {target}.
+	Coverage	Pokrycie
+	Exact name	Dokładna nazwa
+	New executables	Nowe pliki wykonywalne
+	Origin	Pochodzenie
+	Policy version	Wersja zasad
+	Quality gate	Bramka jakości

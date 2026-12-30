@@ -255,6 +255,7 @@ const LAYERS: &[(&str, u8)] = &[
     ("plugin-host", 6),
     ("system-helper", 6),
     ("secret-broker-bin", 6),
+    ("skills", 2),
 ];
 
 /// L0 crates that are not codecs/containers (no `bitstream`-only restriction).

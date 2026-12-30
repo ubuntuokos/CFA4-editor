@@ -7469,3 +7469,89 @@ export.summary	Low	thấp
 	There are no character voice profiles	Không có hồ sơ giọng nhân vật
 	Audio and picture offset needs a person to review it	Cần người xem xét độ lệch giữa âm thanh và hình
 	Explanation	Giải thích
+	Activate Skill	Kích hoạt skill
+	Deactivate Skill	Vô hiệu hóa skill
+	Delete Skill	Xóa skill
+	Evaluate Skill Gate	Đánh giá cổng chất lượng của skill
+	Import Skill…	Nhập skill…
+	Install Skill into Harness	Cài skill vào harness
+	Uninstall Skill from Harness	Gỡ skill khỏi harness
+	List Skills	Liệt kê skill
+	Quarantine Skill	Cách ly skill
+	Release Skill from Quarantine	Gỡ skill khỏi diện cách ly
+	Scan Skill for Security Issues	Quét skill để tìm vấn đề bảo mật
+	Skill Report	Báo cáo skill
+	Skill State	Trạng thái kỹ năng
+	Validate Skill	Xác thực skill
+	Quarantined	Đang cách ly
+skills.error	AUDIT_UNAVAILABLE	Không ghi được vào nhật ký kiểm toán nên không thể thực hiện thao tác.
+skills.error	SCANNER_MISSING	Trình quét bảo mật chưa được cài đặt; chưa chạy quét.
+skills.error	SKILLQA_BAD_ARGUMENTS	Tham số không hợp lệ.
+skills.error	SKILLQA_INTERNAL	Lỗi nội bộ khi kiểm tra skill.
+skills.error	SKILLQA_OUTPUT_INVALID	Kết quả kiểm tra skill không hợp lệ và không được chấp nhận.
+skills.error	SKILLQA_POLICY_INVALID	Tệp quy tắc của cổng chất lượng không hợp lệ.
+skills.error	SKILLQA_REVIEW_INVALID	Chứng chỉ rà soát không hợp lệ.
+skills.error	SKILLQA_TIMEOUT	Việc kiểm tra skill đã vượt quá thời gian cho phép.
+skills.error	SKILL_AMBIGUOUS_ID	Mã định danh khớp với nhiều skill; hãy nhập đầy đủ hơn.
+skills.error	SKILL_BAD_TRANSITION	Thao tác này không được phép ở trạng thái hiện tại.
+skills.error	SKILL_BLOCKED	Cổng chất lượng đã chặn skill; không thể kích hoạt.
+skills.error	SKILL_CONFIRM_REQUIRED	Thao tác này cần xác nhận rõ ràng.
+skills.error	SKILL_INVALID_ARCHIVE	Gói skill không hợp lệ hoặc không đọc được.
+skills.error	SKILL_IO_ERROR	Thao tác tệp thất bại khi quản lý skill.
+skills.error	SKILL_LIMIT_EXCEEDED	Skill vượt quá giới hạn kích thước hoặc số tệp cho phép.
+skills.error	SKILL_NOT_FOUND	Không tìm thấy skill.
+skills.error	SKILL_PATH_ESCAPE	Skill sẽ thoát khỏi thư mục của chính nó (đường dẫn bị cấm hoặc liên kết tượng trưng).
+skills.error	SKILL_UNKNOWN_ID	Không có skill nào với mã định danh này trong sổ đăng ký.
+	Files	Tệp
+	Validated	Đã xác thực
+	Reviewed	Đã xem xét
+	Review queue	Hàng đợi xem xét
+	Released	Đã giải phóng
+	Skill Manager	Trình quản lý skill
+	Import File…	Nhập tệp…
+	Import Folder…	Nhập thư mục…
+	Finding	Phát hiện
+	Harness	Harness
+	Uninstall…	Gỡ cài đặt…
+	Installs	Bản cài đặt
+	Scan	Quét
+	Evaluate gate	Đánh giá cổng chất lượng
+	Deactivate	Tắt
+	Quarantine…	Cách ly…
+	Activate…	Kích hoạt…
+	Release…	Giải phóng…
+	Release this skill from quarantine?	Giải phóng skill này khỏi khu cách ly?
+	Delete this skill and its reports? This cannot be undone.	Xóa skill này và các báo cáo của nó? Không thể hoàn tác.
+	Working…	Đang xử lý…
+	No skills. Import a skill file or folder.	Chưa có skill. Hãy nhập tệp hoặc thư mục skill.
+	The report shows the skill as it was when the report was made; evaluating the gate makes a new one.	Báo cáo cho thấy skill tại thời điểm lập báo cáo; đánh giá cổng sẽ tạo báo cáo mới.
+	Changes since the previous version:	Thay đổi so với phiên bản trước:
+	Allowed tools	Công cụ được phép
+	Reason for quarantine:	Lý do cách ly:
+	The gate did not pass. Give the reason for overriding it:	Không qua được cổng. Nêu lý do bỏ qua:
+	Activate this skill?	Kích hoạt skill này?
+	User folder	Thư mục người dùng
+	Project folder	Thư mục dự án
+	Install for Claude Code into:	Cài cho Claude Code vào:
+	Skill Manager…	Trình quản lý skill…
+skills.error	INSTALL_NOT_APPROVED	Skill không qua được cổng chất lượng nên không thể cài đặt.
+skills.error	INSTALL_TARGET_UNSUPPORTED	Harness này chưa có đường dẫn cài đặt đã kiểm thử; chỉ hỗ trợ thư mục skill của Claude Code.
+skills.error	INSTALL_EXISTS	Đã cài một skill cùng tên; chỉ ghi đè khi có yêu cầu rõ ràng.
+skills.error	INSTALL_PATH_ESCAPE	Đích cài đặt sẽ nằm ngoài thư mục skill được phép.
+skills.error	INSTALL_HASH_MISMATCH	Nội dung khác với trạng thái đã kiểm tra, thao tác đã dừng.
+skills.error	UNINSTALL_NOT_OURS	CFA4 không cài skill này nên không gỡ.
+skills.error	SKILL_INSTALL_LEFT_BEHIND	Một bản đã cài vẫn còn vì đã bị sửa hoặc không gỡ được. Hãy kiểm tra thủ công.
+skills.error	SKILL_STILL_INSTALLED	Skill vẫn đang được cài nên không thể xóa. Hãy gỡ cài đặt, tắt hoặc cách ly trước.
+skills.install	Dry run: would install the skill {name} into {target} ({count} files, {bytes} bytes). Nothing was written.	Chạy thử: skill {name} sẽ được cài vào {target} ({count} tệp, {bytes} byte). Chưa ghi gì.
+skills.install	Dry run: a skill already exists at {target}; it is replaced only on explicit request.	Chạy thử: tại {target} đã có skill; chỉ thay khi có yêu cầu rõ ràng.
+skills.install	Install the skill {name} into {target}?	Cài skill {name} vào {target}?
+skills.install	Installed the skill {name} into {target}.	Đã cài skill {name} vào {target}.
+skills.install	Dry run: would remove the skill {name} from {target}. Nothing was written.	Chạy thử: skill {name} sẽ được gỡ khỏi {target}. Chưa ghi gì.
+skills.install	Remove the skill {name} from {target}?	Gỡ skill {name} khỏi {target}?
+skills.install	Removed the skill {name} from {target}.	Đã gỡ skill {name} khỏi {target}.
+	Coverage	Độ bao phủ
+	Exact name	Tên chính xác
+	New executables	Tệp thực thi mới
+	Origin	Nguồn gốc
+	Policy version	Phiên bản chính sách
+	Quality gate	Cổng chất lượng

@@ -78,6 +78,11 @@ pub const HUMAN_ONLY: &[&str] = &[
     "ingest.release",
     "export.postCommand.set",
     "surface.osc.lan.set",
+    // ADR 0017, amendments 1 and 1.1: what widens, or erases the record of, the skills an agent may load
+    "skill.activate",
+    "skill.release",
+    "skill.delete",
+    "skill.harness.install",
 ];
 
 /// Whether `id` is a `human_only` command.
@@ -4374,6 +4379,7 @@ fn build() -> Vec<CommandSpec> {
     v.extend(crate::project_panel::commands());
     v.extend(crate::media_browser::commands());
     v.extend(crate::paste_media::commands());
+    v.extend(crate::skills::commands());
     // Edit ▸ Label ▸ <colour>, Paste Attributes, subclips, Video / Audio Options, Replace With Clip…
     // and their menu order
     crate::clip_ops::apply_layout(&mut v);

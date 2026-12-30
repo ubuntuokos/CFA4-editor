@@ -182,6 +182,7 @@ pub mod shortcut_presets;
 pub mod shortcuts;
 pub mod shots;
 pub mod silence;
+mod skills;
 pub mod smart_cut;
 mod smart_cut_mkv;
 mod smart_cut_mpeg;
@@ -751,6 +752,8 @@ pub enum Event {
 }
 
 pub struct Session {
+    /// Set only while [`Session::execute_human`] runs; the audit names the person only then.
+    human_gesture: bool,
     pub project: Arc<Project>,
     pub history: History,
     pub revision: u64,
@@ -1029,6 +1032,7 @@ impl Session {
             log: Default::default(),
             browser: Default::default(),
             exec_depth: 0,
+            human_gesture: false,
             gesture: None,
             layer_refs: None,
             caption_log: Default::default(),
@@ -1253,7 +1257,11 @@ impl Session {
     /// dialog of the GUI process may call this. `cfa4-cli serve` exposes it as `engine.executeHuman`
     /// for the Qt parent process; `engine.execute`, the control channel, MCP and the CLI refuse it.
     pub fn execute_human(&mut self, id: &str, params: Value) -> Result<Value> {
-        self.execute_unchecked(id, params)
+        let previous = self.human_gesture;
+        self.human_gesture = true;
+        let result = self.execute_unchecked(id, params);
+        self.human_gesture = previous;
+        result
     }
 
     fn execute_unchecked(&mut self, id: &str, params: Value) -> Result<Value> {

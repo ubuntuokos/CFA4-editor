@@ -7463,3 +7463,89 @@
 	There are no character voice profiles	등장인물 음성 프로필이 없습니다
 	Audio and picture offset needs a person to review it	음성과 영상의 어긋남은 사람이 검토해야 합니다
 	Explanation	설명
+	Activate Skill	스킬 활성화
+	Deactivate Skill	스킬 비활성화
+	Delete Skill	스킬 삭제
+	Evaluate Skill Gate	스킬 품질 게이트 평가
+	Import Skill…	스킬 가져오기…
+	Install Skill into Harness	스킬을 하네스에 설치
+	Uninstall Skill from Harness	스킬을 하네스에서 제거
+	List Skills	스킬 목록
+	Quarantine Skill	스킬 격리
+	Release Skill from Quarantine	스킬 격리 해제
+	Scan Skill for Security Issues	스킬 보안 문제 검사
+	Skill Report	스킬 보고서
+	Skill State	스킬 상태
+	Validate Skill	스킬 검증
+	Quarantined	격리됨
+skills.error	AUDIT_UNAVAILABLE	감사 로그에 쓸 수 없으므로 작업을 실행할 수 없습니다.
+skills.error	SCANNER_MISSING	보안 스캐너가 설치되어 있지 않아 검사가 실행되지 않았습니다.
+skills.error	SKILLQA_BAD_ARGUMENTS	잘못된 매개변수입니다.
+skills.error	SKILLQA_INTERNAL	스킬 검사 중 내부 오류가 발생했습니다.
+skills.error	SKILLQA_OUTPUT_INVALID	스킬 검사 출력이 올바르지 않아 허용되지 않습니다.
+skills.error	SKILLQA_POLICY_INVALID	품질 게이트 규칙 파일이 올바르지 않습니다.
+skills.error	SKILLQA_REVIEW_INVALID	검토 인증서가 올바르지 않습니다.
+skills.error	SKILLQA_TIMEOUT	스킬 검사가 제한 시간을 초과했습니다.
+skills.error	SKILL_AMBIGUOUS_ID	식별자가 여러 스킬과 일치합니다. 더 자세히 입력하세요.
+skills.error	SKILL_BAD_TRANSITION	현재 상태에서는 이 작업이 허용되지 않습니다.
+skills.error	SKILL_BLOCKED	품질 게이트가 스킬을 차단했습니다. 활성화할 수 없습니다.
+skills.error	SKILL_CONFIRM_REQUIRED	이 작업에는 명시적 확인이 필요합니다.
+skills.error	SKILL_INVALID_ARCHIVE	스킬 패키지가 올바르지 않거나 읽을 수 없습니다.
+skills.error	SKILL_IO_ERROR	스킬을 관리하는 중 파일 작업에 실패했습니다.
+skills.error	SKILL_LIMIT_EXCEEDED	스킬이 허용된 크기 또는 파일 수 한도를 초과합니다.
+skills.error	SKILL_NOT_FOUND	스킬을 찾을 수 없습니다.
+skills.error	SKILL_PATH_ESCAPE	스킬이 자체 디렉터리를 벗어나려 합니다(금지된 경로 또는 심볼릭 링크).
+skills.error	SKILL_UNKNOWN_ID	레지스트리에 이 식별자의 스킬이 없습니다.
+	Files	파일
+	Validated	검증됨
+	Reviewed	검토됨
+	Review queue	검토 대기
+	Released	해제됨
+	Skill Manager	스킬 관리자
+	Import File…	파일 가져오기…
+	Import Folder…	폴더 가져오기…
+	Finding	발견 항목
+	Harness	하네스
+	Uninstall…	설치 제거…
+	Installs	설치 위치
+	Scan	검사
+	Evaluate gate	품질 게이트 평가
+	Deactivate	비활성화
+	Quarantine…	격리…
+	Activate…	활성화…
+	Release…	해제…
+	Release this skill from quarantine?	이 스킬을 격리에서 해제할까요?
+	Delete this skill and its reports? This cannot be undone.	이 스킬과 보고서를 삭제할까요? 되돌릴 수 없습니다.
+	Working…	작업 중…
+	No skills. Import a skill file or folder.	스킬이 없습니다. 스킬 파일이나 폴더를 가져오세요.
+	The report shows the skill as it was when the report was made; evaluating the gate makes a new one.	보고서는 작성 시점의 스킬을 보여 줍니다. 게이트를 평가하면 새 보고서가 만들어집니다.
+	Changes since the previous version:	이전 버전 대비 변경 사항:
+	Allowed tools	허용된 도구
+	Reason for quarantine:	격리 사유:
+	The gate did not pass. Give the reason for overriding it:	게이트를 통과하지 못했습니다. 무시하는 사유를 입력하세요:
+	Activate this skill?	이 스킬을 활성화할까요?
+	User folder	사용자 폴더
+	Project folder	프로젝트 폴더
+	Install for Claude Code into:	Claude Code용 설치 위치:
+	Skill Manager…	스킬 관리자…
+skills.error	INSTALL_NOT_APPROVED	스킬이 품질 게이트를 통과하지 못해 설치할 수 없습니다.
+skills.error	INSTALL_TARGET_UNSUPPORTED	이 하네스에는 검증된 설치 경로가 없습니다. Claude Code 스킬 폴더만 지원합니다.
+skills.error	INSTALL_EXISTS	같은 이름의 스킬이 이미 설치되어 있습니다. 명시적으로 요청할 때만 덮어씁니다.
+skills.error	INSTALL_PATH_ESCAPE	설치 대상이 허용된 스킬 폴더를 벗어납니다.
+skills.error	INSTALL_HASH_MISMATCH	내용이 확인된 상태와 달라 작업을 중지했습니다.
+skills.error	UNINSTALL_NOT_OURS	CFA4가 설치한 스킬이 아니므로 제거하지 않습니다.
+skills.error	SKILL_INSTALL_LEFT_BEHIND	변경되었거나 제거할 수 없어 설치된 사본이 남았습니다. 직접 확인하세요.
+skills.error	SKILL_STILL_INSTALLED	스킬이 아직 설치되어 있어 삭제할 수 없습니다. 먼저 설치 제거, 비활성화 또는 격리하세요.
+skills.install	Dry run: would install the skill {name} into {target} ({count} files, {bytes} bytes). Nothing was written.	시험 실행: 스킬 {name}을(를) {target}에 설치합니다(파일 {count}개, {bytes}바이트). 아무것도 기록하지 않았습니다.
+skills.install	Dry run: a skill already exists at {target}; it is replaced only on explicit request.	시험 실행: {target}에 이미 스킬이 있습니다. 명시적으로 요청할 때만 교체합니다.
+skills.install	Install the skill {name} into {target}?	스킬 {name}을(를) {target}에 설치할까요?
+skills.install	Installed the skill {name} into {target}.	스킬 {name}을(를) {target}에 설치했습니다.
+skills.install	Dry run: would remove the skill {name} from {target}. Nothing was written.	시험 실행: 스킬 {name}을(를) {target}에서 제거합니다. 아무것도 기록하지 않았습니다.
+skills.install	Remove the skill {name} from {target}?	스킬 {name}을(를) {target}에서 제거할까요?
+skills.install	Removed the skill {name} from {target}.	스킬 {name}을(를) {target}에서 제거했습니다.
+	Coverage	검사 범위
+	Exact name	정확한 이름
+	New executables	새 실행 파일
+	Origin	출처
+	Policy version	정책 버전
+	Quality gate	품질 게이트

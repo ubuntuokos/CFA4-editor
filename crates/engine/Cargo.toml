@@ -56,6 +56,7 @@ cfa4-style = { workspace = true }
 cfa4-gate = { workspace = true }
 cfa4-pack = { workspace = true }
 cfa4-sfx = { workspace = true }
+cfa4-skills = { workspace = true }
 cfa4-edit = { workspace = true }
 cfa4-render = { workspace = true }
 cfa4-face = { workspace = true }
