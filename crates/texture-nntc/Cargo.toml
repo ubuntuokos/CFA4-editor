@@ -17,5 +17,5 @@ serde_json = { workspace = true }
 sha2 = { workspace = true }
 
 [dev-dependencies]
-wgpu = { version = "30", features = ["wgsl", "vulkan", "gles"] }
+wgpu = { version = "31", features = ["wgsl", "vulkan", "gles"] }
 pollster = "1.0"
