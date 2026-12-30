@@ -62,6 +62,7 @@ from .panels.effect_controls import EffectControlsPanel
 from .panels.effects import EffectsPanel
 from .panels.recipes import RecipeBrowserPanel
 from .panels.object_view import ObjectViewPanel
+from .panels.reconstruction import ReconstructionPanel
 from .panels.review_notes import ReviewNotesPanel
 from .panels.score import ScorePanel
 from .panels.production_board import ProductionBoardPanel
@@ -192,7 +193,7 @@ TRACK_HEIGHT_COMMANDS = {
 }
 MAX_RESTARTS = 3
 RESTART_WINDOW_S = 60.0
-LAYOUT_VERSION = 32  # 2: Source monitor; 3: Effect Controls; 4: Properties (egui name); 5: proportional sizes; 6: Tools panel; 7: Audio Meters; 8: Info, Markers, Metadata, Project Notes, egui's groups; 9: Timecode, Progress; 10: Audio Track Mixer; 11: Audio Clip Mixer; 12: Reference Monitor; 13: Lumetri Scopes; 14: Lumetri Color; 15: Media Browser; 16: Text; 17: Essential Sound; 18: Essential Graphics; 19: Text to Speech; 20: Libraries; 21: Task Manager; 22: Plan Review; 23: Recipes; 24: Sound Effects; 25: Object View; 26: Production Board; 27: Spectrogram; 28: Creative Projects, Intelligent Canvas, Creative Skill Library; 29: Review Notes; 30: Music Score; 31: Humanizer; 32: Spatial Analysis
+LAYOUT_VERSION = 33  # 2: Source monitor; 3: Effect Controls; 4: Properties (egui name); 5: proportional sizes; 6: Tools panel; 7: Audio Meters; 8: Info, Markers, Metadata, Project Notes, egui's groups; 9: Timecode, Progress; 10: Audio Track Mixer; 11: Audio Clip Mixer; 12: Reference Monitor; 13: Lumetri Scopes; 14: Lumetri Color; 15: Media Browser; 16: Text; 17: Essential Sound; 18: Essential Graphics; 19: Text to Speech; 20: Libraries; 21: Task Manager; 22: Plan Review; 23: Recipes; 24: Sound Effects; 25: Object View; 26: Production Board; 27: Spectrogram; 28: Creative Projects, Intelligent Canvas, Creative Skill Library; 29: Review Notes; 30: Music Score; 31: Humanizer; 32: Spatial Analysis; 33: Reconstruction
 # commands that can change which media an item shows, done or undone
 SOURCE_COMMANDS = frozenset({
     "media.relink", "media.replaceFootage", "media.makeOffline", "media.offlineAll", "media.autoRelink", "media.linkMedia",
@@ -228,6 +229,7 @@ DOCK_PLAN = (
     ("Review Notes", Qt.DockWidgetArea.LeftDockWidgetArea),
     ("Music Score", Qt.DockWidgetArea.LeftDockWidgetArea),
     ("Spatial Analysis", Qt.DockWidgetArea.LeftDockWidgetArea),
+    ("3D Reconstruction", Qt.DockWidgetArea.LeftDockWidgetArea),
     ("Plan Review", Qt.DockWidgetArea.LeftDockWidgetArea),
     ("Creative Projects", Qt.DockWidgetArea.LeftDockWidgetArea),
     ("Intelligent Canvas", Qt.DockWidgetArea.LeftDockWidgetArea),
@@ -476,6 +478,7 @@ class MainWindow(QMainWindow):
         self.review_notes = ReviewNotesPanel(engine, self)
         self.score_panel = ScorePanel(engine, self)
         self.spatial = SpatialAnalysisPanel(engine, self)
+        self.reconstruction = ReconstructionPanel(engine, self)
         self.info = InfoPanel(self)
         self.metadata = MetadataPanel(self)
         self.notes = NotesPanel(self)
@@ -517,6 +520,11 @@ class MainWindow(QMainWindow):
         self.tts = TextToSpeechPanel(engine, self)
         self.humanizer = HumanizerPanel(engine, self)
         self.humanizer.narration_text = self.tts.text.toPlainText
+        voice_tab = self.humanizer.voice_tab
+        voice_tab.narration_text = self.tts.text.toPlainText
+        voice_tab.voice = lambda: {k: v for k, v in self.tts.params().items() if k != "text"}
+        voice_tab.listen = lambda script: self.tts.start("tts.preview", {**self.tts.params(), "text": script}, True)
+        voice_tab.prepare = lambda script, then: self.tts.start("tts.render", {**self.tts.params(), "text": script}, False, then)
         self._project_generation = 0  # counts project opens: two untitled projects share a name
         self.last_dialog: QDialog | None = None  # the last frontend dialog opened (tests, agents)
         self.template_dialog: QDialog | None = None  # Export As Motion Graphics Template / Replace Fonts
@@ -584,6 +592,7 @@ class MainWindow(QMainWindow):
             "Review Notes": self.review_notes,
             "Music Score": self.score_panel,
             "Spatial Analysis": self.spatial,
+            "3D Reconstruction": self.reconstruction,
             "Plan Review": self.plan_review,
             "Creative Projects": self.creative_projects,
             "Intelligent Canvas": self.creative_canvas,
@@ -835,10 +844,11 @@ class MainWindow(QMainWindow):
         win.tabifyDockWidget(d["Object View"], d["Review Notes"])
         win.tabifyDockWidget(d["Review Notes"], d["Music Score"])
         win.tabifyDockWidget(d["Music Score"], d["Spatial Analysis"])
-        win.tabifyDockWidget(d["Spatial Analysis"], d["Creative Projects"])
+        win.tabifyDockWidget(d["Spatial Analysis"], d["3D Reconstruction"])
+        win.tabifyDockWidget(d["3D Reconstruction"], d["Creative Projects"])
         win.tabifyDockWidget(d["Creative Projects"], d["Intelligent Canvas"])
         win.tabifyDockWidget(d["Intelligent Canvas"], d["Creative Skill Library"])
-        for closed in ("Project Notes", "Timecode", "Progress", "Task Manager", "Plan Review", "Recipes", "Sound Effects", "Spectrogram", "Production Board", "Object View", "Review Notes", "Music Score", "Spatial Analysis", "Creative Projects", "Intelligent Canvas", "Creative Skill Library"):  # opened from the Window menu
+        for closed in ("Project Notes", "Timecode", "Progress", "Task Manager", "Plan Review", "Recipes", "Sound Effects", "Spectrogram", "Production Board", "Object View", "Review Notes", "Music Score", "Spatial Analysis", "3D Reconstruction", "Creative Projects", "Intelligent Canvas", "Creative Skill Library"):  # opened from the Window menu
             d[closed].hide()
         win.splitDockWidget(d["Tools"], d["Timeline"], Qt.Orientation.Horizontal)  # Tools left of it
         win.splitDockWidget(d["Timeline"], d["Audio Meters"], Qt.Orientation.Horizontal)
@@ -2671,6 +2681,7 @@ class MainWindow(QMainWindow):
         self.review_notes.set_sequence(self.sequence)
         self.score_panel.set_sequence(self.sequence)
         self.spatial.set_sequence(self.sequence)
+        self.reconstruction.refresh()
         self.monitor.set_sequence(self.sequence, self.revision)
         self.reference.set_sequence(self.sequence, self.revision)
         self.update_scopes()

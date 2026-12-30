@@ -122,6 +122,37 @@
           "minimum": 0,
           "maximum": 500,
           "default": 50
+        },
+        "timecode": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "carrier",
+            "template",
+            "encoding"
+          ],
+          "description": "F-TC-A: how the device shows the timecode. The template is hex bytes F0 ... F7 with exactly one {tc}; ascii writes hh:mm:ss:ff (; before ff in drop frame), digits writes 8 bytes 0-9. A bad value loads the profile without it.",
+          "properties": {
+            "carrier": {
+              "const": "sysex"
+            },
+            "template": {
+              "type": "string",
+              "pattern": "^[Ff]0( ([0-9A-Fa-f]{2}|\\{tc\\}))+ [Ff]7$"
+            },
+            "encoding": {
+              "enum": [
+                "ascii",
+                "digits"
+              ]
+            },
+            "minIntervalMs": {
+              "type": "integer",
+              "minimum": 20,
+              "maximum": 1000,
+              "default": 100
+            }
+          }
         }
       }
     },

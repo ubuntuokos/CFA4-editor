@@ -10,7 +10,7 @@ SEQUENCE = {"id": 7, "settings": {"frame_rate": {"num": 25, "den": 1}}}
 AREA = {"id": 4, "name": "Door", "area": [[0, 0], [100, 0], [100, 100]]}
 LINE = {"id": 5, "name": "Gate", "line": [[0, 0], [100, 0]]}
 RESULTS: dict[str, Any] = {
-    "run": 1, "sequence": 7, "stale": False, "total": 3, "matching": 3,
+    "run": 1, "list": "events", "sequence": 7, "stale": False, "total": 3, "matching": 3,
     "counts": [
         {"zone": 4, "name": "Door", "entered": 1, "left": 0, "dwell": 2 * SECOND},
         {"zone": 5, "name": "Gate", "leftToRight": 1, "rightToLeft": 0},
@@ -22,6 +22,20 @@ RESULTS: dict[str, Any] = {
     ],
 }
 
+MOTION = {
+    **RESULTS, "list": "motion", "total": 1, "matching": 1, "cameraCompensated": False,
+    "motion": [{"id": 0, "kind": "turning", "start": 0, "duration": SECOND, "object": 9}],
+}
+RELATIONS = {
+    **RESULTS, "list": "relations", "total": 1, "matching": 1,
+    "relations": [{"id": 0, "kind": "leftOf", "start": 0, "duration": SECOND, "object": 9, "otherObject": 10}],
+}
+JOINS = {
+    **RESULTS, "list": "joins", "total": 1, "matching": 1,
+    "joins": [{"id": 0, "kind": "join", "start": SECOND, "duration": SECOND, "object": 9, "otherObject": 10, "score": 0.87}],
+}
+NO_JOINS: dict[str, Any] = {**JOINS, "total": 0, "joins": []}
+
 
 class _Engine:
     running = True
@@ -31,13 +45,13 @@ class _Engine:
         self.answers: dict[str, Any] = {
             "objects.list": {"objects": [{"id": 9, "label": "Ball", "class": "ball"}, {"id": 10, "label": "Anna", "class": None}]},
             "spatial.zone.list": {"zones": [AREA, LINE]},
-            "spatial.results": RESULTS,
+            "events": RESULTS, "motion": MOTION, "relations": RELATIONS, "joins": JOINS,
             "spatial.overlay.set": {"zones": False, "objects": True, "labels": True, "hiddenClasses": ["car"]},
         }
 
     def execute(self, command: str, params: dict[str, Any], on_reply: Any = None, on_error: Any = None) -> None:
         self.asked.append((command, params))
-        on_reply(self.answers[command], None)
+        on_reply(self.answers[params["list"] if command == "spatial.results" else command], None)
 
 
 @pytest.fixture
@@ -70,7 +84,7 @@ def test_events_are_listed_and_a_click_goes_there(shown: Any) -> None:
         ["00:00:02:00", "Ball", "Crosses →", "Gate"],
     ]
     assert _rows(panel.zone_tree) == [["Door", "Enters: 1 · Leaves: 0 · Stays: 2.0 s"], ["Gate", "Crosses: → 1 · ← 0"]]
-    assert panel.status.text() == "3 of 3 events"
+    assert panel.status.text() == "3 of 3 results"
     panel.event_tree.itemClicked.emit(panel.event_tree.topLevelItem(2), 0)
     panel.min_dwell.setValue(0.5)
     panel.anchor.setCurrentIndex(1)
@@ -86,23 +100,27 @@ def test_filters_ask_the_engine_and_change_nothing(shown: Any) -> None:
     engine.asked.clear()
     panel.filter_kind.setCurrentIndex(panel.filter_kind.findData("lineCross"))
     panel.filter_zone.setCurrentIndex(panel.filter_zone.findData(5))
-    assert engine.asked == [("spatial.results", {"kinds": ["lineCross"]}), ("spatial.results", {"kinds": ["lineCross"], "zones": [5]})]
+    assert engine.asked == [
+        ("spatial.results", {"list": "events", "kinds": ["lineCross"]}),
+        ("spatial.results", {"list": "events", "kinds": ["lineCross"], "zones": [5]}),
+    ]
     # the filtered zone is removed: its filter goes with it
     engine.answers["spatial.zone.list"] = {"zones": [AREA]}
     panel.refresh()
-    assert panel.filter_zone.currentData() is None and engine.asked[-1] == ("spatial.results", {"kinds": ["lineCross"]})
+    assert panel.filter_zone.currentData() is None
+    assert [p for _c, p in engine.asked if p.get("list") == "events"][-1] == {"list": "events", "kinds": ["lineCross"]}
     assert sent == []
 
 
 def test_missing_stale_and_empty_results_say_so(shown: Any) -> None:
     engine, panel, _sent = shown
     for answer, text in (
-        ({**RESULTS, "stale": True}, "The sequence changed since this analysis. Analyze again.\n3 of 3 events"),
-        ({**RESULTS, "total": 0, "events": []}, "No object reached a zone or a line."),
-        ({"run": None, "events": []}, "Draw a zone or a line, then analyze the tracked objects."),
-        ({**RESULTS, "sequence": 8}, "Draw a zone or a line, then analyze the tracked objects."),
+        ({**RESULTS, "stale": True}, "The sequence changed since this analysis. Analyze again.\n3 of 3 results"),
+        ({**RESULTS, "total": 0, "events": []}, "Nothing was found."),
+        ({"run": None, "events": []}, "Analyze the tracked objects to see results here."),
+        ({**RESULTS, "sequence": 8}, "Analyze the tracked objects to see results here."),
     ):
-        engine.answers["spatial.results"] = answer
+        engine.answers["events"] = answer
         panel.refresh()
         assert panel.status.text() == text
     engine.answers["objects.list"] = {"objects": []}
@@ -110,6 +128,43 @@ def test_missing_stale_and_empty_results_say_so(shown: Any) -> None:
     assert not panel.no_objects.isHidden() and not panel.analyze_button.isEnabled()
     panel.set_sequence(None)
     assert not panel.draw_zone.isEnabled() and panel.zone_tree.topLevelItemCount() == 0
+
+
+def test_motion_says_that_the_camera_is_in_it(shown: Any) -> None:
+    engine, panel, sent = shown
+    engine.asked.clear()
+    panel.filter_zone.setCurrentIndex(1)
+    panel.list_choice.setCurrentIndex(panel.list_choice.findData("motion"))
+    assert engine.asked[-1] == ("spatial.results", {"list": "motion"}), "motion has no zone"
+    assert _rows(panel.event_tree) == [["00:00:00:00 – 00:00:01:00", "Ball", "Turns", ""]]
+    assert panel.status.text() == "1 of 1 results\nMotion on the picture: the movement of the camera is included."
+    assert panel.filter_kind.findData("turning") > 0 and panel.filter_kind.findData("zoneEnter") < 0
+    panel.show_trajectories.click()
+    assert sent == [("spatial.overlay.set", {"trajectories": True})]
+
+
+def test_chosen_rows_are_applied(shown: Any) -> None:
+    engine, panel, sent = shown
+    assert _rows(panel.relation_tree) == [["00:00:00:00 – 00:00:01:00", "Ball", "Left of", "Anna"]]
+    assert _rows(panel.join_tree) == [["00:00:01:00 – 00:00:02:00", "Ball", "87%", "Anna"]]
+    assert not panel.add_markers.isEnabled() and not panel.join_button.isEnabled()
+    for row in (0, 2):
+        panel.event_tree.topLevelItem(row).setSelected(True)
+    panel.add_markers.click()
+    panel.relation_tree.topLevelItem(0).setSelected(True)
+    panel.add_relation_markers.click()
+    panel.join_tree.topLevelItem(0).setSelected(True)
+    panel.join_button.click()
+    assert sent == [
+        ("spatial.apply", {"run": 1, "list": "events", "ids": [0, 2]}),
+        ("spatial.apply", {"run": 1, "list": "relations", "ids": [0]}),
+        ("spatial.apply", {"run": 1, "list": "joins", "ids": [0]}),
+    ]
+    engine.answers["joins"] = NO_JOINS
+    engine.answers["relations"] = {**RELATIONS, "total": 0, "relations": [], "tooManyToCompare": True}
+    panel.refresh()
+    assert panel.join_tree.isHidden() and not panel.add_relation_markers.isEnabled()
+    assert panel.relation_status.text() == "Nothing was found.\nToo many objects to compare with each other. Analyze fewer at once."
 
 
 def test_classes_are_shown_and_hidden(shown: Any) -> None:
@@ -210,10 +265,11 @@ def test_a_zone_is_drawn_on_the_monitor(shown: Any) -> None:
     # what the engine answers is drawn where it is in the picture; boxes only while it stands
     overlay.data["spatial"] = {
         "labels": True, "zoneShapes": [AREA, LINE, {"id": 6, "area": "bad"}],
+        "paths": [{"points": [[0, 0], [20, 0], [40, 0]]}, {"points": [[1, 1]]}, "bad"],
         "boxes": [{"label": "Ball", "quad": [[0, 0], [20, 0], [20, 20], [0, 20]]}],
     }
     drawn = overlay.spatial_shapes()
-    assert [(k, len(p), t) for k, p, t in drawn] == [("area", 3, "Door"), ("line", 2, "Gate"), ("box", 4, "Ball")]
+    assert [(k, len(p), t) for k, p, t in drawn] == [("area", 3, "Door"), ("line", 2, "Gate"), ("box", 4, "Ball"), ("path", 3, "")]
     assert drawn[2][1][2] == QPointF(20, 30)
     overlay.monitor.playing = True
     assert [k for k, _p, _t in overlay.spatial_shapes()] == ["area", "line"]

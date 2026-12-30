@@ -54,6 +54,8 @@ from ..gesture_hud import warning_text
 from ..i18n import N_, fmt, tr
 from ..locations import find_program, program_status, refresh_folder_note
 from .gesture_settings import gesture_page
+from .settings_osc import osc_box, status_text as osc_status_text
+from .settings_surfaces_timecode import timecode_box
 from .settings_profile_library import library_box
 from .settings_audio import AUDIO_PAGE, HIDDEN_KEYS, AudioDevice, AudioPages, audio_devices
 from .settings_memory import HIDDEN_KEYS as MEMORY_HIDDEN_KEYS
@@ -1328,6 +1330,7 @@ class PreferencesDialog(QDialog):
         col.addWidget(self._profile_editor(page))
         col.addWidget(library_box(self, page, self._profile_device()))
         col.addWidget(self._profile_warnings_box(page))
+        col.addWidget(osc_box(self, page, lambda k: get(self.values, k), lambda k, x: put(self.values, k, x)))
         col.addWidget(self._midi_monitor(page))
         return page
 
@@ -1390,6 +1393,7 @@ class PreferencesDialog(QDialog):
         count = int(dropped) if isinstance(dropped, int) and not isinstance(dropped, bool) else 0
         self._paint_text("settings.controlSurfaces.kernelDropped", fmt("Kernel dropped: {count}", count=count))
         self._paint_text("settings.controlSurfaces.feedbackOut", self._feedback_text())
+        self._paint_text("settings.controlSurfaces.osc.status", osc_status_text(self.surface_state.get("osc")))
 
     def _load_surface_extras(self) -> None:
         def state(r: Any, _b: Any) -> None:
@@ -1877,6 +1881,8 @@ class PreferencesDialog(QDialog):
         mute.setChecked(self._surface_setting(device).get("shuttleSound") == "mute" if device else False)
         mute.toggled.connect(lambda on, i=device: self._set_surface(i, "shuttleSound", "mute" if on else "") if i else None)
         v.addWidget(mute)
+        timecode_box(box, v, device, self._surface_setting(device) if device else {}, self._state_for(device) if device else {},
+                     self._set_surface)
         conflicts = "\n".join(self.profile_conflicts) if self.profile_conflicts else tr("No conflicts.")
         conflict = QLabel(conflicts, box)
         conflict.setObjectName("settings.controlSurfaces.profile.conflicts")

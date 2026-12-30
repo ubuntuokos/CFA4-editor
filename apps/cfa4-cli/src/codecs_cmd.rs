@@ -291,6 +291,7 @@ const NOT_CODECS: &[&str] = &[
     "crypt",
     "ai-workers",
     "ai-runtime",
+    "plugin-host-client",
     "alsa-announce",
     "gate",
     "hte",

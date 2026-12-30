@@ -7033,6 +7033,15 @@ export.summary	Low	низак
 	Check error	Грешка при провери
 	The report was saved.	Извештај је сачуван.
 	Bank {bank} of {banks}	Банка {bank} од {banks}
+	Show the timecode on the device display	Прикажи временски код на екрану уређаја
+	This profile does not say how to show a timecode, so the switch has no effect.	Овај профил не наводи како се приказује временски код, па прекидач нема дејства.
+	The template must start with F0, end with F7 and contain exactly one TC marker.	Шаблон мора почињати са F0, завршавати се са F7 и садржати тачно једну TC ознаку.
+	Digits	Цифре
+	OSC remote control	OSC daljinsko upravljanje
+	Allow other computers	Dozvoli druge računare
+	Allowed senders (one IP address per line)	Dozvoljeni pošiljaoci (jedna IP adresa po redu)
+	Other computers can control CFA4 only from the addresses listed here. Leave it off unless you trust your network.	Drugi računari mogu da upravljaju CFA4 samo sa adresa navedenih ovde. Ostavite isključeno ako ne verujete svojoj mreži.
+	OSC on {address}: {messages} messages, {rejected} rejected, {malformed} malformed	OSC na {address}: {messages} poruka, {rejected} odbijeno, {malformed} oštećeno
 	This codec cannot go into the chosen container.	Овај кодек не може у изабрани контејнер.
 	This container is not supported for copying.	Овај контејнер није подржан за копирање.
 	This cut point cannot be copied without re-encoding.	Ова тачка реза не може се копирати без поновног кодирања.
@@ -7107,6 +7116,7 @@ export.summary	Low	низак
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Камере и картице за снимање које систем пријављује и повезане картице из камера. CFA4 овде ништа не снима.
 	Build Explainer Video	Направи објашњавајући видео
 	Update Explainer Video	Ажурирај објашњавајући видео
+	Cancel Explainer Video	Откажи видео са објашњењем
 	Explainer Build	Израда објашњавајућег видеа
 	Explainer Update	Ажурирање објашњавајућег видеа
 	Explainer Script	Сценарио објашњавајућег видеа
@@ -7275,6 +7285,18 @@ export.summary	Low	низак
 	Instrument files	Датотеке инструмената
 	PDF saved: {path}	PDF је сачуван: {path}
 	Could not write the PDF file.	PDF датотека није могла да се упише.
+	Time (s)	Време (s)
+	Musical Note	Музичка нота
+	Key Velocity	Јачина ударца
+	Controller	Контролер
+	Pitch Bend	Савијање висине тона
+	Aftertouch	Накнадни притисак
+	Controller number	Број контролера
+	Delete Event	Избриши догађај
+	Humanize	Учини људским
+	Event List	Списак догађаја
+	Record MIDI	Сними MIDI
+	Stop Recording	Заустави снимање
 	Bar number	Број такта
 	Beat number	Број добе
 	Add at Playhead	Додај код главе за репродукцију
@@ -7328,15 +7350,10 @@ export.summary	Low	низак
 	Leaves	Излази
 	Stays	Борави
 	Crosses	Прелази
-	Draw a zone or a line, then analyze the tracked objects.	Нацртајте зону или линију, па анализирајте праћене објекте.
 	The sequence changed since this analysis. Analyze again.	Секвенца је промењена после ове анализе. Анализирајте поново.
-	No object reached a zone or a line.	Ниједан објекат није стигао до зоне ни линије.
-	{shown} of {total} events	{shown} од {total} догађаја
 	Set Zone	Подеси зону
 	Remove Zone	Уклони зону
 	List Zones	Излистај зоне
-	Analyze Zones	Анализирај зоне
-	Zone Analysis Results	Резултати анализе зона
 	Set Spatial Overlay	Подеси просторни слој
 	Add Zone	Додај зону
 	Change Zone	Промени зону
@@ -7346,6 +7363,112 @@ export.summary	Low	низак
 	HDR Vivid Analysis	HDR Vivid анализа
 	Sidecar file:	Помоћна датотека:
 	Frames to average:	Број кадрова за усредњавање:
+	An HDR picture track file and its composition signal HDR the same way (DCI HDR Addendum 1.2.2 section 7.2)	Датотека сликовне стазе HDR и њена композиција сигнализирају HDR на исти начин (DCI HDR Addendum 1.2.2, одељак 7.2)
+	An HDR picture keeps the edit rates, size and codestream sizes of the DCI HDR Addendum 1.2.2 (tables 2, 3 and 5)	HDR слика поштује брзине сличица, величину и величине кодних токова из DCI HDR Addendum 1.2.2 (табеле 2, 3 и 5)
+	A P-HFR picture track file (ISDCF 2012) is recognised and its rates are checked; it is not written	Датотека сликовне стазе P-HFR (ISDCF 2012) се препознаје и њене брзине се проверавају; не записује се
+	Relations	Односи
+	Trajectories	Путање
+	Appears	Појављује се
+	Disappears	Нестаје
+	Stops	Зауставља се
+	Gets closer to	Приближава се
+	Stands still	Стоји у месту
+	Moves steadily	Креће се равномерно
+	Speeds up	Убрзава
+	Slows down	Успорава
+	Turns	Скреће
+	Left of	Лево од
+	Right of	Десно од
+	Overlaps	Преклапа се са
+	Moves away from	Удаљава се од
+	Add Markers	Додај маркере
+	These may be the same object, hidden for a while:	Ово може бити исти објекат који је неко време био скривен:
+	Join Objects	Споји објекте
+	Motion on the picture: the movement of the camera is included.	Кретање на слици: укључено је и кретање камере.
+	Too many objects to compare with each other. Analyze fewer at once.	Превише објеката за међусобно поређење. Анализирајте их мање одједном.
+	Analyze the tracked objects to see results here.	Анализирајте праћене објекте да бисте овде видели резултате.
+	Nothing was found.	Ништа није пронађено.
+	{shown} of {total} results	{shown} од {total} резултата
+	Analyze Tracked Objects	Анализирај праћене објекте
+	Spatial Analysis Results	Резултати просторне анализе
+	Apply Spatial Findings	Примени просторне резултате
+	Add Spatial Markers	Додај просторне маркере
+# VVC-07d: the restricted codecs package in Settings ▸ Media Backends (CFA4-VVC-PLAN-001, 14.1)
+	H.266/VVC decoding (VVdeC)	Декодирање H.266/VVC (VVdeC)
+	H.266/VVC decoding (separate process)	Декодирање H.266/VVC (посебан процес)
+	The installed restricted codecs package ({extras}) does not match CFA4 ({base}). Update both together: {command}	Инсталирани пакет ограничених кодека ({extras}) не одговара CFA4 ({base}). Ажурирајте оба заједно: {command}
+	Narration script	Текст нарације
+	Plan delivery	Испланирај изговор
+	Phrase	Део реченице
+	Length scale	Фактор дужине
+	Pause in milliseconds	Пауза (ms)
+	Pronunciations, one per line: written = spoken	Изговори, по један у реду: написано = изговорено
+	Target length (seconds)	Циљна дужина (секунде)
+	Fit length	Прилагоди дужину
+	Save take	Сачувај снимак
+	Send to Text to Speech	Пошаљи у претварање текста у говор
+	The length fits	Дужина одговара
+	Tempo adjusted to the length	Темпо прилагођен дужини
+	A shorter text is needed	Потребан је краћи текст
+	A longer text is needed	Потребан је дужи текст
+	Length scale and pause must be numbers	Фактор дужине и пауза морају бити бројеви
+	{verdict}: {seconds} seconds	{verdict}: {seconds} s
+	Saved take {n}	Снимак {n}
+	Sign language video is on channel 15 with the SLVS label, a valid block header and the Sign Language Video metadata of the composition (RDD 52 section 10.3.3 and Annex A, ISDCF Doc 13)	Видео на знаковном језику је на каналу 15 са ознаком SLVS, исправним заглављем блока и метаподацима Sign Language Video композиције (RDD 52, одељак 10.3.3 и додатак A, ISDCF Doc 13)
+	3D Reconstruction	3D реконструкција
+	Check Dataset…	Провери скуп података…
+	Choose the folder of a COLMAP dataset.	Изаберите фасциклу COLMAP скупа података.
+	Starting a reconstruction is not available yet.	Покретање реконструкције још није доступно.
+	Import Result…	Увези резултат…
+	There are no reconstructions in this project.	У овом пројекту нема реконструкција.
+	There is no 3D preview yet.	3D преглед још не постоји.
+	COLMAP dataset folder	Фасцикла COLMAP скупа података
+	Reconstruction result folder	Фасцикла са резултатом реконструкције
+	{images} images, {cameras} cameras, {points} points	{images} слика, {cameras} камера, {points} тачака
+	Expected time: not measured	Очекивано време: није измерено
+	Gaussian points: {n}	Гаусове тачке: {n}
+	Files are missing	Датотеке недостају
+	The size of the scene is not known.	Величина сцене није позната.
+	Check Reconstruction Dataset	Провери скуп података за реконструкцију
+	Import Reconstruction	Увези реконструкцију
+	List Reconstructions	Списак реконструкција
+# CFA4-FFMPEG-9.1-001 P7 (R15): the texts of the launcher entries, the software-centre metadata and the polkit prompt (packaging/linux/l10n_entries.py)
+	Video Editor	Уређивач видеа
+	Linux video editor under development	Уређивач видеа за Linux у развоју
+	video;editor;film;timeline;color;grading;nle;	видео;уређивач;филм;временска линија;боја;корекција;nle;
+	short;vertical;reels;shorts;tiktok;clip;video;	кратко;усправно;reels;shorts;tiktok;клип;видео;
+	video;video editor;timeline;color grading;nle;	видео;уређивач видеа;временска линија;корекција боје;nle;
+	CFA4 is a native video editor under development for Ubuntu 26.04 on AMD64 systems. It provides a timeline editing interface, local media import and export, and tools for working with picture and sound. The application is developed separately from its upstream parent, and this development build is not yet approved for general release.	CFA4 је изворни уређивач видеа у развоју за Ubuntu 26.04 на системима AMD64. Нуди интерфејс за монтажу са временском линијом, локални увоз и извоз медија и алате за рад са сликом и звуком. Апликација се развија одвојено од свог изворног пројекта, а ова развојна верзија још није одобрена за опште издање.
+	Change system settings for CFA4 (GPU access, VA-API drivers, the udev rule of control surface decks, optional encrypted secret vault, the PostgreSQL server of the task queue and the AI features)	Промена системских подешавања за CFA4 (GPU приступ, VA-API драјвери, udev правило контролних пултова, опциони шифровани трезор тајни, PostgreSQL сервер реда задатака и функције вештачке интелигенције)
+	CFA4 needs your password to apply the change you approved	CFA4 тражи вашу лозинку да би применио промену коју сте одобрили
+	CFA4 Quick Clip	CFA4 Брзи клип
+# CFA4-VFX-001 E5a: particle air resistance (machine translation, not reviewed by a native speaker)
+	Air Resistance	Отпор ваздуха
+	Check narration	Провери нарацију
+	The sequence has no narration clips	У секвенци нема клипова нарације
+	Narration {n}	Нарација {n}
+	Partly	Делимично
+	Differs	Разликује се
+	Cannot be checked	Није могуће проверити
+	Captions and speech	Титлови и говор
+	Speech length	Дужина говора
+	Protected content in the audio	Заштићени садржај у звуку
+	Character voice	Глас лика
+	Audio and picture offset	Помак звука и слике
+	The voice gave no word times	Глас није дао времена речи
+	There are no captions over the narration	Изнад нарације нема титлова
+	The captions and the speech say different words	Титлови и говор садрже различите речи
+	A caption starts more than 200 ms from its speech	Титл почиње више од 200 ms од свог говора
+	The captions follow the speech	Титлови прате говор
+	The speech is within 5% of the target length	Говор је унутар 5 % циљне дужине
+	The speech misses the target length by more than 5%	Говор одступа од циљне дужине више од 5 %
+	No target length was given	Циљна дужина није задата
+	The narration audio has no transcript	Звук нарације нема транскрипт
+	Some protected content was not recognised in the audio	Део заштићеног садржаја није препознат у звуку
+	The protected content is recognised in the audio	Заштићени садржај се препознаје у звуку
+	There are no character voice profiles	Нема гласовних профила ликова
+	Audio and picture offset needs a person to review it	Помак звука и слике мора да оцени човек
+	Explanation	Објашњење
 	Use embedded ICC color profiles in still images	Користи уграђене ICC профиле боја у непокретним сликама
 	ICC profile: {profile}	ICC профил: {profile}
 	ICC profile: damaged or unsupported, shown as sRGB	ICC профил: оштећен или неподржан, приказује се као sRGB

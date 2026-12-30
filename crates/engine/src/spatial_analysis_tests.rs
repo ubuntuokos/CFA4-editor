@@ -112,7 +112,15 @@ fn hostile_parameters_change_nothing() {
     ] {
         assert!(s.execute("spatial.analyze", p.clone()).is_err(), "{p}");
     }
-    for p in [json!({"kinds": ["x"]}), json!({"kinds": "zoneEnter"}), json!({"from": 0.5}), json!({"offset": -1}), json!({"zones": ["a"]})] {
+    for p in [
+        json!({"kinds": ["x"]}),
+        json!({"list": "x"}),
+        json!({"list": 1}),
+        json!({"kinds": "zoneEnter"}),
+        json!({"from": 0.5}),
+        json!({"offset": -1}),
+        json!({"zones": ["a"]}),
+    ] {
         assert!(s.execute("spatial.results", p.clone()).is_err(), "{p}");
     }
     for p in [json!({"zones": 1}), json!({"hiddenClasses": "a"}), json!({"hiddenClasses": [1]})] {
@@ -124,8 +132,6 @@ fn hostile_parameters_change_nothing() {
 #[test]
 fn nothing_to_analyze_is_an_error() {
     let (mut s, _) = tracking_session();
-    assert!(s.execute("spatial.analyze", json!({})).is_err(), "no zone");
-    area(&mut s, 10.0, 50.0);
     assert!(s.execute("spatial.analyze", json!({})).is_err(), "no object");
     let r = s.execute("spatial.results", json!({})).unwrap();
     assert_eq!((&r["run"], &r["events"]), (&Value::Null, &json!([])));
@@ -246,7 +252,7 @@ fn the_overlay_shows_what_is_switched_on() {
     let quad = json!([[50.0, 100.0], [70.0, 100.0], [70.0, 120.0], [50.0, 120.0]]);
     assert_eq!(o["boxes"], json!([{"object": object, "clip": clip.0, "label": "Ball", "class": "ball", "quad": quad}]));
     let r = s.execute("spatial.overlay.set", json!({"hiddenClasses": ["ball"]})).unwrap();
-    assert_eq!(r, json!({"zones": true, "objects": true, "labels": true, "hiddenClasses": ["ball"]}));
+    assert_eq!(r, json!({"zones": true, "objects": true, "labels": true, "trajectories": false, "hiddenClasses": ["ball"]}));
     assert_eq!(s.execute("program.overlay", json!({})).unwrap()["spatial"]["boxes"], json!([]));
     assert_eq!(*s.project, *before, "the overlay is not project data");
 }

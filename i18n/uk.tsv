@@ -7016,6 +7016,15 @@
 	Check error	Помилка перевірки
 	The report was saved.	Звіт збережено.
 	Bank {bank} of {banks}	Банк {bank} з {banks}
+	Show the timecode on the device display	Показувати тайм-код на дисплеї пристрою
+	This profile does not say how to show a timecode, so the switch has no effect.	У цьому профілі не вказано, як показувати тайм-код, тому перемикач не діє.
+	The template must start with F0, end with F7 and contain exactly one TC marker.	Шаблон має починатися з F0, закінчуватися F7 і містити рівно один маркер TC.
+	Digits	Цифри
+	OSC remote control	Дистанційне керування OSC
+	Allow other computers	Дозволити інші комп’ютери
+	Allowed senders (one IP address per line)	Дозволені відправники (одна IP-адреса на рядок)
+	Other computers can control CFA4 only from the addresses listed here. Leave it off unless you trust your network.	Інші комп’ютери можуть керувати CFA4 лише з перелічених тут адрес. Залиште вимкненим, якщо не довіряєте своїй мережі.
+	OSC on {address}: {messages} messages, {rejected} rejected, {malformed} malformed	OSC на {address}: {messages} повідомлень, {rejected} відхилено, {malformed} пошкоджено
 	This codec cannot go into the chosen container.	Цей кодек не можна помістити у вибраний контейнер.
 	This container is not supported for copying.	Цей контейнер не підтримується для копіювання.
 	This cut point cannot be copied without re-encoding.	Цю точку розрізу не можна скопіювати без перекодування.
@@ -7090,6 +7099,7 @@
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Камери та плати захоплення, про які повідомляє система, і підключені картки з камер. CFA4 тут нічого не записує.
 	Build Explainer Video	Створити пояснювальне відео
 	Update Explainer Video	Оновити пояснювальне відео
+	Cancel Explainer Video	Скасувати пояснювальне відео
 	Explainer Build	Створення пояснювального відео
 	Explainer Update	Оновлення пояснювального відео
 	Explainer Script	Сценарій пояснювального відео
@@ -7258,6 +7268,18 @@
 	Instrument files	Файли інструментів
 	PDF saved: {path}	PDF збережено: {path}
 	Could not write the PDF file.	Не вдалося записати файл PDF.
+	Time (s)	Час (с)
+	Musical Note	Музична нота
+	Key Velocity	Сила натискання
+	Controller	Контролер
+	Pitch Bend	Вигин висоти тону
+	Aftertouch	Післянатиск
+	Controller number	Номер контролера
+	Delete Event	Видалити подію
+	Humanize	Олюднити
+	Event List	Список подій
+	Record MIDI	Записати MIDI
+	Stop Recording	Зупинити запис
 	Bar number	Номер такту
 	Beat number	Номер долі
 	Add at Playhead	Додати в позиції відтворення
@@ -7311,15 +7333,10 @@
 	Leaves	Виходить
 	Stays	Перебуває
 	Crosses	Перетинає
-	Draw a zone or a line, then analyze the tracked objects.	Намалюйте зону або лінію, потім проаналізуйте відстежувані об'єкти.
 	The sequence changed since this analysis. Analyze again.	Послідовність змінилася після цього аналізу. Проаналізуйте знову.
-	No object reached a zone or a line.	Жоден об'єкт не досяг зони чи лінії.
-	{shown} of {total} events	{shown} із {total} подій
 	Set Zone	Задати зону
 	Remove Zone	Вилучити зону
 	List Zones	Перелік зон
-	Analyze Zones	Аналізувати зони
-	Zone Analysis Results	Результати аналізу зон
 	Set Spatial Overlay	Налаштувати просторовий шар
 	Add Zone	Додати зону
 	Change Zone	Змінити зону
@@ -7329,6 +7346,112 @@
 	HDR Vivid Analysis	Аналіз HDR Vivid
 	Sidecar file:	Допоміжний файл:
 	Frames to average:	Кадрів для усереднення:
+	An HDR picture track file and its composition signal HDR the same way (DCI HDR Addendum 1.2.2 section 7.2)	Файл відеодоріжки HDR і його композиція позначають HDR однаково (DCI HDR Addendum 1.2.2, розділ 7.2)
+	An HDR picture keeps the edit rates, size and codestream sizes of the DCI HDR Addendum 1.2.2 (tables 2, 3 and 5)	Зображення HDR дотримується частот кадрів, розміру та розмірів кодових потоків за DCI HDR Addendum 1.2.2 (таблиці 2, 3 і 5)
+	A P-HFR picture track file (ISDCF 2012) is recognised and its rates are checked; it is not written	Файл відеодоріжки P-HFR (ISDCF 2012) розпізнається, його частоти перевіряються; він не записується
+	Relations	Відношення
+	Trajectories	Траєкторії
+	Appears	З’являється
+	Disappears	Зникає
+	Stops	Зупиняється
+	Gets closer to	Наближається до
+	Stands still	Стоїть на місці
+	Moves steadily	Рухається рівномірно
+	Speeds up	Прискорюється
+	Slows down	Сповільнюється
+	Turns	Повертає
+	Left of	Ліворуч від
+	Right of	Праворуч від
+	Overlaps	Перекриває
+	Moves away from	Віддаляється від
+	Add Markers	Додати маркери
+	These may be the same object, hidden for a while:	Можливо, це той самий об’єкт, який був тимчасово прихований:
+	Join Objects	Об’єднати об’єкти
+	Motion on the picture: the movement of the camera is included.	Рух у кадрі: рух камери враховано разом з об’єктом.
+	Too many objects to compare with each other. Analyze fewer at once.	Забагато об’єктів для порівняння. Аналізуйте менше за один раз.
+	Analyze the tracked objects to see results here.	Проаналізуйте відстежувані об’єкти, щоб побачити тут результати.
+	Nothing was found.	Нічого не знайдено.
+	{shown} of {total} results	{shown} з {total} результатів
+	Analyze Tracked Objects	Аналізувати відстежувані об’єкти
+	Spatial Analysis Results	Результати просторового аналізу
+	Apply Spatial Findings	Застосувати просторові результати
+	Add Spatial Markers	Додати просторові маркери
+# VVC-07d: the restricted codecs package in Settings ▸ Media Backends (CFA4-VVC-PLAN-001, 14.1)
+	H.266/VVC decoding (VVdeC)	Декодування H.266/VVC (VVdeC)
+	H.266/VVC decoding (separate process)	Декодування H.266/VVC (окремий процес)
+	The installed restricted codecs package ({extras}) does not match CFA4 ({base}). Update both together: {command}	Встановлений пакет обмежених кодеків ({extras}) не відповідає CFA4 ({base}). Оновіть обидва разом: {command}
+	Narration script	Текст озвучення
+	Plan delivery	Спланувати подачу
+	Phrase	Фраза
+	Length scale	Коефіцієнт тривалості
+	Pause in milliseconds	Пауза (мс)
+	Pronunciations, one per line: written = spoken	Вимови, по одній у рядку: написано = вимовляється
+	Target length (seconds)	Цільова тривалість (секунди)
+	Fit length	Підігнати тривалість
+	Save take	Зберегти дубль
+	Send to Text to Speech	Надіслати в синтез мовлення
+	The length fits	Тривалість підходить
+	Tempo adjusted to the length	Темп підігнано під тривалість
+	A shorter text is needed	Потрібен коротший текст
+	A longer text is needed	Потрібен довший текст
+	Length scale and pause must be numbers	Коефіцієнт тривалості та пауза мають бути числами
+	{verdict}: {seconds} seconds	{verdict}: {seconds} с
+	Saved take {n}	Дубль {n}
+	Sign language video is on channel 15 with the SLVS label, a valid block header and the Sign Language Video metadata of the composition (RDD 52 section 10.3.3 and Annex A, ISDCF Doc 13)	Відео жестовою мовою розташоване на каналі 15 з міткою SLVS, чинним заголовком блока та метаданими Sign Language Video композиції (RDD 52, розділ 10.3.3 і додаток A, ISDCF Doc 13)
+	3D Reconstruction	3D-реконструкція
+	Check Dataset…	Перевірити набір даних…
+	Choose the folder of a COLMAP dataset.	Виберіть теку набору даних COLMAP.
+	Starting a reconstruction is not available yet.	Запуск реконструкції поки що недоступний.
+	Import Result…	Імпортувати результат…
+	There are no reconstructions in this project.	У цьому проєкті немає реконструкцій.
+	There is no 3D preview yet.	3D-перегляду ще немає.
+	COLMAP dataset folder	Тека набору даних COLMAP
+	Reconstruction result folder	Тека з результатом реконструкції
+	{images} images, {cameras} cameras, {points} points	{images} зображень, {cameras} камер, {points} точок
+	Expected time: not measured	Очікуваний час: не виміряно
+	Gaussian points: {n}	Гауссові точки: {n}
+	Files are missing	Файли відсутні
+	The size of the scene is not known.	Розмір сцени невідомий.
+	Check Reconstruction Dataset	Перевірити набір даних для реконструкції
+	Import Reconstruction	Імпортувати реконструкцію
+	List Reconstructions	Список реконструкцій
+# CFA4-FFMPEG-9.1-001 P7 (R15): the texts of the launcher entries, the software-centre metadata and the polkit prompt (packaging/linux/l10n_entries.py)
+	Video Editor	Відеоредактор
+	Linux video editor under development	Відеоредактор для Linux у розробці
+	video;editor;film;timeline;color;grading;nle;	відео;редактор;фільм;монтаж;таймлайн;колір;кольокорекція;nle;
+	short;vertical;reels;shorts;tiktok;clip;video;	коротке;вертикальне;reels;shorts;tiktok;кліп;відео;
+	video;video editor;timeline;color grading;nle;	відео;відеоредактор;таймлайн;кольокорекція;nle;
+	CFA4 is a native video editor under development for Ubuntu 26.04 on AMD64 systems. It provides a timeline editing interface, local media import and export, and tools for working with picture and sound. The application is developed separately from its upstream parent, and this development build is not yet approved for general release.	CFA4 — це нативний відеоредактор, що розробляється для Ubuntu 26.04 на системах AMD64. Він пропонує інтерфейс монтажу з таймлайном, локальний імпорт та експорт медіа й інструменти для роботи із зображенням і звуком. Застосунок розробляється окремо від початкового проєкту, а ця версія для розробки ще не схвалена для загального випуску.
+	Change system settings for CFA4 (GPU access, VA-API drivers, the udev rule of control surface decks, optional encrypted secret vault, the PostgreSQL server of the task queue and the AI features)	Зміна системних налаштувань для CFA4 (доступ до GPU, драйвери VA-API, правило udev для пультів керування, необов’язкове зашифроване сховище секретів, сервер PostgreSQL черги завдань і функції ШІ)
+	CFA4 needs your password to apply the change you approved	CFA4 потрібен ваш пароль, щоб застосувати схвалену вами зміну
+	CFA4 Quick Clip	CFA4 Швидкий кліп
+# CFA4-VFX-001 E5a: particle air resistance (machine translation, not reviewed by a native speaker)
+	Air Resistance	Опір повітря
+	Check narration	Перевірити озвучення
+	The sequence has no narration clips	У секвенції немає кліпів озвучення
+	Narration {n}	Озвучення {n}
+	Partly	Частково
+	Differs	Розходиться
+	Cannot be checked	Перевірити неможливо
+	Captions and speech	Субтитри та мовлення
+	Speech length	Тривалість мовлення
+	Protected content in the audio	Захищений вміст у звуці
+	Character voice	Голос персонажа
+	Audio and picture offset	Зсув звуку та зображення
+	The voice gave no word times	Голос не надав часу слів
+	There are no captions over the narration	Над озвученням немає субтитрів
+	The captions and the speech say different words	Субтитри та мовлення містять різні слова
+	A caption starts more than 200 ms from its speech	Субтитр починається далі ніж за 200 мс від мовлення
+	The captions follow the speech	Субтитри відповідають мовленню
+	The speech is within 5% of the target length	Мовлення відрізняється від цільової тривалості не більше ніж на 5 %
+	The speech misses the target length by more than 5%	Мовлення відрізняється від цільової тривалості більше ніж на 5 %
+	No target length was given	Цільову тривалість не задано
+	The narration audio has no transcript	Звук озвучення не має транскрипції
+	Some protected content was not recognised in the audio	Частину захищеного вмісту не розпізнано у звуці
+	The protected content is recognised in the audio	Захищений вміст розпізнається у звуці
+	There are no character voice profiles	Голосових профілів персонажів немає
+	Audio and picture offset needs a person to review it	Зсув звуку та зображення має перевірити людина
+	Explanation	Пояснення
 	Use embedded ICC color profiles in still images	Використовувати вбудовані колірні профілі ICC у нерухомих зображеннях
 	ICC profile: {profile}	Профіль ICC: {profile}
 	ICC profile: damaged or unsupported, shown as sRGB	Профіль ICC: пошкоджений або не підтримується, показано як sRGB

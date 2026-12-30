@@ -150,6 +150,7 @@ graph LR
 | `cfa4-cli/serve.rs` | `cfa4-render` | `Image`, `RenderOptions`, `SourceProvider`, `assist`, `audio`, `mixer`, `render_item` |
 | `cfa4-cli/serve.rs` | `cfa4-time` | `FrameRate`, `TICKS_PER_SECOND`, `Tick`, `parse_timecode` |
 | `cfa4-cli/serve_feedback.rs` | `cfa4-engine` | `control_surfaces`, `surface_runtime` |
+| `cfa4-cli/serve_feedback.rs` | `cfa4-time` | `FrameRate`, `frames_to_fields` |
 | `cfa4-cli/serve_graphics.rs` | `cfa4-engine` | `Session`, `graphic_manual_of` |
 | `cfa4-cli/serve_graphics.rs` | `cfa4-project` | `ClipId`, `EffectInstance`, `effect`, `graphic`, `gtemplate` |
 | `cfa4-cli/serve_graphics.rs` | `cfa4-time` | `Tick` |
@@ -175,6 +176,7 @@ graph LR
 | `cfa4-cli/serve_project.rs` | `cfa4-project` | `Bin` |
 | `cfa4-cli/serve_project.rs` | `cfa4-render` | `offline` |
 | `cfa4-cli/serve_project.rs` | `cfa4-time` | `Tick` |
+| `cfa4-cli/serve_record.rs` | `cfa4-engine` | `Session` |
 | `cfa4-cli/serve_scopes.rs` | `cfa4-engine` | `Session`, `scopes` |
 | `cfa4-cli/serve_scopes.rs` | `cfa4-time` | `Tick` |
 | `cfa4-cli/serve_shuttle.rs` | `cfa4-audio-dsp` | `AudioEffect` |
@@ -340,6 +342,7 @@ graph LR
 | `cfa4-engine/hfr_timecode.rs` | `cfa4-time` | `FrameRate`, `hfr` |
 | `cfa4-engine/hte.rs` | `cfa4-export` | `Report` |
 | `cfa4-engine/humanize.rs` | `cfa4-project` | `ClipId` |
+| `cfa4-engine/humanize.rs` | `cfa4-time` | `Tick` |
 | `cfa4-engine/ingest.rs` | `cfa4-time` | `Tick` |
 | `cfa4-engine/interchange.rs` | `cfa4-project` | `ItemId`, `ProjectItem` |
 | `cfa4-engine/keyboard.rs` | `cfa4-export` | `still` |
@@ -514,6 +517,7 @@ graph LR
 | `cfa4-engine/recipes.rs` | `cfa4-geom` | `Vec2` |
 | `cfa4-engine/recipes.rs` | `cfa4-project` | `ClipId`, `EffectInstance`, `TrackItem`, `TrackKind`, `find_effect`, `mask` |
 | `cfa4-engine/recipes.rs` | `cfa4-time` | `TICKS_PER_SECOND` |
+| `cfa4-engine/recon.rs` | `cfa4-project` | `reconstruction` |
 | `cfa4-engine/redline.rs` | `cfa4-export` | `Report` |
 | `cfa4-engine/relink.rs` | `cfa4-media` | `MediaInfo`, `SharedSource`, `is_importable` |
 | `cfa4-engine/relink.rs` | `cfa4-project` | `ItemId` |
@@ -538,7 +542,7 @@ graph LR
 | `cfa4-engine/scopes.rs` | `cfa4-render` | `RenderOptions`, `render_sequence` |
 | `cfa4-engine/scopes.rs` | `cfa4-time` | `Tick` |
 | `cfa4-engine/score.rs` | `cfa4-project` | `ItemId` |
-| `cfa4-engine/score.rs` | `cfa4-time` | `Tick` |
+| `cfa4-engine/score.rs` | `cfa4-time` | `TICKS_PER_SECOND`, `Tick` |
 | `cfa4-engine/security.rs` | `cfa4-project` | `MediaRef` |
 | `cfa4-engine/segment_detect.rs` | `cfa4-export` | `Report` |
 | `cfa4-engine/segment_detect.rs` | `cfa4-media` | `FrameRequest`, `SharedSource` |
@@ -599,6 +603,8 @@ graph LR
 | `cfa4-engine/spatial_analysis.rs` | `cfa4-project` | `ClipId`, `object`, `zone` |
 | `cfa4-engine/spatial_analysis.rs` | `cfa4-render` | `motion_matrix`, `source_par`, `source_size` |
 | `cfa4-engine/spatial_analysis.rs` | `cfa4-time` | `TICKS_PER_SECOND`, `Tick` |
+| `cfa4-engine/spatial_apply.rs` | `cfa4-project` | `Label`, `mask`, `object` |
+| `cfa4-engine/spatial_apply.rs` | `cfa4-time` | `Tick` |
 | `cfa4-engine/spatial_zones.rs` | `cfa4-geom` | `Vec2` |
 | `cfa4-engine/spatial_zones.rs` | `cfa4-project` | `zone` |
 | `cfa4-engine/spectrogram.rs` | `cfa4-audio-dsp` | `spectrogram` |
@@ -1160,7 +1166,7 @@ graph LR
 
 ## 4. Nyilvános típusok osztályonként
 
-A többi 1000 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
+A többi 1002 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
 
 ### Képkocka, kép, pixel (44)
 
@@ -1211,10 +1217,11 @@ A többi 1000 nyilvános típus („other” osztály) csak a `call-graph.json`-
 | `cfa4-render` | `scheduler.rs` | struct | `FrameKey` |
 | `cfa4-smart-edit` | `media_index.rs` | struct | `FrameIndexEntry` |
 
-### Idő (10)
+### Idő (11)
 
 | Crate | Modul | Fajta | Típus |
 |---|---|---|---|
+| `cfa4-cli` | `serve_feedback.rs` | struct | `TimecodeBase` |
 | `cfa4-engine` | `timecode_sync.rs` | struct | `TimecodeSyncPrefs` |
 | `cfa4-ffmpeg` | `vvenc.rs` | enum | `Rate` |
 | `cfa4-qc` | `expect.rs` | struct | `Rate` |

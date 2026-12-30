@@ -1,0 +1,17 @@
+[package]
+name = "cfa4-plugin-host-client"
+description = "Client side of the confined CLAP instrument host (CFA4-AUDIO-LAYER 16. H1): starts cfa4-plugin-host with time and output limits"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+cfa4-midi = { workspace = true }
+cfa4-time = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }

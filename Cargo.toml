@@ -16,6 +16,7 @@ exclude = [
     "vendor/cfa4-ai/cfa4-ai-runtime-api",
     "vendor/cfa4-ai/cfa4-spatial-model",
     "vendor/cfa4-ai/cfa4-spatial",
+    "vendor/cfa4-ai/cfa4-recon",
 ]
 
 [workspace.package]
@@ -217,6 +218,7 @@ rusty_ffmpeg = { version = "0.18.1", path = "vendor/ffmpeg-bindings/rusty_ffmpeg
 cfa4-metrics = { path = "crates/metrics" }
 cfa4-sandbox = { path = "crates/sandbox" }
 cfa4-media-host-client = { path = "crates/media-host" }
+cfa4-plugin-host-client = { path = "crates/plugin-host-client", version = "0.10.0" }
 cfa4-media-ops = { path = "crates/media-ops" }
 cfa4-vdb = { path = "crates/vdb" }
 cfa4-usd-probe = { path = "crates/usd-probe" }
@@ -274,6 +276,7 @@ cfa4-ai-runtime-api = { version = "0.10.0", path = "vendor/cfa4-ai/cfa4-ai-runti
 # the spatial data contract (CFA4-SPATIAL-MOTION-INTELLIGENCE-001), vendored the same way
 cfa4-spatial-model = { version = "0.10.0", path = "vendor/cfa4-ai/cfa4-spatial-model" }
 cfa4-spatial = { version = "0.10.0", path = "vendor/cfa4-ai/cfa4-spatial" }
+cfa4-recon = { version = "0.10.0", path = "vendor/cfa4-ai/cfa4-recon" }
 
 [workspace.lints.rust]
 unsafe_code = "forbid"

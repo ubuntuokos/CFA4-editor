@@ -228,9 +228,19 @@ boxes the Program monitor draws. *Motion and Events* keeps the zones and lines o
 sequence: *Draw Zone* takes a click for each corner on the Program monitor (Enter, or a click on the
 first corner, closes it; Backspace takes the last corner back; Esc cancels), *Draw Line* takes two
 clicks, a double click in the list renames. *Analyze* lists where objects enter, leave, stay or
-cross, and a click on a row goes there. The filters only hide rows. The boxes and zones are guides:
+cross, appear, stop or get closer to each other, or how they move, and a click on a row goes there;
+*Trajectories* draws their way around the playhead. *Relations* lists how two objects lie and move to
+each other, and which two may be one object that was hidden for a while. *Add Markers* and *Join
+Objects* put the selected rows into the project; undo takes them back. The filters only hide rows. The boxes and zones are guides:
 they are never in the rendered picture or an export. Agents use the same commands (`spatial.*`,
 [`control-protocol.md`](control-protocol.md)).
+
+## 3D Reconstruction
+
+Window ▸ 3D Reconstruction (CFA4-SPATIAL-MOTION-INTELLIGENCE-001 SMI-13) checks a COLMAP dataset and
+adds a finished 3D (Gaussian splat) result to the project. *Start* is disabled: the editor has no
+runner for AI jobs yet. There is no 3D preview. Agents use the same commands (`recon.*`,
+[control protocol](control-protocol.md)).
 
 ## Known Qt issues
 

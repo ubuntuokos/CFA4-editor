@@ -7033,6 +7033,15 @@ export.summary	Low	laag
 	Check error	Controlefout
 	The report was saved.	Het rapport is opgeslagen.
 	Bank {bank} of {banks}	Bank {bank} van {banks}
+	Show the timecode on the device display	Timecode tonen op het display van het apparaat
+	This profile does not say how to show a timecode, so the switch has no effect.	Dit profiel geeft niet aan hoe een timecode wordt getoond, dus de schakelaar heeft geen effect.
+	The template must start with F0, end with F7 and contain exactly one TC marker.	De sjabloon moet met F0 beginnen, op F7 eindigen en precies één TC-markering bevatten.
+	Digits	Cijfers
+	OSC remote control	OSC-afstandsbediening
+	Allow other computers	Andere computers toestaan
+	Allowed senders (one IP address per line)	Toegestane afzenders (één IP-adres per regel)
+	Other computers can control CFA4 only from the addresses listed here. Leave it off unless you trust your network.	Andere computers kunnen CFA4 alleen bedienen vanaf de hier genoemde adressen. Laat het uit als u uw netwerk niet vertrouwt.
+	OSC on {address}: {messages} messages, {rejected} rejected, {malformed} malformed	OSC op {address}: {messages} berichten, {rejected} geweigerd, {malformed} beschadigd
 	This codec cannot go into the chosen container.	Deze codec kan niet in de gekozen container.
 	This container is not supported for copying.	Deze container wordt niet ondersteund voor kopiëren.
 	This cut point cannot be copied without re-encoding.	Dit knippunt kan niet zonder hercoderen worden gekopieerd.
@@ -7107,6 +7116,7 @@ export.summary	Low	laag
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	De camera’s en opnamekaarten die het systeem meldt, en de aangesloten camerakaarten. CFA4 neemt hier niets op.
 	Build Explainer Video	Uitlegvideo maken
 	Update Explainer Video	Uitlegvideo bijwerken
+	Cancel Explainer Video	Uitlegvideo annuleren
 	Explainer Build	Uitlegvideo maken
 	Explainer Update	Uitlegvideo bijwerken
 	Explainer Script	Script van uitlegvideo
@@ -7275,6 +7285,18 @@ export.summary	Low	laag
 	Instrument files	Instrumentbestanden
 	PDF saved: {path}	PDF opgeslagen: {path}
 	Could not write the PDF file.	Het PDF-bestand kon niet worden geschreven.
+	Time (s)	Tijd (s)
+	Musical Note	Muzieknoot
+	Key Velocity	Aanslagsterkte
+	Controller	Regelaar
+	Pitch Bend	Toonhoogtebuiging
+	Aftertouch	Nadruk
+	Controller number	Controllernummer
+	Delete Event	Gebeurtenis verwijderen
+	Humanize	Vermenselijken
+	Event List	Gebeurtenissenlijst
+	Record MIDI	MIDI opnemen
+	Stop Recording	Opname stoppen
 	Bar number	Maatnummer
 	Beat number	Telnummer
 	Add at Playhead	Toevoegen bij afspeelkop
@@ -7328,15 +7350,10 @@ export.summary	Low	laag
 	Leaves	Gaat weg
 	Stays	Blijft
 	Crosses	Kruist
-	Draw a zone or a line, then analyze the tracked objects.	Teken een zone of lijn en analyseer daarna de gevolgde objecten.
 	The sequence changed since this analysis. Analyze again.	De sequentie is sinds deze analyse gewijzigd. Analyseer opnieuw.
-	No object reached a zone or a line.	Geen enkel object bereikte een zone of lijn.
-	{shown} of {total} events	{shown} van {total} gebeurtenissen
 	Set Zone	Zone instellen
 	Remove Zone	Zone verwijderen
 	List Zones	Zones weergeven
-	Analyze Zones	Zones analyseren
-	Zone Analysis Results	Resultaten van zoneanalyse
 	Set Spatial Overlay	Ruimtelijke overlay instellen
 	Add Zone	Zone toevoegen
 	Change Zone	Zone wijzigen
@@ -7346,6 +7363,112 @@ export.summary	Low	laag
 	HDR Vivid Analysis	HDR Vivid-analyse
 	Sidecar file:	Bijbehorend bestand:
 	Frames to average:	Te middelen beelden:
+	An HDR picture track file and its composition signal HDR the same way (DCI HDR Addendum 1.2.2 section 7.2)	Een HDR-beeldtrackbestand en zijn composition geven HDR op dezelfde manier aan (DCI HDR Addendum 1.2.2, sectie 7.2)
+	An HDR picture keeps the edit rates, size and codestream sizes of the DCI HDR Addendum 1.2.2 (tables 2, 3 and 5)	Een HDR-beeld houdt zich aan de beeldsnelheden, de grootte en de codestreamgroottes van het DCI HDR Addendum 1.2.2 (tabellen 2, 3 en 5)
+	A P-HFR picture track file (ISDCF 2012) is recognised and its rates are checked; it is not written	Een P-HFR-beeldtrackbestand (ISDCF 2012) wordt herkend en de snelheden worden gecontroleerd; het wordt niet geschreven
+	Relations	Relaties
+	Trajectories	Bewegingsbanen
+	Appears	Verschijnt
+	Disappears	Verdwijnt
+	Stops	Stopt
+	Gets closer to	Nadert
+	Stands still	Staat stil
+	Moves steadily	Beweegt gelijkmatig
+	Speeds up	Versnelt
+	Slows down	Vertraagt
+	Turns	Draait af
+	Left of	Links van
+	Right of	Rechts van
+	Overlaps	Overlapt
+	Moves away from	Verwijdert zich van
+	Add Markers	Markeringen toevoegen
+	These may be the same object, hidden for a while:	Dit kan hetzelfde object zijn dat even verborgen was:
+	Join Objects	Objecten samenvoegen
+	Motion on the picture: the movement of the camera is included.	Beweging in het beeld: de beweging van de camera is inbegrepen.
+	Too many objects to compare with each other. Analyze fewer at once.	Te veel objecten om met elkaar te vergelijken. Analyseer er minder tegelijk.
+	Analyze the tracked objects to see results here.	Analyseer de gevolgde objecten om hier resultaten te zien.
+	Nothing was found.	Niets gevonden.
+	{shown} of {total} results	{shown} van {total} resultaten
+	Analyze Tracked Objects	Gevolgde objecten analyseren
+	Spatial Analysis Results	Resultaten van de ruimtelijke analyse
+	Apply Spatial Findings	Ruimtelijke resultaten toepassen
+	Add Spatial Markers	Ruimtelijke markeringen toevoegen
+# VVC-07d: the restricted codecs package in Settings ▸ Media Backends (CFA4-VVC-PLAN-001, 14.1)
+	H.266/VVC decoding (VVdeC)	H.266/VVC-decodering (VVdeC)
+	H.266/VVC decoding (separate process)	H.266/VVC-decodering (apart proces)
+	The installed restricted codecs package ({extras}) does not match CFA4 ({base}). Update both together: {command}	Het geïnstalleerde pakket met beperkte codecs ({extras}) komt niet overeen met CFA4 ({base}). Werk beide samen bij: {command}
+	Narration script	Vertelscript
+	Plan delivery	Voordracht plannen
+	Phrase	Zinsdeel
+	Length scale	Lengtefactor
+	Pause in milliseconds	Pauze (ms)
+	Pronunciations, one per line: written = spoken	Uitspraken, één per regel: geschreven = gesproken
+	Target length (seconds)	Doellengte (seconden)
+	Fit length	Lengte passend maken
+	Save take	Take opslaan
+	Send to Text to Speech	Naar tekst-naar-spraak sturen
+	The length fits	De lengte klopt
+	Tempo adjusted to the length	Tempo aangepast aan de lengte
+	A shorter text is needed	Er is een kortere tekst nodig
+	A longer text is needed	Er is een langere tekst nodig
+	Length scale and pause must be numbers	Lengtefactor en pauze moeten getallen zijn
+	{verdict}: {seconds} seconds	{verdict}: {seconds} s
+	Saved take {n}	Take {n}
+	Sign language video is on channel 15 with the SLVS label, a valid block header and the Sign Language Video metadata of the composition (RDD 52 section 10.3.3 and Annex A, ISDCF Doc 13)	Gebarentaalvideo staat op kanaal 15 met het SLVS-label, een geldige blokkop en de metadata Sign Language Video van de composition (RDD 52 sectie 10.3.3 en bijlage A, ISDCF Doc 13)
+	3D Reconstruction	3D-reconstructie
+	Check Dataset…	Dataset controleren…
+	Choose the folder of a COLMAP dataset.	Kies de map van een COLMAP-dataset.
+	Starting a reconstruction is not available yet.	Een reconstructie starten is nog niet mogelijk.
+	Import Result…	Resultaat importeren…
+	There are no reconstructions in this project.	Er zijn geen reconstructies in dit project.
+	There is no 3D preview yet.	Er is nog geen 3D-voorbeeld.
+	COLMAP dataset folder	Map van de COLMAP-dataset
+	Reconstruction result folder	Map met reconstructieresultaat
+	{images} images, {cameras} cameras, {points} points	{images} afbeeldingen, {cameras} camera’s, {points} punten
+	Expected time: not measured	Verwachte tijd: niet gemeten
+	Gaussian points: {n}	Gauss-punten: {n}
+	Files are missing	Bestanden ontbreken
+	The size of the scene is not known.	De grootte van de scène is niet bekend.
+	Check Reconstruction Dataset	Reconstructiedataset controleren
+	Import Reconstruction	Reconstructie importeren
+	List Reconstructions	Reconstructies weergeven
+# CFA4-FFMPEG-9.1-001 P7 (R15): the texts of the launcher entries, the software-centre metadata and the polkit prompt (packaging/linux/l10n_entries.py)
+	Video Editor	Video-editor
+	Linux video editor under development	Video-editor voor Linux in ontwikkeling
+	video;editor;film;timeline;color;grading;nle;	video;editor;film;tijdlijn;kleur;kleurcorrectie;nle;
+	short;vertical;reels;shorts;tiktok;clip;video;	kort;verticaal;reels;shorts;tiktok;clip;video;
+	video;video editor;timeline;color grading;nle;	video;video-editor;tijdlijn;kleurcorrectie;nle;
+	CFA4 is a native video editor under development for Ubuntu 26.04 on AMD64 systems. It provides a timeline editing interface, local media import and export, and tools for working with picture and sound. The application is developed separately from its upstream parent, and this development build is not yet approved for general release.	CFA4 is een in ontwikkeling zijnde native video-editor voor Ubuntu 26.04 op AMD64-systemen. Hij biedt een bewerkingsomgeving met tijdlijn, lokale import en export van media en hulpmiddelen voor beeld en geluid. De toepassing wordt los van het oorspronkelijke project ontwikkeld, en deze ontwikkelversie is nog niet goedgekeurd voor algemene release.
+	Change system settings for CFA4 (GPU access, VA-API drivers, the udev rule of control surface decks, optional encrypted secret vault, the PostgreSQL server of the task queue and the AI features)	Systeeminstellingen voor CFA4 wijzigen (GPU-toegang, VA-API-stuurprogramma’s, de udev-regel van bedieningspanelen, optionele versleutelde geheimenkluis, de PostgreSQL-server van de taakwachtrij en de AI-functies)
+	CFA4 needs your password to apply the change you approved	CFA4 heeft uw wachtwoord nodig om de door u goedgekeurde wijziging door te voeren
+	CFA4 Quick Clip	CFA4 Snelle clip
+# CFA4-VFX-001 E5a: particle air resistance (machine translation, not reviewed by a native speaker)
+	Air Resistance	Luchtweerstand
+	Check narration	Vertelling controleren
+	The sequence has no narration clips	De sequentie heeft geen vertelclips
+	Narration {n}	Vertelling {n}
+	Partly	Gedeeltelijk
+	Differs	Wijkt af
+	Cannot be checked	Niet te controleren
+	Captions and speech	Ondertitels en spraak
+	Speech length	Spraakduur
+	Protected content in the audio	Beschermde inhoud in de audio
+	Character voice	Stem van het personage
+	Audio and picture offset	Verschuiving tussen geluid en beeld
+	The voice gave no word times	De stem gaf geen woordtijden
+	There are no captions over the narration	Er zijn geen ondertitels boven de vertelling
+	The captions and the speech say different words	De ondertitels en de spraak bevatten andere woorden
+	A caption starts more than 200 ms from its speech	Een ondertitel begint meer dan 200 ms naast de spraak
+	The captions follow the speech	De ondertitels volgen de spraak
+	The speech is within 5% of the target length	De spraak ligt binnen 5% van de doellengte
+	The speech misses the target length by more than 5%	De spraak wijkt meer dan 5% af van de doellengte
+	No target length was given	Er is geen doellengte opgegeven
+	The narration audio has no transcript	De audio van de vertelling heeft geen transcript
+	Some protected content was not recognised in the audio	Sommige beschermde inhoud is niet herkend in de audio
+	The protected content is recognised in the audio	De beschermde inhoud wordt herkend in de audio
+	There are no character voice profiles	Er zijn geen stemprofielen voor personages
+	Audio and picture offset needs a person to review it	De verschuiving tussen geluid en beeld moet door een mens worden beoordeeld
+	Explanation	Toelichting
 	Use embedded ICC color profiles in still images	Ingesloten ICC-kleurprofielen in stilstaande beelden gebruiken
 	ICC profile: {profile}	ICC-profiel: {profile}
 	ICC profile: damaged or unsupported, shown as sRGB	ICC-profiel: beschadigd of niet ondersteund, weergegeven als sRGB

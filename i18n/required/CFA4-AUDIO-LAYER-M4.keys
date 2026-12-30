@@ -28,3 +28,15 @@ Move to Playhead
 Remove Hit Point
 Align Tempo
 Bar {bar}, beat {beat}: {seconds} s
+Record MIDI
+Stop Recording
+Time (s)
+Musical Note
+Key Velocity
+Controller
+Pitch Bend
+Aftertouch
+Controller number
+Delete Event
+Humanize
+Event List

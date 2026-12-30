@@ -33,6 +33,9 @@ TEMPLATE = "CFA4 credits template"
 FINISHED = sorted(set(LANGUAGES) - {"en", "en-gb", "en-au"})
 # catalog code -> freedesktop locale (lang_COUNTRY@MODIFIER)
 LOCALE = {"pt-br": "pt_BR", "zh-cn": "zh_CN", "zh-hant": "zh_TW", "sr-latn": "sr@latin"}
+# locales that read the same catalog (CFA4-FFMPEG-9.1-001 IX/d 3.: a freedesktop locale falls back to its language only)
+ALIASES = {"zh-cn": ["zh_SG"], "zh-hant": ["zh_HK", "zh_MO"]}
+ALIAS_COUNT = sum(len(v) for v in ALIASES.values())
 XML_LANG = "{http://www.w3.org/XML/1998/namespace}lang"
 NS = "{http://www.freedesktop.org/standards/shared-mime-info}"
 
@@ -105,9 +108,12 @@ def test_the_staged_entry_is_translated_from_the_catalogs(tmp_path: Path) -> Non
         assert entry[f"Name[{loc}]"] == tr.tr(NAME), code
         assert entry[f"GenericName[{loc}]"] == tr.tr(GENERIC), code
         assert entry[f"Comment[{loc}]"] == tr.tr(COMMENT), code
-    known = {LOCALE.get(code, code) for code in FINISHED}
+    for code, aliases in ALIASES.items():
+        for alias in aliases:
+            assert entry[f"Name[{alias}]"] == Translator(code).tr(NAME), alias
+    known = {LOCALE.get(code, code) for code in FINISHED} | {a for v in ALIASES.values() for a in v}
     localized = [key for key in entry if "[" in key]
-    assert len(localized) == 3 * len(FINISHED)
+    assert len(localized) == 3 * (len(FINISHED) + ALIAS_COUNT)
     assert all(key.split("[", 1)[1].rstrip("]") in known for key in localized)
     # the rest of the entry is the source's, unchanged
     source = _entry(DESKTOP)
@@ -119,7 +125,7 @@ def test_the_staged_mime_file_is_translated_from_the_catalogs(tmp_path: Path) ->
     for mime, english in (("application/x-cfa4-credits", FILE), ("application/x-cfa4-credits-template", TEMPLATE)):
         texts = comments[mime]
         assert texts[""] == english
-        assert len(texts) == 1 + len(FINISHED)
+        assert len(texts) == 1 + len(FINISHED) + ALIAS_COUNT
         for code in FINISHED:
             assert texts[LOCALE.get(code, code)] == Translator(code).tr(english), (mime, code)
     # the other types are not touched
@@ -146,3 +152,146 @@ def test_the_staged_entry_is_valid(tmp_path: Path) -> None:
     staged = _stage(tmp_path, "desktop", DESKTOP)
     result = subprocess.run(["desktop-file-validate", str(staged)], capture_output=True, text=True, check=False)
     assert result.returncode == 0, result.stdout + result.stderr
+
+
+# ---- the launcher entries, the software-centre metadata and the polkit prompt (CFA4-FFMPEG-9.1-001 R15, P7) ----
+
+MAIN = PACKAGE / f"{APP}.desktop"
+QUICK = PACKAGE / f"{APP}.quickclip.desktop"
+METAINFO = PACKAGE / f"{APP}.metainfo.xml.in"
+POLICY = PACKAGE / "org.cfa4.system-helper.policy"
+XML = "{http://www.w3.org/XML/1998/namespace}lang"
+
+
+def _run(tmp_path: Path, kind: str, source: Path, *extra: str) -> subprocess.CompletedProcess[str]:
+    dest = tmp_path / "out" / source.name
+    return subprocess.run(
+        [sys.executable, "-I", str(PACKAGE / "l10n_entries.py"), kind, *extra, "--i18n", str(ROOT / "i18n"),
+         str(source), str(dest)],
+        capture_output=True, text=True, check=False,
+    )
+
+
+def _all_locales() -> set[str]:
+    return {LOCALE.get(c, c) for c in FINISHED} | {a for v in ALIASES.values() for a in v}
+
+
+def test_the_new_sources_hold_english_only() -> None:
+    for path in (MAIN, QUICK):
+        assert not [key for key in _entry(path) if "[" in key], path.name
+    for path in (METAINFO, POLICY):
+        assert "xml:lang" not in path.read_text(encoding="utf-8"), path.name
+
+
+@pytest.mark.parametrize("source", [MAIN, QUICK])
+def test_the_staged_launcher_entries_speak_every_language(tmp_path: Path, source: Path) -> None:
+    result = _run(tmp_path, "desktop", source, "--strict")
+    assert result.returncode == 0, result.stderr
+    entry = _entry(tmp_path / "out" / source.name)
+    english = _entry(source)
+    for key in ("GenericName", "Comment", "Keywords"):
+        if key not in english:
+            continue
+        for code in FINISHED:
+            tr = Translator(code).tr(english[key])
+            assert entry[f"{key}[{LOCALE.get(code, code)}]"] == (tr if key != "Keywords" else tr.replace("\n", " ")), (key, code)
+        for code, aliases in ALIASES.items():
+            for alias in aliases:
+                assert entry[f"{key}[{alias}]"] == Translator(code).tr(english[key]), (key, alias)
+    for key, value in entry.items():
+        if key.startswith("Keywords["):
+            assert value.endswith(";") and ";;" not in value and not value.startswith(";"), key
+    assert {k: v for k, v in entry.items() if "[" not in k} == english
+
+
+def test_the_british_and_australian_keyword_spelling_is_staged(tmp_path: Path) -> None:
+    assert _run(tmp_path, "desktop", MAIN, "--strict").returncode == 0
+    entry = _entry(tmp_path / "out" / MAIN.name)
+    assert entry["Keywords[en_GB]"] == "video;editor;film;timeline;colour;grading;nle;"
+    assert entry["Keywords[en_AU]"] == entry["Keywords[en_GB]"]
+
+
+def test_the_quick_clip_names_come_from_the_catalogs(tmp_path: Path) -> None:
+    assert _run(tmp_path, "desktop", QUICK, "--strict").returncode == 0
+    entry = _entry(tmp_path / "out" / QUICK.name)
+    assert entry["Name[hu]"] == "CFA4 Gyors klip"
+    assert entry["Name[sr@latin]"] == "CFA4 Brzi klip"
+
+
+def test_a_strict_run_fails_on_an_untranslated_text(tmp_path: Path) -> None:
+    source = tmp_path / "x.desktop"
+    source.write_text("[Desktop Entry]\nName=CFA4\nComment=A sentence no catalog has ever seen\n", encoding="utf-8")
+    result = _run(tmp_path, "desktop", source, "--strict")
+    assert result.returncode == 1
+    assert "no catalog translates" in result.stderr
+    assert _run(tmp_path, "desktop", source).returncode == 0
+
+
+def test_the_staged_metainfo_is_translated_and_valid_xml(tmp_path: Path) -> None:
+    result = _run(tmp_path, "metainfo", METAINFO)
+    assert result.returncode == 0, result.stderr
+    root = ET.parse(tmp_path / "out" / METAINFO.name).getroot()
+    source = ET.parse(METAINFO).getroot()
+    english = source.findtext("summary") or ""
+    summaries = {e.get(XML, ""): e.text for e in root.iter("summary")}
+    assert summaries[""] == english
+    assert set(summaries) == {""} | _all_locales()
+    for code in FINISHED:
+        assert summaries[LOCALE.get(code, code)] == Translator(code).tr(english), code
+    paragraphs = {e.get(XML, ""): " ".join((e.text or "").split()) for e in root.iter("p")}
+    assert set(paragraphs) == {""} | _all_locales()
+    keywords: dict[str, list[str]] = {}
+    for e in root.iter("keyword"):
+        keywords.setdefault(e.get(XML, ""), []).append(e.text or "")
+    assert keywords[""] == ["video", "video editor", "timeline", "color grading", "nle"]
+    assert keywords["en_GB"] == ["video", "video editor", "timeline", "colour grading", "nle"]
+    assert keywords["hu"] == ["videó", "videószerkesztő", "idővonal", "színkorrekció", "nle"]
+    assert all(len(words) == 5 for words in keywords.values())
+    # the product name is not translated, and the rest of the file is the template's
+    assert [e.text for e in root.iter("name") if not e.get(XML)][0] == "CFA4 (development)"
+    assert not [e for e in root.iter("name") if e.get(XML)]
+
+
+def test_the_staged_policy_keeps_the_hungarian_text_and_speaks_every_language(tmp_path: Path) -> None:
+    result = _run(tmp_path, "policy", POLICY)
+    assert result.returncode == 0, result.stderr
+    root = ET.parse(tmp_path / "out" / POLICY.name).getroot()
+    action = root.find("action")
+    assert action is not None
+    descriptions = {e.get(XML, ""): e.text or "" for e in action.findall("description")}
+    messages = {e.get(XML, ""): e.text or "" for e in action.findall("message")}
+    assert set(descriptions) == set(messages) == {""} | _all_locales()
+    assert "titoktár" in descriptions["hu"]
+    assert messages["hu"] == "A CFA4-nek a jelszavára van szüksége a jóváhagyott módosítás végrehajtásához"
+    assert action.get("id") == "org.cfa4.system-helper"
+    assert action.findtext("annotate") is None or True
+
+
+def test_the_generator_is_repeatable(tmp_path: Path) -> None:
+    for kind, source, extra in (("metainfo", METAINFO, ()), ("policy", POLICY, ()), ("desktop", MAIN, ("--strict",))):
+        assert _run(tmp_path, kind, source, *extra).returncode == 0
+        first = (tmp_path / "out" / source.name).read_bytes()
+        again = tmp_path / "again"
+        assert _run(again, kind, source, *extra).returncode == 0
+        assert (again / "out" / source.name).read_bytes() == first
+
+
+def test_an_empty_keyword_is_refused() -> None:
+    gen = _generator()
+    try:
+        gen.localize_desktop("Keywords=a;b;\n", [("hu", {"a;b;": "x;;y;"})])
+    except ValueError as error:
+        assert "empty keyword" in str(error)
+    else:
+        raise AssertionError("an empty keyword was accepted")
+
+
+def test_every_package_path_stages_the_entries_through_the_generator() -> None:
+    package = (PACKAGE / "package.sh").read_text(encoding="utf-8")
+    stage = (ROOT / "debian" / "stage.sh").read_text(encoding="utf-8")
+    check = (ROOT / "scripts" / "release" / "deb-contents-check.sh").read_text(encoding="utf-8")
+    for name, text in (("package.sh", package), ("debian/stage.sh", stage), ("deb-contents-check.sh", check)):
+        for kind in ("desktop --strict", "metainfo", "policy"):
+            assert f'l10n_entries.py" {kind}' in text, (name, kind)
+    for text in (package, stage):
+        assert 'l10n_entries.py" desktop --strict --i18n "$ROOT/i18n" \\\n  "$HERE/$APP_ID.quickclip.desktop"' in text

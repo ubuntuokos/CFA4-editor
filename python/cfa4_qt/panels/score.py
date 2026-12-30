@@ -27,6 +27,7 @@ from PySide6.QtWidgets import (
 from ..design import scale
 from ..engine import EngineClient
 from ..i18n import fmt, tr
+from .score_events import KINDS, EventList, LaneView
 from .score_pdf import write_pdf
 from .score_time import DEFAULT_US, TICKS_PER_SECOND, tempo_segments, ticks
 from .score_views import PianoRoll, StaffView
@@ -80,6 +81,10 @@ class ScorePanel(QWidget):
         self.tempo.setSuffix(" BPM")
         self.tempo.setKeyboardTracking(False)
         self.tempo.valueChanged.connect(lambda v: self.command.emit("score.setTempo", {"bpm": v}))
+        self.humanize_button = self._button("score.humanize", tr("Humanize"), self._humanize)
+        self._takes = 0  # each use of Humanize gets another seed
+        self.record_button = self._button("score.record", tr("Record MIDI"), self._record)
+        self.record_button.setCheckable(True)
         self.grid = QComboBox(self)
         self.grid.setObjectName("score.grid")
         for value in GRIDS:
@@ -122,6 +127,23 @@ class ScorePanel(QWidget):
             lambda index: self.command.emit("score.note.delete", {"track": self.track(), "index": index})
         )
         self.staff = StaffView()
+        self.events = EventList(self)
+        self.events.playhead = lambda: self.playhead()
+        self.events.command.connect(self.command)
+        self.lane = LaneView()
+        self.lane.command.connect(self.command)
+        self.lane_kind = QComboBox(self)
+        self.lane_kind.setObjectName("score.lane.kind")
+        for kind, (label, _low, _high) in KINDS.items():
+            self.lane_kind.addItem(tr(label), kind)
+        self.lane_kind.currentIndexChanged.connect(lambda _i: self._set_lane())
+        self.lane_controller = QSpinBox(self)
+        self.lane_controller.setObjectName("score.lane.controller")
+        self.lane_controller.setRange(0, 127)
+        self.lane_controller.setValue(self.lane.controller)
+        self.lane_controller.setToolTip(tr("Controller number"))
+        self.lane_controller.setEnabled(False)
+        self.lane_controller.valueChanged.connect(lambda _v: self._set_lane())
         self.roll_scroll = QScrollArea(self)
         self.roll_scroll.setWidget(self.roll)
         self.roll_scroll.setWidgetResizable(True)
@@ -130,8 +152,26 @@ class ScorePanel(QWidget):
         staff_scroll.setWidgetResizable(True)
         self.views = QTabWidget(self)
         self.views.setObjectName("score.views")
-        self.views.addTab(self.roll_scroll, tr("Piano Roll"))
+        lane_scroll = QScrollArea(self)
+        lane_scroll.setWidget(self.lane)
+        lane_scroll.setWidgetResizable(True)
+        lane_scroll.setFixedHeight(self.lane.height() + 4)
+        lane_scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+        lane_scroll.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+        self.roll_scroll.horizontalScrollBar().valueChanged.connect(lane_scroll.horizontalScrollBar().setValue)
+        lane_row = QHBoxLayout()
+        lane_row.addWidget(self.lane_kind)
+        lane_row.addWidget(self.lane_controller)
+        lane_row.addStretch(1)
+        roll_page = QWidget(self)
+        roll_layout = QVBoxLayout(roll_page)
+        roll_layout.setContentsMargins(0, 0, 0, 0)
+        roll_layout.addWidget(self.roll_scroll, 1)
+        roll_layout.addLayout(lane_row)
+        roll_layout.addWidget(lane_scroll)
+        self.views.addTab(roll_page, tr("Piano Roll"))
         self.views.addTab(staff_scroll, tr("Sheet Music"))
+        self.views.addTab(self.events, tr("Event List"))
         self._scrolled = False
 
         files = QHBoxLayout()
@@ -155,6 +195,8 @@ class ScorePanel(QWidget):
         edit_row.addWidget(self.quantize_button)
         edit_row.addWidget(self.up_button)
         edit_row.addWidget(self.down_button)
+        edit_row.addWidget(self.humanize_button)
+        edit_row.addWidget(self.record_button)
         edit_row.addStretch(1)
         hit_row = QHBoxLayout()
         hit_row.addWidget(self.hits, 1)
@@ -239,8 +281,10 @@ class ScorePanel(QWidget):
         self.import_button.setEnabled(self.sequence is not None)
         for widget in (self.export_button, self.add_track_button, self.tempo, self.quantize_button, self.render_button, self.pdf_button):
             widget.setEnabled(have)
-        for button in (self.remove_track_button, self.up_button, self.down_button):
+        for button in (self.remove_track_button, self.up_button, self.down_button, self.humanize_button):
             button.setEnabled(bool(tracks))
+        # a running take can always be stopped
+        self.record_button.setEnabled(bool(tracks) or self.record_button.isChecked())
 
     def _hit_points(self) -> list[dict[str, Any]]:
         points = ((self.score or {}).get("tempo_map") or {}).get("hit_points") or []
@@ -279,9 +323,11 @@ class ScorePanel(QWidget):
     def _show_track(self) -> None:
         self.roll.set_score(self.score, self.track())
         self.staff.set_score(self.score, self.track())
+        self.events.set_score(self.score, self.track())
+        self.lane.set_score(self.score, self.track())
 
     def _set_grid(self) -> None:
-        self.roll.grid = self.grid.currentData()
+        self.roll.grid = self.lane.grid = self.grid.currentData()
         self.roll.update()
 
     def _add_track(self) -> None:
@@ -289,6 +335,34 @@ class ScorePanel(QWidget):
         # channel 10 (index 9) is the drums' channel in General MIDI
         channel = [c for c in range(16) if c != 9][number % 15]
         self.command.emit("score.track.add", {"channel": channel})
+
+    def _record(self) -> None:
+        """Record the MIDI keyboard onto the shown track, from the playhead."""
+        self.status.setText("")
+
+        def failed(message: str) -> None:
+            self._recording(False)
+            self.status.setText(message)
+
+        if self.record_button.isChecked():
+            self._recording(True)
+            params = {"track": self.track(), "at": self.playhead()}
+            self.engine.call("score.record.start", params, on_error=failed)
+        else:
+            self.engine.call("score.record.stop", {}, on_reply=lambda _r, _b: self._recording(False), on_error=failed)
+
+    def _recording(self, on: bool) -> None:
+        self.record_button.setChecked(on)
+        self.record_button.setText(tr("Stop Recording") if on else tr("Record MIDI"))
+
+    def _set_lane(self) -> None:
+        self.lane.kind, self.lane.controller = self.lane_kind.currentData(), self.lane_controller.value()
+        self.lane_controller.setEnabled(self.lane.kind == "cc")
+        self.lane.update()
+
+    def _humanize(self) -> None:
+        self._takes += 1
+        self.command.emit("score.humanize", {"track": self.track(), "seed": self._takes})
 
     def _quantize(self) -> None:
         segments = tempo_segments(self.score or {})

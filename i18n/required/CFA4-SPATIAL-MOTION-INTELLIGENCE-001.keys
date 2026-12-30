@@ -1,4 +1,4 @@
-# Required interface strings of CFA4-SPATIAL-MOTION-INTELLIGENCE-001 (Spatial Analysis panel, SMI-4 and SMI-5).
+# Required interface strings of CFA4-SPATIAL-MOTION-INTELLIGENCE-001 (Spatial Analysis panel, SMI-4, SMI-5 and SMI-7).
 # One American-English source string per line; every key must have an entry in ALL 32 full catalogs.
 Spatial Analysis
 Objects
@@ -16,15 +16,54 @@ Enters
 Leaves
 Stays
 Crosses
-Draw a zone or a line, then analyze the tracked objects.
 The sequence changed since this analysis. Analyze again.
-No object reached a zone or a line.
-{shown} of {total} events
 Set Zone
 Remove Zone
 List Zones
-Analyze Zones
-Zone Analysis Results
 Set Spatial Overlay
 Add Zone
 Change Zone
+Relations
+Trajectories
+Appears
+Disappears
+Stops
+Gets closer to
+Stands still
+Moves steadily
+Speeds up
+Slows down
+Turns
+Left of
+Right of
+Overlaps
+Moves away from
+Add Markers
+These may be the same object, hidden for a while:
+Join Objects
+Motion on the picture: the movement of the camera is included.
+Too many objects to compare with each other. Analyze fewer at once.
+Analyze the tracked objects to see results here.
+Nothing was found.
+{shown} of {total} results
+Analyze Tracked Objects
+Spatial Analysis Results
+Apply Spatial Findings
+Add Spatial Markers
+3D Reconstruction
+Check Dataset…
+Choose the folder of a COLMAP dataset.
+Starting a reconstruction is not available yet.
+Import Result…
+There are no reconstructions in this project.
+There is no 3D preview yet.
+COLMAP dataset folder
+Reconstruction result folder
+{images} images, {cameras} cameras, {points} points
+Expected time: not measured
+Gaussian points: {n}
+Files are missing
+The size of the scene is not known.
+Check Reconstruction Dataset
+Import Reconstruction
+List Reconstructions

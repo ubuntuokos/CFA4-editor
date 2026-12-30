@@ -2136,6 +2136,10 @@ fn build() -> Vec<CommandSpec> {
         // the History panel menu; neither one changes the project or its unsaved state
         cmd!("history.deleteRedoable", "Delete Redoable Actions", [], None, "{}", can_redo, |s, _| Ok(json!({"deleted": s.history.delete_redoable()}))),
         cmd!("history.clear", "Clear History", [], None, "{}", has_history, |s, _| Ok(json!({"deleted": s.history.clear()}))),
+        cmd!("history.cancelGesture", "Cancel Gesture", [], None, r#"{"key":str (the `merge` string of the drag)}"#, always, |s, p| {
+            let key = str_p(p, "key").ok_or_else(|| bad("history.cancelGesture", "need `key`"))?;
+            Ok(json!({"cancelled": s.cancel_gesture(key)}))
+        }),
         cmd!("edit.cut", "Cut", ["Edit"], Some("Cmd+X"), "{}", has_clips_or_captions, |s, _| {
             if s.state.selection.is_empty() {
                 crate::captions::copy(s);
@@ -4322,6 +4326,8 @@ fn build() -> Vec<CommandSpec> {
     v.extend(crate::program_overlay::commands());
     v.extend(crate::spatial_zones::commands());
     v.extend(crate::spatial_analysis::commands());
+    v.extend(crate::spatial_apply::commands());
+    v.extend(crate::recon::commands());
     v.extend(crate::eyedropper::commands());
     v.extend(crate::background_fx::commands());
     v.extend(crate::fx_editor::commands());

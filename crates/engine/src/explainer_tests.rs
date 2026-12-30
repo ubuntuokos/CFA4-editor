@@ -212,3 +212,55 @@ fn a_build_reveals_a_step_of_an_explainer_template_at_its_cue() {
     assert_eq!(cfa4_project::graphic::layer_display_name(shown[0], 0), "Step 2");
     assert_eq!(shown[0].effect, cfa4_project::graphic::GROUP_LAYER, "the group, so its arrow comes with it");
 }
+
+#[test]
+fn the_same_list_and_voice_give_the_same_timeline() {
+    let timeline = || {
+        let mut s = session("same");
+        speak(&s, "One [cue go] two.", 2, &[("go", 1)]);
+        speak(&s, "Three.", 3, &[]);
+        let list = json!({"version": 1, "captions": true, "scenes": [scene("a", "One [cue go] two."), scene("b", "Three.")]});
+        s.execute("explainer.build", json!({"script": list, "time": 0})).unwrap();
+        let q = s.active_sequence().unwrap();
+        let clips: Vec<(Tick, Tick)> = q.all_tracks().flat_map(|t| t.items.iter().map(|i| (i.start, i.duration))).collect();
+        let captions: Vec<(Tick, Tick, String)> = q.caption_tracks.iter().flat_map(|t| t.captions.iter().map(|c| (c.start, c.end(), c.text.clone()))).collect();
+        assert!(!clips.is_empty() && !captions.is_empty());
+        (clips, captions)
+    };
+    assert_eq!(timeline(), timeline());
+}
+
+#[test]
+fn an_oversized_broken_or_wrongly_cued_list_changes_nothing() {
+    let mut s = session("hostile");
+    speak(&s, "One.", 1, &[]);
+    let undo = s.history.undo.len();
+    let many: Vec<Value> = (0..=crate::explainer::MAX_SCENES).map(|i| scene(&format!("s{i}"), "One.")).collect();
+    assert!(s.execute("explainer.build", json!({"script": {"version": 1, "scenes": many}})).is_err(), "too many scenes");
+    let huge = scene("a", &"x".repeat(crate::explainer::MAX_SCRIPT_BYTES));
+    assert!(s.execute("explainer.build", json!({"script": {"version": 1, "scenes": [huge]}})).is_err(), "over 4 MiB");
+    let mut cued = scene("a", "One.");
+    cued["reveal"] = json!([{"layer": title_layer(&s), "cue": "missing"}]);
+    let e = s.execute("explainer.build", json!({"script": {"version": 1, "scenes": [cued]}})).unwrap_err();
+    assert!(e.to_string().contains("no time for the cue"), "{e}");
+    let path = std::env::temp_dir().join(format!("cfa4-explainer-broken-{}.json", std::process::id()));
+    std::fs::write(&path, b"{\"version\": 1, \"scenes\": [").unwrap();
+    assert!(s.execute("explainer.build", json!({"path": path})).is_err(), "broken JSON");
+    let _ = std::fs::remove_file(&path);
+    assert_eq!((clips(&s), s.history.undo.len()), (0, undo));
+}
+
+#[test]
+fn a_cancelled_build_changes_nothing_until_the_cancel_is_answered() {
+    let mut s = session("cancel");
+    speak(&s, "One.", 1, &[]);
+    let list = json!({"version": 1, "scenes": [scene("a", "One.")]});
+    let undo = s.history.undo.len();
+    s.explainer_cancel.store(true, std::sync::atomic::Ordering::Relaxed);
+    let e = s.execute("explainer.build", json!({"script": list})).unwrap_err();
+    assert!(e.to_string().contains("cancelled"), "{e}");
+    assert_eq!((clips(&s), s.history.undo.len()), (0, undo));
+    s.execute("explainer.cancel", json!({})).unwrap();
+    s.execute("explainer.build", json!({"script": list})).unwrap();
+    assert!(clips(&s) > 0);
+}

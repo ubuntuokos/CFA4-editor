@@ -7283,6 +7283,15 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Check error	Ellenőrzési hiba
 	The report was saved.	A jelentés elmentve.
 	Bank {bank} of {banks}	{bank}. bank, összesen {banks}
+	Show the timecode on the device display	Az időkód megjelenítése az eszköz kijelzőjén
+	This profile does not say how to show a timecode, so the switch has no effect.	Ez a profil nem írja le, hogyan kell időkódot megjeleníteni, ezért a kapcsolónak nincs hatása.
+	The template must start with F0, end with F7 and contain exactly one TC marker.	A sablonnak F0-val kell kezdődnie, F7-tel kell végződnie, és pontosan egy TC-jelölőt kell tartalmaznia.
+	Digits	Számjegyek
+	OSC remote control	OSC távvezérlés
+	Allow other computers	Más számítógépek engedélyezése
+	Allowed senders (one IP address per line)	Engedélyezett feladók (soronként egy IP-cím)
+	Other computers can control CFA4 only from the addresses listed here. Leave it off unless you trust your network.	Más számítógépek csak az itt felsorolt címekről vezérelhetik a CFA4-et. Hagyja kikapcsolva, ha nem bízik a hálózatában.
+	OSC on {address}: {messages} messages, {rejected} rejected, {malformed} malformed	OSC a(z) {address} címen: {messages} üzenet, {rejected} elutasítva, {malformed} hibás
 	This codec cannot go into the chosen container.	Ez a kodek nem tehető a kiválasztott konténerbe.
 	This container is not supported for copying.	Ez a konténer nem támogatott másoláshoz.
 	This cut point cannot be copied without re-encoding.	Ez a vágási pont újrakódolás nélkül nem másolható.
@@ -7374,6 +7383,7 @@ gesture.error	{key} is required	{key} megadása kötelező
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	A rendszer által jelentett kamerák és rögzítőkártyák, valamint a csatlakoztatott kamerás memóriakártyák. A CFA4 itt semmit sem rögzít.
 	Build Explainer Video	Magyarázóvideó építése
 	Update Explainer Video	Magyarázóvideó frissítése
+	Cancel Explainer Video	Magyarázóvideó megszakítása
 	Explainer Build	Magyarázóvideó építése
 	Explainer Update	Magyarázóvideó frissítése
 	Explainer Script	Magyarázó forgatókönyv
@@ -7542,6 +7552,18 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Instrument files	Hangszerfájlok
 	PDF saved: {path}	PDF mentve: {path}
 	Could not write the PDF file.	A PDF-fájlt nem sikerült megírni.
+	Time (s)	Idő (mp)
+	Musical Note	Hangjegy
+	Key Velocity	Billentés erőssége
+	Controller	Vezérlő
+	Pitch Bend	Hangmagasság-hajlítás
+	Aftertouch	Utónyomás
+	Controller number	Vezérlő száma
+	Delete Event	Esemény törlése
+	Humanize	Emberivé tétel
+	Event List	Eseménylista
+	Record MIDI	MIDI-felvétel
+	Stop Recording	Felvétel leállítása
 	Bar number	Ütem sorszáma
 	Beat number	Ütésszám az ütemben
 	Add at Playhead	Hozzáadás a lejátszófejnél
@@ -7595,15 +7617,10 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Leaves	Kilép
 	Stays	Bent van
 	Crosses	Áthalad
-	Draw a zone or a line, then analyze the tracked objects.	Rajzolj egy zónát vagy vonalat, majd elemezd a követett objektumokat.
 	The sequence changed since this analysis. Analyze again.	A szekvencia megváltozott az elemzés óta. Elemezd újra.
-	No object reached a zone or a line.	Egyetlen objektum sem ért el zónát vagy vonalat.
-	{shown} of {total} events	{shown} / {total} esemény
 	Set Zone	Zóna beállítása
 	Remove Zone	Zóna eltávolítása
 	List Zones	Zónák listázása
-	Analyze Zones	Zónák elemzése
-	Zone Analysis Results	Zónaelemzés eredményei
 	Set Spatial Overlay	Térbeli réteg beállítása
 	Add Zone	Zóna hozzáadása
 	Change Zone	Zóna módosítása
@@ -7613,6 +7630,151 @@ gesture.error	{key} is required	{key} megadása kötelező
 	HDR Vivid Analysis	HDR Vivid elemzés
 	Sidecar file:	Kísérőfájl:
 	Frames to average:	Átlagolt képkockák:
+# Story & Screenplay studio of CFA4 AI modules (CFA4-CREATIVE-AI-WORKFLOW-001 B)
+	Screenplay	Forgatókönyv
+	Screenplay…	Forgatókönyv…
+	Commercial	Reklám
+	Continue anyway?	Folytatja mégis?
+	Discard the unsaved changes of the screenplay?	Elveti a forgatókönyv nem mentett módosításait?
+	Empty screenplay	Üres forgatókönyv
+	Feature film	Játékfilm
+	Import file	Importálandó fájl
+	Live broadcast	Élő adás
+	Lossy conversion	Veszteséges átalakítás
+	New branch	Új változat
+	New branch…	Új változat…
+	New screenplay	Új forgatókönyv
+	Revision {number}	{number}. mentett állapot
+	Series episode	Sorozatepizód
+	Some content cannot be carried over completely:	Néhány tartalom nem vihető át teljesen:
+	TV movie	Tévéfilm
+	The file is larger than 5 MiB.	A fájl nagyobb 5 MiB-nál.
+	Unsaved changes	Nem mentett módosítások
+	some formatting is not visible in the text	egyes formázások a szövegben nem látszanak
+	The screenplay program (cfa4-screenplay) is not installed.	A forgatókönyv-program (cfa4-screenplay) nincs telepítve.
+	The screenplay program failed: {error}	A forgatókönyv-program hibázott: {error}
+	An HDR picture track file and its composition signal HDR the same way (DCI HDR Addendum 1.2.2 section 7.2)	Egy HDR képsáv-fájl és a kompozíciója ugyanúgy jelzi a HDR-t (DCI HDR Addendum 1.2.2, 7.2. szakasz)
+	An HDR picture keeps the edit rates, size and codestream sizes of the DCI HDR Addendum 1.2.2 (tables 2, 3 and 5)	A HDR kép betartja a DCI HDR Addendum 1.2.2 képfrekvenciáit, méretét és kódfolyam-méreteit (2., 3. és 5. táblázat)
+	A P-HFR picture track file (ISDCF 2012) is recognised and its rates are checked; it is not written	A P-HFR képsáv-fájlt (ISDCF 2012) felismeri, és ellenőrzi a frekvenciáit; nem írja
+	Relations	Kapcsolatok
+	Trajectories	Mozgáspályák
+	Appears	Megjelenik
+	Disappears	Eltűnik
+	Stops	Megáll
+	Gets closer to	Közeledik ehhez:
+	Stands still	Áll
+	Moves steadily	Egyenletesen mozog
+	Speeds up	Gyorsul
+	Slows down	Lassul
+	Turns	Kanyarodik
+	Left of	Balra ettől:
+	Right of	Jobbra ettől:
+	Overlaps	Átfedi
+	Moves away from	Távolodik ettől:
+	Add Markers	Jelölők hozzáadása
+	These may be the same object, hidden for a while:	Ezek ugyanannak az egy ideig takart objektumnak a részei lehetnek:
+	Join Objects	Objektumok összefűzése
+	Motion on the picture: the movement of the camera is included.	Képsíkbeli mozgás: a kamera mozgása is benne van.
+	Too many objects to compare with each other. Analyze fewer at once.	Túl sok az objektum az összehasonlításhoz. Elemezz egyszerre kevesebbet.
+	Analyze the tracked objects to see results here.	Elemezd a követett objektumokat, és itt megjelennek az eredmények.
+	Nothing was found.	Nincs találat.
+	{shown} of {total} results	{shown} / {total} eredmény
+	Analyze Tracked Objects	Követett objektumok elemzése
+	Spatial Analysis Results	Térbeli elemzés eredményei
+	Apply Spatial Findings	Térbeli eredmények alkalmazása
+	Add Spatial Markers	Térbeli jelölők hozzáadása
+# VVC-07d: the restricted codecs package in Settings ▸ Media Backends (CFA4-VVC-PLAN-001, 14.1)
+	H.266/VVC decoding (VVdeC)	H.266/VVC dekódolás (VVdeC)
+	H.266/VVC decoding (separate process)	H.266/VVC dekódolás (külön folyamat)
+	The installed restricted codecs package ({extras}) does not match CFA4 ({base}). Update both together: {command}	A telepített korlátozott kodekcsomag ({extras}) nem egyezik a CFA4-gyel ({base}). Frissítse mindkettőt együtt: {command}
+	Narration script	Narrációs szöveg
+	Plan delivery	Előadás megtervezése
+	Phrase	Mondatrész
+	Length scale	Hosszszorzó
+	Pause in milliseconds	Szünet (ms)
+	Pronunciations, one per line: written = spoken	Kiejtések, soronként egy: írott = ejtett
+	Target length (seconds)	Célhossz (másodperc)
+	Fit length	Igazítás a hosszhoz
+	Save take	Változat mentése
+	Send to Text to Speech	Küldés a Szövegfelolvasásba
+	The length fits	A hossz megfelel
+	Tempo adjusted to the length	A tempó a hosszhoz igazítva
+	A shorter text is needed	Rövidebb szöveg kell
+	A longer text is needed	Hosszabb szöveg kell
+	Length scale and pause must be numbers	A hosszszorzó és a szünet szám legyen
+	{verdict}: {seconds} seconds	{verdict}: {seconds} mp
+	Saved take {n}	{n}. változat
+# Story & Screenplay studio of CFA4 AI modules: characters, locations, props (CFA4-CREATIVE-AI-WORKFLOW-001 B)
+	Characters	Karakterek
+	Props	Kellékek
+	Profile saved	Adatlap elmentve
+	Clothing	Ruházat
+	Scenes: {list}	Jelenetek: {list}
+	Discard the unsaved changes of the profile?	Elveti az adatlap nem mentett módosításait?
+	Sign language video is on channel 15 with the SLVS label, a valid block header and the Sign Language Video metadata of the composition (RDD 52 section 10.3.3 and Annex A, ISDCF Doc 13)	A jelnyelvi videó a 15. csatornán van az SLVS címkével, érvényes blokkfejléccel és a kompozíció Sign Language Video metaadataival (RDD 52 10.3.3. szakasz és A melléklet, ISDCF Doc 13)
+	3D Reconstruction	3D-rekonstrukció
+	Check Dataset…	Adatkészlet ellenőrzése…
+	Choose the folder of a COLMAP dataset.	Válassza ki egy COLMAP-adatkészlet mappáját.
+	Starting a reconstruction is not available yet.	A rekonstrukció indítása még nem érhető el.
+	Import Result…	Eredmény importálása…
+	There are no reconstructions in this project.	Ebben a projektben nincs rekonstrukció.
+	There is no 3D preview yet.	3D-előnézet még nincs.
+	COLMAP dataset folder	COLMAP-adatkészlet mappája
+	Reconstruction result folder	Rekonstrukciós eredmény mappája
+	{images} images, {cameras} cameras, {points} points	{images} kép, {cameras} kamera, {points} pont
+	Expected time: not measured	Várható idő: nincs mérés
+	Gaussian points: {n}	Gauss-pontok: {n}
+	Files are missing	Hiányzó fájlok
+	The size of the scene is not known.	A jelenet mérete nem ismert.
+	Check Reconstruction Dataset	Rekonstrukciós adatkészlet ellenőrzése
+	Import Reconstruction	Rekonstrukció importálása
+	List Reconstructions	Rekonstrukciók listázása
+# CFA4-FFMPEG-9.1-001 P7 (R15): the texts of the launcher entries, the software-centre metadata and the polkit prompt (packaging/linux/l10n_entries.py)
+	Video Editor	Videószerkesztő
+	Linux video editor under development	Fejlesztés alatt álló Linux videószerkesztő
+	video;editor;film;timeline;color;grading;nle;	videó;szerkesztő;film;idővonal;szín;színkorrekció;nle;
+	short;vertical;reels;shorts;tiktok;clip;video;	rövid;álló;reels;shorts;tiktok;klip;videó;
+	video;video editor;timeline;color grading;nle;	videó;videószerkesztő;idővonal;színkorrekció;nle;
+	CFA4 is a native video editor under development for Ubuntu 26.04 on AMD64 systems. It provides a timeline editing interface, local media import and export, and tools for working with picture and sound. The application is developed separately from its upstream parent, and this development build is not yet approved for general release.	A CFA4 egy fejlesztés alatt álló, natív videószerkesztő Ubuntu 26.04-hez, AMD64 rendszereken. Idővonalas vágófelületet, helyi médiaimportot és -exportot, valamint a kép és a hang kezelésére szolgáló eszközöket kínál. Az alkalmazás az eredeti projektjétől külön fejlődik, és ez a fejlesztői változat még nincs jóváhagyva általános kiadásra.
+	Change system settings for CFA4 (GPU access, VA-API drivers, the udev rule of control surface decks, optional encrypted secret vault, the PostgreSQL server of the task queue and the AI features)	Rendszerbeállítás módosítása a CFA4-hez (GPU-hozzáférés, VA-API-meghajtók, a vezérlőpultok udev-szabálya, opcionális titkosított titoktár, a feladatsor és az MI PostgreSQL-kiszolgálója)
+	CFA4 needs your password to apply the change you approved	A CFA4-nek a jelszavára van szüksége a jóváhagyott módosítás végrehajtásához
+	CFA4 Quick Clip	CFA4 Gyors klip
+# Story & Screenplay studio of CFA4 AI modules: scenes (CFA4-CREATIVE-AI-WORKFLOW-001 B)
+	Time of day	Napszak
+	Move up	Feljebb
+	Move down	Lejjebb
+	Show in text	Megjelenítés a szövegben
+# CFA4-VFX-001 E5a: particle air resistance (machine translation, not reviewed by a native speaker)
+	Air Resistance	Légellenállás
+	Check narration	Narráció ellenőrzése
+	The sequence has no narration clips	A szekvenciában nincs narrációs klip
+	Narration {n}	{n}. narráció
+	Partly	Részben
+	Differs	Eltér
+	Cannot be checked	Nem ellenőrizhető
+	Captions and speech	Feliratok és beszéd
+	Speech length	A beszéd hossza
+	Protected content in the audio	Védett tartalom a hangban
+	Character voice	Szereplő hangja
+	Audio and picture offset	Kép és hang eltolása
+	The voice gave no word times	A hang nem adott szóidőket
+	There are no captions over the narration	A narráció fölött nincs felirat
+	The captions and the speech say different words	A feliratok és a beszéd szavai eltérnek
+	A caption starts more than 200 ms from its speech	Egy felirat 200 ms-nál nagyobb eltéréssel indul
+	The captions follow the speech	A feliratok követik a beszédet
+	The speech is within 5% of the target length	A beszéd 5%-on belül van a célhosszhoz képest
+	The speech misses the target length by more than 5%	A beszéd 5%-nál jobban eltér a célhossztól
+	No target length was given	Nincs megadva célhossz
+	The narration audio has no transcript	A narráció hangjának nincs átirata
+	Some protected content was not recognised in the audio	A védett tartalom egy része nem ismerhető fel a hangban
+	The protected content is recognised in the audio	A védett tartalom felismerhető a hangban
+	There are no character voice profiles	Nincsenek szereplői hangprofilok
+	Audio and picture offset needs a person to review it	A kép és a hang eltolását embernek kell ellenőriznie
+	Explanation	Magyarázat
+# Story & Screenplay studio of CFA4 AI modules: history (CFA4-CREATIVE-AI-WORKFLOW-001 B)
+	History…	Előzmények…
+	Earlier states	Korábbi állapotok
+	current	jelenlegi
 	Use embedded ICC color profiles in still images	Az állóképek beágyazott ICC színprofiljainak használata
 	ICC profile: {profile}	ICC-profil: {profile}
 	ICC profile: damaged or unsupported, shown as sRGB	ICC-profil: sérült vagy nem támogatott, sRGB-ként jelenik meg

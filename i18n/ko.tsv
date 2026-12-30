@@ -7027,6 +7027,15 @@
 	Check error	검사 오류
 	The report was saved.	보고서를 저장했습니다.
 	Bank {bank} of {banks}	뱅크 {bank} / {banks}
+	Show the timecode on the device display	장치 디스플레이에 타임코드 표시
+	This profile does not say how to show a timecode, so the switch has no effect.	이 프로필에는 타임코드를 표시하는 방법이 없으므로 스위치는 아무 효과가 없습니다.
+	The template must start with F0, end with F7 and contain exactly one TC marker.	템플릿은 F0으로 시작하고 F7로 끝나며 TC 표시자를 정확히 하나 포함해야 합니다.
+	Digits	숫자
+	OSC remote control	OSC 원격 제어
+	Allow other computers	다른 컴퓨터 허용
+	Allowed senders (one IP address per line)	허용된 발신자(한 줄에 IP 주소 하나)
+	Other computers can control CFA4 only from the addresses listed here. Leave it off unless you trust your network.	다른 컴퓨터는 여기에 나열된 주소에서만 CFA4를 제어할 수 있습니다. 네트워크를 신뢰할 수 없으면 꺼 두세요.
+	OSC on {address}: {messages} messages, {rejected} rejected, {malformed} malformed	{address}에서 OSC 작동 중: 메시지 {messages}개, 거부 {rejected}개, 손상 {malformed}개
 	This codec cannot go into the chosen container.	이 코덱은 선택한 컨테이너에 넣을 수 없습니다.
 	This container is not supported for copying.	이 컨테이너는 복사를 지원하지 않습니다.
 	This cut point cannot be copied without re-encoding.	이 컷 지점은 다시 인코딩하지 않고는 복사할 수 없습니다.
@@ -7101,6 +7110,7 @@
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	시스템이 보고하는 카메라와 캡처 카드, 그리고 연결된 카메라 카드입니다. CFA4는 여기에서 아무것도 녹화하지 않습니다.
 	Build Explainer Video	설명 영상 만들기
 	Update Explainer Video	설명 영상 업데이트
+	Cancel Explainer Video	설명 동영상 취소
 	Explainer Build	설명 영상 만들기
 	Explainer Update	설명 영상 업데이트
 	Explainer Script	설명 영상 대본
@@ -7269,6 +7279,18 @@
 	Instrument files	악기 파일
 	PDF saved: {path}	PDF 저장됨: {path}
 	Could not write the PDF file.	PDF 파일을 쓸 수 없습니다.
+	Time (s)	시간(초)
+	Musical Note	음표
+	Key Velocity	타건 세기
+	Controller	컨트롤러
+	Pitch Bend	피치 벤드
+	Aftertouch	애프터터치
+	Controller number	컨트롤러 번호
+	Delete Event	이벤트 삭제
+	Humanize	사람 연주처럼
+	Event List	이벤트 목록
+	Record MIDI	MIDI 녹음
+	Stop Recording	녹음 중지
 	Bar number	마디 번호
 	Beat number	박 번호
 	Add at Playhead	재생헤드 위치에 추가
@@ -7322,15 +7344,10 @@
 	Leaves	나감
 	Stays	머무름
 	Crosses	가로지름
-	Draw a zone or a line, then analyze the tracked objects.	영역이나 선을 그린 다음 추적된 개체를 분석하세요.
 	The sequence changed since this analysis. Analyze again.	이 분석 이후 시퀀스가 변경되었습니다. 다시 분석하세요.
-	No object reached a zone or a line.	영역이나 선에 도달한 개체가 없습니다.
-	{shown} of {total} events	이벤트 {total}개 중 {shown}개
 	Set Zone	영역 설정
 	Remove Zone	영역 제거
 	List Zones	영역 목록
-	Analyze Zones	영역 분석
-	Zone Analysis Results	영역 분석 결과
 	Set Spatial Overlay	공간 오버레이 설정
 	Add Zone	영역 추가
 	Change Zone	영역 변경
@@ -7340,6 +7357,112 @@
 	HDR Vivid Analysis	HDR Vivid 분석
 	Sidecar file:	사이드카 파일:
 	Frames to average:	평균할 프레임 수:
+	An HDR picture track file and its composition signal HDR the same way (DCI HDR Addendum 1.2.2 section 7.2)	HDR 픽처 트랙 파일과 해당 컴포지션은 같은 방식으로 HDR을 표시합니다(DCI HDR Addendum 1.2.2, 7.2절)
+	An HDR picture keeps the edit rates, size and codestream sizes of the DCI HDR Addendum 1.2.2 (tables 2, 3 and 5)	HDR 이미지는 DCI HDR Addendum 1.2.2의 프레임 속도, 크기, 코드스트림 크기를 지킵니다(표 2, 3, 5)
+	A P-HFR picture track file (ISDCF 2012) is recognised and its rates are checked; it is not written	P-HFR 픽처 트랙 파일(ISDCF 2012)은 인식되고 속도가 검사되며, 작성하지는 않습니다
+	Relations	관계
+	Trajectories	이동 궤적
+	Appears	나타남
+	Disappears	사라짐
+	Stops	멈춤
+	Gets closer to	가까워지는 대상
+	Stands still	정지 상태
+	Moves steadily	일정하게 이동
+	Speeds up	빨라짐
+	Slows down	느려짐
+	Turns	방향 전환
+	Left of	왼쪽에 있음(기준)
+	Right of	오른쪽에 있음(기준)
+	Overlaps	겹침
+	Moves away from	멀어지는 대상
+	Add Markers	마커 추가하기
+	These may be the same object, hidden for a while:	한동안 가려졌던 같은 개체일 수 있습니다:
+	Join Objects	개체 합치기
+	Motion on the picture: the movement of the camera is included.	화면상의 움직임: 카메라의 움직임이 포함되어 있습니다.
+	Too many objects to compare with each other. Analyze fewer at once.	서로 비교하기에는 개체가 너무 많습니다. 한 번에 더 적게 분석하세요.
+	Analyze the tracked objects to see results here.	추적한 개체를 분석하면 여기에 결과가 표시됩니다.
+	Nothing was found.	찾은 결과가 없습니다.
+	{shown} of {total} results	결과 {total}개 중 {shown}개
+	Analyze Tracked Objects	추적한 개체 분석
+	Spatial Analysis Results	공간 분석 결과
+	Apply Spatial Findings	공간 분석 결과 적용
+	Add Spatial Markers	공간 마커 추가
+# VVC-07d: the restricted codecs package in Settings ▸ Media Backends (CFA4-VVC-PLAN-001, 14.1)
+	H.266/VVC decoding (VVdeC)	H.266/VVC 디코딩 (VVdeC)
+	H.266/VVC decoding (separate process)	H.266/VVC 디코딩 (별도 프로세스)
+	The installed restricted codecs package ({extras}) does not match CFA4 ({base}). Update both together: {command}	설치된 제한된 코덱 패키지({extras})가 CFA4({base})와 일치하지 않습니다. 둘을 함께 업데이트하세요: {command}
+	Narration script	내레이션 대본
+	Plan delivery	읽기 계획
+	Phrase	구절
+	Length scale	길이 배율
+	Pause in milliseconds	쉼 (ms)
+	Pronunciations, one per line: written = spoken	발음, 한 줄에 하나씩: 표기 = 발음
+	Target length (seconds)	목표 길이(초)
+	Fit length	길이 맞추기
+	Save take	테이크 저장
+	Send to Text to Speech	텍스트 음성 변환으로 보내기
+	The length fits	길이가 맞습니다
+	Tempo adjusted to the length	길이에 맞게 속도를 조정했습니다
+	A shorter text is needed	더 짧은 글이 필요합니다
+	A longer text is needed	더 긴 글이 필요합니다
+	Length scale and pause must be numbers	길이 배율과 쉼은 숫자여야 합니다
+	{verdict}: {seconds} seconds	{verdict}: {seconds}초
+	Saved take {n}	테이크 {n}
+	Sign language video is on channel 15 with the SLVS label, a valid block header and the Sign Language Video metadata of the composition (RDD 52 section 10.3.3 and Annex A, ISDCF Doc 13)	수어 영상은 SLVS 레이블, 유효한 블록 헤더, 컴포지션의 Sign Language Video 메타데이터와 함께 채널 15에 있습니다(RDD 52 10.3.3절 및 부록 A, ISDCF Doc 13)
+	3D Reconstruction	3D 재구성
+	Check Dataset…	데이터세트 확인…
+	Choose the folder of a COLMAP dataset.	COLMAP 데이터세트 폴더를 선택하세요.
+	Starting a reconstruction is not available yet.	재구성 시작은 아직 사용할 수 없습니다.
+	Import Result…	결과 가져오기…
+	There are no reconstructions in this project.	이 프로젝트에는 재구성이 없습니다.
+	There is no 3D preview yet.	아직 3D 미리보기가 없습니다.
+	COLMAP dataset folder	COLMAP 데이터세트 폴더
+	Reconstruction result folder	재구성 결과 폴더
+	{images} images, {cameras} cameras, {points} points	이미지 {images}개, 카메라 {cameras}대, 점 {points}개
+	Expected time: not measured	예상 시간: 측정되지 않음
+	Gaussian points: {n}	가우시안 점: {n}
+	Files are missing	파일이 없습니다
+	The size of the scene is not known.	장면의 크기를 알 수 없습니다.
+	Check Reconstruction Dataset	재구성 데이터세트 확인
+	Import Reconstruction	재구성 가져오기
+	List Reconstructions	재구성 목록
+# CFA4-FFMPEG-9.1-001 P7 (R15): the texts of the launcher entries, the software-centre metadata and the polkit prompt (packaging/linux/l10n_entries.py)
+	Video Editor	동영상 편집기
+	Linux video editor under development	개발 중인 Linux 동영상 편집기
+	video;editor;film;timeline;color;grading;nle;	동영상;비디오;편집기;영화;타임라인;색;보정;nle;
+	short;vertical;reels;shorts;tiktok;clip;video;	짧은;세로;릴스;shorts;tiktok;클립;동영상;
+	video;video editor;timeline;color grading;nle;	동영상;동영상 편집기;타임라인;색보정;nle;
+	CFA4 is a native video editor under development for Ubuntu 26.04 on AMD64 systems. It provides a timeline editing interface, local media import and export, and tools for working with picture and sound. The application is developed separately from its upstream parent, and this development build is not yet approved for general release.	CFA4는 AMD64 시스템의 Ubuntu 26.04용으로 개발 중인 네이티브 동영상 편집기입니다. 타임라인 편집 화면, 로컬 미디어 가져오기와 내보내기, 영상과 소리를 다루는 도구를 제공합니다. 이 애플리케이션은 원래 프로젝트와 별도로 개발되며, 이 개발 빌드는 아직 일반 배포용으로 승인되지 않았습니다.
+	Change system settings for CFA4 (GPU access, VA-API drivers, the udev rule of control surface decks, optional encrypted secret vault, the PostgreSQL server of the task queue and the AI features)	CFA4의 시스템 설정을 변경합니다(GPU 접근, VA-API 드라이버, 컨트롤 서피스의 udev 규칙, 선택적 암호화 비밀 보관소, 작업 대기열의 PostgreSQL 서버, AI 기능)
+	CFA4 needs your password to apply the change you approved	승인한 변경을 적용하려면 CFA4에 암호가 필요합니다
+	CFA4 Quick Clip	CFA4 빠른 클립
+# CFA4-VFX-001 E5a: particle air resistance (machine translation, not reviewed by a native speaker)
+	Air Resistance	공기 저항
+	Check narration	내레이션 점검
+	The sequence has no narration clips	시퀀스에 내레이션 클립이 없습니다
+	Narration {n}	내레이션 {n}
+	Partly	일부
+	Differs	불일치
+	Cannot be checked	점검할 수 없음
+	Captions and speech	자막과 음성
+	Speech length	발화 길이
+	Protected content in the audio	오디오의 보호 내용
+	Character voice	등장인물 목소리
+	Audio and picture offset	음성과 영상의 어긋남
+	The voice gave no word times	음성이 단어 시간을 제공하지 않았습니다
+	There are no captions over the narration	내레이션 위에 자막이 없습니다
+	The captions and the speech say different words	자막과 음성의 단어가 다릅니다
+	A caption starts more than 200 ms from its speech	자막 시작이 음성과 200ms 넘게 어긋납니다
+	The captions follow the speech	자막이 음성을 따라갑니다
+	The speech is within 5% of the target length	발화가 목표 길이의 5% 이내입니다
+	The speech misses the target length by more than 5%	발화가 목표 길이에서 5% 넘게 벗어납니다
+	No target length was given	목표 길이가 지정되지 않았습니다
+	The narration audio has no transcript	내레이션 오디오의 받아쓰기가 없습니다
+	Some protected content was not recognised in the audio	보호 내용 일부가 오디오에서 인식되지 않았습니다
+	The protected content is recognised in the audio	보호 내용이 오디오에서 인식됩니다
+	There are no character voice profiles	등장인물 음성 프로필이 없습니다
+	Audio and picture offset needs a person to review it	음성과 영상의 어긋남은 사람이 검토해야 합니다
+	Explanation	설명
 	Use embedded ICC color profiles in still images	스틸 이미지에 포함된 ICC 색상 프로파일 사용
 	ICC profile: {profile}	ICC 프로파일: {profile}
 	ICC profile: damaged or unsupported, shown as sRGB	ICC 프로파일: 손상되었거나 지원되지 않아 sRGB로 표시

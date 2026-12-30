@@ -7043,6 +7043,15 @@
 	Check error	Erro de verificação
 	The report was saved.	O relatório foi salvo.
 	Bank {bank} of {banks}	Banco {bank} de {banks}
+	Show the timecode on the device display	Mostrar o timecode no visor do dispositivo
+	This profile does not say how to show a timecode, so the switch has no effect.	Este perfil não indica como mostrar um timecode, então a chave não tem efeito.
+	The template must start with F0, end with F7 and contain exactly one TC marker.	O modelo deve começar com F0, terminar com F7 e conter exatamente um marcador TC.
+	Digits	Dígitos
+	OSC remote control	Controle remoto OSC
+	Allow other computers	Permitir outros computadores
+	Allowed senders (one IP address per line)	Remetentes permitidos (um endereço IP por linha)
+	Other computers can control CFA4 only from the addresses listed here. Leave it off unless you trust your network.	Outros computadores só podem controlar o CFA4 a partir dos endereços listados aqui. Deixe desativado se não confiar na sua rede.
+	OSC on {address}: {messages} messages, {rejected} rejected, {malformed} malformed	OSC em {address}: {messages} mensagens, {rejected} recusadas, {malformed} corrompidas
 	This codec cannot go into the chosen container.	Este codec não pode ir para o contêiner escolhido.
 	This container is not supported for copying.	Este contêiner não é compatível com cópia.
 	This cut point cannot be copied without re-encoding.	Este ponto de corte não pode ser copiado sem recodificar.
@@ -7117,6 +7126,7 @@
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	As câmeras e placas de captura informadas pelo sistema e os cartões de câmera conectados. O CFA4 não grava nada aqui.
 	Build Explainer Video	Criar vídeo explicativo
 	Update Explainer Video	Atualizar vídeo explicativo
+	Cancel Explainer Video	Cancelar vídeo explicativo
 	Explainer Build	Criação do vídeo explicativo
 	Explainer Update	Atualização do vídeo explicativo
 	Explainer Script	Roteiro do vídeo explicativo
@@ -7285,6 +7295,18 @@
 	Instrument files	Arquivos de instrumento
 	PDF saved: {path}	PDF salvo: {path}
 	Could not write the PDF file.	Não foi possível gravar o arquivo PDF.
+	Time (s)	Tempo (s)
+	Musical Note	Nota musical
+	Key Velocity	Força do toque
+	Controller	Controlador
+	Pitch Bend	Inflexão de altura
+	Aftertouch	Pressão posterior
+	Controller number	Número do controlador
+	Delete Event	Excluir evento
+	Humanize	Humanizar
+	Event List	Lista de eventos
+	Record MIDI	Gravar MIDI
+	Stop Recording	Parar gravação
 	Bar number	Número do compasso
 	Beat number	Número do tempo
 	Add at Playhead	Adicionar no cursor de reprodução
@@ -7338,15 +7360,10 @@
 	Leaves	Sai
 	Stays	Permanece
 	Crosses	Cruza
-	Draw a zone or a line, then analyze the tracked objects.	Desenhe uma zona ou uma linha e depois analise os objetos rastreados.
 	The sequence changed since this analysis. Analyze again.	A sequência mudou desde esta análise. Analise novamente.
-	No object reached a zone or a line.	Nenhum objeto chegou a uma zona ou linha.
-	{shown} of {total} events	{shown} de {total} eventos
 	Set Zone	Definir zona
 	Remove Zone	Remover zona
 	List Zones	Listar zonas
-	Analyze Zones	Analisar zonas
-	Zone Analysis Results	Resultados da análise de zonas
 	Set Spatial Overlay	Definir sobreposição espacial
 	Add Zone	Adicionar zona
 	Change Zone	Alterar zona
@@ -7356,6 +7373,112 @@
 	HDR Vivid Analysis	Análise de HDR Vivid
 	Sidecar file:	Arquivo auxiliar:
 	Frames to average:	Quadros para a média:
+	An HDR picture track file and its composition signal HDR the same way (DCI HDR Addendum 1.2.2 section 7.2)	Um arquivo de faixa de imagem HDR e sua composição sinalizam HDR da mesma forma (DCI HDR Addendum 1.2.2, seção 7.2)
+	An HDR picture keeps the edit rates, size and codestream sizes of the DCI HDR Addendum 1.2.2 (tables 2, 3 and 5)	Uma imagem HDR respeita as taxas de quadros, o tamanho e os tamanhos de fluxo de código do DCI HDR Addendum 1.2.2 (tabelas 2, 3 e 5)
+	A P-HFR picture track file (ISDCF 2012) is recognised and its rates are checked; it is not written	Um arquivo de faixa de imagem P-HFR (ISDCF 2012) é reconhecido e suas taxas são verificadas; ele não é gravado
+	Relations	Relações
+	Trajectories	Trajetórias
+	Appears	Aparece
+	Disappears	Desaparece
+	Stops	Para
+	Gets closer to	Aproxima-se de
+	Stands still	Fica parado
+	Moves steadily	Move-se de forma constante
+	Speeds up	Acelera
+	Slows down	Desacelera
+	Turns	Faz uma curva
+	Left of	À esquerda de
+	Right of	À direita de
+	Overlaps	Sobrepõe-se a
+	Moves away from	Afasta-se de
+	Add Markers	Adicionar marcadores
+	These may be the same object, hidden for a while:	Pode ser o mesmo objeto, oculto por algum tempo:
+	Join Objects	Unir objetos
+	Motion on the picture: the movement of the camera is included.	Movimento na imagem: o movimento da câmera está incluído.
+	Too many objects to compare with each other. Analyze fewer at once.	Há objetos demais para comparar entre si. Analise menos de cada vez.
+	Analyze the tracked objects to see results here.	Analise os objetos rastreados para ver os resultados aqui.
+	Nothing was found.	Nada foi encontrado.
+	{shown} of {total} results	{shown} de {total} resultados
+	Analyze Tracked Objects	Analisar objetos rastreados
+	Spatial Analysis Results	Resultados da análise espacial
+	Apply Spatial Findings	Aplicar resultados espaciais
+	Add Spatial Markers	Adicionar marcadores espaciais
+# VVC-07d: the restricted codecs package in Settings ▸ Media Backends (CFA4-VVC-PLAN-001, 14.1)
+	H.266/VVC decoding (VVdeC)	Decodificação H.266/VVC (VVdeC)
+	H.266/VVC decoding (separate process)	Decodificação H.266/VVC (processo separado)
+	The installed restricted codecs package ({extras}) does not match CFA4 ({base}). Update both together: {command}	O pacote de codecs restritos instalado ({extras}) não corresponde ao CFA4 ({base}). Atualize os dois juntos: {command}
+	Narration script	Roteiro da narração
+	Plan delivery	Planejar a locução
+	Phrase	Trecho
+	Length scale	Fator de duração
+	Pause in milliseconds	Pausa (ms)
+	Pronunciations, one per line: written = spoken	Pronúncias, uma por linha: escrito = falado
+	Target length (seconds)	Duração desejada (segundos)
+	Fit length	Ajustar duração
+	Save take	Salvar tomada
+	Send to Text to Speech	Enviar para Texto para fala
+	The length fits	A duração está certa
+	Tempo adjusted to the length	Ritmo ajustado à duração
+	A shorter text is needed	É preciso um texto mais curto
+	A longer text is needed	É preciso um texto mais longo
+	Length scale and pause must be numbers	O fator de duração e a pausa devem ser números
+	{verdict}: {seconds} seconds	{verdict}: {seconds} s
+	Saved take {n}	Tomada {n}
+	Sign language video is on channel 15 with the SLVS label, a valid block header and the Sign Language Video metadata of the composition (RDD 52 section 10.3.3 and Annex A, ISDCF Doc 13)	O vídeo em língua de sinais está no canal 15 com o rótulo SLVS, um cabeçalho de bloco válido e os metadados Sign Language Video da composição (RDD 52 seção 10.3.3 e anexo A, ISDCF Doc 13)
+	3D Reconstruction	Reconstrução 3D
+	Check Dataset…	Verificar conjunto de dados…
+	Choose the folder of a COLMAP dataset.	Escolha a pasta de um conjunto de dados COLMAP.
+	Starting a reconstruction is not available yet.	Ainda não é possível iniciar uma reconstrução.
+	Import Result…	Importar resultado…
+	There are no reconstructions in this project.	Não há reconstruções neste projeto.
+	There is no 3D preview yet.	Ainda não há pré-visualização 3D.
+	COLMAP dataset folder	Pasta do conjunto de dados COLMAP
+	Reconstruction result folder	Pasta do resultado da reconstrução
+	{images} images, {cameras} cameras, {points} points	{images} imagens, {cameras} câmeras, {points} pontos
+	Expected time: not measured	Tempo previsto: não medido
+	Gaussian points: {n}	Pontos gaussianos: {n}
+	Files are missing	Faltam arquivos
+	The size of the scene is not known.	O tamanho da cena não é conhecido.
+	Check Reconstruction Dataset	Verificar conjunto de dados de reconstrução
+	Import Reconstruction	Importar reconstrução
+	List Reconstructions	Listar reconstruções
+# CFA4-FFMPEG-9.1-001 P7 (R15): the texts of the launcher entries, the software-centre metadata and the polkit prompt (packaging/linux/l10n_entries.py)
+	Video Editor	Editor de vídeo
+	Linux video editor under development	Editor de vídeo para Linux em desenvolvimento
+	video;editor;film;timeline;color;grading;nle;	vídeo;editor;filme;linha do tempo;cor;correção;nle;
+	short;vertical;reels;shorts;tiktok;clip;video;	curto;vertical;reels;shorts;tiktok;clipe;vídeo;
+	video;video editor;timeline;color grading;nle;	vídeo;editor de vídeo;linha do tempo;correção de cor;nle;
+	CFA4 is a native video editor under development for Ubuntu 26.04 on AMD64 systems. It provides a timeline editing interface, local media import and export, and tools for working with picture and sound. The application is developed separately from its upstream parent, and this development build is not yet approved for general release.	O CFA4 é um editor de vídeo nativo em desenvolvimento para o Ubuntu 26.04 em sistemas AMD64. Ele oferece uma interface de edição com linha do tempo, importação e exportação local de mídia e ferramentas para trabalhar com imagem e som. O aplicativo é desenvolvido separadamente do projeto de origem, e esta versão de desenvolvimento ainda não foi aprovada para lançamento geral.
+	Change system settings for CFA4 (GPU access, VA-API drivers, the udev rule of control surface decks, optional encrypted secret vault, the PostgreSQL server of the task queue and the AI features)	Alterar as configurações do sistema para o CFA4 (acesso à GPU, drivers VA-API, a regra udev das superfícies de controle, o cofre criptografado opcional de segredos, o servidor PostgreSQL da fila de tarefas e os recursos de IA)
+	CFA4 needs your password to apply the change you approved	O CFA4 precisa da sua senha para aplicar a alteração que você aprovou
+	CFA4 Quick Clip	CFA4 Clipe rápido
+# CFA4-VFX-001 E5a: particle air resistance (machine translation, not reviewed by a native speaker)
+	Air Resistance	Resistência do ar
+	Check narration	Verificar narração
+	The sequence has no narration clips	A sequência não tem clipes de narração
+	Narration {n}	Narração {n}
+	Partly	Em parte
+	Differs	Diverge
+	Cannot be checked	Não é possível verificar
+	Captions and speech	Legendas e fala
+	Speech length	Duração da fala
+	Protected content in the audio	Conteúdo protegido no áudio
+	Character voice	Voz do personagem
+	Audio and picture offset	Defasagem entre áudio e imagem
+	The voice gave no word times	A voz não informou os tempos das palavras
+	There are no captions over the narration	Não há legendas sobre a narração
+	The captions and the speech say different words	As legendas e a fala dizem palavras diferentes
+	A caption starts more than 200 ms from its speech	Uma legenda começa a mais de 200 ms da fala
+	The captions follow the speech	As legendas acompanham a fala
+	The speech is within 5% of the target length	A fala está a menos de 5% da duração desejada
+	The speech misses the target length by more than 5%	A fala difere mais de 5% da duração desejada
+	No target length was given	Nenhuma duração desejada informada
+	The narration audio has no transcript	O áudio da narração não tem transcrição
+	Some protected content was not recognised in the audio	Parte do conteúdo protegido não foi reconhecida no áudio
+	The protected content is recognised in the audio	O conteúdo protegido é reconhecido no áudio
+	There are no character voice profiles	Não há perfis de voz de personagens
+	Audio and picture offset needs a person to review it	A defasagem entre áudio e imagem precisa de revisão humana
+	Explanation	Explicação
 	Use embedded ICC color profiles in still images	Usar os perfis de cor ICC incorporados nas imagens estáticas
 	ICC profile: {profile}	Perfil ICC: {profile}
 	ICC profile: damaged or unsupported, shown as sRGB	Perfil ICC: danificado ou não compatível, exibido como sRGB

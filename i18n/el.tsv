@@ -7035,6 +7035,15 @@ export.summary	Low	χαμηλή
 	Check error	Σφάλμα ελέγχου
 	The report was saved.	Η αναφορά αποθηκεύτηκε.
 	Bank {bank} of {banks}	Τράπεζα {bank} από {banks}
+	Show the timecode on the device display	Εμφάνιση του timecode στην οθόνη της συσκευής
+	This profile does not say how to show a timecode, so the switch has no effect.	Αυτό το προφίλ δεν ορίζει πώς εμφανίζεται το timecode, οπότε ο διακόπτης δεν έχει αποτέλεσμα.
+	The template must start with F0, end with F7 and contain exactly one TC marker.	Το πρότυπο πρέπει να αρχίζει με F0, να τελειώνει με F7 και να περιέχει ακριβώς έναν δείκτη TC.
+	Digits	Ψηφία
+	OSC remote control	Τηλεχειρισμός OSC
+	Allow other computers	Να επιτρέπονται άλλοι υπολογιστές
+	Allowed senders (one IP address per line)	Επιτρεπόμενοι αποστολείς (μία διεύθυνση IP ανά γραμμή)
+	Other computers can control CFA4 only from the addresses listed here. Leave it off unless you trust your network.	Άλλοι υπολογιστές μπορούν να ελέγχουν το CFA4 μόνο από τις διευθύνσεις της λίστας. Αφήστε το απενεργοποιημένο αν δεν εμπιστεύεστε το δίκτυό σας.
+	OSC on {address}: {messages} messages, {rejected} rejected, {malformed} malformed	OSC στο {address}: {messages} μηνύματα, {rejected} απορρίφθηκαν, {malformed} κατεστραμμένα
 	This codec cannot go into the chosen container.	Αυτός ο κωδικοποιητής δεν μπορεί να μπει στο επιλεγμένο κοντέινερ.
 	This container is not supported for copying.	Αυτό το κοντέινερ δεν υποστηρίζεται για αντιγραφή.
 	This cut point cannot be copied without re-encoding.	Αυτό το σημείο κοπής δεν μπορεί να αντιγραφεί χωρίς επανακωδικοποίηση.
@@ -7109,6 +7118,7 @@ export.summary	Low	χαμηλή
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Οι κάμερες και οι κάρτες σύλληψης που αναφέρει το σύστημα, και οι συνδεδεμένες κάρτες καμερών. Το CFA4 δεν εγγράφει τίποτα εδώ.
 	Build Explainer Video	Δημιουργία επεξηγηματικού βίντεο
 	Update Explainer Video	Ενημέρωση επεξηγηματικού βίντεο
+	Cancel Explainer Video	Ακύρωση επεξηγηματικού βίντεο
 	Explainer Build	Δημιουργία επεξηγηματικού βίντεο
 	Explainer Update	Ενημέρωση επεξηγηματικού βίντεο
 	Explainer Script	Σενάριο επεξηγηματικού βίντεο
@@ -7277,6 +7287,18 @@ export.summary	Low	χαμηλή
 	Instrument files	Αρχεία οργάνων
 	PDF saved: {path}	Το PDF αποθηκεύτηκε: {path}
 	Could not write the PDF file.	Δεν ήταν δυνατή η εγγραφή του αρχείου PDF.
+	Time (s)	Χρόνος (s)
+	Musical Note	Μουσική νότα
+	Key Velocity	Ένταση κρούσης
+	Controller	Ελεγκτής
+	Pitch Bend	Κάμψη τόνου
+	Aftertouch	Πίεση μετά την κρούση
+	Controller number	Αριθμός ελεγκτή
+	Delete Event	Διαγραφή συμβάντος
+	Humanize	Εξανθρωπισμός
+	Event List	Λίστα συμβάντων
+	Record MIDI	Εγγραφή MIDI
+	Stop Recording	Διακοπή εγγραφής
 	Bar number	Αριθμός μέτρου
 	Beat number	Αριθμός χτύπου
 	Add at Playhead	Προσθήκη στην κεφαλή αναπαραγωγής
@@ -7330,15 +7352,10 @@ export.summary	Low	χαμηλή
 	Leaves	Εξέρχεται
 	Stays	Παραμένει
 	Crosses	Διασχίζει
-	Draw a zone or a line, then analyze the tracked objects.	Σχεδιάστε μια ζώνη ή γραμμή και μετά αναλύστε τα παρακολουθούμενα αντικείμενα.
 	The sequence changed since this analysis. Analyze again.	Η ακολουθία άλλαξε μετά από αυτή την ανάλυση. Αναλύστε ξανά.
-	No object reached a zone or a line.	Κανένα αντικείμενο δεν έφτασε σε ζώνη ή γραμμή.
-	{shown} of {total} events	{shown} από {total} συμβάντα
 	Set Zone	Ορισμός ζώνης
 	Remove Zone	Αφαίρεση ζώνης
 	List Zones	Λίστα ζωνών
-	Analyze Zones	Ανάλυση ζωνών
-	Zone Analysis Results	Αποτελέσματα ανάλυσης ζωνών
 	Set Spatial Overlay	Ορισμός χωρικής επικάλυψης
 	Add Zone	Προσθήκη ζώνης
 	Change Zone	Αλλαγή ζώνης
@@ -7348,6 +7365,112 @@ export.summary	Low	χαμηλή
 	HDR Vivid Analysis	Ανάλυση HDR Vivid
 	Sidecar file:	Συνοδευτικό αρχείο:
 	Frames to average:	Καρέ για μέσο όρο:
+	An HDR picture track file and its composition signal HDR the same way (DCI HDR Addendum 1.2.2 section 7.2)	Ένα αρχείο εικόνας HDR και η σύνθεσή του σηματοδοτούν το HDR με τον ίδιο τρόπο (DCI HDR Addendum 1.2.2, ενότητα 7.2)
+	An HDR picture keeps the edit rates, size and codestream sizes of the DCI HDR Addendum 1.2.2 (tables 2, 3 and 5)	Μια εικόνα HDR τηρεί τους ρυθμούς καρέ, το μέγεθος και τα μεγέθη ροών κώδικα του DCI HDR Addendum 1.2.2 (πίνακες 2, 3 και 5)
+	A P-HFR picture track file (ISDCF 2012) is recognised and its rates are checked; it is not written	Ένα αρχείο εικόνας P-HFR (ISDCF 2012) αναγνωρίζεται και οι ρυθμοί του ελέγχονται· δεν γράφεται
+	Relations	Σχέσεις
+	Trajectories	Τροχιές
+	Appears	Εμφανίζεται
+	Disappears	Εξαφανίζεται
+	Stops	Σταματά
+	Gets closer to	Πλησιάζει προς
+	Stands still	Στέκεται ακίνητο
+	Moves steadily	Κινείται σταθερά
+	Speeds up	Επιταχύνει
+	Slows down	Επιβραδύνει
+	Turns	Στρίβει
+	Left of	Αριστερά από
+	Right of	Δεξιά από
+	Overlaps	Επικαλύπτει
+	Moves away from	Απομακρύνεται από
+	Add Markers	Προσθήκη δεικτών
+	These may be the same object, hidden for a while:	Ίσως είναι το ίδιο αντικείμενο που ήταν κρυμμένο για λίγο:
+	Join Objects	Ένωση αντικειμένων
+	Motion on the picture: the movement of the camera is included.	Κίνηση στην εικόνα: περιλαμβάνεται και η κίνηση της κάμερας.
+	Too many objects to compare with each other. Analyze fewer at once.	Πάρα πολλά αντικείμενα για σύγκριση. Αναλύστε λιγότερα κάθε φορά.
+	Analyze the tracked objects to see results here.	Αναλύστε τα παρακολουθούμενα αντικείμενα για να δείτε εδώ αποτελέσματα.
+	Nothing was found.	Δεν βρέθηκε τίποτα.
+	{shown} of {total} results	{shown} από {total} αποτελέσματα
+	Analyze Tracked Objects	Ανάλυση παρακολουθούμενων αντικειμένων
+	Spatial Analysis Results	Αποτελέσματα χωρικής ανάλυσης
+	Apply Spatial Findings	Εφαρμογή χωρικών αποτελεσμάτων
+	Add Spatial Markers	Προσθήκη χωρικών δεικτών
+# VVC-07d: the restricted codecs package in Settings ▸ Media Backends (CFA4-VVC-PLAN-001, 14.1)
+	H.266/VVC decoding (VVdeC)	Αποκωδικοποίηση H.266/VVC (VVdeC)
+	H.266/VVC decoding (separate process)	Αποκωδικοποίηση H.266/VVC (ξεχωριστή διεργασία)
+	The installed restricted codecs package ({extras}) does not match CFA4 ({base}). Update both together: {command}	Το εγκατεστημένο πακέτο περιορισμένων codecs ({extras}) δεν ταιριάζει με το CFA4 ({base}). Ενημερώστε και τα δύο μαζί: {command}
+	Narration script	Κείμενο αφήγησης
+	Plan delivery	Σχεδίαση εκφοράς
+	Phrase	Φράση
+	Length scale	Συντελεστής διάρκειας
+	Pause in milliseconds	Παύση (ms)
+	Pronunciations, one per line: written = spoken	Προφορές, μία ανά γραμμή: γραπτό = προφορικό
+	Target length (seconds)	Διάρκεια-στόχος (δευτερόλεπτα)
+	Fit length	Προσαρμογή διάρκειας
+	Save take	Αποθήκευση λήψης
+	Send to Text to Speech	Αποστολή στο Κείμενο σε ομιλία
+	The length fits	Η διάρκεια ταιριάζει
+	Tempo adjusted to the length	Ο ρυθμός προσαρμόστηκε στη διάρκεια
+	A shorter text is needed	Χρειάζεται συντομότερο κείμενο
+	A longer text is needed	Χρειάζεται μεγαλύτερο κείμενο
+	Length scale and pause must be numbers	Ο συντελεστής διάρκειας και η παύση πρέπει να είναι αριθμοί
+	{verdict}: {seconds} seconds	{verdict}: {seconds} s
+	Saved take {n}	Λήψη {n}
+	Sign language video is on channel 15 with the SLVS label, a valid block header and the Sign Language Video metadata of the composition (RDD 52 section 10.3.3 and Annex A, ISDCF Doc 13)	Το βίντεο νοηματικής γλώσσας βρίσκεται στο κανάλι 15 με την ετικέτα SLVS, έγκυρη κεφαλίδα μπλοκ και τα μεταδεδομένα Sign Language Video της σύνθεσης (RDD 52 ενότητα 10.3.3 και παράρτημα A, ISDCF Doc 13)
+	3D Reconstruction	Τρισδιάστατη ανακατασκευή
+	Check Dataset…	Έλεγχος συνόλου δεδομένων…
+	Choose the folder of a COLMAP dataset.	Επιλέξτε τον φάκελο ενός συνόλου δεδομένων COLMAP.
+	Starting a reconstruction is not available yet.	Η έναρξη ανακατασκευής δεν είναι ακόμη διαθέσιμη.
+	Import Result…	Εισαγωγή αποτελέσματος…
+	There are no reconstructions in this project.	Δεν υπάρχουν ανακατασκευές σε αυτό το έργο.
+	There is no 3D preview yet.	Δεν υπάρχει ακόμη τρισδιάστατη προεπισκόπηση.
+	COLMAP dataset folder	Φάκελος συνόλου δεδομένων COLMAP
+	Reconstruction result folder	Φάκελος αποτελέσματος ανακατασκευής
+	{images} images, {cameras} cameras, {points} points	{images} εικόνες, {cameras} κάμερες, {points} σημεία
+	Expected time: not measured	Αναμενόμενος χρόνος: δεν έχει μετρηθεί
+	Gaussian points: {n}	Σημεία Gauss: {n}
+	Files are missing	Λείπουν αρχεία
+	The size of the scene is not known.	Το μέγεθος της σκηνής δεν είναι γνωστό.
+	Check Reconstruction Dataset	Έλεγχος συνόλου δεδομένων ανακατασκευής
+	Import Reconstruction	Εισαγωγή ανακατασκευής
+	List Reconstructions	Λίστα ανακατασκευών
+# CFA4-FFMPEG-9.1-001 P7 (R15): the texts of the launcher entries, the software-centre metadata and the polkit prompt (packaging/linux/l10n_entries.py)
+	Video Editor	Επεξεργασία βίντεο
+	Linux video editor under development	Πρόγραμμα επεξεργασίας βίντεο για Linux υπό ανάπτυξη
+	video;editor;film;timeline;color;grading;nle;	βίντεο;επεξεργασία;ταινία;χρονοδιάγραμμα;χρώμα;διόρθωση;nle;
+	short;vertical;reels;shorts;tiktok;clip;video;	σύντομο;κάθετο;reels;shorts;tiktok;κλιπ;βίντεο;
+	video;video editor;timeline;color grading;nle;	βίντεο;επεξεργασία βίντεο;χρονοδιάγραμμα;διόρθωση χρώματος;nle;
+	CFA4 is a native video editor under development for Ubuntu 26.04 on AMD64 systems. It provides a timeline editing interface, local media import and export, and tools for working with picture and sound. The application is developed separately from its upstream parent, and this development build is not yet approved for general release.	Το CFA4 είναι ένα εγγενές πρόγραμμα επεξεργασίας βίντεο υπό ανάπτυξη για το Ubuntu 26.04 σε συστήματα AMD64. Παρέχει διεπαφή montage με χρονοδιάγραμμα, τοπική εισαγωγή και εξαγωγή πολυμέσων και εργαλεία για εικόνα και ήχο. Η εφαρμογή αναπτύσσεται ξεχωριστά από το αρχικό της έργο και αυτή η έκδοση ανάπτυξης δεν έχει ακόμη εγκριθεί για γενική κυκλοφορία.
+	Change system settings for CFA4 (GPU access, VA-API drivers, the udev rule of control surface decks, optional encrypted secret vault, the PostgreSQL server of the task queue and the AI features)	Αλλαγή των ρυθμίσεων συστήματος για το CFA4 (πρόσβαση στη GPU, προγράμματα οδήγησης VA-API, ο κανόνας udev των πάνελ ελέγχου, προαιρετικό κρυπτογραφημένο χρηματοκιβώτιο μυστικών, ο διακομιστής PostgreSQL της ουράς εργασιών και οι λειτουργίες τεχνητής νοημοσύνης)
+	CFA4 needs your password to apply the change you approved	Το CFA4 χρειάζεται τον κωδικό πρόσβασής σας για να εφαρμόσει την αλλαγή που εγκρίνατε
+	CFA4 Quick Clip	CFA4 Γρήγορο κλιπ
+# CFA4-VFX-001 E5a: particle air resistance (machine translation, not reviewed by a native speaker)
+	Air Resistance	Αντίσταση αέρα
+	Check narration	Έλεγχος αφήγησης
+	The sequence has no narration clips	Η ακολουθία δεν έχει κλιπ αφήγησης
+	Narration {n}	Αφήγηση {n}
+	Partly	Εν μέρει
+	Differs	Διαφέρει
+	Cannot be checked	Δεν μπορεί να ελεγχθεί
+	Captions and speech	Υπότιτλοι και ομιλία
+	Speech length	Διάρκεια ομιλίας
+	Protected content in the audio	Προστατευμένο περιεχόμενο στον ήχο
+	Character voice	Φωνή χαρακτήρα
+	Audio and picture offset	Απόκλιση ήχου και εικόνας
+	The voice gave no word times	Η φωνή δεν έδωσε χρόνους λέξεων
+	There are no captions over the narration	Δεν υπάρχουν υπότιτλοι πάνω από την αφήγηση
+	The captions and the speech say different words	Οι υπότιτλοι και η ομιλία λένε διαφορετικές λέξεις
+	A caption starts more than 200 ms from its speech	Ένας υπότιτλος ξεκινά πάνω από 200 ms μακριά από την ομιλία του
+	The captions follow the speech	Οι υπότιτλοι ακολουθούν την ομιλία
+	The speech is within 5% of the target length	Η ομιλία απέχει έως 5% από τη διάρκεια-στόχο
+	The speech misses the target length by more than 5%	Η ομιλία απέχει πάνω από 5% από τη διάρκεια-στόχο
+	No target length was given	Δεν δόθηκε διάρκεια-στόχος
+	The narration audio has no transcript	Ο ήχος της αφήγησης δεν έχει απομαγνητοφώνηση
+	Some protected content was not recognised in the audio	Μέρος του προστατευμένου περιεχομένου δεν αναγνωρίστηκε στον ήχο
+	The protected content is recognised in the audio	Το προστατευμένο περιεχόμενο αναγνωρίζεται στον ήχο
+	There are no character voice profiles	Δεν υπάρχουν φωνητικά προφίλ χαρακτήρων
+	Audio and picture offset needs a person to review it	Την απόκλιση ήχου και εικόνας πρέπει να την ελέγξει άνθρωπος
+	Explanation	Εξήγηση
 	Use embedded ICC color profiles in still images	Χρήση των ενσωματωμένων προφίλ χρώματος ICC στις στατικές εικόνες
 	ICC profile: {profile}	Προφίλ ICC: {profile}
 	ICC profile: damaged or unsupported, shown as sRGB	Προφίλ ICC: κατεστραμμένο ή μη υποστηριζόμενο, εμφανίζεται ως sRGB

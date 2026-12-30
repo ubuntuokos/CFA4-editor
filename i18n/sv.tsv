@@ -7035,6 +7035,15 @@ export.summary	Low	låg
 	Check error	Kontrollfel
 	The report was saved.	Rapporten har sparats.
 	Bank {bank} of {banks}	Bank {bank} av {banks}
+	Show the timecode on the device display	Visa tidskoden på enhetens display
+	This profile does not say how to show a timecode, so the switch has no effect.	Den här profilen anger inte hur en tidskod visas, så reglaget har ingen effekt.
+	The template must start with F0, end with F7 and contain exactly one TC marker.	Mallen måste börja med F0, sluta med F7 och innehålla exakt en TC-markör.
+	Digits	Siffror
+	OSC remote control	OSC-fjärrstyrning
+	Allow other computers	Tillåt andra datorer
+	Allowed senders (one IP address per line)	Tillåtna avsändare (en IP-adress per rad)
+	Other computers can control CFA4 only from the addresses listed here. Leave it off unless you trust your network.	Andra datorer kan styra CFA4 endast från adresserna i listan. Lämna det avstängt om du inte litar på ditt nätverk.
+	OSC on {address}: {messages} messages, {rejected} rejected, {malformed} malformed	OSC på {address}: {messages} meddelanden, {rejected} avvisade, {malformed} skadade
 	This codec cannot go into the chosen container.	Den här kodeken kan inte läggas i den valda behållaren.
 	This container is not supported for copying.	Den här behållaren stöds inte för kopiering.
 	This cut point cannot be copied without re-encoding.	Den här klippunkten kan inte kopieras utan omkodning.
@@ -7109,6 +7118,7 @@ export.summary	Low	låg
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	De kameror och capturekort som systemet rapporterar och anslutna kamerakort. CFA4 spelar inte in något här.
 	Build Explainer Video	Bygg förklaringsvideo
 	Update Explainer Video	Uppdatera förklaringsvideo
+	Cancel Explainer Video	Avbryt förklaringsvideo
 	Explainer Build	Bygge av förklaringsvideo
 	Explainer Update	Uppdatering av förklaringsvideo
 	Explainer Script	Manus till förklaringsvideo
@@ -7277,6 +7287,18 @@ export.summary	Low	låg
 	Instrument files	Instrumentfiler
 	PDF saved: {path}	PDF sparad: {path}
 	Could not write the PDF file.	PDF-filen kunde inte skrivas.
+	Time (s)	Tid (s)
+	Musical Note	Not
+	Key Velocity	Anslagsstyrka
+	Controller	Reglage
+	Pitch Bend	Tonhöjdsböjning
+	Aftertouch	Eftertryck
+	Controller number	Kontrollnummer
+	Delete Event	Ta bort händelse
+	Humanize	Förmänskliga
+	Event List	Händelselista
+	Record MIDI	Spela in MIDI
+	Stop Recording	Stoppa inspelningen
 	Bar number	Taktnummer
 	Beat number	Slagnummer
 	Add at Playhead	Lägg till vid spelhuvudet
@@ -7330,15 +7352,10 @@ export.summary	Low	låg
 	Leaves	Går ut
 	Stays	Stannar
 	Crosses	Korsar
-	Draw a zone or a line, then analyze the tracked objects.	Rita en zon eller en linje och analysera sedan de spårade objekten.
 	The sequence changed since this analysis. Analyze again.	Sekvensen har ändrats sedan analysen. Analysera igen.
-	No object reached a zone or a line.	Inget objekt nådde en zon eller en linje.
-	{shown} of {total} events	{shown} av {total} händelser
 	Set Zone	Ställ in zon
 	Remove Zone	Ta bort zon
 	List Zones	Lista zoner
-	Analyze Zones	Analysera zoner
-	Zone Analysis Results	Resultat av zonanalys
 	Set Spatial Overlay	Ställ in rumsligt överlägg
 	Add Zone	Lägg till zon
 	Change Zone	Ändra zon
@@ -7348,6 +7365,112 @@ export.summary	Low	låg
 	HDR Vivid Analysis	HDR Vivid-analys
 	Sidecar file:	Följefil:
 	Frames to average:	Bildrutor att medelvärdesbilda:
+	An HDR picture track file and its composition signal HDR the same way (DCI HDR Addendum 1.2.2 section 7.2)	En HDR-bildspårsfil och dess komposition signalerar HDR på samma sätt (DCI HDR Addendum 1.2.2, avsnitt 7.2)
+	An HDR picture keeps the edit rates, size and codestream sizes of the DCI HDR Addendum 1.2.2 (tables 2, 3 and 5)	En HDR-bild håller bildfrekvenserna, storleken och kodströmsstorlekarna i DCI HDR Addendum 1.2.2 (tabell 2, 3 och 5)
+	A P-HFR picture track file (ISDCF 2012) is recognised and its rates are checked; it is not written	En P-HFR-bildspårsfil (ISDCF 2012) känns igen och dess frekvenser kontrolleras; den skrivs inte
+	Relations	Relationer
+	Trajectories	Rörelsebanor
+	Appears	Dyker upp
+	Disappears	Försvinner
+	Stops	Stannar
+	Gets closer to	Närmar sig
+	Stands still	Står stilla
+	Moves steadily	Rör sig jämnt
+	Speeds up	Ökar farten
+	Slows down	Saktar in
+	Turns	Svänger
+	Left of	Till vänster om
+	Right of	Till höger om
+	Overlaps	Överlappar
+	Moves away from	Avlägsnar sig från
+	Add Markers	Lägg till markörer
+	These may be the same object, hidden for a while:	Det kan vara samma objekt som var dolt en stund:
+	Join Objects	Slå ihop objekt
+	Motion on the picture: the movement of the camera is included.	Rörelse i bilden: kamerans rörelse är inräknad.
+	Too many objects to compare with each other. Analyze fewer at once.	För många objekt att jämföra med varandra. Analysera färre åt gången.
+	Analyze the tracked objects to see results here.	Analysera de spårade objekten för att se resultat här.
+	Nothing was found.	Inget hittades.
+	{shown} of {total} results	{shown} av {total} resultat
+	Analyze Tracked Objects	Analysera spårade objekt
+	Spatial Analysis Results	Resultat av rumslig analys
+	Apply Spatial Findings	Tillämpa rumsliga resultat
+	Add Spatial Markers	Lägg till rumsliga markörer
+# VVC-07d: the restricted codecs package in Settings ▸ Media Backends (CFA4-VVC-PLAN-001, 14.1)
+	H.266/VVC decoding (VVdeC)	H.266/VVC-avkodning (VVdeC)
+	H.266/VVC decoding (separate process)	H.266/VVC-avkodning (separat process)
+	The installed restricted codecs package ({extras}) does not match CFA4 ({base}). Update both together: {command}	Det installerade paketet med begränsade codecs ({extras}) matchar inte CFA4 ({base}). Uppdatera båda tillsammans: {command}
+	Narration script	Berättarmanus
+	Plan delivery	Planera framförandet
+	Phrase	Fras
+	Length scale	Längdfaktor
+	Pause in milliseconds	Paus (ms)
+	Pronunciations, one per line: written = spoken	Uttal, ett per rad: skrivet = uttalat
+	Target length (seconds)	Mållängd (sekunder)
+	Fit length	Anpassa längden
+	Save take	Spara tagning
+	Send to Text to Speech	Skicka till Text till tal
+	The length fits	Längden stämmer
+	Tempo adjusted to the length	Tempot anpassat till längden
+	A shorter text is needed	En kortare text behövs
+	A longer text is needed	En längre text behövs
+	Length scale and pause must be numbers	Längdfaktor och paus måste vara tal
+	{verdict}: {seconds} seconds	{verdict}: {seconds} s
+	Saved take {n}	Tagning {n}
+	Sign language video is on channel 15 with the SLVS label, a valid block header and the Sign Language Video metadata of the composition (RDD 52 section 10.3.3 and Annex A, ISDCF Doc 13)	Teckenspråksvideo ligger på kanal 15 med SLVS-etiketten, ett giltigt blockhuvud och kompositionens metadata Sign Language Video (RDD 52 avsnitt 10.3.3 och bilaga A, ISDCF Doc 13)
+	3D Reconstruction	3D-rekonstruktion
+	Check Dataset…	Kontrollera datauppsättning…
+	Choose the folder of a COLMAP dataset.	Välj mappen för en COLMAP-datauppsättning.
+	Starting a reconstruction is not available yet.	Det går ännu inte att starta en rekonstruktion.
+	Import Result…	Importera resultat…
+	There are no reconstructions in this project.	Det finns inga rekonstruktioner i det här projektet.
+	There is no 3D preview yet.	Det finns ingen 3D-förhandsvisning ännu.
+	COLMAP dataset folder	Mapp för COLMAP-datauppsättning
+	Reconstruction result folder	Mapp med rekonstruktionsresultat
+	{images} images, {cameras} cameras, {points} points	{images} bilder, {cameras} kameror, {points} punkter
+	Expected time: not measured	Förväntad tid: inte uppmätt
+	Gaussian points: {n}	Gausspunkter: {n}
+	Files are missing	Filer saknas
+	The size of the scene is not known.	Scenens storlek är inte känd.
+	Check Reconstruction Dataset	Kontrollera datauppsättning för rekonstruktion
+	Import Reconstruction	Importera rekonstruktion
+	List Reconstructions	Lista rekonstruktioner
+# CFA4-FFMPEG-9.1-001 P7 (R15): the texts of the launcher entries, the software-centre metadata and the polkit prompt (packaging/linux/l10n_entries.py)
+	Video Editor	Videoredigerare
+	Linux video editor under development	Videoredigerare för Linux under utveckling
+	video;editor;film;timeline;color;grading;nle;	video;redigerare;film;tidslinje;färg;färgkorrigering;nle;
+	short;vertical;reels;shorts;tiktok;clip;video;	kort;stående;reels;shorts;tiktok;klipp;video;
+	video;video editor;timeline;color grading;nle;	video;videoredigerare;tidslinje;färgkorrigering;nle;
+	CFA4 is a native video editor under development for Ubuntu 26.04 on AMD64 systems. It provides a timeline editing interface, local media import and export, and tools for working with picture and sound. The application is developed separately from its upstream parent, and this development build is not yet approved for general release.	CFA4 är en inbyggd videoredigerare under utveckling för Ubuntu 26.04 på AMD64-system. Den har ett redigeringsgränssnitt med tidslinje, lokal import och export av media och verktyg för bild och ljud. Programmet utvecklas separat från sitt ursprungsprojekt, och den här utvecklingsversionen är ännu inte godkänd för allmän utgivning.
+	Change system settings for CFA4 (GPU access, VA-API drivers, the udev rule of control surface decks, optional encrypted secret vault, the PostgreSQL server of the task queue and the AI features)	Ändra systeminställningar för CFA4 (GPU-åtkomst, VA-API-drivrutiner, udev-regeln för kontrollpaneler, valfritt krypterat hemlighetsvalv, PostgreSQL-servern för uppgiftskön och AI-funktionerna)
+	CFA4 needs your password to apply the change you approved	CFA4 behöver ditt lösenord för att genomföra ändringen du har godkänt
+	CFA4 Quick Clip	CFA4 Snabbklipp
+# CFA4-VFX-001 E5a: particle air resistance (machine translation, not reviewed by a native speaker)
+	Air Resistance	Luftmotstånd
+	Check narration	Kontrollera berättarrösten
+	The sequence has no narration clips	Sekvensen har inga berättarklipp
+	Narration {n}	Berättarklipp {n}
+	Partly	Delvis
+	Differs	Avviker
+	Cannot be checked	Kan inte kontrolleras
+	Captions and speech	Undertexter och tal
+	Speech length	Talets längd
+	Protected content in the audio	Skyddat innehåll i ljudet
+	Character voice	Rollfigurens röst
+	Audio and picture offset	Förskjutning mellan ljud och bild
+	The voice gave no word times	Rösten gav inga ordtider
+	There are no captions over the narration	Det finns inga undertexter över berättandet
+	The captions and the speech say different words	Undertexterna och talet säger olika ord
+	A caption starts more than 200 ms from its speech	En undertext börjar mer än 200 ms från sitt tal
+	The captions follow the speech	Undertexterna följer talet
+	The speech is within 5% of the target length	Talet ligger inom 5 % av mållängden
+	The speech misses the target length by more than 5%	Talet avviker mer än 5 % från mållängden
+	No target length was given	Ingen mållängd har angetts
+	The narration audio has no transcript	Berättarljudet har ingen transkription
+	Some protected content was not recognised in the audio	Visst skyddat innehåll kändes inte igen i ljudet
+	The protected content is recognised in the audio	Det skyddade innehållet känns igen i ljudet
+	There are no character voice profiles	Det finns inga röstprofiler för rollfigurer
+	Audio and picture offset needs a person to review it	Förskjutningen mellan ljud och bild måste bedömas av en människa
+	Explanation	Förklaring
 	Use embedded ICC color profiles in still images	Använd inbäddade ICC-färgprofiler i stillbilder
 	ICC profile: {profile}	ICC-profil: {profile}
 	ICC profile: damaged or unsupported, shown as sRGB	ICC-profil: skadad eller stöds inte, visas som sRGB

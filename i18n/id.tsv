@@ -7041,6 +7041,15 @@
 	Check error	Kesalahan pemeriksaan
 	The report was saved.	Laporan telah disimpan.
 	Bank {bank} of {banks}	Bank {bank} dari {banks}
+	Show the timecode on the device display	Tampilkan timecode di layar perangkat
+	This profile does not say how to show a timecode, so the switch has no effect.	Profil ini tidak menyebutkan cara menampilkan timecode, jadi sakelar ini tidak berpengaruh.
+	The template must start with F0, end with F7 and contain exactly one TC marker.	Templat harus diawali F0, diakhiri F7, dan berisi tepat satu penanda TC.
+	Digits	Digit
+	OSC remote control	Kendali jarak jauh OSC
+	Allow other computers	Izinkan komputer lain
+	Allowed senders (one IP address per line)	Pengirim yang diizinkan (satu alamat IP per baris)
+	Other computers can control CFA4 only from the addresses listed here. Leave it off unless you trust your network.	Komputer lain hanya dapat mengendalikan CFA4 dari alamat yang tercantum di sini. Biarkan nonaktif jika Anda tidak memercayai jaringan Anda.
+	OSC on {address}: {messages} messages, {rejected} rejected, {malformed} malformed	OSC di {address}: {messages} pesan, {rejected} ditolak, {malformed} rusak
 	This codec cannot go into the chosen container.	Kodek ini tidak dapat dimasukkan ke wadah yang dipilih.
 	This container is not supported for copying.	Wadah ini tidak didukung untuk penyalinan.
 	This cut point cannot be copied without re-encoding.	Titik potong ini tidak dapat disalin tanpa pengodean ulang.
@@ -7115,6 +7124,7 @@
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Kamera dan kartu tangkap yang dilaporkan sistem, serta kartu kamera yang tersambung. CFA4 tidak merekam apa pun di sini.
 	Build Explainer Video	Buat video penjelasan
 	Update Explainer Video	Perbarui video penjelasan
+	Cancel Explainer Video	Batalkan Video Penjelasan
 	Explainer Build	Pembuatan video penjelasan
 	Explainer Update	Pembaruan video penjelasan
 	Explainer Script	Naskah video penjelasan
@@ -7283,6 +7293,18 @@
 	Instrument files	Berkas instrumen
 	PDF saved: {path}	PDF disimpan: {path}
 	Could not write the PDF file.	Berkas PDF tidak dapat ditulis.
+	Time (s)	Waktu (dtk)
+	Musical Note	Not musik
+	Key Velocity	Kekuatan tekan
+	Controller	Pengontrol
+	Pitch Bend	Tekukan nada
+	Aftertouch	Tekanan lanjutan
+	Controller number	Nomor pengontrol
+	Delete Event	Hapus peristiwa
+	Humanize	Buat lebih manusiawi
+	Event List	Daftar peristiwa
+	Record MIDI	Rekam MIDI
+	Stop Recording	Hentikan perekaman
 	Bar number	Nomor birama
 	Beat number	Nomor ketukan
 	Add at Playhead	Tambahkan di kepala pemutar
@@ -7336,15 +7358,10 @@
 	Leaves	Keluar
 	Stays	Tinggal
 	Crosses	Melintas
-	Draw a zone or a line, then analyze the tracked objects.	Gambar zona atau garis, lalu analisis objek terlacak.
 	The sequence changed since this analysis. Analyze again.	Sekuens berubah sejak analisis ini. Analisis lagi.
-	No object reached a zone or a line.	Tidak ada objek yang mencapai zona atau garis.
-	{shown} of {total} events	{shown} dari {total} peristiwa
 	Set Zone	Atur Zona
 	Remove Zone	Hapus Zona
 	List Zones	Daftar Zona
-	Analyze Zones	Analisis Zona
-	Zone Analysis Results	Hasil Analisis Zona
 	Set Spatial Overlay	Atur Lapisan Spasial
 	Add Zone	Tambah Zona
 	Change Zone	Ubah Zona
@@ -7354,6 +7371,112 @@
 	HDR Vivid Analysis	Analisis HDR Vivid
 	Sidecar file:	Berkas pendamping:
 	Frames to average:	Jumlah bingkai rata-rata:
+	An HDR picture track file and its composition signal HDR the same way (DCI HDR Addendum 1.2.2 section 7.2)	Berkas trek gambar HDR dan komposisinya menandai HDR dengan cara yang sama (DCI HDR Addendum 1.2.2, bagian 7.2)
+	An HDR picture keeps the edit rates, size and codestream sizes of the DCI HDR Addendum 1.2.2 (tables 2, 3 and 5)	Gambar HDR memenuhi laju bingkai, ukuran, dan ukuran aliran kode dari DCI HDR Addendum 1.2.2 (tabel 2, 3 dan 5)
+	A P-HFR picture track file (ISDCF 2012) is recognised and its rates are checked; it is not written	Berkas trek gambar P-HFR (ISDCF 2012) dikenali dan lajunya diperiksa; tidak ditulis
+	Relations	Hubungan
+	Trajectories	Lintasan gerak
+	Appears	Muncul
+	Disappears	Menghilang
+	Stops	Berhenti
+	Gets closer to	Mendekati
+	Stands still	Diam di tempat
+	Moves steadily	Bergerak stabil
+	Speeds up	Makin cepat
+	Slows down	Makin lambat
+	Turns	Berbelok
+	Left of	Di kiri dari
+	Right of	Di kanan dari
+	Overlaps	Bertumpang tindih dengan
+	Moves away from	Menjauh dari
+	Add Markers	Tambahkan penanda
+	These may be the same object, hidden for a while:	Ini mungkin objek yang sama, tersembunyi beberapa saat:
+	Join Objects	Gabungkan objek
+	Motion on the picture: the movement of the camera is included.	Gerakan pada gambar: gerakan kamera ikut terhitung.
+	Too many objects to compare with each other. Analyze fewer at once.	Terlalu banyak objek untuk saling dibandingkan. Analisis lebih sedikit sekaligus.
+	Analyze the tracked objects to see results here.	Analisis objek yang dilacak untuk melihat hasilnya di sini.
+	Nothing was found.	Tidak ada yang ditemukan.
+	{shown} of {total} results	{shown} dari {total} hasil
+	Analyze Tracked Objects	Analisis objek yang dilacak
+	Spatial Analysis Results	Hasil analisis spasial
+	Apply Spatial Findings	Terapkan hasil spasial
+	Add Spatial Markers	Tambahkan penanda spasial
+# VVC-07d: the restricted codecs package in Settings ▸ Media Backends (CFA4-VVC-PLAN-001, 14.1)
+	H.266/VVC decoding (VVdeC)	Dekode H.266/VVC (VVdeC)
+	H.266/VVC decoding (separate process)	Dekode H.266/VVC (proses terpisah)
+	The installed restricted codecs package ({extras}) does not match CFA4 ({base}). Update both together: {command}	Paket codec terbatas yang terpasang ({extras}) tidak cocok dengan CFA4 ({base}). Perbarui keduanya bersamaan: {command}
+	Narration script	Naskah narasi
+	Plan delivery	Rencanakan pengucapan
+	Phrase	Frasa
+	Length scale	Skala durasi
+	Pause in milliseconds	Jeda (md)
+	Pronunciations, one per line: written = spoken	Pelafalan, satu per baris: tertulis = diucapkan
+	Target length (seconds)	Durasi target (detik)
+	Fit length	Sesuaikan durasi
+	Save take	Simpan take
+	Send to Text to Speech	Kirim ke Teks ke Ucapan
+	The length fits	Durasinya pas
+	Tempo adjusted to the length	Tempo disesuaikan dengan durasi
+	A shorter text is needed	Diperlukan teks yang lebih pendek
+	A longer text is needed	Diperlukan teks yang lebih panjang
+	Length scale and pause must be numbers	Skala durasi dan jeda harus berupa angka
+	{verdict}: {seconds} seconds	{verdict}: {seconds} dtk
+	Saved take {n}	Take {n}
+	Sign language video is on channel 15 with the SLVS label, a valid block header and the Sign Language Video metadata of the composition (RDD 52 section 10.3.3 and Annex A, ISDCF Doc 13)	Video bahasa isyarat ada di kanal 15 dengan label SLVS, header blok yang valid, dan metadata Sign Language Video dari komposisi (RDD 52 bagian 10.3.3 dan lampiran A, ISDCF Doc 13)
+	3D Reconstruction	Rekonstruksi 3D
+	Check Dataset…	Periksa Set Data…
+	Choose the folder of a COLMAP dataset.	Pilih folder set data COLMAP.
+	Starting a reconstruction is not available yet.	Memulai rekonstruksi belum tersedia.
+	Import Result…	Impor Hasil…
+	There are no reconstructions in this project.	Tidak ada rekonstruksi dalam proyek ini.
+	There is no 3D preview yet.	Belum ada pratinjau 3D.
+	COLMAP dataset folder	Folder set data COLMAP
+	Reconstruction result folder	Folder hasil rekonstruksi
+	{images} images, {cameras} cameras, {points} points	{images} gambar, {cameras} kamera, {points} titik
+	Expected time: not measured	Perkiraan waktu: belum diukur
+	Gaussian points: {n}	Titik Gauss: {n}
+	Files are missing	Berkas tidak ditemukan
+	The size of the scene is not known.	Ukuran adegan tidak diketahui.
+	Check Reconstruction Dataset	Periksa Set Data Rekonstruksi
+	Import Reconstruction	Impor Rekonstruksi
+	List Reconstructions	Daftar Rekonstruksi
+# CFA4-FFMPEG-9.1-001 P7 (R15): the texts of the launcher entries, the software-centre metadata and the polkit prompt (packaging/linux/l10n_entries.py)
+	Video Editor	Editor Video
+	Linux video editor under development	Editor video Linux dalam pengembangan
+	video;editor;film;timeline;color;grading;nle;	video;editor;film;lini masa;warna;grading;nle;
+	short;vertical;reels;shorts;tiktok;clip;video;	pendek;vertikal;reels;shorts;tiktok;klip;video;
+	video;video editor;timeline;color grading;nle;	video;editor video;lini masa;pewarnaan;nle;
+	CFA4 is a native video editor under development for Ubuntu 26.04 on AMD64 systems. It provides a timeline editing interface, local media import and export, and tools for working with picture and sound. The application is developed separately from its upstream parent, and this development build is not yet approved for general release.	CFA4 adalah editor video native yang sedang dikembangkan untuk Ubuntu 26.04 pada sistem AMD64. Aplikasi ini menyediakan antarmuka penyuntingan dengan lini masa, impor dan ekspor media lokal, serta alat untuk mengolah gambar dan suara. Aplikasi ini dikembangkan terpisah dari proyek asalnya, dan versi pengembangan ini belum disetujui untuk rilis umum.
+	Change system settings for CFA4 (GPU access, VA-API drivers, the udev rule of control surface decks, optional encrypted secret vault, the PostgreSQL server of the task queue and the AI features)	Mengubah pengaturan sistem untuk CFA4 (akses GPU, driver VA-API, aturan udev panel kontrol, brankas rahasia terenkripsi opsional, server PostgreSQL untuk antrean tugas, dan fitur AI)
+	CFA4 needs your password to apply the change you approved	CFA4 memerlukan kata sandi Anda untuk menerapkan perubahan yang Anda setujui
+	CFA4 Quick Clip	CFA4 Klip cepat
+# CFA4-VFX-001 E5a: particle air resistance (machine translation, not reviewed by a native speaker)
+	Air Resistance	Hambatan udara
+	Check narration	Periksa narasi
+	The sequence has no narration clips	Sekuens tidak memiliki klip narasi
+	Narration {n}	Narasi {n}
+	Partly	Sebagian
+	Differs	Berbeda
+	Cannot be checked	Tidak dapat diperiksa
+	Captions and speech	Takarir dan ucapan
+	Speech length	Durasi ucapan
+	Protected content in the audio	Konten terlindungi dalam audio
+	Character voice	Suara karakter
+	Audio and picture offset	Selisih audio dan gambar
+	The voice gave no word times	Suara tidak memberikan waktu kata
+	There are no captions over the narration	Tidak ada takarir di atas narasi
+	The captions and the speech say different words	Takarir dan ucapan berisi kata yang berbeda
+	A caption starts more than 200 ms from its speech	Sebuah takarir mulai lebih dari 200 md dari ucapannya
+	The captions follow the speech	Takarir mengikuti ucapan
+	The speech is within 5% of the target length	Ucapan berada dalam 5% dari durasi target
+	The speech misses the target length by more than 5%	Ucapan meleset lebih dari 5% dari durasi target
+	No target length was given	Durasi target tidak diberikan
+	The narration audio has no transcript	Audio narasi tidak memiliki transkrip
+	Some protected content was not recognised in the audio	Sebagian konten terlindungi tidak dikenali dalam audio
+	The protected content is recognised in the audio	Konten terlindungi dikenali dalam audio
+	There are no character voice profiles	Tidak ada profil suara karakter
+	Audio and picture offset needs a person to review it	Selisih audio dan gambar perlu ditinjau oleh orang
+	Explanation	Penjelasan
 	Use embedded ICC color profiles in still images	Gunakan profil warna ICC tertanam pada gambar diam
 	ICC profile: {profile}	Profil ICC: {profile}
 	ICC profile: damaged or unsupported, shown as sRGB	Profil ICC: rusak atau tidak didukung, ditampilkan sebagai sRGB

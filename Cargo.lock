@@ -1136,7 +1136,7 @@ dependencies = [
  "rand 0.9.5",
  "rand_distr 0.5.1",
  "rayon",
- "safetensors 0.8.0",
+ "safetensors",
  "thiserror 2.0.21",
  "tokenizers",
  "yoke",
@@ -1155,7 +1155,7 @@ dependencies = [
  "libc",
  "num-traits",
  "rayon",
- "safetensors 0.8.0",
+ "safetensors",
  "serde",
  "thiserror 2.0.21",
 ]
@@ -1655,6 +1655,7 @@ dependencies = [
  "cfa4-media-ops",
  "cfa4-metrics",
  "cfa4-mi",
+ "cfa4-midi",
  "cfa4-mpegts",
  "cfa4-mxf",
  "cfa4-obs",
@@ -2064,10 +2065,12 @@ dependencies = [
  "cfa4-mxf",
  "cfa4-pack",
  "cfa4-pkg-validate",
+ "cfa4-plugin-host-client",
  "cfa4-project",
  "cfa4-qc",
  "cfa4-rawadapter",
  "cfa4-recipe",
+ "cfa4-recon",
  "cfa4-redline",
  "cfa4-render",
  "cfa4-route",
@@ -2515,6 +2518,7 @@ dependencies = [
 name = "cfa4-humanize"
 version = "0.10.0"
 dependencies = [
+ "cfa4-time",
  "thiserror 2.0.21",
 ]
 
@@ -3031,6 +3035,33 @@ dependencies = [
 ]
 
 [[package]]
+name = "cfa4-plugin-host"
+version = "0.10.0"
+dependencies = [
+ "cfa4-engine",
+ "cfa4-midi",
+ "cfa4-plugin-host-client",
+ "cfa4-sandbox",
+ "cfa4-time",
+ "clack-extensions",
+ "clack-host",
+ "clack-plugin",
+ "serde_json",
+ "tempfile",
+]
+
+[[package]]
+name = "cfa4-plugin-host-client"
+version = "0.10.0"
+dependencies = [
+ "cfa4-midi",
+ "cfa4-time",
+ "serde",
+ "serde_json",
+ "thiserror 2.0.21",
+]
+
+[[package]]
 name = "cfa4-preview"
 version = "0.10.0"
 dependencies = [
@@ -3166,6 +3197,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "cfa4-recon"
+version = "0.10.0"
+dependencies = [
+ "cfa4-spatial-model",
+ "serde",
+ "serde_json",
+ "sha2",
+ "thiserror 2.0.21",
+]
+
+[[package]]
 name = "cfa4-redline"
 version = "0.10.0"
 dependencies = [
@@ -3218,12 +3260,14 @@ dependencies = [
 name = "cfa4-render-slices"
 version = "0.10.0"
 dependencies = [
+ "cfa4-isobmff",
  "cfa4-render-contracts",
  "cfa4-tasks",
  "cfa4-time",
  "log",
  "serde",
  "serde_json",
+ "tempfile",
 ]
 
 [[package]]
@@ -3366,22 +3410,14 @@ dependencies = [
 name = "cfa4-speech"
 version = "0.10.0"
 dependencies = [
- "burn",
- "candle-core",
- "candle-nn",
- "cfa4-ai-runtime",
  "cfa4-project",
- "cfa4-route",
  "cfa4-time",
- "cfa4-tts",
  "rayon",
- "safetensors 0.6.2",
  "serde",
  "serde_json",
  "sha2",
  "tempfile",
  "thiserror 2.0.21",
- "tract-onnx",
 ]
 
 [[package]]
@@ -3416,9 +3452,11 @@ dependencies = [
  "cfa4-audit",
  "cfa4-captions",
  "cfa4-creative-workflow",
+ "cfa4-frame",
  "cfa4-media",
  "cfa4-mi",
  "cfa4-plan-review",
+ "cfa4-render",
  "cfa4-route",
  "cfa4-tasks",
  "cfa4-texture-orch",
@@ -3938,6 +3976,50 @@ dependencies = [
 ]
 
 [[package]]
+name = "clack-common"
+version = "0.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "0ca905d78f46117492bce49e64a765f8b3f5c71794486a1369242721860e2640"
+dependencies = [
+ "bitflags 2.13.2",
+ "clap-sys",
+]
+
+[[package]]
+name = "clack-extensions"
+version = "0.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "733d43b7ebd76a65931e8de2aa077200add4902514f4bda941c99326c14937dd"
+dependencies = [
+ "bitflags 2.13.2",
+ "clack-common",
+ "clack-host",
+ "clap-sys",
+]
+
+[[package]]
+name = "clack-host"
+version = "0.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "103a00f784a6477d82dc4580ea125e875074729c2703ccb29e5e9fb40bea5308"
+dependencies = [
+ "clack-common",
+ "clap-sys",
+ "libloading 0.8.9",
+ "objc2-foundation",
+]
+
+[[package]]
+name = "clack-plugin"
+version = "0.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d36954ed91d485b42f8329b12618e6ec398cc806a8e1f5ae8a50ccaba1d9b94f"
+dependencies = [
+ "clack-common",
+ "clap-sys",
+]
+
+[[package]]
 name = "clang-sys"
 version = "1.9.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3947,6 +4029,12 @@ dependencies = [
  "libc",
  "libloading 0.8.9",
 ]
+
+[[package]]
+name = "clap-sys"
+version = "0.5.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "a76abbdb2907f6fd97fb6bc0b7be96b77d328f2dd9669d1075cc03369ed22154"
 
 [[package]]
 name = "cmov"
@@ -8736,16 +8824,6 @@ name = "ryu-js"
 version = "1.0.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "1f232fd0249f55adbe7f15bee58bbbd3d40708000b84e6482066d2ba599e08a9"
-
-[[package]]
-name = "safetensors"
-version = "0.6.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "172dd94c5a87b5c79f945c863da53b2ebc7ccef4eca24ac63cca66a41aab2178"
-dependencies = [
- "serde",
- "serde_json",
-]
 
 [[package]]
 name = "safetensors"

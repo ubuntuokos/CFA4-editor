@@ -7034,6 +7034,15 @@ export.summary	Low	düşük
 	Check error	Denetim hatası
 	The report was saved.	Rapor kaydedildi.
 	Bank {bank} of {banks}	Banka {bank} / {banks}
+	Show the timecode on the device display	Zaman kodunu cihazın ekranında göster
+	This profile does not say how to show a timecode, so the switch has no effect.	Bu profil zaman kodunun nasıl gösterileceğini belirtmiyor, bu nedenle anahtarın bir etkisi yok.
+	The template must start with F0, end with F7 and contain exactly one TC marker.	Şablon F0 ile başlamalı, F7 ile bitmeli ve tam olarak bir TC işareti içermelidir.
+	Digits	Rakamlar
+	OSC remote control	OSC uzaktan kumanda
+	Allow other computers	Diğer bilgisayarlara izin ver
+	Allowed senders (one IP address per line)	İzin verilen göndericiler (satır başına bir IP adresi)
+	Other computers can control CFA4 only from the addresses listed here. Leave it off unless you trust your network.	Diğer bilgisayarlar CFA4’ü yalnızca burada listelenen adreslerden denetleyebilir. Ağınıza güvenmiyorsanız kapalı bırakın.
+	OSC on {address}: {messages} messages, {rejected} rejected, {malformed} malformed	{address} üzerinde OSC: {messages} ileti, {rejected} reddedildi, {malformed} bozuk
 	This codec cannot go into the chosen container.	Bu kodek seçilen kapsayıcıya konamaz.
 	This container is not supported for copying.	Bu kapsayıcı kopyalama için desteklenmiyor.
 	This cut point cannot be copied without re-encoding.	Bu kesim noktası yeniden kodlama olmadan kopyalanamaz.
@@ -7108,6 +7117,7 @@ export.summary	Low	düşük
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Sistemin bildirdiği kameralar ve yakalama kartları ile bağlı kamera kartları. CFA4 burada hiçbir şey kaydetmez.
 	Build Explainer Video	Açıklayıcı video oluştur
 	Update Explainer Video	Açıklayıcı videoyu güncelle
+	Cancel Explainer Video	Açıklama Videosunu İptal Et
 	Explainer Build	Açıklayıcı video oluşturma
 	Explainer Update	Açıklayıcı video güncelleme
 	Explainer Script	Açıklayıcı video senaryosu
@@ -7276,6 +7286,18 @@ export.summary	Low	düşük
 	Instrument files	Çalgı dosyaları
 	PDF saved: {path}	PDF kaydedildi: {path}
 	Could not write the PDF file.	PDF dosyası yazılamadı.
+	Time (s)	Süre (sn)
+	Musical Note	Müzik notası
+	Key Velocity	Vuruş gücü
+	Controller	Denetleyici
+	Pitch Bend	Perde bükme
+	Aftertouch	Basış sonrası basınç
+	Controller number	Denetleyici numarası
+	Delete Event	Olayı sil
+	Humanize	İnsansılaştır
+	Event List	Olay listesi
+	Record MIDI	MIDI kaydet
+	Stop Recording	Kaydı durdur
 	Bar number	Ölçü numarası
 	Beat number	Vuruş numarası
 	Add at Playhead	Oynatma kafasına ekle
@@ -7329,15 +7351,10 @@ export.summary	Low	düşük
 	Leaves	Çıkıyor
 	Stays	Kalıyor
 	Crosses	Geçiyor
-	Draw a zone or a line, then analyze the tracked objects.	Bir bölge veya çizgi çizin, ardından izlenen nesneleri analiz edin.
 	The sequence changed since this analysis. Analyze again.	Sekans bu analizden sonra değişti. Yeniden analiz edin.
-	No object reached a zone or a line.	Hiçbir nesne bir bölgeye veya çizgiye ulaşmadı.
-	{shown} of {total} events	{total} olaydan {shown} tanesi
 	Set Zone	Bölge Ayarla
 	Remove Zone	Bölgeyi Kaldır
 	List Zones	Bölgeleri Listele
-	Analyze Zones	Bölgeleri Analiz Et
-	Zone Analysis Results	Bölge Analizi Sonuçları
 	Set Spatial Overlay	Uzamsal Katmanı Ayarla
 	Add Zone	Bölge Ekle
 	Change Zone	Bölgeyi Değiştir
@@ -7347,6 +7364,112 @@ export.summary	Low	düşük
 	HDR Vivid Analysis	HDR Vivid Analizi
 	Sidecar file:	Yan dosya:
 	Frames to average:	Ortalaması alınacak kare sayısı:
+	An HDR picture track file and its composition signal HDR the same way (DCI HDR Addendum 1.2.2 section 7.2)	Bir HDR görüntü izi dosyası ve kompozisyonu HDR'yi aynı şekilde belirtir (DCI HDR Addendum 1.2.2, bölüm 7.2)
+	An HDR picture keeps the edit rates, size and codestream sizes of the DCI HDR Addendum 1.2.2 (tables 2, 3 and 5)	Bir HDR görüntüsü DCI HDR Addendum 1.2.2'nin kare hızlarına, boyutuna ve kod akışı boyutlarına uyar (tablo 2, 3 ve 5)
+	A P-HFR picture track file (ISDCF 2012) is recognised and its rates are checked; it is not written	Bir P-HFR görüntü izi dosyası (ISDCF 2012) tanınır ve hızları denetlenir; yazılmaz
+	Relations	İlişkiler
+	Trajectories	Hareket yolları
+	Appears	Beliriyor
+	Disappears	Kayboluyor
+	Stops	Duruyor
+	Gets closer to	Şuna yaklaşıyor:
+	Stands still	Hareketsiz duruyor
+	Moves steadily	Sabit hızla ilerliyor
+	Speeds up	Hızlanıyor
+	Slows down	Yavaşlıyor
+	Turns	Dönüyor
+	Left of	Şunun solunda:
+	Right of	Şunun sağında:
+	Overlaps	Şununla örtüşüyor:
+	Moves away from	Şundan uzaklaşıyor:
+	Add Markers	İşaretçiler ekle
+	These may be the same object, hidden for a while:	Bunlar bir süre gizli kalan aynı nesne olabilir:
+	Join Objects	Nesneleri birleştir
+	Motion on the picture: the movement of the camera is included.	Görüntüdeki hareket: kameranın hareketi de dahildir.
+	Too many objects to compare with each other. Analyze fewer at once.	Birbiriyle karşılaştırmak için çok fazla nesne var. Tek seferde daha azını analiz edin.
+	Analyze the tracked objects to see results here.	Sonuçları burada görmek için izlenen nesneleri analiz edin.
+	Nothing was found.	Hiçbir şey bulunamadı.
+	{shown} of {total} results	{shown} / {total} sonuç
+	Analyze Tracked Objects	İzlenen nesneleri analiz et
+	Spatial Analysis Results	Uzamsal analiz sonuçları
+	Apply Spatial Findings	Uzamsal sonuçları uygula
+	Add Spatial Markers	Uzamsal işaretçiler ekle
+# VVC-07d: the restricted codecs package in Settings ▸ Media Backends (CFA4-VVC-PLAN-001, 14.1)
+	H.266/VVC decoding (VVdeC)	H.266/VVC kod çözme (VVdeC)
+	H.266/VVC decoding (separate process)	H.266/VVC kod çözme (ayrı süreç)
+	The installed restricted codecs package ({extras}) does not match CFA4 ({base}). Update both together: {command}	Kurulu kısıtlı codec paketi ({extras}) CFA4 ({base}) ile eşleşmiyor. İkisini birlikte güncelleyin: {command}
+	Narration script	Anlatım metni
+	Plan delivery	Seslendirmeyi planla
+	Phrase	Cümle parçası
+	Length scale	Süre çarpanı
+	Pause in milliseconds	Duraklama (ms)
+	Pronunciations, one per line: written = spoken	Telaffuzlar, her satıra bir tane: yazılan = söylenen
+	Target length (seconds)	Hedef süre (saniye)
+	Fit length	Süreye uydur
+	Save take	Çekimi kaydet
+	Send to Text to Speech	Metinden Konuşmaya gönder
+	The length fits	Süre uygun
+	Tempo adjusted to the length	Tempo süreye göre ayarlandı
+	A shorter text is needed	Daha kısa bir metin gerekiyor
+	A longer text is needed	Daha uzun bir metin gerekiyor
+	Length scale and pause must be numbers	Süre çarpanı ve duraklama sayı olmalıdır
+	{verdict}: {seconds} seconds	{verdict}: {seconds} sn
+	Saved take {n}	Çekim {n}
+	Sign language video is on channel 15 with the SLVS label, a valid block header and the Sign Language Video metadata of the composition (RDD 52 section 10.3.3 and Annex A, ISDCF Doc 13)	İşaret dili videosu, SLVS etiketi, geçerli bir blok başlığı ve kompozisyonun Sign Language Video üst verisiyle 15. kanaldadır (RDD 52 bölüm 10.3.3 ve ek A, ISDCF Doc 13)
+	3D Reconstruction	3B Yeniden Oluşturma
+	Check Dataset…	Veri Kümesini Denetle…
+	Choose the folder of a COLMAP dataset.	Bir COLMAP veri kümesinin klasörünü seçin.
+	Starting a reconstruction is not available yet.	Yeniden oluşturmayı başlatmak henüz mümkün değil.
+	Import Result…	Sonucu İçe Aktar…
+	There are no reconstructions in this project.	Bu projede yeniden oluşturma yok.
+	There is no 3D preview yet.	Henüz 3B önizleme yok.
+	COLMAP dataset folder	COLMAP veri kümesi klasörü
+	Reconstruction result folder	Yeniden oluşturma sonuç klasörü
+	{images} images, {cameras} cameras, {points} points	{images} görüntü, {cameras} kamera, {points} nokta
+	Expected time: not measured	Beklenen süre: ölçülmedi
+	Gaussian points: {n}	Gauss noktaları: {n}
+	Files are missing	Dosyalar eksik
+	The size of the scene is not known.	Sahnenin boyutu bilinmiyor.
+	Check Reconstruction Dataset	Yeniden Oluşturma Veri Kümesini Denetle
+	Import Reconstruction	Yeniden Oluşturmayı İçe Aktar
+	List Reconstructions	Yeniden Oluşturmaları Listele
+# CFA4-FFMPEG-9.1-001 P7 (R15): the texts of the launcher entries, the software-centre metadata and the polkit prompt (packaging/linux/l10n_entries.py)
+	Video Editor	Video Düzenleyici
+	Linux video editor under development	Geliştirilmekte olan Linux video düzenleyici
+	video;editor;film;timeline;color;grading;nle;	video;düzenleyici;film;zaman çizelgesi;renk;derecelendirme;nle;
+	short;vertical;reels;shorts;tiktok;clip;video;	kısa;dikey;reels;shorts;tiktok;klip;video;
+	video;video editor;timeline;color grading;nle;	video;video düzenleyici;zaman çizelgesi;renk derecelendirme;nle;
+	CFA4 is a native video editor under development for Ubuntu 26.04 on AMD64 systems. It provides a timeline editing interface, local media import and export, and tools for working with picture and sound. The application is developed separately from its upstream parent, and this development build is not yet approved for general release.	CFA4, AMD64 sistemlerde Ubuntu 26.04 için geliştirilmekte olan yerel bir video düzenleyicidir. Zaman çizelgeli bir kurgu arayüzü, yerel ortam içe ve dışa aktarma ile görüntü ve sesle çalışma araçları sunar. Uygulama, kaynak projesinden ayrı geliştirilir ve bu geliştirme sürümü henüz genel yayın için onaylanmamıştır.
+	Change system settings for CFA4 (GPU access, VA-API drivers, the udev rule of control surface decks, optional encrypted secret vault, the PostgreSQL server of the task queue and the AI features)	CFA4 için sistem ayarlarını değiştir (GPU erişimi, VA-API sürücüleri, kontrol yüzeyi panellerinin udev kuralı, isteğe bağlı şifreli gizli bilgi kasası, görev kuyruğunun PostgreSQL sunucusu ve yapay zekâ özellikleri)
+	CFA4 needs your password to apply the change you approved	CFA4, onayladığınız değişikliği uygulamak için parolanıza ihtiyaç duyuyor
+	CFA4 Quick Clip	CFA4 Hızlı klip
+# CFA4-VFX-001 E5a: particle air resistance (machine translation, not reviewed by a native speaker)
+	Air Resistance	Hava direnci
+	Check narration	Anlatımı denetle
+	The sequence has no narration clips	Sekansta anlatım klibi yok
+	Narration {n}	Anlatım {n}
+	Partly	Kısmen
+	Differs	Farklı
+	Cannot be checked	Denetlenemiyor
+	Captions and speech	Altyazılar ve konuşma
+	Speech length	Konuşma süresi
+	Protected content in the audio	Sesteki korunan içerik
+	Character voice	Karakter sesi
+	Audio and picture offset	Ses ile görüntü kayması
+	The voice gave no word times	Ses, sözcük zamanlarını vermedi
+	There are no captions over the narration	Anlatımın üzerinde altyazı yok
+	The captions and the speech say different words	Altyazılar ve konuşma farklı sözcükler içeriyor
+	A caption starts more than 200 ms from its speech	Bir altyazı konuşmasından 200 ms’den fazla sapmayla başlıyor
+	The captions follow the speech	Altyazılar konuşmayı izliyor
+	The speech is within 5% of the target length	Konuşma hedef süreden en çok %5 sapıyor
+	The speech misses the target length by more than 5%	Konuşma hedef süreden %5’ten fazla sapıyor
+	No target length was given	Hedef süre verilmedi
+	The narration audio has no transcript	Anlatım sesinin dökümü yok
+	Some protected content was not recognised in the audio	Korunan içeriğin bir kısmı seste tanınmadı
+	The protected content is recognised in the audio	Korunan içerik seste tanınıyor
+	There are no character voice profiles	Karakter sesi profili yok
+	Audio and picture offset needs a person to review it	Ses ile görüntü kaymasını bir insan incelemeli
+	Explanation	Açıklama
 	Use embedded ICC color profiles in still images	Durağan görüntülerdeki gömülü ICC renk profillerini kullan
 	ICC profile: {profile}	ICC profili: {profile}
 	ICC profile: damaged or unsupported, shown as sRGB	ICC profili: bozuk veya desteklenmiyor, sRGB olarak gösteriliyor

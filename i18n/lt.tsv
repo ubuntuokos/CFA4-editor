@@ -7036,6 +7036,15 @@ export.summary	Low	žema
 	Check error	Patikros klaida
 	The report was saved.	Ataskaita įrašyta.
 	Bank {bank} of {banks}	Bankas {bank} iš {banks}
+	Show the timecode on the device display	Rodyti laiko kodą įrenginio ekrane
+	This profile does not say how to show a timecode, so the switch has no effect.	Šiame profilyje nenurodyta, kaip rodyti laiko kodą, todėl jungiklis neturi poveikio.
+	The template must start with F0, end with F7 and contain exactly one TC marker.	Šablonas turi prasidėti F0, baigtis F7 ir turėti lygiai vieną TC žymeklį.
+	Digits	Skaitmenys
+	OSC remote control	OSC nuotolinis valdymas
+	Allow other computers	Leisti kitus kompiuterius
+	Allowed senders (one IP address per line)	Leidžiami siuntėjai (vienas IP adresas eilutėje)
+	Other computers can control CFA4 only from the addresses listed here. Leave it off unless you trust your network.	Kiti kompiuteriai gali valdyti CFA4 tik iš čia išvardytų adresų. Palikite išjungtą, jei nepasitikite savo tinklu.
+	OSC on {address}: {messages} messages, {rejected} rejected, {malformed} malformed	OSC adresu {address}: {messages} pranešimų, {rejected} atmesta, {malformed} sugadinta
 	This codec cannot go into the chosen container.	Šio kodeko negalima įdėti į pasirinktą konteinerį.
 	This container is not supported for copying.	Šis konteineris kopijuojant nepalaikomas.
 	This cut point cannot be copied without re-encoding.	Šio kirpimo taško negalima nukopijuoti be perkodavimo.
@@ -7110,6 +7119,7 @@ export.summary	Low	žema
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Sistemos nurodytos kameros ir įrašymo plokštės bei prijungtos kamerų kortelės. CFA4 čia nieko neįrašo.
 	Build Explainer Video	Sukurti aiškinamąjį vaizdo įrašą
 	Update Explainer Video	Atnaujinti aiškinamąjį vaizdo įrašą
+	Cancel Explainer Video	Atšaukti aiškinamąjį vaizdo įrašą
 	Explainer Build	Aiškinamojo vaizdo įrašo kūrimas
 	Explainer Update	Aiškinamojo vaizdo įrašo atnaujinimas
 	Explainer Script	Aiškinamojo vaizdo įrašo scenarijus
@@ -7278,6 +7288,18 @@ export.summary	Low	žema
 	Instrument files	Instrumentų failai
 	PDF saved: {path}	PDF įrašytas: {path}
 	Could not write the PDF file.	Nepavyko įrašyti PDF failo.
+	Time (s)	Laikas (s)
+	Musical Note	Muzikinė nata
+	Key Velocity	Paspaudimo jėga
+	Controller	Valdiklis
+	Pitch Bend	Tono lenkimas
+	Aftertouch	Papildomas spaudimas
+	Controller number	Valdiklio numeris
+	Delete Event	Šalinti įvykį
+	Humanize	Sužmoginti
+	Event List	Įvykių sąrašas
+	Record MIDI	Įrašyti MIDI
+	Stop Recording	Stabdyti įrašymą
 	Bar number	Takto numeris
 	Beat number	Dūžio numeris
 	Add at Playhead	Pridėti ties atkūrimo žymekliu
@@ -7331,15 +7353,10 @@ export.summary	Low	žema
 	Leaves	Išeina
 	Stays	Būna
 	Crosses	Kerta
-	Draw a zone or a line, then analyze the tracked objects.	Nupieškite zoną arba liniją, tada analizuokite sekamus objektus.
 	The sequence changed since this analysis. Analyze again.	Po šios analizės seka pasikeitė. Analizuokite iš naujo.
-	No object reached a zone or a line.	Nė vienas objektas nepasiekė zonos ar linijos.
-	{shown} of {total} events	{shown} iš {total} įvykių
 	Set Zone	Nustatyti zoną
 	Remove Zone	Pašalinti zoną
 	List Zones	Išvardyti zonas
-	Analyze Zones	Analizuoti zonas
-	Zone Analysis Results	Zonų analizės rezultatai
 	Set Spatial Overlay	Nustatyti erdvinę perdangą
 	Add Zone	Pridėti zoną
 	Change Zone	Keisti zoną
@@ -7349,6 +7366,112 @@ export.summary	Low	žema
 	HDR Vivid Analysis	HDR Vivid analizė
 	Sidecar file:	Palydimasis failas:
 	Frames to average:	Vidurkinami kadrai:
+	An HDR picture track file and its composition signal HDR the same way (DCI HDR Addendum 1.2.2 section 7.2)	HDR vaizdo takelio failas ir jo kompozicija HDR žymi vienodai (DCI HDR Addendum 1.2.2, 7.2 skyrius)
+	An HDR picture keeps the edit rates, size and codestream sizes of the DCI HDR Addendum 1.2.2 (tables 2, 3 and 5)	HDR vaizdas laikosi DCI HDR Addendum 1.2.2 kadrų dažnių, dydžio ir kodo srauto dydžių (2, 3 ir 5 lentelės)
+	A P-HFR picture track file (ISDCF 2012) is recognised and its rates are checked; it is not written	P-HFR vaizdo takelio failas (ISDCF 2012) atpažįstamas ir jo dažniai tikrinami; jis nerašomas
+	Relations	Ryšiai
+	Trajectories	Judėjimo trajektorijos
+	Appears	Pasirodo
+	Disappears	Dingsta
+	Stops	Sustoja
+	Gets closer to	Artėja prie
+	Stands still	Stovi vietoje
+	Moves steadily	Juda tolygiai
+	Speeds up	Greitėja
+	Slows down	Lėtėja
+	Turns	Suka
+	Left of	Kairėje nuo
+	Right of	Dešinėje nuo
+	Overlaps	Persidengia su
+	Moves away from	Tolsta nuo
+	Add Markers	Pridėti žymeklius
+	These may be the same object, hidden for a while:	Tai gali būti tas pats kurį laiką paslėptas objektas:
+	Join Objects	Sujungti objektus
+	Motion on the picture: the movement of the camera is included.	Judėjimas vaizde: kameros judėjimas įskaičiuotas.
+	Too many objects to compare with each other. Analyze fewer at once.	Per daug objektų palyginti tarpusavyje. Analizuokite mažiau vienu metu.
+	Analyze the tracked objects to see results here.	Išanalizuokite sekamus objektus, kad čia matytumėte rezultatus.
+	Nothing was found.	Nieko nerasta.
+	{shown} of {total} results	{shown} iš {total} rezultatų
+	Analyze Tracked Objects	Analizuoti sekamus objektus
+	Spatial Analysis Results	Erdvinės analizės rezultatai
+	Apply Spatial Findings	Taikyti erdvinius rezultatus
+	Add Spatial Markers	Pridėti erdvinius žymeklius
+# VVC-07d: the restricted codecs package in Settings ▸ Media Backends (CFA4-VVC-PLAN-001, 14.1)
+	H.266/VVC decoding (VVdeC)	H.266/VVC dekodavimas (VVdeC)
+	H.266/VVC decoding (separate process)	H.266/VVC dekodavimas (atskiras procesas)
+	The installed restricted codecs package ({extras}) does not match CFA4 ({base}). Update both together: {command}	Įdiegtas ribotų kodekų paketas ({extras}) neatitinka CFA4 ({base}). Atnaujinkite abu kartu: {command}
+	Narration script	Pasakojimo tekstas
+	Plan delivery	Planuoti skaitymą
+	Phrase	Frazė
+	Length scale	Trukmės daugiklis
+	Pause in milliseconds	Pauzė (ms)
+	Pronunciations, one per line: written = spoken	Tarimas, po vieną eilutėje: parašyta = tariama
+	Target length (seconds)	Siekiama trukmė (sekundėmis)
+	Fit length	Pritaikyti trukmę
+	Save take	Įrašyti variantą
+	Send to Text to Speech	Siųsti į teksto įgarsinimą
+	The length fits	Trukmė tinka
+	Tempo adjusted to the length	Tempas pritaikytas trukmei
+	A shorter text is needed	Reikia trumpesnio teksto
+	A longer text is needed	Reikia ilgesnio teksto
+	Length scale and pause must be numbers	Trukmės daugiklis ir pauzė turi būti skaičiai
+	{verdict}: {seconds} seconds	{verdict}: {seconds} s
+	Saved take {n}	Variantas {n}
+	Sign language video is on channel 15 with the SLVS label, a valid block header and the Sign Language Video metadata of the composition (RDD 52 section 10.3.3 and Annex A, ISDCF Doc 13)	Gestų kalbos vaizdas yra 15 kanale su SLVS žyma, tinkama bloko antrašte ir kompozicijos metaduomenimis Sign Language Video (RDD 52 10.3.3 skyrius ir A priedas, ISDCF Doc 13)
+	3D Reconstruction	3D rekonstrukcija
+	Check Dataset…	Tikrinti duomenų rinkinį…
+	Choose the folder of a COLMAP dataset.	Pasirinkite COLMAP duomenų rinkinio aplanką.
+	Starting a reconstruction is not available yet.	Rekonstrukcijos dar negalima pradėti.
+	Import Result…	Importuoti rezultatą…
+	There are no reconstructions in this project.	Šiame projekte nėra rekonstrukcijų.
+	There is no 3D preview yet.	3D peržiūros dar nėra.
+	COLMAP dataset folder	COLMAP duomenų rinkinio aplankas
+	Reconstruction result folder	Rekonstrukcijos rezultato aplankas
+	{images} images, {cameras} cameras, {points} points	{images} vaizdų, {cameras} kamerų, {points} taškų
+	Expected time: not measured	Numatoma trukmė: neišmatuota
+	Gaussian points: {n}	Gauso taškai: {n}
+	Files are missing	Trūksta failų
+	The size of the scene is not known.	Scenos dydis nežinomas.
+	Check Reconstruction Dataset	Tikrinti rekonstrukcijos duomenų rinkinį
+	Import Reconstruction	Importuoti rekonstrukciją
+	List Reconstructions	Rodyti rekonstrukcijas
+# CFA4-FFMPEG-9.1-001 P7 (R15): the texts of the launcher entries, the software-centre metadata and the polkit prompt (packaging/linux/l10n_entries.py)
+	Video Editor	Vaizdo redaktorius
+	Linux video editor under development	Kuriamas „Linux“ vaizdo redaktorius
+	video;editor;film;timeline;color;grading;nle;	vaizdo įrašas;redaktorius;filmas;laiko juosta;spalva;korekcija;nle;
+	short;vertical;reels;shorts;tiktok;clip;video;	trumpas;vertikalus;reels;shorts;tiktok;klipas;vaizdo įrašas;
+	video;video editor;timeline;color grading;nle;	vaizdo įrašas;vaizdo redaktorius;laiko juosta;spalvų korekcija;nle;
+	CFA4 is a native video editor under development for Ubuntu 26.04 on AMD64 systems. It provides a timeline editing interface, local media import and export, and tools for working with picture and sound. The application is developed separately from its upstream parent, and this development build is not yet approved for general release.	CFA4 yra kuriamas Ubuntu 26.04 skirtas gimtasis vaizdo redaktorius AMD64 sistemoms. Jis siūlo montavimo sąsają su laiko juosta, vietinį medijos importą ir eksportą bei įrankius darbui su vaizdu ir garsu. Programa kuriama atskirai nuo pirminio projekto, o ši kūrimo versija dar nepatvirtinta bendram išleidimui.
+	Change system settings for CFA4 (GPU access, VA-API drivers, the udev rule of control surface decks, optional encrypted secret vault, the PostgreSQL server of the task queue and the AI features)	Keisti CFA4 sistemos nustatymus (prieiga prie GPU, VA-API tvarkyklės, valdymo pultų udev taisyklė, pasirenkama šifruota paslapčių saugykla, užduočių eilės PostgreSQL serveris ir dirbtinio intelekto funkcijos)
+	CFA4 needs your password to apply the change you approved	CFA4 reikia jūsų slaptažodžio, kad pritaikytų jūsų patvirtintą pakeitimą
+	CFA4 Quick Clip	CFA4 Greitasis klipas
+# CFA4-VFX-001 E5a: particle air resistance (machine translation, not reviewed by a native speaker)
+	Air Resistance	Oro pasipriešinimas
+	Check narration	Tikrinti pasakojimą
+	The sequence has no narration clips	Sekoje nėra pasakojimo klipų
+	Narration {n}	Pasakojimas {n}
+	Partly	Iš dalies
+	Differs	Skiriasi
+	Cannot be checked	Neįmanoma patikrinti
+	Captions and speech	Subtitrai ir kalba
+	Speech length	Kalbos trukmė
+	Protected content in the audio	Saugomas turinys garse
+	Character voice	Veikėjo balsas
+	Audio and picture offset	Garso ir vaizdo poslinkis
+	The voice gave no word times	Balsas nepateikė žodžių laikų
+	There are no captions over the narration	Virš pasakojimo nėra subtitrų
+	The captions and the speech say different words	Subtitruose ir kalboje skirtingi žodžiai
+	A caption starts more than 200 ms from its speech	Subtitras prasideda daugiau nei 200 ms nuo savo kalbos
+	The captions follow the speech	Subtitrai atitinka kalbą
+	The speech is within 5% of the target length	Kalba nuo siekiamos trukmės skiriasi ne daugiau kaip 5 %
+	The speech misses the target length by more than 5%	Kalba nuo siekiamos trukmės skiriasi daugiau kaip 5 %
+	No target length was given	Siekiama trukmė nenurodyta
+	The narration audio has no transcript	Pasakojimo garsas neturi transkripcijos
+	Some protected content was not recognised in the audio	Dalis saugomo turinio garse neatpažinta
+	The protected content is recognised in the audio	Saugomas turinys garse atpažįstamas
+	There are no character voice profiles	Nėra veikėjų balso profilių
+	Audio and picture offset needs a person to review it	Garso ir vaizdo poslinkį turi įvertinti žmogus
+	Explanation	Paaiškinimas
 	Use embedded ICC color profiles in still images	Naudoti nuotraukose įterptus ICC spalvų profilius
 	ICC profile: {profile}	ICC profilis: {profile}
 	ICC profile: damaged or unsupported, shown as sRGB	ICC profilis: sugadintas arba nepalaikomas, rodoma kaip sRGB

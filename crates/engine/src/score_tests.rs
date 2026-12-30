@@ -133,3 +133,61 @@ fn hit_points_move_align_and_go() {
     let left = s.execute("score.get", json!({})).unwrap()["score"]["tempo_map"]["hit_points"].clone();
     assert_eq!(left.as_array().map(Vec::len), Some(1));
 }
+
+#[test]
+fn a_recorded_take_becomes_notes() {
+    let mut s = with_score();
+    let take = json!({"track": 0, "at": QUARTER, "end": 1_000_000_000u64, "events": [[0, 0x90, 67, 100], [500_000_000u64, 0x80, 67, 0]]});
+    assert_eq!(s.execute("score.recordTake", take).unwrap()["added"], 1);
+    assert_eq!(notes(&mut s)[1], json!({"pitch": 67, "velocity": 100, "start": QUARTER, "duration": QUARTER, "channel": 0}));
+    s.execute("edit.undo", json!({})).unwrap();
+    assert_eq!(notes(&mut s).as_array().map(Vec::len), Some(1));
+    for bad in [
+        json!({"track": 0, "at": 0, "end": 1, "events": []}),
+        json!({"track": 9, "at": 0, "end": 1, "events": [[0, 0x90, 1, 1]]}),
+        json!({"track": 0, "at": 0, "end": 1, "events": [[0, 999, 1, 1]]}),
+        json!({"track": 0, "at": 0, "end": 1, "events": [[0, 0x90, 1, 1]], "sequence": 999_999}),
+    ] {
+        assert!(s.execute("score.recordTake", bad).is_err());
+    }
+}
+
+#[test]
+fn events_are_edited_humanized_and_survive_midi() {
+    let dir = TempDir::new();
+    let mut s = with_score();
+    for event in [
+        json!({"track": 0, "kind": "cc", "at": 0, "controller": 64, "value": 127}),
+        json!({"track": 0, "kind": "bend", "at": QUARTER, "value": -8192}),
+        json!({"track": 0, "kind": "pressure", "at": QUARTER, "value": 90}),
+        json!({"track": 0, "kind": "pressure", "at": QUARTER, "key": 60, "value": 70}),
+    ] {
+        s.execute("score.event.add", event).unwrap();
+    }
+    s.execute("score.event.edit", json!({"track": 0, "kind": "cc", "index": 0, "value": 0, "at": QUARTER})).unwrap();
+    let path = dir.0.join("take.mid");
+    s.execute("score.export", json!({"path": path})).unwrap();
+    s.execute("score.import", json!({"path": path})).unwrap();
+    let track = s.execute("score.get", json!({})).unwrap()["score"]["tracks"].clone();
+    let track = track.as_array().and_then(|t| t.iter().find(|t| t["bends"].is_array())).cloned().unwrap();
+    assert_eq!((&track["controls"][0]["value"], &track["controls"][0]["at"]), (&json!(0), &json!(QUARTER)));
+    assert_eq!(track["bends"][0]["value"], -8192);
+    assert_eq!(track["pressures"].as_array().map(Vec::len), Some(2));
+
+    let mut s = with_score();
+    let loosen = json!({"track": 0, "timing": 1000, "velocity": 20, "seed": 7});
+    s.execute("score.humanize", loosen.clone()).unwrap();
+    let first = notes(&mut s);
+    s.execute("edit.undo", json!({})).unwrap();
+    s.execute("score.humanize", loosen).unwrap();
+    assert_eq!(notes(&mut s), first, "the same seed, the same result");
+    assert!(first[0]["start"].as_i64().unwrap() <= 1000);
+    for bad in [
+        json!({"track": 0, "kind": "bend", "at": 0, "value": 9000}),
+        json!({"track": 0, "kind": "cc", "at": -1, "controller": 1, "value": 1}),
+        json!({"track": 0, "kind": "nope", "at": 0, "value": 1}),
+    ] {
+        assert!(s.execute("score.event.add", bad).is_err());
+    }
+    assert!(s.execute("score.event.delete", json!({"track": 0, "kind": "cc", "index": 0})).is_err());
+}

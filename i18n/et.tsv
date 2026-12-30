@@ -7035,6 +7035,15 @@ export.summary	Low	madal
 	Check error	Kontrolli viga
 	The report was saved.	Aruanne salvestati.
 	Bank {bank} of {banks}	Pank {bank} / {banks}
+	Show the timecode on the device display	Näita ajakoodi seadme ekraanil
+	This profile does not say how to show a timecode, so the switch has no effect.	See profiil ei määra, kuidas ajakoodi näidata, seega pole lülitil mõju.
+	The template must start with F0, end with F7 and contain exactly one TC marker.	Mall peab algama F0-ga, lõppema F7-ga ja sisaldama täpselt ühte TC-markerit.
+	Digits	Numbrid
+	OSC remote control	OSC-kaugjuhtimine
+	Allow other computers	Luba teised arvutid
+	Allowed senders (one IP address per line)	Lubatud saatjad (üks IP-aadress real)
+	Other computers can control CFA4 only from the addresses listed here. Leave it off unless you trust your network.	Teised arvutid saavad CFA4 juhtida ainult siin loetletud aadressidelt. Jäta välja lülitatuks, kui sa oma võrku ei usalda.
+	OSC on {address}: {messages} messages, {rejected} rejected, {malformed} malformed	OSC aadressil {address}: {messages} sõnumit, {rejected} tagasi lükatud, {malformed} rikutud
 	This codec cannot go into the chosen container.	Seda koodekit ei saa valitud konteinerisse panna.
 	This container is not supported for copying.	Seda konteinerit ei toetata kopeerimiseks.
 	This cut point cannot be copied without re-encoding.	Seda lõikepunkti ei saa ilma ümberkodeerimiseta kopeerida.
@@ -7109,6 +7118,7 @@ export.summary	Low	madal
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Süsteemi teatatud kaamerad ja hõivekaardid ning ühendatud kaamera mälukaardid. CFA4 ei salvesta siin midagi.
 	Build Explainer Video	Loo selgitav video
 	Update Explainer Video	Uuenda selgitavat videot
+	Cancel Explainer Video	Katkesta selgitusvideo
 	Explainer Build	Selgitava video loomine
 	Explainer Update	Selgitava video uuendamine
 	Explainer Script	Selgitava video stsenaarium
@@ -7277,6 +7287,18 @@ export.summary	Low	madal
 	Instrument files	Pillifailid
 	PDF saved: {path}	PDF salvestatud: {path}
 	Could not write the PDF file.	PDF-faili ei saanud kirjutada.
+	Time (s)	Aeg (s)
+	Musical Note	Muusikaline noot
+	Key Velocity	Löögitugevus
+	Controller	Kontroller
+	Pitch Bend	Helikõrguse painutus
+	Aftertouch	Järelsurve
+	Controller number	Kontrolleri number
+	Delete Event	Kustuta sündmus
+	Humanize	Inimlikusta
+	Event List	Sündmuste loend
+	Record MIDI	Salvesta MIDI
+	Stop Recording	Peata salvestamine
 	Bar number	Takti number
 	Beat number	Löögi number
 	Add at Playhead	Lisa esituspea juurde
@@ -7330,15 +7352,10 @@ export.summary	Low	madal
 	Leaves	Lahkub
 	Stays	Viibib
 	Crosses	Ületab
-	Draw a zone or a line, then analyze the tracked objects.	Joonista tsoon või joon ja analüüsi seejärel jälgitud objekte.
 	The sequence changed since this analysis. Analyze again.	Jada on pärast seda analüüsi muutunud. Analüüsi uuesti.
-	No object reached a zone or a line.	Ükski objekt ei jõudnud tsooni ega jooneni.
-	{shown} of {total} events	{shown}/{total} sündmust
 	Set Zone	Määra tsoon
 	Remove Zone	Eemalda tsoon
 	List Zones	Loetle tsoonid
-	Analyze Zones	Analüüsi tsoone
-	Zone Analysis Results	Tsoonianalüüsi tulemused
 	Set Spatial Overlay	Määra ruumiline ülekate
 	Add Zone	Lisa tsoon
 	Change Zone	Muuda tsooni
@@ -7348,6 +7365,112 @@ export.summary	Low	madal
 	HDR Vivid Analysis	HDR Vivid analüüs
 	Sidecar file:	Kaasfail:
 	Frames to average:	Keskmistatavad kaadrid:
+	An HDR picture track file and its composition signal HDR the same way (DCI HDR Addendum 1.2.2 section 7.2)	HDR-pildirajafail ja selle kompositsioon märgivad HDR-i samamoodi (DCI HDR Addendum 1.2.2, jaotis 7.2)
+	An HDR picture keeps the edit rates, size and codestream sizes of the DCI HDR Addendum 1.2.2 (tables 2, 3 and 5)	HDR-pilt peab kinni DCI HDR Addendum 1.2.2 kaadrisagedustest, suurusest ja koodivoo suurustest (tabelid 2, 3 ja 5)
+	A P-HFR picture track file (ISDCF 2012) is recognised and its rates are checked; it is not written	P-HFR-pildirajafail (ISDCF 2012) tuvastatakse ja selle sagedusi kontrollitakse; seda ei kirjutata
+	Relations	Seosed
+	Trajectories	Liikumisteed
+	Appears	Ilmub
+	Disappears	Kaob
+	Stops	Peatub
+	Gets closer to	Läheneb objektile
+	Stands still	Seisab paigal
+	Moves steadily	Liigub ühtlaselt
+	Speeds up	Kiirendab
+	Slows down	Aeglustab
+	Turns	Pöörab
+	Left of	Vasakul objektist
+	Right of	Paremal objektist
+	Overlaps	Kattub osaliselt
+	Moves away from	Kaugeneb objektist
+	Add Markers	Lisa markerid
+	These may be the same object, hidden for a while:	See võib olla sama objekt, mis oli mõnda aega varjatud:
+	Join Objects	Ühenda objektid
+	Motion on the picture: the movement of the camera is included.	Liikumine pildil: kaamera liikumine on kaasa arvatud.
+	Too many objects to compare with each other. Analyze fewer at once.	Omavahel võrdlemiseks on objekte liiga palju. Analüüsi korraga vähem.
+	Analyze the tracked objects to see results here.	Analüüsi jälgitud objekte, et näha siin tulemusi.
+	Nothing was found.	Midagi ei leitud.
+	{shown} of {total} results	{shown}/{total} tulemust
+	Analyze Tracked Objects	Analüüsi jälgitud objekte
+	Spatial Analysis Results	Ruumilise analüüsi tulemused
+	Apply Spatial Findings	Rakenda ruumilised tulemused
+	Add Spatial Markers	Lisa ruumilised markerid
+# VVC-07d: the restricted codecs package in Settings ▸ Media Backends (CFA4-VVC-PLAN-001, 14.1)
+	H.266/VVC decoding (VVdeC)	H.266/VVC dekodeerimine (VVdeC)
+	H.266/VVC decoding (separate process)	H.266/VVC dekodeerimine (eraldi protsess)
+	The installed restricted codecs package ({extras}) does not match CFA4 ({base}). Update both together: {command}	Paigaldatud piiratud koodekite pakett ({extras}) ei vasta CFA4-le ({base}). Uuendage mõlemat koos: {command}
+	Narration script	Jutustuse tekst
+	Plan delivery	Kavanda esitus
+	Phrase	Fraas
+	Length scale	Pikkustegur
+	Pause in milliseconds	Paus (ms)
+	Pronunciations, one per line: written = spoken	Hääldused, üks rea kohta: kirjutatud = öeldud
+	Target length (seconds)	Sihtpikkus (sekundites)
+	Fit length	Sobita pikkus
+	Save take	Salvesta võte
+	Send to Text to Speech	Saada tekstist kõneks
+	The length fits	Pikkus sobib
+	Tempo adjusted to the length	Tempo sobitatud pikkusega
+	A shorter text is needed	Vaja on lühemat teksti
+	A longer text is needed	Vaja on pikemat teksti
+	Length scale and pause must be numbers	Pikkustegur ja paus peavad olema arvud
+	{verdict}: {seconds} seconds	{verdict}: {seconds} s
+	Saved take {n}	Võte {n}
+	Sign language video is on channel 15 with the SLVS label, a valid block header and the Sign Language Video metadata of the composition (RDD 52 section 10.3.3 and Annex A, ISDCF Doc 13)	Viipekeele video on kanalil 15 SLVS-sildi, kehtiva ploki päise ja kompositsiooni metaandmetega Sign Language Video (RDD 52 jaotis 10.3.3 ja lisa A, ISDCF Doc 13)
+	3D Reconstruction	3D-rekonstrueerimine
+	Check Dataset…	Kontrolli andmestikku…
+	Choose the folder of a COLMAP dataset.	Valige COLMAP-andmestiku kaust.
+	Starting a reconstruction is not available yet.	Rekonstrueerimist ei saa veel käivitada.
+	Import Result…	Impordi tulemus…
+	There are no reconstructions in this project.	Selles projektis pole rekonstruktsioone.
+	There is no 3D preview yet.	3D-eelvaadet veel pole.
+	COLMAP dataset folder	COLMAP-andmestiku kaust
+	Reconstruction result folder	Rekonstrueerimise tulemuse kaust
+	{images} images, {cameras} cameras, {points} points	{images} pilti, {cameras} kaamerat, {points} punkti
+	Expected time: not measured	Eeldatav aeg: mõõtmata
+	Gaussian points: {n}	Gaussi punktid: {n}
+	Files are missing	Failid puuduvad
+	The size of the scene is not known.	Stseeni suurus pole teada.
+	Check Reconstruction Dataset	Kontrolli rekonstrueerimise andmestikku
+	Import Reconstruction	Impordi rekonstruktsioon
+	List Reconstructions	Loetle rekonstruktsioonid
+# CFA4-FFMPEG-9.1-001 P7 (R15): the texts of the launcher entries, the software-centre metadata and the polkit prompt (packaging/linux/l10n_entries.py)
+	Video Editor	Videoredaktor
+	Linux video editor under development	Arendusjärgus Linuxi videoredaktor
+	video;editor;film;timeline;color;grading;nle;	video;redaktor;film;ajatelg;värv;värvikorrektsioon;nle;
+	short;vertical;reels;shorts;tiktok;clip;video;	lühike;püst;reels;shorts;tiktok;klipp;video;
+	video;video editor;timeline;color grading;nle;	video;videoredaktor;ajatelg;värvikorrektsioon;nle;
+	CFA4 is a native video editor under development for Ubuntu 26.04 on AMD64 systems. It provides a timeline editing interface, local media import and export, and tools for working with picture and sound. The application is developed separately from its upstream parent, and this development build is not yet approved for general release.	CFA4 on arendusjärgus natiivne videoredaktor Ubuntu 26.04 jaoks AMD64-süsteemides. See pakub ajatelje põhist monteerimisliidest, kohalikku meedia importi ja eksporti ning tööriistu pildi ja heliga töötamiseks. Rakendust arendatakse algprojektist eraldi ning see arendusversioon pole veel üldiseks väljalaskeks heaks kiidetud.
+	Change system settings for CFA4 (GPU access, VA-API drivers, the udev rule of control surface decks, optional encrypted secret vault, the PostgreSQL server of the task queue and the AI features)	CFA4 süsteemiseadete muutmine (GPU juurdepääs, VA-API draiverid, juhtpultide udev-reegel, valikuline krüptitud saladuste hoidla, ülesandejärjekorra PostgreSQL-server ja tehisintellekti funktsioonid)
+	CFA4 needs your password to apply the change you approved	CFA4 vajab teie parooli, et kinnitatud muudatus rakendada
+	CFA4 Quick Clip	CFA4 Kiirklipp
+# CFA4-VFX-001 E5a: particle air resistance (machine translation, not reviewed by a native speaker)
+	Air Resistance	Õhutakistus
+	Check narration	Kontrolli jutustust
+	The sequence has no narration clips	Järjendis pole jutustuse klippe
+	Narration {n}	Jutustus {n}
+	Partly	Osaliselt
+	Differs	Erineb
+	Cannot be checked	Ei saa kontrollida
+	Captions and speech	Subtiitrid ja kõne
+	Speech length	Kõne pikkus
+	Protected content in the audio	Kaitstud sisu helis
+	Character voice	Tegelase hääl
+	Audio and picture offset	Heli ja pildi nihe
+	The voice gave no word times	Hääl ei andnud sõnade aegu
+	There are no captions over the narration	Jutustuse kohal pole subtiitreid
+	The captions and the speech say different words	Subtiitrites ja kõnes on erinevad sõnad
+	A caption starts more than 200 ms from its speech	Subtiiter algab kõnest üle 200 ms eemal
+	The captions follow the speech	Subtiitrid järgivad kõnet
+	The speech is within 5% of the target length	Kõne on sihtpikkusest kuni 5% kaugusel
+	The speech misses the target length by more than 5%	Kõne erineb sihtpikkusest üle 5%
+	No target length was given	Sihtpikkust pole antud
+	The narration audio has no transcript	Jutustuse helil pole transkriptsiooni
+	Some protected content was not recognised in the audio	Osa kaitstud sisust ei tuntud helis ära
+	The protected content is recognised in the audio	Kaitstud sisu tuntakse helis ära
+	There are no character voice profiles	Tegelaste hääleprofiile pole
+	Audio and picture offset needs a person to review it	Heli ja pildi nihet peab kontrollima inimene
+	Explanation	Selgitus
 	Use embedded ICC color profiles in still images	Kasuta fotodes manustatud ICC värviprofiile
 	ICC profile: {profile}	ICC-profiil: {profile}
 	ICC profile: damaged or unsupported, shown as sRGB	ICC-profiil: rikutud või toetamata, kuvatakse sRGB-na

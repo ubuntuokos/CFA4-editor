@@ -32,12 +32,14 @@ URL = "https://github.com/ubuntuokos/CFA4-AI_modules"
 AI_JOBS_REV = "e9484245725a759fb1ba5c6e889e05d599e3230d"
 # CFA4-AI_modules #631 (SMI-1) merge commit
 SPATIAL_REV = "49b167b2e2827cad619d144187153e35f5a2d038"
-# CFA4-AI_modules #652 (SMI-3)
-SPATIAL_OPS_REV = "85b22bb01ee4c3a84aff1a634bfad5aa875e2541"
+# CFA4-AI_modules #669 (SMI-6) merge commit
+SPATIAL_OPS_REV = "971b8c6761d76e61a3644dc846fd7163f784dab7"
+# CFA4-AI_modules #690 (SMI-11)
+RECON_REV = "dc0f7125a71fc943454ff6222c3666725f9e3b9b"
 
 # Crates whose ledger also carries a SHA-256 per copied source file. The older snapshots keep the
 # Git blob SHA-1 ledger until they are re-pinned.
-SHA256_CRATES = {"cfa4-spatial-model"}
+SHA256_CRATES = {"cfa4-spatial", "cfa4-spatial-model", "cfa4-recon"}
 
 # The pinned commit of each crate; a crate moves to a newer commit without touching the others.
 REVS = {
@@ -45,6 +47,7 @@ REVS = {
     "cfa4-ai-jobs": AI_JOBS_REV,
     "cfa4-spatial-model": SPATIAL_REV,
     "cfa4-spatial": SPATIAL_OPS_REV,
+    "cfa4-recon": RECON_REV,
 }
 
 # name: (upstream crate directory, copied entries, path overrides of workspace dependencies)
@@ -76,6 +79,14 @@ CRATES = {
             "cfa4-objtrack": {"path": "../../../crates/objtrack"},
         },
     ),
+    "cfa4-recon": (
+        "crates/recon",
+        ["src", "README.md"],
+        {
+            "cfa4-spatial-model": {"path": "../cfa4-spatial-model"},
+            "cfa4-time": {"path": "../../../crates/time"},
+        },
+    ),
 }
 
 AI_JOBS_USE = "Used only by cfa4-engine for the ApprovalPort adapter (CFA4-AI-JOBS-001 WP5, D-I)."
@@ -90,6 +101,10 @@ NOTES = {
     "cfa4-spatial": (
         "cfa4-spatial-model, cfa4-time, cfa4-geom and cfa4-objtrack",
         "Used only by cfa4-engine for the spatial analysis (CFA4-SPATIAL-MOTION-INTELLIGENCE-001 SMI-4, SMI-7).",
+    ),
+    "cfa4-recon": (
+        "cfa4-spatial-model and cfa4-time",
+        "Used only by cfa4-engine for the reconstruction commands (CFA4-SPATIAL-MOTION-INTELLIGENCE-001 SMI-13).",
     ),
 }
 
