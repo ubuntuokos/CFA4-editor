@@ -9,6 +9,8 @@
 //! thanks to structural sharing: the tracks of a sequence and the clips of a track are
 //! `cfa4_project::Shared` values, so an edit copies only what it changes).
 
+// `sequence.inspect` builds a clip's JSON with one `json!` call, past the default limit
+#![recursion_limit = "256"]
 #![cfg_attr(not(test), deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable))]
 
 pub mod aaf_omf;
@@ -129,6 +131,7 @@ mod opatom;
 mod pack;
 pub mod paint;
 pub mod panels;
+pub mod parenting;
 pub mod paste_media;
 pub mod perf;
 pub mod pkg;
@@ -1453,6 +1456,7 @@ impl Session {
         let mut st = self.state.clone();
         let r = f(&mut p, &mut st)?;
         self.refuse_self_nesting(&p)?;
+        p.drop_dangling_parents();
         let old = std::mem::replace(&mut self.project, Arc::new(p));
         // inside a group only the first edit keeps its "before" state: the group's one undo step
         // is that state, so the later ones are dropped here, not at the end of the group
@@ -1489,6 +1493,7 @@ impl Session {
         };
         match r {
             Ok(r) => {
+                Arc::make_mut(&mut self.project).drop_dangling_parents();
                 self.history.redo.clear();
                 self.history.merge_key = None;
                 self.state = st;
@@ -2116,6 +2121,8 @@ mod ingest_tests;
 #[cfg(test)]
 mod interchange_auto_points_tests;
 #[cfg(test)]
+mod interchange_bin_tests;
+#[cfg(test)]
 mod keyboard_tests;
 #[cfg(test)]
 mod keyframe_nav_tests;
@@ -2165,6 +2172,8 @@ mod otio_size_tests;
 mod panels_tests;
 #[cfg(test)]
 mod par_tests;
+#[cfg(test)]
+mod parenting_tests;
 #[cfg(test)]
 mod particle_emitter_tests;
 #[cfg(test)]

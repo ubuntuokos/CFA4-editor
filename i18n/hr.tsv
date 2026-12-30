@@ -7093,6 +7093,21 @@ export.summary	Low	niska
 	Manual setup. CFA4 runs none of these commands.	Ručno postavljanje. CFA4 ne pokreće nijednu od ovih naredbi.
 	Install preview (not run)	Pregled instalacije (ne izvršava se)
 	Undo preview (not run)	Pregled poništavanja (ne izvršava se)
+	Ticked attributes are removed.	Označeni atributi se uklanjaju.
+	Three-Way Color Corrector	Trosmjerni korektor boja
+	Tonal Range	Tonski raspon
+	Shadow Hue	Sjene: Nijansa
+	Shadow Balance	Sjene: Ravnoteža
+	Shadow Level	Sjene: Razina
+	Shadow Softness	Sjene: Mekoća
+	Midtone Hue	Srednji tonovi: Nijansa
+	Midtone Balance	Srednji tonovi: Ravnoteža
+	Midtone Level	Srednji tonovi: Razina
+	Highlight Hue	Svijetli dijelovi: Nijansa
+	Highlight Balance	Svijetli dijelovi: Ravnoteža
+	Highlight Level	Svijetli dijelovi: Razina
+	Highlight Softness	Svijetli dijelovi: Mekoća
+	Maintain Audio Pitch	Zadrži visinu tona
 	Humanoid profile	Humanoidni profil
 	Profile:	Profil:
 	Technical animation check, not a medical or biomechanical assessment.	Tehnička provjera animacije, a ne medicinska ili biomehanička procjena.
@@ -7660,3 +7675,21 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} uklonjen iz 
 	Stop color	Boja točke
 	Add stop	Dodaj točku
 	Remove stop	Ukloni točku
+# CFA4-VFX-001 E9: Bilateral Blur effect (machine translation, not reviewed by a native speaker)
+	Bilateral Blur	Bilateralno zamućenje
+# CFA4-VFX-001 E6b: parenting and null object (machine translation, not reviewed by a native speaker)
+	Parent to Top Clip	Gornji isječak kao nadređeni
+	Clear Parent	Ukloni nadređeni
+	Null Object	Prazan objekt
+	Set Parent	Postavi nadređeni
+	New Null Object	Novi prazan objekt
+	Open in Editor	Otvori u uređivaču
+	Place the credits in a new project in the CFA4 editor, with your edits	Smješta odjavnu špicu u novi projekt u uređivaču CFA4, s vašim izmjenama
+	Opening in the editor…	Otvaranje u uređivaču…
+	Edit in CFA4 Credits…	Uredi u CFA4 Odjavna špica…
+	Opened in CFA4 Credits: {file}	Otvoreno u CFA4 Odjavna špica: {file}
+	CFA4 Credits could not be started.	CFA4 Odjavna špica nije se mogla pokrenuti.
+	Zoom to Fit	Prilagodi prikazu
+	Lock this curve against dragging	Zaključaj krivulju od povlačenja
+	Hide this curve	Sakrij ovu krivulju
+	Show the other open curves here	Ovdje prikaži ostale otvorene krivulje

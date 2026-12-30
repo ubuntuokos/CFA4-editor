@@ -7094,6 +7094,21 @@ export.summary	Low	დაბალი
 	Manual setup. CFA4 runs none of these commands.	ხელით დაყენება. CFA4 ამ ბრძანებებიდან არცერთს არ ასრულებს.
 	Install preview (not run)	ინსტალაციის გადახედვა (არ სრულდება)
 	Undo preview (not run)	გაუქმების გადახედვა (არ სრულდება)
+	Ticked attributes are removed.	მონიშნული ატრიბუტები წაიშლება.
+	Three-Way Color Corrector	სამმხრივი ფერის კორექტორი
+	Tonal Range	ტონალური დიაპაზონი
+	Shadow Hue	ჩრდილები: ფერის ტონი
+	Shadow Balance	ჩრდილები: ბალანსი
+	Shadow Level	ჩრდილები: დონე
+	Shadow Softness	ჩრდილები: სირბილე
+	Midtone Hue	შუა ტონები: ფერის ტონი
+	Midtone Balance	შუა ტონები: ბალანსი
+	Midtone Level	შუა ტონები: დონე
+	Highlight Hue	ნათელი ტონები: ფერის ტონი
+	Highlight Balance	ნათელი ტონები: ბალანსი
+	Highlight Level	ნათელი ტონები: დონე
+	Highlight Softness	ნათელი ტონები: სირბილე
+	Maintain Audio Pitch	აუდიოს ტონის შენარჩუნება
 	Humanoid profile	ჰუმანოიდის პროფილი
 	Profile:	პროფილი:
 	Technical animation check, not a medical or biomechanical assessment.	ანიმაციის ტექნიკური შემოწმება და არა სამედიცინო ან ბიომექანიკური შეფასება.
@@ -7661,3 +7676,21 @@ skills.install	Removed the skill {name} from {target}.	სქილი {name} �
 	Stop color	წერტილის ფერი
 	Add stop	წერტილის დამატება
 	Remove stop	წერტილის წაშლა
+# CFA4-VFX-001 E9: Bilateral Blur effect (machine translation, not reviewed by a native speaker)
+	Bilateral Blur	ორმხრივი ბუნდოვნება
+# CFA4-VFX-001 E6b: parenting and null object (machine translation, not reviewed by a native speaker)
+	Parent to Top Clip	ზედა კლიპი მშობლად
+	Clear Parent	მშობლის მოხსნა
+	Null Object	ცარიელი ობიექტი
+	Set Parent	მშობლის დაყენება
+	New Null Object	ახალი ცარიელი ობიექტი
+	Open in Editor	რედაქტორში გახსნა
+	Place the credits in a new project in the CFA4 editor, with your edits	ტიტრებს თქვენი ცვლილებებით ათავსებს ახალ პროექტში CFA4 რედაქტორში
+	Opening in the editor…	იხსნება რედაქტორში…
+	Edit in CFA4 Credits…	რედაქტირება CFA4 ტიტრებში…
+	Opened in CFA4 Credits: {file}	გაიხსნა CFA4 ტიტრებში: {file}
+	CFA4 Credits could not be started.	CFA4 ტიტრების გაშვება ვერ მოხერხდა.
+	Zoom to Fit	ხედზე მორგება
+	Lock this curve against dragging	მრუდის ჩაკეტვა გადათრევისგან
+	Hide this curve	ამ მრუდის დამალვა
+	Show the other open curves here	სხვა ღია მრუდების აქ ჩვენება

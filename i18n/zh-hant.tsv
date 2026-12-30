@@ -7090,6 +7090,21 @@ export.summary	Low	低
 	Manual setup. CFA4 runs none of these commands.	手動設定。CFA4 不會執行其中任何指令。
 	Install preview (not run)	安裝預覽（不會執行）
 	Undo preview (not run)	還原預覽（不會執行）
+	Ticked attributes are removed.	勾選的屬性會被移除。
+	Three-Way Color Corrector	三向色彩校正器
+	Tonal Range	色調範圍
+	Shadow Hue	陰影：色相
+	Shadow Balance	陰影：平衡
+	Shadow Level	陰影：位準
+	Shadow Softness	陰影：柔和度
+	Midtone Hue	中間調：色相
+	Midtone Balance	中間調：平衡
+	Midtone Level	中間調：位準
+	Highlight Hue	亮部：色相
+	Highlight Balance	亮部：平衡
+	Highlight Level	亮部：位準
+	Highlight Softness	亮部：柔和度
+	Maintain Audio Pitch	維持音訊音高
 	Humanoid profile	人形設定檔
 	Profile:	設定檔：
 	Technical animation check, not a medical or biomechanical assessment.	這是動畫技術檢查，並非醫學或生物力學評估。
@@ -7657,3 +7672,21 @@ skills.install	Removed the skill {name} from {target}.	已從 {target} 移除技
 	Stop color	色標顏色
 	Add stop	新增色標
 	Remove stop	移除色標
+# CFA4-VFX-001 E9: Bilateral Blur effect (machine translation, not reviewed by a native speaker)
+	Bilateral Blur	雙邊模糊
+# CFA4-VFX-001 E6b: parenting and null object (machine translation, not reviewed by a native speaker)
+	Parent to Top Clip	以最上層剪輯為父級
+	Clear Parent	清除父級
+	Null Object	空物件
+	Set Parent	設定父級
+	New Null Object	新增空物件
+	Open in Editor	在編輯器中開啟
+	Place the credits in a new project in the CFA4 editor, with your edits	把字幕連同你的編輯放進 CFA4 編輯器的新專案
+	Opening in the editor…	正在編輯器中開啟…
+	Edit in CFA4 Credits…	在 CFA4 演職員表中編輯…
+	Opened in CFA4 Credits: {file}	已在 CFA4 演職員表中開啟:{file}
+	CFA4 Credits could not be started.	無法啟動 CFA4 演職員表。
+	Zoom to Fit	縮放至適合大小
+	Lock this curve against dragging	鎖定此曲線以防拖曳
+	Hide this curve	隱藏此曲線
+	Show the other open curves here	在此顯示其他已開啟的曲線

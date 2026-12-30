@@ -31,8 +31,8 @@ import itertools
 import math
 from typing import Any
 
-from PySide6.QtCore import QElapsedTimer, QPoint, QPointF, QRectF, Qt, QTimer, Signal
-from PySide6.QtGui import QColor, QFont, QIcon, QKeyEvent, QMouseEvent, QPainter, QPaintEvent, QPen, QPixmap, QPolygonF
+from PySide6.QtCore import QElapsedTimer, QEvent, QPoint, QPointF, QRectF, Qt, QTimer, Signal
+from PySide6.QtGui import QColor, QFont, QIcon, QKeyEvent, QMouseEvent, QPainter, QPaintEvent, QPen, QPixmap, QPolygonF, QWheelEvent
 from PySide6.QtWidgets import (
     QApplication,
     QButtonGroup,
@@ -59,6 +59,7 @@ from PySide6.QtWidgets import (
 from .. import recent_effects, theme
 from ..hot_number import HotSpin
 from ..interaction.color import get_color, next_color_gesture
+from ..interaction.view import WHEEL_NOTCH, TimeView, zoom_factor, zoom_range
 from ..i18n import N_, fmt, tr
 from ..timecode import TICKS_PER_SECOND, format_timecode
 from .effects import dropped_effect
@@ -311,6 +312,7 @@ class EffectHeader(LinedRow):
 
     def mousePressEvent(self, e: QMouseEvent) -> None:
         if e.button() == Qt.MouseButton.LeftButton:
+            self.panel.setFocus(Qt.FocusReason.MouseFocusReason)  # Clear now means this effect
             self.panel.send("effects.select", {"clip": self.clip, "effect": self.index})
         super().mousePressEvent(e)
 
@@ -1113,6 +1115,7 @@ class MaskHeader(LinedRow):
 
     def mousePressEvent(self, e: QMouseEvent) -> None:
         if e.button() == Qt.MouseButton.LeftButton:
+            self.panel.setFocus(Qt.FocusReason.MouseFocusReason)
             self.panel.send("masks.select", {"none": True} if self.selected else self.target())
         super().mousePressEvent(e)
 
@@ -1155,6 +1158,14 @@ def components(value: Any) -> list[float | None]:
     return out
 
 
+def curve_of(key: dict[str, Any]) -> tuple[float, float] | None:
+    """The value handles of the free curve leaving ``key``, or None for another kind."""
+    c = key.get("curve")
+    if key.get("interpolation") == "curve" and isinstance(c, list) and len(c) == 2:
+        return finite(c[0]), finite(c[1])
+    return None
+
+
 def eases(interpolation: Any) -> tuple[bool, bool]:
     """Whether a keyframe's curve eases (has an influence handle) out of it and into it."""
     flat = ("linear", "hold", None, *(k for k, _label in EASING_PRESETS))
@@ -1179,8 +1190,38 @@ class GraphRow(LinedRow):
         self.values: list[list[float | None]] = []
         self.seconds = 0.0
         self.range: tuple[float, float] | None = None
+        self.auto_range: tuple[float, float] | None = None  # what the samples need
         self.velocity: list[float] = []
         self.vmax = 1e-6
+        self.toggles: dict[str, QToolButton] = {}
+        for i, (name, label, chosen) in enumerate((
+                ("lock", tr("Lock"), panel.locked_curves),
+                ("hide", tr("Hide"), panel.hidden_curves),
+                ("overlay", tr("Overlay"), panel.overlaid_graphs))):
+            b = QToolButton(self)
+            b.setObjectName(f"{self.objectName()}.{name}")
+            b.setText(label)
+            b.setToolTip({"lock": tr("Lock this curve against dragging"), "hide": tr("Hide this curve"),
+                          "overlay": tr("Show the other open curves here")}[name])
+            b.setCheckable(True)
+            b.setChecked(row.key in chosen)
+            b.setAutoRaise(True)
+            b.move(scale.px(40), scale.px(18) * i + scale.px(2))
+            b.toggled.connect(lambda on, chosen=chosen: self._toggle(chosen, on))
+            self.toggles[name] = b
+
+    def _toggle(self, chosen: set[tuple[int, int, str]], on: bool) -> None:
+        chosen.symmetric_difference_update({self.row.key} if (self.row.key in chosen) != on else set())
+        self.panel.lane.cancel()
+
+    def set_value_view(self, rng: tuple[float, float] | None) -> None:
+        """A zoomed value range, or None for the range the samples need."""
+        if rng is None:
+            self.panel.value_views.pop(self.row.key, None)
+        else:
+            self.panel.value_views[self.row.key] = rng
+        self.range = rng or self.auto_range
+        self.update()
 
     @property
     def decimals(self) -> int:
@@ -1202,11 +1243,12 @@ class GraphRow(LinedRow):
             hi = min(hi, finite(self.row.info.get("max"), hi))
         # while the graph stays open its range only widens, so a key dragged past an edge is not
         # drawn back on that edge
-        if self.range is not None:
-            lo, hi = min(lo, self.range[0]), max(hi, self.range[1])
+        if self.auto_range is not None:
+            lo, hi = min(lo, self.auto_range[0]), max(hi, self.auto_range[1])
         if hi - lo < 1e-9:
             hi = lo + 1.0
-        self.range = (lo, hi)
+        self.auto_range = (lo, hi)
+        self.range = self.panel.value_views.get(self.row.key, self.auto_range)
         n = max(1, len(rows) - 1)
         secs = max(1e-9, self.seconds / n)
         vel: list[float] = []
@@ -1232,12 +1274,12 @@ class GraphRow(LinedRow):
             lo, hi = self.range
             p.drawText(QRectF(right.x(), 4, right.width(), 14), Qt.AlignmentFlag.AlignRight, f"{hi:.{self.decimals}f}")
             p.drawText(QRectF(right.x(), vh - 18, right.width(), 14), Qt.AlignmentFlag.AlignRight, f"{lo:.{self.decimals}f}")
-        p.drawText(QPointF(44, vh / 2 + 4), tr("Value"))
+        p.drawText(QPointF(44, vh - 22), tr("Value"))
         if len(self.values[0] if self.values else []) > 1:
             p.setPen(t.c("accent"))
-            p.drawText(QPointF(44, vh / 2 + 18), "X")
+            p.drawText(QPointF(44, vh - 8), "X")
             p.setPen(Y_CURVE)
-            p.drawText(QPointF(58, vh / 2 + 18), "Y")
+            p.drawText(QPointF(58, vh - 8), "Y")
         p.setPen(t.c("text_dim"))
         p.drawText(QPointF(44, vh + self.VELOCITY_H / 2 + 4), tr("Velocity"))
         p.drawText(QRectF(right.x(), vh + 4, right.width(), 14), Qt.AlignmentFlag.AlignRight, f"{self.vmax:.1f}/s")
@@ -1266,20 +1308,67 @@ class KeyLane(QWidget):
         self.toggle_on_release = False
         # a graph drag: {"kind": "value"|"handle", "point" | "handle": ..., "offset": px}
         self.graph_drag: dict[str, Any] | None = None
+        self.pan_from: float | None = None
+        self._nudged: dict[tuple[Any, ...], list[float]] = {}
 
     def resizeEvent(self, e: Any) -> None:
         super().resizeEvent(e)
         self.panel.ruler.update()
 
+    # ----- view: zoom, pan, fit -----
+    def _plot(self) -> float:
+        return max(1.0, self.width() - LANE_PAD_L - LANE_PAD_R)
+
+    def _view_changed(self) -> None:
+        self.cancel()
+        self.panel.ruler.update()
+        for g in self.graphs():
+            self.panel._fetch_graph(g.row)
+
+    def fit(self) -> None:
+        """The whole clip and every open graph's whole value range again."""
+        self.panel.time_view.fit()
+        for g in self.graphs():
+            g.set_value_view(None)
+        self._view_changed()
+
+    def wheelEvent(self, e: QWheelEvent) -> None:
+        mods = e.modifiers()
+        d = e.angleDelta()
+        amount = d.y() or d.x()  # Alt turns the wheel sideways on some platforms
+        pos = e.position()
+        view = self.panel.time_view
+        if mods & Qt.KeyboardModifier.ControlModifier:
+            view.zoom(max(0.0, min(1.0, (pos.x() - LANE_PAD_L) / self._plot())), zoom_factor(amount))
+        elif mods & Qt.KeyboardModifier.AltModifier:
+            for g in self.graphs():
+                areas = self.graph_areas(g)
+                if areas is None or g.range is None or not areas[0].contains(pos):
+                    continue
+                at = (areas[0].bottom() - pos.y()) / max(1.0, areas[0].height())
+                g.set_value_view(zoom_range(g.range, at, zoom_factor(amount)))
+                self.cancel()
+                e.accept()
+                return
+            e.ignore()
+            return
+        elif (mods & Qt.KeyboardModifier.ShiftModifier or abs(d.x()) > abs(d.y())) and not view.fitted:
+            view.pan(-amount / WHEEL_NOTCH / 10.0)
+        else:
+            e.ignore()  # the list scrolls
+            return
+        e.accept()
+        self._view_changed()
+
     # ----- geometry -----
     def lane_x(self, clip: dict[str, Any] | None, t: int) -> float:
         start, end = span(clip)
         w = max(1.0, self.width() - LANE_PAD_L - LANE_PAD_R)
-        return LANE_PAD_L + (t - start) / (end - start) * w
+        return LANE_PAD_L + self.panel.time_view.shown((t - start) / (end - start)) * w
 
     def ticks_per_px(self, clip: dict[str, Any] | None) -> float:
         start, end = span(clip)
-        return (end - start) / max(1.0, self.width() - LANE_PAD_L - LANE_PAD_R)
+        return (end - start) * self.panel.time_view.span / max(1.0, self.width() - LANE_PAD_L - LANE_PAD_R)
 
     def row_y(self, row: QWidget) -> tuple[float, float] | None:
         """A row's top and height in lane coordinates (None while hidden)."""
@@ -1337,7 +1426,7 @@ class KeyLane(QWidget):
         out: list[dict[str, Any]] = []
         for g in self.graphs():
             areas = self.graph_areas(g)
-            if areas is None or g.range is None:
+            if areas is None or g.range is None or g.row.key in self.panel.hidden_curves:
                 continue
             for i, k in enumerate(g.row.keyframes):
                 t = k.get("time")
@@ -1351,8 +1440,9 @@ class KeyLane(QWidget):
         return out
 
     def graph_handles(self) -> list[dict[str, Any]]:
-        """Bezier influence handles: flat tangents whose length is the influence times the
-        neighbouring segment (on a point's X curve only, as both coordinates share them)."""
+        """Bezier handles: the length is the influence times the neighbouring segment; the height
+        is flat for an eased keyframe and the curve's value handle for a free curve (on a point's
+        X curve only, as both coordinates share them)."""
         out: list[dict[str, Any]] = []
         for pt in self.graph_points():
             if pt["comp"] != 0:
@@ -1360,22 +1450,37 @@ class KeyLane(QWidget):
             keys = pt["graph"].row.keyframes
             out_on, in_on = eases(pt["key"].get("interpolation"))
             i = pt["index"]
+            before = curve_of(keys[i - 1]) if i > 0 else None
+            own = curve_of(pt["key"])
             for side, on, nb in ((1, out_on, keys[i + 1] if i + 1 < len(keys) else None),
-                                 (-1, in_on and i > 0, keys[i - 1] if i > 0 else None)):
+                                 (-1, (in_on or before is not None) and i > 0, keys[i - 1] if i > 0 else None)):
                 if not on or nb is None or as_int(nb.get("time"), -1) != nb.get("time"):
                     continue
                 seg = abs(self.lane_x(pt["graph"].row.snapshot, nb["time"]) - pt["pos"].x())
                 infl = finite(pt["key"].get("outInfluence" if side > 0 else "inInfluence"), 1 / 3)
                 reach = max(seg * 0.01, min(seg, infl * seg))
-                out.append({**pt, "side": side, "seg": seg, "infl": infl,
-                            "handle": QPointF(pt["pos"].x() + side * reach, pt["pos"].y())})
+                # the segment's start and end values, in time order
+                other = components(nb.get("value"))[0]
+                ends = (pt["value"], other) if side > 0 else (other, pt["value"])
+                curve = own if side > 0 else before
+                y = pt["pos"].y()
+                areas = self.graph_areas(pt["graph"])
+                if curve is not None and None not in ends and areas is not None and pt["graph"].range is not None:
+                    value = ends[0] + curve[0 if side > 0 else 1] * (ends[1] - ends[0])
+                    y = self.value_y(areas[0], pt["graph"].range, value)
+                out.append({**pt, "side": side, "seg": seg, "infl": infl, "ends": ends,
+                            "handle": QPointF(pt["pos"].x() + side * reach, y)})
         return out
 
     def _graph_hit(self, pos: QPointF) -> dict[str, Any] | None:
         for h in self.graph_handles():
+            if h["graph"].row.key in self.panel.locked_curves:
+                continue
             if abs(h["handle"].x() - pos.x()) <= 5 and abs(h["handle"].y() - pos.y()) <= 5:
                 return {"kind": "handle", "target": h, "offset": 0.0}
         for pt in self.graph_points():
+            if pt["graph"].row.key in self.panel.locked_curves:
+                continue
             if abs(pt["pos"].x() - pos.x()) <= 6 and abs(pt["pos"].y() - pos.y()) <= 6:
                 return {"kind": "value", "target": pt, "offset": 0.0}
         return None
@@ -1388,6 +1493,13 @@ class KeyLane(QWidget):
             seg = max(1.0, target["seg"])
             infl = max(0.01, min(1.0, (target["infl"] * target["seg"] + drag["offset"] * target["side"]) / seg))
             params["outInfluence" if target["side"] > 0 else "inInfluence"] = round(infl, 6)
+            # dragged up or down: the value handle of a free curve (equal end values have none)
+            areas = self.graph_areas(target["graph"])
+            rng = target["graph"].range
+            low, high = target["ends"]
+            if drag.get("lift") and areas is not None and rng is not None and low is not None and high is not None and abs(high - low) > 1e-9:
+                value = self.y_value(areas[0], rng, target["handle"].y() + drag["lift"])
+                params["outY" if target["side"] > 0 else "inY"] = round(max(-4.0, min(5.0, (value - low) / (high - low))), 3)
         else:
             areas = self.graph_areas(target["graph"])
             rng = target["graph"].range
@@ -1419,32 +1531,42 @@ class KeyLane(QWidget):
             for i in (1, 2, 3):
                 y = area.top() + area.height() * i / 4
                 p.drawLine(QPointF(area.left(), y), QPointF(area.right(), y))
+            view = self.panel.time_view
             n = max(1, len(g.values) - 1)
-            for c, color in ((0, t.c("accent")), (1, Y_CURVE)):
-                line = QPolygonF()
-                for i, vals in enumerate(g.values):
-                    v = vals[c] if c < len(vals) else None
-                    if v is not None:
-                        line.append(QPointF(area.left() + area.width() * i / n, self.value_y(area, g.range, v)))
-                if line.size() > 1:
+            p.save()
+            p.setClipRect(area, Qt.ClipOperation.IntersectClip)
+            if g.row.key in self.panel.overlaid_graphs:
+                for other in self.graphs():
+                    if other is not g and other.auto_range is not None and other.row.key not in self.panel.hidden_curves:
+                        faint = t.c("text_dim")
+                        faint.setAlphaF(0.6)
+                        p.setPen(QPen(faint, 1, Qt.PenStyle.DashLine))
+                        self._paint_curve(p, area, other, 0, other.auto_range)
+            if g.row.key not in self.panel.hidden_curves:
+                for c, color in ((0, t.c("accent")), (1, Y_CURVE)):
                     p.setPen(QPen(color, 1.5))
-                    p.drawPolyline(line)
+                    self._paint_curve(p, area, g, c, g.range)
+            p.restore()
             p.setPen(QPen(t.c("text_faint"), 1))
             p.drawLine(QPointF(varea.left(), varea.center().y()), QPointF(varea.right(), varea.center().y()))
             vel = QPolygonF()
             for i, v in enumerate(g.velocity):
                 if math.isfinite(v):
-                    vel.append(QPointF(varea.left() + varea.width() * (i + 0.5) / n,
+                    vel.append(QPointF(varea.left() + varea.width() * view.shown((i + 0.5) / n),
                                        varea.center().y() - v / g.vmax * varea.height() / 2))
-            if vel.size() > 1:
+            if vel.size() > 1 and g.row.key not in self.panel.hidden_curves:
+                p.save()
+                p.setClipRect(varea, Qt.ClipOperation.IntersectClip)
                 p.setPen(QPen(VELOCITY_CURVE, 1.2))
                 p.drawPolyline(vel)
+                p.restore()
         for h in self.graph_handles():
             moving = drag.get("kind") == "handle" and drag["target"]["handle"] == h["handle"]
             end = QPointF(h["handle"])
             if moving:
                 reach = max(h["seg"] * 0.01, min(h["seg"], h["infl"] * h["seg"] + drag["offset"] * h["side"]))
                 end.setX(h["pos"].x() + h["side"] * reach)
+                end.setY(end.y() + drag.get("lift", 0.0))
             p.setPen(QPen(t.c("text_dim"), 1))
             p.drawLine(h["pos"], end)
             p.setPen(Qt.PenStyle.NoPen)
@@ -1464,6 +1586,17 @@ class KeyLane(QWidget):
                     p.setPen(t.c("hot_text"))
                     value = self.y_value(areas[0], pt["graph"].range, c.y())
                     p.drawText(c + QPointF(8, -10), f"{value:.{pt['graph'].decimals}f}")
+
+    def _paint_curve(self, p: QPainter, area: QRectF, g: GraphRow, comp: int, rng: tuple[float, float]) -> None:
+        view = self.panel.time_view
+        n = max(1, len(g.values) - 1)
+        line = QPolygonF()
+        for i, vals in enumerate(g.values):
+            v = vals[comp] if comp < len(vals) else None
+            if v is not None:
+                line.append(QPointF(area.left() + area.width() * view.shown(i / n), self.value_y(area, rng, v)))
+        if line.size() > 1:
+            p.drawPolyline(line)
 
     def key_at(self, pos: QPointF) -> dict[str, Any] | None:
         best, dist = None, KEY_HIT
@@ -1489,6 +1622,7 @@ class KeyLane(QWidget):
                 p.drawLine(QPointF(0, y), QPointF(self.width(), y))
         selection = set(self.panel.keyframe_selection)
         shift = self._group_shift()
+        p.setClipRect(QRectF(0, 0, self.width(), self.height()))
         for pt in self.points():
             c = QPointF(pt["pos"])
             if pt["ref"] in shift:
@@ -1531,12 +1665,17 @@ class KeyLane(QWidget):
     # ----- gestures -----
     def mousePressEvent(self, e: QMouseEvent) -> None:
         pos = e.position()
+        if e.button() == Qt.MouseButton.MiddleButton:
+            self.pan_from = pos.x()
+            return
         key = self.key_at(pos)
         shift = bool(e.modifiers() & Qt.KeyboardModifier.ShiftModifier)
         self.setFocus(Qt.FocusReason.MouseFocusReason)
         if e.button() == Qt.MouseButton.RightButton:
             if key is not None:
                 self.key_menu(key, e.globalPosition().toPoint())
+            else:
+                self.view_menu(e.globalPosition().toPoint())
             return
         if e.button() != Qt.MouseButton.LeftButton:
             return
@@ -1558,12 +1697,20 @@ class KeyLane(QWidget):
             self.toggle_on_release = True
 
     def mouseMoveEvent(self, e: QMouseEvent) -> None:
+        if self.pan_from is not None:
+            self.panel.time_view.pan((self.pan_from - e.position().x()) / self._plot())
+            self.pan_from = e.position().x()
+            self.update()
+            self.panel.ruler.update()
+            return
         if self.press is None:
             return
         pos = e.position()
         if self.graph_drag is not None:
             delta = pos - self.press
             self.graph_drag["offset"] = delta.x() if self.graph_drag["kind"] == "handle" else delta.y()
+            if self.graph_drag["kind"] == "handle":  # a small sideways drag stays flat
+                self.graph_drag["lift"] = delta.y() if abs(delta.y()) >= 3 else 0.0
             self.update()
             return
         shift = bool(e.modifiers() & Qt.KeyboardModifier.ShiftModifier)
@@ -1584,12 +1731,16 @@ class KeyLane(QWidget):
             self.update()
 
     def mouseReleaseEvent(self, e: QMouseEvent) -> None:
+        if e.button() == Qt.MouseButton.MiddleButton and self.pan_from is not None:
+            self.pan_from = None
+            self._view_changed()
+            return
         if e.button() != Qt.MouseButton.LeftButton or self.press is None:
             return
         pressed, self.press = self.pressed_key, None
         if self.graph_drag is not None:
             drag, self.graph_drag = self.graph_drag, None
-            if drag["offset"]:
+            if drag["offset"] or drag.get("lift"):
                 self._finish_graph_drag(drag)
             self.update()
             return
@@ -1616,12 +1767,104 @@ class KeyLane(QWidget):
         if pt is not None:
             self.panel.seek.emit(pt["time"])
 
+    KEYS = (Qt.Key.Key_Left, Qt.Key.Key_Right, Qt.Key.Key_Up, Qt.Key.Key_Down,
+            Qt.Key.Key_PageUp, Qt.Key.Key_PageDown, Qt.Key.Key_Home)
+
+    def event(self, e: QEvent) -> bool:
+        # the arrows edit the selected keyframes here; elsewhere they stay the window's shortcuts
+        if e.type() == QEvent.Type.ShortcutOverride and isinstance(e, QKeyEvent) and e.key() in self.KEYS:
+            e.accept()
+            return True
+        return super().event(e)
+
     def keyPressEvent(self, e: QKeyEvent) -> None:
-        if e.key() == Qt.Key.Key_Escape and (self.group is not None or self.marquee is not None
-                                              or self.graph_drag is not None):
+        key = e.key()
+        ctrl = bool(e.modifiers() & Qt.KeyboardModifier.ControlModifier)
+        shift = bool(e.modifiers() & Qt.KeyboardModifier.ShiftModifier)
+        if key == Qt.Key.Key_Escape and (self.group is not None or self.marquee is not None
+                                         or self.graph_drag is not None):
             self.cancel()
+        elif key == Qt.Key.Key_Home:
+            self.fit()
+        elif key in (Qt.Key.Key_PageUp, Qt.Key.Key_PageDown):
+            self._step_selection(1 if key == Qt.Key.Key_PageDown else -1)
+        elif key in (Qt.Key.Key_Left, Qt.Key.Key_Right):
+            self._nudge_time((10 if ctrl else 1) * (1 if key == Qt.Key.Key_Right else -1))
+        elif key in (Qt.Key.Key_Up, Qt.Key.Key_Down):
+            step = 0.001 if shift else 0.1 if ctrl else 0.01
+            self._nudge_value(step if key == Qt.Key.Key_Up else -step, e.isAutoRepeat())
+        else:
+            super().keyPressEvent(e)
+
+    def keyReleaseEvent(self, e: QKeyEvent) -> None:
+        if not e.isAutoRepeat() and e.key() in (Qt.Key.Key_Up, Qt.Key.Key_Down):
+            self._nudged.clear()
+        super().keyReleaseEvent(e)
+
+    def _step_selection(self, step: int) -> None:
+        """The previous or next keyframe shown, in time order."""
+        pts = sorted(self.points(), key=lambda pt: (pt["time"], pt["pos"].y()))
+        if not pts:
             return
-        super().keyPressEvent(e)
+        refs = [pt["ref"] for pt in pts]
+        chosen = [i for i, r in enumerate(refs) if r in self.panel.keyframe_selection]
+        if not chosen:
+            i = 0 if step > 0 else len(refs) - 1
+        else:
+            i = max(0, min(len(refs) - 1, (chosen[-1] if step > 0 else chosen[0]) + step))
+        self.panel.set_keyframe_selection([refs[i]])
+        self.panel.seek.emit(pts[i]["time"])
+
+    def _nudge_time(self, frames: int) -> None:
+        """Move the selected keyframes by whole frames, each staying inside its clip."""
+        keys = list(self.panel.keyframe_selection)
+        pts = [pt for pt in self.points() if pt["ref"] in keys]
+        if not pts:
+            return
+        low, high = -(1 << 62), 1 << 62
+        for pt in pts:
+            start, end = span(pt["clip"])
+            low = max(low, start - pt["time"])
+            high = min(high, max(start, end - frame_of(pt["clip"])) - pt["time"])
+        delta = frames * frame_of(pts[0]["clip"])
+        delta = max(low, min(high, delta))
+        if low <= high and delta:
+            self.panel.move_keyframes(keys, delta)
+
+    def _nudge_value(self, step: float, repeat: bool) -> None:
+        """Move the selected values on the open graphs by ``step`` of the shown range. One press
+        (held or not) is one undo step per parameter."""
+        first: set[tuple[int, int, str]] = set()
+        for g in self.graphs():
+            if g.range is None or g.row.key in self.panel.locked_curves or g.row.key in self.panel.hidden_curves:
+                continue
+            amount = step * (g.range[1] - g.range[0])
+            for k in g.row.keyframes:
+                ref = (g.row.clip, g.row.effect, g.row.id, g.row.mask, k.get("mediaTime"))
+                if ref not in self.panel.keyframe_selection:
+                    continue
+                comps = self._nudged.get(ref) or [v for v in components(k.get("value"))]
+                if any(v is None for v in comps):
+                    continue
+                if g.row.kind == "float":
+                    lo, hi = finite(g.row.info.get("min"), -math.inf), finite(g.row.info.get("max"), math.inf)
+                    comps = [max(lo, min(hi, v + amount)) for v in comps]
+                else:
+                    comps = [v + amount for v in comps]
+                self._nudged[ref] = comps
+                begin = not repeat and g.row.key not in first
+                first.add(g.row.key)
+                self.panel.send("effects.setKeyframe", {
+                    **g.row.target(), "mediaTime": k.get("mediaTime"),
+                    "value": comps[0] if len(comps) == 1 else comps, "merge": True, "begin": begin})
+
+    def view_menu(self, at: QPoint) -> None:
+        menu = QMenu(self)
+        fit = menu.addAction(tr("Zoom to Fit"))
+        fit.setObjectName("effectControls.viewMenu.fit")
+        fit.triggered.connect(self.fit)
+        self.panel.last_menu = menu
+        menu.exec(at)
 
     def cancel(self) -> None:
         """Esc: the drag or marquee ends where it started."""
@@ -1750,7 +1993,7 @@ class Ruler(QWidget):
     def x_of(self, t: int) -> float:
         start, end = span(self.panel.clip)
         left, w = self.lane_range()
-        return left + (t - start) / (end - start) * w
+        return left + self.panel.time_view.shown((t - start) / (end - start)) * w
 
     def paintEvent(self, _e: QPaintEvent) -> None:
         clip = self.panel.clip
@@ -1765,11 +2008,13 @@ class Ruler(QWidget):
         start, end = span(clip)
         frame = frame_of(clip)
         drop = bool(clip.get("dropFrame"))
-        frame_px = w * frame / (end - start)
+        view = self.panel.time_view
+        frame_px = w * frame / ((end - start) * view.span)
         steps = [s for s in ruler_steps(round(TICKS_PER_SECOND / frame)) if s > 0]
         label_step = next((s for s in steps if s * frame_px >= 80), None)
         minor = next((s for s in steps if s * frame_px >= 8 and (label_step is None or label_step % s == 0)), None)
-        f0, f1 = start // frame, end // frame
+        f0 = (start + int(view.lo * (end - start))) // frame
+        f1 = (start + int(view.hi * (end - start))) // frame + 1
         small = QFont(self.font())
         small.setPointSizeF(max(6.0, small.pointSizeF() * 0.8))
         p.setFont(small)
@@ -1790,12 +2035,12 @@ class Ruler(QWidget):
                     tw = p.fontMetrics().horizontalAdvance(text)
                     p.drawText(QPointF(x - tw / 2, 10), text)
                 f += step
-        bar = QRectF(left, RULER_H + 4 + 2, w, CLIP_BAR_H - 4)
+        bar = QRectF(QPointF(self.x_of(start), RULER_H + 4 + 2), QPointF(self.x_of(end), RULER_H + CLIP_BAR_H + 2))
         p.setPen(Qt.PenStyle.NoPen)
         p.setBrush(t.c("clip_bar_bg"))
         p.drawRoundedRect(bar, 2, 2)
         p.setPen(t.c("text"))
-        p.drawText(bar.adjusted(4, 0, -4, 0), Qt.AlignmentFlag.AlignVCenter | Qt.AlignmentFlag.AlignLeft,
+        p.drawText(bar.intersected(QRectF(left, bar.top(), w, bar.height())).adjusted(4, 0, -4, 0), Qt.AlignmentFlag.AlignVCenter | Qt.AlignmentFlag.AlignLeft,
                    str(clip.get("name") or ""))
         ph = as_int(clip.get("playhead"), start - 1)
         if start <= ph <= end:
@@ -1814,7 +2059,7 @@ class Ruler(QWidget):
             return
         start, end = span(clip)
         left, w = self.lane_range()
-        f = max(0.0, min(1.0, (x - left) / w))
+        f = max(0.0, min(1.0, self.panel.time_view.whole(max(0.0, min(1.0, (x - left) / w)))))
         t = snap_frame(start + round(f * (end - start)), frame_of(clip))
         self.panel.seek.emit(max(start, min(t, end)))
 
@@ -1933,6 +2178,12 @@ class EffectControlsPanel(QWidget):
         self.stabilizer_rows: dict[tuple[int, int], StabilizerRow] = {}
         self.collapsed: set[tuple[int, int]] = set()
         self.open_graphs: set[tuple[int, int, str]] = set()
+        # view settings of the lane and the graphs (not project data)
+        self.time_view = TimeView()
+        self.value_views: dict[tuple[int, int, str], tuple[float, float]] = {}
+        self.locked_curves: set[tuple[int, int, str]] = set()
+        self.hidden_curves: set[tuple[int, int, str]] = set()
+        self.overlaid_graphs: set[tuple[int, int, str]] = set()
         self.collapsed_masks: set[tuple[int, int, int]] = set()
         # (clip, effect, mask) -> (header, its rows, inverted row)
         self.masks: dict[tuple[int, int, int], tuple[MaskHeader, list[ParamRow], MaskInvertedRow]] = {}
@@ -2158,6 +2409,23 @@ class EffectControlsPanel(QWidget):
         """(clip, index) of the effect selected in the panel (what Clip ▸ Remove Effect removes)."""
         return next(((cid, idx) for (cid, idx), h in self.headers.items() if h.highlight), None)
 
+    def clear_selected(self) -> bool:
+        """Edit ▸ Clear or Ripple Delete with the panel focused: the selected effect (or, with
+        none, the selected mask) goes. Motion and the other fixed effects stay. The key never
+        reaches the clip, so True whenever the panel is focused."""
+        if not self.has_focus():
+            return False
+        for (clip, index), header in self.headers.items():
+            if header.highlight:
+                if not header.intrinsic:
+                    self.send("effects.remove", {"clip": clip, "index": index})
+                return True
+        for mask, _params, _inverted in self.masks.values():
+            if mask.selected:
+                self.send("masks.remove", mask.target())
+                break
+        return True
+
     def selected_clips(self) -> list[int]:
         """The selected clip ids (what the bulk buttons and Recent effects act on)."""
         return [c for c in (self._wanted[0] or []) if isinstance(c, int)]
@@ -2288,7 +2556,11 @@ class EffectControlsPanel(QWidget):
     def _show(self, clip: dict[str, Any] | None, audio: dict[str, Any] | None = None) -> None:
         self.flush()  # edits made on the clip shown so far go to that clip, at their own time
         self.clip = clip
-        self.clip_id = as_int(clip.get("clip"), -1) if clip else None
+        shown = as_int(clip.get("clip"), -1) if clip else None
+        if shown != self.clip_id:  # another clip is shown from its start to its end
+            self.time_view.fit()
+            self.value_views.clear()
+        self.clip_id = shown
         if self.clip_id is not None and self.clip_id < 0:
             self.clip_id, self.clip = None, None
         self.clips = [c for c in (self.clip, audio) if c is not None and as_int(c.get("clip"), -1) >= 0]
@@ -2498,7 +2770,7 @@ class EffectControlsPanel(QWidget):
         if shown != row.graph.isVisibleTo(self):
             row.graph.setVisible(shown)
             if not shown:
-                row.graph.range = None
+                row.graph.range = row.graph.auto_range = None
         if shown:
             self._fetch_graph(row)
 
@@ -2506,7 +2778,7 @@ class EffectControlsPanel(QWidget):
         if self.engine is None or not getattr(self.engine, "running", False) or row.graph is None:
             return
         graph = row.graph
-        n = max(8, min(2000, self.lane.width() // 2))
+        n = max(8, min(2000, int(self.lane.width() / 2 / self.time_view.span)))
         self.engine.execute(
             "effects.graph", {**row.target(), "samples": n},
             on_reply=lambda r, _b: graph.set_samples((r or {}).get("values"), (r or {}).get("seconds"))

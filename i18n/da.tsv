@@ -7093,6 +7093,21 @@ export.summary	Low	lav
 	Manual setup. CFA4 runs none of these commands.	Manuel opsætning. CFA4 kører ingen af disse kommandoer.
 	Install preview (not run)	Forhåndsvisning af installation (køres ikke)
 	Undo preview (not run)	Forhåndsvisning af fortrydelse (køres ikke)
+	Ticked attributes are removed.	Markerede attributter fjernes.
+	Three-Way Color Corrector	Trevejs farvekorrektion
+	Tonal Range	Toneområde
+	Shadow Hue	Skygger: Farvetone
+	Shadow Balance	Skygger: Balance
+	Shadow Level	Skygger: Niveau
+	Shadow Softness	Skygger: Blødhed
+	Midtone Hue	Mellemtoner: Farvetone
+	Midtone Balance	Mellemtoner: Balance
+	Midtone Level	Mellemtoner: Niveau
+	Highlight Hue	Højlys: Farvetone
+	Highlight Balance	Højlys: Balance
+	Highlight Level	Højlys: Niveau
+	Highlight Softness	Højlys: Blødhed
+	Maintain Audio Pitch	Bevar lydens tonehøjde
 	Humanoid profile	Humanoid profil
 	Profile:	Profil:
 	Technical animation check, not a medical or biomechanical assessment.	Teknisk kontrol af animationen, ikke en medicinsk eller biomekanisk vurdering.
@@ -7660,3 +7675,21 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} fjernet fra 
 	Stop color	Stoppets farve
 	Add stop	Tilføj stop
 	Remove stop	Fjern stop
+# CFA4-VFX-001 E9: Bilateral Blur effect (machine translation, not reviewed by a native speaker)
+	Bilateral Blur	Bilateral sløring
+# CFA4-VFX-001 E6b: parenting and null object (machine translation, not reviewed by a native speaker)
+	Parent to Top Clip	Gør øverste klip til overordnet
+	Clear Parent	Fjern overordnet
+	Null Object	Tomt objekt
+	Set Parent	Angiv overordnet
+	New Null Object	Nyt tomt objekt
+	Open in Editor	Åbn i editoren
+	Place the credits in a new project in the CFA4 editor, with your edits	Placerer rulleteksterne i et nyt projekt i CFA4-editoren, med dine rettelser
+	Opening in the editor…	Åbner i editoren…
+	Edit in CFA4 Credits…	Redigér i CFA4 Rulletekster…
+	Opened in CFA4 Credits: {file}	Åbnet i CFA4 Rulletekster: {file}
+	CFA4 Credits could not be started.	CFA4 Rulletekster kunne ikke startes.
+	Zoom to Fit	Tilpas visning
+	Lock this curve against dragging	Lås kurven mod træk
+	Hide this curve	Skjul denne kurve
+	Show the other open curves here	Vis de andre åbne kurver her

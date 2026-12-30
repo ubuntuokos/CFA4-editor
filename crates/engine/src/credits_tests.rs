@@ -1662,3 +1662,27 @@ fn a_spreadsheet_that_is_not_csv_gets_a_new_csv_beside_it() {
     assert!(std::fs::read_to_string(&file).unwrap().contains("Szereplők,"));
     assert!(s.execute("graphics.credits.writeBack", json!({"clip": pages[1].id.0, "accept": 7})).is_err());
 }
+
+#[test]
+fn placed_credits_saved_elsewhere_keep_their_pictures() {
+    // F10-C23c: Edit in CFA4 Credits saves placed credits where the user says; the pictures
+    // next to the spreadsheet must still be found when the file comes back
+    let mut s = demo("credits-elsewhere");
+    let dir = tmp_dir("credits-elsewhere");
+    let (sheets, out) = (dir.join("sheets"), dir.join("out"));
+    std::fs::create_dir_all(&sheets).unwrap();
+    std::fs::create_dir_all(&out).unwrap();
+    image::RgbaImage::from_pixel(40, 20, image::Rgba([1, 2, 3, 255])).save(sheets.join("logo.png")).unwrap();
+    let sheet = sheets.join("credits.csv");
+    std::fs::write(&sheet, "Body\n{{Pic logo.png}}\nAnna\n").unwrap();
+    let v = s.execute("graphics.credits.import", json!({"path": sheet})).unwrap();
+    assert_eq!(v["clips"][0]["pictures"].as_array().unwrap().len(), 1, "{v}");
+    let file = out.join("film.cfa4credits");
+    s.execute("graphics.credits.save", json!({"to": file, "clip": v["clips"][0]["clip"]})).unwrap();
+    let mut n = demo("credits-elsewhere-new");
+    let w = n.execute("graphics.credits.import", json!({"path": file})).unwrap();
+    assert_eq!(w["clips"][0]["pictures"].as_array().unwrap().len(), 1, "the picture is found: {w}");
+    let d: Value = serde_json::from_slice(&std::fs::read(&file).unwrap()).unwrap();
+    let pinned = std::fs::canonicalize(d["pictureDir"].as_str().unwrap()).unwrap();
+    assert_eq!(pinned, std::fs::canonicalize(&sheets).unwrap());
+}

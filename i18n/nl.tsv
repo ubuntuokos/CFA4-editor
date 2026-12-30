@@ -7091,6 +7091,21 @@ export.summary	Low	laag
 	Manual setup. CFA4 runs none of these commands.	Handmatige installatie. CFA4 voert geen van deze opdrachten uit.
 	Install preview (not run)	Voorbeeld van de installatie (niet uitgevoerd)
 	Undo preview (not run)	Voorbeeld van het ongedaan maken (niet uitgevoerd)
+	Ticked attributes are removed.	Aangevinkte kenmerken worden verwijderd.
+	Three-Way Color Corrector	Drieweg-kleurcorrectie
+	Tonal Range	Toonbereik
+	Shadow Hue	Schaduwen: Kleurtoon
+	Shadow Balance	Schaduwen: Balans
+	Shadow Level	Schaduwen: Niveau
+	Shadow Softness	Schaduwen: Zachtheid
+	Midtone Hue	Middentonen: Kleurtoon
+	Midtone Balance	Middentonen: Balans
+	Midtone Level	Middentonen: Niveau
+	Highlight Hue	Hooglichten: Kleurtoon
+	Highlight Balance	Hooglichten: Balans
+	Highlight Level	Hooglichten: Niveau
+	Highlight Softness	Hooglichten: Zachtheid
+	Maintain Audio Pitch	Toonhoogte van audio behouden
 	Humanoid profile	Mensachtig profiel
 	Profile:	Profiel:
 	Technical animation check, not a medical or biomechanical assessment.	Technische controle van de animatie, geen medische of biomechanische beoordeling.
@@ -7658,3 +7673,21 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} verwijderd u
 	Stop color	Kleur van de stop
 	Add stop	Stop toevoegen
 	Remove stop	Stop verwijderen
+# CFA4-VFX-001 E9: Bilateral Blur effect (machine translation, not reviewed by a native speaker)
+	Bilateral Blur	Bilateraal vervagen
+# CFA4-VFX-001 E6b: parenting and null object (machine translation, not reviewed by a native speaker)
+	Parent to Top Clip	Bovenste clip als bovenliggend
+	Clear Parent	Bovenliggend wissen
+	Null Object	Leeg object
+	Set Parent	Bovenliggend instellen
+	New Null Object	Nieuw leeg object
+	Open in Editor	Openen in de editor
+	Place the credits in a new project in the CFA4 editor, with your edits	Zet de aftiteling met je bewerkingen in een nieuw project in de CFA4-editor
+	Opening in the editor…	Openen in de editor…
+	Edit in CFA4 Credits…	Bewerken in CFA4 Aftiteling…
+	Opened in CFA4 Credits: {file}	Geopend in CFA4 Aftiteling: {file}
+	CFA4 Credits could not be started.	CFA4 Aftiteling kon niet worden gestart.
+	Zoom to Fit	Passend in weergave
+	Lock this curve against dragging	Deze curve vergrendelen tegen slepen
+	Hide this curve	Deze curve verbergen
+	Show the other open curves here	De andere open curven hier tonen

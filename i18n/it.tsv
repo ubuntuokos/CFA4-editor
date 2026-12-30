@@ -7091,6 +7091,21 @@
 	Manual setup. CFA4 runs none of these commands.	Configurazione manuale. CFA4 non esegue nessuno di questi comandi.
 	Install preview (not run)	Anteprima dell'installazione (non eseguita)
 	Undo preview (not run)	Anteprima dell'annullamento (non eseguita)
+	Ticked attributes are removed.	Gli attributi selezionati vengono rimossi.
+	Three-Way Color Corrector	Correttore colore a tre vie
+	Tonal Range	Intervallo tonale
+	Shadow Hue	Ombre: Tonalità
+	Shadow Balance	Ombre: Bilanciamento
+	Shadow Level	Ombre: Livello
+	Shadow Softness	Ombre: Morbidezza
+	Midtone Hue	Toni medi: Tonalità
+	Midtone Balance	Toni medi: Bilanciamento
+	Midtone Level	Toni medi: Livello
+	Highlight Hue	Luci: Tonalità
+	Highlight Balance	Luci: Bilanciamento
+	Highlight Level	Luci: Livello
+	Highlight Softness	Luci: Morbidezza
+	Maintain Audio Pitch	Mantieni intonazione audio
 	Humanoid profile	Profilo umanoide
 	Profile:	Profilo:
 	Technical animation check, not a medical or biomechanical assessment.	Controllo tecnico dell’animazione, non una valutazione medica o biomeccanica.
@@ -7658,3 +7673,21 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} rimossa da {
 	Stop color	Colore del punto
 	Add stop	Aggiungi punto
 	Remove stop	Rimuovi punto
+# CFA4-VFX-001 E9: Bilateral Blur effect (machine translation, not reviewed by a native speaker)
+	Bilateral Blur	Sfocatura bilaterale
+# CFA4-VFX-001 E6b: parenting and null object (machine translation, not reviewed by a native speaker)
+	Parent to Top Clip	Imparenta al clip superiore
+	Clear Parent	Rimuovi genitore
+	Null Object	Oggetto nullo
+	Set Parent	Imposta genitore
+	New Null Object	Nuovo oggetto nullo
+	Open in Editor	Apri nell’editor
+	Place the credits in a new project in the CFA4 editor, with your edits	Mette i titoli in un nuovo progetto nell’editor CFA4, con le tue modifiche
+	Opening in the editor…	Apertura nell’editor…
+	Edit in CFA4 Credits…	Modifica in CFA4 Titoli di coda…
+	Opened in CFA4 Credits: {file}	Aperto in CFA4 Titoli di coda: {file}
+	CFA4 Credits could not be started.	Impossibile avviare CFA4 Titoli di coda.
+	Zoom to Fit	Adatta alla vista
+	Lock this curve against dragging	Blocca la curva contro il trascinamento
+	Hide this curve	Nascondi questa curva
+	Show the other open curves here	Mostra qui le altre curve aperte

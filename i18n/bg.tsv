@@ -7094,6 +7094,21 @@ export.summary	Low	ниско
 	Manual setup. CFA4 runs none of these commands.	Ръчна настройка. CFA4 не изпълнява нито една от тези команди.
 	Install preview (not run)	Преглед на инсталирането (не се изпълнява)
 	Undo preview (not run)	Преглед на отмяната (не се изпълнява)
+	Ticked attributes are removed.	Отметнатите атрибути се премахват.
+	Three-Way Color Corrector	Трипътен цветен коректор
+	Tonal Range	Тонален диапазон
+	Shadow Hue	Сенки: Оттенък
+	Shadow Balance	Сенки: Баланс
+	Shadow Level	Сенки: Ниво
+	Shadow Softness	Сенки: Мекота
+	Midtone Hue	Средни тонове: Оттенък
+	Midtone Balance	Средни тонове: Баланс
+	Midtone Level	Средни тонове: Ниво
+	Highlight Hue	Светли тонове: Оттенък
+	Highlight Balance	Светли тонове: Баланс
+	Highlight Level	Светли тонове: Ниво
+	Highlight Softness	Светли тонове: Мекота
+	Maintain Audio Pitch	Запазване на височината на звука
 	Humanoid profile	Хуманоиден профил
 	Profile:	Профил:
 	Technical animation check, not a medical or biomechanical assessment.	Техническа проверка на анимацията, а не медицинска или биомеханична оценка.
@@ -7661,3 +7676,21 @@ skills.install	Removed the skill {name} from {target}.	Скилът {name} е п
 	Stop color	Цвят на точката
 	Add stop	Добавяне на точка
 	Remove stop	Премахване на точката
+# CFA4-VFX-001 E9: Bilateral Blur effect (machine translation, not reviewed by a native speaker)
+	Bilateral Blur	Двустранно замъгляване
+# CFA4-VFX-001 E6b: parenting and null object (machine translation, not reviewed by a native speaker)
+	Parent to Top Clip	Родител: горният клип
+	Clear Parent	Премахване на родителя
+	Null Object	Празен обект
+	Set Parent	Задаване на родител
+	New Null Object	Нов празен обект
+	Open in Editor	Отваряне в редактора
+	Place the credits in a new project in the CFA4 editor, with your edits	Поставя надписите в нов проект в редактора на CFA4, с вашите редакции
+	Opening in the editor…	Отваряне в редактора…
+	Edit in CFA4 Credits…	Редактиране в CFA4 Надписи…
+	Opened in CFA4 Credits: {file}	Отворено в CFA4 Надписи: {file}
+	CFA4 Credits could not be started.	CFA4 Надписи не може да се стартира.
+	Zoom to Fit	Побиране в изгледа
+	Lock this curve against dragging	Заключване на кривата срещу влачене
+	Hide this curve	Скриване на тази крива
+	Show the other open curves here	Показване на другите отворени криви тук

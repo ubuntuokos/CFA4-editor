@@ -7048,6 +7048,8 @@
 	MCA / MGA Labels	MCA / MGA 标签
 	MCA / MGA Labels…	MCA / MGA 标签…
 	Labels:	标签：
+	Post-Export Command	导出后命令
+	Set Post-Export Command	设置导出后命令
 	HEVC 1080p Full HD	HEVC 1080p Full HD
 	HEVC 2160p 4K Ultra HD	HEVC 2160p 4K Ultra HD
 	AV1 1080p Full HD	AV1 1080p Full HD
@@ -7063,8 +7065,6 @@
 	H.265 (HEVC) 1920×1080 in MP4 for Apple devices, VBR 1 pass, 10 Mbps target, AAC 320 kbps	H.265 (HEVC) 1920×1080（MP4，适用于 Apple 设备），VBR 1 遍，目标 10 Mbps，AAC 320 kbps
 	H.265 (HEVC) at the sequence's frame size and rate, constant quality (CRF 18), AAC 320 kbps	H.265 (HEVC)，沿用序列的帧尺寸和帧率，恒定质量 (CRF 18)，AAC 320 kbps
 	AV1 at the sequence's frame size and rate, constant quality (CRF 24), AAC 320 kbps	AV1，沿用序列的帧尺寸和帧率，恒定质量 (CRF 24)，AAC 320 kbps
-	Post-Export Command	导出后命令
-	Set Post-Export Command	设置导出后命令
 	ST 2046-1 Safe Areas	ST 2046-1 安全区域
 	Safe Area Preset:	安全区域预设：
 	3-D Camera	3D 摄像机
@@ -7088,6 +7088,22 @@
 	Manual setup. CFA4 runs none of these commands.	手动设置。CFA4 不会运行其中任何命令。
 	Install preview (not run)	安装预览（不会运行）
 	Undo preview (not run)	撤销预览（不会运行）
+	Ticked attributes are removed.	勾选的属性将被移除。
+	Three-Way Color Corrector	三向颜色校正器
+	Tonal Range	色调范围
+	Shadow Hue	阴影：色相
+	Shadow Balance	阴影：平衡
+	Shadow Level	阴影：级别
+	Shadow Softness	阴影：柔和度
+	Shadow Threshold	阴影：阈值
+	Midtone Hue	中间调：色相
+	Midtone Balance	中间调：平衡
+	Midtone Level	中间调：级别
+	Highlight Hue	高光：色相
+	Highlight Balance	高光：平衡
+	Highlight Level	高光：级别
+	Highlight Softness	高光：柔和度
+	Maintain Audio Pitch	保持音频音调
 	Humanoid profile	人形配置
 	Profile:	配置：
 	Technical animation check, not a medical or biomechanical assessment.	这是动画技术检查，并非医学或生物力学评估。
@@ -7655,3 +7671,21 @@ skills.install	Removed the skill {name} from {target}.	已从 {target} 删除技
 	Stop color	色标颜色
 	Add stop	添加色标
 	Remove stop	删除色标
+# CFA4-VFX-001 E9: Bilateral Blur effect (machine translation, not reviewed by a native speaker)
+	Bilateral Blur	双边模糊
+# CFA4-VFX-001 E6b: parenting and null object (machine translation, not reviewed by a native speaker)
+	Parent to Top Clip	以最上层剪辑为父级
+	Clear Parent	清除父级
+	Null Object	空对象
+	Set Parent	设置父级
+	New Null Object	新建空对象
+	Open in Editor	在编辑器中打开
+	Place the credits in a new project in the CFA4 editor, with your edits	把字幕连同你的编辑放进 CFA4 编辑器的新项目
+	Opening in the editor…	正在编辑器中打开…
+	Edit in CFA4 Credits…	在 CFA4 演职员表中编辑…
+	Opened in CFA4 Credits: {file}	已在 CFA4 演职员表中打开:{file}
+	CFA4 Credits could not be started.	无法启动 CFA4 演职员表。
+	Zoom to Fit	缩放至适合
+	Lock this curve against dragging	锁定此曲线以防拖动
+	Hide this curve	隐藏此曲线
+	Show the other open curves here	在此显示其他已打开的曲线

@@ -1210,6 +1210,7 @@ dependencies = [
 name = "cfa4-ac3"
 version = "0.10.0"
 dependencies = [
+ "cfa4-bitstream",
  "cfa4-testkit",
  "thiserror 2.0.21",
 ]
@@ -1547,6 +1548,15 @@ version = "0.10.0"
 dependencies = [
  "cfa4-mpegts",
  "cfa4-pgs",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "cfa4-brush"
+version = "0.10.0"
+dependencies = [
+ "hokusai-brush",
+ "hokusai-core",
  "thiserror 2.0.21",
 ]
 
@@ -6418,6 +6428,25 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "6303bc9732ae41b04cb554b844a762b4115a61bfaa81e3e83050991eeb56863f"
 dependencies = [
  "digest",
+]
+
+[[package]]
+name = "hokusai-brush"
+version = "0.3.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "553185ffcdcf55251cd02a2d0be297cd2ac0bf9f8fae50cffb70ddbadc70fee4"
+dependencies = [
+ "hokusai-core",
+ "serde",
+ "serde_json",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "hokusai-core"
+version = "0.3.0"
+dependencies = [
+ "thiserror 2.0.21",
 ]
 
 [[package]]

@@ -1484,7 +1484,7 @@ def test_real_engine_preferences_dialog_and_favourite_themes_as_egui(app, tmp_pa
         assert win.menuBar().findChild(QtGui.QAction, "app.settings.general").shortcut().toString() == "Ctrl+,"
         d = opened("timeline")
         assert d.objectName() == "settings" and d.findChild(QtWidgets.QPushButton, "settings.category.timeline").isChecked()
-        assert len([b for b in d.findChildren(QtWidgets.QPushButton) if b.objectName().startswith("settings.category.")]) == 37  # the 28 categories of prefs.schema (Control Surfaces, ADR-0012, included) and the 9 Qt-only pages of settings_hardware.QT_ONLY_PAGES (CFA4-SETTINGS-HW-002 onward; Inference Runtime added the ninth)
+        assert len([b for b in d.findChildren(QtWidgets.QPushButton) if b.objectName().startswith("settings.category.")]) == 38  # the 28 categories of prefs.schema (Control Surfaces, ADR-0012, included) and the 10 Qt-only pages of settings_hardware.QT_ONLY_PAGES (CFA4-SETTINGS-HW-002 onward; Local AI Servers added the tenth)
         scroll = d.findChild(QtWidgets.QComboBox, "settings.timeline.autoScroll")
         scroll.setCurrentIndex(scroll.findData("smoothScroll"))
         d.findChild(QtWidgets.QPushButton, "settings.cancel").click()
@@ -3212,14 +3212,17 @@ def test_real_engine_mpeg2_export_picks_the_container(app, tmp_path: Path):
         assert dlg.dvd_subtitle_language.isEnabled() and dlg.params()["dvdSubtitles"] is True
         assert dlg.params()["dvdSubtitleLanguage"] == "hu"
         # DVD titles (CFA4-DVD-MENU-001 chapter 8, D3a): the project's other sequences by name, only for a DVD-Video folder
-        assert not dlg.dvd_titles.isEnabled() and "dvdTitles" not in dlg.params()  # no other sequence yet
         dlg.sequence = {"id": 7, "name": "Main"}
+        dlg.set_project_sequences([(7, "Main")])
+        assert not dlg.dvd_titles.isEnabled() and "dvdTitles" not in dlg.params()  # no other sequence
         dlg.set_project_sequences([(7, "Main"), (8, "Extra"), (9, "Trailer")])
         assert dlg.dvd_titles.isEnabled()
         assert [dlg.dvd_titles.item(i).text() for i in range(dlg.dvd_titles.count())] == ["Extra", "Trailer"]
         assert "dvdTitles" not in dlg.params()
         dlg.dvd_titles.item(1).setCheckState(QtCore.Qt.CheckState.Checked)
         assert dlg.params()["dvdTitles"] == [9]
+        dlg.dvd_titles.item(1).setCheckState(QtCore.Qt.CheckState.Unchecked)  # the ids are made up: the real engine must not see them
+        assert "dvdTitles" not in dlg.params()
         # so is a Blu-ray Disc folder (BDMV)
         dlg.container.setCurrentIndex(dlg.container.findData("bdmv"))
         assert dlg._package() and dlg._extension() == "" and dlg.audio.isEnabled()
@@ -16125,6 +16128,68 @@ def test_real_engine_credits_app_works_without_a_project(app, tmp_path: Path):
 
 
 @pytest.mark.skipif(REAL is None, reason="Rust engine not built (cargo build -p cfa4-cli)")
+def test_real_engine_credits_go_to_the_credits_app_and_back(app, tmp_path: Path):
+    """C23c: placed credits with a hand edit go to the CFA4 Credits app as a credits file (Edit in
+    CFA4 Credits…), and its Open in Editor brings them back as a new project: the same document,
+    the same edit."""
+    import json
+
+    from cfa4_qt.main_window import MainWindow
+
+    sheet = tmp_path / "credits.csv"
+    sheet.write_text("Head,Body\nDirected by,Jordan Lee\n", encoding="utf-8")
+    settings = QtCore.QSettings(str(tmp_path / "s.ini"), QtCore.QSettings.Format.IniFormat)
+    engine = EngineClient(REAL, ["--data-dir", str(tmp_path / "data")])
+    win = MainWindow(engine, settings)
+    win.show()
+    engine.start()
+
+    def run(cid: str, params: dict) -> dict:
+        box: list = []
+        engine.execute(cid, params, on_reply=lambda r, _b: box.append(r), on_error=lambda m: box.append({"error": m}))
+        assert wait_until(app, lambda: bool(box), 30_000), cid
+        assert not (isinstance(box[0], dict) and "error" in box[0]), (cid, box[0])
+        return box[0] if isinstance(box[0], dict) else {}
+
+    try:
+        assert wait_until(app, lambda: "graphics.credits.save" in win.registry.commands, 60_000)
+        run("file.newSequence", {"name": "Film"})
+        page = run("graphics.credits.import", {"path": str(sheet)})["clips"][0]["clip"]
+        run("effects.setParam", {"clip": page, "effect": "graphic_text", "param": "text", "value": "Rendezte"})
+        # Edit in CFA4 Credits…: the file, and the app started on it
+        launched: list = []
+        win.credits_app_hook = launched.append
+        (tmp_path / "out").mkdir()
+        out = tmp_path / "out" / "film.cfa4credits"
+        win.edit_credits_in_app(page, str(out))
+        assert wait_until(app, lambda: bool(launched), 20_000)
+        assert launched[0][:4] == ["-m", "cfa4_qt", "--credits", str(out)]
+        assert launched[0][-2:] == ["--data-dir", str(tmp_path / "data")]
+        sent = json.loads(out.read_text(encoding="utf-8"))
+        assert "Rendezte" in json.dumps(sent.get("edits"))
+        # the app, as that process starts: the file, then Open in Editor
+        win.enter_credits_app(str(out))
+        dlg = win.credits_dialog
+        assert dlg is not None and dlg.standalone and not win.isVisible()
+        assert dlg.editor_button.isVisibleTo(dlg)
+        assert wait_until(app, lambda: dlg.pages.rowCount() == 1 and dlg.editor_button.isEnabled(), 30_000), dlg.status.text()
+        win.open_credits_in_editor()
+        assert wait_until(app, lambda: win.isVisible() and not dlg.isVisible(), 30_000), dlg.status.text()
+        assert not dlg.standalone and not dlg.editor_button.isVisibleTo(dlg)
+        # back in the editor, a new project: the same credits document with the same edit
+        run("edit.selectAll", {})
+        back = tmp_path / "back.cfa4credits"
+        run("graphics.credits.save", {"to": str(back)})
+        again = json.loads(back.read_text(encoding="utf-8"))
+        assert again.get("edits") == sent.get("edits") and again.get("table") == sent.get("table")
+        assert {k: v for k, v in again.items() if k != "edits"} == {k: v for k, v in sent.items() if k != "edits"}
+    finally:
+        win._quit_confirmed = True
+        win.close()
+        engine.stop()
+
+
+@pytest.mark.skipif(REAL is None, reason="Rust engine not built (cargo build -p cfa4-cli)")
 def test_real_engine_credits_file_and_template_open_in_the_workspace(app, tmp_path: Path):
     """C9: a credits file or template handed over by the file manager opens in the full Credits
     workspace; a template with no spreadsheet brings its sample."""
@@ -17393,4 +17458,138 @@ def test_graphics_gradient_stops(app, tmp_path: Path):
         assert wait_until(app, lambda: not eg.editor.param("gradient_stops") and bar() is not None and len(bar().stops) == 2, 10_000)
     finally:
         engine.stop()
+        win.close()
+
+
+def test_lumetri_curve_points_move_with_the_keyboard(app):
+    """CFA4-BUI-ADAPTATION-001 G1: choose, move, add and remove curve points without the mouse."""
+    from cfa4_qt.panels.lumetri import CurveEditor
+
+    ed = CurveEditor("curve_luma", False, QtGui.QColor("white"))
+    ed.points = [[0.0, 0.0], [1.0, 1.0]]
+    sent: list = []
+    started: list = []
+    ed.changed.connect(lambda pid, pts, imm: sent.append(pts))
+    ed.started.connect(lambda: started.append(True))
+    key = QtCore.Qt.Key
+    QtTest.QTest.keyClick(ed, key.Key_PageDown)
+    assert ed.selected == 0 and not sent
+    QtTest.QTest.keyClick(ed, key.Key_Delete)
+    assert ed.points == [[0.0, 0.0], [1.0, 1.0]], "an end point stays"
+    QtTest.QTest.keyClick(ed, key.Key_Insert)
+    assert ed.points[-1] == [0.5, 0.5] and ed.selected == 2
+    QtTest.QTest.keyClick(ed, key.Key_Up)
+    QtTest.QTest.keyClick(ed, key.Key_Right, QtCore.Qt.KeyboardModifier.ShiftModifier)
+    assert ed.points[2] == [0.501, 0.51]
+    QtTest.QTest.keyClick(ed, key.Key_Delete)
+    assert ed.points == [[0.0, 0.0], [1.0, 1.0]] and ed.selected is None
+    assert len(started) == len(sent) == 4, "each press is its own undo step"
+    ed.close()
+
+
+def test_time_view_zooms_about_a_point_and_stays_inside_the_clip():
+    from cfa4_qt.interaction.view import TimeView, zoom_factor, zoom_range
+
+    v = TimeView()
+    assert v.fitted and v.shown(0.25) == 0.25
+    v.zoom(0.25, 0.5)
+    assert (v.lo, v.hi) == (0.125, 0.625) and v.shown(0.25) == 0.25
+    v.pan(10.0)
+    assert (v.lo, v.hi) == (0.5, 1.0)
+    for _ in range(50):
+        v.zoom(0.5, zoom_factor(960))
+    assert v.span == 1.0 / 512
+    v.zoom(0.5, 1e9)
+    assert v.fitted
+    lo, hi = zoom_range((0.0, 10.0), 0.5, 0.5)
+    assert (lo, hi) == (2.5, 7.5)
+
+
+def test_real_engine_effect_controls_graph_view_and_handles(app, tmp_path: Path):
+    """CFA4-BUI-ADAPTATION-001 G: the time axis zooms and fits, arrows edit the selected
+    keyframes, a locked curve cannot be dragged, and a Bezier handle dragged up makes a free
+    curve in one undo step."""
+    from cfa4_qt.main_window import MainWindow
+
+    settings = QtCore.QSettings(str(tmp_path / "s.ini"), QtCore.QSettings.Format.IniFormat)
+    engine = EngineClient(REAL, ["--demo", "--data-dir", str(tmp_path / "data")])
+    win = MainWindow(engine, settings)
+    win.resize(1600, 1000)
+    win.show()
+    engine.start()
+    ec = win.effect_controls
+    lane = ec.lane
+    left, none = QtCore.Qt.MouseButton.LeftButton, QtCore.Qt.MouseButton.NoButton
+    nomod = QtCore.Qt.KeyboardModifier.NoModifier
+    key = QtCore.Qt.Key
+
+    def send(kind, at: QtCore.QPointF, button, buttons) -> None:
+        p = QtCore.QPointF(at)
+        QtWidgets.QApplication.sendEvent(lane, QtGui.QMouseEvent(kind, p, p, lane.mapToGlobal(p), button, buttons, nomod))
+
+    def drag(a: QtCore.QPointF, b: QtCore.QPointF) -> None:
+        send(QtCore.QEvent.Type.MouseButtonPress, a, left, left)
+        for i in range(1, 6):
+            send(QtCore.QEvent.Type.MouseMove, a + (b - a) * (i / 5), none, left)
+        send(QtCore.QEvent.Type.MouseButtonRelease, b, left, none)
+
+    def scale() -> list[dict]:
+        e = next(e for e in ec.clip["effects"] if e["effect"] == "motion")
+        return next(p for p in e["params"] if p["id"] == "scale")["keyframes"]
+
+    try:
+        assert wait_until(app, lambda: win.sequence is not None and len(win.registry.commands) > 100, 60_000)
+        dock = next(d for d in win.findChildren(QtWidgets.QDockWidget) if d.widget() is ec)
+        dock.setFloating(True)
+        dock.resize(1000, 700)
+        dock.show()
+        clip = win.sequence["video"][0]["items"][1]
+        cid = clip["clip"]
+        start, end = clip["start"], clip["end"]
+        for t, v in ((start, 80.0), (start + (end - start) // 2, 120.0)):
+            win.execute("effects.setParam", {"clip": cid, "effect": "motion", "param": "scale", "value": v,
+                                             "keyframe": True, "time": t})
+        win.execute("timeline.select", {"clips": [cid]})
+        assert wait_until(app, lambda: ec.clip_id == cid and len(lane.points()) == 2, 30_000)
+        row = next(r for (_e, pid), r in ec.rows.items() if pid == "scale")
+        ec.toggle_graph(row)
+        assert wait_until(app, lambda: row.graph is not None and len(row.graph.values) > 8 and row.graph.range is not None
+                          and row.graph.isVisible(), 30_000)
+        wait_until(app, lambda: False, 200)
+
+        # zoom about the start, pan, fit
+        width = lane.lane_x(ec.clip, end) - lane.lane_x(ec.clip, start)
+        ec.time_view.zoom(0.0, 0.5)
+        assert lane.lane_x(ec.clip, end) - lane.lane_x(ec.clip, start) == pytest.approx(2 * width)
+        QtTest.QTest.keyClick(lane, key.Key_Home)
+        assert ec.time_view.fitted
+
+        # choose with PageDown, move by a frame, change the value
+        frame = ec.clip["frame"]
+        times = [k["time"] for k in scale()]
+        QtTest.QTest.keyClick(lane, key.Key_PageDown)
+        QtTest.QTest.keyClick(lane, key.Key_PageDown)
+        assert len(ec.keyframe_selection) == 1
+        QtTest.QTest.keyClick(lane, key.Key_Right)
+        assert wait_until(app, lambda: scale()[1]["time"] == times[1] + frame, 10_000)
+        assert wait_until(app, lambda: len(ec.keyframe_selection) == 1 and len(lane.points()) == 2, 10_000)
+        QtTest.QTest.keyClick(lane, key.Key_Up)
+        assert wait_until(app, lambda: scale()[1]["value"] > 120.0, 10_000)
+
+        # a Bezier handle dragged up
+        win.execute("effects.setInterpolation", {"clip": cid, "effect": "motion", "param": "scale",
+                                                 "mediaTime": scale()[0]["mediaTime"], "interpolation": "bezier"})
+        assert wait_until(app, lambda: scale()[0]["interpolation"] == "bezier", 10_000)
+        wait_until(app, lambda: False, 300)
+        handle = next(h for h in lane.graph_handles() if h["side"] > 0)
+        row.graph.toggles["lock"].setChecked(True)
+        assert lane._graph_hit(handle["handle"]) is None
+        row.graph.toggles["lock"].setChecked(False)
+        drag(handle["handle"], handle["handle"] + QtCore.QPointF(0, -20))
+        assert wait_until(app, lambda: scale()[0]["interpolation"] == "curve", 10_000)
+        assert scale()[0]["curve"][0] > 0.0
+        win.execute("edit.undo")
+        assert wait_until(app, lambda: scale()[0]["interpolation"] == "bezier", 10_000), "one drag is one undo step"
+    finally:
+        win._quit_confirmed = True
         win.close()

@@ -541,6 +541,16 @@ window opens for it. The editor's credits tools (they work on its timeline) are 
 the window quits CFA4; the scratch project is closed without asking, with its recovery snapshot.
 With a project (`cfa4-qt PROJECT.fcproj --credits …`) the workspace opens in the editor as before.
 
+**To the editor and back (F10-C23c).** In the credits app, **Open in Editor** places the credits
+(with the hand edits a credits file carries) from the start of a new project's sequence and shows
+the editor; the Credits window closes, and the project is yours to save like any new one. In the
+editor, right-click a credits page on the timeline ▸ **Edit in CFA4 Credits…**: the credits, with
+your hand edits, are saved as a `.cfa4credits` file where you choose (it notes the spreadsheet's
+folder as the pictures' folder, so they are found from anywhere), and the credits app opens it in
+a window of its own. Its *Open in Editor* brings them back as a new project, the same document
+with the same edits; the project you came from keeps its pages, and *Refresh Credits* there
+follows the spreadsheet as always.
+
 The entry's name, generic name and comment and the two types' descriptions are translated in every
 finished CFA4 language from the shared catalogs (`i18n/*.tsv`, plain entries, as the Quick Clip
 entry's): the files in `packaging/linux/` hold the English text only, and
@@ -666,7 +676,7 @@ CFA4) and the running order (rundown) follow in their own plan,
 | `graphics.credits.music` | (query; the Fit window) | `audio`?, `clip`? → `{audio, name, start, duration, soundEnd, bpm, beat, beats, suggestions: [{id: musicLength/soundEnd/lastBar, total}], credits, natural, fit}`; changes nothing |
 | `graphics.credits.fit` | Graphics and Titles ▸ Fit Credits to Music… | `clip`?, `total` / `seconds` / `use` (a suggestion id, default `musicLength`), `audio`?, `cardsOnBeat`, `alignToAudio`, `off` → `{clips, group, end, fit, report: {natural, target, result, scrollPages}, warnings}`; one undo step |
 | `graphics.credits.select` | Timeline: right-click a credits page ▸ Select Entire Credits | `clip`? (a page; default the selection) → `{group, clip (the first page), pages, selection}`: every page with its backgrounds and pictures |
-| `graphics.credits.save` | Credits window: *Save as Credits File…* | `to` (.cfa4credits), and `clip` (placed credits, with their hand edits; default the selection) or `from` {import parameters} → `{path, rows, edits}` |
+| `graphics.credits.save` | Credits window: *Save as Credits File…*; timeline: right-click a credits page ▸ Edit in CFA4 Credits… | `to` (.cfa4credits), and `clip` (placed credits, with their hand edits and, unless they name one, the spreadsheet's folder as `pictureDir`; default the selection) or `from` {import parameters} → `{path, rows, edits}` |
 | `graphics.credits.diff` | (query) | `clip`?, `source`? (the spreadsheet's new place) → `{group, clip (a page of the group), source, changes: [{id, kind: added/removed/changed, oldRows, newRows (1-based), before, after}], manual: [{key, page, layer, text, survivesAll}]}` |
 | `graphics.credits.refresh` | Graphics and Titles ▸ Refresh Credits from Spreadsheet… | `clip`?, `source`?, `accept` ("all" / "none" / [ids], default all), `keepManual` (default true), `styling`? → `{clips, group, accepted, changes, keptEdits, lostEdits, warnings}`; one undo step. The pages are new clips: `group` (the first page) names the credits for the next command |
 | `graphics.credits.writeBack` | Graphics and Titles ▸ Write Back Edits to Spreadsheet… | `clip`?, `accept` ("all" / "none" / [ids]; without it only what would change), `toSource` (default false) → without `accept`: `{group, clip, source, changes, written, unresolved}`; with it: `{clips, group, end, accepted, changes, written, unresolved, file, keptEdits, warnings}` (`file`: the CSV written, or null); one undo step (the file write is not undone) |
