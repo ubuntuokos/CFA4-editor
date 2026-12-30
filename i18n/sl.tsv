@@ -7036,6 +7036,10 @@ export.summary	Low	nizka
 	Check error	Napaka preverjanja
 	The report was saved.	Poročilo je shranjeno.
 	Bank {bank} of {banks}	Banka {bank} od {banks}
+	Show the timecode on the device display	Prikaži časovno kodo na zaslonu naprave
+	This profile does not say how to show a timecode, so the switch has no effect.	Ta profil ne določa, kako prikazati časovno kodo, zato stikalo nima učinka.
+	The template must start with F0, end with F7 and contain exactly one TC marker.	Predloga se mora začeti z F0, končati s F7 in vsebovati natanko eno oznako TC.
+	Digits	Števke
 	OSC remote control	Daljinsko upravljanje OSC
 	Allow other computers	Dovoli druge računalnike
 	Allowed senders (one IP address per line)	Dovoljeni pošiljatelji (en naslov IP na vrstico)

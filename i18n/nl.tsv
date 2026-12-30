@@ -7033,6 +7033,10 @@ export.summary	Low	laag
 	Check error	Controlefout
 	The report was saved.	Het rapport is opgeslagen.
 	Bank {bank} of {banks}	Bank {bank} van {banks}
+	Show the timecode on the device display	Timecode tonen op het display van het apparaat
+	This profile does not say how to show a timecode, so the switch has no effect.	Dit profiel geeft niet aan hoe een timecode wordt getoond, dus de schakelaar heeft geen effect.
+	The template must start with F0, end with F7 and contain exactly one TC marker.	De sjabloon moet met F0 beginnen, op F7 eindigen en precies één TC-markering bevatten.
+	Digits	Cijfers
 	OSC remote control	OSC-afstandsbediening
 	Allow other computers	Andere computers toestaan
 	Allowed senders (one IP address per line)	Toegestane afzenders (één IP-adres per regel)

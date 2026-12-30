@@ -7043,6 +7043,10 @@
 	Check error	Erro de verificação
 	The report was saved.	O relatório foi salvo.
 	Bank {bank} of {banks}	Banco {bank} de {banks}
+	Show the timecode on the device display	Mostrar o timecode no visor do dispositivo
+	This profile does not say how to show a timecode, so the switch has no effect.	Este perfil não indica como mostrar um timecode, então a chave não tem efeito.
+	The template must start with F0, end with F7 and contain exactly one TC marker.	O modelo deve começar com F0, terminar com F7 e conter exatamente um marcador TC.
+	Digits	Dígitos
 	OSC remote control	Controle remoto OSC
 	Allow other computers	Permitir outros computadores
 	Allowed senders (one IP address per line)	Remetentes permitidos (um endereço IP por linha)

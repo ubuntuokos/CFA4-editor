@@ -7035,6 +7035,10 @@ export.summary	Low	төмен
 	Check error	Тексеру қатесі
 	The report was saved.	Есеп сақталды.
 	Bank {bank} of {banks}	Банк {bank} / {banks}
+	Show the timecode on the device display	Уақыт кодын құрылғы дисплейінде көрсету
+	This profile does not say how to show a timecode, so the switch has no effect.	Бұл профильде уақыт кодын қалай көрсету керектігі көрсетілмеген, сондықтан ауыстырғыштың әсері жоқ.
+	The template must start with F0, end with F7 and contain exactly one TC marker.	Үлгі F0-ден басталып, F7-мен аяқталуы және дәл бір TC белгісін қамтуы керек.
+	Digits	Цифрлар
 	OSC remote control	OSC қашықтан басқару
 	Allow other computers	Басқа компьютерлерге рұқсат беру
 	Allowed senders (one IP address per line)	Рұқсат етілген жіберушілер (әр жолға бір IP мекенжайы)

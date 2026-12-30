@@ -7035,6 +7035,10 @@ export.summary	Low	lav
 	Check error	Fejl i kontrollen
 	The report was saved.	Rapporten blev gemt.
 	Bank {bank} of {banks}	Bank {bank} af {banks}
+	Show the timecode on the device display	Vis timecoden på enhedens display
+	This profile does not say how to show a timecode, so the switch has no effect.	Denne profil angiver ikke, hvordan en timecode vises, så kontakten har ingen virkning.
+	The template must start with F0, end with F7 and contain exactly one TC marker.	Skabelonen skal starte med F0, slutte med F7 og indeholde præcis én TC-markør.
+	Digits	Cifre
 	OSC remote control	OSC-fjernstyring
 	Allow other computers	Tillad andre computere
 	Allowed senders (one IP address per line)	Tilladte afsendere (én IP-adresse pr. linje)

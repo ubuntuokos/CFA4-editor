@@ -7013,6 +7013,10 @@
 	Check error	检查错误
 	The report was saved.	报告已保存。
 	Bank {bank} of {banks}	第 {bank} 组，共 {banks} 组
+	Show the timecode on the device display	在设备显示屏上显示时间码
+	This profile does not say how to show a timecode, so the switch has no effect.	此配置文件未说明如何显示时间码，因此该开关不起作用。
+	The template must start with F0, end with F7 and contain exactly one TC marker.	模板必须以 F0 开头、以 F7 结尾，并且恰好包含一个 TC 标记。
+	Digits	数字
 	OSC remote control	OSC 远程控制
 	Allow other computers	允许其他计算机
 	Allowed senders (one IP address per line)	允许的发送方(每行一个 IP 地址)

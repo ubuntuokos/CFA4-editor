@@ -7042,6 +7042,10 @@
 	Check error	検証エラー
 	The report was saved.	レポートを保存しました。
 	Bank {bank} of {banks}	バンク {bank} / {banks}
+	Show the timecode on the device display	タイムコードを機器のディスプレイに表示する
+	This profile does not say how to show a timecode, so the switch has no effect.	このプロファイルにはタイムコードの表示方法が定義されていないため、スイッチは効果がありません。
+	The template must start with F0, end with F7 and contain exactly one TC marker.	テンプレートは F0 で始まり F7 で終わり、TC マーカーをちょうど 1 つ含む必要があります。
+	Digits	数字
 	OSC remote control	OSCリモート制御
 	Allow other computers	他のコンピューターを許可
 	Allowed senders (one IP address per line)	許可する送信元(1行に1つのIPアドレス)

@@ -7033,6 +7033,10 @@
 	Check error	Errore di controllo
 	The report was saved.	Il rapporto è stato salvato.
 	Bank {bank} of {banks}	Banco {bank} di {banks}
+	Show the timecode on the device display	Mostra il timecode sul display del dispositivo
+	This profile does not say how to show a timecode, so the switch has no effect.	Questo profilo non indica come mostrare un timecode, quindi l'interruttore non ha effetto.
+	The template must start with F0, end with F7 and contain exactly one TC marker.	Il modello deve iniziare con F0, finire con F7 e contenere esattamente un segnaposto TC.
+	Digits	Cifre
 	OSC remote control	Controllo remoto OSC
 	Allow other computers	Consenti altri computer
 	Allowed senders (one IP address per line)	Mittenti consentiti (un indirizzo IP per riga)

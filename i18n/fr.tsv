@@ -7038,6 +7038,10 @@
 	Check error	Erreur de vérification
 	The report was saved.	Le rapport a été enregistré.
 	Bank {bank} of {banks}	Banque {bank} sur {banks}
+	Show the timecode on the device display	Afficher le timecode sur l'écran de l'appareil
+	This profile does not say how to show a timecode, so the switch has no effect.	Ce profil n'indique pas comment afficher un timecode ; l'interrupteur est donc sans effet.
+	The template must start with F0, end with F7 and contain exactly one TC marker.	Le modèle doit commencer par F0, finir par F7 et contenir exactement un marqueur TC.
+	Digits	Chiffres
 	OSC remote control	Télécommande OSC
 	Allow other computers	Autoriser d’autres ordinateurs
 	Allowed senders (one IP address per line)	Expéditeurs autorisés (une adresse IP par ligne)

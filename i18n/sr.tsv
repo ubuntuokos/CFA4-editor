@@ -7033,6 +7033,10 @@ export.summary	Low	низак
 	Check error	Грешка при провери
 	The report was saved.	Извештај је сачуван.
 	Bank {bank} of {banks}	Банка {bank} од {banks}
+	Show the timecode on the device display	Прикажи временски код на екрану уређаја
+	This profile does not say how to show a timecode, so the switch has no effect.	Овај профил не наводи како се приказује временски код, па прекидач нема дејства.
+	The template must start with F0, end with F7 and contain exactly one TC marker.	Шаблон мора почињати са F0, завршавати се са F7 и садржати тачно једну TC ознаку.
+	Digits	Цифре
 	OSC remote control	OSC daljinsko upravljanje
 	Allow other computers	Dozvoli druge računare
 	Allowed senders (one IP address per line)	Dozvoljeni pošiljaoci (jedna IP adresa po redu)

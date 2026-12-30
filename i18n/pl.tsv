@@ -7033,6 +7033,10 @@ export.summary	Low	niska
 	Check error	Błąd kontroli
 	The report was saved.	Raport został zapisany.
 	Bank {bank} of {banks}	Bank {bank} z {banks}
+	Show the timecode on the device display	Pokaż kod czasowy na wyświetlaczu urządzenia
+	This profile does not say how to show a timecode, so the switch has no effect.	Ten profil nie określa, jak pokazać kod czasowy, więc przełącznik nie ma żadnego skutku.
+	The template must start with F0, end with F7 and contain exactly one TC marker.	Szablon musi zaczynać się od F0, kończyć na F7 i zawierać dokładnie jeden znacznik TC.
+	Digits	Cyfry
 	OSC remote control	Zdalne sterowanie OSC
 	Allow other computers	Zezwalaj innym komputerom
 	Allowed senders (one IP address per line)	Dozwoleni nadawcy (jeden adres IP w wierszu)

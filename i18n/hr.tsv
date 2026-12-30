@@ -7035,6 +7035,10 @@ export.summary	Low	niska
 	Check error	Pogreška provjere
 	The report was saved.	Izvješće je spremljeno.
 	Bank {bank} of {banks}	Banka {bank} od {banks}
+	Show the timecode on the device display	Prikaži vremenski kod na zaslonu uređaja
+	This profile does not say how to show a timecode, so the switch has no effect.	Ovaj profil ne navodi kako prikazati vremenski kod, pa prekidač nema učinka.
+	The template must start with F0, end with F7 and contain exactly one TC marker.	Predložak mora počinjati s F0, završavati s F7 i sadržavati točno jednu oznaku TC.
+	Digits	Znamenke
 	OSC remote control	OSC daljinsko upravljanje
 	Allow other computers	Dopusti druga računala
 	Allowed senders (one IP address per line)	Dopušteni pošiljatelji (jedna IP adresa po retku)

@@ -7027,6 +7027,10 @@
 	Check error	검사 오류
 	The report was saved.	보고서를 저장했습니다.
 	Bank {bank} of {banks}	뱅크 {bank} / {banks}
+	Show the timecode on the device display	장치 디스플레이에 타임코드 표시
+	This profile does not say how to show a timecode, so the switch has no effect.	이 프로필에는 타임코드를 표시하는 방법이 없으므로 스위치는 아무 효과가 없습니다.
+	The template must start with F0, end with F7 and contain exactly one TC marker.	템플릿은 F0으로 시작하고 F7로 끝나며 TC 표시자를 정확히 하나 포함해야 합니다.
+	Digits	숫자
 	OSC remote control	OSC 원격 제어
 	Allow other computers	다른 컴퓨터 허용
 	Allowed senders (one IP address per line)	허용된 발신자(한 줄에 IP 주소 하나)

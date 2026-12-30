@@ -7033,6 +7033,10 @@ export.summary	Low	nízká
 	Check error	Chyba kontroly
 	The report was saved.	Zpráva byla uložena.
 	Bank {bank} of {banks}	Banka {bank} z {banks}
+	Show the timecode on the device display	Zobrazovat časový kód na displeji zařízení
+	This profile does not say how to show a timecode, so the switch has no effect.	Tento profil neuvádí, jak zobrazit časový kód, proto přepínač nemá žádný účinek.
+	The template must start with F0, end with F7 and contain exactly one TC marker.	Šablona musí začínat F0, končit F7 a obsahovat právě jeden zástupný znak TC.
+	Digits	Číslice
 	OSC remote control	Dálkové ovládání OSC
 	Allow other computers	Povolit další počítače
 	Allowed senders (one IP address per line)	Povolení odesílatelé (jedna IP adresa na řádek)

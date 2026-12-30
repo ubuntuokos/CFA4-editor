@@ -7035,6 +7035,10 @@ export.summary	Low	madal
 	Check error	Kontrolli viga
 	The report was saved.	Aruanne salvestati.
 	Bank {bank} of {banks}	Pank {bank} / {banks}
+	Show the timecode on the device display	Näita ajakoodi seadme ekraanil
+	This profile does not say how to show a timecode, so the switch has no effect.	See profiil ei määra, kuidas ajakoodi näidata, seega pole lülitil mõju.
+	The template must start with F0, end with F7 and contain exactly one TC marker.	Mall peab algama F0-ga, lõppema F7-ga ja sisaldama täpselt ühte TC-markerit.
+	Digits	Numbrid
 	OSC remote control	OSC-kaugjuhtimine
 	Allow other computers	Luba teised arvutid
 	Allowed senders (one IP address per line)	Lubatud saatjad (üks IP-aadress real)

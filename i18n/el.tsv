@@ -7035,6 +7035,10 @@ export.summary	Low	χαμηλή
 	Check error	Σφάλμα ελέγχου
 	The report was saved.	Η αναφορά αποθηκεύτηκε.
 	Bank {bank} of {banks}	Τράπεζα {bank} από {banks}
+	Show the timecode on the device display	Εμφάνιση του timecode στην οθόνη της συσκευής
+	This profile does not say how to show a timecode, so the switch has no effect.	Αυτό το προφίλ δεν ορίζει πώς εμφανίζεται το timecode, οπότε ο διακόπτης δεν έχει αποτέλεσμα.
+	The template must start with F0, end with F7 and contain exactly one TC marker.	Το πρότυπο πρέπει να αρχίζει με F0, να τελειώνει με F7 και να περιέχει ακριβώς έναν δείκτη TC.
+	Digits	Ψηφία
 	OSC remote control	Τηλεχειρισμός OSC
 	Allow other computers	Να επιτρέπονται άλλοι υπολογιστές
 	Allowed senders (one IP address per line)	Επιτρεπόμενοι αποστολείς (μία διεύθυνση IP ανά γραμμή)
