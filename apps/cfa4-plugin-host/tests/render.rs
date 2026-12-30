@@ -107,3 +107,23 @@ fn score_render_plays_through_the_plugin() {
     let gone = s.execute("score.render", serde_json::json!({"path": wav, "instrument": path, "plugin": "nobody"}));
     assert!(gone.unwrap_err().to_string().contains("no such plugin"));
 }
+
+/// The LV2 path against a real instrument: `mda ePiano` from Ubuntu's `mda-lv2`.
+#[test]
+fn a_confined_lv2_instrument_plays_the_score() {
+    let bundle = std::path::Path::new("/usr/lib/lv2/mda.lv2");
+    if !bundle.is_dir() {
+        assert!(std::env::var_os("CFA4_REQUIRE_ORACLES").is_none(), "mda-lv2 is not installed");
+        eprintln!("skipped: mda-lv2 is not installed");
+        return;
+    }
+    let piano = Some("http://drobilla.net/plugins/mda/EPiano");
+    let audio = host().render(bundle, piano, &score(69), RATE, RATE as usize).unwrap();
+    assert_eq!(audio.channels[0].len(), RATE as usize);
+    assert!(peak(&audio, 0, 11_999) < 1e-4, "quiet before the note");
+    assert!(peak(&audio, 12_000, 36_000) > 0.01, "the note sounds");
+    // without a URI the first instrument of the bundle plays
+    assert!(peak(&host().render(bundle, None, &score(69), RATE, RATE as usize).unwrap(), 12_000, 36_000) > 0.0);
+    let missing = host().render(bundle, Some("urn:nobody"), &score(69), RATE, 100);
+    assert!(matches!(missing, Err(Error::Refused(m)) if m.contains("no such instrument")));
+}

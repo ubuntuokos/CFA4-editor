@@ -7487,3 +7487,14 @@ export.summary	Low	დაბალი
 	Remove 3D Keyframe	3D საკვანძო კადრის წაშლა
 	Set 3D Viewport State	3D ხედის მდგომარეობის დაყენება
 	Set 3D Selection	3D მონიშვნის დაყენება
+# CFA4-VFX-001 E5b: particle floor collision (machine translation, not reviewed by a native speaker)
+	Collide with Floor	იატაკთან შეჯახება
+	Floor Position	იატაკის მდებარეობა
+	Bounciness	ელასტიკურობა
+	Friction	ხახუნი
+	This camera has no permanent identifier; its device number can change.	ამ კამერას მუდმივი იდენტიფიკატორი არ აქვს; მოწყობილობის ნომერი შეიძლება შეიცვალოს.
+# CFA4-VFX-001 E9: Minimax effect (machine translation, not reviewed by a native speaker)
+	Minimax	მინიმაქსი
+	Minimum then Maximum	ჯერ მინიმუმი, შემდეგ მაქსიმუმი
+	Maximum then Minimum	ჯერ მაქსიმუმი, შემდეგ მინიმუმი
+	Color and Alpha	ფერი და ალფა

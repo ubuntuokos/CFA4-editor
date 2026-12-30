@@ -575,6 +575,10 @@ pub(super) fn defs() -> Vec<EffectDef> {
                 fs("gravity", "Gravity", 200.0, (-5000.0, 5000.0), (-1000.0, 1000.0), "", 0),
                 fs("wind", "Wind", 0.0, (-5000.0, 5000.0), (-1000.0, 1000.0), "", 0),
                 fs("drag", "Air Resistance", 0.0, (0.0, 20.0), (0.0, 5.0), "", 2),
+                b("floor", "Collide with Floor", false),
+                pct("floor_height", "Floor Position", 90.0),
+                pct("bounce", "Bounciness", 50.0),
+                pct("friction", "Friction", 20.0),
                 px("size", "Particle Size", 6.0, 200.0, 50.0),
                 fs("size_end", "Size at End of Life", 100.0, (0.0, 400.0), (0.0, 200.0), "%", 0),
                 ch("shape", "Shape", PARTICLE_SHAPES, 0),
@@ -587,6 +591,17 @@ pub(super) fn defs() -> Vec<EffectDef> {
             ],
         ),
         // ---- Image Control ----
+        video(
+            "minimax",
+            "Minimax",
+            IMAGE_CONTROL,
+            vec![
+                ch("operation", "Operation", &["Minimum", "Maximum", "Minimum then Maximum", "Maximum then Minimum"], 1),
+                px("radius", "Radius", 0.0, 500.0, 50.0),
+                ch("channel", "Channel", &["Color and Alpha", "Color", "Alpha"], 0),
+                ch("direction", "Direction", &["Horizontal and Vertical", "Horizontal", "Vertical"], 0),
+            ],
+        ),
         video(
             "channel_mix",
             "Channel Mix",
@@ -1615,6 +1630,7 @@ pub(super) fn apply_badges(v: &mut [EffectDef]) {
                 | "fill"
                 | "channel_mix"
                 | "rounded_crop"
+                | "minimax"
                 | "logo_cutout"
                 | "luma_key"
                 | "track_matte"
@@ -1637,7 +1653,7 @@ pub(super) fn apply_badges(v: &mut [EffectDef]) {
             Some("Legacy") => !matches!(id, "camera_blur"),
             _ if folder == "Obsolete" => false,
             // CFA4's own CPU-only effects get no badge
-            _ => !matches!(id, "clone" | "stroke" | "temporal_denoise" | "fill"),
+            _ => !matches!(id, "clone" | "stroke" | "temporal_denoise" | "fill" | "minimax"),
         };
         e.accelerated = accel;
         e.float32 = a32;

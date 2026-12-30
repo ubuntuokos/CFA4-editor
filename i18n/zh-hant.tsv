@@ -7483,3 +7483,14 @@ export.summary	Low	低
 	Remove 3D Keyframe	移除 3D 關鍵影格
 	Set 3D Viewport State	設定 3D 視埠狀態
 	Set 3D Selection	設定 3D 選取
+# CFA4-VFX-001 E5b: particle floor collision (machine translation, not reviewed by a native speaker)
+	Collide with Floor	與地面碰撞
+	Floor Position	地面位置
+	Bounciness	彈性
+	Friction	摩擦
+	This camera has no permanent identifier; its device number can change.	此攝影機沒有固定識別碼；其裝置編號可能會變更。
+# CFA4-VFX-001 E9: Minimax effect (machine translation, not reviewed by a native speaker)
+	Minimax	極值濾鏡
+	Minimum then Maximum	先最小後最大
+	Maximum then Minimum	先最大後最小
+	Color and Alpha	顏色和 Alpha

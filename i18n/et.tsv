@@ -7486,3 +7486,14 @@ export.summary	Low	madal
 	Remove 3D Keyframe	Eemalda 3D-võtmekaader
 	Set 3D Viewport State	Määra 3D-vaate olek
 	Set 3D Selection	Määra 3D-valik
+# CFA4-VFX-001 E5b: particle floor collision (machine translation, not reviewed by a native speaker)
+	Collide with Floor	Põrkumine põrandaga
+	Floor Position	Põranda asukoht
+	Bounciness	Põrkuvus
+	Friction	Hõõrdumine
+	This camera has no permanent identifier; its device number can change.	Sellel kaameral pole püsivat tunnust; seadme number võib muutuda.
+# CFA4-VFX-001 E9: Minimax effect (machine translation, not reviewed by a native speaker)
+	Minimax	Minimax
+	Minimum then Maximum	Esmalt miinimum, siis maksimum
+	Maximum then Minimum	Esmalt maksimum, siis miinimum
+	Color and Alpha	Värv ja alfa

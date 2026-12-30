@@ -7484,3 +7484,14 @@ export.summary	Low	laag
 	Remove 3D Keyframe	3D-keyframe verwijderen
 	Set 3D Viewport State	Status van 3D-viewport instellen
 	Set 3D Selection	3D-selectie instellen
+# CFA4-VFX-001 E5b: particle floor collision (machine translation, not reviewed by a native speaker)
+	Collide with Floor	Botsen met vloer
+	Floor Position	Vloerpositie
+	Bounciness	Stuitering
+	Friction	Wrijving
+	This camera has no permanent identifier; its device number can change.	Deze camera heeft geen permanente identificatie; het apparaatnummer kan veranderen.
+# CFA4-VFX-001 E9: Minimax effect (machine translation, not reviewed by a native speaker)
+	Minimax	Minimax
+	Minimum then Maximum	Eerst minimum, dan maximum
+	Maximum then Minimum	Eerst maximum, dan minimum
+	Color and Alpha	Kleur en alfa

@@ -7467,3 +7467,14 @@
 	Remove 3D Keyframe	Удалить 3D-ключевой кадр
 	Set 3D Viewport State	Задать состояние 3D-вида
 	Set 3D Selection	Задать 3D-выделение
+# CFA4-VFX-001 E5b: particle floor collision (machine translation, not reviewed by a native speaker)
+	Collide with Floor	Столкновение с полом
+	Floor Position	Положение пола
+	Bounciness	Упругость
+	Friction	Трение
+	This camera has no permanent identifier; its device number can change.	У этой камеры нет постоянного идентификатора; номер устройства может измениться.
+# CFA4-VFX-001 E9: Minimax effect (machine translation, not reviewed by a native speaker)
+	Minimax	Минимакс
+	Minimum then Maximum	Сначала минимум, затем максимум
+	Maximum then Minimum	Сначала максимум, затем минимум
+	Color and Alpha	Цвет и альфа

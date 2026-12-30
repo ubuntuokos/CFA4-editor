@@ -266,7 +266,7 @@ fn infer(_: &mut Session, p: &Value) -> Result<Value> {
     call_service("POST", "/v1/infer", Some(request), INFER_TIMEOUT)
 }
 
-/// `human_only` (R5.12, ADR 0017): accepting a model's licence is a human decision, so only the
+/// `human_only` (R5.12, ADR 0026): accepting a model's licence is a human decision, so only the
 /// GUI's own user-gesture path may run this; the control channel, MCP and CLI refuse it.
 fn accept_license(_: &mut Session, p: &Value) -> Result<Value> {
     call_service("POST", "/v1/models/accept-license", Some(&model_id_param(p)?), HTTP_TIMEOUT)

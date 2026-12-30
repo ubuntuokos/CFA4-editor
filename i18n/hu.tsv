@@ -7790,3 +7790,18 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Remove 3D Keyframe	3D kulcskocka eltávolítása
 	Set 3D Viewport State	3D nézetablak állapotának beállítása
 	Set 3D Selection	3D kijelölés beállítása
+# CFA4-VFX-001 E5b: particle floor collision (machine translation, not reviewed by a native speaker)
+	Collide with Floor	Ütközés a padlóval
+	Floor Position	Padló helyzete
+	Bounciness	Rugalmasság
+	Friction	Súrlódás
+# Story & Screenplay studio of CFA4 AI modules: links (CFA4-CREATIVE-AI-WORKFLOW-001 B)
+	Shares scenes with: {list}	Közös jelenet: {list}
+	Appears at: {list}	Helyszínei: {list}
+	Who is here: {list}	Itt szerepel: {list}
+	This camera has no permanent identifier; its device number can change.	Ennek a kamerának nincs állandó azonosítója; az eszközszáma megváltozhat.
+# CFA4-VFX-001 E9: Minimax effect (machine translation, not reviewed by a native speaker)
+	Minimax	Minimax
+	Minimum then Maximum	Minimum, majd maximum
+	Maximum then Minimum	Maximum, majd minimum
+	Color and Alpha	Szín és alfa

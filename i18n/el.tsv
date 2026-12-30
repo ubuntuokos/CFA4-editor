@@ -7486,3 +7486,14 @@ export.summary	Low	χαμηλή
 	Remove 3D Keyframe	Αφαίρεση καρέ-κλειδιού 3D
 	Set 3D Viewport State	Ορισμός κατάστασης προβολής 3D
 	Set 3D Selection	Ορισμός επιλογής 3D
+# CFA4-VFX-001 E5b: particle floor collision (machine translation, not reviewed by a native speaker)
+	Collide with Floor	Σύγκρουση με το δάπεδο
+	Floor Position	Θέση δαπέδου
+	Bounciness	Ελαστικότητα
+	Friction	Τριβή
+	This camera has no permanent identifier; its device number can change.	Αυτή η κάμερα δεν έχει μόνιμο αναγνωριστικό· ο αριθμός συσκευής μπορεί να αλλάξει.
+# CFA4-VFX-001 E9: Minimax effect (machine translation, not reviewed by a native speaker)
+	Minimax	Minimax
+	Minimum then Maximum	Ελάχιστο και μετά μέγιστο
+	Maximum then Minimum	Μέγιστο και μετά ελάχιστο
+	Color and Alpha	Χρώμα και άλφα

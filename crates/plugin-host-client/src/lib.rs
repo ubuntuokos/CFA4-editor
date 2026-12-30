@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 the CFA4 contributors
 
-//! Renders a score through a CLAP instrument in `cfa4-plugin-host`, one process per render
+//! Renders a score through a CLAP or LV2 instrument in `cfa4-plugin-host`, one process per render
 //! (CFA4-AUDIO-LAYER-MASTER-PLAN-001, chapter 16, H1). The plugin is foreign native code: a host
 //! that is missing, crashes, hangs or prints garbage becomes an [`Error`]. No `unsafe`, and nothing
 //! here loads a plugin.
@@ -38,9 +38,9 @@ const PRLIMIT: &str = "/usr/bin/prlimit";
 /// One render.
 #[derive(Debug, Serialize, Deserialize)]
 pub struct Request {
-    /// The `.clap` file.
+    /// The `.clap` file or the `.lv2` folder.
     pub path: PathBuf,
-    /// The plugin's id inside the file; the first one when absent.
+    /// The plugin's id (CLAP) or URI (LV2) inside it; the first instrument when absent.
     pub plugin: Option<String>,
     pub rate: u32,
     pub frames: usize,

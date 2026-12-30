@@ -7487,3 +7487,14 @@ export.summary	Low	nizka
 	Remove 3D Keyframe	Odstrani 3D ključni kader
 	Set 3D Viewport State	Nastavi stanje 3D pogleda
 	Set 3D Selection	Nastavi 3D izbor
+# CFA4-VFX-001 E5b: particle floor collision (machine translation, not reviewed by a native speaker)
+	Collide with Floor	Trk s tlemi
+	Floor Position	Položaj tal
+	Bounciness	Prožnost
+	Friction	Trenje
+	This camera has no permanent identifier; its device number can change.	Ta kamera nima stalnega identifikatorja; številka naprave se lahko spremeni.
+# CFA4-VFX-001 E9: Minimax effect (machine translation, not reviewed by a native speaker)
+	Minimax	Minimax
+	Minimum then Maximum	Najprej minimum, nato maksimum
+	Maximum then Minimum	Najprej maksimum, nato minimum
+	Color and Alpha	Barva in alfa

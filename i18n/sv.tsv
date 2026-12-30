@@ -7486,3 +7486,14 @@ export.summary	Low	låg
 	Remove 3D Keyframe	Ta bort 3D-nyckelruta
 	Set 3D Viewport State	Ange 3D-vyports tillstånd
 	Set 3D Selection	Ange 3D-markering
+# CFA4-VFX-001 E5b: particle floor collision (machine translation, not reviewed by a native speaker)
+	Collide with Floor	Kollidera med golvet
+	Floor Position	Golvets läge
+	Bounciness	Studsighet
+	Friction	Friktion
+	This camera has no permanent identifier; its device number can change.	Den här kameran har ingen permanent identifierare; enhetsnumret kan ändras.
+# CFA4-VFX-001 E9: Minimax effect (machine translation, not reviewed by a native speaker)
+	Minimax	Minimax
+	Minimum then Maximum	Minimum sedan maximum
+	Maximum then Minimum	Maximum sedan minimum
+	Color and Alpha	Färg och alfa

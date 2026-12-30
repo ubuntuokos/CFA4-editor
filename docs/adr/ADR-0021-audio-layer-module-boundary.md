@@ -25,7 +25,7 @@ A mesterterv két aktív kódrepót rögzít. Az F0 audit (`CFA4-editor` `main` 
 ## Következmények
 
 - Az editor M1 PR-je nem módosítja a `#910`–`#912` (`ai.job.approve`, AgentHost, vendored `ai-runtime-api`), `#946` (`WorkerTranscriber`), `#981` (`aiRuntime` modellek) és `#1122` (mixer/mérők színei) fájljait, kivéve a megosztott `commands.rs` `HUMAN_ONLY` lista egy soros bővítését (`tts.downloadVoices`), saját sor hozzáadásával, átrendezés nélkül (R1.10).
-- `tts.downloadVoices` `human_only` felvétele a tulajdonos FINAL 1.1 / R5.12 kérése; a lista a parancsregiszterben él (ADR 0017 §8).
+- `tts.downloadVoices` `human_only` felvétele a tulajdonos FINAL 1.1 / R5.12 kérése; a lista a parancsregiszterben él (ADR 0026 §8).
 - A Qt GUI a `human_only` parancsot csak a saját felhasználói gesztusútján hívhatja (`engine.executeHuman` a `cfa4-cli serve` szülőfolyamatában). A vezérlőcsatorna, az MCP, a CLI és az `engine.execute` elutasítja.
 
 ## Nem része

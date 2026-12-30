@@ -953,7 +953,7 @@ pub fn handle(s: &mut Session, id: Value, method: &str, params: Value) -> Option
                 Err(e) => Reply::err(id, e),
             }
         }
-        // Qt GUI user-gesture path for `human_only` commands (ADR 0017, ADR 0021). The control
+        // Qt GUI user-gesture path for `human_only` commands (ADR 0026, ADR 0021). The control
         // channel, MCP and CLI keep using `engine.execute`, which refuses those ids.
         "engine.executeHuman" => {
             let Some(cmd) = params.get("command").and_then(Value::as_str).map(str::to_string) else {

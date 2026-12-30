@@ -19,7 +19,7 @@ panic path, and fix a crash before building on top of it.
    the bindings of non-Rust components allowed by the owner decision of 2026-11-07 (CFA4 section
    above; [ADR 0001](../../docs/adr/0001-platform-ffi.md) addendum), which follow the same containment
    rules as `crates/platform`, the plugin loader of the confined `cfa4-plugin-host` process
-   (`src/plugin.rs` only; owner decision 2026-12-30, ADR 0001 addendum), and
+   (`src/plugin.rs` and `src/lv2.rs` only; owner decision 2026-12-30, ADR 0001 addendum), and
    `crates/platform`, which needs `unsafe` to call the operating system's media APIs (hardware
    video decoding through VA-API and NVDEC; NVENC hardware encoding) and does nothing else. It
    uses `unsafe_code = "deny"` with `#[allow(unsafe_code)]` only on its FFI modules, a

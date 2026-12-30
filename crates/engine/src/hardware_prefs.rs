@@ -6,7 +6,7 @@
 //! display, or whose display use is unknown, does not. The key names the card and its slot, so a
 //! replaced card starts as "not set".
 //!
-//! Writing it is `human_only` (R5.12, ADR 0017): the shared entry point (control channel, MCP, CLI,
+//! Writing it is `human_only` (R5.12, ADR 0026): the shared entry point (control channel, MCP, CLI,
 //! automation) refuses a `prefs.set` that names it; only the GUI's own user-gesture path sets it.
 //! `prefs.reset` keeps it, so no other caller can turn a switched-off card back on.
 

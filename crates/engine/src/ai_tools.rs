@@ -26,7 +26,7 @@ pub const TOOL_DENIED: &str = "AIJOB_TOOL_DENIED";
 /// change what AI jobs exist, and the host has no job queue of its own to change.
 const HOST_NEVER: &[&str] = &["ai.job.submit", "ai.job.cancel"];
 
-/// Whether `tool` is a `human_only` command (ADR-0017, R5.12; the registry's own list).
+/// Whether `tool` is a `human_only` command (ADR-0026, R5.12; the registry's own list).
 pub fn is_human_only(tool: &str) -> bool {
     commands::is_human_only(tool)
 }

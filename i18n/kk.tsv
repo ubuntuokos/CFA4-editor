@@ -7486,3 +7486,14 @@ export.summary	Low	төмен
 	Remove 3D Keyframe	3D негізгі кадрды жою
 	Set 3D Viewport State	3D көрініс күйін орнату
 	Set 3D Selection	3D таңдауды орнату
+# CFA4-VFX-001 E5b: particle floor collision (machine translation, not reviewed by a native speaker)
+	Collide with Floor	Еденмен соқтығысу
+	Floor Position	Еденнің орны
+	Bounciness	Серпімділік
+	Friction	Үйкеліс
+	This camera has no permanent identifier; its device number can change.	Бұл камераның тұрақты идентификаторы жоқ; құрылғы нөмірі өзгеруі мүмкін.
+# CFA4-VFX-001 E9: Minimax effect (machine translation, not reviewed by a native speaker)
+	Minimax	Минимакс
+	Minimum then Maximum	Алдымен минимум, сосын максимум
+	Maximum then Minimum	Алдымен максимум, сосын минимум
+	Color and Alpha	Түс және альфа
