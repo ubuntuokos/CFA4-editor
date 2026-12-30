@@ -7623,3 +7623,6 @@ skills.install	Removed the skill {name} from {target}.	已从 {target} 删除技
 	Shown without animation	显示时不含动画
 	The active animation is missing	缺少当前动画
 	Too large for the preview	对预览来说过大
+# CFA4-VFX-001 E5c: particle sprite and trail (machine translation, not reviewed by a native speaker)
+	Sprite Source	精灵图来源
+	Trail Length (seconds)	拖尾长度（秒）

@@ -7571,3 +7571,6 @@ skills.install	Removed the skill {name} from {target}.	స్కిల్ {name}
 	Shown without animation	యానిమేషన్ లేకుండా చూపబడింది
 	The active animation is missing	క్రియాశీల యానిమేషన్ కనిపించడం లేదు
 	Too large for the preview	ప్రివ్యూకు చాలా పెద్దది
+# CFA4-VFX-001 E5c: particle sprite and trail (machine translation, not reviewed by a native speaker)
+	Sprite Source	స్ప్రైట్ మూలం
+	Trail Length (seconds)	జాడ పొడవు (సెకన్లు)

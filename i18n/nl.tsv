@@ -7626,3 +7626,6 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} verwijderd u
 	Shown without animation	Weergegeven zonder animatie
 	The active animation is missing	De actieve animatie ontbreekt
 	Too large for the preview	Te groot voor het voorbeeld
+# CFA4-VFX-001 E5c: particle sprite and trail (machine translation, not reviewed by a native speaker)
+	Sprite Source	Spritebron
+	Trail Length (seconds)	Lengte van spoor (seconden)

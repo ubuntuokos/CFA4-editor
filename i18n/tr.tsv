@@ -7627,3 +7627,6 @@ skills.install	Removed the skill {name} from {target}.	{name} skill {target} kon
 	Shown without animation	Animasyonsuz gösteriliyor
 	The active animation is missing	Etkin animasyon eksik
 	Too large for the preview	Önizleme için çok büyük
+# CFA4-VFX-001 E5c: particle sprite and trail (machine translation, not reviewed by a native speaker)
+	Sprite Source	Sprite kaynağı
+	Trail Length (seconds)	İz uzunluğu (saniye)

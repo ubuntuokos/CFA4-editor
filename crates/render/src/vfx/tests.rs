@@ -1371,6 +1371,26 @@ fn posterize_time_and_echo_read_other_frames() {
 }
 
 #[test]
+fn particle_trails_and_a_missing_sprite_source() {
+    let img = solid(64, 48, [0.0, 0.0, 0.0]);
+    let mut e = inst("particles");
+    set(&mut e, "emitter", ParamValue::Vec2(cfa4_geom::Vec2::new(32.0, 40.0)));
+    setf(&mut e, "gravity", 0.0);
+    setf(&mut e, "speed", 20.0);
+    let at = |e: &EffectInstance| run("particles", e, &img, &FxCtx { seconds: 1.0, ..cx() });
+    let lit = |i: &Image| i.px.chunks(4).filter(|p| p[0] > 0.01).count();
+    let plain = at(&e);
+    setf(&mut e, "trail", 0.5);
+    let tail = at(&e);
+    assert!(lit(&tail) > lit(&plain), "a trail lights more pixels: {} and {}", lit(&tail), lit(&plain));
+    assert_eq!(max_diff(&tail, &at(&e)), 0.0);
+    // a sprite source that cannot be read is shown in magenta, never silently replaced by dots
+    set(&mut e, "sprite_source", ParamValue::Choice(2));
+    let marked = at(&e);
+    assert!(marked.px.chunks(4).any(|p| p[0] > 0.5 && p[1] < 0.01 && p[2] > 0.5));
+}
+
+#[test]
 fn particles_are_a_pure_function_of_time() {
     let img = solid(64, 48, [0.0, 0.0, 0.0]);
     let mut e = inst("particles");

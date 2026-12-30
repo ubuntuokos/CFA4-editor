@@ -7946,3 +7946,6 @@ skills.install	Removed the skill {name} from {target}.	A(z) {name} skill eltávo
 	Shown without animation	Animáció nélkül látható
 	The active animation is missing	Az aktív animáció hiányzik
 	Too large for the preview	Túl nagy az előnézethez
+# CFA4-VFX-001 E5c: particle sprite and trail (machine translation, not reviewed by a native speaker)
+	Sprite Source	Sprite forrása
+	Trail Length (seconds)	Nyomvonal hossza (másodperc)

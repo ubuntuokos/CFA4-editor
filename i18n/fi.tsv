@@ -7628,3 +7628,6 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} poistettu ko
 	Shown without animation	Näytetään ilman animaatiota
 	The active animation is missing	Aktiivinen animaatio puuttuu
 	Too large for the preview	Liian suuri esikatseluun
+# CFA4-VFX-001 E5c: particle sprite and trail (machine translation, not reviewed by a native speaker)
+	Sprite Source	Spriten lähde
+	Trail Length (seconds)	Jäljen pituus (sekunteina)

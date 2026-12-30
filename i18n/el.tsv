@@ -7628,3 +7628,6 @@ skills.install	Removed the skill {name} from {target}.	Το skill {name} αφα�
 	Shown without animation	Εμφανίζεται χωρίς κίνηση
 	The active animation is missing	Η ενεργή κίνηση λείπει
 	Too large for the preview	Πολύ μεγάλο για την προεπισκόπηση
+# CFA4-VFX-001 E5c: particle sprite and trail (machine translation, not reviewed by a native speaker)
+	Sprite Source	Πηγή sprite
+	Trail Length (seconds)	Μήκος ίχνους (δευτερόλεπτα)

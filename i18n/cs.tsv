@@ -7626,3 +7626,6 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} odstraněn z
 	Shown without animation	Zobrazeno bez animace
 	The active animation is missing	Aktivní animace chybí
 	Too large for the preview	Příliš velké pro náhled
+# CFA4-VFX-001 E5c: particle sprite and trail (machine translation, not reviewed by a native speaker)
+	Sprite Source	Zdroj spritu
+	Trail Length (seconds)	Délka stopy (sekundy)

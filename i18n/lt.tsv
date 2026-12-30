@@ -7629,3 +7629,6 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} pašalintas 
 	Shown without animation	Rodoma be animacijos
 	The active animation is missing	Trūksta aktyvios animacijos
 	Too large for the preview	Per didelis peržiūrai
+# CFA4-VFX-001 E5c: particle sprite and trail (machine translation, not reviewed by a native speaker)
+	Sprite Source	Spraito šaltinis
+	Trail Length (seconds)	Pėdsako ilgis (sekundėmis)

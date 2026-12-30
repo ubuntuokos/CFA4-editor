@@ -7635,3 +7635,6 @@ skills.install	Removed the skill {name} from {target}.	スキル {name} を {tar
 	Shown without animation	アニメーションなしで表示
 	The active animation is missing	有効なアニメーションがありません
 	Too large for the preview	プレビューには大きすぎます
+# CFA4-VFX-001 E5c: particle sprite and trail (machine translation, not reviewed by a native speaker)
+	Sprite Source	スプライトのソース
+	Trail Length (seconds)	軌跡の長さ（秒）

@@ -7620,3 +7620,6 @@ skills.install	Removed the skill {name} from {target}.	스킬 {name}을(를) {ta
 	Shown without animation	애니메이션 없이 표시됨
 	The active animation is missing	활성 애니메이션이 없습니다
 	Too large for the preview	미리보기에는 너무 큽니다
+# CFA4-VFX-001 E5c: particle sprite and trail (machine translation, not reviewed by a native speaker)
+	Sprite Source	스프라이트 소스
+	Trail Length (seconds)	궤적 길이(초)

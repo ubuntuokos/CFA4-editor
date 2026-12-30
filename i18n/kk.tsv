@@ -7628,3 +7628,6 @@ skills.install	Removed the skill {name} from {target}.	{name} скиллі {targ
 	Shown without animation	Анимациясыз көрсетілген
 	The active animation is missing	Белсенді анимация жоқ
 	Too large for the preview	Алдын ала қарау үшін тым үлкен
+# CFA4-VFX-001 E5c: particle sprite and trail (machine translation, not reviewed by a native speaker)
+	Sprite Source	Спрайт көзі
+	Trail Length (seconds)	Із ұзындығы (секунд)

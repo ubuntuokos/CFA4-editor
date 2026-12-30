@@ -268,6 +268,24 @@ impl Emitter {
         Vec2::new(p.x + v.x * run + self.gravity.x * fall, floor.y)
     }
 
+    /// The velocity particle `index` leaves the origin with (from the seed alone).
+    fn start_velocity(&self, index: u64) -> Vec2 {
+        let mut rng = Rng(self.seed.wrapping_mul(0x2545_F491_4F6C_DD1D) ^ index.wrapping_mul(0x9E37_79B9));
+        let a = self.direction_deg.to_radians() + self.spread_deg.to_radians() * (rng.next() - 0.5);
+        let v = self.speed * (1.0 + self.speed_random * rng.signed()).max(0.0);
+        Vec2::new(a.sin() * v, -a.cos() * v)
+    }
+
+    /// Where particle `index` was at `age` seconds after its birth (its trail), on the same path as
+    /// [`particles_at`](Self::particles_at), which has to have accepted these numbers. `None` for an
+    /// age outside its life.
+    pub fn position_at(&self, index: u64, age: f64) -> Option<Vec2> {
+        if !(0.0..self.life).contains(&age) {
+            return None;
+        }
+        Some(self.position(self.start_velocity(index), age)).filter(|p| p.x.is_finite() && p.y.is_finite())
+    }
+
     /// The particles alive at `now`, oldest first, at most `limit` of them (the newest ones; `limit` is
     /// itself capped at [`MAX_PARTICLES`]). Before time 0, or with a rate of 0, there are none.
     pub fn particles_at(&self, now: Tick, limit: usize) -> Result<Vec<Particle>, MotionError> {
@@ -281,7 +299,6 @@ impl Emitter {
         let first = ((t - self.life) * self.rate).ceil().max(0.0);
         let count = (last - first + 1.0).clamp(0.0, limit);
         let first = last - count + 1.0;
-        let (dir, spread) = (self.direction_deg.to_radians(), self.spread_deg.to_radians());
         let mut out = Vec::with_capacity(count as usize);
         for n in 0..count as u64 {
             let i = first + n as f64;
@@ -289,10 +306,7 @@ impl Emitter {
             if !(0.0..self.life).contains(&age) {
                 continue;
             }
-            let mut rng = Rng(self.seed.wrapping_mul(0x2545_F491_4F6C_DD1D) ^ (i as u64).wrapping_mul(0x9E37_79B9));
-            let a = dir + spread * (rng.next() - 0.5);
-            let v = self.speed * (1.0 + self.speed_random * rng.signed()).max(0.0);
-            let pos = self.position(Vec2::new(a.sin() * v, -a.cos() * v), age);
+            let pos = self.position(self.start_velocity(i as u64), age);
             let u = age / self.life;
             let mut color = [0.0f32; 4];
             for (k, c) in color.iter_mut().enumerate() {
@@ -452,6 +466,15 @@ mod tests {
         assert_eq!(ps.last().map(|p| p.index), Some(5000));
         // never more than MAX_PARTICLES, however large the request or the backlog
         assert_eq!(e.particles_at(secs(30.0), usize::MAX).unwrap().len(), MAX_PARTICLES);
+    }
+
+    #[test]
+    fn a_trail_point_is_where_the_particle_was() {
+        let e = Emitter { spread_deg: 200.0, speed_random: 0.5, gravity: Vec2::new(10.0, 90.0), drag: 1.0, ..base() };
+        let then = e.particles_at(secs(0.55), 100).unwrap()[0];
+        assert_eq!(e.position_at(then.index, then.age), Some(then.pos));
+        assert_eq!(e.position_at(then.index, -0.1), None);
+        assert_eq!(e.position_at(then.index, f64::NAN), None);
     }
 
     #[test]

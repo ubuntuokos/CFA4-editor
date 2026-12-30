@@ -7609,3 +7609,6 @@ skills.install	Removed the skill {name} from {target}.	Скилл {name} уда�
 	Shown without animation	Показано без анимации
 	The active animation is missing	Активная анимация отсутствует
 	Too large for the preview	Слишком большой объект для просмотра
+# CFA4-VFX-001 E5c: particle sprite and trail (machine translation, not reviewed by a native speaker)
+	Sprite Source	Источник спрайта
+	Trail Length (seconds)	Длина следа (секунды)

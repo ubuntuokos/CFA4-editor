@@ -7628,3 +7628,6 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} fjernet fra 
 	Shown without animation	Vist uden animation
 	The active animation is missing	Den aktive animation mangler
 	Too large for the preview	For stor til forhåndsvisningen
+# CFA4-VFX-001 E5c: particle sprite and trail (machine translation, not reviewed by a native speaker)
+	Sprite Source	Spritekilde
+	Trail Length (seconds)	Sporlængde (sekunder)
