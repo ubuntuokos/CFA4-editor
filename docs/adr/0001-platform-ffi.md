@@ -213,3 +213,7 @@ the exported entry of its test plugin), under the containment rules above. The p
 the engine or the GUI: one `cfa4-plugin-host` process per render, confined with the `pluginHost`
 sandbox profile before the library is loaded, with time, memory and output limits. A crash, hang or
 flood is an error of that render; the built-in synth and the SF2/SFZ sampler remain.
+
+LV2 (step H2, same decision T2 and T4): the host links the system `liblilv` through `livi`
+(MIT). Its `unsafe` calls (instantiate, run) are in `apps/cfa4-plugin-host/src/lv2.rs` only, under the
+same containment.

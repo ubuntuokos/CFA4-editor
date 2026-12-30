@@ -380,8 +380,9 @@ const RENDER_RATE: u32 = cfa4_midi::DEFAULT_SAMPLE_RATE;
 /// Silence after the last note, for the instrument's release.
 const RENDER_TAIL_SECONDS: usize = 2;
 
-fn is_clap(instrument: &str) -> bool {
-    Path::new(instrument).extension().and_then(|e| e.to_str()).is_some_and(|e| e.eq_ignore_ascii_case("clap"))
+/// A `.clap` file or an `.lv2` folder, played by `cfa4-plugin-host`.
+fn is_plugin(instrument: &str) -> bool {
+    Path::new(instrument).extension().and_then(|e| e.to_str()).is_some_and(|e| e.eq_ignore_ascii_case("clap") || e.eq_ignore_ascii_case("lv2"))
 }
 
 fn render(s: &mut Session, p: &Value) -> Result<Value> {
@@ -401,10 +402,10 @@ fn render(s: &mut Session, p: &Value) -> Result<Value> {
     }
     let instrument = str_p(p, "instrument").filter(|i| !i.is_empty());
     let audio = match instrument {
-        Some(clap) if is_clap(clap) => {
+        Some(library) if is_plugin(library) => {
             let host = cfa4_plugin_host_client::Host::locate().ok_or_else(|| bad(cmd, "the plugin host is not installed"))?;
             let plugin = str_p(p, "plugin").filter(|i| !i.is_empty());
-            host.render(Path::new(clap), plugin, &score, RENDER_RATE, frames).map_err(|e| bad(cmd, e.to_string()))?
+            host.render(Path::new(library), plugin, &score, RENDER_RATE, frames).map_err(|e| bad(cmd, e.to_string()))?
         }
         Some(instrument) => {
             let bank: u16 = narrow(int(p, "bank", cmd)?.unwrap_or(0), "bank", cmd)?;

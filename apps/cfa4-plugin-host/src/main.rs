@@ -1,12 +1,13 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 the CFA4 contributors
 
-//! `cfa4-plugin-host`: plays MIDI events through one CLAP instrument in a confined process.
+//! `cfa4-plugin-host`: plays MIDI events through one CLAP or LV2 instrument in a confined process.
 //!
 //! It reads one request (`cfa4_plugin_host_client::Request`) from stdin, confines itself (Landlock
 //! and seccomp: no network, no program start, no file write, reads of the plugin's folder) and only
 //! then loads the plugin. A plugin that crashes takes this process with it and nothing else.
 
+mod lv2;
 mod plugin;
 
 use std::io::{BufRead, BufReader, Read, Write};
@@ -31,8 +32,13 @@ fn request() -> Result<Request, String> {
     Ok(request)
 }
 
+fn is_lv2(request: &Request) -> bool {
+    request.path.extension().and_then(|e| e.to_str()).is_some_and(|e| e.eq_ignore_ascii_case("lv2"))
+}
+
 fn confine(request: &Request) -> Result<(), String> {
-    let folder = request.path.parent().ok_or("the plugin has no folder")?;
+    // an LV2 plugin is a folder itself, a CLAP one a file in a folder
+    let folder = if is_lv2(request) { request.path.as_path() } else { request.path.parent().ok_or("the plugin has no folder")? };
     let context = Context { plugin_dirs: vec![folder.to_path_buf()], ..Context::default() };
     apply(&Profile::for_process(ProcessKind::PluginHost, &context), Mode::Strict).map(|_| ()).map_err(|e| format!("cannot confine the plugin host: {e}"))
 }
@@ -57,7 +63,7 @@ fn main() -> ExitCode {
         if !unconfined {
             confine(&request)?;
         }
-        plugin::render(&request)
+        if is_lv2(&request) { lv2::render(&request) } else { plugin::render(&request) }
     });
     if answer(&result).is_ok() { ExitCode::SUCCESS } else { ExitCode::FAILURE }
 }
