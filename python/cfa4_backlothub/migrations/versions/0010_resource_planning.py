@@ -141,6 +141,45 @@ def upgrade() -> None:
     op.execute("CREATE INDEX calendar_exception_calendar_idx ON backlot.calendar_exception (calendar_id, date_from, date_to)")
     op.execute("CREATE INDEX calendar_exception_resource_idx ON backlot.calendar_exception (resource_id, date_from, date_to)")
 
+    # Schedule scenarios (G2-15 3.2): only the differences from the live plan are kept, never a copy.
+    op.execute(
+        f"""
+        CREATE TABLE backlot.schedule_scenario (
+            id uuid PRIMARY KEY,
+            production_id uuid NOT NULL REFERENCES backlot.production(id),
+            name text NOT NULL CHECK (btrim(name) <> '' AND length(name) <= 200),
+            note text CHECK (length(note) <= 2000),
+            state text NOT NULL DEFAULT 'open' CHECK (state IN ('open','accepted','discarded')),
+            accepted_at timestamptz,
+            {_COMMON},
+            UNIQUE (production_id, name),
+            CHECK ((state = 'accepted') = (accepted_at IS NOT NULL))
+        )"""
+    )
+    op.execute(
+        """
+        CREATE TABLE backlot.schedule_scenario_task (
+            scenario_id uuid NOT NULL REFERENCES backlot.schedule_scenario(id) ON DELETE CASCADE,
+            task_id uuid NOT NULL REFERENCES backlot.task(id),
+            base_row_version integer NOT NULL CHECK (base_row_version >= 1),
+            start_date date,
+            due_date date,
+            estimate_minutes integer CHECK (estimate_minutes >= 0),
+            PRIMARY KEY (scenario_id, task_id),
+            CHECK (start_date IS NULL OR due_date IS NULL OR due_date >= start_date)
+        )"""
+    )
+    op.execute(
+        """
+        CREATE TABLE backlot.schedule_scenario_assignment (
+            scenario_id uuid NOT NULL REFERENCES backlot.schedule_scenario(id) ON DELETE CASCADE,
+            task_id uuid NOT NULL REFERENCES backlot.task(id),
+            person_id uuid NOT NULL REFERENCES backlot.person(id),
+            op text NOT NULL CHECK (op IN ('add','remove')),
+            PRIMARY KEY (scenario_id, task_id, person_id)
+        )"""
+    )
+
     # The capacity rule in ONE place (G2-15 3.1); the load, the Gantt and the forecast all call it.
     # 1. the base: the calendar of the resource's period of that day (else the system calendar) x percent, Monday = 1;
     # 2. extra_work (of the calendar or of the resource) replaces the base with its minutes (a working Saturday);
@@ -210,6 +249,9 @@ def downgrade() -> None:
         "DROP VIEW backlot.task_remaining_minutes",
         "DROP FUNCTION backlot.production_calendar(uuid)",
         "DROP FUNCTION backlot.resource_day_capacity(uuid, date)",
+        "DROP TABLE backlot.schedule_scenario_assignment",
+        "DROP TABLE backlot.schedule_scenario_task",
+        "DROP TABLE backlot.schedule_scenario",
         "DROP TABLE backlot.calendar_exception",
         "DROP TABLE backlot.resource_calendar_period",
         "DROP TABLE backlot.team_member",

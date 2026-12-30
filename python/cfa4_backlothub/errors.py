@@ -424,3 +424,15 @@ class CalendarHolidaysUnavailable(BacklotError):
 
 class CalendarCountryUnknown(BacklotError):
     code = "CALENDAR_COUNTRY_UNKNOWN"
+
+
+class ScheduleScenarioNotFound(BacklotError):
+    code = "SCHEDULE_SCENARIO_NOT_FOUND"
+
+
+class ScheduleScenarioNotOpen(BacklotError):
+    code = "SCHEDULE_SCENARIO_NOT_OPEN"
+
+
+class ScheduleScenarioStale(BacklotError):
+    code = "SCHEDULE_SCENARIO_STALE"

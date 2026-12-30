@@ -8,7 +8,7 @@ from typing import Any
 from sqlalchemy import Engine
 
 from ..db.uow import Actor
-from . import calendars, load, resources, schedule, teams
+from . import calendars, load, resources, scenarios, schedule, teams
 
 Params = Mapping[str, Any]
 
@@ -115,3 +115,31 @@ def production_calendar_set(engine: Engine, actor: Actor | None, p: Params) -> A
 
 def holidays_generate(engine: Engine, actor: Actor | None, p: Params) -> Any:
     return calendars.generate_holidays(engine, p, actor)
+
+
+def scenario_create(engine: Engine, actor: Actor | None, p: Params) -> Any:
+    return scenarios.create(engine, p, actor)
+
+
+def scenario_set_task(engine: Engine, actor: Actor | None, p: Params) -> Any:
+    return scenarios.set_task(engine, p, actor)
+
+
+def scenario_set_assignment(engine: Engine, actor: Actor | None, p: Params) -> Any:
+    return scenarios.set_assignment(engine, p, actor)
+
+
+def scenario_compare(engine: Engine, actor: Actor | None, p: Params) -> Any:
+    return scenarios.compare(engine, p, actor)
+
+
+def scenario_accept(engine: Engine, actor: Actor | None, p: Params) -> Any:
+    return scenarios.accept(engine, p, actor)
+
+
+def scenario_discard(engine: Engine, actor: Actor | None, p: Params) -> Any:
+    return scenarios.discard(engine, p, actor)
+
+
+def scenario_list(engine: Engine, actor: Actor | None, p: Params) -> Any:
+    return scenarios.list_scenarios(engine, p, actor)

@@ -581,3 +581,35 @@ calendar_exception = Table(
     Column("source", Text, nullable=False),
     *_common(),
 )
+
+schedule_scenario = Table(
+    "schedule_scenario",
+    metadata,
+    Column("id", Uuid, primary_key=True),
+    Column("production_id", Uuid, nullable=False),
+    Column("name", Text, nullable=False),
+    Column("note", Text),
+    Column("state", Text, nullable=False),
+    Column("accepted_at", TIMESTAMP(timezone=True)),
+    *_common(),
+)
+
+schedule_scenario_task = Table(
+    "schedule_scenario_task",
+    metadata,
+    Column("scenario_id", Uuid, primary_key=True),
+    Column("task_id", Uuid, primary_key=True),
+    Column("base_row_version", Integer, nullable=False),
+    Column("start_date", Date),
+    Column("due_date", Date),
+    Column("estimate_minutes", Integer),
+)
+
+schedule_scenario_assignment = Table(
+    "schedule_scenario_assignment",
+    metadata,
+    Column("scenario_id", Uuid, primary_key=True),
+    Column("task_id", Uuid, primary_key=True),
+    Column("person_id", Uuid, primary_key=True),
+    Column("op", Text, nullable=False),
+)

@@ -19,7 +19,7 @@ from sqlalchemy.exc import DBAPIError
 
 from ..db import schema as t
 from ..db.uow import Actor, os_actor
-from ..errors import InvalidInput, ResourceNotFound, ResourceRangeTooLarge, TeamNotFound
+from ..errors import InvalidInput, PermissionDenied, ResourceNotFound, ResourceRangeTooLarge, ScheduleScenarioNotFound, TeamNotFound
 from ..production.service import _date, _guard_db, _int
 from . import calc
 from .calc import Share
@@ -47,6 +47,14 @@ class _Scope:
             raise ResourceRangeTooLarge(f"a window is at most {_WINDOW_MAX_DAYS} days")
         self.threshold = _int("threshold_percent", p.get("threshold_percent", 100), low=1)
         self.production_id = _uuid("production_id", p.get("production_id"))
+        self.scenario_id = _uuid("scenario", p.get("scenario"))
+        if self.scenario_id is not None:
+            row = conn.execute(select(t.schedule_scenario.c.production_id).where(t.schedule_scenario.c.id == self.scenario_id)).first()
+            if row is None:
+                raise ScheduleScenarioNotFound(str(self.scenario_id))
+            if self.production_id not in (None, row[0]):
+                raise InvalidInput("the scenario belongs to another production")
+            self.production_id = row[0]
         resource_id = _uuid("resource_id", p.get("resource_id"))
         team_id = _uuid("team_id", p.get("team_id"))
         self.resources = self._resources(conn, resource_id, team_id)
@@ -58,6 +66,8 @@ class _Scope:
                 )
             )
         }
+        if self.scenario_id is not None and self.production_id not in self.members:
+            raise PermissionDenied("a scenario is visible to the members of its production")
 
     def _resources(self, conn: Connection, resource_id: uuid.UUID | None, team_id: uuid.UUID | None) -> dict[uuid.UUID, uuid.UUID]:
         """resource id -> person id for the resources in scope (no filter: every active resource)."""
@@ -84,20 +94,30 @@ def _shares(conn: Connection, scope: _Scope) -> tuple[list[Share], dict[str, int
         text(
             """
             SELECT t.id, t.production_id, t.priority, t.start_date, t.due_date, r.remaining_minutes, r.no_estimate,
-                   array(SELECT a.person_id FROM backlot.task_assignment a WHERE a.task_id = t.id AND a.role = 'assignee' ORDER BY a.person_id)
-            FROM backlot.task t JOIN backlot.task_remaining_minutes r ON r.task_id = t.id
-            WHERE (r.remaining_minutes > 0 OR r.no_estimate) AND (CAST(:prod AS uuid) IS NULL OR t.production_id = :prod)
+                   array(SELECT a.person_id FROM backlot.task_assignment a WHERE a.task_id = t.id AND a.role = 'assignee' ORDER BY a.person_id),
+                   (t.retired_at IS NULL AND s.category NOT IN ('closed','cancelled'))
+            FROM backlot.task t JOIN backlot.task_remaining_minutes r ON r.task_id = t.id JOIN backlot.status s ON s.id = t.status_id
+            WHERE (t.retired_at IS NULL AND s.category NOT IN ('closed','cancelled')) AND (CAST(:prod AS uuid) IS NULL OR t.production_id = :prod)
             ORDER BY t.id"""
         ),
         {"prod": scope.production_id},
-    )
+    ).all()
+    over, plus, minus = _overlay(conn, scope.scenario_id)
     shares: list[Share] = []
     unresourced: dict[str, int] = defaultdict(int)
     no_estimate = 0
-    for tid, prod, priority, start, due, minutes, no_est, people in rows:
+    for tid, prod, priority, start, due, minutes, no_est, people, _open in rows:
+        people = [p for p in people if p not in minus.get(tid, set())] + sorted(plus.get(tid, set()) - set(people))
+        if tid in over:
+            ostart, odue, oest = over[tid]
+            start, due = ostart or start, odue or due
+            if oest is not None:
+                minutes, no_est = oest, False
         if no_est:
             if any(p in by_person for p in people):
                 no_estimate += 1
+            continue
+        if minutes <= 0:
             continue
         for index, person in enumerate(people):
             part = calc.split_evenly(int(minutes), len(people), index)
@@ -106,6 +126,21 @@ def _shares(conn: Connection, scope: _Scope) -> tuple[list[Share], dict[str, int
             else:
                 unresourced[str(prod)] += part
     return shares, dict(unresourced), no_estimate
+
+
+def _overlay(conn: Connection, scenario_id: uuid.UUID | None) -> tuple[dict[Any, tuple[date | None, date | None, int | None]], dict[Any, set[Any]], dict[Any, set[Any]]]:
+    """The differences of a scenario from the live plan: task fields, and the assignees added and removed."""
+    if scenario_id is None:
+        return {}, {}, {}
+    over = {
+        r[0]: (r[1], r[2], r[3])
+        for r in conn.execute(text("SELECT task_id, start_date, due_date, estimate_minutes FROM backlot.schedule_scenario_task WHERE scenario_id = :s"), {"s": scenario_id})
+    }
+    plus: dict[Any, set[Any]] = defaultdict(set)
+    minus: dict[Any, set[Any]] = defaultdict(set)
+    for tid, person, op in conn.execute(text("SELECT task_id, person_id, op FROM backlot.schedule_scenario_assignment WHERE scenario_id = :s"), {"s": scenario_id}):
+        (plus if op == "add" else minus)[tid].add(person)
+    return over, plus, minus
 
 
 def _capacity(conn: Connection, resources: list[uuid.UUID], first: date, last: date) -> dict[str, dict[date, int]]:
