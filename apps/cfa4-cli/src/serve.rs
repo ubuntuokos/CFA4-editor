@@ -110,7 +110,7 @@ fn spawn_reader(explainer_cancel: Arc<AtomicBool>) -> mpsc::Receiver<Incoming> {
 }
 
 fn stops_explainer(line: &[u8]) -> bool {
-    parse_request(line).is_ok_and(|(_, method, _)| method == "explainer.cancel")
+    parse_request(line).is_ok_and(|(_, method, params)| method == "engine.execute" && params.get("command").and_then(Value::as_str) == Some("explainer.cancel"))
 }
 
 fn write_reply(out: &mut dyn Write, r: &Reply) -> std::io::Result<()> {
@@ -1999,8 +1999,9 @@ mod tests {
 
     #[test]
     fn only_a_cancel_request_stops_the_explainer() {
-        assert!(stops_explainer(br#"{"id":1,"method":"explainer.cancel"}"#));
-        assert!(!stops_explainer(br#"{"id":1,"method":"explainer.build","params":{"path":"explainer.cancel"}}"#));
+        assert!(stops_explainer(br#"{"id":1,"method":"engine.execute","params":{"command":"explainer.cancel","params":{}}}"#));
+        assert!(!stops_explainer(br#"{"id":1,"method":"engine.execute","params":{"command":"explainer.build","params":{"path":"explainer.cancel"}}}"#));
+        assert!(!stops_explainer(br#"{"id":1,"method":"explainer.cancel"}"#));
         assert!(!stops_explainer(b"explainer.cancel"));
     }
 
