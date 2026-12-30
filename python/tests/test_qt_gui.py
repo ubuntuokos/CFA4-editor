@@ -16125,6 +16125,68 @@ def test_real_engine_credits_app_works_without_a_project(app, tmp_path: Path):
 
 
 @pytest.mark.skipif(REAL is None, reason="Rust engine not built (cargo build -p cfa4-cli)")
+def test_real_engine_credits_go_to_the_credits_app_and_back(app, tmp_path: Path):
+    """C23c: placed credits with a hand edit go to the CFA4 Credits app as a credits file (Edit in
+    CFA4 Credits…), and its Open in Editor brings them back as a new project: the same document,
+    the same edit."""
+    import json
+
+    from cfa4_qt.main_window import MainWindow
+
+    sheet = tmp_path / "credits.csv"
+    sheet.write_text("Head,Body\nDirected by,Jordan Lee\n", encoding="utf-8")
+    settings = QtCore.QSettings(str(tmp_path / "s.ini"), QtCore.QSettings.Format.IniFormat)
+    engine = EngineClient(REAL, ["--data-dir", str(tmp_path / "data")])
+    win = MainWindow(engine, settings)
+    win.show()
+    engine.start()
+
+    def run(cid: str, params: dict) -> dict:
+        box: list = []
+        engine.execute(cid, params, on_reply=lambda r, _b: box.append(r), on_error=lambda m: box.append({"error": m}))
+        assert wait_until(app, lambda: bool(box), 30_000), cid
+        assert not (isinstance(box[0], dict) and "error" in box[0]), (cid, box[0])
+        return box[0] if isinstance(box[0], dict) else {}
+
+    try:
+        assert wait_until(app, lambda: "graphics.credits.save" in win.registry.commands, 60_000)
+        run("file.newSequence", {"name": "Film"})
+        page = run("graphics.credits.import", {"path": str(sheet)})["clips"][0]["clip"]
+        run("effects.setParam", {"clip": page, "effect": "graphic_text", "param": "text", "value": "Rendezte"})
+        # Edit in CFA4 Credits…: the file, and the app started on it
+        launched: list = []
+        win.credits_app_hook = launched.append
+        (tmp_path / "out").mkdir()
+        out = tmp_path / "out" / "film.cfa4credits"
+        win.edit_credits_in_app(page, str(out))
+        assert wait_until(app, lambda: bool(launched), 20_000)
+        assert launched[0][:4] == ["-m", "cfa4_qt", "--credits", str(out)]
+        assert launched[0][-2:] == ["--data-dir", str(tmp_path / "data")]
+        sent = json.loads(out.read_text(encoding="utf-8"))
+        assert "Rendezte" in json.dumps(sent.get("edits"))
+        # the app, as that process starts: the file, then Open in Editor
+        win.enter_credits_app(str(out))
+        dlg = win.credits_dialog
+        assert dlg is not None and dlg.standalone and not win.isVisible()
+        assert dlg.editor_button.isVisibleTo(dlg)
+        assert wait_until(app, lambda: dlg.pages.rowCount() == 1 and dlg.editor_button.isEnabled(), 30_000), dlg.status.text()
+        win.open_credits_in_editor()
+        assert wait_until(app, lambda: win.isVisible() and not dlg.isVisible(), 30_000), dlg.status.text()
+        assert not dlg.standalone and not dlg.editor_button.isVisibleTo(dlg)
+        # back in the editor, a new project: the same credits document with the same edit
+        run("edit.selectAll", {})
+        back = tmp_path / "back.cfa4credits"
+        run("graphics.credits.save", {"to": str(back)})
+        again = json.loads(back.read_text(encoding="utf-8"))
+        assert again.get("edits") == sent.get("edits") and again.get("table") == sent.get("table")
+        assert {k: v for k, v in again.items() if k != "edits"} == {k: v for k, v in sent.items() if k != "edits"}
+    finally:
+        win._quit_confirmed = True
+        win.close()
+        engine.stop()
+
+
+@pytest.mark.skipif(REAL is None, reason="Rust engine not built (cargo build -p cfa4-cli)")
 def test_real_engine_credits_file_and_template_open_in_the_workspace(app, tmp_path: Path):
     """C9: a credits file or template handed over by the file manager opens in the full Credits
     workspace; a template with no spreadsheet brings its sample."""
