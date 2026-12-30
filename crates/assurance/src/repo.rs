@@ -86,6 +86,20 @@ impl Clone {
         Some(found)
     }
 
+    /// The first committed file under `paths` that names `term` as a whole word, in any case;
+    /// `None` when `git` could not search.
+    pub fn mentions(&self, term: &str, paths: &[&str]) -> Option<Option<String>> {
+        let mut command = Command::new("git");
+        command.arg("-C").arg(&self.dir).args(["grep", "-I", "-l", "-i", "-w", "-F", "-e", term, &self.head, "--"]).args(paths);
+        let output = command.output().ok()?;
+        // Status 1 means that nothing matched.
+        if !matches!(output.status.code(), Some(0 | 1)) {
+            return None;
+        }
+        let first = String::from_utf8_lossy(&output.stdout).lines().next().and_then(|l| l.split_once(':')).map(|(_, path)| path.to_owned());
+        Some(first)
+    }
+
     /// Names the commit in evidence.
     pub(crate) fn source(&self) -> String {
         format!("git {}", self.head)

@@ -2,8 +2,12 @@
 
 use crate::{AssuranceError, EvidenceLevel, EvidenceStore, Outcome, Reason};
 
+pub mod ai;
 pub mod database;
+pub mod hardware;
 pub mod interfaces;
+pub mod media;
+pub mod models;
 pub mod modules;
 pub mod qt;
 
