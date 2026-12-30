@@ -8076,3 +8076,5 @@ skills.install	Removed the skill {name} from {target}.	A(z) {name} skill eltávo
 	needs an NVIDIA GPU on the proprietary driver	NVIDIA GPU kell a gyártói illesztőprogrammal
 	needs another vendor's GPU	másik gyártó GPU-ja kell
 	needs a GPU with a VA-API driver	VA-API-illesztőprogrammal rendelkező GPU kell
+	DVD regions	DVD-régiók
+	Tick the regions the disc may play in; all ticked plays everywhere	Jelölje be azokat a régiókat, ahol a lemez lejátszható; mind bejelölve mindenhol lejátszható

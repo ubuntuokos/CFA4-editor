@@ -7721,3 +7721,5 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} verwijderd u
 	needs an NVIDIA GPU on the proprietary driver	vereist een NVIDIA-GPU met het propriëtaire stuurprogramma
 	needs another vendor's GPU	vereist een GPU van een andere fabrikant
 	needs a GPU with a VA-API driver	vereist een GPU met een VA-API-stuurprogramma
+	DVD regions	Dvd-regio's
+	Tick the regions the disc may play in; all ticked plays everywhere	Vink de regio's aan waarin de schijf mag worden afgespeeld; alles aangevinkt betekent overal

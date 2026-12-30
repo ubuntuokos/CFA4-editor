@@ -7723,3 +7723,5 @@ skills.install	Removed the skill {name} from {target}.	{name} скиллі {targ
 	needs an NVIDIA GPU on the proprietary driver	меншікті драйвері бар NVIDIA GPU қажет
 	needs another vendor's GPU	басқа өндірушінің GPU-ы қажет
 	needs a GPU with a VA-API driver	VA-API драйвері бар GPU қажет
+	DVD regions	DVD аймақтары
+	Tick the regions the disc may play in; all ticked plays everywhere	Диск ойнатылатын аймақтарды белгілеңіз; барлығы белгіленсе, барлық жерде ойнатылады

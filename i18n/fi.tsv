@@ -7723,3 +7723,5 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} poistettu ko
 	needs an NVIDIA GPU on the proprietary driver	vaatii NVIDIA-GPU:n ja valmistajan ajurin
 	needs another vendor's GPU	vaatii toisen valmistajan GPU:n
 	needs a GPU with a VA-API driver	vaatii GPU:n, jolla on VA-API-ajuri
+	DVD regions	DVD-alueet
+	Tick the regions the disc may play in; all ticked plays everywhere	Valitse alueet, joilla levyä saa toistaa; kaikki valittuina toistuu kaikkialla

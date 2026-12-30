@@ -7723,3 +7723,5 @@ skills.install	Removed the skill {name} from {target}.	Το skill {name} αφα�
 	needs an NVIDIA GPU on the proprietary driver	απαιτεί GPU NVIDIA με τον ιδιόκτητο οδηγό
 	needs another vendor's GPU	απαιτεί GPU άλλου κατασκευαστή
 	needs a GPU with a VA-API driver	απαιτεί GPU με οδηγό VA-API
+	DVD regions	Περιοχές DVD
+	Tick the regions the disc may play in; all ticked plays everywhere	Επιλέξτε τις περιοχές όπου επιτρέπεται η αναπαραγωγή του δίσκου· όλες επιλεγμένες σημαίνει παντού

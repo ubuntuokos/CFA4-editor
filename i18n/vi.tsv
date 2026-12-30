@@ -7721,3 +7721,5 @@ skills.install	Removed the skill {name} from {target}.	Đã gỡ skill {name} kh
 	needs an NVIDIA GPU on the proprietary driver	cần GPU NVIDIA dùng trình điều khiển độc quyền
 	needs another vendor's GPU	cần GPU của hãng khác
 	needs a GPU with a VA-API driver	cần GPU có trình điều khiển VA-API
+	DVD regions	Vùng DVD
+	Tick the regions the disc may play in; all ticked plays everywhere	Đánh dấu các vùng mà đĩa được phép phát; đánh dấu tất cả nghĩa là phát ở mọi nơi

@@ -7667,3 +7667,5 @@ skills.install	Removed the skill {name} from {target}.	స్కిల్ {name}
 	needs an NVIDIA GPU on the proprietary driver	ప్రొప్రైటరీ డ్రైవర్‌తో NVIDIA GPU అవసరం
 	needs another vendor's GPU	మరో తయారీదారు GPU అవసరం
 	needs a GPU with a VA-API driver	VA-API డ్రైవర్ ఉన్న GPU అవసరం
+	DVD regions	DVD ప్రాంతాలు
+	Tick the regions the disc may play in; all ticked plays everywhere	డిస్క్ ప్లే కావలసిన ప్రాంతాలను టిక్ చేయండి; అన్నీ టిక్ చేస్తే ప్రతిచోటా ప్లే అవుతుంది

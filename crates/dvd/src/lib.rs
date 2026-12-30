@@ -123,6 +123,10 @@ pub struct TitleSetSpec {
     /// Chapter starts as 90 kHz offsets from the first picture; chapter 1 starts at 0. A chapter
     /// begins at the first VOBU that starts at or after its time.
     pub chapters: Vec<u64>,
+    /// Regions the disc must not play in (CFA4-DVD-MENU-001 D3b): bit `n - 1` set prohibits region
+    /// `n` (1 to 8). 0, the default, plays everywhere. Only the first title's value is written
+    /// (`VIDEO_TS.IFO` holds it once for the disc); all eight bits set is refused.
+    pub region_mask: u8,
 }
 
 /// One subtitle: a bitmap of `w * h` pixels with the values 0 (clear), 1 (text, white), 2 (outline,
@@ -158,7 +162,16 @@ pub struct Authored {
 }
 
 /// Scan the VOB in `vob`, fill its navigation packs (in place) and find its cells.
+/// A disc that prohibits all eight regions plays nowhere: refuse it rather than write it.
+fn check_region(spec: &TitleSetSpec) -> Result<()> {
+    if spec.region_mask == 0xFF {
+        return Err(Error::Vob("region_mask 0xFF prohibits all eight regions: the disc would play nowhere".into()));
+    }
+    Ok(())
+}
+
 fn author_parts<F: Read + Write + Seek>(vob: &mut F, spec: &TitleSetSpec) -> Result<(nav::Scan, Vec<std::ops::Range<usize>>)> {
+    check_region(spec)?;
     let kinds: Vec<AudioKind> = spec.audio.iter().map(|a| a.kind).collect();
     let scan = nav::scan(vob, &kinds, spec.timing)?;
     if scan.vobus.iter().any(|v| v.s_ptm == u32::MAX) {
@@ -424,6 +437,7 @@ pub fn author_disc<F: Read + Write + Seek>(vobs: &mut [F], titles: &[DiscTitle],
         return Err(Error::Vob(format!("{} titles but {} VOBs", titles.len(), vobs.len())));
     }
     let first = &titles[0].spec;
+    check_region(first)?;
     if titles.iter().any(|t| t.spec.timing != first.timing || t.spec.widescreen != first.widescreen || t.spec.width != first.width) {
         return Err(Error::Vob("all titles of a disc share one video standard, aspect and width".into()));
     }

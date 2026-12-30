@@ -7729,3 +7729,5 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} dihapus dari
 	needs an NVIDIA GPU on the proprietary driver	memerlukan GPU NVIDIA dengan driver propietari
 	needs another vendor's GPU	memerlukan GPU dari vendor lain
 	needs a GPU with a VA-API driver	memerlukan GPU dengan driver VA-API
+	DVD regions	Wilayah DVD
+	Tick the regions the disc may play in; all ticked plays everywhere	Centang wilayah tempat cakram boleh diputar; semua tercentang berarti di mana saja

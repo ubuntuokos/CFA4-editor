@@ -7723,3 +7723,5 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} uklonjen iz 
 	needs an NVIDIA GPU on the proprietary driver	potreban je NVIDIA GPU sa vlasničkim upravljačkim programom
 	needs another vendor's GPU	potreban je GPU drugog proizvođača
 	needs a GPU with a VA-API driver	potreban je GPU sa VA-API upravljačkim programom
+	DVD regions	DVD regioni
+	Tick the regions the disc may play in; all ticked plays everywhere	Označite regione u kojima disk sme da se reprodukuje; sve označeno znači svuda

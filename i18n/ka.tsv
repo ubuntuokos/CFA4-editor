@@ -7724,3 +7724,5 @@ skills.install	Removed the skill {name} from {target}.	სქილი {name} �
 	needs an NVIDIA GPU on the proprietary driver	საჭიროა NVIDIA GPU მწარმოებლის დრაივერით
 	needs another vendor's GPU	საჭიროა სხვა მწარმოებლის GPU
 	needs a GPU with a VA-API driver	საჭიროა GPU VA-API დრაივერით
+	DVD regions	DVD-ს რეგიონები
+	Tick the regions the disc may play in; all ticked plays everywhere	მონიშნეთ რეგიონები, სადაც დისკის დაკვრა შეიძლება; ყველა მონიშნული ნიშნავს ყველგან

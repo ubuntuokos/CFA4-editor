@@ -7721,3 +7721,5 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} rimossa da {
 	needs an NVIDIA GPU on the proprietary driver	richiede una GPU NVIDIA con il driver proprietario
 	needs another vendor's GPU	richiede la GPU di un altro produttore
 	needs a GPU with a VA-API driver	richiede una GPU con driver VA-API
+	DVD regions	Regioni del DVD
+	Tick the regions the disc may play in; all ticked plays everywhere	Seleziona le regioni in cui il disco può essere riprodotto; tutte selezionate significa ovunque

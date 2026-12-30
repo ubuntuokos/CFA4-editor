@@ -7723,3 +7723,5 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} eemaldati as
 	needs an NVIDIA GPU on the proprietary driver	vajab NVIDIA GPU-d koos tootja draiveriga
 	needs another vendor's GPU	vajab teise tootja GPU-d
 	needs a GPU with a VA-API driver	vajab VA-API draiveriga GPU-d
+	DVD regions	DVD regioonid
+	Tick the regions the disc may play in; all ticked plays everywhere	Märkige regioonid, kus ketast tohib esitada; kõik märgitud tähendab kõikjal

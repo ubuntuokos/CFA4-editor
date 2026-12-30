@@ -3223,6 +3223,14 @@ def test_real_engine_mpeg2_export_picks_the_container(app, tmp_path: Path):
         assert dlg.params()["dvdTitles"] == [9]
         dlg.dvd_titles.item(1).setCheckState(QtCore.Qt.CheckState.Unchecked)  # the ids are made up: the real engine must not see them
         assert "dvdTitles" not in dlg.params()
+        # DVD regions (D3b): all ticked plays everywhere and sends nothing; an unticked region is a prohibited bit
+        assert dlg.dvd_regions.isEnabled() and "dvdRegionMask" not in dlg.params()
+        dlg.dvd_region_boxes[0].setChecked(False)
+        dlg.dvd_region_boxes[2].setChecked(False)
+        assert dlg.params()["dvdRegionMask"] == 0b101
+        dlg.dvd_region_boxes[0].setChecked(True)
+        dlg.dvd_region_boxes[2].setChecked(True)
+        assert "dvdRegionMask" not in dlg.params()
         # so is a Blu-ray Disc folder (BDMV)
         dlg.container.setCurrentIndex(dlg.container.findData("bdmv"))
         assert dlg._package() and dlg._extension() == "" and dlg.audio.isEnabled()

@@ -7715,3 +7715,5 @@ skills.install	Removed the skill {name} from {target}.	스킬 {name}을(를) {ta
 	needs an NVIDIA GPU on the proprietary driver	독점 드라이버를 사용하는 NVIDIA GPU가 필요함
 	needs another vendor's GPU	다른 제조사의 GPU가 필요함
 	needs a GPU with a VA-API driver	VA-API 드라이버가 있는 GPU가 필요함
+	DVD regions	DVD 지역
+	Tick the regions the disc may play in; all ticked plays everywhere	디스크를 재생할 수 있는 지역을 선택하세요. 모두 선택하면 어디서나 재생됩니다

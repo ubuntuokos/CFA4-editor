@@ -7721,3 +7721,5 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} odstraněn z
 	needs an NVIDIA GPU on the proprietary driver	vyžaduje GPU NVIDIA s proprietárním ovladačem
 	needs another vendor's GPU	vyžaduje GPU jiného výrobce
 	needs a GPU with a VA-API driver	vyžaduje GPU s ovladačem VA-API
+	DVD regions	Regiony DVD
+	Tick the regions the disc may play in; all ticked plays everywhere	Zaškrtněte regiony, ve kterých se disk smí přehrávat; všechny zaškrtnuté znamená všude

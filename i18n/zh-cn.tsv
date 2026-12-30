@@ -7719,3 +7719,5 @@ skills.install	Removed the skill {name} from {target}.	已从 {target} 删除技
 	needs an NVIDIA GPU on the proprietary driver	需要使用专有驱动的 NVIDIA GPU
 	needs another vendor's GPU	需要其他厂商的 GPU
 	needs a GPU with a VA-API driver	需要带 VA-API 驱动的 GPU
+	DVD regions	DVD区域
+	Tick the regions the disc may play in; all ticked plays everywhere	勾选光盘可以播放的区域；全部勾选表示任何地区都可播放
