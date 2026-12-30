@@ -1,27 +1,45 @@
-"""egui's hot number (``crates/ui-egui/src/widgets.rs`` ``hot_number``): a blue value that is
-dragged left / right to scrub it (Shift: ten times as fast, Ctrl: a tenth) or clicked to type a new one: a
-number, or a calculation (``*2``, ``1920/3``; ``calc.evaluate``, egui's calc.rs)."""
+"""The hot number: a blue value that is dragged left / right to scrub it (Shift: fine, a tenth;
+Ctrl: snapped to a step; Esc: the whole drag is taken back) or clicked to type a new one: a number,
+or a calculation with units (``*2``, ``1920/3``, ``500ms``;
+``interaction.units``). Tab reaches it, the arrows step it, and
+the context menu resets, copies and pastes it (CFA4-BUI-ADAPTATION-001 N2)."""
 
 from __future__ import annotations
 
+import itertools
+import math
 from typing import Any
 
-from PySide6.QtCore import QEvent, QObject, QSize, Qt, QTimer, Signal
-from PySide6.QtGui import QFocusEvent, QMouseEvent, QValidator
-from PySide6.QtWidgets import QDoubleSpinBox, QLineEdit, QWidget
+from PySide6.QtCore import QEvent, QObject, QPoint, QSize, Qt, QTimer, Signal
+from PySide6.QtGui import QFocusEvent, QGuiApplication, QKeyEvent, QMouseEvent, QShowEvent, QValidator
+from PySide6.QtWidgets import QApplication, QDoubleSpinBox, QLineEdit, QMenu, QWidget
 
 from . import theme
-from .calc import evaluate
+from .i18n import tr
+from .interaction.spin import read
 
 SCRUB_PX = 3  # movement before a press becomes a scrub
+FINE = 0.1  # Shift
+_gestures = itertools.count(1)
+
+
+def nice_step(step: float) -> float:
+    """``step`` rounded up to 1, 2 or 5 times a power of ten: the grid Ctrl snaps to."""
+    if not math.isfinite(step) or step <= 0:
+        return 1.0
+    base = 10.0 ** math.floor(math.log10(step))
+    return next(m * base for m in (1.0, 2.0, 5.0, 10.0) if m * base >= step * 0.999)
 
 
 class HotSpin(QDoubleSpinBox):
     """``edited(value, begin)``: a typed value or a scrub step; ``begin`` is true for a typed
-    value and for the first step of a scrub, so a whole scrub is one undo step."""
+    value and for the first step of a scrub, so a whole scrub is one undo step. While scrubbing,
+    :attr:`merge` is the drag's own key: send it as ``merge``, and on ``cancelled(key)`` (Esc) drop
+    the unsent values and run ``history.cancelGesture`` with that key."""
 
     edited = Signal(float, bool)
     released = Signal()  # a scrub ended
+    cancelled = Signal(str)  # a scrub was given up with Esc; the value is already back
 
     def __init__(
         self,
@@ -34,6 +52,10 @@ class HotSpin(QDoubleSpinBox):
     ) -> None:
         super().__init__(parent)
         self.speed = speed
+        self.default: float | None = None  # the engine's default, for the context menu
+        self.unit: str | None = None  # see cfa4_qt.interaction.spin
+        self.frame_ticks: int | None = None
+        self.drop_frame = False
         self.setRange(lo, hi)
         self.setDecimals(decimals)
         self.setSingleStep(speed)
@@ -42,23 +64,26 @@ class HotSpin(QDoubleSpinBox):
         self.setAlignment(Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter)
         self._press: tuple[float, float] | None = None  # x, value at the press
         self._scrubbing = False
+        self._typing = False  # a click opened the field for typing
+        self._animated = False
+        self.gesture_key = ""
         self._style = ""
         self.restyle()
         self._line = self.lineEdit()  # kept: a fresh wrapper per lineEdit() call fails `is`
         self._line.installEventFilter(self)
         self._line.setCursor(Qt.CursorShape.SizeHorCursor)
-        # focus only while typing: a press must reach the scrub unfocused (Qt focuses a
-        # ClickFocus widget before its event filters see the press), and Tab or a deleted
-        # neighbour's focus must not land here, where the value would stop following the engine
-        self.setFocusPolicy(Qt.FocusPolicy.NoFocus)
-        self._line.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+        # Tab, but not click: a press must reach the scrub unfocused (Qt focuses a ClickFocus
+        # widget before its event filters see the press)
+        self.setFocusPolicy(Qt.FocusPolicy.TabFocus)
         self.valueChanged.connect(lambda v: self.edited.emit(float(v), True))
 
     def restyle(self) -> None:
         t = theme.current()
+        # an animated (keyframed) value is underlined
+        under = f" border-bottom: 1px solid {t.accent};" if self._animated else ""
         # zero-width arrows: NoButtons under the app style sheet leaves the line edit 1 px wide
         style = (
-            f"QDoubleSpinBox {{ background: transparent; border: none; padding: 0 2px; color: {t.hot_text}; }}"
+            f"QDoubleSpinBox {{ background: transparent; border: none; padding: 0 2px; color: {t.hot_text};{under} }}"
             f" QDoubleSpinBox:disabled {{ color: {t.text_faint}; }}"
             f" QDoubleSpinBox:focus {{ background: {t.field_bg}; border: 1px solid {t.focus}; color: {t.text}; }}"
             " QDoubleSpinBox::up-button, QDoubleSpinBox::down-button { width: 0px; border: none; }"
@@ -67,11 +92,16 @@ class HotSpin(QDoubleSpinBox):
             self._style = style
             self.setStyleSheet(style)
 
+    def set_animated(self, animated: bool) -> None:
+        self._animated = animated
+        self.restyle()
+
+    def set_default(self, value: Any) -> None:
+        number = isinstance(value, int | float) and not isinstance(value, bool) and math.isfinite(value)
+        self.default = float(value) if number else None
+
     def _typed(self, text: str) -> float | None:
-        if self.suffix().strip():
-            text = text.replace(self.suffix().strip(), "")
-        v = evaluate(text, self.value())
-        return None if v is None else max(self.minimum(), min(self.maximum(), v))
+        return read(self, text)
 
     def validate(self, text: str, pos: int) -> tuple[QValidator.State, str, int]:
         # anything may be typed; Enter takes it when it reads as a number or a calculation
@@ -92,8 +122,20 @@ class HotSpin(QDoubleSpinBox):
 
     @property
     def busy(self) -> bool:
-        """Being typed into or scrubbed: a new value from the engine must not replace it."""
-        return self._scrubbing or self.lineEdit().hasFocus()
+        """Being typed into or scrubbed: a new value from the engine must not replace it. Keyboard
+        focus alone is not typing, so a focused field still follows the engine."""
+        return self._scrubbing or (self.hasFocus() and (self._typing or self.lineEdit().isModified()))
+
+    @property
+    def merge(self) -> str | bool:
+        """The ``merge`` parameter for the edit being made: the drag's key, else true."""
+        return self.gesture_key if self._scrubbing else True
+
+    def showEvent(self, e: QShowEvent) -> None:
+        # a screen reader needs a name: the tooltip, else what the field edits
+        if not self.accessibleName():
+            self.setAccessibleName(self.toolTip() or self.objectName())
+        super().showEvent(e)
 
     def set_value(self, value: Any) -> None:
         if self.busy:
@@ -102,49 +144,137 @@ class HotSpin(QDoubleSpinBox):
             v = float(value)
         except (TypeError, ValueError):
             return
+        self._show(v)
+        self.updateGeometry()
+
+    def _show(self, v: float) -> None:
         self.blockSignals(True)
         self.setValue(v)
         self.blockSignals(False)
+
+    def _commit(self, v: float) -> None:
+        """A value from the context menu: one edit of its own."""
+        v = round(max(self.minimum(), min(self.maximum(), v)), self.decimals())
+        self._show(v)
         self.updateGeometry()
+        self.edited.emit(v, True)
+
+    def _dragged(self, v0: float, dx: float, mods: Qt.KeyboardModifier) -> float:
+        fine = FINE if mods & Qt.KeyboardModifier.ShiftModifier else 1.0
+        v = v0 + dx * self.speed * fine
+        if mods & Qt.KeyboardModifier.ControlModifier:
+            step = nice_step(max(self.singleStep() * fine, 10.0 ** -self.decimals()))
+            v = round(v / step) * step
+        return max(self.minimum(), min(self.maximum(), round(v, self.decimals())))
+
+    # ----- typing -----
+    def start_typing(self) -> None:
+        self._typing = True
+        self._line.setFocus(Qt.FocusReason.MouseFocusReason)
+        self._line.selectAll()
+
+    def focusOutEvent(self, e: QFocusEvent) -> None:
+        super().focusOutEvent(e)
+        if e.reason() != Qt.FocusReason.PopupFocusReason:
+            self._typing = False
+
+    def keyPressEvent(self, e: QKeyEvent) -> None:
+        if e.key() == Qt.Key.Key_Escape and self.hasFocus():
+            self._show(self.value())  # the typed text is dropped
+            self._typing = False
+            self.clearFocus()
+            return
+        super().keyPressEvent(e)
+
+    # ----- scrubbing -----
+    def _end_scrub(self) -> None:
+        self._press = None
+        self._scrubbing = False
+        app = QApplication.instance()
+        if app is not None:
+            app.removeEventFilter(self)
+
+    def cancel_scrub(self) -> None:
+        """Give up the running drag: the value goes back and the edits are taken back."""
+        if self._press is None or not self._scrubbing:
+            return
+        v0, key = self._press[1], self.gesture_key
+        self._end_scrub()
+        self._show(v0)
+        self.updateGeometry()
+        self.cancelled.emit(key)
+
+    def context_menu(self) -> QMenu:
+        menu = QMenu(self)
+        menu.addAction(tr("Edit Value"), self.start_typing)
+        reset = menu.addAction(tr("Reset"), self.reset_to_default)
+        reset.setEnabled(self.default is not None)
+        clip = QGuiApplication.clipboard()
+        menu.addAction(tr("Copy"), lambda: clip.setText(f"{self.value():.{self.decimals()}f}"))
+        paste = menu.addAction(tr("Paste"), lambda: self.paste(clip.text()))
+        paste.setEnabled(self._typed(clip.text()) is not None)
+        return menu
+
+    def reset_to_default(self) -> None:
+        if self.default is not None:
+            self._commit(self.default)
+
+    def paste(self, text: str) -> None:
+        v = self._typed(text)
+        if v is not None:
+            self._commit(v)
+
+    def _popup(self, at: QPoint) -> None:
+        menu = self.context_menu()
+        menu.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
+        menu.popup(at)
 
     def eventFilter(self, watched: QObject, e: QEvent) -> bool:
-        if watched is self._line and e.type() == QEvent.Type.FocusOut:
-            self.setFocusPolicy(Qt.FocusPolicy.NoFocus)
-            self._line.setFocusPolicy(Qt.FocusPolicy.NoFocus)
-        if watched is not self._line or not self.isEnabled() or self._line.hasFocus():
-            return super().eventFilter(watched, e)
-        if e.type() == QEvent.Type.MouseButtonPress and isinstance(e, QMouseEvent) and e.button() == Qt.MouseButton.LeftButton:
+        kind = e.type()
+        # while scrubbing the whole application is filtered, for Esc: the field has no focus
+        if self._scrubbing and kind in (QEvent.Type.ShortcutOverride, QEvent.Type.KeyPress) and isinstance(e, QKeyEvent):
+            if e.key() == Qt.Key.Key_Escape:
+                e.accept()
+                if kind == QEvent.Type.KeyPress:
+                    self.cancel_scrub()
+                return True
+        if watched is not self._line or not self.isEnabled():
+            return False
+        if self._typing and self.hasFocus():
+            return False  # the line edit's own editing, selection and menu
+        if kind == QEvent.Type.ContextMenu:
+            self._popup(self._line.mapToGlobal(self._line.rect().center()))
+            return True
+        if kind == QEvent.Type.MouseButtonPress and isinstance(e, QMouseEvent) and e.button() == Qt.MouseButton.LeftButton:
             self._press = (e.position().x(), self.value())
             self._scrubbing = False
             return True
-        if e.type() == QEvent.Type.MouseMove and isinstance(e, QMouseEvent) and self._press is not None:
+        if kind == QEvent.Type.MouseMove and isinstance(e, QMouseEvent) and self._press is not None:
             x0, v0 = self._press
             dx = e.position().x() - x0
             if not self._scrubbing and abs(dx) < SCRUB_PX:
                 return True
             begin = not self._scrubbing
-            self._scrubbing = True
-            mods = e.modifiers()
-            fast = 10.0 if mods & Qt.KeyboardModifier.ShiftModifier else 0.1 if mods & Qt.KeyboardModifier.ControlModifier else 1.0
-            v = max(self.minimum(), min(self.maximum(), round(v0 + dx * self.speed * fast, self.decimals())))
+            if begin:
+                self._scrubbing = True
+                self.gesture_key = f"scrub:{self.objectName()}:{next(_gestures)}"
+                app = QApplication.instance()
+                if app is not None:
+                    app.installEventFilter(self)
+            v = self._dragged(v0, dx, e.modifiers())
             if v != self.value() or begin:
-                self.blockSignals(True)
-                self.setValue(v)
-                self.blockSignals(False)
+                self._show(v)
                 self.edited.emit(v, begin)
             return True
-        if e.type() == QEvent.Type.MouseButtonRelease and isinstance(e, QMouseEvent) and self._press is not None:
-            self._press = None
+        if kind == QEvent.Type.MouseButtonRelease and isinstance(e, QMouseEvent) and self._press is not None:
             if self._scrubbing:
-                self._scrubbing = False
+                self._end_scrub()
                 self.released.emit()
             else:  # a click: type a value
-                self.setFocusPolicy(Qt.FocusPolicy.ClickFocus)
-                self._line.setFocusPolicy(Qt.FocusPolicy.ClickFocus)
-                self._line.setFocus(Qt.FocusReason.MouseFocusReason)
-                self.lineEdit().selectAll()
+                self._press = None
+                self.start_typing()
             return True
-        return super().eventFilter(watched, e)
+        return False
 
 
 class _SelectAllOnClick(QObject):

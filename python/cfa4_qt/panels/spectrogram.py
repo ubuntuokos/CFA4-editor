@@ -88,7 +88,7 @@ class SpectrogramPanel(QWidget):
         self.setObjectName("panel.Spectrogram")
         self.engine = engine
         root = QVBoxLayout(self)
-        root.setContentsMargins(6, 6, 6, 6)
+        root.setContentsMargins(scale.px(6), scale.px(6), scale.px(6), scale.px(6))
         bar = QHBoxLayout()
         self.refresh_button = QPushButton(tr("Refresh"), self)
         self.refresh_button.setObjectName("spectrogram.refresh")

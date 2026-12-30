@@ -180,3 +180,6 @@ SMART_BOUNDARY: Final = "#d9a33a"
 SMART_RENDER: Final = "#d05a4a"
 
 EXPORT_PICTURE_BG: Final = "#000000"  # behind the export preview picture
+
+# --- printed sheet music -----------------------------------------------------------------------------------------
+SCORE_PRINT_INK: Final = "#000000"  # the PDF export is on white paper in every theme

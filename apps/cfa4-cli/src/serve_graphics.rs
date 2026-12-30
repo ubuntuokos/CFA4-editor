@@ -31,6 +31,7 @@ fn value_json(v: &ParamValue) -> Value {
         ParamValue::Bool(b) => json!(b),
         ParamValue::Choice(c) => json!(c),
         ParamValue::Text(s) => json!(s),
+        ParamValue::Gradient(g) => json!(g),
         _ => Value::Null,
     }
 }
@@ -100,6 +101,8 @@ pub fn inspect(s: &mut Session, p: &Value) -> Result<Value, String> {
         },
         "rollModes": RollMode::ALL.iter().map(|r| json!([roll_name(*r), r.label()])).collect::<Vec<_>>(),
         "shapes": graphic::SHAPE_OPTS,
+        "lineCaps": graphic::LINE_CAP_OPTS,
+        "lineRoutes": graphic::LINE_ROUTE_OPTS,
         "fits": graphic::FIT_OPTS,
         "fillKinds": graphic::FILL_KIND_OPTS,
         "strokes": graphic::STROKE_OPTS,
@@ -152,6 +155,7 @@ fn layer_kind(e: &cfa4_project::EffectInstance) -> &'static str {
         graphic::MEDIA_LAYER => "media",
         graphic::GROUP_LAYER => "group",
         graphic::CAMERA_LAYER => "camera",
+        graphic::INK_LAYER => "ink",
         _ => "shape",
     }
 }

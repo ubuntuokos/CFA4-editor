@@ -39,6 +39,7 @@ pub mod style;
 pub mod table;
 pub mod template;
 pub mod validate;
+pub mod writeback;
 pub mod zip;
 
 pub use layout::{Frame, Laid, Measure, PageOut, PicturePlace, layout};
@@ -146,6 +147,9 @@ mod voice_tests;
 
 #[cfg(test)]
 mod lexicon_tests;
+
+#[cfg(test)]
+mod writeback_tests;
 
 #[cfg(test)]
 mod typography_tests;

@@ -1,5 +1,7 @@
 # Performance
 
+> **2026-12-24: the egui frontend (`crates/ui-egui`, `apps/cfa4`, `vendor/cfa4-libs/ui`) was removed.** Mentions of egui, `cfa4-ui-egui`, `cargo xtask bench` / `bench-playback` and the egui UI tests below are historical; the Qt 6 GUI (`python/cfa4_qt/`, [qt-gui.md](qt-gui.md)) is the frontend. See [qt-parity.md](qt-parity.md).
+
 > **Nem cél / Non-goal (2026-10-30):** a Windows-, macOS- és Android-paritás nem cél. A CFA4 kizárólag Ubuntu/Kubuntu 26.04 AMD64-re készül; a célalkalmazás más platformokon elérhető funkciói csak a Linuxra átültethető részükben számítanak. Az Apple-formátumok (ProRes, Apple Log, QuickTime/MOV) támogatása formátum, nem platform, ezért marad. / Windows, macOS and Android parity is not a goal; CFA4 targets Ubuntu 26.04 AMD64 only. Apple formats stay supported.
 
 `cargo xtask bench` measures the whole app headlessly and writes `target/bench/bench-<label>.json`
@@ -8,7 +10,7 @@ and `.md` (options and sections: [testing.md](testing.md) §5). Agents read live
 
 ## Interactive builds and redraw work
 
-For interactive editing, build with `cargo build --release -p cfa4 --features whisper` and
+For interactive editing, build with `cargo build --release -p cfa4` and
 launch `target/release/cfa4`. The development profile optimizes dependencies and codec hot
 loops, but still builds the editor at optimization level 1; it is not the release performance
 baseline. Keep the same build profile when comparing code changes.

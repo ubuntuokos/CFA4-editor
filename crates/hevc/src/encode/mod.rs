@@ -15,7 +15,8 @@
 mod cabac;
 mod ctu;
 mod fwd;
-mod headers;
+/// Parameter set, slice header and SEI writers (also used by the VA-API HEVC encoder, which writes the headers itself).
+pub mod headers;
 mod rc;
 #[cfg(test)]
 mod tests;

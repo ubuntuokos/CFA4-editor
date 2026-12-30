@@ -44,6 +44,8 @@ pub enum ParamKind {
     Choice(&'static [&'static str]),
     Angle,
     Text,
+    /// Colour stops of a gradient ([`ParamValue::Gradient`]).
+    Gradient,
     /// Tone curve (x in, y out); `hue` curves use a rainbow baseline with y = 0.5 as neutral.
     Curve {
         hue: bool,
@@ -94,6 +96,7 @@ impl EffectDef {
             enabled: true,
             params: self.params.iter().map(|p| (p.id.to_string(), Param::new(p.default.clone()))).collect(),
             masks: Vec::new(),
+            paint: None,
             post_fader: false,
             essential: false,
             layer: None,
@@ -108,6 +111,9 @@ pub struct EffectInstance {
     pub params: BTreeMap<String, Param>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub masks: Vec<Mask>,
+    /// The strokes of a Paint effect. Shared, so undo snapshots do not copy them.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub paint: Option<std::sync::Arc<crate::paint::PaintData>>,
     /// Track/Mix inserts only: process after the fader instead of before it.
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub post_fader: bool,
@@ -285,6 +291,9 @@ pub const TONE_CURVES: &[&str] = &["BT.2390", "ACES Filmic", "Soft Filmic"];
 pub const CFA4_FOLDERS: &[&str] = &["Stereoscopic 3D", "Creative Looks", "Enhance", "Glitch"];
 /// CFA4's own effects that sit in one of Premiere's folders or in the Glitch folder.
 pub const CFA4_OWN: &[&str] = &[
+    "fill",
+    "minimax",
+    "paint",
     "slit_scan",
     "time_displacement",
     "background_blur",
@@ -943,6 +952,17 @@ fn build_effects() -> Vec<EffectDef> {
                 fs("color", "Color Grain", 20.0, (0.0, 100.0), (0.0, 100.0), "%", 1),
                 b("animated", "Animated", true),
                 fs("seed", "Random Seed", 1.0, (1.0, 9999.0), (1.0, 100.0), "", 0),
+            ],
+        ),
+        video(
+            "halation",
+            "Halation",
+            CREATIVE_LOOKS,
+            vec![
+                fs("threshold", "Threshold", 80.0, (0.0, 400.0), (0.0, 150.0), "%", 0),
+                fs("radius", "Radius", 20.0, (0.0, 500.0), (0.0, 100.0), "px", 1),
+                fs("strength", "Strength", 50.0, (0.0, 500.0), (0.0, 200.0), "%", 0),
+                col("color", "Color", [1.0, 0.27, 0.08, 1.0]),
             ],
         ),
         video("edge_feather", "Edge Feather", vfx::LEGACY, vec![fs("amount", "Amount", 0.0, (0.0, 100.0), (0.0, 100.0), "", 0)]),

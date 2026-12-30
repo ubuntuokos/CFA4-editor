@@ -93,7 +93,7 @@ class QuickExport(QFrame):
         self.confirm_replace: Callable[[Path], bool] = self._ask_replace
         self.setFixedWidth(scale.px(340))
         lay = QVBoxLayout(self)
-        lay.setContentsMargins(10, 8, 10, 10)
+        lay.setContentsMargins(scale.px(10), scale.px(8), scale.px(10), scale.px(10))
         head = QHBoxLayout()
         title = QLabel(tr("Quick Export"), self)
         f = title.font()
@@ -125,7 +125,7 @@ class QuickExport(QFrame):
         self.list = QWidget(self)
         self.list_lay = QVBoxLayout(self.list)
         self.list_lay.setContentsMargins(0, 0, 0, 0)
-        self.list_lay.setSpacing(1)
+        self.list_lay.setSpacing(scale.px(1))
         scroll = QScrollArea(self)
         scroll.setWidgetResizable(True)
         scroll.setFrameShape(QFrame.Shape.NoFrame)

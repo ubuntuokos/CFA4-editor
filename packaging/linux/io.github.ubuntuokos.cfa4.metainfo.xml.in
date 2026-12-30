@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- AppStream metadata (software centres, Flathub). Template: package.sh and the Flatpak
+<!-- AppStream metadata (software centres). Template: package.sh and the
      manifest substitute @VERSION@ and @DATE@ from Cargo.toml and the build date. -->
 <component type="desktop-application">
   <id>io.github.ubuntuokos.cfa4</id>
@@ -24,9 +24,9 @@
   <launchable type="desktop-id">io.github.ubuntuokos.cfa4.quickclip.desktop</launchable>
   <icon type="stock">io.github.ubuntuokos.cfa4</icon>
   <!-- Use portable AppStream URL types; CFA4 validation targets Ubuntu 26.04. -->
-  <url type="homepage">https://github.com/CFA4-video-editor/CinemaFundArchitecture4</url>
-  <url type="bugtracker">https://github.com/CFA4-video-editor/CinemaFundArchitecture4/issues</url>
-  <url type="help">https://github.com/CFA4-video-editor/CinemaFundArchitecture4</url>
+  <url type="homepage">https://github.com/ubuntuokos/CFA4-editor</url>
+  <url type="bugtracker">https://github.com/ubuntuokos/CFA4-editor/issues</url>
+  <url type="help">https://github.com/ubuntuokos/CFA4-editor</url>
   <categories>
     <category>AudioVideo</category>
     <category>Video</category>

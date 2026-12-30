@@ -46,7 +46,7 @@ CLIP_MENU: tuple[tuple[tuple[str, str], ...], ...] = (
     ),
     ((N_("Label"), "edit.label"),),
     ((N_("Add Marker"), "markers.add"),),
-    ((N_("Speed/Duration…"), "clip.speedDuration"), (N_("Scene Edit Detection…"), "clip.sceneEditDetection")),
+    ((N_("Speed/Duration…"), "clip.speedDuration"), (N_("Scene Edit Detection…"), "clip.sceneEditDetection"), (N_("HDR Vivid Analysis…"), "clip.hdrVividAnalyze")),
     (
         (N_("Frame Hold Options…"), "clip.frameHoldOptions"),
         (N_("Add Frame Hold"), "clip.frameHold"),

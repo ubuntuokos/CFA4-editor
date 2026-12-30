@@ -21,7 +21,8 @@
 use cfa4_engine::{Event, Session};
 use serde_json::{Value, json};
 use std::io::{BufRead, Read, Write};
-use std::sync::mpsc;
+use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::{Arc, mpsc};
 use std::time::Duration;
 
 /// Protocol version, bumped on incompatible changes. The Qt client checks it in `hello`.
@@ -67,7 +68,7 @@ impl Reply {
 
 /// Reads stdin on its own thread so the main loop can keep pumping export jobs and the auto-save
 /// worker between requests.
-fn spawn_reader() -> mpsc::Receiver<Incoming> {
+fn spawn_reader(explainer_cancel: Arc<AtomicBool>) -> mpsc::Receiver<Incoming> {
     let (tx, rx) = mpsc::channel();
     std::thread::spawn(move || {
         let stdin = std::io::stdin();
@@ -96,12 +97,20 @@ fn spawn_reader() -> mpsc::Receiver<Incoming> {
                 }
                 continue;
             }
+            // the main loop is busy while it builds: the stop request must be seen here
+            if stops_explainer(&buf) {
+                explainer_cancel.store(true, Ordering::Relaxed);
+            }
             if tx.send(Incoming::Line(buf)).is_err() {
                 return;
             }
         }
     });
     rx
+}
+
+fn stops_explainer(line: &[u8]) -> bool {
+    parse_request(line).is_ok_and(|(_, method, params)| method == "engine.execute" && params.get("command").and_then(Value::as_str) == Some("explainer.cancel"))
 }
 
 fn write_reply(out: &mut dyn Write, r: &Reply) -> std::io::Result<()> {
@@ -275,6 +284,10 @@ impl cfa4_engine::DisplayRenderer for DisplayGpu {
     ) -> Option<(usize, usize, Vec<u8>, bool)> {
         self.0.render_display_rgba8(project, seq, t, opts, sources)
     }
+
+    fn assist_rgba8(&mut self, assist: &cfa4_render::assist::Assist, lut: Option<&cfa4_engine::Lut>, w: usize, px: &mut [u8]) -> bool {
+        self.0.assist_rgba8(assist, lut, w, px)
+    }
 }
 
 fn display_renderer() -> Option<&'static (std::sync::Mutex<DisplayGpu>, bool)> {
@@ -291,6 +304,18 @@ fn display_renderer() -> Option<&'static (std::sync::Mutex<DisplayGpu>, bool)> {
         }
     })
     .as_ref()
+}
+
+/// `frame.render {assist}`: the monitor's assist views; `None` when absent or all off.
+fn assist_param(p: &Value) -> Result<Option<cfa4_render::assist::Assist>, String> {
+    match p.get("assist") {
+        None | Some(Value::Null) => Ok(None),
+        Some(v) => {
+            let a: cfa4_render::assist::Assist = serde_json::from_value(v.clone()).map_err(|e| format!("bad `assist`: {e}"))?;
+            a.check().map_err(|e| format!("bad `assist`: {e}"))?;
+            Ok(a.is_active().then_some(a))
+        }
+    }
 }
 
 fn render_frame_at(s: &Session, p: &Value) -> Result<(Value, Vec<u8>), String> {
@@ -317,21 +342,30 @@ fn render_frame_at(s: &Session, p: &Value) -> Result<(Value, Vec<u8>), String> {
     let t = time_param(s, p)?;
     // the Alpha display mode needs the linear picture's alpha; otherwise an opaque video frame goes
     // straight to sRGB bytes (upstream #3608)
+    let keep_alpha = p.get("alpha").and_then(Value::as_bool).unwrap_or(false);
+    let assist = assist_param(p)?;
+    // absent: a hardware GPU's compositor when there is one; true: any adapter's, software
+    // rasterisers included (tests); false: the CPU renderer
+    let gpu = match p.get("gpu") {
+        None | Some(Value::Null) => None,
+        Some(Value::Bool(b)) => Some(*b),
+        Some(_) => return Err("`gpu` must be true or false".into()),
+    };
+    // the Alpha display needs the linear picture: no compositor for it
+    let display = if gpu == Some(false) || keep_alpha { None } else { display_renderer().filter(|r| gpu == Some(true) || !r.1) };
+    let mut guard = display.map(|(m, _)| m.lock().unwrap_or_else(std::sync::PoisonError::into_inner));
+    let renderer = guard.as_mut().map(|r| &mut **r as &mut dyn cfa4_engine::DisplayRenderer);
     let mut drew_on_gpu = false;
-    let (fw, fh, bytes, offline) = if p.get("alpha").and_then(Value::as_bool).unwrap_or(false) {
+    let mut assist_meta = None;
+    let (fw, fh, bytes, offline) = if let Some(assist) = &assist {
+        let f = s.try_render_program_assist(scale, t, assist, keep_alpha, renderer).map_err(|e| e.to_string())?;
+        drew_on_gpu = f.on_gpu;
+        assist_meta = Some(json!({"unit": f.unit, "legend": f.legend, "lutMissing": f.lut_missing}));
+        (f.w, f.h, f.px, f.offline)
+    } else if keep_alpha {
         let (img, offline) = s.try_render_program_with_offline_at(scale, t).map_err(|e| e.to_string())?;
         (img.w, img.h, frame_bytes(&img, p), offline)
     } else {
-        // absent: a hardware GPU's compositor when there is one; true: any adapter's, software
-        // rasterisers included (tests); false: the CPU renderer
-        let gpu = match p.get("gpu") {
-            None | Some(Value::Null) => None,
-            Some(Value::Bool(b)) => Some(*b),
-            Some(_) => return Err("`gpu` must be true or false".into()),
-        };
-        let display = if gpu == Some(false) { None } else { display_renderer().filter(|r| gpu == Some(true) || !r.1) };
-        let mut guard = display.map(|(m, _)| m.lock().unwrap_or_else(std::sync::PoisonError::into_inner));
-        let renderer = guard.as_mut().map(|r| &mut **r as &mut dyn cfa4_engine::DisplayRenderer);
         let (fw, fh, bytes, offline, on_gpu) = s.try_render_program_rgba8_using(scale, t, renderer).map_err(|e| e.to_string())?;
         drew_on_gpu = on_gpu;
         (fw, fh, bytes, offline)
@@ -339,10 +373,11 @@ fn render_frame_at(s: &Session, p: &Value) -> Result<(Value, Vec<u8>), String> {
     let offline: Vec<Value> = offline.iter().filter_map(|o| serde_json::to_value(o).ok()).collect();
     let par = cfa4_project::par_ratio(seq.settings.par);
     let renderer = if drew_on_gpu { "gpu" } else { "cpu" };
-    Ok((
-        json!({"w": fw, "h": fh, "fullW": w, "fullH": h, "pixelAspect": par, "format": "rgba8", "time": t.0, "offline": offline, "target": "program", "renderer": renderer}),
-        bytes,
-    ))
+    let mut meta = json!({"w": fw, "h": fh, "fullW": w, "fullH": h, "pixelAspect": par, "format": "rgba8", "time": t.0, "offline": offline, "target": "program", "renderer": renderer});
+    if let Some(a) = assist_meta {
+        meta["assist"] = a;
+    }
+    Ok((meta, bytes))
 }
 
 fn audio_frames(p: &Value) -> Result<usize, String> {
@@ -921,7 +956,7 @@ pub fn handle(s: &mut Session, id: Value, method: &str, params: Value) -> Option
                 Err(e) => Reply::err(id, e),
             }
         }
-        // Qt GUI user-gesture path for `human_only` commands (ADR 0017, ADR 0021). The control
+        // Qt GUI user-gesture path for `human_only` commands (ADR 0026, ADR 0021). The control
         // channel, MCP and CLI keep using `engine.execute`, which refuses those ids.
         "engine.executeHuman" => {
             let Some(cmd) = params.get("command").and_then(Value::as_str).map(str::to_string) else {
@@ -1016,6 +1051,11 @@ pub fn handle(s: &mut Session, id: Value, method: &str, params: Value) -> Option
             Ok(v) => Reply::ok(id, v),
             Err(e) => Reply::err_code(id, e.message, e.code),
         },
+        #[cfg(feature = "assurance")]
+        m if cfa4_store::assurance_api::owns(m) => match cfa4_store::assurance_api::handle(m, &params) {
+            Ok(v) => Reply::ok(id, v),
+            Err(e) => Reply::err_code(id, e.message, e.code),
+        },
         m if cfa4_store::story_api::owns(m) => match cfa4_store::story_api::handle(m, &params) {
             Ok(v) => Reply::ok(id, v),
             Err(e) => Reply::err_code(id, e.message, e.code),
@@ -1026,6 +1066,14 @@ pub fn handle(s: &mut Session, id: Value, method: &str, params: Value) -> Option
         },
         "audio.render" => match render_audio(s, &params) {
             Ok((meta, bytes)) => Reply::with_binary(id, meta, bytes),
+            Err(e) => Reply::err(id, e),
+        },
+        "score.record.start" => match crate::serve_record::start(s, &params) {
+            Ok(v) => Reply::ok(id, v),
+            Err(e) => Reply::err(id, e),
+        },
+        "score.record.stop" => match crate::serve_record::stop(s) {
+            Ok(v) => Reply::ok(id, v),
             Err(e) => Reply::err(id, e),
         },
         "surface.devices" => Reply::ok(id, crate::serve_surface::devices(s)),
@@ -1136,11 +1184,20 @@ pub fn handle(s: &mut Session, id: Value, method: &str, params: Value) -> Option
         },
         // Settings ▸ Hardware & Devices ▸ Accelerators and Media & Playback ▸ Decoding & Encoding
         // (CFA4-SETTINGS-HW-002): the same JSON as `cfa4-cli hardware` / `cfa4-cli codecs`
-        "hardware.inventory" => Reply::ok(id, hardware_report(&params, &HARDWARE, crate::settings_cmd::hardware)),
+        "hardware.inventory" => {
+            // the probe is cached; the per-card AI use follows the preferences and NVML on each call
+            let mut report = hardware_report(&params, &HARDWARE, crate::settings_cmd::hardware);
+            let compute = cfa4_platform::nvml::devices().iter().filter_map(|d| Some((d.pci.to_string(), d.compute_capability?))).collect();
+            cfa4_engine::hardware_prefs::annotate(&mut report, &cfa4_platform::nvml::sample(), &s.prefs.hardware.ai_gpus, &compute);
+            Reply::ok(id, report)
+        }
         "codecs.capabilities" => Reply::ok(id, hardware_report(&params, &CODECS, crate::codecs_cmd::codecs)),
         // Settings ▸ Hardware & Devices ▸ Cameras & Card Readers: PTP/MTP cameras and phones from
         // `/sys/bus/usb/devices` (CFA4-SETTINGS-HW-006 R1); asked on opening and on Detect Again
         "devices.usbCameras" => Reply::ok(id, crate::settings_cmd::usb_cameras()),
+        // Settings ▸ Hardware & Devices ▸ Drawing Tablets: pen tablets from `/sys/class/input`
+        // (CFA4-DIGITAL-DRAWING-001 D2); what the hardware advertises, never measured values
+        "devices.tablets" => Reply::ok(id, crate::settings_cmd::tablets()),
         "hardware.memory" => Reply::ok(id, crate::settings_cmd::memory()),
         // Settings ▸ System ▸ Versions (CFA4-SETTINGS-PAGES-001 §8, P8): this engine's own version;
         // the backends' come from `media.backends`, the editor adds its own
@@ -1206,7 +1263,9 @@ fn hardware_report(params: &Value, cache: &std::sync::Mutex<Option<Value>>, prob
 
 /// Serves until stdin closes or `app.quit` arrives.
 pub fn run(mut s: Session) {
-    let rx = spawn_reader();
+    // the task queue sees NVIDIA's VRAM too (NVML lives above the engine layer)
+    s.tasks.set_sampler(std::sync::Arc::new(cfa4_platform::nvml::sample));
+    let rx = spawn_reader(s.explainer_cancel.clone());
     // open the GPU compositor's device now, so the monitor's first frame does not wait for it
     let _ = std::thread::Builder::new().name("cfa4-display-gpu".into()).spawn(|| {
         display_renderer();
@@ -1282,6 +1341,7 @@ pub fn run(mut s: Session) {
             Ok(v) => v,
             Err(_) => vec![json!({"event": "surfaceError", "code": "internal", "error": "control surfaces: a fault was contained; the session continues"})],
         };
+        let _ = std::panic::catch_unwind(crate::serve_record::upkeep);
         let system_events = crate::serve_system::upkeep();
         let engine_events = s.drain_events().into_iter().map(|ev| event_json(&ev));
         for json in engine_events.chain(sync_events).chain(surface_events).chain(system_events) {
@@ -1363,6 +1423,15 @@ mod tests {
     }
 
     #[test]
+    fn serve_answers_the_tablets() {
+        let mut s = Session::default();
+        let r = handle(&mut s, json!(1), "devices.tablets", json!({})).expect("reply");
+        assert_eq!(r.json["ok"], json!(true), "{}", r.json);
+        assert!(r.json["result"]["devices"].is_array(), "{}", r.json);
+        assert!(r.json["result"]["notes"].is_array(), "{}", r.json);
+    }
+
+    #[test]
     fn serve_answers_the_versions() {
         let mut s = Session::default();
         let r = handle(&mut s, json!(1), "app.versions", json!({})).expect("reply");
@@ -1437,6 +1506,63 @@ mod tests {
         let unknown = handle(&mut s, json!(8), "nope", json!({})).expect("reply");
         assert_eq!(unknown.json["ok"], json!(false));
         assert!(handle(&mut s, json!(9), "app.quit", json!({})).is_none());
+    }
+
+    #[test]
+    fn assist_views_mark_only_the_frame_that_asks_for_them() {
+        let mut s = Session::default();
+        let _ = s.execute("file.openDemoProject", json!({}));
+        let frame = |s: &mut Session, extra: Value| {
+            let mut p = json!({"maxWidth": 96, "seconds": 1.0});
+            if let (Some(p), Some(e)) = (p.as_object_mut(), extra.as_object()) {
+                p.extend(e.clone());
+            }
+            handle(s, json!(1), "frame.render", p).expect("reply")
+        };
+        let plain = frame(&mut s, json!({"gpu": false}));
+        let revision = s.revision;
+        let off = frame(&mut s, json!({"gpu": false, "assist": {"falseColor": false, "lut": ""}}));
+        assert_eq!(off.binary, plain.binary, "all views off is the ordinary frame");
+        assert!(off.json["result"].get("assist").is_none());
+        let on = frame(&mut s, json!({"gpu": false, "assist": {"falseColor": true, "zebra": true}}));
+        assert_eq!(on.json["ok"], json!(true), "{}", on.json);
+        assert_eq!(on.json["result"]["assist"]["unit"], json!("ire"));
+        assert_eq!(on.json["result"]["assist"]["legend"].as_array().map(Vec::len), Some(6));
+        assert_ne!(on.binary, plain.binary);
+        // view parameters only: the project and the next ordinary frame are as before
+        assert_eq!(s.revision, revision);
+        assert_eq!(frame(&mut s, json!({"gpu": false})).binary, plain.binary);
+        // the gamut warning takes the linear picture and keeps the size
+        let gamut = frame(&mut s, json!({"gpu": false, "assist": {"gamut": true}}));
+        assert_eq!(gamut.binary.as_ref().map(Vec::len), plain.binary.as_ref().map(Vec::len));
+        // a LUT that is not there is reported, not an error
+        let lost = frame(&mut s, json!({"gpu": false, "assist": {"lut": "lib:nope"}}));
+        assert_eq!(lost.json["result"]["assist"]["lutMissing"], json!(true), "{}", lost.json);
+        assert_eq!(lost.binary, plain.binary);
+        for bad in [json!({"zebra": 1}), json!({"sdr": {"falseColor": [1, 2]}}), json!({"sdr": {"zebraLow": -1}}), json!({"nope": true})] {
+            let r = frame(&mut s, json!({"assist": bad}));
+            assert_eq!(r.json["ok"], json!(false), "{}", r.json);
+        }
+    }
+
+    #[test]
+    fn assist_views_agree_between_the_gpu_and_cpu_frames() {
+        let mut s = Session::default();
+        let _ = s.execute("file.openDemoProject", json!({}));
+        let frame = |s: &mut Session, gpu: bool| {
+            let p = json!({"maxWidth": 96, "seconds": 1.0, "gpu": gpu, "assist": {"falseColor": true, "zebra": true}});
+            handle(s, json!(1), "frame.render", p).expect("reply")
+        };
+        let (cpu, gpu) = (frame(&mut s, false), frame(&mut s, true));
+        if gpu.json["result"]["renderer"] != json!("gpu") {
+            eprintln!("SKIPPED: no GPU adapter draws this frame");
+            return;
+        }
+        let (a, b) = (cpu.binary.expect("cpu pixels"), gpu.binary.expect("gpu pixels"));
+        assert_eq!(a.len(), b.len());
+        // a level next to a threshold may fall on either side by the renderers' rounding
+        let differing = a.chunks_exact(4).zip(b.chunks_exact(4)).filter(|(a, b)| a.iter().zip(b.iter()).any(|(a, b)| a.abs_diff(*b) > 4)).count();
+        assert!(differing * 100 <= a.len() / 4 * 3, "{differing} of {} pixels differ", a.len() / 4);
     }
 
     #[test]
@@ -1886,6 +2012,14 @@ mod tests {
         let head: Value = serde_json::from_slice(&buf[..nl]).expect("json");
         assert_eq!(head["binary"], json!(4));
         assert_eq!(&buf[nl + 1..], &[1, 2, 3, 4]);
+    }
+
+    #[test]
+    fn only_a_cancel_request_stops_the_explainer() {
+        assert!(stops_explainer(br#"{"id":1,"method":"engine.execute","params":{"command":"explainer.cancel","params":{}}}"#));
+        assert!(!stops_explainer(br#"{"id":1,"method":"engine.execute","params":{"command":"explainer.build","params":{"path":"explainer.cancel"}}}"#));
+        assert!(!stops_explainer(br#"{"id":1,"method":"explainer.cancel"}"#));
+        assert!(!stops_explainer(b"explainer.cancel"));
     }
 
     #[test]

@@ -5,8 +5,9 @@
 //! tagged lines in `ExtraStore::ass_unknown_lines` (`@@…`) and put back on write.
 
 use crate::ass::{AssDocument, Event, EventKind, RawSection, Style};
-use cfa4_project::{Caption, CaptionAlign, CaptionAnchor, CaptionFormat, CaptionStyle, CaptionTrack, ClipId, ExtraStore, NamedStyle, TrackId};
-use cfa4_time::Tick;
+use cfa4_project::caption_model::MAX_WORD_TIMES;
+use cfa4_project::{Caption, CaptionAlign, CaptionAnchor, CaptionFormat, CaptionStyle, CaptionTrack, ClipId, ExtraStore, NamedStyle, TrackId, WordTime};
+use cfa4_time::{TICKS_PER_SECOND, Tick};
 
 const T_STYLE: &str = "@@style:";
 const T_STYLE_FORMAT: &str = "@@style-format:";
@@ -244,6 +245,11 @@ pub fn track_from_ass(ass: &AssDocument, id: TrackId, name: &str, alloc: &mut dy
                 settings: String::new(),
                 ext: Default::default(),
             };
+            c.ext.cue_uuid = cfa4_project::new_cue_uuid();
+            c.ext.word_times = karaoke_word_times(&e.text);
+            // the cue may have been cut (overlap) or started later than the event: words stay
+            // offsets from the cue start, clipped to the cue
+            c.ext.clip_words(start - e.start, end - start);
             c.ext.style_name = t.styles.iter().find(|s| s.name.eq_ignore_ascii_case(&e.style)).map(|s| s.name.clone());
             c.ext.layer = e.layer;
             c
@@ -251,6 +257,39 @@ pub fn track_from_ass(ass: &AssDocument, id: TrackId, name: &str, alloc: &mut dy
         .collect();
     t.sort();
     (t, warnings)
+}
+
+/// Syllable times of an event text from its karaoke tags (`\k`, `\K`, `\kf`, `\ko`, in
+/// centiseconds): offsets from the start of the event, one per syllable with a duration, in order.
+/// Empty when the text has no karaoke tag. At most [`MAX_WORD_TIMES`] syllables are read.
+pub fn karaoke_word_times(text: &str) -> Vec<WordTime> {
+    // one centisecond in ticks
+    const CS: i64 = TICKS_PER_SECOND / 100;
+    let mut out = Vec::new();
+    let mut at: i64 = 0;
+    let mut rest = text;
+    while let Some(open) = rest.find('{') {
+        let after = &rest[open + 1..];
+        let Some(close) = after.find('}') else { break };
+        for piece in after[..close].split('\\').skip(1) {
+            // `\kf50`, `\ko50`, `\K50`, `\k50`; `\kt` and every other tag are not syllables
+            let digits = match piece.as_bytes() {
+                [b'k', b'f' | b'o', ..] => &piece[2..],
+                [b'K' | b'k', ..] => &piece[1..],
+                _ => continue,
+            };
+            let n: String = digits.trim_start().chars().take_while(char::is_ascii_digit).take(9).collect();
+            let Ok(cs) = n.parse::<i64>() else { continue };
+            let len = cs.saturating_mul(CS);
+            let end = at.saturating_add(len);
+            if len > 0 && out.len() < MAX_WORD_TIMES {
+                out.push(WordTime { start: Tick(at), end: Tick(end), confidence: 1.0 });
+            }
+            at = end;
+        }
+        rest = &after[close + 1..];
+    }
+    out
 }
 
 /// An ASS file for `t`: script info, style columns, raw sections and unknown lines come back from
@@ -411,5 +450,38 @@ mod tests {
         let (t, _) = track_from_ass(&ass, TrackId(1), "S", &mut alloc());
         assert!(t.styles.iter().all(|s| s.style.size.is_finite() && s.style.margin.is_finite()));
         let _ = ass_from_track(&t, Tick::ZERO);
+    }
+
+    #[test]
+    fn imported_cues_get_distinct_uuids_and_karaoke_word_times() {
+        let text = SAMPLE.replace("Hello\\Nworld", "{\\k50}Hel{\\kf25}lo {\\ko0}{\\K100}world");
+        let ass = crate::ass::parse(&text).unwrap();
+        let mut n = 0;
+        let (t, _) = track_from_ass(&ass, TrackId(1), "t", &mut || {
+            n += 1;
+            n
+        });
+        let ids: std::collections::HashSet<_> = t.captions.iter().map(|c| c.ext.cue_uuid.clone()).collect();
+        assert_eq!(ids.len(), 2);
+        assert!(ids.iter().all(|i| !i.is_empty()));
+        let cs = TICKS_PER_SECOND / 100;
+        let w = &t.captions[0].ext.word_times;
+        // the zero-length `\ko0` makes no syllable; the cue is 1.5 s long, so the last one is cut at 1.5 s
+        assert_eq!(w.len(), 3);
+        assert_eq!((w[0].start, w[0].end), (Tick::ZERO, Tick(cs * 50)));
+        assert_eq!((w[1].start, w[1].end), (Tick(cs * 50), Tick(cs * 75)));
+        assert_eq!((w[2].start, w[2].end), (Tick(cs * 75), Tick(cs * 150)));
+        assert!(t.captions[1].ext.word_times.is_empty());
+        assert!(t.captions[0].ext.check("c").is_ok());
+    }
+
+    #[test]
+    fn karaoke_reader_ignores_other_tags_and_hostile_numbers() {
+        assert!(karaoke_word_times("plain {\\an8\\kt50\\fad(1,2)} text").is_empty());
+        assert!(karaoke_word_times("{\\k}{\\kfx}{\\k99999999999999999999}").len() <= 1);
+        assert_eq!(karaoke_word_times("{\\k10}a{\\k20}b").len(), 2);
+        assert!(karaoke_word_times("{\\k10").is_empty(), "unclosed block");
+        let many = "{\\k1}".repeat(MAX_WORD_TIMES + 50);
+        assert_eq!(karaoke_word_times(&many).len(), MAX_WORD_TIMES);
     }
 }

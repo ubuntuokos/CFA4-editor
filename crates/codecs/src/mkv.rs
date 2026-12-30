@@ -37,6 +37,8 @@ struct AudioState {
     decoder: Option<PacketDecoder>,
     packets: HashMap<usize, Arc<Vec<Vec<f32>>>>,
     order: Vec<usize>,
+    /// Bytes of the decoded packets held in `packets`.
+    bytes: usize,
     last_decoded: Option<usize>,
     /// Saved decoder states for exact jumps (AMR).
     checkpoints: crate::audio::Checkpoints,
@@ -850,6 +852,7 @@ impl MkvSource {
                     packets: HashMap::new(),
                     order: Vec::new(),
                     last_decoded: None,
+                    bytes: 0,
                     checkpoints: Default::default(),
                     real: None,
                 });
@@ -1042,12 +1045,7 @@ impl MkvSource {
             }
         };
         let p = Arc::new(decoded);
-        st.packets.insert(i, p.clone());
-        st.order.push(i);
-        if st.order.len() > 4096 {
-            let old = st.order.remove(0);
-            st.packets.remove(&old);
-        }
+        crate::audio::cache_packet(&mut st.packets, &mut st.order, &mut st.bytes, i, &p);
         Ok(p)
     }
 }
@@ -1086,6 +1084,10 @@ impl VideoSamples for MkvVideo<'_> {
     }
     fn read(&self, i: usize) -> crate::Result<Vec<u8>> {
         self.src.read(self.track, i)
+    }
+    fn sample_size(&self, i: usize) -> Option<u64> {
+        // the size `read` returns: the stored size plus the header-stripping or ProRes prefix
+        self.src.file.tracks.get(self.track)?.sample_size(i)
     }
     fn make_decoder(&self) -> crate::Result<Box<dyn VideoDecoder>> {
         let Some(e) = &self.src.ventry else {

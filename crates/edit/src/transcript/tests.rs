@@ -298,3 +298,38 @@ fn captions_never_overlap_with_dense_words() {
     let b = caption_blocks(&words, &rules, R);
     check_blocks(&b, &rules);
 }
+
+#[test]
+fn captions_from_words_carry_a_uuid_and_the_word_times() {
+    let words: Vec<SeqWord> = (0..6)
+        .map(|i| SeqWord {
+            text: format!("w{i}"),
+            start: R.tick_of(i * 10),
+            end: R.tick_of(i * 10 + 8),
+            clip: ClipId(1),
+            item: MEDIA,
+            index: i as usize,
+            track: 0,
+            speaker: None,
+            confidence: 0.5,
+        })
+        .collect();
+    let rules = CaptionRules { gap_frames: 1, ..Default::default() };
+    let blocks = caption_blocks(&words, &rules, R);
+    let mut next = 1;
+    static NONE: fn(ItemId) -> Option<Tick> = |_| None;
+    let mut ctx = EditCtx { next_id: &mut next, media_duration: &NONE, media_start: &|_| Tick::ZERO, min_duration: Tick(1) };
+    let caps = blocks_to_captions(&blocks, &words, &mut ctx);
+    assert!(!caps.is_empty());
+    let ids: std::collections::HashSet<_> = caps.iter().map(|c| c.ext.cue_uuid.clone()).collect();
+    assert_eq!(ids.len(), caps.len());
+    let total: usize = caps.iter().map(|c| c.ext.word_times.len()).sum();
+    assert_eq!(total, words.len(), "every word is in exactly one cue");
+    for c in &caps {
+        assert!(c.ext.check("c").is_ok());
+        assert!(c.ext.word_times.iter().all(|w| w.end <= c.duration && (w.confidence - 0.5).abs() < 1e-6));
+    }
+    // blocks laid out from other words (no words given) still get an identity
+    let bare = blocks_to_captions(&blocks, &[], &mut ctx);
+    assert!(bare.iter().all(|c| !c.ext.cue_uuid.is_empty() && c.ext.word_times.is_empty()));
+}

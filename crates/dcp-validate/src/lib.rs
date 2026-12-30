@@ -18,7 +18,9 @@
 mod audio;
 mod aux;
 mod codestream;
+mod delivery;
 mod integrity;
+mod kdm;
 mod language;
 mod media;
 mod naming;
@@ -30,6 +32,7 @@ pub mod repair;
 pub mod report;
 pub mod rules;
 mod signatures;
+mod signlang;
 pub mod snapshot;
 mod subtitles;
 
@@ -174,11 +177,19 @@ pub struct ValidationRequest {
     pub root: PathBuf,
     pub profile: Profile,
     pub limits: Limits,
+    /// DCP-32: the Key Delivery Messages to check against the package (`DCP.KDM.*`). Only their
+    /// public part and signature are read; no private key is ever given or needed.
+    pub kdms: Vec<PathBuf>,
+    /// The certificate of the target device (PEM or DER) the KDMs must be made for (`DCP.KDM.006`).
+    pub recipient_certificate: Option<PathBuf>,
+    /// The time the KDM validity windows are checked at (`DCP.KDM.003`); the time of the run when
+    /// `None`. Fixing it makes a report reproducible.
+    pub at: Option<chrono::DateTime<chrono::Utc>>,
 }
 
 impl ValidationRequest {
     pub fn new(root: impl Into<PathBuf>, profile: Profile) -> ValidationRequest {
-        ValidationRequest { root: root.into(), profile, limits: Limits::default() }
+        ValidationRequest { root: root.into(), profile, limits: Limits::default(), kdms: Vec::new(), recipient_certificate: None, at: None }
     }
 }
 

@@ -238,13 +238,18 @@ pub fn report() -> cfa4_media::BackendReport {
             r.location = status.prefix;
             r.capabilities = status.hwaccels.iter().map(|h| format!("hwaccel: {h}")).collect();
             r.capabilities.push(amf::status().summary());
-            r.restricted =
-                status.restricted.into_iter().map(|x| cfa4_media::RestrictedItem { name: x.encoder, purpose: x.purpose, available: x.available }).collect();
+            r.restricted = status
+                .restricted
+                .into_iter()
+                .map(|x| cfa4_media::RestrictedItem { id: x.encoder.clone(), name: x.encoder, purpose: x.purpose, available: x.available })
+                .collect();
         }
         Err(e) => {
             r.problem = Some(e.to_string());
-            r.restricted =
-                RESTRICTED.iter().map(|x| cfa4_media::RestrictedItem { name: x.encoder.into(), purpose: x.purpose.into(), available: false }).collect();
+            r.restricted = RESTRICTED
+                .iter()
+                .map(|x| cfa4_media::RestrictedItem { id: x.encoder.into(), name: x.encoder.into(), purpose: x.purpose.into(), available: false })
+                .collect();
         }
     }
     r

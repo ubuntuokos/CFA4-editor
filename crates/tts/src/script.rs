@@ -12,11 +12,72 @@
 /// Longest single pause.
 pub const MAX_PAUSE_MS: u32 = 10_000;
 
+/// Slowest and fastest local tempo a `[pace x]` marker may ask for, in thousandths.
+pub const PACE_MILLI: std::ops::RangeInclusive<u32> = 500..=2000;
+/// Most `[say written=spoken]` markers one script may have.
+pub const MAX_SAYS: usize = 100;
+
+/// Take the `[say written=spoken]` markers (pronunciation for the whole script) out of `text`,
+/// each replaced by one space. Returns the clean script and `(written, spoken)` pairs.
+pub fn strip_says(text: &str) -> Result<(String, Vec<(String, String)>), String> {
+    let mut clean = String::with_capacity(text.len());
+    let mut says = Vec::new();
+    let mut rest = text;
+    while let Some(open) = rest.find('[') {
+        let (before, from) = rest.split_at(open);
+        clean.push_str(before);
+        let close = from.char_indices().take(MAX_SAY_MARKER).find(|&(_, c)| c == ']').map(|(i, _)| i);
+        match close.and_then(|c| Some((c, say_pair(from.get(..=c)?)?))) {
+            Some((close, pair)) => {
+                if says.len() >= MAX_SAYS {
+                    return Err(format!("the script has more than {MAX_SAYS} pronunciations"));
+                }
+                says.push(pair);
+                clean.push(' ');
+                rest = from.get(close + 1..).unwrap_or("");
+            }
+            None => {
+                clean.push('[');
+                rest = from.get(1..).unwrap_or("");
+            }
+        }
+    }
+    clean.push_str(rest);
+    Ok((clean, says))
+}
+
+/// Longest `[say …]` marker, in characters.
+const MAX_SAY_MARKER: usize = 320;
+
+/// `[say SQL=sequel]` → `("SQL", "sequel")`.
+fn say_pair(marker: &str) -> Option<(String, String)> {
+    let inner = marker.strip_prefix('[')?.strip_suffix(']')?.trim();
+    let (head, tail) = inner.split_once(char::is_whitespace)?;
+    let (written, spoken) = tail.split_once('=')?;
+    let (written, spoken) = (written.trim(), spoken.trim());
+    let ok = head.eq_ignore_ascii_case("say") && !written.is_empty() && !written.contains(char::is_whitespace) && !spoken.is_empty();
+    ok.then(|| (written.to_string(), spoken.to_string()))
+}
+
+/// The thousandths of a `[pace 1.1]` marker, in range or not.
+fn pace_marker(marker: &str) -> Option<u32> {
+    let inner = marker.strip_prefix('[')?.strip_suffix(']')?.trim();
+    let (head, tail) = inner.split_once(char::is_whitespace)?;
+    let value: f64 = tail.trim().parse().ok()?;
+    (head.eq_ignore_ascii_case("pace") && value.is_finite() && value >= 0.0).then(|| (value.min(1000.0) * 1000.0).round() as u32)
+}
+
 /// A piece of a script.
 #[derive(Clone, Debug, PartialEq)]
 pub enum Segment {
     Speech(String),
-    Pause { millis: u32 },
+    Pause {
+        millis: u32,
+    },
+    /// `[pace x]`: the speech after it is spoken at `x` times the narration's pace.
+    Pace {
+        milli: u32,
+    },
 }
 
 /// The marker *Add pause* inserts.
@@ -89,6 +150,12 @@ pub fn parse(text: &str) -> Vec<Segment> {
         let (before, from) = rest.split_at(open);
         speech.push_str(before);
         let close = from.find(']');
+        if let Some((close, milli)) = close.and_then(|c| Some((c, pace_marker(from.get(..=c)?)?))) {
+            flush(&mut out, &mut speech);
+            out.push(Segment::Pace { milli });
+            rest = from.get(close + 1..).unwrap_or("");
+            continue;
+        }
         match (close, close.and_then(|c| from.get(..=c)).and_then(pause_millis)) {
             (Some(close), Some(millis)) => {
                 flush(&mut out, &mut speech);
@@ -136,6 +203,16 @@ mod tests {
 
     fn sp(s: &str) -> Segment {
         Segment::Speech(s.into())
+    }
+
+    #[test]
+    fn pace_and_say_markers_are_silent() {
+        assert_eq!(parse("a [pace 1.25] b"), vec![Segment::Speech("a ".into()), Segment::Pace { milli: 1250 }, Segment::Speech(" b".into())]);
+        assert_eq!(parse("[pace fast]"), vec![Segment::Speech("[pace fast]".into())]);
+        let (clean, says) = strip_says("[say SQL=ess cue ell] Use SQL. [say x=]").unwrap();
+        assert_eq!(clean, "  Use SQL. [say x=]");
+        assert_eq!(says, vec![("SQL".to_string(), "ess cue ell".to_string())]);
+        assert!(strip_says(&"[say a=b]".repeat(MAX_SAYS + 1)).is_err());
     }
 
     #[test]

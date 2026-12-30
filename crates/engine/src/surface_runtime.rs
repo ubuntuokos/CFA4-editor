@@ -349,7 +349,7 @@ impl Runtime {
             let Some(preview) = value_of(input) else { return Vec::new() };
             let mut params = if target.params.is_object() { target.params.clone() } else { json!({}) };
             if let Some(obj) = params.as_object_mut() {
-                obj.insert("value".into(), json!(preview));
+                obj.insert(crate::control_surfaces::position_key(&target.command).into(), json!(preview));
             }
             return vec![action_event(device, &control, Action { command: target.command.clone(), params }, seq)];
         }
@@ -727,7 +727,11 @@ pub fn feedback_poll(
         Some(c) => crate::surface_out::Snapshot { playing: c.playing && fresh, time: fresh.then_some(c.time), strips: c.strips.clone() },
         None => crate::surface_out::Snapshot::default(),
     };
-    let cfg = crate::surface_out::Config { enabled: true, timecode: false };
+    // F-TC-B: the timecode goes out only when the person switched it on and the profile says how
+    if dev.timecode_feedback && dev.feedback_timecode.is_none() {
+        rt.fb_unsupported.insert("timecode".to_string());
+    }
+    let cfg = crate::surface_out::Config { enabled: dev.feedback_enabled, timecode: dev.timecode_feedback && dev.feedback_timecode.is_some() };
     let plan = crate::surface_out::plan(&dev, cfg, &snap, rt.planned.get(device), full, at);
     rt.planned.insert(device.to_string(), snap);
     rt.fb_produced = rt.fb_produced.saturating_add(plan.feedback.len() as u64);
@@ -804,6 +808,9 @@ fn device_state(rt: &Runtime, prefs: &ControlSurfacePrefs, id: &str) -> Value {
         "stalls": c.stalls,
         "gaps": c.gaps,
         "errors": c.errors,
+        // F-TC-B: the person's switch, and whether the profile says how to show a timecode
+        "timecodeFeedback": prefs.device(id).timecode_feedback,
+        "timecodeCarrier": prefs.device(id).feedback_timecode.is_some(),
     })
 }
 
@@ -824,6 +831,9 @@ pub fn audit(s: &Session) -> Value {
                 json!({"device": d.device, "control": u.raw.get("control").cloned().unwrap_or(Value::Null), "problem": "unknown_command", "detail": u.reason}),
             );
         }
+    }
+    for w in crate::surface_project::effective(&s.prefs.control_surfaces, s.project.surface_profile.as_ref()).1 {
+        rows.push(json!({"device": w.device, "problem": w.problem, "detail": w.detail}));
     }
     for u in with(|rt| rt.fb_unsupported.clone()) {
         rows.push(json!({"problem": "feedback_unsupported", "detail": u}));
@@ -861,7 +871,7 @@ pub fn with<T>(f: impl FnOnce(&mut Runtime) -> T) -> T {
 }
 
 pub fn cmd_learn(s: &mut Session, p: &Value) -> Result<Value> {
-    let prefs = crate::surface_builtin::effective(&s.prefs.control_surfaces).into_owned();
+    let prefs = crate::surface_project::effective(&s.prefs.control_surfaces, s.project.surface_profile.as_ref()).0.into_owned();
     with(|rt| learn(rt, &prefs, p, Instant::now()))
 }
 
@@ -871,12 +881,12 @@ pub fn cmd_learn_cancel(_s: &mut Session, _p: &Value) -> Result<Value> {
 
 pub fn cmd_learn_confirm(s: &mut Session, p: &Value) -> Result<Value> {
     let accept = p.get("accept").and_then(Value::as_bool).ok_or_else(|| EngineError::Other("invalid_params: `accept` is required".into()))?;
-    let prefs = crate::surface_builtin::effective(&s.prefs.control_surfaces).into_owned();
+    let prefs = crate::surface_project::effective(&s.prefs.control_surfaces, s.project.surface_profile.as_ref()).0.into_owned();
     with(|rt| learn_confirm(rt, &prefs, accept, Instant::now()))
 }
 
 pub fn cmd_inject(s: &mut Session, p: &Value) -> Result<Value> {
-    let prefs = crate::surface_builtin::effective(&s.prefs.control_surfaces).into_owned();
+    let prefs = crate::surface_project::effective(&s.prefs.control_surfaces, s.project.surface_profile.as_ref()).0.into_owned();
     let raw = p.get("raw").and_then(Value::as_array).map(|a| a.iter().filter_map(|v| v.as_u64().and_then(|n| u8::try_from(n).ok())).collect::<Vec<_>>());
     if raw.as_deref().is_some_and(cfa4_surface_model::midi::is_timing) {
         let device = p.get("device").and_then(Value::as_str).unwrap_or("");
@@ -897,7 +907,13 @@ pub fn cmd_enable(s: &mut Session, p: &Value) -> Result<Value> {
 }
 
 pub fn cmd_state(s: &mut Session, _p: &Value) -> Result<Value> {
-    Ok(with(|rt| state(rt, &s.prefs.control_surfaces)))
+    let mut out = with(|rt| state(rt, &s.prefs.control_surfaces));
+    let layer = s.project.surface_profile.as_ref();
+    let warnings = if layer.is_some() { crate::surface_project::effective(&s.prefs.control_surfaces, layer).1.len() } else { 0 };
+    if let Some(obj) = out.as_object_mut() {
+        obj.insert("projectProfile".into(), json!({"active": layer.is_some(), "warnings": warnings}));
+    }
+    Ok(out)
 }
 
 pub fn cmd_audit(s: &mut Session, _p: &Value) -> Result<Value> {
@@ -926,6 +942,7 @@ mod tests {
     use super::*;
     use crate::control_surfaces::Binding;
     use cfa4_surface_model::MidiKind;
+    use std::sync::Arc;
 
     fn cc(n: u16, v: u16) -> SurfaceInput {
         SurfaceInput::Absolute { control: ControlId::Midi { channel: 0, kind: MidiKind::Cc, number: n }, value: v, bits: 7 }
@@ -941,6 +958,37 @@ mod tests {
             prefs.devices.push(crate::control_surfaces::DeviceSetting { device: "midi:k:p".into(), bindings: vec![b], ..Default::default() });
         }
         prefs
+    }
+
+    /// F1b-D: the open project's assignment wins over the user's for its control; without the layer
+    /// (another project, or none) the user's assignment is back; a damaged layer only warns.
+    #[test]
+    fn the_project_layer_overrides_the_user_while_the_project_is_open() {
+        let note_control = ControlId::Midi { channel: 0, kind: MidiKind::Note, number: 60 };
+        let binding = |command: &str| Binding { control: note_control.clone(), command: command.into(), params: Value::Null, context: String::new() };
+        let mut s = Session::default();
+        s.prefs.control_surfaces = prefs_with(Some(binding("playback.toggle")));
+        let inject_press = |s: &mut Session| -> Vec<String> {
+            with(|rt| rt.events.clear());
+            let p = json!({"device": "midi:k:p", "input": {"type": "button", "control": note_control, "pressed": true}});
+            cmd_inject(s, &p).unwrap();
+            let events = with(|rt| std::mem::take(&mut rt.events));
+            let release = json!({"device": "midi:k:p", "input": {"type": "button", "control": note_control, "pressed": false}});
+            cmd_inject(s, &release).unwrap();
+            events.iter().filter_map(|e| e["command"].as_str().map(str::to_string)).collect()
+        };
+        assert_eq!(inject_press(&mut s), ["playback.toggle"]);
+        let layer = json!({"devices": [{"device": "midi:k:p", "bindings": [binding("playback.stop")]}]});
+        Arc::make_mut(&mut s.project).surface_profile = Some(layer);
+        assert_eq!(inject_press(&mut s), ["playback.stop"]);
+        assert_eq!(cmd_state(&mut s, &Value::Null).unwrap()["projectProfile"], json!({"active": true, "warnings": 0}));
+        Arc::make_mut(&mut s.project).surface_profile = Some(json!({"devices": 3}));
+        assert_eq!(inject_press(&mut s), ["playback.toggle"], "a damaged layer leaves the user's assignment");
+        let rows = audit(&s);
+        assert!(rows.as_array().is_some_and(|r| r.iter().any(|x| x["problem"] == "project_profile_damaged")));
+        Arc::make_mut(&mut s.project).surface_profile = None;
+        assert_eq!(inject_press(&mut s), ["playback.toggle"]);
+        assert_eq!(cmd_state(&mut s, &Value::Null).unwrap()["projectProfile"], json!({"active": false, "warnings": 0}));
     }
 
     #[test]

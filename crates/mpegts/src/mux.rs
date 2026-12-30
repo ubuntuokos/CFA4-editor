@@ -67,6 +67,10 @@ pub enum MuxCodec {
     /// streams only): private stream 1, sub-streams 0x20… in the order of the streams. Each
     /// `write` is one whole subpicture unit; its pts is when it starts to show.
     DvdSubpicture,
+    /// Blu-ray presentation graphics (HDMV PGS subtitles): stream type 0x90, PES stream id 0xBD.
+    /// Each `write` is one segment (PCS, WDS, PDS, ODS or END) without the `PG` file header, with
+    /// its own pts and dts. Blu-ray clips only ([`Muxer::new_bd`]); PID 0x1200, 0x1201…
+    BdPresentationGraphics,
 }
 
 impl MuxCodec {
@@ -103,6 +107,7 @@ const PAT_PID: u16 = 0;
 const BD_PMT_PID: u16 = 0x0100;
 const BD_VIDEO_PID: u16 = 0x1011;
 const BD_AUDIO_PID: u16 = 0x1100;
+const BD_GRAPHICS_PID: u16 = 0x1200;
 /// The multiplex limit of a Blu-ray clip, bit/s.
 pub const BD_MAX_MUX_RATE: u64 = 48_000_000;
 /// Source packets per aligned unit.
@@ -243,7 +248,7 @@ impl<W: Write> Muxer<W> {
         let (mut video, mut lpcm, mut mpa, mut ac3, mut subp) = (0u8, 0u8, 0u8, 0u8, 0u8);
         for (k, &codec) in streams.iter().enumerate() {
             match (format, codec) {
-                (MuxFormat::Ps, MuxCodec::AacAdts | MuxCodec::H264 | MuxCodec::Hevc) => {
+                (MuxFormat::Ps, MuxCodec::AacAdts | MuxCodec::H264 | MuxCodec::Hevc | MuxCodec::BdPresentationGraphics) => {
                     return Err(MuxError::Unsupported(format!("{codec:?} is written to transport streams only")));
                 }
                 (MuxFormat::Ts | MuxFormat::M2ts, MuxCodec::LpcmDvd { .. }) => {
@@ -328,13 +333,15 @@ impl<W: Write> Muxer<W> {
     /// (PMT 0x0100, the video 0x1011, the audio streams 0x1100, 0x1101…), an HDMV registration
     /// descriptor in the PMT, and a length that is a whole number of aligned units (32 source
     /// packets = 6144 bytes = 3 sectors), the rest filled with null packets. `streams[0]` is the
-    /// video (MPEG-2 or H.264), the others AC-3 or MPEG audio. `mux_rate` is the peak in bit/s
-    /// (at most 48 Mbit/s).
+    /// video (MPEG-2 or H.264), the others AC-3 or MPEG audio, and [`MuxCodec::BdPresentationGraphics`]
+    /// subtitle streams (PIDs 0x1200, 0x1201…). `mux_rate` is the peak in bit/s (at most 48 Mbit/s).
     pub fn new_bd(out: W, streams: &[MuxCodec], mux_rate: u64) -> MuxResult<Self> {
         if !matches!(streams.first(), Some(MuxCodec::Mpeg2Video | MuxCodec::H264))
-            || streams.iter().skip(1).any(|c| c.is_video() || matches!(c, MuxCodec::AacAdts | MuxCodec::LpcmDvd { .. }))
+            || streams.iter().skip(1).any(|c| c.is_video() || matches!(c, MuxCodec::AacAdts | MuxCodec::LpcmDvd { .. } | MuxCodec::DvdSubpicture))
         {
-            return Err(MuxError::Unsupported("a Blu-ray clip has one MPEG-2 or H.264 video stream and AC-3 or MPEG audio streams".into()));
+            return Err(MuxError::Unsupported(
+                "a Blu-ray clip has one MPEG-2 or H.264 video stream, AC-3 or MPEG audio streams and presentation graphics streams".into(),
+            ));
         }
         if mux_rate > BD_MAX_MUX_RATE {
             return Err(MuxError::Unsupported(format!("{mux_rate} bit/s exceeds the Blu-ray multiplex limit of {BD_MAX_MUX_RATE}")));
@@ -342,8 +349,17 @@ impl<W: Write> Muxer<W> {
         let mut m = Self::new(out, MuxFormat::M2ts, streams, mux_rate)?;
         m.bd = true;
         m.pmt_pid = BD_PMT_PID;
+        let (mut audio, mut graphics) = (0u16, 0u16);
         for (k, s) in m.streams.iter_mut().enumerate() {
-            s.pid = if k == 0 { BD_VIDEO_PID } else { BD_AUDIO_PID + (k - 1) as u16 };
+            s.pid = if k == 0 {
+                BD_VIDEO_PID
+            } else if s.codec == MuxCodec::BdPresentationGraphics {
+                graphics += 1;
+                BD_GRAPHICS_PID + graphics - 1
+            } else {
+                audio += 1;
+                BD_AUDIO_PID + audio - 1
+            };
         }
         Ok(m)
     }
@@ -882,6 +898,7 @@ impl<W: Write> Muxer<W> {
                 MuxCodec::MpegAudio => 0x04,
                 MuxCodec::Ac3 => 0x81,
                 MuxCodec::DvdSubpicture => 0x06,
+                MuxCodec::BdPresentationGraphics => 0x90,
             };
             let mut desc = Vec::new();
             if s.codec == MuxCodec::Ac3 {
@@ -1105,7 +1122,7 @@ fn stream_id(codec: MuxCodec) -> u8 {
     match codec {
         MuxCodec::Mpeg2Video | MuxCodec::H264 | MuxCodec::Hevc => 0xE0,
         MuxCodec::AacAdts | MuxCodec::MpegAudio => 0xC0,
-        MuxCodec::LpcmDvd { .. } | MuxCodec::Ac3 | MuxCodec::DvdSubpicture => 0xBD,
+        MuxCodec::LpcmDvd { .. } | MuxCodec::Ac3 | MuxCodec::DvdSubpicture | MuxCodec::BdPresentationGraphics => 0xBD,
     }
 }
 

@@ -642,7 +642,7 @@ fn auto_transcribe_on_import_and_transcription_defaults() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
-/// In a build without speech-to-text (the release builds), the transcript commands that can't
+/// Without a speech worker, the transcript commands that can't
 /// run say so through `enabled` (#97, #98), and an import with auto-transcribe on reports why it
 /// made no transcript instead of saying nothing (#89).
 #[test]
@@ -663,7 +663,7 @@ fn transcription_without_speech_to_text_says_so() {
     set(&mut s, "mediaAnalysis.autoTranscribeScope", json!("allImported"));
     let r = s.execute("file.import", json!({"paths": [mov.to_string_lossy()]})).unwrap();
     let errors = r["errors"].as_array().unwrap();
-    assert!(errors.iter().any(|e| e.as_str().is_some_and(|e| e.starts_with("transcription:") && e.contains("not available in this build"))), "{errors:?}");
+    assert!(errors.iter().any(|e| e.as_str().is_some_and(|e| e.starts_with("transcription:") && e.contains("no speech worker"))), "{errors:?}");
     assert!(!s.project.transcripts.contains_key(&ItemId(r["items"][0].as_u64().unwrap())));
     // with a transcriber installed (a host's), the command is enabled again
     s.transcriber = Some(std::sync::Arc::new(cfa4_speech::FixedTranscriber { transcript: Default::default(), id: "fixed".into() }));
@@ -1464,4 +1464,19 @@ fn selection_follows_playhead_is_in_the_settings_registry() {
     assert_eq!(cat, "timeline");
     assert!(matches!(f.kind, Kind::Bool));
     assert_eq!(settings::field("timeline.selectionFollowsPlayhead").map(|f| f.key), Some("timeline.selectionFollowsPlayhead"));
+}
+
+#[test]
+fn recent_colors_validate_and_persist() {
+    let dir = tmp_dir("recent-colors");
+    let path = dir.join("preferences.json");
+    let mut s = Session { prefs_path: Some(path.clone()), ..Session::default() };
+    set(&mut s, "appearance.recentColors", json!(["#112233ff", "#AABBCC80"]));
+    assert_eq!(Preferences::load(&path).appearance.recent_colors, vec!["#112233ff", "#AABBCC80"]);
+    let too_many: Vec<String> = (0..=settings::RECENT_COLORS_MAX).map(|i| format!("#0000{i:02x}ff")).collect();
+    for value in [json!(["#123456"]), json!(["red"]), json!("#112233ff"), json!([1]), json!(too_many)] {
+        assert!(s.execute("prefs.set", json!({"key": "appearance.recentColors", "value": value})).is_err());
+    }
+    assert_eq!(s.prefs.appearance.recent_colors.len(), 2);
+    let _ = std::fs::remove_dir_all(&dir);
 }

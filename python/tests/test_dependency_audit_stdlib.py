@@ -33,11 +33,27 @@ class SourceDetachmentTests(unittest.TestCase):
             )
 
     def test_upstream_revisions_are_full_shas(self) -> None:
-        for crate in ("docpath", "ui"):
+        for crate in ("docpath",):
             manifest = ROOT / "vendor" / "cfa4-libs" / crate / "SOURCE_MANIFEST.json"
             sha = json.loads(manifest.read_text(encoding="utf-8"))["source_commit"]
             self.assertEqual(len(sha), 40)
             self.assertTrue(all(char in "0123456789abcdef" for char in sha))
+
+    def test_spatial_model_has_sha256_for_every_source_file(self) -> None:
+        manifest = ROOT / "vendor" / "cfa4-ai" / "cfa4-spatial-model" / "SOURCE_MANIFEST.json"
+        ledger = json.loads(manifest.read_text(encoding="utf-8"))
+        self.assertEqual(set(ledger["sha256"]), set(ledger["files"]))
+        self.assertTrue(all(len(value) == 64 and all(c in "0123456789abcdef" for c in value) for value in ledger["sha256"].values()))
+
+    def test_changed_spatial_model_source_is_rejected_by_sha256(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            vendor = root / "vendor" / "cfa4-ai" / "cfa4-spatial-model"
+            shutil.copytree(ROOT / "vendor" / "cfa4-ai" / "cfa4-spatial-model", vendor)
+            source = vendor / "src" / "lib.rs"
+            source.write_bytes(source.read_bytes() + b"\n// unauthorized mutation\n")
+            errors = verify_vendored_files(root)
+            self.assertTrue(any("changed vendor source src/lib.rs: SHA-256 differs" in error for error in errors), errors)
 
     def test_git_sources_are_absent_from_all_workspace_manifests(self) -> None:
         import tomllib

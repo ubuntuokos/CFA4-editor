@@ -321,8 +321,8 @@ class MediaBrowserPanel(QWidget):
 
         # ---- toolbar: back, forward, up, path, file types, view, panel menu
         bar = QHBoxLayout()
-        bar.setContentsMargins(6, 4, 6, 0)
-        bar.setSpacing(2)
+        bar.setContentsMargins(scale.px(6), scale.px(4), scale.px(6), 0)
+        bar.setSpacing(scale.px(2))
         self.nav: dict[str, QToolButton] = {}
         for key, text, tip in (("back", "‹", N_("Go Back")), ("forward", "›", N_("Go Forward")), ("up", "↑", N_("Up One Level"))):
             b = QToolButton(self)
@@ -366,7 +366,7 @@ class MediaBrowserPanel(QWidget):
 
         # ---- second row: Ingest and Import as Image Sequence
         row2 = QHBoxLayout()
-        row2.setContentsMargins(6, 0, 6, 0)
+        row2.setContentsMargins(scale.px(6), 0, scale.px(6), 0)
         self.ingest = QCheckBox(tr("Ingest"), self)
         self.ingest.setObjectName("mediaBrowser.ingest")
         self.ingest.toggled.connect(self._ingest_toggled)
@@ -440,7 +440,7 @@ class MediaBrowserPanel(QWidget):
 
         # ---- footer: count, thumbnail size
         foot = QHBoxLayout()
-        foot.setContentsMargins(6, 0, 6, 2)
+        foot.setContentsMargins(scale.px(6), 0, scale.px(6), scale.px(2))
         self.count = QLabel(self)
         self.count.setObjectName("mediaBrowser.count")
         self.count.setEnabled(False)
@@ -455,7 +455,7 @@ class MediaBrowserPanel(QWidget):
 
         layout = QVBoxLayout(self)
         layout.setContentsMargins(0, 0, 0, 0)
-        layout.setSpacing(4)
+        layout.setSpacing(scale.px(4))
         layout.addLayout(bar)
         layout.addLayout(row2)
         layout.addWidget(self.split, 1)

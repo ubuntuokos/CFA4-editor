@@ -12,8 +12,11 @@
 //!
 //! `DCP.SIG.002`, per verified signature: the certificate chain in `KeyInfo` keeps ST 430-2 6.2
 //! (every certificate, every link, validity now, up to a self-signed root), and the signer's
-//! certificate has the content signer role (`CS` in its common name, ST 430-2 5.3.4). Whether
-//! the root is trusted is not decided here.
+//! certificate has the content signer role (`CS` in its common name, ST 430-2 5.3.4) where ISDCF
+//! Doc 5 Annex A asks for it: only the signer of an SMPTE composition playlist (rule 8); Interop
+//! playlists and packing lists accept any roles. The chain is checked at the document's
+//! `IssueDate` (rule 9), at the current time when it has none. Whether the root is trusted is not
+//! decided here.
 
 use std::path::Path;
 
@@ -32,6 +35,11 @@ struct Doc<'a> {
     file: &'a Path,
     signer: bool,
     signature: bool,
+    /// ISDCF Doc 5 Annex A rule 8: only the signer of an SMPTE composition playlist must be a
+    /// content signer (CS); Interop playlists and all packing lists accept zero to many roles.
+    needs_cs: bool,
+    /// Annex A rule 9: the time the chain is checked at is the document's `IssueDate`.
+    issued: Option<DateTime<Utc>>,
 }
 
 /// What the signature check of one document found.
@@ -83,7 +91,7 @@ fn check_one(d: &Doc<'_>, limits: cfa4_dcp::Limits, now: DateTime<Utc>) -> Outco
         return Outcome::Broken(format!("{} '{}' has {} Signature elements; it needs one", d.kind, d.path, sigs.len()));
     };
     let serial = signer_serial(root);
-    let v = match xmldsig::verify(&doc, sig, serial.as_deref(), now) {
+    let v = match xmldsig::verify(&doc, sig, serial.as_deref(), d.issued.unwrap_or(now)) {
         Ok(v) => v,
         Err(e) => return Outcome::Broken(format!("{} '{}': the signature does not verify: {e}", d.kind, d.path)),
     };
@@ -112,16 +120,17 @@ pub(crate) fn check(
     let secs = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_secs());
     let now = i64::try_from(secs).ok().and_then(|s| DateTime::from_timestamp(s, 0)).unwrap_or_default();
     let mut docs = Vec::new();
-    let mut add = |kind: &'static str, id: Option<Uuid>, signer: bool, signature: bool| {
+    let issued = |d: &Option<String>| d.as_deref().and_then(|d| DateTime::parse_from_rfc3339(d.trim()).ok()).map(|d| d.with_timezone(&Utc));
+    let mut add = |kind: &'static str, id: Option<Uuid>, signer: bool, signature: bool, needs_cs: bool, issued: Option<DateTime<Utc>>| {
         if let Some((id, (path, file))) = id.and_then(|id| Some((id, files.get(&id)?))) {
-            docs.push((id, Doc { kind, path, file, signer, signature }));
+            docs.push((id, Doc { kind, path, file, signer, signature, needs_cs, issued }));
         }
     };
     for (_, c) in cpls {
-        add("composition playlist", c.id, c.has_signer, c.has_signature);
+        add("composition playlist", c.id, c.has_signer, c.has_signature, c.standard == cfa4_dcp::Standard::Smpte, issued(&c.issue_date));
     }
     for (_, p) in pkls {
-        add("packing list", p.id, p.has_signer, p.has_signature);
+        add("packing list", p.id, p.has_signer, p.has_signature, false, issued(&p.issue_date));
     }
     let (mut sig, mut cert) = (Vec::new(), Vec::new());
     let mut outcomes = Vec::new();
@@ -154,7 +163,7 @@ pub(crate) fn check(
                     Some(p) => cert.push(Finding::new(SIG_CERTIFICATES, Status::Fail, format!("{} '{}': {p}", d.kind, d.path)).at(loc.clone())),
                     None => chains += 1,
                 }
-                if !role {
+                if d.needs_cs && !role {
                     cert.push(
                         Finding::new(
                             SIG_CERTIFICATES,

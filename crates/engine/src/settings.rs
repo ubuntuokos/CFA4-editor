@@ -56,6 +56,9 @@ pub struct GeneralPrefs {
     pub show_compatibility_issues: bool,
     pub show_project_bin_in_tab: bool,
     pub show_mask_tracker_preview: bool,
+    /// Qt GUI: a desktop notification when long work ends or a decision waits while CFA4 is not
+    /// the active window.
+    pub desktop_notifications: bool,
     /// Interface mode (CFA4-SETTINGS-PAGES-001 P6): `full` (every workspace and panel) | `simple`
     /// (a workspace with the Project panel, the monitors, the Timeline and Export). The commands
     /// and menus are the same in both; the Qt GUI changes the workspace.
@@ -83,6 +86,7 @@ impl Default for GeneralPrefs {
             show_compatibility_issues: true,
             show_project_bin_in_tab: true,
             show_mask_tracker_preview: true,
+            desktop_notifications: true,
             interface_mode: "full".into(),
             recent_projects: Vec::new(),
         }
@@ -113,6 +117,9 @@ pub struct AppearancePrefs {
     pub light_theme: String,
     /// Theme shortcuts for the header context menu.
     pub favorite_themes: Vec<String>,
+    /// The colour picker's recently used colours, newest first (`#rrggbbaa`, at most
+    /// [`RECENT_COLORS_MAX`]).
+    pub recent_colors: Vec<String>,
     /// "Accessible color contrast": brighter secondary text and borders.
     pub accessible_contrast: bool,
     /// Highlight (accent) colour of selections, focus and primary buttons (`#rrggbb`).
@@ -137,6 +144,7 @@ impl Default for AppearancePrefs {
             dark_theme: "darkest".into(),
             light_theme: "light".into(),
             favorite_themes: Vec::new(),
+            recent_colors: Vec::new(),
             accessible_contrast: false,
             highlight_color: DEFAULT_HIGHLIGHT.into(),
             ui_scale: "auto".into(),
@@ -252,11 +260,13 @@ pub struct ColorPrefs {
     pub extended_dynamic_range: bool,
     /// HDR Graphics White (nits): `100` | `203` | `300`.
     pub hdr_graphics_white: String,
+    /// Folder whose LUTs every project offers (C2); empty = none.
+    pub lut_folder: String,
 }
 
 impl Default for ColorPrefs {
     fn default() -> Self {
-        Self { display_color_management: false, extended_dynamic_range: false, hdr_graphics_white: "203".into() }
+        Self { display_color_management: false, extended_dynamic_range: false, hdr_graphics_white: "203".into(), lut_folder: String::new() }
     }
 }
 
@@ -1507,6 +1517,7 @@ static CATEGORIES: &[Category] = &[
             b("general.showCompatibilityIssues", "Show system compatibility issues at startup", false),
             b("general.showProjectBinInTab", "Show \"Project:\" and \"Bin:\" in Project panel tab", false),
             b("general.showMaskTrackerPreview", "Show Mask Tracker Preview", false),
+            b("general.desktopNotifications", "Desktop notifications for long work and decisions", true),
             f("general.interfaceMode", "Interface", Kind::Choice(INTERFACE_MODES), true),
             Row::Note(
                 "Simple shows the Project panel, the monitors and the Timeline only; every other panel stays in the Window menu, and every menu and command works as in Full.",
@@ -1670,6 +1681,7 @@ static CATEGORIES: &[Category] = &[
                     f("color.hdrGraphicsWhite", "HDR Graphics White (Nits)", Kind::Choice(HDR_WHITE), false),
                 ],
             ),
+            Row::Group("LUT Library", &[f("color.lutFolder", "User LUT folder", Kind::Path, true)]),
             Row::Note("For color management parameters, go to the Settings tab in the Lumetri Color panel."),
         ],
     },
@@ -2067,6 +2079,9 @@ pub fn field(key: &str) -> Option<Field> {
     fields().into_iter().map(|(_, f)| f).find(|f| f.key == key)
 }
 
+/// How many recently used colours `appearance.recentColors` keeps.
+pub const RECENT_COLORS_MAX: usize = 16;
+
 /// Check a value for `key` against the schema (choices, colours). Ranges are clamped later.
 pub fn validate(key: &str, v: &Value) -> std::result::Result<(), String> {
     if key == "timecodeSync.offset" {
@@ -2081,6 +2096,17 @@ pub fn validate(key: &str, v: &Value) -> std::result::Result<(), String> {
                 return Err(format!("unknown or duplicate favorite theme `{id}`"));
             }
             seen.push(id);
+        }
+        return Ok(());
+    }
+    if key == "appearance.recentColors" {
+        let items = v.as_array().ok_or("recent colors must be a list")?;
+        if items.len() > RECENT_COLORS_MAX {
+            return Err(format!("at most {RECENT_COLORS_MAX} recent colors"));
+        }
+        let rgba = |s: &str| s.len() == 9 && s.strip_prefix('#').is_some_and(|h| h.chars().all(|c| c.is_ascii_hexdigit()));
+        if !items.iter().all(|i| i.as_str().is_some_and(rgba)) {
+            return Err("recent colors must be colours like \"#2f6bdfff\"".into());
         }
         return Ok(());
     }
@@ -2141,6 +2167,11 @@ pub fn sanitize(v: &mut Value, defaults: &Value) {
     }
     if let Some(slot) = v.pointer_mut("/appearance/favoriteThemes")
         && validate("appearance.favoriteThemes", slot).is_err()
+    {
+        *slot = json!([]);
+    }
+    if let Some(slot) = v.pointer_mut("/appearance/recentColors")
+        && validate("appearance.recentColors", slot).is_err()
     {
         *slot = json!([]);
     }

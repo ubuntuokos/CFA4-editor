@@ -18,6 +18,7 @@ use cfa4_format::{FORMAT_ID, SCHEMA_VERSION, decode, encode};
 use cfa4_media::generators::GeneratorSource;
 use cfa4_media::{DemoScene, Generator, MediaSource, SharedSource};
 use cfa4_project::{ItemKind, Label, MediaClip, MediaRef, ParamValue, Project, SequenceSettings, TrackKind};
+use cfa4_render::graph::RenderGraph;
 use cfa4_render::{RenderOptions, SourceMap, render_sequence};
 use cfa4_time::{FrameRate, TICKS_PER_SECOND, Tick, TimeRange};
 use serde_json::Value;
@@ -97,6 +98,11 @@ fn render_hash(p: &Project, seq: cfa4_project::ItemId) -> String {
     h.finalize().iter().map(|b| format!("{b:02x}")).collect()
 }
 
+/// The render graph root hash of the sequence (F3-1), as hex.
+fn graph_root(p: &Project, seq: cfa4_project::ItemId) -> String {
+    RenderGraph::build(p, seq).expect("the graph builds").root_hash().to_hex()
+}
+
 fn envelope(p: &Project) -> Value {
     serde_json::from_slice(&encode(p, false)).expect("the writer's own output is JSON")
 }
@@ -126,6 +132,7 @@ fn an_older_schema_project_opens_saves_and_reopens_without_loss_and_renders_the_
     let (original, seq) = project();
     let want_json = original.to_json();
     let want_render = render_hash(&original, seq);
+    let want_graph = graph_root(&original, seq);
     let files = old_files(&original);
     assert!(files.len() >= 3, "the fixtures cover older schemas, the bare form and the upstream tag");
 
@@ -141,6 +148,10 @@ fn an_older_schema_project_opens_saves_and_reopens_without_loss_and_renders_the_
         assert_eq!(opened.project.to_json(), want_json, "{label}: a field was lost or changed on opening");
         assert_eq!(reopened.project.to_json(), want_json, "{label}: a field was lost or changed after save and reopen");
         assert_eq!(render_hash(&reopened.project, seq), want_render, "{label}: the render differs");
+        // F3-6: the render graph hash is what a resume checkpoint is matched against, so it must
+        // survive a migrated open and a save and reopen, or no checkpoint would ever match again.
+        assert_eq!(graph_root(&opened.project, seq), want_graph, "{label}: the render graph hash changed on opening");
+        assert_eq!(graph_root(&reopened.project, seq), want_graph, "{label}: the render graph hash changed after save and reopen");
     }
 }
 
@@ -152,4 +163,14 @@ fn the_check_catches_a_lost_field() {
     env["project"]["name"] = Value::from("another name");
     let loaded = decode(&serde_json::to_vec(&env).expect("json")).expect("opens");
     assert_ne!(loaded.project.to_json(), original.to_json());
+}
+
+/// Detection power for the graph hash: a changed pixel-relevant field must change it.
+#[test]
+fn the_graph_hash_catches_a_changed_effect() {
+    let (original, seq) = project();
+    let mut edited = original.clone();
+    let item = edited.sequence_mut(seq).expect("sequence").video_tracks[0].items.iter_mut().next().expect("a video clip");
+    item.effect_mut("motion").expect("motion effect").params.get_mut("scale").expect("scale").value = ParamValue::Float(80.0);
+    assert_ne!(graph_root(&edited, seq), graph_root(&original, seq));
 }

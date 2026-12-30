@@ -101,7 +101,7 @@ def test_panel_shows_three_sources_cancels_and_survives_an_engine_without_the_qu
     panel.watch(True)
     assert panel.poll.isActive()
     panel.refresh()  # a second poll while the first is unanswered asks nothing more
-    assert sorted(c for c, *_ in engine.pending) == ["export.queue.list", "jobs.list", "tasks.list"]
+    assert sorted(c for c, *_ in engine.pending) == ["ai.job.list", "export.queue.list", "external.approval.list", "jobs.list", "tasks.list", "tasks.resources"]
     engine.take("jobs.list")[0](JOBS, None)
     engine.take("export.queue.list")[0](EXPORTS, None)
     engine.take("tasks.list")[1]("unknown command `tasks.list`")
@@ -199,3 +199,166 @@ def test_a_job_the_engine_can_hold_gets_a_pause_and_a_resume_button(app: Any) ->
         assert button is not None, name
         button.click()
     assert sent == [("render.pause", {"job": 1}), ("render.resume", {"job": 2})]
+
+
+def test_the_header_shows_free_and_reserved_resources_and_says_unknown(app: Any) -> None:
+    engine = FakeEngine()
+    panel = tm.TaskManagerPanel(engine)
+    panel.show()
+    panel.refresh()
+    full = {"ramFreeBytes": 20 * GIB, "ramReservedBytes": 2 * GIB, "cpuBudgetMilli": 7000, "cpuReservedMilli": 1000,
+            "gpus": [{"node": "renderD128", "vramFreeBytes": None, "vramReservedBytes": 0}]}
+    engine.take("tasks.resources")[0](full, None)
+    text = panel.resources.text()
+    assert panel.resources.isVisible()
+    assert "20.0 GiB" in text and "1 of 7" in text and "renderD128: free VRAM unknown, reserved 0.0 GiB" in text
+    assert "unknown" in tm.resources_line({}) and tm.resources_line("x") == ""
+
+    panel.refresh()
+    engine.take("tasks.resources")[1]("unknown command `tasks.resources`")
+    assert not panel.resources.isVisible()
+    panel.close()
+
+
+ASKS = {"id": "queue-start-1", "label": "Start the export queue", "state": "paused", "needsDecision": True, "decisions": ["runNow", "cancel"], "waitingFor": []}
+PENDING = {"pending": [{"request_id": "r-1", "provider_name": "Video site", "host": "example.org"}, {"request_id": None}]}
+
+
+def test_the_decision_group_collects_each_source_and_approves_nothing(app: Any) -> None:
+    engine = FakeEngine()
+    panel = tm.TaskManagerPanel(engine)
+    sent: list[tuple[str, dict[str, Any]]] = []
+    opened: list[str] = []
+    panel.command.connect(lambda c, p: sent.append((c, p)))
+    panel.open_approval.connect(opened.append)
+    group = panel.groups["decisions"]
+    assert group.isHidden(), "nothing waits"
+
+    panel.set_source("queue", tm.task_rows([ASKS]))
+    assert not group.isHidden() and group.childCount() == 1
+    panel.set_source("approvals", tm.approval_rows(PENDING))
+    assert [child(group, i).text(0) for i in range(group.childCount())] == ["Start the export queue", "External request: Video site"]
+    assert all(e[0] != "external.approval.decide" for e in engine.pending)
+
+    open_request = panel.findChild(QtWidgets.QToolButton, "taskManager.decision.external.r-1.open")
+    assert open_request is not None
+    open_request.click()
+    show_task = panel.findChild(QtWidgets.QToolButton, "taskManager.decision.task.queue-start-1.open")
+    assert show_task is not None
+    show_task.click()
+    assert opened == ["r-1"] and sent == [], "the group only opens"
+    current = panel.tree.currentItem()
+    assert current is not None and current.data(0, QtCore.Qt.ItemDataRole.UserRole) == "taskManager.task.queue-start-1"
+
+
+def test_a_missing_decision_command_does_not_hide_the_other_source(app: Any) -> None:
+    panel = tm.TaskManagerPanel(FakeEngine())
+    panel.set_unavailable("approvals", "unknown command `external.approval.list`")
+    panel.set_source("queue", tm.task_rows([ASKS]))
+    assert panel.groups["decisions"].childCount() == 1
+    panel.set_unavailable("queue", "unknown command `tasks.list`")
+    panel.set_source("approvals", tm.approval_rows(PENDING))
+    assert panel.groups["decisions"].childCount() == 1
+    for bad in (None, 3, "x", {"pending": "no"}, {"pending": [None, {"request_id": 4}]}):
+        assert tm.approval_rows(bad) == []
+
+
+def test_the_task_manager_shows_a_disabled_pause_with_the_reason_for_a_job_that_cannot_hold(app: Any) -> None:
+    """N-4: ``pausable: false`` gives a Pause action without a command; the button is disabled and its
+    tooltip carries the reason, and clicking it sends nothing. A job without the field gets Cancel only."""
+    rows = tm.job_rows([{"id": 1, "label": "Export", "progress": 0.2, "pausable": False}, {"id": 2, "label": "Proxy", "progress": 0.2}])
+    assert [a[0] for a in rows[0]["actions"]] == ["pause", "cancel"]
+    assert rows[0]["actions"][0][3] == "" and rows[0]["actions"][0][4]["disabled"]
+    assert [a[0] for a in rows[1]["actions"]] == ["cancel"]
+
+    panel = tm.TaskManagerPanel(FakeEngine())
+    sent: list[tuple[str, dict[str, Any]]] = []
+    panel.command.connect(lambda c, p: sent.append((c, p)))
+    panel.set_source("jobs", rows)
+    panel.redraw()
+    pause = panel.findChild(QtWidgets.QToolButton, "taskManager.job.1.pause")
+    assert pause is not None and not pause.isEnabled()
+    assert rows[0]["actions"][0][4]["disabled"] in pause.toolTip()
+    pause.click()
+    assert sent == []
+    cancel = panel.findChild(QtWidgets.QToolButton, "taskManager.job.1.cancel")
+    assert cancel is not None and cancel.isEnabled()
+
+
+def test_history_is_read_only_when_opened_and_says_when_it_is_not_available(app: Any) -> None:
+    engine = FakeEngine()
+    panel = tm.TaskManagerPanel(engine)
+    panel.resize(800, 400)
+    panel.show()
+    panel.watch(True)
+    history = panel.groups["history"]
+    assert not history.isExpanded()
+    assert "tasks.history" not in [c for c, *_ in engine.pending], "collapsed: not read"
+    assert ("taskManager.group.history", "collapsed") in [(p[0], p[2]) for p in panel.tree.automation_parts()]
+    history.setExpanded(True)
+    assert [p for c, p, *_ in engine.pending if c == "tasks.history"] == [{"limit": tm.HISTORY_ROWS}]
+    reply = {
+        "entries": [
+            {"id": "job-1", "session": "7-1", "state": "interrupted", "name": "Proxy", "error": None, "updatedAt": 1_700_000_000_000},
+            {"id": "job-2", "session": "7-1", "state": "failed", "name": None, "error": "disk full", "updatedAt": 0},
+        ],
+        "skipped": 1,
+    }
+    engine.take("tasks.history")[0](reply, None)
+    assert [child(history, i).text(0) for i in range(history.childCount())] == ["Proxy", "job-2", "1 unreadable records left out"]
+    assert child(history, 0).text(1) == "Stopped with the engine"
+    assert child(history, 1).text(2).endswith("disk full")
+    assert panel.tree.itemWidget(child(history, 0), tm.ACTION_COL) is None, "history offers nothing to run"
+
+    panel._read_history()
+    engine.take("tasks.history")[1]("the task history is not available")
+    assert history.childCount() == 1 and child(history, 0).text(0).startswith("Not available:")
+    panel.watch(False)
+    panel.close()
+
+
+def test_history_rows_from_hostile_replies() -> None:
+    for bad in (None, 3, "x", {"entries": "no", "skipped": "nan"}, {"entries": [None, 1]}):
+        assert [r["id"] for r in tm.history_rows(bad)] == ["none"]
+
+def test_a_task_that_has_not_started_can_move_earlier_or_later(app: Any) -> None:
+    engine = FakeEngine()
+    panel = tm.TaskManagerPanel(engine)
+    sent: list[tuple[str, dict[str, Any]]] = []
+    panel.command.connect(lambda c, p: sent.append((c, p)))
+    task = {"id": "job-2", "state": "waiting", "class": "background", "priority": "normal", "version": 3, "waitingFor": ["not enough memory"]}
+    panel.set_source("queue", tm.task_rows([task]))
+    earlier = panel.findChild(QtWidgets.QToolButton, "taskManager.task.job-2.earlier")
+    assert earlier is not None and panel.findChild(QtWidgets.QToolButton, "taskManager.task.job-2.later") is not None
+    earlier.click()
+    assert sent == [("tasks.setPriority", {"id": "job-2", "version": 3, "priority": "high"})]
+
+    # a newer version replaces the buttons, so a click never sends the old one
+    panel.set_source("queue", tm.task_rows([{**task, "priority": "high", "version": 4}]))
+    app.processEvents()
+    QtWidgets.QApplication.sendPostedEvents(None, QtCore.QEvent.Type.DeferredDelete)
+    assert panel.findChild(QtWidgets.QToolButton, "taskManager.task.job-2.earlier") is None, "already the highest"
+    later = panel.findChild(QtWidgets.QToolButton, "taskManager.task.job-2.later")
+    assert later is not None
+    later.click()
+    assert sent[-1] == ("tasks.setPriority", {"id": "job-2", "version": 4, "priority": "normal"})
+    assert "High priority" in child(panel.groups["queue"], 0).text(2)
+    assert tm.task_rows([{**task, "state": "running"}])[0]["actions"] == []
+
+
+def test_ai_jobs_waiting_for_approval_are_shown_without_an_action(app: Any) -> None:
+    reply = {"jobs": [
+        {"id": "ai-1", "label": "Matte", "state": "waiting", "pendingApprovals": [1, 2]},
+        {"id": "ai-2", "label": "Nothing to ask", "state": "running", "pendingApprovals": []},
+        {"id": "ai-3", "label": "Cancelled", "state": "cancelled", "pendingApprovals": [1]},
+    ]}
+    panel = tm.TaskManagerPanel(FakeEngine())
+    panel.set_source("ai", tm.ai_job_rows(reply))
+    group = panel.groups["decisions"]
+    assert group.childCount() == 1 and not group.isHidden()
+    assert child(group, 0).text(0) == "Matte" and "1, 2" in child(group, 0).text(2)
+    assert tm.ai_job_rows(reply)[0]["actions"] == []
+    panel.set_unavailable("ai", "unknown command `ai.job.list`")
+    assert group.isHidden()
+    for bad in (None, 3, {"jobs": "no"}, {"jobs": [None, {"id": 4}, {"id": "x", "pendingApprovals": ["1", True]}]}):
+        assert tm.ai_job_rows(bad) == []

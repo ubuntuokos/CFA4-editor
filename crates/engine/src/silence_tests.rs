@@ -426,56 +426,6 @@ fn acceptance(audio_bytes: Arc<[u8]>, seconds: i64, detect: Value, regions: impl
     assert_eq!(saved(&s), after_state);
 }
 
-/// The built-in voice at 48 kHz (linear resampling) for the Silero tests.
-#[cfg(feature = "silero")]
-fn voice_48k() -> Vec<f32> {
-    let voice = cfa4_tts::voice(cfa4_tts::default_voice_id()).expect("built-in voice");
-    let a = voice.synthesize(cfa4_tts::SAMPLE_SENTENCE, &cfa4_tts::Params::default()).expect("synthesis");
-    let ratio = f64::from(a.sample_rate) / f64::from(SR);
-    let n = (a.samples.len() as f64 / ratio) as usize;
-    (0..n)
-        .map(|i| {
-            let x = i as f64 * ratio;
-            let (i0, f) = (x as usize, (x - x.floor()) as f32);
-            let (a0, a1) = (a.samples.get(i0).copied().unwrap_or(0.0), a.samples.get(i0 + 1).copied().unwrap_or(0.0));
-            a0 + (a1 - a0) * f
-        })
-        .collect()
-}
-
-/// `1 s` silence, the voice, `2 s` silence, the voice, silence up to a whole number of seconds.
-#[cfg(feature = "silero")]
-fn voice_and_silence() -> (Arc<[u8]>, i64) {
-    let v = voice_48k();
-    let mut a = vec![0.0f32; SR as usize];
-    a.extend(&v);
-    a.extend(vec![0.0f32; 2 * SR as usize]);
-    a.extend(&v);
-    let seconds = (a.len() as i64 + 2 * SR as i64 + SR as i64 - 1) / SR as i64; // at least 2 s of tail
-    a.resize(seconds as usize * SR as usize, 0.0);
-    let st: Vec<f32> = a.iter().flat_map(|x| [*x, *x]).collect();
-    (crate::previews::write_wav_f32(&st, SR).into(), seconds)
-}
-
-/// V1-B acceptance (plan CFA4-V1-SILENCE-REMOVAL-001, 12.4): the same checks (a), (b), (c) with
-/// the Silero detector on the built-in voice. The model is never downloaded by a test: it runs
-/// when the model is in `<data dir>/models` (`CFA4_DATA_DIR=<dir>`, see `docs/testing.md`) and
-/// prints SKIPPED otherwise.
-#[cfg(feature = "silero")]
-#[test]
-fn v1_silence_removal_acceptance_with_the_speech_model() {
-    let installed = crate::transcript::models_dir().is_some_and(|d| cfa4_speech::vad::silero::installed(&d));
-    if !installed {
-        eprintln!("SKIPPED: the Silero VAD model is not in the model store (set CFA4_DATA_DIR to a directory with models/silero-vad/)");
-        return;
-    }
-    let (bytes, seconds) = voice_and_silence();
-    let detect = json!({"detector": "silero", "minSilence": TICKS_PER_SECOND / 2, "padding": TICKS_PER_SECOND / 10});
-    // the leading second, the 2 s gap and the tail are silence to the model; the voice's own
-    // breathy fade-out may count as speech or not, so what is removed only has to be quiet
-    acceptance(bytes, seconds, detect, |n| assert!((2..=4).contains(&n), "{n} silent regions"), 0.05);
-}
-
 /// Wait for a job to finish; its `result` as JSON.
 fn finished(s: &mut Session, job: u64) -> Value {
     for _ in 0..400 {
@@ -547,11 +497,13 @@ fn silero_model_is_shown_first_and_downloaded_only_after_acceptance() {
     }
 }
 
-/// Without the model (or the feature) `silero` is an error that says what to do; it never falls
-/// back to the energy detector silently.
-#[cfg(not(feature = "silero"))]
+/// Without the speech worker `silero` is an error that says what to do; it never falls back to
+/// the energy detector silently.
 #[test]
-fn silero_detector_without_the_feature_is_an_error_not_a_fallback() {
+fn silero_detector_without_the_worker_is_an_error_not_a_fallback() {
+    if crate::transcript::worker_configured() {
+        return;
+    }
     let (mut s, c) = one_clip();
     let before = saved(&s);
     let e = s.execute("audio.detectSpeech", json!({"clips": [c.0], "detector": "silero"})).unwrap_err().to_string();

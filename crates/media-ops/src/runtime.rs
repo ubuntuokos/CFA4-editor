@@ -36,6 +36,11 @@ fn env_path(name: &str) -> Option<PathBuf> {
 }
 
 impl Runtime {
+    /// `true` when the FFmpeg directory is one of the system's, never CFA4's own (plan AC-12 d).
+    pub fn ffmpeg_is_system(&self) -> bool {
+        SYSTEM_BIN_DIRS.iter().any(|d| Path::new(d) == self.ffmpeg_bin)
+    }
+
     /// Find the parts. Order: an override variable (`CFA4_FFMPEG_SKILL_DIR`, `CFA4_FFMPEG_BIN`,
     /// `CFA4_MEDIA_OPS_PYTHON`), then next to the program (`../share/cfa4/ffmpeg-skill/<version>`,
     /// `../lib/cfa4/ffmpeg/bin`), then the developer install (`scripts/dev/install-ffmpeg-skill.sh`:
@@ -126,7 +131,20 @@ pub fn parse_version(text: &str, marker: &str) -> Option<(u32, u32, u32)> {
 }
 
 fn run(program: &Path, args: &[&str]) -> Result<String, String> {
-    let out = Command::new(program).args(args).env_clear().env("LC_ALL", "C").output().map_err(|e| format!("{}: {e}", program.display()))?;
+    // A program that was written a moment ago can still be open for writing in a forked child of
+    // another thread, and starting it then fails with ETXTBSY ("Text file busy"); that clears within
+    // milliseconds, so try a few times before reporting it.
+    let mut attempt = 0;
+    let out = loop {
+        match Command::new(program).args(args).env_clear().env("LC_ALL", "C").output() {
+            Ok(out) => break out,
+            Err(e) if e.kind() == std::io::ErrorKind::ExecutableFileBusy && attempt < 20 => {
+                attempt += 1;
+                std::thread::sleep(std::time::Duration::from_millis(50));
+            }
+            Err(e) => return Err(format!("{}: {e}", program.display())),
+        }
+    };
     Ok(format!("{}{}", String::from_utf8_lossy(&out.stdout), String::from_utf8_lossy(&out.stderr)))
 }
 
@@ -170,12 +188,7 @@ pub fn doctor(rt: &Runtime) -> Doctor {
 
     // ffmpeg: CFA4's own, never the system's
     let ffmpeg = rt.ffmpeg_bin.join("ffmpeg");
-    checks.push(check(
-        "ffmpeg.own",
-        !SYSTEM_BIN_DIRS.iter().any(|d| Path::new(d) == rt.ffmpeg_bin),
-        "ffmpeg_is_system",
-        format!("{} must not be a system directory", rt.ffmpeg_bin.display()),
-    ));
+    checks.push(check("ffmpeg.own", !rt.ffmpeg_is_system(), "ffmpeg_is_system", format!("{} must not be a system directory", rt.ffmpeg_bin.display())));
     checks.push(check("ffprobe.present", rt.ffmpeg_bin.join("ffprobe").is_file(), "ffprobe_missing", "ffprobe next to ffmpeg"));
     match run(&ffmpeg, &["-version"]) {
         Ok(text) => match parse_version(&text, "ffmpeg version") {

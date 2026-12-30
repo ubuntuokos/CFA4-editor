@@ -28,7 +28,8 @@ mod dsp;
 mod intra;
 mod lookahead;
 mod mbinfo;
-mod nal;
+/// NAL units, parameter sets and slice headers: the hardware encoders (VA-API) write the same headers.
+pub mod nal;
 mod picture;
 mod pixel;
 mod ratecontrol;

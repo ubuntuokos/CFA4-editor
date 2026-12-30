@@ -4,7 +4,7 @@
 //! The loop only asks for `PENDING_REVIEW` and reads the person's decision: [`LedgerApprovalPort`]
 //! binds that request to the session's `cfa4-approval` ledger (`Session.approvals`). The adapter
 //! never writes `APPROVED`; that entry comes only from the human-only `ai.job.approve` command,
-//! which runs on the GUI's own user-gesture path (ADR-0017). The same command writes each decision
+//! which runs on the GUI's own user-gesture path (ADR-0026). The same command writes each decision
 //! into the `cfa4-audit` hash chain ([`AiJobAudit`]).
 
 use std::sync::{Arc, Mutex, MutexGuard};

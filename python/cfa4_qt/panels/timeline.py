@@ -15,13 +15,18 @@ from __future__ import annotations
 import bisect
 import math
 import unicodedata
+from collections.abc import Callable
 from dataclasses import dataclass
-from typing import Any
+from typing import Any, TypeGuard, cast
 
 from PySide6.QtCore import QEvent, QObject, QPoint, QPointF, QRect, QRectF, QSize, Qt, QTimer, Signal
 from PySide6.QtGui import (
     QBrush,
     QColor,
+    QDragEnterEvent,
+    QDragLeaveEvent,
+    QDragMoveEvent,
+    QDropEvent,
     QFocusEvent,
     QFont,
     QFontMetrics,
@@ -32,6 +37,7 @@ from PySide6.QtGui import (
     QPaintEvent,
     QPen,
     QPolygonF,
+    QResizeEvent,
     QWheelEvent,
 )
 from PySide6.QtWidgets import (
@@ -54,8 +60,8 @@ from .. import theme
 from ..stay_open_menu import StayOpenMenu, keep_open
 from ..design import scale
 from ..design import content
-from ..calc import evaluate
 from ..i18n import N_, fmt, tr
+from ..interaction.units import evaluate_in_unit
 from ..timecode import TICKS_PER_SECOND, drop_frame, format_time, format_timecode, frame_ticks, parse_timecode, time_display
 from . import timeline_menus
 from .effects import EFFECT_MIME, dropped_effect
@@ -464,7 +470,7 @@ def duration_frames(text: str, current: int, frame: int, drop: bool) -> int | No
     tc = parse_timecode(t, frame, drop)
     if tc is not None:
         return tc
-    v = evaluate(t, float(current))
+    v = evaluate_in_unit(t, float(current), "frame", frame=frame, drop=drop)  # 2s, 500ms
     return None if v is None else round(v)
 
 
@@ -852,7 +858,7 @@ class TimelineCanvas(QWidget):
     def sizeHint(self) -> QSize:
         return QSize(800, 400)
 
-    def resizeEvent(self, e) -> None:
+    def resizeEvent(self, e: QResizeEvent) -> None:
         super().resizeEvent(e)
         # a taller panel may show everything: keep the offset within range (and the room for a
         # new video track above the top one follows the height)
@@ -967,9 +973,9 @@ class TimelineCanvas(QWidget):
         """The clip touching ``clip`` at ``edge`` on the same track (a roll needs both sides)."""
         for c in row.track.get("items") or []:
             if edge == "out" and int(c.get("start") or 0) == int(clip.get("end") or 0):
-                return c
+                return cast(dict[str, Any], c)
             if edge == "in" and int(c.get("end") or 0) == int(clip.get("start") or 0):
-                return c
+                return cast(dict[str, Any], c)
         return None
 
     def track_select(self, row: Row, t: int, forward: bool, single_track: bool) -> list[Any]:
@@ -1593,9 +1599,9 @@ class TimelineCanvas(QWidget):
                 out.append((f"timeline.marker.{m['id']}", self.marker_rect(m).intersected(ruler), str(m.get("name") or "")))
         for i, r, state in self.render_bar_spans():
             out.append((f"timeline.renderBar.{i}", r.adjusted(0, -2, 0, 2).intersected(ruler), RENDER_BAR[state][1]))
-        for pid, x, top, is_in, tag in self.split_marks():
+        for pid, mark_x, mark_top, is_in, tag in self.split_marks():
             side = "In" if is_in else "Out"
-            out.append((pid, QRectF(x - 6, top - 1, 12, 9).intersected(ruler), f"Split {tag} {side}"))
+            out.append((pid, QRectF(mark_x - 6, mark_top - 1, 12, 9).intersected(ruler), f"Split {tag} {side}"))
         for cid, body, name in self.new_track_previews():
             out.append((f"timeline.newTrackPreview.{cid}", body.intersected(content), name))
         for i, row in enumerate(self.rows):
@@ -1637,25 +1643,26 @@ class TimelineCanvas(QWidget):
         sync lock and output (video) or mute and solo (audio)."""
         t = (self.sequence or {}).get("targeting") or {}
         dest = t.get("videoDest") if row.kind == "video" else t.get("audioDest")
-        y = row.top + (row.height - CELL) // 2
-        x0 = COLOR_STRIP_W
+        cell = z(CELL)  # DS6h: the switches follow the interface size, as the header's width does
+        y = row.top + (row.height - cell) // 2
+        x0 = z(COLOR_STRIP_W)
         cells = [
-            HeaderCell("color", QRect(0, row.top, COLOR_STRIP_W, row.height), "", track_label_color(row.track) is not None, tr("Track Color")),
-            HeaderCell("patch", QRect(x0, y, CELL + 4, CELL), row.short if dest == row.track_id else "", dest == row.track_id, tr("Source patch")),
-            HeaderCell("target", QRect(x0 + 26, y, CELL + 4, CELL), row.short, row.track_id in (t.get("targeted") or []), tr("Toggle track targeting")),
+            HeaderCell("color", QRect(0, row.top, x0, row.height), "", track_label_color(row.track) is not None, tr("Track Color")),
+            HeaderCell("patch", QRect(x0, y, cell + z(4), cell), row.short if dest == row.track_id else "", dest == row.track_id, tr("Source patch")),
+            HeaderCell("target", QRect(x0 + z(26), y, cell + z(4), cell), row.short, row.track_id in (t.get("targeted") or []), tr("Toggle track targeting")),
         ]
-        x = x0 + 54
+        x = x0 + z(54)
         for key, text, tip in HEADER_SWITCHES[row.kind]:
             value = row.track.get(key)
             on = bool(value) if key != "enabled" else value is not False
-            cells.append(HeaderCell(key, QRect(x, y, CELL, CELL), text, on, tr(tip)))
-            x += CELL + 2
+            cells.append(HeaderCell(key, QRect(x, y, cell, cell), text, on, tr(tip)))
+            x += cell + z(2)
         if row.kind == "audio":
             here = self.voiceover_track is not None and self.voiceover_track == row.short
             tip = tr("Stop Voice-over Recording") if here else tr("Voice-over record (right-click: Voice-Over Record Settings…)")
-            cells.append(HeaderCell("voiceover", QRect(x, y, CELL, CELL), "", here, tip))
-            x += CELL + 2
-            cells.append(HeaderCell("keyframes", QRect(x, y, CELL, CELL), "", row.track_id in self.track_lanes, tr("Show Keyframes")))
+            cells.append(HeaderCell("voiceover", QRect(x, y, cell, cell), "", here, tip))
+            x += cell + z(2)
+            cells.append(HeaderCell("keyframes", QRect(x, y, cell, cell), "", row.track_id in self.track_lanes, tr("Show Keyframes")))
         return cells
 
     def mix_rect(self) -> QRect:
@@ -1704,9 +1711,9 @@ class TimelineCanvas(QWidget):
         r = self.caption_row(i)
         cy = r.top() + z(CAPTION_ROW_H) // 2
         return {
-            "badge": QRect(13, r.top() + 3, 24, z(CAPTION_ROW_H) - 6),
-            "locked": QRect(40, cy - 9, 18, 18),
-            "enabled": QRect(64, cy - 9, 18, 18),
+            "badge": QRect(z(13), r.top() + 3, z(24), z(CAPTION_ROW_H) - 6),
+            "locked": QRect(z(40), cy - z(9), z(18), z(18)),
+            "enabled": QRect(z(64), cy - z(9), z(18), z(18)),
         }
 
     def caption_span(self, c: dict[str, Any]) -> tuple[int, int]:
@@ -2144,7 +2151,7 @@ class TimelineCanvas(QWidget):
                 out.append((m, QPointF(self.x_of(t), self.volume_y(r, db)), db))
         return out
 
-    def _volume_row_ok(self, row: Row | None) -> bool:
+    def _volume_row_ok(self, row: Row | None) -> TypeGuard[Row]:
         # a track showing a lane hides its clips' Volume lines (egui's Row::lane)
         return row is not None and row.kind == "audio" and row.track.get("locked") is not True and row.track_id not in self.track_lanes
 
@@ -2380,7 +2387,7 @@ class TimelineCanvas(QWidget):
     def lane_key_at(self, pos: QPoint) -> tuple[Row, dict[str, Any], int, QPointF] | None:
         row = self.row_at(pos.y())
         lane = self.shown_lane(row) if row is not None and pos.x() >= z(HEADER_W) else None
-        if lane is None:
+        if row is None or lane is None:
             return None
         at = QPointF(pos)
         for t, c, _v in self.lane_points(row, lane):
@@ -2392,13 +2399,13 @@ class TimelineCanvas(QWidget):
         """A press on a shown lane: a keyframe drags; the Pen tool or Cmd/Ctrl-click adds one."""
         key = self.lane_key_at(pos)
         if key is not None and not add:
-            row, lane, t, c = key
-            self._drag = Drag("laneKey", None, pos, t, volume={"track": row.track_id, "key": lane["key"], "time": t,
-                                                              "grab": QPointF(pos) - c, "row": row, "lane": lane, "at": None})
+            key_row, key_lane, t, c = key
+            self._drag = Drag("laneKey", None, pos, t, volume={"track": key_row.track_id, "key": key_lane["key"], "time": t,
+                                                              "grab": QPointF(pos) - c, "row": key_row, "lane": key_lane, "at": None})
             return True
         row = self.row_at(pos.y())
         lane = self.shown_lane(row) if row is not None else None
-        if lane is None or not add or not self.lane_band(row).contains(QPointF(pos)):
+        if row is None or lane is None or not add or not self.lane_band(row).contains(QPointF(pos)):
             return False
         b = self.lane_band(row)
         n = (b.bottom() - pos.y()) / max(1.0, b.height())
@@ -2952,9 +2959,9 @@ class TimelineCanvas(QWidget):
             row, cell = self.header_hit(pos)
             self.setToolTip(cell.tip if cell is not None else "")
             self.unsetCursor()
-            hover = row.track_id if row is not None and cell is not None and cell.key == "color" else None
-            if hover != self._hover_color:
-                self._hover_color = hover
+            hover_color = row.track_id if row is not None and cell is not None and cell.key == "color" else None
+            if hover_color != self._hover_color:
+                self._hover_color = hover_color
                 self.update()
             return
         if d is None:
@@ -3168,9 +3175,9 @@ class TimelineCanvas(QWidget):
             self._caption_release(d, copy=bool(e.modifiers() & Qt.KeyboardModifier.AltModifier))
             return
         if d is not None and d.kind == "laneKey" and d.volume is not None and d.volume.get("at") is not None:
-            t, v = self._lane_value_at(d)
+            t, value = self._lane_value_at(d)
             self.command.emit("mixer.moveKeyframe", {"strip": d.volume["track"], "lane": d.volume["key"], "time": d.volume["time"],
-                                                     "newTime": t, "value": v})
+                                                     "newTime": t, "value": value})
             self.update()
             return
         if d is None or e.button() != Qt.MouseButton.LeftButton or d.kind in ("height", "volumeLine", "volumeKey", "laneKey", "divider"):
@@ -3341,7 +3348,7 @@ class TimelineCanvas(QWidget):
         e.accept()
 
     # ----- drag and drop from the Project panel -----
-    def dragEnterEvent(self, e) -> None:
+    def dragEnterEvent(self, e: QDragEnterEvent) -> None:
         m = e.mimeData()
         ours = m.hasFormat(ITEM_MIME) or m.hasFormat(SOURCE_MIME) or m.hasFormat(FILES_MIME) or m.hasFormat(TEMPLATE_MIME) or m.hasFormat(EFFECT_MIME)
         if (ours or m.hasUrls()) and self.sequence:
@@ -3371,7 +3378,7 @@ class TimelineCanvas(QWidget):
         dx = x - self.x_of(edge_time(clip, edge == "out"))
         return "end" if dx < -z(ALIGN_PX) else "start" if dx > z(ALIGN_PX) else "center"
 
-    def dragMoveEvent(self, e) -> None:
+    def dragMoveEvent(self, e: QDragMoveEvent) -> None:
         if not self.sequence:
             m = e.mimeData()
             if m.hasFormat(ITEM_MIME) or m.hasFormat(FILES_MIME) or m.hasUrls():
@@ -3432,18 +3439,18 @@ class TimelineCanvas(QWidget):
             "audio": source["audio"],
         }
 
-    def dragLeaveEvent(self, _e) -> None:
+    def dragLeaveEvent(self, _e: QDragLeaveEvent) -> None:
         self._drop_preview = None
         self._effect_target = None
         self.update()
 
-    def _drop_on_empty(self, e) -> None:
+    def _drop_on_empty(self, e: QDropEvent) -> None:
         """egui's: project items dropped on an empty Timeline make a sequence from the first, the
         rest following it back to back (``file.newSequence {fromItems}``); files are imported first."""
         m = e.mimeData()
         if m.hasFormat(ITEM_MIME):
             try:
-                items = [int(x) for x in bytes(m.data(ITEM_MIME)).decode().split(",") if x]
+                items = [int(x) for x in bytes(m.data(ITEM_MIME).data()).decode().split(",") if x]
             except ValueError:
                 return
             if items:
@@ -3455,7 +3462,7 @@ class TimelineCanvas(QWidget):
             self.files_dropped_empty.emit(paths)
             e.acceptProposedAction()
 
-    def dropEvent(self, e) -> None:
+    def dropEvent(self, e: QDropEvent) -> None:
         if not self.sequence:
             self._drop_on_empty(e)
             return
@@ -3483,7 +3490,7 @@ class TimelineCanvas(QWidget):
         if preview is None:
             return
         try:
-            items = [int(x) for x in bytes(e.mimeData().data(ITEM_MIME)).decode().split(",") if x] if e.mimeData().hasFormat(ITEM_MIME) else []
+            items = [int(x) for x in bytes(e.mimeData().data(ITEM_MIME).data()).decode().split(",") if x] if e.mimeData().hasFormat(ITEM_MIME) else []
         except ValueError:
             return
         t, row = preview
@@ -3556,7 +3563,7 @@ class TimelinePanel(QWidget):
         self.setObjectName("panel.Timeline")
         self.canvas = TimelineCanvas(self)
         bar = QHBoxLayout()
-        bar.setContentsMargins(4, 2, 4, 2)
+        bar.setContentsMargins(scale.px(4), scale.px(2), scale.px(4), scale.px(2))
         self.title = QLabel(tr("Timeline"))
         bar.addWidget(self.title)
         # egui's Timeline tabs: one per open sequence (× on the shown one, drag to reorder,
@@ -3699,9 +3706,16 @@ class TimelinePanel(QWidget):
             a.setObjectName(f"timeline.tabs.list.{sid}")
             a.setCheckable(True)
             a.setChecked(sid == active)
-            a.triggered.connect(lambda _c=False, s_=sid: s_ != (self.canvas.sequence or {}).get("id") and self.canvas.command.emit("sequence.open", {"item": s_}))
+            a.triggered.connect(self._open_sequence_action(sid))
         self.last_tabs_list = menu
         menu.popup(self.tabs_more.mapToGlobal(self.tabs_more.rect().bottomLeft()))
+
+    def _open_sequence_action(self, sid: Any) -> Callable[[bool], None]:
+        def triggered(_c: bool = False) -> None:
+            if sid != (self.canvas.sequence or {}).get("id"):
+                self.canvas.command.emit("sequence.open", {"item": sid})
+
+        return triggered
 
     def _tab_picked(self, i: int) -> None:
         sid = self.tab_id(i)

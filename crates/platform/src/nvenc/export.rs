@@ -233,6 +233,10 @@ pub fn factory(format: Format, w: u32, h: u32, rate: FrameRate, s: &ExportSettin
         && format == Format::H264
         && let Err(why) = crate::routes::nvenc_allowed()
     {
+        // the router chose VA-API: its factory takes the export (and counts it), this one steps aside
+        if crate::routes::current().is_some_and(|r| r.encoder() == "vaapi") {
+            return None;
+        }
         log::info!("hardware encoding declined: {why}");
         cfa4_export::note_hw_encode_declined();
         return None;

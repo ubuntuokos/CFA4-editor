@@ -1,21 +1,19 @@
 #!/usr/bin/env bash
 # CFA4 local Ubuntu 26.04 x86_64 (AMD64) packaging only.
-# Outputs: AppImage (+ optional .zsync), .deb and .tar.gz; Flatpak uses flatpak-bundle.sh.
+# Outputs: .deb and .tar.gz (no AppImage, no Flatpak: owner decision 2026-12-29).
 # Distribution remains blocked by the attribution/branding gate below.
 # Other distributions and architectures are not CFA4 release targets.
-# Usage: packaging/linux/package.sh [--skip-build] [--formats "appimage deb tar restricted live-studio"]
+# Usage: packaging/linux/package.sh [--skip-build] [--formats "deb tar restricted live-studio"]
 #        [--without-ffmpeg].
-# Prerequisites: cargo; for deb the pinned nfpm (nfpm.lock, scripts/release/install-nfpm.sh); for AppImage: reviewed local appimagetool
-# plus CFA4_APPIMAGETOOL_SHA256, and CFA4_PYSIDE6_WHEELS (a local wheelhouse with the PySide6 6.12
-# wheels pinned in requirements/linux-amd64.txt, for the Qt GUI); optional zsyncmake. Never
+# Prerequisites: cargo; for deb the pinned nfpm (nfpm.lock, scripts/release/install-nfpm.sh). Never
 # auto-download tools.
 # FFmpeg (ADR 0005 step 4): CFA4's own FFmpeg build from scripts/dev/build-ffmpeg.sh (VERSION:
 # packaging/ffmpeg-version.env; CFA4_FFMPEG_BUILD, default /opt/cfa4/ffmpeg-VERSION) ships in every
-# format: the .deb installs it into /opt/cfa4/ffmpeg-VERSION, the tarball/AppImage/Flatpak carry it
+# format: the .deb installs it into /opt/cfa4/ffmpeg-VERSION, the tarball carries it
 # in lib/cfa4/ffmpeg-VERSION.
 # `live-studio` (not a default format) builds cfa4-live-studio, the separate .deb with CFA4's own libobs build
 # (CFA4_LIBOBS_PREFIX, default /opt/cfa4/libobs-33.0.1) and cfa4-studio-host (CFA4-LIVE-STUDIO-001 S0p).
-# Together with `tar` or `appimage` the same content also goes into that archive, relocatable (XII.4).
+# Together with `tar` the same content also goes into that archive, relocatable (XII.4).
 # `restricted` (not a default format) builds cfa4-restricted-extras, the separate .deb with the same
 # FFmpeg plus x264/x265 (`--restricted` build) in /opt/cfa4/ffmpeg-VERSION-restricted (Ubuntu
 # model, docs/licensing.md §7). --without-ffmpeg is for local tests of the tarball only.
@@ -38,7 +36,7 @@ HERE="$ROOT/packaging/linux"
 APP_ID=io.github.ubuntuokos.cfa4
 
 SKIP_BUILD=0
-FORMATS="appimage deb tar"
+FORMATS="deb tar"
 WITH_FFMPEG=1
 while [ $# -gt 0 ]; do
   case "$1" in
@@ -52,13 +50,13 @@ done
 
 read -r -a requested_formats <<< "$FORMATS"
 if (( ${#requested_formats[@]} == 0 )); then
-  echo "error: --formats requires one or more of: appimage deb tar restricted live-studio" >&2
+  echo "error: --formats requires one or more of: deb tar restricted live-studio" >&2
   exit 2
 fi
 for format in "${requested_formats[@]}"; do
   case "$format" in
-    appimage|deb|tar|restricted|live-studio) ;;
-    *) echo "error: unsupported CFA4 package format: $format (supported: appimage deb tar restricted live-studio; Flatpak uses flatpak-bundle.sh)" >&2; exit 2 ;;
+    deb|tar|restricted|live-studio) ;;
+    *) echo "error: unsupported CFA4 package format: $format (supported: deb tar restricted live-studio; AppImage and Flatpak are not distributed)" >&2; exit 2 ;;
   esac
   if [[ "$WITH_FFMPEG" == 0 && "$format" != tar ]]; then
     echo "error: --without-ffmpeg is for local tarball tests only; release formats ship CFA4's FFmpeg (ADR 0005)" >&2
@@ -102,19 +100,15 @@ if has deb && [[ ! -x "$DCPOMATIC_BUILD/prefix/bin/dcpomatic2_cli" ]]; then
   exit 1
 fi
 
-if has appimage && [[ ! -d "${CFA4_PYSIDE6_WHEELS:-}" ]]; then
-  echo "error: the AppImage carries the Qt GUI's PySide6: set CFA4_PYSIDE6_WHEELS to a local wheelhouse with the wheels pinned in requirements/linux-amd64.txt" >&2
-  exit 1
-fi
 echo "==> CFA4 $VERSION for Linux $ARCH ($FORMATS)"
 
 if [ "$SKIP_BUILD" = 0 ]; then
   # Only the engine: the packages carry no egui editor (docs/plans/CFA4-QT6-FINISH-001.md Q4.3).
-  # whisper: speech-to-text (Transcribe, text-based editing, auto captions) in the packages; the model
-  # itself is never bundled, the user downloads it after accepting its licence (gaps.md G19).
+  # speech-download: the user downloads the speech models (Whisper, Silero VAD) after accepting their
+  # licence; they are never bundled and run in the AI worker of CFA4-AI_modules (AI-MOVE phase 4).
   # face: YuNet face detection for Auto Reframe (Quick Clip F2); its model is downloaded the same way.
-  # neural-voices / silero: Kokoro TTS and Silero VAD in the Qt `cfa4-cli serve` engine; models stay user-downloaded (R4.7).
-  features=cfa4-cli/gstreamer,cfa4-cli/whisper,cfa4-cli/face,cfa4-cli/neural-voices,cfa4-cli/silero
+  # neural-voices: Kokoro TTS in the Qt `cfa4-cli serve` engine; models stay user-downloaded (R4.7).
+  features=cfa4-cli/gstreamer,cfa4-cli/speech-download,cfa4-cli/face,cfa4-cli/neural-voices
   if [[ "$WITH_FFMPEG" == 1 ]]; then
     features+=,cfa4-cli/ffmpeg
     # Link against the build, but keep the canonical /opt/cfa4 run-time path (no CFA4_FFMPEG_PREFIX).
@@ -129,8 +123,12 @@ if [ "$SKIP_BUILD" = 0 ]; then
   fi
   # the root helper of the Settings root page (ADR-0018)
   (cd "$ROOT" && cargo build --release --locked -p cfa4-system-helper)
+  # the idempotent PostgreSQL cluster setup the helper's postgresql component and the postinst run (CFA4-DATA-PG-001 PG-V3)
+  (cd "$ROOT" && cargo build --release --locked -p cfa4-store --bin cfa4-db-setup)
   # the sandboxed downloader of the speech models and voices (docs/transcripts.md; gaps.md G19)
   (cd "$ROOT" && cargo build --release --locked -p cfa4-fetch)
+  # the sandboxed process that talks to local AI servers (CFA4-AG-UI-INTEGRATION-001 F5)
+  (cd "$ROOT" && cargo build --release --locked -p cfa4-provider-host-bin)
 fi
 BIN="$CARGO_TARGET_DIR/release"
 WORK="$CARGO_TARGET_DIR/linux-package"
@@ -150,9 +148,11 @@ strip "$STAGE/usr/bin/cfa4-cli" 2>/dev/null || true
 # next to cfa4-cli, where the engine looks for it: the only program that downloads a model (G19)
 install -Dm755 "$BIN/cfa4-fetch" "$STAGE/usr/bin/cfa4-fetch"
 strip "$STAGE/usr/bin/cfa4-fetch" 2>/dev/null || true
+# next to cfa4-cli, where the engine looks for it: the only program that talks to a local AI server
+install -Dm755 "$BIN/cfa4-provider-host" "$STAGE/usr/bin/cfa4-provider-host"
+strip "$STAGE/usr/bin/cfa4-provider-host" 2>/dev/null || true
 # The Qt 6 GUI (ADR F8 phase 7): its Python package and the cfa4-qt launcher. In the .deb and the
-# tarball PySide6 comes from Ubuntu's archive (python3-pyside6.*, LGPL-3.0); the AppImage (below) and
-# the Flatpak (flatpak-bundle.sh) carry their own (stage-pyside6.py). The top-level i18n/
+# tarball PySide6 comes from Ubuntu's archive (python3-pyside6.*, LGPL-3.0). The top-level i18n/
 # catalogs (with their attribution sidecars) go with it, so an installed GUI translates as a
 # checkout does.
 install -Dm755 "$HERE/cfa4-qt" "$STAGE/usr/bin/cfa4-qt"
@@ -163,10 +163,13 @@ install -Dm755 "$HERE/cfa4-qt" "$STAGE/usr/bin/cfa4"
 QT_PY="$STAGE/usr/lib/cfa4/python"
 mkdir -p "$QT_PY"
 cp -R "$ROOT/python/cfa4_qt" "$QT_PY/"
+# The skill manager (CFA4-SKILLS-PLAN-001 chapter 16, D55/D56): the entry point the engine runs, its audit
+# library, policy, schemas and the pinned scanner installer (the scanner itself only on the user's request).
+bash "$HERE/stage-skillqa.sh" "$ROOT" "$STAGE/usr"
 find "$QT_PY" -name __pycache__ -type d -prune -exec rm -rf {} +
 mkdir -p "$QT_PY/cfa4_qt/i18n"
 cp "$ROOT"/i18n/*.tsv "$ROOT"/i18n/*.tsv.attribution "$QT_PY/cfa4_qt/i18n/"
-# the About window's credits, as egui bakes them in (crates/ui-egui/build.rs)
+# the About window's credits (python/cfa4_qt/credits.py reads them from here)
 mkdir -p "$QT_PY/cfa4_qt/credits"
 cp "$ROOT/contributors/contributors.json" "$ROOT/contributors/people.toml" "$QT_PY/cfa4_qt/credits/"
 # CFA4's FFmpeg (ADR 0005 step 4). Relocatable formats: the libraries with the third-party ones they
@@ -187,24 +190,33 @@ if has deb; then
   bash "$HERE/stage-dcpomatic.sh" --build "$DCPOMATIC_BUILD" --dest "$DCPOM_DEB/usr/lib/cfa4/dcpomatic" \
     --depends-out "$WORK/dcpomatic-depends.txt" --source-out "$DIST/cfa4-$VERSION-dcpomatic-$DCPOMATIC_VERSION-source.tar.gz"
 fi
-install -Dm644 "$HERE/$APP_ID.desktop" "$STAGE/usr/share/applications/$APP_ID.desktop"
+# the launcher entries, the software-centre metadata and the polkit prompt speak every finished language: their
+# translations come from the i18n/ catalogs (R5.8; CFA4-FFMPEG-9.1-001 R15)
+python3 "$HERE/l10n_entries.py" desktop --strict --i18n "$ROOT/i18n" \
+  "$HERE/$APP_ID.desktop" "$STAGE/usr/share/applications/$APP_ID.desktop"
 # credits files open in the Qt GUI's Credits workspace, which has its own menu entry
 # (cfa4-qt --credits; CFA4-TITLE-CREDITS-001 1.1 §19.4 C23a);
 # its translations come from the i18n/ catalogs (R5.8; CFA4-TITLE-CREDITS-001 1.1 §18 C25c)
 python3 "$HERE/l10n_entries.py" desktop --i18n "$ROOT/i18n" \
   "$HERE/$APP_ID.credits.desktop" "$STAGE/usr/share/applications/$APP_ID.credits.desktop"
 # Quick Clip (CREATIVE-001 0.4 F1): the quick mode's own menu entry (the same cfa4-qt, --quick-clip)
-install -Dm644 "$HERE/$APP_ID.quickclip.desktop" "$STAGE/usr/share/applications/$APP_ID.quickclip.desktop"
+python3 "$HERE/l10n_entries.py" desktop --strict --i18n "$ROOT/i18n" \
+  "$HERE/$APP_ID.quickclip.desktop" "$STAGE/usr/share/applications/$APP_ID.quickclip.desktop"
 # the credits types' comments are translated from the catalogs too (C25c)
 python3 "$HERE/l10n_entries.py" mime --i18n "$ROOT/i18n" \
   "$HERE/$APP_ID.mime.xml" "$STAGE/usr/share/mime/packages/$APP_ID.xml"
 mkdir -p "$STAGE/usr/share/metainfo"
 sed -e "s/@VERSION@/$VERSION/g" -e "s/@DATE@/$CFA4_BUILD_DATE/g" \
   "$HERE/$APP_ID.metainfo.xml.in" >"$STAGE/usr/share/metainfo/$APP_ID.metainfo.xml"
+python3 "$HERE/l10n_entries.py" metainfo --i18n "$ROOT/i18n" \
+  "$STAGE/usr/share/metainfo/$APP_ID.metainfo.xml" "$STAGE/usr/share/metainfo/$APP_ID.metainfo.xml"
 # the mpv playback shaders (projection-time corrections, not editor effects; CFA4-SHADERS-001 Z1):
 # shipped for mpv --glsl-shader / libplacebo, with their README
 install -d "$STAGE/usr/share/cfa4/mpv-shaders"
 install -m644 "$ROOT"/packaging/mpv-shaders/*.glsl "$ROOT/packaging/mpv-shaders/README.md" "$STAGE/usr/share/cfa4/mpv-shaders/"
+# the built-in control-surface profiles, one file each, the same files the engine embeds (F2-B2, D-9)
+install -d "$STAGE/usr/share/cfa4/control-surfaces"
+install -m644 "$ROOT"/crates/engine/profiles/*.json "$STAGE/usr/share/cfa4/control-surfaces/"
 mkdir -p "$STAGE/usr/share/icons"
 cp -R "$ROOT/assets/cfa4/hicolor" "$STAGE/usr/share/icons/"
 # the credits entry's own icon (F10-C23a), GPL, not part of the logo
@@ -219,7 +231,10 @@ install -Dm644 "$HERE/71-cfa4-deck-adapters.rules" "$STAGE/usr/lib/udev/rules.d/
 # the root helper and its polkit action (ADR-0018): pkexec runs only this program, with a password
 install -Dm755 "$BIN/cfa4-system-helper" "$STAGE/usr/libexec/cfa4/cfa4-system-helper"
 strip "$STAGE/usr/libexec/cfa4/cfa4-system-helper" 2>/dev/null || true
-install -Dm644 "$HERE/org.cfa4.system-helper.policy" "$STAGE/usr/share/polkit-1/actions/org.cfa4.system-helper.policy"
+install -Dm755 "$BIN/cfa4-db-setup" "$STAGE/usr/libexec/cfa4/cfa4-db-setup"
+strip "$STAGE/usr/libexec/cfa4/cfa4-db-setup" 2>/dev/null || true
+python3 "$HERE/l10n_entries.py" policy --i18n "$ROOT/i18n" \
+  "$HERE/org.cfa4.system-helper.policy" "$STAGE/usr/share/polkit-1/actions/org.cfa4.system-helper.policy"
 bash "$ROOT/scripts/ci/check-package-docs.sh" "$STAGE/usr/share/doc/cfa4"
 
 if command -v desktop-file-validate >/dev/null; then
@@ -231,12 +246,12 @@ if command -v appstreamcli >/dev/null; then
   appstreamcli validate --no-net --explain "$STAGE/usr/share/metainfo/$APP_ID.metainfo.xml"
 fi
 
-# CFA4-LIVE-STUDIO-001 XII.4 (S0p): the tarball and the AppImage carry the same live-studio content as the
+# CFA4-LIVE-STUDIO-001 XII.4 (S0p): the tarball carries the same live-studio content as the
 # cfa4-live-studio .deb, relocatable (libobs and the host under usr/lib/cfa4 and usr/bin, $ORIGIN RUNPATH,
 # the Ubuntu libraries it loads are the host's: usr/share/doc/cfa4-live-studio/DEPENDS.txt). Only on request:
-# --formats "tar live-studio" or "appimage live-studio". The .deb keeps its own /opt/cfa4 tree (below).
+# --formats "tar live-studio". The .deb keeps its own /opt/cfa4 tree (below).
 LIVE_BUNDLE="$WORK/live-bundle"
-if has live-studio && { has tar || has appimage; }; then
+if has live-studio && has tar; then
   [[ "$WITH_FFMPEG" == 1 ]] || { echo "error: the live-studio bundle runs on CFA4's FFmpeg; drop --without-ffmpeg" >&2; exit 2; }
   LIBOBS_BUILD="${CFA4_LIBOBS_PREFIX:-/opt/cfa4/libobs-33.0.1}"
   bash "$HERE/stage-libobs.sh" --build "$LIBOBS_BUILD" --dest "$LIVE_BUNDLE" --bundle --ffmpeg-name "ffmpeg-$FFMPEG_VERSION" \
@@ -258,7 +273,7 @@ if has tar; then
 fi
 
 # D10 / EX-060 (CFA4-LIVE-STUDIO-001 XII.5): no JPEG XS in any package. Every staged tree is checked
-# before it is packed; the AppImage copy is made from $STAGE, so it is covered too.
+# before it is packed.
 stage_trees=()
 for tree in "$STAGE" "$FFMPEG_DEB" "$DCPOM_DEB"; do
   # the FFmpeg and DCP-o-matic trees do not exist in a --without-ffmpeg test tarball
@@ -288,6 +303,8 @@ fi
 if has restricted; then
   bash "$HERE/check-nfpm.sh" >/dev/null
   RESTRICTED="$WORK/restricted"
+  # A build with --enable-libvvenc (VVC-07f) also needs the pinned VVenC prefix (CFA4_VVENC_BUILD,
+  # default /opt/cfa4/vvenc): its library goes next to the FFmpeg libraries, with licence and commit.
   bash "$HERE/stage-ffmpeg.sh" --restricted --build "$FFMPEG_BUILD-restricted" \
     --dest "$RESTRICTED/opt/cfa4/ffmpeg-$FFMPEG_VERSION-restricted" --depends-out "$WORK/restricted-depends.txt"
   # The H.266/VVC decoder helper (VVdeC; ADR 0013, VVC-07): /opt/cfa4/vvc, found by CFA4 without
@@ -329,70 +346,6 @@ if has live-studio; then
   python3 -I "$ROOT/scripts/ci/check_no_jpegxs.py" --deb "$DIST/cfa4-live-studio-$VERSION-linux-$ARCH.deb"
 fi
 
-# ---- AppImage -----------------------------------------------------------------------------------
-if has appimage; then
-  APPDIR="$WORK/CFA4.AppDir"
-  cp -R "$STAGE" "$APPDIR"
-  [[ -d "$LIVE_BUNDLE" ]] && cp -R "$LIVE_BUNDLE/." "$APPDIR/"
-  # The Qt GUI with its own PySide6 / Qt 6 (an AppImage cannot depend on the host's
-  # python3-pyside6), from the hash-pinned wheels, with their licences and source offer.
-  python3 "$HERE/stage-pyside6.py" --wheels "${CFA4_PYSIDE6_WHEELS:?set CFA4_PYSIDE6_WHEELS to the local PySide6 wheelhouse}" \
-    --dest "$APPDIR/usr/lib/cfa4/pyside6" --doc "$APPDIR/usr/share/doc/cfa4/pyside6" --host-xcb
-  # Keep usr/share/doc: licences, NOTICE and attributions must ship inside the AppImage too.
-  # AppRun starts the Qt GUI, and nothing else (Q4.3).
-  install -m755 "$HERE/AppRun" "$APPDIR/AppRun"
-  cp "$HERE/$APP_ID.desktop" "$APPDIR/$APP_ID.desktop"
-  # the CFA4 logo is raster artwork: the 256 px PNG is the AppImage icon
-  cp "$ROOT/assets/cfa4/hicolor/256x256/apps/$APP_ID.png" "$APPDIR/$APP_ID.png"
-  ln -s "$APP_ID.png" "$APPDIR/.DirIcon"
-
-  # Never download or execute a moving upstream binary automatically.
-  # Install a reviewed, version-pinned appimagetool beforehand and supply its
-  # independently verified SHA-256 via CFA4_APPIMAGETOOL_SHA256.
-  TOOL="${APPIMAGETOOL:-$(command -v appimagetool || true)}"
-  if [[ -z "$TOOL" || ! -f "$TOOL" || ! -x "$TOOL" ]]; then
-    echo "error: a trusted local appimagetool executable is required (set APPIMAGETOOL)." >&2
-    exit 2
-  fi
-  EXPECTED_SHA="${CFA4_APPIMAGETOOL_SHA256:-}"
-  if [[ ! "$EXPECTED_SHA" =~ ^[[:xdigit:]]{64}$ ]]; then
-    echo "error: set CFA4_APPIMAGETOOL_SHA256 to the approved 64-hex SHA-256 of APPIMAGETOOL." >&2
-    exit 2
-  fi
-  command -v sha256sum >/dev/null || { echo "error: sha256sum is required" >&2; exit 2; }
-  ACTUAL_SHA="$(sha256sum -- "$TOOL" | awk '{print $1}')"
-  if [[ "$ACTUAL_SHA" != "${EXPECTED_SHA,,}" ]]; then
-    echo "error: appimagetool SHA-256 mismatch; refusing to execute unverified binary." >&2
-    exit 2
-  fi
-  # Absolute, because appimagetool runs in $DIST below (APPIMAGETOOL may be relative).
-  OUT="$(cd "$DIST" && pwd)/$BASENAME.AppImage"
-  APPDIR="$(cd "$APPDIR" && pwd)"
-  TOOL="$(cd "$(dirname "$TOOL")" && pwd)/$(basename "$TOOL")"
-  # A .zsync left by an earlier run would hide a missing zsyncmake and describe another file.
-  rm -f "$OUT.zsync"
-  # Update information: AppImageUpdate, AppImageLauncher and the like read it from the file and
-  # fetch only the blocks that changed in a newer release, through the .zsync published next to
-  # each AppImage on CFA4 GitHub Releases. `latest` is the newest published release that is not a
-  # pre-release. An inherited or fork update endpoint must never be silently substituted.
-  REPO="ubuntuokos/CFA4-editor"
-  if [[ -n "${GITHUB_REPOSITORY:-}" && "$GITHUB_REPOSITORY" != "$REPO" ]]; then
-    echo "error: refusing an AppImage update feed outside the CFA4 release repository" >&2
-    exit 2
-  fi
-  UPDATE_INFO="gh-releases-zsync|${REPO%%/*}|${REPO#*/}|latest|cfa4-*-linux-$ARCH.AppImage.zsync"
-  # Extract-and-run: works without FUSE (containers, CI). The output embeds the static runtime,
-  # so users don't need libfuse2 either. With zsyncmake on the host (CI installs the zsync
-  # package) appimagetool also writes the .zsync, into its working directory, hence the cd.
-  (cd "$DIST" && ARCH="$ARCH" APPIMAGE_EXTRACT_AND_RUN=1 "$TOOL" --no-appstream -u "$UPDATE_INFO" "$APPDIR" "$OUT")
-  echo "wrote $OUT"
-  if [ -s "$OUT.zsync" ]; then
-    echo "wrote $OUT.zsync"
-  else
-    warn "zsyncmake not found, so $OUT.zsync was not written; AppImage delta updates need it"
-  fi
-fi
-
 "$STAGE/usr/bin/cfa4-cli" --version
 # AC-12 (plan CFA4-HW-CONTROL-SURFACES-001, 13.8.1): the adapter child process of the Controllers page
 # starts from this binary; --probe lists HID devices without opening them (an empty list is fine)
@@ -424,6 +377,9 @@ fi
 # -P: the staged package, never a checkout's python/ that the caller's directory would put first
 PYTHONPATH="$QT_PY" python3 -P -c 'import cfa4_qt.i18n as i; assert i.CATALOG_DIR == i.PACKAGED_CATALOGS; miss = [c for c in i.LANGUAGES if c != "en" and not ((i.CATALOG_DIR / f"{c}.tsv").is_file() and (i.CATALOG_DIR / f"{c}.tsv.attribution").is_file())]; assert not miss, miss' \
   || { echo "error: the staged Qt GUI lacks a catalog or its attribution for a language code (Q6.3)" >&2; exit 1; }
+# every Stream Copy panel text is translated in each finished language of the package (SCE-001 P7c.3)
+PYTHONPATH="$QT_PY" python3 -P "$HERE/check_stream_copy_i18n.py" \
+  || { echo "error: the staged Qt GUI lacks a translated Stream Copy panel text (SCE-001 P7c.3)" >&2; exit 1; }
 # the design system imports without Qt (CFA4-DESIGN-SYSTEM-001 DS4)
 PYTHONPATH="$QT_PY" python3 -P -c 'import cfa4_qt.design.tokens, cfa4_qt.design.qss, cfa4_qt.design.content, cfa4_qt.design.contrast as c; assert c.ratio("#000000", "#ffffff") > 20' \
   || { echo "error: the staged Qt GUI lacks a working cfa4_qt/design/" >&2; exit 1; }

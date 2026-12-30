@@ -2,7 +2,7 @@
 //!
 //! A request that would leave the machine waits here as an [`ApprovalInfo`] (everything the window
 //! shows) until a person decides. `external.approval.list` shows the queue and is read-only.
-//! `external.approval.decide` is a `human_only` command (R5.12, ADR 0017; the owner approved the new
+//! `external.approval.decide` is a `human_only` command (R5.12, ADR 0026; the owner approved the new
 //! member on 2026-12-18): the shared entry point refuses it, so the control channel, MCP and the CLI
 //! cannot approve. The decision is written to the request log (`approved` or `cancelled`). An
 //! approval is a single-use grant for exactly that request id: [`Session::take_approval`] consumes

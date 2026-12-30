@@ -91,7 +91,7 @@ class PresetManager(QDialog):
         self.list = QWidget(self)
         self.list_lay = QVBoxLayout(self.list)
         self.list_lay.setContentsMargins(0, 0, 0, 0)
-        self.list_lay.setSpacing(1)
+        self.list_lay.setSpacing(scale.px(1))
         scroll = QScrollArea(self)
         scroll.setWidgetResizable(True)
         scroll.setFrameShape(QFrame.Shape.NoFrame)
@@ -180,7 +180,7 @@ class PresetManager(QDialog):
             line = QWidget(self.list)
             h = QHBoxLayout(line)
             h.setContentsMargins(0, 0, 0, 0)
-            h.setSpacing(4)
+            h.setSpacing(scale.px(4))
             fav = p.get("favorite") is True
             star = QToolButton(line)
             star.setObjectName(f"presetManager.favorite.{name}")

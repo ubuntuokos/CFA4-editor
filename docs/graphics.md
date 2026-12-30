@@ -228,7 +228,8 @@ explicit values and keyframes are retained and scaled.
 packages): Install refuses `.mogrt` paths without opening them, and the reader rejects ZIP
 archives. Built-in templates are original designs made for CFA4 in code (no image, font or
 template files): lower thirds (Slab, Rule, Ticker crawl), titles (Centered, Boxed), end credits
-(Roll) and callouts (Pointer, Tag), with the bundled Inter font. Thumbnails are rendered by the
+(Roll), callouts (Pointer, Tag) and explainer scenes (Process, Comparison, Timeline, Big Number,
+List, Architecture; see [`explainer.md`](explainer.md#templates)), with the bundled Inter font. Thumbnails are rendered by the
 engine at runtime.
 
 | Command | Menu | Params |
@@ -298,7 +299,17 @@ Appearance › Fill Type › Linear Gradient paints the shape or the text with a
 Start to Gradient End. Stops are blended in linear light. The angle is degrees clockwise on
 screen; 0° runs left to right across the layer's own bounds, and the ramp turns with the layer.
 `graphics.set` accepts `fill_kind` (`solid` or `linear gradient`), `gradient_start`,
-`gradient_end` and `gradient_angle`. A per-character fill colour still paints those characters
+`gradient_end` and `gradient_angle`.
+
+A ramp can also have 2 to 32 colour stops (`gradient_stops`, project schema 34): a list of
+`[position, r, g, b, a]` with every number in 0–1, returned sorted by position. When it is empty
+the ramp is the two colours above (which can be keyframed; stops cannot). A list with any bad
+stop, one stop or more than 32 is refused as a whole. In Essential Graphics ▸ Appearance the
+ramp is a bar: click it to add a stop, drag a handle to move it (Esc takes the drag back),
+double-click or Enter for its colour, Delete to remove it, arrows to move it by 1 % (Shift:
+0.1 %), Page Up/Down to select another stop.
+
+A per-character fill colour still paints those characters
 as a solid; the rest of the text keeps the ramp. A singular layer transform falls back to the
 solid fill colour.
 
@@ -347,6 +358,24 @@ five times above. With `background: true` it is a job that `jobs.cancel` stops b
 
 The built-in text guide "Write and check a graphic scene" is added with
 `creative.skill.import {"builtin": "graphics-scene"}` and then follows the usual skill review and release.
+
+## Lines, arrows and connectors
+
+A shape layer of kind `line` is an open polyline (2 to 64 points, layer pixels) with `line_width`,
+`start_cap` / `end_cap` (none, arrow, circle) and `route` (straight, elbow: a two-point line turns
+at right angles). Its outline takes the usual fill, strokes, shadow, glow and reveal; the fill
+colour is the line's colour. An end may be tied to a text, shape or media layer of the same graphic
+(never to a line, so ties cannot form a circle): it sits on the middle of a named or the nearest
+edge of that layer's box, after pins, groups and the camera, so it follows the target as it moves.
+Deleting the target leaves the end where it was.
+
+* `graphics.newLine {points?, width?, startCap?, endCap?, route?, from?, to?, fromSide?, toSide?, clip?}`
+* `graphics.connect {clip?, uid (the line), from?, to?, fromSide?, toSide?}`
+* `graphics.disconnect {clip?, uid, end?: start|end|both, point?}`
+
+`points` and `point` are graphic canvas pixels. In the Program monitor a selected line shows a
+handle on each end: drop it on a layer to tie it, anywhere else to free it. The project stores the
+ties in the layer's `connect` field; projects without lines are unchanged.
 
 ## Not yet
 

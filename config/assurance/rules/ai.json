@@ -1,0 +1,21 @@
+{
+  "schema": "cfa4-assurance-rules-v1",
+  "rules": [
+    {
+      "id": "CAR-AI-001",
+      "version": 1,
+      "title": "minden AI-komponensnek van állapota a 6.3 szerint",
+      "severity": "MEDIUM",
+      "required_level": "tested",
+      "source": "új"
+    },
+    {
+      "id": "CAR-AI-002",
+      "version": 1,
+      "title": "kizárt technológia nincs jelen",
+      "severity": "BLOCKER",
+      "required_level": "tested",
+      "source": "meglévő: check_excluded_technologies.py"
+    }
+  ]
+}

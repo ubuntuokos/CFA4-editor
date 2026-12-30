@@ -268,6 +268,7 @@ def test_a_dragged_transition_snaps_like_a_clip(app: Any) -> None:  # noqa: F811
 
     canvas = TimelineCanvas.__new__(TimelineCanvas)
     canvas.playhead, canvas.rows, canvas.pps = 10 * TICKS_PER_SECOND, [], 10.0
+    canvas.sequence = None
     second = TICKS_PER_SECOND
     near = second // 2  # 5 px from the playhead
     # the Out end lands on the playhead; the In end too when it is the dragged one

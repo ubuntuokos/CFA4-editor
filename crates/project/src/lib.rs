@@ -13,11 +13,13 @@ pub mod caption;
 pub mod caption_model;
 pub mod effect;
 pub mod essential;
+pub mod explainer;
 pub mod expr;
 pub mod external;
 pub mod find;
 pub mod graphic;
 pub mod graphic_design;
+pub mod graphic_ink;
 pub mod gtemplate;
 pub mod keyframe;
 mod marker_color;
@@ -28,8 +30,10 @@ pub mod legacy;
 pub mod mask;
 pub mod mixer;
 pub mod multicam;
-pub mod narration;
+mod narration;
 pub mod object;
+pub mod paint;
+pub mod reconstruction;
 pub mod scene3d;
 pub mod script;
 pub mod shared;
@@ -37,6 +41,7 @@ pub mod studio;
 pub mod text_animator;
 pub mod transcript;
 pub mod vtransition;
+pub mod zone;
 
 use std::collections::BTreeMap;
 
@@ -47,11 +52,15 @@ use serde::{Deserialize, Serialize};
 
 pub use caption::{Caption, CaptionAlign, CaptionAnchor, CaptionFormat, CaptionStyle, CaptionTrack, plain_text};
 pub use caption_model::{
-    CaptionRole, CueExt, CueStyleOverride, ExtraLimit, ExtraStore, NamedStyle, Origin, ReviewState, TimingState, TrackBinding, TranslationState, WordTime,
-    is_valid_language_tag,
+    CaptionRole, CueExt, CueStyleOverride, ExtraLimit, ExtraStore, MAX_NAMED_STYLES, NamedStyle, Origin, ReviewState, TimingState, TrackBinding,
+    TranslationState, WordTime, is_valid_language_tag, new_cue_uuid,
 };
+/// Camera Core (CFA4-CAMERA-INTELLIGENCE-001 F1): re-exported so the `camera` project section
+/// type lives in one place.
+pub use cfa4_camera_core as camera;
 pub use effect::{EffectDef, EffectInstance, EffectKind, ParamDef, ParamKind, effect_defs, find_effect, interchange_name, search_aliases};
 pub use essential::{AudioType, EssentialSound};
+pub use explainer::{ExplainerBuild, ExplainerScene};
 pub use external::{ExternalRecord, Produced, Retrieval, TosRef, repair_external};
 pub use find::{FindOp, FindQuery, FindRow, SearchBin};
 pub use graphic_design::{CharStyle, CreditsLink, GraphicMeta, LayerExtra, LayerStamp, Pin, PinTarget, Roll, RollMode, SourceGraphic, StyleRun};
@@ -64,7 +73,7 @@ pub use script::{
     ScriptColor, ScriptDocument, ScriptLine, ScriptLineColor, ScriptLineId, ScriptMark, ScriptMarkId, ScriptSlate, ScriptSlateId, ScriptTake, ScriptTakeId,
 };
 pub use shared::Shared;
-pub use studio::{LiveStudio, SourceKind, SourceTransform, StudioScene, StudioSource};
+pub use studio::{AudioMix, LiveStudio, SourceKind, SourceTransform, StudioScene, StudioSource};
 pub use transcript::{Speaker, Transcript, Word};
 
 macro_rules! id_type {
@@ -209,6 +218,21 @@ pub struct Interpretation {
     /// (FFmpeg's conventions for video FFmpeg encoded).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub dnx_conventions: Option<DnxConventions>,
+    /// The one layer of a PSD or OpenRaster file this item shows (CFA4-IMAGE-INTELLIGENCE-001
+    /// K1.5). None = the whole picture.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub layer: Option<LayerRef>,
+}
+
+/// Names one raster layer of a layered still image: by the file's own layer id when it has one
+/// (PSD `lyid`), otherwise by the names of its groups and itself and, among equals, its position.
+#[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub struct LayerRef {
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub id: Option<u32>,
+    pub path: Vec<String>,
+    #[serde(default)]
+    pub index: u32,
 }
 
 /// How DNx (VC-3) video is decoded: SMPTE ST 2019-1 (inverse quantisation by equation 8.1, the
@@ -633,7 +657,7 @@ pub struct Marker {
     pub shot_ref: Option<String>,
     /// Optional web address, separate from the notes and kept when the marker kind changes.
     /// Opening it is explicit and goes through [`marker_web_url`], imported projects included.
-    /// Schema v24, as are `author`, `custom_color` and the custom label colours.
+    /// Schema v35, as are `author`, `custom_color` and the custom label colours.
     #[serde(default, skip_serializing_if = "String::is_empty")]
     pub url: String,
     /// Optional attribution. Empty in older projects; never taken from the OS account.
@@ -1213,6 +1237,9 @@ pub struct Sequence {
     /// Split In/Out points (Markers ▸ Mark Split): per-channel overrides of `mark_in`/`mark_out`.
     #[serde(default, skip_serializing_if = "SplitMarks::is_empty")]
     pub split: SplitMarks,
+    /// Zones and lines on the picture, for the spatial analysis. Schema v25. Never rendered.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub zones: Vec<zone::Zone>,
     /// Metadata other programs stored on this object in an interchange file (the OTIO `metadata`
     /// keys other than CFA4's own), written back unchanged on export. Empty for CFA4's own work.
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
@@ -1330,6 +1357,7 @@ impl Sequence {
         {
             return Err("sequence marks or work area are outside supported time bounds".into());
         }
+        zone::check_list(&self.zones)?;
         for t in self.all_tracks() {
             t.check_bounds()?;
         }
@@ -1449,11 +1477,17 @@ impl Default for ProjectSettings {
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Project {
     pub name: String,
-    /// Saved custom colours shared by labels and markers, at most 64 (`colors.*`, schema v24).
+    /// Saved custom colours shared by labels and markers, at most 64 (`colors.*`, schema v35).
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub custom_colors: Vec<HexColor>,
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     pub custom_color_names: BTreeMap<HexColor, String>,
+    /// Stable identity of this project (a UUID string), independent of its name and path.
+    /// Project memory and every other per-project store are keyed by it, so it is not an edit:
+    /// undo and redo keep it, and a copy of the project gets a new one. Empty until the engine
+    /// assigns it (new projects at creation, older files at their first save). Schema v27.
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub project_uuid: String,
     pub settings: ProjectSettings,
     pub root: Bin,
     pub items: BTreeMap<ItemId, ProjectItem>,
@@ -1471,7 +1505,7 @@ pub struct Project {
     /// Schema v11.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub search_bins: Vec<SearchBin>,
-    /// Source graphics (Graphics and Titles ▸ Upgrade to Source Graphic): shared layers by
+    /// Source graphics (Graphics ▸ Upgrade to Source Graphic): shared layers by
     /// project item. Schema v12.
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     pub source_graphics: BTreeMap<ItemId, SourceGraphic>,
@@ -1479,11 +1513,15 @@ pub struct Project {
     /// made from, keyed by that item. Schema v14.
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     pub narrations: BTreeMap<ItemId, Narration>,
+    /// Explainer videos built from a build list (`explainer.build`): which clips each scene made,
+    /// so that `explainer.update` can redo them. Schema v27.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub explainers: Vec<ExplainerBuild>,
     /// Project notes (Window ▸ Project Notes): free plain text kept with the project, for to-dos,
     /// instructions for whoever opens it next, frame numbers and the like. Schema v15.
     #[serde(default, skip_serializing_if = "String::is_empty")]
     pub notes: String,
-    /// Credits templates kept with the project (Graphics and Titles ▸ credits; the JSON text of
+    /// Credits templates kept with the project (Graphics ▸ credits; the JSON text of
     /// each `.cfa4credtpl`, owned by `cfa4-credits`). Optional: older projects have none.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub credits_templates: Vec<String>,
@@ -1499,6 +1537,9 @@ pub struct Project {
     /// the project item it belongs to. Schema v18.
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     pub external: BTreeMap<ItemId, Vec<external::ExternalRecord>>,
+    /// Finished 3D reconstructions, keyed by their result id (schema v31).
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub reconstructions: BTreeMap<String, reconstruction::Reconstruction>,
     /// 3D assets (glTF, OBJ, STL references with their import report and node overrides) and the
     /// G2 scene core (cameras, lights, Tick animation, viewport); absent when the project has none.
     /// Schema v19 (CFA4-OPENUSD-3D-001, U1), extended in v22 (CFA4-THREEJS-PLAN-001 G2).
@@ -1508,6 +1549,21 @@ pub struct Project {
     /// none. Schema v20 (CFA4-AX-INTERPRETER-001, X3).
     #[serde(default, skip_serializing_if = "expr::Expressions::is_empty")]
     pub expressions: expr::Expressions,
+    /// Cameras (CFA4-CAMERA-INTELLIGENCE-001 F1; Camera Entity, pose, calibration, ...).
+    /// Schema v35. Additive: missing in old projects, defaults to empty.
+    #[serde(default, skip_serializing_if = "camera::CameraProject::is_empty")]
+    pub camera: camera::CameraProject,
+    /// Control surface assignments of this project (CFA4-CONTROL-SURFACE-001 F1b-D, plan D-6): the
+    /// project layer above the user's assignments, `{"devices": [{"device", "bindings": [..]}]}`.
+    /// Kept as JSON so a damaged or newer document never stops the project from opening; the
+    /// engine reads it and reports what is wrong (`surface_project`). Absent when the project has
+    /// none. Schema v25. Additive: missing in old projects.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub surface_profile: Option<serde_json::Value>,
+    /// Musical scores (AUDIO-LAYER M4; `score.*`), keyed by the sequence they are written for.
+    /// Shared (`Arc`) so undo snapshots don't copy them. Schema v29.
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub scores: BTreeMap<ItemId, std::sync::Arc<cfa4_midi::ScoreDocument>>,
 }
 
 /// How a sequence is shown in the Timeline panel: its zoom, scroll position and track heights.
@@ -1585,6 +1641,15 @@ pub struct ProjectLut {
     pub format: String,
     /// The file's text.
     pub text: std::sync::Arc<str>,
+    /// Colour space the LUT expects (a `cfa4_color::ColorSpace` id), when the user said.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub input_space: Option<String>,
+    /// Colour space the LUT produces (a `ColorSpace` id), when the user said.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub output_space: Option<String>,
+    /// `technical` or `creative`, when the user said.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub kind: Option<String>,
 }
 
 impl Default for Project {
@@ -1601,6 +1666,7 @@ impl Project {
 
     pub fn new(name: &str) -> Self {
         Self {
+            project_uuid: String::new(),
             name: name.into(),
             custom_colors: Vec::new(),
             custom_color_names: BTreeMap::new(),
@@ -1613,13 +1679,18 @@ impl Project {
             search_bins: Vec::new(),
             source_graphics: BTreeMap::new(),
             narrations: BTreeMap::new(),
+            explainers: Vec::new(),
+            scores: BTreeMap::new(),
             notes: String::new(),
             credits_templates: Vec::new(),
             studio: LiveStudio::default(),
             objects: BTreeMap::new(),
             external: BTreeMap::new(),
+            reconstructions: BTreeMap::new(),
             scene3d: scene3d::Scene3d::default(),
             expressions: expr::Expressions::default(),
+            camera: camera::CameraProject::default(),
+            surface_profile: None,
         }
     }
 
@@ -1659,6 +1730,7 @@ impl Project {
         self.objects.values().flatten().for_each(|t| see(t.id.0));
         self.scene3d.assets.iter().for_each(|a| see(a.id));
         self.expressions.items.iter().for_each(|e| see(e.id));
+        self.camera.cameras.keys().for_each(|id| see(id.0));
         // `lut.import` names LUTs `lut<id>`
         self.luts.iter().filter_map(|l| l.id.strip_prefix("lut")?.parse().ok()).for_each(&mut see);
         fn mixer(m: &MixerStrip) -> impl Iterator<Item = u64> + '_ {
@@ -1672,6 +1744,7 @@ impl Project {
                 ItemKind::Subclip { parent, .. } => see(parent.0),
                 ItemKind::Sequence(s) => {
                     s.markers.iter().for_each(|mk| see(mk.id.0));
+                    s.zones.iter().for_each(|z| see(z.id.0));
                     mixer(&s.master_mixer).for_each(&mut see);
                     for t in s.all_tracks().chain(s.submix_tracks.iter().map(|t| &**t)) {
                         see(t.id.0);
@@ -1873,6 +1946,7 @@ impl Project {
             multicam: None,
             merged: None,
             split: SplitMarks::default(),
+            zones: Vec::new(),
         };
         for i in 0..v {
             let id = TrackId(self.alloc_id());
@@ -2601,5 +2675,32 @@ mod tests {
         assert!(v.as_object_mut().unwrap().remove("display").is_some());
         let old: SequenceSettings = serde_json::from_value(v).unwrap();
         assert_eq!(old.display, TimeDisplay::Timecode);
+    }
+
+    /// F1 §11: a project JSON without a `camera` key opens with an empty default section.
+    #[test]
+    fn project_json_without_camera_key_loads_empty_camera_section() {
+        let p = Project::new("Legacy cameras");
+        let mut v = serde_json::to_value(&p).unwrap();
+        v.as_object_mut().unwrap().remove("camera");
+        let back: Project = serde_json::from_value(v).unwrap();
+        assert!(back.camera.is_empty());
+        assert_eq!(back.name, "Legacy cameras");
+    }
+
+    /// F1 §11: a newer file that carries `camera` is still readable by a reader that ignores unknown fields.
+    #[test]
+    fn project_json_with_camera_key_is_ignored_by_old_reader() {
+        #[derive(serde::Deserialize)]
+        struct OldProject {
+            name: String,
+        }
+        let mut p = Project::new("With cameras");
+        let id = camera::CameraId(p.alloc_id());
+        p.camera.cameras.insert(id, camera::CameraEntity::new(id));
+        let v = serde_json::to_value(&p).unwrap();
+        assert!(v.get("camera").is_some());
+        let old: OldProject = serde_json::from_value(v).unwrap();
+        assert_eq!(old.name, "With cameras");
     }
 }

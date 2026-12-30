@@ -1,4 +1,4 @@
-//! Text animators of text layers (Graphics and Titles ▸ Text Animator): the text a layer shows
+//! Text animators of text layers (Graphics ▸ Text Animator): the text a layer shows
 //! changes over the first seconds of the clip, while the Source Text stays what was typed.
 //!
 //! - **Counter**: the first number in the text counts up from 0 to its value (an odometer for

@@ -24,6 +24,9 @@ pub enum ParamValue {
     Curve(Vec<[f32; 2]>),
     /// A mask path (Bézier vertices in clip pixels); interpolates vertex-wise.
     Path(crate::mask::MaskPath),
+    /// Colour stops `[position 0..1, r, g, b, a]` of a gradient, sorted by position; empty means
+    /// the two-colour ramp of `gradient_start` / `gradient_end`.
+    Gradient(Vec<[f32; 5]>),
 }
 
 /// Read a point parameter's value, taking a `null` coordinate as NaN ("auto").
@@ -66,6 +69,12 @@ impl ParamValue {
     pub fn as_curve(&self) -> Option<&[[f32; 2]]> {
         match self {
             ParamValue::Curve(c) => Some(c),
+            _ => None,
+        }
+    }
+    pub fn as_gradient(&self) -> Option<&[[f32; 5]]> {
+        match self {
+            ParamValue::Gradient(g) => Some(g),
             _ => None,
         }
     }

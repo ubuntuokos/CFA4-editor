@@ -9,21 +9,28 @@
 
 #![cfg_attr(not(test), deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable))]
 
+pub mod assist;
 pub mod audio;
 pub mod audio_fx;
+pub mod bake;
 pub mod blend;
 pub mod camera_path;
+pub mod camera_smooth;
+pub mod camera_warp;
 pub mod cftrack;
+pub mod checkpoint;
 pub mod color_match;
 pub mod colorman;
 pub mod effects;
 pub mod epipolar;
 pub mod flow;
 pub mod gpufx;
+pub mod graph;
 pub mod graphic_clip;
 pub mod graphics;
 pub mod homography;
 pub mod image;
+pub mod line;
 pub mod lumas;
 pub mod lumetri_cube;
 pub mod lumetri_presets;
@@ -33,11 +40,15 @@ pub mod mixer;
 pub mod mosh;
 pub mod multicam;
 pub mod offline;
+pub mod open_line;
+pub mod paint;
 pub mod plan;
 pub mod plane;
 pub mod preview;
 pub mod remix;
 pub mod scene;
+pub mod scheduler;
+pub mod shape_trim;
 pub mod subspace;
 pub mod template;
 pub mod track;
@@ -71,6 +82,10 @@ impl<F: Fn(ItemId) -> Option<SharedSource> + Sync> SourceProvider for F {
 /// nothing and are silent, which also ends a sequence that contains itself (only a damaged project
 /// has one: the editor refuses the edit).
 pub const MAX_NEST_DEPTH: u32 = 8;
+
+/// Largest factor effect sizes (blur radii, median windows…) are scaled up by for a layer decoded
+/// larger than its stored media size. Real layers are decoded at or below the source size.
+pub(crate) const MAX_EFFECT_PX_SCALE: f32 = 16.0;
 
 #[derive(Clone, Copy, Debug)]
 pub struct RenderOptions {
@@ -383,6 +398,7 @@ fn adjustment_layer(project: &Project, seq: &Sequence, item: &TrackItem, t: Tick
     let cx = effects::FxCtx {
         t: mt,
         px_scale: opts.scale,
+        mask_scale: opts.scale,
         seconds: (t - item.start).seconds(),
         timecode: tc,
         clip_name: &item.name,
@@ -619,11 +635,16 @@ pub(crate) fn item_layer_ex(
     let px_scale = layer.w as f32 / src_size.0.max(1) as f32;
     // layer px → source px → sequence px → output px
     let m = Affine::scale(opts.scale as f64, opts.scale as f64).then_apply(&motion).then_apply(&Affine::scale(1.0 / px_scale as f64, 1.0 / px_scale as f64));
+    // Effect sizes scale with the picture actually decoded over the width the project stored for the
+    // media; a stored width far off the file's (a damaged or crafted project) must not blow them up.
+    let mask_scale = px_scale;
+    let px_scale = px_scale.min(MAX_EFFECT_PX_SCALE);
     if opts.effects {
         let env = vfx::ItemEnv { project, seq, item, t, opts, sources, want, layer_size: (layer.w, layer.h), layer_to_output: m, tc };
         let cx = effects::FxCtx {
             t: mt,
             px_scale,
+            mask_scale,
             seconds: (t - item.start).seconds(),
             timecode: tc,
             clip_name: &item.name,
@@ -639,7 +660,7 @@ pub(crate) fn item_layer_ex(
             mask::apply_effect_objects(&mut layer, e, &cx, project.objects.get(&item.item).map(Vec::as_slice));
         }
     }
-    mask::apply_opacity_masks_objects(&mut layer, item, project.objects.get(&item.item).map(Vec::as_slice), mt, px_scale);
+    mask::apply_opacity_masks_objects(&mut layer, item, project.objects.get(&item.item).map(Vec::as_slice), mt, mask_scale);
     let placed = if layer.w == w && layer.h == h && identity_placement(&m) { layer } else { layer.transformed(w, h, &m) };
     let (op, bl) = opacity_blend(item, mt);
     Some(Layer::Full { image: placed, opacity: op, blend: bl, opaque: false })
@@ -906,6 +927,8 @@ mod par_tests;
 
 #[cfg(test)]
 mod box_blur_tests;
+#[cfg(test)]
+mod catcher_tests;
 #[cfg(test)]
 mod channel_matte_tests;
 #[cfg(test)]

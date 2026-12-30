@@ -15,6 +15,7 @@ from PySide6.QtWidgets import (
 )
 
 from ..i18n import fmt, tr
+from ..design import scale
 from .project import kind_icon
 from .tools import tool_icon
 
@@ -73,7 +74,7 @@ class HistoryPanel(QWidget):
         self.list.setObjectName("history.list")
         self.list.itemClicked.connect(self._clicked)
         layout = QVBoxLayout(self)
-        layout.setContentsMargins(2, 2, 2, 2)
+        layout.setContentsMargins(scale.px(2), scale.px(2), scale.px(2), scale.px(2))
         layout.addWidget(self.list)
 
     def set_history(self, history: Any) -> None:

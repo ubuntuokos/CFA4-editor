@@ -24,6 +24,7 @@ use rayon::prelude::*;
 
 use crate::graphics::{premul_linear, premul_linear_lerp};
 use crate::image::Image;
+use crate::open_line::OpenLines;
 
 /// f64 affine → the text crate's f32 transform.
 pub fn xform(a: &Affine) -> Xform {
@@ -160,8 +161,17 @@ fn draw_text_run(l: &Layout, tfx: &TextFx, m: &Xform, out: &mut Mask, origin: (i
     }
 }
 
-/// A shape layer's outline in layer pixels (centred on the layer origin).
+/// A shape layer's outline in layer pixels (centred on the layer origin). With Trim Path on, the
+/// outline is drawn as a line of the trim's width, and only the trimmed part of it shows.
 pub fn shape_path(s: &ShapeProps) -> cfa4_text::Path {
+    match &s.trim {
+        Some(t) => crate::shape_trim::trimmed_line(&shape_outline(s), t),
+        None => shape_outline(s),
+    }
+}
+
+/// The untrimmed outline of a shape layer.
+fn shape_outline(s: &ShapeProps) -> cfa4_text::Path {
     let (w, h) = (s.size.0 / 2.0, s.size.1 / 2.0);
     match s.shape {
         1 => cfa4_text::Path::ellipse(0.0, 0.0, w, h),
@@ -176,6 +186,7 @@ pub fn shape_path(s: &ShapeProps) -> cfa4_text::Path {
             cfa4_text::Path::polygon(&pts)
         }
         3 if s.points.len() >= 3 => cfa4_text::Path::polygon(&s.points.iter().map(|p| (p[0], p[1])).collect::<Vec<_>>()),
+        cfa4_project::graphic::SHAPE_LINE => crate::line::line_path(s),
         _ => cfa4_text::Path::round_rect(-w, -h, w, h, s.corner_radius),
     }
 }
@@ -190,13 +201,17 @@ pub fn layer_local_bounds(spec: &LayerSpec) -> [f32; 4] {
                 None => l.bounds,
             }
         }
-        LayerContent::Shape(s) => match shape_path(s).bounds() {
-            Some(b) => [b.0, b.1, b.2, b.3],
+        // the box does not follow the trim, so a moving trim does not move pinned layouts
+        LayerContent::Shape(s) => match shape_outline(s).bounds() {
+            Some(b) => {
+                let g = s.trim.map_or(0.0, |t| t.width / 2.0);
+                [b.0 - g, b.1 - g, b.2 + g, b.3 + g]
+            }
             None => [0.0; 4],
         },
         LayerContent::Media(md) => [-md.size.0 / 2.0, -md.size.1 / 2.0, md.size.0 / 2.0, md.size.1 / 2.0],
         // a group has no box of its own: a point at its anchor
-        LayerContent::Group(_) | LayerContent::Camera(_) => [0.0; 4],
+        LayerContent::Group(_) | LayerContent::Camera(_) | LayerContent::Ink(_) => [0.0; 4],
     }
 }
 
@@ -302,6 +317,7 @@ fn over_linear_gradient(px: &mut [f32], msk: &Mask, grad: &LinearGradient, lb: [
     let half = corners.iter().map(|(x, y)| ((x - cx) * ax + (y - cy) * ay).abs()).fold(1e-3_f32, f32::max);
     let w = msk.w;
     let (start, end) = (grad.start, grad.end);
+    let stops = grad.stops.as_slice();
     px.par_chunks_mut(4 * w).enumerate().for_each(|(row, dest)| {
         let py = origin.1 as f32 + row as f32 + 0.5;
         let mrow = &msk.a[row * w..(row + 1) * w];
@@ -311,13 +327,32 @@ fn over_linear_gradient(px: &mut [f32], msk: &Mask, grad: &LinearGradient, lb: [
             }
             let (lx, ly) = apply(inv, origin.0 as f32 + col as f32 + 0.5, py);
             let t = (((((lx - cx) * ax + (ly - cy) * ay) / half) + 1.0) * 0.5).clamp(0.0, 1.0);
-            let c = premul_linear_lerp(start, end, t);
+            let c = gradient_at(stops, start, end, t);
             let k = 1.0 - c[3] * cov;
             for i in 0..4 {
                 p[i] = c[i] * cov + p[i] * k;
             }
         }
     });
+}
+
+/// The ramp's colour at `t` (premultiplied linear): between the two stops around `t`, the end
+/// stops' colours outside them; without stops, from `start` to `end`.
+fn gradient_at(stops: &[[f32; 5]], start: [f32; 4], end: [f32; 4], t: f32) -> [f32; 4] {
+    let Some((first, rest)) = stops.split_first() else {
+        return premul_linear_lerp(start, end, t);
+    };
+    let rgba = |s: &[f32; 5]| [s[1], s[2], s[3], s[4]];
+    let mut below = first;
+    for above in rest {
+        if t < above[0] {
+            let span = above[0] - below[0];
+            let f = if span > 1e-6 { ((t - below[0]) / span).clamp(0.0, 1.0) } else { 1.0 };
+            return premul_linear_lerp(rgba(below), rgba(above), f);
+        }
+        below = above;
+    }
+    premul_linear(rgba(below))
 }
 
 /// Solid fill, one mask per distinct colour when text runs carry their own.
@@ -397,11 +432,34 @@ pub fn raster_layer(spec: &LayerSpec, m: &Xform, cw: usize, ch: usize) -> Option
 /// [`raster_layer`] with the picture of a media layer (F10-C19b); a media layer without one draws
 /// nothing.
 pub fn raster_layer_with(spec: &LayerSpec, m: &Xform, cw: usize, ch: usize, pic: Option<&Image>) -> Option<LayerRaster> {
+    raster_layer_core(spec, m, cw, ch, pic, None)
+}
+
+/// Rasterise open lines (CFA4-LINEART-001 L2b) as a layer: `lines` replaces the layer's own
+/// content (text, shape or picture), and the rest of `spec` styles it as it styles a shape: the
+/// fill is the colour of the lines, strokes outline them, then the background, shadow, glow,
+/// reveal, opacity and transform apply as for any layer. Without a fill the lines are not drawn.
+pub fn raster_open_lines(spec: &LayerSpec, lines: &OpenLines, m: &Xform, cw: usize, ch: usize) -> Option<LayerRaster> {
+    raster_layer_core(spec, m, cw, ch, None, Some(lines))
+}
+
+/// [`raster_open_lines`] through the small cache of [`raster_layer_cached`].
+pub fn raster_open_lines_cached(spec: &LayerSpec, lines: &OpenLines, m: &Xform, cw: usize, ch: usize) -> Option<Arc<LayerRaster>> {
+    let mut hs = std::collections::hash_map::DefaultHasher::new();
+    format!("{spec:?}").hash(&mut hs);
+    format!("{lines:?}").hash(&mut hs);
+    m.iter().for_each(|v| v.to_bits().hash(&mut hs));
+    (cw, ch).hash(&mut hs);
+    cached(hs.finish(), || raster_open_lines(spec, lines, m, cw, ch))
+}
+
+fn raster_layer_core(spec: &LayerSpec, m: &Xform, cw: usize, ch: usize, pic: Option<&Image>, open: Option<&OpenLines>) -> Option<LayerRaster> {
     if !spec.enabled || spec.transform.opacity <= 0.0 {
         return None;
     }
     // a media layer: where its picture goes, and the part of it its box shows
     let media = match (&spec.content, pic) {
+        _ if open.is_some() => None,
         (LayerContent::Media(md), Some(pic)) if pic.w > 0 && pic.h > 0 => {
             let r = media_rect(md, pic.w as f32, pic.h as f32);
             let (bw, bh) = (md.size.0 / 2.0, md.size.1 / 2.0);
@@ -411,12 +469,13 @@ pub fn raster_layer_with(spec: &LayerSpec, m: &Xform, cw: usize, ch: usize, pic:
             }
             Some((pic, r, shown, md.corner_radius))
         }
-        (LayerContent::Media(_), _) | (LayerContent::Group(_), _) | (LayerContent::Camera(_), _) => return None,
+        (LayerContent::Media(_), _) | (LayerContent::Group(_), _) | (LayerContent::Camera(_), _) | (LayerContent::Ink(_), _) => return None,
         _ => None,
     };
     let s = xform_scale(m).max(1e-6);
     let ap = &spec.appearance;
     let text = match &spec.content {
+        _ if open.is_some() => None,
         LayerContent::Text(t) => {
             let l = text_layout(t);
             if l.glyphs.is_empty() && l.underlines.is_empty() && ap.background.is_none() {
@@ -424,7 +483,7 @@ pub fn raster_layer_with(spec: &LayerSpec, m: &Xform, cw: usize, ch: usize, pic:
             }
             Some(l)
         }
-        LayerContent::Shape(_) | LayerContent::Media(_) | LayerContent::Group(_) | LayerContent::Camera(_) => None,
+        LayerContent::Shape(_) | LayerContent::Media(_) | LayerContent::Group(_) | LayerContent::Camera(_) | LayerContent::Ink(_) => None,
     };
     let frame = match (&spec.content, &text) {
         (LayerContent::Text(t), Some(l)) => text_warp_frame(t, l),
@@ -446,11 +505,12 @@ pub fn raster_layer_with(spec: &LayerSpec, m: &Xform, cw: usize, ch: usize, pic:
         (Some(l), Some(f)) => (f.bounds(l.bounds, 0.0), f.bounds(l.bounds, overhang)),
         (Some(l), None) => (l.bounds, l.bounds),
         (None, _) => {
-            let b = layer_local_bounds(spec);
+            let b = open.map_or_else(|| layer_local_bounds(spec), OpenLines::bounds);
             (b, b)
         }
     };
     let shape = match (&spec.content, &media) {
+        _ if open.is_some() => open.map(|o| o.path().transformed(m)),
         (LayerContent::Shape(sh), _) => Some(shape_path(sh).transformed(m)),
         (_, Some((_, _, b, r))) => Some(cfa4_text::Path::round_rect(b[0], b[1], b[2], b[3], *r).transformed(m)),
         _ => None,
@@ -756,21 +816,29 @@ pub fn raster_layer_cached(spec: &LayerSpec, m: &Xform, cw: usize, ch: usize) ->
     m.iter().for_each(|v| v.to_bits().hash(&mut hs));
     (cw, ch).hash(&mut hs);
     let key = hs.finish();
+    cached(key, || raster_layer(spec, m, cw, ch))
+}
+
+fn cached(key: u64, draw: impl FnOnce() -> Option<LayerRaster>) -> Option<Arc<LayerRaster>> {
     static CLOCK: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
     let now = CLOCK.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
     if let Some(e) = raster_cache().lock().unwrap_or_else(|e| e.into_inner()).get_mut(&key) {
         e.0 = now;
         return e.1.clone();
     }
-    let r = raster_layer(spec, m, cw, ch).map(Arc::new);
+    let r = draw().map(Arc::new);
+    cache_put(key, now, r.clone());
+    r
+}
+
+fn cache_put(key: u64, now: u64, r: Option<Arc<LayerRaster>>) {
     let mut c = raster_cache().lock().unwrap_or_else(|e| e.into_inner());
     if c.len() >= 96
         && let Some(k) = c.iter().min_by_key(|(_, v)| v.0).map(|(k, _)| *k)
     {
         c.remove(&k);
     }
-    c.insert(key, (now, r.clone()));
-    r
+    c.insert(key, (now, r));
 }
 
 /// Over-composite a raster at (`r.x` + `dx`, `r.y` + `dy`) onto `img`.
@@ -917,6 +985,7 @@ fn unrolled_specs(item: &TrackItem, mt: Tick, canvas: (u32, u32)) -> (Vec<usize>
     apply_pins(&mut specs, canvas);
     apply_groups(&mut specs);
     apply_camera(&mut specs, canvas);
+    crate::line::resolve_connectors(&mut specs);
     (idx, specs)
 }
 
@@ -1495,6 +1564,40 @@ mod tests {
         assert_eq!(img.get(20, 20)[3], 0.0);
     }
 
+    /// The number of pixels a trimmed rectangle layer lights, and which ones.
+    fn trim_lit(start: f64, end: f64, offset: f64, width: f64) -> Vec<(usize, usize)> {
+        let mut e = new_shape_layer(0, Vec2::new(100.0, 100.0), Vec2::new(80.0, 40.0), vec![]);
+        set(&mut e, "fill_color", ParamValue::Color([1.0, 1.0, 1.0, 1.0]));
+        set(&mut e, "trim", ParamValue::Bool(true));
+        set(&mut e, "trim_start", ParamValue::Float(start));
+        set(&mut e, "trim_end", ParamValue::Float(end));
+        set(&mut e, "trim_offset", ParamValue::Float(offset));
+        set(&mut e, "trim_width", ParamValue::Float(width));
+        let mut img = Image::new(200, 200);
+        render_graphic_layers(&[e], Tick::ZERO, (200, 200), &Affine::IDENTITY, &mut img);
+        (0..200).flat_map(|y| (0..200).map(move |x| (x, y))).filter(|&(x, y)| img.get(x, y)[3] > 0.5).collect()
+    }
+
+    #[test]
+    fn trim_path_draws_only_the_asked_part_of_the_outline_as_a_line() {
+        let full = trim_lit(0.0, 100.0, 0.0, 4.0);
+        let quarter = trim_lit(0.0, 25.0, 0.0, 4.0);
+        // the outline is a line, not a filled box
+        assert!(!full.contains(&(100, 100)) && !quarter.contains(&(100, 100)));
+        assert!(full.len() > 800, "the whole outline lights {} px", full.len());
+        let ratio = quarter.len() as f64 / full.len() as f64;
+        assert!((0.2..0.32).contains(&ratio), "a quarter of the length lights about a quarter: {ratio}");
+        // moving the window moves the lit part; a wrapped window (0.9 + 0.25) is still a quarter
+        let moved = trim_lit(0.0, 25.0, 50.0, 4.0);
+        assert!(moved.iter().filter(|p| quarter.contains(p)).count() < moved.len() / 4);
+        let wrapped = trim_lit(0.0, 25.0, 90.0, 4.0);
+        assert!((wrapped.len() as f64 / quarter.len() as f64 - 1.0).abs() < 0.15, "{} vs {}", wrapped.len(), quarter.len());
+        // nothing to show, and a hostile width, draw nothing without panicking
+        assert!(trim_lit(30.0, 30.0, 0.0, 4.0).is_empty());
+        assert!(trim_lit(0.0, 100.0, 0.0, 0.0).is_empty());
+        let _ = trim_lit(-1e9, f64::NAN, 1e30, 1e12);
+    }
+
     #[test]
     fn linear_gradient_runs_left_to_right_on_a_shape_and_on_text() {
         let mut shape = new_shape_layer(0, Vec2::new(100.0, 100.0), Vec2::new(80.0, 40.0), vec![]);
@@ -1532,6 +1635,30 @@ mod tests {
         }
         assert!(ln > 30.0 && rn > 30.0, "ink on both ends of the title: {ln} {rn} x {minx}..{maxx}");
         assert!(ls / ln > rs / rn + 0.15, "text ramps from red to blue: {} {}", ls / ln, rs / rn);
+    }
+
+    #[test]
+    fn a_gradient_with_stops_passes_through_every_stop() {
+        let mut shape = new_shape_layer(0, Vec2::new(100.0, 100.0), Vec2::new(80.0, 40.0), vec![]);
+        set(&mut shape, "fill_kind", ParamValue::Choice(1));
+        // red, green in the middle, blue: the stops win over gradient_start / gradient_end
+        set(&mut shape, "gradient_start", ParamValue::Color([1.0, 1.0, 1.0, 1.0]));
+        let stops = vec![[0.0, 1.0, 0.0, 0.0, 1.0], [0.5, 0.0, 1.0, 0.0, 1.0], [1.0, 0.0, 0.0, 1.0, 1.0]];
+        shape.params.insert("gradient_stops".into(), cfa4_project::Param::new(ParamValue::Gradient(stops)));
+        let mut img = Image::new(200, 200);
+        render_graphic_layers(&[shape.clone()], Tick::ZERO, (200, 200), &Affine::IDENTITY, &mut img);
+        let (left, mid, right) = (img.get(62, 100), img.get(100, 100), img.get(138, 100));
+        assert!(left[0] > 0.8 && left[2] < 0.05, "red first {left:?}");
+        assert!(mid[1] > 0.9 && mid[0] < 0.05 && mid[2] < 0.05, "green in the middle {mid:?}");
+        assert!(right[2] > 0.8 && right[0] < 0.05, "blue last {right:?}");
+
+        // one stop, or numbers that are not numbers, draw the two-colour ramp instead of failing
+        for bad in [vec![[0.5, 0.0, 1.0, 0.0, 1.0]], vec![[f32::NAN; 5], [f32::INFINITY; 5]]] {
+            shape.params.insert("gradient_stops".into(), cfa4_project::Param::new(ParamValue::Gradient(bad)));
+            let mut img = Image::new(200, 200);
+            render_graphic_layers(&[shape.clone()], Tick::ZERO, (200, 200), &Affine::IDENTITY, &mut img);
+            assert!(img.get(62, 100)[2] > 0.5, "white-to-grey ramp: {:?}", img.get(62, 100));
+        }
     }
 
     #[test]

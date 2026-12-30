@@ -1,8 +1,9 @@
 // The declarations in this file are transcribed from libva's `va/va.h`, `va/va_dec_hevc.h`, `va/va_drm.h`
-// and (for the encoders) `va/va_enc_h264.h` (VA-API 1.23, libva 2.23), which carry this notice:
+// and (for the encoders) `va/va_enc_h264.h` and `va/va_enc_hevc.h` (VA-API 1.23, libva 2.23), which carry this notice:
 //
 // Copyright (c) 2007-2009 Intel Corporation. All Rights Reserved.  (va.h, va_dec_hevc.h, va_drm.h)
 // Copyright (c) 2007-2011 Intel Corporation. All Rights Reserved.  (va_enc_h264.h)
+// Copyright (c) 2007-2017 Intel Corporation. All Rights Reserved.  (va_enc_hevc.h)
 //
 // Permission is hereby granted, free of charge, to any person obtaining a
 // copy of this software and associated documentation files (the
@@ -71,6 +72,8 @@ pub const VAProfileH264High: VAProfile = 7;
 pub const VAProfileH264ConstrainedBaseline: VAProfile = 13;
 pub const VAProfileHEVCMain: VAProfile = 17;
 pub const VAProfileHEVCMain10: VAProfile = 18;
+/// `VAProfileVVCMain10` (libva 2.22 and later; the 2.20 headers of Ubuntu 24.04 lack it).
+pub const VAProfileVVCMain10: VAProfile = 37;
 pub const VAEntrypointVLD: VAEntrypoint = 1;
 
 pub const VAConfigAttribRTFormat: VAConfigAttribType = 0;
@@ -103,6 +106,7 @@ pub const VA_PICTURE_HEVC_RPS_LT_CURR: u32 = 0x0000_0040;
 
 pub const VA_PADDING_LOW: usize = 4;
 pub const VA_PADDING_MEDIUM: usize = 8;
+pub const VA_PADDING_HIGH: usize = 16;
 
 #[repr(C)]
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
@@ -682,6 +686,151 @@ pub struct VAEncSliceParameterBufferH264 {
     pub slice_alpha_c0_offset_div2: i8,
     pub slice_beta_offset_div2: i8,
     pub va_reserved: [u32; VA_PADDING_LOW],
+}
+
+/// `VAEncSequenceParameterBufferHEVC`. `seq_fields`, `vui_fields` and `scc_fields` are the C
+/// bit-field unions as their `value` word.
+#[repr(C)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct VAEncSequenceParameterBufferHEVC {
+    pub general_profile_idc: u8,
+    pub general_level_idc: u8,
+    pub general_tier_flag: u8,
+    pub intra_period: u32,
+    pub intra_idr_period: u32,
+    pub ip_period: u32,
+    pub bits_per_second: u32,
+    pub pic_width_in_luma_samples: u16,
+    pub pic_height_in_luma_samples: u16,
+    pub seq_fields: u32,
+    pub log2_min_luma_coding_block_size_minus3: u8,
+    pub log2_diff_max_min_luma_coding_block_size: u8,
+    pub log2_min_transform_block_size_minus2: u8,
+    pub log2_diff_max_min_transform_block_size: u8,
+    pub max_transform_hierarchy_depth_inter: u8,
+    pub max_transform_hierarchy_depth_intra: u8,
+    pub pcm_sample_bit_depth_luma_minus1: u32,
+    pub pcm_sample_bit_depth_chroma_minus1: u32,
+    pub log2_min_pcm_luma_coding_block_size_minus3: u32,
+    pub log2_max_pcm_luma_coding_block_size_minus3: u32,
+    pub vui_parameters_present_flag: u8,
+    pub vui_fields: u32,
+    pub aspect_ratio_idc: u8,
+    pub sar_width: u32,
+    pub sar_height: u32,
+    pub vui_num_units_in_tick: u32,
+    pub vui_time_scale: u32,
+    pub min_spatial_segmentation_idc: u16,
+    pub max_bytes_per_pic_denom: u8,
+    pub max_bits_per_min_cu_denom: u8,
+    pub scc_fields: u32,
+    pub va_reserved: [u32; VA_PADDING_MEDIUM - 1],
+}
+
+/// `VAEncSequenceParameterBufferHEVC.seq_fields` bit positions.
+pub mod enc_hevc_seq_bits {
+    pub const CHROMA_FORMAT_IDC: u32 = 0;
+    pub const BIT_DEPTH_LUMA_MINUS8: u32 = 3;
+    pub const BIT_DEPTH_CHROMA_MINUS8: u32 = 6;
+    pub const SCALING_LIST_ENABLED_FLAG: u32 = 9;
+    pub const STRONG_INTRA_SMOOTHING_ENABLED_FLAG: u32 = 10;
+    pub const AMP_ENABLED_FLAG: u32 = 11;
+    pub const SAMPLE_ADAPTIVE_OFFSET_ENABLED_FLAG: u32 = 12;
+    pub const PCM_ENABLED_FLAG: u32 = 13;
+    pub const SPS_TEMPORAL_MVP_ENABLED_FLAG: u32 = 15;
+    pub const LOW_DELAY_SEQ: u32 = 16;
+}
+
+/// `VAEncPictureParameterBufferHEVC`.
+#[repr(C)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct VAEncPictureParameterBufferHEVC {
+    pub decoded_curr_pic: VAPictureHEVC,
+    pub reference_frames: [VAPictureHEVC; 15],
+    pub coded_buf: VABufferID,
+    pub collocated_ref_pic_index: u8,
+    pub last_picture: u8,
+    pub pic_init_qp: u8,
+    pub diff_cu_qp_delta_depth: u8,
+    pub pps_cb_qp_offset: i8,
+    pub pps_cr_qp_offset: i8,
+    pub num_tile_columns_minus1: u8,
+    pub num_tile_rows_minus1: u8,
+    pub column_width_minus1: [u8; 19],
+    pub row_height_minus1: [u8; 21],
+    pub log2_parallel_merge_level_minus2: u8,
+    pub ctu_max_bitsize_allowed: u8,
+    pub num_ref_idx_l0_default_active_minus1: u8,
+    pub num_ref_idx_l1_default_active_minus1: u8,
+    pub slice_pic_parameter_set_id: u8,
+    pub nal_unit_type: u8,
+    pub pic_fields: u32,
+    pub hierarchical_level_plus1: u8,
+    pub va_byte_reserved: u8,
+    pub scc_fields: u16,
+    pub va_reserved: [u32; VA_PADDING_HIGH - 1],
+}
+
+/// `VAEncPictureParameterBufferHEVC.pic_fields` bit positions (`coding_type` is 3 bits: 1 I, 2 P, 3 B).
+pub mod enc_hevc_pic_bits {
+    pub const IDR_PIC_FLAG: u32 = 0;
+    pub const CODING_TYPE: u32 = 1;
+    pub const REFERENCE_PIC_FLAG: u32 = 4;
+    pub const SIGN_DATA_HIDING_ENABLED_FLAG: u32 = 6;
+    pub const CONSTRAINED_INTRA_PRED_FLAG: u32 = 7;
+    pub const TRANSFORM_SKIP_ENABLED_FLAG: u32 = 8;
+    pub const CU_QP_DELTA_ENABLED_FLAG: u32 = 9;
+    pub const WEIGHTED_PRED_FLAG: u32 = 10;
+    pub const WEIGHTED_BIPRED_FLAG: u32 = 11;
+    pub const PPS_LOOP_FILTER_ACROSS_SLICES_ENABLED_FLAG: u32 = 16;
+}
+
+/// `VAEncSliceParameterBufferHEVC`.
+#[repr(C)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct VAEncSliceParameterBufferHEVC {
+    pub slice_segment_address: u32,
+    pub num_ctu_in_slice: u32,
+    pub slice_type: u8,
+    pub slice_pic_parameter_set_id: u8,
+    pub num_ref_idx_l0_active_minus1: u8,
+    pub num_ref_idx_l1_active_minus1: u8,
+    pub ref_pic_list0: [VAPictureHEVC; 15],
+    pub ref_pic_list1: [VAPictureHEVC; 15],
+    pub luma_log2_weight_denom: u8,
+    pub delta_chroma_log2_weight_denom: i8,
+    pub delta_luma_weight_l0: [i8; 15],
+    pub luma_offset_l0: [i8; 15],
+    pub delta_chroma_weight_l0: [[i8; 2]; 15],
+    pub chroma_offset_l0: [[i8; 2]; 15],
+    pub delta_luma_weight_l1: [i8; 15],
+    pub luma_offset_l1: [i8; 15],
+    pub delta_chroma_weight_l1: [[i8; 2]; 15],
+    pub chroma_offset_l1: [[i8; 2]; 15],
+    pub max_num_merge_cand: u8,
+    pub slice_qp_delta: i8,
+    pub slice_cb_qp_offset: i8,
+    pub slice_cr_qp_offset: i8,
+    pub slice_beta_offset_div2: i8,
+    pub slice_tc_offset_div2: i8,
+    pub slice_fields: u32,
+    pub pred_weight_table_bit_offset: u32,
+    pub pred_weight_table_bit_length: u32,
+    pub va_reserved: [u32; VA_PADDING_MEDIUM - 2],
+}
+
+/// `VAEncSliceParameterBufferHEVC.slice_fields` bit positions (`slice_deblocking_filter_disabled_flag` is 2 bits).
+pub mod enc_hevc_slice_bits {
+    pub const LAST_SLICE_OF_PIC_FLAG: u32 = 0;
+    pub const SLICE_TEMPORAL_MVP_ENABLED_FLAG: u32 = 4;
+    pub const SLICE_SAO_LUMA_FLAG: u32 = 5;
+    pub const SLICE_SAO_CHROMA_FLAG: u32 = 6;
+    pub const NUM_REF_IDX_ACTIVE_OVERRIDE_FLAG: u32 = 7;
+    pub const MVD_L1_ZERO_FLAG: u32 = 8;
+    pub const CABAC_INIT_FLAG: u32 = 9;
+    pub const SLICE_DEBLOCKING_FILTER_DISABLED_FLAG: u32 = 10;
+    pub const SLICE_LOOP_FILTER_ACROSS_SLICES_ENABLED_FLAG: u32 = 12;
+    pub const COLLOCATED_FROM_L0_FLAG: u32 = 13;
 }
 
 /// `VAEncPackedHeaderParameterBuffer`: describes the packed header data buffer that follows it.

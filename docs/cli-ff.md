@@ -1,7 +1,7 @@
 # `cfa4-cli ff`: ffmpeg-kapcsolók leképezése (FF-0)
 
 **Állapot:** FF-0 (táblázat), FF-1 (`--dry-run`), FF-2 (végrehajtás, kilépési kódok) és FF-3 (ffmpeg-orákulum teszt, `apps/cfa4-cli/tests/ff_oracle.rs`) kész.
-**Terv:** [`docs/plans/OXIMEDIA-FOLLOWUP-2026-11-15.md`](plans/OXIMEDIA-FOLLOWUP-2026-11-15.md) §4 és §7 (jóváhagyva).
+**Terv:** [`docs/plans/OXIMEDIA-FOLLOWUP-2026-11-15.md`](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/OXIMEDIA-FOLLOWUP-2026-11-15.md) §4 és §7 (jóváhagyva).
 A táblázat a támogatott kör javaslata; a tervbe nem kerül új funkció jóváhagyás nélkül (coordination §2.10).
 
 `cfa4-cli ff` nem az ffmpeg újraírása, hanem fordítóréteg a meglévő engine-parancsokhoz. A kapcsolókból
@@ -53,7 +53,6 @@ routeren át (R5.2).
 - A `--dry-run` JSON `schema_version` mezője 1; szerkezeti változás új szám és új golden-teszt.
 - A `cfa4-cli help` `ff` szakasza és ez a táblázat ugyanazt a kapcsolólistát adja: a `help_and_doc_list_every_accepted_option` teszt bukik, ha eltérnek.
 - A csomagolt felhasználó referenciája az angol `cfa4-cli help` (a csomag nem szállítja a `docs/` mappát).
-- **Flatpak:** a sandbox csak a `home`, `/media`, `/run/media` és `/mnt` útvonalat látja; más útvonal bemenete vagy kimenete futási hiba (kód 1). Hívás: `flatpak run --command=cfa4-cli io.github.ubuntuokos.cfa4 ff …`.
 - **Kodekek az alapcsomagban:** az x264/x265 nincs benne (`docs/licensing.md` §7), ezért `-c:v libx264` az alapcsomagban hibát ad a `cfa4-cli codecs` említésével; a restricted csomagváltozatban a lista szerint működik.
 
 ## Kilépési kódok (FF-2)

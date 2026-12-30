@@ -44,6 +44,7 @@ from ..i18n import N_, fmt, tr
 from ..timecode import parse_timecode
 from ..design import content_panels as CP
 from ..design import scale
+from ..interaction.spin import CalcDoubleSpinBox, CalcSpinBox
 
 # command -> (title, automation prefix)
 DIALOGS: dict[str, tuple[str, str]] = {
@@ -224,7 +225,7 @@ class ClipDialog(QDialog):
 
     def number(self, key: str, label: str, lo: float, hi: float, suffix: str, decimals: int = 2) -> QDoubleSpinBox:
         row = self._row(label)
-        s = QDoubleSpinBox(self)
+        s = CalcDoubleSpinBox(self)
         s.setObjectName(f"{self.pre}.{key}")
         s.setDecimals(decimals)
         s.setRange(lo, hi)
@@ -238,7 +239,7 @@ class ClipDialog(QDialog):
 
     def frames(self, key: str, label: str, fps: float) -> QSpinBox:
         row = self._row(label)
-        s = QSpinBox(self)
+        s = CalcSpinBox(self)
         s.setObjectName(f"{self.pre}.{key}")
         s.setRange(0, 2**31 - 1)
         s.setSuffix(" fr")
@@ -375,7 +376,7 @@ class ClipDialog(QDialog):
                 r.toggled.connect(formatted)
             row.addStretch(1)
             row = self._row(N_("Number of Audio Clips:"))
-            self.count = QSpinBox(self)
+            self.count = CalcSpinBox(self)
             self.count.setObjectName(f"{self.pre}.count")
             self.count.setRange(1, n)
             row.addWidget(self.count)

@@ -642,7 +642,7 @@ def test_caption_export_asks_for_the_file_format(app, tmp_path: Path, monkeypatc
 
     dlg = CaptionExportDialog(None, "vtt")
     combo = dlg.findChild(QtWidgets.QComboBox, "captionExport.format")
-    assert combo.count() == 7 and dlg.chosen() == "vtt"
+    assert combo.count() == 9 and dlg.chosen() == "vtt"
     assert dlg.findChild(QtWidgets.QPushButton, "captionExport.ok") is not None
 
     class Window(QtWidgets.QMainWindow):
@@ -679,7 +679,7 @@ def test_caption_export_asks_for_the_file_format(app, tmp_path: Path, monkeypatc
     # Cancel in either dialog cancels
     monkeypatch.setattr(CaptionExportDialog, "exec", lambda _self: QtWidgets.QDialog.DialogCode.Rejected)
     assert path_params(cmd, win, None, {}) == {"__cancel__": True}
-    assert dialogs.caption_format("WebVTT") == "vtt" and dialogs.caption_format("bogus") is None
+    assert dialogs.caption_format("WebVTT") == "vtt" and dialogs.caption_format("SMPTE-TT") == "smptett" and dialogs.caption_format("bogus") is None
 
 
 def test_save_as_asks_before_the_added_suffix_replaces_a_project(app, tmp_path: Path, monkeypatch):
@@ -1484,7 +1484,7 @@ def test_real_engine_preferences_dialog_and_favourite_themes_as_egui(app, tmp_pa
         assert win.menuBar().findChild(QtGui.QAction, "app.settings.general").shortcut().toString() == "Ctrl+,"
         d = opened("timeline")
         assert d.objectName() == "settings" and d.findChild(QtWidgets.QPushButton, "settings.category.timeline").isChecked()
-        assert len([b for b in d.findChildren(QtWidgets.QPushButton) if b.objectName().startswith("settings.category.")]) == 35  # the 27 categories of prefs.schema (Control Surfaces, ADR-0012, included) and the 8 Qt-only pages of settings_hardware.QT_ONLY_PAGES (CFA4-SETTINGS-HW-002 onward)
+        assert len([b for b in d.findChildren(QtWidgets.QPushButton) if b.objectName().startswith("settings.category.")]) == 37  # the 28 categories of prefs.schema (Control Surfaces, ADR-0012, included) and the 9 Qt-only pages of settings_hardware.QT_ONLY_PAGES (CFA4-SETTINGS-HW-002 onward; Inference Runtime added the ninth)
         scroll = d.findChild(QtWidgets.QComboBox, "settings.timeline.autoScroll")
         scroll.setCurrentIndex(scroll.findData("smoothScroll"))
         d.findChild(QtWidgets.QPushButton, "settings.cancel").click()
@@ -2449,9 +2449,8 @@ def test_export_sends_binaural_stereo(app):
 
 
 # egui's Export ids the Qt window has no widget for yet, and why
-# Every widget id egui's Export mode registers (crates/ui-egui/src/panels/export_mode.rs), frozen
-# here so the Qt check keeps working once egui is removed (CFA4-QT6-FINISH-001 Q5); while the egui
-# source is there, the test checks this list still matches it.
+# Every widget id egui's Export mode registered (the removed crates/ui-egui/src/panels/export_mode.rs),
+# frozen here as the expected list (CFA4-QT6-FINISH-001 Q5).
 EGUI_EXPORT_IDS: frozenset[str] = frozenset({
     "export.audio.bitrate", "export.audio.bits", "export.audio.channels", "export.audio.codec",
     "export.audio.flacLevel", "export.audio.include", "export.audio.sampleRate", "export.button",
@@ -2480,7 +2479,6 @@ def test_export_widgets_carry_eguis_automation_ids(app):
     """Every widget id egui's Export mode registers (``EGUI_EXPORT_IDS``) names the same control in
     the Qt Export window, once, so an agent drives both frontends by the same
     ids; the few Qt has no widget for are listed with the reason."""
-    import re
 
     from cfa4_qt.panels.export import ExportDialog
 
@@ -2491,12 +2489,6 @@ def test_export_widgets_carry_eguis_automation_ids(app):
             return 0
 
     egui = set(EGUI_EXPORT_IDS)
-    rs = Path(__file__).resolve().parents[2] / "crates/ui-egui/src/panels/export_mode.rs"
-    if rs.exists():  # egui is still in the tree: the frozen list is its current one
-        pattern = r'(?:reg\.add\(|(?:check|combo|combo_why|draft_text|drag|placement_combo|text)\(ui, (?:&mut )?reg,\s*)"(export\.[A-Za-z0-9_.]+)"'
-        source = set(re.findall(pattern, rs.read_text()))
-        assert len(source) > 60 and "export.video.bitrateMode" in source, "the egui source still registers its ids this way"
-        assert source == egui, ("update EGUI_EXPORT_IDS", sorted(source ^ egui))
     dlg = ExportDialog(Engine())  # type: ignore[arg-type]
     names = [w.objectName() for w in dlg.findChildren(QtWidgets.QWidget) if w.objectName().startswith("export.")]
     missing = sorted(i for i in egui - set(names) if i not in EXPORT_IDS_NOT_IN_QT)
@@ -2897,6 +2889,8 @@ def test_qc_window_drops_stale_replies_and_reports_failures(app):
             self.pending = []
 
         def execute(self, command, params=None, on_reply=None, on_error=None):
+            if command == "qc.profiles.list":  # the profile picker asks when the window is shown
+                return 0
             self.pending.append((command, dict(params or {}), on_reply, on_error))
             return 0
 
@@ -2993,6 +2987,8 @@ def test_qc_window_shows_the_frame_at_a_flagged_time_code(app):
             self.sent = []
 
         def execute(self, command, params=None, on_reply=None, on_error=None):
+            if command == "qc.profiles.list":  # the profile picker asks when the window is shown
+                return 0
             self.sent.append(("execute", command, dict(params or {}), on_reply, on_error))
             return 0
 
@@ -3215,11 +3211,30 @@ def test_real_engine_mpeg2_export_picks_the_container(app, tmp_path: Path):
         dlg.dvd_subtitle_language.setText("HU")
         assert dlg.dvd_subtitle_language.isEnabled() and dlg.params()["dvdSubtitles"] is True
         assert dlg.params()["dvdSubtitleLanguage"] == "hu"
+        # DVD titles (CFA4-DVD-MENU-001 chapter 8, D3a): the project's other sequences by name, only for a DVD-Video folder
+        assert not dlg.dvd_titles.isEnabled() and "dvdTitles" not in dlg.params()  # no other sequence yet
+        dlg.sequence = {"id": 7, "name": "Main"}
+        dlg.set_project_sequences([(7, "Main"), (8, "Extra"), (9, "Trailer")])
+        assert dlg.dvd_titles.isEnabled()
+        assert [dlg.dvd_titles.item(i).text() for i in range(dlg.dvd_titles.count())] == ["Extra", "Trailer"]
+        assert "dvdTitles" not in dlg.params()
+        dlg.dvd_titles.item(1).setCheckState(QtCore.Qt.CheckState.Checked)
+        assert dlg.params()["dvdTitles"] == [9]
         # so is a Blu-ray Disc folder (BDMV)
         dlg.container.setCurrentIndex(dlg.container.findData("bdmv"))
         assert dlg._package() and dlg._extension() == "" and dlg.audio.isEnabled()
         assert dlg.params()["mpeg2Container"] == "bdmv"
+        # Blu-ray subtitles (CFA4-BLURAY-001 B3): only for a BDMV folder, off until ticked
+        assert not dlg.dvd_subtitles.isEnabled() and dlg.bd_subtitles.isEnabled() and not dlg.bd_subtitle_language.isEnabled()
+        assert not dlg.dvd_titles.isEnabled() and "dvdTitles" not in dlg.params()
+        assert dlg.params()["bdSubtitles"] is False and "bdSubtitleLanguage" not in dlg.params()
+        dlg.bd_subtitles.setChecked(True)
+        dlg.bd_subtitle_language.setText("HUN")
+        assert dlg.bd_subtitle_language.isEnabled() and dlg.params()["bdSubtitles"] is True
+        assert dlg.params()["bdSubtitleLanguage"] == "hun"
+        dlg.bd_subtitles.setChecked(False)
         dlg.container.setCurrentIndex(dlg.container.findData("ts"))
+        assert not dlg.bd_subtitles.isEnabled() and "bdSubtitles" not in dlg.params()
         assert not dlg.dvd_pulldown.isEnabled() and "dvdPulldown" not in dlg.params()
         assert not dlg.dvd_menu.isEnabled() and "dvdMenu" not in dlg.params()
         assert not dlg.dvd_subtitles.isEnabled() and "dvdSubtitles" not in dlg.params()
@@ -4958,6 +4973,44 @@ def test_lumetri_clf_profile_button_sends_lut_check_profile(app, monkeypatch):
     ]
 
 
+def test_lumetri_grade_buttons_and_user_lut_folder(app, monkeypatch):
+    """CFA4-PROFESSIONAL-COLOR-SUITE-001 C2: the grade buttons send ``lut.bakeGrade``,
+    ``lut.exportHald`` and ``cdl.export``, ``Import CDL…`` hands the file to the main window, and a
+    LUT of the user folder is applied by its path."""
+    from cfa4_qt.panels import lumetri as lm
+
+    panel = lm.LumetriColorPanel()
+    sent: list = []
+    imports: list = []
+    panel.send = lambda cmd, params=None: sent.append((cmd, params))  # type: ignore[method-assign]
+    panel.cdl_import.connect(lambda path, clip: imports.append((path, clip)))
+    luts = {"input": [{"ref": "", "name": "None"}], "look": [], "folder": [{"path": "/luts/a.cube", "name": "a"}]}
+    panel.set_state({"clip": 7, "effect": 0, "params": {"input_lut": {"value": ""}}, "luts": luts})
+    combo = panel.combos["input_lut"]
+    panel._lut("input_lut", combo.findData("file:/luts/a.cube"))
+    saves = iter([("/tmp/g", "Common LUT Format (*.clf)"), ("", ""), ("/tmp/h", ""), ("/tmp/c.ccc", "")])
+    monkeypatch.setattr(lm.QFileDialog, "getSaveFileName", lambda *a, **k: next(saves))
+    monkeypatch.setattr(lm.QFileDialog, "getOpenFileName", lambda *a, **k: ("/tmp/in.cdl", ""))
+    monkeypatch.setattr(lm.QInputDialog, "getItem", lambda *a, **k: ("65", True))
+    for name in ("saveGrade", "saveGrade", "hald", "cdlExport", "cdlImport"):
+        panel.findChild(QtWidgets.QPushButton, f"lumetri.{name}").click()
+    assert sent == [
+        ("lumetri.setInputLut", {"clip": 7, "path": "/luts/a.cube"}),
+        ("lut.bakeGrade", {"clip": 7, "path": "/tmp/g.clf", "size": 65}),
+        ("lut.exportHald", {"path": "/tmp/h.png"}),
+        ("cdl.export", {"clip": 7, "path": "/tmp/c.ccc"}),
+    ]
+    assert imports == [("/tmp/in.cdl", 7)]
+
+
+def test_bake_lines_name_the_file_and_what_is_left_out():
+    from cfa4_qt.main_window import bake_lines
+
+    lines = bake_lines({"path": "a.cube", "skipped": [{"effect": "lumetri", "reason": "vignette"}, 3]})
+    assert lines == ["a.cube: grade saved as LUT", "Not in the LUT: lumetri (Vignette)"]
+    assert bake_lines({"path": "b.clf", "skipped": []}) == ["b.clf: grade saved as LUT"]
+
+
 def test_profile_check_lines_say_the_verdict_and_every_finding():
     from cfa4_qt.main_window import profile_check_lines
 
@@ -4999,6 +5052,7 @@ def test_real_engine_lumetri_white_balance_selector_sets_temperature_and_tint(ap
         view.setFocus()
         QtTest.QTest.keyClick(view, QtCore.Qt.Key.Key_Escape)
         assert ov.eyedropper is None and not lm.wb_button.isChecked()
+        assert wait_until(app, lambda: win.history.list.count() == 2, 10_000)  # "Open" and the applied effect are listed
         steps = win.history.list.count()
         lm.wb_button.click()
         QtTest.QTest.mouseClick(view, QtCore.Qt.MouseButton.LeftButton, QtCore.Qt.KeyboardModifier.NoModifier,
@@ -5846,7 +5900,7 @@ def test_window_menu_lists_every_egui_panel_with_its_shortcut(app, fake_engine: 
             "window.surfaceAssignments",
             "window.mouseGestures",
         ]
-        have = {"Project", "Effects", "History", "Source", "Effect Controls", "Program", "Timeline", "Properties", "Events", "Tools", "Audio Meters", "Info", "Markers", "Metadata", "Project Notes", "Timecode", "Progress", "Audio Track Mixer", "Audio Clip Mixer", "Reference Monitor", "Lumetri Scopes", "Lumetri Color", "Media Browser", "Text", "Essential Sound", "Essential Graphics", "Text to Speech", "Libraries", "Task Manager", "Plan Review", "Recipes", "Sound Effects", "Spectrogram", "Production Board", "Object View", "Review Notes"}
+        have = {"Project", "Effects", "History", "Source", "Effect Controls", "Program", "Timeline", "Properties", "Events", "Tools", "Audio Meters", "Info", "Markers", "Metadata", "Project Notes", "Timecode", "Progress", "Audio Track Mixer", "Audio Clip Mixer", "Reference Monitor", "Lumetri Scopes", "Lumetri Color", "Media Browser", "Text", "Essential Sound", "Essential Graphics", "Text to Speech", "Libraries", "Task Manager", "Plan Review", "Creative Projects", "Intelligent Canvas", "Creative Skill Library", "Recipes", "Sound Effects", "Spectrogram", "Production Board", "Object View", "Review Notes", "Music Score", "Humanizer", "Spatial Analysis", "3D Reconstruction"}
         for a, p in zip(panels, PANELS, strict=True):
             assert a.isEnabled() == (p.title in have), p.title
             if p.shortcut and a.isEnabled():
@@ -7719,6 +7773,17 @@ def test_menu_dialogs_as_egui(app):
     assert general["titleSafe"] == [15.0, 20.0] and general["audioDisplay"] == "milliseconds" and general["renderer"] == "R1"
     assert scratch["videoPreviews"] is None
     assert wait_until(app, lambda: closed(d), 5000)
+    # the safe area preset: ST 2046-1 sets the title margins 10 % and the action margins 7 % (it starts as Custom)
+    d = MenuDialog(None, state, run)
+    d.show()
+    preset = child(d, "projectSettings.safePreset", QtWidgets.QComboBox)
+    assert preset.currentData() == "custom"
+    preset.setCurrentIndex(preset.findData("st2046"))
+    preset.activated.emit(preset.currentIndex())
+    assert child(d, "projectSettings.actionSafe.vertical", QtWidgets.QDoubleSpinBox).value() == 7.0
+    child(d, "projectSettings.ok", QtWidgets.QPushButton).click()
+    assert sent[-2][1]["titleSafe"] == [10.0, 10.0] and sent[-2][1]["actionSafe"] == [7.0, 7.0]
+    assert wait_until(app, lambda: closed(d), 5000)
     n = len(sent)
     d = MenuDialog(None, state, run)
     d.set_tab("ingest")
@@ -9565,6 +9630,7 @@ def test_real_engine_export_video_and_audio_rows_as_egui(app, tmp_path: Path):
         rows.gpu.setChecked(not rows.gpu.isChecked())
         rows.max_depth.setChecked(True)
         rows.max_quality.setChecked(True)
+        rows.dither.setChecked(True)
         assert not rows.field_order.model().item(1).isEnabled(), "progressive frames only"
         assert rows.field_order.currentText() == "Progressive" and rows.field_order.currentData() == "progressive"
         pick(dlg.bitrate_mode, "vbr2Pass")
@@ -9574,6 +9640,7 @@ def test_real_engine_export_video_and_audio_rows_as_egui(app, tmp_path: Path):
         assert s["frameRate"] == {"num": 25, "den": 1} and s["pixelAspect"] == [4, 3]
         assert (s["h264Profile"], s["h264Level"], s["maxBitrateKbps"]) == ("main", 41, 20_000)
         assert s["renderAtMaxDepth"] is True and s["maxRenderQuality"] is True and s["gpuRendering"] in ("auto", "off")
+        assert s["dither"] is True
         pick(dlg.bitrate_mode, "crf")
         assert shown(rows.crf) and not shown(rows.max_bitrate)
         rows.crf.setValue(30)
@@ -10421,12 +10488,12 @@ def test_program_monitor_controls_as_egui(app, tmp_path: Path, monkeypatch):
         # the wrench menu, as egui's
         mon._fill_wrench_menu()
         names = {a.objectName() for a in mon.wrench.menu().actions()}
-        assert {"program.settings.display.composite", "program.settings.safeMargins", "program.settings.showTransport", "program.settings.loop"} <= names
+        assert {"program.settings.display.composite", "program.settings.safeMargins", "program.settings.st2046SafeAreas", "program.settings.rp20462ProtectedAspect", "program.settings.showTransport", "program.settings.loop"} <= names
         # the View menu acts on the focused monitor
         view_menu = next(a.menu() for a in win.menuBar().actions() if a.menu() and a.menu().objectName() == "menu.View")
         titles = [a.text() for a in view_menu.actions()]
-        assert "Playback Resolution" in titles and "Magnification" in titles and "Safe Margins" in titles
-        # the transport row: Loop and the edit point buttons only from the Button Editor
+        assert "Playback Resolution" in titles and "Magnification" in titles and "Safe Margins" in titles and "ST 2046-1 Safe Areas" in titles
+        # the transport row: egui's buttons, Loop only from the Button Editor
         shown = [d.command for d in mon.transport.shown()]
         optional = {"playback.loop", "playhead.prevEdit", "playhead.nextEdit"}
         assert shown == [d.command for d in PROGRAM_BUTTONS if d.command not in optional]
@@ -10767,6 +10834,14 @@ def test_audio_track_mixer(app, tmp_path: Path, monkeypatch):
             QtTest.QTest.mouseMove(pan, QtCore.QPoint(x, y))
         QtTest.QTest.mouseRelease(pan, Qt.MouseButton.LeftButton, Qt.KeyboardModifier.NoModifier, QtCore.QPoint(45, y))
         assert wait_until(app, lambda: abs(strip("A1")["pan"] - 25) < 0.01, 10_000), strip("A1")["pan"]
+        # Esc takes a running drag back (CFA4-BUI-ADAPTATION-001 N2)
+        QtTest.QTest.mousePress(pan, Qt.MouseButton.LeftButton, Qt.KeyboardModifier.NoModifier, QtCore.QPoint(20, y))
+        for x in (35, 50):
+            QtTest.QTest.mouseMove(pan, QtCore.QPoint(x, y))
+        assert wait_until(app, lambda: strip("A1")["pan"] > 40, 10_000), strip("A1")["pan"]
+        QtTest.QTest.keyClick(pan, Qt.Key.Key_Escape)
+        QtTest.QTest.mouseRelease(pan, Qt.MouseButton.LeftButton, Qt.KeyboardModifier.NoModifier, QtCore.QPoint(50, y))
+        assert wait_until(app, lambda: abs(strip("A1")["pan"] - 25) < 0.01, 10_000), strip("A1")["pan"]
         # routed to a 5.1 submix: egui's 5.1 panner (puck, double-click front centre, Center, LFE)
         win.execute("mixer.addSubmix", {"name": "Surround", "channels": "5.1"})
         assert wait_until(app, lambda: any(s.get("kind") == "submix" for s in mixer.strips_data), 10_000)
@@ -10992,15 +11067,15 @@ def test_lumetri_color(app, tmp_path: Path):
         win.execute("timeline.select", {"clips": [clip["clip"]]})
         assert wait_until(app, lambda: lc.clip_id == clip["clip"] and lc.add_button.isVisible(), 20_000), lc.data
         lc.add_button.click()
-        assert wait_until(app, lambda: lc.effect is not None and lc.scroll.isVisible(), 20_000), lc.data
+        assert wait_until(app, lambda: lc.effect is not None and lc.scroll_area.isVisible(), 20_000), lc.data
         assert lc.bodies["Basic Correction"].isVisible() and not lc.bodies["Curves"].isVisible()
         assert not lc.sliders["hdr_white"].isVisible(), "HDR rows only in an HDR sequence"
 
         # a slider drag is one undo step
-        assert wait_until(app, lambda: history()[-1:] == ["Apply Lumetri Color"], 10_000), history()
+        assert wait_until(app, lambda: history()[-1:] == ["Apply Color Grading"], 10_000), history()
         steps = len(history())
         s = lc.sliders["exposure"]
-        lc.scroll.ensureWidgetVisible(s)
+        lc.scroll_area.ensureWidgetVisible(s)
         app.processEvents()
         t = s.track()
         y = int(t.center().y())
@@ -11035,7 +11110,7 @@ def test_lumetri_color(app, tmp_path: Path):
         assert wait_until(app, lambda: value("look") == 1, 10_000)
         assert lc.headers["HSL Secondary"].on is False
         head = lc.headers["HSL Secondary"]
-        lc.scroll.ensureWidgetVisible(head)
+        lc.scroll_area.ensureWidgetVisible(head)
         mouse.mouseClick(head, Qt.MouseButton.LeftButton, Qt.KeyboardModifier.NoModifier, head.switch_rect().center().toPoint())
         assert wait_until(app, lambda: value("hsl_on") is True and lc.headers["HSL Secondary"].on, 10_000)
 
@@ -11044,7 +11119,7 @@ def test_lumetri_color(app, tmp_path: Path):
         mouse.mouseClick(curves, Qt.MouseButton.LeftButton, Qt.KeyboardModifier.NoModifier, QtCore.QPoint(40, 20))
         assert lc.bodies["Curves"].isVisible()
         ed = lc.rgb_curve
-        lc.scroll.ensureWidgetVisible(ed)
+        lc.scroll_area.ensureWidgetVisible(ed)
         app.processEvents()
         a = ed.area()
         at = QtCore.QPoint(int(a.left() + a.width() * 0.5), int(a.bottom() - a.height() * 0.75))
@@ -11059,7 +11134,7 @@ def test_lumetri_color(app, tmp_path: Path):
         # Color Wheels: drag the midtones puck
         mouse.mouseClick(lc.headers["Color Wheels & Match"], Qt.MouseButton.LeftButton, Qt.KeyboardModifier.NoModifier, QtCore.QPoint(40, 20))
         wheel = next(w for w in lc.wheels if w.pid == "wheel_midtones")
-        lc.scroll.ensureWidgetVisible(wheel)
+        lc.scroll_area.ensureWidgetVisible(wheel)
         app.processEvents()
         c, _ro, r_in, _track = wheel.geometry_()
         mouse.mouseClick(wheel, Qt.MouseButton.LeftButton, Qt.KeyboardModifier.NoModifier, QtCore.QPoint(int(c.x() + r_in / 2), int(c.y())))
@@ -11240,12 +11315,57 @@ def test_text_panel(app, tmp_path: Path):
         assert wait_until(app, lambda: captions()[0].get("editLock") is True, 10_000), captions()
         table.item(0, 8).setCheckState(QtCore.Qt.CheckState.Unchecked)
         assert wait_until(app, lambda: captions()[0].get("editLock") is False, 10_000), captions()
+        # F3.2: the notes of the last import / export are shown, not dropped (AC-02); ASS is a format
+        from cfa4_qt.dialogs import CAPTION_FORMATS, caption_format
+
+        assert ("ass", "Advanced SubStation Alpha (ASS)") in CAPTION_FORMATS and caption_format("ssa") == "ass"
+        rep = tp.captions.report
+        tp.captions.set_report("captions.export", {"losses": ["Bold is not kept in SRT", "Layer 2 dropped"]})
+        assert not rep.isHidden() and "Export notes (2)" in rep.text() and "• Layer 2 dropped" in rep.text()
+        tp.captions.set_report("captions.import", {"warnings": ["event 3 overlaps event 2; cut"]})
+        assert "Import notes (1)" in rep.text() and "Export notes" not in rep.text()
+        tp.captions.set_report("captions.import", {"warnings": []})
+        assert rep.isHidden() and rep.text() == ""
+        # F3.3: the style editor window adds, edits, renames, applies and deletes named styles
+        def styles() -> list[dict]:
+            return tp.captions.track().get("namedStyles") or []
+
+        tp.captions.styles.click()
+        sd = tp.captions.styles_dialog
+        assert sd is not None and sd.isVisible()
+        sd.add.click()
+        assert wait_until(app, lambda: [s.get("name") for s in styles()] == ["Style"], 10_000), styles()
+        assert wait_until(app, lambda: sd.listing.count() == 1 and sd.size_box.isEnabled(), 10_000)
+        sd.size_box.setValue(31.5)
+        assert wait_until(app, lambda: styles()[0].get("size") == 31.5, 10_000), styles()
+        sd.margin.setValue(12)
+        assert wait_until(app, lambda: abs(styles()[0].get("margin") - 0.12) < 1e-6, 10_000), styles()
+        sd.align.setCurrentIndex(0)
+        sd.align.activated.emit(0)
+        assert wait_until(app, lambda: styles()[0].get("align") == "left", 10_000), styles()
+        sd.name.setText("Sign")
+        sd.name.editingFinished.emit()
+        assert wait_until(app, lambda: [s.get("name") for s in styles()] == ["Sign"], 10_000), styles()
+        table.selectRow(0)
+        assert wait_until(app, lambda: sd.assign.isEnabled(), 10_000)
+        sd.assign.click()
+        assert wait_until(app, lambda: captions()[0].get("style") == "Sign" and table.item(0, 5).text() == "Sign", 10_000), captions()
+        sd.duplicate.click()
+        assert wait_until(app, lambda: [s.get("name") for s in styles()] == ["Sign", "Sign 2"], 10_000), styles()
+        assert styles()[1].get("size") == 31.5, "a copy keeps the values"
+        sd.listing.setCurrentRow(0)
+        sd.delete.click()
+        assert wait_until(app, lambda: [s.get("name") for s in styles()] == ["Sign 2"] and captions()[0].get("style") is None, 10_000), styles()
+        sd.close()
         tp.captions.search.setText("nothing like it")
         assert tp.captions.table.rowCount() == 0 and tp.captions.note.text() == "No matching captions."
         tp.captions.search.clear()
         # upstream #3042: the list follows the playhead, bringing the caption it reaches into view
+        # one at a time: F3.4 sends the revision the window last showed, so a burst that does not wait
+        # for each reply is (rightly) refused as a stale edit
         for i in range(40):
             win.execute("captions.add", {"text": f"line {i}", "time": TICKS_PER_SECOND * (30 + 2 * i), "durationSeconds": 1})
+            assert wait_until(app, lambda n=i: tp.captions.table.rowCount() == 2 + n, 10_000), (i, tp.captions.table.rowCount())
         assert wait_until(app, lambda: tp.captions.table.rowCount() == 41, 20_000), tp.captions.table.rowCount()
         table = tp.captions.table
         table.verticalScrollBar().setValue(0)
@@ -13412,7 +13532,7 @@ def _credits_people():
 
 
 def test_credits_sort_and_names_as_egui():
-    """crates/ui-egui/src/credits.rs's tests, on the Qt GUI's credits."""
+    """The former egui credits tests, on the Qt GUI's credits."""
     from cfa4_qt.credits import Contributor, day, group, signed, sorted_contributors
 
     p = Contributor("bob", "Bobby", None)
@@ -15496,6 +15616,52 @@ def test_real_engine_credits_save_and_refresh(app, tmp_path: Path):
         win.close()
 
 
+def test_credits_write_back_window_shows_the_rows_and_sends_the_choices(app):
+    """C22c: the Refresh window the other way: the rows the edits would change, ticked one by
+    one, what stays on the pages only, and on request the spreadsheet file too."""
+    from cfa4_qt.panels.credits_refresh import CreditsRefreshDialog
+
+    calls: list[tuple[str, dict]] = []
+
+    class Engine:
+        def execute(self, cid, params, on_reply=None, on_error=None):
+            calls.append((cid, dict(params)))
+            if "accept" in params:
+                on_reply({"accepted": len(params["accept"]), "file": "/x/credits-cfa4.csv", "clips": [{"clip": 9}]}, None)
+            else:
+                on_reply(
+                    {
+                        "clip": 7,
+                        "source": "/x/credits.xlsx",
+                        "changes": [
+                            {"id": 0, "kind": "changed", "oldRows": [4, 4], "newRows": [4, 4], "before": [["Cast", "Ann"]], "after": [["Szereplők", "Ann"]]},
+                            {"id": 1, "kind": "changed", "oldRows": [6, 6], "newRows": [6, 6], "before": [["Crew", "Bo"]], "after": [["Stáb", "Bo"]]},
+                        ],
+                        "written": [{"text": "Szereplők"}, {"text": "Stáb"}],
+                        "unresolved": [{"text": "Ann\nBob\nCyd"}],
+                    },
+                    None,
+                )
+
+    dlg = CreditsRefreshDialog(Engine(), None, write_back=True)
+    try:
+        dlg.open_for(5)
+        assert calls[0] == ("graphics.credits.writeBack", {"clip": 5})
+        assert dlg.objectName() == "dialog.creditsWriteBack"
+        assert dlg.changes.rowCount() == 2 and "Szereplők" in dlg.changes.item(0, 3).text()
+        assert "2" in dlg.heading.text() and "Cyd" in dlg.manual.text()
+        assert dlg.to_source.isVisibleTo(dlg) and not dlg.keep_manual.isVisibleTo(dlg)
+        # only the second row, into the file too
+        dlg.changes.cellWidget(0, 0).findChild(QtWidgets.QCheckBox).setChecked(False)
+        dlg.to_source.setChecked(True)
+        dlg.apply()
+        assert calls[1] == ("graphics.credits.writeBack", {"clip": 7, "accept": [1], "toSource": True})
+        # after writing, it compares again for the new pages
+        assert calls[2] == ("graphics.credits.writeBack", {"clip": 9})
+    finally:
+        dlg.close()
+
+
 def test_credits_issue_text_is_worded_from_code_and_values():
     from cfa4_qt.panels.credits import ISSUE_TEXT, issue_text
 
@@ -15945,6 +16111,53 @@ def test_real_engine_media_files_from_the_command_line_are_imported(app, tmp_pat
         assert wait_until(app, lambda: {"first.wav", "second.wav"} <= names(), 60_000), names()
         # into the launch project (here the demo), not instead of it
         assert len(names()) > 2
+    finally:
+        win._quit_confirmed = True
+        win.close()
+        engine.stop()
+
+
+@pytest.mark.skipif(REAL is None, reason="Rust engine not built (cargo build -p cfa4-cli)")
+def test_real_engine_credits_app_works_without_a_project(app, tmp_path: Path):
+    """C23b: ``cfa4-qt --credits`` without a project: the Credits workspace on its own, the
+    editor hidden; a spreadsheet, saved as a credits file, opened again, exported through a
+    scratch project; closing the window quits."""
+    from cfa4_qt.main_window import MainWindow
+
+    sheet = tmp_path / "credits.csv"
+    sheet.write_text("Head,Body\nDirected by,Jordan Lee\n", encoding="utf-8")
+    settings = QtCore.QSettings(str(tmp_path / "s.ini"), QtCore.QSettings.Format.IniFormat)
+    engine = EngineClient(REAL, ["--data-dir", str(tmp_path / "data")])
+    win = MainWindow(engine, settings)
+    engine.start()
+    try:
+        assert wait_until(app, lambda: "graphics.credits.save" in win.registry.commands, 60_000)
+        win.enter_credits_app(None)
+        dlg = win.credits_dialog
+        assert dlg is not None and dlg.isVisible() and dlg.standalone and dlg.full_view
+        assert not win.isVisible()
+        assert dlg.windowTitle() == "CFA4 Credits"
+        assert dlg.export_button.isVisibleTo(dlg) and not dlg.import_button.isVisibleTo(dlg)
+        assert not dlg.view_button.isVisibleTo(dlg) and not any(b.isVisibleTo(dlg) for b in dlg.tools)
+        dlg.path.setText(str(sheet))
+        assert wait_until(app, lambda: dlg.pages.rowCount() == 1 and dlg.save_button.isEnabled(), 30_000), dlg.status.text()
+        saved = tmp_path / "film.cfa4credits"
+        dlg.save_to(str(saved))
+        assert wait_until(app, saved.is_file, 20_000), dlg.status.text()
+        # opened again, as from the file manager
+        dlg.path.setText("")
+        assert wait_until(app, lambda: dlg.pages.rowCount() == 0, 20_000)
+        win.enter_credits_app(str(saved))
+        assert wait_until(app, lambda: dlg.pages.rowCount() == 1 and dlg.path.text() == str(saved), 30_000), dlg.status.text()
+        assert dlg.isVisible() and not win.isVisible()
+        # export: the editor's export window, for a scratch project that is not a file
+        win.export_from_credits_app()
+        assert wait_until(app, lambda: win.export_dialog is not None and win.export_dialog.isVisible(), 30_000), dlg.status.text()
+        assert not (win.project or {}).get("path") and not win.isVisible()
+        win.export_dialog.close()
+        # closing the credits window quits CFA4
+        dlg.close()
+        assert wait_until(app, lambda: win._quit_confirmed, 10_000)
     finally:
         win._quit_confirmed = True
         win.close()
@@ -16653,6 +16866,75 @@ def test_dcp_validation_window_runs_shows_and_saves(app):
         dlg.close()
 
 
+def test_dcp_validation_window_sends_kdms_and_shows_their_checks(app):
+    """DCP-33: the KDM and certificate choices go to ``dcp.validate``, the ``DCP.KDM.*`` results appear on the
+    Security tab by KDM file, and a finding that names a KDM jumps there."""
+    from cfa4_qt.panels.dcp_validation import KDM_LIMIT, DcpValidationDialog
+
+    class Engine:
+        running = True
+
+        def __init__(self):
+            self.sent = []
+
+        def execute(self, command, params=None, on_reply=None, on_error=None):
+            self.sent.append((command, dict(params or {}), on_reply, on_error))
+            return 0
+
+    engine = Engine()
+    dlg = DcpValidationDialog(engine)  # type: ignore[arg-type]
+    try:
+        assert dlg.kdm_button.objectName() == "dcpval.kdm"
+        assert dlg.certificate_button.objectName() == "dcpval.certificate"
+        assert not dlg.kdm_clear.isEnabled() and dlg.kdm_label.text()
+
+        # nothing chosen: the request has no KDM keys
+        dlg.folder.setText("/dcp/a")
+        dlg.run_check()
+        assert "kdm" not in engine.sent[-1][1] and "recipientCertificate" not in engine.sent[-1][1]
+
+        dlg.kdms = [f"/k/{i}.xml" for i in range(3)]
+        dlg.recipient_certificate = "/k/target.pem"
+        dlg._update_kdm_label()
+        assert "3" in dlg.kdm_label.text() and "target.pem" in dlg.kdm_label.text() and dlg.kdm_clear.isEnabled()
+        dlg.run_check()
+        params = engine.sent[-1][1]
+        assert params["kdm"] == dlg.kdms and params["recipientCertificate"] == "/k/target.pem"
+        assert KDM_LIMIT == 64
+
+        report = {
+            "verdict": "FAIL",
+            "profile": {"id": "kdm-delivery", "version": 1},
+            "findings": [
+                {"rule": "DCP.KDM.001", "status": "PASS", "message": "ok", "location": {"file": "0.xml"}},
+                {"rule": "DCP.KDM.003", "status": "FAIL", "message": "expired", "location": {"file": "0.xml"}},
+                {"rule": "DCP.KDM.007", "status": "SKIPPED", "message": "no KDM was given"},
+            ],
+        }
+        dlg._on_report({"report": report, "markdown": ""}, None)
+        dlg._on_package({"files": [], "compositions": []}, None)  # the package views follow the report
+        groups = [dlg.security.topLevelItem(i) for i in range(dlg.security.topLevelItemCount())]
+        group = next(g for g in groups if g.text(0) == "KDM checks")
+        assert [group.child(i).text(0) for i in range(group.childCount())] == ["0.xml", "All KDMs"]
+        first = group.child(0)
+        assert first.childCount() == 2 and first.child(0).text(0) == "DCP.KDM.001"  # in rule order
+        assert first.child(1).text(0) == "DCP.KDM.003" and first.child(1).child(0).text(0) == "expired"
+
+        # a finding that names the KDM file jumps to its node on the Security tab
+        row = next(r for r in range(dlg.findings.rowCount()) if dlg.findings.item(r, 1).text() == "DCP.KDM.003")
+        dlg.tabs.setCurrentIndex(0)
+        dlg._jump_to_finding(row)
+        assert dlg.tabs.currentWidget() is dlg.security and dlg.security.currentItem() is first
+
+        # clearing forgets both, and a new check starts without them
+        dlg._clear_kdms()
+        assert dlg.kdms == [] and dlg.recipient_certificate == "" and not dlg.kdm_clear.isEnabled()
+        dlg.run_check()
+        assert "kdm" not in engine.sent[-1][1]
+    finally:
+        dlg.close()
+
+
 def test_dcp_validation_window_translates_rule_titles_profiles_and_the_note(app):
     """DCP-28: the Rules tab has a Title column with the engine's English rule title translated into
     the interface language, the profile list shows the translated name, and the window says that
@@ -17058,6 +17340,7 @@ def test_export_hardware_options_follow_the_gpu_caps(app):
     dlg.deleteLater()
 
 
+@pytest.mark.skipif(REAL is None, reason="Rust engine not built (cargo build -p cfa4-cli)")
 def test_real_engine_review_notes_add_list_and_remove(app, tmp_path: Path):
     """CFA4-FINAL-PLAN F4 (W-1): the panel adds a note through the engine, lists it and removes it."""
     from cfa4_qt.main_window import MainWindow
@@ -17080,6 +17363,74 @@ def test_real_engine_review_notes_add_list_and_remove(app, tmp_path: Path):
         panel.list.setCurrentRow(0)
         panel.remove_button.click()
         assert wait_until(app, lambda: panel.list.count() == 0)
+    finally:
+        engine.stop()
+        win.close()
+
+
+def test_lumetri_shows_lut_warnings_and_asks_about_an_imported_lut(app, monkeypatch):
+    """A questionable LUT pairing is named under its row, and Browse… sends what the user said
+    about the file (CFA4-PROFESSIONAL-COLOR-SUITE-001 C0)."""
+    from cfa4_qt.panels import lumetri as lm
+
+    panel = lm.LumetriColorPanel()
+    sent: list = []
+    panel.send = lambda cmd, params=None: sent.append((cmd, params))  # type: ignore[method-assign]
+    state = {"clip": 7, "effect": 0, "params": {"input_lut": {"value": ""}}, "luts": {"input": [{"ref": "", "name": "None"}], "look": [], "spaces": [{"id": "rec709", "label": "Rec. 709"}]}}
+    panel.set_state({**state, "warnings": [{"slot": "input_lut", "code": "space_mismatch", "lutSpace": "Rec. 709", "signalSpace": "Rec. 2100 PQ"}]})
+    note = panel.lut_warnings["input_lut"]
+    assert not note.isHidden() and "Rec. 2100 PQ" in note.text() and panel.lut_warnings["look_lut"].isHidden()
+    panel.set_state(state)
+    assert note.isHidden()
+
+    def answer(dialog: QtWidgets.QDialog) -> int:
+        combo = dialog.findChild(QtWidgets.QComboBox, "lumetri.lutInfo.inputSpace")
+        combo.setCurrentIndex(combo.findData("rec709"))
+        return QtWidgets.QDialog.DialogCode.Accepted
+
+    monkeypatch.setattr(lm.QDialog, "exec", answer)
+    monkeypatch.setattr(lm.QFileDialog, "getOpenFileName", lambda *a, **k: ("/tmp/a.cube", ""))
+    combo = panel.combos["input_lut"]
+    panel._lut("input_lut", combo.findData("__browse__"))
+    monkeypatch.setattr(lm.QDialog, "exec", lambda _d: QtWidgets.QDialog.DialogCode.Rejected)
+    panel._lut("input_lut", combo.findData("__browse__"))  # cancelled: nothing is sent
+    assert sent == [("lumetri.setInputLut", {"clip": 7, "path": "/tmp/a.cube", "inputSpace": "rec709"})]
+
+
+@pytest.mark.skipif(REAL is None, reason="cfa4-cli is not built")
+def test_graphics_gradient_stops(app, tmp_path: Path):
+    """CFA4-BUI-ADAPTATION-001 C2: a gradient fill's stops are edited on a bar; a click adds one,
+    saved in ``gradient_stops``, and one undo takes it back."""
+    from cfa4_qt.interaction.gradient import GradientBar
+    from cfa4_qt.main_window import MainWindow
+
+    settings = QtCore.QSettings(str(tmp_path / "s.ini"), QtCore.QSettings.Format.IniFormat)
+    engine = EngineClient(REAL, ["--demo", "--data-dir", str(tmp_path / "data")])
+    win = MainWindow(engine, settings)
+    win.resize(1600, 1000)
+    win.show()
+    engine.start()
+    eg = win.essential_graphics
+    try:
+        assert wait_until(app, lambda: win.sequence is not None and len(win.registry.commands) > 100, 60_000)
+        win.docks["Essential Graphics"].raise_()
+        win.execute("graphics.newRectangle", {})
+        assert wait_until(app, lambda: eg.editor.clip is not None and eg.editor.data.get("kind") == "shape", 20_000), eg.editor.data
+        win.execute("graphics.set", {"props": {"fill": True, "fill_kind": 1}})
+
+        def bar() -> GradientBar | None:
+            return eg.findChild(GradientBar, "graphics.gradient.bar")
+
+        assert wait_until(app, lambda: bar() is not None and len(bar().stops) == 2, 10_000)
+        assert bar().stops[0] == [0.0, 1.0, 1.0, 1.0, 1.0] and bar().stops[1][0] == 1.0 and bar().stops[1][1] < 0.2, "the ends of the plain ramp"
+        eg.editor.scroll.ensureWidgetVisible(bar())
+        app.processEvents()
+        steps = win.history.list.count()
+        QtTest.QTest.mouseClick(bar(), QtCore.Qt.MouseButton.LeftButton, pos=QtCore.QPoint(bar().width() // 2, 8))
+        assert wait_until(app, lambda: len(eg.editor.param("gradient_stops") or []) == 3, 10_000), eg.editor.param("gradient_stops")
+        assert wait_until(app, lambda: win.history.list.count() == steps + 1, 10_000)
+        win.execute("edit.undo")
+        assert wait_until(app, lambda: not eg.editor.param("gradient_stops") and bar() is not None and len(bar().stops) == 2, 10_000)
     finally:
         engine.stop()
         win.close()

@@ -120,6 +120,7 @@ impl StreamDecoder {
         if n == 0 || !n.is_multiple_of(f2_5) {
             return Err(Error::InvalidArgument("concealment length must be a multiple of 2.5 ms"));
         }
+        // `n` sizes the output: a corrupt timestamp must not size an allocation
         if n > self.max_span() {
             return Err(Error::InvalidArgument("concealment length exceeds 120 ms"));
         }

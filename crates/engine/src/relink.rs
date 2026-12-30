@@ -246,7 +246,7 @@ pub fn check_candidate(s: &Session, item: ItemId, path: &str, o: &MatchOptions) 
     if c.problems.is_empty() {
         // opened as the item interprets it: a carrier played as its own channels is compared
         // (and relinked) as one (#323)
-        match s.media.open_file(path, &*s.services).map(|src| crate::media_pool::interpreted(m, src)) {
+        match s.media.open_item(m, path, &*s.services) {
             Ok(src) => {
                 let info = src.info().clone();
                 let fd = m.info.frame_rate().frame_duration();
@@ -371,9 +371,14 @@ fn apply(s: &mut Session, plans: Vec<Plan>, align_timecode: bool, proxies: Proxy
         ));
     }
     let rows: Vec<Value> = plans.iter().map(|p| json!({"item": p.item.0, "path": p.cand.path})).collect();
-    let carrier = |i: ItemId| s.project.item(i).and_then(|it| it.as_media()).is_some_and(|m| m.interpret.auro_as_carrier);
-    let sources: Vec<(ItemId, String, cfa4_media::SharedSource, bool)> =
-        plans.iter().filter_map(|p| p.cand.source.clone().map(|src| (p.item, p.cand.path.clone(), src, carrier(p.item)))).collect();
+    let key = |i: ItemId, path: &str| {
+        let mut m = s.project.item(i)?.as_media()?.clone();
+        m.media = MediaRef::File { path: path.to_string() };
+        m.offline = false;
+        Some(crate::media_pool::media_key(&m))
+    };
+    let sources: Vec<(ItemId, String, cfa4_media::SharedSource, String)> =
+        plans.iter().filter_map(|p| p.cand.source.clone().zip(key(p.item, &p.cand.path)).map(|(src, k)| (p.item, p.cand.path.clone(), src, k))).collect();
     s.edit(label, |proj, _| {
         for (p, (users, identity)) in plans.iter().zip(&script_sources) {
             let Some(m) = proj.item_mut(p.item).and_then(|i| i.as_media_mut()) else { continue };
@@ -422,8 +427,8 @@ fn apply(s: &mut Session, plans: Vec<Plan>, align_timecode: bool, proxies: Proxy
     for p in &plans {
         s.media.allow(&p.cand.path);
     }
-    for (item, path, src, carrier) in sources {
-        s.media.insert_file_as(item, &path, src, carrier);
+    for (item, path, src, key) in sources {
+        s.media.insert_file_keyed(item, &path, src, key);
     }
     let gone: Vec<ItemId> = plans.iter().map(|p| p.item).collect();
     s.offline.missing.retain(|i| !gone.contains(i));
@@ -491,12 +496,12 @@ pub fn relink(s: &mut Session, p: &Value) -> Result<Value> {
     if c.source.is_none() {
         // Forced past a failed check: the file was never opened for its properties, so do it now
         // and let the item take the new file's own info instead of keeping the old file's.
-        let Ok(src) = s.media.open_file(&path, &*s.services) else {
-            return Err(EngineError::Other(format!("{path} can't be opened")));
+        let opened = match s.project.item(item).and_then(|i| i.as_media()) {
+            Some(m) => s.media.open_item(m, &path, &*s.services),
+            None => s.media.open_file(&path, &*s.services),
         };
-        let src = match s.project.item(item).and_then(|i| i.as_media()) {
-            Some(m) => crate::media_pool::interpreted(m, src),
-            None => src,
+        let Ok(src) = opened else {
+            return Err(EngineError::Other(format!("{path} can't be opened")));
         };
         c.info = Some(src.info().clone());
         c.source = Some(src);

@@ -169,8 +169,8 @@ fn recover_quarantine_and_release_keep_the_reasons() {
     let r = result(s.execute("ingest.quarantine", json!({"id": id, "reason": "suspect tail"})).unwrap());
     assert_eq!(r["state"], "Quarantined");
     assert!(s.execute("ingest.recover", json!({"id": id})).is_err(), "a quarantined recording is not recovered directly");
-    assert!(s.execute("ingest.release", json!({"id": id})).is_err(), "release needs a reason too");
-    let r = result(s.execute("ingest.release", json!({"id": id, "reason": "checked by the editor"})).unwrap());
+    assert!(s.execute_human("ingest.release", json!({"id": id})).is_err(), "release needs a reason too");
+    let r = result(s.execute_human("ingest.release", json!({"id": id, "reason": "checked by the editor"})).unwrap());
     assert_eq!(r["state"], "Recoverable");
     assert_eq!(
         r["notes"],
@@ -220,4 +220,52 @@ fn state_commands_are_journaled_and_status_is_a_query() {
     }
     assert!(crate::commands::find("ingest.status").unwrap().meta().read_only);
     assert!(crate::commands::find("ingest.verify").unwrap().meta().read_only);
+}
+
+#[test]
+fn release_is_human_only_and_the_shared_entry_point_changes_nothing() {
+    let mut s = plain_session();
+    let id = start(&mut s, json!({"inject": {"failStop": true}}))["id"].as_u64().unwrap();
+    s.execute("ingest.stop", json!({"id": id})).unwrap();
+    s.execute("ingest.quarantine", json!({"id": id, "reason": "suspect tail"})).unwrap();
+
+    let err = s.execute("ingest.release", json!({"id": id, "reason": "an agent says so"})).unwrap_err();
+    assert!(matches!(err, crate::EngineError::HumanOnlyRefused(_)), "{err}");
+    let r = result(s.execute("ingest.status", json!({"id": id})).unwrap());
+    assert_eq!(r["state"], "Quarantined", "the refused call changed nothing");
+    let list = s.execute("command.list", json!({})).unwrap();
+    assert!(list.as_array().unwrap().iter().any(|c| c["id"] == "ingest.release" && c["humanOnly"] == true));
+
+    let r = result(s.execute_human("ingest.release", json!({"id": id, "reason": "checked by the editor"})).unwrap());
+    assert_eq!(r["state"], "Recoverable");
+}
+
+#[test]
+fn start_follows_the_growing_file_and_stop_lets_go_of_it() {
+    let mut s = plain_session();
+    assert!(s.growing.is_empty());
+    let r = start(&mut s, json!({"inject": {"frames": 10}}));
+    assert_eq!(r["ok"], true);
+    assert!(r["growing"].get("error").is_none(), "{r}");
+    assert!(!s.growing.is_empty(), "the file being written is followed through the recorder's extent");
+    let id = r["id"].as_u64().unwrap();
+    let r = result(s.execute("ingest.stop", json!({"id": id})).unwrap());
+    assert_eq!(r["ok"], true);
+    assert!(s.growing.is_empty(), "a finished file is read as the plain file");
+}
+
+#[test]
+fn a_failed_start_or_stop_never_leaves_a_file_followed() {
+    let mut s = plain_session();
+    let r = start(&mut s, json!({"inject": {"failStart": true}}));
+    assert_eq!(r["ok"], false);
+    assert!(s.growing.is_empty(), "a recording that never started follows nothing");
+
+    let r = start(&mut s, json!({"inject": {"failStop": true}}));
+    assert_eq!(r["ok"], true);
+    assert!(!s.growing.is_empty());
+    let id = r["id"].as_u64().unwrap();
+    let r = result(s.execute("ingest.stop", json!({"id": id})).unwrap());
+    assert_eq!(r["ok"], false, "the backend failed while closing");
+    assert!(s.growing.is_empty(), "the recording is Recoverable: nothing writes the file any more");
 }

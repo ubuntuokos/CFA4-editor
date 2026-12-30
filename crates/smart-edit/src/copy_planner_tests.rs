@@ -326,9 +326,8 @@ fn the_built_in_registry_runs_only_what_is_implemented() {
     assert!(p.blockers.iter().any(|b| b.contains("packet-copy")), "{:?}", p.blockers);
     let p = plan_smart_cut(&Registry::native(), &ix, &request(9, 21, CutMode::FrameAccurate), STRICT).unwrap();
     assert!(p.executable && p.plan.requires_confirmation(), "{:?}", p.blockers);
-    let p =
-        plan_smart_cut(&Registry::native(), &ix, &SmartCutRequest { output_container: Container::Matroska, ..request(9, 21, CutMode::FrameAccurate) }, STRICT)
-            .unwrap();
+    let p = plan_smart_cut(&Registry::native(), &ix, &SmartCutRequest { output_container: Container::WebM, ..request(9, 21, CutMode::FrameAccurate) }, STRICT)
+        .unwrap();
     assert!(!p.executable);
     assert!(p.blockers.iter().any(|b| b.contains("boundary re-encode")), "{:?}", p.blockers);
 }

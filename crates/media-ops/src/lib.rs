@@ -39,4 +39,8 @@ mod tests;
 #[cfg(test)]
 mod tests_denoise;
 #[cfg(test)]
+mod tests_f6;
+#[cfg(test)]
+mod tests_i18n;
+#[cfg(test)]
 mod tests_run;

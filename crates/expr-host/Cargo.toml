@@ -1,0 +1,19 @@
+[package]
+name = "cfa4-expr-host"
+description = "Confined worker for the CFA4 expression engine (CFA4-VFX-001 VFX-4): the host starts cfa4-expr-worker as a separate, sandboxed process with time, memory and output limits"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+cfa4-expr = { workspace = true }
+cfa4-sandbox = { workspace = true }
+cfa4-time = { workspace = true }
+serde = { workspace = true }
+# float_roundtrip: a number must cross the pipe bit for bit, or a frame would differ by one ULP from the in-process one
+serde_json = { workspace = true, features = ["float_roundtrip"] }
+thiserror = { workspace = true }

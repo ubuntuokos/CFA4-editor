@@ -38,21 +38,24 @@ use cfa4_frame::{Chroma, PixelData, VideoFrame};
 use cfa4_render::Blend;
 use cfa4_render::plan::{FramePlan, PlanLayer, PlanStep};
 
+pub mod assist;
 pub mod compressed;
 pub mod export_renderer;
 pub mod fx;
 pub mod lut;
 pub mod mask;
+pub mod multi;
 mod objmask;
 pub mod shared;
 pub mod transfer;
 mod transition;
 pub mod viewport3d;
+pub use assist::GpuAssist;
 pub use export_renderer::{AdapterSelector, ExportRenderer, register_adapter_selector, shared_adapter, shared_device};
 pub use lut::GpuLut;
 pub use mask::GpuMask;
 pub use objmask::GpuObjectMask;
-pub use viewport3d::Viewport3d;
+pub use viewport3d::{Orbit, Viewport3d};
 
 /// Output texture format: gamma-encoded RGBA8 (what egui expects of native textures); the resolve
 /// shader applies the sRGB encoding.

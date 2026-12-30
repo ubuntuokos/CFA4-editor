@@ -150,6 +150,13 @@ def path_params(
         return {"path": path} if path else {"__cancel__": True}
     if cid == "export.batchShots":  # the marker kind, the folder and whether the queue starts now
         return batch_shots_params(parent, command, project_path, given or {})
+    if cid == "captions.import":
+        patterns = " ".join(f"*.{e}" for e in CAPTION_IMPORT_EXTENSIONS)
+        filt = tr("Caption files") + f" ({patterns});;" + tr("All files") + " (*)"
+        path, _ = QFileDialog.getOpenFileName(parent, tr(command.label), locations.start_dir("import", project_path), filt)
+        if path:
+            locations.remember("import", path)
+        return {"path": path} if path else {"__cancel__": True}
     if cid.startswith("file.import") and "paths" in names:
         paths, _ = QFileDialog.getOpenFileNames(parent, tr(command.label), locations.start_dir("import", project_path), tr("All files") + " (*)")
         if paths:
@@ -233,14 +240,18 @@ CAPTION_FORMATS = (
     ("stl", "EBU STL"),
     ("ttml", "TTML (IMSC1)"),
     ("dfxp", "DFXP (TTML1)"),
+    ("smptett", "SMPTE-TT (ST 2052-1)"),
+    ("ass", "Advanced SubStation Alpha (ASS)"),
 )
+# what `captions.import` reads: the export formats plus SubStation's older .ssa (read as ASS)
+CAPTION_IMPORT_EXTENSIONS = ("srt", "vtt", "webvtt", "scc", "mcc", "stl", "ttml", "dfxp", "xml", "ass", "ssa")
 CAPTION_FORMAT_KEY = "captionExport/format"  # the format written last, offered next time
 
 
 def caption_format(name: Any) -> str | None:
     """The extension of the caption format ``name`` names (an extension or the engine's names)."""
     key = str(name or "").strip().lstrip(".").lower()
-    aliases = {"subrip": "srt", "webvtt": "vtt", "ebu": "stl", "ebu stl": "stl", "imsc1": "ttml", "xml": "ttml"}
+    aliases = {"subrip": "srt", "webvtt": "vtt", "ebu": "stl", "ebu stl": "stl", "imsc1": "ttml", "xml": "ttml", "smpte-tt": "smptett", "st2052": "smptett", "ssa": "ass", "substation alpha": "ass"}
     key = aliases.get(key, key)
     return key if any(key == ext for ext, _ in CAPTION_FORMATS) else None
 
@@ -371,6 +382,21 @@ class InterpretFootageDialog(QDialog):
         self.detected = QLabel(fmt("Media colour space (from file metadata): {detected}", detected="—"), self)
         self.detected.setObjectName("interpretFootage.detected")
         layout.addWidget(self.detected)
+        # camera recording metadata (CFA4-PROFESSIONAL-COLOR-SUITE-001 C3): offered only when every
+        # selected item carries the same suggestion; the button picks it, OK applies it
+        self.suggestion = QLabel(self)
+        self.suggestion.setObjectName("interpretFootage.suggestion")
+        self.suggestion.setWordWrap(True)
+        self.use_suggestion = QPushButton(tr("Use suggested colour space"), self)
+        self.use_suggestion.setObjectName("interpretFootage.useSuggestion")
+        self.use_suggestion.setAutoDefault(False)
+        self.use_suggestion.clicked.connect(lambda _c=False: self._select(self._suggested))
+        self.suggestion.setVisible(False)
+        self.use_suggestion.setVisible(False)
+        layout.addWidget(self.suggestion)
+        layout.addWidget(self.use_suggestion)
+        self._suggested: str | None = None
+        self._suggestions: list[tuple[str, str, str] | None] = []
         layout.addWidget(QLabel(tr("Override media colour space:"), self))
         self.group = QButtonGroup(self)
         self.choices: dict[str, QRadioButton] = {}
@@ -435,6 +461,7 @@ class InterpretFootageDialog(QDialog):
             if items:
                 engine.execute("media.colorInfo", {"item": items[0]}, on_reply=lambda r, _b: self._info(r))
                 for item in items:
+                    engine.execute("media.colorInfo", {"item": item}, on_reply=lambda r, _b: self._suggestion(r))
                     engine.execute("media.auroInfo", {"item": item}, on_reply=lambda r, _b: self._auro_info(r))
                     engine.execute("media.dnxInfo", {"item": item}, on_reply=lambda r, _b: self._dnx_info(r))
 
@@ -460,6 +487,23 @@ class InterpretFootageDialog(QDialog):
                                   detected=str(result.get("detectedLabel") or "—")))
         self._override = result.get("override") if isinstance(result.get("override"), str) else None
         self._select(self._override)
+
+    def _suggestion(self, result: Any) -> None:
+        found = result.get("suggestion") if isinstance(result, dict) else None
+        entry = None
+        if isinstance(found, dict) and isinstance(found.get("colorSpace"), str):
+            entry = (str(found["colorSpace"]), str(found.get("label") or found["colorSpace"]),
+                     str(found.get("source") or ""))
+        self._suggestions.append(entry)
+        first = self._suggestions[0]
+        show = (first is not None and len(self._suggestions) >= len(self.items)
+                and all(e == first for e in self._suggestions))
+        if show and first is not None:
+            self._suggested = first[0]
+            self.suggestion.setText(fmt("Camera metadata ({source}) suggests: {space}",
+                                        source=first[2], space=tr(first[1])))
+        self.suggestion.setVisible(show)
+        self.use_suggestion.setVisible(show)
 
     def _auro_info(self, result: Any) -> None:
         if not isinstance(result, dict) or result.get("carrier") is not True:

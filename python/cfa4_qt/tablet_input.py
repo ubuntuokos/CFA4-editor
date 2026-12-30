@@ -213,6 +213,10 @@ class PenTracker:
     def active(self) -> bool:
         return self._stroke is not None
 
+    def points(self) -> list[TabletSample]:
+        """The points of the stroke being drawn (empty between strokes), for a preview."""
+        return self._stroke.points if self._stroke is not None else []
+
     def _accepts(self, source: Source, synthetic: bool) -> bool:
         if source == "mouse" and synthetic:
             return False

@@ -60,7 +60,7 @@ def lufs_text(v: Any) -> str:
 
 def scale_font() -> QFont:
     f = QFont()
-    f.setPixelSize(SCALE_PX)
+    f.setPixelSize(scale.font_px(SCALE_PX))
     return f
 
 
@@ -68,13 +68,13 @@ def readout_font(mono: bool = False) -> QFont:
     f = QFont("monospace") if mono else QFont()
     if mono:
         f.setStyleHint(QFont.StyleHint.Monospace)
-    f.setPixelSize(READOUT_PX)
+    f.setPixelSize(scale.font_px(READOUT_PX))
     return f
 
 
 def foot_font(n: int) -> QFont:
     f = QFont()
-    f.setPixelSize(13 if n == 2 else SCALE_PX)
+    f.setPixelSize(scale.font_px(13 if n == 2 else SCALE_PX))
     return f
 
 

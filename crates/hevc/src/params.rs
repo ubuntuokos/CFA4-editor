@@ -839,7 +839,9 @@ impl Pps {
         let num_ref_idx_l0_default = r.read_ue()?.saturating_add(1);
         let num_ref_idx_l1_default = r.read_ue()?.saturating_add(1);
         ensure!(num_ref_idx_l0_default <= 15 && num_ref_idx_l1_default <= 15, "num_ref_idx_default_active out of range");
-        let init_qp = r.read_se()?.saturating_add(26);
+        let init_qp_minus26 = r.read_se()?;
+        ensure!((-74..=25).contains(&init_qp_minus26), "init_qp_minus26 out of range");
+        let init_qp = 26 + init_qp_minus26;
         let constrained_intra_pred = r.read_flag()?;
         let transform_skip = r.read_flag()?;
         let cu_qp_delta_enabled = r.read_flag()?;
@@ -1080,18 +1082,17 @@ mod tests {
     use super::*;
     use cfa4_bitstream::BitWriter;
 
-    /// Upstream #2780: a ue(v) near 2^32 must be refused, not wrap past the range check.
     #[test]
-    fn huge_rps_deltas_are_refused() {
-        for value in [i32::MAX as u32, u32::MAX - 1] {
+    fn huge_rps_values_are_errors_not_wrapped_to_valid_ones() {
+        for v in [0x7fff_ffff, u32::MAX - 1] {
             let mut w = BitWriter::new();
             w.write_ue(1); // num_negative_pics
             w.write_ue(0); // num_positive_pics
-            w.write_ue(value);
+            w.write_ue(v); // delta_poc_s0_minus1
             w.write_bit(true);
             w.rbsp_trailing();
-            let bytes = w.finish();
-            assert!(StRps::parse(&mut BitReader::new(&bytes), 0, &[], 1).is_err(), "{value}");
+            let b = w.finish();
+            assert!(StRps::parse(&mut BitReader::new(&b), 0, &[], 1).is_err(), "{v}");
         }
     }
 

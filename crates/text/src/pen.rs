@@ -87,6 +87,49 @@ pub fn stroke_polyline(points: &[(f32, f32)], width: f32) -> Path {
     path
 }
 
+/// An open stroke whose width changes along it (a pressure-sensitive pen): `points` are
+/// `(x, y, width)`. Each point is a disc of its own width and each segment a trapezoid between
+/// the two end discs, all unioned by the non-zero fill, so the stroke has round caps and joins and
+/// no gaps. With the same width at every point the result is exactly [`stroke_polyline`]'s.
+/// Points with a non-finite coordinate are dropped, a non-finite or negative width counts as 0
+/// (no disc at that point, the stroke tapers to nothing there); an empty input is an empty path.
+pub fn stroke_polyline_var(points: &[(f32, f32, f32)]) -> Path {
+    let mut path = Path::new();
+    let mut pts: Vec<(f32, f32, f32)> = Vec::with_capacity(points.len().min(MAX_POINTS));
+    for &(x, y, w) in points.iter().filter(|p| p.0.is_finite() && p.1.is_finite()).take(MAX_POINTS) {
+        let w = if w.is_finite() && w > 0.0 { w } else { 0.0 };
+        if pts.last().is_none_or(|l| (l.0, l.1) != (x, y)) {
+            pts.push((x, y, w));
+        }
+    }
+    if pts.iter().all(|p| p.2 <= 0.0) {
+        return path;
+    }
+    for &(x, y, w) in &pts {
+        if w > 0.0 {
+            push_oriented(&mut path, disc((x, y), w / 2.0));
+        }
+    }
+    for q in pts.windows(2) {
+        let (a, b) = (q[0], q[1]);
+        if a.2 <= 0.0 && b.2 <= 0.0 {
+            continue;
+        }
+        let (dx, dy) = (b.0 - a.0, b.1 - a.1);
+        let l = dx.hypot(dy);
+        if l <= f32::EPSILON {
+            continue;
+        }
+        let (ux, uy) = (-dy / l, dx / l);
+        let (ra, rb) = (a.2 / 2.0, b.2 / 2.0);
+        push_oriented(
+            &mut path,
+            vec![(a.0 + ux * ra, a.1 + uy * ra), (b.0 + ux * rb, b.1 + uy * rb), (b.0 - ux * rb, b.1 - uy * rb), (a.0 - ux * ra, a.1 - uy * ra)],
+        );
+    }
+    path
+}
+
 /// Insert points so that no segment is longer than `max_step` (so the wobble can follow the
 /// line). Returns at most [`MAX_POINTS`] points; a non-positive `max_step` returns the cleaned
 /// polyline unchanged.
@@ -302,5 +345,38 @@ mod tests {
         assert!(hatch(8, 8, 0.0, 0.0, 0.0).a.iter().all(|&v| v == 0.0));
         assert!(hatch(8, 8, f32::NAN, 0.0, 0.0).a.iter().all(|&v| v == 0.0));
         assert!(hatch(0, 5, 1.0, 0.0, 0.0).a.is_empty());
+    }
+}
+
+#[cfg(test)]
+mod var_tests {
+    use super::*;
+    use crate::raster::fill;
+
+    #[test]
+    fn constant_width_equals_the_plain_stroke() {
+        let pts = [(5.0f32, 5.0f32), (30.0, 12.0), (10.0, 30.0), (10.0, 30.0), (22.0, 35.0)];
+        let var: Vec<(f32, f32, f32)> = pts.iter().map(|&(x, y)| (x, y, 5.0)).collect();
+        assert_eq!(stroke_polyline_var(&var).contours, stroke_polyline(&pts, 5.0).contours);
+    }
+
+    #[test]
+    fn width_follows_the_points_with_round_ends_and_no_gap() {
+        // 4 -> 12 wide over 40 units along y = 20
+        let m = fill(&stroke_polyline_var(&[(10.0, 20.0, 4.0), (50.0, 20.0, 12.0)]), 70, 40, 0.0, 0.0);
+        assert!(m.get(11, 21) > 0.99 && m.get(11, 23) < 0.01, "thin end: radius 2");
+        assert!(m.get(49, 24) > 0.99 && m.get(49, 27) < 0.01, "thick end: radius 6");
+        assert!(m.get(30, 20) > 0.99 && (24..=41).all(|x| m.get(x, 20) > 0.99), "continuous");
+        assert!(m.get(54, 20) > 0.99 && m.get(58, 20) < 0.01, "round cap of the thick end");
+    }
+
+    #[test]
+    fn hostile_input_is_an_empty_or_bounded_path() {
+        assert!(stroke_polyline_var(&[]).contours.is_empty());
+        assert!(stroke_polyline_var(&[(f32::NAN, 1.0, 3.0), (1.0, f32::INFINITY, 3.0)]).contours.is_empty());
+        assert!(stroke_polyline_var(&[(1.0, 1.0, 0.0), (5.0, 5.0, -2.0), (9.0, 9.0, f32::NAN)]).contours.is_empty());
+        assert!(!stroke_polyline_var(&[(1.0, 1.0, 3.0)]).contours.is_empty(), "a single point is a dot");
+        let many: Vec<(f32, f32, f32)> = (0..(MAX_POINTS + 50)).map(|i| (i as f32, 0.0, 2.0)).collect();
+        assert!(stroke_polyline_var(&many).contours.len() <= 2 * MAX_POINTS);
     }
 }

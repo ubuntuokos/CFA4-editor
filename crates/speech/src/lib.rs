@@ -3,11 +3,11 @@
 //! - [`Transcriber`]: the trait every speech recogniser implements. It takes mono 16 kHz samples
 //!   and returns a [`Transcript`] whose words carry media-time bounds (`Tick`s; one 16 kHz sample
 //!   is exactly 15 876 000 ticks).
-//! - [`models`]: the catalogue of downloadable Whisper models (source URL pinned to a revision,
+//! - [`models`]: the catalogue of downloadable speech models (source URL pinned to a revision,
 //!   SHA-256, size, licence), where they live in the per-user data directory, and (feature
 //!   `download`) the verified downloader. Weights are **never** bundled or committed.
-//! - [`whisper`] (feature `whisper`): Whisper inference in pure Rust on candle, with timestamp
-//!   decoding, language detection and word-level timestamps from cross-attention alignment (DTW).
+//! - The model inference (Whisper, Silero VAD) is not here: it runs in the AI worker process of
+//!   CFA4-AI_modules (AI-MOVE phase 4); `cfa4-ai-workers` is the client.
 //! - [`diarize`]: speaker labelling by clustering per-chunk MFCC statistics (classical, no model).
 //! - [`mel`]: the log-mel front end shared by Whisper and diarization.
 //! - [`vad`]: energy-based tightening of word bounds (keeps pauses out of words).
@@ -22,8 +22,6 @@ pub mod mel;
 pub mod models;
 pub mod prefilter;
 pub mod vad;
-#[cfg(feature = "whisper")]
-pub mod whisper;
 
 use cfa4_project::Transcript;
 use cfa4_time::{TICKS_PER_SECOND, Tick};
@@ -135,27 +133,6 @@ impl Transcriber for FixedTranscriber {
         progress(1.0, "Done");
         Ok(t)
     }
-}
-
-/// Load the transcriber for catalogue model `id` from `models_dir` (feature `whisper`).
-pub fn load(models_dir: &std::path::Path, id: &str) -> Result<std::sync::Arc<dyn Transcriber>, SpeechError> {
-    let m = models::find(id).ok_or_else(|| SpeechError::UnknownModel(id.into()))?;
-    if !models::installed(models_dir, m) {
-        return Err(SpeechError::NotInstalled(id.into()));
-    }
-    #[cfg(feature = "whisper")]
-    {
-        Ok(std::sync::Arc::new(whisper::Whisper::load(&models::model_dir(models_dir, m), m.id)?))
-    }
-    #[cfg(not(feature = "whisper"))]
-    {
-        Err(SpeechError::Unavailable("built without the `whisper` feature".into()))
-    }
-}
-
-/// Whether this build can run speech models.
-pub const fn available() -> bool {
-    cfg!(feature = "whisper")
 }
 
 /// Mix a multi-channel buffer down to mono.

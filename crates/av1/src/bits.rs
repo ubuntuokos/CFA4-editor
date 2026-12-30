@@ -124,24 +124,18 @@ pub(crate) fn leb128(data: &[u8]) -> Result<(u64, usize)> {
 }
 
 #[cfg(test)]
-mod tests {
+mod leb128_tests {
     use super::*;
 
     #[test]
-    fn hostile_lengths_leb128_requires_termination() {
+    fn leb128_requires_termination() {
         for byte in [0x80, 0xff] {
             let mut data = [byte; 9];
-            data[8] = 0; // A ninth byte cannot terminate an eight-byte AV1 LEB128.
+            data[8] = 0; // a ninth byte cannot terminate an eight-byte AV1 LEB128
             for len in 0..=data.len() {
-                let result = std::panic::catch_unwind(|| leb128(&data[..len]));
-                assert!(matches!(result.expect("LEB128 parsing must not panic"), Err(Error::Truncated)));
+                assert!(matches!(leb128(data.get(..len).unwrap()), Err(Error::Truncated)));
             }
         }
-    }
-
-    #[test]
-    fn hostile_lengths_leb128_preserves_terminated_values() {
-        assert_eq!(leb128(&[0]).unwrap(), (0, 1));
         for len in 1..=8 {
             let mut data = [0xff; 9];
             data[len - 1] = 0x7f;

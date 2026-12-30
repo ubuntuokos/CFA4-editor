@@ -18,6 +18,7 @@
 
 pub mod components;
 pub mod deck_rule;
+pub mod postgres;
 pub mod secret_vault;
 pub mod state;
 pub mod sys;
@@ -45,6 +46,7 @@ pub fn program(name: &str) -> Option<&'static str> {
         "apt-get" => Some("/usr/bin/apt-get"),
         "udevadm" => Some("/usr/bin/udevadm"),
         "systemctl" => Some("/usr/bin/systemctl"),
+        "cfa4-db-setup" => Some(postgres::DB_SETUP),
         _ => None,
     }
 }
@@ -54,9 +56,13 @@ pub fn allowed(argv: &[String]) -> bool {
     let a: Vec<&str> = argv.iter().map(String::as_str).collect();
     match a.as_slice() {
         ["gpasswd", "-a" | "-d", user, group] => sys::valid_name(user) && GROUPS.contains(group),
-        ["apt-get", "install", "-y", "--no-install-recommends", pkgs @ ..] | ["apt-get", "remove", "-y", pkgs @ ..] => {
-            !pkgs.is_empty() && pkgs.iter().all(|p| PACKAGES.contains(p))
+        // the PostgreSQL component may install `postgresql` and `postgresql-<N>-pgvector` (N >= 18), never remove them
+        ["apt-get", "install", "-y", "--no-install-recommends", pkgs @ ..] => {
+            !pkgs.is_empty() && pkgs.iter().all(|p| PACKAGES.contains(p) || postgres::package_allowed(p))
         }
+        ["apt-get", "remove", "-y", pkgs @ ..] => !pkgs.is_empty() && pkgs.iter().all(|p| PACKAGES.contains(p)),
+        // the PostgreSQL cluster setup, for the user who approved the plan (never root or postgres)
+        ["cfa4-db-setup", "--os-user", user] => sys::valid_name(user) && !matches!(*user, "root" | "postgres"),
         // the deck udev rule (AC-12): internal steps with a fixed file and content, and the reloads
         ["udev-rule", "install" | "remove"] => true,
         ["udevadm", "control", "--reload-rules"] | ["udevadm", "trigger", "--subsystem-match=hidraw", "--action=add"] => true,

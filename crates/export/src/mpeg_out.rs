@@ -299,7 +299,13 @@ pub(crate) fn bd_spec(
     };
     let video = cfa4_bluray::VideoSpec { coding: cfa4_bluray::VideoCoding::Mpeg2, format, rate, aspect };
     let chapters = chapters.iter().filter_map(|&c| i64::try_from(c).ok()).collect();
-    Ok(cfa4_bluray::BdSpec { video, audio, chapters })
+    let subtitles = if settings.bd_subtitles {
+        let l = settings.bd_subtitle_language.trim().as_bytes();
+        vec![cfa4_bluray::SubtitleSpec { language: <[u8; 3]>::try_from(l).unwrap_or(*b"und") }]
+    } else {
+        Vec::new()
+    };
+    Ok(cfa4_bluray::BdSpec { video, audio, subtitles, chapters })
 }
 
 enum Sink {
@@ -396,6 +402,7 @@ impl MpegMux {
         let mut stage = None;
         let mut bd_stage = None;
         let mut subtitle_streams = 0;
+        let mut bd_subtitles = false;
         let out = if container == Mpeg2Container::Bdmv {
             let spec = bd.ok_or_else(|| ExportError::Encode("internal: a Blu-ray export needs its spec".into()))?;
             if settings.sink.is_some() || settings.output_file.is_some() {
@@ -405,6 +412,7 @@ impl MpegMux {
             std::fs::create_dir_all(&dir).map_err(|e| ExportError::Io(format!("{}: {e}", settings.path)))?;
             let m2ts = dir.join(BD_STAGE);
             let out = Out::create_path(settings, &m2ts.to_string_lossy())?;
+            bd_subtitles = !spec.subtitles.is_empty();
             bd_stage = Some(BdStage { dir, m2ts, spec });
             out
         } else if container == Mpeg2Container::Dvd {
@@ -415,9 +423,10 @@ impl MpegMux {
             }
             let dir = std::path::PathBuf::from(&settings.path);
             std::fs::create_dir_all(&dir).map_err(|e| ExportError::Io(format!("{}: {e}", settings.path)))?;
-            let vob = dir.join(DVD_STAGE);
+            // a title of a multi-title disc has its own staging file and no menu of its own
+            let vob = dir.join(if settings.dvd_title > 0 { crate::dvd_titles::stage_name(settings.dvd_title) } else { DVD_STAGE.to_string() });
             let out = Out::create_path(settings, &vob.to_string_lossy())?;
-            let menus = settings.dvd_menu.as_ref().map(|m| crate::dvd_menu::build(m, &spec)).transpose()?;
+            let menus = if settings.dvd_title > 0 { None } else { settings.dvd_menu.as_ref().map(|m| crate::dvd_menu::build(m, &spec)).transpose()? };
             stage = Some(DvdStage { dir, vob, spec, menus });
             out
         } else {
@@ -430,6 +439,10 @@ impl MpegMux {
                 let mut streams = vec![MuxCodec::Mpeg2Video];
                 if matches!(audio, Some(MpegAudio::Ac3(_))) {
                     streams.push(MuxCodec::Ac3);
+                }
+                if bd_subtitles {
+                    subtitle_first = Some(streams.len());
+                    streams.push(MuxCodec::BdPresentationGraphics);
                 }
                 let mut mux = Muxer::new_bd(out, &streams, mux_rate.min(cfa4_mpegts::BD_MAX_MUX_RATE)).map_err(mux_err)?;
                 if let Some(b) = video.and_then(|v| VideoBuffers::mpeg2(v.profile_and_level, v.vbv_buffer_bits, v.bit_rate)) {
@@ -509,6 +522,15 @@ impl MpegMux {
         let (Some(stream), Sink::Mux(m)) = (self.subtitle_stream, &mut self.sink) else { return Ok(()) };
         for u in units {
             m.write(stream, &u.data, u.pts, Some(u.dts), true).map_err(mux_err)?;
+        }
+        Ok(())
+    }
+
+    /// Queue the Blu-ray subtitle segments (all of them: their times are known from the start).
+    pub(crate) fn write_bd_subtitles(&mut self, segments: &[cfa4_bluray::pgs::Segment]) -> Result<()> {
+        let (Some(stream), Sink::Mux(m)) = (self.subtitle_stream, &mut self.sink) else { return Ok(()) };
+        for s in segments {
+            m.write(stream, &s.data, s.pts, Some(s.dts), false).map_err(mux_err)?;
         }
         Ok(())
     }
@@ -669,6 +691,12 @@ impl MpegMux {
         let Some(stage) = stage else { return out.finish(settings) };
         let vob = stage.vob.to_string_lossy().into_owned();
         out.publish(&vob)?;
+        if settings.dvd_title > 0 {
+            // a title of a multi-title disc: the disc is written when all titles are staged
+            let bytes = std::fs::metadata(&stage.vob).map_err(|e| ExportError::Io(format!("{vob}: {e}")))?.len();
+            settings.dvd_collect.push(settings.dvd_title, crate::dvd_titles::StagedTitle { vob: stage.vob, spec: stage.spec });
+            return Ok(bytes);
+        }
         let authored = match &stage.menus {
             Some(menus) => cfa4_dvd::write_disc_with_menus(&stage.dir, &stage.vob, &stage.spec, menus).map(drop),
             None => cfa4_dvd::write_disc(&stage.dir, &stage.vob, &stage.spec).map(drop),

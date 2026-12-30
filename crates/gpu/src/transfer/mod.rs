@@ -15,6 +15,7 @@ use std::sync::atomic::{AtomicBool, Ordering};
 use std::time::Duration;
 
 pub use device::{DeviceIdent, TransferDevice, vulkan_adapters};
+pub(crate) use staging::read_back;
 pub use staging::{HostStaging, MAX_CHUNK_BYTES};
 
 /// Why a transfer did not happen or cannot be trusted. After any error the destination range is

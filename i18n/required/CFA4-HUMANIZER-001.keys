@@ -1,0 +1,76 @@
+# CFA4-HUMANIZER-001 H1a: the Humanizer panel's Text tab
+Accept
+Added: {kind} “{value}”
+Check rewrite
+Formal and informal address are mixed
+Humanizer
+Long sentences: {words} words on average
+Missing or changed: {kind} “{value}”
+No style hints
+Nothing protected changed
+Number
+Original
+Pasted text
+Protected content
+Quotation
+Rewrite
+Rewrite applied
+Stock phrase: “{phrase}”
+Style hints
+Term
+Text to Speech script
+Tidy up
+{count} sentences start with “{word}”
+# H2: the Voice tab
+Narration script
+Plan delivery
+Phrase
+Length scale
+Pause in milliseconds
+Pronunciations, one per line: written = spoken
+Target length (seconds)
+Fit length
+Save take
+Send to Text to Speech
+The length fits
+Tempo adjusted to the length
+A shorter text is needed
+A longer text is needed
+Length scale and pause must be numbers
+{verdict}: {seconds} seconds
+Saved take {n}
+Voice
+Listen
+# H3: the Checks tab
+Checks
+Check narration
+Check
+Result
+Explanation
+The sequence has no narration clips
+Narration {n}
+Passed
+Partly
+Differs
+Cannot be checked
+Captions and speech
+Speech length
+Protected content in the audio
+Character voice
+Audio and picture offset
+The voice gave no word times
+There are no captions over the narration
+The captions and the speech say different words
+A caption starts more than 200 ms from its speech
+The captions follow the speech
+The speech is within 5% of the target length
+The speech misses the target length by more than 5%
+No target length was given
+The narration audio has no transcript
+Some protected content was not recognised in the audio
+The protected content is recognised in the audio
+There are no character voice profiles
+Audio and picture offset needs a person to review it
+# the Kép tab placeholder
+Picture (lip sync)
+Lip sync is not available yet

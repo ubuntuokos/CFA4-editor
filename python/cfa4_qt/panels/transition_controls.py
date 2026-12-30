@@ -25,7 +25,6 @@ from PySide6.QtCore import QPointF, QRectF, Qt
 from PySide6.QtGui import QColor, QFont, QMouseEvent, QPainter, QPaintEvent, QPen, QPolygonF, QStandardItemModel
 from PySide6.QtWidgets import (
     QCheckBox,
-    QColorDialog,
     QComboBox,
     QFrame,
     QGridLayout,
@@ -41,6 +40,7 @@ from PySide6.QtWidgets import (
 
 from .. import theme
 from ..hot_number import HotSpin
+from ..interaction.color import get_color, next_color_gesture
 from ..i18n import N_, tr
 from ..timecode import TICKS_PER_SECOND, format_timecode
 from .effect_controls import (
@@ -320,8 +320,8 @@ class TransitionControls(QWidget):
         self._mask_gesture = 0
         self.left = QWidget(self)
         left = QVBoxLayout(self.left)
-        left.setContentsMargins(10, 6, 10, 6)
-        left.setSpacing(4)
+        left.setContentsMargins(scale.px(10), scale.px(6), scale.px(10), scale.px(6))
+        left.setSpacing(scale.px(4))
         self.title = QLabel(self.left)
         self.title.setObjectName("effectControls.transition.title")
         self.title.setStyleSheet(f"color: {theme.current().text_dim};")
@@ -342,7 +342,8 @@ class TransitionControls(QWidget):
         layout.addWidget(self.lane, 1)
         self.duration = DurationSpin(self)
         self.duration.setObjectName("effectControls.transition.duration")
-        self.duration.edited.connect(lambda v, begin: self.send({"frames": round(v), "merge": True, "begin": begin}))
+        self.duration.edited.connect(lambda v, begin: self.send({"frames": round(v), "merge": self.duration.merge, "begin": begin}))
+        self.duration.cancelled.connect(self.cancel_gesture)
         self.alignment = QComboBox(self)
         self.alignment.setObjectName("effectControls.transition.alignment")
         for key, label in ALIGNMENTS:
@@ -369,10 +370,15 @@ class TransitionControls(QWidget):
         if self.data is not None:
             self.panel.command.emit(command, {**params, "transition": self.data.get("transition")})
 
-    def _mask_edit(self, k: int, key: str, value: float, begin: bool) -> None:
+    def _mask_edit(self, k: int, key: str, value: float, begin: bool, spin: HotSpin) -> None:
         if begin:
             self._mask_gesture += 1
-        self.mask_cmd("masks.set", {"mask": k, key: value, "merge": f"transition-{key}-{k}-{self._mask_gesture}"})
+        merge = spin.merge if isinstance(spin.merge, str) else f"transition-{key}-{k}-{self._mask_gesture}"
+        self.mask_cmd("masks.set", {"mask": k, key: value, "merge": merge})
+
+    def cancel_gesture(self, key: str) -> None:
+        """Esc during a drag of a number: its edits are taken back."""
+        self.panel.command.emit("history.cancelGesture", {"key": key})
 
     def _mask_select(self, k: int) -> None:
         row = self.mask_rows.get(k)
@@ -428,8 +434,8 @@ class TransitionControls(QWidget):
         column = QWidget()
         grid = QGridLayout(column)
         grid.setContentsMargins(0, 0, 0, 0)
-        grid.setHorizontalSpacing(14)
-        grid.setVerticalSpacing(4)
+        grid.setHorizontalSpacing(scale.px(14))
+        grid.setVerticalSpacing(scale.px(4))
         row = 0
 
         def add(label: str, editor: QWidget) -> None:
@@ -464,7 +470,7 @@ class TransitionControls(QWidget):
         tools.setObjectName("effectControls.transition.maskTools")
         h = QHBoxLayout(tools)
         h.setContentsMargins(0, 0, 0, 0)
-        h.setSpacing(2)
+        h.setSpacing(scale.px(2))
         for text, kind, tip in (("◯", "ellipse", N_("Create ellipse mask")), ("▭", "rectangle", N_("Create 4-point polygon mask"))):
             b = QToolButton(tools)
             b.setObjectName(f"effectControls.transition.mask.{kind}")
@@ -483,7 +489,7 @@ class TransitionControls(QWidget):
         row.setObjectName(eid)
         h = QHBoxLayout(row)
         h.setContentsMargins(0, 0, 0, 0)
-        h.setSpacing(6)
+        h.setSpacing(scale.px(6))
         pick = QToolButton(row)
         pick.setObjectName(f"{eid}.select")
         pick.setText("⬚")
@@ -497,11 +503,13 @@ class TransitionControls(QWidget):
         feather = HotSpin(row, 0.0, 2000.0, 1, 0.5, "px")
         feather.setObjectName(f"{eid}.feather")
         feather.setToolTip(tr("Feather"))
-        feather.edited.connect(lambda v, begin: self._mask_edit(k, "feather", v, begin))
+        feather.edited.connect(lambda v, begin: self._mask_edit(k, "feather", v, begin, feather))
+        feather.cancelled.connect(self.cancel_gesture)
         expansion = HotSpin(row, -10000.0, 10000.0, 1, 0.5, "px")
         expansion.setObjectName(f"{eid}.expansion")
         expansion.setToolTip(tr("Expansion"))
-        expansion.edited.connect(lambda v, begin: self._mask_edit(k, "expansion", v, begin))
+        expansion.edited.connect(lambda v, begin: self._mask_edit(k, "expansion", v, begin, expansion))
+        expansion.cancelled.connect(self.cancel_gesture)
         delete = QToolButton(row)
         delete.setObjectName(f"{eid}.delete")
         delete.setText("✕")
@@ -540,10 +548,12 @@ class TransitionControls(QWidget):
             soft = (finite(p.get("softMax"), hi) - finite(p.get("softMin"), lo)) / 200
             unit = str(p.get("unit") or "")
             editor = number(lo, hi, max(0, min(6, as_int(p.get("decimals"), 1))), max(0.001, soft), unit, eid)
-            editor.edited.connect(lambda v, begin, pid=pid: self.send({"params": {pid: v}, "merge": True, "begin": begin}))
+            editor.edited.connect(lambda v, begin, pid=pid, s=editor: self.send({"params": {pid: v}, "merge": s.merge, "begin": begin}))
+            editor.cancelled.connect(self.cancel_gesture)
         elif kind == "angle":
             editor = number(-1e6, 1e6, 1, 0.5, "°", eid)
-            editor.edited.connect(lambda v, begin, pid=pid: self.send({"params": {pid: v}, "merge": True, "begin": begin}))
+            editor.edited.connect(lambda v, begin, pid=pid, s=editor: self.send({"params": {pid: v}, "merge": s.merge, "begin": begin}))
+            editor.cancelled.connect(self.cancel_gesture)
         elif kind == "bool":
             editor = QCheckBox(parent)
             editor.setObjectName(eid)
@@ -576,8 +586,9 @@ class TransitionControls(QWidget):
             h.addWidget(QLabel("y", editor))
             h.addWidget(ys)
             for spin in (xs, ys):
-                spin.edited.connect(lambda _v, begin, pid=pid, xs=xs, ys=ys: self.send(
-                    {"params": {pid: [xs.value(), ys.value()]}, "merge": True, "begin": begin}))
+                spin.edited.connect(lambda _v, begin, pid=pid, xs=xs, ys=ys, s=spin: self.send(
+                    {"params": {pid: [xs.value(), ys.value()]}, "merge": s.merge, "begin": begin}))
+                spin.cancelled.connect(self.cancel_gesture)
             editor.setObjectName(eid)
             self.params[pid] = (xs, ys)
             return editor
@@ -604,6 +615,7 @@ class TransitionControls(QWidget):
                 spin.set_value(fallback if c is None or not math.isfinite(finite(c, math.nan)) else finite(c))
         elif isinstance(editor, HotSpin):
             editor.set_value(finite(value))
+            editor.set_default(p.get("default"))
         elif isinstance(editor, QCheckBox):
             editor.setChecked(value is True)
         elif isinstance(editor, QComboBox):
@@ -629,8 +641,15 @@ class TransitionControls(QWidget):
         editor = self.params.get(pid)
         if not isinstance(editor, QToolButton):
             return
-        color = QColorDialog.getColor(color_to_qcolor(editor.property("cfa4_color")), self, tr("Color"),
-                                      QColorDialog.ColorDialogOption.ShowAlphaChannel)
+        key = next_color_gesture(editor.objectName())
+        previewed: list[bool] = []
+
+        def preview(c: QColor) -> None:
+            self.send({"params": {pid: qcolor_to_value(c)}, "merge": key, "begin": not previewed})
+            previewed.append(True)
+
+        color = get_color(color_to_qcolor(editor.property("cfa4_color")), self.panel, tr("Color"), alpha=True,
+                          on_preview=preview, on_cancel=lambda: self.cancel_gesture(key))
         if color.isValid():
-            self.send({"params": {pid: qcolor_to_value(color)}})
+            self.send({"params": {pid: qcolor_to_value(color)}, **({"merge": key, "begin": False} if previewed else {})})
 

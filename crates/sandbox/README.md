@@ -1,6 +1,6 @@
 # cfa4-sandbox
 
-CFA4's run-time security layer ([CFA4-SECURITY-001](../../docs/plans/CFA4-SECURITY-001.md), phase B1).
+CFA4's run-time security layer ([CFA4-SECURITY-001](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/CFA4-SECURITY-001.md), phase B1).
 This crate is the sandbox API and the profile of every CFA4 process kind, so that a process can
 confine itself at start-up and a bug in a parser, decoder, plug-in or browser stays inside that one
 process. Phase B3: `cfa4-cli serve` applies the engine profile at start-up. Phase B4: `cfa4-media-host`
@@ -32,6 +32,7 @@ Apache-2.0 OR BSD-3-Clause); this crate has no `unsafe`. Layer L1: it depends on
 | `account` | TLS roots outside the system ones | the secret store's socket (`Context::secret_socket`) | connect to 443 (the sign-in's loopback listener is bound before it confines itself) | none |
 | `mediaOps` | the approved inputs, the skill and FFmpeg directories | the work directory (`Context::media_ops_work_dir`) | none | only `python3`, `ffmpeg`, `ffprobe` (`Context::helper_exes`) |
 | `agentHost` | app dirs, project, media, fonts | cache, runtime dir | none | none |
+| `providerHost` | app dirs | socket directory | TCP on the configured loopback ports | none |
 
 "The system" is `SYSTEM_READ` (`/usr`, `/lib*`, `/etc`, `/opt/cfa4`, `/sys`, this process's own
 `/proc` entries, a few `/proc` summaries, the fontconfig cache), never `$HOME` or other processes'
