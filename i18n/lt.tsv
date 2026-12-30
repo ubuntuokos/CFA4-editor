@@ -7036,6 +7036,10 @@ export.summary	Low	žema
 	Check error	Patikros klaida
 	The report was saved.	Ataskaita įrašyta.
 	Bank {bank} of {banks}	Bankas {bank} iš {banks}
+	Show the timecode on the device display	Rodyti laiko kodą įrenginio ekrane
+	This profile does not say how to show a timecode, so the switch has no effect.	Šiame profilyje nenurodyta, kaip rodyti laiko kodą, todėl jungiklis neturi poveikio.
+	The template must start with F0, end with F7 and contain exactly one TC marker.	Šablonas turi prasidėti F0, baigtis F7 ir turėti lygiai vieną TC žymeklį.
+	Digits	Skaitmenys
 	OSC remote control	OSC nuotolinis valdymas
 	Allow other computers	Leisti kitus kompiuterius
 	Allowed senders (one IP address per line)	Leidžiami siuntėjai (vienas IP adresas eilutėje)

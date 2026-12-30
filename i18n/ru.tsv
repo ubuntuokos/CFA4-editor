@@ -7016,6 +7016,10 @@
 	Check error	Ошибка проверки
 	The report was saved.	Отчёт сохранён.
 	Bank {bank} of {banks}	Банк {bank} из {banks}
+	Show the timecode on the device display	Показывать тайм-код на дисплее устройства
+	This profile does not say how to show a timecode, so the switch has no effect.	В этом профиле не указано, как показывать тайм-код, поэтому переключатель не действует.
+	The template must start with F0, end with F7 and contain exactly one TC marker.	Шаблон должен начинаться с F0, заканчиваться F7 и содержать ровно один маркер TC.
+	Digits	Цифры
 	OSC remote control	Дистанционное управление OSC
 	Allow other computers	Разрешить другие компьютеры
 	Allowed senders (one IP address per line)	Разрешённые отправители (по одному IP-адресу в строке)

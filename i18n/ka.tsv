@@ -7036,6 +7036,10 @@ export.summary	Low	დაბალი
 	Check error	შემოწმების შეცდომა
 	The report was saved.	ანგარიში შენახულია.
 	Bank {bank} of {banks}	ბანკი {bank} / {banks}
+	Show the timecode on the device display	დროის კოდის ჩვენება მოწყობილობის ეკრანზე
+	This profile does not say how to show a timecode, so the switch has no effect.	ამ პროფილში არ არის მითითებული, როგორ უნდა ჩანდეს დროის კოდი, ამიტომ გადამრთველს ეფექტი არ აქვს.
+	The template must start with F0, end with F7 and contain exactly one TC marker.	შაბლონი უნდა იწყებოდეს F0-ით, მთავრდებოდეს F7-ით და შეიცავდეს ზუსტად ერთ TC მარკერს.
+	Digits	ციფრები
 	OSC remote control	OSC დისტანციური მართვა
 	Allow other computers	სხვა კომპიუტერების დაშვება
 	Allowed senders (one IP address per line)	დაშვებული გამგზავნები (თითო IP მისამართი ხაზზე)

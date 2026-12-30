@@ -7034,6 +7034,10 @@ export.summary	Low	düşük
 	Check error	Denetim hatası
 	The report was saved.	Rapor kaydedildi.
 	Bank {bank} of {banks}	Banka {bank} / {banks}
+	Show the timecode on the device display	Zaman kodunu cihazın ekranında göster
+	This profile does not say how to show a timecode, so the switch has no effect.	Bu profil zaman kodunun nasıl gösterileceğini belirtmiyor, bu nedenle anahtarın bir etkisi yok.
+	The template must start with F0, end with F7 and contain exactly one TC marker.	Şablon F0 ile başlamalı, F7 ile bitmeli ve tam olarak bir TC işareti içermelidir.
+	Digits	Rakamlar
 	OSC remote control	OSC uzaktan kumanda
 	Allow other computers	Diğer bilgisayarlara izin ver
 	Allowed senders (one IP address per line)	İzin verilen göndericiler (satır başına bir IP adresi)

@@ -7054,6 +7054,10 @@
 	Check error	Prüffehler
 	The report was saved.	Der Bericht wurde gespeichert.
 	Bank {bank} of {banks}	Bank {bank} von {banks}
+	Show the timecode on the device display	Timecode auf dem Display des Geräts anzeigen
+	This profile does not say how to show a timecode, so the switch has no effect.	Dieses Profil gibt nicht an, wie ein Timecode angezeigt wird; der Schalter hat daher keine Wirkung.
+	The template must start with F0, end with F7 and contain exactly one TC marker.	Die Vorlage muss mit F0 beginnen, mit F7 enden und genau einen TC-Platzhalter enthalten.
+	Digits	Ziffern
 	OSC remote control	OSC-Fernsteuerung
 	Allow other computers	Andere Computer zulassen
 	Allowed senders (one IP address per line)	Erlaubte Absender (eine IP-Adresse pro Zeile)

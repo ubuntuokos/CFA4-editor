@@ -7033,6 +7033,10 @@ export.summary	Low	thấp
 	Check error	Lỗi kiểm tra
 	The report was saved.	Đã lưu báo cáo.
 	Bank {bank} of {banks}	Ngân hàng {bank} / {banks}
+	Show the timecode on the device display	Hiển thị mã thời gian trên màn hình thiết bị
+	This profile does not say how to show a timecode, so the switch has no effect.	Hồ sơ này không nêu cách hiển thị mã thời gian, nên công tắc không có tác dụng.
+	The template must start with F0, end with F7 and contain exactly one TC marker.	Mẫu phải bắt đầu bằng F0, kết thúc bằng F7 và chứa đúng một dấu TC.
+	Digits	Chữ số
 	OSC remote control	Điều khiển từ xa OSC
 	Allow other computers	Cho phép máy tính khác
 	Allowed senders (one IP address per line)	Người gửi được phép (mỗi dòng một địa chỉ IP)

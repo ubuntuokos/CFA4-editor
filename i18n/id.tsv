@@ -7041,6 +7041,10 @@
 	Check error	Kesalahan pemeriksaan
 	The report was saved.	Laporan telah disimpan.
 	Bank {bank} of {banks}	Bank {bank} dari {banks}
+	Show the timecode on the device display	Tampilkan timecode di layar perangkat
+	This profile does not say how to show a timecode, so the switch has no effect.	Profil ini tidak menyebutkan cara menampilkan timecode, jadi sakelar ini tidak berpengaruh.
+	The template must start with F0, end with F7 and contain exactly one TC marker.	Templat harus diawali F0, diakhiri F7, dan berisi tepat satu penanda TC.
+	Digits	Digit
 	OSC remote control	Kendali jarak jauh OSC
 	Allow other computers	Izinkan komputer lain
 	Allowed senders (one IP address per line)	Pengirim yang diizinkan (satu alamat IP per baris)

@@ -7035,6 +7035,10 @@ export.summary	Low	låg
 	Check error	Kontrollfel
 	The report was saved.	Rapporten har sparats.
 	Bank {bank} of {banks}	Bank {bank} av {banks}
+	Show the timecode on the device display	Visa tidskoden på enhetens display
+	This profile does not say how to show a timecode, so the switch has no effect.	Den här profilen anger inte hur en tidskod visas, så reglaget har ingen effekt.
+	The template must start with F0, end with F7 and contain exactly one TC marker.	Mallen måste börja med F0, sluta med F7 och innehålla exakt en TC-markör.
+	Digits	Siffror
 	OSC remote control	OSC-fjärrstyrning
 	Allow other computers	Tillåt andra datorer
 	Allowed senders (one IP address per line)	Tillåtna avsändare (en IP-adress per rad)

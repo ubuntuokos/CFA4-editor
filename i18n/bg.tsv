@@ -7036,6 +7036,10 @@ export.summary	Low	ниско
 	Check error	Грешка при проверката
 	The report was saved.	Отчетът е запазен.
 	Bank {bank} of {banks}	Банк {bank} от {banks}
+	Show the timecode on the device display	Показване на времевия код на дисплея на устройството
+	This profile does not say how to show a timecode, so the switch has no effect.	Този профил не описва как да се показва времеви код, затова превключвателят няма ефект.
+	The template must start with F0, end with F7 and contain exactly one TC marker.	Шаблонът трябва да започва с F0, да завършва с F7 и да съдържа точно един маркер TC.
+	Digits	Цифри
 	OSC remote control	OSC дистанционно управление
 	Allow other computers	Разрешаване на други компютри
 	Allowed senders (one IP address per line)	Разрешени подателите (по един IP адрес на ред)

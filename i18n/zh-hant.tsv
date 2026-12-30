@@ -7032,6 +7032,10 @@ export.summary	Low	低
 	Check error	檢查錯誤
 	The report was saved.	報告已儲存。
 	Bank {bank} of {banks}	第 {bank} 組，共 {banks} 組
+	Show the timecode on the device display	在裝置顯示器上顯示時間碼
+	This profile does not say how to show a timecode, so the switch has no effect.	此設定檔未說明如何顯示時間碼，因此該開關沒有作用。
+	The template must start with F0, end with F7 and contain exactly one TC marker.	範本必須以 F0 開頭、以 F7 結尾，且恰好包含一個 TC 標記。
+	Digits	數字
 	OSC remote control	OSC 遠端控制
 	Allow other computers	允許其他電腦
 	Allowed senders (one IP address per line)	允許的傳送方(每行一個 IP 位址)

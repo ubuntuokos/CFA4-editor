@@ -6978,6 +6978,10 @@ export.summary	Low	తక్కువ
 	Check error	తనిఖీ లోపం
 	The report was saved.	నివేదిక సేవ్ చేయబడింది.
 	Bank {bank} of {banks}	బ్యాంక్ {bank} / {banks}
+	Show the timecode on the device display	పరికరం డిస్‌ప్లేలో టైమ్‌కోడ్‌ను చూపించు
+	This profile does not say how to show a timecode, so the switch has no effect.	ఈ ప్రొఫైల్ టైమ్‌కోడ్‌ను ఎలా చూపించాలో చెప్పదు, కాబట్టి స్విచ్‌కు ప్రభావం ఉండదు.
+	The template must start with F0, end with F7 and contain exactly one TC marker.	టెంప్లేట్ F0తో మొదలై, F7తో ముగిసి, సరిగ్గా ఒక TC గుర్తును కలిగి ఉండాలి.
+	Digits	అంకెలు
 	OSC remote control	OSC రిమోట్ నియంత్రణ
 	Allow other computers	ఇతర కంప్యూటర్లను అనుమతించు
 	Allowed senders (one IP address per line)	అనుమతించిన పంపినవారు (ప్రతి వరుసకు ఒక IP చిరునామా)
