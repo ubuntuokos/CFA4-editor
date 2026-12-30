@@ -7495,3 +7495,6 @@ export.summary	Low	низак
 	Minimum then Maximum	Прво минимум, затим максимум
 	Maximum then Minimum	Прво максимум, затим минимум
 	Color and Alpha	Боја и алфа
+	No job has run yet.	Ниједан посао још није покренут.
+	This version of the AI service does not support jobs.	Ова верзија AI услуге не подржава послове.
+	Validated	Проверено

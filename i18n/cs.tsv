@@ -7495,3 +7495,6 @@ export.summary	Low	nízká
 	Minimum then Maximum	Minimum, pak maximum
 	Maximum then Minimum	Maximum, pak minimum
 	Color and Alpha	Barva a alfa
+	No job has run yet.	Zatím neproběhla žádná úloha.
+	This version of the AI service does not support jobs.	Tato verze služby AI nepodporuje úlohy.
+	Validated	Ověřeno

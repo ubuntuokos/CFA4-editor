@@ -18,6 +18,8 @@ Not here yet: model registration, load and inference commands, and the Qt enable
 
 `aiRuntime.models`, `aiRuntime.register`, `aiRuntime.load`, `aiRuntime.unload`, `aiRuntime.infer` and `aiRuntime.cancel` pass straight to the running service and return its answer or its own error message. They are **synchronous** (inference waits up to 10 minutes): queueing, priority and resource planning belong to the task queue (ACS-6), whose owner wires them in (owner decision 2026-12-18). The service admits a model only when the registry finds it ready (size and hash re-checked, licence accepted).
 
+`aiRuntime.jobStart`, `aiRuntime.jobStatus` and `aiRuntime.jobCancel` run an ONNX model through the service: it checks compatibility, records the plan and the decision, runs the job in the ONNX worker and answers with the execution report (backend, device, compatibility, time, error). `jobStart` returns at once; `jobStatus` without a `jobId` reports the last job, which the Inference Runtime page shows. Nothing falls back to another device, and a path without validation evidence runs only with `allowExperimental`.
+
 `aiRuntime.acceptLicense` is `human_only` (R5.12, ADR 0026): only the GUI's own user-gesture path may run it; the control channel, CLI and MCP refuse it. It was added to the `HUMAN_ONLY` list on the owner's decision of 2026-12-18 ("Felvegyem az aiRuntime.acceptLicense parancsot a human_only listába (ADR 0026)?" → "Igen, human_only"). The GUI dialog that calls it belongs to the Model Manager and is not built here.
 
 ## Error codes (AC-16)

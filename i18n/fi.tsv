@@ -7497,3 +7497,6 @@ export.summary	Low	matala
 	Minimum then Maximum	Ensin minimi, sitten maksimi
 	Maximum then Minimum	Ensin maksimi, sitten minimi
 	Color and Alpha	Väri ja alfa
+	No job has run yet.	Yhtään työtä ei ole vielä suoritettu.
+	This version of the AI service does not support jobs.	Tämä tekoälypalvelun versio ei tue töitä.
+	Validated	Validoitu

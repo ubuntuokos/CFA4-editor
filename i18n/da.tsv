@@ -7497,3 +7497,6 @@ export.summary	Low	lav
 	Minimum then Maximum	Minimum derefter maksimum
 	Maximum then Minimum	Maksimum derefter minimum
 	Color and Alpha	Farve og alfa
+	No job has run yet.	Ingen opgave er kørt endnu.
+	This version of the AI service does not support jobs.	Denne version af AI-tjenesten understøtter ikke opgaver.
+	Validated	Valideret

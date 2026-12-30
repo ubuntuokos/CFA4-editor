@@ -7497,3 +7497,6 @@ export.summary	Low	madal
 	Minimum then Maximum	Esmalt miinimum, siis maksimum
 	Maximum then Minimum	Esmalt maksimum, siis miinimum
 	Color and Alpha	Värv ja alfa
+	No job has run yet.	Ühtegi tööd pole veel käivitatud.
+	This version of the AI service does not support jobs.	See tehisaruteenuse versioon ei toeta töid.
+	Validated	Valideeritud

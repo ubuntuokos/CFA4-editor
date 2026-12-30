@@ -7498,3 +7498,6 @@ export.summary	Low	ниско
 	Minimum then Maximum	Минимум, после максимум
 	Maximum then Minimum	Максимум, после минимум
 	Color and Alpha	Цвят и алфа
+	No job has run yet.	Все още не е изпълнявана задача.
+	This version of the AI service does not support jobs.	Тази версия на услугата за ИИ не поддържа задачи.
+	Validated	Потвърдено

@@ -7516,3 +7516,6 @@
 	Minimum then Maximum	Erst Minimum, dann Maximum
 	Maximum then Minimum	Erst Maximum, dann Minimum
 	Color and Alpha	Farbe und Alpha
+	No job has run yet.	Es wurde noch kein Auftrag ausgeführt.
+	This version of the AI service does not support jobs.	Diese Version des KI-Dienstes unterstützt keine Aufträge.
+	Validated	Validiert

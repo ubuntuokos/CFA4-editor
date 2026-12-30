@@ -7478,3 +7478,6 @@
 	Minimum then Maximum	Сначала минимум, затем максимум
 	Maximum then Minimum	Сначала максимум, затем минимум
 	Color and Alpha	Цвет и альфа
+	No job has run yet.	Ни одно задание ещё не выполнялось.
+	This version of the AI service does not support jobs.	Эта версия службы ИИ не поддерживает задания.
+	Validated	Проверено

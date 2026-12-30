@@ -7504,3 +7504,6 @@
 	Minimum then Maximum	最小値の後に最大値
 	Maximum then Minimum	最大値の後に最小値
 	Color and Alpha	カラーとアルファ
+	No job has run yet.	まだジョブは実行されていません。
+	This version of the AI service does not support jobs.	このバージョンの AI サービスはジョブに対応していません。
+	Validated	検証済み

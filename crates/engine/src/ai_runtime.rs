@@ -71,7 +71,7 @@ fn paths() -> Option<Paths> {
     (service.is_file() && installation.is_file()).then_some(Paths { service, installation })
 }
 
-fn new_token() -> Result<String> {
+pub(crate) fn new_token() -> Result<String> {
     let mut b = [0u8; 32];
     std::fs::File::open("/dev/urandom").and_then(|mut f| f.read_exact(&mut b)).map_err(|e| other(format!("no random source for the service token: {e}")))?;
     Ok(b.iter().map(|x| format!("{x:02x}")).collect())
@@ -104,7 +104,7 @@ fn get(addr: SocketAddr, path: &str, token: &str) -> std::io::Result<(u16, Strin
 
 /// Runs one call on the running service and returns its JSON body; the service's own error
 /// message is passed on as the command error.
-fn call_service(method: &str, path: &str, body: Option<&Value>, read_timeout: Duration) -> Result<Value> {
+pub(crate) fn call_service(method: &str, path: &str, body: Option<&Value>, read_timeout: Duration) -> Result<Value> {
     let (addr, token) = {
         let mut g = RUNNING.lock().unwrap_or_else(PoisonError::into_inner);
         let Some(r) = g.as_mut() else { return Err(coded("NOT_RUNNING", "the local inference runtime is not running (aiRuntime.start first)")) };
@@ -371,12 +371,22 @@ sys.stdin.read()
         assert!(register(&mut s, &json!({})).unwrap_err().to_string().contains("manifest"));
         let e = infer(&mut s, &json!({"request": {"job_id": "j"}})).unwrap_err().to_string();
         assert!(e.contains("no such model"), "{e}");
+        // the job commands (MR-25.5) reach their routes
+        assert_eq!(s.execute("aiRuntime.jobStart", json!({"modelId": "m", "shape": [1], "data": [1.0]})).unwrap()["path"], "/v1/jobs/start");
+        assert_eq!(s.execute("aiRuntime.jobStatus", json!({})).unwrap()["path"], "/v1/jobs/status");
+        assert_eq!(s.execute("aiRuntime.jobCancel", json!({"jobId": "j"})).unwrap()["path"], "/v1/jobs/cancel");
         // the service's error kind becomes the stable code the GUI translates (AC-16)
         assert!(e.starts_with("AI_RUNTIME_INVALID_REQUEST: "), "{e}");
         assert_eq!(stop(&mut s, &json!({})).unwrap()["state"], "stopped");
         assert_eq!(stop(&mut s, &json!({})).unwrap()["wasRunning"], false);
         let e = models(&mut s, &json!({})).unwrap_err().to_string();
         assert!(e.starts_with("AI_RUNTIME_NOT_RUNNING: ") && e.contains("not running"), "{e}");
+        // without a running service every job command says so
+        for (command, params) in [("aiRuntime.jobStatus", json!({})), ("aiRuntime.jobCancel", json!({"jobId": "j"}))] {
+            let e = s.execute(command, params).unwrap_err().to_string();
+            assert!(e.contains("AI_RUNTIME_NOT_RUNNING"), "{command}: {e}");
+        }
+        assert!(s.execute("aiRuntime.jobStart", json!({"modelId": "m"})).unwrap_err().to_string().contains("shape"));
         let _ = std::fs::remove_dir_all(&dir);
     }
 

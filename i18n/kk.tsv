@@ -7497,3 +7497,6 @@ export.summary	Low	төмен
 	Minimum then Maximum	Алдымен минимум, сосын максимум
 	Maximum then Minimum	Алдымен максимум, сосын минимум
 	Color and Alpha	Түс және альфа
+	No job has run yet.	Әзірге бірде-бір тапсырма орындалған жоқ.
+	This version of the AI service does not support jobs.	AI қызметінің бұл нұсқасы тапсырмаларды қолдамайды.
+	Validated	Тексерілген

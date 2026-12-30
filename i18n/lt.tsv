@@ -7498,3 +7498,6 @@ export.summary	Low	žema
 	Minimum then Maximum	Minimumas, tada maksimumas
 	Maximum then Minimum	Maksimumas, tada minimumas
 	Color and Alpha	Spalva ir alfa
+	No job has run yet.	Dar nebuvo vykdyta nė viena užduotis.
+	This version of the AI service does not support jobs.	Ši DI paslaugos versija nepalaiko užduočių.
+	Validated	Patvirtinta

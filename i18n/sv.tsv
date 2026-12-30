@@ -7497,3 +7497,6 @@ export.summary	Low	låg
 	Minimum then Maximum	Minimum sedan maximum
 	Maximum then Minimum	Maximum sedan minimum
 	Color and Alpha	Färg och alfa
+	No job has run yet.	Inget jobb har körts ännu.
+	This version of the AI service does not support jobs.	Den här versionen av AI-tjänsten stöder inte jobb.
+	Validated	Validerad

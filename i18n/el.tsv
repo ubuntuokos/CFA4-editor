@@ -7497,3 +7497,6 @@ export.summary	Low	χαμηλή
 	Minimum then Maximum	Ελάχιστο και μετά μέγιστο
 	Maximum then Minimum	Μέγιστο και μετά ελάχιστο
 	Color and Alpha	Χρώμα και άλφα
+	No job has run yet.	Δεν έχει εκτελεστεί ακόμη καμία εργασία.
+	This version of the AI service does not support jobs.	Αυτή η έκδοση της υπηρεσίας ΤΝ δεν υποστηρίζει εργασίες.
+	Validated	Επικυρωμένο

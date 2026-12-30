@@ -7498,3 +7498,6 @@ export.summary	Low	დაბალი
 	Minimum then Maximum	ჯერ მინიმუმი, შემდეგ მაქსიმუმი
 	Maximum then Minimum	ჯერ მაქსიმუმი, შემდეგ მინიმუმი
 	Color and Alpha	ფერი და ალფა
+	No job has run yet.	ამოცანა ჯერ არ შესრულებულა.
+	This version of the AI service does not support jobs.	AI სერვისის ამ ვერსიას ამოცანების მხარდაჭერა არ აქვს.
+	Validated	დამოწმებული

@@ -7805,3 +7805,6 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Minimum then Maximum	Minimum, majd maximum
 	Maximum then Minimum	Maximum, majd minimum
 	Color and Alpha	Szín és alfa
+	No job has run yet.	Még nem futott feladat.
+	This version of the AI service does not support jobs.	Az MI-szolgáltatás ezen változata nem támogatja a feladatokat.
+	Validated	Ellenőrzött

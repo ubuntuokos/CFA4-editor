@@ -7497,3 +7497,6 @@ export.summary	Low	niska
 	Minimum then Maximum	Minimum pa maksimum
 	Maximum then Minimum	Maksimum pa minimum
 	Color and Alpha	Boja i alfa
+	No job has run yet.	Još nije pokrenut nijedan posao.
+	This version of the AI service does not support jobs.	Ova verzija AI usluge ne podržava poslove.
+	Validated	Provjereno

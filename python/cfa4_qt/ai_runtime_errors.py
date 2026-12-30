@@ -28,11 +28,13 @@ MODEL_FILES = N_("The model files are missing or have changed. Check the model i
 LICENSE = N_("The license of this model has not been accepted yet. Accept it in the Model Manager.")
 RESOURCES = N_("There is not enough memory, or the device is busy or unavailable. Try again later or choose a smaller model.")
 SECURITY = N_("The security policy refused the request.")
+OLD_SERVICE = N_("This version of the AI service does not support jobs.")
 GENERIC = N_("The runtime could not complete the request. The details are in the diagnostics export.")
 
 # error code (after ``AI_RUNTIME_``) -> sentence; anything else is GENERIC
 SENTENCES: dict[str, str] = {
     "NOT_INSTALLED": NOT_INSTALLED,
+    "NOT_FOUND": OLD_SERVICE,
     "RUNTIME_UNAVAILABLE": NOT_INSTALLED,
     "NOT_RUNNING": NOT_RUNNING,
     "EXPERT_CONFIRM": EXPERT_CONFIRM,
