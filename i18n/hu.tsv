@@ -7937,3 +7937,10 @@ skills.install	Removed the skill {name} from {target}.	A(z) {name} skill eltávo
 	Symmetry	Szimmetria
 	Radial copies	Sugaras másolatok
 	Shift+drag draws a straight line.	Shift+húzás egyenes vonalat rajzol.
+# CFA4-BUI-ADAPTATION-001 C1: colour picker (machine translation, not reviewed by a native speaker)
+	Hue and saturation	Színárnyalat és telítettség
+	Before	Előtte
+	After	Utána
+	The values are display (encoded) values.	Az értékek megjelenítési (kódolt) értékek.
+	Hex value	Hexadecimális érték
+	Recent colors	Legutóbbi színek

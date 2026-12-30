@@ -7619,3 +7619,10 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} eemaldati as
 	Symmetry	Sümmeetria
 	Radial copies	Radiaalsed koopiad
 	Shift+drag draws a straight line.	Shift+lohistamine joonistab sirgjoone.
+# CFA4-BUI-ADAPTATION-001 C1: colour picker (machine translation, not reviewed by a native speaker)
+	Hue and saturation	Toon ja küllastus
+	Before	Enne
+	After	Pärast
+	The values are display (encoded) values.	Väärtused on kuvaväärtused (kodeeritud).
+	Hex value	Hex-väärtus
+	Recent colors	Hiljutised värvid

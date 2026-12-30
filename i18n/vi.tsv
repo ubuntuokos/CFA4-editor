@@ -7617,3 +7617,10 @@ skills.install	Removed the skill {name} from {target}.	Đã gỡ skill {name} kh
 	Symmetry	Đối xứng
 	Radial copies	Bản sao toả tròn
 	Shift+drag draws a straight line.	Shift+kéo để vẽ đường thẳng.
+# CFA4-BUI-ADAPTATION-001 C1: colour picker (machine translation, not reviewed by a native speaker)
+	Hue and saturation	Sắc độ và độ bão hòa
+	Before	Trước
+	After	Sau
+	The values are display (encoded) values.	Các giá trị là giá trị hiển thị (đã mã hóa).
+	Hex value	Giá trị hex
+	Recent colors	Màu gần đây

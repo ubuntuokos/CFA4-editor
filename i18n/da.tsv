@@ -7619,3 +7619,10 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} fjernet fra 
 	Symmetry	Symmetri
 	Radial copies	Radiale kopier
 	Shift+drag draws a straight line.	Shift+træk tegner en lige linje.
+# CFA4-BUI-ADAPTATION-001 C1: colour picker (machine translation, not reviewed by a native speaker)
+	Hue and saturation	Farvetone og mætning
+	Before	Før
+	After	Efter
+	The values are display (encoded) values.	Værdierne er visningsværdier (kodede).
+	Hex value	Hex-værdi
+	Recent colors	Seneste farver

@@ -7619,3 +7619,10 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} uklonjen iz 
 	Symmetry	Simetrija
 	Radial copies	Radijalne kopije
 	Shift+drag draws a straight line.	Shift+prevlačenje crta pravu liniju.
+# CFA4-BUI-ADAPTATION-001 C1: colour picker (machine translation, not reviewed by a native speaker)
+	Hue and saturation	Nijansa i zasićenost
+	Before	Pre
+	After	Posle
+	The values are display (encoded) values.	Vrednosti su prikazne (kodirane).
+	Hex value	Heksadecimalna vrednost
+	Recent colors	Nedavne boje

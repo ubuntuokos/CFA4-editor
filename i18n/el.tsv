@@ -7619,3 +7619,10 @@ skills.install	Removed the skill {name} from {target}.	Το skill {name} αφα�
 	Symmetry	Συμμετρία
 	Radial copies	Ακτινικά αντίγραφα
 	Shift+drag draws a straight line.	Το Shift+σύρσιμο σχεδιάζει ευθεία γραμμή.
+# CFA4-BUI-ADAPTATION-001 C1: colour picker (machine translation, not reviewed by a native speaker)
+	Hue and saturation	Απόχρωση και κορεσμός
+	Before	Πριν
+	After	Μετά
+	The values are display (encoded) values.	Οι τιμές είναι τιμές προβολής (κωδικοποιημένες).
+	Hex value	Δεκαεξαδική τιμή
+	Recent colors	Πρόσφατα χρώματα

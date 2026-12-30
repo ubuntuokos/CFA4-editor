@@ -7616,3 +7616,10 @@ skills.install	Removed the skill {name} from {target}.	已從 {target} 移除技
 	Symmetry	對稱
 	Radial copies	放射狀複本
 	Shift+drag draws a straight line.	按住 Shift 拖曳可畫直線。
+# CFA4-BUI-ADAPTATION-001 C1: colour picker (machine translation, not reviewed by a native speaker)
+	Hue and saturation	色相與飽和度
+	Before	之前
+	After	之後
+	The values are display (encoded) values.	這些值是顯示（編碼）值。
+	Hex value	十六進位值
+	Recent colors	最近使用的色彩

@@ -7620,3 +7620,10 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} pašalintas 
 	Symmetry	Simetrija
 	Radial copies	Spindulinės kopijos
 	Shift+drag draws a straight line.	Shift+vilkimas nubrėžia tiesią liniją.
+# CFA4-BUI-ADAPTATION-001 C1: colour picker (machine translation, not reviewed by a native speaker)
+	Hue and saturation	Atspalvis ir sotis
+	Before	Prieš
+	After	Po
+	The values are display (encoded) values.	Reikšmės yra rodymo (užkoduotos) reikšmės.
+	Hex value	Šešioliktainė reikšmė
+	Recent colors	Naujausios spalvos

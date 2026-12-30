@@ -7600,3 +7600,10 @@ skills.install	Removed the skill {name} from {target}.	Скилл {name} уда�
 	Symmetry	Симметрия
 	Radial copies	Радиальные копии
 	Shift+drag draws a straight line.	Shift+перетаскивание рисует прямую линию.
+# CFA4-BUI-ADAPTATION-001 C1: colour picker (machine translation, not reviewed by a native speaker)
+	Hue and saturation	Оттенок и насыщенность
+	Before	До
+	After	После
+	The values are display (encoded) values.	Значения — отображаемые (кодированные).
+	Hex value	Шестнадцатеричное значение
+	Recent colors	Недавние цвета

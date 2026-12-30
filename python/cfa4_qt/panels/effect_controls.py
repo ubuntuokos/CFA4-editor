@@ -37,7 +37,6 @@ from PySide6.QtWidgets import (
     QApplication,
     QButtonGroup,
     QCheckBox,
-    QColorDialog,
     QComboBox,
     QDialog,
     QDialogButtonBox,
@@ -59,6 +58,7 @@ from PySide6.QtWidgets import (
 
 from .. import recent_effects, theme
 from ..hot_number import HotSpin
+from ..interaction.color import get_color, next_color_gesture
 from ..i18n import N_, fmt, tr
 from ..timecode import TICKS_PER_SECOND, format_timecode
 from .effects import dropped_effect
@@ -883,10 +883,20 @@ class ParamRow(LinedRow):
 
     def _pick_color(self) -> None:
         current = color_to_qcolor(self.editor.property("cfa4_color"))
-        color = QColorDialog.getColor(current, self.editor, tr(str(self.info.get("label") or self.id)),
-                                      QColorDialog.ColorDialogOption.ShowAlphaChannel)
+        key = next_color_gesture(self.editor.objectName())
+        previewed: list[bool] = []
+
+        def preview(c: QColor) -> None:
+            if not previewed:
+                previewed.append(True)
+                self.panel.new_gesture()
+            self.panel.set_param(self, qcolor_to_value(c), merge=key)
+
+        # the dialog belongs to the panel: a refresh may replace this row's widgets while it is open
+        color = get_color(current, self.panel, tr(str(self.info.get("label") or self.id)), alpha=True,
+                          on_preview=preview, on_cancel=lambda: self.panel.cancel_gesture(key))
         if color.isValid():
-            self.panel.set_param(self, qcolor_to_value(color), immediate=True)
+            self.panel.set_param(self, qcolor_to_value(color), immediate=True, merge=key if previewed else True)
 
     def _add_remove(self) -> None:
         params = self.target()

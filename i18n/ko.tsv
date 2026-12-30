@@ -7611,3 +7611,10 @@ skills.install	Removed the skill {name} from {target}.	스킬 {name}을(를) {ta
 	Symmetry	대칭
 	Radial copies	방사형 복사본
 	Shift+drag draws a straight line.	Shift+드래그로 직선을 그립니다.
+# CFA4-BUI-ADAPTATION-001 C1: colour picker (machine translation, not reviewed by a native speaker)
+	Hue and saturation	색조와 채도
+	Before	이전
+	After	이후
+	The values are display (encoded) values.	값은 표시용(인코딩된) 값입니다.
+	Hex value	16진수 값
+	Recent colors	최근 색상

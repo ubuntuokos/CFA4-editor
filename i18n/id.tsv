@@ -7625,3 +7625,10 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} dihapus dari
 	Symmetry	Simetri
 	Radial copies	Salinan radial
 	Shift+drag draws a straight line.	Shift+seret menggambar garis lurus.
+# CFA4-BUI-ADAPTATION-001 C1: colour picker (machine translation, not reviewed by a native speaker)
+	Hue and saturation	Rona dan saturasi
+	Before	Sebelum
+	After	Sesudah
+	The values are display (encoded) values.	Nilai-nilai ini adalah nilai tampilan (terenkode).
+	Hex value	Nilai heksa
+	Recent colors	Warna terbaru

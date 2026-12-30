@@ -7617,3 +7617,10 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} verwijderd u
 	Symmetry	Symmetrie
 	Radial copies	Radiale kopieën
 	Shift+drag draws a straight line.	Shift+slepen tekent een rechte lijn.
+# CFA4-BUI-ADAPTATION-001 C1: colour picker (machine translation, not reviewed by a native speaker)
+	Hue and saturation	Tint en verzadiging
+	Before	Voor
+	After	Na
+	The values are display (encoded) values.	De waarden zijn weergavewaarden (gecodeerd).
+	Hex value	Hex-waarde
+	Recent colors	Recente kleuren

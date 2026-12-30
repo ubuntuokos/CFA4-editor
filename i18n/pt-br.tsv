@@ -7627,3 +7627,10 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} removida de 
 	Symmetry	Simetria
 	Radial copies	Cópias radiais
 	Shift+drag draws a straight line.	Shift+arrastar desenha uma linha reta.
+# CFA4-BUI-ADAPTATION-001 C1: colour picker (machine translation, not reviewed by a native speaker)
+	Hue and saturation	Matiz e saturação
+	Before	Antes
+	After	Depois
+	The values are display (encoded) values.	Os valores são de exibição (codificados).
+	Hex value	Valor hexadecimal
+	Recent colors	Cores recentes

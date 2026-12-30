@@ -7619,3 +7619,10 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} borttagen fr
 	Symmetry	Symmetri
 	Radial copies	Radiella kopior
 	Shift+drag draws a straight line.	Skift+dra ritar en rak linje.
+# CFA4-BUI-ADAPTATION-001 C1: colour picker (machine translation, not reviewed by a native speaker)
+	Hue and saturation	Nyans och mättnad
+	Before	Före
+	After	Efter
+	The values are display (encoded) values.	Värdena är visningsvärden (kodade).
+	Hex value	Hexvärde
+	Recent colors	Senaste färgerna

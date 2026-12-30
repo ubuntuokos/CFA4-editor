@@ -7619,3 +7619,10 @@ skills.install	Removed the skill {name} from {target}.	{name} скиллі {targ
 	Symmetry	Симметрия
 	Radial copies	Радиалды көшірмелер
 	Shift+drag draws a straight line.	Shift+сүйреу түзу сызық сызады.
+# CFA4-BUI-ADAPTATION-001 C1: colour picker (machine translation, not reviewed by a native speaker)
+	Hue and saturation	Реңк пен қанықтық
+	Before	Дейін
+	After	Кейін
+	The values are display (encoded) values.	Мәндер — көрсету (кодталған) мәндері.
+	Hex value	Он алтылық мән
+	Recent colors	Соңғы түстер

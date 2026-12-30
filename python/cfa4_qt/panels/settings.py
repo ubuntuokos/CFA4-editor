@@ -26,7 +26,6 @@ from PySide6.QtGui import QColor, QDesktopServices, QPainter, QPaintEvent, QPen
 from PySide6.QtWidgets import (
     QButtonGroup,
     QCheckBox,
-    QColorDialog,
     QComboBox,
     QDialog,
     QDoubleSpinBox,
@@ -51,6 +50,7 @@ from PySide6.QtWidgets import (
 from .. import theme
 from ..design import scale
 from ..gesture_hud import warning_text
+from ..interaction.color import get_color
 from ..i18n import N_, fmt, tr
 from ..locations import find_program, program_status, refresh_folder_note
 from .gesture_settings import gesture_page
@@ -320,7 +320,7 @@ class Swatch(QToolButton):
         self.setStyleSheet(f"QToolButton {{ background: {c.name()}; border: 1px solid {theme.current().field_border}; border-radius: 3px; }}")
 
     def _pick(self) -> None:
-        c = QColorDialog.getColor(parse_hex(self.colour) or QColor(CP.GREY_LABEL_FALLBACK), self, tr("Color"))
+        c = get_color(parse_hex(self.colour) or QColor(CP.GREY_LABEL_FALLBACK), self, tr("Color"))
         if c.isValid():
             self.set_colour(c.name())
             self.picked.emit(c.name())

@@ -27,7 +27,6 @@ from PySide6.QtGui import QColor
 from PySide6.QtWidgets import (
     QButtonGroup,
     QCheckBox,
-    QColorDialog,
     QComboBox,
     QDoubleSpinBox,
     QFileDialog,
@@ -44,6 +43,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+from ..interaction.color import get_color
 from ..i18n import N_, fmt, tr
 from ..safe_areas import ST2046_ACTION_SAFE, ST2046_TITLE_SAFE, is_st2046
 from .clip_dialogs import ClipDialog, _num
@@ -228,7 +228,7 @@ class MenuDialog(ClipDialog):
             hex_label.setText(c.name())
 
         def pick() -> None:
-            c = QColorDialog.getColor(QColor(_str(self.params.get(key)) or CP.BLACK), self, tr(label))
+            c = get_color(QColor(_str(self.params.get(key)) or CP.BLACK), self, tr(label))
             if c.isValid():
                 self.params[key] = c.name()
                 show()

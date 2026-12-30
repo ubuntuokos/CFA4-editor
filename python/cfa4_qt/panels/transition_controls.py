@@ -25,7 +25,6 @@ from PySide6.QtCore import QPointF, QRectF, Qt
 from PySide6.QtGui import QColor, QFont, QMouseEvent, QPainter, QPaintEvent, QPen, QPolygonF, QStandardItemModel
 from PySide6.QtWidgets import (
     QCheckBox,
-    QColorDialog,
     QComboBox,
     QFrame,
     QGridLayout,
@@ -41,6 +40,7 @@ from PySide6.QtWidgets import (
 
 from .. import theme
 from ..hot_number import HotSpin
+from ..interaction.color import get_color, next_color_gesture
 from ..i18n import N_, tr
 from ..timecode import TICKS_PER_SECOND, format_timecode
 from .effect_controls import (
@@ -641,8 +641,15 @@ class TransitionControls(QWidget):
         editor = self.params.get(pid)
         if not isinstance(editor, QToolButton):
             return
-        color = QColorDialog.getColor(color_to_qcolor(editor.property("cfa4_color")), self, tr("Color"),
-                                      QColorDialog.ColorDialogOption.ShowAlphaChannel)
+        key = next_color_gesture(editor.objectName())
+        previewed: list[bool] = []
+
+        def preview(c: QColor) -> None:
+            self.send({"params": {pid: qcolor_to_value(c)}, "merge": key, "begin": not previewed})
+            previewed.append(True)
+
+        color = get_color(color_to_qcolor(editor.property("cfa4_color")), self.panel, tr("Color"), alpha=True,
+                          on_preview=preview, on_cancel=lambda: self.cancel_gesture(key))
         if color.isValid():
-            self.send({"params": {pid: qcolor_to_value(color)}})
+            self.send({"params": {pid: qcolor_to_value(color)}, **({"merge": key, "begin": False} if previewed else {})})
 
