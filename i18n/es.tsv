@@ -7455,3 +7455,28 @@
 	Check Reconstruction Dataset	Comprobar conjunto de datos de reconstrucción
 	Import Reconstruction	Importar reconstrucción
 	List Reconstructions	Listar reconstrucciones
+	Check narration	Comprobar narración
+	The sequence has no narration clips	La secuencia no tiene clips de narración
+	Narration {n}	Narración {n}
+	Partly	En parte
+	Differs	Difiere
+	Cannot be checked	No se puede comprobar
+	Captions and speech	Subtítulos y habla
+	Speech length	Duración del habla
+	Protected content in the audio	Contenido protegido en el audio
+	Character voice	Voz del personaje
+	Audio and picture offset	Desfase entre audio e imagen
+	The voice gave no word times	La voz no dio los tiempos de las palabras
+	There are no captions over the narration	No hay subtítulos sobre la narración
+	The captions and the speech say different words	Los subtítulos y el habla dicen palabras distintas
+	A caption starts more than 200 ms from its speech	Un subtítulo empieza a más de 200 ms de su habla
+	The captions follow the speech	Los subtítulos siguen el habla
+	The speech is within 5% of the target length	El habla está dentro del 5 % de la duración objetivo
+	The speech misses the target length by more than 5%	El habla se aleja más del 5 % de la duración objetivo
+	No target length was given	No se indicó duración objetivo
+	The narration audio has no transcript	El audio de la narración no tiene transcripción
+	Some protected content was not recognised in the audio	Parte del contenido protegido no se reconoció en el audio
+	The protected content is recognised in the audio	El contenido protegido se reconoce en el audio
+	There are no character voice profiles	No hay perfiles de voz de personajes
+	Audio and picture offset needs a person to review it	El desfase entre audio e imagen debe revisarlo una persona
+	Explanation	Explicación

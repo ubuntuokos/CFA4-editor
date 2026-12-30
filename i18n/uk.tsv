@@ -7411,3 +7411,28 @@
 	Check Reconstruction Dataset	Перевірити набір даних для реконструкції
 	Import Reconstruction	Імпортувати реконструкцію
 	List Reconstructions	Список реконструкцій
+	Check narration	Перевірити озвучення
+	The sequence has no narration clips	У секвенції немає кліпів озвучення
+	Narration {n}	Озвучення {n}
+	Partly	Частково
+	Differs	Розходиться
+	Cannot be checked	Перевірити неможливо
+	Captions and speech	Субтитри та мовлення
+	Speech length	Тривалість мовлення
+	Protected content in the audio	Захищений вміст у звуці
+	Character voice	Голос персонажа
+	Audio and picture offset	Зсув звуку та зображення
+	The voice gave no word times	Голос не надав часу слів
+	There are no captions over the narration	Над озвученням немає субтитрів
+	The captions and the speech say different words	Субтитри та мовлення містять різні слова
+	A caption starts more than 200 ms from its speech	Субтитр починається далі ніж за 200 мс від мовлення
+	The captions follow the speech	Субтитри відповідають мовленню
+	The speech is within 5% of the target length	Мовлення відрізняється від цільової тривалості не більше ніж на 5 %
+	The speech misses the target length by more than 5%	Мовлення відрізняється від цільової тривалості більше ніж на 5 %
+	No target length was given	Цільову тривалість не задано
+	The narration audio has no transcript	Звук озвучення не має транскрипції
+	Some protected content was not recognised in the audio	Частину захищеного вмісту не розпізнано у звуці
+	The protected content is recognised in the audio	Захищений вміст розпізнається у звуці
+	There are no character voice profiles	Голосових профілів персонажів немає
+	Audio and picture offset needs a person to review it	Зсув звуку та зображення має перевірити людина
+	Explanation	Пояснення

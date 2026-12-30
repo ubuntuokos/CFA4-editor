@@ -7431,3 +7431,28 @@ export.summary	Low	žema
 	Check Reconstruction Dataset	Tikrinti rekonstrukcijos duomenų rinkinį
 	Import Reconstruction	Importuoti rekonstrukciją
 	List Reconstructions	Rodyti rekonstrukcijas
+	Check narration	Tikrinti pasakojimą
+	The sequence has no narration clips	Sekoje nėra pasakojimo klipų
+	Narration {n}	Pasakojimas {n}
+	Partly	Iš dalies
+	Differs	Skiriasi
+	Cannot be checked	Neįmanoma patikrinti
+	Captions and speech	Subtitrai ir kalba
+	Speech length	Kalbos trukmė
+	Protected content in the audio	Saugomas turinys garse
+	Character voice	Veikėjo balsas
+	Audio and picture offset	Garso ir vaizdo poslinkis
+	The voice gave no word times	Balsas nepateikė žodžių laikų
+	There are no captions over the narration	Virš pasakojimo nėra subtitrų
+	The captions and the speech say different words	Subtitruose ir kalboje skirtingi žodžiai
+	A caption starts more than 200 ms from its speech	Subtitras prasideda daugiau nei 200 ms nuo savo kalbos
+	The captions follow the speech	Subtitrai atitinka kalbą
+	The speech is within 5% of the target length	Kalba nuo siekiamos trukmės skiriasi ne daugiau kaip 5 %
+	The speech misses the target length by more than 5%	Kalba nuo siekiamos trukmės skiriasi daugiau kaip 5 %
+	No target length was given	Siekiama trukmė nenurodyta
+	The narration audio has no transcript	Pasakojimo garsas neturi transkripcijos
+	Some protected content was not recognised in the audio	Dalis saugomo turinio garse neatpažinta
+	The protected content is recognised in the audio	Saugomas turinys garse atpažįstamas
+	There are no character voice profiles	Nėra veikėjų balso profilių
+	Audio and picture offset needs a person to review it	Garso ir vaizdo poslinkį turi įvertinti žmogus
+	Explanation	Paaiškinimas

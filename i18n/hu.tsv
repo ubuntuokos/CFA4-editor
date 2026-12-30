@@ -7725,3 +7725,28 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Check Reconstruction Dataset	Rekonstrukciós adatkészlet ellenőrzése
 	Import Reconstruction	Rekonstrukció importálása
 	List Reconstructions	Rekonstrukciók listázása
+	Check narration	Narráció ellenőrzése
+	The sequence has no narration clips	A szekvenciában nincs narrációs klip
+	Narration {n}	{n}. narráció
+	Partly	Részben
+	Differs	Eltér
+	Cannot be checked	Nem ellenőrizhető
+	Captions and speech	Feliratok és beszéd
+	Speech length	A beszéd hossza
+	Protected content in the audio	Védett tartalom a hangban
+	Character voice	Szereplő hangja
+	Audio and picture offset	Kép és hang eltolása
+	The voice gave no word times	A hang nem adott szóidőket
+	There are no captions over the narration	A narráció fölött nincs felirat
+	The captions and the speech say different words	A feliratok és a beszéd szavai eltérnek
+	A caption starts more than 200 ms from its speech	Egy felirat 200 ms-nál nagyobb eltéréssel indul
+	The captions follow the speech	A feliratok követik a beszédet
+	The speech is within 5% of the target length	A beszéd 5%-on belül van a célhosszhoz képest
+	The speech misses the target length by more than 5%	A beszéd 5%-nál jobban eltér a célhossztól
+	No target length was given	Nincs megadva célhossz
+	The narration audio has no transcript	A narráció hangjának nincs átirata
+	Some protected content was not recognised in the audio	A védett tartalom egy része nem ismerhető fel a hangban
+	The protected content is recognised in the audio	A védett tartalom felismerhető a hangban
+	There are no character voice profiles	Nincsenek szereplői hangprofilok
+	Audio and picture offset needs a person to review it	A kép és a hang eltolását embernek kell ellenőriznie
+	Explanation	Magyarázat

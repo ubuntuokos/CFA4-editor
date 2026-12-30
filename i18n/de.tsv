@@ -7449,3 +7449,28 @@
 	Check Reconstruction Dataset	Rekonstruktionsdatensatz prüfen
 	Import Reconstruction	Rekonstruktion importieren
 	List Reconstructions	Rekonstruktionen auflisten
+	Check narration	Sprechertext prüfen
+	The sequence has no narration clips	Die Sequenz hat keine Sprecherclips
+	Narration {n}	Sprechertext {n}
+	Partly	Teilweise
+	Differs	Abweichend
+	Cannot be checked	Nicht prüfbar
+	Captions and speech	Untertitel und Sprache
+	Speech length	Sprechdauer
+	Protected content in the audio	Geschützte Inhalte im Ton
+	Character voice	Figurenstimme
+	Audio and picture offset	Versatz zwischen Ton und Bild
+	The voice gave no word times	Die Stimme hat keine Wortzeiten geliefert
+	There are no captions over the narration	Über dem Sprechertext liegen keine Untertitel
+	The captions and the speech say different words	Untertitel und Sprache enthalten verschiedene Wörter
+	A caption starts more than 200 ms from its speech	Ein Untertitel beginnt mehr als 200 ms neben der Sprache
+	The captions follow the speech	Die Untertitel folgen der Sprache
+	The speech is within 5% of the target length	Die Sprechdauer liegt höchstens 5 % neben der Ziellänge
+	The speech misses the target length by more than 5%	Die Sprechdauer verfehlt die Ziellänge um mehr als 5 %
+	No target length was given	Keine Ziellänge angegeben
+	The narration audio has no transcript	Zum Ton des Sprechertexts gibt es kein Transkript
+	Some protected content was not recognised in the audio	Einige geschützte Inhalte wurden im Ton nicht erkannt
+	The protected content is recognised in the audio	Die geschützten Inhalte werden im Ton erkannt
+	There are no character voice profiles	Es gibt keine Stimmprofile für Figuren
+	Audio and picture offset needs a person to review it	Den Versatz zwischen Ton und Bild muss ein Mensch prüfen
+	Explanation	Erläuterung

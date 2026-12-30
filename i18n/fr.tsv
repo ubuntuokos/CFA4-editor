@@ -7433,3 +7433,28 @@
 	Check Reconstruction Dataset	Vérifier le jeu de données de reconstruction
 	Import Reconstruction	Importer une reconstruction
 	List Reconstructions	Lister les reconstructions
+	Check narration	Vérifier la narration
+	The sequence has no narration clips	La séquence n’a aucun clip de narration
+	Narration {n}	Narration n° {n}
+	Partly	En partie
+	Differs	Différent
+	Cannot be checked	Impossible à vérifier
+	Captions and speech	Sous-titres et parole
+	Speech length	Durée de la parole
+	Protected content in the audio	Contenu protégé dans l’audio
+	Character voice	Voix du personnage
+	Audio and picture offset	Décalage entre son et image
+	The voice gave no word times	La voix n’a pas donné les temps des mots
+	There are no captions over the narration	Aucun sous-titre sur la narration
+	The captions and the speech say different words	Les sous-titres et la parole disent des mots différents
+	A caption starts more than 200 ms from its speech	Un sous-titre commence à plus de 200 ms de sa parole
+	The captions follow the speech	Les sous-titres suivent la parole
+	The speech is within 5% of the target length	La parole est à moins de 5 % de la durée visée
+	The speech misses the target length by more than 5%	La parole s’écarte de plus de 5 % de la durée visée
+	No target length was given	Aucune durée visée indiquée
+	The narration audio has no transcript	L’audio de la narration n’a pas de transcription
+	Some protected content was not recognised in the audio	Certains contenus protégés n’ont pas été reconnus dans l’audio
+	The protected content is recognised in the audio	Le contenu protégé est reconnu dans l’audio
+	There are no character voice profiles	Aucun profil de voix de personnage
+	Audio and picture offset needs a person to review it	Le décalage entre son et image doit être vérifié par une personne
+	Explanation	Explication

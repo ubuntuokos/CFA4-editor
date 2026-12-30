@@ -7430,3 +7430,28 @@ export.summary	Low	madal
 	Check Reconstruction Dataset	Kontrolli rekonstrueerimise andmestikku
 	Import Reconstruction	Impordi rekonstruktsioon
 	List Reconstructions	Loetle rekonstruktsioonid
+	Check narration	Kontrolli jutustust
+	The sequence has no narration clips	Järjendis pole jutustuse klippe
+	Narration {n}	Jutustus {n}
+	Partly	Osaliselt
+	Differs	Erineb
+	Cannot be checked	Ei saa kontrollida
+	Captions and speech	Subtiitrid ja kõne
+	Speech length	Kõne pikkus
+	Protected content in the audio	Kaitstud sisu helis
+	Character voice	Tegelase hääl
+	Audio and picture offset	Heli ja pildi nihe
+	The voice gave no word times	Hääl ei andnud sõnade aegu
+	There are no captions over the narration	Jutustuse kohal pole subtiitreid
+	The captions and the speech say different words	Subtiitrites ja kõnes on erinevad sõnad
+	A caption starts more than 200 ms from its speech	Subtiiter algab kõnest üle 200 ms eemal
+	The captions follow the speech	Subtiitrid järgivad kõnet
+	The speech is within 5% of the target length	Kõne on sihtpikkusest kuni 5% kaugusel
+	The speech misses the target length by more than 5%	Kõne erineb sihtpikkusest üle 5%
+	No target length was given	Sihtpikkust pole antud
+	The narration audio has no transcript	Jutustuse helil pole transkriptsiooni
+	Some protected content was not recognised in the audio	Osa kaitstud sisust ei tuntud helis ära
+	The protected content is recognised in the audio	Kaitstud sisu tuntakse helis ära
+	There are no character voice profiles	Tegelaste hääleprofiile pole
+	Audio and picture offset needs a person to review it	Heli ja pildi nihet peab kontrollima inimene
+	Explanation	Selgitus

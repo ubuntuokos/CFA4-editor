@@ -7430,3 +7430,28 @@ export.summary	Low	lav
 	Check Reconstruction Dataset	Kontrollér rekonstruktionsdatasæt
 	Import Reconstruction	Importér rekonstruktion
 	List Reconstructions	Vis rekonstruktioner
+	Check narration	Kontrollér fortællingen
+	The sequence has no narration clips	Sekvensen har ingen fortælleklip
+	Narration {n}	Fortælling {n}
+	Partly	Delvist
+	Differs	Afviger
+	Cannot be checked	Kan ikke kontrolleres
+	Captions and speech	Undertekster og tale
+	Speech length	Talens længde
+	Protected content in the audio	Beskyttet indhold i lyden
+	Character voice	Figurens stemme
+	Audio and picture offset	Forskydning mellem lyd og billede
+	The voice gave no word times	Stemmen gav ingen ordtider
+	There are no captions over the narration	Der er ingen undertekster over fortællingen
+	The captions and the speech say different words	Underteksterne og talen siger forskellige ord
+	A caption starts more than 200 ms from its speech	En undertekst begynder mere end 200 ms fra talen
+	The captions follow the speech	Underteksterne følger talen
+	The speech is within 5% of the target length	Talen er inden for 5 % af mållængden
+	The speech misses the target length by more than 5%	Talen afviger mere end 5 % fra mållængden
+	No target length was given	Der er ikke angivet en mållængde
+	The narration audio has no transcript	Fortællingens lyd har ingen udskrift
+	Some protected content was not recognised in the audio	Noget beskyttet indhold blev ikke genkendt i lyden
+	The protected content is recognised in the audio	Det beskyttede indhold genkendes i lyden
+	There are no character voice profiles	Der er ingen stemmeprofiler for figurer
+	Audio and picture offset needs a person to review it	Forskydningen mellem lyd og billede skal vurderes af et menneske
+	Explanation	Forklaring

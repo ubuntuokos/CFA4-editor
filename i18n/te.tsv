@@ -7373,3 +7373,28 @@ export.summary	Low	తక్కువ
 	Check Reconstruction Dataset	పునర్నిర్మాణ డేటాసెట్‌ను తనిఖీ చేయి
 	Import Reconstruction	పునర్నిర్మాణాన్ని దిగుమతి చేయి
 	List Reconstructions	పునర్నిర్మాణాల జాబితా
+	Check narration	కథనాన్ని తనిఖీ చేయి
+	The sequence has no narration clips	సీక్వెన్స్‌లో కథన క్లిప్‌లు లేవు
+	Narration {n}	కథనం {n}
+	Partly	పాక్షికం
+	Differs	తేడా ఉంది
+	Cannot be checked	తనిఖీ చేయలేము
+	Captions and speech	ఉపశీర్షికలు, మాటలు
+	Speech length	మాటల నిడివి
+	Protected content in the audio	ఆడియోలో రక్షిత విషయం
+	Character voice	పాత్ర స్వరం
+	Audio and picture offset	ధ్వని, చిత్రం మధ్య తేడా
+	The voice gave no word times	స్వరం పదాల సమయాలు ఇవ్వలేదు
+	There are no captions over the narration	కథనంపై ఉపశీర్షికలు లేవు
+	The captions and the speech say different words	ఉపశీర్షికలు, మాటలలో వేర్వేరు పదాలు ఉన్నాయి
+	A caption starts more than 200 ms from its speech	ఒక ఉపశీర్షిక దాని మాటకు 200 ms కంటే ఎక్కువ తేడాతో మొదలవుతుంది
+	The captions follow the speech	ఉపశీర్షికలు మాటలను అనుసరిస్తున్నాయి
+	The speech is within 5% of the target length	మాటలు లక్ష్య నిడివికి 5% లోపల ఉన్నాయి
+	The speech misses the target length by more than 5%	మాటలు లక్ష్య నిడివి నుండి 5% కంటే ఎక్కువ తేడాగా ఉన్నాయి
+	No target length was given	లక్ష్య నిడివి ఇవ్వలేదు
+	The narration audio has no transcript	కథన ఆడియోకు ట్రాన్స్‌క్రిప్ట్ లేదు
+	Some protected content was not recognised in the audio	కొంత రక్షిత విషయం ఆడియోలో గుర్తించబడలేదు
+	The protected content is recognised in the audio	రక్షిత విషయం ఆడియోలో గుర్తించబడింది
+	There are no character voice profiles	పాత్రల స్వర ప్రొఫైళ్లు లేవు
+	Audio and picture offset needs a person to review it	ధ్వని, చిత్రం మధ్య తేడాను ఒక వ్యక్తి సమీక్షించాలి
+	Explanation	వివరణ

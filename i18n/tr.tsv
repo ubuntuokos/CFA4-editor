@@ -7429,3 +7429,28 @@ export.summary	Low	düşük
 	Check Reconstruction Dataset	Yeniden Oluşturma Veri Kümesini Denetle
 	Import Reconstruction	Yeniden Oluşturmayı İçe Aktar
 	List Reconstructions	Yeniden Oluşturmaları Listele
+	Check narration	Anlatımı denetle
+	The sequence has no narration clips	Sekansta anlatım klibi yok
+	Narration {n}	Anlatım {n}
+	Partly	Kısmen
+	Differs	Farklı
+	Cannot be checked	Denetlenemiyor
+	Captions and speech	Altyazılar ve konuşma
+	Speech length	Konuşma süresi
+	Protected content in the audio	Sesteki korunan içerik
+	Character voice	Karakter sesi
+	Audio and picture offset	Ses ile görüntü kayması
+	The voice gave no word times	Ses, sözcük zamanlarını vermedi
+	There are no captions over the narration	Anlatımın üzerinde altyazı yok
+	The captions and the speech say different words	Altyazılar ve konuşma farklı sözcükler içeriyor
+	A caption starts more than 200 ms from its speech	Bir altyazı konuşmasından 200 ms’den fazla sapmayla başlıyor
+	The captions follow the speech	Altyazılar konuşmayı izliyor
+	The speech is within 5% of the target length	Konuşma hedef süreden en çok %5 sapıyor
+	The speech misses the target length by more than 5%	Konuşma hedef süreden %5’ten fazla sapıyor
+	No target length was given	Hedef süre verilmedi
+	The narration audio has no transcript	Anlatım sesinin dökümü yok
+	Some protected content was not recognised in the audio	Korunan içeriğin bir kısmı seste tanınmadı
+	The protected content is recognised in the audio	Korunan içerik seste tanınıyor
+	There are no character voice profiles	Karakter sesi profili yok
+	Audio and picture offset needs a person to review it	Ses ile görüntü kaymasını bir insan incelemeli
+	Explanation	Açıklama

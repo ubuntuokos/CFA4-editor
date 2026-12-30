@@ -7430,3 +7430,28 @@ export.summary	Low	låg
 	Check Reconstruction Dataset	Kontrollera datauppsättning för rekonstruktion
 	Import Reconstruction	Importera rekonstruktion
 	List Reconstructions	Lista rekonstruktioner
+	Check narration	Kontrollera berättarrösten
+	The sequence has no narration clips	Sekvensen har inga berättarklipp
+	Narration {n}	Berättarklipp {n}
+	Partly	Delvis
+	Differs	Avviker
+	Cannot be checked	Kan inte kontrolleras
+	Captions and speech	Undertexter och tal
+	Speech length	Talets längd
+	Protected content in the audio	Skyddat innehåll i ljudet
+	Character voice	Rollfigurens röst
+	Audio and picture offset	Förskjutning mellan ljud och bild
+	The voice gave no word times	Rösten gav inga ordtider
+	There are no captions over the narration	Det finns inga undertexter över berättandet
+	The captions and the speech say different words	Undertexterna och talet säger olika ord
+	A caption starts more than 200 ms from its speech	En undertext börjar mer än 200 ms från sitt tal
+	The captions follow the speech	Undertexterna följer talet
+	The speech is within 5% of the target length	Talet ligger inom 5 % av mållängden
+	The speech misses the target length by more than 5%	Talet avviker mer än 5 % från mållängden
+	No target length was given	Ingen mållängd har angetts
+	The narration audio has no transcript	Berättarljudet har ingen transkription
+	Some protected content was not recognised in the audio	Visst skyddat innehåll kändes inte igen i ljudet
+	The protected content is recognised in the audio	Det skyddade innehållet känns igen i ljudet
+	There are no character voice profiles	Det finns inga röstprofiler för rollfigurer
+	Audio and picture offset needs a person to review it	Förskjutningen mellan ljud och bild måste bedömas av en människa
+	Explanation	Förklaring

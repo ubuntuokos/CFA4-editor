@@ -7425,3 +7425,28 @@
 	Check Reconstruction Dataset	检查重建数据集
 	Import Reconstruction	导入重建
 	List Reconstructions	列出重建
+	Check narration	检查旁白
+	The sequence has no narration clips	序列中没有旁白剪辑
+	Narration {n}	旁白 {n}
+	Partly	部分
+	Differs	不一致
+	Cannot be checked	无法检查
+	Captions and speech	字幕与语音
+	Speech length	语音时长
+	Protected content in the audio	音频中的受保护内容
+	Character voice	角色声音
+	Audio and picture offset	音画偏移
+	The voice gave no word times	语音未提供词语时间
+	There are no captions over the narration	旁白上没有字幕
+	The captions and the speech say different words	字幕与语音的词语不同
+	A caption starts more than 200 ms from its speech	某条字幕的起点与语音相差超过 200 毫秒
+	The captions follow the speech	字幕与语音一致
+	The speech is within 5% of the target length	语音与目标时长相差不超过 5%
+	The speech misses the target length by more than 5%	语音与目标时长相差超过 5%
+	No target length was given	未给出目标时长
+	The narration audio has no transcript	旁白音频没有转写稿
+	Some protected content was not recognised in the audio	部分受保护内容未在音频中识别出
+	The protected content is recognised in the audio	受保护内容可在音频中识别
+	There are no character voice profiles	没有角色声音配置
+	Audio and picture offset needs a person to review it	音画偏移需要人工审核
+	Explanation	说明

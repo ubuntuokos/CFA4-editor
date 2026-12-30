@@ -7428,3 +7428,28 @@ export.summary	Low	низак
 	Check Reconstruction Dataset	Провери скуп података за реконструкцију
 	Import Reconstruction	Увези реконструкцију
 	List Reconstructions	Списак реконструкција
+	Check narration	Провери нарацију
+	The sequence has no narration clips	У секвенци нема клипова нарације
+	Narration {n}	Нарација {n}
+	Partly	Делимично
+	Differs	Разликује се
+	Cannot be checked	Није могуће проверити
+	Captions and speech	Титлови и говор
+	Speech length	Дужина говора
+	Protected content in the audio	Заштићени садржај у звуку
+	Character voice	Глас лика
+	Audio and picture offset	Помак звука и слике
+	The voice gave no word times	Глас није дао времена речи
+	There are no captions over the narration	Изнад нарације нема титлова
+	The captions and the speech say different words	Титлови и говор садрже различите речи
+	A caption starts more than 200 ms from its speech	Титл почиње више од 200 ms од свог говора
+	The captions follow the speech	Титлови прате говор
+	The speech is within 5% of the target length	Говор је унутар 5 % циљне дужине
+	The speech misses the target length by more than 5%	Говор одступа од циљне дужине више од 5 %
+	No target length was given	Циљна дужина није задата
+	The narration audio has no transcript	Звук нарације нема транскрипт
+	Some protected content was not recognised in the audio	Део заштићеног садржаја није препознат у звуку
+	The protected content is recognised in the audio	Заштићени садржај се препознаје у звуку
+	There are no character voice profiles	Нема гласовних профила ликова
+	Audio and picture offset needs a person to review it	Помак звука и слике мора да оцени човек
+	Explanation	Објашњење
