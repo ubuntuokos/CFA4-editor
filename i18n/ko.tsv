@@ -7484,3 +7484,8 @@
 	Bounciness	탄성
 	Friction	마찰
 	This camera has no permanent identifier; its device number can change.	이 카메라에는 고정 식별자가 없습니다. 장치 번호가 바뀔 수 있습니다.
+# CFA4-VFX-001 E9: Minimax effect (machine translation, not reviewed by a native speaker)
+	Minimax	미니맥스
+	Minimum then Maximum	최소 후 최대
+	Maximum then Minimum	최대 후 최소
+	Color and Alpha	색상 및 알파

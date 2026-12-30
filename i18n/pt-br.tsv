@@ -7500,3 +7500,8 @@
 	Bounciness	Elasticidade
 	Friction	Atrito
 	This camera has no permanent identifier; its device number can change.	Esta câmera não tem um identificador permanente; o número do dispositivo pode mudar.
+# CFA4-VFX-001 E9: Minimax effect (machine translation, not reviewed by a native speaker)
+	Minimax	Minimax
+	Minimum then Maximum	Mínimo e depois máximo
+	Maximum then Minimum	Máximo e depois mínimo
+	Color and Alpha	Cor e alfa

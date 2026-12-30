@@ -7473,3 +7473,8 @@
 	Bounciness	Пружність
 	Friction	Тертя
 	This camera has no permanent identifier; its device number can change.	Ця камера не має постійного ідентифікатора; номер пристрою може змінитися.
+# CFA4-VFX-001 E9: Minimax effect (machine translation, not reviewed by a native speaker)
+	Minimax	Мінімакс
+	Minimum then Maximum	Спочатку мінімум, потім максимум
+	Maximum then Minimum	Спочатку максимум, потім мінімум
+	Color and Alpha	Колір і альфа

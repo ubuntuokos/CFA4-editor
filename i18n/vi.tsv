@@ -7490,3 +7490,8 @@ export.summary	Low	thấp
 	Bounciness	Độ nảy
 	Friction	Ma sát
 	This camera has no permanent identifier; its device number can change.	Máy ảnh này không có mã định danh cố định; số thiết bị có thể thay đổi.
+# CFA4-VFX-001 E9: Minimax effect (machine translation, not reviewed by a native speaker)
+	Minimax	Minimax
+	Minimum then Maximum	Cực tiểu rồi cực đại
+	Maximum then Minimum	Cực đại rồi cực tiểu
+	Color and Alpha	Màu và alpha

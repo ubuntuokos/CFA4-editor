@@ -7493,3 +7493,8 @@ export.summary	Low	žema
 	Bounciness	Tamprumas
 	Friction	Trintis
 	This camera has no permanent identifier; its device number can change.	Ši kamera neturi nuolatinio identifikatoriaus; įrenginio numeris gali pasikeisti.
+# CFA4-VFX-001 E9: Minimax effect (machine translation, not reviewed by a native speaker)
+	Minimax	Minimax
+	Minimum then Maximum	Minimumas, tada maksimumas
+	Maximum then Minimum	Maksimumas, tada minimumas
+	Color and Alpha	Spalva ir alfa

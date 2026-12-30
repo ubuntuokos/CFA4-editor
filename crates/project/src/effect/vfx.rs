@@ -592,6 +592,17 @@ pub(super) fn defs() -> Vec<EffectDef> {
         ),
         // ---- Image Control ----
         video(
+            "minimax",
+            "Minimax",
+            IMAGE_CONTROL,
+            vec![
+                ch("operation", "Operation", &["Minimum", "Maximum", "Minimum then Maximum", "Maximum then Minimum"], 1),
+                px("radius", "Radius", 0.0, 500.0, 50.0),
+                ch("channel", "Channel", &["Color and Alpha", "Color", "Alpha"], 0),
+                ch("direction", "Direction", &["Horizontal and Vertical", "Horizontal", "Vertical"], 0),
+            ],
+        ),
+        video(
             "channel_mix",
             "Channel Mix",
             IMAGE_CONTROL,
@@ -1619,6 +1630,7 @@ pub(super) fn apply_badges(v: &mut [EffectDef]) {
                 | "fill"
                 | "channel_mix"
                 | "rounded_crop"
+                | "minimax"
                 | "logo_cutout"
                 | "luma_key"
                 | "track_matte"
@@ -1641,7 +1653,7 @@ pub(super) fn apply_badges(v: &mut [EffectDef]) {
             Some("Legacy") => !matches!(id, "camera_blur"),
             _ if folder == "Obsolete" => false,
             // CFA4's own CPU-only effects get no badge
-            _ => !matches!(id, "clone" | "stroke" | "temporal_denoise" | "fill"),
+            _ => !matches!(id, "clone" | "stroke" | "temporal_denoise" | "fill" | "minimax"),
         };
         e.accelerated = accel;
         e.float32 = a32;

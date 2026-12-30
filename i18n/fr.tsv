@@ -7495,3 +7495,8 @@
 	Bounciness	Rebondissement
 	Friction	Frottement
 	This camera has no permanent identifier; its device number can change.	Cette caméra n’a pas d’identifiant permanent ; son numéro de périphérique peut changer.
+# CFA4-VFX-001 E9: Minimax effect (machine translation, not reviewed by a native speaker)
+	Minimax	Minimax
+	Minimum then Maximum	Minimum puis maximum
+	Maximum then Minimum	Maximum puis minimum
+	Color and Alpha	Couleur et alpha

@@ -64,6 +64,7 @@ fn max_diff(a: &Image, b: &Image) -> f32 {
 const NEW_IDS: &[&str] = &[
     "fill",
     "lighting_effects",
+    "minimax",
     "duotone",
     "gradient_map",
     "night_vision",
@@ -2994,4 +2995,48 @@ fn camera_3d_plan_time_is_measured_on_a_300_frame_clip() {
         path.rotations.len()
     );
     assert!(sub.is_finite() && cam.is_finite() && est.is_finite());
+}
+
+#[test]
+fn minimax_grows_and_shrinks_a_dot() {
+    let mut img = solid(9, 9, [0.0; 3]);
+    img.px[(4 * 9 + 4) * 4..][..3].copy_from_slice(&[1.0; 3]);
+    let with = |operation: u32, direction: u32, radius: f64| {
+        let mut e = inst("minimax");
+        setf(&mut e, "radius", radius);
+        e.params.get_mut("operation").unwrap().value = ParamValue::Choice(operation);
+        e.params.get_mut("direction").unwrap().value = ParamValue::Choice(direction);
+        let o = run("minimax", &e, &img, &cx());
+        o.px.as_chunks::<4>().0.iter().filter(|p| p[0] > 0.5).count()
+    };
+    assert_eq!(with(1, 0, 2.0), 25);
+    assert_eq!(with(1, 1, 2.0), 5);
+    assert_eq!(with(1, 2, 3.0), 7);
+    assert_eq!(with(0, 0, 1.0), 0);
+    assert_eq!(with(3, 0, 2.0), 1, "closing keeps the dot");
+    assert_eq!(with(1, 0, 0.0), 1);
+    assert_eq!(with(1, 0, 1.0e9), 81);
+}
+
+#[test]
+fn minimax_matches_the_plain_window_search() {
+    let img = picture(23, 17);
+    for radius in [1usize, 3, 8, 30] {
+        let mut e = inst("minimax");
+        setf(&mut e, "radius", radius as f64);
+        let out = run("minimax", &e, &img, &cx());
+        for y in 0..17usize {
+            for x in 0..23usize {
+                for c in 0..4 {
+                    let mut want = 0.0f32;
+                    for yy in y.saturating_sub(radius)..=(y + radius).min(16) {
+                        for xx in x.saturating_sub(radius)..=(x + radius).min(22) {
+                            want = want.max(img.px[(yy * 23 + xx) * 4 + c]);
+                        }
+                    }
+                    assert_eq!(out.px[(y * 23 + x) * 4 + c], want, "r={radius} at {x},{y},{c}");
+                }
+            }
+        }
+    }
 }

@@ -7492,3 +7492,8 @@ export.summary	Low	matala
 	Bounciness	Kimmoisuus
 	Friction	Kitka
 	This camera has no permanent identifier; its device number can change.	Tällä kameralla ei ole pysyvää tunnistetta; laitenumero voi muuttua.
+# CFA4-VFX-001 E9: Minimax effect (machine translation, not reviewed by a native speaker)
+	Minimax	Minimax
+	Minimum then Maximum	Ensin minimi, sitten maksimi
+	Maximum then Minimum	Ensin maksimi, sitten minimi
+	Color and Alpha	Väri ja alfa

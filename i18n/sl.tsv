@@ -7493,3 +7493,8 @@ export.summary	Low	nizka
 	Bounciness	Prožnost
 	Friction	Trenje
 	This camera has no permanent identifier; its device number can change.	Ta kamera nima stalnega identifikatorja; številka naprave se lahko spremeni.
+# CFA4-VFX-001 E9: Minimax effect (machine translation, not reviewed by a native speaker)
+	Minimax	Minimax
+	Minimum then Maximum	Najprej minimum, nato maksimum
+	Maximum then Minimum	Najprej maksimum, nato minimum
+	Color and Alpha	Barva in alfa

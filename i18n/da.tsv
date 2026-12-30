@@ -7492,3 +7492,8 @@ export.summary	Low	lav
 	Bounciness	Elasticitet
 	Friction	Friktion
 	This camera has no permanent identifier; its device number can change.	Dette kamera har ingen permanent identifikator; enhedsnummeret kan ændre sig.
+# CFA4-VFX-001 E9: Minimax effect (machine translation, not reviewed by a native speaker)
+	Minimax	Minimax
+	Minimum then Maximum	Minimum derefter maksimum
+	Maximum then Minimum	Maksimum derefter minimum
+	Color and Alpha	Farve og alfa
