@@ -7589,3 +7589,4 @@ skills.install	Removed the skill {name} from {target}.	სქილი {name} �
 	Quality gate	ხარისხის ბარიერი
 # CFA4-BUI-ADAPTATION-001 N2: number field menu (machine translation, not reviewed by a native speaker)
 	Edit Value	მნიშვნელობის რედაქტირება
+	Steps waiting for approval: {steps}	დამტკიცების მოლოდინში მყოფი ნაბიჯები: {steps}

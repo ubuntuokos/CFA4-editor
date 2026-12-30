@@ -7588,3 +7588,4 @@ skills.install	Removed the skill {name} from {target}.	Το skill {name} αφα�
 	Quality gate	Πύλη ποιότητας
 # CFA4-BUI-ADAPTATION-001 N2: number field menu (machine translation, not reviewed by a native speaker)
 	Edit Value	Επεξεργασία τιμής
+	Steps waiting for approval: {steps}	Βήματα που περιμένουν έγκριση: {steps}

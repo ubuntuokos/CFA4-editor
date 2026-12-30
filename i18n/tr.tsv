@@ -7587,3 +7587,4 @@ skills.install	Removed the skill {name} from {target}.	{name} skill {target} kon
 	Quality gate	Kalite kapısı
 # CFA4-BUI-ADAPTATION-001 N2: number field menu (machine translation, not reviewed by a native speaker)
 	Edit Value	Değeri Düzenle
+	Steps waiting for approval: {steps}	Onay bekleyen adımlar: {steps}

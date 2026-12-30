@@ -7586,3 +7586,4 @@ skills.install	Removed the skill {name} from {target}.	Usunięto skill {name} z 
 	Quality gate	Bramka jakości
 # CFA4-BUI-ADAPTATION-001 N2: number field menu (machine translation, not reviewed by a native speaker)
 	Edit Value	Edytuj wartość
+	Steps waiting for approval: {steps}	Kroki oczekujące na zatwierdzenie: {steps}

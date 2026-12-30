@@ -7588,3 +7588,4 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} fjernet fra 
 	Quality gate	Kvalitetsport
 # CFA4-BUI-ADAPTATION-001 N2: number field menu (machine translation, not reviewed by a native speaker)
 	Edit Value	Rediger værdi
+	Steps waiting for approval: {steps}	Trin, der venter på godkendelse: {steps}

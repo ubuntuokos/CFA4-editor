@@ -7906,3 +7906,4 @@ skills.install	Removed the skill {name} from {target}.	A(z) {name} skill eltávo
 	Alternative ending	Alternatív befejezés
 	Save story	Történet mentése
 	New note	Új jegyzet
+	Steps waiting for approval: {steps}	Jóváhagyásra váró lépések: {steps}

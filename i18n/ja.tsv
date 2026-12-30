@@ -7595,3 +7595,4 @@ skills.install	Removed the skill {name} from {target}.	スキル {name} を {tar
 	Quality gate	品質ゲート
 # CFA4-BUI-ADAPTATION-001 N2: number field menu (machine translation, not reviewed by a native speaker)
 	Edit Value	値を編集
+	Steps waiting for approval: {steps}	承認待ちのステップ: {steps}

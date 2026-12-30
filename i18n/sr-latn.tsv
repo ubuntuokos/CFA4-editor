@@ -7588,3 +7588,4 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} uklonjen iz 
 	Quality gate	Kapija kvaliteta
 # CFA4-BUI-ADAPTATION-001 N2: number field menu (machine translation, not reviewed by a native speaker)
 	Edit Value	Uredi vrednost
+	Steps waiting for approval: {steps}	Koraci koji čekaju odobrenje: {steps}
