@@ -7735,3 +7735,8 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Change system settings for CFA4 (GPU access, VA-API drivers, the udev rule of control surface decks, optional encrypted secret vault, the PostgreSQL server of the task queue and the AI features)	Rendszerbeállítás módosítása a CFA4-hez (GPU-hozzáférés, VA-API-meghajtók, a vezérlőpultok udev-szabálya, opcionális titkosított titoktár, a feladatsor és az MI PostgreSQL-kiszolgálója)
 	CFA4 needs your password to apply the change you approved	A CFA4-nek a jelszavára van szüksége a jóváhagyott módosítás végrehajtásához
 	CFA4 Quick Clip	CFA4 Gyors klip
+# Story & Screenplay studio of CFA4 AI modules: scenes (CFA4-CREATIVE-AI-WORKFLOW-001 B)
+	Time of day	Napszak
+	Move up	Feljebb
+	Move down	Lejjebb
+	Show in text	Megjelenítés a szövegben
