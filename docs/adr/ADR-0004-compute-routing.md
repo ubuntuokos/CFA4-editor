@@ -127,8 +127,8 @@ A `cfa4-route` az L1 rétegben van, munkaterületi függősége nincs (`serde`, 
 |---|---|---|---|
 | 0 | ADR 0004, `cfa4-route`: típusok, tábla, választás, tartalék, `/sys`-felmérés, álháttér-tesztek | CI zöld GPU nélkül | ez a PR |
 | 1 | A mai utak átköltöztetése: platform-gyársorrend, NVENC-kapcsoló, wgpu-adapterválasztás, #632 | a mai tesztek változatlanul zöldek | kész (CFA4-ACCEL-G5-IV1-001): a Linux hardveres dekóder, az NVENC-export és a GPU-s kompozitor (`display.composite`) a routeren át, `perf.stats` → `route`; szoftveres adapteren az export a CPU-renderert használja (#632) |
-| 2 | MI GPU-n: Burn Vulkan- és CUDA-háttér a Whisperhez és a Kokoróhoz | az MI-küszöbök teljesülnek az RTX A1000-en | tervezett |
-| 3 | Saját VA-API kódolás AMD-n és Intelen; kiegészítőként az FFmpeg 9, majd a GStreamer (ADR 0002, 3. lépés) | mérés Intel vagy AMD GPU-n | tervezett |
+| 2 | MI GPU-n: Burn Vulkan-háttér a Whisperhez (kódoló) és a Kokoróhoz (dekódoló, vokóder); a CUDA-háttér elhalasztva (CFA4-ACCEL-G5-REMAINING-001 D14) | az MI-küszöbök teljesülnek a referenciagép RTX A4000-én (≥3×, szó szerinti egyezés, SNR ≥ 40 dB, VRAM ≤ 2 GiB) | megvalósítva (feature `whisper-burn`, `kokoro-burn`, alapból ki; a betöltők a routeren át választanak, `engine` feature `gpu-ai`); a referenciagépes mérés hátra |
+| 3 | Saját VA-API kódolás AMD-n és Intelen; kiegészítőként az FFmpeg 9, majd a GStreamer (ADR 0002, 3. lépés) | mérés Intel vagy AMD GPU-n | megvalósítva, kísérleti (H.264 és HEVC Main; a Main 10 nincs; valódi Intel/AMD gépen még nem próbált, `docs/development/deferred-physical-tests.md`) |
 | 4 | Intel NPU OpenVINO-val; AMD NPU egyelőre csak felismerés | teszt Intel NPU-s gépen | tervezett |
 | 5 | Felület: Beállítások ▸ Teljesítmény, haladó útvonal-nézet (Qt6) | kiadható, kísérleti jelölésekkel | tervezett |
 

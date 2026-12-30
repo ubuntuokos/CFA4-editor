@@ -6446,77 +6446,75 @@ export.summary	Low	დაბალი
 	Spectrogram	სპექტროგრამა
 	No audio to show	საჩვენებელი აუდიო არ არის
 	Sequence mix	სეკვენციის მიქსი
-	Create project	Create project
+	Create project	პროექტის შექმნა
 	Creative Projects	Creative Projects
 	Creative Skill Library	Creative Skill Library
 	Intelligent Canvas	Intelligent Canvas
-	Approve project	Approve project
-	Cancel execution	Cancel execution
-	Kill Switch	Kill Switch
-	No creative project yet.	No creative project yet.
-	Project id	Project id
-	Project id and title are required.	Project id and title are required.
-	Waiting for approval	Waiting for approval
-	Waiting for approval: {ids}	Waiting for approval: {ids}
-	Active step: {id}	Active step: {id}
-	{title} · {state} · runtime {runtime}	{title} · {state} · runtime {runtime}
-	Manual	Manual
-	Hybrid	Hybrid
-	Proposal	Proposal
-	No canvas yet.	No canvas yet.
-	New payload	New payload
-	Preview impact	Preview impact
-	Apply to selected object	Apply to selected object
-	Restore version	Restore version
-	Impact preview	Impact preview
-	Impact: {n} objects	Impact: {n} objects
-	{n} canvas objects	{n} canvas objects
-	No skills yet.	No skills yet.
-	Skill id	Skill id
-	Skill name	Skill name
-	Import skill	Import skill
-	Review selected	Review selected
-	Make available	Make available
-	Skill id and name are required.	Skill id and name are required.
-	{n} skill versions, {blocked} blocked	{n} skill versions, {blocked} blocked
-	Model recommendation	Model recommendation
-	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.
-	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.
-	Create Creative Project	Create Creative Project
-	List Creative Projects	List Creative Projects
-	Load Creative Project	Load Creative Project
-	Creative Project State	Creative Project State
-	Change Creative Project State	Change Creative Project State
-	Approve Creative Project	Approve Creative Project
-	Creative Project Snapshot	Creative Project Snapshot
+	Approve project	პროექტის დამტკიცება
+	Cancel execution	შესრულების გაუქმება
+	Kill Switch	საავარიო გაჩერება
+	No creative project yet.	შემოქმედებითი პროექტი ჯერ არ არის.
+	Project id	პროექტის ID
+	Project id and title are required.	საჭიროა პროექტის ID და სათაური.
+	Waiting for approval	ელოდება დამტკიცებას
+	Waiting for approval: {ids}	ელოდება დამტკიცებას: {ids}
+	Active step: {id}	აქტიური ნაბიჯი: {id}
+	{title} · {state} · runtime {runtime}	{title} · {state} · გაშვების გარემო {runtime}
+	Manual	ხელით
+	Hybrid	ჰიბრიდული
+	Proposal	შეთავაზება
+	No canvas yet.	ტილო ჯერ არ არის.
+	New payload	ახალი შიგთავსი
+	Preview impact	ზეგავლენის გადახედვა
+	Apply to selected object	მონიშნულ ობიექტზე გამოყენება
+	Restore version	ვერსიის აღდგენა
+	Impact preview	ზეგავლენის გადახედვა
+	Impact: {n} objects	ზეგავლენა: {n} ობიექტი
+	{n} canvas objects	ტილოს ობიექტები: {n}
+	No skills yet.	უნარები ჯერ არ არის.
+	Skill id	უნარის ID
+	Skill name	უნარის სახელი
+	Import skill	უნარის იმპორტი
+	Review selected	მონიშნულის განხილვა
+	Make available	ხელმისაწვდომად გახდომა
+	Skill id and name are required.	საჭიროა უნარის ID და სახელი.
+	{n} skill versions, {blocked} blocked	უნარის ვერსიები: {n}, დაბლოკილი: {blocked}
+	Model recommendation	მოდელის რეკომენდაცია
+	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.	CFA4 მოდელებს არ ავრცელებს. ყოველ ჩამოტვირთვას თავად იწყებთ. მხოლოდ თქვენ წყვეტთ, დაეთანხმოთ თუ არა მოდელის ლიცენზიას. ხელით მონტაჟი მოდელის გარეშეც გრძელდება.
+	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.	ფუნქცია: {function}. აპარატურა: {hardware}. წყარო: {source}. ლიცენზია: {license}.
+	Create Creative Project	შემოქმედებითი პროექტის შექმნა
+	List Creative Projects	შემოქმედებითი პროექტების სია
+	Load Creative Project	შემოქმედებითი პროექტის ჩატვირთვა
+	Creative Project State	შემოქმედებითი პროექტის მდგომარეობა
+	Change Creative Project State	შემოქმედებითი პროექტის მდგომარეობის შეცვლა
+	Approve Creative Project	შემოქმედებითი პროექტის დამტკიცება
+	Creative Project Snapshot	შემოქმედებითი პროექტის ანაბეჭდი
 	Add Creative Workflow Step	Add Creative Workflow Step
-	Creative Workflow State	Creative Workflow State
-	Start Creative Execution	Start Creative Execution
-	Pause Creative Execution	Pause Creative Execution
-	Resume Creative Execution	Resume Creative Execution
-	Cancel Creative Execution	Cancel Creative Execution
-	Start Creative Step	Start Creative Step
-	Complete Creative Step	Complete Creative Step
-	Creative Kill Switch	Creative Kill Switch
+	Creative Workflow State	შემოქმედებითი სამუშაო პროცესის მდგომარეობა
+	Start Creative Execution	შემოქმედებითი შესრულების დაწყება
+	Pause Creative Execution	შემოქმედებითი შესრულების შეჩერება
+	Resume Creative Execution	შემოქმედებითი შესრულების გაგრძელება
+	Cancel Creative Execution	შემოქმედებითი შესრულების გაუქმება
+	Start Creative Step	შემოქმედებითი ნაბიჯის დაწყება
+	Complete Creative Step	შემოქმედებითი ნაბიჯის დასრულება
+	Creative Kill Switch	შემოქმედებითი საავარიო გაჩერება
 	Submit Creative Proposal	Submit Creative Proposal
-	List Creative Proposals	List Creative Proposals
-	Approve Creative Proposal	Approve Creative Proposal
+	List Creative Proposals	შემოქმედებითი შეთავაზებების სია
+	Approve Creative Proposal	შემოქმედებითი შეთავაზების დამტკიცება
 	Import Creative Skill	Import Creative Skill
-	Review Creative Skill	Review Creative Skill
-	Make Creative Skill Available	Make Creative Skill Available
-	Run Creative Skill	Run Creative Skill
-	List Creative Skills	List Creative Skills
-	Creative Canvas State	Creative Canvas State
-	Insert Canvas Object	Insert Canvas Object
-	Link Canvas Objects	Link Canvas Objects
-	Preview Canvas Impact	Preview Canvas Impact
-	Apply Canvas Change	Apply Canvas Change
+	Review Creative Skill	შემოქმედებითი უნარის განხილვა
+	Make Creative Skill Available	შემოქმედებითი უნარის ხელმისაწვდომად გახდომა
+	Run Creative Skill	შემოქმედებითი უნარის გაშვება
+	List Creative Skills	შემოქმედებითი უნარების სია
+	Creative Canvas State	შემოქმედებითი ტილოს მდგომარეობა
+	Insert Canvas Object	ტილოზე ობიექტის ჩასმა
+	Link Canvas Objects	ტილოს ობიექტების დაკავშირება
+	Preview Canvas Impact	ტილოზე ზეგავლენის გადახედვა
+	Apply Canvas Change	ტილოს ცვლილების გამოყენება
 	Apply Critical Canvas Change	Apply Critical Canvas Change
-	Undo Canvas Change	Undo Canvas Change
-	Restore Canvas Version	Restore Canvas Version
-	Recommend Creative Model	Recommend Creative Model
-	Download Creative Model	Download Creative Model
-	Accept Creative Model License	Accept Creative Model License
+	Undo Canvas Change	ტილოს ცვლილების დაბრუნება
+	Restore Canvas Version	ტილოს ვერსიის აღდგენა
+	Recommend Creative Model	შემოქმედებითი მოდელის რეკომენდაცია
 	AI	ხელოვნური ინტელექტი
 	Kind	სახეობა
 	Object	ობიექტი
@@ -6532,6 +6530,14 @@ export.summary	Low	დაბალი
 	No changes	ცვლილება არ არის
 	The project changed; this plan was not applied.	პროექტი შეიცვალა; ეს გეგმა არ გამოყენებულა.
 	H.266 (VVC)	H.266 (VVC)
+	Device choice	მოწყობილობის არჩევა
+	Preview and compositing	გადახედვა და კომპოზიცია
+	CPU only	მხოლოდ CPU
+	Allow vendor-specific backends (such as NVIDIA's decoder)	მწარმოებელზე მორგებული ბექენდების დაშვება (მაგ. NVIDIA-ს დეკოდერი)
+	Reset to Automatic	ავტომატურზე დაბრუნება
+	A change applies after CFA4 restarts.	ცვლილება ძალაში შედის CFA4-ის გადატვირთვის შემდეგ.
+	The saved choices cannot be used: {warning}	შენახული არჩევანი გამოუსადეგარია: {warning}
+	The choice was not saved: {error}	არჩევანი არ შეინახა: {error}
 	Add 3D Light	3D განათების დამატება
 	Add 3D Scene Node	3D სცენის კვანძის დამატება
 	Add Virtual Camera	ვირტუალური კამერის დამატება
@@ -6653,6 +6659,30 @@ export.summary	Low	დაბალი
 	The driver catalog could not be read.	დრაივერების კატალოგის წაკითხვა ვერ მოხერხდა.
 	The CompositionMetadataAsset names the DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 and gives a valid MainSoundConfiguration (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset მიუთითებს DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1-ს და შეიცავს ვალიდურ MainSoundConfiguration-ს (RDD 52, ნაწილი 8.6, ST 429-16)
 	Cloner…	კლონერი…
+	Aligned	გასწორებული
+	Clear All Strokes	ყველა მონასმის წაშლა
+	Clone source: {x}, {y}	კლონირების წყარო: {x}, {y}
+	Ctrl+click on the picture to set the clone source.	კლონირების წყაროს დასაყენებლად სურათზე Ctrl+დაწკაპეთ.
+	Delete Stroke	მონასმის წაშლა
+	Erase	საშლელი
+	Flow	ნაკადი
+	Hardness	სიმკვრივე
+	Mirror source	წყაროს არეკვლა
+	No clone source: Ctrl+click on the picture.	კლონირების წყარო არ არის: სურათზე Ctrl+დაწკაპეთ.
+	Opacity follows pressure	გაუმჭვირვალობა მიჰყვება წნევას
+	Paint on monitor	დახატვა მონიტორზე
+	Paint this frame only	მხოლოდ ამ კადრზე ხატვა
+	Sample earlier strokes	წინა მონასმებიდანაც აღება
+	Show source under the pointer	წყაროს ჩვენება მაჩვენებლის ქვეშ
+	Size follows pressure	ზომა მიჰყვება წნევას
+	Source frame offset	წყაროს კადრის წანაცვლება
+	Source rotation	წყაროს შებრუნება
+	Source scale	წყაროს მასშტაბი
+	Spacing	ინტერვალი
+	Stroke {n}: {tool}	მონასმი {n}: {tool}
+	Strokes	მონასმები
+	The source is outside the picture: nothing is painted here.	წყარო სურათის გარეთაა: აქ არაფერი იხატება.
+	Tool	ხელსაწყო
 # CFA4-CFA3-CREATIVE-001 1.0 F4: activity indicator
 	TRANSCRIPT	ტრანსკრიფცია
 	GENERATING	გენერირება
@@ -7006,6 +7036,11 @@ export.summary	Low	დაბალი
 	Check error	შემოწმების შეცდომა
 	The report was saved.	ანგარიში შენახულია.
 	Bank {bank} of {banks}	ბანკი {bank} / {banks}
+	OSC remote control	OSC დისტანციური მართვა
+	Allow other computers	სხვა კომპიუტერების დაშვება
+	Allowed senders (one IP address per line)	დაშვებული გამგზავნები (თითო IP მისამართი ხაზზე)
+	Other computers can control CFA4 only from the addresses listed here. Leave it off unless you trust your network.	სხვა კომპიუტერებს CFA4-ის მართვა მხოლოდ აქ ჩამოთვლილი მისამართებიდან შეუძლიათ. თუ თქვენს ქსელს არ ენდობით, გამორთული დატოვეთ.
+	OSC on {address}: {messages} messages, {rejected} rejected, {malformed} malformed	OSC მისამართზე {address}: {messages} შეტყობინება, {rejected} უარყოფილი, {malformed} დაზიანებული
 	This codec cannot go into the chosen container.	ამ კოდეკის არჩეულ კონტეინერში ჩადება შეუძლებელია.
 	This container is not supported for copying.	ეს კონტეინერი კოპირებისთვის მხარდაჭერილი არ არის.
 	This cut point cannot be copied without re-encoding.	ამ ჭრის წერტილის კოპირება ხელახალი კოდირების გარეშე შეუძლებელია.
@@ -7078,3 +7113,292 @@ export.summary	Low	დაბალი
 	Remove the camera profile {name}?	წაიშალოს კამერის პროფილი {name}?
 	Some values were not applied:	ზოგიერთი მნიშვნელობა ვერ გამოყენდა:
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	სისტემის მიერ ნაჩვენები კამერები და ჩაწერის ბარათები, ასევე მიერთებული კამერის ბარათები. CFA4 აქ არაფერს იწერს.
+	Build Explainer Video	ამხსნელი ვიდეოს შექმნა
+	Update Explainer Video	ამხსნელი ვიდეოს განახლება
+	Explainer Build	ამხსნელი ვიდეოს შექმნა
+	Explainer Update	ამხსნელი ვიდეოს განახლება
+	Explainer Script	ამხსნელი ვიდეოს სცენარი
+	Update	განახლება
+	Build	შექმნა
+	Explainer video scenes: {count}	ამხსნელი ვიდეოს სცენები: {count}
+	Caption styles	სუბტიტრების სტილები
+	Line spacing	ხაზებს შორის დაშორება
+	Margin	ველი
+	Outline	კონტური
+	Database setup	მონაცემთა ბაზის დაყენება
+	Don't ask again	აღარ მკითხო
+	Install and set up	დაყენება და გამართვა
+	Not now	ახლა არა
+	Set up	გამართვა
+	The task queue and the AI features need a PostgreSQL database, which is not installed on this computer. Editing, playback and saving work without it.	ამოცანების რიგს და ხელოვნური ინტელექტის ფუნქციებს სჭირდება PostgreSQL მონაცემთა ბაზა, რომელიც ამ კომპიუტერზე დაყენებული არ არის. მონტაჟი, დაკვრა და შენახვა მის გარეშეც მუშაობს.
+	The task queue and the AI features need the CFA4 database cluster, which is not set up for you yet. Editing, playback and saving work without it.	ამოცანების რიგს და ხელოვნური ინტელექტის ფუნქციებს სჭირდება CFA4-ის მონაცემთა ბაზის კლასტერი, რომელიც ჯერ არ არის თქვენთვის გამართული. მონტაჟი, დაკვრა და შენახვა მის გარეშეც მუშაობს.
+	These commands run as administrator, only after you approve this plan and enter your password:	ეს ბრძანებები სრულდება ადმინისტრატორის სახით, მხოლოდ მას შემდეგ, რაც ამ გეგმას დაამტკიცებთ და პაროლს შეიყვანთ:
+	PostgreSQL older than 18 is installed. CFA4 does not change or upgrade it, so the task queue and the AI features stay off. Editing is not affected.	დაყენებულია 18-ზე ძველი PostgreSQL. CFA4 მას არ ცვლის და არ განაახლებს, ამიტომ ამოცანების რიგი და ხელოვნური ინტელექტის ფუნქციები გამორთული რჩება. მონტაჟზე ეს გავლენას არ ახდენს.
+	This caption track was changed by someone else after you loaded it. Your change was not applied.	ეს სუბტიტრების ტრეკი სხვამ შეცვალა მას შემდეგ, რაც ჩატვირთეთ. თქვენი ცვლილება არ გამოიყენა.
+	Camera control is not available in this package.	კამერის მართვა ამ პაკეტში მიუწვდომელია.
+# CFA4-CREATIVE-AI-WORKFLOW-001: studios
+	The studio {name} could not be loaded: {error}	სტუდია {name} ვერ ჩაიტვირთა: {error}
+	Audio Input	აუდიო შეყვანა
+	Audio Output	აუდიო გამოტანა
+# DCP validation: the KDM rules (CFA4-DCP-VALIDATION-001 20, DCP-32)
+	The KDM is well-formed and names a composition, a validity window and keys (ST 430-1 section 6.3)	KDM სწორადაა აგებული და მიუთითებს კომპოზიციას, მოქმედების ვადასა და გასაღებებს (ST 430-1 ნაწილი 6.3)
+	The KDM signature verifies and covers both authenticated parts (ST 430-1 section 8, ST 430-3)	KDM-ის ხელმოწერა მოწმდება და ორივე ავთენტიფიცირებულ ნაწილს მოიცავს (ST 430-1 ნაწილი 8, ST 430-3)
+	The KDM validity window contains the time of the check (ST 430-1 sections 6.3.7 and 6.3.8)	KDM-ის მოქმედების ვადა მოიცავს შემოწმების მომენტს (ST 430-1 ნაწილები 6.3.7 და 6.3.8)
+	The KDM is for a composition of the package (ST 430-1 section 6.3.3)	KDM პაკეტის კომპოზიციისთვისაა განკუთვნილი (ST 430-1 ნაწილი 6.3.3)
+	The KDM has a key for every encrypted track file of its composition (ST 430-1 section 6.3.9)	KDM-ს აქვს გასაღები თავისი კომპოზიციის თითოეული დაშიფრული ტრეკის ფაილისთვის (ST 430-1 ნაწილი 6.3.9)
+	The KDM recipient is the given target certificate (ST 430-1 section 6.3.2)	KDM-ის ადრესატი მითითებული სამიზნე მოწყობილობის სერტიფიკატია (ST 430-1 ნაწილი 6.3.2)
+	The KDM has no key its composition does not use (ST 430-1 section 6.3.9)	KDM-ში არ არის გასაღები, რომელსაც მისი კომპოზიცია არ იყენებს (ST 430-1 ნაწილი 6.3.9)
+	KDM Delivery	KDM-ის მიწოდება
+	Layers are blended in linear light, so soft edges and half-transparent layers can differ from the drawing program. Import merged to match the file exactly.	ფენები წრფივ სინათლეში ერევა, ამიტომ რბილი კიდეები და ნახევრად გამჭვირვალე ფენები შეიძლება განსხვავდებოდეს სახატავი პროგრამისგან. ფაილთან ზუსტი დამთხვევისთვის იმპორტი გაერთიანებულად გააკეთეთ.
+	The file stores no merged picture: it was built from the layers.	ფაილი არ შეიცავს გაერთიანებულ გამოსახულებას: ის ფენებიდან აიგო.
+	16 bits per channel were reduced to 8.	არხზე 16 ბიტი 8-მდე შემცირდა.
+	Text came in as pixels and cannot be edited.	ტექსტი პიქსელებად შემოვიდა და ვერ რედაქტირდება.
+	A smart object came in as its stored pixels.	ჭკვიანი ობიექტი შენახული პიქსელებით შემოვიდა.
+	Layer effects were left out.	ფენის ეფექტები გამოტოვებულია.
+	A vector mask was left out.	ვექტორული ნიღაბი გამოტოვებულია.
+	An adjustment or fill layer was left out.	კორექციის ან შევსების ფენა გამოტოვებულია.
+	Layer data that is not understood was skipped.	გაუგებარი ფენის მონაცემები გამოტოვებულია.
+	A clipping mask was applied to the layer's transparency; moving the layer moves it away from its base.	ამოჭრის ნიღაბი ფენის გამჭვირვალობას მიესადაგა; ფენის გადაადგილება მას ფუძეს აშორებს.
+	Clipping to a group is not supported: the layer was imported unclipped.	ჯგუფზე ამოჭრა არ არის მხარდაჭერილი: ფენა ამოჭრის გარეშე შემოვიდა.
+	The svg:plus mode was imported as Linear Dodge (Add), which only approximates it.	რეჟიმი svg:plus შემოვიდა როგორც Linear Dodge (Add), რაც მხოლოდ მიახლოებაა.
+	The blend mode is not supported and was imported as Normal.	შერევის რეჟიმი არ არის მხარდაჭერილი და Normal-ად შემოვიდა.
+	A pass-through group with less than full opacity can look different.	გამტარი ჯგუფი არასრული გაუმჭვირვალობით შეიძლება სხვაგვარად გამოიყურებოდეს.
+	An empty layer was left out.	ცარიელი ფენა გამოტოვებულია.
+	Music Score	მუსიკალური პარტიტურა
+	New Score	ახალი პარტიტურა
+	Add Track	ბილიკის დამატება
+	Remove Track	ბილიკის წაშლა
+	Piano Roll	საფორტეპიანო რულონი
+	Sheet Music	ნოტები
+	Quantize	კვანტიზაცია
+	Transpose Up	ტრანსპონირება ზემოთ
+	Transpose Down	ტრანსპონირება ქვემოთ
+	This sequence has no score.	ამ თანმიმდევრობას პარტიტურა არ აქვს.
+	MIDI and MusicXML files	MIDI და MusicXML ფაილები
+	Use for AI tasks	AI ამოცანებისთვის გამოყენება
+	This card drives the display, so a large AI task can make it stutter.	ეს ბარათი ეკრანს მართავს, ამიტომ დიდმა AI ამოცანამ შეიძლება შეფერხება გამოიწვიოს.
+	CFA4 cannot tell whether this card drives a display, so it is treated as if it did.	CFA4 ვერ ადგენს, მართავს თუ არა ეს ბარათი ეკრანს, ამიტომ მას ისე ეპყრობა, თითქოს მართავს.
+	CFA4 cannot read this card’s memory size or address, so it cannot be set for AI tasks.	CFA4 ვერ კითხულობს ამ ბარათის მეხსიერების ზომას ან მისამართს, ამიტომ მისი AI ამოცანებისთვის დაყენება შეუძლებელია.
+	CFA4 lists the GPUs and NPUs the system reports and changes nothing on the system; “Use for AI tasks” is a setting of CFA4 only. Every job also runs on the CPU when no accelerator can take it.	CFA4 ჩამოთვლის სისტემის მიერ მოხსენებულ GPU-სა და NPU-ს და სისტემაში არაფერს ცვლის; „AI ამოცანებისთვის გამოყენება“ მხოლოდ CFA4-ის პარამეტრია. ყოველი დავალება CPU-ზეც სრულდება, როცა მას არცერთი აქსელერატორი ვერ აიღებს.
+	Automatic Switching…	ავტომატური გადართვა…
+	Automatic Switching	ავტომატური გადართვა
+	Separate microphones	ცალკე მიკროფონები
+	Transcript speakers (less accurate)	მოსაუბრეები ტრანსკრიპტიდან (ნაკლებად ზუსტი)
+	Wide camera:	ფართო ხედის კამერა:
+	Shortest shot (s):	უმოკლესი კადრი (წმ):
+	Cut before speech (s):	ჭრა საუბრამდე (წმ):
+	Not a microphone	არ არის მიკროფონი
+	No camera	კამერის გარეშე
+	None (keep the shot)	არცერთი (კადრი დარჩეს)
+	The multi-camera source has no transcript with speakers.	მრავალკამერიან წყაროს არ აქვს ტრანსკრიპტი მოსაუბრეებით.
+	Starts on {camera}	იწყება კამერით {camera}
+	No cuts: nobody speaks long enough to switch.	ჭრა არ არის: არავინ საუბრობს გადასართავად საკმარისად დიდხანს.
+	{n} cut(s)	{n} ჭრა
+# AC-16 (CFA4-MAGNITUDE-RUNTIME-ADOPTION-001): translated runtime error sentences
+	The local inference runtime is not installed.	ლოკალური დასკვნის გარემო დაყენებული არ არის.
+	The local inference runtime is not running. Turn it on first.	ლოკალური დასკვნის გარემო არ მუშაობს. ჯერ ჩართეთ.
+	Confirm the expert-use warning first.	ჯერ დაადასტურეთ ექსპერტებისთვის განკუთვნილი გაფრთხილება.
+	The inference engine did not answer or has stopped. Turn the runtime off and on again.	დასკვნის ძრავმა არ უპასუხა ან გაჩერდა. გამორთეთ და ისევ ჩართეთ გარემო.
+	The runtime does not support this model or this engine version.	გარემო ამ მოდელს ან ძრავის ამ ვერსიას არ უჭერს მხარს.
+	The model files are missing or have changed. Check the model in the Model Manager.	მოდელის ფაილები არ არის ან შეიცვალა. შეამოწმეთ მოდელი მოდელების მმართველში.
+	The license of this model has not been accepted yet. Accept it in the Model Manager.	ამ მოდელის ლიცენზია ჯერ არ არის მიღებული. მიიღეთ ის მოდელების მმართველში.
+	There is not enough memory, or the device is busy or unavailable. Try again later or choose a smaller model.	მეხსიერება საკმარისი არ არის, ან მოწყობილობა დაკავებულია ან მიუწვდომელია. სცადეთ მოგვიანებით ან აირჩიეთ უფრო პატარა მოდელი.
+	The security policy refused the request.	უსაფრთხოების პოლიტიკამ მოთხოვნა უარყო.
+	The runtime could not complete the request. The details are in the diagnostics export.	გარემოს მოთხოვნის დასრულება ვერ მოხერხდა. დეტალები დიაგნოსტიკის ექსპორტშია.
+	Arrow	ისარი
+	Straight	სწორი
+	Elbow	კუთხოვანი
+	Line Width	ხაზის სისქე
+	Start Cap	საწყისი ბოლო
+	End Cap	საბოლოო ბოლო
+	Route	მარშრუტი
+	New Arrow	ახალი ისარი
+	Connect Line	ხაზის მიერთება
+	Disconnect Line	ხაზის გამორთვა
+# CFA4-HUMANIZER-001
+	Accept	მიღება
+	Added: {kind} “{value}”	დამატებულია: {kind} „{value}“
+	Check rewrite	გადაწერილის შემოწმება
+	Formal and informal address are mixed	შერეულია „შენ“ და „თქვენ“ მიმართვა
+	Humanizer	ტექსტის გაადამიანურება
+	Long sentences: {words} words on average	გრძელი წინადადებები: საშუალოდ {words} სიტყვა
+	Missing or changed: {kind} “{value}”	აკლია ან შეიცვალა: {kind} „{value}“
+	No style hints	სტილის შენიშვნები არ არის
+	Nothing protected changed	დაცული არაფერი შეცვლილა
+	Number	რიცხვი
+	Original	ორიგინალი
+	Pasted text	ჩასმული ტექსტი
+	Protected content	დაცული შიგთავსი
+	Quotation	ციტატა
+	Rewrite	გადაწერილი
+	Rewrite applied	გადაწერილი გამოყენებულია
+	Stock phrase: “{phrase}”	გაცვეთილი ფრაზა: „{phrase}“
+	Style hints	სტილის შენიშვნები
+	Term	ტერმინი
+	Text to Speech script	ტექსტის გახმოვანების სცენარი
+	Tidy up	მოწესრიგება
+	{count} sentences start with “{word}”	{count} წინადადება იწყება სიტყვით „{word}“
+	Blocked: not permitted	დაბლოკილია: დაუშვებელია
+	Blocked: worker missing	დაბლოკილია: სამუშაო პროცესი აკლია
+	Compress	შეკუმშვა
+	Compression job {job} started	შეკუმშვის დავალება {job} დაიწყო
+	GPU features, comma separated	GPU ფუნქციები, მძიმით გამოყოფილი
+	Manifest file	მანიფესტის ფაილი
+	Missing GPU features: {features}	აკლია GPU ფუნქციები: {features}
+	Not valid: {count} problems	არასწორია: {count} პრობლემა
+	Other	სხვა
+	Scratch directory	დროებითი საქაღალდე
+	Source files, comma separated	წყაროს ფაილები, მძიმით გამოყოფილი
+	Store directory	შენახვის საქაღალდე
+	Supported	მხარდაჭერილია
+	Supported with limitations	მხარდაჭერილია შეზღუდვებით
+	Template manifest	შაბლონის მანიფესტი
+	Texture Compression…	ტექსტურების შეკუმშვა…
+	Valid: {files} files checked	სწორია: შემოწმდა {files} ფაილი
+	H.266/VVC software encoding (VVenC)	H.266/VVC პროგრამული კოდირება (VVenC)
+	Import notes	იმპორტის შენიშვნები
+	Export notes	ექსპორტის შენიშვნები
+	Caption files	სუბტიტრების ფაილები
+	No camera parallax: using the Subspace Warp	კამერის პარალაქსი არ არის: გამოიყენება Subspace Warp
+	No camera pose found: using the Subspace Warp	კამერის პოზა ვერ მოიძებნა: გამოიყენება Subspace Warp
+	Shows the 3-D Camera effect that was rendered last.	აჩვენებს ბოლოს დარენდერებულ 3D კამერის ეფექტს.
+	Do not change	არ შეიცვალოს
+# CFA4-DCP-VALIDATION-001 DCP-33 (KDM in the Qt panel)
+	KDM…	KDM…
+	Target certificate…	სამიზნე სერტიფიკატი…
+	Choose the KDM files	აირჩიეთ KDM ფაილები
+	KDM files (*.xml);;All files (*)	KDM ფაილები (*.xml);;ყველა ფაილი (*)
+	Choose the target device certificate	აირჩიეთ სამიზნე მოწყობილობის სერტიფიკატი
+	Certificates (*.pem *.crt *.cer *.der);;All files (*)	სერტიფიკატები (*.pem *.crt *.cer *.der);;ყველა ფაილი (*)
+	No KDM selected	KDM არ არის არჩეული
+	KDM files: {n}	KDM ფაილები: {n}
+	Target certificate: {name}	სამიზნე სერტიფიკატი: {name}
+	KDM checks	KDM-ის შემოწმებები
+	All KDMs	ყველა KDM
+	Choose Instrument…	ინსტრუმენტი…
+	Built-in synthesizer	ჩაშენებული სინთეზატორი
+	Preset number	პრესეტის ნომერი
+	Render Audio…	აუდიოს რენდერი…
+	Export PDF…	PDF-ის ექსპორტი…
+	Instrument files	ინსტრუმენტის ფაილები
+	PDF saved: {path}	PDF შენახულია: {path}
+	Could not write the PDF file.	PDF ფაილის ჩაწერა ვერ მოხერხდა.
+	Record MIDI	MIDI-ის ჩაწერა
+	Stop Recording	ჩაწერის შეჩერება
+	Bar number	ტაქტის ნომერი
+	Beat number	დარტყმის ნომერი
+	Add at Playhead	დამატება საკრავ თავთან
+	Move to Playhead	გადატანა საკრავ თავთან
+	Remove Hit Point	სინქრონიზაციის წერტილის წაშლა
+	Align Tempo	ტემპის გასწორება
+	Bar {bar}, beat {beat}: {seconds} s	ტაქტი {bar}, დარტყმა {beat}: {seconds} წმ
+	Explainers	ამხსნელი
+	Explainer – Process	ახსნა – პროცესი
+	Explainer – Comparison	ახსნა – შედარება
+	Explainer – Timeline	ახსნა – ქრონოლოგია
+	Explainer – Big Number	ახსნა – დიდი რიცხვი
+	Explainer – List	ახსნა – სია
+	Explainer – Architecture	ახსნა – არქიტექტურა
+	Three to six steps joined by arrows.	სამიდან ექვსამდე ნაბიჯი, ისრებით შეერთებული.
+	Two sides with a heading and three points each.	ორი მხარე, თითოეულზე სათაური და სამი პუნქტი.
+	Up to five dated events down a line.	ხუთამდე დათარიღებული მოვლენა ხაზის გასწვრივ.
+	A large figure with a heading and an explanation.	დიდი რიცხვი სათაურითა და განმარტებით.
+	Up to five points that can appear one by one.	ხუთამდე პუნქტი, რომლებიც სათითაოდ შეიძლება გამოჩნდეს.
+	Four boxes joined by connectors that follow them.	ოთხი ყუთი, შეერთებული მათთან ერთად მოძრავი ხაზებით.
+	Step {n}	ნაბიჯი {n}
+	Show Step {n}	ნაბიჯი {n} ჩვენება
+	Event {n}	მოვლენა {n}
+	Show Event {n}	მოვლენა {n} ჩვენება
+	Point {n}	პუნქტი {n}
+	Show Point {n}	პუნქტი {n} ჩვენება
+	Box {n}	ყუთი {n}
+	Show Box {n}	ყუთი {n} ჩვენება
+	Left Heading	მარცხენა სათაური
+	Right Heading	მარჯვენა სათაური
+	Left Point {n}	მარცხენა პუნქტი {n}
+	Right Point {n}	მარჯვენა პუნქტი {n}
+	Number Color	რიცხვის ფერი
+	Caption	წარწერა
+	Import layered image	შრეებიანი სურათის იმპორტი
+	{name} has several layers. How should it be imported?	{name} რამდენიმე შრეს შეიცავს. როგორ შემოვიტანოთ?
+	As layers	შრეებად
+	Spatial Analysis	სივრცითი ანალიზი
+	Objects	ობიექტები
+	Motion and Events	მოძრაობა და მოვლენები
+	Object Boxes	ობიექტების ჩარჩოები
+	There are no tracked objects in this project.	ამ პროექტში თვალყურდევნებული ობიექტები არ არის.
+	No class	კლასის გარეშე
+	Zones	ზონები
+	Draw Zone	ზონის დახაზვა
+	Draw Line	ხაზის დახაზვა
+	Click the corners on the Program monitor. Enter closes the zone, Esc cancels.	დააწკაპუნეთ კუთხეებზე პროგრამის მონიტორზე. Enter კეტავს ზონას, Esc აუქმებს.
+	Click the two ends on the Program monitor. Esc cancels.	დააწკაპუნეთ ორივე ბოლოზე პროგრამის მონიტორზე. Esc აუქმებს.
+	Shortest stay that is listed	სიაში ნაჩვენები უმოკლესი ყოფნა
+	Enters	შედის
+	Leaves	გადის
+	Stays	რჩება
+	Crosses	კვეთს
+	The sequence changed since this analysis. Analyze again.	ამ ანალიზის შემდეგ მიმდევრობა შეიცვალა. გააანალიზეთ ხელახლა.
+	Set Zone	ზონის დაყენება
+	Remove Zone	ზონის წაშლა
+	List Zones	ზონების ჩამონათვალი
+	Set Spatial Overlay	სივრცითი ფენის დაყენება
+	Add Zone	ზონის დამატება
+	Change Zone	ზონის შეცვლა
+	DVD titles	DVD-ს სათაურები
+	Tick the sequences to write as further titles of the DVD	მონიშნეთ მიმდევრობები, რომლებიც DVD-ზე დამატებით სათაურებად ჩაიწერება
+	HDR Vivid Analysis…	HDR Vivid ანალიზი…
+	HDR Vivid Analysis	HDR Vivid ანალიზი
+	Sidecar file:	თანმხლები ფაილი:
+	Frames to average:	საშუალოდ გასაანგარიშებელი კადრები:
+	An HDR picture track file and its composition signal HDR the same way (DCI HDR Addendum 1.2.2 section 7.2)	HDR გამოსახულების ტრეკის ფაილი და მისი კომპოზიცია HDR-ს ერთნაირად აღნიშნავს (DCI HDR Addendum 1.2.2, ნაწილი 7.2)
+	An HDR picture keeps the edit rates, size and codestream sizes of the DCI HDR Addendum 1.2.2 (tables 2, 3 and 5)	HDR გამოსახულება იცავს DCI HDR Addendum 1.2.2-ის კადრების სიხშირეს, ზომას და კოდური ნაკადის ზომებს (ცხრილები 2, 3 და 5)
+	A P-HFR picture track file (ISDCF 2012) is recognised and its rates are checked; it is not written	P-HFR გამოსახულების ტრეკის ფაილი (ISDCF 2012) ამოიცნობა და მისი სიხშირეები მოწმდება; ის არ იწერება
+	Relations	კავშირები
+	Trajectories	ტრაექტორიები
+	Appears	ჩნდება
+	Disappears	ქრება
+	Stops	ჩერდება
+	Gets closer to	უახლოვდება
+	Stands still	უძრავად დგას
+	Moves steadily	თანაბრად მოძრაობს
+	Speeds up	აჩქარებს
+	Slows down	ანელებს
+	Turns	უხვევს
+	Left of	მარცხნივ მდებარეობს
+	Right of	მარჯვნივ მდებარეობს
+	Overlaps	ფარავს ნაწილობრივ
+	Moves away from	შორდება
+	Add Markers	მარკერების დამატება
+	These may be the same object, hidden for a while:	ეს შეიძლება იყოს ერთი და იგივე ობიექტი, რომელიც დროებით დაფარული იყო:
+	Join Objects	ობიექტების გაერთიანება
+	Motion on the picture: the movement of the camera is included.	მოძრაობა კადრში: კამერის მოძრაობაც შედის.
+	Too many objects to compare with each other. Analyze fewer at once.	შესადარებლად ძალიან ბევრი ობიექტია. ერთდროულად ნაკლები გააანალიზეთ.
+	Analyze the tracked objects to see results here.	გააანალიზეთ თვალმიდევნებული ობიექტები, რომ შედეგები აქ ნახოთ.
+	Nothing was found.	ვერაფერი მოიძებნა.
+	{shown} of {total} results	{shown} შედეგი {total}-დან
+	Analyze Tracked Objects	თვალმიდევნებული ობიექტების ანალიზი
+	Spatial Analysis Results	სივრცითი ანალიზის შედეგები
+	Apply Spatial Findings	სივრცითი შედეგების გამოყენება
+	Add Spatial Markers	სივრცითი მარკერების დამატება
+# VVC-07d: the restricted codecs package in Settings ▸ Media Backends (CFA4-VVC-PLAN-001, 14.1)
+	H.266/VVC decoding (VVdeC)	H.266/VVC დეკოდირება (VVdeC)
+	H.266/VVC decoding (separate process)	H.266/VVC დეკოდირება (ცალკე პროცესი)
+	The installed restricted codecs package ({extras}) does not match CFA4 ({base}). Update both together: {command}	დაყენებული შეზღუდული კოდეკების პაკეტი ({extras}) არ ემთხვევა CFA4-ს ({base}). განაახლეთ ორივე ერთად: {command}
+	Narration script	ნარაციის ტექსტი
+	Plan delivery	წარმოთქმის დაგეგმვა
+	Phrase	ფრაზა
+	Length scale	ხანგრძლივობის კოეფიციენტი
+	Pause in milliseconds	პაუზა (მწ)
+	Pronunciations, one per line: written = spoken	წარმოთქმები, თითო ხაზზე: დაწერილი = წარმოთქმული
+	Target length (seconds)	სამიზნე ხანგრძლივობა (წამი)
+	Fit length	ხანგრძლივობაზე მორგება
+	Save take	დუბლის შენახვა
+	Send to Text to Speech	ტექსტის გახმოვანებაში გაგზავნა
+	The length fits	ხანგრძლივობა ეხამება
+	Tempo adjusted to the length	ტემპი ხანგრძლივობას მოერგო
+	A shorter text is needed	საჭიროა უფრო მოკლე ტექსტი
+	A longer text is needed	საჭიროა უფრო გრძელი ტექსტი
+	Length scale and pause must be numbers	კოეფიციენტი და პაუზა რიცხვები უნდა იყოს
+	{verdict}: {seconds} seconds	{verdict}: {seconds} წმ
+	Saved take {n}	დუბლი {n}

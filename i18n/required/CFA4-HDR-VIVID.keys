@@ -1,0 +1,6 @@
+# Required interface strings of the HDR Vivid analysis dialog (Clip > HDR Vivid Analysis…, CODEC-BACKLOG-PLAN H4).
+# One American-English source string per line; every key must have an entry in ALL 32 full catalogs.
+HDR Vivid Analysis…
+HDR Vivid Analysis
+Sidecar file:
+Frames to average:

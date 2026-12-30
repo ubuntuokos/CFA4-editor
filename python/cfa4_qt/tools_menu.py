@@ -166,6 +166,11 @@ def build_tools_menu(win: MainWindow, menu: QMenu) -> None:
         assets3d.setObjectName("tools.3d.assets")
         assets3d.triggered.connect(lambda _c=False: open_scene3d(win))
 
+    if "texture.backends" in getattr(win.registry, "commands", {"texture.backends": None}):
+        texture = menu.addAction(tr("Texture Compression…"))
+        texture.setObjectName("tools.textureCompression")
+        texture.triggered.connect(lambda _c=False: win.open_texture_compression())
+
     if "expr.list" in getattr(win.registry, "commands", {"expr.list": None}):
         expressions = menu.addAction(tr("Expressions…"))
         expressions.setObjectName("tools.expressions")

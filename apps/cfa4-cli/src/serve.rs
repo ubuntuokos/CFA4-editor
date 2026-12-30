@@ -274,6 +274,10 @@ impl cfa4_engine::DisplayRenderer for DisplayGpu {
     ) -> Option<(usize, usize, Vec<u8>, bool)> {
         self.0.render_display_rgba8(project, seq, t, opts, sources)
     }
+
+    fn assist_rgba8(&mut self, assist: &cfa4_render::assist::Assist, lut: Option<&cfa4_engine::Lut>, w: usize, px: &mut [u8]) -> bool {
+        self.0.assist_rgba8(assist, lut, w, px)
+    }
 }
 
 fn display_renderer() -> Option<&'static (std::sync::Mutex<DisplayGpu>, bool)> {
@@ -1047,6 +1051,14 @@ pub fn handle(s: &mut Session, id: Value, method: &str, params: Value) -> Option
             Ok((meta, bytes)) => Reply::with_binary(id, meta, bytes),
             Err(e) => Reply::err(id, e),
         },
+        "score.record.start" => match crate::serve_record::start(s, &params) {
+            Ok(v) => Reply::ok(id, v),
+            Err(e) => Reply::err(id, e),
+        },
+        "score.record.stop" => match crate::serve_record::stop(s) {
+            Ok(v) => Reply::ok(id, v),
+            Err(e) => Reply::err(id, e),
+        },
         "surface.devices" => Reply::ok(id, crate::serve_surface::devices(s)),
         "surface.monitor" => match crate::serve_surface::monitor(&params) {
             Ok(v) => Reply::ok(id, v),
@@ -1155,7 +1167,13 @@ pub fn handle(s: &mut Session, id: Value, method: &str, params: Value) -> Option
         },
         // Settings ▸ Hardware & Devices ▸ Accelerators and Media & Playback ▸ Decoding & Encoding
         // (CFA4-SETTINGS-HW-002): the same JSON as `cfa4-cli hardware` / `cfa4-cli codecs`
-        "hardware.inventory" => Reply::ok(id, hardware_report(&params, &HARDWARE, crate::settings_cmd::hardware)),
+        "hardware.inventory" => {
+            // the probe is cached; the per-card AI use follows the preferences and NVML on each call
+            let mut report = hardware_report(&params, &HARDWARE, crate::settings_cmd::hardware);
+            let compute = cfa4_platform::nvml::devices().iter().filter_map(|d| Some((d.pci.to_string(), d.compute_capability?))).collect();
+            cfa4_engine::hardware_prefs::annotate(&mut report, &cfa4_platform::nvml::sample(), &s.prefs.hardware.ai_gpus, &compute);
+            Reply::ok(id, report)
+        }
         "codecs.capabilities" => Reply::ok(id, hardware_report(&params, &CODECS, crate::codecs_cmd::codecs)),
         // Settings ▸ Hardware & Devices ▸ Cameras & Card Readers: PTP/MTP cameras and phones from
         // `/sys/bus/usb/devices` (CFA4-SETTINGS-HW-006 R1); asked on opening and on Detect Again
@@ -1228,6 +1246,8 @@ fn hardware_report(params: &Value, cache: &std::sync::Mutex<Option<Value>>, prob
 
 /// Serves until stdin closes or `app.quit` arrives.
 pub fn run(mut s: Session) {
+    // the task queue sees NVIDIA's VRAM too (NVML lives above the engine layer)
+    s.tasks.set_sampler(std::sync::Arc::new(cfa4_platform::nvml::sample));
     let rx = spawn_reader();
     // open the GPU compositor's device now, so the monitor's first frame does not wait for it
     let _ = std::thread::Builder::new().name("cfa4-display-gpu".into()).spawn(|| {
@@ -1304,6 +1324,7 @@ pub fn run(mut s: Session) {
             Ok(v) => v,
             Err(_) => vec![json!({"event": "surfaceError", "code": "internal", "error": "control surfaces: a fault was contained; the session continues"})],
         };
+        let _ = std::panic::catch_unwind(crate::serve_record::upkeep);
         let system_events = crate::serve_system::upkeep();
         let engine_events = s.drain_events().into_iter().map(|ev| event_json(&ev));
         for json in engine_events.chain(sync_events).chain(surface_events).chain(system_events) {

@@ -320,22 +320,6 @@ impl CreativeEngine {
         Ok(())
     }
 
-    /// AC-20: agents and skills cannot download a model.
-    pub fn request_model_download(&self, actor: &str) -> Result<()> {
-        Err(CreativeError::new("CREATIVE_MODEL_DOWNLOAD", format!("{actor} cannot download a model; the user starts every download")))
-    }
-
-    /// AC-20: licence acceptance is human_only.
-    pub fn accept_model_license(&self, gesture: Option<&HumanGesture>) -> Result<()> {
-        match gesture {
-            Some(_) => Err(CreativeError::new(
-                "CREATIVE_MODEL_LICENSE",
-                "P0 core records the human_only rule; licence acceptance stays on the Model Manager / aiRuntime path",
-            )),
-            None => Err(CreativeError::new("CREATIVE_MODEL_LICENSE", "licence acceptance is human_only")),
-        }
-    }
-
     pub fn next_proposal_id(&mut self) -> String {
         let id = format!("prop-{}", self.next_proposal);
         self.next_proposal = self.next_proposal.saturating_add(1);

@@ -6445,77 +6445,75 @@ export.summary	Low	niska
 	Spectrogram	Spektrogram
 	No audio to show	Nema zvuka za prikaz
 	Sequence mix	Miks sekvence
-	Create project	Create project
+	Create project	Stvori projekt
 	Creative Projects	Creative Projects
 	Creative Skill Library	Creative Skill Library
 	Intelligent Canvas	Intelligent Canvas
-	Approve project	Approve project
-	Cancel execution	Cancel execution
-	Kill Switch	Kill Switch
-	No creative project yet.	No creative project yet.
-	Project id	Project id
-	Project id and title are required.	Project id and title are required.
-	Waiting for approval	Waiting for approval
-	Waiting for approval: {ids}	Waiting for approval: {ids}
-	Active step: {id}	Active step: {id}
-	{title} · {state} · runtime {runtime}	{title} · {state} · runtime {runtime}
-	Manual	Manual
-	Hybrid	Hybrid
-	Proposal	Proposal
-	No canvas yet.	No canvas yet.
-	New payload	New payload
-	Preview impact	Preview impact
-	Apply to selected object	Apply to selected object
-	Restore version	Restore version
-	Impact preview	Impact preview
-	Impact: {n} objects	Impact: {n} objects
-	{n} canvas objects	{n} canvas objects
-	No skills yet.	No skills yet.
-	Skill id	Skill id
-	Skill name	Skill name
-	Import skill	Import skill
-	Review selected	Review selected
-	Make available	Make available
-	Skill id and name are required.	Skill id and name are required.
-	{n} skill versions, {blocked} blocked	{n} skill versions, {blocked} blocked
-	Model recommendation	Model recommendation
-	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.
-	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.
-	Create Creative Project	Create Creative Project
-	List Creative Projects	List Creative Projects
-	Load Creative Project	Load Creative Project
-	Creative Project State	Creative Project State
-	Change Creative Project State	Change Creative Project State
-	Approve Creative Project	Approve Creative Project
-	Creative Project Snapshot	Creative Project Snapshot
+	Approve project	Odobri projekt
+	Cancel execution	Otkaži izvođenje
+	Kill Switch	Hitno zaustavljanje
+	No creative project yet.	Još nema kreativnog projekta.
+	Project id	ID projekta
+	Project id and title are required.	Potrebni su ID i naslov projekta.
+	Waiting for approval	Čeka odobrenje
+	Waiting for approval: {ids}	Čeka odobrenje: {ids}
+	Active step: {id}	Aktivni korak: {id}
+	{title} · {state} · runtime {runtime}	{title} · {state} · izvršno okruženje {runtime}
+	Manual	Ručni
+	Hybrid	Hibridni
+	Proposal	Prijedlog
+	No canvas yet.	Još nema platna.
+	New payload	Novi sadržaj
+	Preview impact	Pretpregledaj utjecaj
+	Apply to selected object	Primijeni na odabrani objekt
+	Restore version	Vrati verziju
+	Impact preview	Pretpregled utjecaja
+	Impact: {n} objects	Utjecaj na objekte: {n}
+	{n} canvas objects	Objekti na platnu: {n}
+	No skills yet.	Još nema vještina.
+	Skill id	ID vještine
+	Skill name	Naziv vještine
+	Import skill	Uvezi vještinu
+	Review selected	Pregledaj odabrano
+	Make available	Učini dostupnom
+	Skill id and name are required.	Potrebni su ID i naziv vještine.
+	{n} skill versions, {blocked} blocked	Verzije vještina: {n}, blokirane: {blocked}
+	Model recommendation	Preporuka modela
+	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.	CFA4 ne distribuira modele. Svako preuzimanje pokrećete sami. Samo vi odlučujete hoćete li prihvatiti licencu modela. Ručna montaža radi i bez modela.
+	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.	Funkcija: {function}. Hardver: {hardware}. Izvor: {source}. Licenca: {license}.
+	Create Creative Project	Stvori kreativni projekt
+	List Creative Projects	Popis kreativnih projekata
+	Load Creative Project	Učitaj kreativni projekt
+	Creative Project State	Stanje kreativnog projekta
+	Change Creative Project State	Promijeni stanje kreativnog projekta
+	Approve Creative Project	Odobri kreativni projekt
+	Creative Project Snapshot	Snimka kreativnog projekta
 	Add Creative Workflow Step	Add Creative Workflow Step
-	Creative Workflow State	Creative Workflow State
-	Start Creative Execution	Start Creative Execution
-	Pause Creative Execution	Pause Creative Execution
-	Resume Creative Execution	Resume Creative Execution
-	Cancel Creative Execution	Cancel Creative Execution
-	Start Creative Step	Start Creative Step
-	Complete Creative Step	Complete Creative Step
-	Creative Kill Switch	Creative Kill Switch
+	Creative Workflow State	Stanje kreativnog tijeka rada
+	Start Creative Execution	Pokreni kreativno izvođenje
+	Pause Creative Execution	Pauziraj kreativno izvođenje
+	Resume Creative Execution	Nastavi kreativno izvođenje
+	Cancel Creative Execution	Otkaži kreativno izvođenje
+	Start Creative Step	Pokreni kreativni korak
+	Complete Creative Step	Dovrši kreativni korak
+	Creative Kill Switch	Kreativni prekidač za hitno zaustavljanje
 	Submit Creative Proposal	Submit Creative Proposal
-	List Creative Proposals	List Creative Proposals
-	Approve Creative Proposal	Approve Creative Proposal
+	List Creative Proposals	Popis kreativnih prijedloga
+	Approve Creative Proposal	Odobri kreativni prijedlog
 	Import Creative Skill	Import Creative Skill
-	Review Creative Skill	Review Creative Skill
-	Make Creative Skill Available	Make Creative Skill Available
-	Run Creative Skill	Run Creative Skill
-	List Creative Skills	List Creative Skills
-	Creative Canvas State	Creative Canvas State
-	Insert Canvas Object	Insert Canvas Object
-	Link Canvas Objects	Link Canvas Objects
-	Preview Canvas Impact	Preview Canvas Impact
-	Apply Canvas Change	Apply Canvas Change
+	Review Creative Skill	Pregledaj kreativnu vještinu
+	Make Creative Skill Available	Učini kreativnu vještinu dostupnom
+	Run Creative Skill	Pokreni kreativnu vještinu
+	List Creative Skills	Popis kreativnih vještina
+	Creative Canvas State	Stanje kreativnog platna
+	Insert Canvas Object	Umetni objekt na platno
+	Link Canvas Objects	Poveži objekte na platnu
+	Preview Canvas Impact	Pretpregledaj utjecaj na platno
+	Apply Canvas Change	Primijeni promjenu na platnu
 	Apply Critical Canvas Change	Apply Critical Canvas Change
-	Undo Canvas Change	Undo Canvas Change
-	Restore Canvas Version	Restore Canvas Version
-	Recommend Creative Model	Recommend Creative Model
-	Download Creative Model	Download Creative Model
-	Accept Creative Model License	Accept Creative Model License
+	Undo Canvas Change	Poništi promjenu na platnu
+	Restore Canvas Version	Vrati verziju platna
+	Recommend Creative Model	Preporuči kreativni model
 	AI	UI
 	Kind	Vrsta
 	Object	Objekt
@@ -6531,6 +6529,14 @@ export.summary	Low	niska
 	No changes	Nema izmjena
 	The project changed; this plan was not applied.	Projekt se promijenio; ovaj plan nije primijenjen.
 	H.266 (VVC)	H.266 (VVC)
+	Device choice	Odabir uređaja
+	Preview and compositing	Pregled i kompozicija
+	CPU only	Samo CPU
+	Allow vendor-specific backends (such as NVIDIA's decoder)	Dopusti pozadinske module određenog proizvođača (poput NVIDIA dekodera)
+	Reset to Automatic	Vrati na Automatski
+	A change applies after CFA4 restarts.	Promjena vrijedi nakon ponovnog pokretanja CFA4.
+	The saved choices cannot be used: {warning}	Spremljeni odabiri nisu upotrebljivi: {warning}
+	The choice was not saved: {error}	Odabir nije spremljen: {error}
 	Add 3D Light	Dodaj 3D svjetlo
 	Add 3D Scene Node	Dodaj čvor 3D scene
 	Add Virtual Camera	Dodaj virtualnu kameru
@@ -6652,6 +6658,30 @@ export.summary	Low	niska
 	The driver catalog could not be read.	Katalog upravljačkih programa nije bilo moguće pročitati.
 	The CompositionMetadataAsset names the DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 and gives a valid MainSoundConfiguration (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset navodi DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 i daje valjanu MainSoundConfiguration (RDD 52, odjeljak 8.6, ST 429-16)
 	Cloner…	Kloner…
+	Aligned	Poravnato
+	Clear All Strokes	Izbriši sve poteze
+	Clone source: {x}, {y}	Izvor kloniranja: {x}, {y}
+	Ctrl+click on the picture to set the clone source.	Ctrl+klik na sliku za postavljanje izvora kloniranja.
+	Delete Stroke	Izbriši potez
+	Erase	Brisanje
+	Flow	Protok
+	Hardness	Tvrdoća
+	Mirror source	Zrcali izvor
+	No clone source: Ctrl+click on the picture.	Nema izvora kloniranja: Ctrl+klik na sliku.
+	Opacity follows pressure	Neprozirnost prati pritisak
+	Paint on monitor	Crtaj na monitoru
+	Paint this frame only	Crtaj samo na ovom kadru
+	Sample earlier strokes	Uzorkuj i prethodne poteze
+	Show source under the pointer	Prikaži izvor ispod pokazivača
+	Size follows pressure	Veličina prati pritisak
+	Source frame offset	Pomak izvorišnog kadra
+	Source rotation	Zakretanje izvora
+	Source scale	Mjerilo izvora
+	Spacing	Razmak
+	Stroke {n}: {tool}	Potez {n}: {tool}
+	Strokes	Potezi
+	The source is outside the picture: nothing is painted here.	Izvor je izvan slike: ovdje se ništa ne crta.
+	Tool	Alat
 # CFA4-CFA3-CREATIVE-001 1.0 F4: activity indicator
 	TRANSCRIPT	TRANSKRIPT
 	GENERATING	GENERIRANJE
@@ -7005,6 +7035,11 @@ export.summary	Low	niska
 	Check error	Pogreška provjere
 	The report was saved.	Izvješće je spremljeno.
 	Bank {bank} of {banks}	Banka {bank} od {banks}
+	OSC remote control	OSC daljinsko upravljanje
+	Allow other computers	Dopusti druga računala
+	Allowed senders (one IP address per line)	Dopušteni pošiljatelji (jedna IP adresa po retku)
+	Other computers can control CFA4 only from the addresses listed here. Leave it off unless you trust your network.	Druga računala mogu upravljati CFA4 samo s adresa navedenih ovdje. Ostavite isključeno ako ne vjerujete svojoj mreži.
+	OSC on {address}: {messages} messages, {rejected} rejected, {malformed} malformed	OSC na {address}: {messages} poruka, {rejected} odbijeno, {malformed} oštećeno
 	This codec cannot go into the chosen container.	Ovaj kodek ne može u odabrani spremnik.
 	This container is not supported for copying.	Ovaj spremnik nije podržan za kopiranje.
 	This cut point cannot be copied without re-encoding.	Ova točka rezanja ne može se kopirati bez ponovnog kodiranja.
@@ -7077,3 +7112,292 @@ export.summary	Low	niska
 	Remove the camera profile {name}?	Ukloniti profil kamere {name}?
 	Some values were not applied:	Neke vrijednosti nisu primijenjene:
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Kamere i kartice za snimanje koje sustav prijavljuje te spojene kartice iz kamera. CFA4 ovdje ništa ne snima.
+	Build Explainer Video	Izradi objašnjavajući video
+	Update Explainer Video	Ažuriraj objašnjavajući video
+	Explainer Build	Izrada objašnjavajućeg videa
+	Explainer Update	Ažuriranje objašnjavajućeg videa
+	Explainer Script	Scenarij objašnjavajućeg videa
+	Update	Ažuriraj
+	Build	Izradi
+	Explainer video scenes: {count}	Scene objašnjavajućeg videa: {count}
+	Caption styles	Stilovi titlova
+	Line spacing	Razmak redaka
+	Margin	Margina
+	Outline	Obris
+	Database setup	Postavljanje baze podataka
+	Don't ask again	Ne pitaj ponovno
+	Install and set up	Instaliraj i postavi
+	Not now	Ne sada
+	Set up	Postavi
+	The task queue and the AI features need a PostgreSQL database, which is not installed on this computer. Editing, playback and saving work without it.	Redu zadataka i AI funkcijama treba PostgreSQL baza podataka, koja nije instalirana na ovom računalu. Montaža, reprodukcija i spremanje rade i bez nje.
+	The task queue and the AI features need the CFA4 database cluster, which is not set up for you yet. Editing, playback and saving work without it.	Redu zadataka i AI funkcijama treba CFA4 klaster baze podataka, koji još nije postavljen za vas. Montaža, reprodukcija i spremanje rade i bez njega.
+	These commands run as administrator, only after you approve this plan and enter your password:	Ove se naredbe izvode kao administrator, tek nakon što odobrite ovaj plan i unesete lozinku:
+	PostgreSQL older than 18 is installed. CFA4 does not change or upgrade it, so the task queue and the AI features stay off. Editing is not affected.	Instaliran je PostgreSQL stariji od verzije 18. CFA4 ga ne mijenja niti nadograđuje, pa red zadataka i AI funkcije ostaju isključeni. Montaža nije pogođena.
+	This caption track was changed by someone else after you loaded it. Your change was not applied.	Ovu stazu titlova promijenila je netko drugi nakon što ste je učitali. Vaša promjena nije primijenjena.
+	Camera control is not available in this package.	Upravljanje kamerom nije dostupno u ovom paketu.
+# CFA4-CREATIVE-AI-WORKFLOW-001: studios
+	The studio {name} could not be loaded: {error}	Studio {name} nije moguće učitati: {error}
+	Audio Input	Audioulaz
+	Audio Output	Audioizlaz
+# DCP validation: the KDM rules (CFA4-DCP-VALIDATION-001 20, DCP-32)
+	The KDM is well-formed and names a composition, a validity window and keys (ST 430-1 section 6.3)	KDM je ispravno oblikovan i navodi kompoziciju, razdoblje valjanosti i ključeve (ST 430-1 odjeljak 6.3)
+	The KDM signature verifies and covers both authenticated parts (ST 430-1 section 8, ST 430-3)	Potpis KDM-a je provjeren i obuhvaća oba ovjerena dijela (ST 430-1 odjeljak 8, ST 430-3)
+	The KDM validity window contains the time of the check (ST 430-1 sections 6.3.7 and 6.3.8)	Razdoblje valjanosti KDM-a obuhvaća trenutak provjere (ST 430-1 odjeljci 6.3.7 i 6.3.8)
+	The KDM is for a composition of the package (ST 430-1 section 6.3.3)	KDM je namijenjen kompoziciji iz paketa (ST 430-1 odjeljak 6.3.3)
+	The KDM has a key for every encrypted track file of its composition (ST 430-1 section 6.3.9)	KDM ima ključ za svaku šifriranu datoteku zapisa svoje kompozicije (ST 430-1 odjeljak 6.3.9)
+	The KDM recipient is the given target certificate (ST 430-1 section 6.3.2)	Primatelj KDM-a je zadani certifikat ciljnog uređaja (ST 430-1 odjeljak 6.3.2)
+	The KDM has no key its composition does not use (ST 430-1 section 6.3.9)	KDM nema ključ koji njegova kompozicija ne koristi (ST 430-1 odjeljak 6.3.9)
+	KDM Delivery	Isporuka KDM-a
+	Layers are blended in linear light, so soft edges and half-transparent layers can differ from the drawing program. Import merged to match the file exactly.	Slojevi se miješaju u linearnom svjetlu, pa se meki rubovi i poluprozirni slojevi mogu razlikovati od programa za crtanje. Za točno podudaranje s datotekom uvezite spojeno.
+	The file stores no merged picture: it was built from the layers.	Datoteka ne sadrži spojenu sliku: izgrađena je iz slojeva.
+	16 bits per channel were reduced to 8.	16 bita po kanalu smanjeno je na 8.
+	Text came in as pixels and cannot be edited.	Tekst je uvezen kao pikseli i ne može se uređivati.
+	A smart object came in as its stored pixels.	Pametni objekt uvezen je sa spremljenim pikselima.
+	Layer effects were left out.	Efekti sloja su izostavljeni.
+	A vector mask was left out.	Vektorska maska je izostavljena.
+	An adjustment or fill layer was left out.	Sloj prilagodbe ili ispune je izostavljen.
+	Layer data that is not understood was skipped.	Nepoznati podaci sloja su preskočeni.
+	A clipping mask was applied to the layer's transparency; moving the layer moves it away from its base.	Maska izrezivanja primijenjena je na prozirnost sloja; pomicanje sloja odmiče ga od podloge.
+	Clipping to a group is not supported: the layer was imported unclipped.	Izrezivanje na grupu nije podržano: sloj je uvezen bez izrezivanja.
+	The svg:plus mode was imported as Linear Dodge (Add), which only approximates it.	Način svg:plus uvezen je kao Linear Dodge (Add), što ga samo približava.
+	The blend mode is not supported and was imported as Normal.	Način stapanja nije podržan i uvezen je kao Normal.
+	A pass-through group with less than full opacity can look different.	Propusna grupa s neprozirnošću manjom od pune može izgledati drukčije.
+	An empty layer was left out.	Prazan sloj je izostavljen.
+	Music Score	Glazbena partitura
+	New Score	Nova partitura
+	Add Track	Dodaj zapis
+	Remove Track	Ukloni zapis
+	Piano Roll	Klavirska rola
+	Sheet Music	Notni zapis
+	Quantize	Kvantiziraj
+	Transpose Up	Transponiraj gore
+	Transpose Down	Transponiraj dolje
+	This sequence has no score.	Ova sekvenca nema partituru.
+	MIDI and MusicXML files	Datoteke MIDI i MusicXML
+	Use for AI tasks	Koristi za AI zadatke
+	This card drives the display, so a large AI task can make it stutter.	Ova kartica pogoni zaslon pa veliki AI zadatak može uzrokovati trzanje slike.
+	CFA4 cannot tell whether this card drives a display, so it is treated as if it did.	CFA4 ne može utvrditi pogoni li ova kartica zaslon pa se prema njoj postupa kao da ga pogoni.
+	CFA4 cannot read this card’s memory size or address, so it cannot be set for AI tasks.	CFA4 ne može pročitati veličinu memorije ili adresu ove kartice pa se ne može postaviti za AI zadatke.
+	CFA4 lists the GPUs and NPUs the system reports and changes nothing on the system; “Use for AI tasks” is a setting of CFA4 only. Every job also runs on the CPU when no accelerator can take it.	CFA4 popisuje GPU-ove i NPU-ove koje sustav prijavljuje i ništa ne mijenja u sustavu; „Koristi za AI zadatke” postavka je samo CFA4-a. Svaki se posao izvodi i na CPU-u kada ga nijedan akcelerator ne može preuzeti.
+	Automatic Switching…	Automatsko prebacivanje…
+	Automatic Switching	Automatsko prebacivanje
+	Separate microphones	Odvojeni mikrofoni
+	Transcript speakers (less accurate)	Govornici iz transkripta (manje točno)
+	Wide camera:	Široka kamera:
+	Shortest shot (s):	Najkraći kadar (s):
+	Cut before speech (s):	Rez prije govora (s):
+	Not a microphone	Nije mikrofon
+	No camera	Bez kamere
+	None (keep the shot)	Nijedna (zadrži kadar)
+	The multi-camera source has no transcript with speakers.	Višekamerni izvor nema transkript s govornicima.
+	Starts on {camera}	Počinje s {camera}
+	No cuts: nobody speaks long enough to switch.	Nema rezova: nitko ne govori dovoljno dugo za prebacivanje.
+	{n} cut(s)	{n} rez(ova)
+# AC-16 (CFA4-MAGNITUDE-RUNTIME-ADOPTION-001): translated runtime error sentences
+	The local inference runtime is not installed.	Lokalno okruženje za zaključivanje nije instalirano.
+	The local inference runtime is not running. Turn it on first.	Lokalno okruženje za zaključivanje ne radi. Prvo ga uključite.
+	Confirm the expert-use warning first.	Prvo potvrdite upozorenje o stručnoj uporabi.
+	The inference engine did not answer or has stopped. Turn the runtime off and on again.	Mehanizam za zaključivanje nije odgovorio ili je zaustavljen. Isključite okruženje i ponovno ga uključite.
+	The runtime does not support this model or this engine version.	Okruženje ne podržava ovaj model ni ovu inačicu mehanizma.
+	The model files are missing or have changed. Check the model in the Model Manager.	Datoteke modela nedostaju ili su promijenjene. Provjerite model u Upravitelju modela.
+	The license of this model has not been accepted yet. Accept it in the Model Manager.	Licenca ovog modela još nije prihvaćena. Prihvatite je u Upravitelju modela.
+	There is not enough memory, or the device is busy or unavailable. Try again later or choose a smaller model.	Nema dovoljno memorije ili je uređaj zauzet ili nedostupan. Pokušajte kasnije ili odaberite manji model.
+	The security policy refused the request.	Sigurnosna pravila odbila su zahtjev.
+	The runtime could not complete the request. The details are in the diagnostics export.	Okruženje nije moglo dovršiti zahtjev. Pojedinosti su u izvozu dijagnostike.
+	Arrow	Strelica
+	Straight	Ravna
+	Elbow	Kutna
+	Line Width	Debljina linije
+	Start Cap	Početni završetak
+	End Cap	Krajnji završetak
+	Route	Putanja
+	New Arrow	Nova strelica
+	Connect Line	Poveži liniju
+	Disconnect Line	Odvoji liniju
+# CFA4-HUMANIZER-001
+	Accept	Prihvati
+	Added: {kind} “{value}”	Dodano: {kind} „{value}”
+	Check rewrite	Provjeri preradu
+	Formal and informal address are mixed	Miješaju se „ti” i „vi”
+	Humanizer	Humanizator teksta
+	Long sentences: {words} words on average	Duge rečenice: prosječno {words} riječi
+	Missing or changed: {kind} “{value}”	Nedostaje ili je promijenjeno: {kind} „{value}”
+	No style hints	Nema stilskih savjeta
+	Nothing protected changed	Ništa zaštićeno nije promijenjeno
+	Number	Broj
+	Original	Izvornik
+	Pasted text	Zalijepljeni tekst
+	Protected content	Zaštićeni sadržaj
+	Quotation	Citat
+	Rewrite	Prerada
+	Rewrite applied	Prerada je primijenjena
+	Stock phrase: “{phrase}”	Otrcana fraza: „{phrase}”
+	Style hints	Stilski savjeti
+	Term	Pojam
+	Text to Speech script	Predložak za pretvaranje teksta u govor
+	Tidy up	Uredi
+	{count} sentences start with “{word}”	{count} rečenica počinje riječju „{word}”
+	Blocked: not permitted	Blokirano: nije dopušteno
+	Blocked: worker missing	Blokirano: nedostaje radni proces
+	Compress	Komprimiraj
+	Compression job {job} started	Zadatak komprimiranja {job} je pokrenut
+	GPU features, comma separated	GPU funkcije, odvojene zarezom
+	Manifest file	Datoteka manifesta
+	Missing GPU features: {features}	Nedostajuće GPU funkcije: {features}
+	Not valid: {count} problems	Nevaljano: {count} problema
+	Other	Ostalo
+	Scratch directory	Radna mapa
+	Source files, comma separated	Izvorne datoteke, odvojene zarezom
+	Store directory	Mapa za pohranu
+	Supported	Podržano
+	Supported with limitations	Podržano s ograničenjima
+	Template manifest	Predložak manifesta
+	Texture Compression…	Komprimiranje tekstura…
+	Valid: {files} files checked	Valjano: provjereno datoteka: {files}
+	H.266/VVC software encoding (VVenC)	H.266/VVC softversko kodiranje (VVenC)
+	Import notes	Napomene o uvozu
+	Export notes	Napomene o izvozu
+	Caption files	Datoteke titlova
+	No camera parallax: using the Subspace Warp	Nema paralakse kamere: koristi se Subspace Warp
+	No camera pose found: using the Subspace Warp	Poza kamere nije pronađena: koristi se Subspace Warp
+	Shows the 3-D Camera effect that was rendered last.	Prikazuje zadnji iscrtani efekt 3D kamere.
+	Do not change	Ne mijenjaj
+# CFA4-DCP-VALIDATION-001 DCP-33 (KDM in the Qt panel)
+	KDM…	KDM…
+	Target certificate…	Ciljni certifikat…
+	Choose the KDM files	Odaberite KDM datoteke
+	KDM files (*.xml);;All files (*)	KDM datoteke (*.xml);;Sve datoteke (*)
+	Choose the target device certificate	Odaberite certifikat ciljnog uređaja
+	Certificates (*.pem *.crt *.cer *.der);;All files (*)	Certifikati (*.pem *.crt *.cer *.der);;Sve datoteke (*)
+	No KDM selected	Nije odabran nijedan KDM
+	KDM files: {n}	KDM datoteke: {n}
+	Target certificate: {name}	Ciljni certifikat: {name}
+	KDM checks	Provjere KDM-a
+	All KDMs	Svi KDM-ovi
+	Choose Instrument…	Glazbalo…
+	Built-in synthesizer	Ugrađeni sintesajzer
+	Preset number	Broj predloška
+	Render Audio…	Renderiraj zvuk…
+	Export PDF…	Izvezi PDF…
+	Instrument files	Datoteke glazbala
+	PDF saved: {path}	PDF spremljen: {path}
+	Could not write the PDF file.	PDF datoteku nije moguće zapisati.
+	Record MIDI	Snimi MIDI
+	Stop Recording	Zaustavi snimanje
+	Bar number	Broj takta
+	Beat number	Broj dobe
+	Add at Playhead	Dodaj na glavi reprodukcije
+	Move to Playhead	Premjesti na glavu reprodukcije
+	Remove Hit Point	Ukloni točku sinkronizacije
+	Align Tempo	Poravnaj tempo
+	Bar {bar}, beat {beat}: {seconds} s	Takt {bar}, doba {beat}: {seconds} s
+	Explainers	Objašnjenja
+	Explainer – Process	Objašnjenje – postupak
+	Explainer – Comparison	Objašnjenje – usporedba
+	Explainer – Timeline	Objašnjenje – vremenska crta
+	Explainer – Big Number	Objašnjenje – veliki broj
+	Explainer – List	Objašnjenje – popis
+	Explainer – Architecture	Objašnjenje – arhitektura
+	Three to six steps joined by arrows.	Od tri do šest koraka povezanih strelicama.
+	Two sides with a heading and three points each.	Dvije strane s naslovom i po tri točke.
+	Up to five dated events down a line.	Do pet datiranih događaja uz crtu.
+	A large figure with a heading and an explanation.	Veliki broj s naslovom i objašnjenjem.
+	Up to five points that can appear one by one.	Do pet točaka koje se mogu pojavljivati jedna po jedna.
+	Four boxes joined by connectors that follow them.	Četiri okvira povezana spojnicama koje ih prate.
+	Step {n}	Korak {n}
+	Show Step {n}	Prikaži korak {n}
+	Event {n}	Događaj {n}
+	Show Event {n}	Prikaži događaj {n}
+	Point {n}	Točka {n}
+	Show Point {n}	Prikaži točku {n}
+	Box {n}	Okvir {n}
+	Show Box {n}	Prikaži okvir {n}
+	Left Heading	Lijevi naslov
+	Right Heading	Desni naslov
+	Left Point {n}	Lijeva točka {n}
+	Right Point {n}	Desna točka {n}
+	Number Color	Boja broja
+	Caption	Opis
+	Import layered image	Uvoz slike sa slojevima
+	{name} has several layers. How should it be imported?	{name} ima više slojeva. Kako je uvesti?
+	As layers	Kao slojeve
+	Spatial Analysis	Prostorna analiza
+	Objects	Objekti
+	Motion and Events	Kretanje i događaji
+	Object Boxes	Okviri objekata
+	There are no tracked objects in this project.	U ovom projektu nema praćenih objekata.
+	No class	Bez klase
+	Zones	Zone
+	Draw Zone	Nacrtaj zonu
+	Draw Line	Nacrtaj crtu
+	Click the corners on the Program monitor. Enter closes the zone, Esc cancels.	Kliknite kutove na programskom monitoru. Enter zatvara zonu, Esc odustaje.
+	Click the two ends on the Program monitor. Esc cancels.	Kliknite oba kraja na programskom monitoru. Esc odustaje.
+	Shortest stay that is listed	Najkraći navedeni boravak
+	Enters	Ulazi
+	Leaves	Izlazi
+	Stays	Boravi
+	Crosses	Prelazi
+	The sequence changed since this analysis. Analyze again.	Sekvenca se promijenila nakon ove analize. Analizirajte ponovno.
+	Set Zone	Postavi zonu
+	Remove Zone	Ukloni zonu
+	List Zones	Popiši zone
+	Set Spatial Overlay	Postavi prostorni sloj
+	Add Zone	Dodaj zonu
+	Change Zone	Promijeni zonu
+	DVD titles	DVD naslovi
+	Tick the sequences to write as further titles of the DVD	Označite sekvence koje će se zapisati kao dodatni naslovi DVD-a
+	HDR Vivid Analysis…	HDR Vivid analiza…
+	HDR Vivid Analysis	HDR Vivid analiza
+	Sidecar file:	Pomoćna datoteka:
+	Frames to average:	Broj sličica za usrednjavanje:
+	An HDR picture track file and its composition signal HDR the same way (DCI HDR Addendum 1.2.2 section 7.2)	Datoteka slikovne staze HDR i njezina kompozicija signaliziraju HDR na isti način (DCI HDR Addendum 1.2.2, odjeljak 7.2)
+	An HDR picture keeps the edit rates, size and codestream sizes of the DCI HDR Addendum 1.2.2 (tables 2, 3 and 5)	HDR slika poštuje brzine sličica, veličinu i veličine kodnih tokova prema DCI HDR Addendum 1.2.2 (tablice 2, 3 i 5)
+	A P-HFR picture track file (ISDCF 2012) is recognised and its rates are checked; it is not written	Datoteka slikovne staze P-HFR (ISDCF 2012) prepoznaje se i njezine se brzine provjeravaju; ne zapisuje se
+	Relations	Odnosi
+	Trajectories	Putanje
+	Appears	Pojavljuje se
+	Disappears	Nestaje
+	Stops	Zaustavlja se
+	Gets closer to	Približava se
+	Stands still	Stoji na mjestu
+	Moves steadily	Kreće se jednoliko
+	Speeds up	Ubrzava
+	Slows down	Usporava
+	Turns	Skreće
+	Left of	Lijevo od
+	Right of	Desno od
+	Overlaps	Preklapa se s
+	Moves away from	Udaljava se od
+	Add Markers	Dodaj oznake
+	These may be the same object, hidden for a while:	Ovo bi mogao biti isti objekt, neko vrijeme skriven:
+	Join Objects	Spoji objekte
+	Motion on the picture: the movement of the camera is included.	Kretanje na slici: uključeno je i kretanje kamere.
+	Too many objects to compare with each other. Analyze fewer at once.	Previše objekata za međusobnu usporedbu. Analizirajte ih manje odjednom.
+	Analyze the tracked objects to see results here.	Analizirajte praćene objekte da biste ovdje vidjeli rezultate.
+	Nothing was found.	Ništa nije pronađeno.
+	{shown} of {total} results	{shown} od {total} rezultata
+	Analyze Tracked Objects	Analiziraj praćene objekte
+	Spatial Analysis Results	Rezultati prostorne analize
+	Apply Spatial Findings	Primijeni prostorne rezultate
+	Add Spatial Markers	Dodaj prostorne oznake
+# VVC-07d: the restricted codecs package in Settings ▸ Media Backends (CFA4-VVC-PLAN-001, 14.1)
+	H.266/VVC decoding (VVdeC)	H.266/VVC dekodiranje (VVdeC)
+	H.266/VVC decoding (separate process)	H.266/VVC dekodiranje (zaseban proces)
+	The installed restricted codecs package ({extras}) does not match CFA4 ({base}). Update both together: {command}	Instalirani paket ograničenih kodeka ({extras}) ne odgovara CFA4 ({base}). Ažurirajte oba zajedno: {command}
+	Narration script	Tekst naracije
+	Plan delivery	Isplaniraj izgovor
+	Phrase	Dio rečenice
+	Length scale	Faktor duljine
+	Pause in milliseconds	Stanka (ms)
+	Pronunciations, one per line: written = spoken	Izgovori, jedan po retku: napisano = izgovoreno
+	Target length (seconds)	Ciljna duljina (sekunde)
+	Fit length	Prilagodi duljinu
+	Save take	Spremi snimku
+	Send to Text to Speech	Pošalji u pretvaranje teksta u govor
+	The length fits	Duljina odgovara
+	Tempo adjusted to the length	Tempo prilagođen duljini
+	A shorter text is needed	Potreban je kraći tekst
+	A longer text is needed	Potreban je dulji tekst
+	Length scale and pause must be numbers	Faktor duljine i stanka moraju biti brojevi
+	{verdict}: {seconds} seconds	{verdict}: {seconds} s
+	Saved take {n}	Snimka {n}

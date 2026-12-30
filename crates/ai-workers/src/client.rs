@@ -110,6 +110,40 @@ fn worker_error(m: Message) -> JobError {
     }
 }
 
+/// `hello` then `load` of `implementation`; `id` is the last message id used (it is advanced).
+fn handshake<R: BufRead, W: Write>(r: &mut MessageReader<R>, writer: &mut W, id: &mut u64, implementation: &str, models_dir: &Path) -> Result<(), JobError> {
+    let mut next = || {
+        *id += 1;
+        *id
+    };
+    let host = format!("cfa4-engine {}", env!("CARGO_PKG_VERSION"));
+    write_message(writer, &Message::Hello(Hello { id: next(), protocol: VersionRange { min: MIN_PROTOCOL_VERSION, max: PROTOCOL_VERSION }, host }))
+        .map_err(transport)?;
+    writer.flush().map_err(transport)?;
+    match expect(r)? {
+        Message::Caps(c) if c.impls.iter().any(|i| i == implementation) => {}
+        Message::Caps(_) => return Err(JobError::Worker { code: ErrorCode::Unsupported, message: format!("the worker does not offer `{implementation}`") }),
+        other => return Err(worker_error(other)),
+    }
+    let dir = models_dir.to_str().ok_or_else(|| JobError::Transport("the models directory is not valid UTF-8".into()))?;
+    write_message(
+        writer,
+        &Message::Load(Load {
+            id: next(),
+            implementation: implementation.to_string(),
+            device: Device::Cpu,
+            precision: None,
+            weights_dir: Some(dir.to_string()),
+        }),
+    )
+    .map_err(transport)?;
+    writer.flush().map_err(transport)?;
+    match expect(r)? {
+        Message::Loaded(_) => Ok(()),
+        other => Err(worker_error(other)),
+    }
+}
+
 /// Run one transcription: `hello`, `load`, `run`, `shutdown`.
 ///
 /// `progress(fraction, stage)` returns `false` to stop; the caller then ends the worker process.
@@ -132,36 +166,11 @@ pub fn run_job<R: BufRead, W: Write>(
     }
     let mut r = MessageReader::new(reader);
     let mut id = 0u64;
+    handshake(&mut r, &mut writer, &mut id, implementation, models_dir)?;
     let mut next = || {
         id += 1;
         id
     };
-    let host = format!("cfa4-engine {}", env!("CARGO_PKG_VERSION"));
-    write_message(&mut writer, &Message::Hello(Hello { id: next(), protocol: VersionRange { min: MIN_PROTOCOL_VERSION, max: PROTOCOL_VERSION }, host }))
-        .map_err(transport)?;
-    writer.flush().map_err(transport)?;
-    match expect(&mut r)? {
-        Message::Caps(c) if c.impls.iter().any(|i| i == implementation) => {}
-        Message::Caps(_) => return Err(JobError::Worker { code: ErrorCode::Unsupported, message: format!("the worker does not offer `{implementation}`") }),
-        other => return Err(worker_error(other)),
-    }
-    let dir = models_dir.to_str().ok_or_else(|| JobError::Transport("the models directory is not valid UTF-8".into()))?;
-    write_message(
-        &mut writer,
-        &Message::Load(Load {
-            id: next(),
-            implementation: implementation.to_string(),
-            device: Device::Cpu,
-            precision: None,
-            weights_dir: Some(dir.to_string()),
-        }),
-    )
-    .map_err(transport)?;
-    writer.flush().map_err(transport)?;
-    match expect(&mut r)? {
-        Message::Loaded(_) => {}
-        other => return Err(worker_error(other)),
-    }
 
     let mut segs = Segments::new(shm_dir);
     let bytes: Vec<u8> = audio.iter().flat_map(|s| s.to_le_bytes()).collect();
@@ -246,4 +255,120 @@ pub fn run_job<R: BufRead, W: Write>(
     let _ = write_message(&mut writer, &Message::Shutdown(cfa4_ai_protocol::Shutdown { id: next() }));
     let _ = writer.flush();
     serde_json::from_slice::<Transcript>(&json).map_err(|e| JobError::Transport(format!("the worker's transcript is not valid: {e}")))
+}
+
+/// The Silero VAD model id of the speech worker (`impl` id).
+pub const VAD_IMPL: &str = "silero-vad";
+
+/// What the worker's `silero-vad` job returns: the model's own windows, not yet silence regions
+/// (the host turns `voiced` into regions with its own parameters, exactly as the in-process
+/// detector does).
+#[derive(Clone, Debug, PartialEq)]
+pub struct VadResult {
+    /// Samples per window (Silero: 512, 32 ms at 16 kHz).
+    pub window_samples: usize,
+    /// Speech probability of every window.
+    pub probabilities: Vec<f32>,
+    /// The hysteresis flag of every window (true: speech).
+    pub voiced: Vec<bool>,
+}
+
+#[derive(serde::Deserialize)]
+struct VadWire {
+    window_samples: usize,
+    sample_rate: u32,
+    probabilities: Vec<f32>,
+    voiced: Vec<bool>,
+}
+
+/// Run one voice-activity detection (`silero-vad`): `hello`, `load`, `run`, `shutdown`.
+///
+/// `audio` is mono 16 kHz. `cancelled()` is asked before the run is sent and once the answer is
+/// back; the worker offers no cancel while it runs.
+///
+/// # Errors
+/// [`JobError`]: cancelled, an `error` from the worker (a missing model is `ModelMissing`), or a
+/// transport failure.
+pub fn run_vad_job<R: BufRead, W: Write>(
+    reader: R,
+    mut writer: W,
+    shm_dir: &Path,
+    models_dir: &Path,
+    audio: &[f32],
+    cancelled: &dyn Fn() -> bool,
+) -> Result<VadResult, JobError> {
+    if audio.is_empty() || audio.len() > MAX_AUDIO_SAMPLES {
+        return Err(JobError::Transport("the audio is empty or too long for the worker".into()));
+    }
+    let mut r = MessageReader::new(reader);
+    let mut id = 0u64;
+    handshake(&mut r, &mut writer, &mut id, VAD_IMPL, models_dir)?;
+    if cancelled() {
+        return Err(JobError::Cancelled);
+    }
+    let mut segs = Segments::new(shm_dir);
+    let bytes: Vec<u8> = audio.iter().flat_map(|s| s.to_le_bytes()).collect();
+    let input = segs.create(&bytes, bytes.len())?;
+    // probabilities and flags as JSON text: bounded by the audio length (one window per 512 samples)
+    let out_len = (audio.len() / 512 + 1).saturating_mul(48).saturating_add(4096).max(1 << 16);
+    let output = segs.create(&[], out_len)?;
+    let buffer = |shm: String, len: usize, kind: BufferKind, format: PixelFormat| Buffer {
+        shm,
+        offset: 0,
+        len: len as u64,
+        kind,
+        width: None,
+        height: None,
+        stride: None,
+        frames: None,
+        format: Some(format),
+        color: None,
+        premultiplied: None,
+    };
+    let inputs = BTreeMap::from([("audio".to_string(), buffer(input, bytes.len(), BufferKind::Audio, PixelFormat::PcmF32))]);
+    let outputs = BTreeMap::from([("vad".to_string(), buffer(output, out_len, BufferKind::Json, PixelFormat::Utf8Json))]);
+    id += 1;
+    let run_id = id;
+    write_message(
+        &mut writer,
+        &Message::Run(Run {
+            id: run_id,
+            job: "vad".into(),
+            implementation: VAD_IMPL.to_string(),
+            device: Device::Cpu,
+            inputs,
+            outputs,
+            params: cfa4_ai_protocol::Params::new(),
+            tier: Tier::Standard,
+            seed: None,
+            range: None,
+            chunk: None,
+        }),
+    )
+    .map_err(transport)?;
+    writer.flush().map_err(transport)?;
+    let result = loop {
+        match expect(&mut r)? {
+            Message::Progress(_) => {}
+            Message::Result(res) => break res,
+            other => return Err(worker_error(other)),
+        }
+    };
+    if cancelled() {
+        return Err(JobError::Cancelled);
+    }
+    let out = result.outputs.get("vad").ok_or_else(|| JobError::Transport("the worker returned no `vad` output".into()))?;
+    let len = usize::try_from(out.len).map_err(transport)?;
+    if len > out_len {
+        return Err(JobError::Transport("the worker's output is larger than its buffer".into()));
+    }
+    let json = segs.read(&out.shm, len)?;
+    id += 1;
+    let _ = write_message(&mut writer, &Message::Shutdown(cfa4_ai_protocol::Shutdown { id }));
+    let _ = writer.flush();
+    let w: VadWire = serde_json::from_slice(&json).map_err(|e| JobError::Transport(format!("the worker's VAD answer is not valid: {e}")))?;
+    if w.sample_rate != 16_000 || w.window_samples == 0 || w.voiced.len() != w.probabilities.len() {
+        return Err(JobError::Transport("the worker's VAD answer is inconsistent".into()));
+    }
+    Ok(VadResult { window_samples: w.window_samples, probabilities: w.probabilities, voiced: w.voiced })
 }

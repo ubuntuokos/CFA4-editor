@@ -30,6 +30,8 @@ mod error;
 mod half;
 
 #[cfg(test)]
+mod gpu_tests;
+#[cfg(test)]
 mod tests;
 
 pub use decode::{DecodeError, Decoder, INPUT_CHANNELS, LATENT_COUNT, MAX_OUTPUT_CHANNELS};

@@ -20,6 +20,8 @@ fn snap() -> Snapshot {
                 driver: "nvidia".into(),
                 vram_total_bytes: Some(12 * GIB),
                 drives_display: Some(false),
+                pci: None,
+                pci_id: None,
             }],
             ..Nominal::default()
         },
@@ -123,9 +125,10 @@ async fn migrations_go_up_once_and_back_one_step() {
     );
     let version: i64 = count(&store, "SELECT current_setting('server_version_num')::bigint").await;
     if testdb::required() {
-        assert!((180000..190000).contains(&version), "CI requires PostgreSQL 18, server_version_num={version}");
+        assert!(version >= 180000, "CI requires PostgreSQL 18 or newer, server_version_num={version}");
     }
     assert_eq!(count(&store, "SELECT count(*) FROM tasks.task").await, 0);
+    assert_eq!(store.rollback("tasks").await.unwrap(), Some(7));
     assert_eq!(store.rollback("tasks").await.unwrap(), Some(6));
     assert_eq!(store.rollback("tasks").await.unwrap(), Some(5));
     assert_eq!(store.rollback("tasks").await.unwrap(), Some(4));
@@ -143,7 +146,8 @@ async fn migrations_go_up_once_and_back_one_step() {
             ("tasks".to_owned(), 3),
             ("tasks".to_owned(), 4),
             ("tasks".to_owned(), 5),
-            ("tasks".to_owned(), 6)
+            ("tasks".to_owned(), 6),
+            ("tasks".to_owned(), 7)
         ]
     );
     assert_eq!(count(&store, "SELECT count(*) FROM pg_indexes WHERE indexname = 'task_open' AND indexdef LIKE '%cancelling%'").await, 1);
@@ -300,12 +304,16 @@ async fn the_time_columns_are_timestamptz_and_migrate_both_ways_keeping_the_mill
     assert_eq!(count(&store, &ms("submitted_at")).await, 1_700_000_123_456);
     assert_eq!(count(&store, "SELECT count(*) FROM information_schema.columns WHERE table_schema = 'tasks' AND table_name IN ('task', 'transition') AND column_name IN ('submitted_at', 'start_at', 'lease_until', 'at') AND data_type = 'timestamp with time zone'").await, 4);
     // back to the bigint columns of step 2 and forward again: the stored values survive
+    assert_eq!(store.rollback("tasks").await.expect("down"), Some(7));
     assert_eq!(store.rollback("tasks").await.expect("down"), Some(6));
     assert_eq!(store.rollback("tasks").await.expect("down"), Some(5));
     assert_eq!(store.rollback("tasks").await.expect("down"), Some(4));
     assert_eq!(store.rollback("tasks").await.expect("down"), Some(3));
     assert_eq!(count(&store, "SELECT submitted_at FROM tasks.task WHERE id = 't-time'").await, 1_700_000_123_456);
-    assert_eq!(store.migrate().await.expect("up"), vec![("tasks".to_owned(), 3), ("tasks".to_owned(), 4), ("tasks".to_owned(), 5), ("tasks".to_owned(), 6)]);
+    assert_eq!(
+        store.migrate().await.expect("up"),
+        vec![("tasks".to_owned(), 3), ("tasks".to_owned(), 4), ("tasks".to_owned(), 5), ("tasks".to_owned(), 6), ("tasks".to_owned(), 7)]
+    );
     assert_eq!(count(&store, &ms("submitted_at")).await, 1_700_000_123_456);
     // the queue still runs on the converted columns
     let mut manager = manager();

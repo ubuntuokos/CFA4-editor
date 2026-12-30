@@ -48,6 +48,7 @@ from PySide6.QtGui import (
     QPaintEvent,
     QPen,
     QResizeEvent,
+    QTabletEvent,
     QWheelEvent,
 )
 
@@ -541,6 +542,17 @@ class _FrameViewBase(_ViewBase):
         if self.overlay is not None and not self.hand and self.overlay.double_click(e):
             return
         super().mouseDoubleClickEvent(e)
+
+    def tabletEvent(self, e: QTabletEvent) -> None:
+        if self.overlay is not None and not self.hand and self.overlay.brush.tablet(e):
+            e.accept()
+            return
+        super().tabletEvent(e)
+
+    def leaveEvent(self, e: QEvent) -> None:
+        if self.overlay is not None:
+            self.overlay.brush.leave()
+        super().leaveEvent(e)
 
     def event(self, e: QEvent) -> bool:
         if e.type() == QEvent.Type.ShortcutOverride and isinstance(e, QKeyEvent) and self.guides.drag is not None \

@@ -27,6 +27,10 @@
 //!   checks and missed starts. The PostgreSQL store (`tasks` schema, PG-2) applies the same
 //!   operations in transactions and must pass the same tests.
 //!
+//! - **KDN-14 S2a: slice runner.** [`run_slices`] runs the slices of a render on a bounded local
+//!   pool, retries a failed slice from its own start, survives a panicking worker and gives the
+//!   outputs back in slice order; the worker itself is a [`SliceWorker`] trait.
+//!
 //! GPU discovery is `cfa4-route`'s probe; the VRAM and display reading from sysfs is [`gpumem`]; this crate adds the system
 //! side (`/proc`, cgroup v2, PSI) and the policy. Unknown numbers stay `None` everywhere: unknown
 //! is never treated as free or as enough.
@@ -45,13 +49,15 @@ pub mod monitor;
 pub mod plan;
 pub mod queue;
 pub mod render;
+pub mod render_workers;
 pub mod resources;
 pub mod schedule;
+pub mod slice_run;
 mod system;
 
 pub use backend::QueueBackend;
 pub use budget::{Budget, BudgetSettings, GpuBudget, GpuExcluded};
-pub use class::{AiFloor, FloorReason, RamProfile, ai_floor, ram_profile};
+pub use class::{AiFloor, FloorReason, RamProfile, ai_floor, cpu_llm_floor, ram_profile};
 pub use history::{HistoryCursor, HistoryEntry, HistoryPage, MAX_HISTORY, TaskHistory};
 pub use index::{IndexJob, IndexStage};
 pub use journal::{Note, TaskJournal};
@@ -60,5 +66,10 @@ pub use monitor::{Event, Level, Monitor, MonitorConfig, NominalChange, Signal};
 pub use plan::{Assessment, Confidence, Decision, Estimate, ExecutionPath, Fit, Job, Metric, Plan, Provider, Tolerance, plan};
 pub use queue::{Actor, MissedStart, NewTask, Priority, Queue, QueueConfig, QueueError, QueueEvent, StartMode, State, Task, Transition, UtcMs};
 pub use render::{RenderEvent, RenderEventKind, RenderFallback, RenderProgress, RenderState};
+pub use render_workers::{Assignment, Choice, Limit, PRESSURE_HIGH_BP, WorkerNeed, choose_workers};
 pub use resources::{Current, GpuCurrent, GpuNominal, Nominal, Snapshot, sample, sample_root};
+pub use slice_run::{MAX_ATTEMPTS, MAX_JOBS, MAX_WORKERS, RunError, RunPolicy, RunReport, SliceJob, SliceOutput, SliceWorker, WorkerFailure, run_slices};
 pub use system::Pressure;
+
+#[cfg(test)]
+mod slice_run_tests;

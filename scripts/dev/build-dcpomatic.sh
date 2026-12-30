@@ -160,7 +160,7 @@ fi
 
 t "check"
 # A build for another folder looks for libdcp's data there, which does not exist yet; DCP-o-matic's
-# APPDIR (AppImage) setting points it at $APPDIR/usr/share/libdcp instead, for this check only.
+# APPDIR setting points it at $APPDIR/usr/share/libdcp instead, for this check only.
 # CFA4 never passes APPDIR to the tools (cfa4-dcpomatic clears their environment).
 check_env=()
 if [[ $runtime != "$P" ]]; then

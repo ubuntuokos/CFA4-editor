@@ -102,6 +102,15 @@ sequences in cd/m². They are view parameters of `frame.render` (`assist`, `cfa4
 nothing is stored in the project, and export, render previews, proxies and scopes never see them.
 The gamut warning needs the linear picture, so that frame is composited on the CPU.
 
+## Painting on the Program monitor (Paint effect)
+
+Apply the Paint effect to a clip, then turn on **Paint on monitor** in Effect Controls. **Ctrl+click**
+on the picture sets the clone source; a drag paints one stroke (one undo step). A pen's pressure is
+sent with the points and its eraser end erases. **Esc** drops the stroke being drawn, then ends
+painting. A clone from another frame (source frame offset) has no source preview. The settings, the
+stroke list (enable, delete, clear) are in Effect Controls; the strokes live in the project and are
+edited with the `paint.*` commands.
+
 ## Architecture
 
 ```text
@@ -211,6 +220,21 @@ records the clip and graphic layer (`uid`) under the point, or under the middle 
 `tack.list` returns it as `spot`; the monitor draws it while the playhead is in the note's range.
 The hit test uses a layer's content box and the clip's Motion, not its effects or transparency.
 
+## Spatial Analysis
+
+Window ▸ Spatial Analysis (CFA4-SPATIAL-MOTION-INTELLIGENCE-001) shows what tracked objects do on
+the picture. *Objects* lists the project's object tracks by class; the check marks choose which
+boxes the Program monitor draws. *Motion and Events* keeps the zones and lines of the active
+sequence: *Draw Zone* takes a click for each corner on the Program monitor (Enter, or a click on the
+first corner, closes it; Backspace takes the last corner back; Esc cancels), *Draw Line* takes two
+clicks, a double click in the list renames. *Analyze* lists where objects enter, leave, stay or
+cross, appear, stop or get closer to each other, or how they move, and a click on a row goes there;
+*Trajectories* draws their way around the playhead. *Relations* lists how two objects lie and move to
+each other, and which two may be one object that was hidden for a while. *Add Markers* and *Join
+Objects* put the selected rows into the project; undo takes them back. The filters only hide rows. The boxes and zones are guides:
+they are never in the rendered picture or an export. Agents use the same commands (`spatial.*`,
+[`control-protocol.md`](control-protocol.md)).
+
 ## Known Qt issues
 
 Checked 2026-10-24 with PySide6 6.10.2, 6.10.3, 6.11.2 and 6.12.0 (offscreen and minimal
@@ -310,3 +334,14 @@ fields marked at once with nothing sent. A built-in profile opens as a copy name
 **Delete** removes it, **Discard Changes** reloads it. Your own profiles are the files in `$XDG_CONFIG_HOME/cfa4/qc-profiles/`. The picker and the editor
 only send engine commands (`qc.profiles.list|get|validate|save|delete`), so everything is also available from the CLI (`cfa4-cli qc profiles ...`). Every
 text is translated in all 32 full catalogs (`i18n/required/CFA4-MEDIA-QC.keys`). Tests: `python/tests/test_qt_qc_profiles.py`.
+
+## Creative studios (ADR 0025)
+
+An installed package adds a studio with an entry point in the `cfa4.studios` group that names a `register(host)`
+function (`python/cfa4_qt/studio_host.py`): `host.add_panel` (closed until opened from the Window menu),
+`host.add_menu_action` (Tools, or File ▸ New with `new_project=True`), `host.engine` and `host.log`. A studio that
+fails to load is logged in the Events panel and removed; without studios nothing changes.
+
+A studio stores its screenplays, entities and dependency edges with the `story.*` methods of `cfa4-cli serve`
+(`host.engine.call("story.revision.save", …)`; the list is at the top of `crates/store/src/story_api.rs`). A save
+names the revision it was made on: a concurrent change answers `STORY_CONFLICT` and nothing is overwritten.

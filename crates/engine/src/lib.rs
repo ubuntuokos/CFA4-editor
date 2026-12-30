@@ -13,8 +13,11 @@
 
 pub mod aaf_omf;
 mod adm_swap;
+pub mod agent_host;
 pub mod ai_jobs_approval;
+pub mod ai_jobs_commands;
 pub mod ai_runtime;
+pub mod ai_tools;
 pub mod as02_import;
 mod atrac_convert;
 pub mod auto_previews;
@@ -22,6 +25,9 @@ pub mod auto_previews;
 mod auto_previews_tests;
 pub mod autosave;
 pub mod background;
+mod background_fx;
+#[cfg(test)]
+mod background_fx_tests;
 pub mod beat_markers;
 pub mod calibration_noise;
 pub mod camera;
@@ -68,17 +74,25 @@ pub mod gesture_evdev;
 pub mod gesture_runtime;
 pub mod gesture_ui;
 mod graphic_describe;
+mod graphic_lines;
 mod graphic_merge;
+pub mod hdr_vivid_analyze;
 mod hfr_timecode;
 mod mxf_labels;
 pub mod particle_emitter;
+pub mod texture_cmds;
 mod tlx_inspect;
 pub use graphic_merge::manual_of as graphic_manual_of;
+pub mod explainer;
+#[cfg(test)]
+mod explainer_tests;
 pub mod grade_exchange;
 mod graphic_frames;
 pub mod graphic_templates;
 pub mod graphics;
+pub mod hardware_prefs;
 pub mod hte;
+pub mod humanize;
 pub mod ingest;
 mod inspect_filter;
 pub mod interchange;
@@ -87,6 +101,9 @@ pub mod keyboard;
 mod keyframe_clip;
 mod keyframe_move;
 mod layer_ids;
+mod layered_import;
+#[cfg(test)]
+mod layered_import_tests;
 pub mod legibility;
 pub mod live;
 mod live_data;
@@ -101,6 +118,7 @@ pub mod media_route;
 pub mod media_watch;
 pub mod mixer;
 pub mod multicam;
+pub mod multicam_auto;
 pub mod narration;
 pub mod objects;
 pub mod objects_track;
@@ -113,11 +131,13 @@ pub mod perf;
 pub mod pkg;
 pub mod plan;
 pub mod plane_track;
+pub mod post_export;
 pub mod presets;
 pub mod previews;
 pub mod program_overlay;
 pub mod project_archive;
 pub mod project_check;
+pub(crate) mod project_id;
 pub mod project_manager;
 pub mod project_panel;
 pub mod project_tools;
@@ -145,6 +165,7 @@ pub mod scene3d_core;
 mod scene3d_validate;
 pub mod scene_detect;
 pub mod scopes;
+pub mod score;
 pub mod security;
 pub mod segment_detect;
 mod segment_io;
@@ -166,6 +187,10 @@ mod smart_cut_ranges;
 mod smart_render;
 pub mod social;
 pub mod source_monitor;
+pub mod spatial;
+pub mod spatial_analysis;
+pub mod spatial_apply;
+pub mod spatial_zones;
 pub mod spectrogram;
 pub mod stabilizer_analyze;
 pub mod studio;
@@ -173,6 +198,7 @@ pub mod styles;
 pub mod surface_builtin;
 pub mod surface_edit;
 pub mod surface_feedback;
+pub mod surface_osc_lan;
 pub mod surface_out;
 pub mod surface_profile;
 pub mod surface_project;
@@ -202,6 +228,7 @@ use cfa4_time::{FrameRate, Tick, TimeRange};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
+pub use cfa4_color::Lut;
 pub use cfa4_export as export;
 pub use cfa4_project as project;
 pub use cfa4_render as render;
@@ -222,6 +249,12 @@ pub trait DisplayRenderer {
         opts: cfa4_render::RenderOptions,
         sources: &dyn cfa4_render::SourceProvider,
     ) -> Option<(usize, usize, Vec<u8>, bool)>;
+
+    /// Draw the assist views of an SDR monitor frame (`w` pixels wide) in place. `false` leaves
+    /// `px` untouched for the CPU pass.
+    fn assist_rgba8(&mut self, _assist: &cfa4_render::assist::Assist, _lut: Option<&cfa4_color::Lut>, _w: usize, _px: &mut [u8]) -> bool {
+        false
+    }
 }
 
 /// [`Session::try_render_program_assist`]'s frame.
@@ -327,6 +360,12 @@ pub enum EngineError {
         "CONFLICT_STALE_REVISION: caption track {track} is at revision {current}, the command expected {expected}; nothing was changed. Changed since {expected}: {changes}"
     )]
     StaleRevision { track: u64, expected: u64, current: u64, changes: String },
+    /// F3.4: an external entry (CLI, control channel, MCP) ran a caption-changing command without
+    /// `expectedRevision` (AC-16).
+    #[error(
+        "EXPECTED_REVISION_REQUIRED: `{0}` changes a caption track, so it needs `expectedRevision` (the track's `revision` from `captions.list`), or `\"any\"` to overwrite knowingly; nothing was changed"
+    )]
+    ExpectedRevisionRequired(String),
     /// E1: a prepared plan's `baseRevision` is not the project's current revision.
     #[error("PLAN_REVISION_CONFLICT: plan expected revision {expected}, project is at {current}; nothing was changed")]
     PlanRevisionConflict { expected: u64, current: u64 },
@@ -642,6 +681,9 @@ pub struct EditorState {
     /// selecting an effect clears the mask selection.
     #[serde(default)]
     pub selected_effect: Option<EffectSel>,
+    /// Zones and object boxes over the Program monitor's picture (`spatial.overlay.set`).
+    #[serde(default)]
+    pub spatial_overlay: spatial_analysis::SpatialOverlay,
     /// Multi-Camera Audio Follows Video: switching a multi-camera clip's angle switches its linked
     /// audio clips too.
     #[serde(default)]
@@ -744,6 +786,8 @@ pub struct Session {
     pub approvals: Arc<std::sync::Mutex<cfa4_approval::ApprovalLedger>>,
     /// Hash chain of the `ai.job.approve` decisions (`cfa4-audit` rules, WP5).
     pub ai_job_audit: ai_jobs_approval::AiJobAudit,
+    /// The session's AI jobs (`ai.job.submit|list|cancel`, CFA4-AI-JOBS-001 WP8) and their journal slot.
+    pub ai_jobs: ai_jobs_commands::AiJobs,
     /// Auto-save ring + crash-recovery journal (native frontends start it; None = off).
     pub persistence: Option<autosave::Persistence>,
     /// Schema version of the file at `path` as found on disk (older = upgraded on load; the first
@@ -789,6 +833,8 @@ pub struct Session {
     pub mask_jobs: Vec<masks::PendingTrack>,
     /// Object tracking jobs whose samples are still being written.
     pub object_jobs: Vec<objects_track::PendingObjectTrack>,
+    /// The last zone analysis (`spatial.*`), memory only.
+    pub spatial: spatial_analysis::SpatialSession,
     /// Scene Edit Detection jobs whose results are applied when they finish.
     pub scene_jobs: Vec<scene_detect::PendingScene>,
     /// Segment analyses of a source (`segments.detect*`) and their proposals (the last few).
@@ -820,6 +866,7 @@ pub struct Session {
     pub qc: qc::QcSession,
     /// DCP validation jobs and the latest report of each package (`dcp.validate*` commands).
     pub dcp_validation: dcp_validation::DcpValidationSession,
+    pub texture: texture_cmds::TextureSession,
     /// Snapshot and verification jobs of DCP repairs (`dcp.snapshot`, `dcp.manifest.verify`).
     pub dcp_repair: dcp_repair::DcpRepairSession,
     /// Exports run a batch at a time by [`Session::pump_jobs`] (hosts without threads: web).
@@ -898,7 +945,7 @@ impl Default for Session {
 impl Session {
     pub fn new(services: Arc<dyn Services>) -> Self {
         Self {
-            project: Arc::new(Project::new("Untitled")),
+            project: Arc::new(project_id::untitled()),
             history: History { limit: 200, ..Default::default() },
             revision: 1,
             saved_revision: 1,
@@ -926,6 +973,7 @@ impl Session {
             expr_trust: Default::default(),
             approvals: Arc::new(std::sync::Mutex::new(cfa4_approval::ApprovalLedger::new())),
             ai_job_audit: ai_jobs_approval::AiJobAudit::new(),
+            ai_jobs: Default::default(),
             persistence: None,
             loaded_schema: cfa4_format::SCHEMA_VERSION,
             previews: Arc::new(previews::PreviewStore::temp()),
@@ -948,6 +996,7 @@ impl Session {
             growing: Default::default(),
             mask_jobs: Vec::new(),
             object_jobs: Vec::new(),
+            spatial: Default::default(),
             scene_jobs: Vec::new(),
             segment_scans: Vec::new(),
             plane_tracks: Vec::new(),
@@ -962,6 +1011,7 @@ impl Session {
             background: Default::default(),
             qc: Default::default(),
             dcp_validation: Default::default(),
+            texture: Default::default(),
             dcp_repair: Default::default(),
             stepped: Vec::new(),
             transcriber: None,
@@ -1005,7 +1055,11 @@ impl Session {
                 break;
             }
         }
-        !self.stepped.is_empty() || self.export_queue.is_active() || !self.qc.pending.is_empty() || !self.dcp_validation.pending.is_empty()
+        !self.stepped.is_empty()
+            || self.export_queue.is_active()
+            || !self.qc.pending.is_empty()
+            || !self.dcp_validation.pending.is_empty()
+            || !self.texture.pending.is_empty()
     }
 
     /// Start auto-save and the crash-recovery journal (native frontends). Loads preferences from
@@ -1014,6 +1068,7 @@ impl Session {
     pub fn start_autosave(&mut self, cfg: autosave::AutosaveConfig) -> std::io::Result<()> {
         let prefs_path = cfg.data_dir.join("preferences.json");
         self.prefs = autosave::Preferences::load(&prefs_path);
+        self.tasks.set_ai_gpus(&self.prefs.hardware.ai_gpus);
         for warning in crate::surface_profile::load_into(&mut self.prefs.control_surfaces, &crate::surface_profile::dir_for(&cfg.data_dir)) {
             self.log.push(crate::panels::Level::Warning, "surface", warning);
         }
@@ -1079,6 +1134,7 @@ impl Session {
         export_tools::pump_queue(self, false);
         qc::poll(self);
         dcp_validation::poll(self);
+        texture_cmds::poll(self);
         auto_previews::poll(self);
         panels::log_jobs(self);
         let Some(p) = self.persistence.as_mut() else { return };
@@ -1108,7 +1164,17 @@ impl Session {
     pub fn set_prefs(&mut self, p: autosave::Preferences) -> std::io::Result<()> {
         let cache_changed = self.prefs.media_cache != p.media_cache;
         let surfaces_changed = self.prefs.control_surfaces != p.control_surfaces;
+        let saved = match &self.prefs_path {
+            Some(path) => p.save(path),
+            None => Ok(()),
+        };
+        let mut p = p;
+        if saved.is_err() {
+            // an AI switch the disk did not take must not steer the scheduler
+            p.hardware = self.prefs.hardware.clone();
+        }
         self.prefs = p;
+        self.tasks.set_ai_gpus(&self.prefs.hardware.ai_gpus);
         self.prefs.apply_hardware_decoding();
         if cache_changed {
             self.apply_media_cache();
@@ -1120,10 +1186,6 @@ impl Session {
         if let Some(w) = &self.persistence {
             w.set_prefs(self.prefs.auto_save.clone());
         }
-        let saved = match &self.prefs_path {
-            Some(path) => self.prefs.save(path),
-            None => Ok(()),
-        };
         if surfaces_changed
             && let Some(path) = &self.prefs_path
             && let Some(data) = path.parent()
@@ -1167,8 +1229,9 @@ impl Session {
             return Err(e);
         }
         // DP-14: the external-source switches are `human_only` preferences, whatever their value
+        // the per-card AI switch is one too (CFA4-ADAPTIVE-CAPABILITY-001 §8)
         if id == "prefs.set"
-            && let Some(key) = crate::external_prefs::switch_key_in(&params)
+            && let Some(key) = crate::external_prefs::switch_key_in(&params).or_else(|| crate::hardware_prefs::switch_key_in(&params))
         {
             let e = EngineError::HumanOnlyPrefRefused(key);
             self.log.push(panels::Level::Warning, id, e.to_string());
@@ -1207,6 +1270,7 @@ impl Session {
         }
         // the project before a top-level command: caption tracks it changes get a new revision
         let before = (self.exec_depth == 0 && !id.starts_with("file.") && caption_revision::any_caption_tracks(&self.project)).then(|| self.project.clone());
+        let revised_track = (self.exec_depth == 0 && caption_revision::is_guarded(id)).then(|| caption_revision::target_track(self, &params)).flatten();
         self.exec_depth += 1;
         // Last-resort guard: a panic in a command (a bug that escaped the never-crash rules)
         // becomes an error for the caller (UI, CLI, control channel, MCP) instead of taking the
@@ -1219,6 +1283,10 @@ impl Session {
         }
         if let (Some(before), true) = (&before, r.is_ok()) {
             caption_revision::bump_changed(before, &mut self.project, &mut self.caption_log, id);
+        }
+        let mut r = r;
+        if let Ok(reply) = &mut r {
+            caption_revision::add_track_revision(self, revised_track, reply);
         }
         if self.exec_depth == 0 {
             source_monitor::track_history(self);
@@ -1523,7 +1591,9 @@ impl Session {
             n += 1;
         }
         if let Some(prev) = earliest {
+            let id = self.project.project_uuid.clone();
             self.project = prev;
+            self.keep_project_identity(&id);
             self.history.merge_key = None;
             self.fix_state();
             self.bump();
@@ -1563,6 +1633,7 @@ impl Session {
         let (label, prev) = self.history.undo.pop()?;
         self.history.merge_key = None;
         let cur = std::mem::replace(&mut self.project, prev);
+        self.keep_project_identity(&cur.project_uuid);
         self.history.redo.push((label.clone(), cur));
         self.fix_state();
         self.bump();
@@ -1573,10 +1644,19 @@ impl Session {
         let (label, next) = self.history.redo.pop()?;
         self.history.merge_key = None;
         let cur = std::mem::replace(&mut self.project, next);
+        self.keep_project_identity(&cur.project_uuid);
         self.history.undo.push((label.clone(), cur));
         self.fix_state();
         self.bump();
         Some(label)
+    }
+
+    /// The project's identity is not an edit: after restoring an older snapshot (undo, redo,
+    /// cancelled drag or group) the current id stays.
+    pub(crate) fn keep_project_identity(&mut self, id: &str) {
+        if self.project.project_uuid != id {
+            Arc::make_mut(&mut self.project).project_uuid = id.to_owned();
+        }
     }
 
     /// Drop dangling references after undo/redo/delete.
@@ -1788,7 +1868,7 @@ impl Session {
         t: Tick,
         assist: &cfa4_render::assist::Assist,
         keep_alpha: bool,
-        display: Option<&mut dyn DisplayRenderer>,
+        mut display: Option<&mut dyn DisplayRenderer>,
     ) -> Result<AssistFrame> {
         assist.check().map_err(EngineError::Other)?;
         let seq = self.renderable_sequence(scale)?;
@@ -1797,9 +1877,12 @@ impl Session {
         let lut = cfa4_render::luts::resolve(Some(&self.project), &assist.lut);
         let lut_missing = !assist.lut.is_empty() && lut.is_none();
         let frame = if !keep_alpha && !assist.needs_linear(&pipe) {
-            // the ordinary monitor frame (GPU or CPU), marked afterwards
-            let (w, h, mut px, offline, on_gpu) = self.try_render_program_rgba8_using(scale, t, display)?;
-            cfa4_render::assist::apply_rgba8(assist, lut.as_deref(), w, &mut px);
+            // the ordinary monitor frame (GPU or CPU), marked afterwards, on the GPU if it can
+            let renderer = display.as_mut().map(|d| &mut **d as &mut dyn DisplayRenderer);
+            let (w, h, mut px, offline, on_gpu) = self.try_render_program_rgba8_using(scale, t, renderer)?;
+            if !display.is_some_and(|d| d.assist_rgba8(assist, lut.as_deref(), w, &mut px)) {
+                cfa4_render::assist::apply_rgba8(assist, lut.as_deref(), w, &mut px);
+            }
             (w, h, px, offline, on_gpu)
         } else {
             let provider = self.media.provider(self.project.clone(), self.services.clone()).recording();
@@ -1921,9 +2004,13 @@ const MAX_SUBCLIP_CHAIN: usize = 16;
 #[cfg(test)]
 mod aaf_omf_tests;
 #[cfg(test)]
+mod agent_host_tests;
+#[cfg(test)]
 mod ai_jobs_approval_tests;
 #[cfg(test)]
 mod ai_jobs_approve_tests;
+#[cfg(test)]
+mod ai_jobs_commands_tests;
 #[cfg(test)]
 mod animated_image_tests;
 #[cfg(test)]
@@ -1988,6 +2075,8 @@ mod gap_selection_tests;
 mod gate_tests;
 #[cfg(test)]
 mod group_in_place_tests;
+#[cfg(test)]
+mod hdr_vivid_analyze_tests;
 #[cfg(test)]
 mod history_tests;
 #[cfg(test)]
@@ -2073,6 +2162,8 @@ mod project_check_tests;
 #[cfg(test)]
 mod project_damage_tests;
 #[cfg(test)]
+mod project_id_tests;
+#[cfg(test)]
 mod project_manager_tests;
 #[cfg(test)]
 mod project_panel_tests;
@@ -2117,6 +2208,8 @@ mod scene3d_tests;
 #[cfg(test)]
 mod scopes_tests;
 #[cfg(test)]
+mod score_tests;
+#[cfg(test)]
 mod segment_detect_tests;
 #[cfg(test)]
 mod segment_io_tests;
@@ -2143,6 +2236,8 @@ mod shortcuts_tests;
 #[cfg(test)]
 mod silence_tests;
 #[cfg(test)]
+mod smart_cut_bench_tests;
+#[cfg(test)]
 mod smart_cut_mkv_tests;
 #[cfg(test)]
 mod smart_cut_mpeg_tests;
@@ -2154,6 +2249,12 @@ mod smart_cut_tests;
 mod smart_render_tests;
 #[cfg(test)]
 mod social_tests;
+#[cfg(test)]
+mod spatial_analysis_tests;
+#[cfg(test)]
+mod spatial_apply_tests;
+#[cfg(test)]
+mod spatial_tests;
 #[cfg(test)]
 mod spectrogram_tests;
 #[cfg(test)]

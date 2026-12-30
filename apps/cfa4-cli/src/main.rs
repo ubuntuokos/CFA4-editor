@@ -44,6 +44,7 @@ mod media_ops;
 mod mi_bench;
 mod probe;
 mod qc;
+mod render_worker;
 mod serve;
 mod serve_feedback;
 mod serve_graphics;
@@ -56,6 +57,7 @@ mod serve_media_browser;
 mod serve_monitor;
 mod serve_multicam;
 mod serve_project;
+mod serve_record;
 mod serve_scopes;
 mod serve_shm;
 mod serve_shuttle;
@@ -224,6 +226,15 @@ SUBCOMMANDS
   mcp                           MCP server on stdio (headless, or --bridge to the live app);
                                 --budget BYTES cuts a tool result larger than BYTES (1024 to
                                 67108864) to a summary with a ctx:// reference (docs/agents.md)
+  agent-host [--project FILE|--demo]
+                                the confined AgentHost of the AI jobs (CFA4-AI-JOBS-001 WP8):
+                                loads the project read-only, applies the AgentHost sandbox
+                                profile (strict: it does not start without it), then answers
+                                JSON-line tool calls on stdin/stdout; queries run, a writing
+                                command comes back as a proposal and never runs here
+  render-worker --project p --format f | --preset name [--settings json]
+                                worker of a sliced render (KDN-14): render-contracts handshake and
+                                slice jobs (time ranges in ticks) as JSON lines on stdin and stdout
   serve [--autosave]            headless engine server for the CFA4 Qt 6 GUI: JSON lines on
                                 stdin/stdout with binary frames (docs/qt-gui.md); --autosave
                                 starts auto-save and the crash-recovery journal in the data dir
@@ -328,6 +339,8 @@ impl Backend {
     }
 
     async fn exec(&mut self, id: &str, mut params: Value) -> Result<Value, String> {
+        // F3.4 (AC-16): the CLI must say which caption revision it edits (`"expectedRevision": "any"` overwrites knowingly)
+        cfa4_engine::caption_revision::require_expected(id, &params).map_err(|e| e.to_string())?;
         match self {
             // this process exits after the command, so a background export would never be written:
             // long commands wait unless the caller says otherwise (#2342)
@@ -1025,6 +1038,29 @@ async fn cli() {
             let offline: Vec<Value> = offline.iter().filter_map(|o| serde_json::to_value(o).ok()).collect();
             check_offline(&a, &offline, &format!("render: {out}"));
             diag(format_args!("rendered {}x{} in {:.1} ms → {out}", img.w, img.h, dt.as_secs_f64() * 1000.0));
+        }
+        "agent-host" => {
+            if let Some(opt) = a.unknown_opt(&["--project", "--demo", "--data-dir"]) {
+                usage(format!("unknown agent-host option `{opt}`"));
+            }
+            let Backend::Local(mut s) = Backend::open(&a) else { usage("agent-host is headless; it cannot use --bridge") };
+            // the project is loaded before the confinement (the profile makes it read-only), then nothing
+            // untrusted is read until the process is confined: strict, no fallback
+            if let Err(e) = cfa4_engine::agent_host::confine(&s) {
+                diag(format_args!("cfa4-cli agent-host: cannot confine the process ({e}); the host does not start"));
+                std::process::exit(1);
+            }
+            let stdin = std::io::stdin();
+            if let Err(e) = cfa4_engine::agent_host::serve(&mut s, stdin.lock(), std::io::stdout().lock()) {
+                diag(format_args!("cfa4-cli agent-host: {e}"));
+                std::process::exit(1);
+            }
+        }
+        "render-worker" => {
+            if let Some(opt) = a.unknown_opt(&["--project", "--demo", "--data-dir", "--preset", "--format", "--settings"]) {
+                usage(format!("unknown render-worker option `{opt}`"));
+            }
+            std::process::exit(render_worker::run(&a));
         }
         "serve" => {
             if let Some(opt) = a.unknown_opt(&["--project", "--demo", "--data-dir", "--autosave", "--no-db", "--confine"]) {

@@ -14,6 +14,11 @@ default = []
 # Whisper inference on the CPU via candle (pure Rust). Off by default (and in wasm builds).
 whisper = ["dep:candle-core", "dep:candle-nn"]
 
+# The Whisper encoder on the GPU through Burn (Vulkan, any maker's discrete GPU), routed by `cfa4-route`
+# (ADR 0004, CFA4-ACCEL-G5-REMAINING-001 R3.2). Off by default; the candle CPU encoder stays the
+# fallback. Burn is pinned to the exact version the R3.0 spike measured (docs/audit/R3.0-burn-spike.md).
+whisper-burn = ["whisper", "dep:burn", "dep:safetensors", "dep:cfa4-ai-runtime", "dep:cfa4-route"]
+
 # Silero VAD (speech detection with a model) on the CPU via tract (pure Rust, MIT OR Apache-2.0).
 # Off by default; the model itself is never bundled (see `vad::silero`).
 silero = ["dep:tract-onnx"]
@@ -27,6 +32,10 @@ thiserror = { workspace = true }
 candle-core = { version = "0.11", default-features = false, optional = true }
 candle-nn = { version = "0.11", default-features = false, optional = true }
 rayon = { workspace = true }
+cfa4-ai-runtime = { workspace = true, features = ["vulkan"], optional = true }
+cfa4-route = { workspace = true, optional = true }
+burn = { version = "=0.22.1", default-features = false, features = ["flex", "vulkan"], optional = true }
+safetensors = { version = "0.6", optional = true }
 tract-onnx = { version = "0.23", default-features = false, optional = true }
 sha2 = "0.11"
 

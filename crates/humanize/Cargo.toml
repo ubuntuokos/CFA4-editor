@@ -1,0 +1,13 @@
+[package]
+name = "cfa4-humanize"
+description = "CFA4 Humanizer text core, layer L2 (CFA4-HUMANIZER-001 H1a): protected content check, style hints and tidy-up; no model, no I/O"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+thiserror = { workspace = true }

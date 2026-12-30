@@ -176,6 +176,62 @@ CREATE INDEX session_task_updated ON tasks.session_task (updated_at);
 "#,
         down: "DROP TABLE tasks.session_task;",
     },
+    Step {
+        version: 7,
+        // CFA4-DONOR-UPSTASH-WORKFLOW-001 W1: the durable WorkPlan run (`cfa4-workforce-store`);
+        // one row per run and one per step attempt, results by reference only
+        up: r#"
+CREATE TABLE tasks.workplan_run (
+    run_id uuid PRIMARY KEY,
+    workplan_id text NOT NULL CHECK (length(workplan_id) BETWEEN 1 AND 256),
+    workplan_version bigint NOT NULL CHECK (workplan_version >= 0),
+    graph_digest text NOT NULL CHECK (length(graph_digest) = 64),
+    capability_digest text NOT NULL CHECK (length(capability_digest) = 64),
+    policy_digest text NOT NULL CHECK (length(policy_digest) = 64),
+    plan jsonb NOT NULL,
+    bindings jsonb NOT NULL,
+    profile jsonb NOT NULL,
+    profile_digest text NOT NULL CHECK (length(profile_digest) = 64),
+    state_schema integer NOT NULL,
+    state text NOT NULL CHECK (length(state) BETWEEN 1 AND 32),
+    wait_reason text,
+    state_doc jsonb NOT NULL,
+    hold text CHECK (hold IN ('pause', 'stop')),
+    parent_run_id uuid REFERENCES tasks.workplan_run (run_id),
+    parent_step_id text,
+    depth smallint NOT NULL DEFAULT 0 CHECK (depth BETWEEN 0 AND 2),
+    project_uuid text NOT NULL CHECK (length(project_uuid) BETWEEN 1 AND 256),
+    created_by text NOT NULL CHECK (length(created_by) BETWEEN 1 AND 256),
+    version bigint NOT NULL CHECK (version >= 0),
+    created_at timestamptz NOT NULL DEFAULT now(),
+    updated_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE INDEX workplan_run_open ON tasks.workplan_run (created_at)
+    WHERE state NOT IN ('SUCCEEDED', 'FAILED', 'CANCELLED');
+CREATE TABLE tasks.workplan_step (
+    run_id uuid NOT NULL REFERENCES tasks.workplan_run (run_id) ON DELETE CASCADE,
+    step_id text NOT NULL CHECK (length(step_id) BETWEEN 1 AND 256),
+    attempt integer NOT NULL CHECK (attempt BETWEEN 1 AND 16),
+    step_digest text NOT NULL CHECK (length(step_digest) = 64),
+    input_digest text NOT NULL CHECK (length(input_digest) = 64),
+    idempotency_key text NOT NULL CHECK (length(idempotency_key) BETWEEN 1 AND 256),
+    task_id text NOT NULL CHECK (length(task_id) BETWEEN 1 AND 256),
+    state text NOT NULL CHECK (length(state) BETWEEN 1 AND 32),
+    output_ref jsonb,
+    "override" jsonb,
+    failure_class text,
+    failure_code text CHECK (length(failure_code) <= 128),
+    failure_detail text CHECK (octet_length(failure_detail) <= 4096),
+    recovery jsonb,
+    superseded_by integer,
+    started_at timestamptz NOT NULL DEFAULT now(),
+    finished_at timestamptz,
+    PRIMARY KEY (run_id, step_id, attempt)
+);
+CREATE UNIQUE INDEX workplan_step_task ON tasks.workplan_step (task_id);
+"#,
+        down: "DROP TABLE tasks.workplan_step, tasks.workplan_run;",
+    },
 ];
 
 const AI: &[Step] = &[Step {
@@ -578,9 +634,10 @@ CREATE INDEX change_event_asset ON mi.change_event (asset_id, id);
 /// Complementary Creative Workflow schema (CFA4-CREATIVE-AI-WORKFLOW-001 P0). Does not replace
 /// `backlot.production`, `workflow_definition`, `workflow_instance`, `task` or `cfa4_audit.*`.
 /// `production_id` is stored by value (no foreign key leaves this schema).
-const STORY: &[Step] = &[Step {
-    version: 1,
-    up: r#"
+const STORY: &[Step] = &[
+    Step {
+        version: 1,
+        up: r#"
 CREATE SCHEMA story;
 CREATE TABLE story.creative_project (
     id text PRIMARY KEY CHECK (length(id) BETWEEN 1 AND 256),
@@ -640,8 +697,66 @@ CREATE TABLE story.canvas_version (
     FOREIGN KEY (project_id, object_id) REFERENCES story.canvas_object (project_id, object_id) ON DELETE CASCADE
 );
 "#,
-    down: "DROP SCHEMA story CASCADE;",
-}];
+        down: "DROP SCHEMA story CASCADE;",
+    },
+    // Creative studios (CFA4-CREATIVE-AI-WORKFLOW-001 phase A, ADR 0025): screenplay documents with
+    // branches and immutable revisions, versioned story entities, and the dependency edges between them
+    Step {
+        version: 2,
+        up: r#"
+CREATE TABLE story.screenplay (
+    story_id text PRIMARY KEY CHECK (length(story_id) BETWEEN 1 AND 80),
+    project_id text REFERENCES story.creative_project (id) ON DELETE SET NULL,
+    created_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE TABLE story.screenplay_branch (
+    story_id text NOT NULL REFERENCES story.screenplay (story_id) ON DELETE CASCADE,
+    branch_id text NOT NULL CHECK (length(branch_id) BETWEEN 1 AND 80),
+    parent_branch text CHECK (length(parent_branch) BETWEEN 1 AND 80),
+    parent_sha256 text CHECK (parent_sha256 ~ '^[0-9a-f]{64}$'),
+    head_revision bigint NOT NULL CHECK (head_revision >= 1),
+    PRIMARY KEY (story_id, branch_id)
+);
+CREATE TABLE story.screenplay_version (
+    story_id text NOT NULL,
+    branch_id text NOT NULL,
+    revision bigint NOT NULL CHECK (revision >= 1),
+    content_hash text NOT NULL CHECK (content_hash ~ '^[0-9a-f]{64}$'),
+    doc jsonb NOT NULL,
+    created_at timestamptz NOT NULL DEFAULT now(),
+    PRIMARY KEY (story_id, branch_id, revision),
+    FOREIGN KEY (story_id, branch_id) REFERENCES story.screenplay_branch (story_id, branch_id) ON DELETE CASCADE
+);
+CREATE TABLE story.entity (
+    story_id text NOT NULL REFERENCES story.screenplay (story_id) ON DELETE CASCADE,
+    entity_id text NOT NULL CHECK (length(entity_id) BETWEEN 1 AND 80),
+    kind text NOT NULL CHECK (kind IN ('CHARACTER', 'LOCATION', 'PROP')),
+    current_version integer NOT NULL CHECK (current_version >= 1),
+    PRIMARY KEY (story_id, entity_id)
+);
+CREATE TABLE story.entity_version (
+    story_id text NOT NULL,
+    entity_id text NOT NULL,
+    version integer NOT NULL CHECK (version >= 1),
+    content_hash text NOT NULL CHECK (content_hash ~ '^[0-9a-f]{64}$'),
+    doc jsonb NOT NULL,
+    PRIMARY KEY (story_id, entity_id, version),
+    FOREIGN KEY (story_id, entity_id) REFERENCES story.entity (story_id, entity_id) ON DELETE CASCADE
+);
+CREATE TABLE story.edge (
+    story_id text NOT NULL REFERENCES story.screenplay (story_id) ON DELETE CASCADE,
+    from_id text NOT NULL CHECK (length(from_id) BETWEEN 1 AND 80),
+    to_id text NOT NULL CHECK (length(to_id) BETWEEN 1 AND 80),
+    edge_type text NOT NULL CHECK (edge_type IN ('DEPENDS_ON', 'DERIVED_FROM', 'BINDS_MEDIA', 'CONTINUES_FROM',
+        'PROVIDES_CONTEXT', 'EDIT_SOURCE', 'REVISION_IMPACTS')),
+    invalidate_on_revision boolean NOT NULL,
+    PRIMARY KEY (story_id, from_id, to_id, edge_type)
+);
+"#,
+        down: "DROP TABLE story.edge, story.entity_version, story.entity, story.screenplay_version, \
+           story.screenplay_branch, story.screenplay;",
+    },
+];
 
 const LEDGER: &str = "CREATE SCHEMA IF NOT EXISTS cfa4_store;
 CREATE TABLE IF NOT EXISTS cfa4_store.migration (

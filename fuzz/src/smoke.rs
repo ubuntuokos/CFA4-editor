@@ -76,6 +76,8 @@ fn builtin_seeds(target: &str) -> Vec<Vec<u8>> {
         "isobmff" | "heif" => &[b"\0\0\0\x18ftypisom\0\0\x02\0isomiso2\0\0\0\x08moov", b"\0\0\0\x18ftypheic\0\0\0\0mif1heic\0\0\0\x08meta"],
         "matroska" => &[b"\x1a\x45\xdf\xa3\x9f\x42\x86\x81\x01\x42\x82\x88matroska\x18\x53\x80\x67\x01\0\0\0\0\0\0\0"],
         "mxf" => &[b"\x06\x0e\x2b\x34\x02\x05\x01\x01\x0d\x01\x02\x01\x01\x02\x04\x00\x83\0\0\x58"],
+        // a skinned, morphed, animated triangle, so mutations reach the skeleton and pose readers
+        "model3d" => &[br#"{"asset":{"version":"2.0"},"scenes":[{"nodes":[0,2]}],"nodes":[{"name":"hips","children":[1]},{"name":"knee","translation":[0,1,0]},{"name":"Body","mesh":0,"skin":0}],"meshes":[{"weights":[0.5],"primitives":[{"attributes":{"POSITION":0,"JOINTS_0":1,"WEIGHTS_0":2},"targets":[{"POSITION":6}]}]}],"skins":[{"joints":[0,1],"inverseBindMatrices":3}],"animations":[{"samplers":[{"input":4,"output":5}],"channels":[{"sampler":0,"target":{"node":1,"path":"rotation"}}]}],"accessors":[{"bufferView":0,"componentType":5126,"type":"VEC3","count":3},{"bufferView":1,"componentType":5121,"type":"VEC4","count":3},{"bufferView":2,"componentType":5126,"type":"VEC4","count":3},{"bufferView":3,"componentType":5126,"type":"MAT4","count":2},{"bufferView":4,"componentType":5126,"type":"SCALAR","count":2},{"bufferView":5,"componentType":5126,"type":"VEC4","count":2},{"bufferView":6,"componentType":5126,"type":"VEC3","count":3}],"bufferViews":[{"buffer":0,"byteOffset":0,"byteLength":36},{"buffer":0,"byteOffset":36,"byteLength":12},{"buffer":0,"byteOffset":48,"byteLength":48},{"buffer":0,"byteOffset":96,"byteLength":128},{"buffer":0,"byteOffset":224,"byteLength":8},{"buffer":0,"byteOffset":232,"byteLength":32},{"buffer":0,"byteOffset":264,"byteLength":36}],"buffers":[{"byteLength":300,"uri":"data:application/octet-stream;base64,AAAAAAAAAAAAAAAAbxKDOgAAAAAAAAAAbxIDOwAAAAAAAAAAAAEAAAABAAAAAQAAAAAAPwAAAD8AAAAAAAAAAAAAAD8AAAA/AAAAAAAAAAAAAAA/AAAAPwAAAAAAAAAAAACAPwAAAAAAAAAAAAAAAAAAAAAAAIA/AAAAAAAAAAAAAAAAAAAAAAAAgD8AAAAAAAAAAAAAAAAAAAAAAACAPwAAgD8AAAAAAAAAAAAAAAAAAAAAAACAPwAAAAAAAAAAAAAAAAAAAAAAAIA/AAAAAAAAAAAAAAAAAAAAAAAAgD8AAAAAAACAPwAAAAAAAAAAAAAAAAAAgD8AAAAAAAAAAPMENT/zBDU/zczMPQAAAAAAAAAAzczMPQAAAAAAAAAAzczMPQAAAAAAAAAA"}]}"#],
         "avi" => &[b"RIFF\x40\0\0\0AVI LIST\x30\0\0\0hdrlavih\x38\0\0\0"],
         "mpegts" => &[&[0x47, 0x40, 0x00, 0x10, 0x00, 0x00, 0xb0, 0x0d, 0x00, 0x01, 0xc1, 0x00, 0x00]],
         "ogg" => &[b"OggS\0\x02\0\0\0\0\0\0\0\0\x01\0\0\0\0\0\0\0\0\0\0\0\x01\x13OpusHead\x01\x02\x38\x01\x80\xbb\0\0\0\0\0"],
@@ -284,6 +286,16 @@ mod seed_tests {
     fn the_tsnc_seed_is_a_valid_bundle() {
         let seeds = super::builtin_seeds("tsnc");
         assert!(seeds.iter().any(|s| cfa4_tsnc::Bundle::parse(s).is_ok()));
+    }
+
+    #[test]
+    fn the_model3d_seed_reaches_the_pose_reader() {
+        let path = std::env::temp_dir().join(format!("cfa4-fuzz-seed-{}.gltf", std::process::id()));
+        let ok = super::builtin_seeds("model3d").iter().any(|s| {
+            std::fs::write(&path, s).is_ok() && cfa4_model3d::PoseAsset::load(&path, &cfa4_model3d::Limits::default()).is_ok()
+        });
+        let _ = std::fs::remove_file(&path);
+        assert!(ok);
     }
 
     #[test]

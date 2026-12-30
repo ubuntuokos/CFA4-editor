@@ -28,6 +28,17 @@ def pinned_ffmpeg_version() -> str:
 FFMPEG_VERSION = pinned_ffmpeg_version()
 
 
+def vvenc_pin() -> dict[str, str]:
+    """The VVenC pin of packaging/vvc-decode/vvenc.json (VVC-07f)."""
+    import json
+
+    return json.loads((HERE.parents[1] / "packaging/vvc-decode/vvenc.json").read_text(encoding="utf-8"))
+
+
+VVENC_VERSION = vvenc_pin()["version"].lstrip("v")
+VVENC_COMMIT = vvenc_pin()["commit"]
+
+
 def system_library(soname: str) -> str | None:
     """Path of an installed system library (from ldconfig's cache)."""
     try:
@@ -68,17 +79,38 @@ class StageFfmpegTests(unittest.TestCase):
         # the development symlink the real install has too
         (directory / soname.split(".so")[0]).with_suffix(".so").symlink_to(soname)
 
-    def fake_build(self, name=f"ffmpeg-{FFMPEG_VERSION}", *, version=FFMPEG_VERSION, nonfree=False, restricted=False):
+    def fake_vvenc(self, name="vvenc", *, version=VVENC_VERSION, licence=True, commit=None) -> Path:
+        """A VVenC install prefix: lib/libvvenc.so.X.Y.Z with SONAME libvvenc.so.X.Y, licence, optional VVENC_COMMIT."""
+        prefix = self.root / name
+        (prefix / "lib").mkdir(parents=True)
+        source = self.root / "empty.c"
+        source.write_text("int cfa4_fixture;\n")
+        soname = "libvvenc.so." + ".".join(version.split(".")[:2])
+        subprocess.run(["cc", "-shared", "-fPIC", "-o", str(prefix / "lib" / f"libvvenc.so.{version}"), str(source),
+                        f"-Wl,-soname,{soname}"], check=True)
+        (prefix / "lib" / soname).symlink_to(f"libvvenc.so.{version}")
+        if licence:
+            (prefix / "LICENSE.txt").write_text("BSD-3-Clause-Clear (fixture)\n")
+        if commit:
+            (prefix / "VVENC_COMMIT").write_text(commit + "\n")
+        return prefix
+
+    def fake_build(self, name=f"ffmpeg-{FFMPEG_VERSION}", *, version=FFMPEG_VERSION, nonfree=False, restricted=False,
+                   vvenc=None):
         build = self.root / name
         lib = build / "lib"
         self.library(lib, "libavutil.so.60")
         extra = []
         if restricted:
-            codecs = self.root / "codecs"
+            codecs = self.root / f"codecs-{name}"
             for codec in ("libx264.so.164", "libx265.so.215"):
                 self.library(codecs, codec)
                 extra.append(str(codecs / codec))
             extra.append(f"-Wl,-rpath,{codecs}")
+        if vvenc is not None:
+            real = next((vvenc / "lib").glob("libvvenc.so.*.*.*"))
+            extra.append(str(real))
+            extra.append(f"-Wl,-rpath,{vvenc / 'lib'}")
         self.library(lib, "libavcodec.so.62", str(lib / "libavutil.so.60"), ZSTD, *extra, rpath=str(lib))
         self.library(lib, "libavformat.so.62", str(lib / "libavcodec.so.62"), str(lib / "libavutil.so.60"),
                      rpath=str(lib))
@@ -137,6 +169,40 @@ class StageFfmpegTests(unittest.TestCase):
         # since a real restricted build takes libx264/libx265 from Ubuntu's archive (Depends).
         result = self.stage(self.fake_build("other-restricted", restricted=True), "--restricted")
         self.assertIn("libx264.so.164) does not come from an Ubuntu package", result.stderr)
+
+    def test_vvenc_is_staged_from_its_pinned_prefix_with_licence_and_commit(self):
+        # the fixture x264/x265 are not Ubuntu packages, so the run stops at them (after the staging
+        # step), which still shows that libvvenc itself was accepted and staged under its SONAME
+        vvenc = self.fake_vvenc()
+        build = self.fake_build("v-restricted", restricted=True, vvenc=vvenc)
+        result = self.stage(build, "--restricted", "--vvenc", str(vvenc))
+        self.assertNotIn("libvvenc", result.stderr)
+        self.assertIn("libx264.so.164) does not come from an Ubuntu package", result.stderr)
+        dest = self.root / "dest"
+        self.assertTrue((dest / "lib" / ".".join(["libvvenc.so", *VVENC_VERSION.split(".")[:2]])).is_file())
+        self.assertEqual((dest / "share/doc/vvenc/SOURCE-COMMIT").read_text().strip(), VVENC_COMMIT)
+        self.assertTrue((dest / "share/doc/vvenc/LICENSE.txt").stat().st_size)
+
+    def test_vvenc_in_the_base_build_is_refused(self):
+        vvenc = self.fake_vvenc()
+        result = self.stage(self.fake_build(vvenc=vvenc), "--vvenc", str(vvenc))
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("libvvenc (patent-restricted)", result.stderr)
+        self.assertFalse((self.root / "dest").exists(), "refused before anything is written")
+
+    def test_vvenc_other_than_the_pin_or_without_licence_is_refused(self):
+        for label, kwargs, message in (
+            ("old", {"version": "1.13.1"}, f"is not VVenC {VVENC_VERSION}"),
+            ("nolicence", {"licence": False}, "no VVenC licence"),
+            ("othercommit", {"commit": "0" * 40}, "the pin is " + VVENC_COMMIT),
+        ):
+            with self.subTest(label):
+                vvenc = self.fake_vvenc(label, **kwargs)
+                build = self.fake_build(f"{label}-restricted", restricted=True, vvenc=vvenc)
+                result = self.stage(build, "--restricted", "--vvenc", str(vvenc))
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn(message, result.stderr)
+                shutil.rmtree(self.root / "dest", ignore_errors=True)
 
     def test_nonfree_or_other_version_is_refused(self):
         for build, message in ((self.fake_build("nonfree", nonfree=True), "non-free"),

@@ -1,0 +1,52 @@
+# Required interface strings of CFA4-SPATIAL-MOTION-INTELLIGENCE-001 (Spatial Analysis panel, SMI-4, SMI-5 and SMI-7).
+# One American-English source string per line; every key must have an entry in ALL 32 full catalogs.
+Spatial Analysis
+Objects
+Motion and Events
+Object Boxes
+There are no tracked objects in this project.
+No class
+Zones
+Draw Zone
+Draw Line
+Click the corners on the Program monitor. Enter closes the zone, Esc cancels.
+Click the two ends on the Program monitor. Esc cancels.
+Shortest stay that is listed
+Enters
+Leaves
+Stays
+Crosses
+The sequence changed since this analysis. Analyze again.
+Set Zone
+Remove Zone
+List Zones
+Set Spatial Overlay
+Add Zone
+Change Zone
+Relations
+Trajectories
+Appears
+Disappears
+Stops
+Gets closer to
+Stands still
+Moves steadily
+Speeds up
+Slows down
+Turns
+Left of
+Right of
+Overlaps
+Moves away from
+Add Markers
+These may be the same object, hidden for a while:
+Join Objects
+Motion on the picture: the movement of the camera is included.
+Too many objects to compare with each other. Analyze fewer at once.
+Analyze the tracked objects to see results here.
+Nothing was found.
+{shown} of {total} results
+Analyze Tracked Objects
+Spatial Analysis Results
+Apply Spatial Findings
+Add Spatial Markers

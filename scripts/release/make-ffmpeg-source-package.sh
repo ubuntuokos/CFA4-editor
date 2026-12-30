@@ -47,6 +47,6 @@ cfa4-ffmpeg ($version-$revision) resolute; urgency=medium
 
   * FFmpeg $version built for CFA4.
 
- -- CFA4 contributors <contributors@cfa4.invalid>  $(date -R)
+ -- Horváth H. István <ubuntuokos@gmail.com>  $(date -R)
 CHANGELOG
 echo "source tree: $tree"

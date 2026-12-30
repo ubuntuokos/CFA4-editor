@@ -419,15 +419,22 @@ impl StudioBackend for LibObsBackend {
         let mut events = Vec::new();
         // what is gone or changed stops; what is unchanged keeps running
         let old = std::mem::take(&mut self.audio);
-        for entry in old {
-            if audio.contains(&entry.spec) {
+        for mut entry in old {
+            if let Some(spec) = audio.iter().find(|a| a.same_capture(&entry.spec)) {
+                // the same capture keeps running; a changed mixer strip is applied in place
+                if spec.mix != entry.spec.mix {
+                    if let Some(c) = &entry.capture {
+                        self.api.set_audio_mix(c, spec.mix);
+                    }
+                    entry.spec.mix = spec.mix;
+                }
                 self.audio.push(entry);
             } else {
                 self.stop_audio(entry);
             }
         }
         for spec in audio {
-            if self.audio.iter().any(|e| e.spec == *spec) {
+            if self.audio.iter().any(|e| e.spec.same_capture(spec)) {
                 continue;
             }
             let (mut state, mut message) = self.audio_presence(spec);
@@ -436,7 +443,7 @@ impl StudioBackend for LibObsBackend {
                     (state, message) = (SourceState::Error, "too many sound sources".into());
                     None
                 }
-                Some(channel) => match self.api.create_audio(spec.id, spec.kind, &spec.device, channel) {
+                Some(channel) => match self.api.create_audio(spec.id, spec.kind, &spec.device, channel, spec.mix) {
                     Ok(c) => Some(c),
                     Err(e) => {
                         (state, message) = (SourceState::Error, e.to_string());
@@ -497,7 +504,7 @@ impl StudioBackend for LibObsBackend {
             let specs: Vec<AudioRef> = self.audio.iter().filter(|e| e.capture.is_some()).map(|e| e.spec.clone()).collect();
             for spec in specs {
                 let (state, message) = self.audio_presence(&spec);
-                if let Some(e) = self.audio.iter_mut().find(|e| e.spec == spec)
+                if let Some(e) = self.audio.iter_mut().find(|e| e.spec.same_capture(&spec))
                     && (e.state, &e.message) != (state, &message)
                 {
                     (e.state, e.message) = (state, message.clone());

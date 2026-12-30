@@ -56,7 +56,7 @@ check_one() {
             checked=$((checked + 1))
             if LISTING="$listing" scan_list "$pkg" <<<"$listing"; then note "PASS  $pkg: no GPUOpen/ROCm file"; else return 1; fi
         else
-            note "SKIP  $pkg: not a .deb, tar archive or directory (an AppImage or Flatpak bundle is not run or unpacked here; point the script at the unpacked AppDir or build directory)"
+            note "SKIP  $pkg: not a .deb, tar archive or directory (point the script at the unpacked package or build directory)"
         fi ;;
     esac
 }
@@ -73,7 +73,7 @@ self_test() {
     "$0" "$t/clean.tar" "$t/clean" >/dev/null || { echo "self-test: clean package must PASS" >&2; return 1; }
     if "$0" "$t/dirty.tar" >/dev/null 2>&1; then echo "self-test: planted libOpenImageDenoise must FAIL" >&2; return 1; fi
     if "$0" "$t/dirty" >/dev/null 2>&1; then echo "self-test: planted file in a directory must FAIL" >&2; return 1; fi
-    if "$0" "$t/none.AppImage" >/dev/null 2>&1; then echo "self-test: only skipped inputs must exit 2, not 0" >&2; return 1; fi
+    if "$0" "$t/none.rpm" >/dev/null 2>&1; then echo "self-test: only skipped inputs must exit 2, not 0" >&2; return 1; fi
     echo "self-test: ok"
 }
 

@@ -26,7 +26,11 @@ Regression and language tests (plan F6, chapter "Nyelvi támogatás"): `tests_ru
 skill), `tests_i18n` (I18N-3: the child's environment and results are the same under `hu`, `ja` and `C`; I18N-5: accented,
 CJK, Cyrillic, spaced and NFC/NFD names, a name that is not UTF-8 is `path_rejected`; I18N-6: hostile skill text is
 bounded and never crashes), `apps/cfa4-cli/tests/media_ops_cli.rs` (exit codes 0/1/2). The real-skill parts run only with
-`CFA4_FFMPEG_SKILL_DIR` and `CFA4_FFMPEG_BIN` set.
+`CFA4_FFMPEG_SKILL_DIR` and `CFA4_FFMPEG_BIN` set (the bin dir must not be a system dir: the adapter refuses a system
+FFmpeg, AC-12). `tests_f6` (FFMPEG-SKILL AC-11 CPU and memory budget, AC-12 clean child environment and untouched host,
+AC-14 sidecar complete and true, written in the same commit step as the outputs) and `apps/cfa4-cli/tests/media_ops_f6.rs`
+(AC-04 loudness on both reference profiles, AC-05 frame-exact cut and silence, AC-06 sync and streams, AC-14 on the real
+skill; judged by `cfa4-cli qc`, never by the skill's own report).
 
 Install for development: `scripts/dev/install-ffmpeg-skill.sh` (user directory, no sudo).
 Overrides: `CFA4_FFMPEG_SKILL_DIR`, `CFA4_FFMPEG_BIN`, `CFA4_MEDIA_OPS_PYTHON`.

@@ -6425,77 +6425,75 @@
 	Spectrogram	Спектрограма
 	No audio to show	Немає звуку для відображення
 	Sequence mix	Мікс секвенції
-	Create project	Create project
+	Create project	Створити проєкт
 	Creative Projects	Creative Projects
 	Creative Skill Library	Creative Skill Library
 	Intelligent Canvas	Intelligent Canvas
-	Approve project	Approve project
-	Cancel execution	Cancel execution
-	Kill Switch	Kill Switch
-	No creative project yet.	No creative project yet.
-	Project id	Project id
-	Project id and title are required.	Project id and title are required.
-	Waiting for approval	Waiting for approval
-	Waiting for approval: {ids}	Waiting for approval: {ids}
-	Active step: {id}	Active step: {id}
-	{title} · {state} · runtime {runtime}	{title} · {state} · runtime {runtime}
-	Manual	Manual
-	Hybrid	Hybrid
-	Proposal	Proposal
-	No canvas yet.	No canvas yet.
-	New payload	New payload
-	Preview impact	Preview impact
-	Apply to selected object	Apply to selected object
-	Restore version	Restore version
-	Impact preview	Impact preview
-	Impact: {n} objects	Impact: {n} objects
-	{n} canvas objects	{n} canvas objects
-	No skills yet.	No skills yet.
-	Skill id	Skill id
-	Skill name	Skill name
-	Import skill	Import skill
-	Review selected	Review selected
-	Make available	Make available
-	Skill id and name are required.	Skill id and name are required.
-	{n} skill versions, {blocked} blocked	{n} skill versions, {blocked} blocked
-	Model recommendation	Model recommendation
-	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.
-	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.
-	Create Creative Project	Create Creative Project
-	List Creative Projects	List Creative Projects
-	Load Creative Project	Load Creative Project
-	Creative Project State	Creative Project State
-	Change Creative Project State	Change Creative Project State
-	Approve Creative Project	Approve Creative Project
-	Creative Project Snapshot	Creative Project Snapshot
+	Approve project	Схвалити проєкт
+	Cancel execution	Скасувати виконання
+	Kill Switch	Аварійна зупинка
+	No creative project yet.	Творчого проєкту ще немає.
+	Project id	ID проєкту
+	Project id and title are required.	Потрібні ID і назва проєкту.
+	Waiting for approval	Очікує схвалення
+	Waiting for approval: {ids}	Очікує схвалення: {ids}
+	Active step: {id}	Активний крок: {id}
+	{title} · {state} · runtime {runtime}	{title} · {state} · середовище виконання {runtime}
+	Manual	Ручний
+	Hybrid	Гібридний
+	Proposal	Пропозиція
+	No canvas yet.	Полотна ще немає.
+	New payload	Новий вміст
+	Preview impact	Переглянути вплив
+	Apply to selected object	Застосувати до вибраного об’єкта
+	Restore version	Відновити версію
+	Impact preview	Попередній перегляд впливу
+	Impact: {n} objects	Вплив на об’єкти: {n}
+	{n} canvas objects	Об’єктів на полотні: {n}
+	No skills yet.	Навичок ще немає.
+	Skill id	ID навички
+	Skill name	Назва навички
+	Import skill	Імпортувати навичку
+	Review selected	Перевірити вибране
+	Make available	Зробити доступною
+	Skill id and name are required.	Потрібні ID і назва навички.
+	{n} skill versions, {blocked} blocked	Версій навичок: {n}, заблоковано: {blocked}
+	Model recommendation	Рекомендація моделі
+	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.	CFA4 не поширює моделі. Кожне завантаження ви запускаєте самі. Лише ви вирішуєте, чи приймати ліцензію моделі. Ручний монтаж працює і без моделі.
+	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.	Функція: {function}. Обладнання: {hardware}. Джерело: {source}. Ліцензія: {license}.
+	Create Creative Project	Створити творчий проєкт
+	List Creative Projects	Список творчих проєктів
+	Load Creative Project	Завантажити творчий проєкт
+	Creative Project State	Стан творчого проєкту
+	Change Creative Project State	Змінити стан творчого проєкту
+	Approve Creative Project	Схвалити творчий проєкт
+	Creative Project Snapshot	Знімок творчого проєкту
 	Add Creative Workflow Step	Add Creative Workflow Step
-	Creative Workflow State	Creative Workflow State
-	Start Creative Execution	Start Creative Execution
-	Pause Creative Execution	Pause Creative Execution
-	Resume Creative Execution	Resume Creative Execution
-	Cancel Creative Execution	Cancel Creative Execution
-	Start Creative Step	Start Creative Step
-	Complete Creative Step	Complete Creative Step
-	Creative Kill Switch	Creative Kill Switch
+	Creative Workflow State	Стан творчого робочого процесу
+	Start Creative Execution	Почати творче виконання
+	Pause Creative Execution	Призупинити творче виконання
+	Resume Creative Execution	Відновити творче виконання
+	Cancel Creative Execution	Скасувати творче виконання
+	Start Creative Step	Почати творчий крок
+	Complete Creative Step	Завершити творчий крок
+	Creative Kill Switch	Аварійна зупинка творчих процесів
 	Submit Creative Proposal	Submit Creative Proposal
-	List Creative Proposals	List Creative Proposals
-	Approve Creative Proposal	Approve Creative Proposal
+	List Creative Proposals	Список творчих пропозицій
+	Approve Creative Proposal	Схвалити творчу пропозицію
 	Import Creative Skill	Import Creative Skill
-	Review Creative Skill	Review Creative Skill
-	Make Creative Skill Available	Make Creative Skill Available
-	Run Creative Skill	Run Creative Skill
-	List Creative Skills	List Creative Skills
-	Creative Canvas State	Creative Canvas State
-	Insert Canvas Object	Insert Canvas Object
-	Link Canvas Objects	Link Canvas Objects
-	Preview Canvas Impact	Preview Canvas Impact
-	Apply Canvas Change	Apply Canvas Change
+	Review Creative Skill	Перевірити творчу навичку
+	Make Creative Skill Available	Зробити творчу навичку доступною
+	Run Creative Skill	Запустити творчу навичку
+	List Creative Skills	Список творчих навичок
+	Creative Canvas State	Стан творчого полотна
+	Insert Canvas Object	Вставити об’єкт на полотно
+	Link Canvas Objects	Зв’язати об’єкти полотна
+	Preview Canvas Impact	Переглянути вплив на полотно
+	Apply Canvas Change	Застосувати зміну полотна
 	Apply Critical Canvas Change	Apply Critical Canvas Change
-	Undo Canvas Change	Undo Canvas Change
-	Restore Canvas Version	Restore Canvas Version
-	Recommend Creative Model	Recommend Creative Model
-	Download Creative Model	Download Creative Model
-	Accept Creative Model License	Accept Creative Model License
+	Undo Canvas Change	Скасувати зміну полотна
+	Restore Canvas Version	Відновити версію полотна
+	Recommend Creative Model	Порекомендувати творчу модель
 	AI	ШІ
 	Kind	Вид
 	Object	Об'єкт
@@ -6511,6 +6509,14 @@
 	No changes	Немає змін
 	The project changed; this plan was not applied.	Проєкт змінився; цей план не застосовано.
 	H.266 (VVC)	H.266 (VVC)
+	Device choice	Вибір пристрою
+	Preview and compositing	Перегляд і композитинг
+	CPU only	Лише ЦП
+	Allow vendor-specific backends (such as NVIDIA's decoder)	Дозволити бекенди конкретного виробника (наприклад, декодер NVIDIA)
+	Reset to Automatic	Скинути на «Авто»
+	A change applies after CFA4 restarts.	Зміна набуде чинності після перезапуску CFA4.
+	The saved choices cannot be used: {warning}	Збережені налаштування непридатні: {warning}
+	The choice was not saved: {error}	Вибір не збережено: {error}
 	Add 3D Light	Додати 3D-світло
 	Add 3D Scene Node	Додати вузол 3D-сцени
 	Add Virtual Camera	Додати віртуальну камеру
@@ -6632,6 +6638,30 @@
 	The driver catalog could not be read.	Не вдалося прочитати каталог драйверів.
 	The CompositionMetadataAsset names the DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 and gives a valid MainSoundConfiguration (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset вказує DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 і містить припустиму MainSoundConfiguration (RDD 52, розділ 8.6, ST 429-16)
 	Cloner…	Клонер…
+	Aligned	Вирівняний
+	Clear All Strokes	Очистити всі мазки
+	Clone source: {x}, {y}	Джерело клонування: {x}, {y}
+	Ctrl+click on the picture to set the clone source.	Клацніть зображення з Ctrl, щоб задати джерело клонування.
+	Delete Stroke	Видалити мазок
+	Erase	Гумка
+	Flow	Потік
+	Hardness	Жорсткість
+	Mirror source	Віддзеркалити джерело
+	No clone source: Ctrl+click on the picture.	Немає джерела клонування: клацніть зображення з Ctrl.
+	Opacity follows pressure	Непрозорість залежить від натиску
+	Paint on monitor	Малювати на моніторі
+	Paint this frame only	Малювати лише на цьому кадрі
+	Sample earlier strokes	Брати зразок і з попередніх мазків
+	Show source under the pointer	Показувати джерело під вказівником
+	Size follows pressure	Розмір залежить від натиску
+	Source frame offset	Зсув кадру джерела
+	Source rotation	Поворот джерела
+	Source scale	Масштаб джерела
+	Spacing	Інтервал
+	Stroke {n}: {tool}	Мазок {n}: {tool}
+	Strokes	Мазки
+	The source is outside the picture: nothing is painted here.	Джерело за межами зображення: тут нічого не буде намальовано.
+	Tool	Інструмент
 # CFA4-CFA3-CREATIVE-001 1.0 F4: activity indicator
 	TRANSCRIPT	ТРАНСКРИПЦІЯ
 	GENERATING	ГЕНЕРУВАННЯ
@@ -6986,6 +7016,11 @@
 	Check error	Помилка перевірки
 	The report was saved.	Звіт збережено.
 	Bank {bank} of {banks}	Банк {bank} з {banks}
+	OSC remote control	Дистанційне керування OSC
+	Allow other computers	Дозволити інші комп’ютери
+	Allowed senders (one IP address per line)	Дозволені відправники (одна IP-адреса на рядок)
+	Other computers can control CFA4 only from the addresses listed here. Leave it off unless you trust your network.	Інші комп’ютери можуть керувати CFA4 лише з перелічених тут адрес. Залиште вимкненим, якщо не довіряєте своїй мережі.
+	OSC on {address}: {messages} messages, {rejected} rejected, {malformed} malformed	OSC на {address}: {messages} повідомлень, {rejected} відхилено, {malformed} пошкоджено
 	This codec cannot go into the chosen container.	Цей кодек не можна помістити у вибраний контейнер.
 	This container is not supported for copying.	Цей контейнер не підтримується для копіювання.
 	This cut point cannot be copied without re-encoding.	Цю точку розрізу не можна скопіювати без перекодування.
@@ -7058,3 +7093,292 @@
 	Remove the camera profile {name}?	Вилучити профіль камери {name}?
 	Some values were not applied:	Деякі значення не застосовано:
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Камери та плати захоплення, про які повідомляє система, і підключені картки з камер. CFA4 тут нічого не записує.
+	Build Explainer Video	Створити пояснювальне відео
+	Update Explainer Video	Оновити пояснювальне відео
+	Explainer Build	Створення пояснювального відео
+	Explainer Update	Оновлення пояснювального відео
+	Explainer Script	Сценарій пояснювального відео
+	Update	Оновити
+	Build	Створити
+	Explainer video scenes: {count}	Сцени пояснювального відео: {count}
+	Caption styles	Стилі субтитрів
+	Line spacing	Міжрядковий інтервал
+	Margin	Поле
+	Outline	Контур
+	Database setup	Налаштування бази даних
+	Don't ask again	Більше не питати
+	Install and set up	Встановити й налаштувати
+	Not now	Не зараз
+	Set up	Налаштувати
+	The task queue and the AI features need a PostgreSQL database, which is not installed on this computer. Editing, playback and saving work without it.	Черзі завдань і функціям ШІ потрібна база даних PostgreSQL, яку не встановлено на цьому комп'ютері. Монтаж, відтворення й збереження працюють і без неї.
+	The task queue and the AI features need the CFA4 database cluster, which is not set up for you yet. Editing, playback and saving work without it.	Черзі завдань і функціям ШІ потрібен кластер бази даних CFA4, який ще не налаштовано для вас. Монтаж, відтворення й збереження працюють і без нього.
+	These commands run as administrator, only after you approve this plan and enter your password:	Ці команди виконуються від імені адміністратора, лише після того як ви схвалите цей план і введете пароль:
+	PostgreSQL older than 18 is installed. CFA4 does not change or upgrade it, so the task queue and the AI features stay off. Editing is not affected.	Встановлено PostgreSQL старішої за 18 версії. CFA4 не змінює і не оновлює її, тому черга завдань і функції ШІ залишаються вимкненими. Монтаж це не стосується.
+	This caption track was changed by someone else after you loaded it. Your change was not applied.	Цю доріжку субтитрів змінив хтось інший після того, як ви її завантажили. Вашу зміну не застосовано.
+	Camera control is not available in this package.	Керування камерою недоступне в цьому пакунку.
+# CFA4-CREATIVE-AI-WORKFLOW-001: studios
+	The studio {name} could not be loaded: {error}	Не вдалося завантажити студію {name}: {error}
+	Audio Input	Аудіовхід
+	Audio Output	Аудіовихід
+# DCP validation: the KDM rules (CFA4-DCP-VALIDATION-001 20, DCP-32)
+	The KDM is well-formed and names a composition, a validity window and keys (ST 430-1 section 6.3)	KDM правильно сформовано, і він указує композицію, строк дії та ключі (ST 430-1 розділ 6.3)
+	The KDM signature verifies and covers both authenticated parts (ST 430-1 section 8, ST 430-3)	Підпис KDM перевіряється й охоплює обидві автентифіковані частини (ST 430-1 розділ 8, ST 430-3)
+	The KDM validity window contains the time of the check (ST 430-1 sections 6.3.7 and 6.3.8)	Строк дії KDM включає момент перевірки (ST 430-1 розділи 6.3.7 і 6.3.8)
+	The KDM is for a composition of the package (ST 430-1 section 6.3.3)	KDM призначено для композиції з пакета (ST 430-1 розділ 6.3.3)
+	The KDM has a key for every encrypted track file of its composition (ST 430-1 section 6.3.9)	У KDM є ключ для кожного зашифрованого файлу доріжки його композиції (ST 430-1 розділ 6.3.9)
+	The KDM recipient is the given target certificate (ST 430-1 section 6.3.2)	Отримувач KDM — указаний сертифікат цільового пристрою (ST 430-1 розділ 6.3.2)
+	The KDM has no key its composition does not use (ST 430-1 section 6.3.9)	У KDM немає ключа, який його композиція не використовує (ST 430-1 розділ 6.3.9)
+	KDM Delivery	Доставка KDM
+	Layers are blended in linear light, so soft edges and half-transparent layers can differ from the drawing program. Import merged to match the file exactly.	Шари змішуються в лінійному світлі, тому м’які краї та напівпрозорі шари можуть відрізнятися від програми малювання. Для точної відповідності файлу імпортуйте об’єднане зображення.
+	The file stores no merged picture: it was built from the layers.	Файл не містить об’єднаного зображення: його побудовано із шарів.
+	16 bits per channel were reduced to 8.	16 біт на канал зменшено до 8.
+	Text came in as pixels and cannot be edited.	Текст імпортовано як пікселі, його не можна редагувати.
+	A smart object came in as its stored pixels.	Смарт-об’єкт імпортовано зі збереженими пікселями.
+	Layer effects were left out.	Ефекти шару пропущено.
+	A vector mask was left out.	Векторну маску пропущено.
+	An adjustment or fill layer was left out.	Коригувальний шар або шар заливки пропущено.
+	Layer data that is not understood was skipped.	Нерозпізнані дані шару пропущено.
+	A clipping mask was applied to the layer's transparency; moving the layer moves it away from its base.	Обтравну маску застосовано до прозорості шару; переміщення шару відриває його від основи.
+	Clipping to a group is not supported: the layer was imported unclipped.	Обтравка за групою не підтримується: шар імпортовано без обтравки.
+	The svg:plus mode was imported as Linear Dodge (Add), which only approximates it.	Режим svg:plus імпортовано як Linear Dodge (Add), що лише наближає його.
+	The blend mode is not supported and was imported as Normal.	Режим накладання не підтримується, імпортовано як Normal.
+	A pass-through group with less than full opacity can look different.	Наскрізна група з неповною непрозорістю може виглядати інакше.
+	An empty layer was left out.	Порожній шар пропущено.
+	Music Score	Музична партитура
+	New Score	Нова партитура
+	Add Track	Додати доріжку
+	Remove Track	Вилучити доріжку
+	Piano Roll	Клавішний редактор
+	Sheet Music	Нотний стан
+	Quantize	Квантувати
+	Transpose Up	Транспонувати вгору
+	Transpose Down	Транспонувати вниз
+	This sequence has no score.	У цієї послідовності немає партитури.
+	MIDI and MusicXML files	Файли MIDI та MusicXML
+	Use for AI tasks	Використовувати для завдань ШІ
+	This card drives the display, so a large AI task can make it stutter.	Ця карта виводить зображення на екран, тому велике завдання ШІ може спричинити ривки.
+	CFA4 cannot tell whether this card drives a display, so it is treated as if it did.	CFA4 не може визначити, чи виводить ця карта зображення на екран, тому вважає, що виводить.
+	CFA4 cannot read this card’s memory size or address, so it cannot be set for AI tasks.	CFA4 не може прочитати обсяг пам’яті або адресу цієї карти, тому її не можна налаштувати для завдань ШІ.
+	CFA4 lists the GPUs and NPUs the system reports and changes nothing on the system; “Use for AI tasks” is a setting of CFA4 only. Every job also runs on the CPU when no accelerator can take it.	CFA4 перелічує GPU та NPU, про які повідомляє система, і нічого не змінює в системі; «Використовувати для завдань ШІ» — налаштування лише CFA4. Кожне завдання також виконується на CPU, коли його не може взяти жоден прискорювач.
+	Automatic Switching…	Автоматичне перемикання…
+	Automatic Switching	Автоматичне перемикання
+	Separate microphones	Окремі мікрофони
+	Transcript speakers (less accurate)	Мовці з розшифровки (менш точно)
+	Wide camera:	Камера загального плану:
+	Shortest shot (s):	Найкоротший план (с):
+	Cut before speech (s):	Склейка перед мовленням (с):
+	Not a microphone	Не мікрофон
+	No camera	Без камери
+	None (keep the shot)	Немає (залишити план)
+	The multi-camera source has no transcript with speakers.	У багатокамерному джерелі немає розшифровки з мовцями.
+	Starts on {camera}	Починається з {camera}
+	No cuts: nobody speaks long enough to switch.	Склейок немає: ніхто не говорить достатньо довго для перемикання.
+	{n} cut(s)	Склейок: {n}
+# AC-16 (CFA4-MAGNITUDE-RUNTIME-ADOPTION-001): translated runtime error sentences
+	The local inference runtime is not installed.	Локальне середовище виконання виведення не встановлено.
+	The local inference runtime is not running. Turn it on first.	Локальне середовище виконання виведення не працює. Спершу ввімкніть його.
+	Confirm the expert-use warning first.	Спершу підтвердьте попередження для досвідчених користувачів.
+	The inference engine did not answer or has stopped. Turn the runtime off and on again.	Рушій виведення не відповів або зупинився. Вимкніть середовище виконання й увімкніть його знову.
+	The runtime does not support this model or this engine version.	Середовище виконання не підтримує цю модель або цю версію рушія.
+	The model files are missing or have changed. Check the model in the Model Manager.	Файли моделі відсутні або змінені. Перевірте модель у Менеджері моделей.
+	The license of this model has not been accepted yet. Accept it in the Model Manager.	Ліцензію на цю модель ще не прийнято. Прийміть її в Менеджері моделей.
+	There is not enough memory, or the device is busy or unavailable. Try again later or choose a smaller model.	Не вистачає пам’яті, або пристрій зайнятий чи недоступний. Спробуйте пізніше або виберіть меншу модель.
+	The security policy refused the request.	Політика безпеки відхилила запит.
+	The runtime could not complete the request. The details are in the diagnostics export.	Середовищу виконання не вдалося завершити запит. Подробиці є в експорті діагностики.
+	Arrow	Стрілка
+	Straight	Пряма
+	Elbow	Ламана
+	Line Width	Товщина лінії
+	Start Cap	Початковий наконечник
+	End Cap	Кінцевий наконечник
+	Route	Маршрут
+	New Arrow	Нова стрілка
+	Connect Line	Приєднати лінію
+	Disconnect Line	Від’єднати лінію
+# CFA4-HUMANIZER-001
+	Accept	Прийняти
+	Added: {kind} “{value}”	Додано: {kind} «{value}»
+	Check rewrite	Перевірити перероблений текст
+	Formal and informal address are mixed	Змішано звертання на «ти» і на «ви»
+	Humanizer	Олюднення тексту
+	Long sentences: {words} words on average	Довгі речення: у середньому {words} слів
+	Missing or changed: {kind} “{value}”	Відсутнє або змінене: {kind} «{value}»
+	No style hints	Зауважень щодо стилю немає
+	Nothing protected changed	Захищений вміст не змінено
+	Number	Число
+	Original	Оригінал
+	Pasted text	Вставлений текст
+	Protected content	Захищений вміст
+	Quotation	Цитата
+	Rewrite	Перероблений текст
+	Rewrite applied	Перероблений текст застосовано
+	Stock phrase: “{phrase}”	Штамп: «{phrase}»
+	Style hints	Зауваження щодо стилю
+	Term	Термін
+	Text to Speech script	Сценарій озвучення тексту
+	Tidy up	Упорядкувати
+	{count} sentences start with “{word}”	Речень, що починаються з «{word}»: {count}
+	Blocked: not permitted	Заблоковано: не дозволено
+	Blocked: worker missing	Заблоковано: відсутній робочий процес
+	Compress	Стиснути
+	Compression job {job} started	Завдання стиснення {job} запущено
+	GPU features, comma separated	Функції GPU, через кому
+	Manifest file	Файл маніфесту
+	Missing GPU features: {features}	Відсутні функції GPU: {features}
+	Not valid: {count} problems	Недійсно: проблем: {count}
+	Other	Інше
+	Scratch directory	Робоча папка
+	Source files, comma separated	Вихідні файли, через кому
+	Store directory	Папка сховища
+	Supported	Підтримується
+	Supported with limitations	Підтримується з обмеженнями
+	Template manifest	Маніфест шаблону
+	Texture Compression…	Стиснення текстур…
+	Valid: {files} files checked	Дійсно: перевірено файлів: {files}
+	H.266/VVC software encoding (VVenC)	Програмне кодування H.266/VVC (VVenC)
+	Import notes	Примітки до імпорту
+	Export notes	Примітки до експорту
+	Caption files	Файли субтитрів
+	No camera parallax: using the Subspace Warp	Немає паралакса камери: використовується Subspace Warp
+	No camera pose found: using the Subspace Warp	Позу камери не знайдено: використовується Subspace Warp
+	Shows the 3-D Camera effect that was rendered last.	Показує останній відрендерений ефект «3D-камера».
+	Do not change	Не змінювати
+# CFA4-DCP-VALIDATION-001 DCP-33 (KDM in the Qt panel)
+	KDM…	KDM…
+	Target certificate…	Сертифікат цілі…
+	Choose the KDM files	Виберіть файли KDM
+	KDM files (*.xml);;All files (*)	Файли KDM (*.xml);;Усі файли (*)
+	Choose the target device certificate	Виберіть сертифікат цільового пристрою
+	Certificates (*.pem *.crt *.cer *.der);;All files (*)	Сертифікати (*.pem *.crt *.cer *.der);;Усі файли (*)
+	No KDM selected	KDM не вибрано
+	KDM files: {n}	Файли KDM: {n}
+	Target certificate: {name}	Сертифікат цілі: {name}
+	KDM checks	Перевірки KDM
+	All KDMs	Усі KDM
+	Choose Instrument…	Інструмент…
+	Built-in synthesizer	Вбудований синтезатор
+	Preset number	Номер пресету
+	Render Audio…	Відрендерити аудіо…
+	Export PDF…	Експорт у PDF…
+	Instrument files	Файли інструментів
+	PDF saved: {path}	PDF збережено: {path}
+	Could not write the PDF file.	Не вдалося записати файл PDF.
+	Record MIDI	Записати MIDI
+	Stop Recording	Зупинити запис
+	Bar number	Номер такту
+	Beat number	Номер долі
+	Add at Playhead	Додати в позиції відтворення
+	Move to Playhead	Перемістити в позицію відтворення
+	Remove Hit Point	Видалити точку синхронізації
+	Align Tempo	Вирівняти темп
+	Bar {bar}, beat {beat}: {seconds} s	Такт {bar}, доля {beat}: {seconds} с
+	Explainers	Пояснювальні
+	Explainer – Process	Пояснення – процес
+	Explainer – Comparison	Пояснення – порівняння
+	Explainer – Timeline	Пояснення – хронологія
+	Explainer – Big Number	Пояснення – велике число
+	Explainer – List	Пояснення – список
+	Explainer – Architecture	Пояснення – архітектура
+	Three to six steps joined by arrows.	Від трьох до шести кроків, з’єднаних стрілками.
+	Two sides with a heading and three points each.	Дві сторони із заголовком і трьома пунктами.
+	Up to five dated events down a line.	До п’яти датованих подій уздовж лінії.
+	A large figure with a heading and an explanation.	Велике число із заголовком і поясненням.
+	Up to five points that can appear one by one.	До п’яти пунктів, які можуть з’являтися по одному.
+	Four boxes joined by connectors that follow them.	Чотири блоки, з’єднані зв’язками, що рухаються за ними.
+	Step {n}	Крок {n}
+	Show Step {n}	Показувати крок {n}
+	Event {n}	Подія {n}
+	Show Event {n}	Показувати подію {n}
+	Point {n}	Пункт {n}
+	Show Point {n}	Показувати пункт {n}
+	Box {n}	Блок {n}
+	Show Box {n}	Показувати блок {n}
+	Left Heading	Лівий заголовок
+	Right Heading	Правий заголовок
+	Left Point {n}	Лівий пункт {n}
+	Right Point {n}	Правий пункт {n}
+	Number Color	Колір числа
+	Caption	Підпис
+	Import layered image	Імпорт зображення з шарами
+	{name} has several layers. How should it be imported?	У файлі {name} кілька шарів. Як його імпортувати?
+	As layers	Шарами
+	Spatial Analysis	Просторовий аналіз
+	Objects	Об'єкти
+	Motion and Events	Рух і події
+	Object Boxes	Рамки об'єктів
+	There are no tracked objects in this project.	У цьому проєкті немає відстежуваних об'єктів.
+	No class	Без класу
+	Zones	Зони
+	Draw Zone	Намалювати зону
+	Draw Line	Намалювати лінію
+	Click the corners on the Program monitor. Enter closes the zone, Esc cancels.	Клацайте кути на програмному моніторі. Enter замикає зону, Esc скасовує.
+	Click the two ends on the Program monitor. Esc cancels.	Клацніть обидва кінці на програмному моніторі. Esc скасовує.
+	Shortest stay that is listed	Найкоротше перебування у списку
+	Enters	Входить
+	Leaves	Виходить
+	Stays	Перебуває
+	Crosses	Перетинає
+	The sequence changed since this analysis. Analyze again.	Послідовність змінилася після цього аналізу. Проаналізуйте знову.
+	Set Zone	Задати зону
+	Remove Zone	Вилучити зону
+	List Zones	Перелік зон
+	Set Spatial Overlay	Налаштувати просторовий шар
+	Add Zone	Додати зону
+	Change Zone	Змінити зону
+	DVD titles	Заголовки DVD
+	Tick the sequences to write as further titles of the DVD	Позначте послідовності, які слід записати як додаткові заголовки DVD
+	HDR Vivid Analysis…	Аналіз HDR Vivid…
+	HDR Vivid Analysis	Аналіз HDR Vivid
+	Sidecar file:	Допоміжний файл:
+	Frames to average:	Кадрів для усереднення:
+	An HDR picture track file and its composition signal HDR the same way (DCI HDR Addendum 1.2.2 section 7.2)	Файл відеодоріжки HDR і його композиція позначають HDR однаково (DCI HDR Addendum 1.2.2, розділ 7.2)
+	An HDR picture keeps the edit rates, size and codestream sizes of the DCI HDR Addendum 1.2.2 (tables 2, 3 and 5)	Зображення HDR дотримується частот кадрів, розміру та розмірів кодових потоків за DCI HDR Addendum 1.2.2 (таблиці 2, 3 і 5)
+	A P-HFR picture track file (ISDCF 2012) is recognised and its rates are checked; it is not written	Файл відеодоріжки P-HFR (ISDCF 2012) розпізнається, його частоти перевіряються; він не записується
+	Relations	Відношення
+	Trajectories	Траєкторії
+	Appears	З’являється
+	Disappears	Зникає
+	Stops	Зупиняється
+	Gets closer to	Наближається до
+	Stands still	Стоїть на місці
+	Moves steadily	Рухається рівномірно
+	Speeds up	Прискорюється
+	Slows down	Сповільнюється
+	Turns	Повертає
+	Left of	Ліворуч від
+	Right of	Праворуч від
+	Overlaps	Перекриває
+	Moves away from	Віддаляється від
+	Add Markers	Додати маркери
+	These may be the same object, hidden for a while:	Можливо, це той самий об’єкт, який був тимчасово прихований:
+	Join Objects	Об’єднати об’єкти
+	Motion on the picture: the movement of the camera is included.	Рух у кадрі: рух камери враховано разом з об’єктом.
+	Too many objects to compare with each other. Analyze fewer at once.	Забагато об’єктів для порівняння. Аналізуйте менше за один раз.
+	Analyze the tracked objects to see results here.	Проаналізуйте відстежувані об’єкти, щоб побачити тут результати.
+	Nothing was found.	Нічого не знайдено.
+	{shown} of {total} results	{shown} з {total} результатів
+	Analyze Tracked Objects	Аналізувати відстежувані об’єкти
+	Spatial Analysis Results	Результати просторового аналізу
+	Apply Spatial Findings	Застосувати просторові результати
+	Add Spatial Markers	Додати просторові маркери
+# VVC-07d: the restricted codecs package in Settings ▸ Media Backends (CFA4-VVC-PLAN-001, 14.1)
+	H.266/VVC decoding (VVdeC)	Декодування H.266/VVC (VVdeC)
+	H.266/VVC decoding (separate process)	Декодування H.266/VVC (окремий процес)
+	The installed restricted codecs package ({extras}) does not match CFA4 ({base}). Update both together: {command}	Встановлений пакет обмежених кодеків ({extras}) не відповідає CFA4 ({base}). Оновіть обидва разом: {command}
+	Narration script	Текст озвучення
+	Plan delivery	Спланувати подачу
+	Phrase	Фраза
+	Length scale	Коефіцієнт тривалості
+	Pause in milliseconds	Пауза (мс)
+	Pronunciations, one per line: written = spoken	Вимови, по одній у рядку: написано = вимовляється
+	Target length (seconds)	Цільова тривалість (секунди)
+	Fit length	Підігнати тривалість
+	Save take	Зберегти дубль
+	Send to Text to Speech	Надіслати в синтез мовлення
+	The length fits	Тривалість підходить
+	Tempo adjusted to the length	Темп підігнано під тривалість
+	A shorter text is needed	Потрібен коротший текст
+	A longer text is needed	Потрібен довший текст
+	Length scale and pause must be numbers	Коефіцієнт тривалості та пауза мають бути числами
+	{verdict}: {seconds} seconds	{verdict}: {seconds} с
+	Saved take {n}	Дубль {n}

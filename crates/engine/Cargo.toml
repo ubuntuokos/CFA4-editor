@@ -23,20 +23,32 @@ yunet = ["cfa4-face/yunet"]
 speech-download = []
 # Natural voices for Text to Speech: Kokoro-82M on candle (CPU) and their download.
 neural-voices = ["cfa4-tts/kokoro", "speech-download"]
+# Whisper's encoder and Kokoro's decoder on the GPU through Burn/Vulkan when the compute router
+# picks it (ACCEL-G5 R3); the CPU paths stay the fallback. Off by default.
+gpu-ai = ["whisper", "neural-voices", "cfa4-speech/whisper-burn", "cfa4-tts/kokoro-burn"]
 # H.266/VVC through the external `cfa4-vvc-decode` helper (ADR 0013): the VVC-04 editing tests.
 vvc-external = ["cfa4-codecs/vvc-external"]
 
 [dependencies]
 cfa4-time = { workspace = true }
 cfa4-tlx = { workspace = true }
+cfa4-texture-model = { workspace = true }
+cfa4-texture-backend = { workspace = true }
+cfa4-texture-host = { workspace = true }
+cfa4-texture-ktx = { workspace = true }
+cfa4-texture-nntc = { workspace = true }
+cfa4-texture-orch = { workspace = true }
 cfa4-geom = { workspace = true }
 cfa4-color = { workspace = true }
+cfa4-hdrvivid = { workspace = true }
 # HaldCLUT pictures: PNG only (CFA4-PROFESSIONAL-COLOR-SUITE-001 C2)
 image = { version = "0.25", default-features = false, features = ["png"] }
 cfa4-frame = { workspace = true }
 cfa4-media = { workspace = true }
 cfa4-codecs = { workspace = true }
 cfa4-project = { workspace = true }
+cfa4-st2110 = { workspace = true }
+cfa4-midi = { workspace = true }
 cfa4-camera-core = { workspace = true }
 cfa4-model3d = { workspace = true }
 cfa4-usd-import = { workspace = true }
@@ -70,6 +82,7 @@ cfa4-rawadapter = { workspace = true }
 cfa4-redline = { workspace = true }
 cfa4-interchange = { workspace = true }
 cfa4-captions = { workspace = true }
+cfa4-humanize = { workspace = true }
 uuid = { version = "1", default-features = false, features = ["std", "v7"] }
 cfa4-credits = { workspace = true }
 cfa4-surface-model = { workspace = true }
@@ -80,6 +93,8 @@ cfa4-tasks = { workspace = true }
 cfa4-approval = { workspace = true }
 cfa4-audit = { workspace = true }
 cfa4-ai-jobs = { workspace = true }
+cfa4-spatial = { workspace = true }
+cfa4-spatial-model = { workspace = true }
 cfa4-mi = { workspace = true }
 cfa4-external = { workspace = true }
 cfa4-fetch-client = { workspace = true }
@@ -107,6 +122,7 @@ tokio-util = { version = "0.7.19", default-features = false }
 web-time = "1"
 
 [dev-dependencies]
+proptest = { workspace = true }
 zip = { version = "9", default-features = false, features = ["deflate"] }
 base64 = { workspace = true }
 cfa4-testkit = { workspace = true }

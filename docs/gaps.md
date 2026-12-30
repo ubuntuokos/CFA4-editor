@@ -106,8 +106,8 @@ platforms** G4, G9, G17; **performance** G16; **ecosystem** G11; **measurement**
   and HEVC incl. Main 10 HDR; GPU compositing, blend modes, 34 effect ids incl. Lumetri basic / creative / vignette,
   GPU export rendering (#421).
 - **Missing:** zero-copy decoded frames into wgpu (every frame is read back to the CPU and
-  re-uploaded); VA-API VP9 / AV1 and VA-API encode (Intel and AMD encoders, and their 4:2:2
-  decode); AV1 hardware encode; ~48 of Premiere's
+  re-uploaded); VA-API VP9 / AV1 (and the 4:2:2 decode); the VA-API H.264 / HEVC Main encoders for Intel and AMD are
+  written but experimental, not yet tried on real hardware (CFA4-ACCEL-G5-REMAINING-001 R2; HEVC Main 10 not yet); AV1 hardware encode; ~48 of Premiere's
   ~82 accelerated effects (keys, masks, Lumetri curves / wheels / HSL, distortions, transitions);
   external video I/O (DeckLink / AJA, Mercury Transmit), control surfaces (EUCON / Mackie);
   the compositor follows the router onto the right GPU and a software adapter no longer takes exports (#632, CFA4-ACCEL-G5-IV1-001).
@@ -210,6 +210,9 @@ distributions are not targets.
   working primaries with Bradford white adaptation (CFA4-PROCODEC-002 WP3).
   IAB immersive audio (SMPTE ST 2098-2) in DCP / IMF MXF (#82): PCM and DLC lossless assets,
   Beds, remaps and Objects, rendered to 7.1 for playback.
+  PSD and OpenRaster stills (CFA4-IMAGE-INTELLIGENCE-001 K1): the merged picture, or one sequence with
+  a track per layer and a nested sequence per group (`file.import {"layered": "layers"}`; the Qt6
+  window asks when a file has several layers).
 - **Missing:** DTS-UHD (ETSI TS 103 491): recognition and bitstream copy planned (level B), decoding waits for a decision; DTS:X heights / objects on their own speakers (#130), DTS Express, 14-bit DTS,
   DTS-ES XCh and raw `.dts` import (#132), E-AC-3 JOC Atmos (#126), Atmos on real streams / in the app / binaural (#124, #123,
   #125), free-format MPEG audio, E-AC-3 adaptive hybrid
@@ -218,7 +221,7 @@ distributions are not targets.
   incl. R3D NE, ARRIRAW, Sony RAW / X-OCN, Canon RAW, BRAW, ProRes RAW; #345, #383), DCP
   composition (CPL) import (#101; JPEG 2000 MXF picture tracks import since #77), interlaced and
   stereoscopic JPEG 2000 MXF (#102), JPEG XS MXF, the rest of CinemaDNG (lossy / JPEG XL DNG, MXF-wrapped, opcode lists, Raw
-  settings; DNG frames and folders import since #1065); stills: PSD, EXR beyond scan-line RLE / ZIP / PXR24 / PIZ (B44, DWA,
+  settings; DNG frames and folders import since #1065); stills: PSD features beyond raster layers (layer effects, vector masks, adjustment layers, editable text; #2125), EXR beyond scan-line RLE / ZIP / PXR24 / PIZ (B44, DWA,
   tiled, multi-part, deep), AVIF / JPEG items inside HEIF,
   AI / EPS, and the rarer DPX layout, run-length encoding (Targa and DPX stills and sequences import
   since #821, packed 10/12-bit and Y'CbCr DPX since #841, read at their stored depth with time code and frame rate since #1155); transparent
@@ -414,8 +417,7 @@ distributions are not targets.
 
 ## G19. Speech to text off in release builds
 
-- **Done (2026-12-11, CFA4-CFA3-CREATIVE-001 0.4 §3 prerequisite):** the release packages (`.deb`, tarball,
-  AppImage, Flatpak) build `cfa4-cli` with `whisper` (and `speech-download`) and ship the sandboxed
+- **Done (2026-12-11, CFA4-CFA3-CREATIVE-001 0.4 §3 prerequisite):** the release packages (`.deb`, tarball) build `cfa4-cli` with `whisper` (and `speech-download`) and ship the sandboxed
   downloader `cfa4-fetch` next to it. The model is never bundled: the Qt GUI's Transcribe shows the
   default model's size, licence and source and downloads it only after the user ticks the licence
   acceptance; `transcript.downloadModel` refuses without `licenseAccepted: true`.

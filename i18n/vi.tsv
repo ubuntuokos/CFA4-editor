@@ -6443,77 +6443,75 @@ export.summary	Low	thấp
 	Spectrogram	Phổ tần
 	No audio to show	Không có âm thanh để hiện
 	Sequence mix	Bản phối sequence
-	Create project	Create project
+	Create project	Tạo dự án
 	Creative Projects	Creative Projects
 	Creative Skill Library	Creative Skill Library
 	Intelligent Canvas	Intelligent Canvas
-	Approve project	Approve project
-	Cancel execution	Cancel execution
-	Kill Switch	Kill Switch
-	No creative project yet.	No creative project yet.
-	Project id	Project id
-	Project id and title are required.	Project id and title are required.
-	Waiting for approval	Waiting for approval
-	Waiting for approval: {ids}	Waiting for approval: {ids}
-	Active step: {id}	Active step: {id}
-	{title} · {state} · runtime {runtime}	{title} · {state} · runtime {runtime}
-	Manual	Manual
-	Hybrid	Hybrid
-	Proposal	Proposal
-	No canvas yet.	No canvas yet.
-	New payload	New payload
-	Preview impact	Preview impact
-	Apply to selected object	Apply to selected object
-	Restore version	Restore version
-	Impact preview	Impact preview
-	Impact: {n} objects	Impact: {n} objects
-	{n} canvas objects	{n} canvas objects
-	No skills yet.	No skills yet.
-	Skill id	Skill id
-	Skill name	Skill name
-	Import skill	Import skill
-	Review selected	Review selected
-	Make available	Make available
-	Skill id and name are required.	Skill id and name are required.
-	{n} skill versions, {blocked} blocked	{n} skill versions, {blocked} blocked
-	Model recommendation	Model recommendation
-	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.
-	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.
-	Create Creative Project	Create Creative Project
-	List Creative Projects	List Creative Projects
-	Load Creative Project	Load Creative Project
-	Creative Project State	Creative Project State
-	Change Creative Project State	Change Creative Project State
-	Approve Creative Project	Approve Creative Project
-	Creative Project Snapshot	Creative Project Snapshot
+	Approve project	Phê duyệt dự án
+	Cancel execution	Hủy thực thi
+	Kill Switch	Dừng khẩn cấp
+	No creative project yet.	Chưa có dự án sáng tạo.
+	Project id	ID dự án
+	Project id and title are required.	Cần có ID và tiêu đề dự án.
+	Waiting for approval	Đang chờ phê duyệt
+	Waiting for approval: {ids}	Đang chờ phê duyệt: {ids}
+	Active step: {id}	Bước đang thực hiện: {id}
+	{title} · {state} · runtime {runtime}	{title} · {state} · môi trường chạy {runtime}
+	Manual	Thủ công
+	Hybrid	Kết hợp
+	Proposal	Đề xuất
+	No canvas yet.	Chưa có khung vẽ.
+	New payload	Nội dung mới
+	Preview impact	Xem trước tác động
+	Apply to selected object	Áp dụng cho đối tượng đã chọn
+	Restore version	Khôi phục phiên bản
+	Impact preview	Xem trước tác động
+	Impact: {n} objects	Tác động: {n} đối tượng
+	{n} canvas objects	{n} đối tượng khung vẽ
+	No skills yet.	Chưa có kỹ năng.
+	Skill id	ID kỹ năng
+	Skill name	Tên kỹ năng
+	Import skill	Nhập kỹ năng
+	Review selected	Xét duyệt mục đã chọn
+	Make available	Cho phép dùng
+	Skill id and name are required.	Cần có ID và tên kỹ năng.
+	{n} skill versions, {blocked} blocked	{n} phiên bản kỹ năng, {blocked} bị chặn
+	Model recommendation	Đề xuất mô hình
+	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.	CFA4 không phân phối mô hình. Bạn tự bắt đầu mọi lượt tải xuống. Chỉ bạn quyết định có chấp nhận giấy phép của mô hình hay không. Vẫn dựng thủ công được khi không có mô hình.
+	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.	Chức năng: {function}. Phần cứng: {hardware}. Nguồn: {source}. Giấy phép: {license}.
+	Create Creative Project	Tạo dự án sáng tạo
+	List Creative Projects	Liệt kê dự án sáng tạo
+	Load Creative Project	Tải dự án sáng tạo
+	Creative Project State	Trạng thái dự án sáng tạo
+	Change Creative Project State	Đổi trạng thái dự án sáng tạo
+	Approve Creative Project	Phê duyệt dự án sáng tạo
+	Creative Project Snapshot	Bản chụp dự án sáng tạo
 	Add Creative Workflow Step	Add Creative Workflow Step
-	Creative Workflow State	Creative Workflow State
-	Start Creative Execution	Start Creative Execution
-	Pause Creative Execution	Pause Creative Execution
-	Resume Creative Execution	Resume Creative Execution
-	Cancel Creative Execution	Cancel Creative Execution
-	Start Creative Step	Start Creative Step
-	Complete Creative Step	Complete Creative Step
-	Creative Kill Switch	Creative Kill Switch
+	Creative Workflow State	Trạng thái quy trình sáng tạo
+	Start Creative Execution	Bắt đầu thực thi sáng tạo
+	Pause Creative Execution	Tạm dừng thực thi sáng tạo
+	Resume Creative Execution	Tiếp tục thực thi sáng tạo
+	Cancel Creative Execution	Hủy thực thi sáng tạo
+	Start Creative Step	Bắt đầu bước sáng tạo
+	Complete Creative Step	Hoàn tất bước sáng tạo
+	Creative Kill Switch	Dừng khẩn cấp sáng tạo
 	Submit Creative Proposal	Submit Creative Proposal
-	List Creative Proposals	List Creative Proposals
-	Approve Creative Proposal	Approve Creative Proposal
+	List Creative Proposals	Liệt kê đề xuất sáng tạo
+	Approve Creative Proposal	Phê duyệt đề xuất sáng tạo
 	Import Creative Skill	Import Creative Skill
-	Review Creative Skill	Review Creative Skill
-	Make Creative Skill Available	Make Creative Skill Available
-	Run Creative Skill	Run Creative Skill
-	List Creative Skills	List Creative Skills
-	Creative Canvas State	Creative Canvas State
-	Insert Canvas Object	Insert Canvas Object
-	Link Canvas Objects	Link Canvas Objects
-	Preview Canvas Impact	Preview Canvas Impact
-	Apply Canvas Change	Apply Canvas Change
+	Review Creative Skill	Xét duyệt kỹ năng sáng tạo
+	Make Creative Skill Available	Cho phép dùng kỹ năng sáng tạo
+	Run Creative Skill	Chạy kỹ năng sáng tạo
+	List Creative Skills	Liệt kê kỹ năng sáng tạo
+	Creative Canvas State	Trạng thái khung vẽ sáng tạo
+	Insert Canvas Object	Chèn đối tượng vào khung vẽ
+	Link Canvas Objects	Liên kết các đối tượng khung vẽ
+	Preview Canvas Impact	Xem trước tác động lên khung vẽ
+	Apply Canvas Change	Áp dụng thay đổi khung vẽ
 	Apply Critical Canvas Change	Apply Critical Canvas Change
-	Undo Canvas Change	Undo Canvas Change
-	Restore Canvas Version	Restore Canvas Version
-	Recommend Creative Model	Recommend Creative Model
-	Download Creative Model	Download Creative Model
-	Accept Creative Model License	Accept Creative Model License
+	Undo Canvas Change	Hoàn tác thay đổi khung vẽ
+	Restore Canvas Version	Khôi phục phiên bản khung vẽ
+	Recommend Creative Model	Đề xuất mô hình sáng tạo
 	AI	Trí tuệ nhân tạo
 	Kind	Loại
 	Object	Đối tượng
@@ -6529,6 +6527,14 @@ export.summary	Low	thấp
 	No changes	Không có thay đổi
 	The project changed; this plan was not applied.	Dự án đã thay đổi; kế hoạch này chưa được áp dụng.
 	H.266 (VVC)	H.266 (VVC)
+	Device choice	Lựa chọn thiết bị
+	Preview and compositing	Xem trước và ghép lớp
+	CPU only	Chỉ CPU
+	Allow vendor-specific backends (such as NVIDIA's decoder)	Cho phép phần phụ trợ riêng của nhà sản xuất (như bộ giải mã NVIDIA)
+	Reset to Automatic	Đặt lại về Tự động
+	A change applies after CFA4 restarts.	Thay đổi có hiệu lực sau khi khởi động lại CFA4.
+	The saved choices cannot be used: {warning}	Không thể dùng các lựa chọn đã lưu: {warning}
+	The choice was not saved: {error}	Chưa lưu được lựa chọn: {error}
 	Add 3D Light	Thêm đèn 3D
 	Add 3D Scene Node	Thêm nút cảnh 3D
 	Add Virtual Camera	Thêm camera ảo
@@ -6650,6 +6656,30 @@ export.summary	Low	thấp
 	The driver catalog could not be read.	Không thể đọc danh mục trình điều khiển.
 	The CompositionMetadataAsset names the DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 and gives a valid MainSoundConfiguration (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset nêu DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 và cung cấp MainSoundConfiguration hợp lệ (RDD 52, mục 8.6, ST 429-16)
 	Cloner…	Bộ nhân bản…
+	Aligned	Căn chỉnh
+	Clear All Strokes	Xóa tất cả nét vẽ
+	Clone source: {x}, {y}	Nguồn nhân bản: {x}, {y}
+	Ctrl+click on the picture to set the clone source.	Ctrl+bấm vào hình để đặt nguồn nhân bản.
+	Delete Stroke	Xóa nét vẽ
+	Erase	Tẩy
+	Flow	Dòng chảy
+	Hardness	Độ cứng
+	Mirror source	Lật nguồn
+	No clone source: Ctrl+click on the picture.	Chưa có nguồn nhân bản: Ctrl+bấm vào hình.
+	Opacity follows pressure	Độ mờ theo lực nhấn
+	Paint on monitor	Vẽ trên màn hình xem
+	Paint this frame only	Chỉ vẽ trên khung hình này
+	Sample earlier strokes	Lấy mẫu cả các nét trước đó
+	Show source under the pointer	Hiện nguồn dưới con trỏ
+	Size follows pressure	Kích thước theo lực nhấn
+	Source frame offset	Độ lệch khung hình nguồn
+	Source rotation	Xoay nguồn
+	Source scale	Tỷ lệ nguồn
+	Spacing	Khoảng cách
+	Stroke {n}: {tool}	Nét {n}: {tool}
+	Strokes	Các nét
+	The source is outside the picture: nothing is painted here.	Nguồn nằm ngoài hình: không có gì được vẽ ở đây.
+	Tool	Công cụ
 # CFA4-CFA3-CREATIVE-001 1.0 F4: activity indicator
 	TRANSCRIPT	BẢN GHI
 	GENERATING	ĐANG TẠO
@@ -7003,6 +7033,11 @@ export.summary	Low	thấp
 	Check error	Lỗi kiểm tra
 	The report was saved.	Đã lưu báo cáo.
 	Bank {bank} of {banks}	Ngân hàng {bank} / {banks}
+	OSC remote control	Điều khiển từ xa OSC
+	Allow other computers	Cho phép máy tính khác
+	Allowed senders (one IP address per line)	Người gửi được phép (mỗi dòng một địa chỉ IP)
+	Other computers can control CFA4 only from the addresses listed here. Leave it off unless you trust your network.	Máy tính khác chỉ có thể điều khiển CFA4 từ các địa chỉ liệt kê ở đây. Hãy để tắt nếu bạn không tin tưởng mạng của mình.
+	OSC on {address}: {messages} messages, {rejected} rejected, {malformed} malformed	OSC tại {address}: {messages} thông điệp, {rejected} bị từ chối, {malformed} bị hỏng
 	This codec cannot go into the chosen container.	Bộ mã hóa này không thể đưa vào vùng chứa đã chọn.
 	This container is not supported for copying.	Vùng chứa này không được hỗ trợ để sao chép.
 	This cut point cannot be copied without re-encoding.	Điểm cắt này không thể sao chép mà không mã hóa lại.
@@ -7075,3 +7110,292 @@ export.summary	Low	thấp
 	Remove the camera profile {name}?	Xóa cấu hình máy quay {name}?
 	Some values were not applied:	Một số giá trị chưa được áp dụng:
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Các máy quay và card ghi hình mà hệ thống báo cáo, cùng các thẻ nhớ máy quay đã kết nối. CFA4 không ghi gì ở đây.
+	Build Explainer Video	Dựng video giải thích
+	Update Explainer Video	Cập nhật video giải thích
+	Explainer Build	Dựng video giải thích
+	Explainer Update	Cập nhật video giải thích
+	Explainer Script	Kịch bản video giải thích
+	Update	Cập nhật
+	Build	Dựng
+	Explainer video scenes: {count}	Cảnh trong video giải thích: {count}
+	Caption styles	Kiểu phụ đề
+	Line spacing	Giãn dòng
+	Margin	Lề
+	Outline	Viền
+	Database setup	Thiết lập cơ sở dữ liệu
+	Don't ask again	Không hỏi lại
+	Install and set up	Cài đặt và thiết lập
+	Not now	Để sau
+	Set up	Thiết lập
+	The task queue and the AI features need a PostgreSQL database, which is not installed on this computer. Editing, playback and saving work without it.	Hàng đợi tác vụ và các tính năng AI cần cơ sở dữ liệu PostgreSQL, nhưng máy tính này chưa cài. Dựng phim, phát lại và lưu vẫn hoạt động mà không cần nó.
+	The task queue and the AI features need the CFA4 database cluster, which is not set up for you yet. Editing, playback and saving work without it.	Hàng đợi tác vụ và các tính năng AI cần cụm cơ sở dữ liệu CFA4, nhưng chưa được thiết lập cho bạn. Dựng phim, phát lại và lưu vẫn hoạt động mà không cần nó.
+	These commands run as administrator, only after you approve this plan and enter your password:	Các lệnh này chạy với quyền quản trị, chỉ sau khi bạn chấp thuận kế hoạch này và nhập mật khẩu:
+	PostgreSQL older than 18 is installed. CFA4 does not change or upgrade it, so the task queue and the AI features stay off. Editing is not affected.	Đã cài PostgreSQL cũ hơn phiên bản 18. CFA4 không thay đổi hay nâng cấp nó, nên hàng đợi tác vụ và các tính năng AI vẫn tắt. Việc dựng phim không bị ảnh hưởng.
+	This caption track was changed by someone else after you loaded it. Your change was not applied.	Track phụ đề này đã bị người khác thay đổi sau khi bạn tải nó. Thay đổi của bạn chưa được áp dụng.
+	Camera control is not available in this package.	Không thể điều khiển máy ảnh trong gói này.
+# CFA4-CREATIVE-AI-WORKFLOW-001: studios
+	The studio {name} could not be loaded: {error}	Không thể tải studio {name}: {error}
+	Audio Input	Đầu vào âm thanh
+	Audio Output	Đầu ra âm thanh
+# DCP validation: the KDM rules (CFA4-DCP-VALIDATION-001 20, DCP-32)
+	The KDM is well-formed and names a composition, a validity window and keys (ST 430-1 section 6.3)	KDM được tạo đúng cách và nêu một bố cục, thời hạn hiệu lực và các khóa (ST 430-1 mục 6.3)
+	The KDM signature verifies and covers both authenticated parts (ST 430-1 section 8, ST 430-3)	Chữ ký của KDM được xác minh và bao phủ cả hai phần đã xác thực (ST 430-1 mục 8, ST 430-3)
+	The KDM validity window contains the time of the check (ST 430-1 sections 6.3.7 and 6.3.8)	Thời hạn hiệu lực của KDM chứa thời điểm kiểm tra (ST 430-1 các mục 6.3.7 và 6.3.8)
+	The KDM is for a composition of the package (ST 430-1 section 6.3.3)	KDM dành cho một bố cục trong gói (ST 430-1 mục 6.3.3)
+	The KDM has a key for every encrypted track file of its composition (ST 430-1 section 6.3.9)	KDM có khóa cho mỗi tệp track được mã hóa của bố cục (ST 430-1 mục 6.3.9)
+	The KDM recipient is the given target certificate (ST 430-1 section 6.3.2)	Người nhận KDM là chứng chỉ thiết bị đích đã cho (ST 430-1 mục 6.3.2)
+	The KDM has no key its composition does not use (ST 430-1 section 6.3.9)	KDM không có khóa nào mà bố cục của nó không dùng (ST 430-1 mục 6.3.9)
+	KDM Delivery	Chuyển giao KDM
+	Layers are blended in linear light, so soft edges and half-transparent layers can differ from the drawing program. Import merged to match the file exactly.	Các lớp được trộn trong ánh sáng tuyến tính, nên cạnh mềm và lớp bán trong suốt có thể khác với phần mềm vẽ. Hãy nhập ảnh đã gộp để khớp chính xác với tệp.
+	The file stores no merged picture: it was built from the layers.	Tệp không lưu ảnh đã gộp: ảnh được dựng từ các lớp.
+	16 bits per channel were reduced to 8.	16 bit mỗi kênh đã giảm xuống 8.
+	Text came in as pixels and cannot be edited.	Văn bản được nhập dưới dạng điểm ảnh và không thể chỉnh sửa.
+	A smart object came in as its stored pixels.	Đối tượng thông minh được nhập bằng điểm ảnh đã lưu.
+	Layer effects were left out.	Hiệu ứng lớp đã bị bỏ qua.
+	A vector mask was left out.	Mặt nạ vectơ đã bị bỏ qua.
+	An adjustment or fill layer was left out.	Lớp điều chỉnh hoặc lớp tô đã bị bỏ qua.
+	Layer data that is not understood was skipped.	Dữ liệu lớp không hiểu được đã bị bỏ qua.
+	A clipping mask was applied to the layer's transparency; moving the layer moves it away from its base.	Mặt nạ cắt đã được áp vào độ trong suốt của lớp; di chuyển lớp sẽ tách nó khỏi lớp nền.
+	Clipping to a group is not supported: the layer was imported unclipped.	Không hỗ trợ cắt theo nhóm: lớp được nhập mà không cắt.
+	The svg:plus mode was imported as Linear Dodge (Add), which only approximates it.	Chế độ svg:plus được nhập thành Linear Dodge (Add), chỉ gần đúng.
+	The blend mode is not supported and was imported as Normal.	Chế độ hòa trộn không được hỗ trợ và được nhập thành Normal.
+	A pass-through group with less than full opacity can look different.	Nhóm xuyên qua có độ mờ dưới 100% có thể trông khác.
+	An empty layer was left out.	Một lớp trống đã bị bỏ qua.
+	Music Score	Bản tổng phổ
+	New Score	Tổng phổ mới
+	Add Track	Thêm rãnh
+	Remove Track	Xóa rãnh
+	Piano Roll	Cuộn piano
+	Sheet Music	Khuông nhạc
+	Quantize	Lượng tử hóa
+	Transpose Up	Dịch giọng lên
+	Transpose Down	Dịch giọng xuống
+	This sequence has no score.	Trình tự này chưa có tổng phổ.
+	MIDI and MusicXML files	Tệp MIDI và MusicXML
+	Use for AI tasks	Dùng cho tác vụ AI
+	This card drives the display, so a large AI task can make it stutter.	Card này đang điều khiển màn hình nên một tác vụ AI lớn có thể làm hình bị giật.
+	CFA4 cannot tell whether this card drives a display, so it is treated as if it did.	CFA4 không xác định được card này có điều khiển màn hình hay không nên coi như có.
+	CFA4 cannot read this card’s memory size or address, so it cannot be set for AI tasks.	CFA4 không đọc được dung lượng bộ nhớ hoặc địa chỉ của card này nên không thể đặt nó cho tác vụ AI.
+	CFA4 lists the GPUs and NPUs the system reports and changes nothing on the system; “Use for AI tasks” is a setting of CFA4 only. Every job also runs on the CPU when no accelerator can take it.	CFA4 liệt kê các GPU và NPU mà hệ thống báo cáo và không thay đổi gì trên hệ thống; “Dùng cho tác vụ AI” chỉ là thiết lập của CFA4. Mọi tác vụ cũng chạy trên CPU khi không bộ tăng tốc nào nhận được.
+	Automatic Switching…	Tự động chuyển máy…
+	Automatic Switching	Tự động chuyển máy
+	Separate microphones	Micrô riêng
+	Transcript speakers (less accurate)	Người nói trong bản ghi lời (kém chính xác hơn)
+	Wide camera:	Máy quay toàn cảnh:
+	Shortest shot (s):	Cảnh ngắn nhất (giây):
+	Cut before speech (s):	Cắt trước lời nói (giây):
+	Not a microphone	Không phải micrô
+	No camera	Không có máy quay
+	None (keep the shot)	Không (giữ cảnh)
+	The multi-camera source has no transcript with speakers.	Nguồn nhiều máy quay không có bản ghi lời kèm người nói.
+	Starts on {camera}	Bắt đầu từ {camera}
+	No cuts: nobody speaks long enough to switch.	Không có điểm cắt: không ai nói đủ lâu để chuyển.
+	{n} cut(s)	{n} điểm cắt
+# AC-16 (CFA4-MAGNITUDE-RUNTIME-ADOPTION-001): translated runtime error sentences
+	The local inference runtime is not installed.	Môi trường chạy suy luận cục bộ chưa được cài đặt.
+	The local inference runtime is not running. Turn it on first.	Môi trường chạy suy luận cục bộ không chạy. Hãy bật nó trước.
+	Confirm the expert-use warning first.	Hãy xác nhận cảnh báo dành cho người dùng chuyên sâu trước.
+	The inference engine did not answer or has stopped. Turn the runtime off and on again.	Công cụ suy luận không phản hồi hoặc đã dừng. Hãy tắt rồi bật lại môi trường chạy.
+	The runtime does not support this model or this engine version.	Môi trường chạy không hỗ trợ mô hình này hoặc phiên bản công cụ này.
+	The model files are missing or have changed. Check the model in the Model Manager.	Tệp mô hình bị thiếu hoặc đã thay đổi. Hãy kiểm tra mô hình trong Trình quản lý mô hình.
+	The license of this model has not been accepted yet. Accept it in the Model Manager.	Giấy phép của mô hình này chưa được chấp nhận. Hãy chấp nhận trong Trình quản lý mô hình.
+	There is not enough memory, or the device is busy or unavailable. Try again later or choose a smaller model.	Không đủ bộ nhớ, hoặc thiết bị đang bận hay không khả dụng. Hãy thử lại sau hoặc chọn mô hình nhỏ hơn.
+	The security policy refused the request.	Chính sách bảo mật đã từ chối yêu cầu.
+	The runtime could not complete the request. The details are in the diagnostics export.	Môi trường chạy không thể hoàn tất yêu cầu. Chi tiết nằm trong tệp xuất chẩn đoán.
+	Arrow	Mũi tên
+	Straight	Thẳng
+	Elbow	Gấp khúc
+	Line Width	Độ rộng đường
+	Start Cap	Đầu bắt đầu
+	End Cap	Đầu kết thúc
+	Route	Tuyến
+	New Arrow	Mũi tên mới
+	Connect Line	Nối đường
+	Disconnect Line	Ngắt đường
+# CFA4-HUMANIZER-001
+	Accept	Chấp nhận
+	Added: {kind} “{value}”	Đã thêm: {kind} “{value}”
+	Check rewrite	Kiểm tra bản viết lại
+	Formal and informal address are mixed	Lẫn lộn cách xưng hô trang trọng và thân mật
+	Humanizer	Trình nhân văn hóa văn bản
+	Long sentences: {words} words on average	Câu dài: trung bình {words} từ
+	Missing or changed: {kind} “{value}”	Thiếu hoặc đã đổi: {kind} “{value}”
+	No style hints	Không có gợi ý văn phong
+	Nothing protected changed	Không có nội dung được bảo vệ nào thay đổi
+	Number	Số
+	Original	Bản gốc
+	Pasted text	Văn bản đã dán
+	Protected content	Nội dung được bảo vệ
+	Quotation	Trích dẫn
+	Rewrite	Bản viết lại
+	Rewrite applied	Đã áp dụng bản viết lại
+	Stock phrase: “{phrase}”	Cụm từ sáo mòn: “{phrase}”
+	Style hints	Gợi ý văn phong
+	Term	Thuật ngữ
+	Text to Speech script	Kịch bản chuyển văn bản thành giọng nói
+	Tidy up	Dọn gọn
+	{count} sentences start with “{word}”	{count} câu bắt đầu bằng “{word}”
+	Blocked: not permitted	Bị chặn: không được phép
+	Blocked: worker missing	Bị chặn: thiếu tiến trình xử lý
+	Compress	Nén
+	Compression job {job} started	Đã bắt đầu tác vụ nén {job}
+	GPU features, comma separated	Tính năng GPU, phân tách bằng dấu phẩy
+	Manifest file	Tệp manifest
+	Missing GPU features: {features}	Tính năng GPU còn thiếu: {features}
+	Not valid: {count} problems	Không hợp lệ: {count} vấn đề
+	Other	Khác
+	Scratch directory	Thư mục tạm
+	Source files, comma separated	Tệp nguồn, phân tách bằng dấu phẩy
+	Store directory	Thư mục lưu trữ
+	Supported	Được hỗ trợ
+	Supported with limitations	Được hỗ trợ có giới hạn
+	Template manifest	Manifest mẫu
+	Texture Compression…	Nén kết cấu…
+	Valid: {files} files checked	Hợp lệ: đã kiểm tra {files} tệp
+	H.266/VVC software encoding (VVenC)	Mã hóa phần mềm H.266/VVC (VVenC)
+	Import notes	Ghi chú nhập
+	Export notes	Ghi chú xuất
+	Caption files	Tệp phụ đề
+	No camera parallax: using the Subspace Warp	Không có thị sai của camera: dùng Subspace Warp
+	No camera pose found: using the Subspace Warp	Không tìm thấy tư thế camera: dùng Subspace Warp
+	Shows the 3-D Camera effect that was rendered last.	Hiển thị hiệu ứng Camera 3D được kết xuất gần nhất.
+	Do not change	Không thay đổi
+# CFA4-DCP-VALIDATION-001 DCP-33 (KDM in the Qt panel)
+	KDM…	KDM…
+	Target certificate…	Chứng chỉ đích…
+	Choose the KDM files	Chọn các tệp KDM
+	KDM files (*.xml);;All files (*)	Tệp KDM (*.xml);;Tất cả tệp (*)
+	Choose the target device certificate	Chọn chứng chỉ thiết bị đích
+	Certificates (*.pem *.crt *.cer *.der);;All files (*)	Chứng chỉ (*.pem *.crt *.cer *.der);;Tất cả tệp (*)
+	No KDM selected	Chưa chọn KDM
+	KDM files: {n}	Tệp KDM: {n}
+	Target certificate: {name}	Chứng chỉ đích: {name}
+	KDM checks	Kiểm tra KDM
+	All KDMs	Tất cả KDM
+	Choose Instrument…	Nhạc cụ…
+	Built-in synthesizer	Bộ tổng hợp tích hợp
+	Preset number	Số preset
+	Render Audio…	Kết xuất âm thanh…
+	Export PDF…	Xuất PDF…
+	Instrument files	Tệp nhạc cụ
+	PDF saved: {path}	Đã lưu PDF: {path}
+	Could not write the PDF file.	Không thể ghi tệp PDF.
+	Record MIDI	Ghi MIDI
+	Stop Recording	Dừng ghi
+	Bar number	Số ô nhịp
+	Beat number	Số phách
+	Add at Playhead	Thêm tại đầu phát
+	Move to Playhead	Chuyển đến đầu phát
+	Remove Hit Point	Xóa điểm đồng bộ
+	Align Tempo	Căn nhịp độ
+	Bar {bar}, beat {beat}: {seconds} s	Ô nhịp {bar}, phách {beat}: {seconds} giây
+	Explainers	Giải thích
+	Explainer – Process	Giải thích – quy trình
+	Explainer – Comparison	Giải thích – so sánh
+	Explainer – Timeline	Giải thích – dòng thời gian
+	Explainer – Big Number	Giải thích – con số lớn
+	Explainer – List	Giải thích – danh sách
+	Explainer – Architecture	Giải thích – kiến trúc
+	Three to six steps joined by arrows.	Ba đến sáu bước nối bằng mũi tên.
+	Two sides with a heading and three points each.	Hai bên, mỗi bên có tiêu đề và ba ý.
+	Up to five dated events down a line.	Tối đa năm sự kiện có ngày tháng dọc một đường kẻ.
+	A large figure with a heading and an explanation.	Một con số lớn kèm tiêu đề và lời giải thích.
+	Up to five points that can appear one by one.	Tối đa năm ý có thể xuất hiện lần lượt.
+	Four boxes joined by connectors that follow them.	Bốn hộp nối bằng đường nối di chuyển theo chúng.
+	Step {n}	Bước {n}
+	Show Step {n}	Hiện bước {n}
+	Event {n}	Sự kiện {n}
+	Show Event {n}	Hiện sự kiện {n}
+	Point {n}	Ý {n}
+	Show Point {n}	Hiện ý {n}
+	Box {n}	Hộp {n}
+	Show Box {n}	Hiện hộp {n}
+	Left Heading	Tiêu đề trái
+	Right Heading	Tiêu đề phải
+	Left Point {n}	Ý bên trái {n}
+	Right Point {n}	Ý bên phải {n}
+	Number Color	Màu con số
+	Caption	Chú thích
+	Import layered image	Nhập ảnh nhiều lớp
+	{name} has several layers. How should it be imported?	{name} có nhiều lớp. Nhập như thế nào?
+	As layers	Thành các lớp
+	Spatial Analysis	Phân tích không gian
+	Objects	Đối tượng
+	Motion and Events	Chuyển động và sự kiện
+	Object Boxes	Khung đối tượng
+	There are no tracked objects in this project.	Dự án này không có đối tượng nào được theo dõi.
+	No class	Không có lớp
+	Zones	Vùng
+	Draw Zone	Vẽ vùng
+	Draw Line	Vẽ đường
+	Click the corners on the Program monitor. Enter closes the zone, Esc cancels.	Nhấp vào các góc trên màn hình Chương trình. Enter đóng vùng, Esc hủy.
+	Click the two ends on the Program monitor. Esc cancels.	Nhấp vào hai đầu trên màn hình Chương trình. Esc hủy.
+	Shortest stay that is listed	Thời gian ở lại ngắn nhất được liệt kê
+	Enters	Đi vào
+	Leaves	Rời đi
+	Stays	Ở lại
+	Crosses	Băng qua
+	The sequence changed since this analysis. Analyze again.	Chuỗi đã thay đổi kể từ lần phân tích này. Hãy phân tích lại.
+	Set Zone	Đặt vùng
+	Remove Zone	Xóa vùng
+	List Zones	Liệt kê vùng
+	Set Spatial Overlay	Đặt lớp phủ không gian
+	Add Zone	Thêm vùng
+	Change Zone	Thay đổi vùng
+	DVD titles	Tiêu đề DVD
+	Tick the sequences to write as further titles of the DVD	Đánh dấu các chuỗi sẽ được ghi thành tiêu đề bổ sung của DVD
+	HDR Vivid Analysis…	Phân tích HDR Vivid…
+	HDR Vivid Analysis	Phân tích HDR Vivid
+	Sidecar file:	Tệp đi kèm:
+	Frames to average:	Số khung hình lấy trung bình:
+	An HDR picture track file and its composition signal HDR the same way (DCI HDR Addendum 1.2.2 section 7.2)	Tệp rãnh hình ảnh HDR và thành phẩm của nó báo hiệu HDR theo cùng một cách (DCI HDR Addendum 1.2.2, mục 7.2)
+	An HDR picture keeps the edit rates, size and codestream sizes of the DCI HDR Addendum 1.2.2 (tables 2, 3 and 5)	Hình ảnh HDR giữ đúng tốc độ khung, kích thước và kích thước luồng mã của DCI HDR Addendum 1.2.2 (bảng 2, 3 và 5)
+	A P-HFR picture track file (ISDCF 2012) is recognised and its rates are checked; it is not written	Tệp rãnh hình ảnh P-HFR (ISDCF 2012) được nhận diện và tốc độ của nó được kiểm tra; không ghi ra
+	Relations	Quan hệ
+	Trajectories	Quỹ đạo
+	Appears	Xuất hiện
+	Disappears	Biến mất
+	Stops	Dừng lại
+	Gets closer to	Tiến gần đến
+	Stands still	Đứng yên
+	Moves steadily	Di chuyển đều
+	Speeds up	Tăng tốc
+	Slows down	Giảm tốc
+	Turns	Rẽ hướng
+	Left of	Bên trái của
+	Right of	Bên phải của
+	Overlaps	Chồng lên
+	Moves away from	Rời xa khỏi
+	Add Markers	Thêm các điểm đánh dấu
+	These may be the same object, hidden for a while:	Đây có thể là cùng một đối tượng bị che trong một lúc:
+	Join Objects	Nối các đối tượng
+	Motion on the picture: the movement of the camera is included.	Chuyển động trên hình: bao gồm cả chuyển động của máy quay.
+	Too many objects to compare with each other. Analyze fewer at once.	Quá nhiều đối tượng để so sánh với nhau. Hãy phân tích ít hơn mỗi lần.
+	Analyze the tracked objects to see results here.	Hãy phân tích các đối tượng được theo dõi để xem kết quả tại đây.
+	Nothing was found.	Không tìm thấy gì.
+	{shown} of {total} results	{shown} trên {total} kết quả
+	Analyze Tracked Objects	Phân tích đối tượng được theo dõi
+	Spatial Analysis Results	Kết quả phân tích không gian
+	Apply Spatial Findings	Áp dụng kết quả không gian
+	Add Spatial Markers	Thêm điểm đánh dấu không gian
+# VVC-07d: the restricted codecs package in Settings ▸ Media Backends (CFA4-VVC-PLAN-001, 14.1)
+	H.266/VVC decoding (VVdeC)	Giải mã H.266/VVC (VVdeC)
+	H.266/VVC decoding (separate process)	Giải mã H.266/VVC (tiến trình riêng)
+	The installed restricted codecs package ({extras}) does not match CFA4 ({base}). Update both together: {command}	Gói codec bị hạn chế đã cài ({extras}) không khớp với CFA4 ({base}). Hãy cập nhật cả hai cùng lúc: {command}
+	Narration script	Lời thuyết minh
+	Plan delivery	Lập kế hoạch đọc
+	Phrase	Cụm từ
+	Length scale	Hệ số độ dài
+	Pause in milliseconds	Ngắt (ms)
+	Pronunciations, one per line: written = spoken	Cách phát âm, mỗi dòng một mục: viết = đọc
+	Target length (seconds)	Độ dài mục tiêu (giây)
+	Fit length	Khớp độ dài
+	Save take	Lưu bản đọc
+	Send to Text to Speech	Gửi sang Chuyển văn bản thành giọng nói
+	The length fits	Độ dài đã khớp
+	Tempo adjusted to the length	Đã chỉnh tốc độ theo độ dài
+	A shorter text is needed	Cần văn bản ngắn hơn
+	A longer text is needed	Cần văn bản dài hơn
+	Length scale and pause must be numbers	Hệ số độ dài và thời gian ngắt phải là số
+	{verdict}: {seconds} seconds	{verdict}: {seconds} giây
+	Saved take {n}	Bản đọc {n}
