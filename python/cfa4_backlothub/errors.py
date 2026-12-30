@@ -404,3 +404,15 @@ class TeamMemberNotFound(BacklotError):
 
 class ResourceRangeTooLarge(BacklotError):
     code = "RESOURCE_RANGE_TOO_LARGE"
+
+
+class ScheduleNoDates(BacklotError):
+    code = "SCHEDULE_NO_DATES"
+
+
+class ScheduleShiftBlocked(BacklotError):
+    code = "SCHEDULE_SHIFT_BLOCKED"
+
+
+class CalendarNoWorkDay(BacklotError):
+    code = "CALENDAR_NO_WORK_DAY"

@@ -8,7 +8,7 @@ from typing import Any
 from sqlalchemy import Engine
 
 from ..db.uow import Actor
-from . import calendars, load, resources, teams
+from . import calendars, load, resources, schedule, teams
 
 Params = Mapping[str, Any]
 
@@ -91,3 +91,23 @@ def resource_conflicts(engine: Engine, actor: Actor | None, p: Params) -> Any:
 
 def schedule_forecast(engine: Engine, actor: Actor | None, p: Params) -> Any:
     return load.forecast(engine, p, actor)
+
+
+def schedule_gantt(engine: Engine, actor: Actor | None, p: Params) -> Any:
+    return schedule.gantt(engine, p, actor)
+
+
+def schedule_critical_path(engine: Engine, actor: Actor | None, p: Params) -> Any:
+    return schedule.critical_path(engine, p, actor)
+
+
+def schedule_shift(engine: Engine, actor: Actor | None, p: Params) -> Any:
+    return schedule.shift(engine, p, actor)
+
+
+def schedule_check(engine: Engine, actor: Actor | None, p: Params) -> Any:
+    return schedule.dependency_check(engine, p, actor)
+
+
+def production_calendar_set(engine: Engine, actor: Actor | None, p: Params) -> Any:
+    return schedule.set_production_calendar(engine, p, actor)
