@@ -138,3 +138,9 @@ move without touching the AI job crates. Its `SOURCE_MANIFEST.json` also carries
 every copied file; the F1-02 audit verifies both the Git blob IDs and the SHA-256 list.
 `cfa4-time` and `cfa4-geom` stay the editor's own crates. `crates/engine/src/spatial.rs` turns the
 project's object tracks into this contract and back.
+
+## F1-02/5: cfa4-pmem local source (CFA4-AGENTIC-INTELLIGENCE-001 E2)
+
+The same script copies the project memory core `cfa4-pmem` from its own pinned CFA4-AI_modules
+commit. `cfa4-store` uses it for the `pmem` schema; the schema SQL and `PmemStore` in
+`crates/store` follow the AI_modules `cfa4-store`, which owns the migration.
