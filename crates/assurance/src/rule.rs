@@ -69,6 +69,7 @@ const PROFILES: &[&str] = &[
     include_str!("../../../config/assurance/profiles/full.json"),
     include_str!("../../../config/assurance/profiles/repo.json"),
     include_str!("../../../config/assurance/profiles/arch.json"),
+    include_str!("../../../config/assurance/profiles/ai-gpu.json"),
 ];
 
 /// Which rule groups a run covers.
