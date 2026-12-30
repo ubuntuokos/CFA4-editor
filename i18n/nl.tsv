@@ -7694,3 +7694,9 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} verwijderd u
 	DVD regions	Dvd-regio's
 	Tick the regions the disc may play in; all ticked plays everywhere	Vink de regio's aan waarin de schijf mag worden afgespeeld; alles aangevinkt betekent overal
 	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	Elk beeld van elk niet-versleuteld beeldbestand wordt volledig gedecodeerd, op de grootte van de beelddescriptor en met drie 12-bitscomponenten (afspeelcontrole, ISDCF-12)
+	Command Search…	Opdracht zoeken…
+	Command Search	Opdrachten zoeken
+	Search commands, effects and panels	Zoek opdrachten, effecten en panelen
+	Enter: run · Ctrl+D: favourite	Enter: uitvoeren · Ctrl+D: favoriet
+	only from its menu	alleen via het menu
+	{name} cannot simply be taken back. Press Enter again to run it.	{name} is niet zomaar terug te draaien. Druk nogmaals op Enter om het uit te voeren.

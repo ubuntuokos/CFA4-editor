@@ -7694,3 +7694,9 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} rimossa da {
 	DVD regions	Regioni del DVD
 	Tick the regions the disc may play in; all ticked plays everywhere	Seleziona le regioni in cui il disco può essere riprodotto; tutte selezionate significa ovunque
 	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	Ogni fotogramma di ogni file immagine non cifrato si decodifica per intero, alla dimensione del descrittore immagine e con tre componenti da 12 bit (verifica di riproduzione, ISDCF-12)
+	Command Search…	Cerca comandi…
+	Command Search	Ricerca comandi
+	Search commands, effects and panels	Cerca comandi, effetti e pannelli
+	Enter: run · Ctrl+D: favourite	Invio: esegui · Ctrl+D: preferito
+	only from its menu	solo dal suo menu
+	{name} cannot simply be taken back. Press Enter again to run it.	{name} non si può semplicemente annullare. Premi di nuovo Invio per eseguirlo.

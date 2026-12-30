@@ -7696,3 +7696,9 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} borttagen fr
 	DVD regions	DVD-regioner
 	Tick the regions the disc may play in; all ticked plays everywhere	Kryssa i de regioner där skivan får spelas upp; alla ikryssade betyder överallt
 	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	Varje bildruta i varje okrypterad bildfil avkodas helt, till bilddeskriptorns storlek och tre 12-bitarskomponenter (uppspelningskontroll, ISDCF-12)
+	Command Search…	Sök kommandon…
+	Command Search	Kommandosökning
+	Search commands, effects and panels	Sök kommandon, effekter och paneler
+	Enter: run · Ctrl+D: favourite	Enter: kör · Ctrl+D: favorit
+	only from its menu	bara från menyn
+	{name} cannot simply be taken back. Press Enter again to run it.	{name} går inte bara att ångra. Tryck på Enter igen för att köra.

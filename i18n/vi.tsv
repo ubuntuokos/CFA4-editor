@@ -7694,3 +7694,9 @@ skills.install	Removed the skill {name} from {target}.	Đã gỡ skill {name} kh
 	DVD regions	Vùng DVD
 	Tick the regions the disc may play in; all ticked plays everywhere	Đánh dấu các vùng mà đĩa được phép phát; đánh dấu tất cả nghĩa là phát ở mọi nơi
 	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	Mọi khung hình của mọi tệp hình ảnh không mã hóa đều giải mã được trọn vẹn, theo kích thước bộ mô tả hình ảnh và ba thành phần 12 bit (kiểm tra phát lại, ISDCF-12)
+	Command Search…	Tìm lệnh…
+	Command Search	Tìm lệnh
+	Search commands, effects and panels	Tìm lệnh, hiệu ứng và bảng
+	Enter: run · Ctrl+D: favourite	Enter: chạy · Ctrl+D: yêu thích
+	only from its menu	chỉ từ menu của nó
+	{name} cannot simply be taken back. Press Enter again to run it.	{name} không thể hoàn tác đơn giản. Nhấn Enter lần nữa để chạy.

@@ -7696,3 +7696,9 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} eemaldati as
 	DVD regions	DVD regioonid
 	Tick the regions the disc may play in; all ticked plays everywhere	Märkige regioonid, kus ketast tohib esitada; kõik märgitud tähendab kõikjal
 	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	Iga krüpteerimata pildifaili iga kaader dekodeeritakse täielikult, pildidekriptori suuruses ja kolme 12-bitise komponendiga (taasesituse kontroll, ISDCF-12)
+	Command Search…	Käskude otsing…
+	Command Search	Käskude otsing
+	Search commands, effects and panels	Otsi käske, efekte ja paneele
+	Enter: run · Ctrl+D: favourite	Enter: käivita · Ctrl+D: lemmik
+	only from its menu	ainult menüüst
+	{name} cannot simply be taken back. Press Enter again to run it.	Toimingut {name} ei saa lihtsalt tagasi võtta. Käivitamiseks vajuta uuesti Enter.

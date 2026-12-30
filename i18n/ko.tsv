@@ -7688,3 +7688,9 @@ skills.install	Removed the skill {name} from {target}.	스킬 {name}을(를) {ta
 	DVD regions	DVD 지역
 	Tick the regions the disc may play in; all ticked plays everywhere	디스크를 재생할 수 있는 지역을 선택하세요. 모두 선택하면 어디서나 재생됩니다
 	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	암호화되지 않은 각 픽처 파일의 모든 프레임이 픽처 디스크립터의 크기와 12비트 3성분으로 완전히 디코딩됩니다(재생 점검, ISDCF-12)
+	Command Search…	명령 검색…
+	Command Search	명령 검색
+	Search commands, effects and panels	명령, 효과, 패널 검색
+	Enter: run · Ctrl+D: favourite	Enter: 실행 · Ctrl+D: 즐겨찾기
+	only from its menu	메뉴에서만
+	{name} cannot simply be taken back. Press Enter again to run it.	{name}은(는) 간단히 되돌릴 수 없습니다. 실행하려면 Enter를 다시 누르세요.

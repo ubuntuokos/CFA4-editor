@@ -444,6 +444,10 @@ class EffectsPanel(QWidget):
             return "effects.apply", {"effect": eid}
         return "effects.apply", {}
 
+    def apply_entry(self, eid: str, kind: str) -> None:
+        """Apply a row of the tree by its id (Command Search), as a double-click does."""
+        self._apply(eid, kind)
+
     def _apply(self, eid: Any, kind: Any) -> None:
         if not eid or kind == "folder":
             return

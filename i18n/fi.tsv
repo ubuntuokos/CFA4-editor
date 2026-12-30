@@ -7696,3 +7696,9 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} poistettu ko
 	DVD regions	DVD-alueet
 	Tick the regions the disc may play in; all ticked plays everywhere	Valitse alueet, joilla levyä saa toistaa; kaikki valittuina toistuu kaikkialla
 	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	Jokainen salaamattoman kuvatiedoston ruutu dekoodautuu kokonaan kuvakuvaajan kokoon ja kolmeen 12-bittiseen komponenttiin (toistotarkistus, ISDCF-12)
+	Command Search…	Komentohaku…
+	Command Search	Komentohaku
+	Search commands, effects and panels	Hae komentoja, tehosteita ja paneeleita
+	Enter: run · Ctrl+D: favourite	Enter: suorita · Ctrl+D: suosikki
+	only from its menu	vain valikosta
+	{name} cannot simply be taken back. Press Enter again to run it.	Toimintoa {name} ei voi noin vain perua. Suorita painamalla Enter uudelleen.

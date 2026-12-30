@@ -52,6 +52,7 @@ from .render_notices import new_notices
 from .media_backends import MediaBackendsDialog
 from .texture_compression import TextureCompressionDialog
 from .notify import WorkNotifier
+from .panels.command_search import CommandSearch
 from .panels.about import AboutDialog
 from .panels.clip_dialogs import DIALOGS as CLIP_DIALOGS
 from .panels.clip_dialogs import ClipDialog
@@ -1207,6 +1208,10 @@ class MainWindow(QMainWindow):
         self.shortcuts_action = QAction(tr("Keyboard Shortcuts…"), self)
         self.shortcuts_action.setObjectName("app.keyboardShortcuts")
         self.shortcuts_action.triggered.connect(lambda _c=False: self.open_shortcuts())
+        self.command_search: CommandSearch | None = None
+        self.command_search_action = QAction(tr("Command Search…"), self)
+        self.command_search_action.setObjectName("app.commandSearch")
+        self.command_search_action.triggered.connect(lambda _c=False: self.open_command_search())
         self.theme_actions = QActionGroup(self)
         for name, label in theme.THEMES:
             a = QAction(tr(label), self, checkable=True)
@@ -1245,6 +1250,7 @@ class MainWindow(QMainWindow):
             ("multicam.recordToggle", N_("Multi-Camera Record On/Off Toggle"), [], "0"),
             ("multicam.editCamerasDialog", N_("Edit Cameras…"), [], ""),
             ("app.keyboardShortcuts", N_("Keyboard Shortcuts…"), ["Edit"], "Cmd+Alt+K"),
+            ("app.commandSearch", N_("Command Search…"), ["Edit"], "Cmd+Shift+P"),
             ("view.dynamicAudioWaveforms", N_("Dynamic Audio Waveforms"), ["View"], ""),
             # AC-17 (István Horváth, 2026-12-05): the keys egui's menus.rs gives them (= - \), as defaults here too
             ("view.zoomIn", N_("Zoom In"), ["View"], "="),
@@ -1282,6 +1288,7 @@ class MainWindow(QMainWindow):
             (self.export_action, "mode.export", "Cmd+M"),
             (self.quit_action, "app.quit", "Cmd+Q"),
             (self.shortcuts_action, "app.keyboardShortcuts", "Cmd+Alt+K"),
+            (self.command_search_action, "app.commandSearch", "Cmd+Shift+P"),
             *((a, f"playback.{a.objectName().rsplit('.', 1)[-1]}", k) for a, k in self.shuttle_actions),
             *((a, a.objectName(), k) for a, k in self.multicam_actions),
             (self.dynamic_waveforms_action, "view.dynamicAudioWaveforms", ""),
@@ -1319,7 +1326,7 @@ class MainWindow(QMainWindow):
             self.menuBar(), self, {
                 "File": [self.quick_mode_action, self.load_kdm_action, self.validate_dcp_action, self.forget_keys_action, self.quit_action],
                 "Sequence": [self.play_action, *(a for a, _k in self.shuttle_actions), *self._ac17_engine_actions()],
-                "Edit": [self.shortcuts_action, self.preferences_menu.menuAction()],
+                "Edit": [self.command_search_action, self.shortcuts_action, self.preferences_menu.menuAction()],
                 "View": [self.zoom_in_action, self.zoom_out_action, self.fit_action, self.multicam_actions[0][0], self.dynamic_waveforms_action],
                 "Help": [*self.help_actions, self.restricted_codecs_action, self.about_action],
             },
@@ -2519,6 +2526,17 @@ class MainWindow(QMainWindow):
         if self.local_keys is not None:
             self.engine.execute("shortcuts.list", {}, on_reply=lambda r, _b: self._on_local_keys(r), on_error=lambda _m: None)
         self.engine.call("engine.commands", on_reply=self._on_commands)
+
+    def open_command_search(self) -> CommandSearch:
+        """Edit ▸ Command Search…: a new one each time, with what is available now."""
+        if self.command_search is not None:
+            self.command_search.close()
+        dialog = CommandSearch(self)
+        dialog.destroyed.connect(lambda *_: setattr(self, "command_search", None) if self.command_search is dialog else None)
+        self.command_search = dialog
+        dialog.show()
+        dialog.activateWindow()
+        return dialog
 
     def open_shortcuts(self) -> ShortcutsDialog:
         """Edit ▸ Keyboard Shortcuts… (egui's ``shortcuts_dialog.rs``)."""

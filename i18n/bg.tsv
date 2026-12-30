@@ -7697,3 +7697,9 @@ skills.install	Removed the skill {name} from {target}.	Скилът {name} е п
 	DVD regions	DVD региони
 	Tick the regions the disc may play in; all ticked plays everywhere	Отбележете регионите, в които дискът може да се възпроизвежда; всички отбелязани означава навсякъде
 	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	Всеки кадър на всеки некриптиран файл с картина се декодира изцяло, до размера на дескриптора на картината и три 12-битови компонента (проверка на възпроизвеждането, ISDCF-12)
+	Command Search…	Търсене на команди…
+	Command Search	Търсене на команди
+	Search commands, effects and panels	Търсене на команди, ефекти и панели
+	Enter: run · Ctrl+D: favourite	Enter: изпълнение · Ctrl+D: любима
+	only from its menu	само от менюто
+	{name} cannot simply be taken back. Press Enter again to run it.	{name} не може просто да се върне. Натиснете Enter отново, за да се изпълни.

@@ -140,6 +140,13 @@ Bezier handle sideways sets the influence; dragging it up or down makes the segm
 
 In the Lumetri curve editors: PageUp / PageDown choose a point, the arrows move it (Shift: finely),
 Insert adds a point after it, Delete removes it.
+## Command Search
+
+Edit ▸ Command Search… (Ctrl+Shift+P, rebindable as `app.commandSearch`) finds every command,
+effect, transition, preset and panel by typing, without regard to case or accents. Typing and
+choosing run nothing: Enter or a click does. A destructive command asks for a second Enter; a
+`human_only` command is only listed (run it from its menu); a disabled one is dimmed. Ctrl+D
+keeps a row as a favourite; favourites and recently run entries are listed first.
 
 ## Architecture
 

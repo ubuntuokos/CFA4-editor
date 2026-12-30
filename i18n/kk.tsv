@@ -7696,3 +7696,9 @@ skills.install	Removed the skill {name} from {target}.	{name} скиллі {targ
 	DVD regions	DVD аймақтары
 	Tick the regions the disc may play in; all ticked plays everywhere	Диск ойнатылатын аймақтарды белгілеңіз; барлығы белгіленсе, барлық жерде ойнатылады
 	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	Шифрланбаған әр кескін файлының әр кадры кескін дескрипторының өлшемімен және үш 12 биттік құраушымен толық декодталады (ойнатуды тексеру, ISDCF-12)
+	Command Search…	Пәрменді іздеу…
+	Command Search	Пәрменді іздеу
+	Search commands, effects and panels	Пәрмендерді, эффектілерді және панельдерді іздеу
+	Enter: run · Ctrl+D: favourite	Enter: орындау · Ctrl+D: таңдаулы
+	only from its menu	тек өз мәзірінен
+	{name} cannot simply be taken back. Press Enter again to run it.	{name} оңай қайтарылмайды. Орындау үшін Enter пернесін тағы басыңыз.
