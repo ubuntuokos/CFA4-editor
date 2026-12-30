@@ -7974,3 +7974,9 @@ skills.install	Removed the skill {name} from {target}.	A(z) {name} skill eltávo
 	Export Video…	Videó exportálása…
 	Make a video of the credits with the editor's export settings; no project is kept	Videót készít a stáblistából a szerkesztő exportbeállításaival; projekt nem marad meg
 	Preparing the export…	Az exportálás előkészítése…
+	Gradient Stops	Színátmenet megállói
+	Gradient stops	Színátmenet megállói
+	Stop position	Megálló helye
+	Stop color	Megálló színe
+	Add stop	Megálló hozzáadása
+	Remove stop	Megálló törlése

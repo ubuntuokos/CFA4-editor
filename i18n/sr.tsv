@@ -7652,3 +7652,9 @@ skills.install	Removed the skill {name} from {target}.	Скилл {name} укл�
 	Export Video…	Извези видео…
 	Make a video of the credits with the editor's export settings; no project is kept	Прави видео одјавне шпице са подешавањима извоза уређивача; пројекат се не чува
 	Preparing the export…	Припрема извоза…
+	Gradient Stops	Тачке прелива
+	Gradient stops	Тачке прелива
+	Stop position	Положај тачке
+	Stop color	Боја тачке
+	Add stop	Додај тачку
+	Remove stop	Уклони тачку

@@ -7661,3 +7661,9 @@ skills.install	Removed the skill {name} from {target}.	スキル {name} を {tar
 	Export Video…	ビデオを書き出し…
 	Make a video of the credits with the editor's export settings; no project is kept	エディターの書き出し設定でクレジットのビデオを作成します。プロジェクトは残りません
 	Preparing the export…	書き出しを準備中…
+	Gradient Stops	グラデーションの分岐点
+	Gradient stops	グラデーションの分岐点
+	Stop position	分岐点の位置
+	Stop color	分岐点のカラー
+	Add stop	分岐点を追加
+	Remove stop	分岐点を削除

@@ -4618,7 +4618,28 @@ pub(crate) fn json_to_param(template: &ParamValue, v: &Value) -> Option<ParamVal
         ParamValue::Curve(_) => {
             ParamValue::Curve(v.as_array()?.iter().filter_map(|p| Some([p.get(0)?.as_f64()? as f32, p.get(1)?.as_f64()? as f32])).collect())
         }
+        ParamValue::Gradient(_) => ParamValue::Gradient(gradient_from_json(v)?),
     })
+}
+
+/// `[[position, r, g, b, a], …]`: none (the two-colour ramp) or 2 to 32 stops, every number in
+/// 0..1; returned sorted by position. A single bad stop refuses the whole list.
+fn gradient_from_json(v: &Value) -> Option<Vec<[f32; 5]>> {
+    let list = v.as_array()?;
+    if !list.is_empty() && !(2..=cfa4_project::graphic::GRADIENT_STOPS_MAX).contains(&list.len()) {
+        return None;
+    }
+    let mut stops = Vec::with_capacity(list.len());
+    for item in list {
+        let item = item.as_array().filter(|a| a.len() == 5)?;
+        let mut stop = [0.0_f32; 5];
+        for (slot, n) in stop.iter_mut().zip(item) {
+            *slot = n.as_f64().filter(|n| (0.0..=1.0).contains(n))? as f32;
+        }
+        stops.push(stop);
+    }
+    stops.sort_by(|a, b| a[0].total_cmp(&b[0]));
+    Some(stops)
 }
 
 /// Encode the accepted parameter value in the JSON shape returned to command callers.
@@ -4631,6 +4652,7 @@ pub(crate) fn param_value_to_json(value: &ParamValue) -> Value {
         ParamValue::Choice(value) => json!(value),
         ParamValue::Text(value) => json!(value),
         ParamValue::Curve(value) => json!(value),
+        ParamValue::Gradient(value) => json!(value),
         ParamValue::Path(value) => crate::masks::path_to_json(value),
     }
 }
@@ -4968,6 +4990,7 @@ pub(crate) fn param_value_json(v: &ParamValue) -> Value {
         ParamValue::Choice(i) => json!(i),
         ParamValue::Text(t) => json!(t),
         ParamValue::Curve(c) => json!(c),
+        ParamValue::Gradient(g) => json!(g),
         ParamValue::Path(_) => serde_json::to_value(v).unwrap_or_default(),
     }
 }
@@ -5291,6 +5314,7 @@ fn param_info(p: &cfa4_project::ParamDef) -> Value {
         K::Angle => "angle",
         K::Text => "text",
         K::Curve { .. } => "curve",
+        K::Gradient => "gradient",
         K::Wheel => "wheel",
         K::Path => "path",
     };

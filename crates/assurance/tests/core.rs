@@ -14,6 +14,7 @@ fn rule(id: &str, severity: Severity, depends_on: &[&str]) -> Rule {
         severity,
         required_level: EvidenceLevel::Tested,
         source: "test".into(),
+        max_age_hours: None,
         manual: false,
         depends_on: depends_on.iter().map(|d| (*d).to_owned()).collect(),
     }

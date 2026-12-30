@@ -7654,3 +7654,9 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} fjernet fra 
 	Export Video…	Eksportér video…
 	Make a video of the credits with the editor's export settings; no project is kept	Laver en video af rulleteksterne med editorens eksportindstillinger; intet projekt gemmes
 	Preparing the export…	Forbereder eksporten…
+	Gradient Stops	Forløbsstop
+	Gradient stops	Forløbsstop
+	Stop position	Stoppets position
+	Stop color	Stoppets farve
+	Add stop	Tilføj stop
+	Remove stop	Fjern stop

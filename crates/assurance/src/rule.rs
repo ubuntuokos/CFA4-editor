@@ -19,6 +19,9 @@ pub struct Rule {
     pub required_level: EvidenceLevel,
     /// Where the collector gets its data.
     pub source: String,
+    /// A `PASS` older than this is expired: new alerts arrive without a code change (plan 4.3).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub max_age_hours: Option<u32>,
     /// Only a person can judge it (`human_only`, the Qt GUI).
     #[serde(default)]
     pub manual: bool,
@@ -70,6 +73,7 @@ const PROFILES: &[&str] = &[
     include_str!("../../../config/assurance/profiles/repo.json"),
     include_str!("../../../config/assurance/profiles/arch.json"),
     include_str!("../../../config/assurance/profiles/ai-gpu.json"),
+    include_str!("../../../config/assurance/profiles/security.json"),
 ];
 
 /// Which rule groups a run covers.

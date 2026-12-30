@@ -7652,3 +7652,9 @@ skills.install	Removed the skill {name} from {target}.	Đã gỡ skill {name} kh
 	Export Video…	Xuất video…
 	Make a video of the credits with the editor's export settings; no project is kept	Tạo video phần giới thiệu bằng thiết lập xuất của trình biên tập; không giữ lại dự án nào
 	Preparing the export…	Đang chuẩn bị xuất…
+	Gradient Stops	Điểm dừng chuyển màu
+	Gradient stops	Điểm dừng chuyển màu
+	Stop position	Vị trí điểm dừng
+	Stop color	Màu điểm dừng
+	Add stop	Thêm điểm dừng
+	Remove stop	Xóa điểm dừng

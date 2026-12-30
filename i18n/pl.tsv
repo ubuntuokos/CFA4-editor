@@ -7652,3 +7652,9 @@ skills.install	Removed the skill {name} from {target}.	Usunięto skill {name} z 
 	Export Video…	Eksportuj wideo…
 	Make a video of the credits with the editor's export settings; no project is kept	Tworzy wideo z napisów z ustawieniami eksportu edytora; żaden projekt nie zostaje zachowany
 	Preparing the export…	Przygotowywanie eksportu…
+	Gradient Stops	Punkty gradientu
+	Gradient stops	Punkty gradientu
+	Stop position	Położenie punktu
+	Stop color	Kolor punktu
+	Add stop	Dodaj punkt
+	Remove stop	Usuń punkt

@@ -359,7 +359,7 @@ checked, and a wrong one is an error reply.
 
 Only in a `cfa4-cli` built with `--features assurance` (CFA4-AUDIT-PROJECT-001, a developer tool that is not in the
 user packages). `assurance.rules` → `{rulesetSha256, rules}`; `assurance.runs` → `{runs}`; `assurance.report {runId}` →
-the canonical JSON report with its SHA-256; `assurance.legacyImport {path}` → `{records, added}`. The same methods:
+`{report, expired}`: the canonical JSON report with its SHA-256 and the results whose `PASS` has expired since (24 h for vulnerabilities); `assurance.legacyImport {path}` → `{records, added}`. The same methods:
 `cfa4-cli assurance rules|runs|report <runId>|legacy-import <inventory.json>`. They need the CFA4 PostgreSQL cluster.
 No method records a person's verdict (R5.12).
 
@@ -371,4 +371,5 @@ alerts) stored in `cfa4-secret-broker` as `assurance/github-token`, with the bro
 helper. Without it the calls are anonymous; `--offline` makes none. `--sarif <repo>=<file>` replaces the code
 scanning alerts.
 `--profile arch` selects the architecture, module, interface, database and Qt rules instead of the repository rules, `--profile ai-gpu` the media, AI, model, GPU and
-performance rules (nothing is run on a device, so no runtime capability passes).
+performance rules (nothing is run on a device, so no runtime capability passes), `--profile security` the security and
+licence rules (the vulnerability alerts need the "Dependabot alerts" read permission).

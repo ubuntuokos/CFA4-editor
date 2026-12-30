@@ -44,6 +44,8 @@ pub enum ParamKind {
     Choice(&'static [&'static str]),
     Angle,
     Text,
+    /// Colour stops of a gradient ([`ParamValue::Gradient`]).
+    Gradient,
     /// Tone curve (x in, y out); `hue` curves use a rainbow baseline with y = 0.5 as neutral.
     Curve {
         hue: bool,

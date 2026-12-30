@@ -2,7 +2,7 @@
 //! `cfa4-cli assurance` subcommand when built with the `assurance` feature. No method records a
 //! human verdict: that is the Qt GUI's own `human_only` path (R5.12).
 
-use cfa4_assurance::{RuleSet, Run, legacy};
+use cfa4_assurance::{RuleSet, Run, legacy, report};
 use serde_json::{Value, json};
 
 use crate::{Store, StoreConfig, StoreError};
@@ -74,7 +74,13 @@ pub fn handle(method: &str, p: &Value) -> Result<Value, AssuranceApiError> {
         "assurance.runs" => run(|store| async move { Ok(json!({ "runs": store.assurance().runs().await.map_err(store_error)? })) }),
         "assurance.report" => {
             let id = text(p, "runId")?.to_owned();
-            run(|store| async move { store.assurance().report(&id).await.map_err(store_error)?.ok_or_else(|| error("ASSURANCE_RUN_NOT_FOUND", id)) })
+            let rules = RuleSet::builtin().map_err(|e| error("ASSURANCE_BAD_RULE", e))?;
+            run(|store| async move {
+                let stored = store.assurance().report(&id).await.map_err(store_error)?.ok_or_else(|| error("ASSURANCE_RUN_NOT_FOUND", id))?;
+                // The report stays as stored; what has expired since is listed next to it.
+                let expired = report::expired(&stored, &rules, chrono::DateTime::from(std::time::SystemTime::now()));
+                Ok(json!({ "report": stored, "expired": expired }))
+            })
         }
         "assurance.legacyImport" => {
             let path = text(p, "path")?;

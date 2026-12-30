@@ -17,7 +17,7 @@ from PySide6 import QtCore, QtWidgets  # noqa: E402
 
 from cfa4_qt.panels.scene3d_panel import Scene3dPanel, open_scene3d  # noqa: E402
 from cfa4_qt.panels.scene3d_validate import Scene3dValidateDialog  # noqa: E402
-from cfa4_qt.panels.scene3d_view import TICKS_PER_SECOND  # noqa: E402
+from cfa4_qt.panels.scene3d_view import TICKS_PER_SECOND, Scene3dViewDialog  # noqa: E402
 
 
 @pytest.fixture(scope="module")
@@ -265,3 +265,53 @@ def test_a_repeated_import_and_removed_references_are_told(app: Any) -> None:
     assert panel.status.text() == "This file is already in the project."
     panel.run_check()
     assert panel.status.text().endswith("Some scene objects refer to a removed asset.")
+
+
+def test_the_3d_view_places_selects_and_moves_objects(app: Any) -> None:
+    win = FakeWindow()
+    calls: list[tuple[str, dict[str, Any]]] = []
+    frames: list[dict[str, Any]] = []
+    nodes: list[dict[str, Any]] = []
+
+    def execute(command: str, params: Any = None, on_reply: Any = None, on_error: Any = None) -> int:
+        calls.append((command, params))
+        reply: Any = {}
+        if command == "scene3d.snapshot":
+            reply = {"scene": {"assets": [{"uuid": "a1", "name": "ship"}], "nodes": nodes}}
+        elif command == "scene3d.addNode":
+            nodes.append({"uuid": "n1", "name": params["name"], "transform": {"translation": [1, 2, 3]}})
+            reply = {"uuid": "n1"}
+        elif command == "scene3d.removeNode":
+            nodes.clear()
+        if on_reply:
+            on_reply(reply, None)
+        return 0
+
+    def call(method: str, params: dict[str, Any], on_reply: Any = None, on_error: Any = None) -> int:
+        frames.append(params)
+        on_reply({}, None)
+        return 0
+
+    win.engine.execute = execute  # type: ignore[method-assign]
+    win.engine.call = call  # type: ignore[attr-defined]
+    view = Scene3dViewDialog(win)
+    view.reload()
+    objects = view.objects
+    assert not objects.remove_button.isEnabled() and objects.add_button.isEnabled()
+    objects.add_button.click()
+    assert ("scene3d.addNode", {"name": "ship", "assetUuid": "a1"}) in calls
+    assert objects.selected_uuid() == "n1" and frames[-1]["selection"] == ["n1"]
+    assert [b.value() for b in objects.fields["translation"]] == [1.0, 2.0, 3.0]
+    assert [b.value() for b in objects.fields["scale"]] == [1.0, 1.0, 1.0]
+
+    objects.fields["translation"][0].setValue(4.0)
+    assert ("scene3d.setNode", {"uuid": "n1", "translation": [4.0, 2.0, 3.0]}) in calls
+    objects.fields["rotation"][1].setValue(90.0)
+    sent = [p for c, p in calls if c == "scene3d.setNode"][-1]["rotation"]
+    assert sent == pytest.approx([0.0, 0.7071, 0.0, 0.7071], abs=1e-3)
+    objects.visible.click()
+    assert ("scene3d.setNode", {"uuid": "n1", "visible": False}) in calls
+    objects.remove_button.click()
+    assert objects.selected_uuid() is None and "selection" not in frames[-1]
+    for name in ("list", "asset", "add", "visible", "remove", "translation.x"):
+        assert view.findChild(QtWidgets.QWidget, f"scene3d.view.objects.{name}") is not None

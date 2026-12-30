@@ -7660,3 +7660,9 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} dihapus dari
 	Export Video…	Ekspor video…
 	Make a video of the credits with the editor's export settings; no project is kept	Membuat video dari kredit dengan pengaturan ekspor editor; tidak ada proyek yang disimpan
 	Preparing the export…	Menyiapkan ekspor…
+	Gradient Stops	Perhentian gradien
+	Gradient stops	Perhentian gradien
+	Stop position	Posisi perhentian
+	Stop color	Warna perhentian
+	Add stop	Tambah perhentian
+	Remove stop	Hapus perhentian

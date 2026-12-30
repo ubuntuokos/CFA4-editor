@@ -47,6 +47,7 @@ from .. import theme
 from ..design import scale
 from ..hot_number import HotSpin
 from ..interaction.color import get_color, next_color_gesture
+from ..interaction.gradient import GradientEditor, stops_of
 from ..i18n import N_, fmt, tr
 from .tab_ids import IdTabBar
 from ..design import content_panels as CP
@@ -857,6 +858,29 @@ class GraphicEditor(QWidget):
         row.addWidget(b)
         self._updaters.append(lambda _d: b.set_color(self.param(pid)))
 
+    def _gradient(self, row: QHBoxLayout) -> None:
+        """The stops of a gradient fill. A plain two-colour ramp stays in ``gradient_start`` /
+        ``gradient_end`` (they can be keyframed); moving a stop or adding one writes
+        ``gradient_stops``."""
+        editor = GradientEditor(self.body)
+        row.addWidget(editor, 1)
+
+        def ramp() -> list[list[float]]:
+            ends = [QColor(str(self.param(p) or CP.WHITE)) for p in ("gradient_start", "gradient_end")]
+            return [[at, c.redF(), c.greenF(), c.blueF(), c.alphaF()] for at, c in zip((0.0, 1.0), ends, strict=True)]
+
+        def changed(stops: list[list[float]], key: str, first: bool) -> None:
+            if not stops_of(self.param("gradient_stops")) and [x[0] for x in stops] == [0.0, 1.0]:
+                for pid, stop, old in zip(("gradient_start", "gradient_end"), stops, ramp(), strict=True):
+                    if any(abs(a - b) > 1 / 512 for a, b in zip(stop[1:], old[1:], strict=True)):
+                        self.set(pid, stop[1:], first, merge=key)
+                return
+            self.set("gradient_stops", stops, first, merge=key)
+
+        editor.changed.connect(changed)
+        editor.cancelled.connect(self.cancel_gesture)
+        self._updaters.append(lambda _d: editor.set_stops(stops_of(self.param("gradient_stops")) or ramp()))
+
     def choice(self, row: QHBoxLayout, pid: str, options: list[str], width: int) -> None:
         combo = QComboBox(self.body)
         combo.setObjectName(f"graphics.prop.{pid}")
@@ -1399,10 +1423,7 @@ class GraphicEditor(QWidget):
             self.choice(row, "fill_kind", [str(x) for x in d.get("fillKinds") or []], 130)
         row.addStretch(1)
         if flag("fill") and (params.get("fill_kind") or {}).get("value") == 1:
-            row = self._row(tr("Gradient"))
-            self.color(row, "gradient_start")
-            self.color(row, "gradient_end")
-            row.addStretch(1)
+            self._gradient(self._row(tr("Gradient")))
             self.number("   " + tr("Angle"), "gradient_angle", 0.5, -3600, 3600, 0, " °")
         strokes = [str(x) for x in d.get("strokes") or []]
         for on, col, width, kind, label in (

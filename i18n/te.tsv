@@ -7597,3 +7597,9 @@ skills.install	Removed the skill {name} from {target}.	స్కిల్ {name}
 	Export Video…	వీడియోను ఎగుమతి చేయి…
 	Make a video of the credits with the editor's export settings; no project is kept	ఎడిటర్ ఎగుమతి అమరికలతో క్రెడిట్స్ వీడియోను తయారు చేస్తుంది; ఏ ప్రాజెక్ట్ ఉంచబడదు
 	Preparing the export…	ఎగుమతిని సిద్ధం చేస్తోంది…
+	Gradient Stops	గ్రేడియంట్ స్టాప్‌లు
+	Gradient stops	గ్రేడియంట్ స్టాప్‌లు
+	Stop position	స్టాప్ స్థానం
+	Stop color	స్టాప్ రంగు
+	Add stop	స్టాప్‌ను జోడించు
+	Remove stop	స్టాప్‌ను తీసివేయి

@@ -7654,3 +7654,9 @@ skills.install	Removed the skill {name} from {target}.	{name} скиллі {targ
 	Export Video…	Бейнені экспорттау…
 	Make a video of the credits with the editor's export settings; no project is kept	Редактордың экспорт баптауларымен титрлердің бейнесін жасайды; жоба сақталмайды
 	Preparing the export…	Экспорт дайындалуда…
+	Gradient Stops	Градиент нүктелері
+	Gradient stops	Градиент нүктелері
+	Stop position	Нүктенің орны
+	Stop color	Нүктенің түсі
+	Add stop	Нүкте қосу
+	Remove stop	Нүктені жою
