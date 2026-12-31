@@ -164,6 +164,7 @@ pub mod recon;
 mod redline;
 pub mod relink;
 pub mod remix;
+pub mod render_budget;
 pub mod render_events;
 pub mod render_job;
 mod route_cmd;
