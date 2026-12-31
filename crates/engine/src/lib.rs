@@ -166,6 +166,7 @@ pub mod relink;
 pub mod remix;
 pub mod render_events;
 pub mod render_job;
+pub mod render_sliced;
 mod route_cmd;
 pub mod scene3d;
 pub mod scene3d_core;

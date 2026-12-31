@@ -4395,6 +4395,7 @@ fn build() -> Vec<CommandSpec> {
     v.extend(crate::qc::commands());
     v.extend(crate::ingest::commands());
     v.extend(crate::post_export::commands());
+    v.extend(crate::render_sliced::commands());
     v.extend(crate::pkg::commands());
     v.extend(crate::dcp_validation::commands());
     v.extend(crate::texture_cmds::commands());

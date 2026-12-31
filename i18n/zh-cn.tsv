@@ -7416,6 +7416,7 @@
 	H.266/VVC decoding (VVdeC)	H.266/VVC 解码 (VVdeC)
 	H.266/VVC decoding (separate process)	H.266/VVC 解码 (独立进程)
 	The installed restricted codecs package ({extras}) does not match CFA4 ({base}). Update both together: {command}	已安装的受限编解码器包 ({extras}) 与 CFA4 ({base}) 不匹配。请同时更新两者: {command}
+	Sliced Render	分段渲染
 	Narration script	旁白稿
 	Plan delivery	规划朗读
 	Phrase	短语
