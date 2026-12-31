@@ -7695,3 +7695,4 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} eemaldati as
 	Show the other open curves here	Näita siin teisi avatud kõveraid
 	DVD regions	DVD regioonid
 	Tick the regions the disc may play in; all ticked plays everywhere	Märkige regioonid, kus ketast tohib esitada; kõik märgitud tähendab kõikjal
+	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	Iga krüpteerimata pildifaili iga kaader dekodeeritakse täielikult, pildidekriptori suuruses ja kolme 12-bitise komponendiga (taasesituse kontroll, ISDCF-12)

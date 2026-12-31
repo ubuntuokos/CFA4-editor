@@ -7676,3 +7676,4 @@ skills.install	Removed the skill {name} from {target}.	Скилл {name} уда�
 	Show the other open curves here	Показать здесь другие открытые кривые
 	DVD regions	Регионы DVD
 	Tick the regions the disc may play in; all ticked plays everywhere	Отметьте регионы, в которых разрешено воспроизведение диска; все отмечены означает везде
+	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	Каждый кадр каждого нешифрованного файла изображения декодируется полностью, до размера дескриптора изображения и с тремя 12-битными компонентами (проверка воспроизведения, ISDCF-12)
