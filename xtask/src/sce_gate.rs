@@ -46,7 +46,7 @@ const fn t(pkg: &'static str, filter: &'static str) -> Check {
     Test { pkg, filter }
 }
 
-/// SCE-001 chapter 23 in order (conditions 1-15).
+/// SCE-001 chapter 23 in order (conditions 1-16).
 const CONDITIONS: &[Condition] = &[
     Condition {
         n: 1,
@@ -183,6 +183,27 @@ const CONDITIONS: &[Condition] = &[
             t("cfa4-mpegts", "truncation_and_mutation_never_panic"),
             t("cfa4-export", "h264_and_hevc_with_aac_copy_into_transport_streams"),
             t("cfa4-export", "a_cancelled_or_refused_copy_leaves_nothing"),
+        ],
+    },
+    Condition {
+        n: 16,
+        text: "Boundary re-encode of HEVC, MPEG-2 and AV1 meets the conformance gates (SCE-001 P6.3)",
+        checks: &[
+            t("cfa4-export", "ffmpeg_decodes_spliced_hevc"),
+            t("cfa4-export", "a_cut_inside_one_gop_and_open_gops_are_re_encoded_too"),
+            t("cfa4-export", "ffmpeg_decodes_the_spliced_mpeg2_stream"),
+            t("cfa4-export", "ffmpeg_decodes_av1_cuts_to_the_source_pictures"),
+            t("cfa4-export", "hdr_vivid_sei_survives_a_boundary_re_encode"),
+            t("cfa4-export", "hdr_metadata_of_the_key_frame_is_written_into_the_re_encoded_key_frame"),
+            t("cfa4-export", "smart_interlace_conformance_hevc"),
+            t("cfa4-export", "smart_vfr_conformance_hevc"),
+            t("cfa4-export", "smart_format_422_conformance_hevc"),
+            t("cfa4-export", "smart_format_10bit_conformance_hevc"),
+            t("cfa4-export", "smart_interlace_conformance_mpeg2"),
+            t("cfa4-export", "smart_format_422_conformance_mpeg2"),
+            t("cfa4-export", "smart_reorder_conformance_av1"),
+            t("cfa4-export", "smart_vfr_conformance_av1"),
+            t("cfa4-export", "smart_format_422_conformance_av1"),
         ],
     },
 ];
@@ -425,7 +446,7 @@ pub fn run(args: &[String]) -> Result<(), String> {
     }
     let picked: Vec<&Condition> = CONDITIONS.iter().filter(|c| only.as_ref().is_none_or(|o| o.contains(&c.n))).collect();
     if picked.is_empty() {
-        return Err("sce-release-gate: no such condition (1-15)".into());
+        return Err("sce-release-gate: no such condition (1-16)".into());
     }
     if list {
         for c in &picked {
@@ -471,7 +492,7 @@ mod tests {
     #[test]
     fn the_gate_covers_chapter_23_in_order() {
         let n: Vec<u32> = CONDITIONS.iter().map(|c| c.n).collect();
-        assert_eq!(n, (1..=15).collect::<Vec<_>>());
+        assert_eq!(n, (1..=16).collect::<Vec<_>>());
         assert!(CONDITIONS.iter().all(|c| !c.checks.is_empty()));
     }
 
