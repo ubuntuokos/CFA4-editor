@@ -454,6 +454,14 @@ pub fn settings_from_params(s: &Session, p: &Value, cmd: &str) -> Result<(Option
     if let Some(v) = p.get("dvdMenu") {
         settings.dvd_menu = if v.is_null() { None } else { Some(serde_json::from_value(v.clone()).map_err(|e| bad(cmd, format!("dvdMenu: {e}")))?) };
     }
+    if let Some(v) = p.get("dvdTitles") {
+        let ids: Option<Vec<u64>> = v.as_array().and_then(|a| a.iter().map(Value::as_u64).collect());
+        let ids = ids.ok_or_else(|| bad(cmd, "dvdTitles: an array of sequence ids"))?;
+        if let Some(id) = ids.iter().find(|id| s.project.sequence(ItemId(**id)).is_none()) {
+            return Err(bad(cmd, format!("dvdTitles: no sequence {id}")));
+        }
+        settings.dvd_titles = ids;
+    }
     if let Some(v) = bool_p(p, "dvdSubtitles") {
         settings.dvd_subtitles = v;
     }
@@ -834,8 +842,15 @@ pub fn spawn_export(s: &mut Session, project: Arc<Project>, seq: ItemId, mut set
         s.stepped.push(crate::SteppedJob { job: id, exporter, provider, progress: prog, result: res });
         return Ok(id);
     }
+    // KDN-15 (c), D-18: the user's command for the finished file (off unless the GUI turned it on)
+    let post = crate::post_export::command_for(s).map(|c| (c, s.project.item(seq).map(|i| i.name.clone()).unwrap_or_default(), settings.path.clone()));
     let run = move || {
         let r = cfa4_export::export(&project, seq, &settings, &provider, &prog).map_err(|e| e.to_string());
+        if r.is_ok()
+            && let Some((c, name, out)) = &post
+        {
+            crate::post_export::run_logged(c, out, name);
+        }
         *offline.lock().unwrap_or_else(|x| x.into_inner()) = provider.offline_used();
         if let Err(e) = &r {
             *prog.error.lock().unwrap_or_else(|x| x.into_inner()) = Some(e.clone());
@@ -907,6 +922,7 @@ pub fn export_media(s: &mut Session, p: &Value) -> Result<Value> {
         }
         out["result"] = v["result"].clone();
         out["offlineMedia"] = offline_media_json(s, id);
+        crate::post_export::report(s);
     }
     Ok(out)
 }
@@ -1164,7 +1180,10 @@ fn advance_queue(s: &mut Session, wait: bool) {
                 }
             };
             if let Some(task) = it.task.take() {
-                s.tasks.end(&task, outcome);
+                match (outcome, &it.error) {
+                    (Outcome::Failed, Some(e)) => s.tasks.fail(&task, e),
+                    _ => s.tasks.end(&task, outcome),
+                }
             }
             finished_any = true;
         }
@@ -1179,6 +1198,8 @@ fn advance_queue(s: &mut Session, wait: bool) {
         for id in checked {
             crate::qc::after_export(s, id, wait);
         }
+        // KDN-15 (c): the toasts of post-export commands that finished
+        crate::post_export::report(s);
         // postflight of finished DCP packages (`dcpValidate`, DCP-13)
         for id in dcp_checked {
             crate::dcp_export::after_export(s, id, wait);
@@ -1241,7 +1262,7 @@ fn advance_queue(s: &mut Session, wait: bool) {
                 x.error = Some(e.to_string());
                 x.task = None;
                 if let Some(task) = task {
-                    s.tasks.end(&task, Outcome::Failed);
+                    s.tasks.fail(&task, &e.to_string());
                 }
             }
         }
@@ -1665,6 +1686,7 @@ fn preset_json(s: &Session, pr: &ExportPreset, full: bool) -> Value {
         "mpeg2Container": pr.settings.mpeg2_container,
         "dvdPulldown": pr.settings.dvd_pulldown,
         "dvdMenu": pr.settings.dvd_menu,
+        "dvdTitles": pr.settings.dvd_titles,
         "dvdSubtitles": pr.settings.dvd_subtitles,
         "dvdSubtitleLanguage": pr.settings.dvd_subtitle_language,
         "bdSubtitles": pr.settings.bd_subtitles,

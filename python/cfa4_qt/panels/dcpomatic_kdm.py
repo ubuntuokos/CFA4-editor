@@ -36,13 +36,13 @@ from PySide6.QtWidgets import (
     QLineEdit,
     QPlainTextEdit,
     QPushButton,
-    QSpinBox,
     QVBoxLayout,
     QWidget,
 )
 
 from ..i18n import N_, fmt, tr
 from .dcpomatic_rows import unavailable_reason
+from ..interaction.spin import CalcSpinBox
 
 UNITS = (("hours", N_("hours")), ("days", N_("days")), ("weeks", N_("weeks")), ("years", N_("years")))
 FORMULATIONS = (
@@ -93,7 +93,7 @@ class CreateKdmDialog(QDialog):
         from_row.addWidget(self.from_now)
         from_row.addWidget(self.valid_from, 1)
         form.addRow(tr("Valid from"), from_row)
-        self.valid_count = QSpinBox(self)
+        self.valid_count = CalcSpinBox(self)
         self.valid_count.setObjectName("createKdm.validForCount")
         self.valid_count.setRange(1, 10_000)
         self.valid_count.setValue(7)

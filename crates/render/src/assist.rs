@@ -3,7 +3,8 @@
 //!
 //! These are view parameters of one frame request, not effects: export, previews, proxies and the
 //! scopes never see them. They run as one pass over the finished picture, so a frame composited on
-//! the GPU and one rendered on the CPU are marked the same way.
+//! the GPU and one rendered on the CPU are marked the same way. SDR monitor frames are marked by
+//! `cfa4_gpu::GpuAssist` where a hardware GPU is in use; this CPU pass is its reference.
 //!
 //! # What is measured
 //! * SDR sequences: the signal the monitor shows (the sRGB-coded bytes, as the waveform scope
@@ -115,7 +116,7 @@ pub struct Zone {
 }
 
 /// The coloured zones by index into the nine zones (the others show the picture's grey).
-const ZONE_COLORS: [Option<[u8; 3]>; 9] =
+pub const ZONE_COLORS: [Option<[u8; 3]>; 9] =
     [Some([106, 27, 154]), Some([30, 91, 214]), None, Some([46, 158, 79]), None, Some([232, 106, 160]), None, Some([242, 208, 0]), Some([224, 42, 31])];
 
 /// The legend of the false-colour scale.

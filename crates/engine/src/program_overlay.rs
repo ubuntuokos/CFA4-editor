@@ -21,6 +21,9 @@
 //!   `local` box, transform, text (with its `lines` and caret stops, in characters) or shape
 //!   properties), the selected graphic clip and layers and
 //!   `canvasTarget`, where the Type, shape and pen tools put a new layer. Edits send `graphics.*`.
+//! * `spatial`: the settings of `spatial.overlay.set`, `zoneShapes` (as `spatial.zone.list` gives
+//!   them) and `boxes`, the tracked objects at the playhead (`quad` in frame pixels). Guides only:
+//!   nothing of it is in the rendered picture.
 //!
 //! Every number here comes from project data: matrices that are not invertible or not finite
 //! leave their part out instead of drawing garbage.
@@ -66,7 +69,7 @@ fn points(v: &[Vec2]) -> Value {
 fn clip_to_frame(s: &Session, it: &TrackItem, mt: Tick, frame: (u32, u32)) -> Option<(Affine, (u32, u32))> {
     let seq = s.active_sequence()?;
     let size = cfa4_render::source_size(&s.project, it.item).unwrap_or(frame);
-    let m = cfa4_render::motion_matrix(seq, it, size, cfa4_render::source_par(&s.project, it.item), mt);
+    let m = cfa4_render::placement_matrix(&s.project, seq, it, size, cfa4_render::source_par(&s.project, it.item), s.playhead(), mt);
     m.inverse().map(|_| (m, size))
 }
 
@@ -128,6 +131,7 @@ fn overlay(s: &mut Session, p: &Value) -> Result<Value> {
         out["mask"] = m;
     }
     out["graphics"] = graphics(s);
+    out["spatial"] = crate::spatial_analysis::overlay(s);
     Ok(out)
 }
 
@@ -154,7 +158,7 @@ fn graphics(s: &Session) -> Value {
         let Some(it) = tr.item_at(t).filter(|it| it.enabled) else { continue };
         let Some(size) = graphic_size(s, it) else { continue };
         let mt = it.effect_time_at(t);
-        let base = cfa4_render::motion_matrix(seq, it, size, None, mt);
+        let base = cfa4_render::placement_matrix(&s.project, seq, it, size, None, t, mt);
         let Some(canvas) = matrix(&base) else { continue };
         let idx = layer_indices(&it.effects);
         // the renderer's layers (responsive timing, pins, roll / crawl), so a box is where the
@@ -179,6 +183,7 @@ fn graphics(s: &Session) -> Value {
                 "clip": it.id.0,
                 "layer": li,
                 "name": layer_display_name(e, li),
+                "uid": spec.uid,
                 "toFrame": to_frame,
                 "canvasToFrame": canvas,
                 "local": local,
@@ -228,6 +233,16 @@ fn graphics(s: &Session) -> Value {
                         "size": [num(f64::from(sh.size.0)), num(f64::from(sh.size.1))],
                         "cornerRadius": num(f64::from(sh.corner_radius)),
                     });
+                    if sh.shape == graphic::SHAPE_LINE {
+                        let pts = cfa4_render::line::line_points(sh);
+                        let end = |p: Option<&[f32; 2]>| p.map_or(Value::Null, |p| json!([num(f64::from(p[0])), num(f64::from(p[1]))]));
+                        let tied = &sh.line.connect;
+                        v["shape"]["line"] = json!({
+                            "ends": [end(pts.first()), end(pts.last())],
+                            "from": tied.from.map(|x| x.uid),
+                            "to": tied.to.map(|x| x.uid),
+                        });
+                    }
                 }
                 LayerContent::Media(md) => {
                     v["media"] = json!({
@@ -243,13 +258,16 @@ fn graphics(s: &Session) -> Value {
                 LayerContent::Camera(_) => {
                     v["camera"] = json!(true);
                 }
+                LayerContent::Ink(ink) => {
+                    v["ink"] = json!({"strokes": ink.strokes.len()});
+                }
             }
             layers.push(v);
         }
     }
     let selected = s.state.selection.iter().find_map(|c| seq.find_item(*c).map(|(_, it)| it).filter(|it| graphic_size(s, it).is_some()));
     let target = selected.filter(|it| it.range().contains(t)).and_then(|it| {
-        let m = cfa4_render::motion_matrix(seq, it, graphic_size(s, it)?, None, it.effect_time_at(t));
+        let m = cfa4_render::placement_matrix(&s.project, seq, it, graphic_size(s, it)?, None, t, it.effect_time_at(t));
         Some(json!({"clip": it.id.0, "toFrame": matrix(&m).filter(|_| m.inverse().is_some())?}))
     });
     json!({

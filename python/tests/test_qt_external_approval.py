@@ -1,6 +1,6 @@
 """The approval window of an external request (CFA4-VIDEO-EXTERNAL-SOURCES-001 F3.5): Cancel is the
 default, there is no "always", the approve button waits for the GUI's own human path, and no widget
-has an automation id (ADR 0017 §3)."""
+has an automation id (ADR 0026 §3)."""
 
 from __future__ import annotations
 

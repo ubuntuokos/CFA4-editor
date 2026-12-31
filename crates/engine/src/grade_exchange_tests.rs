@@ -70,6 +70,32 @@ fn hald_and_cdl_errors_are_messages() {
 }
 
 #[test]
+fn mutated_hald_pictures_are_errors_not_panics() {
+    let (mut s, _) = demo();
+    let d = dir("mutated-hald");
+    let good = path(&d, "id.png");
+    s.execute("lut.exportHald", json!({"path": good, "level": 2, "bitDepth": 8})).unwrap();
+    let good = std::fs::read(&good).unwrap();
+    assert!(!good.is_empty());
+    let bad = path(&d, "m.png");
+    let mut seed = 0x9E37_79B9u64;
+    for _ in 0..1000 {
+        let mut m = good.clone();
+        for _ in 0..4 {
+            seed ^= seed << 13;
+            seed ^= seed >> 7;
+            seed ^= seed << 17;
+            let at = (seed as usize) % m.len();
+            m[at] = (seed >> 32) as u8;
+        }
+        m.truncate(((seed >> 16) as usize) % (good.len() + 1));
+        std::fs::write(&bad, &m).unwrap();
+        // either a LUT or a message
+        let _ = super::read_hald(&bad);
+    }
+}
+
+#[test]
 fn cdl_import_is_one_undo_step_and_exports_the_same_values() {
     let (mut s, clip) = demo();
     let d = dir("cdl");
@@ -140,4 +166,20 @@ fn the_user_lut_folder_lists_luts_and_using_one_copies_it_into_the_project() {
     let r = s.execute("lumetri.setInputLut", json!({"clip": clip.0, "path": r["luts"][1]["path"]})).unwrap();
     assert_eq!(r["name"], json!("swap"));
     assert_eq!(s.project.luts.len(), 1);
+}
+
+/// C7: a command that writes a file is not a read-only query (agents need approval for it).
+#[test]
+fn the_colour_exports_are_writing_commands_that_leave_the_project_alone() {
+    for id in ["lut.export", "lut.exportHald", "lut.bakeGrade", "cdl.export"] {
+        let spec = crate::commands::find(id).unwrap();
+        assert!(spec.journal && !spec.meta().read_only, "{id}");
+    }
+    let d = std::env::temp_dir().join(format!("cfa4-c7-{}", std::process::id()));
+    std::fs::create_dir_all(&d).unwrap();
+    let mut s = Session::default();
+    let (revision, undo, dirty) = (s.revision, s.history.undo.len(), s.is_dirty());
+    s.execute("lut.exportHald", json!({"path": d.join("identity.png").to_string_lossy(), "level": 2})).unwrap();
+    assert_eq!((s.revision, s.history.undo.len(), s.is_dirty()), (revision, undo, dirty));
+    std::fs::remove_dir_all(&d).unwrap();
 }

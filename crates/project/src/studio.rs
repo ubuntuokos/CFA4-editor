@@ -35,6 +35,18 @@ pub const MAX_PATH_BYTES: usize = 4096;
 pub const MAX_CAMERA_FPS: u32 = 240;
 /// Longest device id of a capture source (bytes): a PulseAudio name or a device path.
 pub const MAX_DEVICE_BYTES: usize = 512;
+/// Longest SDP text of an ST 2110 source.
+pub const MAX_SDP_BYTES: usize = 16 * 1024;
+/// Largest Link Offset Delay of an ST 2110 source (microseconds): one second, as the receiver's own limit.
+pub const MAX_LINK_OFFSET_US: u32 = 1_000_000;
+/// Quietest volume of a sound source, in dB (below it the source is as good as off: mute it).
+pub const MIN_VOLUME_DB: f32 = -100.0;
+/// Loudest volume of a sound source, in dB.
+pub const MAX_VOLUME_DB: f32 = 20.0;
+/// Most a sound source's sync offset may move the sound earlier, in milliseconds.
+pub const MIN_SYNC_MS: i32 = -950;
+/// Most a sound source's sync offset may delay the sound, in milliseconds.
+pub const MAX_SYNC_MS: i32 = 20_000;
 /// Largest side of a colour source (and of any source picture), in pixels.
 pub const MAX_SOURCE_SIDE: u32 = 8192;
 /// Largest absolute position on the canvas, in pixels.
@@ -83,6 +95,42 @@ pub struct StudioSource {
     /// Hidden sources stay in the scene but are not drawn (the eye in the source list).
     #[serde(default = "yes")]
     pub visible: bool,
+    /// The mixer settings of a sound source (S3); the default for every other source.
+    #[serde(default, skip_serializing_if = "AudioMix::is_default")]
+    pub mix: AudioMix,
+}
+
+/// The mixer strip of a sound source (S3): volume, mute and sync offset.
+#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct AudioMix {
+    /// Volume in dB: 0 is unchanged, within [`MIN_VOLUME_DB`]..=[`MAX_VOLUME_DB`].
+    #[serde(default)]
+    pub volume_db: f32,
+    /// A muted source is captured (its meter runs) but not heard.
+    #[serde(default)]
+    pub muted: bool,
+    /// Delays (positive) or advances (negative) the sound against the picture, in milliseconds.
+    #[serde(default)]
+    pub sync_offset_ms: i32,
+}
+
+impl Default for AudioMix {
+    fn default() -> Self {
+        AudioMix { volume_db: 0.0, muted: false, sync_offset_ms: 0 }
+    }
+}
+
+impl AudioMix {
+    pub fn is_default(&self) -> bool {
+        *self == AudioMix::default()
+    }
+
+    /// The settings made usable: a non-finite volume is 0 dB, the others are clamped.
+    pub fn repaired(self) -> Self {
+        let volume_db = if self.volume_db.is_finite() { self.volume_db.clamp(MIN_VOLUME_DB, MAX_VOLUME_DB) } else { 0.0 };
+        AudioMix { volume_db, muted: self.muted, sync_offset_ms: self.sync_offset_ms.clamp(MIN_SYNC_MS, MAX_SYNC_MS) }
+    }
 }
 
 fn yes() -> bool {
@@ -122,7 +170,7 @@ pub fn read_sources(scene: Option<&str>, values: Vec<serde_json::Value>) -> (Vec
 }
 
 /// The `type` names of [`SourceKind`].
-const KNOWN_KINDS: &[&str] = &["color", "image", "text", "media", "liveGraphics", "audioInput", "audioOutput", "camera", "screen"];
+const KNOWN_KINDS: &[&str] = &["color", "image", "text", "media", "liveGraphics", "audioInput", "audioOutput", "camera", "screen", "st2110"];
 
 fn tolerant_sources<'de, D: serde::Deserializer<'de>>(d: D) -> Result<Vec<StudioSource>, D::Error> {
     let values = Vec::<serde_json::Value>::deserialize(d)?;
@@ -200,6 +248,16 @@ pub enum SourceKind {
         #[serde(default)]
         device: String,
     },
+    /// An ST 2110-20 video stream from the network (ST 2110 plan, phase T3): `sdp` is the sender's
+    /// SDP text (it names the multicast group, the port, the format and, for an ST 2022-7 pair, the
+    /// second leg); `link_offset_us` is the receiver's Link Offset Delay in microseconds (0: the
+    /// default). A moving picture; the engine receives it and feeds the host.
+    #[serde(rename_all = "camelCase")]
+    St2110 {
+        sdp: String,
+        #[serde(default)]
+        link_offset_us: u32,
+    },
 }
 
 /// What a screen source offers to share.
@@ -252,6 +310,7 @@ impl SourceKind {
             SourceKind::AudioOutput { .. } => "audioOutput",
             SourceKind::Camera { .. } => "camera",
             SourceKind::Screen { .. } => "screen",
+            SourceKind::St2110 { .. } => "st2110",
         }
     }
 
@@ -263,7 +322,7 @@ impl SourceKind {
     /// Whether the source's picture keeps changing (a playing file, the live program): the host
     /// takes it as a feed of frames, not as one picture.
     pub fn is_moving(&self) -> bool {
-        matches!(self, SourceKind::Media { .. } | SourceKind::LiveGraphics {})
+        matches!(self, SourceKind::Media { .. } | SourceKind::LiveGraphics {} | SourceKind::St2110 { .. })
     }
 
     /// A default text source.
@@ -325,6 +384,7 @@ impl StudioSource {
     fn repaired(mut self) -> Option<Self> {
         clip_chars(&mut self.name, MAX_NAME_CHARS);
         self.transform = self.transform.checked()?;
+        self.mix = self.mix.repaired();
         match &mut self.kind {
             SourceKind::Color { width, height, .. } => {
                 *width = (*width).clamp(1, MAX_SOURCE_SIDE);
@@ -336,6 +396,12 @@ impl StudioSource {
                 }
             }
             SourceKind::LiveGraphics {} | SourceKind::Screen { .. } => {}
+            SourceKind::St2110 { sdp, link_offset_us } => {
+                if sdp.len() > MAX_SDP_BYTES || sdp.contains('\0') {
+                    return None;
+                }
+                *link_offset_us = (*link_offset_us).min(MAX_LINK_OFFSET_US);
+            }
             SourceKind::AudioInput { device } | SourceKind::AudioOutput { device } => {
                 if device.len() > MAX_DEVICE_BYTES || device.contains('\0') {
                     return None;
@@ -450,6 +516,7 @@ mod tests {
             kind: SourceKind::Color { color: [10, 20, 30, 255], width: 100, height: 50 },
             transform: SourceTransform::default(),
             visible: true,
+            mix: AudioMix::default(),
         }
     }
 
@@ -570,6 +637,31 @@ mod tests {
     /// S2b: the audio sources keep their device id, an absent device is the default one, and a
     /// hostile device id is dropped by `repair`.
     #[test]
+    fn an_st2110_source_is_read_written_and_repaired() {
+        let k = SourceKind::St2110 { sdp: "v=0".into(), link_offset_us: 2500 };
+        assert_eq!(serde_json::to_string(&k).expect("json"), r#"{"type":"st2110","sdp":"v=0","linkOffsetUs":2500}"#);
+        let back: SourceKind = serde_json::from_str(r#"{"type":"st2110","sdp":"v=0"}"#).expect("defaults");
+        assert_eq!(back, SourceKind::St2110 { sdp: "v=0".into(), link_offset_us: 0 });
+        assert_eq!((k.type_name(), k.is_moving(), k.is_audio()), ("st2110", true, false));
+        let src = |id, kind| StudioSource { kind, ..color(id) };
+        let mut st = LiveStudio {
+            scenes: vec![StudioScene {
+                id: 1,
+                name: "A".into(),
+                sources: vec![
+                    src(2, SourceKind::St2110 { sdp: "ok".into(), link_offset_us: u32::MAX }),
+                    src(3, SourceKind::St2110 { sdp: "a\0b".into(), link_offset_us: 0 }),
+                    src(4, SourceKind::St2110 { sdp: "x".repeat(MAX_SDP_BYTES + 1), link_offset_us: 0 }),
+                ],
+            }],
+            current: Some(1),
+        };
+        assert_eq!(st.repair(), 2, "an SDP with a NUL or too long is dropped");
+        assert_eq!(st.scenes[0].sources.iter().map(|s| s.id).collect::<Vec<_>>(), [2]);
+        assert!(matches!(&st.scenes[0].sources[0].kind, SourceKind::St2110 { link_offset_us: MAX_LINK_OFFSET_US, .. }), "the offset is clamped");
+    }
+
+    #[test]
     fn audio_sources_have_a_device_and_are_repaired() {
         let mic = SourceKind::AudioInput { device: "alsa_input.usb-Mic.analog-stereo".into() };
         let json = serde_json::to_string(&mic).expect("json");
@@ -635,5 +727,23 @@ mod tests {
         assert_eq!(st.find_source(9), None);
         assert_eq!(st.current_scene().map(|s| s.id), Some(1));
         assert_eq!(st.ids().collect::<Vec<_>>(), vec![1, 2, 3]);
+    }
+
+    /// S3: the mixer strip is written only when it is not the default, reads back, and a hostile
+    /// value is made usable.
+    #[test]
+    fn the_mixer_strip_is_kept_and_repaired() {
+        let mic = StudioSource { kind: SourceKind::AudioInput { device: String::new() }, ..color(1) };
+        assert!(!serde_json::to_string(&mic).expect("json").contains("mix"), "the default is not written");
+        let tuned = StudioSource { mix: AudioMix { volume_db: -6.0, muted: true, sync_offset_ms: 120 }, ..mic.clone() };
+        let json = serde_json::to_string(&tuned).expect("json");
+        assert!(json.contains(r#""mix":{"volumeDb":-6.0,"muted":true,"syncOffsetMs":120}"#), "{json}");
+        assert_eq!(serde_json::from_str::<StudioSource>(&json).ok(), Some(tuned));
+        let wild = AudioMix { volume_db: f32::NAN, muted: false, sync_offset_ms: i32::MAX }.repaired();
+        assert_eq!((wild.volume_db, wild.sync_offset_ms), (0.0, MAX_SYNC_MS));
+        let loud = AudioMix { volume_db: 1e9, muted: false, sync_offset_ms: i32::MIN }.repaired();
+        assert_eq!((loud.volume_db, loud.sync_offset_ms), (MAX_VOLUME_DB, MIN_SYNC_MS));
+        let st = StudioSource { mix: AudioMix { volume_db: -1e9, muted: false, sync_offset_ms: 0 }, ..mic }.repaired().expect("usable");
+        assert_eq!(st.mix.volume_db, MIN_VOLUME_DB);
     }
 }

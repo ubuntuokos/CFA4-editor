@@ -11,7 +11,7 @@ original authorship of the inherited code.
 | Property | CFA4 |
 |---|---|
 | Repository | https://github.com/CFA4-video-editor/CinemaFundArchitecture4 |
-| Desktop/Flatpak/AppStream ID | `io.github.ubuntuokos.cfa4` |
+| Desktop/AppStream ID | `io.github.ubuntuokos.cfa4` |
 | Package name | `cfa4` |
 | Installed app binary | `cfa4` (temporarily built from existing Rust `cfa4` target) |
 | Installed command tool | `cfa4-cli` (temporarily built from `cfa4-cli`) |
@@ -129,3 +129,18 @@ dependency: `scripts/dev/vendor_ai_jobs.py` copies `cfa4-ai-jobs` and its
 `SOURCE_MANIFEST.json` ledgers that the F1-02 audit verifies. The adapted manifests use local
 paths; `cfa4-audit` stays the editor's own crate (`crates/audit`, the same source except a doc
 link), so `Cargo.lock` keeps one `cfa4-audit`. No Cargo Git source remains in the lockfile.
+
+## F1-02/4: cfa4-spatial-model local source (CFA4-SPATIAL-MOTION-INTELLIGENCE-001 SMI-2)
+
+The same script copies the spatial data contract `cfa4-spatial-model` from its own pinned
+CFA4-AI_modules commit (`49b167b2e2827cad619d144187153e35f5a2d038`, `REVS` in the script), so it can
+move without touching the AI job crates. Its `SOURCE_MANIFEST.json` also carries the SHA-256 of
+every copied file; the F1-02 audit verifies both the Git blob IDs and the SHA-256 list.
+`cfa4-time` and `cfa4-geom` stay the editor's own crates. `crates/engine/src/spatial.rs` turns the
+project's object tracks into this contract and back.
+
+## F1-02/5: cfa4-pmem local source (CFA4-AGENTIC-INTELLIGENCE-001 E2)
+
+The same script copies the project memory core `cfa4-pmem` from its own pinned CFA4-AI_modules
+commit. `cfa4-store` uses it for the `pmem` schema; the schema SQL and `PmemStore` in
+`crates/store` follow the AI_modules `cfa4-store`, which owns the migration.

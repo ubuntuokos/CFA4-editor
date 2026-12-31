@@ -1,4 +1,4 @@
-//! `human_only` commands (ADR 0017, R5.12): the shared entry point refuses them.
+//! `human_only` commands (ADR 0026, R5.12): the shared entry point refuses them.
 
 use super::*;
 use serde_json::json;

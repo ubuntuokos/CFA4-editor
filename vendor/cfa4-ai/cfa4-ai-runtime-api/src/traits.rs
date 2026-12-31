@@ -4,8 +4,8 @@ use async_trait::async_trait;
 use tokio_util::sync::CancellationToken;
 
 use crate::{
-    DeviceDescriptor, DeviceId, InferenceRequest, InferenceResponse, InferenceStream, InferenceTask, JobId, ModelId, ModelManifest, ModelStatus, ProviderProbe,
-    ResourceEstimate, RuntimeConfig, RuntimeError, RuntimeHealth,
+    CompileOutcome, DeviceDescriptor, DeviceId, InferenceRequest, InferenceResponse, InferenceStream, InferenceTask, JobId, ModelId, ModelManifest,
+    ModelStatus, ProviderProbe, ResourceEstimate, RuntimeConfig, RuntimeError, RuntimeHealth, RuntimeMetrics,
 };
 
 /// The model registry. `register_local` may only reference a file that already
@@ -30,6 +30,24 @@ pub trait InferenceRuntime: Send + Sync {
     async fn submit_stream(&self, request: InferenceRequest, cancel: CancellationToken) -> Result<InferenceStream, RuntimeError>;
     async fn cancel_job(&self, job_id: &JobId) -> Result<(), RuntimeError>;
     async fn shutdown(&self) -> Result<(), RuntimeError>;
+
+    /// Compiles a loaded or registered model for a device ahead of its first run
+    /// (CFA4-MODEL-RUNTIME-MANAGER-001 MR-15). A runtime with no separate compile step keeps the
+    /// default, which says so instead of pretending to have compiled.
+    async fn compile_model(&self, model_id: &ModelId, device: Option<DeviceId>, cancel: CancellationToken) -> Result<CompileOutcome, RuntimeError> {
+        let _ = (model_id, device, cancel);
+        Err(RuntimeError::AdapterIncompatible("this runtime has no model compile step".into()))
+    }
+
+    /// Counters and gauges of this runtime (CFA4-MODEL-RUNTIME-MANAGER-001 MR-03).
+    ///
+    /// `None` is unknown, never zero: an adapter that cannot measure a value returns nothing and
+    /// does not guess. The default answer is "everything unknown", so an adapter that does not
+    /// measure keeps working without a change. The call is read-only: it never chooses or changes
+    /// a device (that is `cfa4-route`, MRM 1.2 AC-14).
+    async fn metrics(&self) -> Result<RuntimeMetrics, RuntimeError> {
+        Ok(RuntimeMetrics::default())
+    }
 }
 
 #[async_trait]

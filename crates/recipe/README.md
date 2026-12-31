@@ -35,7 +35,7 @@ previewing a recipe never touches a project; `recipe.apply` writes the clip's ke
 | Saving a recipe edited in the Source tab into the library folder | open, needs an owner decision | the panel previews edited text but writes no file; a user-made recipe would have to enter the library through the same import checks and the approval flow |
 | Apply through the F4 approval ledger and the Timeline Adapter | open, waits for E1 (`plan.prepare/commit/discard`, ticket #49) | `recipe.apply` is one undo step on the clips directly; a `Draft` recipe can be applied today, which the shared gate should decide |
 | A rendered frame in the preview (the clip with the recipe applied, at the scrub position) | open | the Preview tab draws the native curves; a picture needs a throw-away copy of the project through the F3 preview path |
-| Choosing the slot-to-clip binding in the panel | open | the engine takes `bind {slot: clip}`; the panel binds the selected clips in the recipe's slot order |
+| Choosing the slot-to-clip binding in the panel | done | with several slots and at least as many selected clips, the panel shows one choice per slot (the selected clips as `#id`, first slot on the first clip) and Apply sends `bind {slot: clip}` |
 | A recipe library shipped with CFA4 | partly done (F6a) | `recipes/transitions/` ships six own-work transitions; F6b ships nine own-work typography recipes in `recipes/typography/` (clip-level motion of a title: fade, rise, slide, pop, bounce, blur, spin, zoom-out; no font file, no new asset). Style recipes (F6c) live in `styles/`, and the panel opens a folder the user picks (no "built-in library" entry yet) |
 | Protected keyframes (J-1) | done | `recipe.apply` keeps the clip's keyframes outside the recipe's time range and refuses, changing nothing, when keyframes lie inside it unless `replace: true`; the panel asks ("Replace keyframes", No by default, automation id `recipes.confirmReplace`) and on Yes sends the same call again with `replace: true`, one undo step. The E1 approval gate (F4) is still separate |
 | Negative scale values | refused by design | the clip's scale starts at 0 %; a recipe with a mirrored scale is refused with its slot and property named |
@@ -54,7 +54,7 @@ Open items registered with it:
 | Recipe duration is fixed by the recipe | open | the window is the recipe's `duration`; the default transition length of Settings is not used. A `duration` parameter that scales the steps would need a schema change (a plan change, needs the owner) |
 | Boundary keys are linear | accepted | where a curve is cut at a clip edge, the boundary key is linear, so an eased curve is slightly reshaped inside that clip |
 | Recipe transitions are clip keyframes, not `Transition` objects | by design | they appear as Motion/Opacity/Blur keyframes of the two clips, so they show no handle on the timeline edit point; the built-in transitions (`effects.applyTransition`) are unchanged |
-| Panel support (pick an edit point, bind from/to) | open | the Recipes panel binds `from` and `to` by the selected clips in slot order; an edit-point picker is not done |
+| Panel support (pick an edit point, bind from/to) | done | the same per-slot choice sends `from` and `to` to `recipe.applyTransition`; the edit is fixed by the two clips, so no separate edit-point picker is needed |
 
 ## Schema 3 (free cubic Bézier)
 

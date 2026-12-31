@@ -1,0 +1,26 @@
+# Vendored by scripts/dev/vendor_ai_jobs.py from https://github.com/ubuntuokos/CFA4-AI_modules @ 971b8c6761d76e61a3644dc846fd7163f784dab7.
+# Adapted: workspace fields resolved, cfa4-spatial-model, cfa4-time, cfa4-geom and cfa4-objtrack are local paths,
+# test targets and workspace lints dropped.
+[package]
+name = "cfa4-spatial"
+description = "CFA4 spatial operations (layer L2): detection filtering, NMS, tiling, zones and lines, accuracy metrics, motion, relations and events on the cfa4-spatial-model contract; deterministic, no I/O"
+version = "0.10.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+rust-version = "1.97"
+repository = "https://github.com/ubuntuokos/CFA4-AI_modules"
+publish = false
+
+[dependencies]
+cfa4-geom = { path = "../../../crates/geom" }
+cfa4-objtrack = { path = "../../../crates/objtrack" }
+cfa4-spatial-model = { path = "../cfa4-spatial-model" }
+cfa4-time = { path = "../../../crates/time" }
+serde = { version = "1", features = ["derive", "rc"] }
+serde_json = { version = "1" }
+
+[lints.rust]
+unknown_lints = "allow"
+
+[lints.clippy]
+all = { level = "allow", priority = -1 }

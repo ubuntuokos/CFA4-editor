@@ -10,7 +10,12 @@
 //!
 //! The FFI is in [`ffi`] (declarations) and `va` (calls); the rest of this module is safe code.
 
+pub mod encode;
 pub mod encode_caps;
+#[cfg(all(target_os = "linux", target_pointer_width = "64"))]
+pub mod encode_hevc;
+#[cfg(all(target_os = "linux", target_pointer_width = "64"))]
+pub mod export;
 pub mod ffi;
 pub mod h264;
 pub mod hevc;

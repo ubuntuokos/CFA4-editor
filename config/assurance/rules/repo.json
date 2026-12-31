@@ -1,0 +1,86 @@
+{
+  "schema": "cfa4-assurance-rules-v1",
+  "rules": [
+    {
+      "id": "CAR-REPO-001",
+      "version": 1,
+      "title": "ruleset aktív, a kötelező ellenőrzések a listán",
+      "severity": "HIGH",
+      "required_level": "tested",
+      "source": "GitHub API"
+    },
+    {
+      "id": "CAR-REPO-002",
+      "version": 2,
+      "title": "a workflow-k akciói rögzített commit SHA-val",
+      "severity": "HIGH",
+      "required_level": "tested",
+      "source": "helyi klón"
+    },
+    {
+      "id": "CAR-REPO-003",
+      "version": 1,
+      "title": "PR leírásában Munkamenet: sor (R1.9)",
+      "severity": "MEDIUM",
+      "required_level": "tested",
+      "source": "GitHub API"
+    },
+    {
+      "id": "CAR-REPO-004",
+      "version": 1,
+      "title": "a kötelező gyökérfájlok megvannak",
+      "severity": "HIGH",
+      "required_level": "tested",
+      "source": "helyi klón"
+    },
+    {
+      "id": "CAR-REPO-005",
+      "version": 1,
+      "title": "a minőségi CI-jobok zöldek a vizsgált tartalmon",
+      "severity": "HIGH",
+      "required_level": "tested",
+      "source": "GitHub Actions"
+    },
+    {
+      "id": "CAR-REPO-006",
+      "version": 1,
+      "title": "nincs nyitott, error szintű statikus elemzési találat",
+      "severity": "HIGH",
+      "required_level": "tested",
+      "source": "SARIF / code scanning"
+    },
+    {
+      "id": "CAR-REPO-007",
+      "version": 1,
+      "title": "a rögzített FFmpeg-archívum címkével és SHA-256-tal (R5.11)",
+      "severity": "HIGH",
+      "required_level": "tested",
+      "source": "helyi klón"
+    },
+    {
+      "id": "CAR-REPO-008",
+      "version": 1,
+      "title": "a kész PR-t „Gazda:” issue nevezi meg",
+      "severity": "LOW",
+      "required_level": "tested",
+      "source": "GitHub API"
+    },
+    {
+      "id": "CAR-REPO-009",
+      "version": 1,
+      "title": "PR-en csak a cargo-check fordít (R6.2)",
+      "severity": "MEDIUM",
+      "required_level": "tested",
+      "source": "kézi áttekintés",
+      "manual": true
+    },
+    {
+      "id": "CAR-REPO-010",
+      "version": 1,
+      "title": "a privát tároló valóban privát",
+      "severity": "BLOCKER",
+      "required_level": "tested",
+      "source": "GitHub API"
+    }
+  ]
+}

@@ -857,6 +857,7 @@
 	Pinned Edges	Καρφιτσωμένες άκρες
 	Point Text	Κείμενο σημείου
 	Polygon Sides	Πλευρές πολυγώνου
+	Trim Path	Περικοπή διαδρομής
 	Postroll	Μετά την αναπαραγωγή
 	Preroll	Πριν από την αναπαραγωγή
 	Responsive Design - Position	Προσαρμοστική σχεδίαση - Θέση
@@ -1286,6 +1287,7 @@
 	Show Event Indicator	Εμφάνιση ένδειξης συμβάντων
 	Show Home	Εμφάνιση αρχικής οθόνης
 	Show Mask Tracker Preview	Εμφάνιση προεπισκόπησης παρακολούθησης μάσκας
+	Desktop notifications for long work and decisions	Ειδοποιήσεις επιφάνειας εργασίας για μακρές εργασίες και αποφάσεις
 	Show Open Dialog	Εμφάνιση παραθύρου Άνοιγμα
 	Show Project Load Error Dialog	Εμφάνιση παραθύρου σφάλματος φόρτωσης έργου
 	Show Rich Tool Tips	Εμφάνιση αναλυτικών συμβουλών εργαλείων
@@ -6443,77 +6445,75 @@ export.summary	Low	χαμηλή
 	Spectrogram	Φασματογράφημα
 	No audio to show	Δεν υπάρχει ήχος για εμφάνιση
 	Sequence mix	Μίξη ακολουθίας
-	Create project	Create project
+	Create project	Δημιουργία έργου
 	Creative Projects	Creative Projects
 	Creative Skill Library	Creative Skill Library
 	Intelligent Canvas	Intelligent Canvas
-	Approve project	Approve project
-	Cancel execution	Cancel execution
-	Kill Switch	Kill Switch
-	No creative project yet.	No creative project yet.
-	Project id	Project id
-	Project id and title are required.	Project id and title are required.
-	Waiting for approval	Waiting for approval
-	Waiting for approval: {ids}	Waiting for approval: {ids}
-	Active step: {id}	Active step: {id}
-	{title} · {state} · runtime {runtime}	{title} · {state} · runtime {runtime}
-	Manual	Manual
-	Hybrid	Hybrid
-	Proposal	Proposal
-	No canvas yet.	No canvas yet.
-	New payload	New payload
-	Preview impact	Preview impact
-	Apply to selected object	Apply to selected object
-	Restore version	Restore version
-	Impact preview	Impact preview
-	Impact: {n} objects	Impact: {n} objects
-	{n} canvas objects	{n} canvas objects
-	No skills yet.	No skills yet.
-	Skill id	Skill id
-	Skill name	Skill name
-	Import skill	Import skill
-	Review selected	Review selected
-	Make available	Make available
-	Skill id and name are required.	Skill id and name are required.
-	{n} skill versions, {blocked} blocked	{n} skill versions, {blocked} blocked
-	Model recommendation	Model recommendation
-	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.
-	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.
-	Create Creative Project	Create Creative Project
-	List Creative Projects	List Creative Projects
-	Load Creative Project	Load Creative Project
-	Creative Project State	Creative Project State
-	Change Creative Project State	Change Creative Project State
-	Approve Creative Project	Approve Creative Project
-	Creative Project Snapshot	Creative Project Snapshot
+	Approve project	Έγκριση έργου
+	Cancel execution	Ακύρωση εκτέλεσης
+	Kill Switch	Διακοπή έκτακτης ανάγκης
+	No creative project yet.	Δεν υπάρχει ακόμη δημιουργικό έργο.
+	Project id	Αναγνωριστικό έργου
+	Project id and title are required.	Απαιτούνται αναγνωριστικό και τίτλος έργου.
+	Waiting for approval	Αναμονή έγκρισης
+	Waiting for approval: {ids}	Αναμονή έγκρισης: {ids}
+	Active step: {id}	Ενεργό βήμα: {id}
+	{title} · {state} · runtime {runtime}	{title} · {state} · περιβάλλον εκτέλεσης {runtime}
+	Manual	Χειροκίνητη
+	Hybrid	Υβριδική
+	Proposal	Πρόταση
+	No canvas yet.	Δεν υπάρχει ακόμη καμβάς.
+	New payload	Νέο περιεχόμενο
+	Preview impact	Προεπισκόπηση επίδρασης
+	Apply to selected object	Εφαρμογή στο επιλεγμένο αντικείμενο
+	Restore version	Επαναφορά έκδοσης
+	Impact preview	Προεπισκόπηση επίδρασης
+	Impact: {n} objects	Επίδραση: {n} αντικείμενα
+	{n} canvas objects	{n} αντικείμενα καμβά
+	No skills yet.	Δεν υπάρχουν ακόμη δεξιότητες.
+	Skill id	Αναγνωριστικό δεξιότητας
+	Skill name	Όνομα δεξιότητας
+	Import skill	Εισαγωγή δεξιότητας
+	Review selected	Έλεγχος επιλεγμένου
+	Make available	Διάθεση
+	Skill id and name are required.	Απαιτούνται αναγνωριστικό και όνομα δεξιότητας.
+	{n} skill versions, {blocked} blocked	{n} εκδόσεις δεξιοτήτων, {blocked} αποκλεισμένες
+	Model recommendation	Πρόταση μοντέλου
+	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.	Το CFA4 δεν διανέμει μοντέλα. Κάθε λήψη την ξεκινάτε εσείς. Μόνο εσείς αποφασίζετε αν θα δεχτείτε την άδεια ενός μοντέλου. Το χειροκίνητο μοντάζ συνεχίζει χωρίς μοντέλο.
+	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.	Λειτουργία: {function}. Υλικό: {hardware}. Πηγή: {source}. Άδεια: {license}.
+	Create Creative Project	Δημιουργία δημιουργικού έργου
+	List Creative Projects	Λίστα δημιουργικών έργων
+	Load Creative Project	Φόρτωση δημιουργικού έργου
+	Creative Project State	Κατάσταση δημιουργικού έργου
+	Change Creative Project State	Αλλαγή κατάστασης δημιουργικού έργου
+	Approve Creative Project	Έγκριση δημιουργικού έργου
+	Creative Project Snapshot	Στιγμιότυπο δημιουργικού έργου
 	Add Creative Workflow Step	Add Creative Workflow Step
-	Creative Workflow State	Creative Workflow State
-	Start Creative Execution	Start Creative Execution
-	Pause Creative Execution	Pause Creative Execution
-	Resume Creative Execution	Resume Creative Execution
-	Cancel Creative Execution	Cancel Creative Execution
-	Start Creative Step	Start Creative Step
-	Complete Creative Step	Complete Creative Step
-	Creative Kill Switch	Creative Kill Switch
+	Creative Workflow State	Κατάσταση δημιουργικής ροής εργασίας
+	Start Creative Execution	Έναρξη δημιουργικής εκτέλεσης
+	Pause Creative Execution	Παύση δημιουργικής εκτέλεσης
+	Resume Creative Execution	Συνέχιση δημιουργικής εκτέλεσης
+	Cancel Creative Execution	Ακύρωση δημιουργικής εκτέλεσης
+	Start Creative Step	Έναρξη δημιουργικού βήματος
+	Complete Creative Step	Ολοκλήρωση δημιουργικού βήματος
+	Creative Kill Switch	Δημιουργική διακοπή έκτακτης ανάγκης
 	Submit Creative Proposal	Submit Creative Proposal
-	List Creative Proposals	List Creative Proposals
-	Approve Creative Proposal	Approve Creative Proposal
+	List Creative Proposals	Λίστα δημιουργικών προτάσεων
+	Approve Creative Proposal	Έγκριση δημιουργικής πρότασης
 	Import Creative Skill	Import Creative Skill
-	Review Creative Skill	Review Creative Skill
-	Make Creative Skill Available	Make Creative Skill Available
-	Run Creative Skill	Run Creative Skill
-	List Creative Skills	List Creative Skills
-	Creative Canvas State	Creative Canvas State
-	Insert Canvas Object	Insert Canvas Object
-	Link Canvas Objects	Link Canvas Objects
-	Preview Canvas Impact	Preview Canvas Impact
-	Apply Canvas Change	Apply Canvas Change
+	Review Creative Skill	Έλεγχος δημιουργικής δεξιότητας
+	Make Creative Skill Available	Διάθεση δημιουργικής δεξιότητας
+	Run Creative Skill	Εκτέλεση δημιουργικής δεξιότητας
+	List Creative Skills	Λίστα δημιουργικών δεξιοτήτων
+	Creative Canvas State	Κατάσταση δημιουργικού καμβά
+	Insert Canvas Object	Εισαγωγή αντικειμένου στον καμβά
+	Link Canvas Objects	Σύνδεση αντικειμένων καμβά
+	Preview Canvas Impact	Προεπισκόπηση επίδρασης στον καμβά
+	Apply Canvas Change	Εφαρμογή αλλαγής καμβά
 	Apply Critical Canvas Change	Apply Critical Canvas Change
-	Undo Canvas Change	Undo Canvas Change
-	Restore Canvas Version	Restore Canvas Version
-	Recommend Creative Model	Recommend Creative Model
-	Download Creative Model	Download Creative Model
-	Accept Creative Model License	Accept Creative Model License
+	Undo Canvas Change	Αναίρεση αλλαγής καμβά
+	Restore Canvas Version	Επαναφορά έκδοσης καμβά
+	Recommend Creative Model	Πρόταση δημιουργικού μοντέλου
 	AI	ΤΝ
 	Kind	Είδος
 	Object	Αντικείμενο
@@ -6529,6 +6529,14 @@ export.summary	Low	χαμηλή
 	No changes	Καμία αλλαγή
 	The project changed; this plan was not applied.	Το έργο άλλαξε· αυτό το σχέδιο δεν εφαρμόστηκε.
 	H.266 (VVC)	H.266 (VVC)
+	Device choice	Επιλογή συσκευής
+	Preview and compositing	Προεπισκόπηση και σύνθεση
+	CPU only	Μόνο CPU
+	Allow vendor-specific backends (such as NVIDIA's decoder)	Να επιτρέπονται υποστρώματα συγκεκριμένου κατασκευαστή (όπως ο αποκωδικοποιητής NVIDIA)
+	Reset to Automatic	Επαναφορά σε Αυτόματο
+	A change applies after CFA4 restarts.	Η αλλαγή ισχύει μετά την επανεκκίνηση του CFA4.
+	The saved choices cannot be used: {warning}	Οι αποθηκευμένες επιλογές δεν μπορούν να χρησιμοποιηθούν: {warning}
+	The choice was not saved: {error}	Η επιλογή δεν αποθηκεύτηκε: {error}
 	Add 3D Light	Προσθήκη φωτός 3D
 	Add 3D Scene Node	Προσθήκη κόμβου σκηνής 3D
 	Add Virtual Camera	Προσθήκη εικονικής κάμερας
@@ -6650,6 +6658,30 @@ export.summary	Low	χαμηλή
 	The driver catalog could not be read.	Δεν ήταν δυνατή η ανάγνωση του καταλόγου προγραμμάτων οδήγησης.
 	The CompositionMetadataAsset names the DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 and gives a valid MainSoundConfiguration (RDD 52 section 8.6, ST 429-16)	Το CompositionMetadataAsset αναφέρει το DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 και δίνει έγκυρη MainSoundConfiguration (RDD 52, ενότητα 8.6, ST 429-16)
 	Cloner…	Κλωνοποιητής…
+	Aligned	Ευθυγραμμισμένο
+	Clear All Strokes	Εκκαθάριση όλων των πινελιών
+	Clone source: {x}, {y}	Πηγή κλωνοποίησης: {x}, {y}
+	Ctrl+click on the picture to set the clone source.	Ctrl+κλικ στην εικόνα για να ορίσετε την πηγή κλωνοποίησης.
+	Delete Stroke	Διαγραφή πινελιάς
+	Erase	Σβήσιμο
+	Flow	Ροή
+	Hardness	Σκληρότητα
+	Mirror source	Κατοπτρισμός πηγής
+	No clone source: Ctrl+click on the picture.	Δεν υπάρχει πηγή κλωνοποίησης: Ctrl+κλικ στην εικόνα.
+	Opacity follows pressure	Η αδιαφάνεια ακολουθεί την πίεση
+	Paint on monitor	Ζωγραφική στην οθόνη
+	Paint this frame only	Ζωγραφική μόνο σε αυτό το καρέ
+	Sample earlier strokes	Δειγματοληψία και από προηγούμενες πινελιές
+	Show source under the pointer	Εμφάνιση της πηγής κάτω από τον δείκτη
+	Size follows pressure	Το μέγεθος ακολουθεί την πίεση
+	Source frame offset	Μετατόπιση καρέ πηγής
+	Source rotation	Περιστροφή πηγής
+	Source scale	Κλίμακα πηγής
+	Spacing	Απόσταση
+	Stroke {n}: {tool}	Πινελιά {n}: {tool}
+	Strokes	Πινελιές
+	The source is outside the picture: nothing is painted here.	Η πηγή είναι εκτός εικόνας: εδώ δεν ζωγραφίζεται τίποτα.
+	Tool	Εργαλείο
 # CFA4-CFA3-CREATIVE-001 1.0 F4: activity indicator
 	TRANSCRIPT	ΑΠΟΜΑΓΝΗΤΟΦΩΝΗΣΗ
 	GENERATING	ΔΗΜΙΟΥΡΓΙΑ
@@ -6702,6 +6734,12 @@ export.summary	Low	χαμηλή
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: απόκλιση ρολογιού {ppm} ppm, {ms} ms σε {minutes} λεπτά
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: η απόκλιση δεν είναι σταθερή (γύρω στα {times} s), γι' αυτό δεν διορθώνεται αυτόματα
 	Analyzing audio…	Ανάλυση ήχου…
+	unknown	άγνωστο
+	Free memory {free}, reserved {reserved}	Ελεύθερη μνήμη {free}, δεσμευμένη {reserved}
+	Processors reserved {reserved} of {budget}	Δεσμευμένοι επεξεργαστές {reserved} από {budget}
+	{gpu}: free VRAM {free}, reserved {reserved}	{gpu}: ελεύθερη VRAM {free}, δεσμευμένη {reserved}
+	Waiting for your decision	Αναμένει την απόφασή σας
+	External request: {who}	Εξωτερικό αίτημα: {who}
 	Insert the selected words at the playhead	Εισαγωγή των επιλεγμένων λέξεων στην κεφαλή αναπαραγωγής
 	Overwrite with the selected words at the playhead	Αντικατάσταση με τις επιλεγμένες λέξεις στην κεφαλή αναπαραγωγής
 	Show Source Transcript (Shift+Z)	Εμφάνιση μεταγραφής πηγής (Shift+Z)
@@ -6723,6 +6761,10 @@ export.summary	Low	χαμηλή
 	Track plane forward and apply	Παρακολούθηση επιπέδου προς τα εμπρός και εφαρμογή
 	Tracking {done}/{total}	Παρακολούθηση {done}/{total}
 	Plane applied	Το επίπεδο εφαρμόστηκε
+# CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
+	Detected by the kernel	Εντοπίστηκε από τον πυρήνα
+	Kernel driver	Πρόγραμμα οδήγησης πυρήνα
+	Reported by the hardware, not measured.	Αναφέρεται από το υλικό, δεν έχει μετρηθεί.
 	External source: {summary}	Εξωτερική πηγή: {summary}
 	{provider}, revision {revision}, {file}	{provider}, αναθεώρηση {revision}, {file}
 	{provider}, revision {revision}	{provider}, αναθεώρηση {revision}
@@ -6963,9 +7005,6 @@ export.summary	Low	χαμηλή
 	The levels must ascend.	Οι στάθμες πρέπει να είναι αύξουσες.
 	The monitoring LUT is no longer in the project.	Το LUT παρακολούθησης δεν υπάρχει πια στο έργο.
 # CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
-	Detected by the kernel	Εντοπίστηκε από τον πυρήνα
-	Kernel driver	Πρόγραμμα οδήγησης πυρήνα
-	Reported by the hardware, not measured.	Αναφέρεται από το υλικό, δεν έχει μετρηθεί.
 	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	Μια κρυπτογραφημένη σύνθεση Interop έχει τους υπότιτλους σε καθαρό κείμενο, επειδή οι υπότιτλοι Interop δεν μπορούν να κρυπτογραφηθούν (ISDCF Doc 14)
 	Note on Picture	Σημείωση στην εικόνα
 	Click or drag on the Program monitor	Κάντε κλικ ή σύρετε στην οθόνη προγράμματος
@@ -6996,6 +7035,15 @@ export.summary	Low	χαμηλή
 	Check error	Σφάλμα ελέγχου
 	The report was saved.	Η αναφορά αποθηκεύτηκε.
 	Bank {bank} of {banks}	Τράπεζα {bank} από {banks}
+	Show the timecode on the device display	Εμφάνιση του timecode στην οθόνη της συσκευής
+	This profile does not say how to show a timecode, so the switch has no effect.	Αυτό το προφίλ δεν ορίζει πώς εμφανίζεται το timecode, οπότε ο διακόπτης δεν έχει αποτέλεσμα.
+	The template must start with F0, end with F7 and contain exactly one TC marker.	Το πρότυπο πρέπει να αρχίζει με F0, να τελειώνει με F7 και να περιέχει ακριβώς έναν δείκτη TC.
+	Digits	Ψηφία
+	OSC remote control	Τηλεχειρισμός OSC
+	Allow other computers	Να επιτρέπονται άλλοι υπολογιστές
+	Allowed senders (one IP address per line)	Επιτρεπόμενοι αποστολείς (μία διεύθυνση IP ανά γραμμή)
+	Other computers can control CFA4 only from the addresses listed here. Leave it off unless you trust your network.	Άλλοι υπολογιστές μπορούν να ελέγχουν το CFA4 μόνο από τις διευθύνσεις της λίστας. Αφήστε το απενεργοποιημένο αν δεν εμπιστεύεστε το δίκτυό σας.
+	OSC on {address}: {messages} messages, {rejected} rejected, {malformed} malformed	OSC στο {address}: {messages} μηνύματα, {rejected} απορρίφθηκαν, {malformed} κατεστραμμένα
 	This codec cannot go into the chosen container.	Αυτός ο κωδικοποιητής δεν μπορεί να μπει στο επιλεγμένο κοντέινερ.
 	This container is not supported for copying.	Αυτό το κοντέινερ δεν υποστηρίζεται για αντιγραφή.
 	This cut point cannot be copied without re-encoding.	Αυτό το σημείο κοπής δεν μπορεί να αντιγραφεί χωρίς επανακωδικοποίηση.
@@ -7031,3 +7079,618 @@ export.summary	Low	χαμηλή
 	Get Camera	Λήψη κάμερας
 	Set Camera	Ορισμός κάμερας
 	Delete Camera	Διαγραφή κάμερας
+	Stopped with the engine	Διακόπηκε μαζί με τη μηχανή
+	No finished tasks yet.	Δεν υπάρχουν ακόμη ολοκληρωμένες εργασίες.
+	{n} unreadable records left out	Παραλείφθηκαν {n} μη αναγνώσιμες εγγραφές
+	Low priority	Χαμηλή προτεραιότητα
+	High priority	Υψηλή προτεραιότητα
+	Move earlier in the queue	Μετακίνηση νωρίτερα στην ουρά
+	Move later in the queue	Μετακίνηση αργότερα στην ουρά
+# CFA4-DIGITAL-DRAWING-001 D2: live pen test
+	Draw here with the pen to test it.	Σχεδιάστε εδώ με τη γραφίδα για δοκιμή.
+	Copy the report	Αντιγραφή της αναφοράς
+# CFA4-DIGITAL-DRAWING-001 D6: manual setup guide
+	Manual setup. CFA4 runs none of these commands.	Μη αυτόματη ρύθμιση. Το CFA4 δεν εκτελεί καμία από αυτές τις εντολές.
+	Install preview (not run)	Προεπισκόπηση εγκατάστασης (δεν εκτελείται)
+	Undo preview (not run)	Προεπισκόπηση αναίρεσης (δεν εκτελείται)
+	Ticked attributes are removed.	Τα επιλεγμένα χαρακτηριστικά αφαιρούνται.
+	Three-Way Color Corrector	Διορθωτής χρώματος τριών κατευθύνσεων
+	Tonal Range	Τονικό εύρος
+	Shadow Hue	Σκιές: Απόχρωση
+	Shadow Balance	Σκιές: Ισορροπία
+	Shadow Level	Σκιές: Στάθμη
+	Shadow Softness	Σκιές: Απαλότητα
+	Midtone Hue	Μεσαίοι τόνοι: Απόχρωση
+	Midtone Balance	Μεσαίοι τόνοι: Ισορροπία
+	Midtone Level	Μεσαίοι τόνοι: Στάθμη
+	Highlight Hue	Φωτεινές περιοχές: Απόχρωση
+	Highlight Balance	Φωτεινές περιοχές: Ισορροπία
+	Highlight Level	Φωτεινές περιοχές: Στάθμη
+	Highlight Softness	Φωτεινές περιοχές: Απαλότητα
+	Maintain Audio Pitch	Διατήρηση τονικού ύψους ήχου
+	Humanoid profile	Ανθρωποειδές προφίλ
+	Profile:	Προφίλ:
+	Technical animation check, not a medical or biomechanical assessment.	Τεχνικός έλεγχος κίνησης, όχι ιατρική ή εμβιομηχανική αξιολόγηση.
+	Facing:	Κατεύθυνση προς τα εμπρός:
+	Left/right length difference (%):	Διαφορά μήκους αριστερά/δεξιά (%):
+	Ignored bend (degrees):	Κάμψη που αγνοείται (μοίρες):
+	Bone roles:	Ρόλοι οστών:
+	RP 2046-2 Protected Aspect Ratios	RP 2046-2 Προστατευμένοι λόγοι διαστάσεων
+	Paint	Ζωγραφική
+	Add Paint Stroke	Προσθήκη πινελιάς
+	Remove Paint Stroke	Αφαίρεση πινελιάς
+	Change Paint Stroke	Αλλαγή πινελιάς
+	Clear Paint Strokes	Εκκαθάριση πινελιών
+	List Paint Strokes	Λίστα πινελιών
+	Camera controls…	Χειριστήρια κάμερας…
+	Camera controls	Χειριστήρια κάμερας
+	Reset to Defaults	Επαναφορά προεπιλογών
+	Restore when the camera is reconnected	Επαναφορά όταν η κάμερα συνδεθεί ξανά
+	This camera has no controls.	Αυτή η κάμερα δεν έχει χειριστήρια.
+	No camera found.	Δεν βρέθηκε κάμερα.
+	Remove the camera profile {name}?	Να αφαιρεθεί το προφίλ κάμερας {name};
+	Some values were not applied:	Ορισμένες τιμές δεν εφαρμόστηκαν:
+	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Οι κάμερες και οι κάρτες σύλληψης που αναφέρει το σύστημα, και οι συνδεδεμένες κάρτες καμερών. Το CFA4 δεν εγγράφει τίποτα εδώ.
+	Build Explainer Video	Δημιουργία επεξηγηματικού βίντεο
+	Update Explainer Video	Ενημέρωση επεξηγηματικού βίντεο
+	Cancel Explainer Video	Ακύρωση επεξηγηματικού βίντεο
+	Explainer Build	Δημιουργία επεξηγηματικού βίντεο
+	Explainer Update	Ενημέρωση επεξηγηματικού βίντεο
+	Explainer Script	Σενάριο επεξηγηματικού βίντεο
+	Update	Ενημέρωση
+	Build	Δημιουργία
+	Explainer video scenes: {count}	Σκηνές επεξηγηματικού βίντεο: {count}
+	Caption styles	Στυλ υπότιτλων
+	Line spacing	Διάστιχο
+	Margin	Περιθώριο
+	Outline	Περίγραμμα
+	Database setup	Ρύθμιση βάσης δεδομένων
+	Don't ask again	Να μη ρωτήσει ξανά
+	Install and set up	Εγκατάσταση και ρύθμιση
+	Not now	Όχι τώρα
+	Set up	Ρύθμιση
+	The task queue and the AI features need a PostgreSQL database, which is not installed on this computer. Editing, playback and saving work without it.	Η ουρά εργασιών και οι λειτουργίες AI χρειάζονται βάση δεδομένων PostgreSQL, η οποία δεν είναι εγκατεστημένη σε αυτόν τον υπολογιστή. Η επεξεργασία, η αναπαραγωγή και η αποθήκευση λειτουργούν και χωρίς αυτήν.
+	The task queue and the AI features need the CFA4 database cluster, which is not set up for you yet. Editing, playback and saving work without it.	Η ουρά εργασιών και οι λειτουργίες AI χρειάζονται το σύμπλεγμα βάσης δεδομένων του CFA4, το οποίο δεν έχει ρυθμιστεί ακόμη για εσάς. Η επεξεργασία, η αναπαραγωγή και η αποθήκευση λειτουργούν και χωρίς αυτό.
+	These commands run as administrator, only after you approve this plan and enter your password:	Αυτές οι εντολές εκτελούνται ως διαχειριστής, μόνο αφού εγκρίνετε αυτό το σχέδιο και πληκτρολογήσετε τον κωδικό σας:
+	PostgreSQL older than 18 is installed. CFA4 does not change or upgrade it, so the task queue and the AI features stay off. Editing is not affected.	Είναι εγκατεστημένη PostgreSQL παλαιότερη της έκδοσης 18. Το CFA4 δεν την αλλάζει ούτε την αναβαθμίζει, γι' αυτό η ουρά εργασιών και οι λειτουργίες AI παραμένουν απενεργοποιημένες. Η επεξεργασία δεν επηρεάζεται.
+	This caption track was changed by someone else after you loaded it. Your change was not applied.	Αυτό το κομμάτι υποτίτλων τροποποιήθηκε από κάποιον άλλον αφού το φορτώσατε. Η αλλαγή σας δεν εφαρμόστηκε.
+	Camera control is not available in this package.	Ο έλεγχος κάμερας δεν είναι διαθέσιμος σε αυτό το πακέτο.
+# CFA4-CREATIVE-AI-WORKFLOW-001: studios
+	The studio {name} could not be loaded: {error}	Δεν ήταν δυνατή η φόρτωση του στούντιο {name}: {error}
+	Audio Input	Είσοδος ήχου
+	Audio Output	Έξοδος ήχου
+# DCP validation: the KDM rules (CFA4-DCP-VALIDATION-001 20, DCP-32)
+	The KDM is well-formed and names a composition, a validity window and keys (ST 430-1 section 6.3)	Το KDM είναι σωστά δομημένο και ορίζει σύνθεση, περίοδο ισχύος και κλειδιά (ST 430-1 ενότητα 6.3)
+	The KDM signature verifies and covers both authenticated parts (ST 430-1 section 8, ST 430-3)	Η υπογραφή του KDM επαληθεύεται και καλύπτει και τα δύο πιστοποιημένα μέρη (ST 430-1 ενότητα 8, ST 430-3)
+	The KDM validity window contains the time of the check (ST 430-1 sections 6.3.7 and 6.3.8)	Η περίοδος ισχύος του KDM περιλαμβάνει τη στιγμή του ελέγχου (ST 430-1 ενότητες 6.3.7 και 6.3.8)
+	The KDM is for a composition of the package (ST 430-1 section 6.3.3)	Το KDM προορίζεται για σύνθεση του πακέτου (ST 430-1 ενότητα 6.3.3)
+	The KDM has a key for every encrypted track file of its composition (ST 430-1 section 6.3.9)	Το KDM έχει κλειδί για κάθε κρυπτογραφημένο αρχείο track της σύνθεσής του (ST 430-1 ενότητα 6.3.9)
+	The KDM recipient is the given target certificate (ST 430-1 section 6.3.2)	Ο παραλήπτης του KDM είναι το δοθέν πιστοποιητικό της συσκευής-στόχου (ST 430-1 ενότητα 6.3.2)
+	The KDM has no key its composition does not use (ST 430-1 section 6.3.9)	Το KDM δεν έχει κλειδί που η σύνθεσή του δεν χρησιμοποιεί (ST 430-1 ενότητα 6.3.9)
+	KDM Delivery	Παράδοση KDM
+	Layers are blended in linear light, so soft edges and half-transparent layers can differ from the drawing program. Import merged to match the file exactly.	Τα επίπεδα αναμειγνύονται σε γραμμικό φως, οπότε οι απαλές άκρες και τα ημιδιαφανή επίπεδα μπορεί να διαφέρουν από το πρόγραμμα σχεδίασης. Εισαγάγετε συγχωνευμένο για ακριβή αντιστοίχιση με το αρχείο.
+	The file stores no merged picture: it was built from the layers.	Το αρχείο δεν περιέχει συγχωνευμένη εικόνα: δημιουργήθηκε από τα επίπεδα.
+	16 bits per channel were reduced to 8.	Τα 16 bit ανά κανάλι μειώθηκαν σε 8.
+	Text came in as pixels and cannot be edited.	Το κείμενο εισήχθη ως εικονοστοιχεία και δεν μπορεί να επεξεργαστεί.
+	A smart object came in as its stored pixels.	Ένα έξυπνο αντικείμενο εισήχθη με τα αποθηκευμένα εικονοστοιχεία του.
+	Layer effects were left out.	Τα εφέ επιπέδου παραλείφθηκαν.
+	A vector mask was left out.	Μια διανυσματική μάσκα παραλείφθηκε.
+	An adjustment or fill layer was left out.	Ένα επίπεδο προσαρμογής ή γεμίσματος παραλείφθηκε.
+	Layer data that is not understood was skipped.	Μη αναγνωρίσιμα δεδομένα επιπέδου παραλείφθηκαν.
+	A clipping mask was applied to the layer's transparency; moving the layer moves it away from its base.	Μια μάσκα αποκοπής εφαρμόστηκε στη διαφάνεια του επιπέδου· η μετακίνηση του επιπέδου το απομακρύνει από τη βάση του.
+	Clipping to a group is not supported: the layer was imported unclipped.	Η αποκοπή σε ομάδα δεν υποστηρίζεται: το επίπεδο εισήχθη χωρίς αποκοπή.
+	The svg:plus mode was imported as Linear Dodge (Add), which only approximates it.	Η λειτουργία svg:plus εισήχθη ως Linear Dodge (Add), που απλώς την προσεγγίζει.
+	The blend mode is not supported and was imported as Normal.	Η λειτουργία ανάμειξης δεν υποστηρίζεται και εισήχθη ως Normal.
+	A pass-through group with less than full opacity can look different.	Μια διαπερατή ομάδα με λιγότερο από πλήρη αδιαφάνεια μπορεί να φαίνεται διαφορετική.
+	An empty layer was left out.	Ένα κενό επίπεδο παραλείφθηκε.
+	Music Score	Μουσική παρτιτούρα
+	New Score	Νέα παρτιτούρα
+	Add Track	Προσθήκη κομματιού
+	Remove Track	Αφαίρεση κομματιού
+	Piano Roll	Ρολό πιάνου
+	Sheet Music	Πεντάγραμμο
+	Quantize	Κβαντισμός
+	Transpose Up	Μεταφορά προς τα πάνω
+	Transpose Down	Μεταφορά προς τα κάτω
+	This sequence has no score.	Αυτή η ακολουθία δεν έχει παρτιτούρα.
+	MIDI and MusicXML files	Αρχεία MIDI και MusicXML
+	Use for AI tasks	Χρήση για εργασίες AI
+	This card drives the display, so a large AI task can make it stutter.	Αυτή η κάρτα οδηγεί την οθόνη, επομένως μια μεγάλη εργασία AI μπορεί να προκαλέσει κόμπιασμα.
+	CFA4 cannot tell whether this card drives a display, so it is treated as if it did.	Το CFA4 δεν μπορεί να διαπιστώσει αν αυτή η κάρτα οδηγεί οθόνη, επομένως τη χειρίζεται σαν να το κάνει.
+	CFA4 cannot read this card’s memory size or address, so it cannot be set for AI tasks.	Το CFA4 δεν μπορεί να διαβάσει το μέγεθος μνήμης ή τη διεύθυνση αυτής της κάρτας, επομένως δεν μπορεί να οριστεί για εργασίες AI.
+	CFA4 lists the GPUs and NPUs the system reports and changes nothing on the system; “Use for AI tasks” is a setting of CFA4 only. Every job also runs on the CPU when no accelerator can take it.	Το CFA4 απαριθμεί τις GPU και τις NPU που αναφέρει το σύστημα και δεν αλλάζει τίποτα στο σύστημα· η «Χρήση για εργασίες AI» είναι ρύθμιση μόνο του CFA4. Κάθε εργασία εκτελείται και στην CPU όταν κανένας επιταχυντής δεν μπορεί να την αναλάβει.
+	Automatic Switching…	Αυτόματη εναλλαγή…
+	Automatic Switching	Αυτόματη εναλλαγή
+	Separate microphones	Ξεχωριστά μικρόφωνα
+	Transcript speakers (less accurate)	Ομιλητές από τη μεταγραφή (λιγότερο ακριβές)
+	Wide camera:	Γενική κάμερα:
+	Shortest shot (s):	Συντομότερο πλάνο (δ):
+	Cut before speech (s):	Κοπή πριν από την ομιλία (δ):
+	Not a microphone	Δεν είναι μικρόφωνο
+	No camera	Χωρίς κάμερα
+	None (keep the shot)	Καμία (διατήρηση πλάνου)
+	The multi-camera source has no transcript with speakers.	Η πηγή πολλαπλών καμερών δεν έχει μεταγραφή με ομιλητές.
+	Starts on {camera}	Ξεκινά με {camera}
+	No cuts: nobody speaks long enough to switch.	Καμία κοπή: κανείς δεν μιλά αρκετή ώρα για εναλλαγή.
+	{n} cut(s)	{n} κοπές
+# AC-16 (CFA4-MAGNITUDE-RUNTIME-ADOPTION-001): translated runtime error sentences
+	The local inference runtime is not installed.	Το τοπικό περιβάλλον εκτέλεσης συμπερασμάτων δεν είναι εγκατεστημένο.
+	The local inference runtime is not running. Turn it on first.	Το τοπικό περιβάλλον εκτέλεσης συμπερασμάτων δεν εκτελείται. Ενεργοποιήστε το πρώτα.
+	Confirm the expert-use warning first.	Επιβεβαιώστε πρώτα την προειδοποίηση για χρήση από ειδικούς.
+	The inference engine did not answer or has stopped. Turn the runtime off and on again.	Η μηχανή συμπερασμάτων δεν απάντησε ή σταμάτησε. Απενεργοποιήστε και ενεργοποιήστε ξανά το περιβάλλον εκτέλεσης.
+	The runtime does not support this model or this engine version.	Το περιβάλλον εκτέλεσης δεν υποστηρίζει αυτό το μοντέλο ή αυτή την έκδοση της μηχανής.
+	The model files are missing or have changed. Check the model in the Model Manager.	Τα αρχεία του μοντέλου λείπουν ή έχουν αλλάξει. Ελέγξτε το μοντέλο στον Διαχειριστή μοντέλων.
+	The license of this model has not been accepted yet. Accept it in the Model Manager.	Η άδεια χρήσης αυτού του μοντέλου δεν έχει γίνει ακόμη αποδεκτή. Αποδεχτείτε την στον Διαχειριστή μοντέλων.
+	There is not enough memory, or the device is busy or unavailable. Try again later or choose a smaller model.	Δεν υπάρχει αρκετή μνήμη ή η συσκευή είναι απασχολημένη ή μη διαθέσιμη. Δοκιμάστε αργότερα ή επιλέξτε μικρότερο μοντέλο.
+	The security policy refused the request.	Η πολιτική ασφαλείας απέρριψε το αίτημα.
+	The runtime could not complete the request. The details are in the diagnostics export.	Το περιβάλλον εκτέλεσης δεν μπόρεσε να ολοκληρώσει το αίτημα. Οι λεπτομέρειες βρίσκονται στην εξαγωγή διαγνωστικών.
+	Arrow	Βέλος
+	Straight	Ευθεία
+	Elbow	Γωνιακή
+	Line Width	Πάχος γραμμής
+	Start Cap	Άκρο αρχής
+	End Cap	Άκρο τέλους
+	Route	Διαδρομή
+	New Arrow	Νέο βέλος
+	Connect Line	Σύνδεση γραμμής
+	Disconnect Line	Αποσύνδεση γραμμής
+# CFA4-HUMANIZER-001
+	Accept	Αποδοχή
+	Added: {kind} “{value}”	Προστέθηκε: {kind} «{value}»
+	Check rewrite	Έλεγχος αναδιατύπωσης
+	Formal and informal address are mixed	Αναμειγνύονται ο ενικός και ο πληθυντικός ευγενείας
+	Humanizer	Εξανθρωπισμός κειμένου
+	Long sentences: {words} words on average	Μεγάλες προτάσεις: κατά μέσο όρο {words} λέξεις
+	Missing or changed: {kind} “{value}”	Λείπει ή άλλαξε: {kind} «{value}»
+	No style hints	Δεν υπάρχουν υποδείξεις ύφους
+	Nothing protected changed	Δεν άλλαξε τίποτα προστατευμένο
+	Number	Αριθμός
+	Original	Πρωτότυπο
+	Pasted text	Επικολλημένο κείμενο
+	Protected content	Προστατευμένο περιεχόμενο
+	Quotation	Παράθεμα
+	Rewrite	Αναδιατύπωση
+	Rewrite applied	Η αναδιατύπωση εφαρμόστηκε
+	Stock phrase: “{phrase}”	Τετριμμένη φράση: «{phrase}»
+	Style hints	Υποδείξεις ύφους
+	Term	Όρος
+	Text to Speech script	Σενάριο εκφώνησης από κείμενο
+	Tidy up	Τακτοποίηση
+	{count} sentences start with “{word}”	{count} προτάσεις αρχίζουν με «{word}»
+	Blocked: not permitted	Αποκλεισμένο: δεν επιτρέπεται
+	Blocked: worker missing	Αποκλεισμένο: λείπει η διεργασία εργασίας
+	Compress	Συμπίεση
+	Compression job {job} started	Η εργασία συμπίεσης {job} ξεκίνησε
+	GPU features, comma separated	Λειτουργίες GPU, χωρισμένες με κόμμα
+	Manifest file	Αρχείο μανιφέστου
+	Missing GPU features: {features}	Λείπουν λειτουργίες GPU: {features}
+	Not valid: {count} problems	Μη έγκυρο: {count} προβλήματα
+	Other	Άλλο
+	Scratch directory	Φάκελος εργασίας
+	Source files, comma separated	Αρχεία πηγής, χωρισμένα με κόμμα
+	Store directory	Φάκελος αποθήκευσης
+	Supported	Υποστηρίζεται
+	Supported with limitations	Υποστηρίζεται με περιορισμούς
+	Template manifest	Μανιφέστο προτύπου
+	Texture Compression…	Συμπίεση υφών…
+	Valid: {files} files checked	Έγκυρο: ελέγχθηκαν {files} αρχεία
+	H.266/VVC software encoding (VVenC)	Κωδικοποίηση H.266/VVC με λογισμικό (VVenC)
+	Import notes	Σημειώσεις εισαγωγής
+	Export notes	Σημειώσεις εξαγωγής
+	Caption files	Αρχεία υποτίτλων
+	No camera parallax: using the Subspace Warp	Καμία παράλλαξη κάμερας: χρησιμοποιείται το Subspace Warp
+	No camera pose found: using the Subspace Warp	Δεν βρέθηκε θέση κάμερας: χρησιμοποιείται το Subspace Warp
+	Shows the 3-D Camera effect that was rendered last.	Εμφανίζει το τελευταίο εφέ κάμερας 3D που αποδόθηκε.
+	Do not change	Χωρίς αλλαγή
+# CFA4-DCP-VALIDATION-001 DCP-33 (KDM in the Qt panel)
+	KDM…	KDM…
+	Target certificate…	Πιστοποιητικό στόχου…
+	Choose the KDM files	Επιλέξτε τα αρχεία KDM
+	KDM files (*.xml);;All files (*)	Αρχεία KDM (*.xml);;Όλα τα αρχεία (*)
+	Choose the target device certificate	Επιλέξτε το πιστοποιητικό της συσκευής-στόχου
+	Certificates (*.pem *.crt *.cer *.der);;All files (*)	Πιστοποιητικά (*.pem *.crt *.cer *.der);;Όλα τα αρχεία (*)
+	No KDM selected	Δεν επιλέχθηκε KDM
+	KDM files: {n}	Αρχεία KDM: {n}
+	Target certificate: {name}	Πιστοποιητικό στόχου: {name}
+	KDM checks	Έλεγχοι KDM
+	All KDMs	Όλα τα KDM
+	Choose Instrument…	Όργανο…
+	Built-in synthesizer	Ενσωματωμένος συνθεσάιζερ
+	Preset number	Αριθμός προρύθμισης
+	Render Audio…	Απόδοση ήχου…
+	Export PDF…	Εξαγωγή PDF…
+	Instrument files	Αρχεία οργάνων
+	Find Plugins	Εύρεση προσθέτων
+	Load Preset…	Φόρτωση προεπιλογής…
+	Looking for plugins…	Αναζήτηση προσθέτων…
+	No instrument plugin found.	Δεν βρέθηκε πρόσθετο οργάνου.
+	Choose a plugin…	Επιλέξτε πρόσθετο…
+	Preset files	Αρχεία προεπιλογών
+	PDF saved: {path}	Το PDF αποθηκεύτηκε: {path}
+	Could not write the PDF file.	Δεν ήταν δυνατή η εγγραφή του αρχείου PDF.
+	Time (s)	Χρόνος (s)
+	Musical Note	Μουσική νότα
+	Key Velocity	Ένταση κρούσης
+	Controller	Ελεγκτής
+	Pitch Bend	Κάμψη τόνου
+	Aftertouch	Πίεση μετά την κρούση
+	Controller number	Αριθμός ελεγκτή
+	Delete Event	Διαγραφή συμβάντος
+	Humanize	Εξανθρωπισμός
+	Event List	Λίστα συμβάντων
+	Record MIDI	Εγγραφή MIDI
+	Stop Recording	Διακοπή εγγραφής
+	Bar number	Αριθμός μέτρου
+	Beat number	Αριθμός χτύπου
+	Add at Playhead	Προσθήκη στην κεφαλή αναπαραγωγής
+	Move to Playhead	Μετακίνηση στην κεφαλή αναπαραγωγής
+	Remove Hit Point	Αφαίρεση σημείου συγχρονισμού
+	Align Tempo	Ευθυγράμμιση ρυθμού
+	Bar {bar}, beat {beat}: {seconds} s	Μέτρο {bar}, χτύπος {beat}: {seconds} s
+	Explainers	Επεξηγηματικά
+	Explainer – Process	Επεξήγηση – διαδικασία
+	Explainer – Comparison	Επεξήγηση – σύγκριση
+	Explainer – Timeline	Επεξήγηση – χρονολόγιο
+	Explainer – Big Number	Επεξήγηση – μεγάλος αριθμός
+	Explainer – List	Επεξήγηση – λίστα
+	Explainer – Architecture	Επεξήγηση – αρχιτεκτονική
+	Three to six steps joined by arrows.	Τρία έως έξι βήματα που ενώνονται με βέλη.
+	Two sides with a heading and three points each.	Δύο πλευρές με επικεφαλίδα και τρία σημεία η καθεμία.
+	Up to five dated events down a line.	Έως πέντε χρονολογημένα γεγονότα πάνω σε μια γραμμή.
+	A large figure with a heading and an explanation.	Ένας μεγάλος αριθμός με επικεφαλίδα και εξήγηση.
+	Up to five points that can appear one by one.	Έως πέντε σημεία που μπορούν να εμφανίζονται ένα ένα.
+	Four boxes joined by connectors that follow them.	Τέσσερα πλαίσια με συνδέσμους που τα ακολουθούν.
+	Step {n}	Βήμα {n}
+	Show Step {n}	Εμφάνιση βήματος {n}
+	Event {n}	Γεγονός {n}
+	Show Event {n}	Εμφάνιση γεγονότος {n}
+	Point {n}	Σημείο {n}
+	Show Point {n}	Εμφάνιση σημείου {n}
+	Box {n}	Πλαίσιο {n}
+	Show Box {n}	Εμφάνιση πλαισίου {n}
+	Left Heading	Αριστερή επικεφαλίδα
+	Right Heading	Δεξιά επικεφαλίδα
+	Left Point {n}	Αριστερό σημείο {n}
+	Right Point {n}	Δεξί σημείο {n}
+	Number Color	Χρώμα αριθμού
+	Caption	Λεζάντα
+	Import layered image	Εισαγωγή εικόνας με επίπεδα
+	{name} has several layers. How should it be imported?	Το {name} έχει πολλά επίπεδα. Πώς να εισαχθεί;
+	As layers	Ως επίπεδα
+	Spatial Analysis	Χωρική ανάλυση
+	Objects	Αντικείμενα
+	Motion and Events	Κίνηση και συμβάντα
+	Object Boxes	Πλαίσια αντικειμένων
+	There are no tracked objects in this project.	Δεν υπάρχουν παρακολουθούμενα αντικείμενα σε αυτό το έργο.
+	No class	Χωρίς κλάση
+	Zones	Ζώνες
+	Draw Zone	Σχεδίαση ζώνης
+	Draw Line	Σχεδίαση γραμμής
+	Click the corners on the Program monitor. Enter closes the zone, Esc cancels.	Κάντε κλικ στις γωνίες στην οθόνη προγράμματος. Το Enter κλείνει τη ζώνη, το Esc ακυρώνει.
+	Click the two ends on the Program monitor. Esc cancels.	Κάντε κλικ στα δύο άκρα στην οθόνη προγράμματος. Το Esc ακυρώνει.
+	Shortest stay that is listed	Η συντομότερη παραμονή που εμφανίζεται
+	Enters	Εισέρχεται
+	Leaves	Εξέρχεται
+	Stays	Παραμένει
+	Crosses	Διασχίζει
+	The sequence changed since this analysis. Analyze again.	Η ακολουθία άλλαξε μετά από αυτή την ανάλυση. Αναλύστε ξανά.
+	Set Zone	Ορισμός ζώνης
+	Remove Zone	Αφαίρεση ζώνης
+	List Zones	Λίστα ζωνών
+	Set Spatial Overlay	Ορισμός χωρικής επικάλυψης
+	Add Zone	Προσθήκη ζώνης
+	Change Zone	Αλλαγή ζώνης
+	DVD titles	Τίτλοι DVD
+	Tick the sequences to write as further titles of the DVD	Επιλέξτε τις ακολουθίες που θα γραφτούν ως επιπλέον τίτλοι του DVD
+	HDR Vivid Analysis…	Ανάλυση HDR Vivid…
+	HDR Vivid Analysis	Ανάλυση HDR Vivid
+	Sidecar file:	Συνοδευτικό αρχείο:
+	Frames to average:	Καρέ για μέσο όρο:
+	An HDR picture track file and its composition signal HDR the same way (DCI HDR Addendum 1.2.2 section 7.2)	Ένα αρχείο εικόνας HDR και η σύνθεσή του σηματοδοτούν το HDR με τον ίδιο τρόπο (DCI HDR Addendum 1.2.2, ενότητα 7.2)
+	An HDR picture keeps the edit rates, size and codestream sizes of the DCI HDR Addendum 1.2.2 (tables 2, 3 and 5)	Μια εικόνα HDR τηρεί τους ρυθμούς καρέ, το μέγεθος και τα μεγέθη ροών κώδικα του DCI HDR Addendum 1.2.2 (πίνακες 2, 3 και 5)
+	A P-HFR picture track file (ISDCF 2012) is recognised and its rates are checked; it is not written	Ένα αρχείο εικόνας P-HFR (ISDCF 2012) αναγνωρίζεται και οι ρυθμοί του ελέγχονται· δεν γράφεται
+	Relations	Σχέσεις
+	Trajectories	Τροχιές
+	Appears	Εμφανίζεται
+	Disappears	Εξαφανίζεται
+	Stops	Σταματά
+	Gets closer to	Πλησιάζει προς
+	Stands still	Στέκεται ακίνητο
+	Moves steadily	Κινείται σταθερά
+	Speeds up	Επιταχύνει
+	Slows down	Επιβραδύνει
+	Turns	Στρίβει
+	Left of	Αριστερά από
+	Right of	Δεξιά από
+	Overlaps	Επικαλύπτει
+	Moves away from	Απομακρύνεται από
+	Add Markers	Προσθήκη δεικτών
+	These may be the same object, hidden for a while:	Ίσως είναι το ίδιο αντικείμενο που ήταν κρυμμένο για λίγο:
+	Join Objects	Ένωση αντικειμένων
+	Motion on the picture: the movement of the camera is included.	Κίνηση στην εικόνα: περιλαμβάνεται και η κίνηση της κάμερας.
+	Too many objects to compare with each other. Analyze fewer at once.	Πάρα πολλά αντικείμενα για σύγκριση. Αναλύστε λιγότερα κάθε φορά.
+	Analyze the tracked objects to see results here.	Αναλύστε τα παρακολουθούμενα αντικείμενα για να δείτε εδώ αποτελέσματα.
+	Nothing was found.	Δεν βρέθηκε τίποτα.
+	{shown} of {total} results	{shown} από {total} αποτελέσματα
+	Analyze Tracked Objects	Ανάλυση παρακολουθούμενων αντικειμένων
+	Spatial Analysis Results	Αποτελέσματα χωρικής ανάλυσης
+	Apply Spatial Findings	Εφαρμογή χωρικών αποτελεσμάτων
+	Add Spatial Markers	Προσθήκη χωρικών δεικτών
+# VVC-07d: the restricted codecs package in Settings ▸ Media Backends (CFA4-VVC-PLAN-001, 14.1)
+	H.266/VVC decoding (VVdeC)	Αποκωδικοποίηση H.266/VVC (VVdeC)
+	H.266/VVC decoding (separate process)	Αποκωδικοποίηση H.266/VVC (ξεχωριστή διεργασία)
+	The installed restricted codecs package ({extras}) does not match CFA4 ({base}). Update both together: {command}	Το εγκατεστημένο πακέτο περιορισμένων codecs ({extras}) δεν ταιριάζει με το CFA4 ({base}). Ενημερώστε και τα δύο μαζί: {command}
+	Narration script	Κείμενο αφήγησης
+	Plan delivery	Σχεδίαση εκφοράς
+	Phrase	Φράση
+	Length scale	Συντελεστής διάρκειας
+	Pause in milliseconds	Παύση (ms)
+	Pronunciations, one per line: written = spoken	Προφορές, μία ανά γραμμή: γραπτό = προφορικό
+	Target length (seconds)	Διάρκεια-στόχος (δευτερόλεπτα)
+	Fit length	Προσαρμογή διάρκειας
+	Save take	Αποθήκευση λήψης
+	Send to Text to Speech	Αποστολή στο Κείμενο σε ομιλία
+	The length fits	Η διάρκεια ταιριάζει
+	Tempo adjusted to the length	Ο ρυθμός προσαρμόστηκε στη διάρκεια
+	A shorter text is needed	Χρειάζεται συντομότερο κείμενο
+	A longer text is needed	Χρειάζεται μεγαλύτερο κείμενο
+	Length scale and pause must be numbers	Ο συντελεστής διάρκειας και η παύση πρέπει να είναι αριθμοί
+	{verdict}: {seconds} seconds	{verdict}: {seconds} s
+	Saved take {n}	Λήψη {n}
+	Sign language video is on channel 15 with the SLVS label, a valid block header and the Sign Language Video metadata of the composition (RDD 52 section 10.3.3 and Annex A, ISDCF Doc 13)	Το βίντεο νοηματικής γλώσσας βρίσκεται στο κανάλι 15 με την ετικέτα SLVS, έγκυρη κεφαλίδα μπλοκ και τα μεταδεδομένα Sign Language Video της σύνθεσης (RDD 52 ενότητα 10.3.3 και παράρτημα A, ISDCF Doc 13)
+	3D Reconstruction	Τρισδιάστατη ανακατασκευή
+	Check Dataset…	Έλεγχος συνόλου δεδομένων…
+	Choose the folder of a COLMAP dataset.	Επιλέξτε τον φάκελο ενός συνόλου δεδομένων COLMAP.
+	Starting a reconstruction is not available yet.	Η έναρξη ανακατασκευής δεν είναι ακόμη διαθέσιμη.
+	Import Result…	Εισαγωγή αποτελέσματος…
+	There are no reconstructions in this project.	Δεν υπάρχουν ανακατασκευές σε αυτό το έργο.
+	There is no 3D preview yet.	Δεν υπάρχει ακόμη τρισδιάστατη προεπισκόπηση.
+	COLMAP dataset folder	Φάκελος συνόλου δεδομένων COLMAP
+	Reconstruction result folder	Φάκελος αποτελέσματος ανακατασκευής
+	{images} images, {cameras} cameras, {points} points	{images} εικόνες, {cameras} κάμερες, {points} σημεία
+	Expected time: not measured	Αναμενόμενος χρόνος: δεν έχει μετρηθεί
+	Gaussian points: {n}	Σημεία Gauss: {n}
+	Files are missing	Λείπουν αρχεία
+	The size of the scene is not known.	Το μέγεθος της σκηνής δεν είναι γνωστό.
+	Check Reconstruction Dataset	Έλεγχος συνόλου δεδομένων ανακατασκευής
+	Import Reconstruction	Εισαγωγή ανακατασκευής
+	List Reconstructions	Λίστα ανακατασκευών
+# CFA4-FFMPEG-9.1-001 P7 (R15): the texts of the launcher entries, the software-centre metadata and the polkit prompt (packaging/linux/l10n_entries.py)
+	Video Editor	Επεξεργασία βίντεο
+	Linux video editor under development	Πρόγραμμα επεξεργασίας βίντεο για Linux υπό ανάπτυξη
+	video;editor;film;timeline;color;grading;nle;	βίντεο;επεξεργασία;ταινία;χρονοδιάγραμμα;χρώμα;διόρθωση;nle;
+	short;vertical;reels;shorts;tiktok;clip;video;	σύντομο;κάθετο;reels;shorts;tiktok;κλιπ;βίντεο;
+	video;video editor;timeline;color grading;nle;	βίντεο;επεξεργασία βίντεο;χρονοδιάγραμμα;διόρθωση χρώματος;nle;
+	CFA4 is a native video editor under development for Ubuntu 26.04 on AMD64 systems. It provides a timeline editing interface, local media import and export, and tools for working with picture and sound. The application is developed separately from its upstream parent, and this development build is not yet approved for general release.	Το CFA4 είναι ένα εγγενές πρόγραμμα επεξεργασίας βίντεο υπό ανάπτυξη για το Ubuntu 26.04 σε συστήματα AMD64. Παρέχει διεπαφή montage με χρονοδιάγραμμα, τοπική εισαγωγή και εξαγωγή πολυμέσων και εργαλεία για εικόνα και ήχο. Η εφαρμογή αναπτύσσεται ξεχωριστά από το αρχικό της έργο και αυτή η έκδοση ανάπτυξης δεν έχει ακόμη εγκριθεί για γενική κυκλοφορία.
+	Change system settings for CFA4 (GPU access, VA-API drivers, the udev rule of control surface decks, optional encrypted secret vault, the PostgreSQL server of the task queue and the AI features)	Αλλαγή των ρυθμίσεων συστήματος για το CFA4 (πρόσβαση στη GPU, προγράμματα οδήγησης VA-API, ο κανόνας udev των πάνελ ελέγχου, προαιρετικό κρυπτογραφημένο χρηματοκιβώτιο μυστικών, ο διακομιστής PostgreSQL της ουράς εργασιών και οι λειτουργίες τεχνητής νοημοσύνης)
+	CFA4 needs your password to apply the change you approved	Το CFA4 χρειάζεται τον κωδικό πρόσβασής σας για να εφαρμόσει την αλλαγή που εγκρίνατε
+	CFA4 Quick Clip	CFA4 Γρήγορο κλιπ
+# CFA4-VFX-001 E5a: particle air resistance (machine translation, not reviewed by a native speaker)
+	Air Resistance	Αντίσταση αέρα
+	Check narration	Έλεγχος αφήγησης
+	The sequence has no narration clips	Η ακολουθία δεν έχει κλιπ αφήγησης
+	Narration {n}	Αφήγηση {n}
+	Partly	Εν μέρει
+	Differs	Διαφέρει
+	Cannot be checked	Δεν μπορεί να ελεγχθεί
+	Captions and speech	Υπότιτλοι και ομιλία
+	Speech length	Διάρκεια ομιλίας
+	Protected content in the audio	Προστατευμένο περιεχόμενο στον ήχο
+	Character voice	Φωνή χαρακτήρα
+	Audio and picture offset	Απόκλιση ήχου και εικόνας
+	The voice gave no word times	Η φωνή δεν έδωσε χρόνους λέξεων
+	There are no captions over the narration	Δεν υπάρχουν υπότιτλοι πάνω από την αφήγηση
+	The captions and the speech say different words	Οι υπότιτλοι και η ομιλία λένε διαφορετικές λέξεις
+	A caption starts more than 200 ms from its speech	Ένας υπότιτλος ξεκινά πάνω από 200 ms μακριά από την ομιλία του
+	The captions follow the speech	Οι υπότιτλοι ακολουθούν την ομιλία
+	The speech is within 5% of the target length	Η ομιλία απέχει έως 5% από τη διάρκεια-στόχο
+	The speech misses the target length by more than 5%	Η ομιλία απέχει πάνω από 5% από τη διάρκεια-στόχο
+	No target length was given	Δεν δόθηκε διάρκεια-στόχος
+	The narration audio has no transcript	Ο ήχος της αφήγησης δεν έχει απομαγνητοφώνηση
+	Some protected content was not recognised in the audio	Μέρος του προστατευμένου περιεχομένου δεν αναγνωρίστηκε στον ήχο
+	The protected content is recognised in the audio	Το προστατευμένο περιεχόμενο αναγνωρίζεται στον ήχο
+	There are no character voice profiles	Δεν υπάρχουν φωνητικά προφίλ χαρακτήρων
+	Audio and picture offset needs a person to review it	Την απόκλιση ήχου και εικόνας πρέπει να την ελέγξει άνθρωπος
+	Explanation	Εξήγηση
+
+# CFA4-THREEJS-PLAN-001 G2: scene3d command labels
+	3D Scene Snapshot	Στιγμιότυπο σκηνής 3D
+	Evaluate 3D Scene	Αξιολόγηση σκηνής 3D
+	Set Virtual Camera	Ορισμός εικονικής κάμερας
+	Remove Virtual Camera	Αφαίρεση εικονικής κάμερας
+	Set 3D Light	Ορισμός φωτός 3D
+	Remove 3D Light	Αφαίρεση φωτός 3D
+	Set 3D Scene Node	Ορισμός κόμβου σκηνής 3D
+	Remove 3D Scene Node	Αφαίρεση κόμβου σκηνής 3D
+	Add 3D Animation Track	Προσθήκη κομματιού κίνησης 3D
+	Set 3D Keyframe	Ορισμός καρέ-κλειδιού 3D
+	Remove 3D Keyframe	Αφαίρεση καρέ-κλειδιού 3D
+	Set 3D Viewport State	Ορισμός κατάστασης προβολής 3D
+	Set 3D Selection	Ορισμός επιλογής 3D
+# CFA4-VFX-001 E5b: particle floor collision (machine translation, not reviewed by a native speaker)
+	Collide with Floor	Σύγκρουση με το δάπεδο
+	Floor Position	Θέση δαπέδου
+	Bounciness	Ελαστικότητα
+	Friction	Τριβή
+	This camera has no permanent identifier; its device number can change.	Αυτή η κάμερα δεν έχει μόνιμο αναγνωριστικό· ο αριθμός συσκευής μπορεί να αλλάξει.
+# CFA4-VFX-001 E9: Minimax effect (machine translation, not reviewed by a native speaker)
+	Minimax	Minimax
+	Minimum then Maximum	Ελάχιστο και μετά μέγιστο
+	Maximum then Minimum	Μέγιστο και μετά ελάχιστο
+	Color and Alpha	Χρώμα και άλφα
+	Picture (lip sync)	Εικόνα (συγχρονισμός χειλιών)
+	Lip sync is not available yet	Ο συγχρονισμός χειλιών δεν είναι ακόμη διαθέσιμος
+	AI service: compute capability {version}	Υπηρεσία ΤΝ: υπολογιστική ικανότητα {version}
+	Activate Skill	Ενεργοποίηση skill
+	Deactivate Skill	Απενεργοποίηση skill
+	Delete Skill	Διαγραφή skill
+	Evaluate Skill Gate	Αξιολόγηση πύλης ποιότητας του skill
+	Import Skill…	Εισαγωγή skill…
+	Install Skill into Harness	Εγκατάσταση skill στο harness
+	Uninstall Skill from Harness	Κατάργηση skill από το harness
+	List Skills	Λίστα skill
+	Quarantine Skill	Καραντίνα skill
+	Release Skill from Quarantine	Αποδέσμευση skill από την καραντίνα
+	Scan Skill for Security Issues	Έλεγχος ασφάλειας του skill
+	Skill Report	Αναφορά skill
+	Skill State	Κατάσταση δεξιότητας
+	Validate Skill	Επικύρωση skill
+	Quarantined	Σε καραντίνα
+skills.error	AUDIT_UNAVAILABLE	Το αρχείο καταγραφής ελέγχου δεν είναι εγγράψιμο, οπότε η ενέργεια δεν μπορεί να εκτελεστεί.
+skills.error	SCANNER_MISSING	Ο σαρωτής ασφαλείας δεν είναι εγκατεστημένος· η σάρωση δεν εκτελέστηκε.
+skills.error	SKILLQA_BAD_ARGUMENTS	Μη έγκυρες παράμετροι.
+skills.error	SKILLQA_INTERNAL	Εσωτερικό σφάλμα στον έλεγχο του skill.
+skills.error	SKILLQA_OUTPUT_INVALID	Η έξοδος του ελέγχου του skill δεν είναι έγκυρη και δεν γίνεται δεκτή.
+skills.error	SKILLQA_POLICY_INVALID	Το αρχείο κανόνων της πύλης ποιότητας δεν είναι έγκυρο.
+skills.error	SKILLQA_REVIEW_INVALID	Το πιστοποιητικό ανασκόπησης δεν είναι έγκυρο.
+skills.error	SKILLQA_TIMEOUT	Ο έλεγχος του skill υπερέβη το χρονικό όριο.
+skills.error	SKILL_AMBIGUOUS_ID	Το αναγνωριστικό ταιριάζει σε πολλά skill· δώστε περισσότερα από αυτό.
+skills.error	SKILL_BAD_TRANSITION	Αυτή η ενέργεια δεν επιτρέπεται από την τρέχουσα κατάσταση.
+skills.error	SKILL_BLOCKED	Η πύλη ποιότητας απέκλεισε το skill· δεν μπορεί να ενεργοποιηθεί.
+skills.error	SKILL_CONFIRM_REQUIRED	Η ενέργεια απαιτεί ρητή επιβεβαίωση.
+skills.error	SKILL_INVALID_ARCHIVE	Το πακέτο του skill δεν είναι έγκυρο ή δεν είναι αναγνώσιμο.
+skills.error	SKILL_IO_ERROR	Η λειτουργία αρχείου απέτυχε κατά τη διαχείριση του skill.
+skills.error	SKILL_LIMIT_EXCEEDED	Το skill υπερβαίνει το επιτρεπόμενο μέγεθος ή αριθμό αρχείων.
+skills.error	SKILL_NOT_FOUND	Το skill δεν βρέθηκε.
+skills.error	SKILL_PATH_ESCAPE	Το skill θα έβγαινε από τον δικό του κατάλογο (απαγορευμένη διαδρομή ή συμβολικός σύνδεσμος).
+skills.error	SKILL_UNKNOWN_ID	Δεν υπάρχει skill με αυτό το αναγνωριστικό στο μητρώο.
+	Files	Αρχεία
+	Validated	Επικυρώθηκε
+	Reviewed	Ελέγχθηκε
+	Review queue	Ουρά ελέγχου
+	Released	Αποδεσμεύτηκε
+	Skill Manager	Διαχείριση skill
+	Import File…	Εισαγωγή αρχείου…
+	Import Folder…	Εισαγωγή φακέλου…
+	Finding	Εύρημα
+	Harness	Harness
+	Uninstall…	Απεγκατάσταση…
+	Installs	Εγκαταστάσεις
+	Scan	Σάρωση
+	Evaluate gate	Αξιολόγηση πύλης ποιότητας
+	Deactivate	Απενεργοποίηση
+	Quarantine…	Καραντίνα…
+	Activate…	Ενεργοποίηση…
+	Release…	Αποδέσμευση…
+	Release this skill from quarantine?	Να αποδεσμευτεί αυτό το skill από την καραντίνα;
+	Delete this skill and its reports? This cannot be undone.	Να διαγραφεί αυτό το skill και οι αναφορές του; Η ενέργεια δεν αναιρείται.
+	Working…	Εκτελείται…
+	No skills. Import a skill file or folder.	Δεν υπάρχουν skill. Εισαγάγετε αρχείο ή φάκελο skill.
+	The report shows the skill as it was when the report was made; evaluating the gate makes a new one.	Η αναφορά δείχνει το skill όπως ήταν όταν δημιουργήθηκε· η αξιολόγηση της πύλης δημιουργεί νέα.
+	Changes since the previous version:	Αλλαγές από την προηγούμενη έκδοση:
+	Allowed tools	Επιτρεπόμενα εργαλεία
+	Reason for quarantine:	Λόγος καραντίνας:
+	The gate did not pass. Give the reason for overriding it:	Η πύλη δεν πέρασε. Δώστε τον λόγο της παράκαμψης:
+	Activate this skill?	Να ενεργοποιηθεί αυτό το skill;
+	User folder	Φάκελος χρήστη
+	Project folder	Φάκελος έργου
+	Install for Claude Code into:	Εγκατάσταση για το Claude Code σε:
+	Skill Manager…	Διαχείριση skill…
+skills.error	INSTALL_NOT_APPROVED	Το skill δεν πέρασε την πύλη ποιότητας και δεν μπορεί να εγκατασταθεί.
+skills.error	INSTALL_TARGET_UNSUPPORTED	Αυτό το harness δεν έχει δοκιμασμένη διαδρομή εγκατάστασης· υποστηρίζεται μόνο ο φάκελος skill του Claude Code.
+skills.error	INSTALL_EXISTS	Υπάρχει ήδη εγκατεστημένο skill με αυτό το όνομα· αντικαθίσταται μόνο με ρητό αίτημα.
+skills.error	INSTALL_PATH_ESCAPE	Ο προορισμός θα έβγαινε από τον επιτρεπόμενο φάκελο skill.
+skills.error	INSTALL_HASH_MISMATCH	Το περιεχόμενο διαφέρει από την ελεγμένη κατάσταση, η ενέργεια διακόπηκε.
+skills.error	UNINSTALL_NOT_OURS	Το CFA4 δεν εγκατέστησε αυτό το skill, γι’ αυτό δεν το αφαιρεί.
+skills.error	SKILL_INSTALL_LEFT_BEHIND	Έμεινε εγκατεστημένο αντίγραφο επειδή άλλαξε ή δεν μπορεί να αφαιρεθεί. Ελέγξτε το χειροκίνητα.
+skills.error	SKILL_STILL_INSTALLED	Το skill είναι ακόμη εγκατεστημένο και δεν διαγράφεται. Πρώτα απεγκαταστήστε, απενεργοποιήστε ή βάλτε σε καραντίνα.
+skills.install	Dry run: would install the skill {name} into {target} ({count} files, {bytes} bytes). Nothing was written.	Δοκιμή: το skill {name} θα εγκαθίστατο στο {target} ({count} αρχεία, {bytes} byte). Δεν γράφτηκε τίποτα.
+skills.install	Dry run: a skill already exists at {target}; it is replaced only on explicit request.	Δοκιμή: υπάρχει ήδη skill στο {target}· αντικαθίσταται μόνο με ρητό αίτημα.
+skills.install	Install the skill {name} into {target}?	Εγκατάσταση του skill {name} στο {target};
+skills.install	Installed the skill {name} into {target}.	Το skill {name} εγκαταστάθηκε στο {target}.
+skills.install	Dry run: would remove the skill {name} from {target}. Nothing was written.	Δοκιμή: το skill {name} θα αφαιρούνταν από το {target}. Δεν γράφτηκε τίποτα.
+skills.install	Remove the skill {name} from {target}?	Αφαίρεση του skill {name} από το {target};
+skills.install	Removed the skill {name} from {target}.	Το skill {name} αφαιρέθηκε από το {target}.
+	Coverage	Κάλυψη
+	Exact name	Ακριβές όνομα
+	New executables	Νέα εκτελέσιμα
+	Origin	Προέλευση
+	Policy version	Έκδοση πολιτικής
+	Quality gate	Πύλη ποιότητας
+# CFA4-BUI-ADAPTATION-001 N2: number field menu (machine translation, not reviewed by a native speaker)
+	Edit Value	Επεξεργασία τιμής
+	Steps waiting for approval: {steps}	Βήματα που περιμένουν έγκριση: {steps}
+	Local AI Servers	Τοπικοί διακομιστές ΤΝ
+	Mark a server only if it runs its models on this computer. CFA4 cannot check this, and text you send to it goes there.	Επισημάνετε έναν διακομιστή μόνο αν εκτελεί τα μοντέλα του σε αυτόν τον υπολογιστή. Το CFA4 δεν μπορεί να το ελέγξει, και το κείμενο που του στέλνετε πηγαίνει εκεί.
+	Models: {list}	Μοντέλα: {list}
+	No local server found.	Δεν βρέθηκε τοπικός διακομιστής.
+	Only an address on this computer is accepted, for example http://127.0.0.1:11434	Γίνεται δεκτή μόνο διεύθυνση σε αυτόν τον υπολογιστή, για παράδειγμα http://127.0.0.1:11434
+	Runs on this computer	Εκτελείται σε αυτόν τον υπολογιστή
+	Search for Local Servers	Αναζήτηση τοπικών διακομιστών
+	Show Models	Εμφάνιση μοντέλων
+	The program that talks to AI servers is not installed.	Το πρόγραμμα που επικοινωνεί με διακομιστές ΤΝ δεν είναι εγκατεστημένο.
+	The request to the AI server failed.	Το αίτημα προς τον διακομιστή ΤΝ απέτυχε.
+	The server asks for a key, which is not supported yet.	Ο διακομιστής ζητά κλειδί, κάτι που δεν υποστηρίζεται ακόμη.
+	The server does not answer.	Ο διακομιστής δεν απαντά.
+	{model} (runs in a cloud)	{model} (εκτελείται στο νέφος)
+	Smoothing	Εξομάλυνση
+	Taper in (px)	Λέπτυνση στην αρχή (px)
+	Taper out (px)	Λέπτυνση στο τέλος (px)
+	Pressure curve	Καμπύλη πίεσης
+	Symmetry centre X (%)	Κέντρο συμμετρίας X (%)
+	Symmetry centre Y (%)	Κέντρο συμμετρίας Y (%)
+	Mirror left to right	Κατοπτρισμός αριστερά προς δεξιά
+	Mirror top to bottom	Κατοπτρισμός πάνω προς κάτω
+	Symmetry	Συμμετρία
+	Radial copies	Ακτινικά αντίγραφα
+	Shift+drag draws a straight line.	Το Shift+σύρσιμο σχεδιάζει ευθεία γραμμή.
+	3D View…	Προβολή 3D…
+	3D View	Προβολή 3D
+	Project camera	Κάμερα έργου
+	Time (s):	Χρόνος (s):
+	Drag to rotate, scroll to zoom.	Σύρετε για περιστροφή, κυλήστε για ζουμ.
+	No geometry to draw	Δεν υπάρχει γεωμετρία για σχεδίαση
+	Shown without animation	Εμφανίζεται χωρίς κίνηση
+	The active animation is missing	Η ενεργή κίνηση λείπει
+	Too large for the preview	Πολύ μεγάλο για την προεπισκόπηση
+# CFA4-VFX-001 E5c: particle sprite and trail (machine translation, not reviewed by a native speaker)
+	Sprite Source	Πηγή sprite
+	Trail Length (seconds)	Μήκος ίχνους (δευτερόλεπτα)
+# CFA4-BUI-ADAPTATION-001 C1: colour picker (machine translation, not reviewed by a native speaker)
+	Hue and saturation	Απόχρωση και κορεσμός
+	Before	Πριν
+	After	Μετά
+	The values are display (encoded) values.	Οι τιμές είναι τιμές προβολής (κωδικοποιημένες).
+	Hex value	Δεκαεξαδική τιμή
+	Recent colors	Πρόσφατα χρώματα
+	This file is already in the project.	Το αρχείο υπάρχει ήδη στο έργο.
+	Some scene objects refer to a removed asset.	Ορισμένα αντικείμενα της σκηνής αναφέρονται σε στοιχείο που αφαιρέθηκε.
+	Write Back Edits to Spreadsheet	Επιστροφή αλλαγών στο υπολογιστικό φύλλο
+	Write Back Edits to Spreadsheet…	Επιστροφή αλλαγών στο υπολογιστικό φύλλο…
+	Write Back Edits…	Επιστροφή αλλαγών…
+	Put the text you edited on the pages back into the credits' table, row by row	Επιστρέφει το κείμενο που άλλαξες στις σελίδες στον πίνακα των τίτλων, γραμμή προς γραμμή
+	Also write the spreadsheet file (one that is not CSV gets a new CSV beside it)	Εγγραφή και στο αρχείο του φύλλου (ένα αρχείο που δεν είναι CSV παίρνει δίπλα ένα νέο CSV)
+	Your edits on the pages would change {n} rows of the credits' table. Untick what you do not want.	Οι αλλαγές σου στις σελίδες θα άλλαζαν {n} γραμμές του πίνακα των τίτλων. Ξετίκαρε ό,τι δεν θέλεις.
+	None of your edits on the pages can be written back to the credits' table.	Καμία από τις αλλαγές σου στις σελίδες δεν μπορεί να επιστρέψει στον πίνακα των τίτλων.
+	These edited layers stay on the pages only, because their text is not one cell of the sheet: {names}	Αυτά τα επεξεργασμένα επίπεδα μένουν μόνο στις σελίδες, επειδή το κείμενό τους δεν είναι ένα κελί του φύλλου: {names}
+	Writing back…	Επιστροφή…
+	Written back: {n} rows changed.	Επιστράφηκαν: άλλαξαν {n} γραμμές.
+	Saved to {file}.	Αποθηκεύτηκε στο {file}.
+	Export Video…	Εξαγωγή βίντεο…
+	Make a video of the credits with the editor's export settings; no project is kept	Δημιουργεί βίντεο από τους τίτλους με τις ρυθμίσεις εξαγωγής του επεξεργαστή· δεν κρατιέται έργο
+	Preparing the export…	Προετοιμασία της εξαγωγής…
+	Gradient Stops	Στάσεις διαβάθμισης
+	Gradient stops	Στάσεις διαβάθμισης
+	Stop position	Θέση στάσης
+	Stop color	Χρώμα στάσης
+	Add stop	Προσθήκη στάσης
+	Remove stop	Αφαίρεση στάσης
+# CFA4-VFX-001 E9: Bilateral Blur effect (machine translation, not reviewed by a native speaker)
+	Bilateral Blur	Διμερής θόλωση
+# CFA4-VFX-001 E6b: parenting and null object (machine translation, not reviewed by a native speaker)
+	Parent to Top Clip	Γονικό το επάνω κλιπ
+	Clear Parent	Κατάργηση γονικού
+	Null Object	Κενό αντικείμενο
+	Set Parent	Ορισμός γονικού
+	New Null Object	Νέο κενό αντικείμενο
+	Open in Editor	Άνοιγμα στον επεξεργαστή
+	Place the credits in a new project in the CFA4 editor, with your edits	Τοποθετεί τους τίτλους σε νέο έργο στον επεξεργαστή CFA4, με τις αλλαγές σου
+	Opening in the editor…	Άνοιγμα στον επεξεργαστή…
+	Edit in CFA4 Credits…	Επεξεργασία στο CFA4 Τίτλοι συντελεστών…
+	Opened in CFA4 Credits: {file}	Άνοιξε στο CFA4 Τίτλοι συντελεστών: {file}
+	CFA4 Credits could not be started.	Το CFA4 Τίτλοι συντελεστών δεν ξεκίνησε.
+	Zoom to Fit	Προσαρμογή στην προβολή
+	Lock this curve against dragging	Κλείδωμα της καμπύλης από σύρσιμο
+	Hide this curve	Απόκρυψη αυτής της καμπύλης
+	Show the other open curves here	Εμφάνιση των άλλων ανοιχτών καμπυλών εδώ
+	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	Κάθε καρέ κάθε μη κρυπτογραφημένου αρχείου εικόνας αποκωδικοποιείται πλήρως, στο μέγεθος του περιγραφέα εικόνας και με τρεις συνιστώσες 12 bit (έλεγχος αναπαραγωγής, ISDCF-12)

@@ -15,7 +15,6 @@ from typing import Any
 
 from PySide6.QtWidgets import (
     QDialog,
-    QDoubleSpinBox,
     QFileDialog,
     QFormLayout,
     QHBoxLayout,
@@ -28,6 +27,7 @@ from PySide6.QtWidgets import (
 )
 
 from .i18n import tr
+from .interaction.spin import CalcDoubleSpinBox
 
 INPUT_FILTER = "TLX JSON (*.json *.tlx);;All files (*)"
 
@@ -59,7 +59,7 @@ class TlxInspectorDialog(QDialog):
         row.addWidget(self.source, 1)
         row.addWidget(browse)
         form.addRow(tr("File:"), row)
-        self.fps = QDoubleSpinBox()
+        self.fps = CalcDoubleSpinBox()
         self.fps.setObjectName("tlxInspector.fps")
         self.fps.setDecimals(3)
         self.fps.setRange(0.0, 1000.0)

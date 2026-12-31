@@ -1,0 +1,21 @@
+{
+  "schema": "cfa4-assurance-rules-v1",
+  "rules": [
+    {
+      "id": "CAR-API-001",
+      "version": 1,
+      "title": "human_only paritás (R5.12)",
+      "severity": "BLOCKER",
+      "required_level": "tested",
+      "source": "meglévő tesztek"
+    },
+    {
+      "id": "CAR-API-002",
+      "version": 1,
+      "title": "cfa4-ai-protocol verzió egyezik az SDK-val",
+      "severity": "HIGH",
+      "required_level": "tested",
+      "source": "új"
+    }
+  ]
+}

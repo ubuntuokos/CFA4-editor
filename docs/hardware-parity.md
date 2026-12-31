@@ -38,10 +38,10 @@ and re-uploaded to wgpu (**no zero-copy** yet), which Premiere avoids.
 
 | Codec | Premiere (macOS / Windows) | **Ours** (Ubuntu 26.04) |
 |---|---|---|
-| H.264 8-bit | yes (Apple silicon, Intel QSV, NVENC, AMD) | **NVENC only** (opt-in) |
+| H.264 8-bit | yes (Apple silicon, Intel QSV, NVENC, AMD) | **NVENC** (opt-in); **VA-API on AMD / Intel (experimental, not yet tried on real hardware)**, opt-in the same way |
 | H.264 10-bit / 4:2:2 | Apple silicon, Intel | no |
-| HEVC Main 8-bit | yes (Apple silicon, QSV, NVENC, AMD) | **NVENC** (hardware-only format, offered where the GPU's HEVC encoder answers the probe) |
-| HEVC Main 10 / HDR (PQ, HLG) | yes | **NVENC** where the GPU has 10-bit HEVC (HDR10 SEI, `mdcv` / `clli`) |
+| HEVC Main 8-bit | yes (Apple silicon, QSV, NVENC, AMD) | **NVENC**; **VA-API on AMD / Intel (experimental, not yet tried on real hardware)**. A hardware-only format, offered where the router sends `video.encode.hevc` to a backend whose probe answers |
+| HEVC Main 10 / HDR (PQ, HLG) | yes | **NVENC** where the GPU has 10-bit HEVC (HDR10 SEI, `mdcv` / `clli`); VA-API Main 10 not written yet (an HDR export is declined there) |
 | ProRes | Apple silicon | software |
 | AV1 | via plug-ins / newer GPUs | no |
 
@@ -85,7 +85,7 @@ Measured: NVENC HEVC round trip 48.9 dB luma PSNR (8-bit), 71.1 dB (10-bit) on a
 **Hardware dimension: ~45%, 100–170 h.** Ahead of Premiere: it runs on Linux at all, with
 hardware decode through VA-API and NVDEC. Behind, by user impact: zero-copy upload; GPU effects
 beyond 34 (Lumetri curves / wheels / HSL, keys, masks, transitions); Intel and AMD encoders
-(VA-API encode); VP9 / AV1 hardware decode; 10-bit / 4:2:2 decode; HDR display; external video
+(VA-API H.264 / HEVC Main encode written, experimental until a real Intel or AMD machine has tried it); VP9 / AV1 hardware decode; 10-bit / 4:2:2 decode; HDR display; external video
 I/O and control surfaces (need hardware we don't own). Calibration: one decode backend ~3–5 h,
 one encoder ~4–8 h ([target-app-parity.md](target-app-parity.md#calibration)).
 
@@ -105,3 +105,4 @@ one encoder ~4–8 h ([target-app-parity.md](target-app-parity.md#calibration)).
 | 2026-12-07 | minor | Extra mouse buttons row: a stroke over a transition, a caption or an Effects tree effect names it (GESTURE MG9; not measured on a device, P-MG9-1…6) |
 | 2026-12-07 | minor | Extra mouse buttons row: a stroke over a Project panel item opens it in the Source Monitor (GESTURE MG10; not measured on a device, P-MG10-1…6) |
 | 2026-12-13 | minor | Extra mouse buttons row: area selection on the Project panel, the Text panel's lists and the applied effect (GESTURE MG11; not measured on a device, P-MG11-1…9) |
+| 2026-12-29 | minor | VA-API H.264 and HEVC Main encode on AMD / Intel listed as experimental (CFA4-ACCEL-G5-REMAINING-001 R2.3–R2.6); Main 10 not yet |

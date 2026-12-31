@@ -8,7 +8,9 @@ Blocking (exit 1): (a) every `i18n/*.tsv` line has three columns, is UTF-8, has 
 `agent.*`, `story.*`, `board.*` key has an `hu` and an `es` translation (L-10, L-12); (e) translation
 files exist only under `i18n/` and nothing calls `lupdate`/`lrelease` (R5.8, L-9).
 
-Report-only (REVIEW REQUIRED, never blocks): per-catalog coverage against `hu`, and catalogs with
+Report-only (REVIEW REQUIRED, never blocks): machine pre-translation declared in a catalog header
+(`# machine-translated-rows: N`) above 20 % of its rows, or without a deferred-test row (L-14, point 19);
+per-catalog coverage against `hu`, and catalogs with
 neither a `.tsv.attribution` sidecar nor an `ATTRIBUTION.md` row (R4.2). Prints `FINDINGS` when there is something to look at.
 It never writes a catalog and never calls the network (no auto-fix).
 
@@ -28,17 +30,26 @@ REQUIRED_LANGS = ("hu", "es")
 FOREIGN_SUFFIXES = (".ts", ".qm", ".po", ".mo", ".xlf")
 TOOL_CALL = re.compile(r"\b(lupdate|lrelease)\b")
 TOOL_SUFFIXES = {".py", ".rs", ".sh", ".yml", ".yaml", ".toml", ".txt", ".cmake"}
-SKIP_TOOL_SCAN = ("vendor/", "docs/", "scripts/ci/i18n_check.py",
-    "scripts/ci/test_i18n_check.py", "scripts/ci/rules_guard.py")
+SKIP_TOOL_SCAN = (
+    "vendor/",
+    "docs/",
+    "scripts/ci/i18n_check.py",
+    "scripts/ci/test_i18n_check.py",
+    "scripts/ci/rules_guard.py",
+)
 PARTIAL = {"en", "en-gb", "en-au"}
 # The entries-vs-hu share is informational (hu also holds engine labels); only a large gap is flagged.
 COVERAGE = 0.90
+# Machine pre-translation (L-14, point 19; owner decision 2026-12-29): a catalog that carries machine-translated,
+# not yet human-reviewed rows says so in its header: `# machine-translated-rows: N`. Above this share of
+# the catalog's rows the gate says REVIEW REQUIRED (never blocks).
+MACHINE_MARKER = re.compile(r"^#\s*machine-translated-rows:\s*(\S+)\s*$")
+MACHINE_SHARE = 0.20
+HUMAN_REVIEWED = ("hu", "es")
 
 
 def tracked(root: Path) -> list[str]:
-    out = subprocess.run(
-        ["git", "-C", str(root), "ls-files"], capture_output=True, text=True, check=True
-    ).stdout
+    out = subprocess.run(["git", "-C", str(root), "ls-files"], capture_output=True, text=True, check=True).stdout
     return out.splitlines()
 
 
@@ -78,6 +89,49 @@ def key_of(context: str, source: str) -> str | None:
         if candidate.startswith(KEY_PREFIXES):
             return candidate
     return None
+
+
+def machine_rows(path: Path) -> str | None:
+    """The value of the header declaration `# machine-translated-rows: N`, or None when absent."""
+    try:
+        text = path.read_text(encoding="utf-8")
+    except (OSError, UnicodeDecodeError):
+        return None
+    for line in text.splitlines():
+        if line.strip() and not line.startswith("#"):
+            break
+        match = MACHINE_MARKER.match(line)
+        if match:
+            return match.group(1)
+    return None
+
+
+def machine_translation_notes(root: Path, catalogs: dict[str, dict[tuple[str, str], str]]) -> list[str]:
+    """Report-only (REVIEW REQUIRED): declared machine pre-translation above 20 % of a catalog, in a
+    human-reviewed language, or without a row in docs/development/deferred-physical-tests.md (R1.15)."""
+    notes: list[str] = []
+    try:
+        deferred = (root / "docs/development/deferred-physical-tests.md").read_text(encoding="utf-8")
+    except OSError:
+        deferred = ""
+    for lang, entries in catalogs.items():
+        value = machine_rows(root / "i18n" / f"{lang}.tsv")
+        if value is None:
+            continue
+        if not value.isdigit():
+            notes.append(f"{lang}: `machine-translated-rows` is not a number: {value!r}")
+            continue
+        count = int(value)
+        if count == 0:
+            continue
+        share = count / len(entries) if entries else 1.0
+        if lang in HUMAN_REVIEWED:
+            notes.append(f"{lang}: declares {count} machine-translated rows, but hu and es are human-reviewed (L-14)")
+        if share > MACHINE_SHARE:
+            notes.append(f"{lang}: {share:.0%} machine-translated rows (limit {MACHINE_SHARE:.0%}); name it in the PR")
+        if f"{lang}.tsv" not in deferred:
+            notes.append(f"{lang}: no row about the missing native review in deferred-physical-tests.md (R1.15)")
+    return notes
 
 
 def main() -> int:
@@ -129,6 +183,7 @@ def main() -> int:
             review.append(f"{lang}: {share:.1%} of the hu entries (below {COVERAGE:.0%})")
         if not sidecar and not row:
             review.append(f"{lang}: neither a .tsv.attribution sidecar nor an ATTRIBUTION.md row (R4.2)")
+    review.extend(machine_translation_notes(root, catalogs))
     print("\n".join(lines))
     for item in errors:
         print(f"::error::{item}")

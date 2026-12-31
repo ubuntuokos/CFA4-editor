@@ -107,7 +107,9 @@ pub struct NarrationWord {
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct NarrationCue {
     pub name: String,
-    pub at: Tick,
+    /// Projects saved by the first EX2 build called this `at`.
+    #[serde(alias = "at")]
+    pub time: Tick,
 }
 
 /// Most words kept (a [`MAX_TEXT_BYTES`] script cannot hold more).
@@ -128,7 +130,7 @@ impl Narration {
         if self.words.len() > MAX_WORDS || self.cues.len() > MAX_WORDS {
             return Err("too many word times".into());
         }
-        if self.words.iter().any(|w| w.start < Tick::ZERO || w.end < w.start) || self.cues.iter().any(|c| c.at < Tick::ZERO) {
+        if self.words.iter().any(|w| w.start < Tick::ZERO || w.end < w.start) || self.cues.iter().any(|c| c.time < Tick::ZERO) {
             return Err("invalid word time".into());
         }
         Ok(())
@@ -148,7 +150,7 @@ mod tests {
             pace: 1.25,
             speech_duration: Tick::from_seconds_f64(2.5),
             words: vec![NarrationWord { text: "Hello".into(), start: Tick::ZERO, end: Tick(10) }],
-            cues: vec![NarrationCue { name: "intro".into(), at: Tick(10) }],
+            cues: vec![NarrationCue { name: "intro".into(), time: Tick(10) }],
         }
     }
 
@@ -158,6 +160,8 @@ mod tests {
         let s = serde_json::to_string(&n).unwrap();
         assert!(s.contains("\"pitch\":\"high\""), "{s}");
         assert_eq!(serde_json::from_str::<Narration>(&s).unwrap(), n);
+        let cue: NarrationCue = serde_json::from_str(r#"{"name":"a","at":5}"#).unwrap();
+        assert_eq!(cue.time, Tick(5));
         // a project saved before word times loads, and a narration without them is written as before
         let mut old = n;
         old.words.clear();
