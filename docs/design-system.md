@@ -4,7 +4,7 @@ This is the developer guide to `python/cfa4_qt/design/` (CFA4-DESIGN-SYSTEM-001)
 spacing of the Qt6 GUI comes from, and what to do when a panel needs a new one. The plan, its decisions and its
 status are in the `CFA4-Plans` repository (`CFA4-DESIGN-SYSTEM-001.md`); this file describes the code as it is.
 
-Scope: the Qt6 GUI only (R5.7). The egui editor is frozen and does not use this package.
+Scope: the Qt6 GUI only (R5.7).
 
 ## 1. Three levels
 
