@@ -22,6 +22,7 @@ cfa4-adpcm = { path = "../crates/adpcm" }
 cfa4-apv = { path = "../crates/apv" }
 cfa4-auro = { path = "../crates/auro" }
 cfa4-av1 = { path = "../crates/av1" }
+cfa4-brush = { path = "../crates/brush" }
 cfa4-avi = { path = "../crates/avi" }
 cfa4-captions = { path = "../crates/captions" }
 cfa4-cfb = { path = "../crates/cfb" }
@@ -958,3 +959,14 @@ path = "fuzz_targets/ora.rs"
 test = false
 doc = false
 bench = false
+
+[[bin]]
+name = "brush"
+path = "fuzz_targets/brush.rs"
+test = false
+doc = false
+bench = false
+
+# As in the root workspace: the vendored brush core with the per-event work limits.
+[patch.crates-io]
+hokusai-core = { path = "../vendor/hokusai-core" }

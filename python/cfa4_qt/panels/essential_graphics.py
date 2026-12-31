@@ -23,7 +23,6 @@ from PySide6.QtGui import QColor, QDrag, QFont, QIcon, QImage, QPainter, QPaintE
 from PySide6.QtWidgets import (
     QAbstractItemView,
     QCheckBox,
-    QColorDialog,
     QComboBox,
     QDialog,
     QDialogButtonBox,
@@ -47,6 +46,8 @@ from PySide6.QtWidgets import (
 from .. import theme
 from ..design import scale
 from ..hot_number import HotSpin
+from ..interaction.color import get_color, next_color_gesture
+from ..interaction.gradient import GradientEditor, stops_of
 from ..i18n import N_, fmt, tr
 from .tab_ids import IdTabBar
 from ..design import content_panels as CP
@@ -247,7 +248,12 @@ class SectionHeader(QWidget):
 
 
 class ColorButton(QPushButton):
+    """A colour swatch. ``picked`` is a choice made without a preview; a previewed choice comes as
+    ``previewed`` (colour, gesture key, first) and, when cancelled, ``cancelled`` (the key)."""
+
     picked = Signal(str)
+    previewed = Signal(str, str, bool)
+    cancelled = Signal(str)
 
     def __init__(self, name: str, parent: QWidget | None = None) -> None:
         super().__init__(parent)
@@ -263,10 +269,21 @@ class ColorButton(QPushButton):
             self.setStyleSheet(f"QPushButton {{ background: {self.color}; border: 1px solid {theme.current().field_border}; border-radius: 2px; }}")
 
     def _pick(self) -> None:
-        c = QColorDialog.getColor(QColor(self.color), self, tr("Color"))
+        key = next_color_gesture(self.objectName())
+        previewed: list[bool] = []
+
+        def preview(colour: QColor) -> None:
+            self.previewed.emit(colour.name(), key, not previewed)
+            previewed.append(True)
+
+        c = get_color(QColor(self.color), self.window(), tr("Color"), on_preview=preview,
+                      on_cancel=lambda: self.cancelled.emit(key))
         if c.isValid():
             self.set_color(c.name())
-            self.picked.emit(c.name())
+            if previewed:
+                self.previewed.emit(c.name(), key, False)
+            else:
+                self.picked.emit(c.name())
 
 
 class TextPropertiesDialog(QDialog):
@@ -496,9 +513,19 @@ CHAR_STYLE_KEYS = {
     "faux_bold": "bold",
     "faux_italic": "italic",
     "underline": "underline",
+    "strikethrough": "strikethrough",
     "tracking": "tracking",
     "baseline_shift": "baselineShift",
     "caps": "caps",
+    # per-character strokes (upstream #3938)
+    "stroke": "stroke",
+    "stroke_color": "strokeColor",
+    "stroke_width": "strokeWidth",
+    "stroke_type": "strokeType",
+    "stroke2": "stroke2",
+    "stroke2_color": "stroke2Color",
+    "stroke2_width": "stroke2Width",
+    "stroke2_type": "stroke2Type",
 }
 
 
@@ -579,6 +606,20 @@ class GraphicEditor(QWidget):
         r = self.panel.text_selection(self.clip, self.layer)
         return r if isinstance(r, tuple) and len(r) == 2 else None
 
+    def shown(self, pid: str) -> Any:
+        """The value a Style button shows: the layer's, or with characters selected the value
+        all of them share (own override, else the layer's); None when they differ (upstream #3673)."""
+        chars, key = self.char_range(), CHAR_STYLE_KEYS.get(pid)
+        if chars is None or key is None or chars[1] <= chars[0]:
+            return self.param(pid)
+        layer = next((x for x in self.data.get("layers") or [] if isinstance(x, dict) and x.get("layer") == self.layer), {})
+        values = [self.param(pid)] * (chars[1] - chars[0])
+        for run in layer.get("styles") or []:
+            if isinstance(run, dict) and key in run:
+                for i in range(max(chars[0], int(run.get("start") or 0)), min(chars[1], int(run.get("end") or 0))):
+                    values[i - chars[0]] = run[key]
+        return values[0] if all(v == values[0] for v in values) else None
+
     def selection_changed(self) -> None:
         """The Type tool's selection moved: stopwatches follow it (queued: it is noticed while painting)."""
         if not self._selection_queued:
@@ -637,7 +678,7 @@ class GraphicEditor(QWidget):
         self.set_state(self.data)
 
     # ----- sending -----
-    def set(self, pid: str, value: Any, begin: bool = True) -> None:
+    def set(self, pid: str, value: Any, begin: bool = True, merge: str | bool = True) -> None:
         """A layer property; a scrub's later steps merge into its first undo step."""
         if self.layer is None:
             return
@@ -647,13 +688,17 @@ class GraphicEditor(QWidget):
             # a Type-tool selection: the selected characters take it (egui's Ctx::set)
             params = {"clip": self.clip, "layer": self.layer, "start": chars[0], "end": chars[1], "style": {key: value}}
         if not begin:
-            params.update(merge=True, begin=False)
-        elif self.panel.scrubbing():
-            params.update(merge=True, begin=True)
+            params.update(merge=merge, begin=False)
+        elif self.panel.scrubbing() or isinstance(merge, str):
+            params.update(merge=merge, begin=True)
         monitor = getattr(self.window(), "monitor", None)
         if monitor is not None and getattr(monitor, "playing", False) and isinstance(getattr(monitor, "playhead", None), int):
             params["time"] = monitor.playhead  # the shown frame: the engine's playhead stays where playback started
         self.panel.send("graphics.setCharStyle" if "style" in params else "graphics.set", params)
+
+    def cancel_gesture(self, key: str) -> None:
+        """Esc during a drag of a number: its edits are taken back."""
+        self.panel.send("history.cancelGesture", {"key": key})
 
     # ----- building -----
     def _clear(self) -> None:
@@ -793,13 +838,14 @@ class GraphicEditor(QWidget):
 
         def edited(v: float, begin: bool) -> None:
             if index is None:
-                self.set(pid, v, begin)
+                self.set(pid, v, begin, spin.merge)
             else:
                 cur = list(self.param(pid) or [0.0, 0.0])
                 cur[index] = v
-                self.set(pid, cur, begin)
+                self.set(pid, cur, begin, spin.merge)
 
         spin.edited.connect(edited)
+        spin.cancelled.connect(self.cancel_gesture)
         row.addWidget(spin)
 
         def update(_d: dict[str, Any]) -> None:
@@ -831,8 +877,33 @@ class GraphicEditor(QWidget):
     def color(self, row: QHBoxLayout, pid: str) -> None:
         b = ColorButton(f"graphics.prop.{pid}", self.body)
         b.picked.connect(lambda c: self.set(pid, c))
+        b.previewed.connect(lambda c, key, first: self.set(pid, c, first, merge=key))
+        b.cancelled.connect(self.cancel_gesture)
         row.addWidget(b)
         self._updaters.append(lambda _d: b.set_color(self.param(pid)))
+
+    def _gradient(self, row: QHBoxLayout) -> None:
+        """The stops of a gradient fill. A plain two-colour ramp stays in ``gradient_start`` /
+        ``gradient_end`` (they can be keyframed); moving a stop or adding one writes
+        ``gradient_stops``."""
+        editor = GradientEditor(self.body)
+        row.addWidget(editor, 1)
+
+        def ramp() -> list[list[float]]:
+            ends = [QColor(str(self.param(p) or CP.WHITE)) for p in ("gradient_start", "gradient_end")]
+            return [[at, c.redF(), c.greenF(), c.blueF(), c.alphaF()] for at, c in zip((0.0, 1.0), ends, strict=True)]
+
+        def changed(stops: list[list[float]], key: str, first: bool) -> None:
+            if not stops_of(self.param("gradient_stops")) and [x[0] for x in stops] == [0.0, 1.0]:
+                for pid, stop, old in zip(("gradient_start", "gradient_end"), stops, ramp(), strict=True):
+                    if any(abs(a - b) > 1 / 512 for a, b in zip(stop[1:], old[1:], strict=True)):
+                        self.set(pid, stop[1:], first, merge=key)
+                return
+            self.set("gradient_stops", stops, first, merge=key)
+
+        editor.changed.connect(changed)
+        editor.cancelled.connect(self.cancel_gesture)
+        self._updaters.append(lambda _d: editor.set_stops(stops_of(self.param("gradient_stops")) or ramp()))
 
     def choice(self, row: QHBoxLayout, pid: str, options: list[str], width: int) -> None:
         combo = QComboBox(self.body)
@@ -1057,15 +1128,24 @@ class GraphicEditor(QWidget):
             row.mousePressEvent = lambda _e, n=li: self.panel.send("graphics.selectLayer", {"clip": clip, "layers": [n]})  # type: ignore[method-assign]
             self.lay.addWidget(row)
 
+    def _frames(self, spin: HotSpin) -> None:
+        """A frame-count field reads seconds and timecode at the shown sequence's rate."""
+        monitor = getattr(self.window(), "monitor", None)
+        if monitor is not None:
+            spin.frame_ticks, spin.drop_frame = monitor.frame(), monitor.drop_frame()
+
     def _time(self) -> None:
         clip = self.clip
         for key, label in (("intro", tr("Intro Duration")), ("outro", tr("Outro Duration"))):
             row = self._row(label)
             spin = HotSpin(self.body, 0, 100_000, 0, 0.2, " fr")
             spin.setObjectName(f"graphics.time.{key}")
-            spin.edited.connect(lambda v, _b, k=key: self.panel.send("graphics.setResponsiveTime", {"clip": clip, f"{k}Frames": round(v)}))
+            spin.edited.connect(lambda v, begin, k=key, s=spin: self.panel.send(
+                "graphics.setResponsiveTime", {"clip": clip, f"{k}Frames": round(v), "merge": s.merge, "begin": begin}))
+            spin.cancelled.connect(self.cancel_gesture)
             row.addWidget(spin)
             row.addStretch(1)
+            self._frames(spin)
             self._updaters.append(lambda d, s=spin, k=key: s.set_value((d.get("time") or {}).get(k)))
         row = self._row(tr("Roll"))
         combo = QComboBox(self.body)
@@ -1093,9 +1173,12 @@ class GraphicEditor(QWidget):
             row = self._row(label)
             spin = HotSpin(self.body, 0, 100_000, 0, 0.2, " fr")
             spin.setObjectName(f"graphics.roll.{key}")
-            spin.edited.connect(lambda v, _b, k=key: self.panel.send("graphics.setRoll", {"clip": clip, f"{k}Frames": round(v)}))
+            spin.edited.connect(lambda v, begin, k=key, s=spin: self.panel.send(
+                "graphics.setRoll", {"clip": clip, f"{k}Frames": round(v), "merge": s.merge, "begin": begin}))
+            spin.cancelled.connect(self.cancel_gesture)
             row.addWidget(spin)
             row.addStretch(1)
+            self._frames(spin)
             self._updaters.append(lambda d, s=spin, k=key: s.set_value((d.get("roll") or {}).get(k)))
 
     def _position(self) -> None:
@@ -1296,14 +1379,14 @@ class GraphicEditor(QWidget):
             if css:
                 b.setStyleSheet(f"QToolButton {{ {css} }}")
             if pid == "all_caps":
-                is_on: Callable[[], bool] = lambda: self.param("caps") == 1
-                b.clicked.connect(lambda _c=False: self.set("caps", 0 if self.param("caps") == 1 else 1))
+                is_on: Callable[[], bool] = lambda: self.shown("caps") == 1
+                b.clicked.connect(lambda _c=False: self.set("caps", 0 if self.shown("caps") == 1 else 1))
             elif pid == "small_caps":
-                is_on = lambda: self.param("caps") == 2
-                b.clicked.connect(lambda _c=False: self.set("caps", 0 if self.param("caps") == 2 else 2))
+                is_on = lambda: self.shown("caps") == 2
+                b.clicked.connect(lambda _c=False: self.set("caps", 0 if self.shown("caps") == 2 else 2))
             else:
-                is_on = lambda p=pid: bool(self.param(p))
-                b.clicked.connect(lambda _c=False, p=pid: self.set(p, not bool(self.param(p))))
+                is_on = lambda p=pid: bool(self.shown(p))
+                b.clicked.connect(lambda _c=False, p=pid: self.set(p, not bool(self.shown(p))))
             row.addWidget(b)
             letters.append((b, is_on))
         row.addStretch(1)
@@ -1364,10 +1447,7 @@ class GraphicEditor(QWidget):
             self.choice(row, "fill_kind", [str(x) for x in d.get("fillKinds") or []], 130)
         row.addStretch(1)
         if flag("fill") and (params.get("fill_kind") or {}).get("value") == 1:
-            row = self._row(tr("Gradient"))
-            self.color(row, "gradient_start")
-            self.color(row, "gradient_end")
-            row.addStretch(1)
+            self._gradient(self._row(tr("Gradient")))
             self.number("   " + tr("Angle"), "gradient_angle", 0.5, -3600, 3600, 0, " °")
         strokes = [str(x) for x in d.get("strokes") or []]
         for on, col, width, kind, label in (
@@ -1429,10 +1509,10 @@ class GraphicEditor(QWidget):
 
         def setter(cid: Any) -> Callable[..., None]:
             # merge: the values of one drag are one undo step; begin starts the next one
-            def send(v: Any, merge: bool = False, begin: bool = False) -> None:
+            def send(v: Any, merge: str | bool = False, begin: bool = False) -> None:
                 params = {"clip": clip, "control": cid, "value": v}
                 if merge:
-                    params.update({"merge": True, "begin": begin})
+                    params.update({"merge": merge, "begin": begin})
                 self.panel.send("graphics.template.set", params)
 
             return send
@@ -1482,6 +1562,8 @@ class GraphicEditor(QWidget):
             elif kind == "color":
                 b = ColorButton(oid, self.body)
                 b.picked.connect(lambda col, f=set_: f(col))
+                b.previewed.connect(lambda col, key, first, f=set_: f(col, merge=key, begin=first))
+                b.cancelled.connect(self.cancel_gesture)
                 row.addWidget(b)
                 self._updaters.append(lambda d, w=b, i=cid: w.set_color(value_of(d, i)))
             elif kind == "slider":
@@ -1506,7 +1588,8 @@ class GraphicEditor(QWidget):
 
                 slider.valueChanged.connect(dragged)
                 slider.sliderReleased.connect(released)
-                spin.edited.connect(lambda v, begin, f=set_: f(v, merge=True, begin=bool(begin)))
+                spin.edited.connect(lambda v, begin, f=set_, s=spin: f(v, merge=s.merge, begin=bool(begin)))
+                spin.cancelled.connect(self.cancel_gesture)
                 row.addWidget(slider, 1)
                 row.addWidget(spin)
 
@@ -1543,13 +1626,14 @@ class GraphicEditor(QWidget):
                     sp = HotSpin(self.body, -100_000, 100_000, 1, 1.0, f" {axis}")
                     sp.setObjectName(f"{oid}.{axis.lower()}")
 
-                    def edited(v: float, _b: bool, k: int = k, i: Any = cid, f: Callable[[Any], None] = set_) -> None:
+                    def edited(v: float, begin: bool, k: int = k, i: Any = cid, f: Callable[..., None] = set_, s: HotSpin = sp) -> None:
                         cur = value_of(self.data, i)
                         cur = list(cur) if isinstance(cur, list) and len(cur) == 2 else [0.0, 0.0]
                         cur[k] = v
-                        f(cur)
+                        f(cur, merge=s.merge, begin=begin)
 
                     sp.edited.connect(edited)
+                    sp.cancelled.connect(self.cancel_gesture)
                     row.addWidget(sp)
                     spins.append(sp)
                 self._updaters.append(

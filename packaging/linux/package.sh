@@ -104,11 +104,11 @@ echo "==> CFA4 $VERSION for Linux $ARCH ($FORMATS)"
 
 if [ "$SKIP_BUILD" = 0 ]; then
   # Only the engine: the packages carry no egui editor (docs/plans/CFA4-QT6-FINISH-001.md Q4.3).
-  # whisper: speech-to-text (Transcribe, text-based editing, auto captions) in the packages; the model
-  # itself is never bundled, the user downloads it after accepting its licence (gaps.md G19).
+  # speech-download: the user downloads the speech models (Whisper, Silero VAD) after accepting their
+  # licence; they are never bundled and run in the AI worker of CFA4-AI_modules (AI-MOVE phase 4).
   # face: YuNet face detection for Auto Reframe (Quick Clip F2); its model is downloaded the same way.
-  # neural-voices / silero: Kokoro TTS and Silero VAD in the Qt `cfa4-cli serve` engine; models stay user-downloaded (R4.7).
-  features=cfa4-cli/gstreamer,cfa4-cli/whisper,cfa4-cli/face,cfa4-cli/neural-voices,cfa4-cli/silero
+  # neural-voices: Kokoro TTS in the Qt `cfa4-cli serve` engine; models stay user-downloaded (R4.7).
+  features=cfa4-cli/gstreamer,cfa4-cli/speech-download,cfa4-cli/face,cfa4-cli/neural-voices
   if [[ "$WITH_FFMPEG" == 1 ]]; then
     features+=,cfa4-cli/ffmpeg
     # Link against the build, but keep the canonical /opt/cfa4 run-time path (no CFA4_FFMPEG_PREFIX).
@@ -127,6 +127,8 @@ if [ "$SKIP_BUILD" = 0 ]; then
   (cd "$ROOT" && cargo build --release --locked -p cfa4-store --bin cfa4-db-setup)
   # the sandboxed downloader of the speech models and voices (docs/transcripts.md; gaps.md G19)
   (cd "$ROOT" && cargo build --release --locked -p cfa4-fetch)
+  # the sandboxed process that talks to local AI servers (CFA4-AG-UI-INTEGRATION-001 F5)
+  (cd "$ROOT" && cargo build --release --locked -p cfa4-provider-host-bin)
 fi
 BIN="$CARGO_TARGET_DIR/release"
 WORK="$CARGO_TARGET_DIR/linux-package"
@@ -146,6 +148,9 @@ strip "$STAGE/usr/bin/cfa4-cli" 2>/dev/null || true
 # next to cfa4-cli, where the engine looks for it: the only program that downloads a model (G19)
 install -Dm755 "$BIN/cfa4-fetch" "$STAGE/usr/bin/cfa4-fetch"
 strip "$STAGE/usr/bin/cfa4-fetch" 2>/dev/null || true
+# next to cfa4-cli, where the engine looks for it: the only program that talks to a local AI server
+install -Dm755 "$BIN/cfa4-provider-host" "$STAGE/usr/bin/cfa4-provider-host"
+strip "$STAGE/usr/bin/cfa4-provider-host" 2>/dev/null || true
 # The Qt 6 GUI (ADR F8 phase 7): its Python package and the cfa4-qt launcher. In the .deb and the
 # tarball PySide6 comes from Ubuntu's archive (python3-pyside6.*, LGPL-3.0). The top-level i18n/
 # catalogs (with their attribution sidecars) go with it, so an installed GUI translates as a
@@ -158,6 +163,9 @@ install -Dm755 "$HERE/cfa4-qt" "$STAGE/usr/bin/cfa4"
 QT_PY="$STAGE/usr/lib/cfa4/python"
 mkdir -p "$QT_PY"
 cp -R "$ROOT/python/cfa4_qt" "$QT_PY/"
+# The skill manager (CFA4-SKILLS-PLAN-001 chapter 16, D55/D56): the entry point the engine runs, its audit
+# library, policy, schemas and the pinned scanner installer (the scanner itself only on the user's request).
+bash "$HERE/stage-skillqa.sh" "$ROOT" "$STAGE/usr"
 find "$QT_PY" -name __pycache__ -type d -prune -exec rm -rf {} +
 mkdir -p "$QT_PY/cfa4_qt/i18n"
 cp "$ROOT"/i18n/*.tsv "$ROOT"/i18n/*.tsv.attribution "$QT_PY/cfa4_qt/i18n/"
@@ -182,20 +190,26 @@ if has deb; then
   bash "$HERE/stage-dcpomatic.sh" --build "$DCPOMATIC_BUILD" --dest "$DCPOM_DEB/usr/lib/cfa4/dcpomatic" \
     --depends-out "$WORK/dcpomatic-depends.txt" --source-out "$DIST/cfa4-$VERSION-dcpomatic-$DCPOMATIC_VERSION-source.tar.gz"
 fi
-install -Dm644 "$HERE/$APP_ID.desktop" "$STAGE/usr/share/applications/$APP_ID.desktop"
+# the launcher entries, the software-centre metadata and the polkit prompt speak every finished language: their
+# translations come from the i18n/ catalogs (R5.8; CFA4-FFMPEG-9.1-001 R15)
+python3 "$HERE/l10n_entries.py" desktop --strict --i18n "$ROOT/i18n" \
+  "$HERE/$APP_ID.desktop" "$STAGE/usr/share/applications/$APP_ID.desktop"
 # credits files open in the Qt GUI's Credits workspace, which has its own menu entry
 # (cfa4-qt --credits; CFA4-TITLE-CREDITS-001 1.1 §19.4 C23a);
 # its translations come from the i18n/ catalogs (R5.8; CFA4-TITLE-CREDITS-001 1.1 §18 C25c)
 python3 "$HERE/l10n_entries.py" desktop --i18n "$ROOT/i18n" \
   "$HERE/$APP_ID.credits.desktop" "$STAGE/usr/share/applications/$APP_ID.credits.desktop"
 # Quick Clip (CREATIVE-001 0.4 F1): the quick mode's own menu entry (the same cfa4-qt, --quick-clip)
-install -Dm644 "$HERE/$APP_ID.quickclip.desktop" "$STAGE/usr/share/applications/$APP_ID.quickclip.desktop"
+python3 "$HERE/l10n_entries.py" desktop --strict --i18n "$ROOT/i18n" \
+  "$HERE/$APP_ID.quickclip.desktop" "$STAGE/usr/share/applications/$APP_ID.quickclip.desktop"
 # the credits types' comments are translated from the catalogs too (C25c)
 python3 "$HERE/l10n_entries.py" mime --i18n "$ROOT/i18n" \
   "$HERE/$APP_ID.mime.xml" "$STAGE/usr/share/mime/packages/$APP_ID.xml"
 mkdir -p "$STAGE/usr/share/metainfo"
 sed -e "s/@VERSION@/$VERSION/g" -e "s/@DATE@/$CFA4_BUILD_DATE/g" \
   "$HERE/$APP_ID.metainfo.xml.in" >"$STAGE/usr/share/metainfo/$APP_ID.metainfo.xml"
+python3 "$HERE/l10n_entries.py" metainfo --i18n "$ROOT/i18n" \
+  "$STAGE/usr/share/metainfo/$APP_ID.metainfo.xml" "$STAGE/usr/share/metainfo/$APP_ID.metainfo.xml"
 # the mpv playback shaders (projection-time corrections, not editor effects; CFA4-SHADERS-001 Z1):
 # shipped for mpv --glsl-shader / libplacebo, with their README
 install -d "$STAGE/usr/share/cfa4/mpv-shaders"
@@ -219,7 +233,8 @@ install -Dm755 "$BIN/cfa4-system-helper" "$STAGE/usr/libexec/cfa4/cfa4-system-he
 strip "$STAGE/usr/libexec/cfa4/cfa4-system-helper" 2>/dev/null || true
 install -Dm755 "$BIN/cfa4-db-setup" "$STAGE/usr/libexec/cfa4/cfa4-db-setup"
 strip "$STAGE/usr/libexec/cfa4/cfa4-db-setup" 2>/dev/null || true
-install -Dm644 "$HERE/org.cfa4.system-helper.policy" "$STAGE/usr/share/polkit-1/actions/org.cfa4.system-helper.policy"
+python3 "$HERE/l10n_entries.py" policy --i18n "$ROOT/i18n" \
+  "$HERE/org.cfa4.system-helper.policy" "$STAGE/usr/share/polkit-1/actions/org.cfa4.system-helper.policy"
 bash "$ROOT/scripts/ci/check-package-docs.sh" "$STAGE/usr/share/doc/cfa4"
 
 if command -v desktop-file-validate >/dev/null; then

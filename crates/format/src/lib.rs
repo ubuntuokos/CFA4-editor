@@ -103,7 +103,7 @@ pub type Migration = fn(Value) -> Result<Value, String>;
 pub const MIGRATIONS: &[Migration] = &[
     v1_to_v2, v2_to_v3, v3_to_v4, v4_to_v5, v5_to_v6, v6_to_v7, v7_to_v8, v8_to_v9, v9_to_v10, v10_to_v11, v11_to_v12, v12_to_v13, v13_to_v14, v14_to_v15,
     v15_to_v16, v16_to_v17, v17_to_v18, v18_to_v19, v19_to_v20, v20_to_v21, v21_to_v22, v22_to_v23, v23_to_v24, v24_to_v25, v25_to_v26, v26_to_v27, v27_to_v28,
-    v28_to_v29, v29_to_v30,
+    v28_to_v29, v29_to_v30, v30_to_v31, v31_to_v32, v32_to_v33, v33_to_v34,
 ];
 
 /// The schema version this build writes (and the newest it reads).
@@ -547,6 +547,31 @@ fn v29_to_v30(doc: Value) -> Result<Value, String> {
     Ok(doc)
 }
 
+/// v30 → v31: `Project::reconstructions` (SMI-13); an older project has none.
+fn v30_to_v31(doc: Value) -> Result<Value, String> {
+    Ok(doc)
+}
+
+/// v31 → v32: pitch bend and aftertouch on score tracks. Nothing to convert: older files have
+/// none.
+fn v31_to_v32(doc: Value) -> Result<Value, String> {
+    Ok(doc)
+}
+
+/// v32 → v33: smoothing, tapering, the pressure curve and symmetry of Paint strokes
+/// (CFA4-IMAGE-INTELLIGENCE-001 K2.3). Nothing to convert: older files have none. The number goes
+/// up so that an older build refuses the file instead of drawing the strokes differently.
+fn v32_to_v33(doc: Value) -> Result<Value, String> {
+    Ok(doc)
+}
+
+/// v33 → v34: multi-stop gradient fills of graphic layers (CFA4-BUI-ADAPTATION-001 C2). Nothing to
+/// convert: an older layer has no stops and keeps its two-colour ramp. The number goes up so that
+/// an older build refuses the file instead of drawing the gradient with two colours.
+fn v33_to_v34(doc: Value) -> Result<Value, String> {
+    Ok(doc)
+}
+
 fn v21_to_v22(mut doc: Value) -> Result<Value, String> {
     let Some(project) = doc.get_mut("project").and_then(Value::as_object_mut) else {
         return Ok(doc);
@@ -621,7 +646,7 @@ mod tests {
 
     #[test]
     fn schema_version_matches_table() {
-        assert_eq!(SCHEMA_VERSION, 30);
+        assert_eq!(SCHEMA_VERSION, 34);
     }
 
     /// AC-23: a v20 file with caption tracks opens in v21 with every cue's content unchanged and
@@ -767,6 +792,33 @@ mod tests {
         let twice = p.sequence(id).unwrap().zones[0].clone();
         p.sequence_mut(id).unwrap().zones.push(twice);
         assert!(decode(&encode(&p, false)).is_err(), "one id used twice is refused");
+    }
+
+    #[test]
+    fn v30_project_without_reconstructions_migrates_to_v31_and_they_round_trip() {
+        use cfa4_project::reconstruction::{Reconstruction, ReconstructionFile};
+        let mut p = Project::new("Recon");
+        let mut v: Value = serde_json::from_slice(&encode(&p, false)).unwrap();
+        assert!(!v.to_string().contains("\"reconstructions\""), "an empty map is omitted");
+        v["schema_version"] = Value::from(30);
+        let old = decode(&serde_json::to_vec(&v).unwrap()).unwrap();
+        assert!(old.migrated());
+        assert!(old.project.reconstructions.is_empty());
+
+        let file = ReconstructionFile { file: "splat.ply".into(), sha256: "0".repeat(64), bytes: 9, splats: 1 };
+        let item = Reconstruction {
+            dir: "/r".into(),
+            job_id: "j".into(),
+            engine: "Brush".into(),
+            engine_version: "0.3.0".into(),
+            profile: "balanced".into(),
+            unit: "unscaled".into(),
+            files: vec![file],
+            limitations: Vec::new(),
+        };
+        p.reconstructions.insert("id".into(), item.clone());
+        let again = decode(&encode(&p, false)).unwrap();
+        assert_eq!(again.project.reconstructions.get("id"), Some(&item));
     }
 
     #[test]

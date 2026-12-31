@@ -137,3 +137,37 @@ fn damaged_banks_are_errors_not_panics() {
         }
     }
 }
+
+#[test]
+fn the_synth_follows_the_pedal_the_levels_the_pan_and_the_bend() {
+    use cfa4_midi::score::PitchBend;
+    use cfa4_midi::{BuiltinSynth, ControlChange};
+    let cc = |controller, value, at| ControlChange { at: Tick(at), channel: 0, controller, value };
+    let frames = 4 * RATE as usize;
+    let play = |score: &ScoreDocument| BuiltinSynth::new(RATE).unwrap().render_offline(score, frames).unwrap();
+    let energy = |a: &PlanarAudio, channel: usize, from: usize, to: usize| {
+        a.channels[channel][from * RATE as usize / 10..to * RATE as usize / 10].iter().map(|s| f64::from(*s).powi(2)).sum::<f64>()
+    };
+    let plain = play(&score(69, 1));
+
+    let mut pedal = score(69, 1);
+    pedal.tracks[0].controls = vec![cc(64, 127, 0), cc(64, 0, 3 * SECOND)];
+    let held = play(&pedal);
+    assert_eq!(energy(&plain, 0, 15, 25), 0.0);
+    assert!(energy(&held, 0, 15, 25) > 1.0, "the pedal holds the note");
+    assert_eq!(energy(&held, 0, 31, 40), 0.0, "and lets go when lifted");
+
+    let mut level = score(69, 1);
+    level.tracks[0].controls = vec![cc(7, 0, SECOND / 2), cc(10, 127, 0)];
+    let shaped = play(&level);
+    assert_eq!(energy(&shaped, 0, 0, 5), 0.0, "panned hard right");
+    assert!(energy(&shaped, 1, 0, 5) > 1.0);
+    assert_eq!(energy(&shaped, 1, 6, 10), 0.0, "volume zero");
+
+    let mut bent = score(69, 1);
+    bent.tracks[0].bends = vec![PitchBend { at: Tick(0), channel: 0, value: 8191 }];
+    let rate = RATE as usize;
+    let (low, high) = (rising_crossings(&plain, rate), rising_crossings(&play(&bent), rate));
+    assert!((438..=441).contains(&low), "{low}");
+    assert!((492..=495).contains(&high), "two semitones up: {high}");
+}

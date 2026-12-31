@@ -117,6 +117,9 @@ pub struct AppearancePrefs {
     pub light_theme: String,
     /// Theme shortcuts for the header context menu.
     pub favorite_themes: Vec<String>,
+    /// The colour picker's recently used colours, newest first (`#rrggbbaa`, at most
+    /// [`RECENT_COLORS_MAX`]).
+    pub recent_colors: Vec<String>,
     /// "Accessible color contrast": brighter secondary text and borders.
     pub accessible_contrast: bool,
     /// Highlight (accent) colour of selections, focus and primary buttons (`#rrggbb`).
@@ -141,6 +144,7 @@ impl Default for AppearancePrefs {
             dark_theme: "darkest".into(),
             light_theme: "light".into(),
             favorite_themes: Vec::new(),
+            recent_colors: Vec::new(),
             accessible_contrast: false,
             highlight_color: DEFAULT_HIGHLIGHT.into(),
             ui_scale: "auto".into(),
@@ -2070,6 +2074,9 @@ pub fn field(key: &str) -> Option<Field> {
     fields().into_iter().map(|(_, f)| f).find(|f| f.key == key)
 }
 
+/// How many recently used colours `appearance.recentColors` keeps.
+pub const RECENT_COLORS_MAX: usize = 16;
+
 /// Check a value for `key` against the schema (choices, colours). Ranges are clamped later.
 pub fn validate(key: &str, v: &Value) -> std::result::Result<(), String> {
     if key == "timecodeSync.offset" {
@@ -2084,6 +2091,17 @@ pub fn validate(key: &str, v: &Value) -> std::result::Result<(), String> {
                 return Err(format!("unknown or duplicate favorite theme `{id}`"));
             }
             seen.push(id);
+        }
+        return Ok(());
+    }
+    if key == "appearance.recentColors" {
+        let items = v.as_array().ok_or("recent colors must be a list")?;
+        if items.len() > RECENT_COLORS_MAX {
+            return Err(format!("at most {RECENT_COLORS_MAX} recent colors"));
+        }
+        let rgba = |s: &str| s.len() == 9 && s.strip_prefix('#').is_some_and(|h| h.chars().all(|c| c.is_ascii_hexdigit()));
+        if !items.iter().all(|i| i.as_str().is_some_and(rgba)) {
+            return Err("recent colors must be colours like \"#2f6bdfff\"".into());
         }
         return Ok(());
     }
@@ -2144,6 +2162,11 @@ pub fn sanitize(v: &mut Value, defaults: &Value) {
     }
     if let Some(slot) = v.pointer_mut("/appearance/favoriteThemes")
         && validate("appearance.favoriteThemes", slot).is_err()
+    {
+        *slot = json!([]);
+    }
+    if let Some(slot) = v.pointer_mut("/appearance/recentColors")
+        && validate("appearance.recentColors", slot).is_err()
     {
         *slot = json!([]);
     }

@@ -82,3 +82,65 @@ def test_hot_number_takes_a_calculation():
     QtTest.QTest.keyClick(line, Qt.Key.Key_Return)
     assert got[-1] == (90.0, True)
     spin.close()
+
+
+def test_hot_number_drag_modifiers_cancel_and_menu():
+    """CFA4-BUI-ADAPTATION-001 N2: Shift is fine, Ctrl snaps, Esc takes the drag back."""
+    QtWidgets = pytest.importorskip("PySide6.QtWidgets")
+    QtTest = pytest.importorskip("PySide6.QtTest")
+    from cfa4_qt.hot_number import HotSpin, nice_step
+    from PySide6.QtCore import QEvent, QPointF, Qt
+    from PySide6.QtGui import QMouseEvent
+
+    app = QtWidgets.QApplication.instance() or QtWidgets.QApplication([])
+    assert [nice_step(v) for v in (0.0, 0.3, 0.7425, 1.0, 3.0)] == [1.0, 0.5, 1.0, 1.0, 5.0]
+    spin = HotSpin(None, -1000, 1000, 2, 0.5)
+    spin.setObjectName("t")
+    spin.set_value(10.0)
+    got: list[tuple[float, bool, str | bool]] = []
+    cancelled: list[str] = []
+    spin.edited.connect(lambda v, b: got.append((v, b, spin.merge)))
+    spin.cancelled.connect(cancelled.append)
+    spin.show()
+    line = spin.lineEdit()
+
+    def mouse(kind: QEvent.Type, x: float, mods: Qt.KeyboardModifier = Qt.KeyboardModifier.NoModifier) -> None:
+        left = Qt.MouseButton.LeftButton
+        buttons = Qt.MouseButton.NoButton if kind == QEvent.Type.MouseButtonRelease else left
+        app.sendEvent(line, QMouseEvent(kind, QPointF(x, 5), QPointF(x, 5), left, buttons, mods))
+
+    mouse(QEvent.Type.MouseButtonPress, 0)
+    mouse(QEvent.Type.MouseMove, 20)
+    mouse(QEvent.Type.MouseMove, 20, Qt.KeyboardModifier.ShiftModifier)
+    mouse(QEvent.Type.MouseMove, 7, Qt.KeyboardModifier.ControlModifier)
+    assert [(v, b) for v, b, _ in got] == [(20.0, True), (11.0, False), (13.5, False)]
+    key = got[0][2]
+    assert isinstance(key, str) and key.startswith("scrub:t:") and {m for _, _, m in got} == {key}
+    QtTest.QTest.keyClick(spin, Qt.Key.Key_Escape)
+    assert cancelled == [key] and spin.value() == 10.0 and not spin.busy and spin.merge is True
+    mouse(QEvent.Type.MouseMove, 40)
+    mouse(QEvent.Type.MouseButtonRelease, 40)
+    assert len(got) == 3, "a cancelled drag stays cancelled"
+
+    from cfa4_qt.i18n import tr  # the menu speaks the language another test may have left set
+
+    spin.set_default(2.5)
+    actions = {a.text(): a for a in spin.context_menu().actions()}
+    actions[tr("Reset")].trigger()
+    assert got[-1] == (2.5, True, True)
+    QtWidgets.QApplication.clipboard().setText("3*4")
+    {a.text(): a for a in spin.context_menu().actions()}[tr("Paste")].trigger()
+    assert spin.value() == 12.0
+    spin.paste("nonsense")
+    assert spin.value() == 12.0
+
+    # keyboard: Tab focus, arrows step, and a merely focused field still follows the engine
+    assert spin.focusPolicy() == Qt.FocusPolicy.TabFocus
+    spin.activateWindow()
+    spin.setFocus(Qt.FocusReason.TabFocusReason)
+    app.processEvents()
+    QtTest.QTest.keyClick(spin, Qt.Key.Key_Up)
+    assert spin.value() == 12.5
+    spin.set_value(7.0)
+    assert spin.value() == 7.0 and not spin.busy
+    spin.close()

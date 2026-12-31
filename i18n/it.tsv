@@ -7033,6 +7033,10 @@
 	Check error	Errore di controllo
 	The report was saved.	Il rapporto è stato salvato.
 	Bank {bank} of {banks}	Banco {bank} di {banks}
+	Show the timecode on the device display	Mostra il timecode sul display del dispositivo
+	This profile does not say how to show a timecode, so the switch has no effect.	Questo profilo non indica come mostrare un timecode, quindi l'interruttore non ha effetto.
+	The template must start with F0, end with F7 and contain exactly one TC marker.	Il modello deve iniziare con F0, finire con F7 e contenere esattamente un segnaposto TC.
+	Digits	Cifre
 	OSC remote control	Controllo remoto OSC
 	Allow other computers	Consenti altri computer
 	Allowed senders (one IP address per line)	Mittenti consentiti (un indirizzo IP per riga)
@@ -7087,6 +7091,21 @@
 	Manual setup. CFA4 runs none of these commands.	Configurazione manuale. CFA4 non esegue nessuno di questi comandi.
 	Install preview (not run)	Anteprima dell'installazione (non eseguita)
 	Undo preview (not run)	Anteprima dell'annullamento (non eseguita)
+	Ticked attributes are removed.	Gli attributi selezionati vengono rimossi.
+	Three-Way Color Corrector	Correttore colore a tre vie
+	Tonal Range	Intervallo tonale
+	Shadow Hue	Ombre: Tonalità
+	Shadow Balance	Ombre: Bilanciamento
+	Shadow Level	Ombre: Livello
+	Shadow Softness	Ombre: Morbidezza
+	Midtone Hue	Toni medi: Tonalità
+	Midtone Balance	Toni medi: Bilanciamento
+	Midtone Level	Toni medi: Livello
+	Highlight Hue	Luci: Tonalità
+	Highlight Balance	Luci: Bilanciamento
+	Highlight Level	Luci: Livello
+	Highlight Softness	Luci: Morbidezza
+	Maintain Audio Pitch	Mantieni intonazione audio
 	Humanoid profile	Profilo umanoide
 	Profile:	Profilo:
 	Technical animation check, not a medical or biomechanical assessment.	Controllo tecnico dell’animazione, non una valutazione medica o biomeccanica.
@@ -7112,6 +7131,7 @@
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Le videocamere e le schede di acquisizione segnalate dal sistema e le schede di memoria delle videocamere collegate. CFA4 qui non registra nulla.
 	Build Explainer Video	Crea video esplicativo
 	Update Explainer Video	Aggiorna video esplicativo
+	Cancel Explainer Video	Annulla video esplicativo
 	Explainer Build	Creazione video esplicativo
 	Explainer Update	Aggiornamento video esplicativo
 	Explainer Script	Copione del video esplicativo
@@ -7278,8 +7298,26 @@
 	Render Audio…	Genera audio…
 	Export PDF…	Esporta in PDF…
 	Instrument files	File di strumenti
+	Find Plugins	Cerca plugin
+	Load Preset…	Carica preset…
+	Looking for plugins…	Ricerca dei plugin…
+	No instrument plugin found.	Nessun plugin strumento trovato.
+	Choose a plugin…	Scegli un plugin…
+	Preset files	File di preset
 	PDF saved: {path}	PDF salvato: {path}
 	Could not write the PDF file.	Impossibile scrivere il file PDF.
+	Time (s)	Tempo (s)
+	Musical Note	Nota musicale
+	Key Velocity	Forza del tocco
+	Controller	Regolatore
+	Pitch Bend	Curvatura dell’intonazione
+	Aftertouch	Pressione dopo il tocco
+	Controller number	Numero del controller
+	Delete Event	Elimina evento
+	Humanize	Umanizza
+	Event List	Elenco eventi
+	Record MIDI	Registra MIDI
+	Stop Recording	Interrompi registrazione
 	Bar number	Numero di battuta
 	Beat number	Numero del movimento
 	Add at Playhead	Aggiungi alla testina
@@ -7380,3 +7418,277 @@
 	H.266/VVC decoding (VVdeC)	Decodifica H.266/VVC (VVdeC)
 	H.266/VVC decoding (separate process)	Decodifica H.266/VVC (processo separato)
 	The installed restricted codecs package ({extras}) does not match CFA4 ({base}). Update both together: {command}	Il pacchetto dei codec con restrizioni installato ({extras}) non corrisponde a CFA4 ({base}). Aggiorna entrambi insieme: {command}
+	Narration script	Testo della narrazione
+	Plan delivery	Pianifica la dizione
+	Phrase	Frase
+	Length scale	Fattore di durata
+	Pause in milliseconds	Pausa (ms)
+	Pronunciations, one per line: written = spoken	Pronunce, una per riga: scritto = pronunciato
+	Target length (seconds)	Durata desiderata (secondi)
+	Fit length	Adatta durata
+	Save take	Salva ripresa
+	Send to Text to Speech	Invia a Sintesi vocale
+	The length fits	La durata è corretta
+	Tempo adjusted to the length	Tempo adattato alla durata
+	A shorter text is needed	Serve un testo più breve
+	A longer text is needed	Serve un testo più lungo
+	Length scale and pause must be numbers	Il fattore di durata e la pausa devono essere numeri
+	{verdict}: {seconds} seconds	{verdict}: {seconds} s
+	Saved take {n}	Ripresa {n}
+	Sign language video is on channel 15 with the SLVS label, a valid block header and the Sign Language Video metadata of the composition (RDD 52 section 10.3.3 and Annex A, ISDCF Doc 13)	Il video in lingua dei segni è sul canale 15 con l'etichetta SLVS, un'intestazione di blocco valida e i metadati Sign Language Video della composizione (RDD 52 sezione 10.3.3 e allegato A, ISDCF Doc 13)
+	3D Reconstruction	Ricostruzione 3D
+	Check Dataset…	Controlla set di dati…
+	Choose the folder of a COLMAP dataset.	Scegli la cartella di un set di dati COLMAP.
+	Starting a reconstruction is not available yet.	Non è ancora possibile avviare una ricostruzione.
+	Import Result…	Importa risultato…
+	There are no reconstructions in this project.	In questo progetto non ci sono ricostruzioni.
+	There is no 3D preview yet.	Non c’è ancora un’anteprima 3D.
+	COLMAP dataset folder	Cartella del set di dati COLMAP
+	Reconstruction result folder	Cartella del risultato della ricostruzione
+	{images} images, {cameras} cameras, {points} points	{images} immagini, {cameras} camere, {points} punti
+	Expected time: not measured	Tempo previsto: non misurato
+	Gaussian points: {n}	Punti gaussiani: {n}
+	Files are missing	File mancanti
+	The size of the scene is not known.	La dimensione della scena non è nota.
+	Check Reconstruction Dataset	Controlla set di dati di ricostruzione
+	Import Reconstruction	Importa ricostruzione
+	List Reconstructions	Elenca ricostruzioni
+# CFA4-FFMPEG-9.1-001 P7 (R15): the texts of the launcher entries, the software-centre metadata and the polkit prompt (packaging/linux/l10n_entries.py)
+	Video Editor	Editor video
+	Linux video editor under development	Editor video per Linux in sviluppo
+	video;editor;film;timeline;color;grading;nle;	video;editor;film;timeline;colore;correzione;nle;
+	short;vertical;reels;shorts;tiktok;clip;video;	breve;verticale;reels;shorts;tiktok;clip;video;
+	video;video editor;timeline;color grading;nle;	video;editor video;timeline;color grading;nle;
+	CFA4 is a native video editor under development for Ubuntu 26.04 on AMD64 systems. It provides a timeline editing interface, local media import and export, and tools for working with picture and sound. The application is developed separately from its upstream parent, and this development build is not yet approved for general release.	CFA4 è un editor video nativo in sviluppo per Ubuntu 26.04 su sistemi AMD64. Offre un’interfaccia di montaggio con timeline, importazione ed esportazione locale dei contenuti multimediali e strumenti per lavorare con immagini e audio. L’applicazione è sviluppata separatamente dal progetto di origine e questa versione di sviluppo non è ancora approvata per il rilascio generale.
+	Change system settings for CFA4 (GPU access, VA-API drivers, the udev rule of control surface decks, optional encrypted secret vault, the PostgreSQL server of the task queue and the AI features)	Modificare le impostazioni di sistema per CFA4 (accesso alla GPU, driver VA-API, la regola udev delle superfici di controllo, il deposito cifrato opzionale dei segreti, il server PostgreSQL della coda di attività e le funzioni di IA)
+	CFA4 needs your password to apply the change you approved	CFA4 ha bisogno della tua password per applicare la modifica che hai approvato
+	CFA4 Quick Clip	CFA4 Clip rapida
+# CFA4-VFX-001 E5a: particle air resistance (machine translation, not reviewed by a native speaker)
+	Air Resistance	Resistenza dell’aria
+	Check narration	Controlla narrazione
+	The sequence has no narration clips	La sequenza non ha clip di narrazione
+	Narration {n}	Narrazione {n}
+	Partly	In parte
+	Differs	Diverso
+	Cannot be checked	Non verificabile
+	Captions and speech	Sottotitoli e parlato
+	Speech length	Durata del parlato
+	Protected content in the audio	Contenuto protetto nell’audio
+	Character voice	Voce del personaggio
+	Audio and picture offset	Sfasamento tra audio e immagine
+	The voice gave no word times	La voce non ha fornito i tempi delle parole
+	There are no captions over the narration	Non ci sono sottotitoli sulla narrazione
+	The captions and the speech say different words	Sottotitoli e parlato dicono parole diverse
+	A caption starts more than 200 ms from its speech	Un sottotitolo inizia a più di 200 ms dal parlato
+	The captions follow the speech	I sottotitoli seguono il parlato
+	The speech is within 5% of the target length	Il parlato è entro il 5% della durata desiderata
+	The speech misses the target length by more than 5%	Il parlato si discosta di oltre il 5% dalla durata desiderata
+	No target length was given	Nessuna durata desiderata indicata
+	The narration audio has no transcript	L’audio della narrazione non ha trascrizione
+	Some protected content was not recognised in the audio	Alcuni contenuti protetti non sono stati riconosciuti nell’audio
+	The protected content is recognised in the audio	Il contenuto protetto è riconosciuto nell’audio
+	There are no character voice profiles	Non ci sono profili vocali dei personaggi
+	Audio and picture offset needs a person to review it	Lo sfasamento tra audio e immagine va controllato da una persona
+	Explanation	Spiegazione
+
+# CFA4-THREEJS-PLAN-001 G2: scene3d command labels
+	3D Scene Snapshot	Istantanea della scena 3D
+	Evaluate 3D Scene	Valuta scena 3D
+	Set Virtual Camera	Imposta videocamera virtuale
+	Remove Virtual Camera	Rimuovi videocamera virtuale
+	Set 3D Light	Imposta luce 3D
+	Remove 3D Light	Rimuovi luce 3D
+	Set 3D Scene Node	Imposta nodo di scena 3D
+	Remove 3D Scene Node	Rimuovi nodo di scena 3D
+	Add 3D Animation Track	Aggiungi traccia di animazione 3D
+	Set 3D Keyframe	Imposta fotogramma chiave 3D
+	Remove 3D Keyframe	Rimuovi fotogramma chiave 3D
+	Set 3D Viewport State	Imposta stato della vista 3D
+	Set 3D Selection	Imposta selezione 3D
+# CFA4-VFX-001 E5b: particle floor collision (machine translation, not reviewed by a native speaker)
+	Collide with Floor	Collisione con il pavimento
+	Floor Position	Posizione del pavimento
+	Bounciness	Elasticità
+	Friction	Attrito
+	This camera has no permanent identifier; its device number can change.	Questa videocamera non ha un identificatore permanente; il numero del dispositivo può cambiare.
+# CFA4-VFX-001 E9: Minimax effect (machine translation, not reviewed by a native speaker)
+	Minimax	Minimax
+	Minimum then Maximum	Minimo poi massimo
+	Maximum then Minimum	Massimo poi minimo
+	Color and Alpha	Colore e alfa
+	Picture (lip sync)	Immagine (labiale)
+	Lip sync is not available yet	La sincronizzazione labiale non è ancora disponibile
+	AI service: compute capability {version}	Servizio IA: capacità di calcolo {version}
+	Activate Skill	Attiva skill
+	Deactivate Skill	Disattiva skill
+	Delete Skill	Elimina skill
+	Evaluate Skill Gate	Valuta il controllo qualità della skill
+	Import Skill…	Importa skill…
+	Install Skill into Harness	Installa skill nell'harness
+	Uninstall Skill from Harness	Disinstalla skill dall'harness
+	List Skills	Elenca skill
+	Quarantine Skill	Metti la skill in quarantena
+	Release Skill from Quarantine	Rilascia la skill dalla quarantena
+	Scan Skill for Security Issues	Analizza la sicurezza della skill
+	Skill Report	Rapporto sulla skill
+	Skill State	Stato della skill
+	Validate Skill	Convalida skill
+	Quarantined	In quarantena
+skills.error	AUDIT_UNAVAILABLE	Il registro di audit non è scrivibile, quindi l'azione non può essere eseguita.
+skills.error	SCANNER_MISSING	Lo scanner di sicurezza non è installato; l'analisi non è stata eseguita.
+skills.error	SKILLQA_BAD_ARGUMENTS	Parametri non validi.
+skills.error	SKILLQA_INTERNAL	Errore interno nell'analisi dello skill.
+skills.error	SKILLQA_OUTPUT_INVALID	L'output dell'analisi dello skill non è valido e non viene accettato.
+skills.error	SKILLQA_POLICY_INVALID	Il file delle regole del controllo qualità non è valido.
+skills.error	SKILLQA_REVIEW_INVALID	Il certificato di revisione non è valido.
+skills.error	SKILLQA_TIMEOUT	L'analisi dello skill ha superato il tempo limite.
+skills.error	SKILL_AMBIGUOUS_ID	L'identificatore corrisponde a più skill; indicane di più.
+skills.error	SKILL_BAD_TRANSITION	Questa azione non è consentita dallo stato attuale.
+skills.error	SKILL_BLOCKED	Il controllo qualità ha bloccato lo skill; non può essere attivato.
+skills.error	SKILL_CONFIRM_REQUIRED	L'azione richiede una conferma esplicita.
+skills.error	SKILL_INVALID_ARCHIVE	Il pacchetto dello skill non è valido o non è leggibile.
+skills.error	SKILL_IO_ERROR	Operazione su file non riuscita durante la gestione dello skill.
+skills.error	SKILL_LIMIT_EXCEEDED	Lo skill supera il limite consentito di dimensione o di numero di file.
+skills.error	SKILL_NOT_FOUND	Skill non trovato.
+skills.error	SKILL_PATH_ESCAPE	Lo skill uscirebbe dalla propria directory (percorso vietato o collegamento simbolico).
+skills.error	SKILL_UNKNOWN_ID	Nessuno skill con questo identificatore nel registro.
+	Files	File
+	Validated	Convalidata
+	Reviewed	Revisionata
+	Review queue	Coda di revisione
+	Released	Rilasciata
+	Skill Manager	Gestione skill
+	Import File…	Importa file…
+	Import Folder…	Importa cartella…
+	Finding	Rilievo
+	Harness	Harness
+	Uninstall…	Disinstalla…
+	Installs	Installazioni
+	Scan	Scansiona
+	Evaluate gate	Valuta il controllo qualità
+	Deactivate	Disattiva
+	Quarantine…	Metti in quarantena…
+	Activate…	Attiva…
+	Release…	Rilascia…
+	Release this skill from quarantine?	Rilasciare questa skill dalla quarantena?
+	Delete this skill and its reports? This cannot be undone.	Eliminare questa skill e i suoi rapporti? L’operazione non è reversibile.
+	Working…	Operazione in corso…
+	No skills. Import a skill file or folder.	Nessuna skill. Importa un file o una cartella di skill.
+	The report shows the skill as it was when the report was made; evaluating the gate makes a new one.	Il rapporto mostra la skill com’era alla sua creazione; la valutazione del controllo qualità ne crea uno nuovo.
+	Changes since the previous version:	Modifiche rispetto alla versione precedente:
+	Allowed tools	Strumenti consentiti
+	Reason for quarantine:	Motivo della quarantena:
+	The gate did not pass. Give the reason for overriding it:	Il controllo qualità non è superato. Indica il motivo per ignorarlo:
+	Activate this skill?	Attivare questa skill?
+	User folder	Cartella utente
+	Project folder	Cartella del progetto
+	Install for Claude Code into:	Installa per Claude Code in:
+	Skill Manager…	Gestione skill…
+skills.error	INSTALL_NOT_APPROVED	La skill non ha superato il controllo qualità e non può essere installata.
+skills.error	INSTALL_TARGET_UNSUPPORTED	Questo harness non ha un percorso di installazione collaudato; è supportata solo la cartella skill di Claude Code.
+skills.error	INSTALL_EXISTS	È già installata una skill con questo nome; viene sovrascritta solo su richiesta esplicita.
+skills.error	INSTALL_PATH_ESCAPE	La destinazione uscirebbe dalla cartella skill consentita.
+skills.error	INSTALL_HASH_MISMATCH	Il contenuto differisce dallo stato verificato, l’operazione è stata interrotta.
+skills.error	UNINSTALL_NOT_OURS	CFA4 non ha installato questa skill, quindi non viene rimossa.
+skills.error	SKILL_INSTALL_LEFT_BEHIND	È rimasta una copia installata perché modificata o non rimovibile. Controllala a mano.
+skills.error	SKILL_STILL_INSTALLED	La skill è ancora installata e non può essere eliminata. Prima disinstallala, disattivala o mettila in quarantena.
+skills.install	Dry run: would install the skill {name} into {target} ({count} files, {bytes} bytes). Nothing was written.	Prova: la skill {name} verrebbe installata in {target} ({count} file, {bytes} byte). Non è stato scritto nulla.
+skills.install	Dry run: a skill already exists at {target}; it is replaced only on explicit request.	Prova: in {target} esiste già una skill; viene sostituita solo su richiesta esplicita.
+skills.install	Install the skill {name} into {target}?	Installare la skill {name} in {target}?
+skills.install	Installed the skill {name} into {target}.	Skill {name} installata in {target}.
+skills.install	Dry run: would remove the skill {name} from {target}. Nothing was written.	Prova: la skill {name} verrebbe rimossa da {target}. Non è stato scritto nulla.
+skills.install	Remove the skill {name} from {target}?	Rimuovere la skill {name} da {target}?
+skills.install	Removed the skill {name} from {target}.	Skill {name} rimossa da {target}.
+	Coverage	Copertura
+	Exact name	Nome esatto
+	New executables	Nuovi eseguibili
+	Origin	Origine
+	Policy version	Versione delle regole
+	Quality gate	Controllo qualità
+# CFA4-BUI-ADAPTATION-001 N2: number field menu (machine translation, not reviewed by a native speaker)
+	Edit Value	Modifica valore
+	Steps waiting for approval: {steps}	Passaggi in attesa di approvazione: {steps}
+	Local AI Servers	Server IA locali
+	Mark a server only if it runs its models on this computer. CFA4 cannot check this, and text you send to it goes there.	Contrassegna un server solo se esegue i suoi modelli su questo computer. CFA4 non può verificarlo, e il testo che gli invii arriva lì.
+	Models: {list}	Modelli: {list}
+	No local server found.	Nessun server locale trovato.
+	Only an address on this computer is accepted, for example http://127.0.0.1:11434	È accettato solo un indirizzo su questo computer, per esempio http://127.0.0.1:11434
+	Runs on this computer	Viene eseguito su questo computer
+	Search for Local Servers	Cerca server locali
+	Show Models	Mostra modelli
+	The program that talks to AI servers is not installed.	Il programma che comunica con i server IA non è installato.
+	The request to the AI server failed.	La richiesta al server IA non è riuscita.
+	The server asks for a key, which is not supported yet.	Il server richiede una chiave, funzione non ancora supportata.
+	The server does not answer.	Il server non risponde.
+	{model} (runs in a cloud)	{model} (eseguito in un cloud)
+	Smoothing	Levigatura
+	Taper in (px)	Affusolatura iniziale (px)
+	Taper out (px)	Affusolatura finale (px)
+	Pressure curve	Curva di pressione
+	Symmetry centre X (%)	Centro di simmetria X (%)
+	Symmetry centre Y (%)	Centro di simmetria Y (%)
+	Mirror left to right	Specchia da sinistra a destra
+	Mirror top to bottom	Specchia dall'alto in basso
+	Symmetry	Simmetria
+	Radial copies	Copie radiali
+	Shift+drag draws a straight line.	Maiusc+trascinamento disegna una linea retta.
+	3D View…	Vista 3D…
+	3D View	Vista 3D
+	Project camera	Camera del progetto
+	Time (s):	Tempo (s):
+	Drag to rotate, scroll to zoom.	Trascina per ruotare, scorri per ingrandire.
+	No geometry to draw	Nessuna geometria da disegnare
+	Shown without animation	Mostrato senza animazione
+	The active animation is missing	L’animazione attiva è mancante
+	Too large for the preview	Troppo grande per l’anteprima
+# CFA4-VFX-001 E5c: particle sprite and trail (machine translation, not reviewed by a native speaker)
+	Sprite Source	Sorgente sprite
+	Trail Length (seconds)	Lunghezza della scia (secondi)
+# CFA4-BUI-ADAPTATION-001 C1: colour picker (machine translation, not reviewed by a native speaker)
+	Hue and saturation	Tonalità e saturazione
+	Before	Prima
+	After	Dopo
+	The values are display (encoded) values.	I valori sono valori di visualizzazione (codificati).
+	Hex value	Valore esadecimale
+	Recent colors	Colori recenti
+	This file is already in the project.	Questo file è già nel progetto.
+	Some scene objects refer to a removed asset.	Alcuni oggetti della scena rimandano a una risorsa rimossa.
+	Write Back Edits to Spreadsheet	Riscrivi le modifiche nel foglio di calcolo
+	Write Back Edits to Spreadsheet…	Riscrivi le modifiche nel foglio di calcolo…
+	Write Back Edits…	Riscrivi le modifiche…
+	Put the text you edited on the pages back into the credits' table, row by row	Riporta il testo modificato sulle pagine nella tabella dei titoli, riga per riga
+	Also write the spreadsheet file (one that is not CSV gets a new CSV beside it)	Scrivi anche il file del foglio (un file non CSV riceve un nuovo CSV accanto)
+	Your edits on the pages would change {n} rows of the credits' table. Untick what you do not want.	Le tue modifiche sulle pagine cambierebbero {n} righe della tabella dei titoli. Togli la spunta a ciò che non vuoi.
+	None of your edits on the pages can be written back to the credits' table.	Nessuna delle tue modifiche sulle pagine può essere riscritta nella tabella dei titoli.
+	These edited layers stay on the pages only, because their text is not one cell of the sheet: {names}	Questi livelli modificati restano solo sulle pagine, perché il loro testo non è una sola cella del foglio: {names}
+	Writing back…	Riscrittura…
+	Written back: {n} rows changed.	Riscritto: {n} righe modificate.
+	Saved to {file}.	Salvato in {file}.
+	Export Video…	Esporta video…
+	Make a video of the credits with the editor's export settings; no project is kept	Crea un video dei titoli con le impostazioni di esportazione dell’editor; nessun progetto viene conservato
+	Preparing the export…	Preparazione dell’esportazione…
+	Gradient Stops	Punti del gradiente
+	Gradient stops	Punti del gradiente
+	Stop position	Posizione del punto
+	Stop color	Colore del punto
+	Add stop	Aggiungi punto
+	Remove stop	Rimuovi punto
+# CFA4-VFX-001 E9: Bilateral Blur effect (machine translation, not reviewed by a native speaker)
+	Bilateral Blur	Sfocatura bilaterale
+# CFA4-VFX-001 E6b: parenting and null object (machine translation, not reviewed by a native speaker)
+	Parent to Top Clip	Imparenta al clip superiore
+	Clear Parent	Rimuovi genitore
+	Null Object	Oggetto nullo
+	Set Parent	Imposta genitore
+	New Null Object	Nuovo oggetto nullo
+	Open in Editor	Apri nell’editor
+	Place the credits in a new project in the CFA4 editor, with your edits	Mette i titoli in un nuovo progetto nell’editor CFA4, con le tue modifiche
+	Opening in the editor…	Apertura nell’editor…
+	Edit in CFA4 Credits…	Modifica in CFA4 Titoli di coda…
+	Opened in CFA4 Credits: {file}	Aperto in CFA4 Titoli di coda: {file}
+	CFA4 Credits could not be started.	Impossibile avviare CFA4 Titoli di coda.
+	Zoom to Fit	Adatta alla vista
+	Lock this curve against dragging	Blocca la curva contro il trascinamento
+	Hide this curve	Nascondi questa curva
+	Show the other open curves here	Mostra qui le altre curve aperte
+	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	Ogni fotogramma di ogni file immagine non cifrato si decodifica per intero, alla dimensione del descrittore immagine e con tre componenti da 12 bit (verifica di riproduzione, ISDCF-12)

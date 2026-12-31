@@ -24,9 +24,7 @@ from PySide6.QtWidgets import (
     QAbstractItemView,
     QApplication,
     QCheckBox,
-    QColorDialog,
     QComboBox,
-    QDoubleSpinBox,
     QHBoxLayout,
     QHeaderView,
     QLabel,
@@ -45,9 +43,11 @@ from PySide6.QtWidgets import (
 from .. import theme
 from ..caption_conflict import CaptionRevisions
 from ..design import scale
+from ..interaction.color import get_color
 from ..i18n import N_, fmt, tr
 from .tab_ids import IdTabBar
 from ..design import content_panels as CP
+from ..interaction.spin import CalcDoubleSpinBox
 
 TABS = (("Transcript", N_("Transcript")), ("Captions", N_("Captions")), ("Graphics", N_("Graphics")))
 ID_ROLE = Qt.ItemDataRole.UserRole
@@ -409,7 +409,7 @@ class CaptionsTab(QWidget):
         self.font_box.setMinimumContentsLength(4)
         self.font_box.setSizeAdjustPolicy(QComboBox.SizeAdjustPolicy.AdjustToMinimumContentsLengthWithIcon)
         self.font_box.activated.connect(lambda _i: self._style({"font": self.font_box.currentText()}))
-        self.size_box = QDoubleSpinBox(self.body)
+        self.size_box = CalcDoubleSpinBox(self.body)
         self.size_box.setObjectName("text.captions.style.size")
         self.size_box.setRange(8, 200)
         self.size_box.setSingleStep(0.5)
@@ -678,7 +678,7 @@ class CaptionsTab(QWidget):
 
     def _pick_color(self) -> None:
         current = QColor(str(self.color.property("cfa4_color") or CP.WHITE))
-        color = QColorDialog.getColor(current, self, tr("Text colour"))
+        color = get_color(current, self, tr("Text colour"))
         if color.isValid():
             self._style({"color": [color.red(), color.green(), color.blue(), 255]})
 

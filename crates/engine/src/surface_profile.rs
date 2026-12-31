@@ -9,6 +9,7 @@
 use std::fs;
 use std::path::{Path, PathBuf};
 
+use cfa4_surface_model::timecode_out::{self, TcEncoding, TimecodeCarrier};
 use cfa4_surface_model::{ControlId, DeviceId};
 use serde_json::{Value, json};
 
@@ -164,7 +165,8 @@ pub fn document(device: &DeviceSetting) -> Value {
 
 /// The profile's `feedback` object, only when something differs from the defaults.
 fn feedback_json(device: &DeviceSetting) -> Option<Value> {
-    if device.feedback_enabled && device.feedback_min_interval_ms.is_none() && device.feedback_echo_suppress_ms.is_none() {
+    if device.feedback_enabled && device.feedback_min_interval_ms.is_none() && device.feedback_echo_suppress_ms.is_none() && device.feedback_timecode.is_none()
+    {
         return None;
     }
     let mut f = serde_json::Map::new();
@@ -174,6 +176,9 @@ fn feedback_json(device: &DeviceSetting) -> Option<Value> {
     }
     if let Some(ms) = device.feedback_echo_suppress_ms {
         f.insert("echoSuppressMs".into(), json!(ms));
+    }
+    if let Some(c) = &device.feedback_timecode {
+        f.insert("timecode".into(), json!({"carrier": "sysex", "template": c.template, "encoding": c.encoding, "minIntervalMs": c.min_interval_ms}));
     }
     Some(Value::Object(f))
 }
@@ -428,7 +433,9 @@ fn check_template(v: &Value) -> Result<String, String> {
     Ok(id.to_string())
 }
 
-fn apply_file(d: &mut DeviceSetting, value: &Value) {
+/// Applies what a profile file says besides its assignments. A warning is returned for a part that cannot be
+/// used (the profile still loads without it).
+fn apply_file(d: &mut DeviceSetting, value: &Value) -> Option<String> {
     if let Some(pickup) = value.get("pickup").and_then(Value::as_object) {
         if let Some(t) = pickup.get("threshold7").and_then(Value::as_u64) {
             d.pickup_threshold7 = u16::try_from(t).unwrap_or(crate::control_surfaces::PICKUP_THRESHOLD7).min(127);
@@ -445,8 +452,33 @@ fn apply_file(d: &mut DeviceSetting, value: &Value) {
         feedback.and_then(|f| f.get("minIntervalMs")).and_then(Value::as_u64).filter(|v| *v <= 1000).and_then(|v| u32::try_from(v).ok());
     d.feedback_echo_suppress_ms =
         feedback.and_then(|f| f.get("echoSuppressMs")).and_then(Value::as_u64).filter(|v| *v <= 500).and_then(|v| u32::try_from(v).ok());
+    let (carrier, warning) = timecode_carrier(feedback);
+    d.feedback_timecode = carrier;
     let sound = value.get("shuttle").and_then(|s| s.get("sound")).and_then(Value::as_str).unwrap_or("");
     d.shuttle_sound = if sound == "mute" { "mute".into() } else { String::new() };
+    warning
+}
+
+/// F-TC-A: the profile's `feedback.timecode`, checked. `(None, Some(why))` when it is there but unusable.
+fn timecode_carrier(feedback: Option<&serde_json::Map<String, Value>>) -> (Option<TimecodeCarrier>, Option<String>) {
+    let Some(raw) = feedback.and_then(|f| f.get("timecode")) else { return (None, None) };
+    let build = || -> Result<TimecodeCarrier, String> {
+        let obj = raw.as_object().ok_or("feedback.timecode is not an object")?;
+        if obj.get("carrier").and_then(Value::as_str) != Some("sysex") {
+            return Err("feedback.timecode.carrier is sysex".into());
+        }
+        let template = obj.get("template").and_then(Value::as_str).ok_or("feedback.timecode.template is missing")?;
+        let encoding = obj.get("encoding").and_then(Value::as_str).and_then(TcEncoding::parse).ok_or("feedback.timecode.encoding is ascii or digits")?;
+        let interval = match obj.get("minIntervalMs") {
+            None => timecode_out::DEFAULT_INTERVAL_MS,
+            Some(v) => v.as_u64().and_then(|n| u32::try_from(n).ok()).ok_or("feedback.timecode.minIntervalMs is a number")?,
+        };
+        TimecodeCarrier::new(template, encoding, interval)
+    };
+    match build() {
+        Ok(c) => (Some(c), None),
+        Err(e) => (None, Some(format!("timecode carrier: {e}; the profile loads without it"))),
+    }
 }
 
 fn gestures_of(v: &Value) -> Vec<StoredGesture> {
@@ -533,7 +565,9 @@ pub fn load_into(prefs: &mut ControlSurfacePrefs, dir: &Path) -> Vec<String> {
                     if !profile.is_empty() {
                         d.profile = profile;
                     }
-                    apply_file(d, &value);
+                    if let Some(w) = apply_file(d, &value) {
+                        warnings.push(format!("{}: {w}", path.display()));
+                    }
                 }
             }
             Err(ProfileFault::Readonly(v)) => {
@@ -604,6 +638,45 @@ mod tests {
 
     /// AC-10: a profile with a command this version does not have is loaded without loss, shown
     /// as unavailable, and written back byte for byte.
+    #[test]
+    fn a_timecode_carrier_survives_the_file_and_a_bad_one_only_costs_the_carrier() {
+        let good =
+            json!({"feedback": {"timecode": {"carrier": "sysex", "template": "f0 00 00 66 14 12 00 {tc} f7", "encoding": "ascii", "minIntervalMs": 50}}});
+        let mut d = DeviceSetting::default();
+        assert_eq!(apply_file(&mut d, &good), None);
+        let c = d.feedback_timecode.clone().expect("loaded");
+        assert_eq!((c.template.as_str(), c.encoding, c.min_interval_ms), ("F0 00 00 66 14 12 00 {tc} F7", TcEncoding::Ascii, 50));
+        // written out and read back
+        let doc = document(&d);
+        assert_eq!(
+            doc["feedback"]["timecode"],
+            json!({"carrier": "sysex", "template": "F0 00 00 66 14 12 00 {tc} F7", "encoding": "ascii", "minIntervalMs": 50})
+        );
+        let mut back = DeviceSetting::default();
+        assert_eq!(apply_file(&mut back, &doc), None);
+        assert_eq!(back.feedback_timecode, Some(c));
+        // no interval: the default
+        let mut d2 = DeviceSetting::default();
+        apply_file(&mut d2, &json!({"feedback": {"timecode": {"carrier": "sysex", "template": "F0 {tc} F7", "encoding": "digits"}}}));
+        assert_eq!(d2.feedback_timecode.map(|c| c.min_interval_ms), Some(timecode_out::DEFAULT_INTERVAL_MS));
+        // bad ones: a warning, no carrier, the rest of the feedback settings still read
+        for bad in [
+            json!("text"),
+            json!({"carrier": "mtc", "template": "F0 {tc} F7", "encoding": "ascii"}),
+            json!({"carrier": "sysex", "template": "F0 00 F7", "encoding": "ascii"}),
+            json!({"carrier": "sysex", "template": "F0 {tc} F7", "encoding": "bcd"}),
+            json!({"carrier": "sysex", "template": "F0 {tc} F7", "encoding": "ascii", "minIntervalMs": 5}),
+            json!({"carrier": "sysex", "template": "F0 {tc} F7", "encoding": "ascii", "minIntervalMs": "fast"}),
+            json!({"carrier": "sysex", "encoding": "ascii"}),
+        ] {
+            let mut x = DeviceSetting::default();
+            let warning = apply_file(&mut x, &json!({"feedback": {"minIntervalMs": 40, "timecode": bad}}));
+            assert!(warning.is_some_and(|w| w.contains("timecode carrier")), "{bad}");
+            assert_eq!(x.feedback_timecode, None);
+            assert_eq!(x.feedback_min_interval_ms, Some(40));
+        }
+    }
+
     #[test]
     fn ac10_an_unknown_command_survives_import_and_export_byte_for_byte() {
         let base = std::env::temp_dir().join(format!("cfa4-surface-ac10-{}", std::process::id()));

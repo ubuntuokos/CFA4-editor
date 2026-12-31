@@ -263,6 +263,7 @@ fn param_id(k: &str) -> &str {
         "gradientStart" => "gradient_start",
         "gradientEnd" => "gradient_end",
         "gradientAngle" => "gradient_angle",
+        "gradientStops" => "gradient_stops",
         "strokeColor" => "stroke_color",
         "strokeWidth" => "stroke_width",
         "backgroundColor" => "background_color",
@@ -713,7 +714,7 @@ fn align_clips(s: &mut Session, clips: &[ClipId], how: &str, mode: AlignTo) -> R
         let Some(src) = s.project.source_size(it.item) else { continue };
         let Some(motion) = it.effect("motion") else { continue };
         let mt = at(it);
-        let m = cfa4_render::motion_matrix(seq, it, src, s.project.source_par(it.item), mt);
+        let m = cfa4_render::placement_matrix(&s.project, seq, it, src, s.project.source_par(it.item), t, mt);
         let (w, h) = (src.0 as f64, src.1 as f64);
         let corners = [(0.0, 0.0), (w, 0.0), (w, h), (0.0, h)].map(|(x, y)| m.apply(Vec2::new(x, y)));
         let b = corners.iter().fold([f64::MAX, f64::MAX, f64::MIN, f64::MIN], |b, p| [b[0].min(p.x), b[1].min(p.y), b[2].max(p.x), b[3].max(p.y)]);
@@ -1323,7 +1324,7 @@ pub fn commands() -> Vec<CommandSpec> {
             "Set Graphic Properties",
             &[],
             None,
-            r##"{"clip":id?,"layer":n|name?,"uid":uid?,"props":{"font":"Inter","font_style":"Bold","size":120,"align":"center","tracking":50,"leading":0,"fill_color":"#ffcc00","stroke":true,"stroke_width":6,"background":true,"shadow":true,"position":[x,y],"scale":100,"rotation":0,"opacity":100,…},"time":ticks?,"merge":bool?,"begin":bool?,"shown":bool? (true: `position` is where the layer is shown, after its pins: a monitor drag)}"##,
+            r##"{"clip":id?,"layer":n|name?,"uid":uid?,"props":{"font":"Inter","font_style":"Bold","size":120,"align":"center","tracking":50,"leading":0,"fill_color":"#ffcc00","stroke":true,"stroke_width":6,"background":true,"shadow":true,"position":[x,y],"scale":100,"rotation":0,"opacity":100,…},"time":ticks?,"merge":bool|key?,"begin":bool?,"shown":bool? (true: `position` is where the layer is shown, after its pins: a monitor drag)}"##,
             has_graphic,
             |s, p| {
                 let clip = target_clip(s, p).ok_or_else(|| bad("graphics.set", "no graphic clip"))?;
@@ -1335,10 +1336,7 @@ pub fn commands() -> Vec<CommandSpec> {
                     pinned_position(s, clip, ei, &mut props, tl);
                 }
                 // `merge`: a drag of a property is one undo step; `begin` starts a new one (#201)
-                let merge = bool_p(p, "merge").unwrap_or(false).then(|| format!("graphics.set:{}:{ei}", clip.0));
-                if bool_p(p, "begin").unwrap_or(false) {
-                    s.history.merge_key = None;
-                }
+                let merge = s.merge_from(p, || format!("graphics.set:{}:{ei}", clip.0));
                 set_props(s, clip, ei, &props, tl, "Change Graphic Property", merge.as_deref())?;
                 Ok(Value::Null)
             },

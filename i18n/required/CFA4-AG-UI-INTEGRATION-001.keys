@@ -1,0 +1,15 @@
+# Required interface strings of CFA4-AG-UI-INTEGRATION-001 F5 (local AI servers).
+# Same format as the other key files; checked by python/tests/test_i18n_complete.py.
+Local AI Servers
+Mark a server only if it runs its models on this computer. CFA4 cannot check this, and text you send to it goes there.
+Models: {list}
+No local server found.
+Only an address on this computer is accepted, for example http://127.0.0.1:11434
+Runs on this computer
+Search for Local Servers
+Show Models
+The program that talks to AI servers is not installed.
+The request to the AI server failed.
+The server asks for a key, which is not supported yet.
+The server does not answer.
+{model} (runs in a cloud)

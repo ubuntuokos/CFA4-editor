@@ -33,7 +33,6 @@ from PySide6.QtWidgets import (
     QPushButton,
     QScrollArea,
     QSlider,
-    QSpinBox,
     QVBoxLayout,
     QWidget,
 )
@@ -41,6 +40,7 @@ from shiboken6 import isValid
 
 from ..design import scale
 from ..i18n import fmt, tr
+from ..interaction.spin import CalcSpinBox
 
 INT32 = 2**31 - 1
 RESTORE_SETTLE_MS = 1500  # a camera shows up as several nodes, one after another
@@ -91,6 +91,12 @@ class CameraControlsPanel(QWidget):
         self.device.setObjectName("camera.controls.device")
         self.device.currentIndexChanged.connect(lambda _n: self.load_controls())
         col.addWidget(self.device)
+        self.unstable: set[str] = set()  # cameras known only by their node number
+        self.unstable_note = QLabel(tr("This camera has no permanent identifier; its device number can change."), self)
+        self.unstable_note.setObjectName("camera.controls.unstable")
+        self.unstable_note.setWordWrap(True)
+        self.unstable_note.hide()
+        col.addWidget(self.unstable_note)
 
         profiles = QHBoxLayout()
         profiles.addWidget(QLabel(tr("Profile"), self))
@@ -159,6 +165,7 @@ class CameraControlsPanel(QWidget):
 
     def _show_cameras(self, reply: Any) -> None:
         cameras = [c for c in rows(reply, "cameras") if isinstance(c.get("id"), str)]
+        self.unstable = {c["id"] for c in cameras if c.get("stable") is False}
         self.device.blockSignals(True)
         self.device.clear()
         for c in cameras:
@@ -177,6 +184,7 @@ class CameraControlsPanel(QWidget):
 
     def load_controls(self) -> None:
         device = self.camera_id()
+        self.unstable_note.setVisible(device in self.unstable)
         if not device:
             self._show_controls([])
             return
@@ -315,7 +323,7 @@ class CameraControlsPanel(QWidget):
         row = QHBoxLayout(box)
         row.setContentsMargins(0, 0, 0, 0)
         slider = QSlider(Qt.Orientation.Horizontal, box)
-        spin = QSpinBox(box)
+        spin = CalcSpinBox(box)
         for w in (slider, spin):
             w.setRange(low, high)
             w.setSingleStep(step)

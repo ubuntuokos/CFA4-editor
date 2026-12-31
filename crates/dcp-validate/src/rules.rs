@@ -60,6 +60,8 @@ pub const RDD52_TIMED_TEXT: &str = "DCP.RDD52.010";
 pub const RDD52_MCA: &str = "DCP.RDD52.011";
 pub const DELIVERY_INTEROP_SUBTITLES: &str = "DCP.DELIV.001";
 pub const RDD52_METADATA_FIELDS: &str = "DCP.RDD52.012";
+pub const PLAY_DECODE: &str = "DCP.PLAY.001";
+pub const SLV_CARRIAGE: &str = "DCP.SLV.001";
 pub const HDR_SIGNAL: &str = "DCP.HDR.001";
 pub const HDR_LIMITS: &str = "DCP.HDR.002";
 pub const HDR_PHFR: &str = "DCP.HDR.003";
@@ -136,6 +138,16 @@ pub const RULES: &[Rule] = &[
         RDD52_METADATA_FIELDS,
         "The CompositionMetadataAsset names the DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 and gives a valid MainSoundConfiguration (RDD 52 section 8.6, ST 429-16)",
         "ISDCF-04",
+    ),
+    r(
+        PLAY_DECODE,
+        "Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)",
+        "ISDCF-12",
+    ),
+    r(
+        SLV_CARRIAGE,
+        "Sign language video is on channel 15 with the SLVS label, a valid block header and the Sign Language Video metadata of the composition (RDD 52 section 10.3.3 and Annex A, ISDCF Doc 13)",
+        "ISDCF-10",
     ),
     r(HDR_SIGNAL, "An HDR picture track file and its composition signal HDR the same way (DCI HDR Addendum 1.2.2 section 7.2)", "ISDCF-11"),
     r(HDR_LIMITS, "An HDR picture keeps the edit rates, size and codestream sizes of the DCI HDR Addendum 1.2.2 (tables 2, 3 and 5)", "ISDCF-11"),

@@ -62,6 +62,7 @@ from .panels.effect_controls import EffectControlsPanel
 from .panels.effects import EffectsPanel
 from .panels.recipes import RecipeBrowserPanel
 from .panels.object_view import ObjectViewPanel
+from .panels.reconstruction import ReconstructionPanel
 from .panels.review_notes import ReviewNotesPanel
 from .panels.score import ScorePanel
 from .panels.production_board import ProductionBoardPanel
@@ -82,7 +83,7 @@ from .panels.kdm_dialog import KdmDialog
 from .panels.live import LiveDialog
 from .panels.live_studio_workspace import StudioWorkspace
 from .panels.lumetri import LumetriColorPanel
-from .panels.media_browser import MediaBrowserPanel
+from .panels.media_browser import MediaBrowserPanel, dropped_files
 from .panels.media_dialogs import (
     CreateProxiesDialog,
     LinkMediaDialog,
@@ -192,7 +193,7 @@ TRACK_HEIGHT_COMMANDS = {
 }
 MAX_RESTARTS = 3
 RESTART_WINDOW_S = 60.0
-LAYOUT_VERSION = 32  # 2: Source monitor; 3: Effect Controls; 4: Properties (egui name); 5: proportional sizes; 6: Tools panel; 7: Audio Meters; 8: Info, Markers, Metadata, Project Notes, egui's groups; 9: Timecode, Progress; 10: Audio Track Mixer; 11: Audio Clip Mixer; 12: Reference Monitor; 13: Lumetri Scopes; 14: Lumetri Color; 15: Media Browser; 16: Text; 17: Essential Sound; 18: Essential Graphics; 19: Text to Speech; 20: Libraries; 21: Task Manager; 22: Plan Review; 23: Recipes; 24: Sound Effects; 25: Object View; 26: Production Board; 27: Spectrogram; 28: Creative Projects, Intelligent Canvas, Creative Skill Library; 29: Review Notes; 30: Music Score; 31: Humanizer; 32: Spatial Analysis
+LAYOUT_VERSION = 33  # 2: Source monitor; 3: Effect Controls; 4: Properties (egui name); 5: proportional sizes; 6: Tools panel; 7: Audio Meters; 8: Info, Markers, Metadata, Project Notes, egui's groups; 9: Timecode, Progress; 10: Audio Track Mixer; 11: Audio Clip Mixer; 12: Reference Monitor; 13: Lumetri Scopes; 14: Lumetri Color; 15: Media Browser; 16: Text; 17: Essential Sound; 18: Essential Graphics; 19: Text to Speech; 20: Libraries; 21: Task Manager; 22: Plan Review; 23: Recipes; 24: Sound Effects; 25: Object View; 26: Production Board; 27: Spectrogram; 28: Creative Projects, Intelligent Canvas, Creative Skill Library; 29: Review Notes; 30: Music Score; 31: Humanizer; 32: Spatial Analysis; 33: Reconstruction
 # commands that can change which media an item shows, done or undone
 SOURCE_COMMANDS = frozenset({
     "media.relink", "media.replaceFootage", "media.makeOffline", "media.offlineAll", "media.autoRelink", "media.linkMedia",
@@ -228,6 +229,7 @@ DOCK_PLAN = (
     ("Review Notes", Qt.DockWidgetArea.LeftDockWidgetArea),
     ("Music Score", Qt.DockWidgetArea.LeftDockWidgetArea),
     ("Spatial Analysis", Qt.DockWidgetArea.LeftDockWidgetArea),
+    ("3D Reconstruction", Qt.DockWidgetArea.LeftDockWidgetArea),
     ("Plan Review", Qt.DockWidgetArea.LeftDockWidgetArea),
     ("Creative Projects", Qt.DockWidgetArea.LeftDockWidgetArea),
     ("Intelligent Canvas", Qt.DockWidgetArea.LeftDockWidgetArea),
@@ -302,6 +304,11 @@ SOURCE_STEPS: dict[str, int | str] = {
 # whether it is dirty: the frontend offers Save / Don't Save / Cancel first, as egui does
 REPLACES_PROJECT = frozenset({"file.open", "file.newProject", "file.openDemoProject", "file.recover"})
 STATE_TIMEOUT_MS = 3000
+
+
+def is_project_file(path: str) -> bool:
+    """A CFA4 project (opened, not imported)."""
+    return path.lower().endswith(".fcproj") and Path(path).is_file()
 
 
 def recovery_text(cand: dict[str, Any]) -> str:
@@ -425,9 +432,11 @@ class MainWindow(QMainWindow):
         # the header mode (egui's ``ui.mode``): Import shows the Home page over the panels
         self.mode = "Edit"
         self.credits_dialog: CreditsDialog | None = None
+        self._credits_app_wired = False  # the credits app's signals (F10-C23b, C23c), once
         self.live_dialog: LiveDialog | None = None
         self.live_studio: StudioWorkspace | None = None
         self.credits_refresh: CreditsRefreshDialog | None = None
+        self.credits_write_back: CreditsRefreshDialog | None = None
         self.credits_fit: CreditsFitDialog | None = None
         # the monitor that keyboard commands with a `target` act on (the focused panel, as egui)
         self.active_monitor = "program"
@@ -476,6 +485,7 @@ class MainWindow(QMainWindow):
         self.review_notes = ReviewNotesPanel(engine, self)
         self.score_panel = ScorePanel(engine, self)
         self.spatial = SpatialAnalysisPanel(engine, self)
+        self.reconstruction = ReconstructionPanel(engine, self)
         self.info = InfoPanel(self)
         self.metadata = MetadataPanel(self)
         self.notes = NotesPanel(self)
@@ -517,6 +527,11 @@ class MainWindow(QMainWindow):
         self.tts = TextToSpeechPanel(engine, self)
         self.humanizer = HumanizerPanel(engine, self)
         self.humanizer.narration_text = self.tts.text.toPlainText
+        voice_tab = self.humanizer.voice_tab
+        voice_tab.narration_text = self.tts.text.toPlainText
+        voice_tab.voice = lambda: {k: v for k, v in self.tts.params().items() if k != "text"}
+        voice_tab.listen = lambda script: self.tts.start("tts.preview", {**self.tts.params(), "text": script}, True)
+        voice_tab.prepare = lambda script, then: self.tts.start("tts.render", {**self.tts.params(), "text": script}, False, then)
         self._project_generation = 0  # counts project opens: two untitled projects share a name
         self.last_dialog: QDialog | None = None  # the last frontend dialog opened (tests, agents)
         self.template_dialog: QDialog | None = None  # Export As Motion Graphics Template / Replace Fonts
@@ -546,6 +561,7 @@ class MainWindow(QMainWindow):
         self.events.attach(engine)
 
         self.setCentralWidget(self.monitor)
+        self.setAcceptDrops(True)
         self.home = HomePage(self)
         self.home.hide()
         self.home.command.connect(self._home_command)
@@ -584,6 +600,7 @@ class MainWindow(QMainWindow):
             "Review Notes": self.review_notes,
             "Music Score": self.score_panel,
             "Spatial Analysis": self.spatial,
+            "3D Reconstruction": self.reconstruction,
             "Plan Review": self.plan_review,
             "Creative Projects": self.creative_projects,
             "Intelligent Canvas": self.creative_canvas,
@@ -835,10 +852,11 @@ class MainWindow(QMainWindow):
         win.tabifyDockWidget(d["Object View"], d["Review Notes"])
         win.tabifyDockWidget(d["Review Notes"], d["Music Score"])
         win.tabifyDockWidget(d["Music Score"], d["Spatial Analysis"])
-        win.tabifyDockWidget(d["Spatial Analysis"], d["Creative Projects"])
+        win.tabifyDockWidget(d["Spatial Analysis"], d["3D Reconstruction"])
+        win.tabifyDockWidget(d["3D Reconstruction"], d["Creative Projects"])
         win.tabifyDockWidget(d["Creative Projects"], d["Intelligent Canvas"])
         win.tabifyDockWidget(d["Intelligent Canvas"], d["Creative Skill Library"])
-        for closed in ("Project Notes", "Timecode", "Progress", "Task Manager", "Plan Review", "Recipes", "Sound Effects", "Spectrogram", "Production Board", "Object View", "Review Notes", "Music Score", "Spatial Analysis", "Creative Projects", "Intelligent Canvas", "Creative Skill Library"):  # opened from the Window menu
+        for closed in ("Project Notes", "Timecode", "Progress", "Task Manager", "Plan Review", "Recipes", "Sound Effects", "Spectrogram", "Production Board", "Object View", "Review Notes", "Music Score", "Spatial Analysis", "3D Reconstruction", "Creative Projects", "Intelligent Canvas", "Creative Skill Library"):  # opened from the Window menu
             d[closed].hide()
         win.splitDockWidget(d["Tools"], d["Timeline"], Qt.Orientation.Horizontal)  # Tools left of it
         win.splitDockWidget(d["Timeline"], d["Audio Meters"], Qt.Orientation.Horizontal)
@@ -1183,6 +1201,8 @@ class MainWindow(QMainWindow):
         self.opened: list[str] = []  # paths handed to the file manager (egui's extras.opened)
         self.frame_folder = ""  # Export Frame's last folder (egui's frame-export-folder)
         self.open_path_hook: Callable[[str, bool], None] | None = None  # tests: instead of the OS
+        # tests: instead of starting the CFA4 Credits app (F10-C23c), its arguments
+        self.credits_app_hook: Callable[[list[str]], None] | None = None
         self.opened_with: list[tuple[str, str | None]] = []  # (path, External Programs program) of each open_path
         self.shortcuts_action = QAction(tr("Keyboard Shortcuts…"), self)
         self.shortcuts_action.setObjectName("app.keyboardShortcuts")
@@ -2671,6 +2691,7 @@ class MainWindow(QMainWindow):
         self.review_notes.set_sequence(self.sequence)
         self.score_panel.set_sequence(self.sequence)
         self.spatial.set_sequence(self.sequence)
+        self.reconstruction.refresh()
         self.monitor.set_sequence(self.sequence, self.revision)
         self.reference.set_sequence(self.sequence, self.revision)
         self.update_scopes()
@@ -2707,7 +2728,7 @@ class MainWindow(QMainWindow):
 
     # ----- commands -----
     def human_execute(self, command: str, params: dict[str, Any] | None = None) -> None:
-        """GUI user-gesture path for ``human_only`` commands (ADR 0017)."""
+        """GUI user-gesture path for ``human_only`` commands (ADR 0026)."""
         execute_human = getattr(self.engine, "execute_human", None)
         if not callable(execute_human):
             self._command_failed(command, "HUMAN_ONLY_REFUSED: the engine has no GUI gesture path", params or {})
@@ -2847,9 +2868,18 @@ class MainWindow(QMainWindow):
         if cid == "graphics.credits.select":
             self.select_credits(params or {})
             return True
+        if cid == "credits.editInApp":
+            # F10-C23c: the timeline's clip menu on a credits page ▸ Edit in CFA4 Credits…
+            clip = (params or {}).get("clip")
+            self.edit_credits_in_app(clip if isinstance(clip, int) else None)
+            return True
         if cid == "graphics.credits.refresh" and not params:
             # the row-by-row review window; an agent's parameters refresh directly
             self.open_credits_refresh()
+            return True
+        if cid == "graphics.credits.writeBack" and not params:
+            # the same row-by-row window, the other way; an agent's parameters run directly
+            self.open_credits_write_back()
             return True
         if cid == "history.deleteRedoable" and not params:
             # the History panel menu or its key asks for OK first, as in Premiere (upstream #3075);
@@ -3269,6 +3299,8 @@ class MainWindow(QMainWindow):
             return
         if cmd.id == "edit.selectAll" and self.effect_controls.select_all_keyframes():
             return
+        if cmd.id in ("edit.clear", "edit.rippleDelete") and not given and self.effect_controls.clear_selected():
+            return
         if cmd.id == "edit.copy" and self.effect_controls.copy_keyframes():
             return
         if cmd.id == "edit.paste":
@@ -3594,9 +3626,29 @@ class MainWindow(QMainWindow):
 
         self.engine.call("clipMixer.inspect", {"time": self.monitor.playhead}, on_reply=done, on_error=failed)
 
+    def open_dropped_project(self, paths: list[str]) -> bool:
+        """A project file among dropped files opens, as File ▸ Open would (unsaved changes asked
+        about first); the rest of the drop is not imported. False when there is none."""
+        project = next((p for p in paths if is_project_file(p)), None)
+        if project is None:
+            return False
+        # after the drop event: the unsaved-changes prompt must not run inside the drag
+        QTimer.singleShot(0, self, lambda: self.open_recent_project(project))
+        return True
+
+    def dragEnterEvent(self, e: Any) -> None:
+        if any(is_project_file(p) for p in dropped_files(e.mimeData())):
+            e.acceptProposedAction()
+
+    def dropEvent(self, e: Any) -> None:
+        if self.open_dropped_project(dropped_files(e.mimeData())):
+            e.acceptProposedAction()
+
     def sequence_from_files(self, paths: list[str]) -> None:
         """Files dropped on an empty Timeline (egui's): import them, then a sequence from the first
         new item with the rest following it back to back."""
+        if self.open_dropped_project(paths):
+            return
 
         def imported(result: Any, _b: bytes | None) -> None:
             items = [i for i in (result or {}).get("items") or [] if isinstance(i, int)]
@@ -3610,6 +3662,8 @@ class MainWindow(QMainWindow):
     def place_files(self, paths: list[str], time: int, track: Any) -> None:
         """Files dropped on the Timeline: import them (``mediaBrowser.import``), then place each
         new item there, one after the other."""
+        if self.open_dropped_project(paths):
+            return
 
         def imported(result: Any, _b: bytes | None) -> None:
             items = [i for i in (result or {}).get("items") or [] if isinstance(i, int)]
@@ -4102,6 +4156,165 @@ class MainWindow(QMainWindow):
         if self.credits_dialog is not None:
             self.credits_dialog.set_full_view(True)
 
+    def enter_credits_app(self, path: str | None = None) -> None:
+        """F10-C23b, ``cfa4-qt --credits [FILE]`` (the CFA4 Credits menu entry, a credits file from
+        the file manager) without a project: the Credits workspace as a window of its own, the
+        editor hidden. Save, open, preview and templates work as in the editor; the pages are laid
+        out on a scratch sequence (1920×1080) of a project that is never kept, and *Export
+        Video…* puts them on it for the editor's export window."""
+        self.open_credits()
+        dlg = self.credits_dialog
+        if dlg is None:
+            return
+        if not self._credits_app_wired:
+            self._credits_app_wired = True
+            dlg.export_requested.connect(self.export_from_credits_app)
+            dlg.standalone_closed.connect(self.quit_from_credits_app)
+            dlg.editor_requested.connect(self.open_credits_in_editor)
+        dlg.set_standalone(True)
+        self.hide()
+
+        def show(_r: Any = None, _b: bytes | None = None) -> None:
+            if path:
+                self.open_credits_file(path)
+            else:
+                self.open_credits_workspace()
+
+        if self.sequence is None:
+            self._credits_scratch(show, dlg.status.setText)
+        else:
+            show()
+
+    def _credits_scratch(self, then: Callable[[Any, bytes | None], None], failed: Callable[[str], None]) -> None:
+        """An empty scratch project with one sequence, for the credits app (nothing of it is
+        kept: it is closed without asking, which also clears its recovery snapshot)."""
+
+        def sequence(_r: Any, _b: bytes | None) -> None:
+            self.engine.execute("file.newSequence", {"name": "Credits"}, on_reply=then, on_error=failed)
+
+        self.engine.execute("file.closeProject", {"force": True}, on_reply=sequence, on_error=failed)
+
+    def export_from_credits_app(self) -> None:
+        """The credits app's *Export Video…*: a fresh scratch project, the credits on its sequence
+        from the start, and the editor's export window for it."""
+        dlg = self.credits_dialog
+        if dlg is None or not (dlg.preview or {}).get("pages"):
+            return
+        params = dlg.params()
+        dlg.export_button.setEnabled(False)
+        dlg.status.setText(tr("Preparing the export…"))
+
+        def failed(message: str) -> None:
+            dlg.export_button.setEnabled(True)
+            dlg.status.setText(message)
+
+        def placed(_r: Any, _b: bytes | None) -> None:
+            dlg.export_button.setEnabled(True)
+            dlg.status.setText("")
+            self.refresh()
+            # replies come in order: after this one the sequence above is the new one
+            self.engine.execute("sequence.inspect", {}, on_reply=lambda _r2, _b2: self.open_export(), on_error=failed)
+
+        def place(_r: Any, _b: bytes | None) -> None:
+            self.engine.execute("graphics.credits.import", params, on_reply=placed, on_error=failed)
+
+        self._credits_scratch(place, failed)
+
+    def open_credits_in_editor(self) -> None:
+        """The credits app's *Open in Editor* (F10-C23c): the credits, with the hand edits a
+        credits file carries, placed from the start of a new project's sequence; the editor
+        shows it, and the Credits window closes. The project is the user's from then on: it is
+        saved, or asked about on quitting, like any new project."""
+        dlg = self.credits_dialog
+        if dlg is None or not (dlg.preview or {}).get("pages"):
+            return
+        params = dlg.params()
+        dlg.editor_button.setEnabled(False)
+        dlg.status.setText(tr("Opening in the editor…"))
+
+        def failed(message: str) -> None:
+            dlg.editor_button.setEnabled(True)
+            dlg.status.setText(message)
+
+        def placed(_r: Any, _b: bytes | None) -> None:
+            dlg.set_standalone(False)
+            dlg.hide()
+            dlg.status.setText("")
+            self.show()
+            self.raise_()
+            self.activateWindow()
+            self.schedule_refresh()
+
+        def place(_r: Any, _b: bytes | None) -> None:
+            self.engine.execute("graphics.credits.import", params, on_reply=placed, on_error=failed)
+
+        self._credits_scratch(place, failed)
+
+    def edit_credits_in_app(self, clip: int | None, path: str | None = None) -> None:
+        """The timeline's clip menu ▸ Edit in CFA4 Credits… (F10-C23c): the credits of the page
+        (default the selection), with their hand edits, saved as a credits file the user names,
+        and opened in the CFA4 Credits app, a window of its own. Its *Open in Editor* brings them
+        back as a new project; *Refresh Credits* here follows the spreadsheet as always."""
+        if path is None:
+            start = Path(str((self.project or {}).get("path") or Path.home() / "x")).parent / "credits.cfa4credits"
+            path, _ = QFileDialog.getSaveFileName(self, tr("Edit in CFA4 Credits…"), str(start), tr("CFA4 credits file (*.cfa4credits)"))
+            if not path:
+                return
+        if not path.lower().endswith(".cfa4credits"):
+            path += ".cfa4credits"
+        params: dict[str, Any] = {"to": path}
+        if clip is not None:
+            params["clip"] = clip
+
+        def saved(result: Any, _b: bytes | None) -> None:
+            written = result.get("path") if isinstance(result, dict) and isinstance(result.get("path"), str) else path
+            self.launch_credits_app(str(written))
+            self.statusBar().showMessage(tr("Opened in CFA4 Credits: {file}").replace("{file}", str(written)), 6000)
+
+        self.engine.execute("graphics.credits.save", params, on_reply=saved, on_error=lambda m: self._command_failed("graphics.credits.save", m))
+
+    def launch_credits_app(self, path: str) -> None:
+        """Start the CFA4 Credits app (``cfa4-qt --credits FILE``) as a process of its own, with
+        this engine and data folder."""
+        import os
+        import sys
+
+        args = ["-m", "cfa4_qt", "--credits", path, "--engine", str(self.engine.engine)]
+        given = list(self.engine.args)
+        if "--data-dir" in given:
+            i = given.index("--data-dir")
+            if i + 1 < len(given):
+                args += ["--data-dir", given[i + 1]]
+        if self.credits_app_hook is not None:
+            self.credits_app_hook(args)
+            return
+        proc = QProcess(self)
+        proc.setProgram(sys.executable)
+        proc.setArguments(args)
+        env = proc.processEnvironment()
+        if env.isEmpty():
+            from PySide6.QtCore import QProcessEnvironment
+
+            env = QProcessEnvironment.systemEnvironment()
+        # this package's folder first, as when CFA4 runs from the source tree
+        here = str(Path(__file__).resolve().parent.parent)
+        old = env.value("PYTHONPATH")
+        env.insert("PYTHONPATH", here + (os.pathsep + old if old else ""))
+        proc.setProcessEnvironment(env)
+        ok, _pid = proc.startDetached()
+        if not ok:
+            self._command_failed("credits.editInApp", tr("CFA4 Credits could not be started."))
+
+    def quit_from_credits_app(self) -> None:
+        """The credits app's window was closed: quit CFA4. The scratch project is closed without
+        asking (it is never a project of the user's), which also clears its recovery snapshot."""
+        if self._closing:
+            return
+        if self.engine.running:
+            self.engine.execute("file.closeProject", {"force": True})
+        self._quit_confirmed = True
+        self.close()
+
     def open_credits_file(self, path: str) -> None:
         """A credits file, template or spreadsheet opened from the file manager or the command
         line: the full Credits workspace with it (a template is chosen, with its sample sheet)."""
@@ -4134,6 +4347,13 @@ class MainWindow(QMainWindow):
             self.credits_refresh = CreditsRefreshDialog(self.engine, self)
             self.credits_refresh.refreshed.connect(lambda _r: self.schedule_refresh())
         self.credits_refresh.open_for(clip)
+
+    def open_credits_write_back(self, clip: int | None = None) -> None:
+        """Graphics and Titles ▸ Write Back Edits to Spreadsheet…: the rows the edits would change."""
+        if self.credits_write_back is None:
+            self.credits_write_back = CreditsRefreshDialog(self.engine, self, write_back=True)
+            self.credits_write_back.refreshed.connect(lambda _r: self.schedule_refresh())
+        self.credits_write_back.open_for(clip)
 
     def choose_credits_template(self) -> None:
         """Graphics and Titles ▸ Apply Credits Template…: pick a template for the selected

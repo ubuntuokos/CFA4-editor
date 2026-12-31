@@ -9,7 +9,7 @@ include packaging/ffmpeg-version.env
 FFMPEG_LIB := /opt/cfa4/ffmpeg-$(CFA4_FFMPEG_VERSION)/lib
 export PKG_CONFIG_PATH := $(FFMPEG_LIB)/pkgconfig
 
-FEATURES := cfa4-cli/ffmpeg,cfa4-cli/gstreamer,cfa4-cli/whisper,cfa4-cli/face,cfa4-cli/neural-voices,cfa4-cli/silero
+FEATURES := cfa4-cli/ffmpeg,cfa4-cli/gstreamer,cfa4-cli/speech-download,cfa4-cli/face,cfa4-cli/neural-voices
 
 %:
 	dh $@
@@ -29,6 +29,7 @@ override_dh_auto_configure:
 override_dh_auto_build:
 	cargo build --release --offline --locked -p cfa4-cli --features "$(FEATURES)"
 	cargo build --release --offline --locked -p cfa4-fetch
+	cargo build --release --offline --locked -p cfa4-provider-host-bin
 	cargo build --release --offline --locked -p cfa4-system-helper
 	cargo build --release --offline --locked -p cfa4-store --bin cfa4-db-setup
 

@@ -26,12 +26,14 @@ mod media;
 mod naming;
 mod native;
 pub mod package;
+mod playout;
 pub mod profile;
 mod rdd52;
 pub mod repair;
 pub mod report;
 pub mod rules;
 mod signatures;
+mod signlang;
 pub mod snapshot;
 mod subtitles;
 
@@ -184,11 +186,21 @@ pub struct ValidationRequest {
     /// The time the KDM validity windows are checked at (`DCP.KDM.003`); the time of the run when
     /// `None`. Fixing it makes a report reproducible.
     pub at: Option<chrono::DateTime<chrono::Utc>>,
+    /// ISDCF-12: `DCP.PLAY.001` decodes every frame (the release mode) instead of a sample.
+    pub full_playout: bool,
 }
 
 impl ValidationRequest {
     pub fn new(root: impl Into<PathBuf>, profile: Profile) -> ValidationRequest {
-        ValidationRequest { root: root.into(), profile, limits: Limits::default(), kdms: Vec::new(), recipient_certificate: None, at: None }
+        ValidationRequest {
+            root: root.into(),
+            profile,
+            limits: Limits::default(),
+            kdms: Vec::new(),
+            recipient_certificate: None,
+            at: None,
+            full_playout: false,
+        }
     }
 }
 

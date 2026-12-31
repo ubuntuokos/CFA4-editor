@@ -426,6 +426,21 @@ class FourFormatArtifactTests(unittest.TestCase):
         with self.assertRaisesRegex(audit.AuditError, "patent-restricted"):
             audit.verify_tarball(path, VERSION)
 
+    def test_vvc_components_are_forbidden_in_the_base_tarball_and_deb(self):
+        """VVC-TEST-019: libvvdec, libvvenc, the helper and /opt/cfa4/vvc fail the base tarball and .deb."""
+        for bad in (f"{audit.FFMPEG_DIR}/lib/libvvdec.so.3", f"{audit.FFMPEG_DIR}/lib/libvvenc.so.1.14",
+                    "bin/cfa4-vvc-decode", "opt/cfa4/vvc/lib/x"):
+            with self.subTest(bad=bad):
+                path = self.dist / self.names[1]
+                self.make_tar(path, extra={bad})
+                with self.assertRaisesRegex(audit.AuditError, "patent-restricted"):
+                    audit.verify_tarball(path, VERSION)
+        names = {f"{audit.FFMPEG_DEB_DIR}/{n}" for n in (
+            "lib/libavcodec.so.62", "lib/libavformat.so.62", "lib/libavutil.so.60", *audit.FFMPEG_DOCS)}
+        for bad in ("usr/lib/libvvdec.so.3", "usr/lib/libvvenc.so.1", "opt/cfa4/vvc/bin/cfa4-vvc-decode"):
+            with self.subTest(deb=bad), self.assertRaisesRegex(audit.AuditError, "patent-restricted"):
+                audit.verify_ffmpeg(names | {bad}, audit.FFMPEG_DEB_DIR, ".deb")
+
     def test_ffmpeg_check_accepts_deb_layout(self):
         names = {f"{audit.FFMPEG_DEB_DIR}/{n}" for n in (
             "lib/libavcodec.so.62", "lib/libavformat.so.62", "lib/libavutil.so.60", *audit.FFMPEG_DOCS)}
@@ -501,7 +516,7 @@ class RestrictedSbomTests(unittest.TestCase):
 class RestrictedDebTests(unittest.TestCase):
     """verify_restricted_deb on a real (synthetic) .deb: fields, files and the SBOM against the content."""
 
-    def build(self, *, tamper: bool = False, version: str = VERSION, arch: str = "amd64") -> Path:
+    def build(self, *, tamper: bool = False, version: str = VERSION, arch: str = "amd64", drop_vvc: str = "") -> Path:
         work = Path(tempfile.mkdtemp())
         self.addCleanup(shutil.rmtree, work, True)
         root = work / "pkg"
@@ -513,6 +528,15 @@ class RestrictedDebTests(unittest.TestCase):
             (restricted / name).write_bytes(data)
         digests = {f"opt/cfa4/ffmpeg-{audit.FFMPEG_VERSION}-restricted/{n}": hashlib.sha256(d).hexdigest()
                    for n, d in files.items()}
+        # the VVdeC helper, library and licence, and libvvenc; `drop_vvc` leaves one of them out
+        for name in (*audit.VVC_EXTRAS_FILES, f"{audit.VVC_EXTRAS_LIB}3", f"{audit.VVC_EXTRAS_ENCODER_LIB}1.14"):
+            if name == drop_vvc:
+                continue
+            path = root / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(name.encode())
+            if name.startswith("opt/cfa4/"):
+                digests[name] = hashlib.sha256(name.encode()).hexdigest()
         env = {k.strip(): v.strip() for k, _, v in
                (line.partition("=") for line in (audit.ROOT / "packaging/ffmpeg-version.env").read_text().splitlines())}
         components = [
@@ -522,7 +546,7 @@ class RestrictedDebTests(unittest.TestCase):
         ] + [{"bom-ref": f"file:/{n}", "type": "file", "name": f"/{n}",
               "hashes": [{"alg": "SHA-256", "content": "0" * 64 if tamper else d}]} for n, d in digests.items()]
         sbom = root / audit.RESTRICTED_SBOM
-        sbom.parent.mkdir(parents=True)
+        sbom.parent.mkdir(parents=True, exist_ok=True)
         sbom.write_text(json.dumps({"bomFormat": "CycloneDX", "components": components}), encoding="utf-8")
         (root / "DEBIAN").mkdir()
         (root / "DEBIAN/control").write_text(
@@ -534,6 +558,12 @@ class RestrictedDebTests(unittest.TestCase):
 
     def test_matching_package_passes(self):
         audit.verify_restricted_deb(self.build(), VERSION)
+
+    def test_vvc_files_are_required_in_the_extras(self):
+        """VVC-TEST-020 (positive check): each missing VVC file fails the extras .deb."""
+        for name in (*audit.VVC_EXTRAS_FILES, f"{audit.VVC_EXTRAS_LIB}3", f"{audit.VVC_EXTRAS_ENCODER_LIB}1.14"):
+            with self.subTest(name=name), self.assertRaisesRegex(audit.AuditError, "H.266/VVC files"):
+                audit.verify_restricted_deb(self.build(drop_vvc=name), VERSION)
 
     def test_tampered_file_hash_fails(self):
         with self.assertRaisesRegex(audit.AuditError, "differs from the packaged file"):

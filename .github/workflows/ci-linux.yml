@@ -51,7 +51,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
             build-essential pkg-config clang cmake ninja-build \
-            libasound2-dev libudev-dev libxkbcommon-dev libwayland-dev \
+            libasound2-dev libudev-dev liblilv-dev libxkbcommon-dev libwayland-dev \
             libx11-dev libx11-xcb-dev libxi-dev libxcursor-dev libxrandr-dev \
             libvulkan-dev libegl1-mesa-dev libgl1-mesa-dev nasm curl xz-utils \
             libheif-examples libheif-plugin-libde265 libheif-plugin-x265 libjxl-tools
@@ -187,14 +187,14 @@ jobs:
       - name: Probe report
         run: cargo run --locked -p cfa4-gstreamer --features gstreamer --example gst_probe
 
-  # ACCEL-G5 R3.4 (CFA4-ACCEL-G5-REMAINING-001): the Whisper encoder and the Kokoro decoder on
-  # Burn/Vulkan, run on Mesa's software Vulkan driver (lavapipe), so no GPU is needed. The
-  # numbers are checked against the candle CPU path; the speed gate runs on the reference machine
+  # ACCEL-G5 R3.4 (CFA4-ACCEL-G5-REMAINING-001): the Kokoro decoder on Burn/Vulkan, run on Mesa's
+  # software Vulkan driver (lavapipe), so no GPU is needed. (The Whisper encoder left with the
+  # model code in AI-MOVE phase 4.) The numbers are checked against the candle CPU path; the speed gate runs on the reference machine
   # (R3.5). Optional like the other feature jobs: not in full-validation-gate's needs.
   ai-burn-vulkan:
     if: github.event_name == 'workflow_dispatch' || github.event_name == 'merge_group' || (github.event_name == 'pull_request' && github.event.action == 'labeled' && github.event.label.name == 'cfa4-full-validation')
     needs: platform-scope
-    name: AI on Burn/Vulkan (lavapipe, features whisper-burn and kokoro-burn)
+    name: AI on Burn/Vulkan (lavapipe, feature kokoro-burn)
     runs-on: ubuntu-26.04
     timeout-minutes: 60
     steps:
@@ -208,9 +208,9 @@ jobs:
           sudo apt-get install -y --no-install-recommends build-essential pkg-config mesa-vulkan-drivers vulkan-tools
           vulkaninfo --summary | head -20
       - name: Clippy with the Burn features
-        run: cargo clippy --locked -p cfa4-ai-runtime -p cfa4-speech -p cfa4-tts --all-targets --release --features cfa4-ai-runtime/vulkan,cfa4-speech/whisper-burn,cfa4-tts/kokoro-burn -- -D warnings
+        run: cargo clippy --locked -p cfa4-ai-runtime -p cfa4-tts --all-targets --release --features cfa4-ai-runtime/vulkan,cfa4-tts/kokoro-burn -- -D warnings
       - name: Tests with the Burn features
-        run: cargo test --locked -p cfa4-ai-runtime -p cfa4-speech -p cfa4-tts --release --features cfa4-ai-runtime/vulkan,cfa4-speech/whisper-burn,cfa4-tts/kokoro-burn -- --nocapture
+        run: cargo test --locked -p cfa4-ai-runtime -p cfa4-tts --release --features cfa4-ai-runtime/vulkan,cfa4-tts/kokoro-burn -- --nocapture
 
   # F2d (docs/plans/CFA4-FFMPEG-9.1-001.md): the FFmpeg backend crate with its `ffmpeg` feature on,
   # against CFA4's prebuilt FFmpeg (packaging/ffmpeg-version.env, SHA-256 pinned) and the public CC0
@@ -449,7 +449,7 @@ jobs:
           rustc --version
           cargo --version
       - name: cfa4-store tests on throw-away PostgreSQL 18 clusters
-        run: cargo test --locked -p cfa4-store --lib
+        run: cargo test --locked -p cfa4-store --lib --features assurance
 
   # The `cfa4-db-setup` idempotence gate (PG-1 gate 3). Owner decision 2026-11-26: non-blocking
   # until its first green CI run; that run happened on 2026-11-27 (#1865), so the job is now part

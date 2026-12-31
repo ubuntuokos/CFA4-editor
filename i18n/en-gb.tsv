@@ -243,6 +243,7 @@
 	False color level {n}	False colour level {n}
 	Save the clip's color effects as a .cube or .clf LUT	Save the clip's colour effects as a .cube or .clf LUT
 	not a per-pixel color effect	not a per-pixel colour effect
+	Three-Way Color Corrector	Three-Way Colour Corrector
 	Camera control is not available in this package.	Camera control is not available in this package.
 # CFA4-CREATIVE-AI-WORKFLOW-001: studios
 	The studio {name} could not be loaded: {error}	The studio {name} could not be loaded: {error}
@@ -271,3 +272,10 @@
 	Too many objects to compare with each other. Analyze fewer at once.	Too many objects to compare with each other. Analyse fewer at once.
 	Analyze the tracked objects to see results here.	Analyse the tracked objects to see results here.
 	Analyze Tracked Objects	Analyse Tracked Objects
+# CFA4-FFMPEG-9.1-001 P7 (R15): the texts of the launcher entries, the software-centre metadata and the polkit prompt (packaging/linux/l10n_entries.py)
+	video;editor;film;timeline;color;grading;nle;	video;editor;film;timeline;colour;grading;nle;
+	video;video editor;timeline;color grading;nle;	video;video editor;timeline;colour grading;nle;
+	This camera has no permanent identifier; its device number can change.	This camera has no permanent identifier; its device number can change.
+# CFA4-BUI-ADAPTATION-001 C1: colour picker
+	Recent colors	Recent colours
+	Stop color	Stop colour

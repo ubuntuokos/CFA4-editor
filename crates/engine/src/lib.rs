@@ -9,6 +9,8 @@
 //! thanks to structural sharing: the tracks of a sequence and the clips of a track are
 //! `cfa4_project::Shared` values, so an edit copies only what it changes).
 
+// `sequence.inspect` builds a clip's JSON with one `json!` call, past the default limit
+#![recursion_limit = "256"]
 #![cfg_attr(not(test), deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable))]
 
 pub mod aaf_omf;
@@ -16,6 +18,7 @@ mod adm_swap;
 pub mod agent_host;
 pub mod ai_jobs_approval;
 pub mod ai_jobs_commands;
+pub mod ai_provider;
 pub mod ai_runtime;
 pub mod ai_tools;
 pub mod as02_import;
@@ -64,12 +67,14 @@ pub mod export_queue_store;
 pub mod export_tools;
 pub mod expr;
 pub mod external_approval;
+pub mod external_fetch_plan;
 pub mod external_import;
 pub mod external_log;
 pub mod external_prefs;
 mod eyedropper;
 mod fx_editor;
 pub mod gate;
+mod gesture;
 pub mod gesture_evdev;
 pub mod gesture_runtime;
 pub mod gesture_ui;
@@ -126,6 +131,7 @@ mod opatom;
 mod pack;
 pub mod paint;
 pub mod panels;
+pub mod parenting;
 pub mod paste_media;
 pub mod perf;
 pub mod pkg;
@@ -154,6 +160,7 @@ pub mod quick_clip_template;
 pub mod quick_clip_variants;
 mod raw_adapter;
 pub mod recipes;
+pub mod recon;
 mod redline;
 pub mod relink;
 pub mod remix;
@@ -181,6 +188,7 @@ pub mod shortcut_presets;
 pub mod shortcuts;
 pub mod shots;
 pub mod silence;
+mod skills;
 pub mod smart_cut;
 mod smart_cut_mkv;
 mod smart_cut_mpeg;
@@ -218,6 +226,7 @@ mod user_luts;
 pub mod variants;
 pub mod vdb;
 pub mod viewport3d;
+pub mod viewport3d_geometry;
 pub mod voiceover;
 pub mod youtube_chapters;
 
@@ -347,7 +356,7 @@ pub enum EngineError {
     Disabled(String, String),
     #[error("invalid parameters for `{cmd}`: {msg}")]
     BadParams { cmd: String, msg: String },
-    /// A `human_only` command (ADR 0017, R5.12) reached the shared entry point.
+    /// A `human_only` command (ADR 0026, R5.12) reached the shared entry point.
     #[error("HUMAN_ONLY_REFUSED: command `{0}` can only be run from the GUI's own user-gesture path")]
     HumanOnlyRefused(String),
     /// A `human_only` preference (DP-14: the external-source switches) reached the shared entry point.
@@ -750,6 +759,8 @@ pub enum Event {
 }
 
 pub struct Session {
+    /// Set only while [`Session::execute_human`] runs; the audit names the person only then.
+    human_gesture: bool,
     pub project: Arc<Project>,
     pub history: History,
     pub revision: u64,
@@ -808,6 +819,9 @@ pub struct Session {
     pub tts_preview: Option<Arc<cfa4_tts::Audio>>,
     /// Synthesized narrations (`tts.render` fills it from a background job).
     pub tts_cache: narration::SynthCache,
+    /// Set to stop a running `explainer.build` / `explainer.update` between two scenes. A host that
+    /// reads requests on another thread sets it on `explainer.cancel`; that command clears it.
+    pub explainer_cancel: Arc<std::sync::atomic::AtomicBool>,
     /// The recipe library the panel searches (`recipe.*` commands; F5).
     pub recipes: cfa4_recipe::Registry,
     /// The style library (`style.*` commands; F6c).
@@ -887,6 +901,8 @@ pub struct Session {
     pub browser: media_browser::BrowserState,
     /// Nesting depth of [`Session::execute`] (commands that run other commands).
     exec_depth: u32,
+    /// The last continuous gesture (`history.cancelGesture`).
+    gesture: Option<gesture::Gesture>,
     /// Layer `ref` names of the running `plan.prepare` (None outside a plan).
     pub(crate) layer_refs: Option<std::collections::BTreeMap<String, (cfa4_project::ClipId, u64)>>,
     /// Cue-level change log of the caption tracks (F2.5); session-local, bounded.
@@ -984,6 +1000,7 @@ impl Session {
             timecode_sync: Default::default(),
             tts_preview: None,
             tts_cache: Default::default(),
+            explainer_cancel: Default::default(),
             recipes: Default::default(),
             styles: Vec::new(),
             sfx: None,
@@ -1022,6 +1039,8 @@ impl Session {
             log: Default::default(),
             browser: Default::default(),
             exec_depth: 0,
+            human_gesture: false,
+            gesture: None,
             layer_refs: None,
             caption_log: Default::default(),
             media_stamps: Default::default(),
@@ -1241,11 +1260,15 @@ impl Session {
         self.execute_unchecked(id, params)
     }
 
-    /// The GUI's own user-gesture path for a `human_only` command (ADR 0017). Only the confirmation
+    /// The GUI's own user-gesture path for a `human_only` command (ADR 0026). Only the confirmation
     /// dialog of the GUI process may call this. `cfa4-cli serve` exposes it as `engine.executeHuman`
     /// for the Qt parent process; `engine.execute`, the control channel, MCP and the CLI refuse it.
     pub fn execute_human(&mut self, id: &str, params: Value) -> Result<Value> {
-        self.execute_unchecked(id, params)
+        let previous = self.human_gesture;
+        self.human_gesture = true;
+        let result = self.execute_unchecked(id, params);
+        self.human_gesture = previous;
+        result
     }
 
     fn execute_unchecked(&mut self, id: &str, params: Value) -> Result<Value> {
@@ -1272,6 +1295,7 @@ impl Session {
         // the project before a top-level command: caption tracks it changes get a new revision
         let before = (self.exec_depth == 0 && !id.starts_with("file.") && caption_revision::any_caption_tracks(&self.project)).then(|| self.project.clone());
         let revised_track = (self.exec_depth == 0 && caption_revision::is_guarded(id)).then(|| caption_revision::target_track(self, &params)).flatten();
+        let mark = self.undo_mark();
         self.exec_depth += 1;
         // Last-resort guard: a panic in a command (a bug that escaped the never-crash rules)
         // becomes an error for the caller (UI, CLI, control channel, MCP) instead of taking the
@@ -1279,6 +1303,9 @@ impl Session {
         let r = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| (spec.run)(self, &params)))
             .unwrap_or_else(|_| Err(EngineError::Other(format!("internal error in `{id}` (see the crash log); the command did not complete"))));
         self.exec_depth -= 1;
+        if self.exec_depth == 0 && r.is_ok() && spec.journal {
+            self.track_gesture(id, &params, mark);
+        }
         if r.is_ok() && (matches!(id, "edit.undo" | "edit.redo") || id.starts_with("history.")) {
             self.reapply_media_changes();
         }
@@ -1430,6 +1457,7 @@ impl Session {
         let mut st = self.state.clone();
         let r = f(&mut p, &mut st)?;
         self.refuse_self_nesting(&p)?;
+        p.drop_dangling_parents();
         let old = std::mem::replace(&mut self.project, Arc::new(p));
         // inside a group only the first edit keeps its "before" state: the group's one undo step
         // is that state, so the later ones are dropped here, not at the end of the group
@@ -1466,6 +1494,7 @@ impl Session {
         };
         match r {
             Ok(r) => {
+                Arc::make_mut(&mut self.project).drop_dangling_parents();
                 self.history.redo.clear();
                 self.history.merge_key = None;
                 self.state = st;
@@ -2075,6 +2104,8 @@ mod gap_selection_tests;
 #[cfg(test)]
 mod gate_tests;
 #[cfg(test)]
+mod gesture_tests;
+#[cfg(test)]
 mod group_in_place_tests;
 #[cfg(test)]
 mod hdr_vivid_analyze_tests;
@@ -2090,6 +2121,8 @@ mod individual_selection_tests;
 mod ingest_tests;
 #[cfg(test)]
 mod interchange_auto_points_tests;
+#[cfg(test)]
+mod interchange_bin_tests;
 #[cfg(test)]
 mod keyboard_tests;
 #[cfg(test)]
@@ -2140,6 +2173,8 @@ mod otio_size_tests;
 mod panels_tests;
 #[cfg(test)]
 mod par_tests;
+#[cfg(test)]
+mod parenting_tests;
 #[cfg(test)]
 mod particle_emitter_tests;
 #[cfg(test)]
@@ -2192,6 +2227,8 @@ mod quick_clip_tests;
 mod quick_clip_variants_tests;
 #[cfg(test)]
 mod recipes_tests;
+#[cfg(test)]
+mod recon_tests;
 #[cfg(test)]
 mod relink_tests;
 #[cfg(test)]

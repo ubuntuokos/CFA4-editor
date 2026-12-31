@@ -600,8 +600,9 @@ fn dur_p(s: &Session, p: &Value, key: &str) -> Option<Tick> {
     p.get(key).and_then(Value::as_i64).map(Tick)
 }
 
-fn edit_meta(s: &mut Session, clip: ClipId, label: &str, f: impl FnOnce(&mut GraphicMeta, &TrackItem) -> Result<()>) -> Result<GraphicMeta> {
-    s.edit_sequence(label, |q, _, _| {
+fn edit_meta(s: &mut Session, p: &Value, clip: ClipId, label: &str, f: impl FnOnce(&mut GraphicMeta, &TrackItem) -> Result<()>) -> Result<GraphicMeta> {
+    let merge = s.merge_from(p, || format!("graphicMeta:{}", clip.0));
+    s.edit_sequence_as(label, merge.as_deref(), |q, _, _| {
         let (_, it) = q.find_item_mut(clip).ok_or(cfa4_edit::EditError::NoItem(clip))?;
         let mut m = it.graphic.as_deref().cloned().unwrap_or_default();
         f(&mut m, it)?;
@@ -618,7 +619,7 @@ fn set_roll(s: &mut Session, p: &Value) -> Result<Value> {
     };
     let (pre, ei, eo, post) = (dur_p(s, p, "preroll"), dur_p(s, p, "easeIn"), dur_p(s, p, "easeOut"), dur_p(s, p, "postroll"));
     let (so, eoff) = (bool_p(p, "startOffScreen"), bool_p(p, "endOffScreen"));
-    let m = edit_meta(s, clip, "Roll/Crawl Options", |m, _| {
+    let m = edit_meta(s, p, clip, "Roll/Crawl Options", |m, _| {
         if let Some(x) = mode {
             m.roll.mode = x;
         }
@@ -644,7 +645,7 @@ fn set_responsive_time(s: &mut Session, p: &Value) -> Result<Value> {
     if intro.is_none() && outro.is_none() {
         return Err(bad("graphics.setResponsiveTime", "need `introFrames` / `outroFrames` (or seconds / ticks)"));
     }
-    let m = edit_meta(s, clip, "Responsive Design - Time", |m, it| {
+    let m = edit_meta(s, p, clip, "Responsive Design - Time", |m, it| {
         if !m.has_responsive_time() {
             m.design_in = it.source_in;
             m.design_duration = Tick((it.duration.0 as f64 * it.speed.abs()).round() as i64);
@@ -744,7 +745,23 @@ fn pin_layer(s: &mut Session, p: &Value) -> Result<Value> {
     Ok(r)
 }
 
-/// Character style from command JSON (friendly names accepted).
+/// Stroke widths use the same finite pixel range as the layer controls.
+fn char_stroke_width(k: &str, v: &Value) -> Result<f32> {
+    v.as_f64()
+        .filter(|n| n.is_finite() && (0.0..=1000.0).contains(n))
+        .map(|n| n as f32)
+        .ok_or_else(|| bad("graphics.setCharStyle", format!("`{k}` must be a number from 0 to 1000")))
+}
+
+fn char_stroke_kind(k: &str, v: &Value) -> Result<u32> {
+    let kind = match v {
+        Value::Number(n) => n.as_u64().filter(|n| *n <= 2).map(|n| n as u32),
+        Value::String(s) => graphic::STROKE_OPTS.iter().position(|o| o.eq_ignore_ascii_case(s)).map(|n| n as u32),
+        _ => None,
+    };
+    kind.ok_or_else(|| bad("graphics.setCharStyle", format!("`{k}` must be outer, center, inner, or 0..2")))
+}
+
 fn char_style_p(v: &Value) -> Result<CharStyle> {
     let o = v.as_object().ok_or_else(|| bad("graphics.setCharStyle", "`style` must be an object"))?;
     let mut c = CharStyle::default();
@@ -753,11 +770,22 @@ fn char_style_p(v: &Value) -> Result<CharStyle> {
             "font" | "family" => c.font = x.as_str().map(str::to_string),
             "fontStyle" | "font_style" | "style" => c.font_style = x.as_str().map(str::to_string),
             "size" | "fontSize" => c.size = x.as_f64().map(|v| v as f32),
-            "fill" | "color" | "fillColor" | "fill_color" => {
-                c.fill = Some(match crate::commands::json_to_param(&ParamValue::Color([0.0; 4]), x) {
+            "stroke" => c.stroke = Some(x.as_bool().ok_or_else(|| bad("graphics.setCharStyle", "`stroke` must be a boolean"))?),
+            "stroke2" => c.stroke2 = Some(x.as_bool().ok_or_else(|| bad("graphics.setCharStyle", "`stroke2` must be a boolean"))?),
+            "strokeWidth" | "stroke_width" => c.stroke_width = Some(char_stroke_width(k, x)?),
+            "stroke2Width" | "stroke2_width" => c.stroke2_width = Some(char_stroke_width(k, x)?),
+            "strokeType" | "stroke_type" => c.stroke_type = Some(char_stroke_kind(k, x)?),
+            "stroke2Type" | "stroke2_type" => c.stroke2_type = Some(char_stroke_kind(k, x)?),
+            "fill" | "color" | "fillColor" | "fill_color" | "strokeColor" | "stroke_color" | "stroke2Color" | "stroke2_color" => {
+                let color = Some(match crate::commands::json_to_param(&ParamValue::Color([0.0; 4]), x) {
                     Some(ParamValue::Color(col)) => col,
-                    _ => return Err(bad("graphics.setCharStyle", "`color`: \"#rrggbb\" or [r,g,b,a]")),
-                })
+                    _ => return Err(bad("graphics.setCharStyle", format!("`{k}`: \"#rrggbb\" or [r,g,b,a]"))),
+                });
+                match k.as_str() {
+                    "strokeColor" | "stroke_color" => c.stroke_color = color,
+                    "stroke2Color" | "stroke2_color" => c.stroke2_color = color,
+                    _ => c.fill = color,
+                }
             }
             "bold" | "fauxBold" | "faux_bold" => c.faux_bold = x.as_bool(),
             "italic" | "fauxItalic" | "faux_italic" => c.faux_italic = x.as_bool(),
@@ -790,10 +818,7 @@ fn set_char_style(s: &mut Session, p: &Value) -> Result<Value> {
     let tl = s.playhead();
     let (start, end) = (u64_p(p, "start").map(|v| v as usize), u64_p(p, "end").map(|v| v as usize));
     // A pointer gesture shares one undo step only within the same clip, layer and range.
-    let merge = bool_p(p, "merge").unwrap_or(false).then(|| format!("graphics.setCharStyle:{}:{ei}:{start:?}:{end:?}", clip.0));
-    if bool_p(p, "begin").unwrap_or(false) {
-        s.history.merge_key = None;
-    }
+    let merge = s.merge_from(p, || format!("graphics.setCharStyle:{}:{ei}:{start:?}:{end:?}", clip.0));
     let runs = s.edit_sequence_as("Character Style", merge.as_deref(), move |q, _, _| {
         let (_, it) = q.find_item_mut(clip).ok_or(cfa4_edit::EditError::NoItem(clip))?;
         let mt = it.source_time_at(tl.clamp(it.start, it.end() - Tick(1)));
@@ -1184,7 +1209,7 @@ pub fn commands() -> Vec<CommandSpec> {
             "graphics.template.set",
             "Set Template Property",
             &[],
-            r#"{"clip":id?,"control":id|name,"value":any} or {"clip":id?,"values":{control: value}}, "merge":bool? (a drag is one undo step), "begin":bool? (starts a new one)"#,
+            r#"{"clip":id?,"control":id|name,"value":any} or {"clip":id?,"values":{control: value}}, "merge":bool|key? (a drag is one undo step), "begin":bool? (starts a new one)"#,
             has_graphic,
             |s, p| {
                 let clip = target_clip(s, p).ok_or_else(|| bad("graphics.template.set", "no graphic clip"))?;
@@ -1199,10 +1224,7 @@ pub fn commands() -> Vec<CommandSpec> {
                 // starts a new one
                 let mut keys: Vec<&String> = vals.keys().collect();
                 keys.sort();
-                let merge = bool_p(p, "merge").unwrap_or(false).then(|| format!("graphics.template.set:{}:{keys:?}", clip.0));
-                if bool_p(p, "begin").unwrap_or(false) {
-                    s.history.merge_key = None;
-                }
+                let merge = s.merge_from(p, || format!("graphics.template.set:{}:{keys:?}", clip.0));
                 let before = s.history.undo.len();
                 let n = set_controls(s, clip, &vals, merge.as_deref());
                 fold_undo(s, before, "Change Template Property");
@@ -1220,7 +1242,7 @@ pub fn commands() -> Vec<CommandSpec> {
             "graphics.setRoll",
             "Roll/Crawl Options",
             &[],
-            r#"{"clip":id?,"mode":"off|roll|crawlLeft|crawlRight"?,"startOffScreen":bool?,"endOffScreen":bool?,"prerollFrames":n?,"easeInFrames":n?,"easeOutFrames":n?,"postrollFrames":n? (or …Seconds, or ticks as preroll/easeIn/easeOut/postroll)}"#,
+            r#"{"clip":id?,"mode":"off|roll|crawlLeft|crawlRight"?,"startOffScreen":bool?,"endOffScreen":bool?,"prerollFrames":n?,"easeInFrames":n?,"easeOutFrames":n?,"postrollFrames":n? (or …Seconds, or ticks as preroll/easeIn/easeOut/postroll),"merge":bool|key?,"begin":bool?}"#,
             has_graphic,
             set_roll,
         ),
@@ -1228,7 +1250,7 @@ pub fn commands() -> Vec<CommandSpec> {
             "graphics.setResponsiveTime",
             "Responsive Design - Time",
             &[],
-            r#"{"clip":id?,"introFrames":n?,"outroFrames":n? (or introSeconds / outroSeconds, or ticks as intro / outro)}"#,
+            r#"{"clip":id?,"introFrames":n?,"outroFrames":n? (or introSeconds / outroSeconds, or ticks as intro / outro),"merge":bool|key?,"begin":bool?}"#,
             has_graphic,
             set_responsive_time,
         ),
@@ -1244,7 +1266,7 @@ pub fn commands() -> Vec<CommandSpec> {
             "graphics.setCharStyle",
             "Character Style",
             &[],
-            r##"{"clip":id?,"layer":n|name?,"start":char=0,"end":char=len,"style":{"font":str,"fontStyle":str,"size":px,"color":"#rrggbb","bold":bool,"italic":bool,"underline":bool,"strikethrough":bool,"tracking":n,"baselineShift":px,"caps":"normal|all caps|small caps"},"clear":bool? (remove styles from the range),"merge":bool?,"begin":bool? (start a new undo gesture)}"##,
+            r##"{"clip":id?,"layer":n|name?,"start":char=0,"end":char=len,"style":{"font":str,"fontStyle":str,"size":px,"color":"#rrggbb","stroke":bool,"strokeColor":"#rrggbb","strokeWidth":px,"strokeType":"outer|center|inner","stroke2":bool,"stroke2Color":"#rrggbb","stroke2Width":px,"stroke2Type":"outer|center|inner","bold":bool,"italic":bool,"underline":bool,"strikethrough":bool,"tracking":n,"baselineShift":px,"caps":"normal|all caps|small caps"},"clear":bool? (remove styles from the range),"merge":bool|key?,"begin":bool? (start a new undo gesture)}"##,
             has_graphic,
             set_char_style,
         ),

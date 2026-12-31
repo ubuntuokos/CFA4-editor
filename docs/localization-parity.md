@@ -38,6 +38,14 @@ right to left, but Arabic titles are reported broken (#395).
 
 Nobody wants an application that mixes languages, so a **new** interface string is not done until the whole catalog has it: all **32 full** catalogs (`i18n/<code>.tsv` except `en-gb`/`en-au`; the US-English source is in the code, and `en-gb`/`en-au` list only the spellings that differ) at **100%**. Owner decision 2026-12-21 unifies this across all CFA4 plans: every full catalog must be at **100%** under `python/tests/test_i18n_complete.py`, superseding earlier 98% or `hu`/`es`-only wording. There is no "translated into two or three languages" state. `python/tests/test_i18n_complete.py` enforces 100% coverage for every key in `i18n/required/*.keys` and every Qt literal added since `origin/main`, rejects a translation that is a copy of the English source, checks placeholders and British spellings (`en-gb.tsv`), and keeps the number of Qt strings a catalog lacks from growing (`i18n/required/baseline-missing.json`, shrink-only ratchet). Strings added by AI translation without native review are marked in the project's plan (CFA4-ACCEL-G5-REMAINING-001, D12). Pre-existing historical gaps are tracked and steadily reduced via `i18n/required/baseline-missing.json`.
 
+## Machine pre-translation (L-14, plan CFA4-FEJLESZTESI-ELLENOR-001 point 19; owner decision 2026-12-29)
+
+`hu` and `es` rows are human-reviewed. In another language a machine pre-translation is allowed (L-14), and the
+catalog says so in its header: `# machine-translated-rows: N` (N = rows not yet reviewed by a native speaker).
+`scripts/ci/i18n_check.py` then says REVIEW REQUIRED (it never blocks) when N is above 20 % of the catalog's rows,
+when `hu` or `es` declares any, or when `docs/development/deferred-physical-tests.md` has no row naming the
+catalog (R1.15). The PR description names the machine pre-translation. N is lowered as rows are reviewed.
+
 ## Status
 
 Measured 2026-10-10 by counting entries in each catalog. The denominator is the union of all

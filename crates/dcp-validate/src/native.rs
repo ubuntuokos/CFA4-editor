@@ -53,6 +53,8 @@ const IMPLEMENTED: &[&str] = &[
     HDR_LIMITS,
     HDR_PHFR,
     HDR_SIGNAL,
+    PLAY_DECODE,
+    SLV_CARRIAGE,
     RDD52_PICTURE,
     RDD52_TLM,
     RDD52_SOUND,
@@ -217,6 +219,8 @@ impl Run<'_> {
             KDM_KEYS,
             KDM_RECIPIENT,
             KDM_UNUSED_KEYS,
+            PLAY_DECODE,
+            SLV_CARRIAGE,
             HDR_SIGNAL,
             HDR_LIMITS,
             HDR_PHFR,
@@ -314,6 +318,8 @@ impl Run<'_> {
             return;
         }
         self.audio(&files, &cpls);
+        self.sign_language(&files, &cpls);
+        self.playout(&files, &cpls);
         self.aux_data(&files, &cpls);
         if self.control.is_cancelled() {
             return;
@@ -375,6 +381,26 @@ impl Run<'_> {
 
     /// DCP-07: sound, loudness and immersive audio. Measuring loudness reads every sample and
     /// parsing IAB every frame, so each runs only when the profile asks for it.
+    /// ISDCF-12: `DCP.PLAY.001`, the picture decodes completely.
+    fn playout(&mut self, files: &Files, cpls: &[(String, Composition)]) {
+        if !self.request.profile.contains(PLAY_DECODE) {
+            return;
+        }
+        if let Some(r) = crate::playout::check(cpls, files, self.request.full_playout, self.control) {
+            self.rule(PLAY_DECODE, r);
+        }
+    }
+
+    /// ISDCF-10: `DCP.SLV.001`, the carriage of sign language video.
+    fn sign_language(&mut self, files: &Files, cpls: &[(String, Composition)]) {
+        if !self.request.profile.contains(SLV_CARRIAGE) {
+            return;
+        }
+        if let Some(r) = crate::signlang::check(cpls, files, self.control) {
+            self.rule(SLV_CARRIAGE, r);
+        }
+    }
+
     fn audio(&mut self, files: &Files, cpls: &[(String, Composition)]) {
         let profile = &self.request.profile;
         if ![AUD_PCM, AUD_LOUDNESS, IAB_TRACK, RDD52_SOUND, RDD52_MCA].iter().any(|r| profile.contains(r)) {

@@ -39,6 +39,14 @@ pub struct NodeId(pub u32);
 pub struct GraphHash(pub [u8; 32]);
 
 impl GraphHash {
+    /// The hash of arbitrary bytes under a domain label, for the settings hash of a checkpoint.
+    pub fn of_bytes(domain: &[u8], bytes: &[u8]) -> GraphHash {
+        let mut h = blake3::Hasher::new();
+        h.update(domain);
+        h.update(bytes);
+        GraphHash(*h.finalize().as_bytes())
+    }
+
     pub fn to_hex(&self) -> String {
         self.0.iter().map(|b| format!("{b:02x}")).collect()
     }

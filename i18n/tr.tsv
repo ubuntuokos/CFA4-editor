@@ -7034,6 +7034,10 @@ export.summary	Low	düşük
 	Check error	Denetim hatası
 	The report was saved.	Rapor kaydedildi.
 	Bank {bank} of {banks}	Banka {bank} / {banks}
+	Show the timecode on the device display	Zaman kodunu cihazın ekranında göster
+	This profile does not say how to show a timecode, so the switch has no effect.	Bu profil zaman kodunun nasıl gösterileceğini belirtmiyor, bu nedenle anahtarın bir etkisi yok.
+	The template must start with F0, end with F7 and contain exactly one TC marker.	Şablon F0 ile başlamalı, F7 ile bitmeli ve tam olarak bir TC işareti içermelidir.
+	Digits	Rakamlar
 	OSC remote control	OSC uzaktan kumanda
 	Allow other computers	Diğer bilgisayarlara izin ver
 	Allowed senders (one IP address per line)	İzin verilen göndericiler (satır başına bir IP adresi)
@@ -7088,6 +7092,21 @@ export.summary	Low	düşük
 	Manual setup. CFA4 runs none of these commands.	Elle kurulum. CFA4 bu komutların hiçbirini çalıştırmaz.
 	Install preview (not run)	Kurulum önizlemesi (çalıştırılmaz)
 	Undo preview (not run)	Geri alma önizlemesi (çalıştırılmaz)
+	Ticked attributes are removed.	İşaretli öznitelikler kaldırılır.
+	Three-Way Color Corrector	Üç Yönlü Renk Düzeltici
+	Tonal Range	Ton Aralığı
+	Shadow Hue	Gölgeler: Renk Tonu
+	Shadow Balance	Gölgeler: Denge
+	Shadow Level	Gölgeler: Seviye
+	Shadow Softness	Gölgeler: Yumuşaklık
+	Midtone Hue	Orta tonlar: Renk Tonu
+	Midtone Balance	Orta tonlar: Denge
+	Midtone Level	Orta tonlar: Seviye
+	Highlight Hue	Parlak Tonlar: Renk Tonu
+	Highlight Balance	Parlak Tonlar: Denge
+	Highlight Level	Parlak Tonlar: Seviye
+	Highlight Softness	Parlak Tonlar: Yumuşaklık
+	Maintain Audio Pitch	Ses Perdesini Koru
 	Humanoid profile	İnsansı profili
 	Profile:	Profil:
 	Technical animation check, not a medical or biomechanical assessment.	Teknik bir animasyon denetimidir; tıbbi veya biyomekanik bir değerlendirme değildir.
@@ -7113,6 +7132,7 @@ export.summary	Low	düşük
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Sistemin bildirdiği kameralar ve yakalama kartları ile bağlı kamera kartları. CFA4 burada hiçbir şey kaydetmez.
 	Build Explainer Video	Açıklayıcı video oluştur
 	Update Explainer Video	Açıklayıcı videoyu güncelle
+	Cancel Explainer Video	Açıklama Videosunu İptal Et
 	Explainer Build	Açıklayıcı video oluşturma
 	Explainer Update	Açıklayıcı video güncelleme
 	Explainer Script	Açıklayıcı video senaryosu
@@ -7279,8 +7299,26 @@ export.summary	Low	düşük
 	Render Audio…	Sesi işle…
 	Export PDF…	PDF dışa aktar…
 	Instrument files	Çalgı dosyaları
+	Find Plugins	Eklentileri bul
+	Load Preset…	Ön ayar yükle…
+	Looking for plugins…	Eklentiler aranıyor…
+	No instrument plugin found.	Enstrüman eklentisi bulunamadı.
+	Choose a plugin…	Bir eklenti seçin…
+	Preset files	Ön ayar dosyaları
 	PDF saved: {path}	PDF kaydedildi: {path}
 	Could not write the PDF file.	PDF dosyası yazılamadı.
+	Time (s)	Süre (sn)
+	Musical Note	Müzik notası
+	Key Velocity	Vuruş gücü
+	Controller	Denetleyici
+	Pitch Bend	Perde bükme
+	Aftertouch	Basış sonrası basınç
+	Controller number	Denetleyici numarası
+	Delete Event	Olayı sil
+	Humanize	İnsansılaştır
+	Event List	Olay listesi
+	Record MIDI	MIDI kaydet
+	Stop Recording	Kaydı durdur
 	Bar number	Ölçü numarası
 	Beat number	Vuruş numarası
 	Add at Playhead	Oynatma kafasına ekle
@@ -7381,3 +7419,277 @@ export.summary	Low	düşük
 	H.266/VVC decoding (VVdeC)	H.266/VVC kod çözme (VVdeC)
 	H.266/VVC decoding (separate process)	H.266/VVC kod çözme (ayrı süreç)
 	The installed restricted codecs package ({extras}) does not match CFA4 ({base}). Update both together: {command}	Kurulu kısıtlı codec paketi ({extras}) CFA4 ({base}) ile eşleşmiyor. İkisini birlikte güncelleyin: {command}
+	Narration script	Anlatım metni
+	Plan delivery	Seslendirmeyi planla
+	Phrase	Cümle parçası
+	Length scale	Süre çarpanı
+	Pause in milliseconds	Duraklama (ms)
+	Pronunciations, one per line: written = spoken	Telaffuzlar, her satıra bir tane: yazılan = söylenen
+	Target length (seconds)	Hedef süre (saniye)
+	Fit length	Süreye uydur
+	Save take	Çekimi kaydet
+	Send to Text to Speech	Metinden Konuşmaya gönder
+	The length fits	Süre uygun
+	Tempo adjusted to the length	Tempo süreye göre ayarlandı
+	A shorter text is needed	Daha kısa bir metin gerekiyor
+	A longer text is needed	Daha uzun bir metin gerekiyor
+	Length scale and pause must be numbers	Süre çarpanı ve duraklama sayı olmalıdır
+	{verdict}: {seconds} seconds	{verdict}: {seconds} sn
+	Saved take {n}	Çekim {n}
+	Sign language video is on channel 15 with the SLVS label, a valid block header and the Sign Language Video metadata of the composition (RDD 52 section 10.3.3 and Annex A, ISDCF Doc 13)	İşaret dili videosu, SLVS etiketi, geçerli bir blok başlığı ve kompozisyonun Sign Language Video üst verisiyle 15. kanaldadır (RDD 52 bölüm 10.3.3 ve ek A, ISDCF Doc 13)
+	3D Reconstruction	3B Yeniden Oluşturma
+	Check Dataset…	Veri Kümesini Denetle…
+	Choose the folder of a COLMAP dataset.	Bir COLMAP veri kümesinin klasörünü seçin.
+	Starting a reconstruction is not available yet.	Yeniden oluşturmayı başlatmak henüz mümkün değil.
+	Import Result…	Sonucu İçe Aktar…
+	There are no reconstructions in this project.	Bu projede yeniden oluşturma yok.
+	There is no 3D preview yet.	Henüz 3B önizleme yok.
+	COLMAP dataset folder	COLMAP veri kümesi klasörü
+	Reconstruction result folder	Yeniden oluşturma sonuç klasörü
+	{images} images, {cameras} cameras, {points} points	{images} görüntü, {cameras} kamera, {points} nokta
+	Expected time: not measured	Beklenen süre: ölçülmedi
+	Gaussian points: {n}	Gauss noktaları: {n}
+	Files are missing	Dosyalar eksik
+	The size of the scene is not known.	Sahnenin boyutu bilinmiyor.
+	Check Reconstruction Dataset	Yeniden Oluşturma Veri Kümesini Denetle
+	Import Reconstruction	Yeniden Oluşturmayı İçe Aktar
+	List Reconstructions	Yeniden Oluşturmaları Listele
+# CFA4-FFMPEG-9.1-001 P7 (R15): the texts of the launcher entries, the software-centre metadata and the polkit prompt (packaging/linux/l10n_entries.py)
+	Video Editor	Video Düzenleyici
+	Linux video editor under development	Geliştirilmekte olan Linux video düzenleyici
+	video;editor;film;timeline;color;grading;nle;	video;düzenleyici;film;zaman çizelgesi;renk;derecelendirme;nle;
+	short;vertical;reels;shorts;tiktok;clip;video;	kısa;dikey;reels;shorts;tiktok;klip;video;
+	video;video editor;timeline;color grading;nle;	video;video düzenleyici;zaman çizelgesi;renk derecelendirme;nle;
+	CFA4 is a native video editor under development for Ubuntu 26.04 on AMD64 systems. It provides a timeline editing interface, local media import and export, and tools for working with picture and sound. The application is developed separately from its upstream parent, and this development build is not yet approved for general release.	CFA4, AMD64 sistemlerde Ubuntu 26.04 için geliştirilmekte olan yerel bir video düzenleyicidir. Zaman çizelgeli bir kurgu arayüzü, yerel ortam içe ve dışa aktarma ile görüntü ve sesle çalışma araçları sunar. Uygulama, kaynak projesinden ayrı geliştirilir ve bu geliştirme sürümü henüz genel yayın için onaylanmamıştır.
+	Change system settings for CFA4 (GPU access, VA-API drivers, the udev rule of control surface decks, optional encrypted secret vault, the PostgreSQL server of the task queue and the AI features)	CFA4 için sistem ayarlarını değiştir (GPU erişimi, VA-API sürücüleri, kontrol yüzeyi panellerinin udev kuralı, isteğe bağlı şifreli gizli bilgi kasası, görev kuyruğunun PostgreSQL sunucusu ve yapay zekâ özellikleri)
+	CFA4 needs your password to apply the change you approved	CFA4, onayladığınız değişikliği uygulamak için parolanıza ihtiyaç duyuyor
+	CFA4 Quick Clip	CFA4 Hızlı klip
+# CFA4-VFX-001 E5a: particle air resistance (machine translation, not reviewed by a native speaker)
+	Air Resistance	Hava direnci
+	Check narration	Anlatımı denetle
+	The sequence has no narration clips	Sekansta anlatım klibi yok
+	Narration {n}	Anlatım {n}
+	Partly	Kısmen
+	Differs	Farklı
+	Cannot be checked	Denetlenemiyor
+	Captions and speech	Altyazılar ve konuşma
+	Speech length	Konuşma süresi
+	Protected content in the audio	Sesteki korunan içerik
+	Character voice	Karakter sesi
+	Audio and picture offset	Ses ile görüntü kayması
+	The voice gave no word times	Ses, sözcük zamanlarını vermedi
+	There are no captions over the narration	Anlatımın üzerinde altyazı yok
+	The captions and the speech say different words	Altyazılar ve konuşma farklı sözcükler içeriyor
+	A caption starts more than 200 ms from its speech	Bir altyazı konuşmasından 200 ms’den fazla sapmayla başlıyor
+	The captions follow the speech	Altyazılar konuşmayı izliyor
+	The speech is within 5% of the target length	Konuşma hedef süreden en çok %5 sapıyor
+	The speech misses the target length by more than 5%	Konuşma hedef süreden %5’ten fazla sapıyor
+	No target length was given	Hedef süre verilmedi
+	The narration audio has no transcript	Anlatım sesinin dökümü yok
+	Some protected content was not recognised in the audio	Korunan içeriğin bir kısmı seste tanınmadı
+	The protected content is recognised in the audio	Korunan içerik seste tanınıyor
+	There are no character voice profiles	Karakter sesi profili yok
+	Audio and picture offset needs a person to review it	Ses ile görüntü kaymasını bir insan incelemeli
+	Explanation	Açıklama
+
+# CFA4-THREEJS-PLAN-001 G2: scene3d command labels
+	3D Scene Snapshot	3B sahne anlık görüntüsü
+	Evaluate 3D Scene	3B sahneyi değerlendir
+	Set Virtual Camera	Sanal kamerayı ayarla
+	Remove Virtual Camera	Sanal kamerayı kaldır
+	Set 3D Light	3B ışığı ayarla
+	Remove 3D Light	3B ışığı kaldır
+	Set 3D Scene Node	3B sahne düğümünü ayarla
+	Remove 3D Scene Node	3B sahne düğümünü kaldır
+	Add 3D Animation Track	3B animasyon izi ekle
+	Set 3D Keyframe	3B ana kareyi ayarla
+	Remove 3D Keyframe	3B ana kareyi kaldır
+	Set 3D Viewport State	3B görünüm durumunu ayarla
+	Set 3D Selection	3B seçimi ayarla
+# CFA4-VFX-001 E5b: particle floor collision (machine translation, not reviewed by a native speaker)
+	Collide with Floor	Zeminle çarpış
+	Floor Position	Zemin konumu
+	Bounciness	Sıçrama
+	Friction	Sürtünme
+	This camera has no permanent identifier; its device number can change.	Bu kameranın kalıcı bir tanımlayıcısı yok; aygıt numarası değişebilir.
+# CFA4-VFX-001 E9: Minimax effect (machine translation, not reviewed by a native speaker)
+	Minimax	Minimax
+	Minimum then Maximum	Önce en küçük, sonra en büyük
+	Maximum then Minimum	Önce en büyük, sonra en küçük
+	Color and Alpha	Renk ve alfa
+	Picture (lip sync)	Görüntü (dudak senkronu)
+	Lip sync is not available yet	Dudak senkronu henüz kullanılamıyor
+	AI service: compute capability {version}	Yapay zekâ hizmeti: hesaplama yeteneği {version}
+	Activate Skill	Skill'i etkinleştir
+	Deactivate Skill	Skill'i devre dışı bırak
+	Delete Skill	Skill'i sil
+	Evaluate Skill Gate	Skill kalite geçidini değerlendir
+	Import Skill…	Skill'i içe aktar…
+	Install Skill into Harness	Skill'i harness'e yükle
+	Uninstall Skill from Harness	Skill'i harness'ten kaldır
+	List Skills	Skill'leri listele
+	Quarantine Skill	Skill'i karantinaya al
+	Release Skill from Quarantine	Skill'i karantinadan çıkar
+	Scan Skill for Security Issues	Skill'i güvenlik sorunları için tara
+	Skill Report	Skill raporu
+	Skill State	Beceri durumu
+	Validate Skill	Skill'i doğrula
+	Quarantined	Karantinada
+skills.error	AUDIT_UNAVAILABLE	Denetim günlüğüne yazılamıyor, bu yüzden eylem gerçekleştirilemez.
+skills.error	SCANNER_MISSING	Güvenlik tarayıcısı kurulu değil; tarama çalıştırılmadı.
+skills.error	SKILLQA_BAD_ARGUMENTS	Geçersiz parametreler.
+skills.error	SKILLQA_INTERNAL	Skill denetiminde iç hata.
+skills.error	SKILLQA_OUTPUT_INVALID	Skill denetiminin çıktısı geçersiz ve kabul edilmez.
+skills.error	SKILLQA_POLICY_INVALID	Kalite kapısı kural dosyası geçersiz.
+skills.error	SKILLQA_REVIEW_INVALID	İnceleme sertifikası geçersiz.
+skills.error	SKILLQA_TIMEOUT	Skill denetimi zaman sınırını aştı.
+skills.error	SKILL_AMBIGUOUS_ID	Kimlik birden çok skill ile eşleşiyor; daha fazlasını belirtin.
+skills.error	SKILL_BAD_TRANSITION	Bu eyleme mevcut durumdan izin verilmiyor.
+skills.error	SKILL_BLOCKED	Kalite kapısı skill'i engelledi; etkinleştirilemez.
+skills.error	SKILL_CONFIRM_REQUIRED	Eylem açık onay gerektirir.
+skills.error	SKILL_INVALID_ARCHIVE	Skill paketi geçersiz veya okunamıyor.
+skills.error	SKILL_IO_ERROR	Skill yönetilirken dosya işlemi başarısız oldu.
+skills.error	SKILL_LIMIT_EXCEEDED	Skill, izin verilen boyut veya dosya sayısı sınırını aşıyor.
+skills.error	SKILL_NOT_FOUND	Skill bulunamadı.
+skills.error	SKILL_PATH_ESCAPE	Skill kendi dizininden çıkacaktı (yasak yol veya sembolik bağlantı).
+skills.error	SKILL_UNKNOWN_ID	Kayıt defterinde bu kimlikle bir skill yok.
+	Files	Dosyalar
+	Validated	Doğrulandı
+	Reviewed	İncelendi
+	Review queue	İnceleme kuyruğu
+	Released	Serbest bırakıldı
+	Skill Manager	Skill yöneticisi
+	Import File…	Dosya içe aktar…
+	Import Folder…	Klasör içe aktar…
+	Finding	Bulgu
+	Harness	Harness
+	Uninstall…	Kaldır…
+	Installs	Kurulumlar
+	Scan	Tara
+	Evaluate gate	Kalite kapısını değerlendir
+	Deactivate	Devre dışı bırak
+	Quarantine…	Karantinaya al…
+	Activate…	Etkinleştir…
+	Release…	Serbest bırak…
+	Release this skill from quarantine?	Bu skill karantinadan çıkarılsın mı?
+	Delete this skill and its reports? This cannot be undone.	Bu skill ve raporları silinsin mi? Bu işlem geri alınamaz.
+	Working…	Çalışıyor…
+	No skills. Import a skill file or folder.	Skill yok. Bir skill dosyası veya klasörü içe aktarın.
+	The report shows the skill as it was when the report was made; evaluating the gate makes a new one.	Rapor, oluşturulduğu andaki skill durumunu gösterir; kapıyı değerlendirmek yenisini oluşturur.
+	Changes since the previous version:	Önceki sürüme göre değişiklikler:
+	Allowed tools	İzin verilen araçlar
+	Reason for quarantine:	Karantina nedeni:
+	The gate did not pass. Give the reason for overriding it:	Kapı geçilemedi. Geçersiz kılma nedenini yazın:
+	Activate this skill?	Bu skill etkinleştirilsin mi?
+	User folder	Kullanıcı klasörü
+	Project folder	Proje klasörü
+	Install for Claude Code into:	Claude Code için şuraya kur:
+	Skill Manager…	Skill yöneticisi…
+skills.error	INSTALL_NOT_APPROVED	Skill kalite kapısını geçemedi ve kurulamaz.
+skills.error	INSTALL_TARGET_UNSUPPORTED	Bu harness için denenmiş bir kurulum yolu yok; yalnızca Claude Code skill klasörü desteklenir.
+skills.error	INSTALL_EXISTS	Bu adda bir skill zaten kurulu; yalnızca açıkça istenirse üzerine yazılır.
+skills.error	INSTALL_PATH_ESCAPE	Kurulum hedefi izin verilen skill klasörünün dışına çıkardı.
+skills.error	INSTALL_HASH_MISMATCH	İçerik doğrulanan durumdan farklı, işlem durduruldu.
+skills.error	UNINSTALL_NOT_OURS	Bu skill CFA4 tarafından kurulmadığı için kaldırılmaz.
+skills.error	SKILL_INSTALL_LEFT_BEHIND	Kurulu bir kopya kaldı, çünkü değiştirilmiş veya kaldırılamıyor. Elle kontrol edin.
+skills.error	SKILL_STILL_INSTALLED	Skill hâlâ kurulu ve silinemez. Önce kaldırın, devre dışı bırakın veya karantinaya alın.
+skills.install	Dry run: would install the skill {name} into {target} ({count} files, {bytes} bytes). Nothing was written.	Deneme: {name} skill, {target} konumuna kurulacaktı ({count} dosya, {bytes} bayt). Hiçbir şey yazılmadı.
+skills.install	Dry run: a skill already exists at {target}; it is replaced only on explicit request.	Deneme: {target} konumunda zaten bir skill var; yalnızca açıkça istenirse değiştirilir.
+skills.install	Install the skill {name} into {target}?	{name} skill {target} konumuna kurulsun mu?
+skills.install	Installed the skill {name} into {target}.	{name} skill {target} konumuna kuruldu.
+skills.install	Dry run: would remove the skill {name} from {target}. Nothing was written.	Deneme: {name} skill {target} konumundan kaldırılacaktı. Hiçbir şey yazılmadı.
+skills.install	Remove the skill {name} from {target}?	{name} skill {target} konumundan kaldırılsın mı?
+skills.install	Removed the skill {name} from {target}.	{name} skill {target} konumundan kaldırıldı.
+	Coverage	Kapsam
+	Exact name	Tam ad
+	New executables	Yeni yürütülebilir dosyalar
+	Origin	Kaynak
+	Policy version	Kural sürümü
+	Quality gate	Kalite kapısı
+# CFA4-BUI-ADAPTATION-001 N2: number field menu (machine translation, not reviewed by a native speaker)
+	Edit Value	Değeri Düzenle
+	Steps waiting for approval: {steps}	Onay bekleyen adımlar: {steps}
+	Local AI Servers	Yerel yapay zekâ sunucuları
+	Mark a server only if it runs its models on this computer. CFA4 cannot check this, and text you send to it goes there.	Bir sunucuyu yalnızca modellerini bu bilgisayarda çalıştırıyorsa işaretleyin. CFA4 bunu denetleyemez ve ona gönderdiğiniz metin oraya gider.
+	Models: {list}	Modeller: {list}
+	No local server found.	Yerel sunucu bulunamadı.
+	Only an address on this computer is accepted, for example http://127.0.0.1:11434	Yalnızca bu bilgisayardaki bir adres kabul edilir, örneğin http://127.0.0.1:11434
+	Runs on this computer	Bu bilgisayarda çalışıyor
+	Search for Local Servers	Yerel sunucuları ara
+	Show Models	Modelleri göster
+	The program that talks to AI servers is not installed.	Yapay zekâ sunucularıyla iletişim kuran program kurulu değil.
+	The request to the AI server failed.	Yapay zekâ sunucusuna yapılan istek başarısız oldu.
+	The server asks for a key, which is not supported yet.	Sunucu bir anahtar istiyor; bu henüz desteklenmiyor.
+	The server does not answer.	Sunucu yanıt vermiyor.
+	{model} (runs in a cloud)	{model} (bulutta çalışıyor)
+	Smoothing	Yumuşatma
+	Taper in (px)	Başta inceltme (px)
+	Taper out (px)	Sonda inceltme (px)
+	Pressure curve	Basınç eğrisi
+	Symmetry centre X (%)	Simetri merkezi X (%)
+	Symmetry centre Y (%)	Simetri merkezi Y (%)
+	Mirror left to right	Soldan sağa yansıt
+	Mirror top to bottom	Yukarıdan aşağıya yansıt
+	Symmetry	Simetri
+	Radial copies	Dairesel kopyalar
+	Shift+drag draws a straight line.	Shift+sürükleme düz bir çizgi çizer.
+	3D View…	3B Görünüm…
+	3D View	3B Görünüm
+	Project camera	Proje kamerası
+	Time (s):	Süre (sn):
+	Drag to rotate, scroll to zoom.	Döndürmek için sürükleyin, yakınlaştırmak için kaydırın.
+	No geometry to draw	Çizilecek geometri yok
+	Shown without animation	Animasyonsuz gösteriliyor
+	The active animation is missing	Etkin animasyon eksik
+	Too large for the preview	Önizleme için çok büyük
+# CFA4-VFX-001 E5c: particle sprite and trail (machine translation, not reviewed by a native speaker)
+	Sprite Source	Sprite kaynağı
+	Trail Length (seconds)	İz uzunluğu (saniye)
+# CFA4-BUI-ADAPTATION-001 C1: colour picker (machine translation, not reviewed by a native speaker)
+	Hue and saturation	Renk tonu ve doygunluk
+	Before	Önce
+	After	Sonra
+	The values are display (encoded) values.	Değerler görüntüleme (kodlanmış) değerleridir.
+	Hex value	Onaltılık değer
+	Recent colors	Son kullanılan renkler
+	This file is already in the project.	Bu dosya zaten projede.
+	Some scene objects refer to a removed asset.	Bazı sahne nesneleri kaldırılmış bir varlığa başvuruyor.
+	Write Back Edits to Spreadsheet	Düzenlemeleri tabloya geri yaz
+	Write Back Edits to Spreadsheet…	Düzenlemeleri tabloya geri yaz…
+	Write Back Edits…	Düzenlemeleri geri yaz…
+	Put the text you edited on the pages back into the credits' table, row by row	Sayfalarda düzenlediğiniz metni jenerik tablosuna satır satır geri koyar
+	Also write the spreadsheet file (one that is not CSV gets a new CSV beside it)	Tablo dosyasına da yaz (CSV olmayan dosyanın yanına yeni bir CSV gelir)
+	Your edits on the pages would change {n} rows of the credits' table. Untick what you do not want.	Sayfalardaki düzenlemeleriniz jenerik tablosunun {n} satırını değiştirir. İstemediklerinizin işaretini kaldırın.
+	None of your edits on the pages can be written back to the credits' table.	Sayfalardaki düzenlemelerinizin hiçbiri jenerik tablosuna geri yazılamıyor.
+	These edited layers stay on the pages only, because their text is not one cell of the sheet: {names}	Bu düzenlenmiş katmanlar yalnızca sayfalarda kalır, çünkü metinleri tablonun tek bir hücresi değil: {names}
+	Writing back…	Geri yazılıyor…
+	Written back: {n} rows changed.	Geri yazıldı: {n} satır değişti.
+	Saved to {file}.	{file} dosyasına kaydedildi.
+	Export Video…	Videoyu dışa aktar…
+	Make a video of the credits with the editor's export settings; no project is kept	Düzenleyicinin dışa aktarma ayarlarıyla jeneriğin videosunu yapar; proje saklanmaz
+	Preparing the export…	Dışa aktarma hazırlanıyor…
+	Gradient Stops	Gradyan durakları
+	Gradient stops	Gradyan durakları
+	Stop position	Durak konumu
+	Stop color	Durak rengi
+	Add stop	Durak ekle
+	Remove stop	Durağı kaldır
+# CFA4-VFX-001 E9: Bilateral Blur effect (machine translation, not reviewed by a native speaker)
+	Bilateral Blur	İki yönlü bulanıklık
+# CFA4-VFX-001 E6b: parenting and null object (machine translation, not reviewed by a native speaker)
+	Parent to Top Clip	Üstteki klibi üst öğe yap
+	Clear Parent	Üst öğeyi kaldır
+	Null Object	Boş nesne
+	Set Parent	Üst öğeyi ayarla
+	New Null Object	Yeni boş nesne
+	Open in Editor	Düzenleyicide aç
+	Place the credits in a new project in the CFA4 editor, with your edits	Jeneriği düzenlemelerinizle birlikte CFA4 düzenleyicisinde yeni bir projeye yerleştirir
+	Opening in the editor…	Düzenleyicide açılıyor…
+	Edit in CFA4 Credits…	CFA4 Jenerik'te düzenle…
+	Opened in CFA4 Credits: {file}	CFA4 Jenerik'te açıldı: {file}
+	CFA4 Credits could not be started.	CFA4 Jenerik başlatılamadı.
+	Zoom to Fit	Görünüme sığdır
+	Lock this curve against dragging	Bu eğriyi sürüklemeye karşı kilitle
+	Hide this curve	Bu eğriyi gizle
+	Show the other open curves here	Açık diğer eğrileri burada göster
+	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	Şifrelenmemiş her görüntü dosyasının her kare, görüntü tanımlayıcısının boyutunda ve üç 12 bitlik bileşenle tamamen çözülür (oynatma denetimi, ISDCF-12)

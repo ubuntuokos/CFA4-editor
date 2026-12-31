@@ -14,7 +14,6 @@ from typing import Any
 from PySide6.QtGui import QColor
 from PySide6.QtWidgets import (
     QCheckBox,
-    QColorDialog,
     QComboBox,
     QDialog,
     QDoubleSpinBox,
@@ -28,7 +27,9 @@ from PySide6.QtWidgets import (
 )
 
 from ..design import scale
+from ..interaction.color import get_color
 from ..i18n import N_, tr
+from ..interaction.spin import CalcDoubleSpinBox
 
 OBJ = "text.captions.styles"
 ALIGNS = (("left", N_("Left")), ("center", N_("Center")), ("right", N_("Right")))
@@ -140,7 +141,7 @@ class CaptionStylesDialog(QDialog):
     # -- widget factories ------------------------------------------------------------------
 
     def _spin(self, key: str, lo: float, hi: float, step: float, suffix: str) -> QDoubleSpinBox:
-        s = QDoubleSpinBox(self)
+        s = CalcDoubleSpinBox(self)
         s.setObjectName(f"{OBJ}.{key}")
         s.setRange(lo, hi)
         s.setSingleStep(step)
@@ -283,7 +284,7 @@ class CaptionStylesDialog(QDialog):
 
     def _pick(self, key: str, button: QPushButton, title: str) -> None:
         current = QColor(split_color(button.property("cfa4_color")))
-        color = QColorDialog.getColor(current, self, tr(title), QColorDialog.ColorDialogOption.ShowAlphaChannel)
+        color = get_color(current, self, tr(title), alpha=True)
         if color.isValid():
             self._set({key: color_hex(color)})
 

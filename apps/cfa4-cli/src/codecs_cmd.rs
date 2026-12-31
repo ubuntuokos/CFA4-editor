@@ -275,6 +275,7 @@ static ROWS: &[Row] = &[
 /// other crate must be a row's crate (the `every_codec_crate_is_in_the_catalog` test).
 #[cfg(test)]
 const NOT_CODECS: &[&str] = &[
+    "brush",
     "adapters",
     "camera-core",
     "hdrvivid",
@@ -291,6 +292,7 @@ const NOT_CODECS: &[&str] = &[
     "crypt",
     "ai-workers",
     "ai-runtime",
+    "plugin-host-client",
     "alsa-announce",
     "gate",
     "hte",
@@ -319,6 +321,7 @@ const NOT_CODECS: &[&str] = &[
     "account-client",
     "secret-broker",
     "audit",
+    "assurance",
     "automation",
     "avi",
     "bitstream",
@@ -397,6 +400,7 @@ const NOT_CODECS: &[&str] = &[
     "tts",
     "tts-text",
     "sfx",
+    "skills",
     "face",
 ];
 

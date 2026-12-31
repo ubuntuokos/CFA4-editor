@@ -7283,6 +7283,10 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Check error	Ellenőrzési hiba
 	The report was saved.	A jelentés elmentve.
 	Bank {bank} of {banks}	{bank}. bank, összesen {banks}
+	Show the timecode on the device display	Az időkód megjelenítése az eszköz kijelzőjén
+	This profile does not say how to show a timecode, so the switch has no effect.	Ez a profil nem írja le, hogyan kell időkódot megjeleníteni, ezért a kapcsolónak nincs hatása.
+	The template must start with F0, end with F7 and contain exactly one TC marker.	A sablonnak F0-val kell kezdődnie, F7-tel kell végződnie, és pontosan egy TC-jelölőt kell tartalmaznia.
+	Digits	Számjegyek
 	OSC remote control	OSC távvezérlés
 	Allow other computers	Más számítógépek engedélyezése
 	Allowed senders (one IP address per line)	Engedélyezett feladók (soronként egy IP-cím)
@@ -7314,6 +7318,8 @@ gesture.error	{key} is required	{key} megadása kötelező
 	MCA / MGA Labels	MCA / MGA Címkék
 	MCA / MGA Labels…	MCA / MGA Címkék…
 	Labels:	Címkék:
+	Post-Export Command	Export utáni parancs
+	Set Post-Export Command	Export utáni parancs beállítása
 	HEVC 1080p Full HD	HEVC 1080p Full HD
 	HEVC 2160p 4K Ultra HD	HEVC 2160p 4K Ultra HD
 	AV1 1080p Full HD	AV1 1080p Full HD
@@ -7329,8 +7335,6 @@ gesture.error	{key} is required	{key} megadása kötelező
 	H.265 (HEVC) 1920×1080 in MP4 for Apple devices, VBR 1 pass, 10 Mbps target, AAC 320 kbps	H.265 (HEVC) 1920×1080 MP4-ben Apple-eszközökhöz, VBR, 1 menet, 10 Mbps cél, AAC 320 kbps
 	H.265 (HEVC) at the sequence's frame size and rate, constant quality (CRF 18), AAC 320 kbps	H.265 (HEVC) a sorozat képméretén és képsebességén, állandó minőség (CRF 18), AAC 320 kbps
 	AV1 at the sequence's frame size and rate, constant quality (CRF 24), AAC 320 kbps	AV1 a sorozat képméretén és képsebességén, állandó minőség (CRF 24), AAC 320 kbps
-	Post-Export Command	Export utáni parancs
-	Set Post-Export Command	Export utáni parancs beállítása
 	ST 2046-1 Safe Areas	ST 2046-1 Biztonsági területek
 	Safe Area Preset:	Biztonsági terület előbeállítása:
 	3-D Camera	3D kamera
@@ -7354,6 +7358,21 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Manual setup. CFA4 runs none of these commands.	Kézi beállítás. A CFA4 ezen parancsok egyikét sem futtatja.
 	Install preview (not run)	Telepítési előnézet (nem fut le)
 	Undo preview (not run)	Visszavonási előnézet (nem fut le)
+	Ticked attributes are removed.	A bejelölt attribútumok törlődnek.
+	Three-Way Color Corrector	Háromutas színkorrektor
+	Tonal Range	Tónustartomány
+	Shadow Hue	Árnyékok: Színárnyalat
+	Shadow Balance	Árnyékok: Egyensúly
+	Shadow Level	Árnyékok: Szint
+	Shadow Softness	Árnyékok: Lágyság
+	Midtone Hue	Középtónusok: Színárnyalat
+	Midtone Balance	Középtónusok: Egyensúly
+	Midtone Level	Középtónusok: Szint
+	Highlight Hue	Csúcsfények: Színárnyalat
+	Highlight Balance	Csúcsfények: Egyensúly
+	Highlight Level	Csúcsfények: Szint
+	Highlight Softness	Csúcsfények: Lágyság
+	Maintain Audio Pitch	Hangmagasság megtartása
 	Humanoid profile	Humanoid profil
 	Profile:	Profil:
 	Technical animation check, not a medical or biomechanical assessment.	Technikai animáció-ellenőrzés, nem orvosi vagy biomechanikai minősítés.
@@ -7379,6 +7398,7 @@ gesture.error	{key} is required	{key} megadása kötelező
 	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	A rendszer által jelentett kamerák és rögzítőkártyák, valamint a csatlakoztatott kamerás memóriakártyák. A CFA4 itt semmit sem rögzít.
 	Build Explainer Video	Magyarázóvideó építése
 	Update Explainer Video	Magyarázóvideó frissítése
+	Cancel Explainer Video	Magyarázóvideó megszakítása
 	Explainer Build	Magyarázóvideó építése
 	Explainer Update	Magyarázóvideó frissítése
 	Explainer Script	Magyarázó forgatókönyv
@@ -7545,8 +7565,26 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Render Audio…	Hang renderelése…
 	Export PDF…	Exportálás PDF-be…
 	Instrument files	Hangszerfájlok
+	Find Plugins	Bővítmények keresése
+	Load Preset…	Preset betöltése…
+	Looking for plugins…	Bővítmények keresése…
+	No instrument plugin found.	Nem található hangszerbővítmény.
+	Choose a plugin…	Válasszon bővítményt…
+	Preset files	Presetfájlok
 	PDF saved: {path}	PDF mentve: {path}
 	Could not write the PDF file.	A PDF-fájlt nem sikerült megírni.
+	Time (s)	Idő (mp)
+	Musical Note	Hangjegy
+	Key Velocity	Billentés erőssége
+	Controller	Vezérlő
+	Pitch Bend	Hangmagasság-hajlítás
+	Aftertouch	Utónyomás
+	Controller number	Vezérlő száma
+	Delete Event	Esemény törlése
+	Humanize	Emberivé tétel
+	Event List	Eseménylista
+	Record MIDI	MIDI-felvétel
+	Stop Recording	Felvétel leállítása
 	Bar number	Ütem sorszáma
 	Beat number	Ütésszám az ütemben
 	Add at Playhead	Hozzáadás a lejátszófejnél
@@ -7629,6 +7667,12 @@ gesture.error	{key} is required	{key} megadása kötelező
 	New screenplay	Új forgatókönyv
 	Revision {number}	{number}. mentett állapot
 	Series episode	Sorozatepizód
+	Short film	Rövidfilm
+	Series	Filmsorozat
+	Music video	Videoklip
+	Game story	Játéktörténet
+	Screenplay settings	Forgatókönyv beállításai
+	Settings…	Beállítások…
 	Some content cannot be carried over completely:	Néhány tartalom nem vihető át teljesen:
 	TV movie	Tévéfilm
 	The file is larger than 5 MiB.	A fájl nagyobb 5 MiB-nál.
@@ -7671,3 +7715,337 @@ gesture.error	{key} is required	{key} megadása kötelező
 	H.266/VVC decoding (separate process)	H.266/VVC dekódolás (külön folyamat)
 	The installed restricted codecs package ({extras}) does not match CFA4 ({base}). Update both together: {command}	A telepített korlátozott kodekcsomag ({extras}) nem egyezik a CFA4-gyel ({base}). Frissítse mindkettőt együtt: {command}
 	Sliced Render	Szeletelt renderelés
+	Narration script	Narrációs szöveg
+	Plan delivery	Előadás megtervezése
+	Phrase	Mondatrész
+	Length scale	Hosszszorzó
+	Pause in milliseconds	Szünet (ms)
+	Pronunciations, one per line: written = spoken	Kiejtések, soronként egy: írott = ejtett
+	Target length (seconds)	Célhossz (másodperc)
+	Fit length	Igazítás a hosszhoz
+	Save take	Változat mentése
+	Send to Text to Speech	Küldés a Szövegfelolvasásba
+	The length fits	A hossz megfelel
+	Tempo adjusted to the length	A tempó a hosszhoz igazítva
+	A shorter text is needed	Rövidebb szöveg kell
+	A longer text is needed	Hosszabb szöveg kell
+	Length scale and pause must be numbers	A hosszszorzó és a szünet szám legyen
+	{verdict}: {seconds} seconds	{verdict}: {seconds} mp
+	Saved take {n}	{n}. változat
+# Story & Screenplay studio of CFA4 AI modules: characters, locations, props (CFA4-CREATIVE-AI-WORKFLOW-001 B)
+	Characters	Karakterek
+	Props	Kellékek
+	Profile saved	Adatlap elmentve
+	Clothing	Ruházat
+	Scenes: {list}	Jelenetek: {list}
+	Discard the unsaved changes of the profile?	Elveti az adatlap nem mentett módosításait?
+	Sign language video is on channel 15 with the SLVS label, a valid block header and the Sign Language Video metadata of the composition (RDD 52 section 10.3.3 and Annex A, ISDCF Doc 13)	A jelnyelvi videó a 15. csatornán van az SLVS címkével, érvényes blokkfejléccel és a kompozíció Sign Language Video metaadataival (RDD 52 10.3.3. szakasz és A melléklet, ISDCF Doc 13)
+	3D Reconstruction	3D-rekonstrukció
+	Check Dataset…	Adatkészlet ellenőrzése…
+	Choose the folder of a COLMAP dataset.	Válassza ki egy COLMAP-adatkészlet mappáját.
+	Starting a reconstruction is not available yet.	A rekonstrukció indítása még nem érhető el.
+	Import Result…	Eredmény importálása…
+	There are no reconstructions in this project.	Ebben a projektben nincs rekonstrukció.
+	There is no 3D preview yet.	3D-előnézet még nincs.
+	COLMAP dataset folder	COLMAP-adatkészlet mappája
+	Reconstruction result folder	Rekonstrukciós eredmény mappája
+	{images} images, {cameras} cameras, {points} points	{images} kép, {cameras} kamera, {points} pont
+	Expected time: not measured	Várható idő: nincs mérés
+	Gaussian points: {n}	Gauss-pontok: {n}
+	Files are missing	Hiányzó fájlok
+	The size of the scene is not known.	A jelenet mérete nem ismert.
+	Check Reconstruction Dataset	Rekonstrukciós adatkészlet ellenőrzése
+	Import Reconstruction	Rekonstrukció importálása
+	List Reconstructions	Rekonstrukciók listázása
+# CFA4-FFMPEG-9.1-001 P7 (R15): the texts of the launcher entries, the software-centre metadata and the polkit prompt (packaging/linux/l10n_entries.py)
+	Video Editor	Videószerkesztő
+	Linux video editor under development	Fejlesztés alatt álló Linux videószerkesztő
+	video;editor;film;timeline;color;grading;nle;	videó;szerkesztő;film;idővonal;szín;színkorrekció;nle;
+	short;vertical;reels;shorts;tiktok;clip;video;	rövid;álló;reels;shorts;tiktok;klip;videó;
+	video;video editor;timeline;color grading;nle;	videó;videószerkesztő;idővonal;színkorrekció;nle;
+	CFA4 is a native video editor under development for Ubuntu 26.04 on AMD64 systems. It provides a timeline editing interface, local media import and export, and tools for working with picture and sound. The application is developed separately from its upstream parent, and this development build is not yet approved for general release.	A CFA4 egy fejlesztés alatt álló, natív videószerkesztő Ubuntu 26.04-hez, AMD64 rendszereken. Idővonalas vágófelületet, helyi médiaimportot és -exportot, valamint a kép és a hang kezelésére szolgáló eszközöket kínál. Az alkalmazás az eredeti projektjétől külön fejlődik, és ez a fejlesztői változat még nincs jóváhagyva általános kiadásra.
+	Change system settings for CFA4 (GPU access, VA-API drivers, the udev rule of control surface decks, optional encrypted secret vault, the PostgreSQL server of the task queue and the AI features)	Rendszerbeállítás módosítása a CFA4-hez (GPU-hozzáférés, VA-API-meghajtók, a vezérlőpultok udev-szabálya, opcionális titkosított titoktár, a feladatsor és az MI PostgreSQL-kiszolgálója)
+	CFA4 needs your password to apply the change you approved	A CFA4-nek a jelszavára van szüksége a jóváhagyott módosítás végrehajtásához
+	CFA4 Quick Clip	CFA4 Gyors klip
+# Story & Screenplay studio of CFA4 AI modules: scenes (CFA4-CREATIVE-AI-WORKFLOW-001 B)
+	Time of day	Napszak
+	Move up	Feljebb
+	Scene card…	Jelenetkártya…
+	Scene card	Jelenetkártya
+	Scene function	A jelenet funkciója
+	Scene state	A jelenet állapota
+	Number scenes	Jelenetek számozása
+	Move down	Lejjebb
+	Show in text	Megjelenítés a szövegben
+	Inner traits	Belső tulajdonságok
+	Motivation	Motiváció
+	Goals	Célok
+	Conflicts	Konfliktusok
+	Character arc	Karakterív
+	Dialogue style	Dialógusstílus
+	Historical background	Történeti háttér
+	Environment	Környezet
+	Three-act structure	Háromfelvonásos szerkezet
+	Act I: Setup	I. felvonás: expozíció
+	Act II: Confrontation	II. felvonás: konfrontáció
+	Act III: Resolution	III. felvonás: megoldás
+	Not saved automatically: use Save to review what would be lost.	Nem történt automatikus mentés: a Mentés gombbal nézze át, mi veszne el.
+# CFA4-VFX-001 E5a: particle air resistance (machine translation, not reviewed by a native speaker)
+	Air Resistance	Légellenállás
+	Check narration	Narráció ellenőrzése
+	The sequence has no narration clips	A szekvenciában nincs narrációs klip
+	Narration {n}	{n}. narráció
+	Partly	Részben
+	Differs	Eltér
+	Cannot be checked	Nem ellenőrizhető
+	Captions and speech	Feliratok és beszéd
+	Speech length	A beszéd hossza
+	Protected content in the audio	Védett tartalom a hangban
+	Character voice	Szereplő hangja
+	Audio and picture offset	Kép és hang eltolása
+	The voice gave no word times	A hang nem adott szóidőket
+	There are no captions over the narration	A narráció fölött nincs felirat
+	The captions and the speech say different words	A feliratok és a beszéd szavai eltérnek
+	A caption starts more than 200 ms from its speech	Egy felirat 200 ms-nál nagyobb eltéréssel indul
+	The captions follow the speech	A feliratok követik a beszédet
+	The speech is within 5% of the target length	A beszéd 5%-on belül van a célhosszhoz képest
+	The speech misses the target length by more than 5%	A beszéd 5%-nál jobban eltér a célhossztól
+	No target length was given	Nincs megadva célhossz
+	The narration audio has no transcript	A narráció hangjának nincs átirata
+	Some protected content was not recognised in the audio	A védett tartalom egy része nem ismerhető fel a hangban
+	The protected content is recognised in the audio	A védett tartalom felismerhető a hangban
+	There are no character voice profiles	Nincsenek szereplői hangprofilok
+	Audio and picture offset needs a person to review it	A kép és a hang eltolását embernek kell ellenőriznie
+	Explanation	Magyarázat
+# Story & Screenplay studio of CFA4 AI modules: history (CFA4-CREATIVE-AI-WORKFLOW-001 B)
+	History…	Előzmények…
+	Earlier states	Korábbi állapotok
+	current	jelenlegi
+
+# CFA4-THREEJS-PLAN-001 G2: scene3d command labels
+	3D Scene Snapshot	3D jelenet pillanatképe
+	Evaluate 3D Scene	3D jelenet kiértékelése
+	Set Virtual Camera	Virtuális kamera beállítása
+	Remove Virtual Camera	Virtuális kamera eltávolítása
+	Set 3D Light	3D fény beállítása
+	Remove 3D Light	3D fény eltávolítása
+	Set 3D Scene Node	3D jelenetcsomópont beállítása
+	Remove 3D Scene Node	3D jelenetcsomópont eltávolítása
+	Add 3D Animation Track	3D animációs sáv hozzáadása
+	Set 3D Keyframe	3D kulcskocka beállítása
+	Remove 3D Keyframe	3D kulcskocka eltávolítása
+	Set 3D Viewport State	3D nézetablak állapotának beállítása
+	Set 3D Selection	3D kijelölés beállítása
+# CFA4-VFX-001 E5b: particle floor collision (machine translation, not reviewed by a native speaker)
+	Collide with Floor	Ütközés a padlóval
+	Floor Position	Padló helyzete
+	Bounciness	Rugalmasság
+	Friction	Súrlódás
+# Story & Screenplay studio of CFA4 AI modules: links (CFA4-CREATIVE-AI-WORKFLOW-001 B)
+	Shares scenes with: {list}	Közös jelenet: {list}
+	Appears at: {list}	Helyszínei: {list}
+	Who is here: {list}	Itt szerepel: {list}
+	This camera has no permanent identifier; its device number can change.	Ennek a kamerának nincs állandó azonosítója; az eszközszáma megváltozhat.
+# CFA4-VFX-001 E9: Minimax effect (machine translation, not reviewed by a native speaker)
+	Minimax	Minimax
+	Minimum then Maximum	Minimum, majd maximum
+	Maximum then Minimum	Maximum, majd minimum
+	Color and Alpha	Szín és alfa
+	Picture (lip sync)	Kép (szájszinkron)
+	Lip sync is not available yet	A szájszinkron még nem elérhető
+	AI service: compute capability {version}	MI-szolgáltatás: számítási képesség {version}
+	Activate Skill	Skill aktiválása
+	Deactivate Skill	Skill kikapcsolása
+	Delete Skill	Skill törlése
+	Evaluate Skill Gate	Skill minőségkapu kiértékelése
+	Import Skill…	Skill importálása…
+	Install Skill into Harness	Skill telepítése a harnessbe
+	Uninstall Skill from Harness	Skill eltávolítása a harnessből
+	List Skills	Skillek listázása
+	Quarantine Skill	Skill karanténba helyezése
+	Release Skill from Quarantine	Skill kivétele a karanténból
+	Scan Skill for Security Issues	Skill biztonsági vizsgálata
+	Skill Report	Skill jelentés
+	Skill State	Skill állapota
+	Validate Skill	Skill ellenőrzése
+skills.error	SKILL_NOT_FOUND	A skill nem található.
+skills.error	SKILL_INVALID_ARCHIVE	A skill-csomag érvénytelen vagy nem olvasható.
+skills.error	SKILL_LIMIT_EXCEEDED	A skill túllépi a megengedett méret- vagy fájlszámkorlátot.
+skills.error	SKILL_PATH_ESCAPE	A skill kilépne a saját könyvtárából (tiltott útvonal vagy szimbolikus link).
+skills.error	SKILL_IO_ERROR	Fájlművelet sikertelen a skill kezelése közben.
+skills.error	SKILL_UNKNOWN_ID	Nincs ilyen azonosítójú skill a nyilvántartásban.
+skills.error	SKILL_AMBIGUOUS_ID	Az azonosító több skillre is illik; adjon meg többet belőle.
+skills.error	SCANNER_MISSING	A biztonsági szkenner nincs telepítve; a vizsgálat nem futott le.
+skills.error	SKILLQA_INTERNAL	Belső hiba a skill-vizsgálatban.
+skills.error	SKILLQA_BAD_ARGUMENTS	Érvénytelen paraméterek.
+skills.error	SKILLQA_TIMEOUT	A skill-vizsgálat túllépte az időkorlátot.
+skills.error	SKILLQA_OUTPUT_INVALID	A skill-vizsgálat kimenete érvénytelen, ezért nem fogadható el.
+skills.error	SKILLQA_POLICY_INVALID	A minőségkapu szabályfájlja érvénytelen.
+skills.error	SKILLQA_REVIEW_INVALID	Az áttekintési tanúsítvány érvénytelen.
+skills.error	SKILL_BAD_TRANSITION	Ebből az állapotból ez a művelet nem engedélyezett.
+skills.error	SKILL_BLOCKED	A minőségkapu letiltotta a skillt; aktiválni nem lehet.
+skills.error	SKILL_CONFIRM_REQUIRED	A művelethez kifejezett megerősítés kell.
+skills.error	AUDIT_UNAVAILABLE	Az audit-napló nem írható, ezért a művelet nem hajtható végre.
+skills.error	INSTALL_NOT_APPROVED	A skill nem ment át a minőségkapun (vagy karanténban van, vagy felülbírálással lett aktiválva), ezért nem telepíthető.
+skills.error	INSTALL_TARGET_UNSUPPORTED	Ehhez a harnesshez nincs tesztelt telepítési útvonal; csak a Claude Code skill-mappája támogatott.
+skills.error	INSTALL_EXISTS	Ilyen nevű skill már telepítve van; felülírás csak kifejezett kéréssel lehetséges.
+skills.error	INSTALL_PATH_ESCAPE	A telepítési cél kilépne a megengedett skill-mappából (tiltott útvonal vagy szimbolikus link).
+skills.error	INSTALL_HASH_MISMATCH	A skill tartalma eltér a vizsgált állapottól, ezért a művelet leállt.
+skills.error	UNINSTALL_NOT_OURS	Ezt a skillt nem a CFA4 telepítette (vagy már nincs telepítve), ezért nem törölhető.
+skills.error	SKILL_INSTALL_LEFT_BEHIND	Egy telepített másolat a helyén maradt, mert a telepítés óta megváltozott, vagy nem törölhető. Ellenőrizd kézzel.
+skills.error	SKILL_STILL_INSTALLED	A skillnek még van telepített másolata, ezért nem törölhető. Előbb távolítsd el, kapcsold ki vagy tedd karanténba.
+skills.install	Dry run: would install the skill {name} into {target} ({count} files, {bytes} bytes). Nothing was written.	Szárazfutás: a(z) {name} skillt telepíteném ide: {target} ({count} fájl, {bytes} bájt). Semmi nem íródott.
+skills.install	Dry run: a skill already exists at {target}; it is replaced only on explicit request.	Szárazfutás: a(z) {target} helyén már van skill; felülírás csak kifejezett kéréssel történik.
+skills.install	Install the skill {name} into {target}?	Telepíti a(z) {name} skillt ide: {target}?
+skills.install	Installed the skill {name} into {target}.	A(z) {name} skill telepítve: {target}.
+skills.install	Dry run: would remove the skill {name} from {target}. Nothing was written.	Szárazfutás: a(z) {name} skillt törölném innen: {target}. Semmi nem íródott.
+skills.install	Remove the skill {name} from {target}?	Eltávolítja a(z) {name} skillt innen: {target}?
+skills.install	Removed the skill {name} from {target}.	A(z) {name} skill eltávolítva innen: {target}.
+	Quarantined	Karanténban
+	Files	Fájlok
+	Validated	Ellenőrizve
+	Reviewed	Átnézve
+	Review queue	Átnézésre vár
+	Released	Kiengedve
+	Skill Manager	Skillkezelő
+	Import File…	Fájl importálása…
+	Import Folder…	Mappa importálása…
+	Finding	Találat
+	Harness	Harness
+	Uninstall…	Eltávolítás…
+	Installs	Telepítések
+	Scan	Biztonsági vizsgálat
+	Evaluate gate	Kapu kiértékelése
+	Deactivate	Kikapcsolás
+	Quarantine…	Karanténba…
+	Activate…	Aktiválás…
+	Release…	Kiengedés…
+	Release this skill from quarantine?	Kiengeded ezt a skillt a karanténból?
+	Delete this skill and its reports? This cannot be undone.	Törlöd ezt a skillt és a jelentéseit? Ez nem vonható vissza.
+	Working…	Folyamatban…
+	No skills. Import a skill file or folder.	Nincs skill. Importálj egy skillfájlt vagy -mappát.
+	The report shows the skill as it was when the report was made; evaluating the gate makes a new one.	A jelentés a skillnek a jelentés készítésekor fennálló állapotát mutatja; a kapu kiértékelése újat készít.
+	Changes since the previous version:	Változások az előző változathoz képest:
+	Allowed tools	Engedélyezett eszközök
+	Reason for quarantine:	A karantén oka:
+	The gate did not pass. Give the reason for overriding it:	A kapu nem ment át. Add meg, miért bírálod felül:
+	Activate this skill?	Aktiválod ezt a skillt?
+	User folder	Felhasználói mappa
+	Project folder	Projektmappa
+	Install for Claude Code into:	Telepítés a Claude Code-hoz ide:
+	Skill Manager…	Skillkezelő…
+	Coverage	Lefedettség
+	Exact name	Pontos név
+	New executables	Új futtatható fájlok
+	Origin	Eredet
+	Policy version	Szabályverzió
+	Quality gate	Minőségi kapu
+# CFA4-BUI-ADAPTATION-001 N2: number field menu (machine translation, not reviewed by a native speaker)
+	Edit Value	Érték szerkesztése
+	Story	Történet
+	Logline	Logline
+	Synopsis	Szinopszis
+	Treatment	Treatment
+	Act	Felvonás
+	Plot line	Cselekményszál
+	Turning point	Fordulópont
+	Alternative ending	Alternatív befejezés
+	Save story	Történet mentése
+	New note	Új jegyzet
+	Steps waiting for approval: {steps}	Jóváhagyásra váró lépések: {steps}
+	Local AI Servers	Helyi MI-szerverek
+	Mark a server only if it runs its models on this computer. CFA4 cannot check this, and text you send to it goes there.	Csak akkor jelöld meg a szervert, ha a modelljei ezen a számítógépen futnak. A CFA4 ezt nem tudja ellenőrizni, és a neki küldött szöveg oda kerül.
+	Models: {list}	Modellek: {list}
+	No local server found.	Nem található helyi szerver.
+	Only an address on this computer is accepted, for example http://127.0.0.1:11434	Csak ezen a számítógépen lévő cím adható meg, például http://127.0.0.1:11434
+	Runs on this computer	Ezen a számítógépen fut
+	Search for Local Servers	Helyi szerverek keresése
+	Show Models	Modellek megjelenítése
+	The program that talks to AI servers is not installed.	Az MI-szerverekkel kommunikáló program nincs telepítve.
+	The request to the AI server failed.	Az MI-szervernek küldött kérés nem sikerült.
+	The server asks for a key, which is not supported yet.	A szerver kulcsot kér, ez még nem támogatott.
+	The server does not answer.	A szerver nem válaszol.
+	{model} (runs in a cloud)	{model} (felhőben fut)
+	Smoothing	Simítás
+	Taper in (px)	Vékonyítás az elején (px)
+	Taper out (px)	Vékonyítás a végén (px)
+	Pressure curve	Nyomásgörbe
+	Symmetry centre X (%)	Szimmetria középpontja X (%)
+	Symmetry centre Y (%)	Szimmetria középpontja Y (%)
+	Mirror left to right	Tükrözés balról jobbra
+	Mirror top to bottom	Tükrözés fentről lefelé
+	Symmetry	Szimmetria
+	Radial copies	Sugaras másolatok
+	Shift+drag draws a straight line.	Shift+húzás egyenes vonalat rajzol.
+	3D View…	3D nézet…
+	3D View	3D nézet
+	Project camera	Projektkamera
+	Time (s):	Idő (s):
+	Drag to rotate, scroll to zoom.	Húzással forgat, görgetéssel nagyít.
+	No geometry to draw	Nincs kirajzolható geometria
+	Shown without animation	Animáció nélkül látható
+	The active animation is missing	Az aktív animáció hiányzik
+	Too large for the preview	Túl nagy az előnézethez
+# CFA4-VFX-001 E5c: particle sprite and trail (machine translation, not reviewed by a native speaker)
+	Sprite Source	Sprite forrása
+	Trail Length (seconds)	Nyomvonal hossza (másodperc)
+# CFA4-BUI-ADAPTATION-001 C1: colour picker (machine translation, not reviewed by a native speaker)
+	Hue and saturation	Színárnyalat és telítettség
+	Before	Előtte
+	After	Utána
+	The values are display (encoded) values.	Az értékek megjelenítési (kódolt) értékek.
+	Hex value	Hexadecimális érték
+	Recent colors	Legutóbbi színek
+	Planning	Tervezés
+	Overloaded resources	Túlterhelt erőforrások
+	Utilization	Kihasználtság
+	{n} overloaded resources in the next {days} days	{n} túlterhelt erőforrás a következő {days} napban
+	Utilization: {p} % of the next {days} days	Kihasználtság: {p} % a következő {days} napra
+	Day	Nap
+	Week	Hét
+	Month	Hónap
+	Zoom:	Nagyítás:
+	Gantt	Gantt-diagram
+	Resources	Erőforrások
+	{n} tasks, {c} critical, {v} dependency violations	{n} feladat, ebből {c} kritikus, {v} függőségsértés
+	This file is already in the project.	Ez a fájl már a projektben van.
+	Some scene objects refer to a removed asset.	Egyes jelenetobjektumok eltávolított elemre hivatkoznak.
+	Write Back Edits to Spreadsheet	Módosítások visszaírása a táblázatba
+	Write Back Edits to Spreadsheet…	Módosítások visszaírása a táblázatba…
+	Write Back Edits…	Módosítások visszaírása…
+	Put the text you edited on the pages back into the credits' table, row by row	Az oldalakon átírt szöveget soronként visszaírja a stáblista táblázatába
+	Also write the spreadsheet file (one that is not CSV gets a new CSV beside it)	A táblázatfájlba is (a nem CSV fájl mellé új CSV készül)
+	Your edits on the pages would change {n} rows of the credits' table. Untick what you do not want.	Az oldalakon tett módosításaid a stáblista táblázatának {n} sorát változtatnák meg. Vedd ki a pipát abból, amit nem kérsz.
+	None of your edits on the pages can be written back to the credits' table.	Az oldalakon tett módosításaid közül egyik sem írható vissza a stáblista táblázatába.
+	These edited layers stay on the pages only, because their text is not one cell of the sheet: {names}	Ezek a módosított rétegek csak az oldalakon maradnak, mert a szövegük nem a táblázat egyetlen cellája: {names}
+	Writing back…	Visszaírás…
+	Written back: {n} rows changed.	Visszaírva: {n} sor változott.
+	Saved to {file}.	Mentve ide: {file}.
+	Export Video…	Videó exportálása…
+	Make a video of the credits with the editor's export settings; no project is kept	Videót készít a stáblistából a szerkesztő exportbeállításaival; projekt nem marad meg
+	Preparing the export…	Az exportálás előkészítése…
+	Gradient Stops	Színátmenet megállói
+	Gradient stops	Színátmenet megállói
+	Stop position	Megálló helye
+	Stop color	Megálló színe
+	Add stop	Megálló hozzáadása
+	Remove stop	Megálló törlése
+# CFA4-VFX-001 E9: Bilateral Blur effect (machine translation, not reviewed by a native speaker)
+	Bilateral Blur	Bilaterális elmosás
+# CFA4-VFX-001 E6b: parenting and null object (machine translation, not reviewed by a native speaker)
+	Parent to Top Clip	A legfelső klip legyen a szülő
+	Clear Parent	Szülő törlése
+	Null Object	Üres objektum
+	Set Parent	Szülő beállítása
+	New Null Object	Új üres objektum
+	Open in Editor	Megnyitás a szerkesztőben
+	Place the credits in a new project in the CFA4 editor, with your edits	A stáblistát a módosításaiddal együtt új projektbe helyezi a CFA4 szerkesztőben
+	Opening in the editor…	Megnyitás a szerkesztőben…
+	Edit in CFA4 Credits…	Szerkesztés a CFA4 stáblistában…
+	Opened in CFA4 Credits: {file}	Megnyitva a CFA4 stáblistában: {file}
+	CFA4 Credits could not be started.	A CFA4 stáblista nem indítható el.
+	Zoom to Fit	Nézethez igazítás
+	Lock this curve against dragging	Görbe zárolása húzás ellen
+	Hide this curve	Görbe elrejtése
+	Show the other open curves here	A többi megnyitott görbe megjelenítése itt
+	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	Minden titkosítatlan képfájl minden képkockája hiánytalanul dekódolható, a képleíró méretére és három 12 bites komponenssel (lejátszás-ellenőrzés, ISDCF-12)

@@ -1,0 +1,23 @@
+# Vendored by scripts/dev/vendor_ai_jobs.py from https://github.com/ubuntuokos/CFA4-AI_modules @ d1fb01cebffa645b861ed67c3d04af2758bd6f96.
+# Adapted: workspace fields resolved, no workspace crate are local paths,
+# test targets and workspace lints dropped.
+[package]
+name = "cfa4-provider"
+description = "CFA4 AI provider policy (CFA4-AG-UI-INTEGRATION-001 F5): endpoint types, endpoint classes, capability records and the local server ports; no network, no I/O"
+version = "0.10.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+rust-version = "1.97"
+repository = "https://github.com/ubuntuokos/CFA4-AI_modules"
+publish = false
+
+[dependencies]
+serde = { version = "1", features = ["derive", "rc"] }
+serde_json = { version = "1" }
+thiserror = { version = "2" }
+
+[lints.rust]
+unknown_lints = "allow"
+
+[lints.clippy]
+all = { level = "allow", priority = -1 }

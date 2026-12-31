@@ -31,7 +31,7 @@ three `human_only` decisions, the first measured checks (`gate.measure`) and the
 What is left, and what each item waits for:
 
 - **The confirmation dialog for the three `human_only` decisions** (challenge, audit event, a GUI-only call path;
-  ADR 0017 §2–6). It belongs to the Plan Review project (PLANNOTATOR, PLR-F2), which defines the shared challenge
+  ADR 0026 §2–6). It belongs to the Plan Review project (PLANNOTATOR, PLR-F2), which defines the shared challenge
   and the dialog; reported as an overlap (R1.4), not built here. The board shows no decision button until it exists.
 - **Gate result into the approval record** (`ApprovalRecord` input): the engine has no approval ledger yet; it comes
   with the E1 transaction (ticket #49, F4's open part). `gate.get` already returns `approval: {ready, warnings}`.

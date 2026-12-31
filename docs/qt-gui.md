@@ -111,6 +111,36 @@ painting. A clone from another frame (source frame offset) has no source preview
 stroke list (enable, delete, clear) are in Effect Controls; the strokes live in the project and are
 edited with the `paint.*` commands.
 
+**Smoothing** evens out the path, **Taper in/out** grows the size from nothing at the start and
+shrinks it at the end, and **Pressure curve** is the exponent on the pen pressure (below 1 reacts to a
+light touch). **Shift+drag** draws a straight line. **Symmetry** draws mirrored (left to right, top to
+bottom) or radial copies of every stroke around the chosen centre; a clone copy shows what the drawn
+stroke shows, mirrored or turned. Where copies overlap, a brush that is not fully opaque builds up. These are stored with
+each stroke (project schema 33).
+
+
+## Keyframe graphs and curves
+
+View settings below are not saved in the project.
+
+| In Effect Controls (lane and graphs) | |
+|---|---|
+| Ctrl+wheel | zoom the time axis around the pointer |
+| Shift+wheel, horizontal wheel, middle drag | pan along time |
+| Alt+wheel over a graph | zoom its value axis |
+| Home, or right-click on empty space | Zoom to Fit |
+| PageUp / PageDown | select the previous / next keyframe |
+| Left / Right (Ctrl: 10) | move the selected keyframes by a frame |
+| Up / Down (Shift: a tenth, Ctrl: ten times) | change the selected values on open graphs by 1 % of the shown range |
+
+Each open graph has **Lock** (no dragging or nudging), **Hide** (its curve is not drawn) and
+**Overlay** (the other open curves are drawn dashed, each scaled to its own range). Dragging a
+Bezier handle sideways sets the influence; dragging it up or down makes the segment a free curve
+(`effects.setKeyframe` `outY` / `inY`, in units of the segment: 0 = start value, 1 = end value).
+
+In the Lumetri curve editors: PageUp / PageDown choose a point, the arrows move it (Shift: finely),
+Insert adds a point after it, Delete removes it.
+
 ## Architecture
 
 ```text
@@ -164,7 +194,7 @@ line longer than 4 MiB is skipped with an error reply.
 |---|---|---|
 | `hello` | – | `{protocol, engine, pid, autosave, recovery: [candidate…], features}`: `features` lists additive capabilities (`surface`: `surface.devices` exists; `surfaceMonitor`: `surface.monitor` exists; `surfaceLearn`: `surface.learn` and `surfaceAction` exist; `hardware`: `hardware.inventory` and `codecs.capabilities` exist) |
 | `engine.execute` | `{command, params}` | the command's result (any engine command id). A `human_only` command is refused (`HUMAN_ONLY_REFUSED`) |
-| `engine.executeHuman` | `{command, params}` | the Qt GUI's own user-gesture path for a `human_only` command (ADR 0017); the control channel, MCP and CLI do not use this method |
+| `engine.executeHuman` | `{command, params}` | the Qt GUI's own user-gesture path for a `human_only` command (ADR 0026); the control channel, MCP and CLI do not use this method |
 | `engine.commands` | – | the registry (`command.list`: id, label, menu, shortcut(s), params, enabled) |
 | `frame.render` | `{target?: "program" \| "source", item?, time \| seconds \| frame, scale?, maxWidth?, maxHeight?, alpha?, draft?, gpu?, shm?}` | `{w, h, fullW, fullH, pixelAspect, format: "rgba8", time, target, draft, offline, renderer \| item, shm? \| shmError?}` + `w·h·4` bytes (with `shm: "<ring>"` (1–16 letters, digits, `-`; one ring per monitor) the bytes are not sent: they are written into the next of the ring's 4 slots of a private (0600) file in `$XDG_RUNTIME_DIR` (else `/dev/shm`), named `cfa4-frames-…`, and `shm` is `{path, offset, len, slots, slotSize}`; the client maps the file read-only once, removes it from the directory, and reads each frame in place (the Qt monitors show it without a copy); a frame that cannot go there comes as bytes with `shmError`; the engine removes its ring files when it ends) (sRGB over black; with `alpha: true` the fourth byte is the frame's alpha, for the Alpha display mode); `fullW × fullH` is the frame's own size, `pixelAspect` its pixel aspect ratio (the monitors draw it at its display aspect); `draft: true` decodes for reduced-resolution playback (Settings ▸ Playback ▸ Draft decoding; the engine never hands a draft picture to a request without it); a Program frame (without `alpha`) is composited on the GPU with the compositor egui's monitors use (cfa4-gpu, transitions included) and read back, when the machine has a hardware adapter, otherwise by the CPU renderer: `renderer` says which (`"gpu"` / `"cpu"`); `gpu: false` asks for the CPU renderer, `gpu: true` also takes a software rasteriser (lavapipe, llvmpipe; slower than the CPU renderer, so not used by default) |
 | `audio.render` | `{target?, item?, start (samples) \| time \| seconds, frames, sampleRate? (source only), meter?, speed?, monitor?}` | `{sampleRate, channels, frames, start, format: "f32le", target, meter?, mixRate?, monitor?}` + interleaved samples; with `speed` (0.5–4, J / L shuttling; other speeds are refused, they are silent) the timeline is mixed at `mixRate` = `sampleRate / speed`, `start` counts frames at `mixRate` and the samples play at `sampleRate`, so consecutive blocks run `speed` times as fast, pitch-corrected when Preferences ▸ Audio ▸ Maintain pitch while shuttling is on (no `meter`); with `meter: true`, `meter` is `{block, peaks, loudness, reset}`: per `block` samples (1/100 s) the sample peak of each channel (linear) and `[M, S, I LUFS, TP dBTP]` so far (`null` below −70); loudness keeps integrating over consecutive requests of the same target and starts over (`reset: true`) on a jump; for the Program `meter.strips` is `[{id, peaks}]`, each mixer strip's peak over the block (linear, post-fader, per channel; the Mix is id 2⁶⁴−1). The Program is mixed through the live mixer state, so a fader held in the Audio Track Mixer is heard. The Audio Meters and the Audio Track Mixer show these With `monitor: {mode: "binaural", hrtf?, room?, lfe_db?}` (headphones, `docs/plans/CFA4-BINAURAL-MONITOR-001.md` §3.3) the Mix (Program) or the clip's channels (Source) play as virtual loudspeakers in their own layout (1, 2, 6, 8, 10 or 12 channels; others are folded to stereo first) through an HRTF set: `hrtf` is `"builtin"` (SADIE II KU100, the default) or a `.maudhrtf` file, `room` 0–1 (0.35) is the headphone room (0 dry, up to 0.5 small, above large), `lfe_db` −30–0 (−10); the reply's `monitor` is `{mode: "binaural", hrtf, set, room, lfe_db, layout}`, or `{mode: "speakers", hrtf, pending: "binaural"}` while the set is being made (the first request starts it on its own thread; the stereo fold plays meanwhile) and `{mode: "speakers", hrtf, error}` when it cannot be. `meter` then measures the ears. A Source clip with Dolby TrueHD Atmos (Matroska) or IAB (MXF: DCP, IMF) plays its objects from their own places instead of its rendered channels (`monitor` adds `objects` and `format`: `"Dolby TrueHD Atmos"` or `"IAB"`; an IAB clip's Beds come as the 12 feeds of 7.1.4; when its objects do not decode, or the asked `sampleRate` is not the stream's, its channels play). Shuttling (`speed`) stays stereo |
@@ -235,6 +265,13 @@ Objects* put the selected rows into the project; undo takes them back. The filte
 they are never in the rendered picture or an export. Agents use the same commands (`spatial.*`,
 [`control-protocol.md`](control-protocol.md)).
 
+## 3D Reconstruction
+
+Window ▸ 3D Reconstruction (CFA4-SPATIAL-MOTION-INTELLIGENCE-001 SMI-13) checks a COLMAP dataset and
+adds a finished 3D (Gaussian splat) result to the project. *Start* is disabled: the editor has no
+runner for AI jobs yet. There is no 3D preview. Agents use the same commands (`recon.*`,
+[control protocol](control-protocol.md)).
+
 ## Known Qt issues
 
 Checked 2026-10-24 with PySide6 6.10.2, 6.10.3, 6.11.2 and 6.12.0 (offscreen and minimal
@@ -274,7 +311,7 @@ removed: `docs/plans/CFA4-QT6-FINISH-001.md`.
 | `python/cfa4_qt/crash.py` | never-crash guard for the Python side (log + error window) |
 | `python/cfa4_qt/audio_backend.py`, `media_backends.py` | audio output (QAudioSink), media backend listing |
 | `python/cfa4_qt/theme.py`, `branding.py`, `desktop_entry.py` | the theme (Qt palette and style sheet from the tokens), CFA4 logo, user desktop entry |
-| `python/cfa4_qt/design/` | the design system (CFA4-DESIGN-SYSTEM-001): `primitives.py` raw scales, `tokens.py` semantic colours per theme (Darkest, Dark, Light, CFA4), `qss.py` the style sheet from the tokens, `content.py` / `content_panels.py` colours of content, `contrast.py` the contrast helper; no Qt import except for `QColor` in `Tokens.c()`; a colour literal outside it fails `scripts/ci/check_design_tokens.py` |
+| `python/cfa4_qt/design/` | the design system (CFA4-DESIGN-SYSTEM-001): `primitives.py` raw scales, `tokens.py` semantic colours per theme (Darkest, Dark, Light, CFA4), `qss.py` the style sheet from the tokens, `content.py` / `content_panels.py` colours of content, `contrast.py` the contrast helper, `scale.py` the interface size (`appearance.uiFontSize`, 7–24 pt) multiplier; guide: [`design-system.md`](design-system.md); no Qt import except for `QColor` in `Tokens.c()`; a colour literal outside it fails `scripts/ci/check_design_tokens.py` |
 | `python/cfa4_qt/status_bar.py`, `hot_number.py`, `calc.py`, `timecode.py`, `dialogs.py` | shared widgets and helpers |
 | `python/cfa4_qt/credits.py`, `export_summary.py` | About credits, export summary lines |
 | `python/cfa4_qt/panels/` | one module per panel or dialog (Project, Media Browser, Timeline, monitors, Effect Controls, mixers, Lumetri, Essential Graphics / Sound, Text, Export, Credits ([credits.md](credits.md)), Preferences, …) |
