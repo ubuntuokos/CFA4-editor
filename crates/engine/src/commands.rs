@@ -85,6 +85,10 @@ pub const HUMAN_ONLY: &[&str] = &[
     "skill.release",
     "skill.delete",
     "skill.harness.install",
+    // CFA4-AGENTIC-INTELLIGENCE-001 6.8: what confirms project memory or re-keys it (restore,
+    // transfer, export and import join with their commands)
+    "memory.confirm",
+    "memory.space.resolve",
 ];
 
 /// Whether `id` is a `human_only` command.
@@ -4260,6 +4264,7 @@ fn build() -> Vec<CommandSpec> {
     ];
     crate::sequence_tools::splice(&mut v);
     v.extend(crate::captions::commands());
+    v.extend(crate::memory::commands());
     v.extend(crate::settings::commands());
     v.extend(crate::timecode_sync::commands());
     v.extend(crate::multicam_auto::commands());

@@ -45,6 +45,7 @@ pub mod plan;
 pub mod plan_annotations;
 pub mod plan_api;
 pub mod pmem;
+pub mod pmem_api;
 pub(crate) mod role;
 pub mod setup;
 pub mod story;

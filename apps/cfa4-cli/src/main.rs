@@ -43,6 +43,7 @@ mod ff_cmd;
 mod gpu_multi;
 mod gpu_transfer;
 mod media_ops;
+mod memory_host;
 mod mi_bench;
 mod probe;
 mod qc;
@@ -325,6 +326,8 @@ impl Backend {
         }
         let mut s = Session::default();
         s.camera_host = Some(std::sync::Arc::new(camera_host::V4l2Cameras));
+        // `memory.*`: connects on the first call only
+        s.set_project_memory(std::sync::Arc::new(memory_host::StoreMemory));
         // user export presets (and other per-user libraries) from the data directory
         if let Some(dir) = a.opt("--data-dir").map(std::path::PathBuf::from).or_else(cfa4_engine::autosave::default_data_dir) {
             s.export_presets.set_dir(&dir);
