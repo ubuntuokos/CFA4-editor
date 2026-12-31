@@ -7696,3 +7696,4 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} odstranjen i
 	Show the other open curves here	Tukaj pokaži druge odprte krivulje
 	Link offset (µs)	Zamik povezave (µs)
 	The file could not be read.	Datoteke ni bilo mogoče prebrati.
+	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	Vsak okvir vsake nešifrirane slikovne datoteke se v celoti dekodira, na velikost opisnika slike in s tremi 12-bitnimi komponentami (preverjanje predvajanja, ISDCF-12)

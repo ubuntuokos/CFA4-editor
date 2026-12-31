@@ -7696,3 +7696,4 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} pašalintas 
 	Show the other open curves here	Čia rodyti kitas atvertas kreives
 	Link offset (µs)	Ryšio poslinkis (µs)
 	The file could not be read.	Nepavyko nuskaityti failo.
+	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	Kiekvienas neužšifruoto vaizdo failo kadras visiškai dekoduojamas į vaizdo deskriptoriaus dydį ir tris 12 bitų komponentus (atkūrimo patikra, ISDCF-12)

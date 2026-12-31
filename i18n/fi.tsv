@@ -7695,3 +7695,4 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} poistettu ko
 	Show the other open curves here	Näytä muut avoimet käyrät tässä
 	Link offset (µs)	Linkin siirtymä (µs)
 	The file could not be read.	Tiedostoa ei voitu lukea.
+	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	Jokainen salaamattoman kuvatiedoston ruutu dekoodautuu kokonaan kuvakuvaajan kokoon ja kolmeen 12-bittiseen komponenttiin (toistotarkistus, ISDCF-12)

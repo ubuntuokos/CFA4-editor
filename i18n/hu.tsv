@@ -8049,3 +8049,4 @@ skills.install	Removed the skill {name} from {target}.	A(z) {name} skill eltávo
 	Show the other open curves here	A többi megnyitott görbe megjelenítése itt
 	Link offset (µs)	Kapcsolati eltolás (µs)
 	The file could not be read.	A fájl nem olvasható.
+	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	Minden titkosítatlan képfájl minden képkockája hiánytalanul dekódolható, a képleíró méretére és három 12 bites komponenssel (lejátszás-ellenőrzés, ISDCF-12)
