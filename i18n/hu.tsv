@@ -7670,3 +7670,4 @@ gesture.error	{key} is required	{key} megadása kötelező
 	H.266/VVC decoding (VVdeC)	H.266/VVC dekódolás (VVdeC)
 	H.266/VVC decoding (separate process)	H.266/VVC dekódolás (külön folyamat)
 	The installed restricted codecs package ({extras}) does not match CFA4 ({base}). Update both together: {command}	A telepített korlátozott kodekcsomag ({extras}) nem egyezik a CFA4-gyel ({base}). Frissítse mindkettőt együtt: {command}
+	Sliced Render	Szeletelt renderelés

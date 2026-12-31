@@ -2070,6 +2070,7 @@ dependencies = [
  "cfa4-recipe",
  "cfa4-redline",
  "cfa4-render",
+ "cfa4-render-slices",
  "cfa4-route",
  "cfa4-sandbox",
  "cfa4-scopes",

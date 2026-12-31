@@ -90,6 +90,7 @@ cfa4-live = { workspace = true }
 cfa4-speech = { workspace = true }
 cfa4-ai-workers = { workspace = true }
 cfa4-tasks = { workspace = true }
+cfa4-render-slices = { path = "../render-slices" }
 cfa4-approval = { workspace = true }
 cfa4-audit = { workspace = true }
 cfa4-ai-jobs = { workspace = true }
