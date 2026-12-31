@@ -671,6 +671,10 @@ pub struct ExportSettings {
     /// At most 98 (a disc holds 99 titles). Empty: a one-title disc, as before.
     #[serde(default)]
     pub dvd_titles: Vec<u64>,
+    /// DVD-Video export: the regions the disc must not play in (CFA4-DVD-MENU-001 D3b). Bit `n - 1`
+    /// set prohibits region `n` (1 to 8); 0 (the default) plays everywhere, 255 is refused.
+    #[serde(default)]
+    pub dvd_region_mask: u8,
     /// Internal: the number (1 and up) of the title being exported into a multi-title disc.
     #[serde(skip)]
     pub dvd_title: u32,
@@ -1143,6 +1147,7 @@ impl Default for ExportSettings {
             mxf_as12: String::new(),
             mpeg2_container: String::new(),
             dvd_pulldown: String::new(),
+            dvd_region_mask: 0,
             dvd_menu: None,
             dvd_titles: Vec::new(),
             dvd_title: 0,
@@ -1518,6 +1523,14 @@ impl ExportSettings {
                     }
                 }
                 other => return Err(ExportError::Unsupported(format!("dvdPulldown {other:?}: off or soft"))),
+            }
+            if self.dvd_region_mask != 0 {
+                if self.format != Format::Mpeg2 || Mpeg2Container::from_name(&self.mpeg2_container) != Some(Mpeg2Container::Dvd) {
+                    return Err(ExportError::Unsupported("a DVD region mask (dvdRegionMask) needs the DVD-Video container (mpeg2Container dvd)".into()));
+                }
+                if self.dvd_region_mask == 0xFF {
+                    return Err(ExportError::Unsupported("dvdRegionMask 255 prohibits all eight regions: the disc would play nowhere".into()));
+                }
             }
             if self.dvd_subtitles && (self.format != Format::Mpeg2 || Mpeg2Container::from_name(&self.mpeg2_container) != Some(Mpeg2Container::Dvd)) {
                 return Err(ExportError::Unsupported("DVD subtitles (dvdSubtitles) need the DVD-Video container (mpeg2Container dvd)".into()));
