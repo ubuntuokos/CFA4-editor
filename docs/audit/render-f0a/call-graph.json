@@ -19052,6 +19052,21 @@
    "to": "cfa4-geom"
   },
   {
+   "from": "cfa4-render/ink_layer.rs",
+   "item": "srgb_to_linear",
+   "to": "cfa4-color"
+  },
+  {
+   "from": "cfa4-render/ink_layer.rs",
+   "item": "graphic",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-render/ink_layer.rs",
+   "item": "graphic_ink",
+   "to": "cfa4-project"
+  },
+  {
    "from": "cfa4-render/lib.rs",
    "item": "ColorPipeline",
    "to": "cfa4-color"
