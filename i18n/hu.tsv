@@ -8047,3 +8047,13 @@ skills.install	Removed the skill {name} from {target}.	A(z) {name} skill eltávo
 	Lock this curve against dragging	Görbe zárolása húzás ellen
 	Hide this curve	Görbe elrejtése
 	Show the other open curves here	A többi megnyitott görbe megjelenítése itt
+	“{w}” is not heard or marked on the timeline; the block stays where it was	“{w}” nem hangzik el, és nincs ilyen jelölő az idővonalon; a blokk a helyén marad
+	“{w}” comes before its page can start; the page starts at its place	“{w}” korábbra esik, mint ahogy az oldala kezdődhet; az oldal a helyén kezdődik
+	on a roll or crawl only the page's first moment counts; “{w}” is ignored	gördülő vagy futó szöveges oldalon csak az oldal első időpontja számít; a(z) “{w}” nem számít
+	“{w}” comes before its page starts; the block shows with the page	“{w}” korábbra esik, mint az oldala kezdete; a blokk az oldallal együtt jelenik meg
+	“{w}” comes after its page has ended; the block shows with the page	“{w}” az oldala vége utánra esik; a blokk az oldallal együtt jelenik meg
+	“{w}”: its block is not on a page	“{w}”: a blokkja nincs egyik oldalon sem
+	a moment to appear at stands on a row without a name or picture; it is ignored	a megjelenés időpontja név vagy kép nélküli sorban áll; nem számít
+	the block already has a moment to appear at; this one is ignored	a blokknak már van megjelenési időpontja; ez nem számít
+	“{v}” is not a moment to appear at: write a spoken word in quotes, a narration cue in brackets ([intro]) or a timeline marker after # (#Cast)	“{v}” nem megjelenési időpont: írj idézőjelek közé egy elhangzó szót, szögletes zárójelbe egy narrációs jelet ([intro]), vagy # után egy idővonal-jelölőt (#Szereplők)
+	Until the narration ends ({time})	Ameddig a narráció tart ({time})

@@ -7693,3 +7693,13 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} poistettu ko
 	Lock this curve against dragging	Lukitse käyrä vetämistä vastaan
 	Hide this curve	Piilota tämä käyrä
 	Show the other open curves here	Näytä muut avoimet käyrät tässä
+	“{w}” is not heard or marked on the timeline; the block stays where it was	“{w}” ei kuulu puheessa eikä ole merkitty aikajanalle; lohko pysyy paikallaan
+	“{w}” comes before its page can start; the page starts at its place	“{w}” osuu ennen kuin sivu voi alkaa; sivu alkaa paikallaan
+	on a roll or crawl only the page's first moment counts; “{w}” is ignored	rullaavalla tai juoksevalla sivulla lasketaan vain sivun ensimmäinen hetki; “{w}” ohitetaan
+	“{w}” comes before its page starts; the block shows with the page	“{w}” osuu ennen sivun alkua; lohko näkyy sivun mukana
+	“{w}” comes after its page has ended; the block shows with the page	“{w}” osuu sivun päättymisen jälkeen; lohko näkyy sivun mukana
+	“{w}”: its block is not on a page	“{w}”: sen lohko ei ole millään sivulla
+	a moment to appear at stands on a row without a name or picture; it is ignored	ilmestymishetki on rivillä, jolla ei ole nimeä eikä kuvaa; se ohitetaan
+	the block already has a moment to appear at; this one is ignored	lohkolla on jo ilmestymishetki; tämä ohitetaan
+	“{v}” is not a moment to appear at: write a spoken word in quotes, a narration cue in brackets ([intro]) or a timeline marker after # (#Cast)	“{v}” ei ole ilmestymishetki: kirjoita puhuttu sana lainausmerkkeihin, kertojan merkki hakasulkeisiin ([intro]) tai aikajanan merkki #-merkin jälkeen (#Näyttelijät)
+	Until the narration ends ({time})	Kunnes kertojan puhe päättyy ({time})

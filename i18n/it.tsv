@@ -7691,3 +7691,13 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} rimossa da {
 	Lock this curve against dragging	Blocca la curva contro il trascinamento
 	Hide this curve	Nascondi questa curva
 	Show the other open curves here	Mostra qui le altre curve aperte
+	“{w}” is not heard or marked on the timeline; the block stays where it was	“{w}” non viene pronunciato né è segnato sulla timeline; il blocco resta dov'era
+	“{w}” comes before its page can start; the page starts at its place	“{w}” arriva prima che la sua pagina possa iniziare; la pagina inizia al suo posto
+	on a roll or crawl only the page's first moment counts; “{w}” is ignored	in uno scorrimento verticale o orizzontale conta solo il primo momento della pagina; “{w}” viene ignorato
+	“{w}” comes before its page starts; the block shows with the page	“{w}” arriva prima dell'inizio della sua pagina; il blocco appare con la pagina
+	“{w}” comes after its page has ended; the block shows with the page	“{w}” arriva dopo la fine della sua pagina; il blocco appare con la pagina
+	“{w}”: its block is not on a page	“{w}”: il suo blocco non è in nessuna pagina
+	a moment to appear at stands on a row without a name or picture; it is ignored	un momento di comparsa si trova in una riga senza nome né immagine; viene ignorato
+	the block already has a moment to appear at; this one is ignored	il blocco ha già un momento di comparsa; questo viene ignorato
+	“{v}” is not a moment to appear at: write a spoken word in quotes, a narration cue in brackets ([intro]) or a timeline marker after # (#Cast)	“{v}” non è un momento di comparsa: scrivi una parola pronunciata tra virgolette, un segnale di narrazione tra parentesi quadre ([intro]) o un marcatore della timeline dopo # (#Cast)
+	Until the narration ends ({time})	Fino alla fine della narrazione ({time})

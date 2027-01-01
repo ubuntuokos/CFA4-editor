@@ -7694,3 +7694,13 @@ skills.install	Removed the skill {name} from {target}.	სქილი {name} �
 	Lock this curve against dragging	მრუდის ჩაკეტვა გადათრევისგან
 	Hide this curve	ამ მრუდის დამალვა
 	Show the other open curves here	სხვა ღია მრუდების აქ ჩვენება
+	“{w}” is not heard or marked on the timeline; the block stays where it was	“{w}” არ ისმის და არც დროის ზოლზეა მონიშნული; ბლოკი თავის ადგილზე რჩება
+	“{w}” comes before its page can start; the page starts at its place	“{w}” მოდის მანამ, სანამ გვერდი დაიწყება; გვერდი თავის ადგილზე იწყება
+	on a roll or crawl only the page's first moment counts; “{w}” is ignored	გადახვევად ან მორბენალ გვერდზე მხოლოდ გვერდის პირველი მომენტი ითვლება; “{w}” იგნორირებულია
+	“{w}” comes before its page starts; the block shows with the page	“{w}” მოდის გვერდის დაწყებამდე; ბლოკი გვერდთან ერთად ჩნდება
+	“{w}” comes after its page has ended; the block shows with the page	“{w}” მოდის გვერდის დასრულების შემდეგ; ბლოკი გვერდთან ერთად ჩნდება
+	“{w}”: its block is not on a page	“{w}”: მისი ბლოკი არცერთ გვერდზე არ არის
+	a moment to appear at stands on a row without a name or picture; it is ignored	გამოჩენის მომენტი დგას სტრიქონზე სახელისა და სურათის გარეშე; იგნორირებულია
+	the block already has a moment to appear at; this one is ignored	ბლოკს უკვე აქვს გამოჩენის მომენტი; ეს იგნორირებულია
+	“{v}” is not a moment to appear at: write a spoken word in quotes, a narration cue in brackets ([intro]) or a timeline marker after # (#Cast)	“{v}” არ არის გამოჩენის მომენტი: დაწერეთ წარმოთქმული სიტყვა ბრჭყალებში, თხრობის ნიშანი კვადრატულ ფრჩხილებში ([intro]) ან დროის ზოლის მარკერი # -ის შემდეგ (#მსახიობები)
+	Until the narration ends ({time})	სანამ თხრობა დასრულდება ({time})

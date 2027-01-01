@@ -7693,3 +7693,13 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} borttagen fr
 	Lock this curve against dragging	Lås kurvan mot dragning
 	Hide this curve	Dölj denna kurva
 	Show the other open curves here	Visa de andra öppna kurvorna här
+	“{w}” is not heard or marked on the timeline; the block stays where it was	“{w}” sägs inte och är inte markerat på tidslinjen; blocket stannar där det var
+	“{w}” comes before its page can start; the page starts at its place	“{w}” kommer innan sidan kan börja; sidan börjar på sin plats
+	on a roll or crawl only the page's first moment counts; “{w}” is ignored	på en rullande eller löpande sida räknas bara sidans första ögonblick; “{w}” ignoreras
+	“{w}” comes before its page starts; the block shows with the page	“{w}” kommer före sidans början; blocket visas med sidan
+	“{w}” comes after its page has ended; the block shows with the page	“{w}” kommer efter sidans slut; blocket visas med sidan
+	“{w}”: its block is not on a page	“{w}”: dess block finns inte på någon sida
+	a moment to appear at stands on a row without a name or picture; it is ignored	ett visningsögonblick står på en rad utan namn eller bild; det ignoreras
+	the block already has a moment to appear at; this one is ignored	blocket har redan ett visningsögonblick; det här ignoreras
+	“{v}” is not a moment to appear at: write a spoken word in quotes, a narration cue in brackets ([intro]) or a timeline marker after # (#Cast)	“{v}” är inget visningsögonblick: skriv ett talat ord inom citattecken, en berättarmarkering inom hakparentes ([intro]) eller en tidslinjemarkör efter # (#Rollista)
+	Until the narration ends ({time})	Tills berättarrösten slutar ({time})

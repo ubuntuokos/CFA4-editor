@@ -7674,3 +7674,13 @@ skills.install	Removed the skill {name} from {target}.	Скилл {name} уда�
 	Lock this curve against dragging	Запретить перетаскивание кривой
 	Hide this curve	Скрыть эту кривую
 	Show the other open curves here	Показать здесь другие открытые кривые
+	“{w}” is not heard or marked on the timeline; the block stays where it was	“{w}” не произносится и не отмечено на таймлайне; блок остаётся на месте
+	“{w}” comes before its page can start; the page starts at its place	“{w}” наступает раньше, чем может начаться его страница; страница начинается на своём месте
+	on a roll or crawl only the page's first moment counts; “{w}” is ignored	на прокручиваемой или бегущей странице учитывается только первый момент страницы; “{w}” пропускается
+	“{w}” comes before its page starts; the block shows with the page	“{w}” наступает до начала его страницы; блок появляется вместе со страницей
+	“{w}” comes after its page has ended; the block shows with the page	“{w}” наступает после конца его страницы; блок появляется вместе со страницей
+	“{w}”: its block is not on a page	“{w}”: его блок не находится ни на одной странице
+	a moment to appear at stands on a row without a name or picture; it is ignored	момент появления стоит в строке без имени или изображения; он пропускается
+	the block already has a moment to appear at; this one is ignored	у блока уже есть момент появления; этот пропускается
+	“{v}” is not a moment to appear at: write a spoken word in quotes, a narration cue in brackets ([intro]) or a timeline marker after # (#Cast)	“{v}” — не момент появления: напишите произносимое слово в кавычках, метку закадрового текста в квадратных скобках ([intro]) или маркер таймлайна после # (#Актёры)
+	Until the narration ends ({time})	До конца закадрового текста ({time})

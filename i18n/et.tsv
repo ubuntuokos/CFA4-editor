@@ -7693,3 +7693,13 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} eemaldati as
 	Lock this curve against dragging	Lukusta see kõver lohistamise vastu
 	Hide this curve	Peida see kõver
 	Show the other open curves here	Näita siin teisi avatud kõveraid
+	“{w}” is not heard or marked on the timeline; the block stays where it was	“{w}” ei kõla ega ole ajajoonel märgitud; plokk jääb oma kohale
+	“{w}” comes before its page can start; the page starts at its place	“{w}” tuleb enne, kui leht saab alata; leht algab oma kohal
+	on a roll or crawl only the page's first moment counts; “{w}” is ignored	keritaval või jooksval lehel loeb ainult lehe esimene hetk; “{w}” jäetakse vahele
+	“{w}” comes before its page starts; the block shows with the page	“{w}” tuleb enne lehe algust; plokk ilmub koos lehega
+	“{w}” comes after its page has ended; the block shows with the page	“{w}” tuleb pärast lehe lõppu; plokk ilmub koos lehega
+	“{w}”: its block is not on a page	“{w}”: tema plokk ei ole üheski lehes
+	a moment to appear at stands on a row without a name or picture; it is ignored	ilmumise hetk on real, kus pole nime ega pilti; see jäetakse vahele
+	the block already has a moment to appear at; this one is ignored	plokil on juba ilmumise hetk; see jäetakse vahele
+	“{v}” is not a moment to appear at: write a spoken word in quotes, a narration cue in brackets ([intro]) or a timeline marker after # (#Cast)	“{v}” ei ole ilmumise hetk: kirjuta kõneldav sõna jutumärkidesse, jutustuse märk nurksulgudesse ([intro]) või ajajoone marker # järele (#Näitlejad)
+	Until the narration ends ({time})	Kuni jutustus lõpeb ({time})

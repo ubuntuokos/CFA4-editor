@@ -7694,3 +7694,13 @@ skills.install	Removed the skill {name} from {target}.	Скилът {name} е п
 	Lock this curve against dragging	Заключване на кривата срещу влачене
 	Hide this curve	Скриване на тази крива
 	Show the other open curves here	Показване на другите отворени криви тук
+	“{w}” is not heard or marked on the timeline; the block stays where it was	“{w}” не се изговаря и не е отбелязано на времевата линия; блокът остава на мястото си
+	“{w}” comes before its page can start; the page starts at its place	“{w}” идва, преди страницата да може да започне; страницата започва на мястото си
+	on a roll or crawl only the page's first moment counts; “{w}” is ignored	на превъртаща се или бягаща страница се брои само първият момент на страницата; “{w}” се пренебрегва
+	“{w}” comes before its page starts; the block shows with the page	“{w}” идва преди началото на страницата; блокът се появява със страницата
+	“{w}” comes after its page has ended; the block shows with the page	“{w}” идва след края на страницата; блокът се появява със страницата
+	“{w}”: its block is not on a page	“{w}”: блокът му не е на нито една страница
+	a moment to appear at stands on a row without a name or picture; it is ignored	момент на появяване стои на ред без име или картина; пренебрегва се
+	the block already has a moment to appear at; this one is ignored	блокът вече има момент на появяване; този се пренебрегва
+	“{v}” is not a moment to appear at: write a spoken word in quotes, a narration cue in brackets ([intro]) or a timeline marker after # (#Cast)	“{v}” не е момент на появяване: напишете изговорена дума в кавички, знак от разказа в квадратни скоби ([intro]) или маркер от времевата линия след # (#Актьори)
+	Until the narration ends ({time})	До края на разказа ({time})

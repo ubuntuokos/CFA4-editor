@@ -7694,3 +7694,13 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} pašalintas 
 	Lock this curve against dragging	Užrakinti kreivę nuo tempimo
 	Hide this curve	Slėpti šią kreivę
 	Show the other open curves here	Čia rodyti kitas atvertas kreives
+	“{w}” is not heard or marked on the timeline; the block stays where it was	“{w}” neištariamas ir nepažymėtas laiko juostoje; blokas lieka savo vietoje
+	“{w}” comes before its page can start; the page starts at its place	“{w}” būna anksčiau, nei gali prasidėti jo puslapis; puslapis prasideda savo vietoje
+	on a roll or crawl only the page's first moment counts; “{w}” is ignored	slenkančiame ar bėgančiame puslapyje skaičiuojama tik pirmoji puslapio akimirka; “{w}” praleidžiamas
+	“{w}” comes before its page starts; the block shows with the page	“{w}” būna prieš prasidedant jo puslapiui; blokas pasirodo su puslapiu
+	“{w}” comes after its page has ended; the block shows with the page	“{w}” būna pasibaigus jo puslapiui; blokas pasirodo su puslapiu
+	“{w}”: its block is not on a page	“{w}”: jo bloko nėra jokiame puslapyje
+	a moment to appear at stands on a row without a name or picture; it is ignored	pasirodymo akimirka yra eilutėje be vardo ar paveikslėlio; ji praleidžiama
+	the block already has a moment to appear at; this one is ignored	blokas jau turi pasirodymo akimirką; ši praleidžiama
+	“{v}” is not a moment to appear at: write a spoken word in quotes, a narration cue in brackets ([intro]) or a timeline marker after # (#Cast)	“{v}” nėra pasirodymo akimirka: įrašykite ištariamą žodį kabutėse, pasakojimo žymę laužtiniuose skliaustuose ([intro]) arba laiko juostos žymeklį po # (#Aktoriai)
+	Until the narration ends ({time})	Kol baigiasi pasakojimas ({time})

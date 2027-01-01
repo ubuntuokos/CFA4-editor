@@ -7693,3 +7693,13 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} uklonjen iz 
 	Lock this curve against dragging	Zaključaj krivu od prevlačenja
 	Hide this curve	Sakrij ovu krivu
 	Show the other open curves here	Ovde prikaži ostale otvorene krive
+	“{w}” is not heard or marked on the timeline; the block stays where it was	“{w}” se ne izgovara niti je označeno na vremenskoj liniji; blok ostaje gde je bio
+	“{w}” comes before its page can start; the page starts at its place	“{w}” dolazi pre nego što stranica može da počne; stranica počinje na svom mestu
+	on a roll or crawl only the page's first moment counts; “{w}” is ignored	na stranici koja se pomera vertikalno ili horizontalno računa se samo prvi trenutak stranice; “{w}” se zanemaruje
+	“{w}” comes before its page starts; the block shows with the page	“{w}” dolazi pre početka stranice; blok se prikazuje sa stranicom
+	“{w}” comes after its page has ended; the block shows with the page	“{w}” dolazi posle kraja stranice; blok se prikazuje sa stranicom
+	“{w}”: its block is not on a page	“{w}”: njegov blok nije ni na jednoj stranici
+	a moment to appear at stands on a row without a name or picture; it is ignored	trenutak pojavljivanja nalazi se u redu bez imena ili slike; zanemaruje se
+	the block already has a moment to appear at; this one is ignored	blok već ima trenutak pojavljivanja; ovaj se zanemaruje
+	“{v}” is not a moment to appear at: write a spoken word in quotes, a narration cue in brackets ([intro]) or a timeline marker after # (#Cast)	“{v}” nije trenutak pojavljivanja: upišite izgovorenu reč pod navodnicima, oznaku naracije u uglastim zagradama ([intro]) ili oznaku vremenske linije posle # (#Glumci)
+	Until the narration ends ({time})	Do kraja naracije ({time})

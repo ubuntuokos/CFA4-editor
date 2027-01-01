@@ -7637,3 +7637,13 @@ skills.install	Removed the skill {name} from {target}.	స్కిల్ {name}
 	Lock this curve against dragging	లాగకుండా ఈ వక్రరేఖను లాక్ చేయి
 	Hide this curve	ఈ వక్రరేఖను దాచు
 	Show the other open curves here	తెరిచిన ఇతర వక్రరేఖలను ఇక్కడ చూపు
+	“{w}” is not heard or marked on the timeline; the block stays where it was	“{w}” వ్యాఖ్యానంలో వినిపించదు, టైమ్‌లైన్‌లో గుర్తుగా కూడా లేదు; బ్లాక్ ఉన్నచోటే ఉంటుంది
+	“{w}” comes before its page can start; the page starts at its place	“{w}” దాని పేజీ మొదలయ్యే ముందే వస్తుంది; పేజీ తన స్థానంలోనే మొదలవుతుంది
+	on a roll or crawl only the page's first moment counts; “{w}” is ignored	రోల్ లేదా క్రాల్ పేజీలో పేజీ యొక్క మొదటి క్షణమే లెక్కలోకి వస్తుంది; “{w}” విస్మరించబడుతుంది
+	“{w}” comes before its page starts; the block shows with the page	“{w}” దాని పేజీ మొదలయ్యే ముందు వస్తుంది; బ్లాక్ పేజీతో పాటు కనిపిస్తుంది
+	“{w}” comes after its page has ended; the block shows with the page	“{w}” దాని పేజీ ముగిసిన తర్వాత వస్తుంది; బ్లాక్ పేజీతో పాటు కనిపిస్తుంది
+	“{w}”: its block is not on a page	“{w}”: దాని బ్లాక్ ఏ పేజీలోనూ లేదు
+	a moment to appear at stands on a row without a name or picture; it is ignored	కనిపించే క్షణం పేరు లేదా చిత్రం లేని వరుసలో ఉంది; విస్మరించబడుతుంది
+	the block already has a moment to appear at; this one is ignored	బ్లాక్‌కు ఇప్పటికే కనిపించే క్షణం ఉంది; ఇది విస్మరించబడుతుంది
+	“{v}” is not a moment to appear at: write a spoken word in quotes, a narration cue in brackets ([intro]) or a timeline marker after # (#Cast)	“{v}” కనిపించే క్షణం కాదు: పలికే పదాన్ని కోట్స్‌లో, వ్యాఖ్యాన సూచనను చతురస్ర బ్రాకెట్లలో ([intro]) లేదా టైమ్‌లైన్ మార్కర్‌ను # తర్వాత (#Cast) రాయండి
+	Until the narration ends ({time})	వ్యాఖ్యానం ముగిసే వరకు ({time})
