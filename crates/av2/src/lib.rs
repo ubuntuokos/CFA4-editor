@@ -34,6 +34,7 @@ pub mod stx_tables;
 pub mod symbol;
 pub mod tile;
 pub mod tile_group;
+pub mod tile_state;
 pub mod transform_tables;
 pub mod tx_size;
 
