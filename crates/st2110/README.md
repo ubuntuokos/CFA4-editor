@@ -102,6 +102,11 @@ if let Some(image) = rx.pop() { /* image.data, image.complete */ }
   addresses (one `video` section, or the two of a `DUP` pair).
 - **To RGBA** (`rgba`, T3): `to_rgba8` shows Y′C′BC′R 4:4:4 / 4:2:2 and RGB, 8 to 16 bit, narrow or full range, BT.601 /
   709 / 2020 matrices, as encoded (no tone mapping): SDR only; `PQ`, `HLG`, interlaced and 4:2:0 are refused with a reason.
+- **View override** (`rgba`, T3, V-08): `needs_override` says which of `colorimetry` and `TCS` a stream leaves `UNSPECIFIED`
+  (so the receiver can ask the user); `apply_override` / `to_rgba8_with` take a `ViewOverride` and set only those fields. A value
+  the sender signalled is not replaced, `UNSPECIFIED` and `ALPHA` are not choices, and the result must still pass
+  `VideoFormat::validate` and the display checks (a chosen `PQ` is refused as before). Without a choice an unlabelled picture
+  is shown by the old guess (BT.709 from 720 lines, else BT.601). `ST2115LOGS3` input conversion is not part of this slice.
 
 ## Tests
 
