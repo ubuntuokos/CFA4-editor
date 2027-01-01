@@ -52,6 +52,7 @@ pub mod story_api;
 pub mod story_studio;
 pub mod tasks;
 pub mod texture_cache;
+pub mod workflow;
 
 use std::time::Duration;
 

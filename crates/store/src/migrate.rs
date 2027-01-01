@@ -771,7 +771,10 @@ CREATE TABLE story.edge (
 /// Central and repository audit (CFA4-AUDIT-PROJECT-001, plan ch. 5). The application role may only
 /// `INSERT` and `SELECT`: a change of state is a new row.
 #[cfg(feature = "assurance")]
-const ASSURANCE: &[Step] = &[Step { version: 1, up: include_str!("../sql/assurance/0001.sql"), down: "DROP SCHEMA cfa4_assurance CASCADE;" }];
+const ASSURANCE: &[Step] = &[
+    Step { version: 1, up: include_str!("../sql/assurance/0001.sql"), down: "DROP SCHEMA cfa4_assurance CASCADE;" },
+    Step { version: 2, up: include_str!("../sql/assurance/0002.sql"), down: "DROP TABLE cfa4_assurance.verdict;" },
+];
 
 const LEDGER: &str = "CREATE SCHEMA IF NOT EXISTS cfa4_store;
 CREATE TABLE IF NOT EXISTS cfa4_store.migration (

@@ -7694,7 +7694,60 @@ skills.install	Removed the skill {name} from {target}.	{name} skill {target} kon
 	Show the other open curves here	Açık diğer eğrileri burada göster
 	DVD regions	DVD bölgeleri
 	Tick the regions the disc may play in; all ticked plays everywhere	Diskin oynatılabileceği bölgeleri işaretleyin; hepsi işaretliyse her yerde oynatılır
+	Link offset (µs)	Bağlantı kayması (µs)
+	The file could not be read.	Dosya okunamadı.
 	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	Şifrelenmemiş her görüntü dosyasının her kare, görüntü tanımlayıcısının boyutunda ve üç 12 bitlik bileşenle tamamen çözülür (oynatma denetimi, ISDCF-12)
+	Emitter Shape	Yayıcı şekli
+	Emitter Width	Yayıcı genişliği
+	Emitter Height	Yayıcı yüksekliği
+	Point	Nokta
+	Turbulence	Türbülans
+	Turbulence Speed	Türbülans hızı
+	Swirl	Girdap
+	Compatibility Report…	Uyumluluk Raporu…
+	Save Compatibility Report	Uyumluluk Raporunu Kaydet
+	The report could not be saved: {error}	Rapor kaydedilemedi: {error}
+	Dedicated	Harici
+	Integrated	Tümleşik
+	Display connected	Ekran bağlı
+	Video memory	Video belleği
+	Compute capability	Hesaplama yeteneği
+	Support level	Destek düzeyi
+	T0: detected only	T0: yalnızca algılandı
+	T1: a driver starts on this device	T1: bu aygıtta bir sürücü başlıyor
+	Driver version	Sürücü sürümü
+	Shader precision	Gölgelendirici hassasiyeti
+	Hardware encoding	Donanımsal kodlama
+	Backends	Arka uçlar
+	JSON files (*.json)	JSON dosyaları (*.json)
+	GPU type	GPU türü
+	needs an NVIDIA GPU on the proprietary driver	tescilli sürücüyle bir NVIDIA GPU gerekir
+	needs another vendor's GPU	başka bir üreticinin GPU'su gerekir
+	needs a GPU with a VA-API driver	VA-API sürücülü bir GPU gerekir
+	Original status	Özgün durum
+	Today	Bugün
+	Validity	Geçerlilik
+	Work without the network	Ağ olmadan çalış
+	New run…	Yeni çalıştırma…
+	Record judgement	Kararı kaydet
+	Folder with the clones	Klonların bulunduğu klasör
+	Started	Başlatıldı
+	The audit could not run: {reason}	Denetim çalıştırılamadı: {reason}
+	Expired	Süresi doldu
+	Judgement	Karar
+	Evidence file	Kanıt dosyası
+	Runs	Çalıştırmalar
+	Earlier audits	Önceki denetimler
+	Audit	Denetim
+	Workflows	İş akışları
+	Workflow	İş akışı
+	Current step	Geçerli adım
+	Attempt	Deneme
+	Depends on	Bağlı olduğu
+	Resources	Kaynaklar
+	Checkpoint	Denetim noktası
+	No workflows in this project.	Bu projede iş akışı yok.
+	Read only: running workflows cannot be changed from here yet.	Salt okunur: çalışan iş akışları henüz buradan değiştirilemez.
 	Use embedded ICC color profiles in still images	Durağan görüntülerdeki gömülü ICC renk profillerini kullan
 	ICC profile: {profile}	ICC profili: {profile}
 	ICC profile: damaged or unsupported, shown as sRGB	ICC profili: bozuk veya desteklenmiyor, sRGB olarak gösteriliyor

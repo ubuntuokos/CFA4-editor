@@ -7695,7 +7695,60 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} poistettu ko
 	Show the other open curves here	Näytä muut avoimet käyrät tässä
 	DVD regions	DVD-alueet
 	Tick the regions the disc may play in; all ticked plays everywhere	Valitse alueet, joilla levyä saa toistaa; kaikki valittuina toistuu kaikkialla
+	Link offset (µs)	Linkin siirtymä (µs)
+	The file could not be read.	Tiedostoa ei voitu lukea.
 	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	Jokainen salaamattoman kuvatiedoston ruutu dekoodautuu kokonaan kuvakuvaajan kokoon ja kolmeen 12-bittiseen komponenttiin (toistotarkistus, ISDCF-12)
+	Emitter Shape	Emitterin muoto
+	Emitter Width	Emitterin leveys
+	Emitter Height	Emitterin korkeus
+	Point	Piste
+	Turbulence	Turbulenssi
+	Turbulence Speed	Turbulenssin nopeus
+	Swirl	Pyörre
+	Compatibility Report…	Yhteensopivuusraportti…
+	Save Compatibility Report	Tallenna yhteensopivuusraportti
+	The report could not be saved: {error}	Raporttia ei voitu tallentaa: {error}
+	Dedicated	Erillinen
+	Integrated	Integroitu
+	Display connected	Näyttö kytketty
+	Video memory	Näyttömuisti
+	Compute capability	Laskentakyky
+	Support level	Tukitaso
+	T0: detected only	T0: vain tunnistettu
+	T1: a driver starts on this device	T1: ajuri käynnistyy tällä laitteella
+	Driver version	Ajurin versio
+	Shader precision	Varjostimen tarkkuus
+	Hardware encoding	Laitteistokoodaus
+	Backends	Taustajärjestelmät
+	JSON files (*.json)	JSON-tiedostot (*.json)
+	GPU type	GPU:n tyyppi
+	needs an NVIDIA GPU on the proprietary driver	vaatii NVIDIA-GPU:n ja valmistajan ajurin
+	needs another vendor's GPU	vaatii toisen valmistajan GPU:n
+	needs a GPU with a VA-API driver	vaatii GPU:n, jolla on VA-API-ajuri
+	Original status	Alkuperäinen tila
+	Today	Tänään
+	Validity	Voimassaolo
+	Work without the network	Työskentele ilman verkkoa
+	New run…	Uusi ajo…
+	Record judgement	Kirjaa arvio
+	Folder with the clones	Kloonien kansio
+	Started	Aloitettu
+	The audit could not run: {reason}	Auditointia ei voitu suorittaa: {reason}
+	Expired	Vanhentunut
+	Judgement	Arvio
+	Evidence file	Todistetiedosto
+	Runs	Ajot
+	Earlier audits	Aiemmat auditoinnit
+	Audit	Auditointi
+	Workflows	Työnkulut
+	Workflow	Työnkulku
+	Current step	Nykyinen vaihe
+	Attempt	Yritys
+	Depends on	Riippuu
+	Resources	Resurssit
+	Checkpoint	Tarkistuspiste
+	No workflows in this project.	Tässä projektissa ei ole työnkulkuja.
+	Read only: running workflows cannot be changed from here yet.	Vain luku: käynnissä olevia työnkulkuja ei voi vielä muuttaa täältä.
 	Use embedded ICC color profiles in still images	Käytä still-kuvien upotettuja ICC-väriprofiileja
 	ICC profile: {profile}	ICC-profiili: {profile}
 	ICC profile: damaged or unsupported, shown as sRGB	ICC-profiili: vioittunut tai ei tuettu, näytetään sRGB:nä

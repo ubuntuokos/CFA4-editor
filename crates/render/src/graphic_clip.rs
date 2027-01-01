@@ -211,7 +211,8 @@ pub fn layer_local_bounds(spec: &LayerSpec) -> [f32; 4] {
         },
         LayerContent::Media(md) => [-md.size.0 / 2.0, -md.size.1 / 2.0, md.size.0 / 2.0, md.size.1 / 2.0],
         // a group has no box of its own: a point at its anchor
-        LayerContent::Group(_) | LayerContent::Camera(_) | LayerContent::Ink(_) => [0.0; 4],
+        LayerContent::Ink(ink) => crate::ink_layer::bounds(ink),
+        LayerContent::Group(_) | LayerContent::Camera(_) => [0.0; 4],
     }
 }
 
@@ -503,6 +504,9 @@ pub fn raster_layer(spec: &LayerSpec, m: &Xform, cw: usize, ch: usize) -> Option
 /// [`raster_layer`] with the picture of a media layer (F10-C19b); a media layer without one draws
 /// nothing.
 pub fn raster_layer_with(spec: &LayerSpec, m: &Xform, cw: usize, ch: usize, pic: Option<&Image>) -> Option<LayerRaster> {
+    if let LayerContent::Ink(ink) = &spec.content {
+        return crate::ink_layer::raster_ink(spec, ink, m, cw, ch);
+    }
     raster_layer_core(spec, m, cw, ch, pic, None)
 }
 

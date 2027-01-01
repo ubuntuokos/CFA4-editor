@@ -7695,7 +7695,60 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} borttagen fr
 	Show the other open curves here	Visa de andra öppna kurvorna här
 	DVD regions	DVD-regioner
 	Tick the regions the disc may play in; all ticked plays everywhere	Kryssa i de regioner där skivan får spelas upp; alla ikryssade betyder överallt
+	Link offset (µs)	Länkoffset (µs)
+	The file could not be read.	Filen kunde inte läsas.
 	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	Varje bildruta i varje okrypterad bildfil avkodas helt, till bilddeskriptorns storlek och tre 12-bitarskomponenter (uppspelningskontroll, ISDCF-12)
+	Emitter Shape	Emitterform
+	Emitter Width	Emitterbredd
+	Emitter Height	Emitterhöjd
+	Point	Punkt
+	Turbulence	Turbulens
+	Turbulence Speed	Turbulenshastighet
+	Swirl	Virvel
+	Compatibility Report…	Kompatibilitetsrapport…
+	Save Compatibility Report	Spara kompatibilitetsrapport
+	The report could not be saved: {error}	Rapporten kunde inte sparas: {error}
+	Dedicated	Dedikerat
+	Integrated	Integrerat
+	Display connected	Skärm ansluten
+	Video memory	Grafikminne
+	Compute capability	Beräkningsförmåga
+	Support level	Stödnivå
+	T0: detected only	T0: endast upptäckt
+	T1: a driver starts on this device	T1: en drivrutin startar på enheten
+	Driver version	Drivrutinsversion
+	Shader precision	Shaderprecision
+	Hardware encoding	Hårdvarukodning
+	Backends	Bakgrundssystem
+	JSON files (*.json)	JSON-filer (*.json)
+	GPU type	GPU-typ
+	needs an NVIDIA GPU on the proprietary driver	kräver en NVIDIA-GPU med den proprietära drivrutinen
+	needs another vendor's GPU	kräver en GPU från en annan tillverkare
+	needs a GPU with a VA-API driver	kräver en GPU med VA-API-drivrutin
+	Original status	Ursprunglig status
+	Today	I dag
+	Validity	Giltighet
+	Work without the network	Arbeta utan nätverk
+	New run…	Ny körning…
+	Record judgement	Registrera bedömning
+	Folder with the clones	Mapp med klonerna
+	Started	Startad
+	The audit could not run: {reason}	Granskningen kunde inte köras: {reason}
+	Expired	Utgången
+	Judgement	Bedömning
+	Evidence file	Beviset (fil)
+	Runs	Körningar
+	Earlier audits	Tidigare granskningar
+	Audit	Granskning
+	Workflows	Arbetsflöden
+	Workflow	Arbetsflöde
+	Current step	Aktuellt steg
+	Attempt	Försök
+	Depends on	Beror på
+	Resources	Resurser
+	Checkpoint	Kontrollpunkt
+	No workflows in this project.	Inga arbetsflöden i det här projektet.
+	Read only: running workflows cannot be changed from here yet.	Skrivskyddat: pågående arbetsflöden kan ännu inte ändras härifrån.
 	Use embedded ICC color profiles in still images	Använd inbäddade ICC-färgprofiler i stillbilder
 	ICC profile: {profile}	ICC-profil: {profile}
 	ICC profile: damaged or unsupported, shown as sRGB	ICC-profil: skadad eller stöds inte, visas som sRGB

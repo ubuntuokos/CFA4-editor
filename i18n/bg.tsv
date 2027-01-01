@@ -7696,7 +7696,60 @@ skills.install	Removed the skill {name} from {target}.	Скилът {name} е п
 	Show the other open curves here	Показване на другите отворени криви тук
 	DVD regions	DVD региони
 	Tick the regions the disc may play in; all ticked plays everywhere	Отбележете регионите, в които дискът може да се възпроизвежда; всички отбелязани означава навсякъде
+	Link offset (µs)	Отместване на връзката (µs)
+	The file could not be read.	Файлът не можа да бъде прочетен.
 	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	Всеки кадър на всеки некриптиран файл с картина се декодира изцяло, до размера на дескриптора на картината и три 12-битови компонента (проверка на възпроизвеждането, ISDCF-12)
+	Emitter Shape	Форма на емитера
+	Emitter Width	Ширина на емитера
+	Emitter Height	Височина на емитера
+	Point	Точка
+	Turbulence	Турбулентност
+	Turbulence Speed	Скорост на турбулентността
+	Swirl	Завихряне
+	Compatibility Report…	Отчет за съвместимост…
+	Save Compatibility Report	Запазване на отчета за съвместимост
+	The report could not be saved: {error}	Отчетът не можа да бъде запазен: {error}
+	Dedicated	Дискретна
+	Integrated	Интегрирана
+	Display connected	Свързан дисплей
+	Video memory	Видеопамет
+	Compute capability	Изчислителна способност
+	Support level	Ниво на поддръжка
+	T0: detected only	T0: само разпознато
+	T1: a driver starts on this device	T1: драйвер стартира на това устройство
+	Driver version	Версия на драйвера
+	Shader precision	Точност на шейдърите
+	Hardware encoding	Хардуерно кодиране
+	Backends	Изпълнителни модули
+	JSON files (*.json)	JSON файлове (*.json)
+	GPU type	Тип GPU
+	needs an NVIDIA GPU on the proprietary driver	изисква NVIDIA GPU със собственическия драйвер
+	needs another vendor's GPU	изисква GPU от друг производител
+	needs a GPU with a VA-API driver	изисква GPU с VA-API драйвер
+	Original status	Първоначално състояние
+	Today	Днес
+	Validity	Валидност
+	Work without the network	Работа без мрежа
+	New run…	Ново изпълнение…
+	Record judgement	Записване на преценка
+	Folder with the clones	Папка с клонингите
+	Started	Стартирано
+	The audit could not run: {reason}	Одитът не можа да се изпълни: {reason}
+	Expired	Изтекло
+	Judgement	Преценка
+	Evidence file	Файл с доказателство
+	Runs	Изпълнения
+	Earlier audits	Предишни одити
+	Audit	Одит
+	Workflows	Работни процеси
+	Workflow	Работен процес
+	Current step	Текуща стъпка
+	Attempt	Опит
+	Depends on	Зависи от
+	Resources	Ресурси
+	Checkpoint	Контролна точка
+	No workflows in this project.	Няма работни процеси в този проект.
+	Read only: running workflows cannot be changed from here yet.	Само за четене: все още изпълняваните работни процеси не могат да се променят оттук.
 	Use embedded ICC color profiles in still images	Използване на вградените ICC цветови профили в неподвижните изображения
 	ICC profile: {profile}	ICC профил: {profile}
 	ICC profile: damaged or unsupported, shown as sRGB	ICC профил: повреден или неподдържан, показва се като sRGB

@@ -81,6 +81,24 @@ mod cuda {
             }
         }
 
+        /// The PCI address of the device (`0000:07:00.0`, lower case), or `None` when the driver
+        /// cannot say.
+        pub fn pci_bus_id(&self) -> Option<String> {
+            type GetPciBusId = unsafe extern "C" fn(*mut u8, i32, i32) -> i32;
+            let mut text = [0_u8; 32];
+            // SAFETY: `cuDeviceGetPCIBusId(char *pciBusId, int len, CUdevice dev)` from the CUDA
+            // driver API writes at most `len` bytes with the NUL; the library is held by `self`.
+            unsafe {
+                let get: GetPciBusId = *self._library.get(b"cuDeviceGetPCIBusId\0").ok()?;
+                if get(text.as_mut_ptr(), i32::try_from(text.len()).ok()?, self.ordinal) != 0 {
+                    return None;
+                }
+            }
+            let end = text.iter().position(|&b| b == 0)?;
+            let id = std::str::from_utf8(text.get(..end)?).ok()?;
+            (!id.is_empty()).then(|| id.to_ascii_lowercase())
+        }
+
         pub fn as_raw(&self) -> *mut c_void {
             self.context
         }

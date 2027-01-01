@@ -7702,7 +7702,60 @@ skills.install	Removed the skill {name} from {target}.	スキル {name} を {tar
 	Show the other open curves here	開いている他のカーブをここに表示
 	DVD regions	DVDリージョン
 	Tick the regions the disc may play in; all ticked plays everywhere	ディスクを再生できるリージョンにチェックを付けてください。すべてチェックすると、どこでも再生できます
+	Link offset (µs)	リンクオフセット (µs)
+	The file could not be read.	ファイルを読み込めませんでした。
 	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	暗号化されていない各ピクチャーファイルのすべてのフレームが、ピクチャー記述子のサイズと12ビット3成分で完全にデコードできる(再生チェック、ISDCF-12)
+	Emitter Shape	エミッターの形状
+	Emitter Width	エミッターの幅
+	Emitter Height	エミッターの高さ
+	Point	点
+	Turbulence	乱流
+	Turbulence Speed	乱流の速度
+	Swirl	渦
+	Compatibility Report…	互換性レポート…
+	Save Compatibility Report	互換性レポートを保存
+	The report could not be saved: {error}	レポートを保存できませんでした: {error}
+	Dedicated	ディスクリート
+	Integrated	内蔵
+	Display connected	ディスプレイ接続
+	Video memory	ビデオメモリ
+	Compute capability	計算能力
+	Support level	サポートレベル
+	T0: detected only	T0: 検出のみ
+	T1: a driver starts on this device	T1: このデバイスでドライバーが起動する
+	Driver version	ドライバーのバージョン
+	Shader precision	シェーダー精度
+	Hardware encoding	ハードウェアエンコード
+	Backends	バックエンド
+	JSON files (*.json)	JSON ファイル (*.json)
+	GPU type	GPU の種類
+	needs an NVIDIA GPU on the proprietary driver	プロプライエタリドライバーを使う NVIDIA GPU が必要
+	needs another vendor's GPU	別のベンダーの GPU が必要
+	needs a GPU with a VA-API driver	VA-API ドライバーを持つ GPU が必要
+	Original status	元のステータス
+	Today	今日の扱い
+	Validity	有効性
+	Work without the network	ネットワークなしで作業
+	New run…	新しい実行…
+	Record judgement	判定を記録
+	Folder with the clones	クローンのあるフォルダー
+	Started	開始日時
+	The audit could not run: {reason}	監査を実行できませんでした: {reason}
+	Expired	期限切れ
+	Judgement	判定
+	Evidence file	証拠ファイル
+	Runs	実行履歴
+	Earlier audits	過去の監査
+	Audit	監査
+	Workflows	ワークフロー一覧
+	Workflow	ワークフロー
+	Current step	現在のステップ
+	Attempt	試行
+	Depends on	依存先
+	Resources	リソース
+	Checkpoint	チェックポイント
+	No workflows in this project.	このプロジェクトにはワークフローがありません。
+	Read only: running workflows cannot be changed from here yet.	読み取り専用：実行中のワークフローはまだここから変更できません。
 	Use embedded ICC color profiles in still images	静止画に埋め込まれた ICC カラープロファイルを使用
 	ICC profile: {profile}	ICC プロファイル: {profile}
 	ICC profile: damaged or unsupported, shown as sRGB	ICC プロファイル: 破損または非対応のため sRGB として表示

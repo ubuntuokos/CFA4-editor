@@ -7692,7 +7692,60 @@ skills.install	Removed the skill {name} from {target}.	已從 {target} 移除技
 	Show the other open curves here	在此顯示其他已開啟的曲線
 	DVD regions	DVD區域
 	Tick the regions the disc may play in; all ticked plays everywhere	勾選光碟可以播放的區域；全部勾選表示任何地區都可播放
+	Link offset (µs)	連結偏移 (µs)
+	The file could not be read.	無法讀取該檔案。
 	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	每個未加密影像檔的每一幀都能完整解碼,尺寸與影像描述符一致,且為三個12位元分量(放映檢查,ISDCF-12)
+	Emitter Shape	發射器形狀
+	Emitter Width	發射器寬度
+	Emitter Height	發射器高度
+	Point	點
+	Turbulence	紊流
+	Turbulence Speed	紊流速度
+	Swirl	漩渦
+	Compatibility Report…	相容性報告…
+	Save Compatibility Report	儲存相容性報告
+	The report could not be saved: {error}	無法儲存報告：{error}
+	Dedicated	獨立
+	Integrated	內建
+	Display connected	已連接顯示器
+	Video memory	視訊記憶體
+	Compute capability	運算能力
+	Support level	支援層級
+	T0: detected only	T0：僅偵測到
+	T1: a driver starts on this device	T1：驅動程式可在此裝置上啟動
+	Driver version	驅動程式版本
+	Shader precision	著色器精度
+	Hardware encoding	硬體編碼
+	Backends	後端
+	JSON files (*.json)	JSON 檔案 (*.json)
+	GPU type	GPU 類型
+	needs an NVIDIA GPU on the proprietary driver	需要使用專有驅動程式的 NVIDIA GPU
+	needs another vendor's GPU	需要其他廠商的 GPU
+	needs a GPU with a VA-API driver	需要具備 VA-API 驅動程式的 GPU
+	Original status	原始狀態
+	Today	目前
+	Validity	有效性
+	Work without the network	不連網工作
+	New run…	新的執行…
+	Record judgement	記錄判定
+	Folder with the clones	含有複本的資料夾
+	Started	開始時間
+	The audit could not run: {reason}	稽核無法執行：{reason}
+	Expired	已過期
+	Judgement	判定
+	Evidence file	證據檔案
+	Runs	執行紀錄
+	Earlier audits	過往稽核
+	Audit	稽核
+	Workflows	工作流程清單
+	Workflow	工作流程
+	Current step	目前步驟
+	Attempt	嘗試
+	Depends on	相依於
+	Resources	資源
+	Checkpoint	檢查點
+	No workflows in this project.	此專案中沒有工作流程。
+	Read only: running workflows cannot be changed from here yet.	唯讀：目前尚無法在此變更執行中的工作流程。
 	Use embedded ICC color profiles in still images	使用靜態影像中內嵌的 ICC 色彩描述檔
 	ICC profile: {profile}	ICC 描述檔：{profile}
 	ICC profile: damaged or unsupported, shown as sRGB	ICC 描述檔：已損毀或不支援，以 sRGB 顯示

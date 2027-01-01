@@ -7693,7 +7693,60 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} odstraněn z
 	Show the other open curves here	Zobrazit zde ostatní otevřené křivky
 	DVD regions	Regiony DVD
 	Tick the regions the disc may play in; all ticked plays everywhere	Zaškrtněte regiony, ve kterých se disk smí přehrávat; všechny zaškrtnuté znamená všude
+	Link offset (µs)	Posun linky (µs)
+	The file could not be read.	Soubor nelze přečíst.
 	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	Každý snímek každého nešifrovaného obrazového souboru se dekóduje celý, na velikost popisovače obrazu a tři 12bitové složky (kontrola přehrání, ISDCF-12)
+	Emitter Shape	Tvar emitoru
+	Emitter Width	Šířka emitoru
+	Emitter Height	Výška emitoru
+	Point	Bod
+	Turbulence	Turbulence
+	Turbulence Speed	Rychlost turbulence
+	Swirl	Vír
+	Compatibility Report…	Zpráva o kompatibilitě…
+	Save Compatibility Report	Uložit zprávu o kompatibilitě
+	The report could not be saved: {error}	Zprávu nelze uložit: {error}
+	Dedicated	Dedikovaná
+	Integrated	Integrovaná
+	Display connected	Připojený displej
+	Video memory	Grafická paměť
+	Compute capability	Výpočetní schopnost
+	Support level	Úroveň podpory
+	T0: detected only	T0: pouze rozpoznáno
+	T1: a driver starts on this device	T1: na tomto zařízení se spustí ovladač
+	Driver version	Verze ovladače
+	Shader precision	Přesnost shaderů
+	Hardware encoding	Hardwarové kódování
+	Backends	Backendy
+	JSON files (*.json)	Soubory JSON (*.json)
+	GPU type	Typ GPU
+	needs an NVIDIA GPU on the proprietary driver	vyžaduje GPU NVIDIA s proprietárním ovladačem
+	needs another vendor's GPU	vyžaduje GPU jiného výrobce
+	needs a GPU with a VA-API driver	vyžaduje GPU s ovladačem VA-API
+	Original status	Původní stav
+	Today	Dnes
+	Validity	Platnost
+	Work without the network	Pracovat bez sítě
+	New run…	Nové spuštění…
+	Record judgement	Zaznamenat posouzení
+	Folder with the clones	Složka s klony
+	Started	Spuštěno
+	The audit could not run: {reason}	Audit se nepodařilo spustit: {reason}
+	Expired	Vypršelo
+	Judgement	Posouzení
+	Evidence file	Soubor s důkazem
+	Runs	Spuštění
+	Earlier audits	Dřívější audity
+	Audit	Prověrka
+	Workflows	Pracovní postupy
+	Workflow	Pracovní postup
+	Current step	Aktuální krok
+	Attempt	Pokus
+	Depends on	Závisí na
+	Resources	Prostředky
+	Checkpoint	Kontrolní bod
+	No workflows in this project.	V tomto projektu nejsou žádné pracovní postupy.
+	Read only: running workflows cannot be changed from here yet.	Jen ke čtení: běžící pracovní postupy zatím odsud nelze měnit.
 	Use embedded ICC color profiles in still images	Používat vložené barevné profily ICC ve statických snímcích
 	ICC profile: {profile}	Profil ICC: {profile}
 	ICC profile: damaged or unsupported, shown as sRGB	Profil ICC: poškozený nebo nepodporovaný, zobrazeno jako sRGB

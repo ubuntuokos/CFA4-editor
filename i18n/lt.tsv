@@ -7696,7 +7696,60 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} pašalintas 
 	Show the other open curves here	Čia rodyti kitas atvertas kreives
 	DVD regions	DVD regionai
 	Tick the regions the disc may play in; all ticked plays everywhere	Pažymėkite regionus, kuriuose diską galima leisti; visi pažymėti reiškia visur
+	Link offset (µs)	Ryšio poslinkis (µs)
+	The file could not be read.	Nepavyko nuskaityti failo.
 	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	Kiekvienas neužšifruoto vaizdo failo kadras visiškai dekoduojamas į vaizdo deskriptoriaus dydį ir tris 12 bitų komponentus (atkūrimo patikra, ISDCF-12)
+	Emitter Shape	Emiterio forma
+	Emitter Width	Emiterio plotis
+	Emitter Height	Emiterio aukštis
+	Point	Taškas
+	Turbulence	Turbulencija
+	Turbulence Speed	Turbulencijos greitis
+	Swirl	Sūkurys
+	Compatibility Report…	Suderinamumo ataskaita…
+	Save Compatibility Report	Įrašyti suderinamumo ataskaitą
+	The report could not be saved: {error}	Ataskaitos įrašyti nepavyko: {error}
+	Dedicated	Atskira
+	Integrated	Integruota
+	Display connected	Prijungtas ekranas
+	Video memory	Vaizdo atmintis
+	Compute capability	Skaičiavimo galimybės
+	Support level	Palaikymo lygis
+	T0: detected only	T0: tik aptikta
+	T1: a driver starts on this device	T1: šiame įrenginyje paleidžiama tvarkyklė
+	Driver version	Tvarkyklės versija
+	Shader precision	Šešėliuoklių tikslumas
+	Hardware encoding	Aparatinis kodavimas
+	Backends	Posistemės
+	JSON files (*.json)	JSON failai (*.json)
+	GPU type	GPU tipas
+	needs an NVIDIA GPU on the proprietary driver	reikia NVIDIA GPU su gamintojo tvarkykle
+	needs another vendor's GPU	reikia kito gamintojo GPU
+	needs a GPU with a VA-API driver	reikia GPU su VA-API tvarkykle
+	Original status	Pradinė būsena
+	Today	Šiandien
+	Validity	Galiojimas
+	Work without the network	Dirbti be tinklo
+	New run…	Naujas paleidimas…
+	Record judgement	Įrašyti įvertinimą
+	Folder with the clones	Aplankas su klonais
+	Started	Pradėta
+	The audit could not run: {reason}	Nepavyko atlikti audito: {reason}
+	Expired	Nebegalioja
+	Judgement	Įvertinimas
+	Evidence file	Įrodymo failas
+	Runs	Paleidimai
+	Earlier audits	Ankstesni auditai
+	Audit	Auditas
+	Workflows	Darbų eigos
+	Workflow	Darbų eiga
+	Current step	Dabartinis žingsnis
+	Attempt	Bandymas
+	Depends on	Priklauso nuo
+	Resources	Ištekliai
+	Checkpoint	Kontrolinis taškas
+	No workflows in this project.	Šiame projekte nėra darbų eigų.
+	Read only: running workflows cannot be changed from here yet.	Tik skaitymui: vykdomų darbų eigų iš čia dar negalima keisti.
 	Use embedded ICC color profiles in still images	Naudoti nuotraukose įterptus ICC spalvų profilius
 	ICC profile: {profile}	ICC profilis: {profile}
 	ICC profile: damaged or unsupported, shown as sRGB	ICC profilis: sugadintas arba nepalaikomas, rodoma kaip sRGB

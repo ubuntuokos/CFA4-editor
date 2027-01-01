@@ -360,7 +360,7 @@ checked, and a wrong one is an error reply.
 Only in a `cfa4-cli` built with `--features assurance` (CFA4-AUDIT-PROJECT-001, a developer tool that is not in the
 user packages). `assurance.rules` → `{rulesetSha256, rules}`; `assurance.runs` → `{runs}`; `assurance.report {runId}` →
 `{report, expired}`: the canonical JSON report with its SHA-256 and the results whose `PASS` has expired since (24 h for vulnerabilities); `assurance.legacyImport {path}` → `{records, added}`. The same methods:
-`cfa4-cli assurance rules|runs|report <runId>|legacy-import <inventory.json>`. They need the CFA4 PostgreSQL cluster.
+`cfa4-cli assurance rules|runs|report <runId>|legacy-import <inventory.json>`. The audit window (`python -m cfa4_qt.assurance`) also uses `assurance.findings` → `{findings}`, `assurance.legacy` → `{records}`, `assurance.evidence {sha256}` → `{text, truncated}`, and `assurance.recordVerdict {runId, ruleId, scope, status, note, evidencePath}`: a person's judgement of a manual rule, offered by `serve` for the window's own gesture only (R5.12; no CLI verb, engine command or MCP tool). `assurance.report` lists these as `verdicts`. They need the CFA4 PostgreSQL cluster.
 No method records a person's verdict (R5.12).
 
 `cfa4-cli assurance run --root <folder of the clones>` (not a `serve` method) is the repository audit of the

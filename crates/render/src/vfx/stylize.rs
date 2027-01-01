@@ -476,7 +476,7 @@ const MAX_PARTICLE_WORK: f64 = 4.0e7;
 /// A video track can be the sprite, and each particle can leave a fading trail (E5c). A sprite track
 /// the sequence does not have draws magenta squares, so the mistake is seen and not exported quietly.
 pub fn particles(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
-    use cfa4_motion::{ParticleEmitter, ParticleFloor, ParticleShape};
+    use cfa4_motion::{ParticleArea, ParticleEmitter, ParticleFloor, ParticleShape};
     let finite = |v: f32, lo: f32, hi: f32, def: f32| if v.is_finite() { v.clamp(lo, hi) } else { def };
     let k = if cx.px_scale.is_finite() && cx.px_scale > 0.0 { cx.px_scale } else { 1.0 } as f64;
     let emitter = pv(e, "emitter", cx, img);
@@ -486,6 +486,14 @@ pub fn particles(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
     let end_mix = finite(fv(e, "size_end", cx), 0.0, 400.0, 100.0) as f64 / 100.0;
     let em = ParticleEmitter {
         origin: Vec2::new(emitter.x.clamp(-1.0e6, 1.0e6), emitter.y.clamp(-1.0e6, 1.0e6)),
+        area: match chv(e, "area") {
+            1 => ParticleArea::Line,
+            2 => ParticleArea::Circle,
+            3 => ParticleArea::Box,
+            _ => ParticleArea::Point,
+        },
+        area_width: finite(fv(e, "area_width", cx), 0.0, 5000.0, 100.0) as f64 * k,
+        area_height: finite(fv(e, "area_height", cx), 0.0, 5000.0, 100.0) as f64 * k,
         rate: finite(fv(e, "rate", cx), 0.0, 500.0, 0.0) as f64,
         life: finite(fv(e, "life", cx), 0.05, 10.0, 2.0) as f64,
         direction_deg: finite(fv(e, "direction", cx), -1.0e6, 1.0e6, 0.0) as f64,
@@ -494,6 +502,9 @@ pub fn particles(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
         speed_random: finite(fv(e, "speed_random", cx), 0.0, 100.0, 30.0) as f64 / 100.0,
         gravity: Vec2::new(finite(fv(e, "wind", cx), -5000.0, 5000.0, 0.0) as f64 * k, finite(fv(e, "gravity", cx), -5000.0, 5000.0, 200.0) as f64 * k),
         drag: finite(fv(e, "drag", cx), 0.0, 20.0, 0.0) as f64,
+        turbulence: finite(fv(e, "turbulence", cx), 0.0, 500.0, 0.0) as f64 * k,
+        turbulence_speed: finite(fv(e, "turbulence_speed", cx), 0.0, 100.0, 1.0) as f64,
+        swirl_deg: finite(fv(e, "swirl", cx), -3600.0, 3600.0, 0.0) as f64,
         // the floor height is a share of the frame, so it does not depend on the render resolution
         floor: bv(e, "floor").then(|| ParticleFloor {
             y: finite(fv(e, "floor_height", cx), 0.0, 100.0, 90.0) as f64 / 100.0 * img.h as f64,
@@ -505,7 +516,12 @@ pub fn particles(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
         color_start: color,
         color_end: if bv(e, "use_end_color") { unit(cv(e, "color_end", cx)) } else { color },
         fade: bv(e, "fade"),
-        shape: if chv(e, "shape") == 1 { ParticleShape::Point } else { ParticleShape::Sprite },
+        shape: match chv(e, "shape") {
+            1 => ParticleShape::Point,
+            2 => ParticleShape::Square,
+            3 => ParticleShape::Star,
+            _ => ParticleShape::Sprite,
+        },
         seed: finite(fv(e, "seed", cx), 0.0, 1.0e6, 0.0) as u64,
     };
     if !bv(e, "composite") {
@@ -542,7 +558,7 @@ pub fn particles(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
             match &sprite {
                 Some(s) => s.stamp(img, c, radius, alpha),
                 None if missing => square(img, c, radius, alpha),
-                None => dot(img, c, radius, color, alpha),
+                None => dot(img, c, radius, color, alpha, em.shape),
             }
         };
         if trail > 0.0 {
@@ -585,12 +601,20 @@ fn paint(img: &mut Image, x: usize, y: usize, src: [f32; 4], opacity: f32) {
 }
 
 /// A soft round dot: solid core, one-pixel antialiased rim.
-fn dot(img: &mut Image, c: (f32, f32), radius: f32, color: [f32; 3], alpha: f32) {
+fn dot(img: &mut Image, c: (f32, f32), radius: f32, color: [f32; 3], alpha: f32, shape: cfa4_motion::ParticleShape) {
+    use cfa4_motion::ParticleShape;
     let (xs, ys) = reach(img, c, radius, radius);
     for y in ys {
         for x in xs.clone() {
-            let d = ((x as f32 + 0.5 - c.0).powi(2) + (y as f32 + 0.5 - c.1).powi(2)).sqrt();
-            let cover = (radius + 0.5 - d).clamp(0.0, 1.0) * alpha;
+            let (dx, dy) = (x as f32 + 0.5 - c.0, y as f32 + 0.5 - c.1);
+            // how far inside the outline the pixel centre is (negative = outside)
+            let inside = match shape {
+                ParticleShape::Square => radius - dx.abs().max(dy.abs()),
+                // five points: the outline radius swings between 0.45 and 1.0 of the size
+                ParticleShape::Star => radius * (0.45 + 0.55 * (2.5 * dy.atan2(dx)).cos().abs()) - dx.hypot(dy),
+                _ => radius - dx.hypot(dy),
+            };
+            let cover = (inside + 0.5).clamp(0.0, 1.0) * alpha;
             if cover > 0.0 {
                 paint(img, x, y, [color[0], color[1], color[2], 1.0], cover);
             }

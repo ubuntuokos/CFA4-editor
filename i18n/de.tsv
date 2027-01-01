@@ -7714,7 +7714,59 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} aus {target}
 	Show the other open curves here	Die anderen offenen Kurven hier zeigen
 	DVD regions	DVD-Regionen
 	Tick the regions the disc may play in; all ticked plays everywhere	Haken Sie die Regionen an, in denen die Disc abgespielt werden darf; alle angehakt heißt überall
+	Link offset (µs)	Link-Offset (µs)
+	The file could not be read.	Die Datei konnte nicht gelesen werden.
 	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	Jedes Bild jeder unverschlüsselten Bild-Track-Datei lässt sich vollständig dekodieren, in der Größe des Bilddeskriptors und mit drei 12-Bit-Komponenten (Abspielprüfung, ISDCF-12)
+	Emitter Shape	Emitterform
+	Emitter Width	Emitterbreite
+	Emitter Height	Emitterhöhe
+	Turbulence	Turbulenz
+	Turbulence Speed	Turbulenzgeschwindigkeit
+	Swirl	Wirbel
+	Compatibility Report…	Kompatibilitätsbericht…
+	Save Compatibility Report	Kompatibilitätsbericht speichern
+	The report could not be saved: {error}	Der Bericht konnte nicht gespeichert werden: {error}
+	Dedicated	Dediziert
+	Integrated	Integriert
+	Display connected	Bildschirm angeschlossen
+	Video memory	Videospeicher
+	Compute capability	Rechenfähigkeit
+	Support level	Unterstützungsstufe
+	T0: detected only	T0: nur erkannt
+	T1: a driver starts on this device	T1: ein Treiber startet auf diesem Gerät
+	Driver version	Treiberversion
+	Shader precision	Shader-Genauigkeit
+	Hardware encoding	Hardware-Kodierung
+	Backends	Backend-Systeme
+	JSON files (*.json)	JSON-Dateien (*.json)
+	GPU type	GPU-Typ
+	needs an NVIDIA GPU on the proprietary driver	benötigt eine NVIDIA-GPU mit dem proprietären Treiber
+	needs another vendor's GPU	benötigt die GPU eines anderen Herstellers
+	needs a GPU with a VA-API driver	benötigt eine GPU mit VA-API-Treiber
+	Original status	Ursprünglicher Status
+	Today	Heute
+	Validity	Gültigkeit
+	Work without the network	Ohne Netzwerk arbeiten
+	New run…	Neuer Lauf…
+	Record judgement	Urteil festhalten
+	Folder with the clones	Ordner mit den Klonen
+	Started	Gestartet
+	The audit could not run: {reason}	Die Prüfung konnte nicht laufen: {reason}
+	Expired	Abgelaufen
+	Judgement	Urteil
+	Evidence file	Nachweisdatei
+	Runs	Läufe
+	Earlier audits	Frühere Prüfungen
+	Audit	Prüfung
+	Workflows	Arbeitsabläufe
+	Workflow	Arbeitsablauf
+	Current step	Aktueller Schritt
+	Attempt	Versuch
+	Depends on	Hängt ab von
+	Resources	Ressourcen
+	Checkpoint	Prüfpunkt
+	No workflows in this project.	Keine Arbeitsabläufe in diesem Projekt.
+	Read only: running workflows cannot be changed from here yet.	Nur lesen: Laufende Arbeitsabläufe können hier noch nicht geändert werden.
 	Use embedded ICC color profiles in still images	Eingebettete ICC-Farbprofile in Standbildern verwenden
 	ICC profile: {profile}	ICC-Profil: {profile}
 	ICC profile: damaged or unsupported, shown as sRGB	ICC-Profil: beschädigt oder nicht unterstützt, wird als sRGB angezeigt

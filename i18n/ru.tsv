@@ -7676,7 +7676,60 @@ skills.install	Removed the skill {name} from {target}.	Скилл {name} уда�
 	Show the other open curves here	Показать здесь другие открытые кривые
 	DVD regions	Регионы DVD
 	Tick the regions the disc may play in; all ticked plays everywhere	Отметьте регионы, в которых разрешено воспроизведение диска; все отмечены означает везде
+	Link offset (µs)	Смещение канала (µs)
+	The file could not be read.	Не удалось прочитать файл.
 	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	Каждый кадр каждого нешифрованного файла изображения декодируется полностью, до размера дескриптора изображения и с тремя 12-битными компонентами (проверка воспроизведения, ISDCF-12)
+	Emitter Shape	Форма эмиттера
+	Emitter Width	Ширина эмиттера
+	Emitter Height	Высота эмиттера
+	Point	Точка
+	Turbulence	Турбулентность
+	Turbulence Speed	Скорость турбулентности
+	Swirl	Вихрь
+	Compatibility Report…	Отчёт о совместимости…
+	Save Compatibility Report	Сохранить отчёт о совместимости
+	The report could not be saved: {error}	Не удалось сохранить отчёт: {error}
+	Dedicated	Дискретная
+	Integrated	Встроенная
+	Display connected	Дисплей подключён
+	Video memory	Видеопамять
+	Compute capability	Вычислительные возможности
+	Support level	Уровень поддержки
+	T0: detected only	T0: только обнаружено
+	T1: a driver starts on this device	T1: на этом устройстве запускается драйвер
+	Driver version	Версия драйвера
+	Shader precision	Точность шейдеров
+	Hardware encoding	Аппаратное кодирование
+	Backends	Бэкенды
+	JSON files (*.json)	Файлы JSON (*.json)
+	GPU type	Тип GPU
+	needs an NVIDIA GPU on the proprietary driver	нужен GPU NVIDIA с проприетарным драйвером
+	needs another vendor's GPU	нужен GPU другого производителя
+	needs a GPU with a VA-API driver	нужен GPU с драйвером VA-API
+	Original status	Исходный статус
+	Today	Сегодня
+	Validity	Действительность
+	Work without the network	Работать без сети
+	New run…	Новый запуск…
+	Record judgement	Записать заключение
+	Folder with the clones	Папка с клонами
+	Started	Запущено
+	The audit could not run: {reason}	Не удалось выполнить аудит: {reason}
+	Expired	Истёк срок
+	Judgement	Заключение
+	Evidence file	Файл доказательства
+	Runs	Запуски
+	Earlier audits	Прежние аудиты
+	Audit	Аудит
+	Workflows	Рабочие процессы
+	Workflow	Рабочий процесс
+	Current step	Текущий шаг
+	Attempt	Попытка
+	Depends on	Зависит от
+	Resources	Ресурсы
+	Checkpoint	Контрольная точка
+	No workflows in this project.	В этом проекте нет рабочих процессов.
+	Read only: running workflows cannot be changed from here yet.	Только чтение: выполняющиеся рабочие процессы пока нельзя изменять отсюда.
 	Use embedded ICC color profiles in still images	Использовать встроенные цветовые профили ICC в неподвижных изображениях
 	ICC profile: {profile}	Профиль ICC: {profile}
 	ICC profile: damaged or unsupported, shown as sRGB	Профиль ICC: повреждён или не поддерживается, показано как sRGB

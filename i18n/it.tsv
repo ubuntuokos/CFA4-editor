@@ -7693,7 +7693,60 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} rimossa da {
 	Show the other open curves here	Mostra qui le altre curve aperte
 	DVD regions	Regioni del DVD
 	Tick the regions the disc may play in; all ticked plays everywhere	Seleziona le regioni in cui il disco può essere riprodotto; tutte selezionate significa ovunque
+	Link offset (µs)	Offset del collegamento (µs)
+	The file could not be read.	Impossibile leggere il file.
 	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	Ogni fotogramma di ogni file immagine non cifrato si decodifica per intero, alla dimensione del descrittore immagine e con tre componenti da 12 bit (verifica di riproduzione, ISDCF-12)
+	Emitter Shape	Forma dell'emettitore
+	Emitter Width	Larghezza dell'emettitore
+	Emitter Height	Altezza dell'emettitore
+	Point	Punto
+	Turbulence	Turbolenza
+	Turbulence Speed	Velocità della turbolenza
+	Swirl	Vortice
+	Compatibility Report…	Rapporto di compatibilità…
+	Save Compatibility Report	Salva rapporto di compatibilità
+	The report could not be saved: {error}	Impossibile salvare il rapporto: {error}
+	Dedicated	Dedicata
+	Integrated	Integrata
+	Display connected	Schermo collegato
+	Video memory	Memoria video
+	Compute capability	Capacità di calcolo
+	Support level	Livello di supporto
+	T0: detected only	T0: solo rilevato
+	T1: a driver starts on this device	T1: un driver si avvia su questo dispositivo
+	Driver version	Versione del driver
+	Shader precision	Precisione shader
+	Hardware encoding	Codifica hardware
+	Backends	Backend
+	JSON files (*.json)	File JSON (*.json)
+	GPU type	Tipo di GPU
+	needs an NVIDIA GPU on the proprietary driver	richiede una GPU NVIDIA con il driver proprietario
+	needs another vendor's GPU	richiede la GPU di un altro produttore
+	needs a GPU with a VA-API driver	richiede una GPU con driver VA-API
+	Original status	Stato originale
+	Today	Oggi
+	Validity	Validità
+	Work without the network	Lavora senza rete
+	New run…	Nuova esecuzione…
+	Record judgement	Registra giudizio
+	Folder with the clones	Cartella con i cloni
+	Started	Avviato
+	The audit could not run: {reason}	Impossibile eseguire la verifica: {reason}
+	Expired	Scaduto
+	Judgement	Giudizio
+	Evidence file	File di prova
+	Runs	Esecuzioni
+	Earlier audits	Verifiche precedenti
+	Audit	Verifica
+	Workflows	Flussi di lavoro
+	Workflow	Flusso di lavoro
+	Current step	Passaggio corrente
+	Attempt	Tentativo
+	Depends on	Dipende da
+	Resources	Risorse
+	Checkpoint	Punto di controllo
+	No workflows in this project.	Nessun flusso di lavoro in questo progetto.
+	Read only: running workflows cannot be changed from here yet.	Sola lettura: i flussi di lavoro in corso non possono ancora essere modificati da qui.
 	Use embedded ICC color profiles in still images	Usa i profili colore ICC incorporati nelle immagini fisse
 	ICC profile: {profile}	Profilo ICC: {profile}
 	ICC profile: damaged or unsupported, shown as sRGB	Profilo ICC: danneggiato o non supportato, mostrato come sRGB
