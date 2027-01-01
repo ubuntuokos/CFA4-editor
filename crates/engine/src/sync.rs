@@ -14,8 +14,11 @@
 //!
 //! `offset` (frames) shifts every clip but the reference by that much (a known delay to correct).
 
+use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
+
 use cfa4_audio_dsp::sync::{DriftFit, SyncOptions, SyncResult, find_offset, measure_drift, mixdown};
 use cfa4_project::{ItemId, Project, TrackItem};
+use cfa4_render::SourceProvider;
 use cfa4_time::{FrameRate, TICKS_PER_SECOND, Tick, TimeRange};
 use serde_json::{Value, json};
 
@@ -137,9 +140,10 @@ fn chunk_frames(stream: Option<&cfa4_media::AudioStreamInfo>) -> usize {
     wanted.min(fits).max(ANALYSIS_RATE as usize / 100)
 }
 
-/// Mono audio of a clip's media range at [`ANALYSIS_RATE`] (None: no audio).
-pub fn clip_audio(s: &Session, c: &SyncClip) -> Option<Vec<f32>> {
-    let src = s.source(c.item)?;
+/// Mono audio of a clip's media range at [`ANALYSIS_RATE`] (None: no audio). Stops between reads
+/// when `cancel` is set.
+fn clip_audio(provider: &dyn SourceProvider, c: &SyncClip, cancel: &AtomicBool) -> Option<Vec<f32>> {
+    let src = provider.source(c.item)?;
     if !src.info().has_audio() {
         return None;
     }
@@ -153,6 +157,9 @@ pub fn clip_audio(s: &Session, c: &SyncClip) -> Option<Vec<f32>> {
     let mut mono: Vec<f32> = Vec::with_capacity(len);
     let mut done = 0usize;
     while done < len {
+        if cancel.load(Ordering::Relaxed) {
+            return None;
+        }
         let n = chunk.min(len - done);
         let buf = src.audio(start.checked_add(done as i64)?, n, ANALYSIS_RATE).ok()?;
         let chans: Vec<&[f32]> = buf.channels.iter().map(|c| c.as_slice()).collect();
@@ -213,14 +220,14 @@ pub struct DriftOptions {
 const HEAD_SECONDS: u64 = 120;
 
 /// Samples of `c`'s media range from `start` (mono, at [`ANALYSIS_RATE`]), for drift windows.
-fn window_reader<'a>(s: &'a Session, c: &SyncClip) -> Option<(impl FnMut(i64, usize) -> Option<Vec<f32>> + 'a, i64)> {
-    let src = s.source(c.item)?;
+fn window_reader<'a>(provider: &dyn SourceProvider, c: &SyncClip, cancel: &'a AtomicBool) -> Option<(impl FnMut(i64, usize) -> Option<Vec<f32>> + 'a, i64)> {
+    let src = provider.source(c.item)?;
     let sr = ANALYSIS_RATE as i64;
     let first = c.range.start.to_units_floor(sr);
     let len = c.range.duration.to_units_floor(sr).max(0);
     let read = move |start: i64, n: usize| {
         let n = n.min(usize::try_from(len.saturating_sub(start)).unwrap_or(0));
-        if n == 0 {
+        if n == 0 || cancel.load(Ordering::Relaxed) {
             return None;
         }
         let buf = src.audio(first.checked_add(start)?, n, ANALYSIS_RATE).ok()?;
@@ -232,8 +239,15 @@ fn window_reader<'a>(s: &'a Session, c: &SyncClip) -> Option<(impl FnMut(i64, us
 
 /// The match of `c` against the reference and its drift. When the whole-length match is unclear,
 /// the head of the clip is tried, and kept only if windows along the clip confirm it.
-fn match_audio(s: &Session, reference: &SyncClip, c: &SyncClip, a: &[f32], rate: Option<FrameRate>) -> Result<(SyncResult, Option<Drift>)> {
-    let b = clip_audio(s, c).ok_or_else(|| EngineError::Other(format!("{} has no audio to synchronize by", c.name)))?;
+fn match_audio(
+    provider: &dyn SourceProvider,
+    reference: &SyncClip,
+    c: &SyncClip,
+    a: &[f32],
+    rate: Option<FrameRate>,
+    cancel: &AtomicBool,
+) -> Result<(SyncResult, Option<Drift>)> {
+    let b = clip_audio(provider, c, cancel).ok_or_else(|| read_error(c, cancel))?;
     let whole = find_offset(a, &b, ANALYSIS_RATE, &SyncOptions::default())
         .ok_or_else(|| EngineError::Other(format!("{} and {} have no common audio", reference.name, c.name)))?;
     let Some(rate) = rate else { return Ok((whole, None)) };
@@ -245,8 +259,8 @@ fn match_audio(s: &Session, reference: &SyncClip, c: &SyncClip, a: &[f32], rate:
     };
     let half_frame = rate.frame_duration().to_units_floor(ANALYSIS_RATE as i64) as f64 / 2.0;
     let fit = seed.and_then(|seed| {
-        let (mut read_a, len_a) = window_reader(s, reference)?;
-        let (mut read_b, len_b) = window_reader(s, c)?;
+        let (mut read_a, len_a) = window_reader(provider, reference, cancel)?;
+        let (mut read_b, len_b) = window_reader(provider, c, cancel)?;
         measure_drift(&mut read_a, &mut read_b, len_a, len_b, seed.lag, ANALYSIS_RATE, half_frame)
     });
     let result = match (&fit, seed) {
@@ -256,6 +270,47 @@ fn match_audio(s: &Session, reference: &SyncClip, c: &SyncClip, a: &[f32], rate:
     Ok((result, fit.map(|fit| Drift { noticeable: fit.error().abs() > half_frame, fit })))
 }
 
+fn read_error(c: &SyncClip, cancel: &AtomicBool) -> EngineError {
+    if cancel.load(Ordering::Relaxed) {
+        EngineError::Other("cancelled".into())
+    } else {
+        EngineError::Other(format!("{} has no audio to synchronize by", c.name))
+    }
+}
+
+/// What listening found for one clip against the reference (`None` for the reference itself).
+pub type Measured = Option<(SyncResult, Option<Drift>)>;
+
+/// The audio analysis of `clips` against `clips[reference]`: the long part of audio sync, which
+/// needs no session, so it can run as a job. `rate`: also measure clock drift, judged at this
+/// frame rate. `done` counts the recordings listened to; `cancel` stops between reads.
+pub fn measure(
+    provider: &dyn SourceProvider,
+    clips: &[SyncClip],
+    reference: usize,
+    rate: Option<FrameRate>,
+    cancel: &AtomicBool,
+    done: &AtomicU64,
+) -> Result<Vec<Measured>> {
+    let r = clips.get(reference).ok_or_else(|| EngineError::Other("nothing to synchronize".into()))?;
+    let a = clip_audio(provider, r, cancel).ok_or_else(|| read_error(r, cancel))?;
+    done.fetch_add(1, Ordering::Relaxed);
+    let mut out = Vec::with_capacity(clips.len());
+    for (i, c) in clips.iter().enumerate() {
+        if i == reference {
+            out.push(None);
+            continue;
+        }
+        out.push(Some(match_audio(provider, r, c, &a, rate, cancel)?));
+        done.fetch_add(1, Ordering::Relaxed);
+    }
+    // a cancel during the drift windows leaves a partial measurement: not a result
+    if cancel.load(Ordering::Relaxed) {
+        return Err(EngineError::Other("cancelled".into()));
+    }
+    Ok(out)
+}
+
 /// Compute the anchors of `clips` (index `reference` is the reference for audio and `offset`).
 /// `offset` (ticks) moves every other clip later by that much.
 /// `drift`: also measure clock drift (audio only), and correct it when asked.
@@ -263,14 +318,19 @@ pub fn anchors(s: &Session, clips: &[SyncClip], reference: usize, method: &Metho
     if clips.is_empty() {
         return Err(EngineError::Other("nothing to synchronize".into()));
     }
+    let measured = if *method == Method::Audio {
+        let provider = s.media.full_res_provider(s.project.clone(), s.services.clone());
+        measure(&provider, clips, reference, drift.map(|d| d.rate), &AtomicBool::new(false), &AtomicU64::new(0))?
+    } else {
+        Vec::new()
+    };
+    anchors_from(clips, reference, method, offset, drift.is_some_and(|d| d.correct), &measured)
+}
+
+/// [`anchors`] once the audio (if any) has been measured.
+pub fn anchors_from(clips: &[SyncClip], reference: usize, method: &Method, offset: Tick, drift_correct: bool, measured: &[Measured]) -> Result<Vec<Anchor>> {
     let hour = Tick(3600 * TICKS_PER_SECOND);
     let mut out: Vec<Anchor> = Vec::with_capacity(clips.len());
-    let drift_correct = drift.is_some_and(|d| d.correct);
-    let ref_audio = if *method == Method::Audio {
-        Some(clip_audio(s, &clips[reference]).ok_or_else(|| EngineError::Other(format!("{} has no audio to synchronize by", clips[reference].name)))?)
-    } else {
-        None
-    };
     for (i, c) in clips.iter().enumerate() {
         let a = match method {
             Method::In => Anchor::at(c.in_point),
@@ -290,8 +350,7 @@ pub fn anchors(s: &Session, clips: &[SyncClip], reference: usize, method: &Metho
                 if i == reference {
                     Anchor::at(c.range.start)
                 } else {
-                    let a = ref_audio.as_deref().unwrap_or_default();
-                    let (r, drift) = match_audio(s, &clips[reference], c, a, drift.map(|d| d.rate))?;
+                    let (r, drift) = measured.get(i).cloned().flatten().ok_or_else(|| EngineError::Other(format!("{} was not analysed", c.name)))?;
                     // b[n] (media r0_i + n) lines up with a[n + L] (media r0_ref + n + L); with the
                     // reference anchored at r0_ref, equal common times give anchor_i = r0_i − L
                     let fix = drift.as_ref().filter(|d| d.correctable() && drift_correct).map(|d| &d.fit);
