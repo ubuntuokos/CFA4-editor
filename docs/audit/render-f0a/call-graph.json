@@ -3314,6 +3314,13 @@
   {
    "class": "other",
    "crate": "cfa4-engine",
+   "kind": "trait",
+   "module": "ai_provider.rs",
+   "name": "ProviderRecords"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
    "kind": "struct",
    "module": "ai_runtime_infer.rs",
    "name": "AiInfer"
@@ -10274,6 +10281,11 @@
   {
    "from": "cfa4-cli/main.rs",
    "item": "agent_host",
+   "to": "cfa4-engine"
+  },
+  {
+   "from": "cfa4-cli/main.rs",
+   "item": "ai_provider",
    "to": "cfa4-engine"
   },
   {
