@@ -1988,3 +1988,15 @@ fn post_export_command_is_human_only_off_by_default_and_runs_after_a_successful_
     s2.execute_human("export.postCommand.set", json!({"enabled": true, "program": "/bin/false", "args": []})).unwrap();
     assert!(s2.execute("file.exportMedia", params("third")).is_ok());
 }
+
+/// TASK-CONTROL-CENTER T1: `file.exportMedia` waits for its turn like a queued export.
+#[test]
+fn a_direct_export_waits_for_the_task_queue() {
+    let mut s = demo();
+    let dir = Scratch::new("queued");
+    crate::background::starved::waits_cancels_and_runs(
+        &mut s,
+        "file.exportMedia",
+        json!({"path": dir.path("Demo.wav"), "format": "wav", "range": "custom", "startSeconds": 0, "endSeconds": 0.25}),
+    );
+}

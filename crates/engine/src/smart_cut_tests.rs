@@ -508,3 +508,14 @@ fn a_cancelled_smart_cut_writes_nothing() {
     assert!(e.contains("cancelled"), "{e}");
     assert!(!files.0.lock().unwrap().contains_key("cut.mp4"));
 }
+
+/// TASK-CONTROL-CENTER T1: a background Smart Cut waits for its turn.
+#[test]
+fn a_background_smart_cut_waits_for_the_task_queue() {
+    let (mut s, _) = session();
+    crate::background::starved::waits_cancels_and_runs(
+        &mut s,
+        "export.start",
+        json!({"path": "clip.mp4", "in": frame(10), "out": frame(30), "output": "q.mp4", "background": true}),
+    );
+}
