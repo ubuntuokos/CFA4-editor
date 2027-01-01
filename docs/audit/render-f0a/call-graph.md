@@ -138,11 +138,12 @@ graph LR
 | `cfa4-cli/main.rs` | `cfa4-render` | `Image`, `RenderOptions`, `SourceProvider` |
 | `cfa4-cli/main.rs` | `cfa4-time` | `Tick` |
 | `cfa4-cli/media_ops.rs` | `cfa4-ffmpeg` | `MIN_VERSION` |
+| `cfa4-cli/plan_backend.rs` | `cfa4-engine` | `Session`, `plan_review` |
 | `cfa4-cli/probe.rs` | `cfa4-media` | `MediaInfo`, `MediaSource`, `encrypted`, `open_with_fallback`, `reader`, `sequence`, `wav` |
 | `cfa4-cli/probe.rs` | `cfa4-time` | `FrameRate` |
 | `cfa4-cli/qc.rs` | `cfa4-qc` | `Checkpoint`, `Expectation`, `check_file_resumable`, `profile`, `report`, `userdir` |
 | `cfa4-cli/serve.rs` | `cfa4-audio-dsp` | `LoudnessMeter`, `channels` |
-| `cfa4-cli/serve.rs` | `cfa4-engine` | `DisplayRenderer`, `Event`, `Lut`, `clip_ops`, `hardware_prefs`, `mixer`, `voiceover` |
+| `cfa4-cli/serve.rs` | `cfa4-engine` | `DisplayRenderer`, `EngineError`, `Lut`, `clip_ops`, `hardware_prefs`, `mixer`, `plan_review`, `voiceover` |
 | `cfa4-cli/serve.rs` | `cfa4-frame` | `AudioBuffer` |
 | `cfa4-cli/serve.rs` | `cfa4-gpu` | `ExportRenderer` |
 | `cfa4-cli/serve.rs` | `cfa4-media` | `cancel`, `wav` |
@@ -1175,7 +1176,7 @@ graph LR
 
 ## 4. Nyilvános típusok osztályonként
 
-A többi 1012 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
+A többi 1015 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
 
 ### Képkocka, kép, pixel (44)
 
@@ -1397,7 +1398,7 @@ A többi 1012 nyilvános típus („other” osztály) csak a `call-graph.json`-
 | `cfa4-render` | `luts.rs` | enum | `LutWarningCode` |
 | `cfa4-render` | `vfx/tone_map.rs` | struct | `ToneParams` |
 
-### Render, kompozíció, előnézet, proxy (79)
+### Render, kompozíció, előnézet, proxy (81)
 
 | Crate | Modul | Fajta | Típus |
 |---|---|---|---|
@@ -1413,6 +1414,8 @@ A többi 1012 nyilvános típus („other” osztály) csak a `call-graph.json`-
 | `cfa4-engine` | `media_pool.rs` | struct | `ProxySource` |
 | `cfa4-engine` | `media_pool.rs` | struct | `SlateSource` |
 | `cfa4-engine` | `plan.rs` | struct | `PlanStore` |
+| `cfa4-engine` | `plan_review.rs` | trait | `PlanBackend` |
+| `cfa4-engine` | `plan_review.rs` | struct | `PlanReview` |
 | `cfa4-engine` | `presets.rs` | struct | `EffectPreset` |
 | `cfa4-engine` | `previews.rs` | struct | `PreviewStore` |
 | `cfa4-engine` | `previews.rs` | enum | `RenderMode` |

@@ -3294,6 +3294,13 @@
    "class": "other",
    "crate": "cfa4-engine",
    "kind": "struct",
+   "module": "ai_runtime_infer.rs",
+   "name": "AiInfer"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
    "module": "atrac_convert.rs",
    "name": "Outcome"
   },
@@ -4143,6 +4150,20 @@
    "kind": "struct",
    "module": "panels.rs",
    "name": "LogEntry"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "plan_review.rs",
+   "name": "BackendError"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "plan_review.rs",
+   "name": "HumanContext"
   },
   {
    "class": "other",
@@ -9586,6 +9607,20 @@
   {
    "class": "render",
    "crate": "cfa4-engine",
+   "kind": "trait",
+   "module": "plan_review.rs",
+   "name": "PlanBackend"
+  },
+  {
+   "class": "render",
+   "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "plan_review.rs",
+   "name": "PlanReview"
+  },
+  {
+   "class": "render",
+   "crate": "cfa4-engine",
    "kind": "struct",
    "module": "presets.rs",
    "name": "EffectPreset"
@@ -10377,6 +10412,16 @@
    "to": "cfa4-ffmpeg"
   },
   {
+   "from": "cfa4-cli/plan_backend.rs",
+   "item": "Session",
+   "to": "cfa4-engine"
+  },
+  {
+   "from": "cfa4-cli/plan_backend.rs",
+   "item": "plan_review",
+   "to": "cfa4-engine"
+  },
+  {
    "from": "cfa4-cli/probe.rs",
    "item": "MediaInfo",
    "to": "cfa4-media"
@@ -10463,7 +10508,7 @@
   },
   {
    "from": "cfa4-cli/serve.rs",
-   "item": "Event",
+   "item": "EngineError",
    "to": "cfa4-engine"
   },
   {
@@ -10484,6 +10529,11 @@
   {
    "from": "cfa4-cli/serve.rs",
    "item": "mixer",
+   "to": "cfa4-engine"
+  },
+  {
+   "from": "cfa4-cli/serve.rs",
+   "item": "plan_review",
    "to": "cfa4-engine"
   },
   {
