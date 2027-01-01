@@ -253,7 +253,8 @@ pub(crate) fn replace_with_texts(s: &mut Session, seq: ItemId, texts: &[(Tick, T
     let tid = s.edit_sequence(label, |q, ctx, st| {
         let tid = TrackId(ctx.alloc());
         let mut t = cfa4_project::CaptionTrack::new(tid, TRACK_NAME.to_string(), Default::default());
-        t.captions = tx::blocks_to_captions(&blocks, ctx);
+        // the words are spread evenly over the text, not measured: no word times
+        t.captions = tx::blocks_to_captions(&blocks, &[], ctx);
         q.caption_tracks.insert(0, t);
         st.caption_selection.clear();
         Ok(tid)

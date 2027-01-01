@@ -1404,6 +1404,91 @@ fn genre_templates_render_names_in_many_scripts() {
 }
 
 #[test]
+fn a_credits_file_keeps_hand_edits_into_a_new_project() {
+    let mut s = demo("credits-doc-edits");
+    let dir = tmp_dir("credits-doc-edits");
+    let sheet = dir.join("credits.csv");
+    std::fs::write(&sheet, SHEET).unwrap();
+    let v = s.execute("graphics.credits.import", json!({"path": sheet})).unwrap();
+    let roll = ClipId(v["clips"][1]["clip"].as_u64().unwrap());
+    // without hand edits the file stays version 1, which every CFA4 reads
+    let plain = dir.join("plain.cfa4credits");
+    let r = s.execute("graphics.credits.save", json!({"to": plain, "clip": roll.0})).unwrap();
+    assert_eq!(r["edits"].as_u64(), Some(0), "{r}");
+    let d: Value = serde_json::from_slice(&std::fs::read(&plain).unwrap()).unwrap();
+    assert_eq!((d["version"].as_u64(), d.get("edits")), (Some(1), None), "{d}");
+
+    hand_edit(&mut s, roll, "Cast", "Szereplők");
+    let file = dir.join("edited.cfa4credits");
+    let r = s.execute("graphics.credits.save", json!({"to": file, "clip": roll.0})).unwrap();
+    assert_eq!(r["edits"].as_u64(), Some(1), "{r}");
+    let d: Value = serde_json::from_slice(&std::fs::read(&file).unwrap()).unwrap();
+    assert_eq!(d["version"].as_u64(), Some(2), "{d}");
+    assert_eq!(d["edits"].as_array().unwrap().len(), 1);
+    assert_ne!(d["edits"][0]["base"].as_u64(), Some(0), "the layer it was made on is known");
+
+    // a new project: the hand edit is back, and the pages see it as one
+    std::fs::remove_file(&sheet).unwrap();
+    let mut n = demo("credits-doc-edits-new");
+    let v = n.execute("graphics.credits.import", json!({"path": file})).unwrap();
+    assert_eq!((v["keptEdits"].as_u64(), v["lostEdits"].as_u64()), (Some(1), Some(0)), "{v}");
+    let roll = ClipId(v["clips"][1]["clip"].as_u64().unwrap());
+    let t = texts(&n, roll);
+    assert!(t.contains(&"Szereplők".to_string()) && !t.contains(&"Cast".to_string()), "{t:?}");
+    assert!(!item(&n, roll).graphic.unwrap().credits.unwrap().doc.contains("\"edits\""), "the pages keep it on the timeline only");
+    let again = n.execute("graphics.credits.save", json!({"to": dir.join("again.cfa4credits"), "clip": roll.0})).unwrap();
+    assert_eq!(again["edits"].as_u64(), Some(1), "saved again, the edit goes with it: {again}");
+}
+
+#[test]
+fn hostile_hand_edits_in_a_credits_file_are_left_out_or_refused() {
+    let mut s = demo("credits-doc-hostile");
+    let dir = tmp_dir("credits-doc-hostile");
+    let sheet = dir.join("credits.csv");
+    std::fs::write(&sheet, SHEET).unwrap();
+    let v = s.execute("graphics.credits.import", json!({"path": sheet})).unwrap();
+    let roll = ClipId(v["clips"][1]["clip"].as_u64().unwrap());
+    hand_edit(&mut s, roll, "Cast", "Szereplők");
+    let file = dir.join("edited.cfa4credits");
+    s.execute("graphics.credits.save", json!({"to": file, "clip": roll.0})).unwrap();
+    let mut d: Value = serde_json::from_slice(&std::fs::read(&file).unwrap()).unwrap();
+    let edit = d["edits"][0].clone();
+    // an unknown key, a layer of another kind, the same key twice
+    let mut unknown = edit.clone();
+    unknown["key"] = json!("no such key");
+    let mut other = edit.clone();
+    other["layer"]["effect"] = json!("graphic_shape");
+    d["edits"] = json!([edit.clone(), edit, unknown, other]);
+    let bad = dir.join("bad.cfa4credits");
+    write_doc(&bad, &d);
+    let mut n = demo("credits-doc-hostile-new");
+    let v = n.execute("graphics.credits.import", json!({"path": bad})).unwrap();
+    assert_eq!((v["keptEdits"].as_u64(), v["lostEdits"].as_u64()), (Some(1), Some(3)), "{v}");
+
+    // damaged edits, or too many: an error, nothing placed
+    d["edits"] = json!([{"key": 7}]);
+    write_doc(&bad, &d);
+    assert!(n.execute("graphics.credits.import", json!({"path": bad})).is_err());
+    let one = first_edit(&file);
+    d["edits"] = Value::Array(vec![one; cfa4_credits::doc::MAX_EDITS + 1]);
+    write_doc(&bad, &d);
+    assert!(n.execute("graphics.credits.import", json!({"path": bad})).is_err());
+}
+
+/// Write a document as CFA4 does: its format first (a reader looks for it at the start).
+fn write_doc(path: &std::path::Path, d: &Value) {
+    let mut rest = d.clone();
+    rest.as_object_mut().unwrap().remove("format");
+    let text = serde_json::to_string(&rest).unwrap().replacen('{', "{\"format\":\"cfa4.credits\",", 1);
+    std::fs::write(path, text).unwrap();
+}
+
+fn first_edit(file: &std::path::Path) -> Value {
+    let d: Value = serde_json::from_slice(&std::fs::read(file).unwrap()).unwrap();
+    d["edits"][0].clone()
+}
+
+#[test]
 fn select_takes_the_whole_credits_which_move_and_delete_as_one() {
     let mut s = demo("credits-select");
     let dir = tmp_dir("credits-select");
@@ -1507,4 +1592,97 @@ fn placed_credits_are_previewed_from_their_clip() {
     assert_eq!(marked, vec![c[0].0, c[1].0]);
     assert!(s.execute("graphics.credits.preview", json!({"clip": u64::MAX})).is_err());
     assert!(s.execute("graphics.credits.preview", json!({})).is_err());
+}
+
+#[test]
+fn edited_text_writes_back_to_the_table_and_the_csv() {
+    let mut s = demo("credits-writeback");
+    let dir = tmp_dir("credits-writeback");
+    let sheet = dir.join("credits.csv");
+    std::fs::write(&sheet, SHEET).unwrap();
+    let v = s.execute("graphics.credits.import", json!({"path": sheet})).unwrap();
+    let roll = ClipId(v["clips"][1]["clip"].as_u64().unwrap());
+    hand_edit(&mut s, roll, "Cast", "Szereplők");
+    // a line added: it cannot be one cell, so it stays on the page only
+    hand_edit(&mut s, roll, "Ann Smith\nBob Jones", "Ann Smith\nBob Jones\nCyd Park");
+
+    // first only what would change
+    let undo = s.history.undo.len();
+    let w = s.execute("graphics.credits.writeBack", json!({"clip": roll.0})).unwrap();
+    assert_eq!(w["changes"].as_array().unwrap().len(), 1, "{w}");
+    assert_eq!(w["changes"][0]["after"][0][0], "Szereplők");
+    assert_eq!((w["written"].as_array().unwrap().len(), w["unresolved"].as_array().unwrap().len()), (1, 1), "{w}");
+    assert_eq!(s.history.undo.len(), undo, "a preview changes nothing");
+    assert_eq!(std::fs::read_to_string(&sheet).unwrap(), SHEET);
+
+    // accepted, into the CSV too: one undo step, the page keeps the text, the other edit stays
+    let r = s.execute("graphics.credits.writeBack", json!({"clip": roll.0, "accept": "all", "toSource": true})).unwrap();
+    assert_eq!((r["accepted"].as_u64(), r["file"].as_str()), (Some(1), sheet.to_str()), "{r}");
+    assert_eq!(s.history.undo.len(), undo + 1);
+    let csv = std::fs::read_to_string(&sheet).unwrap();
+    assert!(csv.contains("Szereplők,Ann Smith") && !csv.contains("Cast,"), "{csv}");
+    let pages = group_pages(&s, r["group"].as_u64().unwrap());
+    let t = texts(&s, pages[1].id);
+    assert!(t.contains(&"Szereplők".to_string()) && t.contains(&"Ann Smith\nBob Jones\nCyd Park".to_string()), "{t:?}");
+    // the refresh finds nothing to change, and only the edit that could not be written is left
+    let d = s.execute("graphics.credits.diff", json!({"clip": pages[1].id.0})).unwrap();
+    assert_eq!(d["changes"].as_array().unwrap().len(), 0, "{d}");
+    assert_eq!(d["manual"].as_array().unwrap().len(), 1, "{d}");
+
+    // the spreadsheet changed meanwhile: it is not written over
+    hand_edit(&mut s, pages[1].id, "Szereplők", "Cast");
+    std::fs::write(&sheet, csv.replace("Jordan Lee", "Jordan Lee-Park")).unwrap();
+    assert!(s.execute("graphics.credits.writeBack", json!({"clip": pages[1].id.0, "accept": "all", "toSource": true})).is_err());
+    assert!(std::fs::read_to_string(&sheet).unwrap().contains("Jordan Lee-Park,"));
+}
+
+#[test]
+fn a_spreadsheet_that_is_not_csv_gets_a_new_csv_beside_it() {
+    let mut s = demo("credits-writeback-tsv");
+    let dir = tmp_dir("credits-writeback-tsv");
+    let sheet = dir.join("credits.tsv");
+    let tsv = SHEET.replace(',', "\t");
+    std::fs::write(&sheet, &tsv).unwrap();
+    let v = s.execute("graphics.credits.import", json!({"path": sheet})).unwrap();
+    let roll = ClipId(v["clips"][1]["clip"].as_u64().unwrap());
+    hand_edit(&mut s, roll, "Cast", "Szereplők");
+    let r = s.execute("graphics.credits.writeBack", json!({"clip": roll.0, "accept": [0], "toSource": true})).unwrap();
+    let file = dir.join("credits-cfa4.csv");
+    assert_eq!(r["file"].as_str(), file.to_str(), "{r}");
+    assert_eq!(std::fs::read_to_string(&sheet).unwrap(), tsv, "the original is not written over");
+    assert!(std::fs::read_to_string(&file).unwrap().contains("Szereplők,Ann Smith"));
+    // the credits now refresh from the new CSV, which has nothing new
+    let pages = group_pages(&s, r["group"].as_u64().unwrap());
+    let d = s.execute("graphics.credits.diff", json!({"clip": pages[1].id.0})).unwrap();
+    assert_eq!((d["changes"].as_array().unwrap().len(), d["source"].as_str()), (0, file.to_str()), "{d}");
+    // the table only (no file): the document changes, the CSV stays as it is
+    hand_edit(&mut s, pages[1].id, "Szereplők", "Cast");
+    let r = s.execute("graphics.credits.writeBack", json!({"clip": pages[1].id.0, "accept": "all"})).unwrap();
+    assert_eq!((r["accepted"].as_u64(), r["file"].is_null()), (Some(1), true), "{r}");
+    assert!(std::fs::read_to_string(&file).unwrap().contains("Szereplők,"));
+    assert!(s.execute("graphics.credits.writeBack", json!({"clip": pages[1].id.0, "accept": 7})).is_err());
+}
+
+#[test]
+fn placed_credits_saved_elsewhere_keep_their_pictures() {
+    // F10-C23c: Edit in CFA4 Credits saves placed credits where the user says; the pictures
+    // next to the spreadsheet must still be found when the file comes back
+    let mut s = demo("credits-elsewhere");
+    let dir = tmp_dir("credits-elsewhere");
+    let (sheets, out) = (dir.join("sheets"), dir.join("out"));
+    std::fs::create_dir_all(&sheets).unwrap();
+    std::fs::create_dir_all(&out).unwrap();
+    image::RgbaImage::from_pixel(40, 20, image::Rgba([1, 2, 3, 255])).save(sheets.join("logo.png")).unwrap();
+    let sheet = sheets.join("credits.csv");
+    std::fs::write(&sheet, "Body\n{{Pic logo.png}}\nAnna\n").unwrap();
+    let v = s.execute("graphics.credits.import", json!({"path": sheet})).unwrap();
+    assert_eq!(v["clips"][0]["pictures"].as_array().unwrap().len(), 1, "{v}");
+    let file = out.join("film.cfa4credits");
+    s.execute("graphics.credits.save", json!({"to": file, "clip": v["clips"][0]["clip"]})).unwrap();
+    let mut n = demo("credits-elsewhere-new");
+    let w = n.execute("graphics.credits.import", json!({"path": file})).unwrap();
+    assert_eq!(w["clips"][0]["pictures"].as_array().unwrap().len(), 1, "the picture is found: {w}");
+    let d: Value = serde_json::from_slice(&std::fs::read(&file).unwrap()).unwrap();
+    let pinned = std::fs::canonicalize(d["pictureDir"].as_str().unwrap()).unwrap();
+    assert_eq!(pinned, std::fs::canonicalize(&sheets).unwrap());
 }

@@ -162,11 +162,21 @@ pub fn video_segments(project: &Project, seq_id: ItemId) -> Vec<Segment> {
         h.json(&(fb - fa));
         let mut clips = Vec::new();
         let mut absolute = false;
+        // a particle sprite track is read even when the track is switched off
+        for track in sprite_tracks(&layers).into_iter().filter_map(|i| seq.video_tracks.get(i)) {
+            match track.item_at(t) {
+                Some(it) => hash_item(&mut h, project, it, t, TrackKind::Video, 0),
+                None => h.json(&"none"),
+            }
+        }
         for l in &layers {
             match l {
                 Layer::Item(ti, it) => {
                     h.json(&("item", ti));
                     hash_item(&mut h, project, it, t, TrackKind::Video, 0);
+                    for p in seq.parent_chain(it) {
+                        hash_item(&mut h, project, p, t, TrackKind::Video, 0);
+                    }
                     absolute |= prints_time(it);
                     clips.push(it.id);
                 }
@@ -181,6 +191,9 @@ pub fn video_segments(project: &Project, seq_id: ItemId) -> Vec<Segment> {
                         match side {
                             Some(it) => {
                                 hash_item(&mut h, project, it, t, TrackKind::Video, 0);
+                                for p in seq.parent_chain(it) {
+                                    hash_item(&mut h, project, p, t, TrackKind::Video, 0);
+                                }
                                 absolute |= prints_time(it);
                                 clips.push(it.id);
                             }
@@ -294,6 +307,22 @@ pub fn audio_segments(project: &Project, seq_id: ItemId) -> Vec<AudioSegment> {
         }
     }
     out
+}
+
+/// The video tracks the particle effects of these layers take their sprites from.
+fn sprite_tracks(layers: &[Layer<'_>]) -> Vec<usize> {
+    let items = layers.iter().flat_map(|l| match l {
+        Layer::Item(_, it) => vec![*it],
+        Layer::Transition(_, _, a, b) => [*a, *b].into_iter().flatten().collect(),
+    });
+    items
+        .flat_map(|it| it.effects.iter())
+        .filter(|e| e.enabled && e.effect == "particles")
+        .filter_map(|e| match e.param("sprite_source").map(|p| &p.value) {
+            Some(cfa4_project::ParamValue::Choice(n)) => (*n as usize).checked_sub(1),
+            _ => None,
+        })
+        .collect()
 }
 
 fn prints_time(it: &TrackItem) -> bool {
@@ -421,6 +450,7 @@ pub fn effect_cost_ms(id: &str) -> f64 {
         | "warp_stabilizer"
         | "auto_reframe"
         | "echo"
+        | "paint"
         | "slit_scan"
         | "time_displacement"
         | "temporal_denoise"
@@ -534,7 +564,13 @@ fn estimate_cost(project: &Project, seq: &Sequence, layers: &[Layer<'_>]) -> f64
 /// A single clip that plays natively: no standard effects, untouched fixed effects, normal speed,
 /// source frame size and rate equal to the sequence's.
 fn native(project: &Project, seq: &Sequence, it: &TrackItem) -> bool {
-    if it.has_standard_effects() || it.has_modified_intrinsics() || (it.speed - 1.0).abs() > 1e-9 || it.reverse || it.frame_hold.is_some() {
+    if it.has_standard_effects()
+        || it.has_modified_intrinsics()
+        || (it.speed - 1.0).abs() > 1e-9
+        || it.reverse
+        || it.frame_hold.is_some()
+        || it.parent.is_some()
+    {
         return false;
     }
     match project.item(it.item).map(|p| &p.kind) {

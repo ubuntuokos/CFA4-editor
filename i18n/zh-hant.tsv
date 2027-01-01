@@ -109,6 +109,30 @@
 	Clear Selected Marker	清除所選標記
 	Clip	剪輯
 	Cloner…	複製器…
+	Aligned	對齊
+	Clear All Strokes	清除所有筆觸
+	Clone source: {x}, {y}	仿製來源：{x}, {y}
+	Ctrl+click on the picture to set the clone source.	按住 Ctrl 點選畫面以設定仿製來源。
+	Delete Stroke	刪除筆觸
+	Erase	橡皮擦
+	Flow	流量
+	Hardness	硬度
+	Mirror source	鏡像來源
+	No clone source: Ctrl+click on the picture.	沒有仿製來源：請按住 Ctrl 點選畫面。
+	Opacity follows pressure	不透明度隨壓力變化
+	Paint on monitor	在監看器上繪製
+	Paint this frame only	僅在此影格上繪製
+	Sample earlier strokes	同時取樣先前的筆觸
+	Show source under the pointer	在指標下顯示來源
+	Size follows pressure	大小隨壓力變化
+	Source frame offset	來源影格位移
+	Source rotation	來源旋轉
+	Source scale	來源縮放
+	Spacing	間距
+	Stroke {n}: {tool}	筆觸 {n}：{tool}
+	Strokes	筆觸
+	The source is outside the picture: nothing is painted here.	來源位於畫面之外：此處不會繪製任何內容。
+	Tool	工具
 	Close All Other Projects	關閉其他所有專案
 	Close All Projects	關閉所有專案
 	Close Gap	閉合間隙
@@ -842,6 +866,7 @@
 	Pinned Edges	固定邊
 	Point Text	點文字
 	Polygon Sides	多邊形邊數
+	Trim Path	修剪路徑
 	Postroll	後滾
 	Preroll	前滾
 	Responsive Design - Position	回應式設計 - 位置
@@ -1265,6 +1290,7 @@
 	Show Event Indicator	顯示事件指示器
 	Show Home	顯示主頁
 	Show Mask Tracker Preview	顯示遮罩跟蹤器預覽
+	Desktop notifications for long work and decisions	長時間工作與待決事項的桌面通知
 	Show Open Dialog	顯示開啟對話方塊
 	Show Project Load Error Dialog	顯示專案載入錯誤對話方塊
 	Show Rich Tool Tips	顯示豐富工具提示
@@ -6441,77 +6467,75 @@ export.summary	Low	低
 	Spectrogram	頻譜圖
 	No audio to show	沒有可顯示的音訊
 	Sequence mix	序列混音
-	Create project	Create project
+	Create project	建立專案
 	Creative Projects	Creative Projects
 	Creative Skill Library	Creative Skill Library
 	Intelligent Canvas	Intelligent Canvas
-	Approve project	Approve project
-	Cancel execution	Cancel execution
-	Kill Switch	Kill Switch
-	No creative project yet.	No creative project yet.
-	Project id	Project id
-	Project id and title are required.	Project id and title are required.
-	Waiting for approval	Waiting for approval
-	Waiting for approval: {ids}	Waiting for approval: {ids}
-	Active step: {id}	Active step: {id}
-	{title} · {state} · runtime {runtime}	{title} · {state} · runtime {runtime}
-	Manual	Manual
-	Hybrid	Hybrid
-	Proposal	Proposal
-	No canvas yet.	No canvas yet.
-	New payload	New payload
-	Preview impact	Preview impact
-	Apply to selected object	Apply to selected object
-	Restore version	Restore version
-	Impact preview	Impact preview
-	Impact: {n} objects	Impact: {n} objects
-	{n} canvas objects	{n} canvas objects
-	No skills yet.	No skills yet.
-	Skill id	Skill id
-	Skill name	Skill name
-	Import skill	Import skill
-	Review selected	Review selected
-	Make available	Make available
-	Skill id and name are required.	Skill id and name are required.
-	{n} skill versions, {blocked} blocked	{n} skill versions, {blocked} blocked
-	Model recommendation	Model recommendation
-	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.
-	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.
-	Create Creative Project	Create Creative Project
-	List Creative Projects	List Creative Projects
-	Load Creative Project	Load Creative Project
-	Creative Project State	Creative Project State
-	Change Creative Project State	Change Creative Project State
-	Approve Creative Project	Approve Creative Project
-	Creative Project Snapshot	Creative Project Snapshot
+	Approve project	核准專案
+	Cancel execution	取消執行
+	Kill Switch	緊急停止
+	No creative project yet.	尚無創作專案。
+	Project id	專案 ID
+	Project id and title are required.	必須填寫專案 ID 和標題。
+	Waiting for approval	等待核准
+	Waiting for approval: {ids}	等待核准：{ids}
+	Active step: {id}	目前步驟：{id}
+	{title} · {state} · runtime {runtime}	{title} · {state} · 執行環境 {runtime}
+	Manual	手動
+	Hybrid	混合
+	Proposal	提案
+	No canvas yet.	尚無畫布。
+	New payload	新內容
+	Preview impact	預覽影響
+	Apply to selected object	套用至所選物件
+	Restore version	還原版本
+	Impact preview	影響預覽
+	Impact: {n} objects	影響：{n} 個物件
+	{n} canvas objects	{n} 個畫布物件
+	No skills yet.	尚無技能。
+	Skill id	技能 ID
+	Skill name	技能名稱
+	Import skill	匯入技能
+	Review selected	審查所選
+	Make available	啟用
+	Skill id and name are required.	必須填寫技能 ID 和名稱。
+	{n} skill versions, {blocked} blocked	{n} 個技能版本，{blocked} 個已封鎖
+	Model recommendation	模型推薦
+	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.	CFA4 不散布模型。每次下載都由你自行啟動。是否接受模型授權只由你決定。沒有模型也能繼續手動剪輯。
+	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.	功能：{function}。硬體：{hardware}。來源：{source}。授權：{license}。
+	Create Creative Project	建立創作專案
+	List Creative Projects	列出創作專案
+	Load Creative Project	載入創作專案
+	Creative Project State	創作專案狀態
+	Change Creative Project State	變更創作專案狀態
+	Approve Creative Project	核准創作專案
+	Creative Project Snapshot	創作專案快照
 	Add Creative Workflow Step	Add Creative Workflow Step
-	Creative Workflow State	Creative Workflow State
-	Start Creative Execution	Start Creative Execution
-	Pause Creative Execution	Pause Creative Execution
-	Resume Creative Execution	Resume Creative Execution
-	Cancel Creative Execution	Cancel Creative Execution
-	Start Creative Step	Start Creative Step
-	Complete Creative Step	Complete Creative Step
-	Creative Kill Switch	Creative Kill Switch
+	Creative Workflow State	創作工作流程狀態
+	Start Creative Execution	開始創作執行
+	Pause Creative Execution	暫停創作執行
+	Resume Creative Execution	繼續創作執行
+	Cancel Creative Execution	取消創作執行
+	Start Creative Step	開始創作步驟
+	Complete Creative Step	完成創作步驟
+	Creative Kill Switch	創作緊急停止
 	Submit Creative Proposal	Submit Creative Proposal
-	List Creative Proposals	List Creative Proposals
-	Approve Creative Proposal	Approve Creative Proposal
+	List Creative Proposals	列出創作提案
+	Approve Creative Proposal	核准創作提案
 	Import Creative Skill	Import Creative Skill
-	Review Creative Skill	Review Creative Skill
-	Make Creative Skill Available	Make Creative Skill Available
-	Run Creative Skill	Run Creative Skill
-	List Creative Skills	List Creative Skills
-	Creative Canvas State	Creative Canvas State
-	Insert Canvas Object	Insert Canvas Object
-	Link Canvas Objects	Link Canvas Objects
-	Preview Canvas Impact	Preview Canvas Impact
-	Apply Canvas Change	Apply Canvas Change
+	Review Creative Skill	審查創作技能
+	Make Creative Skill Available	啟用創作技能
+	Run Creative Skill	執行創作技能
+	List Creative Skills	列出創作技能
+	Creative Canvas State	創作畫布狀態
+	Insert Canvas Object	插入畫布物件
+	Link Canvas Objects	連結畫布物件
+	Preview Canvas Impact	預覽畫布影響
+	Apply Canvas Change	套用畫布變更
 	Apply Critical Canvas Change	Apply Critical Canvas Change
-	Undo Canvas Change	Undo Canvas Change
-	Restore Canvas Version	Restore Canvas Version
-	Recommend Creative Model	Recommend Creative Model
-	Download Creative Model	Download Creative Model
-	Accept Creative Model License	Accept Creative Model License
+	Undo Canvas Change	復原畫布變更
+	Restore Canvas Version	還原畫布版本
+	Recommend Creative Model	推薦創作模型
 	AI	人工智慧
 	Kind	種類
 	Object	物件
@@ -6527,6 +6551,14 @@ export.summary	Low	低
 	No changes	無變更
 	The project changed; this plan was not applied.	專案已變更；此計畫未套用。
 	H.266 (VVC)	H.266 (VVC)
+	Device choice	裝置選擇
+	Preview and compositing	預覽與合成
+	CPU only	僅 CPU
+	Allow vendor-specific backends (such as NVIDIA's decoder)	允許特定廠商的後端（如 NVIDIA 解碼器）
+	Reset to Automatic	還原為自動
+	A change applies after CFA4 restarts.	變更將在重新啟動 CFA4 後生效。
+	The saved choices cannot be used: {warning}	已儲存的選擇無法使用：{warning}
+	The choice was not saved: {error}	未能儲存該選擇：{error}
 	Add 3D Light	新增 3D 燈光
 	Add 3D Scene Node	新增 3D 場景節點
 	Add Virtual Camera	新增虛擬攝影機
@@ -6699,6 +6731,12 @@ export.summary	Low	低
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}：時脈漂移 {ppm} ppm，{minutes} 分鐘內 {ms} 毫秒
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}：漂移不固定（約 {times} 秒處），因此不會自動校正
 	Analyzing audio…	正在分析音訊…
+	unknown	未知
+	Free memory {free}, reserved {reserved}	可用記憶體 {free}，已保留 {reserved}
+	Processors reserved {reserved} of {budget}	已保留處理器 {reserved}/{budget}
+	{gpu}: free VRAM {free}, reserved {reserved}	{gpu}：可用顯示記憶體 {free}，已保留 {reserved}
+	Waiting for your decision	等待您的決定
+	External request: {who}	外部要求：{who}
 	Insert the selected words at the playhead	在播放指示器插入所選文字
 	Overwrite with the selected words at the playhead	在播放指示器以所選文字覆寫
 	Show Source Transcript (Shift+Z)	顯示來源文字稿（Shift+Z）
@@ -6720,6 +6758,10 @@ export.summary	Low	低
 	Track plane forward and apply	向前追蹤平面並套用
 	Tracking {done}/{total}	正在追蹤 {done}/{total}
 	Plane applied	已套用平面
+# CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
+	Detected by the kernel	核心偵測到
+	Kernel driver	核心驅動程式
+	Reported by the hardware, not measured.	由硬體回報，未經實測。
 	External source: {summary}	外部來源：{summary}
 	{provider}, revision {revision}, {file}	{provider}，修訂版 {revision}，{file}
 	{provider}, revision {revision}	{provider}，修訂版 {revision}
@@ -6960,9 +7002,6 @@ export.summary	Low	低
 	The levels must ascend.	準位必須遞增。
 	The monitoring LUT is no longer in the project.	監看 LUT 已不在專案中。
 # CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
-	Detected by the kernel	核心偵測到
-	Kernel driver	核心驅動程式
-	Reported by the hardware, not measured.	由硬體回報，未經實測。
 	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	已加密的 Interop 合成，其字幕為明文，因為 Interop 字幕無法加密（ISDCF Doc 14）
 	Note on Picture	在畫面上加註記
 	Click or drag on the Program monitor	在節目監視器上按一下或拖曳
@@ -6993,6 +7032,15 @@ export.summary	Low	低
 	Check error	檢查錯誤
 	The report was saved.	報告已儲存。
 	Bank {bank} of {banks}	第 {bank} 組，共 {banks} 組
+	Show the timecode on the device display	在裝置顯示器上顯示時間碼
+	This profile does not say how to show a timecode, so the switch has no effect.	此設定檔未說明如何顯示時間碼，因此該開關沒有作用。
+	The template must start with F0, end with F7 and contain exactly one TC marker.	範本必須以 F0 開頭、以 F7 結尾，且恰好包含一個 TC 標記。
+	Digits	數字
+	OSC remote control	OSC 遠端控制
+	Allow other computers	允許其他電腦
+	Allowed senders (one IP address per line)	允許的傳送方(每行一個 IP 位址)
+	Other computers can control CFA4 only from the addresses listed here. Leave it off unless you trust your network.	其他電腦只能從此處列出的位址控制 CFA4。如果不信任你的網路,請保持關閉。
+	OSC on {address}: {messages} messages, {rejected} rejected, {malformed} malformed	{address} 上的 OSC:{messages} 則訊息,{rejected} 則被拒絕,{malformed} 則已損毀
 	This codec cannot go into the chosen container.	此編解碼器無法放入所選容器。
 	This container is not supported for copying.	此容器不支援複製。
 	This cut point cannot be copied without re-encoding.	此剪輯點無法在不重新編碼的情況下複製。
@@ -7028,3 +7076,620 @@ export.summary	Low	低
 	Get Camera	取得相機
 	Set Camera	設定相機
 	Delete Camera	刪除相機
+	Stopped with the engine	已隨引擎一起停止
+	No finished tasks yet.	尚無已結束的工作。
+	{n} unreadable records left out	已略過 {n} 筆無法讀取的紀錄
+	Low priority	低優先順序
+	High priority	高優先順序
+	Move earlier in the queue	在佇列中前移
+	Move later in the queue	在佇列中後移
+# CFA4-DIGITAL-DRAWING-001 D2: live pen test
+	Draw here with the pen to test it.	請用筆在此處書寫以進行測試。
+	Copy the report	複製報告
+# CFA4-DIGITAL-DRAWING-001 D6: manual setup guide
+	Manual setup. CFA4 runs none of these commands.	手動設定。CFA4 不會執行其中任何指令。
+	Install preview (not run)	安裝預覽（不會執行）
+	Undo preview (not run)	還原預覽（不會執行）
+	Ticked attributes are removed.	勾選的屬性會被移除。
+	Three-Way Color Corrector	三向色彩校正器
+	Tonal Range	色調範圍
+	Shadow Hue	陰影：色相
+	Shadow Balance	陰影：平衡
+	Shadow Level	陰影：位準
+	Shadow Softness	陰影：柔和度
+	Midtone Hue	中間調：色相
+	Midtone Balance	中間調：平衡
+	Midtone Level	中間調：位準
+	Highlight Hue	亮部：色相
+	Highlight Balance	亮部：平衡
+	Highlight Level	亮部：位準
+	Highlight Softness	亮部：柔和度
+	Maintain Audio Pitch	維持音訊音高
+	Humanoid profile	人形設定檔
+	Profile:	設定檔：
+	Technical animation check, not a medical or biomechanical assessment.	這是動畫技術檢查，並非醫學或生物力學評估。
+	Facing:	正面朝向：
+	Left/right length difference (%):	左右長度差異（%）：
+	Ignored bend (degrees):	忽略的彎曲（度）：
+	Bone roles:	骨骼角色：
+	RP 2046-2 Protected Aspect Ratios	RP 2046-2 受保護的長寬比
+	Paint	繪畫
+	Add Paint Stroke	新增筆畫
+	Remove Paint Stroke	移除筆畫
+	Change Paint Stroke	變更筆畫
+	Clear Paint Strokes	清除所有筆畫
+	List Paint Strokes	列出筆畫
+	Camera controls…	攝影機控制…
+	Camera controls	攝影機控制
+	Reset to Defaults	還原預設值
+	Restore when the camera is reconnected	攝影機重新連接時還原
+	This camera has no controls.	此攝影機沒有可控制項目。
+	No camera found.	找不到攝影機。
+	Remove the camera profile {name}?	要移除攝影機設定檔 {name} 嗎？
+	Some values were not applied:	部分值未套用：
+	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	系統回報的攝影機與擷取卡，以及已連接的攝影機記憶卡。CFA4 在此不錄製任何內容。
+	Build Explainer Video	建立解說影片
+	Update Explainer Video	更新解說影片
+	Cancel Explainer Video	取消解說影片
+	Explainer Build	建立解說影片
+	Explainer Update	更新解說影片
+	Explainer Script	解說影片腳本
+	Update	更新
+	Build	建立
+	Explainer video scenes: {count}	解說影片場景數：{count}
+	Caption styles	字幕樣式
+	Line spacing	行距
+	Margin	邊距
+	Outline	輪廓
+	Database setup	資料庫設定
+	Don't ask again	不再詢問
+	Install and set up	安裝並設定
+	Not now	暫不
+	Set up	設定
+	The task queue and the AI features need a PostgreSQL database, which is not installed on this computer. Editing, playback and saving work without it.	工作佇列和 AI 功能需要 PostgreSQL 資料庫，但這台電腦尚未安裝。沒有它，剪輯、播放和儲存仍可正常使用。
+	The task queue and the AI features need the CFA4 database cluster, which is not set up for you yet. Editing, playback and saving work without it.	工作佇列和 AI 功能需要 CFA4 資料庫叢集，但尚未為您設定。沒有它，剪輯、播放和儲存仍可正常使用。
+	These commands run as administrator, only after you approve this plan and enter your password:	這些指令以管理員身分執行，只有在您核准此計畫並輸入密碼之後才會執行：
+	PostgreSQL older than 18 is installed. CFA4 does not change or upgrade it, so the task queue and the AI features stay off. Editing is not affected.	已安裝低於 18 版的 PostgreSQL。CFA4 不會變更或升級它，因此工作佇列和 AI 功能維持關閉。剪輯不受影響。
+	This caption track was changed by someone else after you loaded it. Your change was not applied.	載入後，此字幕軌已被其他人變更。您的變更未被套用。
+	Camera control is not available in this package.	此套件無法使用攝影機控制。
+# CFA4-CREATIVE-AI-WORKFLOW-001: studios
+	The studio {name} could not be loaded: {error}	無法載入工作室 {name}：{error}
+	Audio Input	音訊輸入
+	Audio Output	音訊輸出
+# DCP validation: the KDM rules (CFA4-DCP-VALIDATION-001 20, DCP-32)
+	The KDM is well-formed and names a composition, a validity window and keys (ST 430-1 section 6.3)	KDM 格式正確，並指明了合成、有效期與金鑰 (ST 430-1 節 6.3)
+	The KDM signature verifies and covers both authenticated parts (ST 430-1 section 8, ST 430-3)	KDM 簽章驗證通過，並涵蓋兩個經過認證的部分 (ST 430-1 節 8, ST 430-3)
+	The KDM validity window contains the time of the check (ST 430-1 sections 6.3.7 and 6.3.8)	KDM 有效期包含檢查時刻 (ST 430-1 節 6.3.7 和 6.3.8)
+	The KDM is for a composition of the package (ST 430-1 section 6.3.3)	KDM 用於套件中的某個合成 (ST 430-1 節 6.3.3)
+	The KDM has a key for every encrypted track file of its composition (ST 430-1 section 6.3.9)	KDM 為其合成中的每個加密軌道檔案提供了金鑰 (ST 430-1 節 6.3.9)
+	The KDM recipient is the given target certificate (ST 430-1 section 6.3.2)	KDM 的接收方是給定的目標裝置憑證 (ST 430-1 節 6.3.2)
+	The KDM has no key its composition does not use (ST 430-1 section 6.3.9)	KDM 中沒有其合成未使用的金鑰 (ST 430-1 節 6.3.9)
+	KDM Delivery	KDM 交付
+	Layers are blended in linear light, so soft edges and half-transparent layers can differ from the drawing program. Import merged to match the file exactly.	圖層在線性光中混合，因此柔邊與半透明圖層可能與繪圖程式中的效果不同。若要與檔案完全一致，請以合併方式匯入。
+	The file stores no merged picture: it was built from the layers.	檔案未儲存合併影像：已由圖層產生。
+	16 bits per channel were reduced to 8.	每色版 16 位元已降為 8 位元。
+	Text came in as pixels and cannot be edited.	文字以像素形式匯入，無法編輯。
+	A smart object came in as its stored pixels.	智慧型物件以其儲存的像素匯入。
+	Layer effects were left out.	圖層效果已略過。
+	A vector mask was left out.	向量遮色片已略過。
+	An adjustment or fill layer was left out.	調整圖層或填色圖層已略過。
+	Layer data that is not understood was skipped.	無法辨識的圖層資料已跳過。
+	A clipping mask was applied to the layer's transparency; moving the layer moves it away from its base.	剪裁遮色片已套用至圖層透明度；移動圖層會使其脫離基底。
+	Clipping to a group is not supported: the layer was imported unclipped.	不支援剪裁至群組：該圖層未經剪裁即匯入。
+	The svg:plus mode was imported as Linear Dodge (Add), which only approximates it.	svg:plus 模式已按 Linear Dodge (Add) 匯入，僅為近似。
+	The blend mode is not supported and was imported as Normal.	不支援此混合模式，已按 Normal 匯入。
+	A pass-through group with less than full opacity can look different.	不透明度低於 100% 的穿透群組外觀可能不同。
+	An empty layer was left out.	空白圖層已略過。
+	Music Score	音樂總譜
+	New Score	新增總譜
+	Add Track	加入軌道
+	Remove Track	移除軌道
+	Piano Roll	鋼琴捲簾
+	Sheet Music	五線譜
+	Quantize	量化
+	Transpose Up	向上移調
+	Transpose Down	向下移調
+	This sequence has no score.	此序列沒有總譜。
+	MIDI and MusicXML files	MIDI 和 MusicXML 檔案
+	Use for AI tasks	用於 AI 工作
+	This card drives the display, so a large AI task can make it stutter.	此顯示卡正在驅動顯示器,大型 AI 工作可能造成畫面停頓。
+	CFA4 cannot tell whether this card drives a display, so it is treated as if it did.	CFA4 無法判斷此顯示卡是否驅動顯示器,因此視為有驅動。
+	CFA4 cannot read this card’s memory size or address, so it cannot be set for AI tasks.	CFA4 無法讀取此顯示卡的記憶體大小或位址,因此無法將其設定用於 AI 工作。
+	CFA4 lists the GPUs and NPUs the system reports and changes nothing on the system; “Use for AI tasks” is a setting of CFA4 only. Every job also runs on the CPU when no accelerator can take it.	CFA4 列出系統回報的 GPU 和 NPU,不對系統做任何變更;「用於 AI 工作」僅是 CFA4 自身的設定。當沒有加速器能接手時,每項工作也會在 CPU 上執行。
+	Automatic Switching…	自動切換…
+	Automatic Switching	自動切換
+	Separate microphones	獨立麥克風
+	Transcript speakers (less accurate)	逐字稿中的說話者（準確度較低）
+	Wide camera:	全景攝影機：
+	Shortest shot (s):	最短鏡頭（秒）：
+	Cut before speech (s):	說話前切換（秒）：
+	Not a microphone	不是麥克風
+	No camera	無攝影機
+	None (keep the shot)	無（維持目前鏡頭）
+	The multi-camera source has no transcript with speakers.	多機位來源沒有附說話者的逐字稿。
+	Starts on {camera}	從{camera}開始
+	No cuts: nobody speaks long enough to switch.	沒有剪接點：沒有人說話久到需要切換。
+	{n} cut(s)	{n} 個剪接點
+# AC-16 (CFA4-MAGNITUDE-RUNTIME-ADOPTION-001): translated runtime error sentences
+	The local inference runtime is not installed.	本機推論執行階段尚未安裝。
+	The local inference runtime is not running. Turn it on first.	本機推論執行階段未在執行。請先將其開啟。
+	Confirm the expert-use warning first.	請先確認專家使用警告。
+	The inference engine did not answer or has stopped. Turn the runtime off and on again.	推論引擎沒有回應或已停止。請先關閉再重新開啟執行階段。
+	The runtime does not support this model or this engine version.	執行階段不支援此模型或此版本的引擎。
+	The model files are missing or have changed. Check the model in the Model Manager.	模型檔案遺失或已變更。請在模型管理員中檢查該模型。
+	The license of this model has not been accepted yet. Accept it in the Model Manager.	尚未接受此模型的授權條款。請在模型管理員中接受。
+	There is not enough memory, or the device is busy or unavailable. Try again later or choose a smaller model.	記憶體不足，或裝置忙碌或無法使用。請稍後再試，或選擇較小的模型。
+	The security policy refused the request.	安全性原則拒絕了該要求。
+	The runtime could not complete the request. The details are in the diagnostics export.	執行階段無法完成該要求。詳細資料見診斷匯出。
+	Arrow	箭頭
+	Straight	直線
+	Elbow	折線
+	Line Width	線寬
+	Start Cap	起點樣式
+	End Cap	終點樣式
+	Route	路徑走向
+	New Arrow	新增箭頭
+	Connect Line	連接線條
+	Disconnect Line	中斷線條連接
+# CFA4-HUMANIZER-001
+	Accept	接受
+	Added: {kind} “{value}”	新增了：{kind}「{value}」
+	Check rewrite	檢查改寫
+	Formal and informal address are mixed	敬稱與非敬稱混用
+	Humanizer	文字潤飾擬人化
+	Long sentences: {words} words on average	長句：平均 {words} 個詞
+	Missing or changed: {kind} “{value}”	缺少或已變更：{kind}「{value}」
+	No style hints	沒有文風提示
+	Nothing protected changed	受保護內容未變動
+	Number	數字
+	Original	原文
+	Pasted text	貼上的文字
+	Protected content	受保護內容
+	Quotation	引文
+	Rewrite	改寫
+	Rewrite applied	已套用改寫
+	Stock phrase: “{phrase}”	套語：「{phrase}」
+	Style hints	文風提示
+	Term	術語
+	Text to Speech script	文字轉語音腳本
+	Tidy up	整理
+	{count} sentences start with “{word}”	有 {count} 個句子以「{word}」開頭
+	Blocked: not permitted	已封鎖：不允許
+	Blocked: worker missing	已封鎖：缺少工作程序
+	Compress	壓縮
+	Compression job {job} started	壓縮工作 {job} 已開始
+	GPU features, comma separated	GPU 功能（以逗號分隔）
+	Manifest file	清單檔案
+	Missing GPU features: {features}	缺少的 GPU 功能：{features}
+	Not valid: {count} problems	無效：{count} 個問題
+	Other	其他
+	Scratch directory	暫存資料夾
+	Source files, comma separated	來源檔案（以逗號分隔）
+	Store directory	儲存資料夾
+	Supported	支援
+	Supported with limitations	有限支援
+	Template manifest	範本清單
+	Texture Compression…	紋理壓縮…
+	Valid: {files} files checked	有效：已檢查 {files} 個檔案
+	H.266/VVC software encoding (VVenC)	H.266/VVC 軟體編碼 (VVenC)
+	Import notes	匯入說明
+	Export notes	匯出說明
+	Caption files	字幕檔案
+	No camera parallax: using the Subspace Warp	沒有攝影機視差：使用 Subspace Warp
+	No camera pose found: using the Subspace Warp	找不到攝影機姿態：使用 Subspace Warp
+	Shows the 3-D Camera effect that was rendered last.	顯示最近一次算繪的 3D 攝影機效果。
+	Do not change	不變更
+# CFA4-DCP-VALIDATION-001 DCP-33 (KDM in the Qt panel)
+	KDM…	KDM…
+	Target certificate…	目標憑證…
+	Choose the KDM files	選擇 KDM 檔案
+	KDM files (*.xml);;All files (*)	KDM 檔案 (*.xml);;所有檔案 (*)
+	Choose the target device certificate	選擇目標裝置憑證
+	Certificates (*.pem *.crt *.cer *.der);;All files (*)	憑證 (*.pem *.crt *.cer *.der);;所有檔案 (*)
+	No KDM selected	未選擇 KDM
+	KDM files: {n}	KDM 檔案：{n}
+	Target certificate: {name}	目標憑證：{name}
+	KDM checks	KDM 檢查
+	All KDMs	所有 KDM
+	Choose Instrument…	樂器…
+	Built-in synthesizer	內建合成器
+	Preset number	預設編號
+	Render Audio…	算繪音訊…
+	Export PDF…	匯出 PDF…
+	Instrument files	樂器檔案
+	Find Plugins	尋找外掛程式
+	Load Preset…	載入預設…
+	Looking for plugins…	正在尋找外掛程式…
+	No instrument plugin found.	找不到樂器外掛程式。
+	Choose a plugin…	選擇外掛程式…
+	Preset files	預設檔案
+	PDF saved: {path}	PDF 已儲存：{path}
+	Could not write the PDF file.	無法寫入 PDF 檔案。
+	Time (s)	時間（秒）
+	Musical Note	音符
+	Key Velocity	按鍵力度
+	Controller	控制器
+	Pitch Bend	彎音
+	Aftertouch	觸後
+	Controller number	控制器編號
+	Delete Event	刪除事件
+	Humanize	人性化
+	Event List	事件清單
+	Record MIDI	錄製 MIDI
+	Stop Recording	停止錄製
+	Bar number	小節編號
+	Beat number	拍子編號
+	Add at Playhead	在播放磁頭處新增
+	Move to Playhead	移到播放磁頭處
+	Remove Hit Point	移除同步點
+	Align Tempo	對齊速度
+	Bar {bar}, beat {beat}: {seconds} s	第 {bar} 小節第 {beat} 拍：{seconds} 秒
+	Explainers	解說
+	Explainer – Process	解說 – 流程
+	Explainer – Comparison	解說 – 比較
+	Explainer – Timeline	解說 – 時間軸
+	Explainer – Big Number	解說 – 大數字
+	Explainer – List	解說 – 清單
+	Explainer – Architecture	解說 – 架構
+	Three to six steps joined by arrows.	以箭頭連接的三到六個步驟。
+	Two sides with a heading and three points each.	兩側各有一個標題和三個重點。
+	Up to five dated events down a line.	沿線排列的最多五個附日期事件。
+	A large figure with a heading and an explanation.	附標題與說明的大數字。
+	Up to five points that can appear one by one.	最多五個可逐一出現的重點。
+	Four boxes joined by connectors that follow them.	四個方框，以跟隨它們的連接線相連。
+	Step {n}	步驟 {n}
+	Show Step {n}	顯示步驟 {n}
+	Event {n}	事件 {n}
+	Show Event {n}	顯示事件 {n}
+	Point {n}	重點 {n}
+	Show Point {n}	顯示重點 {n}
+	Box {n}	方框 {n}
+	Show Box {n}	顯示方框 {n}
+	Left Heading	左側標題
+	Right Heading	右側標題
+	Left Point {n}	左側重點 {n}
+	Right Point {n}	右側重點 {n}
+	Number Color	數字顏色
+	Caption	說明文字
+	Import layered image	匯入分層影像
+	{name} has several layers. How should it be imported?	{name} 有多個圖層。要如何匯入？
+	As layers	作為圖層
+	Spatial Analysis	空間分析
+	Objects	物件
+	Motion and Events	動作與事件
+	Object Boxes	物件外框
+	There are no tracked objects in this project.	此專案中沒有已追蹤的物件。
+	No class	無類別
+	Zones	區域
+	Draw Zone	繪製區域
+	Draw Line	繪製線條
+	Click the corners on the Program monitor. Enter closes the zone, Esc cancels.	在節目監視器中按一下各個角點。按 Enter 封閉區域，按 Esc 取消。
+	Click the two ends on the Program monitor. Esc cancels.	在節目監視器中按一下兩個端點。按 Esc 取消。
+	Shortest stay that is listed	列出的最短停留時間
+	Enters	進入
+	Leaves	離開
+	Stays	停留
+	Crosses	越過
+	The sequence changed since this analysis. Analyze again.	此次分析後序列已變更。請重新分析。
+	Set Zone	設定區域
+	Remove Zone	移除區域
+	List Zones	列出區域
+	Set Spatial Overlay	設定空間疊加層
+	Add Zone	新增區域
+	Change Zone	變更區域
+	DVD titles	DVD標題
+	Tick the sequences to write as further titles of the DVD	勾選要作為DVD附加標題寫入的序列
+	HDR Vivid Analysis…	HDR Vivid 分析…
+	HDR Vivid Analysis	HDR Vivid 分析
+	Sidecar file:	附屬檔案:
+	Frames to average:	平均影格數:
+	An HDR picture track file and its composition signal HDR the same way (DCI HDR Addendum 1.2.2 section 7.2)	HDR畫面軌道檔案及其合成以相同方式標示HDR(DCI HDR Addendum 1.2.2,第7.2節)
+	An HDR picture keeps the edit rates, size and codestream sizes of the DCI HDR Addendum 1.2.2 (tables 2, 3 and 5)	HDR畫面遵守DCI HDR Addendum 1.2.2的幀率、尺寸和碼流大小(表2、3和5)
+	A P-HFR picture track file (ISDCF 2012) is recognised and its rates are checked; it is not written	辨識P-HFR畫面軌道檔案(ISDCF 2012)並檢查其幀率;不寫出此類檔案
+	Relations	關係
+	Trajectories	運動軌跡
+	Appears	出現
+	Disappears	消失
+	Stops	停下
+	Gets closer to	靠近
+	Stands still	靜止不動
+	Moves steadily	等速移動
+	Speeds up	加速
+	Slows down	減速
+	Turns	轉彎
+	Left of	位於其左側
+	Right of	位於其右側
+	Overlaps	重疊
+	Moves away from	遠離
+	Add Markers	加入多個標記
+	These may be the same object, hidden for a while:	這些可能是被遮住一段時間的同一物件:
+	Join Objects	合併物件
+	Motion on the picture: the movement of the camera is included.	畫面中的運動:包含攝影機的運動。
+	Too many objects to compare with each other. Analyze fewer at once.	要互相比較的物件過多。請一次分析較少的物件。
+	Analyze the tracked objects to see results here.	分析追蹤的物件後,結果會顯示在這裡。
+	Nothing was found.	找不到任何結果。
+	{shown} of {total} results	{total} 個結果中的 {shown} 個
+	Analyze Tracked Objects	分析追蹤的物件
+	Spatial Analysis Results	空間分析結果
+	Apply Spatial Findings	套用空間分析結果
+	Add Spatial Markers	加入空間標記
+# VVC-07d: the restricted codecs package in Settings ▸ Media Backends (CFA4-VVC-PLAN-001, 14.1)
+	H.266/VVC decoding (VVdeC)	H.266/VVC 解碼 (VVdeC)
+	H.266/VVC decoding (separate process)	H.266/VVC 解碼 (獨立程序)
+	The installed restricted codecs package ({extras}) does not match CFA4 ({base}). Update both together: {command}	已安裝的受限編解碼器套件 ({extras}) 與 CFA4 ({base}) 不相符。請同時更新兩者: {command}
+	Narration script	旁白稿
+	Plan delivery	規劃朗讀
+	Phrase	片語
+	Length scale	時長係數
+	Pause in milliseconds	停頓（毫秒）
+	Pronunciations, one per line: written = spoken	讀音，每行一條：書寫 = 讀法
+	Target length (seconds)	目標時長（秒）
+	Fit length	配合時長
+	Save take	儲存版本
+	Send to Text to Speech	傳送到文字轉語音
+	The length fits	時長合適
+	Tempo adjusted to the length	已依時長調整語速
+	A shorter text is needed	需要較短的文字
+	A longer text is needed	需要較長的文字
+	Length scale and pause must be numbers	時長係數和停頓必須是數字
+	{verdict}: {seconds} seconds	{verdict}：{seconds} 秒
+	Saved take {n}	版本 {n}
+	Sign language video is on channel 15 with the SLVS label, a valid block header and the Sign Language Video metadata of the composition (RDD 52 section 10.3.3 and Annex A, ISDCF Doc 13)	手語影片位於第15聲道,帶有SLVS標籤、有效的區塊標頭和合成的Sign Language Video中繼資料(RDD 52第10.3.3節和附錄A,ISDCF Doc 13)
+	3D Reconstruction	3D 重建
+	Check Dataset…	檢查資料集…
+	Choose the folder of a COLMAP dataset.	請選擇 COLMAP 資料集的資料夾。
+	Starting a reconstruction is not available yet.	目前尚無法開始重建。
+	Import Result…	匯入結果…
+	There are no reconstructions in this project.	此專案中沒有重建。
+	There is no 3D preview yet.	尚無 3D 預覽。
+	COLMAP dataset folder	COLMAP 資料集資料夾
+	Reconstruction result folder	重建結果資料夾
+	{images} images, {cameras} cameras, {points} points	{images} 張影像，{cameras} 台攝影機，{points} 個點
+	Expected time: not measured	預計時間：未測量
+	Gaussian points: {n}	高斯點：{n}
+	Files are missing	缺少檔案
+	The size of the scene is not known.	場景尺寸未知。
+	Check Reconstruction Dataset	檢查重建資料集
+	Import Reconstruction	匯入重建
+	List Reconstructions	列出重建
+# CFA4-FFMPEG-9.1-001 P7 (R15): the texts of the launcher entries, the software-centre metadata and the polkit prompt (packaging/linux/l10n_entries.py)
+	Video Editor	影片編輯器
+	Linux video editor under development	開發中的 Linux 影片編輯器
+	video;editor;film;timeline;color;grading;nle;	影片;編輯器;電影;時間軸;顏色;調色;nle;
+	short;vertical;reels;shorts;tiktok;clip;video;	短;直式;reels;shorts;tiktok;剪輯;影片;
+	video;video editor;timeline;color grading;nle;	影片;影片編輯器;時間軸;調色;nle;
+	CFA4 is a native video editor under development for Ubuntu 26.04 on AMD64 systems. It provides a timeline editing interface, local media import and export, and tools for working with picture and sound. The application is developed separately from its upstream parent, and this development build is not yet approved for general release.	CFA4 是為 AMD64 系統上的 Ubuntu 26.04 開發中的原生影片編輯器。它提供含時間軸的剪輯介面、本機媒體匯入與匯出，以及處理影像和聲音的工具。此應用程式與其上游專案分開開發，此開發版本尚未獲准正式發布。
+	Change system settings for CFA4 (GPU access, VA-API drivers, the udev rule of control surface decks, optional encrypted secret vault, the PostgreSQL server of the task queue and the AI features)	變更 CFA4 的系統設定（GPU 存取、VA-API 驅動程式、控制面板的 udev 規則、選用的加密機密保管庫、工作佇列的 PostgreSQL 伺服器以及 AI 功能）
+	CFA4 needs your password to apply the change you approved	CFA4 需要您的密碼才能套用您已核准的變更
+	CFA4 Quick Clip	CFA4 快速剪輯
+# CFA4-VFX-001 E5a: particle air resistance (machine translation, not reviewed by a native speaker)
+	Air Resistance	空氣阻力
+	Check narration	檢查旁白
+	The sequence has no narration clips	序列中沒有旁白剪輯
+	Narration {n}	旁白 {n}
+	Partly	部分
+	Differs	不一致
+	Cannot be checked	無法檢查
+	Captions and speech	字幕與語音
+	Speech length	語音時長
+	Protected content in the audio	音訊中的受保護內容
+	Character voice	角色聲音
+	Audio and picture offset	聲畫偏移
+	The voice gave no word times	語音未提供詞語時間
+	There are no captions over the narration	旁白上沒有字幕
+	The captions and the speech say different words	字幕與語音的詞語不同
+	A caption starts more than 200 ms from its speech	某則字幕的起點與語音相差超過 200 毫秒
+	The captions follow the speech	字幕與語音一致
+	The speech is within 5% of the target length	語音與目標時長相差不超過 5%
+	The speech misses the target length by more than 5%	語音與目標時長相差超過 5%
+	No target length was given	未指定目標時長
+	The narration audio has no transcript	旁白音訊沒有逐字稿
+	Some protected content was not recognised in the audio	部分受保護內容未在音訊中辨識出
+	The protected content is recognised in the audio	受保護內容可在音訊中辨識
+	There are no character voice profiles	沒有角色聲音設定檔
+	Audio and picture offset needs a person to review it	聲畫偏移需要由人檢視
+	Explanation	說明
+
+# CFA4-THREEJS-PLAN-001 G2: scene3d command labels
+	3D Scene Snapshot	3D 場景快照
+	Evaluate 3D Scene	評估 3D 場景
+	Set Virtual Camera	設定虛擬攝影機
+	Remove Virtual Camera	移除虛擬攝影機
+	Set 3D Light	設定 3D 燈光
+	Remove 3D Light	移除 3D 燈光
+	Set 3D Scene Node	設定 3D 場景節點
+	Remove 3D Scene Node	移除 3D 場景節點
+	Add 3D Animation Track	新增 3D 動畫軌道
+	Set 3D Keyframe	設定 3D 關鍵影格
+	Remove 3D Keyframe	移除 3D 關鍵影格
+	Set 3D Viewport State	設定 3D 視埠狀態
+	Set 3D Selection	設定 3D 選取
+# CFA4-VFX-001 E5b: particle floor collision (machine translation, not reviewed by a native speaker)
+	Collide with Floor	與地面碰撞
+	Floor Position	地面位置
+	Bounciness	彈性
+	Friction	摩擦
+	This camera has no permanent identifier; its device number can change.	此攝影機沒有固定識別碼；其裝置編號可能會變更。
+# CFA4-VFX-001 E9: Minimax effect (machine translation, not reviewed by a native speaker)
+	Minimax	極值濾鏡
+	Minimum then Maximum	先最小後最大
+	Maximum then Minimum	先最大後最小
+	Color and Alpha	顏色和 Alpha
+	Picture (lip sync)	畫面（對嘴同步）
+	Lip sync is not available yet	對嘴同步尚無法使用
+	AI service: compute capability {version}	AI 服務：運算能力 {version}
+	Activate Skill	啟用技能
+	Deactivate Skill	停用技能
+	Delete Skill	刪除技能
+	Evaluate Skill Gate	評估技能品質關卡
+	Import Skill…	匯入技能…
+	Install Skill into Harness	將技能安裝到 harness
+	Uninstall Skill from Harness	從 harness 解除安裝技能
+	List Skills	列出技能
+	Quarantine Skill	隔離技能
+	Release Skill from Quarantine	解除技能隔離
+	Scan Skill for Security Issues	掃描技能的安全問題
+	Skill Report	技能報告
+	Skill State	技能狀態
+	Validate Skill	驗證技能
+	Quarantined	已隔離
+skills.error	AUDIT_UNAVAILABLE	審計日誌不可寫，因此無法執行該操作。
+skills.error	SCANNER_MISSING	未安裝安全掃描器；未執行掃描。
+skills.error	SKILLQA_BAD_ARGUMENTS	引數無效。
+skills.error	SKILLQA_INTERNAL	技能檢查發生內部錯誤。
+skills.error	SKILLQA_OUTPUT_INVALID	技能檢查的輸出無效，不予接受。
+skills.error	SKILLQA_POLICY_INVALID	質量關卡的規則檔案無效。
+skills.error	SKILLQA_REVIEW_INVALID	審查證書無效。
+skills.error	SKILLQA_TIMEOUT	技能檢查超時。
+skills.error	SKILL_AMBIGUOUS_ID	該識別符號匹配多個技能；請提供更多字元。
+skills.error	SKILL_BAD_TRANSITION	當前狀態下不允許此操作。
+skills.error	SKILL_BLOCKED	質量關卡已阻止該技能；無法啟用。
+skills.error	SKILL_CONFIRM_REQUIRED	此操作需要明確確認。
+skills.error	SKILL_INVALID_ARCHIVE	技能包無效或無法讀取。
+skills.error	SKILL_IO_ERROR	管理技能時檔案操作失敗。
+skills.error	SKILL_LIMIT_EXCEEDED	技能超出允許的大小或檔案數量限制。
+skills.error	SKILL_NOT_FOUND	未找到技能。
+skills.error	SKILL_PATH_ESCAPE	技能將離開其自身目錄（禁止的路徑或符號連結）。
+skills.error	SKILL_UNKNOWN_ID	登錄檔中沒有此識別符號的技能。
+	Files	檔案
+	Validated	已驗證
+	Reviewed	已審閱
+	Review queue	待審閱佇列
+	Released	已解除隔離
+	Skill Manager	技能管理員
+	Import File…	匯入檔案…
+	Import Folder…	匯入資料夾…
+	Finding	發現項目
+	Harness	執行框架
+	Uninstall…	解除安裝…
+	Installs	安裝位置
+	Scan	掃描
+	Evaluate gate	評估品質關卡
+	Deactivate	停用
+	Quarantine…	隔離…
+	Activate…	啟用…
+	Release…	解除隔離…
+	Release this skill from quarantine?	要將此技能解除隔離嗎？
+	Delete this skill and its reports? This cannot be undone.	要刪除此技能及其報告嗎？此操作無法復原。
+	Working…	處理中…
+	No skills. Import a skill file or folder.	沒有技能。請匯入技能檔案或資料夾。
+	The report shows the skill as it was when the report was made; evaluating the gate makes a new one.	報告顯示產生報告時的技能狀態；評估關卡會產生新報告。
+	Changes since the previous version:	與上一版本的差異：
+	Allowed tools	允許的工具
+	Reason for quarantine:	隔離原因：
+	The gate did not pass. Give the reason for overriding it:	未通過關卡。請輸入覆寫原因：
+	Activate this skill?	要啟用此技能嗎？
+	User folder	使用者資料夾
+	Project folder	專案資料夾
+	Install for Claude Code into:	為 Claude Code 安裝到：
+	Skill Manager…	技能管理員…
+skills.error	INSTALL_NOT_APPROVED	此技能未通過品質關卡，無法安裝。
+skills.error	INSTALL_TARGET_UNSUPPORTED	此執行框架沒有經過測試的安裝路徑；僅支援 Claude Code 的技能資料夾。
+skills.error	INSTALL_EXISTS	已安裝同名技能；僅在明確要求時覆寫。
+skills.error	INSTALL_PATH_ESCAPE	安裝目標會超出允許的技能資料夾。
+skills.error	INSTALL_HASH_MISMATCH	內容與已檢查的狀態不同，操作已停止。
+skills.error	UNINSTALL_NOT_OURS	此技能並非由 CFA4 安裝，因此不會移除。
+skills.error	SKILL_INSTALL_LEFT_BEHIND	已安裝的副本被保留，因為已遭修改或無法移除。請手動檢查。
+skills.error	SKILL_STILL_INSTALLED	此技能仍在安裝中，無法刪除。請先解除安裝、停用或隔離。
+skills.install	Dry run: would install the skill {name} into {target} ({count} files, {bytes} bytes). Nothing was written.	試執行：技能 {name} 將安裝到 {target}（{count} 個檔案，{bytes} 位元組）。未寫入任何內容。
+skills.install	Dry run: a skill already exists at {target}; it is replaced only on explicit request.	試執行：{target} 已有技能；僅在明確要求時取代。
+skills.install	Install the skill {name} into {target}?	要將技能 {name} 安裝到 {target} 嗎？
+skills.install	Installed the skill {name} into {target}.	已將技能 {name} 安裝到 {target}。
+skills.install	Dry run: would remove the skill {name} from {target}. Nothing was written.	試執行：將從 {target} 移除技能 {name}。未寫入任何內容。
+skills.install	Remove the skill {name} from {target}?	要從 {target} 移除技能 {name} 嗎？
+skills.install	Removed the skill {name} from {target}.	已從 {target} 移除技能 {name}。
+	Coverage	涵蓋範圍
+	Exact name	精確名稱
+	New executables	新增的可執行檔
+	Origin	來源
+	Policy version	政策版本
+	Quality gate	品質關卡
+# CFA4-BUI-ADAPTATION-001 N2: number field menu (machine translation, not reviewed by a native speaker)
+	Edit Value	編輯數值
+	Steps waiting for approval: {steps}	等待核准的步驟：{steps}
+	Local AI Servers	本機 AI 伺服器
+	Mark a server only if it runs its models on this computer. CFA4 cannot check this, and text you send to it goes there.	只有當伺服器在本機執行其模型時才勾選。CFA4 無法查證這一點，您傳送給它的文字會送到該伺服器。
+	Models: {list}	模型：{list}
+	No local server found.	找不到本機伺服器。
+	Only an address on this computer is accepted, for example http://127.0.0.1:11434	只接受本機位址，例如 http://127.0.0.1:11434
+	Runs on this computer	在本機執行
+	Search for Local Servers	搜尋本機伺服器
+	Show Models	顯示模型
+	The program that talks to AI servers is not installed.	未安裝與 AI 伺服器通訊的程式。
+	The request to the AI server failed.	傳送給 AI 伺服器的要求失敗。
+	The server asks for a key, which is not supported yet.	伺服器要求金鑰，目前尚不支援。
+	The server does not answer.	伺服器沒有回應。
+	{model} (runs in a cloud)	{model}（在雲端執行）
+	Smoothing	平滑
+	Taper in (px)	起筆漸細 (px)
+	Taper out (px)	收筆漸細 (px)
+	Pressure curve	壓力曲線
+	Symmetry centre X (%)	對稱中心 X (%)
+	Symmetry centre Y (%)	對稱中心 Y (%)
+	Mirror left to right	左右鏡像
+	Mirror top to bottom	上下鏡像
+	Symmetry	對稱
+	Radial copies	放射狀複本
+	Shift+drag draws a straight line.	按住 Shift 拖曳可畫直線。
+	3D View…	3D 檢視…
+	3D View	3D 檢視
+	Project camera	專案攝影機
+	Time (s):	時間（秒）：
+	Drag to rotate, scroll to zoom.	拖曳旋轉，捲動縮放。
+	No geometry to draw	沒有可繪製的幾何體
+	Shown without animation	顯示時不含動畫
+	The active animation is missing	缺少目前的動畫
+	Too large for the preview	對預覽而言過大
+# CFA4-VFX-001 E5c: particle sprite and trail (machine translation, not reviewed by a native speaker)
+	Sprite Source	精靈圖來源
+	Trail Length (seconds)	拖尾長度（秒）
+# CFA4-BUI-ADAPTATION-001 C1: colour picker (machine translation, not reviewed by a native speaker)
+	Hue and saturation	色相與飽和度
+	Before	之前
+	After	之後
+	The values are display (encoded) values.	這些值是顯示（編碼）值。
+	Hex value	十六進位值
+	Recent colors	最近使用的色彩
+	This file is already in the project.	此檔案已在專案中。
+	Some scene objects refer to a removed asset.	部分場景物件參照了已移除的素材。
+	Write Back Edits to Spreadsheet	將編輯寫回試算表
+	Write Back Edits to Spreadsheet…	將編輯寫回試算表…
+	Write Back Edits…	寫回編輯…
+	Put the text you edited on the pages back into the credits' table, row by row	把你在頁面上編輯的文字逐列寫回字幕表格
+	Also write the spreadsheet file (one that is not CSV gets a new CSV beside it)	同時寫入試算表檔案(非 CSV 檔案會在旁邊產生新的 CSV)
+	Your edits on the pages would change {n} rows of the credits' table. Untick what you do not want.	你在頁面上的編輯會變更字幕表格中的 {n} 列。取消勾選你不需要的內容。
+	None of your edits on the pages can be written back to the credits' table.	你在頁面上的編輯都無法寫回字幕表格。
+	These edited layers stay on the pages only, because their text is not one cell of the sheet: {names}	這些已編輯的圖層只保留在頁面上,因為它們的文字不是表格中的單一儲存格:{names}
+	Writing back…	正在寫回…
+	Written back: {n} rows changed.	已寫回:變更了 {n} 列。
+	Saved to {file}.	已儲存到 {file}。
+	Export Video…	匯出影片…
+	Make a video of the credits with the editor's export settings; no project is kept	用編輯器的匯出設定把字幕做成影片;不保留任何專案
+	Preparing the export…	正在準備匯出…
+	Gradient Stops	漸層色標
+	Gradient stops	漸層色標
+	Stop position	色標位置
+	Stop color	色標顏色
+	Add stop	新增色標
+	Remove stop	移除色標
+# CFA4-VFX-001 E9: Bilateral Blur effect (machine translation, not reviewed by a native speaker)
+	Bilateral Blur	雙邊模糊
+# CFA4-VFX-001 E6b: parenting and null object (machine translation, not reviewed by a native speaker)
+	Parent to Top Clip	以最上層剪輯為父級
+	Clear Parent	清除父級
+	Null Object	空物件
+	Set Parent	設定父級
+	New Null Object	新增空物件
+	Open in Editor	在編輯器中開啟
+	Place the credits in a new project in the CFA4 editor, with your edits	把字幕連同你的編輯放進 CFA4 編輯器的新專案
+	Opening in the editor…	正在編輯器中開啟…
+	Edit in CFA4 Credits…	在 CFA4 演職員表中編輯…
+	Opened in CFA4 Credits: {file}	已在 CFA4 演職員表中開啟:{file}
+	CFA4 Credits could not be started.	無法啟動 CFA4 演職員表。
+	Zoom to Fit	縮放至適合大小
+	Lock this curve against dragging	鎖定此曲線以防拖曳
+	Hide this curve	隱藏此曲線
+	Show the other open curves here	在此顯示其他已開啟的曲線
+	DVD regions	DVD區域
+	Tick the regions the disc may play in; all ticked plays everywhere	勾選光碟可以播放的區域；全部勾選表示任何地區都可播放
+	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	每個未加密影像檔的每一幀都能完整解碼,尺寸與影像描述符一致,且為三個12位元分量(放映檢查,ISDCF-12)

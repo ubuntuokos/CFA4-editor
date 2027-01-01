@@ -1,7 +1,7 @@
 //! Responsive design and per-character styles of graphic clips (M10.7).
 //!
 //! - **Per-character styles** ([`StyleRun`], [`CharStyle`]): a text layer's runs override font,
-//!   style, size, fill, faux bold / italic, underline, strikethrough, tracking, baseline shift and caps for a
+//!   style, size, fill, both strokes, faux bold / italic, underline, strikethrough, tracking, baseline shift and caps for a
 //!   range of characters. Ranges are in *characters* (not bytes), sorted and non-overlapping;
 //!   [`apply_char_style`] merges a new style into a range and [`adjust_runs`] keeps runs on the
 //!   right characters when the text is edited (typed characters take the style of the character
@@ -49,11 +49,50 @@ pub struct LayerExtra {
     /// transform and opacity apply on top of the layer's own, and its stagger delays the layer.
     #[serde(skip_serializing_if = "is_zero")]
     pub group: u64,
+    /// The layers a line's ends are tied to (CFA4-EXPLAINER-VIDEO-001 EX-1).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub connect: Option<Connector>,
+    /// The pen strokes of an Ink layer (CFA4-DIGITAL-DRAWING-001 D4): plain data, see `graphic_ink`.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub ink: Vec<crate::graphic_ink::InkStroke>,
+}
+
+/// A line's ties: each end may follow a layer of the same graphic.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Connector {
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub from: Option<LineEnd>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub to: Option<LineEnd>,
+}
+
+impl Connector {
+    pub fn any(&self) -> bool {
+        self.from.is_some() || self.to.is_some()
+    }
+}
+
+/// One tied end: the target layer and the edge of its box.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct LineEnd {
+    pub uid: u64,
+    /// Index into [`LINE_SIDE_OPTS`] (0 = the nearest edge).
+    #[serde(skip_serializing_if = "is_zero_side")]
+    pub side: u32,
+}
+
+/// Where on the target's box a line end sits (the middle of that edge).
+pub const LINE_SIDE_OPTS: &[&str] = &["Auto", "Left", "Top", "Right", "Bottom"];
+
+fn is_zero_side(v: &u32) -> bool {
+    *v == 0
 }
 
 impl LayerExtra {
     pub fn is_empty(&self) -> bool {
-        self.uid == 0 && self.runs.is_empty() && self.pin.is_none() && self.item.is_none() && self.group == 0
+        self.uid == 0 && self.runs.is_empty() && self.pin.is_none() && self.item.is_none() && self.group == 0 && self.connect.is_none()
     }
 }
 
@@ -71,6 +110,24 @@ pub struct CharStyle {
     /// Fill colour (sRGB, straight alpha).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub fill: Option<[f32; 4]>,
+    /// Stroke overrides; None inherits the corresponding layer property.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub stroke: Option<bool>,
+    /// First and second stroke colours (sRGB, straight alpha).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub stroke_color: Option<[f32; 4]>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub stroke2_color: Option<[f32; 4]>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub stroke_width: Option<f32>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub stroke_type: Option<u32>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub stroke2: Option<bool>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub stroke2_width: Option<f32>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub stroke2_type: Option<u32>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub faux_bold: Option<bool>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -101,6 +158,14 @@ impl CharStyle {
             font_style: over.font_style.clone().or_else(|| self.font_style.clone()),
             size: over.size.or(self.size),
             fill: over.fill.or(self.fill),
+            stroke: over.stroke.or(self.stroke),
+            stroke_color: over.stroke_color.or(self.stroke_color),
+            stroke2_color: over.stroke2_color.or(self.stroke2_color),
+            stroke_width: over.stroke_width.or(self.stroke_width),
+            stroke_type: over.stroke_type.or(self.stroke_type),
+            stroke2: over.stroke2.or(self.stroke2),
+            stroke2_width: over.stroke2_width.or(self.stroke2_width),
+            stroke2_type: over.stroke2_type.or(self.stroke2_type),
             faux_bold: over.faux_bold.or(self.faux_bold),
             faux_italic: over.faux_italic.or(self.faux_italic),
             underline: over.underline.or(self.underline),

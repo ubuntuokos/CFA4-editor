@@ -26,7 +26,6 @@ from PySide6.QtGui import QColor, QDesktopServices, QPainter, QPaintEvent, QPen
 from PySide6.QtWidgets import (
     QButtonGroup,
     QCheckBox,
-    QColorDialog,
     QComboBox,
     QDialog,
     QDoubleSpinBox,
@@ -51,9 +50,12 @@ from PySide6.QtWidgets import (
 from .. import theme
 from ..design import scale
 from ..gesture_hud import warning_text
+from ..interaction.color import get_color
 from ..i18n import N_, fmt, tr
 from ..locations import find_program, program_status, refresh_folder_note
 from .gesture_settings import gesture_page
+from .settings_osc import osc_box, status_text as osc_status_text
+from .settings_surfaces_timecode import timecode_box
 from .settings_profile_library import library_box
 from .settings_audio import AUDIO_PAGE, HIDDEN_KEYS, AudioDevice, AudioPages, audio_devices
 from .settings_memory import HIDDEN_KEYS as MEMORY_HIDDEN_KEYS
@@ -64,11 +66,13 @@ from .settings_inputs import MIDI_PAGE, TABLETS_PAGE, MidiPages, Tablet, TabletP
 from .settings_devices import DISPLAYS_PAGE, STORAGE_PAGE, DevicePages, Display, Volume, screens, volumes
 from .settings_hardware import ACCELERATORS_PAGE, DECODING_PAGE, DEVICE_ROWS, QT_ONLY_PAGES, HardwarePages, _label, arrange, field_rows
 from .settings_overview import OVERVIEW_PAGE, overview
+from .settings_ai_servers import AI_SERVERS_PAGE, ai_servers_page
 from .settings_runtime import RUNTIME_PAGE, runtime_page
 from .settings_diagnostics import VERSIONS_PAGE, tools_row, versions_page
 from .settings_gpu_unlock import system_section as gpu_unlock_section
 from .settings_system import SYSTEM_PAGE, SystemPage
 from ..design import content_panels as CP
+from ..interaction.spin import CalcDoubleSpinBox, CalcSpinBox
 
 LIST_W = 216
 LABEL_W = 250
@@ -316,7 +320,7 @@ class Swatch(QToolButton):
         self.setStyleSheet(f"QToolButton {{ background: {c.name()}; border: 1px solid {theme.current().field_border}; border-radius: 3px; }}")
 
     def _pick(self) -> None:
-        c = QColorDialog.getColor(parse_hex(self.colour) or QColor(CP.GREY_LABEL_FALLBACK), self, tr("Color"))
+        c = get_color(parse_hex(self.colour) or QColor(CP.GREY_LABEL_FALLBACK), self, tr("Color"))
         if c.isValid():
             self.set_colour(c.name())
             self.picked.emit(c.name())
@@ -333,18 +337,42 @@ def field_label(text: str, parent: QWidget, width: int = LABEL_W) -> QLabel:
 
 # the Audio Track Mixer strips a fader or knob can follow (engine VALUE_COMMANDS)
 VALUE_STRIPS = ("Mix", *(f"A{n}" for n in range(1, 17)))
+# the camera controls a fader or knob can follow: (name, V4L2 control id)
+CAMERA_CONTROL = "devices.camera.control.set"
+CAMERA_PROFILE = "devices.camera.profile.apply"  # a button applies a saved camera profile
+CAMERA_TARGETS = (
+    ("Brightness", 0x00980900), ("Contrast", 0x00980901), ("Saturation", 0x00980902), ("Hue", 0x00980903),
+    ("Gamma", 0x00980910), ("Gain", 0x00980913), ("Sharpness", 0x0098091B), ("Exposure", 0x009A0902),
+    ("Pan", 0x009A0908), ("Tilt", 0x009A0909), ("Focus", 0x009A090A), ("Zoom", 0x009A090D),
+)
 
 
 def value_targets() -> list[tuple[str, str]]:
     """(key, label) of the value targets; the key is ``command|strip``."""
     out = [(f"mixer.stripVolume|{s}", fmt("{strip} Volume (fader)", strip=s)) for s in VALUE_STRIPS]
-    return out + [(f"mixer.stripPan|{s}", fmt("{strip} Pan (knob)", strip=s)) for s in VALUE_STRIPS]
+    out += [(f"mixer.stripPan|{s}", fmt("{strip} Pan (knob)", strip=s)) for s in VALUE_STRIPS]
+    return out + [(f"{CAMERA_CONTROL}|{cid}", f"{tr('Camera')}: {tr(name)}") for name, cid in CAMERA_TARGETS]
+
+
+def profile_targets(names: list[str]) -> list[tuple[str, str]]:
+    """(key, label) of the camera profiles a button can apply."""
+    return [(f"{CAMERA_PROFILE}|{n}", f"{tr('Camera')}: {tr('Profile')} {n}") for n in names]
+
+
+def value_params(command: str, what: str) -> dict[str, Any]:
+    """The params of a target from the part after ``|`` in its key."""
+    if command == CAMERA_PROFILE:
+        return {"name": what}
+    if command == CAMERA_CONTROL:
+        return {"control": int(what)}
+    return {"strip": what}
 
 
 def binding_key(b: dict[str, Any]) -> str:
     """The command combo's key of an assignment (``command|strip`` for a value target)."""
     params = b.get("params") if isinstance(b.get("params"), dict) else {}
-    strip = params.get("strip")
+    field = {CAMERA_CONTROL: "control", CAMERA_PROFILE: "name"}.get(str(b.get("command") or ""), "strip")
+    strip = params.get(field)
     return f"{b.get('command')}|{strip}" if strip else str(b.get("command") or "")
 
 
@@ -452,6 +480,7 @@ class PreferencesDialog(QDialog):
         self.hardware.open_page = self.select_page
         self.hardware.system_attention = lambda: self.system.report is not None and self.system.report.needs_attention()
         self.surface_profiles: list[dict[str, Any]] | None = None  # controlSurfaces.profiles
+        self.camera_profile_names: list[str] = []
         self._surfaces_pending = self._surfaces_building = False
         self.monitor_lines: list[str] = []  # the MIDI Monitor's lines, kept across page rebuilds
         self.monitor_on = False
@@ -943,12 +972,12 @@ class PreferencesDialog(QDialog):
 
     def _spin(self, parent: QWidget, key: str, value: float, lo: float, hi: float, decimals: int, whole: bool) -> QWidget:
         if whole:
-            s: QSpinBox | QDoubleSpinBox = QSpinBox(parent)
+            s: QSpinBox | QDoubleSpinBox = CalcSpinBox(parent)
             s.setRange(int(max(lo, -2**31 + 1)), int(min(hi, 2**31 - 1)))
             s.setValue(round(max(lo, min(hi, value))))
             s.valueChanged.connect(lambda v, key=key: self.set_value(key, int(v)))
         else:
-            s = QDoubleSpinBox(parent)
+            s = CalcDoubleSpinBox(parent)
             s.setDecimals(max(0, min(6, decimals)))
             s.setRange(lo, hi)
             s.setValue(max(lo, min(hi, value)))
@@ -1048,6 +1077,8 @@ class PreferencesDialog(QDialog):
     def _custom(self, parent: QWidget, name: str) -> QWidget | None:
         if name == "appearanceModes":
             return self._appearance(parent)
+        if name == AI_SERVERS_PAGE:
+            return ai_servers_page(parent, _label, self.engine)
         if name == RUNTIME_PAGE:
             return runtime_page(parent, _label, self.engine)
         if name == "diagnosticsTools":
@@ -1303,6 +1334,7 @@ class PreferencesDialog(QDialog):
         col.addWidget(self._profile_editor(page))
         col.addWidget(library_box(self, page, self._profile_device()))
         col.addWidget(self._profile_warnings_box(page))
+        col.addWidget(osc_box(self, page, lambda k: get(self.values, k), lambda k, x: put(self.values, k, x)))
         col.addWidget(self._midi_monitor(page))
         return page
 
@@ -1365,6 +1397,7 @@ class PreferencesDialog(QDialog):
         count = int(dropped) if isinstance(dropped, int) and not isinstance(dropped, bool) else 0
         self._paint_text("settings.controlSurfaces.kernelDropped", fmt("Kernel dropped: {count}", count=count))
         self._paint_text("settings.controlSurfaces.feedbackOut", self._feedback_text())
+        self._paint_text("settings.controlSurfaces.osc.status", osc_status_text(self.surface_state.get("osc")))
 
     def _load_surface_extras(self) -> None:
         def state(r: Any, _b: Any) -> None:
@@ -1519,7 +1552,7 @@ class PreferencesDialog(QDialog):
         top.addWidget(device, 1)
         v.addLayout(top)
         labels = dict(self.commands())
-        values = dict(value_targets())
+        values = dict(value_targets() + profile_targets(self.camera_profile_names))
         grid = QGridLayout()
         grid.setHorizontalSpacing(scale.px(12))
         bindings = self._bindings(self.assign_device)
@@ -1555,7 +1588,7 @@ class PreferencesDialog(QDialog):
         if labels:
             # faders and knobs: the mixer strips, after the commands
             command.insertSeparator(command.count())
-            for key, label in value_targets():
+            for key, label in value_targets() + profile_targets(self.camera_profile_names):
                 command.addItem(label, key)
         if self.assign_command and command.findData(self.assign_command) >= 0:
             command.setCurrentIndex(command.findData(self.assign_command))
@@ -1579,7 +1612,7 @@ class PreferencesDialog(QDialog):
         v.addLayout(row)
         times = QHBoxLayout()
         times.addWidget(QLabel(tr("First message (ms)"), box))
-        first = QSpinBox(box)
+        first = CalcSpinBox(box)
         first.setObjectName("settings.controlSurfaces.assign.firstMs")
         first.setRange(500, 60_000)
         first.blockSignals(True)
@@ -1588,7 +1621,7 @@ class PreferencesDialog(QDialog):
         first.valueChanged.connect(lambda n: self._set_surface_root("learnFirstMs", int(n)))
         times.addWidget(first)
         times.addWidget(QLabel(tr("Silence (ms)"), box))
-        silence = QSpinBox(box)
+        silence = CalcSpinBox(box)
         silence.setObjectName("settings.controlSurfaces.assign.silenceMs")
         silence.setRange(100, 10_000)
         silence.blockSignals(True)
@@ -1647,7 +1680,7 @@ class PreferencesDialog(QDialog):
         command, _, strip = self.assign_command.partition("|")
         target: dict[str, Any] = {"command": command}
         if strip:
-            target["params"] = {"strip": strip}
+            target["params"] = value_params(command, strip)
         self.engine.call("surface.learn", {
             "device": self.assign_device,
             "target": target,
@@ -1699,9 +1732,10 @@ class PreferencesDialog(QDialog):
         binding: dict[str, Any] = {"control": control, "command": command}
         if strip:
             # an endless encoder keeps its encoding: it then moves the strip step by step
-            binding["params"] = {"strip": strip, "encoding": encoding} if encoding else {"strip": strip}
+            params = value_params(command, strip)
+            binding["params"] = {**params, "encoding": encoding} if encoding and command != CAMERA_PROFILE else params
         self._set_bindings(self.assign_device, [*kept, binding])
-        labels = {**dict(self.commands()), **dict(value_targets())}
+        labels = {**dict(self.commands()), **dict(value_targets() + profile_targets(self.camera_profile_names))}
         self.learn_message = fmt("{control} runs {command}.", control=control_label(control),
                                  command=labels.get(self.assign_command) or self.assign_command)
 
@@ -1824,7 +1858,7 @@ class PreferencesDialog(QDialog):
                                "settings.controlSurfaces.profile.save"))
         row = QHBoxLayout()
         row.addWidget(QLabel(tr("Pickup (7-bit)"), box))
-        t7 = QSpinBox(box)
+        t7 = CalcSpinBox(box)
         t7.setObjectName("settings.controlSurfaces.profile.threshold7")
         t7.setRange(0, 127)
         t7.blockSignals(True)
@@ -1834,7 +1868,7 @@ class PreferencesDialog(QDialog):
         t7.valueChanged.connect(lambda n, i=device: self._set_surface(i, "pickupThreshold7", int(n)) if i else None)
         row.addWidget(t7)
         row.addWidget(QLabel(tr("Pickup (14-bit)"), box))
-        t14 = QSpinBox(box)
+        t14 = CalcSpinBox(box)
         t14.setObjectName("settings.controlSurfaces.profile.threshold14")
         t14.setRange(0, 16383)
         t14.blockSignals(True)
@@ -1851,6 +1885,8 @@ class PreferencesDialog(QDialog):
         mute.setChecked(self._surface_setting(device).get("shuttleSound") == "mute" if device else False)
         mute.toggled.connect(lambda on, i=device: self._set_surface(i, "shuttleSound", "mute" if on else "") if i else None)
         v.addWidget(mute)
+        timecode_box(box, v, device, self._surface_setting(device) if device else {}, self._state_for(device) if device else {},
+                     self._set_surface)
         conflicts = "\n".join(self.profile_conflicts) if self.profile_conflicts else tr("No conflicts.")
         conflict = QLabel(conflicts, box)
         conflict.setObjectName("settings.controlSurfaces.profile.conflicts")
@@ -2100,6 +2136,12 @@ class PreferencesDialog(QDialog):
             self.surfaces = {"devices": [], "problems": [m]}
             self._surfaces_loaded()
 
+        def camera_profiles(r: Any, _b: Any) -> None:
+            got = r.get("profiles") if isinstance(r, dict) else None
+            self.camera_profile_names = [str(p["name"]) for p in got or [] if isinstance(p, dict) and p.get("name")]
+
+        # replies come in request order: the names are here before the page is built
+        self.engine.execute(CAMERA_PROFILE.replace(".apply", ".list"), {}, on_reply=camera_profiles)
         self.engine.call("surface.devices", {}, on_reply=devices, on_error=failed)
         self.engine.execute("controlSurfaces.profiles", {}, on_reply=profiles,
                             on_error=lambda m: profiles({"profiles": []}, None))

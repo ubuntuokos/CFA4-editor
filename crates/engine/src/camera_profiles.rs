@@ -242,14 +242,65 @@ fn pick<'a>(cmd: &str, list: &'a [Control], p: &Value) -> Result<&'a Control> {
     found.ok_or_else(|| bad(cmd, "`control` must be a control id or name (see devices.camera.controls)"))
 }
 
+/// The value a control surface means: `position` (0..=1 of the control's range, or of its menu)
+/// or `delta` (a signed part of the range from where the control is now, at least one step).
+fn surface_value(c: &Control, position: Option<f64>, delta: Option<f64>) -> std::result::Result<Value, Refusal> {
+    let unsupported = || refuse("unsupported", "a fader or knob cannot move this type of control");
+    let now = c.value.as_ref().and_then(|v| v.as_i64().or_else(|| v.as_bool().map(i64::from))).unwrap_or(c.default);
+    match c.kind.as_str() {
+        "integer" | "integer64" => {
+            let step = i128::from(c.step.max(1));
+            let steps = (i128::from(c.max) - i128::from(c.min)).max(0) / step;
+            // f64 only places the control within its steps; the value itself is computed exactly
+            let steps_of = |part: f64| (part * steps as f64).round() as i128;
+            let at = match (position, delta) {
+                (Some(p), _) => steps_of(p.clamp(0.0, 1.0)),
+                (None, Some(d)) if d != 0.0 => {
+                    let moved = steps_of(d.clamp(-1.0, 1.0));
+                    let least = if d > 0.0 { 1 } else { -1 };
+                    (i128::from(now) - i128::from(c.min)) / step + if moved == 0 { least } else { moved }
+                }
+                _ => return Err(unsupported()),
+            };
+            let value = i128::from(c.min) + at.clamp(0, steps) * step;
+            Ok(json!(i64::try_from(value).map_err(|_| unsupported())?))
+        }
+        "boolean" => Ok(json!(i64::from(position.map_or_else(|| delta.is_some_and(|d| d > 0.0), |p| p >= 0.5)))),
+        "menu" | "integerMenu" => {
+            let last = c.menu.len().checked_sub(1).ok_or_else(unsupported)?;
+            let here = c.menu.iter().position(|m| m.index == now).unwrap_or(0);
+            let at = match (position, delta) {
+                (Some(p), _) => (p.clamp(0.0, 1.0) * last as f64).round() as usize,
+                (None, Some(d)) if d > 0.0 => here.saturating_add(1),
+                (None, Some(d)) if d < 0.0 => here.saturating_sub(1),
+                _ => here,
+            };
+            c.menu.get(at.min(last)).map(|m| json!(m.index)).ok_or_else(unsupported)
+        }
+        _ => Err(unsupported()),
+    }
+}
+
 fn control_set(s: &mut Session, p: &Value) -> Result<Value> {
     const CMD: &str = "devices.camera.control.set";
-    let id = device(CMD, p)?;
+    let (position, delta) = (p.get("position").and_then(Value::as_f64), p.get("delta").and_then(Value::as_f64));
+    let relative = position.is_some() || delta.is_some();
     let h = host(s, CMD)?;
-    let list = controls(h, id).map_err(|e| bad(CMD, e))?;
+    // a control surface may leave the camera out: the first one that has the control
+    let (id, list) = if relative && p.get("device").is_none_or(Value::is_null) {
+        cameras(h)
+            .map_err(|e| bad(CMD, e))?
+            .into_iter()
+            .find_map(|camera| controls(h, &camera.id).ok().filter(|list| pick(CMD, list, p).is_ok()).map(|list| (camera.id, list)))
+            .ok_or_else(|| bad(CMD, "no connected camera has this control"))?
+    } else {
+        let id = device(CMD, p)?;
+        (id.to_string(), controls(h, id).map_err(|e| bad(CMD, e))?)
+    };
     let c = pick(CMD, &list, p)?;
-    let value = p.get("value").cloned().unwrap_or(Value::Null);
-    let now = write(h, id, c, &value).map_err(|r| bad(CMD, format!("{}: {}", c.name, r.message)))?;
+    let named = |r: Refusal| bad(CMD, format!("{}: {}", c.name, r.message));
+    let value = if relative { surface_value(c, position, delta).map_err(named)? } else { p.get("value").cloned().unwrap_or(Value::Null) };
+    let now = write(h, &id, c, &value).map_err(named)?;
     Ok(json!({ "device": id, "control": c.id, "name": c.name, "value": now }))
 }
 
@@ -448,7 +499,13 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
         named: crate::commands::NamedKeys::NONE,
     };
     vec![
-        c("devices.camera.control.set", "Set Camera Control", r#"{"device":"<camera id>","control":"<id or name>","value":0}"#, control_set, true),
+        c(
+            "devices.camera.control.set",
+            "Set Camera Control",
+            r#"{"device":"<camera id>","control":"<id or name>","value":0; a control surface: "position" 0..1 or "delta"}"#,
+            control_set,
+            true,
+        ),
         c("devices.camera.control.reset", "Reset Camera Controls", r#"{"device":"<camera id>","control":"<id or name; omit for all>"}"#, control_reset, true),
         c("devices.camera.profile.list", "List Camera Profiles", "{}", profile_list, false),
         c("devices.camera.profile.save", "Save Camera Profile", r#"{"name":"<name>","device":"<camera id>","mode":{}}"#, profile_save, true),

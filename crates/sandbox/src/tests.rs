@@ -251,3 +251,13 @@ fn socket_rules_follow_the_network() {
     assert_eq!(n(Network::Outbound { ports: vec![443] }), 1 + 2, "packet + IPv4/IPv6 raw");
     assert_eq!(n(Network::Any), 0);
 }
+
+#[test]
+fn the_provider_host_gets_its_ports_and_its_socket_directory_only() {
+    let ctx = Context { project_dirs: vec!["/p".into()], runtime_dir: Some("/run/x".into()), loopback_ports: vec![11434], ..Context::default() };
+    let p = Profile::for_process(ProcessKind::ProviderHost, &ctx);
+    assert!(matches!(&p.network, Network::Loopback { ports } if ports == &[11434]));
+    assert!(p.covers(std::path::Path::new("/run/x/provider.sock")));
+    assert!(!p.covers(std::path::Path::new("/p/project.fcproj")));
+    assert!(p.exec.is_empty());
+}

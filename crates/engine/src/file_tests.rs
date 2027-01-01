@@ -34,7 +34,11 @@ fn saved_file_is_versioned_and_save_copy_keeps_state() {
     assert_eq!(s.path.as_deref(), Some(path.as_str()));
     let mut t = Session::default();
     t.execute("file.open", json!({"path": copy})).unwrap();
-    assert_eq!(*t.project, *s.project);
+    // the copy is the same project content under its own identity (ADR 0024)
+    assert_ne!(t.project.project_uuid, s.project.project_uuid);
+    let mut opened = (*t.project).clone();
+    opened.project_uuid = s.project.project_uuid.clone();
+    assert_eq!(opened, *s.project);
     // Revert discards the edit.
     s.execute("file.revert", json!({})).unwrap();
     assert!(!s.is_dirty());

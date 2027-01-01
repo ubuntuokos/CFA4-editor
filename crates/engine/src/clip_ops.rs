@@ -836,7 +836,7 @@ fn close_project(s: &mut Session, p: &Value) -> Result<Value> {
     if s.is_dirty() && !bool_p(p, "force").unwrap_or(false) {
         return Err(EngineError::Other("the project has unsaved changes: save it first, or pass {\"force\": true} to discard them".into()));
     }
-    s.project = std::sync::Arc::new(Project::new("Untitled"));
+    s.project = std::sync::Arc::new(crate::project_id::untitled());
     s.document_epoch = s.document_epoch.wrapping_add(1);
     s.history = Default::default();
     s.voiceover.abandon();
@@ -1042,7 +1042,9 @@ fn attr_sel(p: &Value) -> AttrSel {
     AttrSel { intrinsic, effects }
 }
 
-fn is_standard(e: &cfa4_project::EffectInstance) -> bool {
+/// Whether Paste / Remove Attributes copies or removes this effect: an effect added to the clip,
+/// not an intrinsic one, a graphic layer or one Essential Sound / Graphics manages.
+pub(crate) fn is_attribute_effect(e: &cfa4_project::EffectInstance) -> bool {
     e.def().is_some_and(|d| !d.intrinsic) && !cfa4_project::graphic::is_layer(e) && !e.essential
 }
 
@@ -1073,7 +1075,7 @@ fn paste_attributes(s: &mut Session, p: &Value) -> Result<Value> {
                     None => dst.effects.push(e),
                 }
             }
-            for e in src.effects.iter().filter(|e| is_standard(e) && wants_effect(&sel, e)) {
+            for e in src.effects.iter().filter(|e| is_attribute_effect(e) && wants_effect(&sel, e)) {
                 let mut e = e.clone();
                 retime_effect(&mut e, src, &before, scale);
                 dst.effects.push(e);
@@ -1108,7 +1110,7 @@ fn remove_attributes(s: &mut Session, p: &Value) -> Result<Value> {
                     *slot = fresh;
                 }
             }
-            it.effects.retain(|e| !(is_standard(e) && wants_effect(&sel, e)));
+            it.effects.retain(|e| !(is_attribute_effect(e) && wants_effect(&sel, e)));
             if *it != before {
                 n += 1;
             }

@@ -1,0 +1,29 @@
+{
+  "schema": "cfa4-assurance-rules-v1",
+  "rules": [
+    {
+      "id": "CAR-LIC-001",
+      "version": 1,
+      "title": "függőséglicencek GPL-3-kompatibilisek (SDK: megengedő)",
+      "severity": "BLOCKER",
+      "required_level": "tested",
+      "source": "meglévő: cargo deny"
+    },
+    {
+      "id": "CAR-LIC-002",
+      "version": 1,
+      "title": "minden assetnek van attribúciója (R4.2)",
+      "severity": "HIGH",
+      "required_level": "tested",
+      "source": "meglévő: cargo xtask assets"
+    },
+    {
+      "id": "CAR-LIC-003",
+      "version": 1,
+      "title": "szabadalmi jegyzék naprakész",
+      "severity": "MEDIUM",
+      "required_level": "tested",
+      "source": "meglévő: patent_register"
+    }
+  ]
+}

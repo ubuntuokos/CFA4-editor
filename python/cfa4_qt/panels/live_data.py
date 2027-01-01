@@ -19,13 +19,13 @@ from PySide6.QtWidgets import (
     QLabel,
     QLineEdit,
     QPushButton,
-    QSpinBox,
     QVBoxLayout,
     QWidget,
 )
 
 from ..engine import EngineClient
 from ..i18n import N_, tr
+from ..interaction.spin import CalcSpinBox
 
 DATA_FILTER = N_("Data files (*.csv *.json)")
 
@@ -50,7 +50,7 @@ class LiveDataDialog(QDialog):
         file_row = QHBoxLayout()
         file_row.addWidget(self.path, 1)
         file_row.addWidget(browse)
-        self.row = QSpinBox(self)
+        self.row = CalcSpinBox(self)
         self.row.setObjectName("liveData.row")
         self.row.setRange(1, 10_000)
         self.auto = QCheckBox(tr("A change of the file also changes the picture on air"), self)

@@ -97,6 +97,19 @@ Gazdát csak a tulajdonos jelölhet ki vagy válthat le. Fejlesztő munkamenet n
       jelzi a tulajdonosnak;
     - ha a tulajdonos nem mondja ki az átadást, az új munkamenet nem nyúl a régi ágához: új ágat
       nyit a `main`-ből, vagy megkérdezi a tulajdonost.
+    - **Átadási blokk** (CFA4-DEV-AI-ORCHESTRATION-001 F6, GAP-C4). Az `Átadva:` sor mellé a PR leírásába
+      kerül, hogy az átvevő a PR-ból egyedül folytathassa. A régi tulajdonos írja, az új ellenőrzi. Hat mező,
+      mindegyik kitöltve (a `scripts/dev/handoff_check.py --pr N` ellenőrzi, jelez, nem tilt):
+
+      ```
+      Átadási blokk:
+      - Feladat: <azonosító, terv vagy issue>
+      - Állapot: <mi kész, ág, utolsó commit>
+      - Utolsó kapu: <parancs és eredmény, a szűretlen napló hivatkozása (R6.3)>
+      - Nyitott blokkolók: <lista vagy „nincs”>
+      - SPEC-hivatkozások: <azonosítók vagy „nincs”>
+      - Következő lépés: <egy mondat>
+      ```
 
 13. **Gazda-átvétel** (tulajdonosi döntés, 2026-11-14).
     - Amikor a PR-t „Kész”-nek jelölöd, átadod a gazdának. A gazda az első írása (ághoz igazítás,

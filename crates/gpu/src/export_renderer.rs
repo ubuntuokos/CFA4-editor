@@ -151,11 +151,11 @@ pub fn shared_device() -> Option<(wgpu::Device, wgpu::Queue)> {
 
 pub struct ExportRenderer {
     _instance: wgpu::Instance,
-    #[expect(dead_code, reason = "kept for future frame-accuracy flows (readback fences)")]
     device: wgpu::Device,
-    #[expect(dead_code, reason = "kept for future frame-accuracy flows (readback fences)")]
     queue: wgpu::Queue,
     compositor: GpuCompositor,
+    /// The monitor assist pass, made by the first frame that asks for it.
+    assist: Option<crate::GpuAssist>,
     software: bool,
 }
 
@@ -196,7 +196,7 @@ impl ExportRenderer {
             return None;
         }
         let compositor = GpuCompositor::new(&device, &queue);
-        Some(Self { _instance: instance, device, queue, compositor, software })
+        Some(Self { _instance: instance, device, queue, compositor, assist: None, software })
     }
 
     /// Whether the device is a software rasteriser (lavapipe, llvmpipe): it composites on the
@@ -226,6 +226,23 @@ impl ExportRenderer {
                 Some(Image { w: w as usize, h: h as usize, px })
             }
         }
+    }
+
+    /// The monitor assist views over an SDR monitor frame, in place ([`crate::GpuAssist`]).
+    /// `false` leaves `px` untouched for the CPU pass.
+    pub fn assist_rgba8(&mut self, assist: &cfa4_render::assist::Assist, lut: Option<&cfa4_color::Lut>, w: usize, px: &mut [u8]) -> bool {
+        if device_failed() {
+            return false;
+        }
+        let pass = self.assist.get_or_insert_with(|| crate::GpuAssist::new(&self.device, &self.queue));
+        let before = px.to_vec();
+        let drawn = pass.apply_rgba8(assist, lut, w, px);
+        // an error reported while the pass ran leaves its pixels untrusted
+        if drawn && device_failed() {
+            px.copy_from_slice(&before);
+            return false;
+        }
+        drawn
     }
 
     /// One frame as the desktop monitors show it: composited on the GPU (transitions included)

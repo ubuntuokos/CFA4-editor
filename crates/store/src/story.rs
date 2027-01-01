@@ -11,7 +11,7 @@ use crate::{Store, StoreError, check_text};
 
 /// Typed access to `story.*`.
 pub struct StoryStore {
-    store: Store,
+    pub(crate) store: Store,
 }
 
 impl StoryStore {

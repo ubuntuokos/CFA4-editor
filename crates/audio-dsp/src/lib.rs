@@ -8,6 +8,7 @@
 //! * [`biquad`] — RBJ-cookbook biquads (TDF-II) with analytic magnitude response.
 //! * [`sync`] — offset between two recordings of one event (GCC-PHAT, sample-accurate).
 //! * [`resample`] — streaming, block-invariant rate conversion for playback on a device at another rate.
+//! * [`stretch`] — WSOLA time stretch that keeps the pitch (Speed/Duration ▸ Maintain Audio Pitch).
 //! * [`spectrogram`] — bounded STFT magnitude spectrogram of a planar `f32` buffer (read-only view).
 //! * [`channels`] — channel layouts, ITU-R BS.775 up/downmix, 5.1 mixdown types, the 5.1 panner.
 //!
@@ -32,6 +33,7 @@ pub mod remix;
 pub mod resample;
 mod smooth;
 pub mod spectrogram;
+pub mod stretch;
 pub mod sync;
 
 pub use effects::{Category, EffectInfo, create_effect, effect_info, effects};

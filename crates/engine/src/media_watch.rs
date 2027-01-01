@@ -214,11 +214,13 @@ impl Session {
             // Opened the way import opens it, so the info is what a new import would get.
             // (an Auro-3D carrier played as its own channels stays one, #323)
             let growing = self.growing.extent_of(path, &file);
-            let opened = self.media.open_file(&file, &*self.services).map(|src| match growing {
-                Some(extent) => cfa4_ingest::guard(src, extent),
-                None => src,
-            });
-            match opened.map(|src| crate::media_pool::interpreted(m, src)) {
+            let opened = match (&m.interpret.layer, growing) {
+                (None, Some(extent)) => {
+                    self.media.open_file(&file, &*self.services).map(|src| crate::media_pool::interpreted(m, cfa4_ingest::guard(src, extent)))
+                }
+                _ => self.media.open_item(m, &file, &*self.services),
+            };
+            match opened {
                 Ok(src) => {
                     let mut info = src.info().clone();
                     if info.kind == cfa4_media::MediaKind::Still
@@ -227,7 +229,7 @@ impl Session {
                         v.frame_rate = crate::settings::timebase_rate(&self.prefs.media.indeterminate_timebase);
                     }
                     let identity = crate::relink::identity_of(&*self.services, &file).ok();
-                    fresh.push((*id, path.clone(), info, identity, src, m.interpret.auro_as_carrier));
+                    fresh.push((*id, path.clone(), info, identity, src, crate::media_pool::media_key(m)));
                 }
                 Err(_) => {
                     failed.insert(path.clone());
@@ -241,7 +243,7 @@ impl Session {
         }
         let p = Arc::make_mut(&mut self.project);
         let mut refreshed: Vec<ItemId> = Vec::new();
-        for (id, path, info, identity, src, carrier) in fresh {
+        for (id, path, info, identity, src, key) in fresh {
             if let Some(m) = p.item_mut(id).and_then(|i| i.as_media_mut()) {
                 m.info = info;
                 if identity.is_some() {
@@ -254,7 +256,7 @@ impl Session {
                     }
                 }
             }
-            self.media.insert_file_as(id, &path, src, carrier);
+            self.media.insert_file_keyed(id, &path, src, key);
             refreshed.push(id);
         }
         self.bump_view();

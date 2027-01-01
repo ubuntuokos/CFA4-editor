@@ -64,6 +64,7 @@ from .qc import QcDialog
 from .qc_profiles import ProfilePicker
 from .smart_export import SmartExportBox
 from ..design import scale
+from ..interaction.spin import CalcDoubleSpinBox, CalcSpinBox
 
 RANGES = (("entire", N_("Entire Sequence")), ("inOut", N_("Sequence In/Out")), ("workArea", N_("Work Area")), ("custom", N_("Custom")))
 BITRATE_MODES = (("vbr1Pass", N_("VBR, 1 pass")), ("vbr2Pass", N_("VBR, 2 pass")), ("cbr", N_("CBR")), ("crf", N_("Constant quality (CRF)")))
@@ -546,8 +547,8 @@ class ExportDialog(QDialog):
         self.range.setObjectName("export.range")
         for key, label in RANGES:
             self.range.addItem(tr(label), key)
-        self.start = QDoubleSpinBox(self)
-        self.end = QDoubleSpinBox(self)
+        self.start = CalcDoubleSpinBox(self)
+        self.end = CalcDoubleSpinBox(self)
         for spin, name in ((self.start, "start"), (self.end, "end")):
             spin.setObjectName(f"export.range.{name}")
             spin.setDecimals(3)
@@ -566,8 +567,8 @@ class ExportDialog(QDialog):
         self.range_warning.setStyleSheet(f"color: {CP.EXPORT_ERROR_RED}")
         self.range_warning.setVisible(False)
 
-        self.width_spin = QSpinBox(self)
-        self.height_spin = QSpinBox(self)
+        self.width_spin = CalcSpinBox(self)
+        self.height_spin = CalcSpinBox(self)
         for size_spin, name in ((self.width_spin, "width"), (self.height_spin, "height")):
             size_spin.setObjectName(f"export.video.{name}")
             size_spin.setRange(0, 16384)
@@ -589,7 +590,7 @@ class ExportDialog(QDialog):
             self.bitrate_mode.addItem(tr(label), key)
         # Target Bitrate as egui's: Mbps, the preset's value; an adaptive preset (Match Source) shows
         # its bits per pixel with Set, which turns it into a fixed bitrate
-        self.bitrate = QDoubleSpinBox(self)
+        self.bitrate = CalcDoubleSpinBox(self)
         self.bitrate.setObjectName("export.video.target")
         self.bitrate.setRange(0.1, 800.0)
         self.bitrate.setDecimals(1)
@@ -609,17 +610,18 @@ class ExportDialog(QDialog):
         br.addWidget(self.fixed_bitrate)
         self._target_kbps = 0  # the resolved target (an adaptive preset's computed bitrate)
         # MPEG-2 only: GOP length, B pictures, constant quantiser, 4:2:2 Profile
-        self.gop = QSpinBox(self)
+        self.gop = CalcSpinBox(self)
         self.gop.setObjectName("export.mpeg2Gop")
         self.gop.setRange(0, 1000)
         self.gop.setSpecialValueText(tr("From the preset"))
         self.gop.setSuffix(" " + tr("frames"))
-        self.b_frames = QSpinBox(self)
+        self.gop.unit = "frame"
+        self.b_frames = CalcSpinBox(self)
         self.b_frames.setObjectName("export.mpeg2BFrames")
         self.b_frames.setRange(0, 7)
         self.b_frames.setValue(2)
         self.b_frames.setSpecialValueText(tr("None (I and P only)"))
-        self.quantizer = QSpinBox(self)
+        self.quantizer = CalcSpinBox(self)
         self.quantizer.setObjectName("export.mpeg2Quantizer")
         self.quantizer.setRange(0, 31)
         self.quantizer.setSpecialValueText(tr("Off (target bitrate)"))
@@ -654,11 +656,12 @@ class ExportDialog(QDialog):
             self.hls_ladder[height] = box
             ladder_layout.addWidget(box)
         ladder_layout.addStretch(1)
-        self.hls_segment = QSpinBox(self)
+        self.hls_segment = CalcSpinBox(self)
         self.hls_segment.setObjectName("export.video.hlsSegmentSeconds")
         self.hls_segment.setRange(1, 30)
         self.hls_segment.setValue(HLS_SEGMENT_SECONDS)
         self.hls_segment.setSuffix(tr(" seconds"))
+        self.hls_segment.unit = "s"
         # HLS: the caption tracks as WebVTT renditions, and alternative sounds from chosen audio tracks (HLS-ABR B3)
         self.hls_subtitles = QCheckBox(tr("Subtitles"), self)
         self.hls_subtitles.setObjectName("export.video.hlsSubtitles")
@@ -690,6 +693,26 @@ class ExportDialog(QDialog):
         self.as02_versions.setObjectName("export.video.mxfAs02Versions")
         self.as02_versions.setToolTip(tr("Tick the sequences to write as further versions in the AS-02 bundle"))
         self.as02_versions.setMaximumHeight(scale.px(110))
+        # DVD-Video: more sequences of the project as further titles of the same disc (by name)
+        self.dvd_titles = QListWidget(self)
+        self.dvd_titles.setObjectName("export.dvdTitles")
+        self.dvd_titles.setToolTip(tr("Tick the sequences to write as further titles of the DVD"))
+        self.dvd_titles.setMaximumHeight(scale.px(110))
+        self.dvd_titles.setEnabled(False)
+        # DVD-Video region code: tick the regions 1 to 8 the disc may play in (all ticked = everywhere)
+        self.dvd_regions = QWidget(self)
+        self.dvd_regions.setObjectName("export.dvdRegions")
+        self.dvd_regions.setToolTip(tr("Tick the regions the disc may play in; all ticked plays everywhere"))
+        rl = QHBoxLayout(self.dvd_regions)
+        rl.setContentsMargins(0, 0, 0, 0)
+        self.dvd_region_boxes: list[QCheckBox] = []
+        for n in range(1, 9):
+            box = QCheckBox(str(n), self.dvd_regions)
+            box.setObjectName(f"export.dvdRegion{n}")
+            box.setChecked(True)
+            rl.addWidget(box)
+            self.dvd_region_boxes.append(box)
+        self.dvd_regions.setEnabled(False)
         # MXF OP1a: AMWA AS-11 metadata in bmx's text forms (empty Core = no AS-11 metadata)
         self.as11_text: dict[str, QPlainTextEdit] = {}
         # the placeholders show bmx's text forms (item names and time codes, not translated)
@@ -707,7 +730,7 @@ class ExportDialog(QDialog):
             t.setFixedHeight(scale.px(72))
             t.setTabChangesFocus(True)
             self.as11_text[key] = t
-        self.quality = QSpinBox(self)
+        self.quality = CalcSpinBox(self)
         self.quality.setObjectName("export.video.quality")
         self.quality.setRange(1, 100)
         self.hardware = QCheckBox(tr("Use hardware encoding when available"), self)
@@ -730,7 +753,7 @@ class ExportDialog(QDialog):
         for key, label in AUDIO_CODECS:
             self.audio_codec.addItem(tr(label), key)
         # AAC and Opus: the engine clamps Opus to 6..510 kbps
-        self.audio_bitrate = QSpinBox(self)
+        self.audio_bitrate = CalcSpinBox(self)
         self.audio_bitrate.setObjectName("export.audio.bitrate")
         self.audio_bitrate.setRange(0, 1_000)
         self.audio_bitrate.setSuffix(" kbps")
@@ -756,6 +779,8 @@ class ExportDialog(QDialog):
         f.addRow("", self.dvd_menu_chapters)
         f.addRow("", self.dvd_subtitles)
         f.addRow("", self.dvd_subtitle_language)
+        f.addRow(tr("DVD titles"), self.dvd_titles)
+        f.addRow(tr("DVD regions"), self.dvd_regions)
         f.addRow("", self.bd_subtitles)
         f.addRow("", self.bd_subtitle_language)
         self.encryption.add_to(f)
@@ -1049,6 +1074,9 @@ class ExportDialog(QDialog):
         self.hls_subtitles.toggled.connect(lambda _on: self._touch("hlsSubtitles"))
         self.mxf_as02.toggled.connect(lambda _on: self._sync_format_rows())
         self.as02_versions.itemChanged.connect(lambda _i: self._touch("mxfAs02Versions"))
+        self.dvd_titles.itemChanged.connect(lambda _i: self._changed())
+        for box in self.dvd_region_boxes:
+            box.toggled.connect(self._changed)
         for key, t in self.as11_text.items():
             t.textChanged.connect(lambda k=key: self._touch(k))
         for key, c in self.format_choices.items():
@@ -1076,27 +1104,45 @@ class ExportDialog(QDialog):
         self.project_sequences = list(sequences)
         self._fill_versions(ticked)
 
-    def _fill_versions(self, ticked: set[int]) -> None:
+    def _fill_versions(self, ticked: set[int], titles: set[int] | None = None) -> None:
+        """Fill the AS-02 version list and the DVD title list with the project's other sequences."""
         own = (self.sequence or {}).get("id")
-        self.as02_versions.blockSignals(True)
-        self.as02_versions.clear()
-        for sid, name in self.project_sequences:
-            if sid == own:
-                continue
-            it = QListWidgetItem(name or str(sid))
-            it.setFlags(it.flags() | Qt.ItemFlag.ItemIsUserCheckable)
-            it.setCheckState(Qt.CheckState.Checked if sid in ticked else Qt.CheckState.Unchecked)
-            it.setData(Qt.ItemDataRole.UserRole, sid)
-            self.as02_versions.addItem(it)
-        self.as02_versions.blockSignals(False)
+        if titles is None:
+            titles = set(self.chosen_dvd_titles())
+        for widget, on in ((self.as02_versions, ticked), (self.dvd_titles, titles)):
+            widget.blockSignals(True)
+            widget.clear()
+            for sid, name in self.project_sequences:
+                if sid == own:
+                    continue
+                it = QListWidgetItem(name or str(sid))
+                it.setFlags(it.flags() | Qt.ItemFlag.ItemIsUserCheckable)
+                it.setCheckState(Qt.CheckState.Checked if sid in on else Qt.CheckState.Unchecked)
+                it.setData(Qt.ItemDataRole.UserRole, sid)
+                widget.addItem(it)
+            widget.blockSignals(False)
+        dvd = self.container.isEnabled() and self.container.currentData() == "dvd"
+        self.dvd_titles.setEnabled(bool(dvd) and self.dvd_titles.count() > 0)
 
-    def chosen_versions(self) -> list[int]:
+    @staticmethod
+    def _ticked_ids(widget: QListWidget) -> list[int]:
         out: list[int] = []
-        for i in range(self.as02_versions.count()):
-            it = self.as02_versions.item(i)
+        for i in range(widget.count()):
+            it = widget.item(i)
             if it.checkState() == Qt.CheckState.Checked:
                 out.append(int(it.data(Qt.ItemDataRole.UserRole)))
         return out
+
+    def chosen_versions(self) -> list[int]:
+        return self._ticked_ids(self.as02_versions)
+
+    def dvd_region_mask(self) -> int:
+        """The prohibited regions as a bit mask (bit n-1 for region n): the regions left unticked."""
+        return sum(1 << n for n, box in enumerate(self.dvd_region_boxes) if not box.isChecked())  # none ticked = 255: the engine refuses it
+
+    def chosen_dvd_titles(self) -> list[int]:
+        """The sequences ticked as further titles of the DVD (title 2, 3 …), in list order."""
+        return self._ticked_ids(self.dvd_titles)
 
     def open_for(self, sequence: dict[str, Any] | None, project_path: str | None) -> None:
         self.sequence = sequence
@@ -1294,7 +1340,12 @@ class ExportDialog(QDialog):
         self.dvd_menu_title.setText(str(menu.get("title") or ""))
         self.dvd_menu_chapters.setChecked(bool(menu.get("chapterMenu", True)))
         self.dvd_subtitles.setChecked(bool(preset.get("dvdSubtitles")))
+        mask = preset.get("dvdRegionMask")
+        mask = mask if isinstance(mask, int) and 0 <= mask < 255 else 0
+        for n, box in enumerate(self.dvd_region_boxes):
+            box.setChecked(not mask >> n & 1)
         self.dvd_subtitle_language.setText(str(preset.get("dvdSubtitleLanguage") or ""))
+        self._fill_versions(set(self.chosen_versions()), {int(i) for i in preset.get("dvdTitles") or [] if isinstance(i, int)})
         self.bd_subtitles.setChecked(bool(preset.get("bdSubtitles")))
         self.bd_subtitle_language.setText(str(preset.get("bdSubtitleLanguage") or ""))
         self.dcp_resolution.setCurrentIndex(max(0, self.dcp_resolution.findData(preset.get("dcpResolution") or "2k")))
@@ -1410,6 +1461,8 @@ class ExportDialog(QDialog):
         self.dvd_menu_chapters.setEnabled(dvd and self.dvd_menu.isChecked())
         self.dvd_subtitles.setEnabled(dvd)
         self.dvd_subtitle_language.setEnabled(dvd and self.dvd_subtitles.isChecked())
+        self.dvd_titles.setEnabled(dvd and self.dvd_titles.count() > 0)
+        self.dvd_regions.setEnabled(bool(dvd))
         bd = fmt == "mpeg2" and self.container.currentData() == "bdmv"
         self.bd_subtitles.setEnabled(bd)
         self.bd_subtitle_language.setEnabled(bd and self.bd_subtitles.isChecked())
@@ -1783,6 +1836,8 @@ class ExportDialog(QDialog):
         self.dvd_menu_chapters.setEnabled(dvd and self.dvd_menu.isChecked())
         self.dvd_subtitles.setEnabled(dvd)
         self.dvd_subtitle_language.setEnabled(dvd and self.dvd_subtitles.isChecked())
+        self.dvd_titles.setEnabled(dvd and self.dvd_titles.count() > 0)
+        self.dvd_regions.setEnabled(bool(dvd))
         bd = mpeg2 and self.container.currentData() == "bdmv"
         self.bd_subtitles.setEnabled(bd)
         self.bd_subtitle_language.setEnabled(bd and self.bd_subtitles.isChecked())
@@ -1920,6 +1975,10 @@ class ExportDialog(QDialog):
             p["dvdPulldown"] = self.dvd_pulldown.currentData()
         if self.dvd_menu.isEnabled():
             p["dvdMenu"] = {"title": self.dvd_menu_title.text().strip(), "chapterMenu": self.dvd_menu_chapters.isChecked()} if self.dvd_menu.isChecked() else None
+        if self.dvd_regions.isEnabled() and self.dvd_region_mask():
+            p["dvdRegionMask"] = self.dvd_region_mask()
+        if self.dvd_titles.isEnabled() and self.chosen_dvd_titles():
+            p["dvdTitles"] = self.chosen_dvd_titles()
         if self.dvd_subtitles.isEnabled():
             p["dvdSubtitles"] = self.dvd_subtitles.isChecked()
             if self.dvd_subtitles.isChecked() and self.dvd_subtitle_language.text().strip():

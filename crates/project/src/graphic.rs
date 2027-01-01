@@ -29,11 +29,21 @@ pub const GROUP_LAYER: &str = "graphic_group";
 /// The graphic's 2.5D camera (F10-C19d): layers at a Depth are seen through it in perspective.
 /// It draws nothing itself; the first visible one is used.
 pub const CAMERA_LAYER: &str = "graphic_camera";
+/// A layer of pen strokes (CFA4-DIGITAL-DRAWING-001 D4): non-destructive, kept as plain data in the layer.
+pub const INK_LAYER: &str = "graphic_ink";
 
 pub const ALIGN_OPTS: &[&str] = &["Left", "Center", "Right", "Justify"];
 pub const CAPS_OPTS: &[&str] = &["Normal", "All Caps", "Small Caps"];
 pub const STROKE_OPTS: &[&str] = &["Outer", "Center", "Inner"];
-pub const SHAPE_OPTS: &[&str] = &["Rectangle", "Ellipse", "Polygon", "Path"];
+pub const SHAPE_OPTS: &[&str] = &["Rectangle", "Ellipse", "Polygon", "Path", "Line"];
+/// The index of the open line (polyline) in [`SHAPE_OPTS`] (CFA4-EXPLAINER-VIDEO-001 EX-1).
+pub const SHAPE_LINE: u32 = 4;
+/// What a line ends with.
+pub const LINE_CAP_OPTS: &[&str] = &["None", "Arrow", "Circle"];
+/// How a two-point line gets from one end to the other.
+pub const LINE_ROUTE_OPTS: &[&str] = &["Straight", "Elbow"];
+/// The most vertices a line has; more are not drawn.
+pub const LINE_MAX_POINTS: usize = 64;
 pub const FILL_KIND_OPTS: &[&str] = &["Solid", "Linear Gradient"];
 /// What a per-character animation moves as one (F10-C18c).
 pub const CHAR_ANIM_OPTS: &[&str] = &["None", "Letters", "Words", "Lines"];
@@ -44,7 +54,7 @@ pub const REVEAL_OPTS: &[&str] = &["None", "Left to Right", "Right to Left", "To
 
 /// Whether an effect instance is a graphic layer.
 pub fn is_layer_id(id: &str) -> bool {
-    id == TEXT_LAYER || id == SHAPE_LAYER || id == MEDIA_LAYER || id == GROUP_LAYER || id == CAMERA_LAYER
+    id == TEXT_LAYER || id == SHAPE_LAYER || id == MEDIA_LAYER || id == GROUP_LAYER || id == CAMERA_LAYER || id == INK_LAYER
 }
 
 /// The uid of the group layer `e` belongs to (0 = none). A group is never in a group.
@@ -88,6 +98,7 @@ fn appearance() -> Vec<ParamDef> {
         chc("fill_kind", "Fill Type", FILL_KIND_OPTS, 0, A),
         co("gradient_start", "Gradient Start", [1.0, 1.0, 1.0, 1.0], A),
         co("gradient_end", "Gradient End", [0.15, 0.15, 0.15, 1.0], A),
+        p("gradient_stops", "Gradient Stops", ParamKind::Gradient, ParamValue::Gradient(Vec::new()), false, A),
         p("gradient_angle", "Gradient Angle", ParamKind::Angle, ParamValue::Float(0.0), true, A),
         bo("stroke", "Stroke", false, A),
         co("stroke_color", "Stroke Color", [0.0, 0.0, 0.0, 1.0], A),
@@ -273,8 +284,19 @@ pub(crate) fn layer_defs() -> Vec<EffectDef> {
                 fl("sides", "Polygon Sides", 6.0, (3.0, 64.0), (3.0, 16.0), "", S),
                 fl("corner_radius", "Corner Radius", 0.0, (0.0, 10_000.0), (0.0, 200.0), "", S),
                 p("points", "Path Points", ParamKind::Curve { hue: false }, ParamValue::Curve(vec![]), false, S),
+                // D-3b: trim path on the closed outline (the outline is then drawn as a line)
+                bo("trim", "Trim Path", false, S),
+                fl("trim_start", "Start", 0.0, (0.0, 100.0), (0.0, 100.0), "%", S),
+                fl("trim_end", "End", 100.0, (0.0, 100.0), (0.0, 100.0), "%", S),
+                fl("trim_offset", "Offset", 0.0, (-1000.0, 1000.0), (-100.0, 100.0), "%", S),
+                fl("trim_width", "Width", 4.0, (0.0, 10_000.0), (0.0, 100.0), "px", S),
+                fl("line_width", "Line Width", 8.0, (0.0, 1000.0), (0.0, 100.0), "", S),
+                chc("start_cap", "Start Cap", LINE_CAP_OPTS, 0, S),
+                chc("end_cap", "End Cap", LINE_CAP_OPTS, 0, S),
+                chc("route", "Route", LINE_ROUTE_OPTS, 0, S),
             ],
         ),
+        layer_def(INK_LAYER, "Ink", vec![tx("name", "Layer Name", "", false, "")]),
         layer_def(
             MEDIA_LAYER,
             "Media",
@@ -306,6 +328,24 @@ pub struct LinearGradient {
     pub start: [f32; 4],
     pub end: [f32; 4],
     pub angle: f32,
+    /// Two to [`GRADIENT_STOPS_MAX`] colour stops `[position, r, g, b, a]` sorted by position;
+    /// empty: the ramp from `start` to `end`.
+    pub stops: Vec<[f32; 5]>,
+}
+
+/// The most colour stops a gradient holds.
+pub const GRADIENT_STOPS_MAX: usize = 32;
+
+/// `stops` made safe to draw: finite, inside 0..1, sorted by position, at most
+/// [`GRADIENT_STOPS_MAX`]; fewer than two usable stops give none (a damaged or hand-edited file).
+pub fn usable_stops(stops: &[[f32; 5]]) -> Vec<[f32; 5]> {
+    let mut out: Vec<[f32; 5]> =
+        stops.iter().filter(|s| s.iter().all(|v| v.is_finite())).take(GRADIENT_STOPS_MAX).map(|s| s.map(|v| v.clamp(0.0, 1.0))).collect();
+    out.sort_by(|a, b| a[0].total_cmp(&b[0]));
+    if out.len() < 2 {
+        out.clear();
+    }
+    out
 }
 
 /// Fill / strokes / background / shadow of a layer (colours are sRGB-encoded straight RGBA).
@@ -315,12 +355,46 @@ pub struct Appearance {
     /// Set when Fill Type is Linear Gradient. Replaces the solid fill. A text run with its own
     /// fill colour stays solid; the other characters keep the ramp.
     pub gradient: Option<LinearGradient>,
-    /// (colour, width px, type: 0 outer, 1 centre, 2 inner), outermost last.
-    pub strokes: Vec<([f32; 4], f32, u32)>,
+    /// Enabled strokes, outermost last.
+    pub strokes: Vec<Stroke>,
     /// (colour with opacity in alpha, padding px, corner radius px).
     pub background: Option<([f32; 4], f32, f32)>,
     pub shadow: Option<Shadow>,
     pub glow: Option<Glow>,
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct Stroke {
+    pub style: StrokeStyle,
+    /// Resolved styles in the same order as `TextProps::runs`.
+    pub runs: Vec<StrokeStyle>,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct StrokeStyle {
+    pub enabled: bool,
+    pub color: [f32; 4],
+    /// Width in layer pixels.
+    pub width: f32,
+    /// 0 outer, 1 centre, 2 inner.
+    pub kind: u32,
+}
+
+impl StrokeStyle {
+    pub fn active(&self) -> bool {
+        self.enabled && self.width.is_finite() && self.width > 0.0
+    }
+
+    fn with_char_style(self, c: &crate::graphic_design::CharStyle, second: bool) -> Self {
+        let (enabled, color, width, kind) =
+            if second { (c.stroke2, c.stroke2_color, c.stroke2_width, c.stroke2_type) } else { (c.stroke, c.stroke_color, c.stroke_width, c.stroke_type) };
+        Self {
+            enabled: enabled.unwrap_or(self.enabled),
+            color: color.unwrap_or(self.color),
+            width: width.filter(|v| v.is_finite()).map_or(self.width, |v| v.clamp(0.0, 1000.0)),
+            kind: kind.filter(|v| *v <= 2).unwrap_or(self.kind),
+        }
+    }
 }
 
 /// A soft light around the layer's ink (F10-C18).
@@ -426,13 +500,44 @@ pub struct CharAnimProps {
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct ShapeProps {
-    /// 0 rectangle, 1 ellipse, 2 polygon, 3 path.
+    /// 0 rectangle, 1 ellipse, 2 polygon, 3 path, 4 line.
     pub shape: u32,
     pub size: (f32, f32),
     pub sides: u32,
     pub corner_radius: f32,
-    /// Path vertices in layer pixels (shape 3), closed.
+    /// Path vertices in layer pixels: closed for a path (shape 3), open for a line (shape 4).
     pub points: Vec<[f32; 2]>,
+    /// Trim Path (D-3b): the outline drawn as a line of which only a part shows (`None` = off).
+    pub trim: Option<TrimProps>,
+    /// What only a line has (shape 4).
+    pub line: LineProps,
+}
+
+/// A shape layer's trim path: a window on its closed outline, as fractions of the outline length.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct TrimProps {
+    /// Where the visible part starts (`0..=1`, `start <= end`).
+    pub start: f64,
+    /// Where it ends (`0..=1`).
+    pub end: f64,
+    /// How far the window is moved along the outline (a fraction; wraps round the closed outline).
+    pub offset: f64,
+    /// The line's width in layer pixels.
+    pub width: f32,
+}
+
+/// The line's own settings, evaluated at one time (CFA4-EXPLAINER-VIDEO-001 EX-1).
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct LineProps {
+    /// Thickness in layer pixels.
+    pub width: f32,
+    /// Index into [`LINE_CAP_OPTS`].
+    pub start_cap: u32,
+    pub end_cap: u32,
+    /// A two-point line turns at right angles.
+    pub elbow: bool,
+    /// The layers its ends are tied to.
+    pub connect: crate::graphic_design::Connector,
 }
 
 /// A media layer (F10-C19b): a project item's picture in a box centred on the layer origin.
@@ -460,6 +565,14 @@ pub enum LayerContent {
     Group(GroupProps),
     /// The camera (F10-C19d): nothing to draw.
     Camera(CameraProps),
+    /// Pen strokes (CFA4-DIGITAL-DRAWING-001 D4); drawn from D5.
+    Ink(InkProps),
+}
+
+/// The strokes of an Ink layer (the layer's own data, not a parameter).
+#[derive(Clone, Debug, PartialEq)]
+pub struct InkProps {
+    pub strokes: Vec<crate::graphic_ink::InkStroke>,
 }
 
 /// The graphic's camera (F10-C19d). Its Position (the point it looks at, shown at the frame's
@@ -629,6 +742,23 @@ fn eval(e: &EffectInstance, t: Tick, frame: (u32, u32), animate: bool) -> Option
                 sides: ff(e, "sides", t).round().clamp(3.0, 64.0) as u32,
                 corner_radius: ff(e, "corner_radius", t).max(0.0),
                 points: val(e, "points", t).as_curve().map(<[_]>::to_vec).unwrap_or_default(),
+                trim: bb(e, "trim", t).then(|| {
+                    let unit = |id: &str| (f64::from(ff(e, id, t)) / 100.0).clamp(0.0, 1.0);
+                    let (a, b) = (unit("trim_start"), unit("trim_end"));
+                    TrimProps {
+                        start: a.min(b),
+                        end: a.max(b),
+                        offset: (f64::from(ff(e, "trim_offset", t)) / 100.0).clamp(-10.0, 10.0),
+                        width: ff(e, "trim_width", t).clamp(0.0, 10_000.0),
+                    }
+                }),
+                line: LineProps {
+                    width: ff(e, "line_width", t).clamp(0.0, 1000.0),
+                    start_cap: ch(e, "start_cap", t).min(2),
+                    end_cap: ch(e, "end_cap", t).min(2),
+                    elbow: ch(e, "route", t) == 1,
+                    connect: e.layer.as_ref().and_then(|x| x.connect.clone()).unwrap_or_default(),
+                },
             })
         }
         MEDIA_LAYER => {
@@ -647,13 +777,19 @@ fn eval(e: &EffectInstance, t: Tick, frame: (u32, u32), animate: bool) -> Option
             stagger: Tick::from_seconds_f64(f64::from(ff(e, "stagger", t)).clamp(0.0, 600.0)),
             order: ch(e, "stagger_order", t).min(3),
         }),
+        INK_LAYER => LayerContent::Ink(InkProps { strokes: e.layer.as_ref().map(|x| x.ink.clone()).unwrap_or_default() }),
         CAMERA_LAYER => LayerContent::Camera(CameraProps { z: f64::from(ff(e, "cam_z", t)), distance: f64::from(ff(e, "persp_distance", t)) }),
         _ => return None,
     };
     let mut strokes = Vec::new();
     for (on, c, w, k) in [("stroke", "stroke_color", "stroke_width", "stroke_type"), ("stroke2", "stroke2_color", "stroke2_width", "stroke2_type")] {
-        if bb(e, on, t) && ff(e, w, t) > 0.0 {
-            strokes.push((cc(e, c, t), ff(e, w, t), ch(e, k, t)));
+        let style = StrokeStyle { enabled: bb(e, on, t), color: cc(e, c, t), width: ff(e, w, t).clamp(0.0, 1000.0), kind: ch(e, k, t) };
+        let runs: Vec<_> = match &content {
+            LayerContent::Text(text) => text.runs.iter().map(|(_, s)| style.with_char_style(s, on == "stroke2")).collect(),
+            _ => Vec::new(),
+        };
+        if style.active() || runs.iter().any(StrokeStyle::active) {
+            strokes.push(Stroke { style, runs });
         }
     }
     let background = bb(e, "background", t).then(|| {
@@ -692,6 +828,7 @@ fn eval(e: &EffectInstance, t: Tick, frame: (u32, u32), animate: bool) -> Option
                 start: cc(e, "gradient_start", t),
                 end: cc(e, "gradient_end", t),
                 angle: ff(e, "gradient_angle", t),
+                stops: usable_stops(val(e, "gradient_stops", t).as_gradient().unwrap_or(&[])),
             }),
             strokes,
             background,
@@ -749,6 +886,7 @@ fn layer_instance(id: &str) -> EffectInstance {
         enabled: true,
         params: Default::default(),
         masks: Vec::new(),
+        paint: None,
         post_fader: false,
         essential: false,
         layer: None,
@@ -788,7 +926,7 @@ pub fn reset_layer_params(e: &mut EffectInstance) {
 /// A new shape layer centred at `position`.
 pub fn new_shape_layer(shape: u32, position: Vec2, size: Vec2, points: Vec<[f32; 2]>) -> EffectInstance {
     let mut e = layer_instance(SHAPE_LAYER);
-    set(&mut e, "shape", ParamValue::Choice(shape.min(3)));
+    set(&mut e, "shape", ParamValue::Choice(shape.min(SHAPE_LINE)));
     set(&mut e, "position", ParamValue::Vec2(position));
     set(&mut e, "size", ParamValue::Vec2(size));
     set(&mut e, "points", ParamValue::Curve(points));
@@ -812,6 +950,11 @@ pub fn new_camera_layer(center: Vec2) -> EffectInstance {
     let mut e = layer_instance(CAMERA_LAYER);
     set(&mut e, "position", ParamValue::Vec2(center));
     e
+}
+
+/// A new, empty Ink layer (CFA4-DIGITAL-DRAWING-001 D4): it changes nothing until it holds strokes.
+pub fn new_ink_layer() -> EffectInstance {
+    layer_instance(INK_LAYER)
 }
 
 /// A new media layer showing project `item` in a `size` box at `position` (graphic canvas
@@ -840,6 +983,8 @@ pub fn layer_display_name(e: &EffectInstance, index: usize) -> String {
         format!("Group {:02}", index + 1)
     } else if e.effect == CAMERA_LAYER {
         "Camera".into()
+    } else if e.effect == INK_LAYER {
+        format!("Ink {:02}", index + 1)
     } else {
         format!("Shape {:02}", index + 1)
     }

@@ -45,11 +45,12 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
     };
     vec![
         query("lut.folder", "List the User LUT Folder", r#"{"refresh":bool?,"wait":bool?}"#, folder),
-        query("lut.exportHald", "Export Identity Hald CLUT", r#"{"path":str.png,"level":2..16=8,"bitDepth":8|16=16}"#, export_hald),
-        query("lut.bakeGrade", "Save Grade as LUT", r#"{"clip":id?,"path":str.cube|str.clf,"size":33|65=33,"time":ticks?}"#, bake),
+        // the exports write files: writing commands, so agents need approval (C7)
+        spec("lut.exportHald", "Export Identity Hald CLUT", r#"{"path":str.png,"level":2..16=8,"bitDepth":8|16=16}"#, always, export_hald),
+        spec("lut.bakeGrade", "Save Grade as LUT", r#"{"clip":id?,"path":str.cube|str.clf,"size":33|65=33,"time":ticks?}"#, always, bake),
         query("cdl.read", "Read ASC CDL File", r#"{"path":str.cc|str.ccc|str.cdl}"#, read),
         spec("cdl.import", "Import ASC CDL", r#"{"clip":id?,"path":str.cc|str.ccc|str.cdl,"id":str?,"index":n?}"#, has_seq, import),
-        query("cdl.export", "Export ASC CDL", r#"{"clip":id?,"path":str.cc|str.ccc|str.cdl,"time":ticks?}"#, export),
+        spec("cdl.export", "Export ASC CDL", r#"{"clip":id?,"path":str.cc|str.ccc|str.cdl,"time":ticks?}"#, always, export),
     ]
 }
 

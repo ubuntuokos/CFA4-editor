@@ -28,7 +28,6 @@ from PySide6.QtWidgets import (
     QListWidget,
     QListWidgetItem,
     QPushButton,
-    QSpinBox,
     QVBoxLayout,
     QWidget,
 )
@@ -39,6 +38,7 @@ from .credits import SHEET_FILTER, format_seconds
 from .live_data import LiveDataDialog
 from ..design import content_panels as CP
 from ..design import scale
+from ..interaction.spin import CalcSpinBox
 
 AUDIO_MODES = (("embedded", N_("In the page (OBS takes it from the Browser Source)")), ("separate", N_("Separate (a media source in OBS)")), ("ignore", N_("No sound")))
 # the program moves this often at most (ms); a frame that takes longer only slows it down
@@ -136,7 +136,7 @@ class LiveDialog(QDialog):
         self.data_button.setToolTip(tr("Fill the selected graphic cue's properties from a CSV or JSON file"))
         self.data_button.clicked.connect(self.open_data_source)
         cue_buttons.addWidget(self.data_button, 1, 0)
-        self.data_row = QSpinBox(self)
+        self.data_row = CalcSpinBox(self)
         self.data_row.setObjectName("live.data.row")
         self.data_row.setRange(1, 10_000)
         self.data_row.valueChanged.connect(self._row_changed)
@@ -209,7 +209,7 @@ class LiveDialog(QDialog):
             self.audio.addItem(tr(label), mode)
         self.audio.setCurrentIndex(2)
         self.audio.currentIndexChanged.connect(lambda _i: self.run("live.audio", {"mode": self.audio.currentData()}))
-        self.obs_port = QSpinBox(self)
+        self.obs_port = CalcSpinBox(self)
         self.obs_port.setObjectName("live.obs.port")
         self.obs_port.setRange(1, 65535)
         self.obs_port.setValue(4455)

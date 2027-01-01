@@ -1,0 +1,18 @@
+# Vendored copy of hokusai-core 0.3.0 with CFA4 limits (docs/licensing.md §5, CFA4-IMAGE-INTELLIGENCE-001 K2.3).
+[package]
+name = "hokusai-core"
+version = "0.3.0"
+edition = "2021"
+rust-version = "1.88"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/reearth/hokusai"
+authors = ["Re:Earth and contributors"]
+description = "Pure Rust brush engine inspired by libmypaint (vendored by CFA4 with per-event work limits)"
+
+[features]
+default = ["std"]
+std = []
+spectral = []
+
+[dependencies]
+thiserror = "2"

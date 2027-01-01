@@ -1,4 +1,4 @@
-//! Frame ABI v0 side data (CFA4-RENDER-INTEGRATION-PLAN-001 phase C0, `docs/audit/render-c0/`).
+//! Frame ABI v0 side data (CFA4-RENDER-INTEGRATION-PLAN-001 phase C0, `CFA4-Plans docs/plans/CFA4-RENDER-INTEGRATION-PLAN-001/render-c0/`).
 //!
 //! The fields the contract needs beyond [`crate::VideoFrame`]: the source the frame came from, a
 //! display rotation, HDR static metadata and where the pixels live. They travel *next to* the

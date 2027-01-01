@@ -37,7 +37,6 @@ from PySide6.QtWidgets import (
     QListWidgetItem,
     QPushButton,
     QRadioButton,
-    QSpinBox,
     QTableWidget,
     QTableWidgetItem,
     QVBoxLayout,
@@ -47,6 +46,7 @@ from PySide6.QtWidgets import (
 from ..i18n import N_, fmt, tr
 from ..design import content_panels as CP
 from ..design import scale
+from ..interaction.spin import CalcSpinBox
 
 MATCH = [
     ("fileName", N_("File Name")),
@@ -555,11 +555,12 @@ class ProjectManagerDialog(_Dialog):
         row = QHBoxLayout()
         self.handles_label = QLabel(tr("Include Handles:"), self)
         row.addWidget(self.handles_label)
-        self.handles = QSpinBox(self)
+        self.handles = CalcSpinBox(self)
         self.handles.setObjectName("pm.handles")
         self.handles.setRange(0, 600)
         self.handles.setValue(30)
         self.handles.setSuffix(tr(" frames"))
+        self.handles.unit = "frame"
         self.handles.valueChanged.connect(lambda _v: self._changed())
         row.addWidget(self.handles)
         row.addStretch(1)

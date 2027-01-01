@@ -576,31 +576,6 @@ fn model_recommend(_: &mut Session, p: &Value) -> Result<Value> {
     }))
 }
 
-fn model_download(s: &mut Session, p: &Value) -> Result<Value> {
-    let actor = str_p(p, "actor").unwrap_or("agent");
-    match need_engine_ref(s) {
-        Ok(engine) => engine.request_model_download(actor).map_err(other)?,
-        Err(_) => {
-            return Err(EngineError::Other(format!("CREATIVE_MODEL_DOWNLOAD: {actor} cannot download a model; the user starts every download")));
-        }
-    }
-    Ok(json!({}))
-}
-
-fn model_accept_license(s: &mut Session, p: &Value) -> Result<Value> {
-    let user = str_p(p, "user").unwrap_or("gui");
-    let gesture = HumanGesture::from_gui_user(user).map_err(other)?;
-    match s.creative.active.as_ref() {
-        Some(engine) => engine.accept_model_license(Some(&gesture)).map_err(other)?,
-        None => {
-            return Err(EngineError::Other(
-                "CREATIVE_MODEL_LICENSE: P0 records the human_only rule; licence acceptance stays on the Model Manager / aiRuntime path".into(),
-            ));
-        }
-    }
-    Ok(json!({}))
-}
-
 fn spec(id: &'static str, label: &'static str, params: &'static str, run: crate::commands::Run, journal: bool) -> CommandSpec {
     CommandSpec { id, label, menu: &[], shortcut: None, params, enabled: always, run, journal, named: crate::commands::NamedKeys::NONE }
 }
@@ -665,7 +640,5 @@ pub fn commands() -> Vec<CommandSpec> {
         spec("creative.canvas.undo", "Undo Canvas Change", "{}", canvas_undo, true),
         spec("creative.canvas.restoreVersion", "Restore Canvas Version", r#"{"id":str,"version":int}"#, canvas_restore_version, true),
         spec("creative.model.recommend", "Recommend Creative Model", r#"{"function":str?}"#, model_recommend, false),
-        spec("creative.model.download", "Download Creative Model", r#"{"actor":str?}"#, model_download, true),
-        spec("creative.model.acceptLicense", "Accept Creative Model License", r#"{"user":str?}"#, model_accept_license, true),
     ]
 }

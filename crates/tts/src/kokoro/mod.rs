@@ -8,6 +8,8 @@
 //! [`Kokoro::speak`] takes Kokoro phonemes (from `cfa4-tts-text`), at most
 //! [`MAX_PHONEMES`] per call, and a voice pack.
 
+#[cfg(feature = "kokoro-burn")]
+pub mod burn_dec;
 mod dsp;
 mod layers;
 mod model;
@@ -52,6 +54,34 @@ impl Kokoro {
         let cfg = weights::read_config(&dir.join("config.json"))?;
         let w = weights::Weights::load(&dir.join("kokoro-v1_0.pth"))?;
         Ok(Kokoro { model: model::Model::load(&w)?, vocab: cfg.vocab })
+    }
+
+    /// Runs the decoder and vocoder convolutions on `session` (a GPU graph loaded through the
+    /// router) from now on; a failure another device could survive switches back to the CPU.
+    #[cfg(feature = "kokoro-burn")]
+    pub fn use_gpu_decoder(&self, session: Box<dyn cfa4_ai_runtime::Session>) {
+        self.model.use_gpu(session);
+    }
+
+    /// Asks the compute router (ADR 0004) for a GPU route for the decoder and, when it names
+    /// `burn-vulkan`, loads the decoder there from `dir`'s checkpoint. Any other answer, or any
+    /// failure, leaves the CPU path in place: this never fails a model load.
+    #[cfg(feature = "kokoro-burn")]
+    pub fn attach_gpu(&self, dir: &Path) {
+        use cfa4_ai_runtime::{ModelRef, Runtime};
+        let Ok(task) = cfa4_route::Task::new(burn_dec::TASK, cfa4_route::Family::Ai) else { return };
+        let Ok(runtime) = burn_dec::BurnVulkanRuntime::new() else { return };
+        let Some((_, device)) = cfa4_ai_runtime::gpu_route(&task, runtime.clone()) else { return };
+        let model = ModelRef { model: "kokoro".into(), graph: "kokoro.decoder".into(), files: vec![dir.join("kokoro-v1_0.pth")], needs_memory_mb: 0 };
+        if let Ok(session) = runtime.load(&model, &device) {
+            self.use_gpu_decoder(session);
+        }
+    }
+
+    /// The device the decoder runs on now, for the UI and `perf.stats` (`None`: the CPU).
+    #[cfg(feature = "kokoro-burn")]
+    pub fn decoder_device(&self) -> Option<cfa4_ai_runtime::DeviceInfo> {
+        self.model.gpu_device()
     }
 
     /// Phoneme ids of `phonemes`; symbols outside the vocabulary are dropped.

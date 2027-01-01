@@ -44,6 +44,8 @@ pub enum ParamKind {
     Choice(&'static [&'static str]),
     Angle,
     Text,
+    /// Colour stops of a gradient ([`ParamValue::Gradient`]).
+    Gradient,
     /// Tone curve (x in, y out); `hue` curves use a rainbow baseline with y = 0.5 as neutral.
     Curve {
         hue: bool,
@@ -94,6 +96,7 @@ impl EffectDef {
             enabled: true,
             params: self.params.iter().map(|p| (p.id.to_string(), Param::new(p.default.clone()))).collect(),
             masks: Vec::new(),
+            paint: None,
             post_fader: false,
             essential: false,
             layer: None,
@@ -108,6 +111,9 @@ pub struct EffectInstance {
     pub params: BTreeMap<String, Param>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub masks: Vec<Mask>,
+    /// The strokes of a Paint effect. Shared, so undo snapshots do not copy them.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub paint: Option<std::sync::Arc<crate::paint::PaintData>>,
     /// Track/Mix inserts only: process after the fader instead of before it.
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub post_fader: bool,
@@ -285,6 +291,10 @@ pub const TONE_CURVES: &[&str] = &["BT.2390", "ACES Filmic", "Soft Filmic"];
 pub const CFA4_FOLDERS: &[&str] = &["Stereoscopic 3D", "Creative Looks", "Enhance", "Glitch"];
 /// CFA4's own effects that sit in one of Premiere's folders or in the Glitch folder.
 pub const CFA4_OWN: &[&str] = &[
+    "fill",
+    "bilateral_blur",
+    "minimax",
+    "paint",
     "slit_scan",
     "time_displacement",
     "background_blur",
@@ -454,6 +464,27 @@ fn build_effects() -> Vec<EffectDef> {
                 f("hi_g", "Highlight Green Balance", 0.0, -100.0, 100.0, ""),
                 f("hi_b", "Highlight Blue Balance", 0.0, -100.0, 100.0, ""),
                 b("preserve", "Preserve Luminosity", false),
+            ],
+        ),
+        video(
+            "three_way_color",
+            "Three-Way Color Corrector",
+            vfx::OBSOLETE,
+            vec![
+                grp(fs("shadow_hue", "Shadow Hue", 0.0, (0.0, 360.0), (0.0, 360.0), "°", 0), "Shadows"),
+                grp(f("shadow_balance", "Shadow Balance", 0.0, 0.0, 100.0, ""), "Shadows"),
+                grp(f("shadow_level", "Shadow Level", 0.0, -100.0, 100.0, ""), "Shadows"),
+                grp(fs("mid_hue", "Midtone Hue", 0.0, (0.0, 360.0), (0.0, 360.0), "°", 0), "Midtones"),
+                grp(f("mid_balance", "Midtone Balance", 0.0, 0.0, 100.0, ""), "Midtones"),
+                grp(f("mid_level", "Midtone Level", 0.0, -100.0, 100.0, ""), "Midtones"),
+                grp(fs("hi_hue", "Highlight Hue", 0.0, (0.0, 360.0), (0.0, 360.0), "°", 0), "Highlights"),
+                grp(f("hi_balance", "Highlight Balance", 0.0, 0.0, 100.0, ""), "Highlights"),
+                grp(f("hi_level", "Highlight Level", 0.0, -100.0, 100.0, ""), "Highlights"),
+                grp(f("shadow_threshold", "Shadow Threshold", 33.0, 0.0, 100.0, ""), "Tonal Range"),
+                grp(f("shadow_softness", "Shadow Softness", 30.0, 0.0, 100.0, ""), "Tonal Range"),
+                grp(f("hi_threshold", "Highlight Threshold", 66.0, 0.0, 100.0, ""), "Tonal Range"),
+                grp(f("hi_softness", "Highlight Softness", 30.0, 0.0, 100.0, ""), "Tonal Range"),
+                fs("saturation", "Saturation", 100.0, (0.0, 200.0), (0.0, 200.0), "", 1),
             ],
         ),
         video(

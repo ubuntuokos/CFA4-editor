@@ -29,7 +29,7 @@
 //!   hand; `graphics.credits.refresh` applies the accepted changes, keeps the hand edits whose
 //!   block is unchanged, and replaces the pages in place, as one undo step.
 
-use cfa4_credits::doc::{CreditsDoc, SourceRef};
+use cfa4_credits::doc::{CreditsDoc, ManualEdit, SourceRef};
 use cfa4_credits::layout::{Frame, Measure};
 use cfa4_credits::{Laid, Styling};
 use cfa4_geom::Vec2;
@@ -583,7 +583,8 @@ fn place_pages(
 ) -> Result<(Vec<Value>, Tick)> {
     let rate = s.sequence_rate();
     let (frame_w, frame_h) = s.active_sequence().map(|q| (f64::from(q.settings.width), f64::from(q.settings.height))).unwrap_or((1920.0, 1080.0));
-    let doc_text = doc.to_compact();
+    // without its hand edits: those of placed pages live on the timeline
+    let doc_text = CreditsDoc { edits: Vec::new(), ..doc.clone() }.to_compact();
     let mut t = start;
     let mut placed = Vec::new();
     let mut items: Vec<(std::path::PathBuf, ItemId)> = Vec::new();
@@ -901,10 +902,49 @@ fn import(s: &mut Session, p: &Value) -> Result<Value> {
     let t = crate::commands::time_p(s, p, "").unwrap_or_else(|| s.playhead());
     // one undo step, and nothing left behind if a page cannot be placed
     let track = u64_p(p, "track");
-    let out = s.edit_group("Import Credits", |s| place_pages(s, CMD, "Import Credits", l, &doc, base, t, track, &Vec::new()))?;
+    let (overrides, lost) = doc_overrides(&doc, &l);
+    let out = s.edit_group("Import Credits", |s| place_pages(s, CMD, "Import Credits", l, &doc, base, t, track, &overrides))?;
     s.state.graphic_layers.clear();
     let group = out.0.first().and_then(|v| v["clip"].as_u64());
-    Ok(json!({"clips": out.0, "end": out.1.0, "group": group, "sheet": info.chosen, "warnings": warnings}))
+    Ok(json!({
+        "clips": out.0, "end": out.1.0, "group": group, "sheet": info.chosen, "warnings": warnings,
+        "keptEdits": overrides.len(), "lostEdits": lost,
+    }))
+}
+
+/// The layers of laid-out pages by key.
+fn keyed_layers(l: &Laid) -> Vec<(&str, &EffectInstance)> {
+    l.pages
+        .iter()
+        .flat_map(|pg| {
+            pg.layers.iter().filter_map(|e| {
+                let uid = cfa4_project::gtemplate::layer_uid(e);
+                pg.keys.iter().find(|(u, _)| *u == uid).map(|(_, k)| (k.as_str(), e))
+            })
+        })
+        .collect()
+}
+
+/// A document's hand edits as overrides of the laid-out pages `l`, and how many were left out (no
+/// layer of their key any more, or a layer of another kind). The layer as generated is the base
+/// only when it is the one the edit was made on; otherwise the user's layer is taken whole.
+fn doc_overrides(doc: &CreditsDoc, l: &Laid) -> (Overrides, usize) {
+    let generated = keyed_layers(l);
+    let mut out: Overrides = Vec::new();
+    let mut lost = 0usize;
+    for ed in doc.edits.iter().take(cfa4_credits::doc::MAX_EDITS) {
+        let Some((_, g)) = generated.iter().find(|(k, _)| !ed.key.is_empty() && *k == ed.key) else {
+            lost += 1;
+            continue;
+        };
+        if g.effect != ed.layer.effect || out.iter().any(|(k, _, _)| *k == ed.key) {
+            lost += 1;
+            continue;
+        }
+        let base = (ed.base != 0 && cfa4_credits::doc::layer_fingerprint(g) == ed.base).then(|| (*g).clone());
+        out.push((ed.key.clone(), ed.layer.clone(), base));
+    }
+    (out, lost)
 }
 
 // ------------------------------------------------------------------------------------------------
@@ -974,12 +1014,31 @@ fn save(s: &mut Session, p: &Value) -> Result<Value> {
     let out = str_p(p, "to").or_else(|| str_p(p, "file")).ok_or_else(|| bad(CMD, "need `to` (the .cfa4credits file to write)"))?.to_string();
     let doc = match p.get("from") {
         Some(from) if from.is_object() => doc_p(s, CMD, from)?.0,
-        _ => group_doc(CMD, &group_p(s, CMD, p)?)?,
+        _ => {
+            let group = group_p(s, CMD, p)?;
+            let mut doc = group_doc(CMD, &group)?;
+            // the hand edits go with it (version 2), each with the layer it was made from
+            let manual = manual_edits(s, &group)?;
+            doc.edits = baselined(s, CMD, &doc, &manual)
+                .into_iter()
+                .take(cfa4_credits::doc::MAX_EDITS)
+                .map(|(key, layer, base)| ManualEdit { key, base: base.as_ref().map_or(0, cfa4_credits::doc::layer_fingerprint), layer })
+                .collect();
+            // the placed pages found their pictures next to the spreadsheet: the file says so,
+            // or a credits file saved elsewhere (Edit in CFA4 Credits, F10-C23c) would look
+            // beside itself and lose them
+            if doc.picture_dir.is_none()
+                && let Some(dir) = doc.source.as_ref().and_then(|src| std::path::Path::new(&src.path).parent().filter(|d| d.is_dir()))
+            {
+                doc.picture_dir = Some(dir.to_string_lossy().into_owned());
+            }
+            doc
+        }
     };
     let out = if std::path::Path::new(&out).extension().is_some() { out } else { format!("{out}.{}", cfa4_credits::doc::EXTENSION) };
     let text = doc.to_file_text().map_err(|e| bad(CMD, e.to_string()))?;
     s.services.write_file(&out, text.as_bytes()).map_err(|e| EngineError::Other(format!("{out}: {e}")))?;
-    Ok(json!({"path": out, "rows": doc.table.len()}))
+    Ok(json!({"path": out, "rows": doc.table.len(), "edits": doc.edits.len()}))
 }
 
 /// The spreadsheet a document came from, as it is now.
@@ -1111,6 +1170,25 @@ fn baselined(s: &Session, cmd: &str, doc: &CreditsDoc, manual: &[(String, u32, S
         .collect()
 }
 
+/// Row changes as JSON, with 1-based spreadsheet rows, as people count them.
+fn changes_json(changes: &[cfa4_credits::diff::Change]) -> Value {
+    Value::Array(
+        changes
+            .iter()
+            .map(|c| {
+                json!({
+                    "id": c.id,
+                    "kind": c.kind,
+                    "oldRows": [c.old_rows.0 + 1, c.old_rows.1],
+                    "newRows": [c.new_rows.0 + 1, c.new_rows.1],
+                    "before": rows_json(&c.before),
+                    "after": rows_json(&c.after),
+                })
+            })
+            .collect(),
+    )
+}
+
 fn rows_json(rows: &[Vec<String>]) -> Value {
     Value::Array(rows.iter().map(|r| json!(r)).collect())
 }
@@ -1131,15 +1209,7 @@ fn diff_cmd(s: &mut Session, p: &Value) -> Result<Value> {
         // a page of the group, so a later refresh can name exactly these credits
         "clip": pd.group.pages.first().map(|x| x.0.0),
         "source": pd.doc.source.as_ref().map(|x| x.path.clone()),
-        "changes": pd.changes.iter().map(|c| json!({
-            "id": c.id,
-            "kind": c.kind,
-            // 1-based spreadsheet rows, as people count them
-            "oldRows": [c.old_rows.0 + 1, c.old_rows.1],
-            "newRows": [c.new_rows.0 + 1, c.new_rows.1],
-            "before": rows_json(&c.before),
-            "after": rows_json(&c.after),
-        })).collect::<Vec<_>>(),
+        "changes": changes_json(&pd.changes),
         "manual": pd.manual.iter().map(|(k, page, name, text, _)| json!({
             "key": k, "page": page, "layer": name, "text": text, "survivesAll": keys_after.contains(k),
         })).collect::<Vec<_>>(),
@@ -1179,6 +1249,146 @@ fn refresh(s: &mut Session, p: &Value) -> Result<Value> {
         "lostEdits": if keep_manual { overrides.len() as u64 - kept.min(overrides.len() as u64) } else { pd.manual.len() as u64 },
         "warnings": warnings,
     }))
+}
+
+/// Text edited by hand on the pages, written back into the credits' table (C22c): which rows
+/// it would change, and – with `accept` – those rows taken into the document (and, with
+/// `toSource`, into the spreadsheet: a CSV is written over, any other kind gets a new CSV next to
+/// it, which the credits then refresh from). The pages are laid out anew from the changed table,
+/// keeping the other hand edits; one undo step.
+fn write_back(s: &mut Session, p: &Value) -> Result<Value> {
+    const CMD: &str = "graphics.credits.writeBack";
+    let group = group_p(s, CMD, p)?;
+    let doc = group_doc(CMD, &group)?;
+    let manual = manual_edits(s, &group)?;
+    let laid_old = lay_doc(s, CMD, &doc, doc_base(&doc))?;
+    // every layer as generated, by key, with its block's first row (1-based)
+    let mut generated: Vec<(&str, &EffectInstance, usize)> = Vec::new();
+    for pg in &laid_old.pages {
+        for (e, row) in pg.layers.iter().zip(&pg.layer_rows) {
+            let uid = cfa4_project::gtemplate::layer_uid(e);
+            if let Some((_, k)) = pg.keys.iter().find(|(u, _)| *u == uid) {
+                generated.push((k.as_str(), e, *row));
+            }
+        }
+    }
+    let mut starts: Vec<usize> = generated.iter().map(|g| g.2).collect();
+    starts.sort_unstable();
+    starts.dedup();
+    let text_of = |e: &EffectInstance| match e.params.get("text").map(|x| &x.value) {
+        Some(ParamValue::Text(t)) => Some(t.clone()),
+        _ => None,
+    };
+    let mut table = doc.table.clone();
+    let (mut written, mut unresolved) = (Vec::new(), Vec::new());
+    for (key, page, name, text, user) in &manual {
+        let Some((_, made, row)) = generated.iter().find(|(k, _, _)| !key.is_empty() && k == key) else { continue };
+        let (Some(old), Some(new)) = (text_of(made), text_of(user)) else { continue };
+        if old == new {
+            continue; // not a text edit: it stays on the page
+        }
+        let first = row.saturating_sub(1);
+        let end = starts.iter().find(|r| **r > *row).map_or(table.len(), |r| r.saturating_sub(1));
+        match cfa4_credits::writeback::cell_edits(&table, first..end, &old, &new) {
+            Some(cells) => {
+                for (r, c, v) in cells {
+                    if let Some(cell) = table.get_mut(r).and_then(|x| x.get_mut(c)) {
+                        *cell = v;
+                    }
+                }
+                written.push(json!({"key": key, "page": page, "layer": name, "text": text}));
+            }
+            None => unresolved.push(json!({"key": key, "page": page, "layer": name, "text": text})),
+        }
+    }
+    let changes = cfa4_credits::diff::diff(&doc.table, &table);
+    let source = doc.source.as_ref().map(|x| x.path.clone());
+    let first_clip = group.pages.first().map(|x| x.0.0);
+    let Some(accept) = p.get("accept").filter(|v| !v.is_null()) else {
+        return Ok(json!({
+            "group": group.id, "clip": first_clip, "source": source,
+            "changes": changes_json(&changes), "written": written, "unresolved": unresolved,
+        }));
+    };
+    let accept: Vec<usize> = match accept {
+        Value::String(a) if a == "all" => changes.iter().map(|c| c.id).collect(),
+        Value::String(a) if a == "none" => Vec::new(),
+        Value::Array(ids) => ids.iter().filter_map(Value::as_u64).map(|v| v as usize).collect(),
+        _ => return Err(bad(CMD, "`accept` is \"all\", \"none\" or a list of change ids")),
+    };
+    let merged = cfa4_credits::diff::merge(&doc.table, &table, &changes, &accept);
+    let mut new_doc = CreditsDoc { table: merged, ..doc.clone() };
+    let mut file = None;
+    if p.get("toSource").and_then(Value::as_bool).unwrap_or(false) && !accept.is_empty() {
+        let alt = s.path.as_ref().and_then(|x| std::path::Path::new(x).parent().map(std::path::Path::to_path_buf));
+        // never over what the spreadsheet says now: what changed there comes in by a refresh
+        if source_rows(CMD, &doc, alt.as_deref())? != doc.table {
+            return Err(bad(CMD, "the spreadsheet has changed since the credits were placed; refresh the credits from it first"));
+        }
+        let (path, delim) = source_target(CMD, &doc)?;
+        let text = cfa4_credits::writeback::to_text(&new_doc.table, delim);
+        s.services.write_file(&path.to_string_lossy(), text.as_bytes()).map_err(|e| EngineError::Other(format!("{}: {e}", path.display())))?;
+        let name = path.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
+        new_doc.source = Some(SourceRef { path: path.to_string_lossy().into_owned(), name, sheet: None });
+        file = Some(path.to_string_lossy().into_owned());
+    }
+    let laid = lay_doc(s, CMD, &new_doc, doc_base(&new_doc))?;
+    let warnings = warnings_json(&laid);
+    // a written-back block gets a new key: its other hand edits follow it there
+    let overrides = rekey_blocks(&doc, &new_doc, baselined(s, CMD, &doc, &manual));
+    let out = replace_group(s, CMD, "Write Back Credits", &group, &new_doc, laid, &overrides, None)?;
+    let kept: u64 = out.0.iter().filter_map(|v| v["keptEdits"].as_u64()).sum();
+    let new_group = out.0.first().and_then(|v| v["clip"].as_u64());
+    Ok(json!({
+        "clips": out.0, "group": new_group, "end": out.1.0,
+        "accepted": accept.len(), "changes": changes.len(),
+        "written": written, "unresolved": unresolved, "file": file,
+        "keptEdits": kept, "warnings": warnings,
+    }))
+}
+
+/// Hand edits keyed by the blocks of `old`, keyed by the same blocks of `new` instead: a block
+/// whose cells changed has a new key. Only when both have the same blocks in the same order
+/// (a write-back changes cell text, not the sheet's shape); otherwise the edits as they are.
+fn rekey_blocks(old: &CreditsDoc, new: &CreditsDoc, overrides: Overrides) -> Overrides {
+    let (Ok(a), Ok(b)) = (old.credits(), new.credits()) else { return overrides };
+    let (pa, pb) = (cfa4_credits::layout::block_prefixes(&a), cfa4_credits::layout::block_prefixes(&b));
+    if pa.len() != pb.len() {
+        return overrides;
+    }
+    overrides
+        .into_iter()
+        .map(|(key, user, base)| {
+            let moved = key.split_once('/').and_then(|(prefix, rest)| {
+                let i = pa.iter().position(|x| x == prefix)?;
+                pb.get(i).map(|n| format!("{n}/{rest}"))
+            });
+            (moved.unwrap_or(key), user, base)
+        })
+        .collect()
+}
+
+/// Where written-back rows go: the spreadsheet itself when it is a CSV (with its delimiter),
+/// else a new CSV beside it (`<name>-cfa4.csv`, numbered when taken), never over the original.
+fn source_target(cmd: &str, doc: &CreditsDoc) -> Result<(std::path::PathBuf, char)> {
+    let src = doc.source.as_ref().ok_or_else(|| bad(cmd, "these credits were not made from a spreadsheet file, so there is nothing to write back to"))?;
+    let path = std::path::PathBuf::from(&src.path);
+    let is_csv = path.extension().is_some_and(|e| e.eq_ignore_ascii_case("csv")) && path.is_file();
+    if is_csv {
+        let bytes = read_file(cmd, &src.path)?;
+        let text = String::from_utf8_lossy(&bytes);
+        return Ok((path, cfa4_credits::table::detect_delimiter(text.strip_prefix('\u{feff}').unwrap_or(&text))));
+    }
+    let dir = path.parent().map(std::path::Path::to_path_buf).unwrap_or_default();
+    let stem = path.file_stem().map(|x| x.to_string_lossy().into_owned()).filter(|x| !x.is_empty()).unwrap_or_else(|| "credits".into());
+    for n in 1..=100u32 {
+        let name = if n == 1 { format!("{stem}-cfa4.csv") } else { format!("{stem}-cfa4-{n}.csv") };
+        let c = dir.join(name);
+        if !c.exists() {
+            return Ok((c, ','));
+        }
+    }
+    Err(bad(cmd, format!("no free name for a new CSV beside {}", src.path)))
 }
 
 /// A looped video stops repeating after this many clips (a 2 s loop covers over 30 minutes).
@@ -2396,6 +2606,17 @@ pub fn commands() -> Vec<CommandSpec> {
             params: r#"{"clip":id?,"source":path?,"accept":"all"|"none"|[change id]="all","keepManual":bool=true,"styling":object|JSON text|path?}"#,
             enabled: has_credits_selection,
             run: refresh,
+            journal: true,
+            named: crate::commands::NamedKeys::NONE,
+        },
+        CommandSpec {
+            id: "graphics.credits.writeBack",
+            label: "Write Back Edits to Spreadsheet…",
+            menu: &["Graphics and Titles"],
+            shortcut: None,
+            params: r#"{"clip":id?,"accept":"all"|"none"|[change id]? (absent: only what would change),"toSource":bool=false}"#,
+            enabled: has_credits_selection,
+            run: write_back,
             journal: true,
             named: crate::commands::NamedKeys::NONE,
         },

@@ -11,9 +11,11 @@
 //! Every DIF sequence has 9 audio blocks: bytes 3-7 hold an AAUX pack, bytes 8-79 the samples
 //! (36 16-bit samples, or 24 pairs of 12-bit samples). The samples of a frame are shuffled over
 //! the sequences and blocks; the first half of the sequences carries channels 1-2, the second
-//! half channels 3-4 (12-bit four-channel mode) or nothing more. The AAUX source pack (`0x50`) of
-//! the first audio blocks says the sampling rate, the quantisation and how many samples the frame
-//! holds.
+//! half channels 3-4 (12-bit four-channel mode) or nothing more. A DVCPRO 50 or DVCPRO HD frame
+//! has two or four DIF channels of its own, each laid out like a DV frame: DIF channel `c` of
+//! 16-bit sound carries audio channels `2c` and `2c + 1` (DV-5f). The AAUX source pack (`0x50`)
+//! of the first audio blocks says the sampling rate, the quantisation and how many samples the
+//! frame holds.
 
 use crate::dif::{BLOCK_SIZE, SEQUENCE_SIZE};
 
@@ -45,6 +47,13 @@ const RATES: [u32; 3] = [48_000, 44_100, 32_000];
 /// The value that marks a damaged sample.
 const ERROR_16: i16 = i16::MIN;
 const ERROR_12: i32 = 0x800;
+
+/// DIF channels a frame of `len` bytes has (1 for DV / DVCPRO 25, 2 for DVCPRO 50, up to 4 for
+/// DVCPRO HD 1080i).
+fn dif_channels(len: usize, fifty: bool) -> usize {
+    let seqs = if fifty { 12 } else { 10 };
+    (len / (seqs * SEQUENCE_SIZE)).clamp(1, 4)
+}
 
 /// Byte offset of the AAUX source pack in a frame: first sequence, audio block 3 (after the 6
 /// header / subcode / VAUX blocks, every audio block is followed by 15 video blocks).
@@ -139,7 +148,10 @@ pub fn audio_format(frame: &[u8]) -> Option<AudioFormat> {
             _ => 2,
         }
     } else {
-        2
+        // 16-bit sound: a channel pair for every DIF channel whose first audio blocks have a pack
+        let seqs = if sp.fifty { 12 } else { 10 };
+        let pairs = (1..dif_channels(frame.len(), sp.fifty)).take_while(|&c| source_pack(frame, aaux_offset(c * seqs, 3)).is_some()).count() + 1;
+        2 * pairs
     };
     Some(AudioFormat { sample_rate, bits, channels, samples, emphasis: sp.emphasis, fifty: sp.fifty })
 }
@@ -167,8 +179,12 @@ pub fn decode_audio(frame: &[u8]) -> Option<Audio> {
     let (half, stride) = if format.fifty { (6usize, 54usize) } else { (5, 45) };
     let max = stride * if format.bits == 16 { 36 } else { 24 };
     let mut channels = vec![vec![ERROR_16; max]; format.channels];
-    for seq in 0..2 * half {
+    // 16-bit sound: DIF channel `c` holds the audio channels `2c` and `2c + 1`
+    let dif = if format.bits == 16 { format.channels / 2 } else { 1 };
+    for (c, seq) in (0..dif).flat_map(|c| (0..2 * half).map(move |seq| (c, seq))) {
         let (pair, ds) = if seq < half { (0, seq) } else { (1, seq - half) };
+        let pair = if format.bits == 16 { pair + 2 * c } else { pair };
+        let seq = c * 2 * half + seq;
         for block in 0..9 {
             let base = if format.fifty { UNSHUFFLE_50.get(ds).and_then(|r| r.get(block)) } else { UNSHUFFLE_60.get(ds).and_then(|r| r.get(block)) };
             let Some(&base) = base else { continue };

@@ -62,7 +62,10 @@ fn max_diff(a: &Image, b: &Image) -> f32 {
 
 /// The ids this milestone added or rebuilt.
 const NEW_IDS: &[&str] = &[
+    "fill",
     "lighting_effects",
+    "bilateral_blur",
+    "minimax",
     "duotone",
     "gradient_map",
     "night_vision",
@@ -233,6 +236,23 @@ fn every_effect_is_finite_in_range_and_deterministic() {
             }
         }
     }
+}
+
+#[test]
+fn fill_replaces_colour_and_keeps_alpha() {
+    let img = picture(32, 24);
+    let mut e = inst("fill");
+    set(&mut e, "color", ParamValue::Color([0.0, 1.0, 0.0, 1.0]));
+    let full = run("fill", &e, &img, &cx());
+    for (o, s) in full.px.as_chunks::<4>().0.iter().zip(img.px.as_chunks::<4>().0) {
+        assert_eq!(o[3], s[3], "alpha changed");
+        assert!(o[0].abs() < 1e-4 && o[2].abs() < 1e-4 && (o[1] - o[3]).abs() < 1e-4, "{o:?}");
+    }
+    setf(&mut e, "opacity", 0.0);
+    assert_eq!(run("fill", &e, &img, &cx()).px, img.px);
+    set(&mut e, "color", ParamValue::Color([f32::NAN, 2.0, -1.0, f32::INFINITY]));
+    setf(&mut e, "opacity", f64::NAN);
+    assert!(run("fill", &e, &img, &cx()).px.iter().all(|v| v.is_finite()));
 }
 
 #[test]
@@ -1253,6 +1273,55 @@ fn rack_focus_moves_the_sharp_area_from_a_to_b() {
     }
 }
 
+/// Bokeh Blur gathers through a kernel of whole-pixel weights (`bokeh_kernel`). It must give what
+/// the mean of the bilinear taps it replaced gave (that gather, kept here), at the image's edges
+/// too, for every shape, rotation and radius, and radii larger than the image (3e9: offsets past
+/// `i32`, which the kernel keeps within its reach).
+#[test]
+fn bokeh_kernel_matches_the_bilinear_taps() {
+    use super::blur::{KERNEL_REACH, bokeh_kernel};
+    let img = picture(37, 23);
+    for (sides, rot, rr, rings) in
+        [(0u32, 0.0f32, 0.7f32, 1u32), (6, 0.35, 10.0, 10), (3, -1.3, 4.5, 5), (5, 7.0, 6.2, 7), (8, 2.0, 12.0, 12), (4, 0.0, 60.0, 12), (6, 0.3, 3e9, 12)]
+    {
+        let mut taps: Vec<(f32, f32)> = vec![(0.0, 0.0)];
+        for ring in 1..=rings as usize {
+            let rad = rr * ring as f32 / rings as f32;
+            let n = (ring * 8).max(6);
+            for i in 0..n {
+                let th = std::f32::consts::TAU * (i as f32 + 0.5 * (ring % 2) as f32) / n as f32;
+                let pr = rad * blur::poly_radius(sides, th, rot);
+                taps.push((th.cos() * pr, th.sin() * pr));
+            }
+        }
+        let kernel = bokeh_kernel(sides, rot, rr, rings);
+        assert!(kernel.len() <= taps.len() * 4);
+        assert!(kernel.iter().all(|c| c.0.abs() <= KERNEL_REACH && c.1.abs() <= KERNEL_REACH), "offsets past the reach");
+        assert!(close(kernel.iter().map(|c| c.2).sum::<f32>(), 1.0, 1e-5));
+        let mut worst = 0f32;
+        for y in 0..img.h {
+            for x in 0..img.w {
+                let mut want = [0f32; 4];
+                for &(dx, dy) in &taps {
+                    let p = img.sample_bilinear_clamped(x as f32 + 0.5 + dx, y as f32 + 0.5 + dy);
+                    for k in 0..4 {
+                        want[k] += p[k] / taps.len() as f32;
+                    }
+                }
+                let mut got = [0f32; 4];
+                for &(dx, dy, wt) in &kernel {
+                    let p = img.get_clamped(x as isize + dx as isize, y as isize + dy as isize);
+                    for k in 0..4 {
+                        got[k] += p[k] * wt;
+                    }
+                }
+                worst = (0..4).map(|k| (want[k] - got[k]).abs()).fold(worst, f32::max);
+            }
+        }
+        assert!(worst < 2e-5, "{sides} sides, {rot} rad, radius {rr}: off by {worst}");
+    }
+}
+
 #[test]
 fn echo_combines_operators() {
     let a = Image::filled(1, 1, [0.2, 0.4, 0.1, 1.0]);
@@ -1380,6 +1449,26 @@ fn posterize_time_and_echo_read_other_frames() {
 }
 
 #[test]
+fn particle_trails_and_a_missing_sprite_source() {
+    let img = solid(64, 48, [0.0, 0.0, 0.0]);
+    let mut e = inst("particles");
+    set(&mut e, "emitter", ParamValue::Vec2(cfa4_geom::Vec2::new(32.0, 40.0)));
+    setf(&mut e, "gravity", 0.0);
+    setf(&mut e, "speed", 20.0);
+    let at = |e: &EffectInstance| run("particles", e, &img, &FxCtx { seconds: 1.0, ..cx() });
+    let lit = |i: &Image| i.px.chunks(4).filter(|p| p[0] > 0.01).count();
+    let plain = at(&e);
+    setf(&mut e, "trail", 0.5);
+    let tail = at(&e);
+    assert!(lit(&tail) > lit(&plain), "a trail lights more pixels: {} and {}", lit(&tail), lit(&plain));
+    assert_eq!(max_diff(&tail, &at(&e)), 0.0);
+    // a sprite source that cannot be read is shown in magenta, never silently replaced by dots
+    set(&mut e, "sprite_source", ParamValue::Choice(2));
+    let marked = at(&e);
+    assert!(marked.px.chunks(4).any(|p| p[0] > 0.5 && p[1] < 0.01 && p[2] > 0.5));
+}
+
+#[test]
 fn particles_are_a_pure_function_of_time() {
     let img = solid(64, 48, [0.0, 0.0, 0.0]);
     let mut e = inst("particles");
@@ -1465,7 +1554,23 @@ fn particles_survive_hostile_values() {
     let img = picture(16, 12);
     let mut e = inst("particles");
     for v in [f64::NAN, f64::INFINITY, f64::NEG_INFINITY, -1e9, 1e9] {
-        for k in ["rate", "life", "direction", "spread", "speed", "speed_random", "gravity", "wind", "size", "size_end", "seed"] {
+        for k in [
+            "rate",
+            "life",
+            "direction",
+            "spread",
+            "speed",
+            "speed_random",
+            "gravity",
+            "wind",
+            "drag",
+            "floor_height",
+            "bounce",
+            "friction",
+            "size",
+            "size_end",
+            "seed",
+        ] {
             setf(&mut e, k, v);
         }
         set(&mut e, "emitter", ParamValue::Vec2(cfa4_geom::Vec2::new(v, v)));
@@ -2988,4 +3093,69 @@ fn camera_3d_plan_time_is_measured_on_a_300_frame_clip() {
         path.rotations.len()
     );
     assert!(sub.is_finite() && cam.is_finite() && est.is_finite());
+}
+
+#[test]
+fn minimax_grows_and_shrinks_a_dot() {
+    let mut img = solid(9, 9, [0.0; 3]);
+    img.px[(4 * 9 + 4) * 4..][..3].copy_from_slice(&[1.0; 3]);
+    let with = |operation: u32, direction: u32, radius: f64| {
+        let mut e = inst("minimax");
+        setf(&mut e, "radius", radius);
+        e.params.get_mut("operation").unwrap().value = ParamValue::Choice(operation);
+        e.params.get_mut("direction").unwrap().value = ParamValue::Choice(direction);
+        let o = run("minimax", &e, &img, &cx());
+        o.px.as_chunks::<4>().0.iter().filter(|p| p[0] > 0.5).count()
+    };
+    assert_eq!(with(1, 0, 2.0), 25);
+    assert_eq!(with(1, 1, 2.0), 5);
+    assert_eq!(with(1, 2, 3.0), 7);
+    assert_eq!(with(0, 0, 1.0), 0);
+    assert_eq!(with(3, 0, 2.0), 1, "closing keeps the dot");
+    assert_eq!(with(1, 0, 0.0), 1);
+    assert_eq!(with(1, 0, 1.0e9), 81);
+}
+
+#[test]
+fn minimax_matches_the_plain_window_search() {
+    let img = picture(23, 17);
+    for radius in [1usize, 3, 8, 30] {
+        let mut e = inst("minimax");
+        setf(&mut e, "radius", radius as f64);
+        let out = run("minimax", &e, &img, &cx());
+        for y in 0..17usize {
+            for x in 0..23usize {
+                for c in 0..4 {
+                    let mut want = 0.0f32;
+                    for yy in y.saturating_sub(radius)..=(y + radius).min(16) {
+                        for xx in x.saturating_sub(radius)..=(x + radius).min(22) {
+                            want = want.max(img.px[(yy * 23 + xx) * 4 + c]);
+                        }
+                    }
+                    assert_eq!(out.px[(y * 23 + x) * 4 + c], want, "r={radius} at {x},{y},{c}");
+                }
+            }
+        }
+    }
+}
+
+#[test]
+fn bilateral_blur_smooths_noise_and_keeps_edges() {
+    // two flat halves with a small checker pattern on each
+    let mut img = Image::new(32, 8);
+    for (i, p) in img.px.as_chunks_mut::<4>().0.iter_mut().enumerate() {
+        let (x, y) = (i % 32, i / 32);
+        let v = if x < 16 { 0.2 } else { 0.8 } + if (x + y) % 2 == 0 { 0.02 } else { -0.02 };
+        let l = dec([v; 3]);
+        *p = [l[0], l[1], l[2], 1.0];
+    }
+    let mut e = inst("bilateral_blur");
+    setf(&mut e, "radius", 4.0);
+    let out = run("bilateral_blur", &e, &img, &cx());
+    for (x, want) in [(8, 0.2), (15, 0.2), (16, 0.8), (24, 0.8)] {
+        let p = enc_px(&out, x, 4);
+        assert!(close(p[0], want, 6e-3), "{x}: {p:?}");
+    }
+    setf(&mut e, "radius", 0.0);
+    assert_eq!(run("bilateral_blur", &e, &img, &cx()).px, img.px);
 }

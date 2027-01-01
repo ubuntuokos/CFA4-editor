@@ -33,6 +33,7 @@ pub mod seq_tools;
 pub mod stx_tables;
 pub mod symbol;
 pub mod tile;
+pub mod tile_group;
 pub mod transform_tables;
 pub mod tx_size;
 

@@ -157,8 +157,9 @@ fn interop_subtitle_delivery_rule_is_optional_from_the_next_versions() {
     use cfa4_dcp_validate::rules::DELIVERY_INTEROP_SUBTITLES;
     for (id, old, new) in [("interop-cinema", 4, 5), ("delivery-preflight", 5, 6)] {
         let before = Profile::builtin_version(id, old).unwrap();
-        let after = Profile::builtin(id).unwrap();
-        assert_eq!(after.version, new, "{id}");
+        // the rule arrived with `new`; a later version (the HDR rules of ISDCF-11) keeps it
+        let after = Profile::builtin_version(id, new).unwrap();
+        assert!(Profile::builtin(id).unwrap().version >= new, "{id}");
         assert!(!before.contains(DELIVERY_INTEROP_SUBTITLES) && after.contains(DELIVERY_INTEROP_SUBTITLES), "{id}");
         assert!(after.rules.iter().any(|r| r.rule == DELIVERY_INTEROP_SUBTITLES && !r.required), "{id}");
         assert_eq!(before.rules.len() + 1, after.rules.len(), "{id}");

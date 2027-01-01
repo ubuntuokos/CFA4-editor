@@ -1,0 +1,29 @@
+{
+  "schema": "cfa4-assurance-rules-v1",
+  "rules": [
+    {
+      "id": "CAR-TEST-001",
+      "version": 1,
+      "title": "a kötelező kapuk zöldek a vizsgált commiton",
+      "severity": "BLOCKER",
+      "required_level": "tested",
+      "source": "CI-eredmény"
+    },
+    {
+      "id": "CAR-TEST-002",
+      "version": 1,
+      "title": "lefedettség mérve van",
+      "severity": "LOW",
+      "required_level": "tested",
+      "source": "ma nincs mérés: NOT_TESTED"
+    },
+    {
+      "id": "CAR-TEST-003",
+      "version": 1,
+      "title": "rögzített toolchain és zárfájlok, kétszeri build egyezik",
+      "severity": "MEDIUM",
+      "required_level": "tested",
+      "source": "terv 6.1: build reproducibility"
+    }
+  ]
+}

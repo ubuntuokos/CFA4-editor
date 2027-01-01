@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 the CFA4 contributors
 
-//! Adapter lifecycle states and the closed transition table.
+//! Adapter lifecycle states and the closed transition table (`CFA4-ADAPTER-REGISTRY-001` 1.1 §3).
 
 use serde::{Deserialize, Serialize};
 
@@ -18,8 +18,13 @@ pub enum AdapterState {
     HealthChecked,
     Enabled,
     Disabled,
+    Deprecated,
+    Removed,
+    BlockedByLicense,
+    BlockedByPlatform,
+    BlockedByDependency,
     Unhealthy,
-    Rejected,
+    AwaitingApproval,
 }
 
 impl AdapterState {
@@ -33,8 +38,13 @@ impl AdapterState {
             Self::HealthChecked => "HealthChecked",
             Self::Enabled => "Enabled",
             Self::Disabled => "Disabled",
+            Self::Deprecated => "Deprecated",
+            Self::Removed => "Removed",
+            Self::BlockedByLicense => "BlockedByLicense",
+            Self::BlockedByPlatform => "BlockedByPlatform",
+            Self::BlockedByDependency => "BlockedByDependency",
             Self::Unhealthy => "Unhealthy",
-            Self::Rejected => "Rejected",
+            Self::AwaitingApproval => "AwaitingApproval",
         }
     }
 }
@@ -45,31 +55,46 @@ pub fn transition_allowed(from: AdapterState, to: AdapterState) -> bool {
     if from == to {
         return false;
     }
-    if to == Rejected {
-        return from != Rejected;
-    }
-    if to == Unhealthy {
-        return matches!(from, Installed | HealthChecked | Enabled | Disabled);
-    }
     matches!(
         (from, to),
         (Declared, Validated)
+            | (Declared, BlockedByPlatform)
             | (Validated, LicenseChecked)
+            | (Validated, BlockedByLicense)
             | (LicenseChecked, Installed)
+            | (LicenseChecked, BlockedByPlatform)
+            | (LicenseChecked, BlockedByDependency)
+            | (BlockedByDependency, Installed)
             | (Installed, HealthChecked)
+            | (Installed, Unhealthy)
+            | (HealthChecked, AwaitingApproval)
             | (HealthChecked, Enabled)
+            | (HealthChecked, Disabled)
+            | (AwaitingApproval, Enabled)
+            | (AwaitingApproval, Disabled)
             | (Enabled, Disabled)
-            | (Disabled, Enabled)
+            | (Enabled, Unhealthy)
+            | (Enabled, Deprecated)
+            | (Disabled, HealthChecked)
             | (Unhealthy, HealthChecked)
+            | (Unhealthy, Disabled)
+            | (Unhealthy, BlockedByLicense)
+            | (Deprecated, Disabled)
+            | (Deprecated, Removed)
+            | (BlockedByLicense, Declared)
+            | (BlockedByPlatform, Declared)
+            | (Removed, Declared)
     )
 }
 
-/// Apply the licence gate: `Enabled` is impossible unless the licence is `Compatible`.
+/// Apply the code/dependency licence gate: `Enabled` is impossible unless the licence is `Compatible`.
+///
+/// A user-downloaded model weight with an unknown licence is not this gate and does not produce
+/// [`AdapterError::LicenseBlocked`].
 pub fn license_allows_enable(status: LicenseStatus) -> Result<(), AdapterError> {
     match status {
         LicenseStatus::Compatible => Ok(()),
-        LicenseStatus::Incompatible => Err(AdapterError::LicenseIncompatible(status.as_str().into())),
-        LicenseStatus::PendingReview => Err(AdapterError::LicensePendingReview(status.as_str().into())),
+        LicenseStatus::Incompatible | LicenseStatus::PendingReview => Err(AdapterError::LicenseBlocked(status.as_str().into())),
     }
 }
 
@@ -81,6 +106,6 @@ pub fn check_transition(from: AdapterState, to: AdapterState, license: LicenseSt
     if transition_allowed(from, to) {
         Ok(())
     } else {
-        Err(AdapterError::InvalidStateTransition { from: from.as_str().into(), to: to.as_str().into(), why: "transition is not in the closed table".into() })
+        Err(AdapterError::InvalidTransition { from: from.as_str().into(), to: to.as_str().into(), why: "transition is not in the closed table".into() })
     }
 }
