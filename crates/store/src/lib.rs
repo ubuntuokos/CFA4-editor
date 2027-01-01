@@ -49,6 +49,7 @@ pub(crate) mod role;
 pub mod setup;
 pub mod story;
 pub mod story_api;
+mod story_cast;
 pub mod story_studio;
 pub mod tasks;
 pub mod texture_cache;
