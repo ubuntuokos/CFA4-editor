@@ -243,7 +243,7 @@ pub fn check_candidate(s: &Session, item: ItemId, path: &str, o: &MatchOptions) 
     if c.problems.is_empty() {
         // opened as the item interprets it: a carrier played as its own channels is compared
         // (and relinked) as one (#323)
-        match s.media.open_item(m, path, &*s.services) {
+        match s.media.open_item(m, path, &*s.services, s.project.settings.still_icc) {
             Ok(src) => {
                 let info = src.info().clone();
                 let fd = m.info.frame_rate().frame_duration();
@@ -343,7 +343,7 @@ fn apply(s: &mut Session, plans: Vec<Plan>, align_timecode: bool, proxies: Proxy
         let mut m = s.project.item(i)?.as_media()?.clone();
         m.media = MediaRef::File { path: path.to_string() };
         m.offline = false;
-        Some(crate::media_pool::media_key(&m))
+        Some(crate::media_pool::media_key(&m, s.project.settings.still_icc))
     };
     let sources: Vec<(ItemId, String, cfa4_media::SharedSource, String)> =
         plans.iter().filter_map(|p| p.cand.source.clone().zip(key(p.item, &p.cand.path)).map(|(src, k)| (p.item, p.cand.path.clone(), src, k))).collect();
@@ -458,7 +458,7 @@ pub fn relink(s: &mut Session, p: &Value) -> Result<Value> {
         // Forced past a failed check: the file was never opened for its properties, so do it now
         // and let the item take the new file's own info instead of keeping the old file's.
         let opened = match s.project.item(item).and_then(|i| i.as_media()) {
-            Some(m) => s.media.open_item(m, &path, &*s.services),
+            Some(m) => s.media.open_item(m, &path, &*s.services, s.project.settings.still_icc),
             None => s.media.open_file(&path, &*s.services),
         };
         let Ok(src) = opened else {

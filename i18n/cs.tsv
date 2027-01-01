@@ -7747,3 +7747,7 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} odstraněn z
 	Checkpoint	Kontrolní bod
 	No workflows in this project.	V tomto projektu nejsou žádné pracovní postupy.
 	Read only: running workflows cannot be changed from here yet.	Jen ke čtení: běžící pracovní postupy zatím odsud nelze měnit.
+	Use embedded ICC color profiles in still images	Používat vložené barevné profily ICC ve statických snímcích
+	ICC profile: {profile}	Profil ICC: {profile}
+	ICC profile: damaged or unsupported, shown as sRGB	Profil ICC: poškozený nebo nepodporovaný, zobrazeno jako sRGB
+	ICC profile: not used	Profil ICC: nepoužit

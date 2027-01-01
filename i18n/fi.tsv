@@ -7749,3 +7749,7 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} poistettu ko
 	Checkpoint	Tarkistuspiste
 	No workflows in this project.	Tässä projektissa ei ole työnkulkuja.
 	Read only: running workflows cannot be changed from here yet.	Vain luku: käynnissä olevia työnkulkuja ei voi vielä muuttaa täältä.
+	Use embedded ICC color profiles in still images	Käytä still-kuvien upotettuja ICC-väriprofiileja
+	ICC profile: {profile}	ICC-profiili: {profile}
+	ICC profile: damaged or unsupported, shown as sRGB	ICC-profiili: vioittunut tai ei tuettu, näytetään sRGB:nä
+	ICC profile: not used	ICC-profiili: ei käytössä

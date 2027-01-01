@@ -7749,3 +7749,7 @@ skills.install	Removed the skill {name} from {target}.	{name} скиллі {targ
 	Checkpoint	Бақылау нүктесі
 	No workflows in this project.	Бұл жобада жұмыс үдерістері жоқ.
 	Read only: running workflows cannot be changed from here yet.	Тек оқу үшін: орындалып жатқан жұмыс үдерістерін әзірге мұнда өзгерту мүмкін емес.
+	Use embedded ICC color profiles in still images	Қозғалмайтын суреттердегі кірістірілген ICC түс профильдерін пайдалану
+	ICC profile: {profile}	ICC профилі: {profile}
+	ICC profile: damaged or unsupported, shown as sRGB	ICC профилі: бүлінген немесе қолдау көрсетілмейді, sRGB ретінде көрсетіледі
+	ICC profile: not used	ICC профилі: пайдаланылмайды

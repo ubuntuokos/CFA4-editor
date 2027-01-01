@@ -520,7 +520,7 @@ pub(crate) fn import_layers(s: &mut Session, path: &str, bin: Option<BinId>) -> 
     })?;
     for (item, src) in sources {
         if let Some(m) = s.project.item(item).and_then(|i| i.as_media()) {
-            s.media.insert_keyed(item, crate::media_pool::media_key(m), src);
+            s.media.insert_keyed(item, crate::media_pool::media_key(m, s.project.settings.still_icc), src);
         }
     }
     s.events.push(crate::Event::OpenSequence(root));

@@ -7755,3 +7755,7 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} dihapus dari
 	Checkpoint	Titik periksa
 	No workflows in this project.	Tidak ada alur kerja dalam proyek ini.
 	Read only: running workflows cannot be changed from here yet.	Hanya baca: alur kerja yang berjalan belum dapat diubah dari sini.
+	Use embedded ICC color profiles in still images	Gunakan profil warna ICC tertanam pada gambar diam
+	ICC profile: {profile}	Profil ICC: {profile}
+	ICC profile: damaged or unsupported, shown as sRGB	Profil ICC: rusak atau tidak didukung, ditampilkan sebagai sRGB
+	ICC profile: not used	Profil ICC: tidak digunakan

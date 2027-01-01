@@ -9,8 +9,6 @@
 //! A numbered folder of `.dng` frames imports as an image sequence (CinemaDNG); the first frame's
 //! CinemaDNG FrameRate and TimeCodes tags give the sequence its frame rate and start time code.
 
-use std::sync::Arc;
-
 use cfa4_color::{ColorInfo, Transfer};
 use cfa4_frame::VideoFrame;
 use cfa4_time::FrameRate;
@@ -79,7 +77,7 @@ pub fn still(name: &str, bytes: &[u8]) -> Result<StillSource> {
         start_timecode: None,
         file_size: Some(bytes.len() as u64),
     };
-    Ok(StillSource { info, frame: Arc::new(d.frame) })
+    Ok(StillSource::from_frame(info, d.frame))
 }
 
 /// The frame rate and start time code (in frames at that rate) of a CinemaDNG sequence whose first
@@ -91,6 +89,7 @@ pub fn sequence_timing(info: &cfa4_dng::Info, default: FrameRate) -> (FrameRate,
 #[cfg(test)]
 mod tests {
     use std::collections::HashMap;
+    use std::sync::Arc;
 
     use cfa4_dng::tiff::tags;
     use cfa4_dng::writer::{Compression, Options, Value, write};

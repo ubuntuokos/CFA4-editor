@@ -215,10 +215,11 @@ impl Session {
             // (an Auro-3D carrier played as its own channels stays one, #323)
             let growing = self.growing.extent_of(path, &file);
             let opened = match (&m.interpret.layer, growing) {
-                (None, Some(extent)) => {
-                    self.media.open_file(&file, &*self.services).map(|src| crate::media_pool::interpreted(m, cfa4_ingest::guard(src, extent)))
-                }
-                _ => self.media.open_item(m, &file, &*self.services),
+                (None, Some(extent)) => self
+                    .media
+                    .open_file(&file, &*self.services)
+                    .map(|src| crate::media_pool::interpreted(m, cfa4_ingest::guard(src, extent), self.project.settings.still_icc)),
+                _ => self.media.open_item(m, &file, &*self.services, self.project.settings.still_icc),
             };
             match opened {
                 Ok(src) => {
@@ -229,7 +230,7 @@ impl Session {
                         v.frame_rate = crate::settings::timebase_rate(&self.prefs.media.indeterminate_timebase);
                     }
                     let identity = crate::relink::identity_of(&*self.services, &file).ok();
-                    fresh.push((*id, path.clone(), info, identity, src, crate::media_pool::media_key(m)));
+                    fresh.push((*id, path.clone(), info, identity, src, crate::media_pool::media_key(m, self.project.settings.still_icc)));
                 }
                 Err(_) => {
                     failed.insert(path.clone());

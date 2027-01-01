@@ -134,17 +134,23 @@ pub struct ImageSequenceSource {
     frames: Vec<Option<String>>,
     loader: FrameLoader,
     cache: FrameCache<usize>,
+    /// Embedded colour descriptions (ICC profiles, PNG cICP) are applied.
+    managed: bool,
 }
 
 impl ImageSequenceSource {
     /// `frames`: path per frame (`None`: missing). The first present frame is decoded now (size,
     /// alpha); the rest on demand.
     pub fn new(name: &str, frames: Vec<Option<String>>, rate: FrameRate, loader: FrameLoader) -> Result<Self> {
+        Self::open(name, frames, rate, loader, true)
+    }
+
+    fn open(name: &str, frames: Vec<Option<String>>, rate: FrameRate, loader: FrameLoader, managed: bool) -> Result<Self> {
         let first = frames.iter().flatten().next().ok_or_else(|| MediaError::Offline(format!("{name}: no frames")))?.clone();
         let bytes = loader(&first).map_err(|e| {
             if e.kind() == std::io::ErrorKind::NotFound { MediaError::Offline(format!("{first}: {e}")) } else { MediaError::Io(format!("{first}: {e}")) }
         })?;
-        let (frame, has_alpha, pixel_format, timing) = decode_frame(&first, &bytes)?;
+        let (frame, has_alpha, pixel_format, timing) = decode_frame(&first, &bytes, managed)?;
         let (w, h) = (frame.width, frame.height);
         let (rate, start_timecode) = timing.resolve(rate);
         let ext = first.rsplit('.').next().unwrap_or("image").to_ascii_uppercase();
@@ -172,7 +178,7 @@ impl ImageSequenceSource {
         };
         let cache = FrameCache::new(256 << 20);
         cache.insert(frames.iter().position(Option::is_some).unwrap_or(0), Arc::new(frame));
-        Ok(Self { info, frames, loader, cache })
+        Ok(Self { info, frames, loader, cache, managed })
     }
 
     pub fn frame_count(&self) -> usize {
@@ -195,7 +201,7 @@ impl ImageSequenceSource {
         }
         let path = self.frames.get(i).and_then(|f| f.as_deref()).ok_or(MediaError::NoStream("video"))?;
         let bytes = (self.loader)(path).map_err(|e| MediaError::Io(format!("{path}: {e}")))?;
-        let f = Arc::new(decode_frame(path, &bytes)?.0);
+        let f = Arc::new(decode_frame(path, &bytes, self.managed)?.0);
         self.cache.insert(i, f.clone());
         Ok(f)
     }
@@ -221,6 +227,21 @@ impl MediaSource for ImageSequenceSource {
         Err(last_err.unwrap_or(MediaError::NoStream("video")))
     }
 
+    fn without_icc(&self) -> Option<crate::SharedSource> {
+        if !self.managed {
+            return None;
+        }
+        // later frames may carry a profile the first does not, so this is not decided by it
+        let rate = self.info.frame_rate();
+        match Self::open(&self.info.name, self.frames.clone(), rate, self.loader.clone(), false) {
+            Ok(s) => Some(Arc::new(s)),
+            Err(e) => {
+                log::warn!("{}: reading without ICC profiles: {e}", self.info.name);
+                None
+            }
+        }
+    }
+
     fn audio(&self, _start: i64, _frames: usize, _sample_rate: u32) -> Result<AudioBuffer> {
         Err(MediaError::NoStream("audio"))
     }
@@ -230,7 +251,7 @@ impl MediaSource for ImageSequenceSource {
 /// the sequence's timing), DPX at its stored depth with its time code and frame rate, every other
 /// format through the still decoders as RGBA8. Returns the
 /// frame, whether it has alpha, and its pixel format for the media info.
-fn decode_frame(name: &str, bytes: &[u8]) -> Result<(VideoFrame, bool, String, crate::still::Timing)> {
+fn decode_frame(name: &str, bytes: &[u8], managed: bool) -> Result<(VideoFrame, bool, String, crate::still::Timing)> {
     if crate::still::exr::sniff(bytes) {
         let d = crate::still::exr::decode(name, bytes)?;
         return Ok((d.frame, d.has_alpha, d.pixel_format, d.timing));
@@ -240,8 +261,10 @@ fn decode_frame(name: &str, bytes: &[u8]) -> Result<(VideoFrame, bool, String, c
         return Ok((frame, false, "RGB 32-bit float (RGBE)".to_string(), Default::default()));
     }
     if crate::still::jxl::sniff(bytes) {
-        let d = crate::still::jxl::decode(name, bytes)?;
-        return Ok((d.frame, d.has_alpha, d.pixel_format, Default::default()));
+        let mut d = crate::still::jxl::decode(name, bytes)?;
+        let profile = d.profile.take().filter(|_| managed);
+        let p = crate::still::profiled_jxl(d, profile);
+        return Ok((p.frame, p.has_alpha, p.pixel_format, Default::default()));
     }
     if crate::still::dng::sniff(bytes) {
         let d = crate::still::dng::decode(name, bytes)?;
@@ -251,9 +274,12 @@ fn decode_frame(name: &str, bytes: &[u8]) -> Result<(VideoFrame, bool, String, c
         let d = crate::dpx::decode_deep(name, bytes)?;
         return Ok((d.frame, d.has_alpha, d.pixel_format, d.timing));
     }
-    let img = crate::still::decode_raster(name, bytes)?;
-    let pixel_format = if img.has_alpha { "RGBA 8-bit" } else { "RGB 8-bit" }.to_string();
-    Ok((VideoFrame::rgba8(img.width, img.height, img.rgba), img.has_alpha, pixel_format, Default::default()))
+    let p = crate::still::profiled(name, bytes)?;
+    let frame = match p.unmanaged {
+        Some(plain) if !managed => plain,
+        _ => p.frame,
+    };
+    Ok((frame, p.has_alpha, p.pixel_format, Default::default()))
 }
 
 #[cfg(test)]

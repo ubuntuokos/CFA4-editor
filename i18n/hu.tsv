@@ -8127,3 +8127,7 @@ skills.install	Removed the skill {name} from {target}.	A(z) {name} skill eltávo
 	Checkpoint	Ellenőrzőpont
 	No workflows in this project.	Ebben a projektben nincs munkafolyamat.
 	Read only: running workflows cannot be changed from here yet.	Csak olvasható: a futó munkafolyamatok innen még nem módosíthatók.
+	Use embedded ICC color profiles in still images	Az állóképek beágyazott ICC színprofiljainak használata
+	ICC profile: {profile}	ICC-profil: {profile}
+	ICC profile: damaged or unsupported, shown as sRGB	ICC-profil: sérült vagy nem támogatott, sRGB-ként jelenik meg
+	ICC profile: not used	ICC-profil: nincs használatban

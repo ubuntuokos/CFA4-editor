@@ -7750,3 +7750,7 @@ skills.install	Removed the skill {name} from {target}.	Скилът {name} е п
 	Checkpoint	Контролна точка
 	No workflows in this project.	Няма работни процеси в този проект.
 	Read only: running workflows cannot be changed from here yet.	Само за четене: все още изпълняваните работни процеси не могат да се променят оттук.
+	Use embedded ICC color profiles in still images	Използване на вградените ICC цветови профили в неподвижните изображения
+	ICC profile: {profile}	ICC профил: {profile}
+	ICC profile: damaged or unsupported, shown as sRGB	ICC профил: повреден или неподдържан, показва се като sRGB
+	ICC profile: not used	ICC профил: не се използва

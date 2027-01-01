@@ -7750,3 +7750,7 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} pašalintas 
 	Checkpoint	Kontrolinis taškas
 	No workflows in this project.	Šiame projekte nėra darbų eigų.
 	Read only: running workflows cannot be changed from here yet.	Tik skaitymui: vykdomų darbų eigų iš čia dar negalima keisti.
+	Use embedded ICC color profiles in still images	Naudoti nuotraukose įterptus ICC spalvų profilius
+	ICC profile: {profile}	ICC profilis: {profile}
+	ICC profile: damaged or unsupported, shown as sRGB	ICC profilis: sugadintas arba nepalaikomas, rodoma kaip sRGB
+	ICC profile: not used	ICC profilis: nenaudojamas

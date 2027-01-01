@@ -7749,3 +7749,7 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} fjernet fra 
 	Checkpoint	Kontrolpunkt
 	No workflows in this project.	Ingen arbejdsgange i dette projekt.
 	Read only: running workflows cannot be changed from here yet.	Skrivebeskyttet: kørende arbejdsgange kan endnu ikke ændres herfra.
+	Use embedded ICC color profiles in still images	Brug indlejrede ICC-farveprofiler i stillbilleder
+	ICC profile: {profile}	ICC-profil: {profile}
+	ICC profile: damaged or unsupported, shown as sRGB	ICC-profil: beskadiget eller ikke understøttet, vises som sRGB
+	ICC profile: not used	ICC-profil: bruges ikke

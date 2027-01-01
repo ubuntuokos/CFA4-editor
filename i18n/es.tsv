@@ -7775,3 +7775,7 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} eliminado de
 	Checkpoint	Punto de control
 	No workflows in this project.	No hay flujos de trabajo en este proyecto.
 	Read only: running workflows cannot be changed from here yet.	Solo lectura: los flujos de trabajo en curso aún no se pueden modificar desde aquí.
+	Use embedded ICC color profiles in still images	Usar los perfiles de color ICC incrustados en las imágenes fijas
+	ICC profile: {profile}	Perfil ICC: {profile}
+	ICC profile: damaged or unsupported, shown as sRGB	Perfil ICC: dañado o no compatible, se muestra como sRGB
+	ICC profile: not used	Perfil ICC: no se usa

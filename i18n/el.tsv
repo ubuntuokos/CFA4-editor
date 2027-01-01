@@ -7749,3 +7749,7 @@ skills.install	Removed the skill {name} from {target}.	Το skill {name} αφα�
 	Checkpoint	Σημείο ελέγχου
 	No workflows in this project.	Δεν υπάρχουν ροές εργασίας σε αυτό το έργο.
 	Read only: running workflows cannot be changed from here yet.	Μόνο για ανάγνωση: οι ροές εργασίας που εκτελούνται δεν μπορούν ακόμη να αλλάξουν από εδώ.
+	Use embedded ICC color profiles in still images	Χρήση των ενσωματωμένων προφίλ χρώματος ICC στις στατικές εικόνες
+	ICC profile: {profile}	Προφίλ ICC: {profile}
+	ICC profile: damaged or unsupported, shown as sRGB	Προφίλ ICC: κατεστραμμένο ή μη υποστηριζόμενο, εμφανίζεται ως sRGB
+	ICC profile: not used	Προφίλ ICC: δεν χρησιμοποιείται

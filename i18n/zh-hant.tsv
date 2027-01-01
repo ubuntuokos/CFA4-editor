@@ -7746,3 +7746,7 @@ skills.install	Removed the skill {name} from {target}.	已從 {target} 移除技
 	Checkpoint	檢查點
 	No workflows in this project.	此專案中沒有工作流程。
 	Read only: running workflows cannot be changed from here yet.	唯讀：目前尚無法在此變更執行中的工作流程。
+	Use embedded ICC color profiles in still images	使用靜態影像中內嵌的 ICC 色彩描述檔
+	ICC profile: {profile}	ICC 描述檔：{profile}
+	ICC profile: damaged or unsupported, shown as sRGB	ICC 描述檔：已損毀或不支援，以 sRGB 顯示
+	ICC profile: not used	ICC 描述檔：未使用

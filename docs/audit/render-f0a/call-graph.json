@@ -2305,6 +2305,13 @@
   },
   {
    "class": "job",
+   "crate": "cfa4-media",
+   "kind": "enum",
+   "module": "still/icc.rs",
+   "name": "IccStatus"
+  },
+  {
+   "class": "job",
    "crate": "cfa4-qc",
    "kind": "enum",
    "module": "report.rs",
@@ -6390,6 +6397,13 @@
    "kind": "struct",
    "module": "still/gainmap/xmp.rs",
    "name": "Info"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-media",
+   "kind": "struct",
+   "module": "still/icc.rs",
+   "name": "Profile"
   },
   {
    "class": "other",
@@ -11453,7 +11467,17 @@
   },
   {
    "from": "cfa4-engine/color.rs",
+   "item": "MediaKind",
+   "to": "cfa4-media"
+  },
+  {
+   "from": "cfa4-engine/color.rs",
    "item": "camera_meta",
+   "to": "cfa4-media"
+  },
+  {
+   "from": "cfa4-engine/color.rs",
+   "item": "still",
    "to": "cfa4-media"
   },
   {
@@ -13974,6 +13998,11 @@
   {
    "from": "cfa4-engine/media_pool.rs",
    "item": "sequence",
+   "to": "cfa4-media"
+  },
+  {
+   "from": "cfa4-engine/media_pool.rs",
+   "item": "still",
    "to": "cfa4-media"
   },
   {
@@ -18188,12 +18217,17 @@
   },
   {
    "from": "cfa4-media/still/gainmap.rs",
+   "item": "spaces",
+   "to": "cfa4-color"
+  },
+  {
+   "from": "cfa4-media/still/gainmap.rs",
    "item": "to_linear",
    "to": "cfa4-color"
   },
   {
    "from": "cfa4-media/still/gainmap.rs",
-   "item": "VideoFrame",
+   "item": "PixelData",
    "to": "cfa4-frame"
   },
   {
@@ -18232,6 +18266,26 @@
    "to": "cfa4-time"
   },
   {
+   "from": "cfa4-media/still/icc.rs",
+   "item": "Gamut",
+   "to": "cfa4-color"
+  },
+  {
+   "from": "cfa4-media/still/icc.rs",
+   "item": "from_linear",
+   "to": "cfa4-color"
+  },
+  {
+   "from": "cfa4-media/still/icc.rs",
+   "item": "spaces",
+   "to": "cfa4-color"
+  },
+  {
+   "from": "cfa4-media/still/icc.rs",
+   "item": "to_linear",
+   "to": "cfa4-color"
+  },
+  {
    "from": "cfa4-media/still/jxl.rs",
    "item": "ColorInfo",
    "to": "cfa4-color"
@@ -18250,6 +18304,16 @@
    "from": "cfa4-media/still/jxl.rs",
    "item": "FrameRate",
    "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-media/still/profiled.rs",
+   "item": "ColorInfo",
+   "to": "cfa4-color"
+  },
+  {
+   "from": "cfa4-media/still/profiled.rs",
+   "item": "VideoFrame",
+   "to": "cfa4-frame"
   },
   {
    "from": "cfa4-media/still/rw2.rs",

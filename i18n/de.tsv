@@ -7767,3 +7767,7 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} aus {target}
 	Checkpoint	Prüfpunkt
 	No workflows in this project.	Keine Arbeitsabläufe in diesem Projekt.
 	Read only: running workflows cannot be changed from here yet.	Nur lesen: Laufende Arbeitsabläufe können hier noch nicht geändert werden.
+	Use embedded ICC color profiles in still images	Eingebettete ICC-Farbprofile in Standbildern verwenden
+	ICC profile: {profile}	ICC-Profil: {profile}
+	ICC profile: damaged or unsupported, shown as sRGB	ICC-Profil: beschädigt oder nicht unterstützt, wird als sRGB angezeigt
+	ICC profile: not used	ICC-Profil: nicht verwendet

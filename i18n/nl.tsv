@@ -7747,3 +7747,7 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} verwijderd u
 	Checkpoint	Controlepunt
 	No workflows in this project.	Geen werkstromen in dit project.
 	Read only: running workflows cannot be changed from here yet.	Alleen-lezen: lopende werkstromen kunnen hier nog niet worden gewijzigd.
+	Use embedded ICC color profiles in still images	Ingesloten ICC-kleurprofielen in stilstaande beelden gebruiken
+	ICC profile: {profile}	ICC-profiel: {profile}
+	ICC profile: damaged or unsupported, shown as sRGB	ICC-profiel: beschadigd of niet ondersteund, weergegeven als sRGB
+	ICC profile: not used	ICC-profiel: niet gebruikt

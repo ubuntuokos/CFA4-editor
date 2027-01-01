@@ -1,0 +1,6 @@
+# Required interface strings of CFA4-PROFESSIONAL-COLOR-SUITE-001 C4 (ICC profiles of still images).
+# One American-English source string per line; every key must be in ALL 32 full catalogs.
+Use embedded ICC color profiles in still images
+ICC profile: {profile}
+ICC profile: damaged or unsupported, shown as sRGB
+ICC profile: not used

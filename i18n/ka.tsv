@@ -7750,3 +7750,7 @@ skills.install	Removed the skill {name} from {target}.	სქილი {name} �
 	Checkpoint	საკონტროლო წერტილი
 	No workflows in this project.	ამ პროექტში სამუშაო პროცესები არ არის.
 	Read only: running workflows cannot be changed from here yet.	მხოლოდ წასაკითხად: მიმდინარე სამუშაო პროცესების აქედან შეცვლა ჯერ შეუძლებელია.
+	Use embedded ICC color profiles in still images	უძრავ გამოსახულებებში ჩაშენებული ICC ფერის პროფილების გამოყენება
+	ICC profile: {profile}	ICC პროფილი: {profile}
+	ICC profile: damaged or unsupported, shown as sRGB	ICC პროფილი: დაზიანებული ან მხარდაუჭერელია, ნაჩვენებია როგორც sRGB
+	ICC profile: not used	ICC პროფილი: არ გამოიყენება

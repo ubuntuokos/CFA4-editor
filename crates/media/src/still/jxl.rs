@@ -3,8 +3,6 @@
 //! else (more bits, HDR, wide gamut, linear) becomes premultiplied scene-linear RGBA floats so the
 //! extra precision reaches effects and colour work.
 
-use std::sync::Arc;
-
 use cfa4_color::{ColorInfo, Primaries, Transfer};
 use cfa4_frame::VideoFrame;
 use cfa4_time::FrameRate;
@@ -25,6 +23,9 @@ pub struct Decoded {
     pub has_alpha: bool,
     /// For the media info, e.g. "RGBA 16-bit".
     pub pixel_format: String,
+    /// The embedded ICC profile and the straight-alpha RGBA samples it describes, when the
+    /// picture has a profile instead of code points.
+    pub profile: Option<(Vec<u8>, Vec<f32>)>,
 }
 
 fn primaries(code: u8) -> Primaries {
@@ -90,12 +91,14 @@ pub fn decode(name: &str, b: &[u8]) -> Result<Decoded> {
         frame.color = ColorInfo { transfer: Transfer::Linear, primaries: primaries(prim), ..ColorInfo::SRGB_FULL };
         frame
     };
-    Ok(Decoded { frame, has_alpha, pixel_format })
+    let profile = p.icc.map(|icc| (icc, p.samples.chunks_exact(ch).take(pixels).flat_map(&rgba).collect()));
+    Ok(Decoded { frame, has_alpha, pixel_format, profile })
 }
 
 /// Open a JPEG XL file as a still.
 pub fn still(name: &str, bytes: &[u8]) -> Result<StillSource> {
-    let d = decode(name, bytes)?;
+    let mut d = decode(name, bytes)?;
+    let profile = d.profile.take();
     let info = MediaInfo {
         name: name.to_string(),
         kind: MediaKind::Still,
@@ -106,7 +109,7 @@ pub fn still(name: &str, bytes: &[u8]) -> Result<StillSource> {
             frame_rate: FrameRate::FPS_29_97,
             par: (1, 1),
             codec: "JPEG XL".into(),
-            pixel_format: d.pixel_format,
+            pixel_format: d.pixel_format.clone(),
             color: d.frame.color,
             has_alpha: d.has_alpha,
             bitrate: None,
@@ -117,7 +120,8 @@ pub fn still(name: &str, bytes: &[u8]) -> Result<StillSource> {
         start_timecode: None,
         file_size: Some(bytes.len() as u64),
     };
-    Ok(StillSource { info, frame: Arc::new(d.frame) })
+    let p = super::profiled::jxl(d, profile);
+    Ok(StillSource::from_frame(info, p.frame.clone()).with_profiled(p))
 }
 
 #[cfg(test)]

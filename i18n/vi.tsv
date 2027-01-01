@@ -7747,3 +7747,7 @@ skills.install	Removed the skill {name} from {target}.	Đã gỡ skill {name} kh
 	Checkpoint	Điểm kiểm tra
 	No workflows in this project.	Dự án này không có quy trình làm việc nào.
 	Read only: running workflows cannot be changed from here yet.	Chỉ đọc: chưa thể thay đổi từ đây các quy trình đang chạy.
+	Use embedded ICC color profiles in still images	Dùng hồ sơ màu ICC nhúng trong ảnh tĩnh
+	ICC profile: {profile}	Hồ sơ ICC: {profile}
+	ICC profile: damaged or unsupported, shown as sRGB	Hồ sơ ICC: bị hỏng hoặc không được hỗ trợ, hiển thị dưới dạng sRGB
+	ICC profile: not used	Hồ sơ ICC: không dùng

@@ -16,6 +16,8 @@ pub struct Picture {
     /// The output colour as ITU-T H.273 code points (primaries, transfer, matrix, full range),
     /// when it has one.
     pub cicp: Option<[u8; 4]>,
+    /// The ICC profile of the samples, when no code points describe them.
+    pub icc: Option<Vec<u8>>,
 }
 
 /// Why a file did not decode.
@@ -60,6 +62,7 @@ pub fn decode_unguarded(bytes: &[u8]) -> Result<Picture, Error> {
     }
     let bits_per_sample = image.image_header().metadata.bit_depth.bits_per_sample();
     let cicp = image.rendered_cicp();
+    let icc = cicp.is_none().then(|| image.rendered_icc()).filter(|p| !p.is_empty());
     let render = image.render_frame(0).map_err(err)?;
     let mut stream = render.stream();
     let (width, height, channels) = (stream.width(), stream.height(), stream.channels());
@@ -70,5 +73,5 @@ pub fn decode_unguarded(bytes: &[u8]) -> Result<Picture, Error> {
     let len = usize::try_from(len).map_err(|_| Error::TooLarge(width, height))?;
     let mut samples = vec![0f32; len];
     stream.write_to_buffer(&mut samples);
-    Ok(Picture { width, height, channels, samples, bits_per_sample, cicp })
+    Ok(Picture { width, height, channels, samples, bits_per_sample, cicp, icc })
 }

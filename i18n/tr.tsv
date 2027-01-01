@@ -7748,3 +7748,7 @@ skills.install	Removed the skill {name} from {target}.	{name} skill {target} kon
 	Checkpoint	Denetim noktası
 	No workflows in this project.	Bu projede iş akışı yok.
 	Read only: running workflows cannot be changed from here yet.	Salt okunur: çalışan iş akışları henüz buradan değiştirilemez.
+	Use embedded ICC color profiles in still images	Durağan görüntülerdeki gömülü ICC renk profillerini kullan
+	ICC profile: {profile}	ICC profili: {profile}
+	ICC profile: damaged or unsupported, shown as sRGB	ICC profili: bozuk veya desteklenmiyor, sRGB olarak gösteriliyor
+	ICC profile: not used	ICC profili: kullanılmıyor
