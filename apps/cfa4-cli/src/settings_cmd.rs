@@ -79,6 +79,10 @@ pub fn hardware() -> Value {
     };
     let root = Path::new("/");
     let mut report = hardware_from(cfa4_route::probe::probe(root), cfa4_route::rocm::probe(root), table);
+    // where each GPU sits (GPU plan U4): NUMA node, PCIe link, NVLink
+    if let Some(obj) = report.as_object_mut() {
+        obj.insert("topology".into(), json!({ "gpus": cfa4_platform::topology::gpus() }));
+    }
     // card-to-card memory sharing (CFA4-VRAMSHARE-001 WP-07a): only with two or more NVIDIA GPUs
     if let Some(sharing) = cfa4_platform::peer_sharing::report()
         && let Some(obj) = report.as_object_mut()
