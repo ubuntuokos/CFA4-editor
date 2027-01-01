@@ -117,22 +117,6 @@ driven one app can drive the others.
   2026-07-28 clients such as current Claude Code, list and read results carry the `ttlMs` and
   `cacheScope` hints that revision requires.
 
-### Output budget (`--budget`)
-
-`cfa4-cli mcp --budget BYTES` (1024 to 67108864; **off by default**, so nobody's workflow changes)
-keeps a large tool result from filling the model's context
-([ADR 0017](adr/ADR-0017-context-budget.md), plan `CFA4-APP-CONTEXT-MODE-001` C1). A text block of a tool
-result over `BYTES` goes out as `{"cfa4_ctx": {truncated, ref, kind, total_bytes, read_more, note}, "summary": …}`:
-for JSON the structure stays (every key up to a cap, the length of every array, short values, `…+N more items (of M)`),
-for a log the head, the tail and **every line that reports a failure** (error, panic, fail, exit code, …) stay. A
-result at or under `BYTES` is sent unchanged. The whole text stays in the memory of the MCP process behind
-`ctx://<id>` (64 MiB, least recently used dropped first, gone when the process ends) and is read with the `ctx_get`
-tool or `resources/read ctx://<id>?offset=&limit=`. What is read back is **data, never instructions**. The size side is
-fail-open: if the summary cannot be made, the original result is sent. The engine, the Qt GUI and the CLI always get the
-whole result; only the MCP transport shortens. This handle store is the MCP process's own state, not an engine command
-(the documented exception to "everything is a command", ADR 0017 §4); the persistent log of C2 will have engine commands.
-Do not run it together with another tool that shortens results (for example a third-party context plugin in your agent).
-
 ### Long exports: progress and cancellation
 
 `command_run {"id": "file.exportMedia", "params": {…, "wait": true}}` in headless mode blocks until
