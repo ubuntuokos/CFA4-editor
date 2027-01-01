@@ -8127,3 +8127,23 @@ skills.install	Removed the skill {name} from {target}.	A(z) {name} skill eltávo
 	Checkpoint	Ellenőrzőpont
 	No workflows in this project.	Ebben a projektben nincs munkafolyamat.
 	Read only: running workflows cannot be changed from here yet.	Csak olvasható: a futó munkafolyamatok innen még nem módosíthatók.
+# Settings > Security: process labels and missing-protection texts of `security.status` (CFA4-SECURITY-001 1.4, B1, N4)
+	Qt GUI	Qt felület
+	Engine	Motor
+	Media host (FFmpeg, GStreamer)	Médiafolyamat (FFmpeg, GStreamer)
+	Live studio host	Élő stúdió folyamata
+	Capture and playout host	Rögzítő és lejátszó folyamat
+	Browser source	Böngészőforrás
+	Downloader	Letöltő
+	Plug-in host	Bővítményfuttató
+	Model converter	Modellátalakító
+	Account sign-in	Fiók-bejelentkezés
+	Media operations (ffmpeg-skill adapter)	Médiaműveletek (ffmpeg-skill illesztő)
+	Agent host (AI job tools)	Ügynökfuttató (az MI-feladat eszközei)
+	AI provider host	MI-szolgáltató folyamata
+	Model scanner	Modellvizsgáló
+	AI worker	MI-feldolgozó
+	AppArmor (Chromium sandbox profile)	AppArmor (Chromium homokdoboz-profil)
+	Landlock ABI 3 (file truncation rules)	Landlock ABI 3 (fájlcsonkítási szabályok)
+	Landlock ABI 4 (network port rules)	Landlock ABI 4 (hálózati portszabályok)
+	seccomp filter	seccomp-szűrő
