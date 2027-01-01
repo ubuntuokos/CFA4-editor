@@ -107,8 +107,16 @@ fn tts_err(cmd: &str, e: tts::TtsError) -> EngineError {
     }
 }
 
+#[cfg(test)]
+thread_local! {
+    /// How many narrations this thread has synthesized (cache misses).
+    pub(crate) static RENDERS: std::cell::Cell<usize> = const { std::cell::Cell::new(0) };
+}
+
 /// Synthesize `n` (no cache).
 fn render(n: &Narration, models_dir: Option<&std::path::Path>) -> std::result::Result<tts::Audio, tts::TtsError> {
+    #[cfg(test)]
+    RENDERS.with(|c| c.set(c.get().saturating_add(1)));
     let voice = tts::voice_in(&n.voice, models_dir)?;
     voice.synthesize(&n.text, &tts::Params { semitones: n.pitch.semitones(), pace: n.pace })
 }
@@ -144,6 +152,14 @@ fn set_timing(n: &mut Narration, audio: &tts::Audio) {
     let at = |sample: usize| Tick::from_units(sample as i64, i64::from(audio.sample_rate.max(1)));
     n.words = audio.words.iter().map(|w| NarrationWord { text: w.text.clone(), start: at(w.start), end: at(w.end) }).collect();
     n.cues = audio.cues.iter().map(|c| NarrationCue { name: c.name.clone(), time: at(c.at) }).collect();
+}
+
+/// One synthesized narration and its cache key.
+pub(crate) type Spoken = (String, Arc<tts::Audio>);
+
+/// Put `spoken` back in the cache, which holds only a few entries, right before a command needs it.
+pub(crate) fn keep(s: &Session, spoken: &Spoken) {
+    cache_put(&s.tts_cache, spoken.0.clone(), spoken.1.clone());
 }
 
 fn cache_put(c: &SynthCache, key: String, a: Arc<tts::Audio>) {

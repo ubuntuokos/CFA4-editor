@@ -103,6 +103,8 @@ impl Script {
 /// What a scene will be: how long its speech and its picture are, and when its cues fall (from
 /// the start of the scene).
 struct Planned {
+    /// The voice already spoken while planning, so that making the clips does not speak it again.
+    spoken: crate::narration::Spoken,
     speech: Tick,
     length: Tick,
     cues: BTreeMap<String, Tick>,
@@ -204,6 +206,7 @@ fn plan(s: &Session, cmd: &str, script: &Script) -> Result<Vec<Planned>> {
         }
         let n: Narration = crate::narration::settings(cmd, &script.speech(sc), None).map_err(|e| here(e.to_string()))?;
         let audio = crate::narration::synthesize(s, cmd, &n).map_err(|e| here(e.to_string()))?;
+        let spoken = (crate::narration::cache_key(&n), audio.clone());
         let (samples, sample_rate) = crate::narration::to_sequence_audio(s, &audio);
         let speech = Tick::from_units(samples.len() as i64, i64::from(sample_rate.max(1)));
         let at = |sample: usize| Tick::from_units(sample as i64, i64::from(audio.sample_rate.max(1)));
@@ -221,7 +224,7 @@ fn plan(s: &Session, cmd: &str, script: &Script) -> Result<Vec<Planned>> {
         if length < want {
             length = Tick(length.0.saturating_add(rate.frame_duration().0));
         }
-        out.push(Planned { speech, length: length.max(rate.frame_duration()), cues });
+        out.push(Planned { spoken, speech, length: length.max(rate.frame_duration()), cues });
     }
     Ok(out)
 }
@@ -252,6 +255,7 @@ fn make_clips(
     if let Some(a) = audio.as_ref().or(script.audio_track.as_ref()) {
         p["track"] = json!(a);
     }
+    crate::narration::keep(s, &plan.spoken);
     let r = s.execute("tts.create", p)?;
     let narration = ClipId(r["clip"].as_u64().ok_or_else(|| bad(cmd, "no narration clip"))?);
     *audio = r["track"].as_str().map(str::to_string);
