@@ -24,7 +24,7 @@ use crate::hid_watch::DevWatch;
 use crate::pointer_in::{DecodeStats, PointerDecoder, PointerEvent, ReadClocks};
 use crate::pointer_scan::PointerKind;
 use cfa4_surface_model::{ControlId, DeviceId, MonoNs, SurfaceInput};
-use rustix::event::{poll, PollFd, PollFlags, Timespec};
+use rustix::event::{PollFd, PollFlags, Timespec, poll};
 use std::collections::{BTreeSet, VecDeque};
 use std::fs::File;
 use std::io::Read;
@@ -103,11 +103,7 @@ impl AccessState {
 /// The global state under `root` (`/` on a real system): `NoSysfs` when `/sys/class/input`
 /// cannot be read.
 pub fn global_access(root: &Path) -> AccessState {
-    if std::fs::read_dir(root.join("sys/class/input")).is_err() {
-        AccessState::NoSysfs
-    } else {
-        AccessState::Ok
-    }
+    if std::fs::read_dir(root.join("sys/class/input")).is_err() { AccessState::NoSysfs } else { AccessState::Ok }
 }
 
 /// An inotify watch of `dev_input` (`/dev/input`) for nodes appearing and disappearing; an error

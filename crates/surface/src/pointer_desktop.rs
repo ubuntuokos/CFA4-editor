@@ -726,9 +726,10 @@ LeftHanded[de]=true
         let user = d.join("user");
         assert!(std::fs::create_dir_all(&sys_lo).is_ok() && std::fs::create_dir_all(&sys_hi).is_ok() && std::fs::create_dir_all(&user).is_ok());
         // lowest: Defaults and a locked key / locked group / ordinary device
-        assert!(std::fs::write(
-            sys_lo.join("kcminputrc"),
-            "[Libinput][Defaults][Pointer]
+        assert!(
+            std::fs::write(
+                sys_lo.join("kcminputrc"),
+                "[Libinput][Defaults][Pointer]
 LeftHanded=true
 MiddleButtonEmulation=true
 
@@ -742,23 +743,27 @@ LeftHanded=true
 LeftHanded=true
 MiddleButtonEmulation=true
 ",
-        )
-        .is_ok());
+            )
+            .is_ok()
+        );
         // mid-priority system dir: would change Ordinary's middle emulation and Defaults
-        assert!(std::fs::write(
-            sys_hi.join("kcminputrc"),
-            "[Libinput][Defaults][Pointer]
+        assert!(
+            std::fs::write(
+                sys_hi.join("kcminputrc"),
+                "[Libinput][Defaults][Pointer]
 LeftHanded=false
 
 [Libinput][1][2][Ordinary]
 MiddleButtonEmulation=false
 ",
-        )
-        .is_ok());
+            )
+            .is_ok()
+        );
         // user: wins on Ordinary.LeftHanded; must not win on LockedKey / LockedGroup
-        assert!(std::fs::write(
-            user.join("kcminputrc"),
-            "[Libinput][1][2][Ordinary]
+        assert!(
+            std::fs::write(
+                user.join("kcminputrc"),
+                "[Libinput][1][2][Ordinary]
 LeftHanded=false
 
 [Libinput][1][2][LockedKey]
@@ -768,8 +773,9 @@ LeftHanded=false
 LeftHanded=false
 MiddleButtonEmulation=false
 ",
-        )
-        .is_ok());
+            )
+            .is_ok()
+        );
         let cfg = read_kconfig_layers(&[sys_lo.join("kcminputrc"), sys_hi.join("kcminputrc"), user.join("kcminputrc")]).expect("layers");
         let ordinary = kde_lookup(&cfg, 1, 2, "Ordinary", true);
         assert_eq!(ordinary.left_handed, DesktopSetting { value: Some(false), origin: Origin::KdeDevice }, "user wins per key");
