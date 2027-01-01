@@ -67,11 +67,33 @@ async fn the_studio_tables_migrate_up_and_down() {
         assert_eq!(row.get::<_, i64>(0), 0, "{table}");
     }
     drop(client);
+    assert_eq!(store.rollback("story").await.expect("rollback"), Some(3));
     assert_eq!(store.rollback("story").await.expect("rollback"), Some(2));
     let client = store.client().await.expect("client");
     let tables = client.query("SELECT tablename FROM pg_tables WHERE schemaname = 'story'", &[]).await.expect("catalog");
     let names: Vec<String> = tables.iter().map(|r| r.get(0)).collect();
     assert!(names.iter().any(|n| n == "creative_project") && !names.iter().any(|n| n == "screenplay"), "{names:?}");
     drop(client);
-    assert_eq!(store.migrate().await.expect("again"), vec![("story".to_owned(), 2)]);
+    assert_eq!(store.migrate().await.expect("again"), vec![("story".to_owned(), 2), ("story".to_owned(), 3)]);
+}
+
+/// Schema v3: a world fact is an entity; rolling v3 back removes the facts and keeps the rest.
+#[tokio::test]
+async fn world_facts_are_versioned_entities() {
+    use crate::story_studio::{Doc, Scope};
+    let Some((_db, store)) = setup().await else { return };
+    store.migrate().await.expect("migrate");
+    let story = store.story();
+    let hash = "b".repeat(64);
+    let doc = serde_json::json!({"subject": "c1", "statement": "lost the left glove", "fromScene": "s3"});
+    let d = Doc { doc: &doc, content_hash: &hash };
+    let scope = Scope { story_id: "s1", project_id: None };
+    story.create_screenplay(scope, "main", d).await.expect("create");
+    assert_eq!(story.save_entity(scope, "f1", "WORLD_FACT", 0, d).await.expect("fact"), 1);
+    assert_eq!(story.save_entity(scope, "c1", "CHARACTER", 0, d).await.expect("character"), 1);
+    assert_eq!(story.entities(scope, Some("WORLD_FACT")).await.expect("list").len(), 1);
+    assert_eq!(store.rollback("story").await.expect("rollback"), Some(3));
+    let left = story.entities(scope, None).await.expect("left");
+    assert_eq!(left.len(), 1);
+    assert_eq!(left[0]["kind"], "CHARACTER");
 }
