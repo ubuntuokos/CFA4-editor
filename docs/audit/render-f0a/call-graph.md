@@ -60,6 +60,7 @@ graph LR
   cfa4_gpu --> cfa4_geom
   cfa4_gpu --> cfa4_project
   cfa4_gpu --> cfa4_render
+  cfa4_gpu --> cfa4_route
   cfa4_gpu --> cfa4_time
   cfa4_gstreamer --> cfa4_color
   cfa4_gstreamer --> cfa4_frame
@@ -533,7 +534,7 @@ graph LR
 | `cfa4-engine/render_job.rs` | `cfa4-export` | `ExportError`, `Progress`, `Report` |
 | `cfa4-engine/render_sliced.rs` | `cfa4-export` | `ExportSettings`, `export_range` |
 | `cfa4-engine/render_sliced.rs` | `cfa4-time` | `FrameRate`, `Tick` |
-| `cfa4-engine/route_cmd.rs` | `cfa4-route` | `Device`, `DeviceId`, `report` |
+| `cfa4-engine/route_cmd.rs` | `cfa4-route` | `Device`, `DeviceId`, `exclusion`, `report` |
 | `cfa4-engine/scene3d.rs` | `cfa4-project` | `Project`, `scene3d` |
 | `cfa4-engine/scene3d_core.rs` | `cfa4-project` | `scene3d` |
 | `cfa4-engine/scene3d_core.rs` | `cfa4-time` | `Tick` |
@@ -775,6 +776,7 @@ graph LR
 | `cfa4-gpu/export_renderer.rs` | `cfa4-media` | `Generator`, `generators` |
 | `cfa4-gpu/export_renderer.rs` | `cfa4-project` | `ItemId`, `ItemKind`, `ParamValue` |
 | `cfa4-gpu/export_renderer.rs` | `cfa4-render` | `Image`, `SourceMap`, `assist`, `plan`, `render_sequence` |
+| `cfa4-gpu/export_renderer.rs` | `cfa4-route` | `exclusion` |
 | `cfa4-gpu/export_renderer.rs` | `cfa4-time` | `FrameRate`, `TICKS_PER_SECOND`, `Tick` |
 | `cfa4-gpu/fx.rs` | `cfa4-render` | `gpufx`, `plan` |
 | `cfa4-gpu/lib.rs` | `cfa4-color` | `ColorInfo`, `GpuCurve`, `GpuInputParams`, `Matrix`, `REFERENCE_WHITE_NITS` |
@@ -1175,7 +1177,7 @@ graph LR
 
 ## 4. Nyilvános típusok osztályonként
 
-A többi 1012 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
+A többi 1015 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
 
 ### Képkocka, kép, pixel (44)
 

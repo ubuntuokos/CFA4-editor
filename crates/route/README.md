@@ -109,3 +109,11 @@ the file once at start-up, so a change applies the next time CFA4 starts; `perf.
 `route.preferences` shows the choices in force. A missing file means the defaults, a bad one is
 ignored as a whole with a warning in the log. The hardware encoder is not part of it: Export ▸
 Hardware encoding decides per export.
+
+## Devices that failed
+
+A backend whose device failed during a session (a lost GPU) is passed over for the rest of that
+session (`exclusion`, reason `excluded`; CFA4-GPUOPEN-TECHNOLOGY-ADAPTATION-001 U3). Running out of
+memory does not exclude anything, and a CPU route is never excluded. `perf.stats` lists the entries
+under `route.excluded`; `route.retry` (Settings ▸ Accelerators ▸ Try Again) or a restart clears
+them. The preview and export device of the compositor stays on the CPU until CFA4 restarts.

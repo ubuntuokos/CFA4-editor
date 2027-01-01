@@ -8051,3 +8051,6 @@ skills.install	Removed the skill {name} from {target}.	A(z) {name} skill eltávo
 	DVD regions	DVD-régiók
 	Tick the regions the disc may play in; all ticked plays everywhere	Jelölje be azokat a régiókat, ahol a lemez lejátszható; mind bejelölve mindenhol lejátszható
 	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	Minden titkosítatlan képfájl minden képkockája hiánytalanul dekódolható, a képleíró méretére és három 12 bites komponenssel (lejátszás-ellenőrzés, ISDCF-12)
+	switched off after the device failed	az eszköz hibája után kikapcsolva
+	Switched off after a device error	Eszközhiba után kikapcsolva
+	Try Again	Újrapróbálás

@@ -60,18 +60,26 @@ impl TransferDevice {
         let (device, queue) = pollster::block_on(adapter.request_device(&wgpu::DeviceDescriptor::default()))
             .map_err(|e| TransferError::NoAdapter(format!("{}: {e}", ident.name)))?;
         let state = Arc::new(State::default());
+        let lost = crate::export_renderer::lost_gpu_reporter(adapter.get_info());
+        let on_error = lost.clone();
         let seen = state.clone();
         device.on_uncaptured_error(Arc::new(move |e: wgpu::Error| match e {
             wgpu::Error::OutOfMemory { .. } => seen.record(TransferError::OutOfMemory(e.to_string())),
             // the caller's mistake (e.g. a buffer of another device): the device stays usable
             wgpu::Error::Validation { .. } => seen.record(TransferError::InvalidRequest(e.to_string())),
             _ => {
+                on_error(&e.to_string());
                 seen.kill(e.to_string());
                 seen.record(TransferError::Backend(e.to_string()));
             }
         }));
         let seen = state.clone();
-        device.set_device_lost_callback(move |reason, message| seen.kill(format!("{reason:?}: {message}")));
+        device.set_device_lost_callback(move |reason, message| {
+            if !matches!(reason, wgpu::DeviceLostReason::Destroyed) {
+                lost(&format!("GPU device lost ({reason:?}): {message}"));
+            }
+            seen.kill(format!("{reason:?}: {message}"));
+        });
         Ok(Self { device, queue, ident, state, busy: Mutex::new(()) })
     }
 

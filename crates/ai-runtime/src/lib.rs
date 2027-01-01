@@ -312,6 +312,9 @@ pub fn run_routed<T>(router: &Router, task: &Task, mut work: impl FnMut(&Decisio
                 if !e.falls_back() || attempts.len() >= MAX_ATTEMPTS {
                     return Routed { result: Err(e), attempts };
                 }
+                if matches!(e, AiError::DeviceLost(_)) {
+                    router.exclude_failed(&decision, &e.to_string());
+                }
                 decision = match router.next_after(task, &decision) {
                     Ok(d) => d,
                     Err(_) => return Routed { result: Err(e), attempts },

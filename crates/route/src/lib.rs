@@ -38,6 +38,7 @@ use std::fmt;
 use serde::{Deserialize, Serialize};
 
 pub mod catalog;
+pub mod exclusion;
 pub mod gpu_unlock;
 pub mod memory;
 mod preferences_file;

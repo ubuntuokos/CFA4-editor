@@ -1,6 +1,6 @@
 use std::sync::Mutex;
 
-use cfa4_route::{DeviceId, Family, Preferences, Table};
+use cfa4_route::{DeviceId, Family, Preferences, Reason, Table};
 
 use super::*;
 
@@ -32,7 +32,7 @@ impl Runtime for Fake {
 fn router(devices: Vec<Device>) -> Router {
     let mut all = vec![Device::cpu()];
     all.extend(devices);
-    let mut r = Router::new(Table::builtin().unwrap(), Inventory::new(all), Preferences::default());
+    let mut r = Router::new(Table::builtin().unwrap(), Inventory::new(all), Preferences::default()).with_exclusions(Arc::default());
     for (id, kind, vendors) in [("burn-vulkan", DeviceKind::Gpu, vec![Vendor::Nvidia, Vendor::Amd, Vendor::Intel]), ("candle-cpu", DeviceKind::Cpu, vec![])] {
         r.register(Arc::new(RuntimeBackend::new(Arc::new(Fake { id: BackendId::new(id).unwrap(), kinds: vec![kind], vendors }))));
     }
@@ -129,6 +129,29 @@ fn when_every_route_fails_the_last_error_is_returned() {
     let out = run_routed::<()>(&r, &whisper(), |d| Err(AiError::DeviceLost(d.backend.to_string())));
     assert_eq!(out.result, Err(AiError::DeviceLost("candle-cpu".into())));
     assert_eq!(out.attempts.len(), 2);
+}
+
+/// U3 (regression): after a device is lost, the next task does not go back to that route.
+#[test]
+fn a_lost_device_is_passed_over_by_the_next_task_until_retried() {
+    let r = router(vec![gpu("gpu:a", Vendor::Amd, Some(8000))]);
+    let lose_the_gpu = |d: &Decision| if d.backend.as_str() == "burn-vulkan" { Err(AiError::DeviceLost("injected".into())) } else { Ok(()) };
+    assert_eq!(run_routed(&r, &whisper(), lose_the_gpu).attempts.len(), 2);
+    let next = run_routed(&r, &whisper(), |_| Ok(()));
+    assert_eq!(next.attempts.len(), 1);
+    assert_eq!(next.attempts[0].backend.as_str(), "candle-cpu");
+    let chain = r.chain(&whisper());
+    assert!(chain.declined.iter().any(|d| matches!(&d.reason, Reason::Excluded { why } if why.contains("injected"))), "{:?}", chain.declined);
+    assert_eq!(r.exclusions().clear(), 1);
+    assert_eq!(r.choose(&whisper()).unwrap().backend.as_str(), "burn-vulkan");
+}
+
+/// Running out of memory does not exclude the route.
+#[test]
+fn running_out_of_memory_excludes_nothing() {
+    let r = router(vec![gpu("gpu:a", Vendor::Amd, Some(8000))]);
+    let _ = run_routed::<()>(&r, &whisper(), |_| Err(AiError::OutOfMemory("full".into())));
+    assert!(r.exclusions().list().is_empty());
 }
 
 #[test]

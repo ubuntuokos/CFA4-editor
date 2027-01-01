@@ -1,4 +1,4 @@
-//! `route.preferences` and `route.setPreference` (CFA4-ACCEL-G5-REMAINING-001 R1/b): which device
+//! `route.retry` (clear the routes excluded after a device failure), `route.preferences` and `route.setPreference` (CFA4-ACCEL-G5-REMAINING-001 R1/b): which device
 //! each family of accelerated work may use, saved in the user's `route-preferences.json`
 //! (`cfa4_route::Preferences`). The routes are made once when CFA4 starts (the hardware decoder and
 //! the compositor's GPU are bound then), so a saved choice applies at the next start; the query
@@ -28,6 +28,7 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
             r#"{"family":"display"|"codec_decode"?,"preference":"auto"|"cpu"|<device id>?,"allowVendorLocked":bool?}"#,
             set_preference,
         ),
+        c("route.retry", "Try Excluded Devices Again", "{}", retry),
     ]
 }
 
@@ -138,6 +139,11 @@ fn set_preference(_s: &mut Session, p: &Value) -> Result<Value> {
     let inventory = cfa4_route::report::snapshot().inventory.unwrap_or_default();
     set_at(cmd, &file, p, &inventory)?;
     Ok(query_at(&file))
+}
+
+/// Lets the routes excluded after a device failure be tried again.
+fn retry(_s: &mut Session, _p: &Value) -> Result<Value> {
+    Ok(json!({"cleared": cfa4_route::exclusion::shared().clear()}))
 }
 
 #[cfg(test)]
