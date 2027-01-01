@@ -20,6 +20,7 @@ pub mod ai_jobs_approval;
 pub mod ai_jobs_commands;
 pub mod ai_provider;
 pub mod ai_runtime;
+pub mod ai_runtime_infer;
 pub mod ai_tools;
 pub mod as02_import;
 mod atrac_convert;
@@ -164,6 +165,7 @@ pub mod recon;
 mod redline;
 pub mod relink;
 pub mod remix;
+pub mod render_budget;
 pub mod render_events;
 pub mod render_job;
 pub mod render_sliced;
@@ -229,6 +231,7 @@ pub mod vdb;
 pub mod viewport3d;
 pub mod viewport3d_geometry;
 pub mod voiceover;
+pub mod workflow;
 pub mod youtube_chapters;
 
 use std::sync::Arc;
@@ -801,6 +804,8 @@ pub struct Session {
     pub ai_job_audit: ai_jobs_approval::AiJobAudit,
     /// The session's AI jobs (`ai.job.submit|list|cancel`, CFA4-AI-JOBS-001 WP8) and their journal slot.
     pub ai_jobs: ai_jobs_commands::AiJobs,
+    /// Open `aiRuntime.infer` generations.
+    pub ai_infer: ai_runtime_infer::AiInfer,
     /// Auto-save ring + crash-recovery journal (native frontends start it; None = off).
     pub persistence: Option<autosave::Persistence>,
     /// Schema version of the file at `path` as found on disk (older = upgraded on load; the first
@@ -992,6 +997,7 @@ impl Session {
             approvals: Arc::new(std::sync::Mutex::new(cfa4_approval::ApprovalLedger::new())),
             ai_job_audit: ai_jobs_approval::AiJobAudit::new(),
             ai_jobs: Default::default(),
+            ai_infer: Default::default(),
             persistence: None,
             loaded_schema: cfa4_format::SCHEMA_VERSION,
             previews: Arc::new(previews::PreviewStore::temp()),

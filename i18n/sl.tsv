@@ -7696,5 +7696,58 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} odstranjen i
 	Show the other open curves here	Tukaj pokaži druge odprte krivulje
 	DVD regions	Regije DVD
 	Tick the regions the disc may play in; all ticked plays everywhere	Označite regije, v katerih se disk sme predvajati; vse označeno pomeni povsod
+	Link offset (µs)	Zamik povezave (µs)
+	The file could not be read.	Datoteke ni bilo mogoče prebrati.
 	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	Vsak okvir vsake nešifrirane slikovne datoteke se v celoti dekodira, na velikost opisnika slike in s tremi 12-bitnimi komponentami (preverjanje predvajanja, ISDCF-12)
+	Emitter Shape	Oblika oddajnika
+	Emitter Width	Širina oddajnika
+	Emitter Height	Višina oddajnika
+	Point	Točka
+	Turbulence	Turbulenca
+	Turbulence Speed	Hitrost turbulence
+	Swirl	Vrtinec
+	Compatibility Report…	Poročilo o združljivosti…
+	Save Compatibility Report	Shrani poročilo o združljivosti
+	The report could not be saved: {error}	Poročila ni bilo mogoče shraniti: {error}
+	Dedicated	Namenska
+	Integrated	Integrirana
+	Display connected	Zaslon priključen
+	Video memory	Video pomnilnik
+	Compute capability	Računske zmožnosti
+	Support level	Raven podpore
+	T0: detected only	T0: samo zaznano
+	T1: a driver starts on this device	T1: gonilnik se zažene na tej napravi
+	Driver version	Različica gonilnika
+	Shader precision	Natančnost senčilnikov
+	Hardware encoding	Strojno kodiranje
+	Backends	Zaledni sistemi
+	JSON files (*.json)	Datoteke JSON (*.json)
+	GPU type	Vrsta GPE
+	needs an NVIDIA GPU on the proprietary driver	potrebna je GPE NVIDIA z lastniškim gonilnikom
+	needs another vendor's GPU	potrebna je GPE drugega proizvajalca
+	needs a GPU with a VA-API driver	potrebna je GPE z gonilnikom VA-API
+	Original status	Prvotno stanje
+	Today	Danes
+	Validity	Veljavnost
+	Work without the network	Delo brez omrežja
+	New run…	Nov zagon…
+	Record judgement	Zabeleži presojo
+	Folder with the clones	Mapa s kloni
+	Started	Zagnano
+	The audit could not run: {reason}	Revizije ni bilo mogoče izvesti: {reason}
+	Expired	Poteklo
+	Judgement	Presoja
+	Evidence file	Datoteka z dokazom
+	Runs	Zagoni
+	Earlier audits	Prejšnje revizije
+	Audit	Revizija
+	Workflows	Delovni tokovi
+	Workflow	Delovni tok
+	Current step	Trenutni korak
+	Attempt	Poskus
+	Depends on	Odvisen od
+	Resources	Viri
+	Checkpoint	Kontrolna točka
+	No workflows in this project.	V tem projektu ni delovnih tokov.
+	Read only: running workflows cannot be changed from here yet.	Samo za branje: delujočih delovnih tokov od tu še ni mogoče spreminjati.
 	Set 3D Asset Details	Nastavi podatke o 3D sredstvu

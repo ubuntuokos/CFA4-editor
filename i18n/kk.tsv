@@ -7695,5 +7695,58 @@ skills.install	Removed the skill {name} from {target}.	{name} скиллі {targ
 	Show the other open curves here	Басқа ашық қисықтарды осында көрсету
 	DVD regions	DVD аймақтары
 	Tick the regions the disc may play in; all ticked plays everywhere	Диск ойнатылатын аймақтарды белгілеңіз; барлығы белгіленсе, барлық жерде ойнатылады
+	Link offset (µs)	Байланыс жылжуы (µs)
+	The file could not be read.	Файлды оқу мүмкін болмады.
 	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	Шифрланбаған әр кескін файлының әр кадры кескін дескрипторының өлшемімен және үш 12 биттік құраушымен толық декодталады (ойнатуды тексеру, ISDCF-12)
+	Emitter Shape	Эмиттер пішіні
+	Emitter Width	Эмиттер ені
+	Emitter Height	Эмиттер биіктігі
+	Point	Нүкте
+	Turbulence	Турбуленттілік
+	Turbulence Speed	Турбуленттілік жылдамдығы
+	Swirl	Құйын
+	Compatibility Report…	Үйлесімділік есебі…
+	Save Compatibility Report	Үйлесімділік есебін сақтау
+	The report could not be saved: {error}	Есепті сақтау мүмкін болмады: {error}
+	Dedicated	Дискретті
+	Integrated	Кіріктірілген
+	Display connected	Дисплей қосылған
+	Video memory	Бейне жады
+	Compute capability	Есептеу мүмкіндігі
+	Support level	Қолдау деңгейі
+	T0: detected only	T0: тек анықталды
+	T1: a driver starts on this device	T1: бұл құрылғыда драйвер іске қосылады
+	Driver version	Драйвер нұсқасы
+	Shader precision	Шейдер дәлдігі
+	Hardware encoding	Аппараттық кодтау
+	Backends	Бэкендтер
+	JSON files (*.json)	JSON файлдары (*.json)
+	GPU type	GPU түрі
+	needs an NVIDIA GPU on the proprietary driver	меншікті драйвері бар NVIDIA GPU қажет
+	needs another vendor's GPU	басқа өндірушінің GPU-ы қажет
+	needs a GPU with a VA-API driver	VA-API драйвері бар GPU қажет
+	Original status	Бастапқы күй
+	Today	Бүгін
+	Validity	Жарамдылық
+	Work without the network	Желісіз жұмыс істеу
+	New run…	Жаңа іске қосу…
+	Record judgement	Бағаны жазу
+	Folder with the clones	Клондар бар қалта
+	Started	Басталған уақыты
+	The audit could not run: {reason}	Аудитті орындау мүмкін болмады: {reason}
+	Expired	Мерзімі өткен
+	Judgement	Баға
+	Evidence file	Дәлел файлы
+	Runs	Іске қосулар
+	Earlier audits	Бұрынғы аудиттер
+	Audit	Тексеру
+	Workflows	Жұмыс үдерістері
+	Workflow	Жұмыс үдерісі
+	Current step	Ағымдағы қадам
+	Attempt	Әрекет
+	Depends on	Тәуелді
+	Resources	Ресурстар
+	Checkpoint	Бақылау нүктесі
+	No workflows in this project.	Бұл жобада жұмыс үдерістері жоқ.
+	Read only: running workflows cannot be changed from here yet.	Тек оқу үшін: орындалып жатқан жұмыс үдерістерін әзірге мұнда өзгерту мүмкін емес.
 	Set 3D Asset Details	3D активінің мәліметтерін орнату

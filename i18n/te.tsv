@@ -7639,5 +7639,58 @@ skills.install	Removed the skill {name} from {target}.	స్కిల్ {name}
 	Show the other open curves here	తెరిచిన ఇతర వక్రరేఖలను ఇక్కడ చూపు
 	DVD regions	DVD ప్రాంతాలు
 	Tick the regions the disc may play in; all ticked plays everywhere	డిస్క్ ప్లే కావలసిన ప్రాంతాలను టిక్ చేయండి; అన్నీ టిక్ చేస్తే ప్రతిచోటా ప్లే అవుతుంది
+	Link offset (µs)	లింక్ ఆఫ్‌సెట్ (µs)
+	The file could not be read.	ఫైల్‌ను చదవడం సాధ్యం కాలేదు.
 	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	గుప్తీకరించని ప్రతి చిత్ర ఫైల్‌లోని ప్రతి ఫ్రేమ్ చిత్ర డిస్క్రిప్టర్ పరిమాణానికి మరియు మూడు 12-బిట్ భాగాలతో పూర్తిగా డీకోడ్ అవుతుంది (ప్లేబ్యాక్ తనిఖీ, ISDCF-12)
+	Emitter Shape	ఎమిటర్ ఆకారం
+	Emitter Width	ఎమిటర్ వెడల్పు
+	Emitter Height	ఎమిటర్ ఎత్తు
+	Point	బిందువు
+	Turbulence	అల్లకల్లోలం
+	Turbulence Speed	అల్లకల్లోల వేగం
+	Swirl	సుడి
+	Compatibility Report…	అనుకూలత నివేదిక…
+	Save Compatibility Report	అనుకూలత నివేదికను సేవ్ చేయి
+	The report could not be saved: {error}	నివేదికను సేవ్ చేయలేకపోయాం: {error}
+	Dedicated	ప్రత్యేక
+	Integrated	ఇంటిగ్రేటెడ్
+	Display connected	డిస్‌ప్లే కనెక్ట్ అయింది
+	Video memory	వీడియో మెమరీ
+	Compute capability	కంప్యూట్ సామర్థ్యం
+	Support level	మద్దతు స్థాయి
+	T0: detected only	T0: గుర్తించబడింది మాత్రమే
+	T1: a driver starts on this device	T1: ఈ పరికరంలో డ్రైవర్ ప్రారంభమవుతుంది
+	Driver version	డ్రైవర్ వెర్షన్
+	Shader precision	షేడర్ ఖచ్చితత్వం
+	Hardware encoding	హార్డ్‌వేర్ ఎన్‌కోడింగ్
+	Backends	బ్యాకెండ్‌లు
+	JSON files (*.json)	JSON ఫైళ్లు (*.json)
+	GPU type	GPU రకం
+	needs an NVIDIA GPU on the proprietary driver	ప్రొప్రైటరీ డ్రైవర్‌తో NVIDIA GPU అవసరం
+	needs another vendor's GPU	మరో తయారీదారు GPU అవసరం
+	needs a GPU with a VA-API driver	VA-API డ్రైవర్ ఉన్న GPU అవసరం
+	Original status	అసలు స్థితి
+	Today	నేడు
+	Validity	చెల్లుబాటు
+	Work without the network	నెట్‌వర్క్ లేకుండా పని చేయండి
+	New run…	కొత్త రన్…
+	Record judgement	తీర్పును నమోదు చేయండి
+	Folder with the clones	క్లోన్‌లు ఉన్న ఫోల్డర్
+	Started	ప్రారంభించినది
+	The audit could not run: {reason}	ఆడిట్ నడవలేదు: {reason}
+	Expired	గడువు ముగిసింది
+	Judgement	తీర్పు
+	Evidence file	ఆధార ఫైల్
+	Runs	రన్‌లు
+	Earlier audits	మునుపటి ఆడిట్‌లు
+	Audit	ఆడిట్
+	Workflows	పని విధానాలు
+	Workflow	పని విధానం
+	Current step	ప్రస్తుత దశ
+	Attempt	ప్రయత్నం
+	Depends on	దీనిపై ఆధారపడింది
+	Resources	వనరులు
+	Checkpoint	తనిఖీ కేంద్రం
+	No workflows in this project.	ఈ ప్రాజెక్ట్‌లో పని విధానాలు లేవు.
+	Read only: running workflows cannot be changed from here yet.	చదవడానికి మాత్రమే: నడుస్తున్న పని విధానాలను ఇక్కడి నుండి ఇంకా మార్చలేరు.
 	Set 3D Asset Details	3D ఆస్తి వివరాలను సెట్ చేయండి

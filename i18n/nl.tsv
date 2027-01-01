@@ -7693,5 +7693,58 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} verwijderd u
 	Show the other open curves here	De andere open curven hier tonen
 	DVD regions	Dvd-regio's
 	Tick the regions the disc may play in; all ticked plays everywhere	Vink de regio's aan waarin de schijf mag worden afgespeeld; alles aangevinkt betekent overal
+	Link offset (µs)	Linkoffset (µs)
+	The file could not be read.	Het bestand kon niet worden gelezen.
 	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	Elk beeld van elk niet-versleuteld beeldbestand wordt volledig gedecodeerd, op de grootte van de beelddescriptor en met drie 12-bitscomponenten (afspeelcontrole, ISDCF-12)
+	Emitter Shape	Emittervorm
+	Emitter Width	Emitterbreedte
+	Emitter Height	Emitterhoogte
+	Point	Punt
+	Turbulence	Turbulentie
+	Turbulence Speed	Turbulentiesnelheid
+	Swirl	Wervel
+	Compatibility Report…	Compatibiliteitsrapport…
+	Save Compatibility Report	Compatibiliteitsrapport opslaan
+	The report could not be saved: {error}	Het rapport kon niet worden opgeslagen: {error}
+	Dedicated	Los
+	Integrated	Geïntegreerd
+	Display connected	Beeldscherm aangesloten
+	Video memory	Videogeheugen
+	Compute capability	Rekenvermogen
+	Support level	Ondersteuningsniveau
+	T0: detected only	T0: alleen gedetecteerd
+	T1: a driver starts on this device	T1: een stuurprogramma start op dit apparaat
+	Driver version	Versie van stuurprogramma
+	Shader precision	Shaderprecisie
+	Hardware encoding	Hardwarecodering
+	Backends	Backendsystemen
+	JSON files (*.json)	JSON-bestanden (*.json)
+	GPU type	GPU-type
+	needs an NVIDIA GPU on the proprietary driver	vereist een NVIDIA-GPU met het propriëtaire stuurprogramma
+	needs another vendor's GPU	vereist een GPU van een andere fabrikant
+	needs a GPU with a VA-API driver	vereist een GPU met een VA-API-stuurprogramma
+	Original status	Oorspronkelijke status
+	Today	Vandaag
+	Validity	Geldigheid
+	Work without the network	Werken zonder netwerk
+	New run…	Nieuwe uitvoering…
+	Record judgement	Oordeel vastleggen
+	Folder with the clones	Map met de klonen
+	Started	Gestart
+	The audit could not run: {reason}	De controle kon niet worden uitgevoerd: {reason}
+	Expired	Verlopen
+	Judgement	Oordeel
+	Evidence file	Bewijsbestand
+	Runs	Uitvoeringen
+	Earlier audits	Eerdere controles
+	Audit	Controle
+	Workflows	Werkstromen
+	Workflow	Werkstroom
+	Current step	Huidige stap
+	Attempt	Poging
+	Depends on	Hangt af van
+	Resources	Bronnen
+	Checkpoint	Controlepunt
+	No workflows in this project.	Geen werkstromen in dit project.
+	Read only: running workflows cannot be changed from here yet.	Alleen-lezen: lopende werkstromen kunnen hier nog niet worden gewijzigd.
 	Set 3D Asset Details	Gegevens van 3D-asset instellen

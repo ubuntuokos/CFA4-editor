@@ -7693,5 +7693,58 @@ skills.install	Removed the skill {name} from {target}.	Скилл {name} укл�
 	Show the other open curves here	Овде прикажи остале отворене криве
 	DVD regions	DVD региони
 	Tick the regions the disc may play in; all ticked plays everywhere	Означите регионе у којима диск сме да се репродукује; све означено значи свуда
+	Link offset (µs)	Помак везе (µs)
+	The file could not be read.	Датотеку није могуће прочитати.
 	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	Сваки кадар сваке нешифроване сликовне датотеке декодира се у целости, на величину дескриптора слике и са три 12-битне компоненте (провера репродукције, ISDCF-12)
+	Emitter Shape	Облик емитера
+	Emitter Width	Ширина емитера
+	Emitter Height	Висина емитера
+	Point	Тачка
+	Turbulence	Турбуленција
+	Turbulence Speed	Брзина турбуленције
+	Swirl	Вртлог
+	Compatibility Report…	Извештај о компатибилности…
+	Save Compatibility Report	Сачувај извештај о компатибилности
+	The report could not be saved: {error}	Извештај није могао да се сачува: {error}
+	Dedicated	Наменска
+	Integrated	Интегрисана
+	Display connected	Екран повезан
+	Video memory	Видео меморија
+	Compute capability	Рачунска способност
+	Support level	Ниво подршке
+	T0: detected only	T0: само откривено
+	T1: a driver starts on this device	T1: управљачки програм се покреће на овом уређају
+	Driver version	Верзија управљачког програма
+	Shader precision	Прецизност шејдера
+	Hardware encoding	Хардверско кодирање
+	Backends	Позадински системи
+	JSON files (*.json)	JSON датотеке (*.json)
+	GPU type	Врста GPU-а
+	needs an NVIDIA GPU on the proprietary driver	потребан је NVIDIA GPU са власничким управљачким програмом
+	needs another vendor's GPU	потребан је GPU другог произвођача
+	needs a GPU with a VA-API driver	потребан је GPU са VA-API управљачким програмом
+	Original status	Првобитни статус
+	Today	Данас
+	Validity	Важење
+	Work without the network	Рад без мреже
+	New run…	Ново покретање…
+	Record judgement	Забележи оцену
+	Folder with the clones	Фасцикла са клоновима
+	Started	Покренуто
+	The audit could not run: {reason}	Провера није могла да се покрене: {reason}
+	Expired	Истекло
+	Judgement	Оцена
+	Evidence file	Датотека доказа
+	Runs	Покретања
+	Earlier audits	Раније провере
+	Audit	Провера
+	Workflows	Токови рада
+	Workflow	Ток рада
+	Current step	Тренутни корак
+	Attempt	Покушај
+	Depends on	Зависи од
+	Resources	Ресурси
+	Checkpoint	Контролна тачка
+	No workflows in this project.	У овом пројекту нема токова рада.
+	Read only: running workflows cannot be changed from here yet.	Само за читање: покренути токови рада одавде се још не могу мењати.
 	Set 3D Asset Details	Постави податке о 3D ресурсу

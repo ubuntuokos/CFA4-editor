@@ -1,5 +1,5 @@
 //! `text.inspect`: what the Qt GUI's Text panel needs beyond the engine's `captions.list` and
-//! `transcript.inspect`, as egui's `crates/ui-egui/src/panels/text.rs` reads it: the Graphics
+//! `transcript.inspect`: the Graphics
 //! tab's text layers (every text layer of every graphic clip in the active sequence, with its text
 //! at the playhead), the caption formats a new track can have and whether speech-to-text is there.
 
@@ -45,7 +45,7 @@ pub fn inspect(s: &Session, p: &Value) -> Result<Value, String> {
             }
         }
     }
-    // timeline order, then lower tracks first, then paint order (egui's `graphic_texts`)
+    // timeline order, then lower tracks first, then paint order
     rows.sort_by(|a, b| a.1.cmp(&b.1).then(a.0.cmp(&b.0)).then(a.2.cmp(&b.2)));
     Ok(json!({
         "sequence": true,

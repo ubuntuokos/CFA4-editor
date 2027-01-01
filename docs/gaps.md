@@ -144,7 +144,7 @@ platforms** G4, G9, G17; **performance** G16; **ecosystem** G11; **measurement**
   `plan/premiere/effects.json` / `transitions.json`), placement by folder, Presets and the other
   area out of scope.
 - **Also done (CFA4-PARITY-G7, [plan](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/CFA4-PARITY-G7-2026-11-20.md)):** the menu measurement
-  reads the live Qt 6 GUI (`--area menus`; `menus-egui` keeps the frozen egui bar), plus
+  reads the live Qt 6 GUI (`--area menus`), plus
   `--area commands` (the engine registry), `--area panels` (Qt docks) and `--area all` (one report,
   summary table first, every failure listed). Fidelity tiers (exact, approximate, stub, unrated; an
   item with no annotation is *unrated*, `exact` needs evidence) come from `xtask/parity/fidelity.json`
@@ -338,7 +338,7 @@ distributions are not targets.
 - **Have:** Spanish, Japanese, Simplified Chinese, French (#498) and Portuguese (Brazil) (#859)
   catalogs cover ~99.6–100% of the ~3,500 cataloged strings; Ukrainian ~10% (menus).
 - **Missing:** Hindi, Arabic (no RTL interface layout or catalog; the interface has Arabic and Hebrew
-  fallback fonts and shows captions in reading order, but other names and fields keep egui's
+  fallback fonts and shows captions in reading order, but other names and fields keep a
   left-to-right run order; Arabic titles reported broken, #395),
   Korean (#508; needs Hangul fonts in extra-fonts),
   Vietnamese; Premiere also ships Russian. Engine errors,

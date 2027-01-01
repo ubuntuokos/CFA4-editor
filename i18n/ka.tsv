@@ -7696,5 +7696,58 @@ skills.install	Removed the skill {name} from {target}.	სქილი {name} �
 	Show the other open curves here	სხვა ღია მრუდების აქ ჩვენება
 	DVD regions	DVD-ს რეგიონები
 	Tick the regions the disc may play in; all ticked plays everywhere	მონიშნეთ რეგიონები, სადაც დისკის დაკვრა შეიძლება; ყველა მონიშნული ნიშნავს ყველგან
+	Link offset (µs)	ბმულის წანაცვლება (µs)
+	The file could not be read.	ფაილის წაკითხვა ვერ მოხერხდა.
 	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	დაუშიფრავი სურათის ფაილის ყოველი კადრი სრულად დეკოდირდება სურათის აღწერის ზომით და სამი 12-ბიტიანი კომპონენტით (დაკვრის შემოწმება, ISDCF-12)
+	Emitter Shape	ემიტერის ფორმა
+	Emitter Width	ემიტერის სიგანე
+	Emitter Height	ემიტერის სიმაღლე
+	Point	წერტილი
+	Turbulence	ტურბულენტობა
+	Turbulence Speed	ტურბულენტობის სიჩქარე
+	Swirl	გრიგალი
+	Compatibility Report…	თავსებადობის ანგარიში…
+	Save Compatibility Report	თავსებადობის ანგარიშის შენახვა
+	The report could not be saved: {error}	ანგარიშის შენახვა ვერ მოხერხდა: {error}
+	Dedicated	დისკრეტული
+	Integrated	ინტეგრირებული
+	Display connected	ეკრანი მიერთებულია
+	Video memory	ვიდეომეხსიერება
+	Compute capability	გამოთვლითი შესაძლებლობა
+	Support level	მხარდაჭერის დონე
+	T0: detected only	T0: მხოლოდ აღმოჩენილი
+	T1: a driver starts on this device	T1: დრაივერი ეშვება ამ მოწყობილობაზე
+	Driver version	დრაივერის ვერსია
+	Shader precision	შეიდერის სიზუსტე
+	Hardware encoding	აპარატული კოდირება
+	Backends	ბექენდები
+	JSON files (*.json)	JSON ფაილები (*.json)
+	GPU type	GPU-ს ტიპი
+	needs an NVIDIA GPU on the proprietary driver	საჭიროა NVIDIA GPU მწარმოებლის დრაივერით
+	needs another vendor's GPU	საჭიროა სხვა მწარმოებლის GPU
+	needs a GPU with a VA-API driver	საჭიროა GPU VA-API დრაივერით
+	Original status	თავდაპირველი სტატუსი
+	Today	დღეს
+	Validity	ვადიანობა
+	Work without the network	ქსელის გარეშე მუშაობა
+	New run…	ახალი გაშვება…
+	Record judgement	შეფასების ჩაწერა
+	Folder with the clones	საქაღალდე კლონებით
+	Started	დაწყებულია
+	The audit could not run: {reason}	აუდიტი ვერ გაეშვა: {reason}
+	Expired	ვადაგასული
+	Judgement	შეფასება
+	Evidence file	მტკიცებულების ფაილი
+	Runs	გაშვებები
+	Earlier audits	წინა აუდიტები
+	Audit	აუდიტი
+	Workflows	სამუშაო პროცესები
+	Workflow	სამუშაო პროცესი
+	Current step	მიმდინარე ნაბიჯი
+	Attempt	მცდელობა
+	Depends on	დამოკიდებულია
+	Resources	რესურსები
+	Checkpoint	საკონტროლო წერტილი
+	No workflows in this project.	ამ პროექტში სამუშაო პროცესები არ არის.
+	Read only: running workflows cannot be changed from here yet.	მხოლოდ წასაკითხად: მიმდინარე სამუშაო პროცესების აქედან შეცვლა ჯერ შეუძლებელია.
 	Set 3D Asset Details	3D რესურსის მონაცემების დაყენება

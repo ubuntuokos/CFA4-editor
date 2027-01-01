@@ -7701,5 +7701,58 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} dihapus dari
 	Show the other open curves here	Tampilkan kurva lain yang terbuka di sini
 	DVD regions	Wilayah DVD
 	Tick the regions the disc may play in; all ticked plays everywhere	Centang wilayah tempat cakram boleh diputar; semua tercentang berarti di mana saja
+	Link offset (µs)	Offset tautan (µs)
+	The file could not be read.	Berkas tidak dapat dibaca.
 	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	Setiap bingkai dari setiap berkas gambar yang tidak dienkripsi didekode sepenuhnya, ke ukuran deskriptor gambar dan tiga komponen 12-bit (pemeriksaan pemutaran, ISDCF-12)
+	Emitter Shape	Bentuk emitor
+	Emitter Width	Lebar emitor
+	Emitter Height	Tinggi emitor
+	Point	Titik
+	Turbulence	Turbulensi
+	Turbulence Speed	Kecepatan turbulensi
+	Swirl	Pusaran
+	Compatibility Report…	Laporan Kompatibilitas…
+	Save Compatibility Report	Simpan Laporan Kompatibilitas
+	The report could not be saved: {error}	Laporan tidak dapat disimpan: {error}
+	Dedicated	Diskret
+	Integrated	Terintegrasi
+	Display connected	Layar terhubung
+	Video memory	Memori video
+	Compute capability	Kemampuan komputasi
+	Support level	Tingkat dukungan
+	T0: detected only	T0: hanya terdeteksi
+	T1: a driver starts on this device	T1: driver dapat dimulai pada perangkat ini
+	Driver version	Versi driver
+	Shader precision	Presisi shader
+	Hardware encoding	Pengodean perangkat keras
+	Backends	Backend
+	JSON files (*.json)	Berkas JSON (*.json)
+	GPU type	Jenis GPU
+	needs an NVIDIA GPU on the proprietary driver	memerlukan GPU NVIDIA dengan driver propietari
+	needs another vendor's GPU	memerlukan GPU dari vendor lain
+	needs a GPU with a VA-API driver	memerlukan GPU dengan driver VA-API
+	Original status	Status asli
+	Today	Hari ini
+	Validity	Keabsahan
+	Work without the network	Bekerja tanpa jaringan
+	New run…	Proses baru…
+	Record judgement	Catat penilaian
+	Folder with the clones	Folder berisi klona
+	Started	Dimulai
+	The audit could not run: {reason}	Audit tidak dapat dijalankan: {reason}
+	Expired	Kedaluwarsa
+	Judgement	Penilaian
+	Evidence file	Berkas bukti
+	Runs	Proses
+	Earlier audits	Audit sebelumnya
+	Audit	Pemeriksaan
+	Workflows	Alur kerja
+	Workflow	Alur proses
+	Current step	Langkah saat ini
+	Attempt	Percobaan
+	Depends on	Bergantung pada
+	Resources	Sumber daya
+	Checkpoint	Titik periksa
+	No workflows in this project.	Tidak ada alur kerja dalam proyek ini.
+	Read only: running workflows cannot be changed from here yet.	Hanya baca: alur kerja yang berjalan belum dapat diubah dari sini.
 	Set 3D Asset Details	Atur Detail Aset 3D
