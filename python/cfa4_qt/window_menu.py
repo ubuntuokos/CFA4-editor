@@ -69,6 +69,7 @@ PANELS = (
     PanelEntry(N_("Events")),
     PanelEntry(N_("Progress")),
     PanelEntry(N_("Task Manager")),
+    PanelEntry(N_("Workflows")),
     PanelEntry(N_("Plan Review")),
     PanelEntry(N_("Creative Projects")),
     PanelEntry(N_("Intelligent Canvas")),

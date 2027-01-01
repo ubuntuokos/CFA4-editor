@@ -1,7 +1,8 @@
 """Desktop notifications for long work (CFA4-TASK-CONTROL-CENTER-001 T4).
 
 While no CFA4 window is active, a job or export that took more than 30 seconds and ended or failed,
-and a decision that starts to wait for the user (a missed scheduled start, an external request),
+and a decision that starts to wait for the user (a missed scheduled start, an external request,
+an AI job step to approve),
 is announced once through the XDG ``org.freedesktop.portal.Notification`` portal. Without the
 portal the window only asks for attention (``QApplication.alert``). The text holds the work's name
 and the outcome, never a whole path. Settings ▸ General turns it off.
@@ -20,7 +21,7 @@ from PySide6.QtCore import QObject, QTimer
 from PySide6.QtWidgets import QApplication, QWidget
 
 from .i18n import tr
-from .panels.tasks import WAITING, approval_rows, export_rows, job_rows, missed_rows, task_rows
+from .panels.tasks import WAITING, ai_job_rows, approval_rows, export_rows, job_rows, missed_rows, task_rows
 
 PREF = "general.desktopNotifications"
 LONG_S = 30.0
@@ -123,6 +124,7 @@ class WorkNotifier(QObject):
         self._ask("jobs.list", lambda r: self.on_work(job_rows(r)))
         self._ask("tasks.list", lambda r: self.on_tasks(task_rows(r)))
         self._ask("external.approval.list", self.on_requests)
+        self._ask("ai.job.list", self.on_ai_jobs)
 
     def _ask(self, command: str, handle: Callable[[Any], None]) -> None:
         if command in self.pending:
@@ -166,6 +168,9 @@ class WorkNotifier(QObject):
 
     def on_requests(self, result: Any) -> None:
         self._decisions("external.", approval_rows(result))
+
+    def on_ai_jobs(self, result: Any) -> None:
+        self._decisions("ai.", ai_job_rows(result))
 
     def _decisions(self, prefix: str, rows: list[dict[str, Any]]) -> None:
         """Announce the decisions of one source that are new; drop the ones no longer waiting. The

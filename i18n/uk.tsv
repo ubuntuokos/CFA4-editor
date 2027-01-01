@@ -7074,6 +7074,21 @@
 	Manual setup. CFA4 runs none of these commands.	Ручне налаштування. CFA4 не виконує жодної з цих команд.
 	Install preview (not run)	Попередній перегляд встановлення (не виконується)
 	Undo preview (not run)	Попередній перегляд скасування (не виконується)
+	Ticked attributes are removed.	Позначені атрибути видаляються.
+	Three-Way Color Corrector	Трисмуговий коректор кольору
+	Tonal Range	Тональний діапазон
+	Shadow Hue	Тіні: Відтінок
+	Shadow Balance	Тіні: Баланс
+	Shadow Level	Тіні: Рівень
+	Shadow Softness	Тіні: М'якість
+	Midtone Hue	Середні тони: Відтінок
+	Midtone Balance	Середні тони: Баланс
+	Midtone Level	Середні тони: Рівень
+	Highlight Hue	Світлі ділянки: Відтінок
+	Highlight Balance	Світлі ділянки: Баланс
+	Highlight Level	Світлі ділянки: Рівень
+	Highlight Softness	Світлі ділянки: М'якість
+	Maintain Audio Pitch	Зберігати висоту тону
 	Humanoid profile	Профіль гуманоїда
 	Profile:	Профіль:
 	Technical animation check, not a medical or biomechanical assessment.	Технічна перевірка анімації, а не медична чи біомеханічна оцінка.
@@ -7266,6 +7281,12 @@
 	Render Audio…	Відрендерити аудіо…
 	Export PDF…	Експорт у PDF…
 	Instrument files	Файли інструментів
+	Find Plugins	Знайти плагіни
+	Load Preset…	Завантажити пресет…
+	Looking for plugins…	Пошук плагінів…
+	No instrument plugin found.	Плагінів інструментів не знайдено.
+	Choose a plugin…	Виберіть плагін…
+	Preset files	Файли пресетів
 	PDF saved: {path}	PDF збережено: {path}
 	Could not write the PDF file.	Не вдалося записати файл PDF.
 	Time (s)	Час (с)
@@ -7452,3 +7473,260 @@
 	There are no character voice profiles	Голосових профілів персонажів немає
 	Audio and picture offset needs a person to review it	Зсув звуку та зображення має перевірити людина
 	Explanation	Пояснення
+
+# CFA4-THREEJS-PLAN-001 G2: scene3d command labels
+	3D Scene Snapshot	Знімок 3D-сцени
+	Evaluate 3D Scene	Обчислити 3D-сцену
+	Set Virtual Camera	Задати віртуальну камеру
+	Remove Virtual Camera	Вилучити віртуальну камеру
+	Set 3D Light	Задати 3D-світло
+	Remove 3D Light	Вилучити 3D-світло
+	Set 3D Scene Node	Задати вузол 3D-сцени
+	Remove 3D Scene Node	Вилучити вузол 3D-сцени
+	Add 3D Animation Track	Додати доріжку 3D-анімації
+	Set 3D Keyframe	Задати 3D-ключовий кадр
+	Remove 3D Keyframe	Вилучити 3D-ключовий кадр
+	Set 3D Viewport State	Задати стан 3D-перегляду
+	Set 3D Selection	Задати 3D-виділення
+# CFA4-VFX-001 E5b: particle floor collision (machine translation, not reviewed by a native speaker)
+	Collide with Floor	Зіткнення з підлогою
+	Floor Position	Положення підлоги
+	Bounciness	Пружність
+	Friction	Тертя
+	This camera has no permanent identifier; its device number can change.	Ця камера не має постійного ідентифікатора; номер пристрою може змінитися.
+# CFA4-VFX-001 E9: Minimax effect (machine translation, not reviewed by a native speaker)
+	Minimax	Мінімакс
+	Minimum then Maximum	Спочатку мінімум, потім максимум
+	Maximum then Minimum	Спочатку максимум, потім мінімум
+	Color and Alpha	Колір і альфа
+	Picture (lip sync)	Зображення (ліпсинк)
+	Lip sync is not available yet	Синхронізація губ поки недоступна
+	AI service: compute capability {version}	Служба ШІ: обчислювальна здатність {version}
+	Activate Skill	Активувати скіл
+	Deactivate Skill	Деактивувати скіл
+	Delete Skill	Видалити скіл
+	Evaluate Skill Gate	Оцінити шлюз якості скіла
+	Import Skill…	Імпортувати скіл…
+	Install Skill into Harness	Встановити скіл у harness
+	Uninstall Skill from Harness	Видалити скіл із harness
+	List Skills	Список скілів
+	Quarantine Skill	Помістити скіл у карантин
+	Release Skill from Quarantine	Вивести скіл із карантину
+	Scan Skill for Security Issues	Перевірити скіл на проблеми безпеки
+	Skill Report	Звіт про скіл
+	Skill State	Стан навички
+	Validate Skill	Валідувати скіл
+	Quarantined	У карантині
+skills.error	AUDIT_UNAVAILABLE	Журнал аудиту недоступний для запису, тому дію виконати не можна.
+skills.error	SCANNER_MISSING	Сканер безпеки не встановлено; перевірку не виконано.
+skills.error	SKILLQA_BAD_ARGUMENTS	Недійсні параметри.
+skills.error	SKILLQA_INTERNAL	Внутрішня помилка перевірки навички.
+skills.error	SKILLQA_OUTPUT_INVALID	Результат перевірки навички недійсний і не приймається.
+skills.error	SKILLQA_POLICY_INVALID	Файл правил контролю якості недійсний.
+skills.error	SKILLQA_REVIEW_INVALID	Сертифікат перевірки недійсний.
+skills.error	SKILLQA_TIMEOUT	Перевірка навички перевищила ліміт часу.
+skills.error	SKILL_AMBIGUOUS_ID	Ідентифікатор підходить кільком навичкам; вкажіть більше символів.
+skills.error	SKILL_BAD_TRANSITION	Ця дія недопустима з поточного стану.
+skills.error	SKILL_BLOCKED	Контроль якості заблокував навичку; активувати її не можна.
+skills.error	SKILL_CONFIRM_REQUIRED	Для дії потрібне явне підтвердження.
+skills.error	SKILL_INVALID_ARCHIVE	Пакет навички недійсний або нечитний.
+skills.error	SKILL_IO_ERROR	Збій файлової операції під час роботи з навичкою.
+skills.error	SKILL_LIMIT_EXCEEDED	Навичка перевищує допустимий розмір або кількість файлів.
+skills.error	SKILL_NOT_FOUND	Навичку не знайдено.
+skills.error	SKILL_PATH_ESCAPE	Навичка вийшла б за межі власного каталогу (заборонений шлях або символічне посилання).
+skills.error	SKILL_UNKNOWN_ID	У реєстрі немає навички з таким ідентифікатором.
+	Files	Файли
+	Validated	Перевірено
+	Reviewed	Переглянуто
+	Review queue	Черга на перегляд
+	Released	Випущено
+	Skill Manager	Менеджер скілів
+	Import File…	Імпортувати файл…
+	Import Folder…	Імпортувати теку…
+	Finding	Знахідка
+	Harness	Harness
+	Uninstall…	Видалити встановлення…
+	Installs	Встановлення
+	Scan	Сканувати
+	Evaluate gate	Оцінити контроль якості
+	Deactivate	Вимкнути
+	Quarantine…	У карантин…
+	Activate…	Активувати…
+	Release…	Випустити…
+	Release this skill from quarantine?	Випустити цей скіл із карантину?
+	Delete this skill and its reports? This cannot be undone.	Видалити цей скіл і його звіти? Цю дію не можна скасувати.
+	Working…	Виконується…
+	No skills. Import a skill file or folder.	Скілів немає. Імпортуйте файл або теку скіла.
+	The report shows the skill as it was when the report was made; evaluating the gate makes a new one.	Звіт показує скіл на момент створення звіту; оцінка контролю якості створює новий.
+	Changes since the previous version:	Зміни порівняно з попередньою версією:
+	Allowed tools	Дозволені інструменти
+	Reason for quarantine:	Причина карантину:
+	The gate did not pass. Give the reason for overriding it:	Контроль якості не пройдено. Вкажіть причину обходу:
+	Activate this skill?	Активувати цей скіл?
+	User folder	Тека користувача
+	Project folder	Тека проєкту
+	Install for Claude Code into:	Встановити для Claude Code в:
+	Skill Manager…	Менеджер скілів…
+skills.error	INSTALL_NOT_APPROVED	Скіл не пройшов контроль якості й не може бути встановлений.
+skills.error	INSTALL_TARGET_UNSUPPORTED	Для цього harness немає перевіреного шляху встановлення; підтримується лише тека скілів Claude Code.
+skills.error	INSTALL_EXISTS	Скіл із такою назвою вже встановлено; він перезаписується лише на явний запит.
+skills.error	INSTALL_PATH_ESCAPE	Ціль встановлення вийшла б за межі дозволеної теки скілів.
+skills.error	INSTALL_HASH_MISMATCH	Вміст відрізняється від перевіреного стану, операцію зупинено.
+skills.error	UNINSTALL_NOT_OURS	CFA4 не встановлював цей скіл, тому не видаляє його.
+skills.error	SKILL_INSTALL_LEFT_BEHIND	Встановлена копія залишилася, бо її змінено або неможливо видалити. Перевірте вручну.
+skills.error	SKILL_STILL_INSTALLED	Скіл досі встановлений і не може бути видалений. Спершу видаліть встановлення, вимкніть або помістіть у карантин.
+skills.install	Dry run: would install the skill {name} into {target} ({count} files, {bytes} bytes). Nothing was written.	Пробний запуск: скіл {name} було б встановлено в {target} (файлів: {count}, байтів: {bytes}). Нічого не записано.
+skills.install	Dry run: a skill already exists at {target}; it is replaced only on explicit request.	Пробний запуск: у {target} вже є скіл; він замінюється лише на явний запит.
+skills.install	Install the skill {name} into {target}?	Встановити скіл {name} в {target}?
+skills.install	Installed the skill {name} into {target}.	Скіл {name} встановлено в {target}.
+skills.install	Dry run: would remove the skill {name} from {target}. Nothing was written.	Пробний запуск: скіл {name} було б видалено з {target}. Нічого не записано.
+skills.install	Remove the skill {name} from {target}?	Видалити скіл {name} з {target}?
+skills.install	Removed the skill {name} from {target}.	Скіл {name} видалено з {target}.
+	Coverage	Охоплення
+	Exact name	Точна назва
+	New executables	Нові виконувані файли
+	Origin	Походження
+	Policy version	Версія правил
+	Quality gate	Контроль якості
+# CFA4-BUI-ADAPTATION-001 N2: number field menu (machine translation, not reviewed by a native speaker)
+	Edit Value	Змінити значення
+	Steps waiting for approval: {steps}	Кроки, що очікують схвалення: {steps}
+	Local AI Servers	Локальні сервери ШІ
+	Mark a server only if it runs its models on this computer. CFA4 cannot check this, and text you send to it goes there.	Позначайте сервер, лише якщо він запускає свої моделі на цьому комп’ютері. CFA4 не може це перевірити, і надісланий йому текст потрапить туди.
+	Models: {list}	Моделі: {list}
+	No local server found.	Локальний сервер не знайдено.
+	Only an address on this computer is accepted, for example http://127.0.0.1:11434	Приймається лише адреса на цьому комп’ютері, наприклад http://127.0.0.1:11434
+	Runs on this computer	Працює на цьому комп’ютері
+	Search for Local Servers	Шукати локальні сервери
+	Show Models	Показати моделі
+	The program that talks to AI servers is not installed.	Програму для зв’язку із серверами ШІ не встановлено.
+	The request to the AI server failed.	Запит до сервера ШІ не виконано.
+	The server asks for a key, which is not supported yet.	Сервер вимагає ключ, а це ще не підтримується.
+	The server does not answer.	Сервер не відповідає.
+	{model} (runs in a cloud)	{model} (працює в хмарі)
+	Smoothing	Згладжування
+	Taper in (px)	Звуження на початку (px)
+	Taper out (px)	Звуження в кінці (px)
+	Pressure curve	Крива натиску
+	Symmetry centre X (%)	Центр симетрії X (%)
+	Symmetry centre Y (%)	Центр симетрії Y (%)
+	Mirror left to right	Віддзеркалити зліва направо
+	Mirror top to bottom	Віддзеркалити згори донизу
+	Symmetry	Симетрія
+	Radial copies	Радіальні копії
+	Shift+drag draws a straight line.	Shift+перетягування малює пряму лінію.
+	3D View…	3D-вигляд…
+	3D View	3D-вигляд
+	Project camera	Камера проєкту
+	Time (s):	Час (с):
+	Drag to rotate, scroll to zoom.	Перетягуйте, щоб обертати, прокручуйте, щоб масштабувати.
+	No geometry to draw	Немає геометрії для відтворення
+	Shown without animation	Показано без анімації
+	The active animation is missing	Активна анімація відсутня
+	Too large for the preview	Завеликий для перегляду
+# CFA4-VFX-001 E5c: particle sprite and trail (machine translation, not reviewed by a native speaker)
+	Sprite Source	Джерело спрайта
+	Trail Length (seconds)	Довжина сліду (секунди)
+# CFA4-BUI-ADAPTATION-001 C1: colour picker (machine translation, not reviewed by a native speaker)
+	Hue and saturation	Відтінок і насиченість
+	Before	До
+	After	Після
+	The values are display (encoded) values.	Значення є екранними (кодованими).
+	Hex value	Шістнадцяткове значення
+	Recent colors	Нещодавні кольори
+	This file is already in the project.	Цей файл уже є в проєкті.
+	Some scene objects refer to a removed asset.	Деякі об’єкти сцени посилаються на вилучений ресурс.
+	Write Back Edits to Spreadsheet	Записати правки назад у таблицю
+	Write Back Edits to Spreadsheet…	Записати правки назад у таблицю…
+	Write Back Edits…	Записати правки назад…
+	Put the text you edited on the pages back into the credits' table, row by row	Переносить текст, виправлений на сторінках, назад у таблицю титрів, рядок за рядком
+	Also write the spreadsheet file (one that is not CSV gets a new CSV beside it)	Записати й у файл таблиці (поруч із файлом не в CSV з’являється новий CSV)
+	Your edits on the pages would change {n} rows of the credits' table. Untick what you do not want.	Ваші правки на сторінках змінили б рядків таблиці титрів: {n}. Зніміть позначку з того, чого не хочете.
+	None of your edits on the pages can be written back to the credits' table.	Жодну з ваших правок на сторінках не можна записати назад у таблицю титрів.
+	These edited layers stay on the pages only, because their text is not one cell of the sheet: {names}	Ці змінені шари лишаються тільки на сторінках, бо їхній текст — не одна клітинка таблиці: {names}
+	Writing back…	Запис назад…
+	Written back: {n} rows changed.	Записано назад: змінено рядків: {n}.
+	Saved to {file}.	Збережено у {file}.
+	Export Video…	Експортувати відео…
+	Make a video of the credits with the editor's export settings; no project is kept	Створює відео титрів із налаштуваннями експорту редактора; проєкт не зберігається
+	Preparing the export…	Підготовка експорту…
+	Gradient Stops	Опорні точки градієнта
+	Gradient stops	Опорні точки градієнта
+	Stop position	Положення точки
+	Stop color	Колір точки
+	Add stop	Додати точку
+	Remove stop	Видалити точку
+# CFA4-VFX-001 E9: Bilateral Blur effect (machine translation, not reviewed by a native speaker)
+	Bilateral Blur	Білатеральне розмиття
+# CFA4-VFX-001 E6b: parenting and null object (machine translation, not reviewed by a native speaker)
+	Parent to Top Clip	Зробити верхній кліп батьківським
+	Clear Parent	Прибрати батьківський
+	Null Object	Порожній об’єкт
+	Set Parent	Призначити батьківський
+	New Null Object	Новий порожній об’єкт
+	Open in Editor	Відкрити в редакторі
+	Place the credits in a new project in the CFA4 editor, with your edits	Розміщує титри з вашими правками в новому проєкті в редакторі CFA4
+	Opening in the editor…	Відкриття в редакторі…
+	Edit in CFA4 Credits…	Редагувати в CFA4 Титри…
+	Opened in CFA4 Credits: {file}	Відкрито в CFA4 Титри: {file}
+	CFA4 Credits could not be started.	Не вдалося запустити CFA4 Титри.
+	Zoom to Fit	Вмістити у вікні
+	Lock this curve against dragging	Заборонити перетягування кривої
+	Hide this curve	Сховати цю криву
+	Show the other open curves here	Показати тут інші відкриті криві
+	DVD regions	Регіони DVD
+	Tick the regions the disc may play in; all ticked plays everywhere	Позначте регіони, у яких дозволено відтворення диска; усі позначені означає скрізь
+	Link offset (µs)	Зміщення каналу (µs)
+	The file could not be read.	Не вдалося прочитати файл.
+	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	Кожен кадр кожного нешифрованого файла зображення повністю декодується до розміру дескриптора зображення та з трьома 12-бітними компонентами (перевірка відтворення, ISDCF-12)
+	Emitter Shape	Форма емітера
+	Emitter Width	Ширина емітера
+	Emitter Height	Висота емітера
+	Point	Точка
+	Turbulence	Турбулентність
+	Turbulence Speed	Швидкість турбулентності
+	Swirl	Вир
+	Compatibility Report…	Звіт про сумісність…
+	Save Compatibility Report	Зберегти звіт про сумісність
+	The report could not be saved: {error}	Не вдалося зберегти звіт: {error}
+	Dedicated	Дискретна
+	Integrated	Вбудована
+	Display connected	Дисплей підключено
+	Video memory	Відеопам’ять
+	Compute capability	Обчислювальні можливості
+	Support level	Рівень підтримки
+	T0: detected only	T0: лише виявлено
+	T1: a driver starts on this device	T1: на цьому пристрої запускається драйвер
+	Driver version	Версія драйвера
+	Shader precision	Точність шейдерів
+	Hardware encoding	Апаратне кодування
+	Backends	Бекенди
+	JSON files (*.json)	Файли JSON (*.json)
+	GPU type	Тип GPU
+	needs an NVIDIA GPU on the proprietary driver	потрібен GPU NVIDIA з пропрієтарним драйвером
+	needs another vendor's GPU	потрібен GPU іншого виробника
+	needs a GPU with a VA-API driver	потрібен GPU з драйвером VA-API
+	Original status	Початковий стан
+	Today	Сьогодні
+	Validity	Чинність
+	Work without the network	Працювати без мережі
+	New run…	Новий запуск…
+	Record judgement	Записати висновок
+	Folder with the clones	Тека з клонами
+	Started	Запущено
+	The audit could not run: {reason}	Не вдалося виконати аудит: {reason}
+	Expired	Прострочено
+	Judgement	Висновок
+	Evidence file	Файл доказу
+	Runs	Запуски
+	Earlier audits	Попередні аудити
+	Audit	Аудит
+	Workflows	Робочі процеси
+	Workflow	Робочий процес
+	Current step	Поточний крок
+	Attempt	Спроба
+	Depends on	Залежить від
+	Resources	Ресурси
+	Checkpoint	Контрольна точка
+	No workflows in this project.	У цьому проєкті немає робочих процесів.
+	Read only: running workflows cannot be changed from here yet.	Лише читання: запущені робочі процеси поки що не можна змінювати звідси.

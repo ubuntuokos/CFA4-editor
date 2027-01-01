@@ -184,3 +184,19 @@ def test_a_sandbox_without_video_nodes_is_named(tmp_path: Any) -> None:
     assert sandbox_without_cameras(str(tmp_path))
     (tmp_path / "dev" / "video0").touch()
     assert not sandbox_without_cameras(str(tmp_path))
+
+
+def test_a_camera_known_only_by_its_number_is_marked(app: Any) -> None:
+    class Unstable(Engine):
+        def execute(self, command: str, params: dict[str, Any] | None = None, on_reply: Any = None, on_error: Any = None) -> int:
+            if command == "devices.camera.list":
+                on_reply({"cameras": [{"id": "/dev/video0", "name": "Old", "stable": False}, {"id": "a", "name": "Cam A", "stable": True}]}, None)
+                return 0
+            return super().execute(command, params, on_reply, on_error)
+
+    panel = CameraControlsPanel(None, Unstable())
+    panel.load()
+    note = find(panel, QtWidgets.QLabel, "camera.controls.unstable")
+    assert not note.isHidden()
+    find(panel, QtWidgets.QComboBox, "camera.controls.device").setCurrentIndex(1)
+    assert note.isHidden()

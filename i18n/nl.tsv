@@ -7091,6 +7091,21 @@ export.summary	Low	laag
 	Manual setup. CFA4 runs none of these commands.	Handmatige installatie. CFA4 voert geen van deze opdrachten uit.
 	Install preview (not run)	Voorbeeld van de installatie (niet uitgevoerd)
 	Undo preview (not run)	Voorbeeld van het ongedaan maken (niet uitgevoerd)
+	Ticked attributes are removed.	Aangevinkte kenmerken worden verwijderd.
+	Three-Way Color Corrector	Drieweg-kleurcorrectie
+	Tonal Range	Toonbereik
+	Shadow Hue	Schaduwen: Kleurtoon
+	Shadow Balance	Schaduwen: Balans
+	Shadow Level	Schaduwen: Niveau
+	Shadow Softness	Schaduwen: Zachtheid
+	Midtone Hue	Middentonen: Kleurtoon
+	Midtone Balance	Middentonen: Balans
+	Midtone Level	Middentonen: Niveau
+	Highlight Hue	Hooglichten: Kleurtoon
+	Highlight Balance	Hooglichten: Balans
+	Highlight Level	Hooglichten: Niveau
+	Highlight Softness	Hooglichten: Zachtheid
+	Maintain Audio Pitch	Toonhoogte van audio behouden
 	Humanoid profile	Mensachtig profiel
 	Profile:	Profiel:
 	Technical animation check, not a medical or biomechanical assessment.	Technische controle van de animatie, geen medische of biomechanische beoordeling.
@@ -7283,6 +7298,12 @@ export.summary	Low	laag
 	Render Audio…	Audio renderen…
 	Export PDF…	PDF exporteren…
 	Instrument files	Instrumentbestanden
+	Find Plugins	Plug-ins zoeken
+	Load Preset…	Preset laden…
+	Looking for plugins…	Plug-ins zoeken…
+	No instrument plugin found.	Geen instrumentplug-in gevonden.
+	Choose a plugin…	Kies een plug-in…
+	Preset files	Presetbestanden
 	PDF saved: {path}	PDF opgeslagen: {path}
 	Could not write the PDF file.	Het PDF-bestand kon niet worden geschreven.
 	Time (s)	Tijd (s)
@@ -7469,3 +7490,260 @@ export.summary	Low	laag
 	There are no character voice profiles	Er zijn geen stemprofielen voor personages
 	Audio and picture offset needs a person to review it	De verschuiving tussen geluid en beeld moet door een mens worden beoordeeld
 	Explanation	Toelichting
+
+# CFA4-THREEJS-PLAN-001 G2: scene3d command labels
+	3D Scene Snapshot	3D-scènemomentopname
+	Evaluate 3D Scene	3D-scène evalueren
+	Set Virtual Camera	Virtuele camera instellen
+	Remove Virtual Camera	Virtuele camera verwijderen
+	Set 3D Light	3D-licht instellen
+	Remove 3D Light	3D-licht verwijderen
+	Set 3D Scene Node	3D-scenenode instellen
+	Remove 3D Scene Node	3D-scenenode verwijderen
+	Add 3D Animation Track	3D-animatiespoor toevoegen
+	Set 3D Keyframe	3D-keyframe instellen
+	Remove 3D Keyframe	3D-keyframe verwijderen
+	Set 3D Viewport State	Status van 3D-viewport instellen
+	Set 3D Selection	3D-selectie instellen
+# CFA4-VFX-001 E5b: particle floor collision (machine translation, not reviewed by a native speaker)
+	Collide with Floor	Botsen met vloer
+	Floor Position	Vloerpositie
+	Bounciness	Stuitering
+	Friction	Wrijving
+	This camera has no permanent identifier; its device number can change.	Deze camera heeft geen permanente identificatie; het apparaatnummer kan veranderen.
+# CFA4-VFX-001 E9: Minimax effect (machine translation, not reviewed by a native speaker)
+	Minimax	Minimax
+	Minimum then Maximum	Eerst minimum, dan maximum
+	Maximum then Minimum	Eerst maximum, dan minimum
+	Color and Alpha	Kleur en alfa
+	Picture (lip sync)	Beeld (lipsync)
+	Lip sync is not available yet	Lipsynchronisatie is nog niet beschikbaar
+	AI service: compute capability {version}	AI-dienst: rekencapaciteit {version}
+	Activate Skill	Skill activeren
+	Deactivate Skill	Skill deactiveren
+	Delete Skill	Skill verwijderen
+	Evaluate Skill Gate	Kwaliteitspoort van skill evalueren
+	Import Skill…	Skill importeren…
+	Install Skill into Harness	Skill in de harness installeren
+	Uninstall Skill from Harness	Skill uit de harness verwijderen
+	List Skills	Skills weergeven
+	Quarantine Skill	Skill in quarantaine plaatsen
+	Release Skill from Quarantine	Skill uit quarantaine halen
+	Scan Skill for Security Issues	Skill scannen op beveiligingsproblemen
+	Skill Report	Skillrapport
+	Skill State	Skillstatus
+	Validate Skill	Skill valideren
+	Quarantined	In quarantaine
+skills.error	AUDIT_UNAVAILABLE	Het auditlogboek is niet beschrijfbaar, dus de actie kan niet worden uitgevoerd.
+skills.error	SCANNER_MISSING	De beveiligingsscanner is niet geïnstalleerd; de controle is niet uitgevoerd.
+skills.error	SKILLQA_BAD_ARGUMENTS	Ongeldige parameters.
+skills.error	SKILLQA_INTERNAL	Interne fout bij de skillcontrole.
+skills.error	SKILLQA_OUTPUT_INVALID	De uitvoer van de skillcontrole is ongeldig en wordt niet geaccepteerd.
+skills.error	SKILLQA_POLICY_INVALID	Het regelbestand van de kwaliteitspoort is ongeldig.
+skills.error	SKILLQA_REVIEW_INVALID	Het beoordelingscertificaat is ongeldig.
+skills.error	SKILLQA_TIMEOUT	De skillcontrole heeft de tijdslimiet overschreden.
+skills.error	SKILL_AMBIGUOUS_ID	De id komt overeen met meerdere skills; geef er meer van op.
+skills.error	SKILL_BAD_TRANSITION	Deze actie is vanuit de huidige status niet toegestaan.
+skills.error	SKILL_BLOCKED	De kwaliteitspoort heeft de skill geblokkeerd; activeren kan niet.
+skills.error	SKILL_CONFIRM_REQUIRED	De actie vereist uitdrukkelijke bevestiging.
+skills.error	SKILL_INVALID_ARCHIVE	Het skillpakket is ongeldig of onleesbaar.
+skills.error	SKILL_IO_ERROR	Bestandsbewerking mislukt tijdens het beheren van de skill.
+skills.error	SKILL_LIMIT_EXCEEDED	De skill overschrijdt de toegestane grootte of het toegestane aantal bestanden.
+skills.error	SKILL_NOT_FOUND	Skill niet gevonden.
+skills.error	SKILL_PATH_ESCAPE	De skill zou zijn eigen map verlaten (verboden pad of symbolische koppeling).
+skills.error	SKILL_UNKNOWN_ID	Er is geen skill met deze id in het register.
+	Files	Bestanden
+	Validated	Gevalideerd
+	Reviewed	Beoordeeld
+	Review queue	Beoordelingswachtrij
+	Released	Vrijgegeven
+	Skill Manager	Skillbeheer
+	Import File…	Bestand importeren…
+	Import Folder…	Map importeren…
+	Finding	Bevinding
+	Harness	Harness
+	Uninstall…	Verwijderen van installatie…
+	Installs	Installaties
+	Scan	Scannen
+	Evaluate gate	Kwaliteitspoort beoordelen
+	Deactivate	Deactiveren
+	Quarantine…	In quarantaine…
+	Activate…	Activeren…
+	Release…	Vrijgeven…
+	Release this skill from quarantine?	Deze skill uit quarantaine vrijgeven?
+	Delete this skill and its reports? This cannot be undone.	Deze skill en de rapporten verwijderen? Dit kan niet ongedaan worden gemaakt.
+	Working…	Bezig…
+	No skills. Import a skill file or folder.	Geen skills. Importeer een skillbestand of -map.
+	The report shows the skill as it was when the report was made; evaluating the gate makes a new one.	Het rapport toont de skill zoals die was bij het maken ervan; het beoordelen van de kwaliteitspoort maakt een nieuw rapport.
+	Changes since the previous version:	Wijzigingen ten opzichte van de vorige versie:
+	Allowed tools	Toegestane hulpmiddelen
+	Reason for quarantine:	Reden voor quarantaine:
+	The gate did not pass. Give the reason for overriding it:	De kwaliteitspoort is niet gehaald. Geef de reden om dit te negeren:
+	Activate this skill?	Deze skill activeren?
+	User folder	Gebruikersmap
+	Project folder	Projectmap
+	Install for Claude Code into:	Installeren voor Claude Code in:
+	Skill Manager…	Skillbeheer…
+skills.error	INSTALL_NOT_APPROVED	De skill heeft de kwaliteitspoort niet gehaald en kan niet worden geïnstalleerd.
+skills.error	INSTALL_TARGET_UNSUPPORTED	Deze harness heeft geen getest installatiepad; alleen de skillmap van Claude Code wordt ondersteund.
+skills.error	INSTALL_EXISTS	Er is al een skill met die naam geïnstalleerd; die wordt alleen op uitdrukkelijk verzoek overschreven.
+skills.error	INSTALL_PATH_ESCAPE	Het installatiedoel zou buiten de toegestane skillmap vallen.
+skills.error	INSTALL_HASH_MISMATCH	De inhoud wijkt af van de gecontroleerde toestand, de bewerking is gestopt.
+skills.error	UNINSTALL_NOT_OURS	CFA4 heeft deze skill niet geïnstalleerd en verwijdert hem daarom niet.
+skills.error	SKILL_INSTALL_LEFT_BEHIND	Een geïnstalleerde kopie is blijven staan omdat die is gewijzigd of niet kan worden verwijderd. Controleer handmatig.
+skills.error	SKILL_STILL_INSTALLED	De skill is nog geïnstalleerd en kan niet worden gewist. Verwijder de installatie, deactiveer of zet in quarantaine.
+skills.install	Dry run: would install the skill {name} into {target} ({count} files, {bytes} bytes). Nothing was written.	Proefrun: skill {name} zou in {target} worden geïnstalleerd ({count} bestanden, {bytes} bytes). Er is niets geschreven.
+skills.install	Dry run: a skill already exists at {target}; it is replaced only on explicit request.	Proefrun: er staat al een skill in {target}; die wordt alleen op uitdrukkelijk verzoek vervangen.
+skills.install	Install the skill {name} into {target}?	Skill {name} in {target} installeren?
+skills.install	Installed the skill {name} into {target}.	Skill {name} geïnstalleerd in {target}.
+skills.install	Dry run: would remove the skill {name} from {target}. Nothing was written.	Proefrun: skill {name} zou uit {target} worden verwijderd. Er is niets geschreven.
+skills.install	Remove the skill {name} from {target}?	Skill {name} uit {target} verwijderen?
+skills.install	Removed the skill {name} from {target}.	Skill {name} verwijderd uit {target}.
+	Coverage	Dekking
+	Exact name	Exacte naam
+	New executables	Nieuwe uitvoerbare bestanden
+	Origin	Herkomst
+	Policy version	Beleidsversie
+	Quality gate	Kwaliteitspoort
+# CFA4-BUI-ADAPTATION-001 N2: number field menu (machine translation, not reviewed by a native speaker)
+	Edit Value	Waarde bewerken
+	Steps waiting for approval: {steps}	Stappen die op goedkeuring wachten: {steps}
+	Local AI Servers	Lokale AI-servers
+	Mark a server only if it runs its models on this computer. CFA4 cannot check this, and text you send to it goes there.	Markeer een server alleen als hij zijn modellen op deze computer uitvoert. CFA4 kan dit niet controleren, en tekst die u ernaar stuurt komt daar terecht.
+	Models: {list}	Modellen: {list}
+	No local server found.	Geen lokale server gevonden.
+	Only an address on this computer is accepted, for example http://127.0.0.1:11434	Alleen een adres op deze computer wordt geaccepteerd, bijvoorbeeld http://127.0.0.1:11434
+	Runs on this computer	Draait op deze computer
+	Search for Local Servers	Lokale servers zoeken
+	Show Models	Modellen tonen
+	The program that talks to AI servers is not installed.	Het programma dat met AI-servers communiceert, is niet geïnstalleerd.
+	The request to the AI server failed.	Het verzoek aan de AI-server is mislukt.
+	The server asks for a key, which is not supported yet.	De server vraagt om een sleutel, wat nog niet wordt ondersteund.
+	The server does not answer.	De server antwoordt niet.
+	{model} (runs in a cloud)	{model} (draait in een cloud)
+	Smoothing	Afvlakking
+	Taper in (px)	Versmalling aan begin (px)
+	Taper out (px)	Versmalling aan einde (px)
+	Pressure curve	Drukcurve
+	Symmetry centre X (%)	Symmetriecentrum X (%)
+	Symmetry centre Y (%)	Symmetriecentrum Y (%)
+	Mirror left to right	Spiegelen van links naar rechts
+	Mirror top to bottom	Spiegelen van boven naar beneden
+	Symmetry	Symmetrie
+	Radial copies	Radiale kopieën
+	Shift+drag draws a straight line.	Shift+slepen tekent een rechte lijn.
+	3D View…	3D-weergave…
+	3D View	3D-weergave
+	Project camera	Projectcamera
+	Time (s):	Tijd (s):
+	Drag to rotate, scroll to zoom.	Sleep om te draaien, scrol om te zoomen.
+	No geometry to draw	Geen geometrie om te tekenen
+	Shown without animation	Weergegeven zonder animatie
+	The active animation is missing	De actieve animatie ontbreekt
+	Too large for the preview	Te groot voor het voorbeeld
+# CFA4-VFX-001 E5c: particle sprite and trail (machine translation, not reviewed by a native speaker)
+	Sprite Source	Spritebron
+	Trail Length (seconds)	Lengte van spoor (seconden)
+# CFA4-BUI-ADAPTATION-001 C1: colour picker (machine translation, not reviewed by a native speaker)
+	Hue and saturation	Tint en verzadiging
+	Before	Voor
+	After	Na
+	The values are display (encoded) values.	De waarden zijn weergavewaarden (gecodeerd).
+	Hex value	Hex-waarde
+	Recent colors	Recente kleuren
+	This file is already in the project.	Dit bestand staat al in het project.
+	Some scene objects refer to a removed asset.	Sommige objecten in de scène verwijzen naar een verwijderd onderdeel.
+	Write Back Edits to Spreadsheet	Bewerkingen terugschrijven naar het werkblad
+	Write Back Edits to Spreadsheet…	Bewerkingen terugschrijven naar het werkblad…
+	Write Back Edits…	Bewerkingen terugschrijven…
+	Put the text you edited on the pages back into the credits' table, row by row	Zet de tekst die je op de pagina’s hebt bewerkt rij voor rij terug in de tabel van de aftiteling
+	Also write the spreadsheet file (one that is not CSV gets a new CSV beside it)	Ook het werkbladbestand schrijven (een bestand dat geen CSV is krijgt een nieuwe CSV ernaast)
+	Your edits on the pages would change {n} rows of the credits' table. Untick what you do not want.	Je bewerkingen op de pagina’s zouden {n} rijen van de aftitelingstabel veranderen. Vink uit wat je niet wilt.
+	None of your edits on the pages can be written back to the credits' table.	Geen van je bewerkingen op de pagina’s kan worden teruggeschreven naar de aftitelingstabel.
+	These edited layers stay on the pages only, because their text is not one cell of the sheet: {names}	Deze bewerkte lagen blijven alleen op de pagina’s, omdat hun tekst niet één cel van het werkblad is: {names}
+	Writing back…	Terugschrijven…
+	Written back: {n} rows changed.	Teruggeschreven: {n} rijen gewijzigd.
+	Saved to {file}.	Opgeslagen in {file}.
+	Export Video…	Video exporteren…
+	Make a video of the credits with the editor's export settings; no project is kept	Maakt een video van de aftiteling met de exportinstellingen van de editor; er blijft geen project bewaard
+	Preparing the export…	Export voorbereiden…
+	Gradient Stops	Verloopstops
+	Gradient stops	Verloopstops
+	Stop position	Positie van de stop
+	Stop color	Kleur van de stop
+	Add stop	Stop toevoegen
+	Remove stop	Stop verwijderen
+# CFA4-VFX-001 E9: Bilateral Blur effect (machine translation, not reviewed by a native speaker)
+	Bilateral Blur	Bilateraal vervagen
+# CFA4-VFX-001 E6b: parenting and null object (machine translation, not reviewed by a native speaker)
+	Parent to Top Clip	Bovenste clip als bovenliggend
+	Clear Parent	Bovenliggend wissen
+	Null Object	Leeg object
+	Set Parent	Bovenliggend instellen
+	New Null Object	Nieuw leeg object
+	Open in Editor	Openen in de editor
+	Place the credits in a new project in the CFA4 editor, with your edits	Zet de aftiteling met je bewerkingen in een nieuw project in de CFA4-editor
+	Opening in the editor…	Openen in de editor…
+	Edit in CFA4 Credits…	Bewerken in CFA4 Aftiteling…
+	Opened in CFA4 Credits: {file}	Geopend in CFA4 Aftiteling: {file}
+	CFA4 Credits could not be started.	CFA4 Aftiteling kon niet worden gestart.
+	Zoom to Fit	Passend in weergave
+	Lock this curve against dragging	Deze curve vergrendelen tegen slepen
+	Hide this curve	Deze curve verbergen
+	Show the other open curves here	De andere open curven hier tonen
+	DVD regions	Dvd-regio's
+	Tick the regions the disc may play in; all ticked plays everywhere	Vink de regio's aan waarin de schijf mag worden afgespeeld; alles aangevinkt betekent overal
+	Link offset (µs)	Linkoffset (µs)
+	The file could not be read.	Het bestand kon niet worden gelezen.
+	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	Elk beeld van elk niet-versleuteld beeldbestand wordt volledig gedecodeerd, op de grootte van de beelddescriptor en met drie 12-bitscomponenten (afspeelcontrole, ISDCF-12)
+	Emitter Shape	Emittervorm
+	Emitter Width	Emitterbreedte
+	Emitter Height	Emitterhoogte
+	Point	Punt
+	Turbulence	Turbulentie
+	Turbulence Speed	Turbulentiesnelheid
+	Swirl	Wervel
+	Compatibility Report…	Compatibiliteitsrapport…
+	Save Compatibility Report	Compatibiliteitsrapport opslaan
+	The report could not be saved: {error}	Het rapport kon niet worden opgeslagen: {error}
+	Dedicated	Los
+	Integrated	Geïntegreerd
+	Display connected	Beeldscherm aangesloten
+	Video memory	Videogeheugen
+	Compute capability	Rekenvermogen
+	Support level	Ondersteuningsniveau
+	T0: detected only	T0: alleen gedetecteerd
+	T1: a driver starts on this device	T1: een stuurprogramma start op dit apparaat
+	Driver version	Versie van stuurprogramma
+	Shader precision	Shaderprecisie
+	Hardware encoding	Hardwarecodering
+	Backends	Backendsystemen
+	JSON files (*.json)	JSON-bestanden (*.json)
+	GPU type	GPU-type
+	needs an NVIDIA GPU on the proprietary driver	vereist een NVIDIA-GPU met het propriëtaire stuurprogramma
+	needs another vendor's GPU	vereist een GPU van een andere fabrikant
+	needs a GPU with a VA-API driver	vereist een GPU met een VA-API-stuurprogramma
+	Original status	Oorspronkelijke status
+	Today	Vandaag
+	Validity	Geldigheid
+	Work without the network	Werken zonder netwerk
+	New run…	Nieuwe uitvoering…
+	Record judgement	Oordeel vastleggen
+	Folder with the clones	Map met de klonen
+	Started	Gestart
+	The audit could not run: {reason}	De controle kon niet worden uitgevoerd: {reason}
+	Expired	Verlopen
+	Judgement	Oordeel
+	Evidence file	Bewijsbestand
+	Runs	Uitvoeringen
+	Earlier audits	Eerdere controles
+	Audit	Controle
+	Workflows	Werkstromen
+	Workflow	Werkstroom
+	Current step	Huidige stap
+	Attempt	Poging
+	Depends on	Hangt af van
+	Resources	Bronnen
+	Checkpoint	Controlepunt
+	No workflows in this project.	Geen werkstromen in dit project.
+	Read only: running workflows cannot be changed from here yet.	Alleen-lezen: lopende werkstromen kunnen hier nog niet worden gewijzigd.

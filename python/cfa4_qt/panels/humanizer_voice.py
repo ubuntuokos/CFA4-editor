@@ -14,7 +14,6 @@ from typing import Any
 from PySide6.QtCore import Qt, Signal
 from PySide6.QtWidgets import (
     QComboBox,
-    QDoubleSpinBox,
     QHBoxLayout,
     QHeaderView,
     QLabel,
@@ -27,6 +26,7 @@ from PySide6.QtWidgets import (
 )
 
 from ..i18n import N_, fmt, tr
+from ..interaction.spin import CalcDoubleSpinBox
 
 TICKS_PER_SECOND = 254_016_000_000
 MAX_TAKES = 5
@@ -82,7 +82,7 @@ class VoiceTab(QWidget):
 
         fit = QHBoxLayout()
         fit.addWidget(QLabel(tr("Target length (seconds)"), self))
-        self.target = QDoubleSpinBox(self)
+        self.target = CalcDoubleSpinBox(self)
         self.target.setObjectName("humanizer.voice.target")
         self.target.setRange(0.0, 1800.0)
         self.target.setDecimals(1)

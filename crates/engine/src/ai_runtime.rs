@@ -19,6 +19,7 @@ use std::{
 
 use serde_json::{Value, json};
 
+use crate::ai_runtime_infer::{cancel, close_all, infer, poll};
 use crate::commands::{CommandSpec, always, bool_p};
 use crate::{EngineError, Result, Session};
 
@@ -26,8 +27,8 @@ use crate::{EngineError, Result, Session};
 const UPSTREAM_REVISION: &str = "4df9fb680431bff13e954a5ccfa5dddc2f5b8a7c";
 const READY_TIMEOUT: Duration = Duration::from_secs(30);
 const HTTP_TIMEOUT: Duration = Duration::from_secs(5);
-/// Longest wait for one inference answer. Synchronous: the task queue (ACS-6) wraps it later.
-const INFER_TIMEOUT: Duration = Duration::from_secs(600);
+/// Longest wait for one inference answer (`aiRuntime.infer` with `wait`).
+pub(crate) const INFER_TIMEOUT: Duration = Duration::from_secs(600);
 const MAX_REPLY_BYTES: u64 = 8 << 20;
 
 struct Running {
@@ -47,7 +48,7 @@ fn other<T: std::fmt::Display>(m: T) -> EngineError {
 /// A runtime error with a stable code: `AI_RUNTIME_<KIND>: <English text>`. The Qt GUI shows a
 /// translated sentence chosen by the code (`python/cfa4_qt/ai_runtime_errors.py`, AC-16); the
 /// English text stays for the diagnostics export, the CLI, the control channel and the MCP.
-fn coded(kind: &str, message: impl std::fmt::Display) -> EngineError {
+pub(crate) fn coded(kind: &str, message: impl std::fmt::Display) -> EngineError {
     other(format!("AI_RUNTIME_{kind}: {message}"))
 }
 
@@ -104,7 +105,7 @@ fn get(addr: SocketAddr, path: &str, token: &str) -> std::io::Result<(u16, Strin
 
 /// Runs one call on the running service and returns its JSON body; the service's own error
 /// message is passed on as the command error.
-fn call_service(method: &str, path: &str, body: Option<&Value>, read_timeout: Duration) -> Result<Value> {
+pub(crate) fn call_service(method: &str, path: &str, body: Option<&Value>, read_timeout: Duration) -> Result<Value> {
     let (addr, token) = {
         let mut g = RUNNING.lock().unwrap_or_else(PoisonError::into_inner);
         let Some(r) = g.as_mut() else { return Err(coded("NOT_RUNNING", "the local inference runtime is not running (aiRuntime.start first)")) };
@@ -224,7 +225,8 @@ fn launch(paths: &Paths, data_dir: &std::path::Path) -> Result<Value> {
     Ok(json!({"state": "running", "port": port}))
 }
 
-fn stop(_: &mut Session, _: &Value) -> Result<Value> {
+fn stop(s: &mut Session, _: &Value) -> Result<Value> {
+    close_all(s);
     let taken = RUNNING.lock().unwrap_or_else(PoisonError::into_inner).take();
     match taken {
         Some(mut r) => {
@@ -237,6 +239,12 @@ fn stop(_: &mut Session, _: &Value) -> Result<Value> {
 
 fn models(_: &mut Session, _: &Value) -> Result<Value> {
     call_service("GET", "/v1/models", None, HTTP_TIMEOUT)
+}
+
+/// The service's AHTO view of the machine's devices (CFA4-AMPERITE-INTEGRATION-001 SZ2, D19).
+/// The editor's per-card AI switch goes with the request; the service stores nothing.
+fn devices(s: &mut Session, _: &Value) -> Result<Value> {
+    call_service("POST", "/v1/hardware", Some(&json!({"cards": s.prefs.hardware.ai_gpus})), HTTP_TIMEOUT)
 }
 
 fn register(_: &mut Session, p: &Value) -> Result<Value> {
@@ -261,20 +269,10 @@ fn unload(_: &mut Session, p: &Value) -> Result<Value> {
     call_service("POST", "/v1/models/unload", Some(&model_id_param(p)?), HTTP_TIMEOUT)
 }
 
-fn infer(_: &mut Session, p: &Value) -> Result<Value> {
-    let request = p.get("request").ok_or_else(|| other("`request` is required"))?;
-    call_service("POST", "/v1/infer", Some(request), INFER_TIMEOUT)
-}
-
-/// `human_only` (R5.12, ADR 0017): accepting a model's licence is a human decision, so only the
+/// `human_only` (R5.12, ADR 0026): accepting a model's licence is a human decision, so only the
 /// GUI's own user-gesture path may run this; the control channel, MCP and CLI refuse it.
 fn accept_license(_: &mut Session, p: &Value) -> Result<Value> {
     call_service("POST", "/v1/models/accept-license", Some(&model_id_param(p)?), HTTP_TIMEOUT)
-}
-
-fn cancel(_: &mut Session, p: &Value) -> Result<Value> {
-    let id = p.get("jobId").and_then(Value::as_str).filter(|s| !s.is_empty()).ok_or_else(|| other("`jobId` is required"))?;
-    call_service("POST", "/v1/cancel", Some(&json!({"job_id": id})), HTTP_TIMEOUT)
 }
 
 pub fn commands() -> Vec<CommandSpec> {
@@ -283,11 +281,13 @@ pub fn commands() -> Vec<CommandSpec> {
         spec("aiRuntime.status", "AI Runtime Status", "{}", status),
         spec("aiRuntime.start", "Start AI Runtime", r#"{"confirmExpert":true}"#, start),
         spec("aiRuntime.stop", "Stop AI Runtime", "{}", stop),
+        spec("aiRuntime.devices", "List AI Devices", "{}", devices),
         spec("aiRuntime.models", "List AI Models", "{}", models),
         spec("aiRuntime.register", "Register Local AI Model", r#"{"manifest":{id,display_name,local_path,format,file_size_bytes,sha256?,...}}"#, register),
         spec("aiRuntime.load", "Load AI Model", r#"{"modelId":str,"device"?:str}"#, load),
         spec("aiRuntime.unload", "Unload AI Model", r#"{"modelId":str}"#, unload),
-        spec("aiRuntime.infer", "Run AI Inference", r#"{"request":InferenceRequest}"#, infer),
+        spec("aiRuntime.infer", "Run AI Inference", r#"{"request":InferenceRequest,"wait"?:bool}"#, infer),
+        spec("aiRuntime.inferPoll", "Read AI Answer", r#"{"jobId":str,"after"?:int}"#, poll),
         spec("aiRuntime.acceptLicense", "Accept AI Model Licence", r#"{"modelId":str}"#, accept_license),
         spec("aiRuntime.cancel", "Cancel AI Job", r#"{"jobId":str}"#, cancel),
     ]
@@ -328,7 +328,8 @@ mod tests {
         let script = dir.join("fake-service.py");
         std::fs::write(
             &script,
-            r#"import os, socket, sys, threading
+            r#"import json, os, socket, sys, threading
+seen = []
 assert len(os.environ['CFA4_AI_SERVICE_TOKEN']) >= 32
 s = socket.socket(); s.bind(('127.0.0.1', 0)); s.listen(4)
 print('CFA4_AI_SERVICE_READY {"port": %d}' % s.getsockname()[1], flush=True)
@@ -337,8 +338,25 @@ def serve():
         c, _ = s.accept()
         req = c.recv(65536).decode()
         path = req.split(' ')[1]
-        if path == '/v1/infer':
+        if path == '/v1/hardware':
+            code, b = '200 OK', req.split('\r\n\r\n', 1)[1].encode()
+        elif path == '/v1/models/register':
             code, b = '400 Bad Request', b'{"error":{"kind":"invalid_request","message":"no such model"}}'
+        elif path == '/v1/infer/start':
+            body = req.split('\r\n\r\n', 1)[1]
+            if 'broken-model' in body:
+                code, b = '400 Bad Request', b'{"error":{"kind":"engine_crashed","message":"the engine died"}}'
+            else:
+                seen.append(body)
+                code, b = '200 OK', b'{"job_id":"j"}'
+        elif path == '/v1/infer/poll':
+            after = json.loads(req.split('\r\n\r\n', 1)[1])['after']
+            parts = [{'Text': {'delta': 'hel'}}, {'Text': {'delta': 'lo'}}]
+            done = after >= 1
+            b = json.dumps({'chunks': parts[after:after + 1], 'next': after + 1, 'done': done, 'error': None, 'sent': seen[-1]}).encode()
+            code = '200 OK'
+        elif path == '/v1/cancel':
+            code, b = '200 OK', b'{"ok":true}'
         else:
             code, b = '200 OK', b'{"state":"Ready","path":"%s"}' % path.encode()
         c.sendall(('HTTP/1.1 %s\r\nContent-Length: %d\r\n\r\n' % (code, len(b))).encode() + b); c.close()
@@ -364,20 +382,48 @@ sys.stdin.read()
         let st = status(&mut s, &json!({})).unwrap();
         assert_eq!(st["state"], "running", "{st}");
         assert_eq!(st["service"]["state"], "Ready");
+        // the device report carries the user's card switches to the service
+        s.prefs.hardware.ai_gpus.insert("0000:07:00.0/10de:24b0".into(), false);
+        assert_eq!(devices(&mut s, &json!({})).unwrap()["cards"]["0000:07:00.0/10de:24b0"], false);
         // model commands reach the service, and its error message is passed on
         assert_eq!(models(&mut s, &json!({})).unwrap()["path"], "/v1/models");
         assert_eq!(unload(&mut s, &json!({"modelId": "m"})).unwrap()["path"], "/v1/models/unload");
         assert!(unload(&mut s, &json!({})).unwrap_err().to_string().contains("modelId"));
         assert!(register(&mut s, &json!({})).unwrap_err().to_string().contains("manifest"));
-        let e = infer(&mut s, &json!({"request": {"job_id": "j"}})).unwrap_err().to_string();
-        assert!(e.contains("no such model"), "{e}");
         // the service's error kind becomes the stable code the GUI translates (AC-16)
-        assert!(e.starts_with("AI_RUNTIME_INVALID_REQUEST: "), "{e}");
+        let e = register(&mut s, &json!({"manifest": {}})).unwrap_err().to_string();
+        assert!(e.starts_with("AI_RUNTIME_INVALID_REQUEST: ") && e.contains("no such model"), "{e}");
+        generations(&mut s);
         assert_eq!(stop(&mut s, &json!({})).unwrap()["state"], "stopped");
         assert_eq!(stop(&mut s, &json!({})).unwrap()["wasRunning"], false);
         let e = models(&mut s, &json!({})).unwrap_err().to_string();
         assert!(e.starts_with("AI_RUNTIME_NOT_RUNNING: ") && e.contains("not running"), "{e}");
         let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    /// H7, against the running fake service: partial answer, cancel, engine failure, task queue.
+    fn generations(s: &mut Session) {
+        let request = json!({"request": {"job_id": "j", "project_uuid": "forged"}});
+        assert_eq!(s.execute("aiRuntime.infer", request.clone()).unwrap()["state"], "running");
+        assert!(s.execute("aiRuntime.infer", request.clone()).unwrap_err().to_string().contains("already open"));
+        let first = s.execute("aiRuntime.inferPoll", json!({"jobId": "j"})).unwrap();
+        assert_eq!((first["state"].as_str(), first["chunks"][0]["Text"]["delta"].as_str()), (Some("running"), Some("hel")), "{first}");
+        let sent: Value = serde_json::from_str(first["sent"].as_str().unwrap()).unwrap();
+        assert_eq!(sent["project_uuid"], s.project.project_uuid.as_str());
+        let last = s.execute("aiRuntime.inferPoll", json!({"jobId": "j", "after": 1})).unwrap();
+        assert_eq!(last["state"], "done", "{last}");
+        assert!(s.execute("aiRuntime.inferPoll", json!({"jobId": "j"})).is_err());
+        let whole = s.execute("aiRuntime.infer", json!({"request": {}, "wait": true})).unwrap();
+        assert_eq!(whole["chunks"].as_array().map(Vec::len), Some(2), "{whole}");
+        s.execute("aiRuntime.infer", request.clone()).unwrap();
+        assert_eq!(s.execute("aiRuntime.cancel", json!({"jobId": "j"})).unwrap()["ok"], true);
+        let e = s.execute("aiRuntime.infer", json!({"request": {"model_id": "broken-model"}})).unwrap_err().to_string();
+        assert!(e.starts_with("AI_RUNTIME_ENGINE_CRASHED: "), "{e}");
+        let states: Vec<cfa4_tasks::State> = s.tasks.tasks().iter().map(|t| t.state).collect();
+        for want in [cfa4_tasks::State::Succeeded, cfa4_tasks::State::Cancelled, cfa4_tasks::State::Failed] {
+            assert!(states.contains(&want), "{states:?}");
+        }
+        assert!(!states.contains(&cfa4_tasks::State::Running), "{states:?}");
     }
 
     #[test]

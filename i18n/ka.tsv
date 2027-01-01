@@ -7094,6 +7094,21 @@ export.summary	Low	დაბალი
 	Manual setup. CFA4 runs none of these commands.	ხელით დაყენება. CFA4 ამ ბრძანებებიდან არცერთს არ ასრულებს.
 	Install preview (not run)	ინსტალაციის გადახედვა (არ სრულდება)
 	Undo preview (not run)	გაუქმების გადახედვა (არ სრულდება)
+	Ticked attributes are removed.	მონიშნული ატრიბუტები წაიშლება.
+	Three-Way Color Corrector	სამმხრივი ფერის კორექტორი
+	Tonal Range	ტონალური დიაპაზონი
+	Shadow Hue	ჩრდილები: ფერის ტონი
+	Shadow Balance	ჩრდილები: ბალანსი
+	Shadow Level	ჩრდილები: დონე
+	Shadow Softness	ჩრდილები: სირბილე
+	Midtone Hue	შუა ტონები: ფერის ტონი
+	Midtone Balance	შუა ტონები: ბალანსი
+	Midtone Level	შუა ტონები: დონე
+	Highlight Hue	ნათელი ტონები: ფერის ტონი
+	Highlight Balance	ნათელი ტონები: ბალანსი
+	Highlight Level	ნათელი ტონები: დონე
+	Highlight Softness	ნათელი ტონები: სირბილე
+	Maintain Audio Pitch	აუდიოს ტონის შენარჩუნება
 	Humanoid profile	ჰუმანოიდის პროფილი
 	Profile:	პროფილი:
 	Technical animation check, not a medical or biomechanical assessment.	ანიმაციის ტექნიკური შემოწმება და არა სამედიცინო ან ბიომექანიკური შეფასება.
@@ -7286,6 +7301,12 @@ export.summary	Low	დაბალი
 	Render Audio…	აუდიოს რენდერი…
 	Export PDF…	PDF-ის ექსპორტი…
 	Instrument files	ინსტრუმენტის ფაილები
+	Find Plugins	მოდულების ძებნა
+	Load Preset…	პრესეტის ჩატვირთვა…
+	Looking for plugins…	მიმდინარეობს მოდულების ძებნა…
+	No instrument plugin found.	ინსტრუმენტის მოდული ვერ მოიძებნა.
+	Choose a plugin…	აირჩიეთ მოდული…
+	Preset files	პრესეტის ფაილები
 	PDF saved: {path}	PDF შენახულია: {path}
 	Could not write the PDF file.	PDF ფაილის ჩაწერა ვერ მოხერხდა.
 	Time (s)	დრო (წმ)
@@ -7472,3 +7493,260 @@ export.summary	Low	დაბალი
 	There are no character voice profiles	პერსონაჟების ხმის პროფილები არ არის
 	Audio and picture offset needs a person to review it	ხმისა და გამოსახულების აცდენა ადამიანმა უნდა შეამოწმოს
 	Explanation	განმარტება
+
+# CFA4-THREEJS-PLAN-001 G2: scene3d command labels
+	3D Scene Snapshot	3D სცენის სწრაფი კადრი
+	Evaluate 3D Scene	3D სცენის შეფასება
+	Set Virtual Camera	ვირტუალური კამერის დაყენება
+	Remove Virtual Camera	ვირტუალური კამერის წაშლა
+	Set 3D Light	3D განათების დაყენება
+	Remove 3D Light	3D განათების წაშლა
+	Set 3D Scene Node	3D სცენის კვანძის დაყენება
+	Remove 3D Scene Node	3D სცენის კვანძის წაშლა
+	Add 3D Animation Track	3D ანიმაციის ბილიკის დამატება
+	Set 3D Keyframe	3D საკვანძო კადრის დაყენება
+	Remove 3D Keyframe	3D საკვანძო კადრის წაშლა
+	Set 3D Viewport State	3D ხედის მდგომარეობის დაყენება
+	Set 3D Selection	3D მონიშვნის დაყენება
+# CFA4-VFX-001 E5b: particle floor collision (machine translation, not reviewed by a native speaker)
+	Collide with Floor	იატაკთან შეჯახება
+	Floor Position	იატაკის მდებარეობა
+	Bounciness	ელასტიკურობა
+	Friction	ხახუნი
+	This camera has no permanent identifier; its device number can change.	ამ კამერას მუდმივი იდენტიფიკატორი არ აქვს; მოწყობილობის ნომერი შეიძლება შეიცვალოს.
+# CFA4-VFX-001 E9: Minimax effect (machine translation, not reviewed by a native speaker)
+	Minimax	მინიმაქსი
+	Minimum then Maximum	ჯერ მინიმუმი, შემდეგ მაქსიმუმი
+	Maximum then Minimum	ჯერ მაქსიმუმი, შემდეგ მინიმუმი
+	Color and Alpha	ფერი და ალფა
+	Picture (lip sync)	გამოსახულება (ტუჩების სინქრონი)
+	Lip sync is not available yet	ტუჩების სინქრონიზაცია ჯერ მიუწვდომელია
+	AI service: compute capability {version}	ხელოვნური ინტელექტის სერვისი: გამოთვლითი შესაძლებლობა {version}
+	Activate Skill	სკილის გააქტიურება
+	Deactivate Skill	სკილის დეაქტივაცია
+	Delete Skill	სკილის წაშლა
+	Evaluate Skill Gate	სკილის ხარისხის კარიბჭის შეფასება
+	Import Skill…	სკილის იმპორტი…
+	Install Skill into Harness	სკილის ინსტალაცია harness-ში
+	Uninstall Skill from Harness	სკილის წაშლა harness-იდან
+	List Skills	სკილების სია
+	Quarantine Skill	სკილის კარანტინში მოთავსება
+	Release Skill from Quarantine	სკილის კარანტინიდან გამოყვანა
+	Scan Skill for Security Issues	სკილის უსაფრთხოების სკანირება
+	Skill Report	სკილის ანგარიში
+	Skill State	უნარის მდგომარეობა
+	Validate Skill	სკილის შემოწმება
+	Quarantined	კარანტინშია
+skills.error	AUDIT_UNAVAILABLE	აუდიტის ჟურნალში ჩაწერა შეუძლებელია, ამიტომ მოქმედება ვერ სრულდება.
+skills.error	SCANNER_MISSING	უსაფრთხოების სკანერი დაყენებული არ არის; სკანირება არ შესრულებულა.
+skills.error	SKILLQA_BAD_ARGUMENTS	არასწორი პარამეტრები.
+skills.error	SKILLQA_INTERNAL	სკილის შემოწმების შიდა შეცდომა.
+skills.error	SKILLQA_OUTPUT_INVALID	სკილის შემოწმების გამოსავალი არასწორია და არ მიიღება.
+skills.error	SKILLQA_POLICY_INVALID	ხარისხის კარიბჭის წესების ფაილი არასწორია.
+skills.error	SKILLQA_REVIEW_INVALID	განხილვის სერტიფიკატი არასწორია.
+skills.error	SKILLQA_TIMEOUT	სკილის შემოწმებამ დროის ლიმიტი გადააჭარბა.
+skills.error	SKILL_AMBIGUOUS_ID	იდენტიფიკატორი რამდენიმე სკილს ემთხვევა; მიუთითეთ მეტი.
+skills.error	SKILL_BAD_TRANSITION	ეს მოქმედება მიმდინარე მდგომარეობიდან დაუშვებელია.
+skills.error	SKILL_BLOCKED	ხარისხის კარიბჭემ სკილი დაბლოკა; მისი გააქტიურება შეუძლებელია.
+skills.error	SKILL_CONFIRM_REQUIRED	მოქმედებას აშკარა დადასტურება სჭირდება.
+skills.error	SKILL_INVALID_ARCHIVE	სკილის პაკეტი არასწორია ან წაუკითხავია.
+skills.error	SKILL_IO_ERROR	ფაილური ოპერაცია ვერ შესრულდა სკილის მართვისას.
+skills.error	SKILL_LIMIT_EXCEEDED	სკილი აჭარბებს დაშვებულ ზომას ან ფაილების რაოდენობას.
+skills.error	SKILL_NOT_FOUND	სკილი ვერ მოიძებნა.
+skills.error	SKILL_PATH_ESCAPE	სკილი თავისი დირექტორიიდან გავიდოდა (აკრძალული გზა ან სიმბოლური ბმული).
+skills.error	SKILL_UNKNOWN_ID	რეესტრში ამ იდენტიფიკატორით სკილი არ არის.
+	Files	ფაილები
+	Validated	დადასტურებული
+	Reviewed	განხილული
+	Review queue	განხილვის რიგი
+	Released	გათავისუფლებული
+	Skill Manager	სქილების მმართველი
+	Import File…	ფაილის იმპორტი…
+	Import Folder…	საქაღალდის იმპორტი…
+	Finding	მიგნება
+	Harness	Harness
+	Uninstall…	დეინსტალაცია…
+	Installs	ინსტალაციები
+	Scan	სკანირება
+	Evaluate gate	ხარისხის ბარიერის შეფასება
+	Deactivate	გამორთვა
+	Quarantine…	კარანტინში მოთავსება…
+	Activate…	გააქტიურება…
+	Release…	გათავისუფლება…
+	Release this skill from quarantine?	გათავისუფლდეს ეს სქილი კარანტინიდან?
+	Delete this skill and its reports? This cannot be undone.	წაიშალოს ეს სქილი და მისი ანგარიშები? ეს ვერ გაუქმდება.
+	Working…	მუშავდება…
+	No skills. Import a skill file or folder.	სქილები არ არის. შემოიტანეთ სქილის ფაილი ან საქაღალდე.
+	The report shows the skill as it was when the report was made; evaluating the gate makes a new one.	ანგარიში აჩვენებს სქილს მისი შექმნის დროს; ბარიერის შეფასება ახალს ქმნის.
+	Changes since the previous version:	ცვლილებები წინა ვერსიასთან შედარებით:
+	Allowed tools	ნებადართული ხელსაწყოები
+	Reason for quarantine:	კარანტინის მიზეზი:
+	The gate did not pass. Give the reason for overriding it:	ბარიერი ვერ გაიარა. მიუთითეთ უგულებელყოფის მიზეზი:
+	Activate this skill?	გააქტიურდეს ეს სქილი?
+	User folder	მომხმარებლის საქაღალდე
+	Project folder	პროექტის საქაღალდე
+	Install for Claude Code into:	Claude Code-ისთვის ინსტალაცია აქ:
+	Skill Manager…	სქილების მმართველი…
+skills.error	INSTALL_NOT_APPROVED	სქილმა ხარისხის ბარიერი ვერ გაიარა და ვერ დაინსტალირდება.
+skills.error	INSTALL_TARGET_UNSUPPORTED	ამ harness-ს არ აქვს შემოწმებული საინსტალაციო გზა; მხარდაჭერილია მხოლოდ Claude Code-ის სქილების საქაღალდე.
+skills.error	INSTALL_EXISTS	ამ სახელის სქილი უკვე დაინსტალირებულია; გადაიწერება მხოლოდ მკაფიო მოთხოვნით.
+skills.error	INSTALL_PATH_ESCAPE	საინსტალაციო ადგილი ნებადართულ საქაღალდეს გასცდებოდა.
+skills.error	INSTALL_HASH_MISMATCH	შიგთავსი შემოწმებული მდგომარეობისგან განსხვავდება, ოპერაცია შეჩერდა.
+skills.error	UNINSTALL_NOT_OURS	ეს სქილი CFA4-ს არ დაუინსტალირებია, ამიტომ არ იშლება.
+skills.error	SKILL_INSTALL_LEFT_BEHIND	დაინსტალირებული ასლი დარჩა, რადგან შეიცვალა ან ვერ იშლება. შეამოწმეთ ხელით.
+skills.error	SKILL_STILL_INSTALLED	სქილი ჯერ კიდევ დაინსტალირებულია და ვერ წაიშლება. ჯერ გააუქმეთ ინსტალაცია, გამორთეთ ან კარანტინში მოათავსეთ.
+skills.install	Dry run: would install the skill {name} into {target} ({count} files, {bytes} bytes). Nothing was written.	საცდელი გაშვება: სქილი {name} დაინსტალირდებოდა აქ: {target} ({count} ფაილი, {bytes} ბაიტი). არაფერი ჩაწერილა.
+skills.install	Dry run: a skill already exists at {target}; it is replaced only on explicit request.	საცდელი გაშვება: აქ {target} უკვე არის სქილი; შეიცვლება მხოლოდ მკაფიო მოთხოვნით.
+skills.install	Install the skill {name} into {target}?	დაინსტალირდეს სქილი {name} აქ: {target}?
+skills.install	Installed the skill {name} into {target}.	სქილი {name} დაინსტალირდა აქ: {target}.
+skills.install	Dry run: would remove the skill {name} from {target}. Nothing was written.	საცდელი გაშვება: სქილი {name} წაიშლებოდა აქედან: {target}. არაფერი ჩაწერილა.
+skills.install	Remove the skill {name} from {target}?	წაიშალოს სქილი {name} აქედან: {target}?
+skills.install	Removed the skill {name} from {target}.	სქილი {name} წაიშალა აქედან: {target}.
+	Coverage	დაფარვა
+	Exact name	ზუსტი სახელი
+	New executables	ახალი გამშვები ფაილები
+	Origin	წარმომავლობა
+	Policy version	წესების ვერსია
+	Quality gate	ხარისხის ბარიერი
+# CFA4-BUI-ADAPTATION-001 N2: number field menu (machine translation, not reviewed by a native speaker)
+	Edit Value	მნიშვნელობის რედაქტირება
+	Steps waiting for approval: {steps}	დამტკიცების მოლოდინში მყოფი ნაბიჯები: {steps}
+	Local AI Servers	ლოკალური AI სერვერები
+	Mark a server only if it runs its models on this computer. CFA4 cannot check this, and text you send to it goes there.	მონიშნეთ სერვერი მხოლოდ მაშინ, თუ ის თავის მოდელებს ამ კომპიუტერზე უშვებს. CFA4 ამას ვერ ამოწმებს და მისთვის გაგზავნილი ტექსტი იქ მიდის.
+	Models: {list}	მოდელები: {list}
+	No local server found.	ლოკალური სერვერი ვერ მოიძებნა.
+	Only an address on this computer is accepted, for example http://127.0.0.1:11434	მიიღება მხოლოდ ამ კომპიუტერის მისამართი, მაგალითად http://127.0.0.1:11434
+	Runs on this computer	მუშაობს ამ კომპიუტერზე
+	Search for Local Servers	ლოკალური სერვერების ძებნა
+	Show Models	მოდელების ჩვენება
+	The program that talks to AI servers is not installed.	AI სერვერებთან დამაკავშირებელი პროგრამა დაყენებული არ არის.
+	The request to the AI server failed.	AI სერვერისთვის გაგზავნილი მოთხოვნა ვერ შესრულდა.
+	The server asks for a key, which is not supported yet.	სერვერი ითხოვს გასაღებს, რაც ჯერ არ არის მხარდაჭერილი.
+	The server does not answer.	სერვერი არ პასუხობს.
+	{model} (runs in a cloud)	{model} (მუშაობს ღრუბელში)
+	Smoothing	მოსწორება
+	Taper in (px)	დავიწროება დასაწყისში (px)
+	Taper out (px)	დავიწროება ბოლოში (px)
+	Pressure curve	წნევის მრუდი
+	Symmetry centre X (%)	სიმეტრიის ცენტრი X (%)
+	Symmetry centre Y (%)	სიმეტრიის ცენტრი Y (%)
+	Mirror left to right	სარკისებრად მარცხნიდან მარჯვნივ
+	Mirror top to bottom	სარკისებრად ზემოდან ქვემოთ
+	Symmetry	სიმეტრია
+	Radial copies	რადიალური ასლები
+	Shift+drag draws a straight line.	Shift+გადათრევა ხაზავს სწორ ხაზს.
+	3D View…	3D ხედი…
+	3D View	3D ხედი
+	Project camera	პროექტის კამერა
+	Time (s):	დრო (წმ):
+	Drag to rotate, scroll to zoom.	მოსატრიალებლად გადაათრიეთ, მასშტაბირებისთვის გადაახვიეთ.
+	No geometry to draw	დასახატი გეომეტრია არ არის
+	Shown without animation	ნაჩვენებია ანიმაციის გარეშე
+	The active animation is missing	აქტიური ანიმაცია აკლია
+	Too large for the preview	გადახედვისთვის მეტისმეტად დიდია
+# CFA4-VFX-001 E5c: particle sprite and trail (machine translation, not reviewed by a native speaker)
+	Sprite Source	სპრაიტის წყარო
+	Trail Length (seconds)	კვალის სიგრძე (წამები)
+# CFA4-BUI-ADAPTATION-001 C1: colour picker (machine translation, not reviewed by a native speaker)
+	Hue and saturation	ტონი და გაჯერება
+	Before	მანამდე
+	After	შემდეგ
+	The values are display (encoded) values.	მნიშვნელობები საჩვენებელი (კოდირებული) მნიშვნელობებია.
+	Hex value	თექვსმეტობითი მნიშვნელობა
+	Recent colors	ბოლო ფერები
+	This file is already in the project.	ეს ფაილი უკვე პროექტშია.
+	Some scene objects refer to a removed asset.	სცენის ზოგიერთი ობიექტი წაშლილ რესურსზე მიუთითებს.
+	Write Back Edits to Spreadsheet	ცვლილებების ცხრილში დაბრუნება
+	Write Back Edits to Spreadsheet…	ცვლილებების ცხრილში დაბრუნება…
+	Write Back Edits…	ცვლილებების დაბრუნება…
+	Put the text you edited on the pages back into the credits' table, row by row	გვერდებზე შეცვლილ ტექსტს ტიტრების ცხრილში აბრუნებს, მწკრივ-მწკრივ
+	Also write the spreadsheet file (one that is not CSV gets a new CSV beside it)	ცხრილის ფაილშიც ჩაწერა (არა-CSV ფაილის გვერდით ახალი CSV შეიქმნება)
+	Your edits on the pages would change {n} rows of the credits' table. Untick what you do not want.	გვერდებზე თქვენი ცვლილებები ტიტრების ცხრილის {n} მწკრივს შეცვლიდა. მოხსენით მონიშვნა იმას, რაც არ გსურთ.
+	None of your edits on the pages can be written back to the credits' table.	გვერდებზე თქვენი ცვლილებებიდან ვერცერთი ვერ დაბრუნდება ტიტრების ცხრილში.
+	These edited layers stay on the pages only, because their text is not one cell of the sheet: {names}	ეს შეცვლილი ფენები მხოლოდ გვერდებზე რჩება, რადგან მათი ტექსტი ცხრილის ერთი უჯრა არ არის: {names}
+	Writing back…	ბრუნდება…
+	Written back: {n} rows changed.	დაბრუნდა: შეიცვალა {n} მწკრივი.
+	Saved to {file}.	შენახულია: {file}.
+	Export Video…	ვიდეოს ექსპორტი…
+	Make a video of the credits with the editor's export settings; no project is kept	ქმნის ტიტრების ვიდეოს რედაქტორის ექსპორტის პარამეტრებით; პროექტი არ ინახება
+	Preparing the export…	ექსპორტის მომზადება…
+	Gradient Stops	გრადიენტის წერტილები
+	Gradient stops	გრადიენტის წერტილები
+	Stop position	წერტილის მდებარეობა
+	Stop color	წერტილის ფერი
+	Add stop	წერტილის დამატება
+	Remove stop	წერტილის წაშლა
+# CFA4-VFX-001 E9: Bilateral Blur effect (machine translation, not reviewed by a native speaker)
+	Bilateral Blur	ორმხრივი ბუნდოვნება
+# CFA4-VFX-001 E6b: parenting and null object (machine translation, not reviewed by a native speaker)
+	Parent to Top Clip	ზედა კლიპი მშობლად
+	Clear Parent	მშობლის მოხსნა
+	Null Object	ცარიელი ობიექტი
+	Set Parent	მშობლის დაყენება
+	New Null Object	ახალი ცარიელი ობიექტი
+	Open in Editor	რედაქტორში გახსნა
+	Place the credits in a new project in the CFA4 editor, with your edits	ტიტრებს თქვენი ცვლილებებით ათავსებს ახალ პროექტში CFA4 რედაქტორში
+	Opening in the editor…	იხსნება რედაქტორში…
+	Edit in CFA4 Credits…	რედაქტირება CFA4 ტიტრებში…
+	Opened in CFA4 Credits: {file}	გაიხსნა CFA4 ტიტრებში: {file}
+	CFA4 Credits could not be started.	CFA4 ტიტრების გაშვება ვერ მოხერხდა.
+	Zoom to Fit	ხედზე მორგება
+	Lock this curve against dragging	მრუდის ჩაკეტვა გადათრევისგან
+	Hide this curve	ამ მრუდის დამალვა
+	Show the other open curves here	სხვა ღია მრუდების აქ ჩვენება
+	DVD regions	DVD-ს რეგიონები
+	Tick the regions the disc may play in; all ticked plays everywhere	მონიშნეთ რეგიონები, სადაც დისკის დაკვრა შეიძლება; ყველა მონიშნული ნიშნავს ყველგან
+	Link offset (µs)	ბმულის წანაცვლება (µs)
+	The file could not be read.	ფაილის წაკითხვა ვერ მოხერხდა.
+	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	დაუშიფრავი სურათის ფაილის ყოველი კადრი სრულად დეკოდირდება სურათის აღწერის ზომით და სამი 12-ბიტიანი კომპონენტით (დაკვრის შემოწმება, ISDCF-12)
+	Emitter Shape	ემიტერის ფორმა
+	Emitter Width	ემიტერის სიგანე
+	Emitter Height	ემიტერის სიმაღლე
+	Point	წერტილი
+	Turbulence	ტურბულენტობა
+	Turbulence Speed	ტურბულენტობის სიჩქარე
+	Swirl	გრიგალი
+	Compatibility Report…	თავსებადობის ანგარიში…
+	Save Compatibility Report	თავსებადობის ანგარიშის შენახვა
+	The report could not be saved: {error}	ანგარიშის შენახვა ვერ მოხერხდა: {error}
+	Dedicated	დისკრეტული
+	Integrated	ინტეგრირებული
+	Display connected	ეკრანი მიერთებულია
+	Video memory	ვიდეომეხსიერება
+	Compute capability	გამოთვლითი შესაძლებლობა
+	Support level	მხარდაჭერის დონე
+	T0: detected only	T0: მხოლოდ აღმოჩენილი
+	T1: a driver starts on this device	T1: დრაივერი ეშვება ამ მოწყობილობაზე
+	Driver version	დრაივერის ვერსია
+	Shader precision	შეიდერის სიზუსტე
+	Hardware encoding	აპარატული კოდირება
+	Backends	ბექენდები
+	JSON files (*.json)	JSON ფაილები (*.json)
+	GPU type	GPU-ს ტიპი
+	needs an NVIDIA GPU on the proprietary driver	საჭიროა NVIDIA GPU მწარმოებლის დრაივერით
+	needs another vendor's GPU	საჭიროა სხვა მწარმოებლის GPU
+	needs a GPU with a VA-API driver	საჭიროა GPU VA-API დრაივერით
+	Original status	თავდაპირველი სტატუსი
+	Today	დღეს
+	Validity	ვადიანობა
+	Work without the network	ქსელის გარეშე მუშაობა
+	New run…	ახალი გაშვება…
+	Record judgement	შეფასების ჩაწერა
+	Folder with the clones	საქაღალდე კლონებით
+	Started	დაწყებულია
+	The audit could not run: {reason}	აუდიტი ვერ გაეშვა: {reason}
+	Expired	ვადაგასული
+	Judgement	შეფასება
+	Evidence file	მტკიცებულების ფაილი
+	Runs	გაშვებები
+	Earlier audits	წინა აუდიტები
+	Audit	აუდიტი
+	Workflows	სამუშაო პროცესები
+	Workflow	სამუშაო პროცესი
+	Current step	მიმდინარე ნაბიჯი
+	Attempt	მცდელობა
+	Depends on	დამოკიდებულია
+	Resources	რესურსები
+	Checkpoint	საკონტროლო წერტილი
+	No workflows in this project.	ამ პროექტში სამუშაო პროცესები არ არის.
+	Read only: running workflows cannot be changed from here yet.	მხოლოდ წასაკითხად: მიმდინარე სამუშაო პროცესების აქედან შეცვლა ჯერ შეუძლებელია.

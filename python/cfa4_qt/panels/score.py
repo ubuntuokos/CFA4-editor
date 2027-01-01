@@ -12,12 +12,10 @@ from PySide6.QtCore import Qt, QTimer, Signal
 from PySide6.QtGui import QShowEvent
 from PySide6.QtWidgets import (
     QComboBox,
-    QDoubleSpinBox,
     QFileDialog,
     QHBoxLayout,
     QLabel,
     QPushButton,
-    QSpinBox,
     QScrollArea,
     QTabWidget,
     QVBoxLayout,
@@ -31,6 +29,7 @@ from .score_events import KINDS, EventList, LaneView
 from .score_pdf import write_pdf
 from .score_time import DEFAULT_US, TICKS_PER_SECOND, tempo_segments, ticks
 from .score_views import PianoRoll, StaffView
+from ..interaction.spin import CalcDoubleSpinBox, CalcSpinBox
 
 GRIDS = (4, 8, 16, 32)  # note values
 
@@ -57,10 +56,19 @@ class ScorePanel(QWidget):
         self.instrument_label = QLabel(tr("Built-in synthesizer"), self)
         self.instrument_label.setObjectName("score.instrumentName")
         self.instrument_label.setTextFormat(Qt.TextFormat.PlainText)
-        self.program = QSpinBox(self)
+        self.program = CalcSpinBox(self)
         self.program.setObjectName("score.program")
         self.program.setRange(0, 127)
         self.program.setToolTip(tr("Preset number"))
+        self.plugin = ""  # the CLAP id or LV2 URI when the instrument is a plugin
+        self.preset = ""  # a preset file for that plugin
+        self.plugins_button = self._button("score.pluginList", tr("Find Plugins"), self._find_plugins)
+        self.plugins = QComboBox(self)
+        self.plugins.setObjectName("score.plugins")
+        self.plugins.activated.connect(lambda _i: self._choose_plugin())
+        self.plugins.setVisible(False)
+        self.preset_button = self._button("score.preset", tr("Load Preset…"), self._choose_preset)
+        self.preset_button.setEnabled(False)
         self.render_button = self._button("score.render", tr("Render Audio…"), self._render)
         self.pdf_button = self._button("score.pdf", tr("Export PDF…"), self._export_pdf)
         self.status = QLabel(self)
@@ -74,7 +82,7 @@ class ScorePanel(QWidget):
         self.remove_track_button = self._button(
             "score.track.remove", tr("Remove Track"), lambda: self.command.emit("score.track.remove", {"track": self.track()})
         )
-        self.tempo = QDoubleSpinBox(self)
+        self.tempo = CalcDoubleSpinBox(self)
         self.tempo.setObjectName("score.tempo")
         self.tempo.setRange(10, 1000)
         self.tempo.setDecimals(1)
@@ -96,11 +104,11 @@ class ScorePanel(QWidget):
 
         self.hits = QComboBox(self)
         self.hits.setObjectName("score.hitPoints")
-        self.bar = QSpinBox(self)
+        self.bar = CalcSpinBox(self)
         self.bar.setObjectName("score.hitPoint.bar")
         self.bar.setRange(1, 9999)
         self.bar.setToolTip(tr("Bar number"))
-        self.beat = QSpinBox(self)
+        self.beat = CalcSpinBox(self)
         self.beat.setObjectName("score.hitPoint.beat")
         self.beat.setRange(1, 32)
         self.beat.setToolTip(tr("Beat number"))
@@ -137,7 +145,7 @@ class ScorePanel(QWidget):
         for kind, (label, _low, _high) in KINDS.items():
             self.lane_kind.addItem(tr(label), kind)
         self.lane_kind.currentIndexChanged.connect(lambda _i: self._set_lane())
-        self.lane_controller = QSpinBox(self)
+        self.lane_controller = CalcSpinBox(self)
         self.lane_controller.setObjectName("score.lane.controller")
         self.lane_controller.setRange(0, 127)
         self.lane_controller.setValue(self.lane.controller)
@@ -185,6 +193,11 @@ class ScorePanel(QWidget):
         output_row.addWidget(self.program)
         output_row.addWidget(self.render_button)
         output_row.addWidget(self.pdf_button)
+        plugin_row = QHBoxLayout()
+        plugin_row.addWidget(self.plugins_button)
+        plugin_row.addWidget(self.plugins, 1)
+        plugin_row.addWidget(self.preset_button)
+        plugin_row.addStretch(0)
         track_row = QHBoxLayout()
         track_row.addWidget(self.tracks, 1)
         track_row.addWidget(self.add_track_button)
@@ -218,6 +231,7 @@ class ScorePanel(QWidget):
         layout.addLayout(hit_row)
         layout.addLayout(new_hit_row)
         layout.addLayout(output_row)
+        layout.addLayout(plugin_row)
         layout.addWidget(self.status)
         self.set_score(None)
 
@@ -385,11 +399,55 @@ class ScorePanel(QWidget):
             self.command.emit("score.export", {"path": path})
 
     def _choose_instrument(self) -> None:
-        pattern = f"{tr('Instrument files')} (*.sf2 *.sfz)"
+        pattern = f"{tr('Instrument files')} (*.sf2 *.sfz *.clap)"
         path, _ = QFileDialog.getOpenFileName(self, tr("Choose Instrument…"), "", pattern)
         if path:
-            self.instrument = path
-            self.instrument_label.setText(Path(path).name)
+            self._use(path, "", Path(path).name)
+            self.plugins.setCurrentIndex(0)
+
+    def _use(self, instrument: str, plugin: str, name: str) -> None:
+        self.instrument, self.plugin, self.preset = instrument, plugin, ""
+        self.instrument_label.setText(name or tr("Built-in synthesizer"))
+        self.program.setEnabled(not plugin)
+        self.preset_button.setEnabled(bool(plugin) or instrument.lower().endswith(".clap"))
+
+    def _find_plugins(self) -> None:
+        """Ask the engine for the installed instrument plugins (each is opened in its own process)."""
+        self.plugins_button.setEnabled(False)
+        self.status.setText(tr("Looking for plugins…"))
+
+        def done(message: str) -> None:
+            self.plugins_button.setEnabled(True)
+            self.status.setText(message)
+
+        def got(result: Any, _b: bytes | None) -> None:
+            found = (result or {}).get("plugins") or [] if isinstance(result, dict) else []
+            self.set_plugins(found)
+            done("" if found else tr("No instrument plugin found."))
+
+        self.engine.execute("score.plugins", {}, on_reply=got, on_error=done)
+
+    def set_plugins(self, found: list[dict[str, Any]]) -> None:
+        self.plugins.clear()
+        self.plugins.addItem(tr("Choose a plugin…"), None)
+        for plugin in found:
+            label = f"{plugin.get('name') or plugin.get('id')} ({str(plugin.get('format')).upper()})"
+            self.plugins.addItem(label, (plugin.get("path"), plugin.get("id"), label))
+        self.plugins.setVisible(bool(found))
+
+    def _choose_plugin(self) -> None:
+        data = self.plugins.currentData()
+        if data:
+            self._use(*data)
+        else:
+            self._use("", "", "")
+
+    def _choose_preset(self) -> None:
+        path, _ = QFileDialog.getOpenFileName(self, tr("Load Preset…"), "", f"{tr('Preset files')} (*)")
+        if path:
+            self.preset = path
+            name = self.plugins.currentText() if self.plugin else Path(self.instrument).name
+            self.instrument_label.setText(f"{name} – {Path(path).name}")
 
     def _render(self) -> None:
         path, _ = QFileDialog.getSaveFileName(self, tr("Render Audio…"), "score.wav", "WAV (*.wav)")
@@ -399,8 +457,12 @@ class ScorePanel(QWidget):
     def render_to(self, path: str) -> None:
         """Render the score and, when that succeeded, import the file into the project."""
         params: dict[str, Any] = {"path": path}
-        if self.instrument:
+        if self.plugin:
+            params |= {"instrument": self.instrument, "plugin": self.plugin}
+        elif self.instrument:
             params |= {"instrument": self.instrument, "program": self.program.value()}
+        if self.preset:
+            params["preset"] = self.preset
         self.status.setText("")
         self.engine.execute(
             "score.render",

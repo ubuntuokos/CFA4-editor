@@ -7085,6 +7085,21 @@
 	Manual setup. CFA4 runs none of these commands.	수동 설정입니다. CFA4는 이 명령을 하나도 실행하지 않습니다.
 	Install preview (not run)	설치 미리보기(실행되지 않음)
 	Undo preview (not run)	되돌리기 미리보기(실행되지 않음)
+	Ticked attributes are removed.	선택한 속성은 제거됩니다.
+	Three-Way Color Corrector	3방향 색상 교정
+	Tonal Range	톤 범위
+	Shadow Hue	어두운 영역: 색조
+	Shadow Balance	어두운 영역: 밸런스
+	Shadow Level	어두운 영역: 레벨
+	Shadow Softness	어두운 영역: 부드러움
+	Midtone Hue	중간 톤: 색조
+	Midtone Balance	중간 톤: 밸런스
+	Midtone Level	중간 톤: 레벨
+	Highlight Hue	밝은 영역: 색조
+	Highlight Balance	밝은 영역: 밸런스
+	Highlight Level	밝은 영역: 레벨
+	Highlight Softness	밝은 영역: 부드러움
+	Maintain Audio Pitch	오디오 피치 유지
 	Humanoid profile	휴머노이드 프로필
 	Profile:	프로필:
 	Technical animation check, not a medical or biomechanical assessment.	기술적인 애니메이션 검사이며 의학적 또는 생체역학적 평가가 아닙니다.
@@ -7277,6 +7292,12 @@
 	Render Audio…	오디오 렌더링…
 	Export PDF…	PDF 내보내기…
 	Instrument files	악기 파일
+	Find Plugins	플러그인 찾기
+	Load Preset…	프리셋 불러오기…
+	Looking for plugins…	플러그인 찾는 중…
+	No instrument plugin found.	악기 플러그인이 없습니다.
+	Choose a plugin…	플러그인 선택…
+	Preset files	프리셋 파일
 	PDF saved: {path}	PDF 저장됨: {path}
 	Could not write the PDF file.	PDF 파일을 쓸 수 없습니다.
 	Time (s)	시간(초)
@@ -7463,3 +7484,260 @@
 	There are no character voice profiles	등장인물 음성 프로필이 없습니다
 	Audio and picture offset needs a person to review it	음성과 영상의 어긋남은 사람이 검토해야 합니다
 	Explanation	설명
+
+# CFA4-THREEJS-PLAN-001 G2: scene3d command labels
+	3D Scene Snapshot	3D 장면 스냅샷
+	Evaluate 3D Scene	3D 장면 평가
+	Set Virtual Camera	가상 카메라 설정
+	Remove Virtual Camera	가상 카메라 제거
+	Set 3D Light	3D 조명 설정
+	Remove 3D Light	3D 조명 제거
+	Set 3D Scene Node	3D 장면 노드 설정
+	Remove 3D Scene Node	3D 장면 노드 제거
+	Add 3D Animation Track	3D 애니메이션 트랙 추가
+	Set 3D Keyframe	3D 키프레임 설정
+	Remove 3D Keyframe	3D 키프레임 제거
+	Set 3D Viewport State	3D 뷰포트 상태 설정
+	Set 3D Selection	3D 선택 설정
+# CFA4-VFX-001 E5b: particle floor collision (machine translation, not reviewed by a native speaker)
+	Collide with Floor	바닥과 충돌
+	Floor Position	바닥 위치
+	Bounciness	탄성
+	Friction	마찰
+	This camera has no permanent identifier; its device number can change.	이 카메라에는 고정 식별자가 없습니다. 장치 번호가 바뀔 수 있습니다.
+# CFA4-VFX-001 E9: Minimax effect (machine translation, not reviewed by a native speaker)
+	Minimax	미니맥스
+	Minimum then Maximum	최소 후 최대
+	Maximum then Minimum	최대 후 최소
+	Color and Alpha	색상 및 알파
+	Picture (lip sync)	영상(립싱크)
+	Lip sync is not available yet	립싱크는 아직 사용할 수 없습니다
+	AI service: compute capability {version}	AI 서비스: 연산 성능 등급 {version}
+	Activate Skill	스킬 활성화
+	Deactivate Skill	스킬 비활성화
+	Delete Skill	스킬 삭제
+	Evaluate Skill Gate	스킬 품질 게이트 평가
+	Import Skill…	스킬 가져오기…
+	Install Skill into Harness	스킬을 하네스에 설치
+	Uninstall Skill from Harness	스킬을 하네스에서 제거
+	List Skills	스킬 목록
+	Quarantine Skill	스킬 격리
+	Release Skill from Quarantine	스킬 격리 해제
+	Scan Skill for Security Issues	스킬 보안 문제 검사
+	Skill Report	스킬 보고서
+	Skill State	스킬 상태
+	Validate Skill	스킬 검증
+	Quarantined	격리됨
+skills.error	AUDIT_UNAVAILABLE	감사 로그에 쓸 수 없으므로 작업을 실행할 수 없습니다.
+skills.error	SCANNER_MISSING	보안 스캐너가 설치되어 있지 않아 검사가 실행되지 않았습니다.
+skills.error	SKILLQA_BAD_ARGUMENTS	잘못된 매개변수입니다.
+skills.error	SKILLQA_INTERNAL	스킬 검사 중 내부 오류가 발생했습니다.
+skills.error	SKILLQA_OUTPUT_INVALID	스킬 검사 출력이 올바르지 않아 허용되지 않습니다.
+skills.error	SKILLQA_POLICY_INVALID	품질 게이트 규칙 파일이 올바르지 않습니다.
+skills.error	SKILLQA_REVIEW_INVALID	검토 인증서가 올바르지 않습니다.
+skills.error	SKILLQA_TIMEOUT	스킬 검사가 제한 시간을 초과했습니다.
+skills.error	SKILL_AMBIGUOUS_ID	식별자가 여러 스킬과 일치합니다. 더 자세히 입력하세요.
+skills.error	SKILL_BAD_TRANSITION	현재 상태에서는 이 작업이 허용되지 않습니다.
+skills.error	SKILL_BLOCKED	품질 게이트가 스킬을 차단했습니다. 활성화할 수 없습니다.
+skills.error	SKILL_CONFIRM_REQUIRED	이 작업에는 명시적 확인이 필요합니다.
+skills.error	SKILL_INVALID_ARCHIVE	스킬 패키지가 올바르지 않거나 읽을 수 없습니다.
+skills.error	SKILL_IO_ERROR	스킬을 관리하는 중 파일 작업에 실패했습니다.
+skills.error	SKILL_LIMIT_EXCEEDED	스킬이 허용된 크기 또는 파일 수 한도를 초과합니다.
+skills.error	SKILL_NOT_FOUND	스킬을 찾을 수 없습니다.
+skills.error	SKILL_PATH_ESCAPE	스킬이 자체 디렉터리를 벗어나려 합니다(금지된 경로 또는 심볼릭 링크).
+skills.error	SKILL_UNKNOWN_ID	레지스트리에 이 식별자의 스킬이 없습니다.
+	Files	파일
+	Validated	검증됨
+	Reviewed	검토됨
+	Review queue	검토 대기
+	Released	해제됨
+	Skill Manager	스킬 관리자
+	Import File…	파일 가져오기…
+	Import Folder…	폴더 가져오기…
+	Finding	발견 항목
+	Harness	하네스
+	Uninstall…	설치 제거…
+	Installs	설치 위치
+	Scan	검사
+	Evaluate gate	품질 게이트 평가
+	Deactivate	비활성화
+	Quarantine…	격리…
+	Activate…	활성화…
+	Release…	해제…
+	Release this skill from quarantine?	이 스킬을 격리에서 해제할까요?
+	Delete this skill and its reports? This cannot be undone.	이 스킬과 보고서를 삭제할까요? 되돌릴 수 없습니다.
+	Working…	작업 중…
+	No skills. Import a skill file or folder.	스킬이 없습니다. 스킬 파일이나 폴더를 가져오세요.
+	The report shows the skill as it was when the report was made; evaluating the gate makes a new one.	보고서는 작성 시점의 스킬을 보여 줍니다. 게이트를 평가하면 새 보고서가 만들어집니다.
+	Changes since the previous version:	이전 버전 대비 변경 사항:
+	Allowed tools	허용된 도구
+	Reason for quarantine:	격리 사유:
+	The gate did not pass. Give the reason for overriding it:	게이트를 통과하지 못했습니다. 무시하는 사유를 입력하세요:
+	Activate this skill?	이 스킬을 활성화할까요?
+	User folder	사용자 폴더
+	Project folder	프로젝트 폴더
+	Install for Claude Code into:	Claude Code용 설치 위치:
+	Skill Manager…	스킬 관리자…
+skills.error	INSTALL_NOT_APPROVED	스킬이 품질 게이트를 통과하지 못해 설치할 수 없습니다.
+skills.error	INSTALL_TARGET_UNSUPPORTED	이 하네스에는 검증된 설치 경로가 없습니다. Claude Code 스킬 폴더만 지원합니다.
+skills.error	INSTALL_EXISTS	같은 이름의 스킬이 이미 설치되어 있습니다. 명시적으로 요청할 때만 덮어씁니다.
+skills.error	INSTALL_PATH_ESCAPE	설치 대상이 허용된 스킬 폴더를 벗어납니다.
+skills.error	INSTALL_HASH_MISMATCH	내용이 확인된 상태와 달라 작업을 중지했습니다.
+skills.error	UNINSTALL_NOT_OURS	CFA4가 설치한 스킬이 아니므로 제거하지 않습니다.
+skills.error	SKILL_INSTALL_LEFT_BEHIND	변경되었거나 제거할 수 없어 설치된 사본이 남았습니다. 직접 확인하세요.
+skills.error	SKILL_STILL_INSTALLED	스킬이 아직 설치되어 있어 삭제할 수 없습니다. 먼저 설치 제거, 비활성화 또는 격리하세요.
+skills.install	Dry run: would install the skill {name} into {target} ({count} files, {bytes} bytes). Nothing was written.	시험 실행: 스킬 {name}을(를) {target}에 설치합니다(파일 {count}개, {bytes}바이트). 아무것도 기록하지 않았습니다.
+skills.install	Dry run: a skill already exists at {target}; it is replaced only on explicit request.	시험 실행: {target}에 이미 스킬이 있습니다. 명시적으로 요청할 때만 교체합니다.
+skills.install	Install the skill {name} into {target}?	스킬 {name}을(를) {target}에 설치할까요?
+skills.install	Installed the skill {name} into {target}.	스킬 {name}을(를) {target}에 설치했습니다.
+skills.install	Dry run: would remove the skill {name} from {target}. Nothing was written.	시험 실행: 스킬 {name}을(를) {target}에서 제거합니다. 아무것도 기록하지 않았습니다.
+skills.install	Remove the skill {name} from {target}?	스킬 {name}을(를) {target}에서 제거할까요?
+skills.install	Removed the skill {name} from {target}.	스킬 {name}을(를) {target}에서 제거했습니다.
+	Coverage	검사 범위
+	Exact name	정확한 이름
+	New executables	새 실행 파일
+	Origin	출처
+	Policy version	정책 버전
+	Quality gate	품질 게이트
+# CFA4-BUI-ADAPTATION-001 N2: number field menu (machine translation, not reviewed by a native speaker)
+	Edit Value	값 편집
+	Steps waiting for approval: {steps}	승인 대기 중인 단계: {steps}
+	Local AI Servers	로컬 AI 서버
+	Mark a server only if it runs its models on this computer. CFA4 cannot check this, and text you send to it goes there.	모델을 이 컴퓨터에서 실행하는 서버만 표시하세요. CFA4는 이를 확인할 수 없으며, 보낸 텍스트는 그 서버로 전달됩니다.
+	Models: {list}	모델: {list}
+	No local server found.	로컬 서버를 찾지 못했습니다.
+	Only an address on this computer is accepted, for example http://127.0.0.1:11434	이 컴퓨터의 주소만 사용할 수 있습니다. 예: http://127.0.0.1:11434
+	Runs on this computer	이 컴퓨터에서 실행됨
+	Search for Local Servers	로컬 서버 검색
+	Show Models	모델 보기
+	The program that talks to AI servers is not installed.	AI 서버와 통신하는 프로그램이 설치되어 있지 않습니다.
+	The request to the AI server failed.	AI 서버에 대한 요청이 실패했습니다.
+	The server asks for a key, which is not supported yet.	서버가 키를 요구하지만 아직 지원되지 않습니다.
+	The server does not answer.	서버가 응답하지 않습니다.
+	{model} (runs in a cloud)	{model} (클라우드에서 실행)
+	Smoothing	부드럽게
+	Taper in (px)	시작 가늘게 (px)
+	Taper out (px)	끝 가늘게 (px)
+	Pressure curve	필압 곡선
+	Symmetry centre X (%)	대칭 중심 X (%)
+	Symmetry centre Y (%)	대칭 중심 Y (%)
+	Mirror left to right	좌우 반전
+	Mirror top to bottom	상하 반전
+	Symmetry	대칭
+	Radial copies	방사형 복사본
+	Shift+drag draws a straight line.	Shift+드래그로 직선을 그립니다.
+	3D View…	3D 보기…
+	3D View	3D 보기
+	Project camera	프로젝트 카메라
+	Time (s):	시간(초):
+	Drag to rotate, scroll to zoom.	드래그하여 회전하고 스크롤하여 확대/축소합니다.
+	No geometry to draw	그릴 지오메트리가 없습니다
+	Shown without animation	애니메이션 없이 표시됨
+	The active animation is missing	활성 애니메이션이 없습니다
+	Too large for the preview	미리보기에는 너무 큽니다
+# CFA4-VFX-001 E5c: particle sprite and trail (machine translation, not reviewed by a native speaker)
+	Sprite Source	스프라이트 소스
+	Trail Length (seconds)	궤적 길이(초)
+# CFA4-BUI-ADAPTATION-001 C1: colour picker (machine translation, not reviewed by a native speaker)
+	Hue and saturation	색조와 채도
+	Before	이전
+	After	이후
+	The values are display (encoded) values.	값은 표시용(인코딩된) 값입니다.
+	Hex value	16진수 값
+	Recent colors	최근 색상
+	This file is already in the project.	이 파일은 이미 프로젝트에 있습니다.
+	Some scene objects refer to a removed asset.	일부 장면 개체가 제거된 에셋을 참조합니다.
+	Write Back Edits to Spreadsheet	편집 내용을 스프레드시트에 다시 쓰기
+	Write Back Edits to Spreadsheet…	편집 내용을 스프레드시트에 다시 쓰기…
+	Write Back Edits…	편집 내용 다시 쓰기…
+	Put the text you edited on the pages back into the credits' table, row by row	페이지에서 편집한 텍스트를 크레딧 표에 행별로 다시 넣습니다
+	Also write the spreadsheet file (one that is not CSV gets a new CSV beside it)	스프레드시트 파일에도 쓰기(CSV가 아닌 파일은 옆에 새 CSV가 생깁니다)
+	Your edits on the pages would change {n} rows of the credits' table. Untick what you do not want.	페이지의 편집 내용이 크레딧 표의 {n}개 행을 바꿉니다. 원하지 않는 것은 선택을 해제하세요.
+	None of your edits on the pages can be written back to the credits' table.	페이지의 편집 내용 중 크레딧 표에 다시 쓸 수 있는 것이 없습니다.
+	These edited layers stay on the pages only, because their text is not one cell of the sheet: {names}	이 편집된 레이어는 텍스트가 시트의 한 셀이 아니므로 페이지에만 남습니다: {names}
+	Writing back…	다시 쓰는 중…
+	Written back: {n} rows changed.	다시 썼습니다: {n}개 행이 바뀌었습니다.
+	Saved to {file}.	{file}에 저장했습니다.
+	Export Video…	비디오 내보내기…
+	Make a video of the credits with the editor's export settings; no project is kept	편집기의 내보내기 설정으로 크레딧 비디오를 만듭니다. 프로젝트는 남지 않습니다
+	Preparing the export…	내보내기 준비 중…
+	Gradient Stops	그라디언트 정지점
+	Gradient stops	그라디언트 정지점
+	Stop position	정지점 위치
+	Stop color	정지점 색상
+	Add stop	정지점 추가
+	Remove stop	정지점 제거
+# CFA4-VFX-001 E9: Bilateral Blur effect (machine translation, not reviewed by a native speaker)
+	Bilateral Blur	양방향 흐림
+# CFA4-VFX-001 E6b: parenting and null object (machine translation, not reviewed by a native speaker)
+	Parent to Top Clip	맨 위 클립을 부모로 지정
+	Clear Parent	부모 해제
+	Null Object	널 오브젝트
+	Set Parent	부모 설정
+	New Null Object	새 널 오브젝트
+	Open in Editor	편집기에서 열기
+	Place the credits in a new project in the CFA4 editor, with your edits	편집 내용과 함께 크레딧을 CFA4 편집기의 새 프로젝트에 배치합니다
+	Opening in the editor…	편집기에서 여는 중…
+	Edit in CFA4 Credits…	CFA4 크레딧에서 편집…
+	Opened in CFA4 Credits: {file}	CFA4 크레딧에서 열었습니다: {file}
+	CFA4 Credits could not be started.	CFA4 크레딧을 시작할 수 없습니다.
+	Zoom to Fit	보기에 맞추기
+	Lock this curve against dragging	이 곡선을 끌지 못하게 잠금
+	Hide this curve	이 곡선 숨기기
+	Show the other open curves here	열린 다른 곡선을 여기에 표시
+	DVD regions	DVD 지역
+	Tick the regions the disc may play in; all ticked plays everywhere	디스크를 재생할 수 있는 지역을 선택하세요. 모두 선택하면 어디서나 재생됩니다
+	Link offset (µs)	링크 오프셋 (µs)
+	The file could not be read.	파일을 읽을 수 없습니다.
+	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	암호화되지 않은 각 픽처 파일의 모든 프레임이 픽처 디스크립터의 크기와 12비트 3성분으로 완전히 디코딩됩니다(재생 점검, ISDCF-12)
+	Emitter Shape	방출기 모양
+	Emitter Width	방출기 너비
+	Emitter Height	방출기 높이
+	Point	점
+	Turbulence	난류
+	Turbulence Speed	난류 속도
+	Swirl	소용돌이
+	Compatibility Report…	호환성 보고서…
+	Save Compatibility Report	호환성 보고서 저장
+	The report could not be saved: {error}	보고서를 저장할 수 없습니다: {error}
+	Dedicated	외장
+	Integrated	내장
+	Display connected	디스플레이 연결됨
+	Video memory	비디오 메모리
+	Compute capability	연산 기능
+	Support level	지원 수준
+	T0: detected only	T0: 감지만 됨
+	T1: a driver starts on this device	T1: 이 장치에서 드라이버가 시작됨
+	Driver version	드라이버 버전
+	Shader precision	셰이더 정밀도
+	Hardware encoding	하드웨어 인코딩
+	Backends	백엔드
+	JSON files (*.json)	JSON 파일 (*.json)
+	GPU type	GPU 유형
+	needs an NVIDIA GPU on the proprietary driver	독점 드라이버를 사용하는 NVIDIA GPU가 필요함
+	needs another vendor's GPU	다른 제조사의 GPU가 필요함
+	needs a GPU with a VA-API driver	VA-API 드라이버가 있는 GPU가 필요함
+	Original status	원래 상태
+	Today	현재
+	Validity	유효성
+	Work without the network	네트워크 없이 작업
+	New run…	새 실행…
+	Record judgement	판정 기록
+	Folder with the clones	클론이 있는 폴더
+	Started	시작 시각
+	The audit could not run: {reason}	감사를 실행할 수 없습니다: {reason}
+	Expired	만료됨
+	Judgement	판정
+	Evidence file	증거 파일
+	Runs	실행 목록
+	Earlier audits	이전 감사
+	Audit	감사
+	Workflows	워크플로 목록
+	Workflow	워크플로
+	Current step	현재 단계
+	Attempt	시도
+	Depends on	의존 대상
+	Resources	리소스
+	Checkpoint	체크포인트
+	No workflows in this project.	이 프로젝트에는 워크플로가 없습니다.
+	Read only: running workflows cannot be changed from here yet.	읽기 전용: 실행 중인 워크플로는 아직 여기에서 변경할 수 없습니다.

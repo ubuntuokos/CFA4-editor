@@ -31,7 +31,6 @@ from PySide6.QtWidgets import (
     QListWidget,
     QPushButton,
     QScrollArea,
-    QSpinBox,
     QTableWidget,
     QTableWidgetItem,
     QTabWidget,
@@ -45,6 +44,7 @@ from ..i18n import N_, fmt, tr
 from ..timecode import TICKS_PER_SECOND
 from ..design import content_panels as CP
 from ..design import scale
+from ..interaction.spin import CalcSpinBox
 
 JOB_POLL_MS = 400
 FRAME_WIDTH = 640  # the engine's thumbnail limit
@@ -311,11 +311,11 @@ class QcDialog(QDialog):
         self.noise_rate.setObjectName("qc.noiseRate")
         self.noise_rate.addItem("48 kHz", 48_000)
         self.noise_rate.addItem("96 kHz", 96_000)
-        self.noise_channels = QSpinBox(noise)
+        self.noise_channels = CalcSpinBox(noise)
         self.noise_channels.setObjectName("qc.noiseChannels")
         self.noise_channels.setRange(1, 64)
         self.noise_channels.setValue(2)
-        self.noise_seconds = QSpinBox(noise)
+        self.noise_seconds = CalcSpinBox(noise)
         self.noise_seconds.setObjectName("qc.noiseSeconds")
         self.noise_seconds.setRange(1, 600)
         self.noise_seconds.setValue(20)

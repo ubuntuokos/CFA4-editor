@@ -49,7 +49,7 @@ def test_the_seeded_flows_are_valid_and_cover_every_status_and_structural_type(e
     with engine.connect() as conn:
         rows = conn.execute(text("SELECT code, definition, digest FROM backlot.workflow_definition WHERE state = 'active'")).all()
         statuses = {r[0] for r in conn.execute(text("SELECT code FROM backlot.status"))}
-    assert len(rows) == 10  # the production, the seven structural types, the task (migration 0006) and the story (0009)
+    assert len(rows) == 11  # the production, the seven structural types, the task (migration 0006), the story (0009) and the timesheet (0011)
     for code, raw, digest in rows:
         d = wd.parse(raw)
         assert set(d.states) <= statuses, code

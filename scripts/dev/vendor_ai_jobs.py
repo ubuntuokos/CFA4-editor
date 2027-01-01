@@ -36,18 +36,27 @@ SPATIAL_REV = "49b167b2e2827cad619d144187153e35f5a2d038"
 SPATIAL_OPS_REV = "971b8c6761d76e61a3644dc846fd7163f784dab7"
 # CFA4-AI_modules #690 (SMI-11)
 RECON_REV = "dc0f7125a71fc943454ff6222c3666725f9e3b9b"
+# CFA4-AI_modules #784 (AGUI-F5) is in this main commit
+PROVIDER_REV = "d1fb01cebffa645b861ed67c3d04af2758bd6f96"
 
 # Crates whose ledger also carries a SHA-256 per copied source file. The older snapshots keep the
 # Git blob SHA-1 ledger until they are re-pinned.
-SHA256_CRATES = {"cfa4-spatial", "cfa4-spatial-model", "cfa4-recon"}
+SHA256_CRATES = {"cfa4-spatial", "cfa4-spatial-model", "cfa4-recon", "cfa4-provider", "cfa4-provider-host", "cfa4-runtime-supervisor"}
+
+# CFA4-AI_modules #679 (AGENTIC-E2)
+PMEM_REV = "6f6abd51a7498bceb9bfb3f168b4c2e2dce892f2"
 
 # The pinned commit of each crate; a crate moves to a newer commit without touching the others.
 REVS = {
-    "cfa4-ai-runtime-api": AI_JOBS_REV,
+    "cfa4-ai-runtime-api": PROVIDER_REV,
     "cfa4-ai-jobs": AI_JOBS_REV,
     "cfa4-spatial-model": SPATIAL_REV,
     "cfa4-spatial": SPATIAL_OPS_REV,
     "cfa4-recon": RECON_REV,
+    "cfa4-runtime-supervisor": PROVIDER_REV,
+    "cfa4-provider": PROVIDER_REV,
+    "cfa4-provider-host": PROVIDER_REV,
+    "cfa4-pmem": PMEM_REV,
 }
 
 # name: (upstream crate directory, copied entries, path overrides of workspace dependencies)
@@ -87,9 +96,23 @@ CRATES = {
             "cfa4-time": {"path": "../../../crates/time"},
         },
     ),
+    "cfa4-runtime-supervisor": ("crates/runtime-supervisor", ["src", "README.md"], {}),
+    "cfa4-provider": ("crates/provider", ["src"], {}),
+    "cfa4-provider-host": (
+        "crates/provider-host",
+        ["src"],
+        {
+            "cfa4-provider": {"path": "../cfa4-provider"},
+            "cfa4-ai-runtime-api": {"path": "../cfa4-ai-runtime-api"},
+            "cfa4-runtime-supervisor": {"path": "../cfa4-runtime-supervisor"},
+            "cfa4-sandbox": {"path": "../../../crates/sandbox"},
+        },
+    ),
+    "cfa4-pmem": ("crates/pmem", ["src", "README.md"], {}),
 }
 
 AI_JOBS_USE = "Used only by cfa4-engine for the ApprovalPort adapter (CFA4-AI-JOBS-001 WP5, D-I)."
+PROVIDER_USE = "Used by cfa4-engine and cfa4-provider-host for the local AI servers (CFA4-AG-UI-INTEGRATION-001 F5)."
 # Which local paths replace workspace dependencies, and what uses the crate.
 NOTES = {
     "cfa4-ai-runtime-api": ("cfa4-ai-runtime-api and cfa4-audit", AI_JOBS_USE),
@@ -105,6 +128,13 @@ NOTES = {
     "cfa4-recon": (
         "cfa4-spatial-model and cfa4-time",
         "Used only by cfa4-engine for the reconstruction commands (CFA4-SPATIAL-MOTION-INTELLIGENCE-001 SMI-13).",
+    ),
+    "cfa4-runtime-supervisor": ("no workspace crate", PROVIDER_USE),
+    "cfa4-provider": ("no workspace crate", PROVIDER_USE),
+    "cfa4-provider-host": ("cfa4-provider, cfa4-ai-runtime-api, cfa4-runtime-supervisor and cfa4-sandbox", PROVIDER_USE),
+    "cfa4-pmem": (
+        "",
+        "Used only by cfa4-store for the project memory (CFA4-AGENTIC-INTELLIGENCE-001 E2).",
     ),
 }
 
@@ -139,7 +169,7 @@ def manifest(name: str, original: dict, workspace: dict) -> str:
     pkg["repository"] = URL
     pkg["publish"] = False
     lines = [f"# Vendored by scripts/dev/vendor_ai_jobs.py from {URL} @ {rev}.",
-             f"# Adapted: workspace fields resolved, {local} are local paths,",
+             f"# Adapted: workspace fields resolved, {local} are local paths," if local else "# Adapted: workspace fields resolved,",
              "# test targets and workspace lints dropped.", "[package]"]
     lines += [f"{k} = {toml_value(v)}" for k, v in pkg.items()]
     dep_ws = workspace["dependencies"]
@@ -196,7 +226,7 @@ def vendor(name: str, checkout: Path) -> None:
         "original_crate_manifest_blob_sha1": blob(original_bytes),
         "note": "Sources and README copied byte-for-byte from the pinned upstream commit by "
                 "scripts/dev/vendor_ai_jobs.py; Cargo.toml adapted (workspace fields resolved, "
-                f"{local} as local paths, no test targets). {use}",
+                + (f"{local} as local paths, " if local else "") + f"no test targets). {use}",
         "files": dict(sorted(files.items())),
     }
     if name in SHA256_CRATES:

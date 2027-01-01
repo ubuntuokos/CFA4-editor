@@ -26,12 +26,12 @@ from PySide6.QtWidgets import (
     QLineEdit,
     QListWidget,
     QPushButton,
-    QSpinBox,
     QVBoxLayout,
     QWidget,
 )
 
 from .i18n import fmt, tr
+from .interaction.spin import CalcSpinBox
 
 FILTER = "SRT, WebVTT, JSON (*.srt *.vtt *.webvtt *.json)"
 TEXT_SUFFIXES = (".srt", ".vtt", ".webvtt")
@@ -59,7 +59,7 @@ class ExternalImportDialog(QDialog):
         self.browse.clicked.connect(self.choose_file)
         row.addWidget(self.browse)
         form.addRow(tr("File:"), row)
-        self.item = QSpinBox()
+        self.item = CalcSpinBox()
         self.item.setObjectName("externalImport.item")
         self.item.setRange(0, 2_000_000_000)
         self.item.setSpecialValueText(tr("None"))

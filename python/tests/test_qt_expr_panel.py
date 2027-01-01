@@ -167,7 +167,7 @@ def test_remove_run_and_failure_message(app: Any, win: FakeWindow) -> None:
 
 
 def test_there_is_no_approve_control(app: Any, win: FakeWindow) -> None:
-    """R5.12 / ADR 0017: the panel never sends expr.approve or expr.revoke and has no button for them."""
+    """R5.12 / ADR 0026: the panel never sends expr.approve or expr.revoke and has no button for them."""
     d = open_expr(win)
     d.new_expression()
     d.run_save()

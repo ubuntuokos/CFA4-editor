@@ -341,6 +341,21 @@ pub fn gradient(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
     });
 }
 
+/// Fill (CFA4-VFX-001 E9): the layer's colour moves towards one colour by `opacity` times the
+/// colour's own alpha; the layer's alpha is unchanged. Mixed in display encoding, like Tint.
+pub fn fill(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
+    let finite = |v: f32, fallback: f32| if v.is_finite() { v } else { fallback };
+    let c = cv(e, "color", cx).map(|v| finite(v, 0.0).clamp(0.0, 1.0));
+    let amount = (finite(fv(e, "opacity", cx), 0.0) / 100.0).clamp(0.0, 1.0) * c[3];
+    if amount <= 0.0 {
+        return;
+    }
+    img.map_rgb(|p, _, _| {
+        let s = enc(p);
+        dec(lerp3(s, [c[0], c[1], c[2]], amount))
+    });
+}
+
 /// Block Dissolve (Legacy): random blocks disappear as Transition Completion rises.
 pub fn block_dissolve(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
     let c = fv(e, "completion", cx) / 100.0;
@@ -457,8 +472,11 @@ const MAX_PARTICLE_WORK: f64 = 4.0e7;
 /// `i / rate` seconds into the clip and flies on a seeded path under gravity, wind and air resistance until its
 /// lifetime ends, so every frame is a pure function of time. Size and colour follow a start→end curve
 /// (the defaults keep both constant, as before), and the shape is a soft sprite or a one-pixel point.
+/// An optional floor, placed as a share of the frame height, makes the particles bounce (E5b).
+/// A video track can be the sprite, and each particle can leave a fading trail (E5c). A sprite track
+/// the sequence does not have draws magenta squares, so the mistake is seen and not exported quietly.
 pub fn particles(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
-    use cfa4_motion::{ParticleEmitter, ParticleShape};
+    use cfa4_motion::{ParticleArea, ParticleEmitter, ParticleFloor, ParticleShape};
     let finite = |v: f32, lo: f32, hi: f32, def: f32| if v.is_finite() { v.clamp(lo, hi) } else { def };
     let k = if cx.px_scale.is_finite() && cx.px_scale > 0.0 { cx.px_scale } else { 1.0 } as f64;
     let emitter = pv(e, "emitter", cx, img);
@@ -468,6 +486,14 @@ pub fn particles(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
     let end_mix = finite(fv(e, "size_end", cx), 0.0, 400.0, 100.0) as f64 / 100.0;
     let em = ParticleEmitter {
         origin: Vec2::new(emitter.x.clamp(-1.0e6, 1.0e6), emitter.y.clamp(-1.0e6, 1.0e6)),
+        area: match chv(e, "area") {
+            1 => ParticleArea::Line,
+            2 => ParticleArea::Circle,
+            3 => ParticleArea::Box,
+            _ => ParticleArea::Point,
+        },
+        area_width: finite(fv(e, "area_width", cx), 0.0, 5000.0, 100.0) as f64 * k,
+        area_height: finite(fv(e, "area_height", cx), 0.0, 5000.0, 100.0) as f64 * k,
         rate: finite(fv(e, "rate", cx), 0.0, 500.0, 0.0) as f64,
         life: finite(fv(e, "life", cx), 0.05, 10.0, 2.0) as f64,
         direction_deg: finite(fv(e, "direction", cx), -1.0e6, 1.0e6, 0.0) as f64,
@@ -476,12 +502,26 @@ pub fn particles(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
         speed_random: finite(fv(e, "speed_random", cx), 0.0, 100.0, 30.0) as f64 / 100.0,
         gravity: Vec2::new(finite(fv(e, "wind", cx), -5000.0, 5000.0, 0.0) as f64 * k, finite(fv(e, "gravity", cx), -5000.0, 5000.0, 200.0) as f64 * k),
         drag: finite(fv(e, "drag", cx), 0.0, 20.0, 0.0) as f64,
+        turbulence: finite(fv(e, "turbulence", cx), 0.0, 500.0, 0.0) as f64 * k,
+        turbulence_speed: finite(fv(e, "turbulence_speed", cx), 0.0, 100.0, 1.0) as f64,
+        swirl_deg: finite(fv(e, "swirl", cx), -3600.0, 3600.0, 0.0) as f64,
+        // the floor height is a share of the frame, so it does not depend on the render resolution
+        floor: bv(e, "floor").then(|| ParticleFloor {
+            y: finite(fv(e, "floor_height", cx), 0.0, 100.0, 90.0) as f64 / 100.0 * img.h as f64,
+            bounce: finite(fv(e, "bounce", cx), 0.0, 100.0, 50.0) as f64 / 100.0,
+            friction: finite(fv(e, "friction", cx), 0.0, 100.0, 20.0) as f64 / 100.0,
+        }),
         size_start: size,
         size_end: size * end_mix,
         color_start: color,
         color_end: if bv(e, "use_end_color") { unit(cv(e, "color_end", cx)) } else { color },
         fade: bv(e, "fade"),
-        shape: if chv(e, "shape") == 1 { ParticleShape::Point } else { ParticleShape::Sprite },
+        shape: match chv(e, "shape") {
+            1 => ParticleShape::Point,
+            2 => ParticleShape::Square,
+            3 => ParticleShape::Star,
+            _ => ParticleShape::Sprite,
+        },
         seed: finite(fv(e, "seed", cx), 0.0, 1.0e6, 0.0) as u64,
     };
     if !bv(e, "composite") {
@@ -493,33 +533,165 @@ pub fn particles(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
     }
     // the newest particles first, within the frame's budget
     let widest = (em.size_start.max(em.size_end) / 2.0).max(0.5);
-    let area = ((2.0 * widest + 2.0) * (2.0 * widest + 2.0)).max(1.0);
+    let trail = finite(fv(e, "trail", cx), 0.0, 2.0, 0.0) as f64;
+    let stamps = if trail > 0.0 { 1.0 + f64::from(TRAIL_STEPS) } else { 1.0 };
+    let area = ((2.0 * widest + 2.0) * (2.0 * widest + 2.0)).max(1.0) * stamps;
+    let source = chv(e, "sprite_source") as usize;
+    let track = if source == 0 { None } else { cx.env.and_then(|env| env.track(source - 1)) };
+    let missing = source != 0 && track.is_none();
+    // the track has no picture now: nothing to draw, as with any empty source
+    let sprite = match &track {
+        Some(t) => match Sprite::from(t, 2.0 * widest) {
+            Some(s) => Some(s),
+            None => return,
+        },
+        None => None,
+    };
     let budget = (MAX_PARTICLE_WORK / area).clamp(1.0, cfa4_motion::limits::MAX_PARTICLES as f64) as usize;
     let Ok(live) = em.particles_at(cfa4_time::Tick::from_seconds_f64(t), budget) else { return };
-    let (w, h) = (img.w, img.h);
     for p in live {
         let [r, g, b, alpha] = p.color;
         let color = lin([r, g, b, 1.0]);
         let radius = p.radius as f32;
-        let (cx_, cy_) = (p.pos.x as f32, p.pos.y as f32);
-        let x0 = (cx_ - radius - 1.0).floor().max(0.0) as usize;
-        let x1 = ((cx_ + radius + 1.0).ceil().max(0.0) as usize).min(w);
-        let y0 = (cy_ - radius - 1.0).floor().max(0.0) as usize;
-        let y1 = ((cy_ + radius + 1.0).ceil().max(0.0) as usize).min(h);
-        for py in y0..y1 {
-            for px in x0..x1 {
-                let d = ((px as f32 + 0.5 - cx_).powi(2) + (py as f32 + 0.5 - cy_).powi(2)).sqrt();
-                // soft round dot: solid core, one-pixel antialiased rim
-                let cover = (radius + 0.5 - d).clamp(0.0, 1.0) * alpha;
-                if cover <= 0.0 {
-                    continue;
+        let mut stamp = |at: Vec2, radius: f32, alpha: f32| {
+            let c = (at.x as f32, at.y as f32);
+            match &sprite {
+                Some(s) => s.stamp(img, c, radius, alpha),
+                None if missing => square(img, c, radius, alpha),
+                None => dot(img, c, radius, color, alpha, em.shape),
+            }
+        };
+        if trail > 0.0 {
+            // oldest first, so the head lies on top
+            for step in (1..=TRAIL_STEPS).rev() {
+                let back = f64::from(step) / f64::from(TRAIL_STEPS);
+                if let Some(at) = em.position_at(p.index, p.age - trail * back) {
+                    let keep = 1.0 - back as f32 * f32::from(TRAIL_STEPS as u8) / f32::from(TRAIL_STEPS as u8 + 1);
+                    stamp(at, (radius * keep).max(0.5), alpha * keep);
                 }
-                let Some(q) = img.px.get_mut((py * w + px) * 4..(py * w + px) * 4 + 4) else { continue };
-                let keep = 1.0 - cover;
-                q[0] = color[0] * cover + q[0] * keep;
-                q[1] = color[1] * cover + q[1] * keep;
-                q[2] = color[2] * cover + q[2] * keep;
-                q[3] = cover + q[3] * keep;
+            }
+        }
+        stamp(p.pos, radius, alpha);
+    }
+}
+
+/// Points drawn behind a particle that has a trail.
+const TRAIL_STEPS: u32 = 8;
+/// Largest side of the shrunk sprite picture, pixels.
+const MAX_SPRITE: f64 = 512.0;
+
+/// The pixels of `img` a stamp centred at `c` with half sides `(hx, hy)` can touch.
+fn reach(img: &Image, c: (f32, f32), hx: f32, hy: f32) -> (std::ops::Range<usize>, std::ops::Range<usize>) {
+    let span = |mid: f32, half: f32, len: usize| {
+        let a = (mid - half - 1.0).floor().max(0.0) as usize;
+        let b = ((mid + half + 1.0).ceil().max(0.0) as usize).min(len);
+        a.min(b)..b
+    };
+    (span(c.0, hx, img.w), span(c.1, hy, img.h))
+}
+
+/// `src` (premultiplied) times `opacity` over pixel `(x, y)`.
+fn paint(img: &mut Image, x: usize, y: usize, src: [f32; 4], opacity: f32) {
+    let i = (y * img.w + x) * 4;
+    let Some(q) = img.px.get_mut(i..i + 4) else { return };
+    let keep = 1.0 - src[3] * opacity;
+    for (d, s) in q.iter_mut().zip(src) {
+        *d = s * opacity + *d * keep;
+    }
+}
+
+/// A soft round dot: solid core, one-pixel antialiased rim.
+fn dot(img: &mut Image, c: (f32, f32), radius: f32, color: [f32; 3], alpha: f32, shape: cfa4_motion::ParticleShape) {
+    use cfa4_motion::ParticleShape;
+    let (xs, ys) = reach(img, c, radius, radius);
+    for y in ys {
+        for x in xs.clone() {
+            let (dx, dy) = (x as f32 + 0.5 - c.0, y as f32 + 0.5 - c.1);
+            // how far inside the outline the pixel centre is (negative = outside)
+            let inside = match shape {
+                ParticleShape::Square => radius - dx.abs().max(dy.abs()),
+                // five points: the outline radius swings between 0.45 and 1.0 of the size
+                ParticleShape::Star => radius * (0.45 + 0.55 * (2.5 * dy.atan2(dx)).cos().abs()) - dx.hypot(dy),
+                _ => radius - dx.hypot(dy),
+            };
+            let cover = (inside + 0.5).clamp(0.0, 1.0) * alpha;
+            if cover > 0.0 {
+                paint(img, x, y, [color[0], color[1], color[2], 1.0], cover);
+            }
+        }
+    }
+}
+
+/// The marker of a missing sprite source.
+fn square(img: &mut Image, c: (f32, f32), radius: f32, alpha: f32) {
+    let (xs, ys) = reach(img, c, radius, radius);
+    for y in ys {
+        for x in xs.clone() {
+            if (x as f32 + 0.5 - c.0).abs() <= radius && (y as f32 + 0.5 - c.1).abs() <= radius {
+                paint(img, x, y, [1.0, 0.0, 1.0, 1.0], alpha);
+            }
+        }
+    }
+}
+
+/// The visible part of the source track's frame, box-filtered down to the largest particle size so
+/// that small particles do not alias.
+struct Sprite {
+    picture: Image,
+}
+
+impl Sprite {
+    /// `None` when the frame is fully transparent.
+    fn from(frame: &Image, diameter: f64) -> Option<Self> {
+        let (mut x0, mut y0, mut x1, mut y1) = (frame.w, frame.h, 0, 0);
+        for (i, p) in frame.px.chunks_exact(4).enumerate() {
+            if p[3] > 1.0e-3 {
+                let (x, y) = (i % frame.w.max(1), i / frame.w.max(1));
+                (x0, y0, x1, y1) = (x0.min(x), y0.min(y), x1.max(x + 1), y1.max(y + 1));
+            }
+        }
+        if x1 <= x0 || y1 <= y0 {
+            return None;
+        }
+        let (bw, bh) = (x1 - x0, y1 - y0);
+        let target = diameter.ceil().clamp(1.0, MAX_SPRITE).min(bw.max(bh) as f64);
+        let k = target / bw.max(bh) as f64;
+        let (w, h) = (((bw as f64 * k).round() as usize).clamp(1, bw), ((bh as f64 * k).round() as usize).clamp(1, bh));
+        let mut picture = Image::new(w, h);
+        for y in 0..h {
+            let (sy0, sy1) = (y0 + y * bh / h, y0 + (y + 1) * bh / h);
+            for x in 0..w {
+                let (sx0, sx1) = (x0 + x * bw / w, x0 + (x + 1) * bw / w);
+                let mut sum = [0.0f32; 4];
+                for sy in sy0..sy1 {
+                    for sx in sx0..sx1 {
+                        let p = frame.get(sx, sy);
+                        for (s, v) in sum.iter_mut().zip(p) {
+                            *s += if v.is_finite() { v } else { 0.0 };
+                        }
+                    }
+                }
+                let n = ((sy1 - sy0) * (sx1 - sx0)).max(1) as f32;
+                if let Some(q) = picture.px.get_mut((y * w + x) * 4..(y * w + x) * 4 + 4) {
+                    q.copy_from_slice(&sum.map(|s| s / n));
+                }
+            }
+        }
+        Some(Self { picture })
+    }
+
+    /// Draw it centred at `c`, its longer side `2 * radius`.
+    fn stamp(&self, img: &mut Image, c: (f32, f32), radius: f32, alpha: f32) {
+        let (pw, ph) = (self.picture.w as f32, self.picture.h as f32);
+        let k = 2.0 * radius / pw.max(ph);
+        let (hx, hy) = (pw * k / 2.0, ph * k / 2.0);
+        let (xs, ys) = reach(img, c, hx, hy);
+        for y in ys {
+            for x in xs.clone() {
+                let (u, v) = ((x as f32 + 0.5 - c.0 + hx) / k, (y as f32 + 0.5 - c.1 + hy) / k);
+                if u >= 0.0 && u < pw && v >= 0.0 && v < ph {
+                    paint(img, x, y, self.picture.sample_bilinear(u, v), alpha);
+                }
             }
         }
     }

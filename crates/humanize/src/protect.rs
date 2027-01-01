@@ -390,4 +390,28 @@ mod tests {
             let _ = verify(text, nasty, &[]);
         }
     }
+
+    /// Fuzz (T-02): random mixes of the pieces the extractor treats specially. Nothing panics,
+    /// every span's text comes from the input, and a text always passes against itself.
+    #[test]
+    fn random_input_is_extracted_and_passes_against_itself() {
+        const PIECES: &[&str] = &[
+            "1", "000", "50", "%", "-", "+", ".", ",", ":", " ", " ", "\n", "€", "$", "°C", "km", "„", "”", "»", "«", "\"", "[", "]", "(", ")", "www.",
+            "http://", "@", "Anna", "Ő", "é", "😀", "és", "–", "…", "\u{a0}", "\u{202f}",
+        ];
+        // a fixed xorshift sequence, so a failure can be reproduced
+        let mut state = 0x9E37_79B9_7F4A_7C15_u64;
+        let mut next = move |n: usize| {
+            state ^= state << 13;
+            state ^= state >> 7;
+            state ^= state << 17;
+            usize::try_from(state % n.max(1) as u64).unwrap_or(0)
+        };
+        for _ in 0..3000 {
+            let text: String = (0..next(40)).filter_map(|_| PIECES.get(next(PIECES.len())).copied()).collect();
+            let found = extract_protected(&text, &["Anna".to_string()]);
+            assert!(found.is_ok(), "{text:?}");
+            assert!(verify(&text, &text, &[]).is_ok(), "{text:?} does not pass against itself");
+        }
+    }
 }

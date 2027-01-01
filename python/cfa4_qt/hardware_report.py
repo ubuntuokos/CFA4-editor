@@ -153,6 +153,72 @@ class AiUse:
                      _str(raw.get("reason")), display if isinstance(display, bool) else None)
 
 
+def ai_compute(raw: Any) -> dict[str, str]:
+    """``aiRuntime.devices``: the NVIDIA compute capability the AI service reads, by PCI address."""
+    found: dict[str, str] = {}
+    devices = _obj(raw).get("devices")
+    for d in devices if isinstance(devices, list) else []:
+        pci = _obj(_obj(d).get("topology")).get("pci_bus_id")
+        sm = _obj(_obj(_obj(_obj(d).get("compute")).get("architecture")).get("NvidiaSm"))
+        major, minor = sm.get("major"), sm.get("minor")
+        if isinstance(pci, str) and isinstance(major, int) and isinstance(minor, int):
+            found[pci] = f"{major}.{minor}"
+    return found
+
+
+def _count(value: Any) -> int | None:
+    return value if isinstance(value, int) and not isinstance(value, bool) and value >= 0 else None
+
+
+def _flag(value: Any) -> bool | None:
+    return value if isinstance(value, bool) else None
+
+
+def _codec_lines(codecs: Any) -> tuple[str, ...]:
+    """``{"nvdec": {"h264": true, …}}`` as ``NVDEC: h264, hevc``."""
+    lines = []
+    for backend, answers in sorted(_obj(codecs).items()):
+        on = [name for name, supported in _obj(answers).items() if supported is True]
+        lines.append(f"{str(backend).upper()}: {', '.join(on) or '—'}")
+    return tuple(lines)
+
+
+@dataclass(frozen=True)
+class Capability:
+    """``capability`` of one GPU in ``hardware.inventory``; None and "" are what no driver reports."""
+
+    tier: str = ""
+    driver_version: str = ""
+    integrated: bool | None = None
+    vram_total: int | None = None
+    vram_free: int | None = None
+    compute: str = ""
+    display: bool | None = None
+    vulkan: str = ""
+    fp16: bool | None = None
+    fp64: bool | None = None
+    decode: tuple[str, ...] = ()
+    encode: tuple[str, ...] = ()
+    backends: tuple[tuple[str, bool, str], ...] = ()
+
+    @staticmethod
+    def parse(device: Any) -> Capability | None:
+        device = _obj(device)
+        raw = device.get("capability")
+        if not isinstance(raw, dict):
+            return None
+        precision = _obj(raw.get("precision"))
+        codecs = _obj(raw.get("codecs"))
+        backends = tuple(
+            (b["backend"], b.get("usable") is True, _str(b.get("reason")))
+            for b in device.get("backends") or [] if isinstance(b, dict) and isinstance(b.get("backend"), str)
+        )
+        return Capability(_str(raw.get("supportTier")), _str(raw.get("driverVersion")), _flag(raw.get("integrated")),
+                          _count(device.get("vramBytes")), _count(raw.get("vramFreeBytes")), _str(device.get("computeCapability")),
+                          _flag(device.get("drivesDisplay")), _str(_obj(raw.get("vulkan")).get("name")), _flag(precision.get("fp16")),
+                          _flag(precision.get("fp64")), _codec_lines(codecs.get("decode")), _codec_lines(codecs.get("encode")), backends)
+
+
 @dataclass(frozen=True)
 class Device:
     kind: str
@@ -164,6 +230,7 @@ class Device:
     name: str = ""
     gpu_unlock: GpuUnlock | None = None  # NVIDIA GPUs of an engine with the datasheet (CFA4-SETTINGS-HW-007)
     ai_use: AiUse | None = None  # GPUs of an engine with the per-card AI switch
+    capability: Capability | None = None  # GPUs of an engine with the capability report
 
     @property
     def pci_id(self) -> str:
@@ -313,7 +380,7 @@ class Hardware:
         devices = tuple(
             Device(_str(d.get("kind"), "gpu"), _str(d.get("vendor"), "other"), _ident(d.get("pci_vendor")),
                    _ident(d.get("pci_device")), _str(d.get("driver")), _str(d.get("node")), _str(d.get("name")),
-                   GpuUnlock.parse(d.get("gpuUnlock")), AiUse.parse(d))
+                   GpuUnlock.parse(d.get("gpuUnlock")), AiUse.parse(d), Capability.parse(d))
             for d in inv.get("devices") or [] if isinstance(d, dict)
         )
         plans = []

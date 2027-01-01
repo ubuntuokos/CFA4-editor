@@ -7090,6 +7090,21 @@ export.summary	Low	低
 	Manual setup. CFA4 runs none of these commands.	手動設定。CFA4 不會執行其中任何指令。
 	Install preview (not run)	安裝預覽（不會執行）
 	Undo preview (not run)	還原預覽（不會執行）
+	Ticked attributes are removed.	勾選的屬性會被移除。
+	Three-Way Color Corrector	三向色彩校正器
+	Tonal Range	色調範圍
+	Shadow Hue	陰影：色相
+	Shadow Balance	陰影：平衡
+	Shadow Level	陰影：位準
+	Shadow Softness	陰影：柔和度
+	Midtone Hue	中間調：色相
+	Midtone Balance	中間調：平衡
+	Midtone Level	中間調：位準
+	Highlight Hue	亮部：色相
+	Highlight Balance	亮部：平衡
+	Highlight Level	亮部：位準
+	Highlight Softness	亮部：柔和度
+	Maintain Audio Pitch	維持音訊音高
 	Humanoid profile	人形設定檔
 	Profile:	設定檔：
 	Technical animation check, not a medical or biomechanical assessment.	這是動畫技術檢查，並非醫學或生物力學評估。
@@ -7282,6 +7297,12 @@ export.summary	Low	低
 	Render Audio…	算繪音訊…
 	Export PDF…	匯出 PDF…
 	Instrument files	樂器檔案
+	Find Plugins	尋找外掛程式
+	Load Preset…	載入預設…
+	Looking for plugins…	正在尋找外掛程式…
+	No instrument plugin found.	找不到樂器外掛程式。
+	Choose a plugin…	選擇外掛程式…
+	Preset files	預設檔案
 	PDF saved: {path}	PDF 已儲存：{path}
 	Could not write the PDF file.	無法寫入 PDF 檔案。
 	Time (s)	時間（秒）
@@ -7468,3 +7489,260 @@ export.summary	Low	低
 	There are no character voice profiles	沒有角色聲音設定檔
 	Audio and picture offset needs a person to review it	聲畫偏移需要由人檢視
 	Explanation	說明
+
+# CFA4-THREEJS-PLAN-001 G2: scene3d command labels
+	3D Scene Snapshot	3D 場景快照
+	Evaluate 3D Scene	評估 3D 場景
+	Set Virtual Camera	設定虛擬攝影機
+	Remove Virtual Camera	移除虛擬攝影機
+	Set 3D Light	設定 3D 燈光
+	Remove 3D Light	移除 3D 燈光
+	Set 3D Scene Node	設定 3D 場景節點
+	Remove 3D Scene Node	移除 3D 場景節點
+	Add 3D Animation Track	新增 3D 動畫軌道
+	Set 3D Keyframe	設定 3D 關鍵影格
+	Remove 3D Keyframe	移除 3D 關鍵影格
+	Set 3D Viewport State	設定 3D 視埠狀態
+	Set 3D Selection	設定 3D 選取
+# CFA4-VFX-001 E5b: particle floor collision (machine translation, not reviewed by a native speaker)
+	Collide with Floor	與地面碰撞
+	Floor Position	地面位置
+	Bounciness	彈性
+	Friction	摩擦
+	This camera has no permanent identifier; its device number can change.	此攝影機沒有固定識別碼；其裝置編號可能會變更。
+# CFA4-VFX-001 E9: Minimax effect (machine translation, not reviewed by a native speaker)
+	Minimax	極值濾鏡
+	Minimum then Maximum	先最小後最大
+	Maximum then Minimum	先最大後最小
+	Color and Alpha	顏色和 Alpha
+	Picture (lip sync)	畫面（對嘴同步）
+	Lip sync is not available yet	對嘴同步尚無法使用
+	AI service: compute capability {version}	AI 服務：運算能力 {version}
+	Activate Skill	啟用技能
+	Deactivate Skill	停用技能
+	Delete Skill	刪除技能
+	Evaluate Skill Gate	評估技能品質關卡
+	Import Skill…	匯入技能…
+	Install Skill into Harness	將技能安裝到 harness
+	Uninstall Skill from Harness	從 harness 解除安裝技能
+	List Skills	列出技能
+	Quarantine Skill	隔離技能
+	Release Skill from Quarantine	解除技能隔離
+	Scan Skill for Security Issues	掃描技能的安全問題
+	Skill Report	技能報告
+	Skill State	技能狀態
+	Validate Skill	驗證技能
+	Quarantined	已隔離
+skills.error	AUDIT_UNAVAILABLE	審計日誌不可寫，因此無法執行該操作。
+skills.error	SCANNER_MISSING	未安裝安全掃描器；未執行掃描。
+skills.error	SKILLQA_BAD_ARGUMENTS	引數無效。
+skills.error	SKILLQA_INTERNAL	技能檢查發生內部錯誤。
+skills.error	SKILLQA_OUTPUT_INVALID	技能檢查的輸出無效，不予接受。
+skills.error	SKILLQA_POLICY_INVALID	質量關卡的規則檔案無效。
+skills.error	SKILLQA_REVIEW_INVALID	審查證書無效。
+skills.error	SKILLQA_TIMEOUT	技能檢查超時。
+skills.error	SKILL_AMBIGUOUS_ID	該識別符號匹配多個技能；請提供更多字元。
+skills.error	SKILL_BAD_TRANSITION	當前狀態下不允許此操作。
+skills.error	SKILL_BLOCKED	質量關卡已阻止該技能；無法啟用。
+skills.error	SKILL_CONFIRM_REQUIRED	此操作需要明確確認。
+skills.error	SKILL_INVALID_ARCHIVE	技能包無效或無法讀取。
+skills.error	SKILL_IO_ERROR	管理技能時檔案操作失敗。
+skills.error	SKILL_LIMIT_EXCEEDED	技能超出允許的大小或檔案數量限制。
+skills.error	SKILL_NOT_FOUND	未找到技能。
+skills.error	SKILL_PATH_ESCAPE	技能將離開其自身目錄（禁止的路徑或符號連結）。
+skills.error	SKILL_UNKNOWN_ID	登錄檔中沒有此識別符號的技能。
+	Files	檔案
+	Validated	已驗證
+	Reviewed	已審閱
+	Review queue	待審閱佇列
+	Released	已解除隔離
+	Skill Manager	技能管理員
+	Import File…	匯入檔案…
+	Import Folder…	匯入資料夾…
+	Finding	發現項目
+	Harness	執行框架
+	Uninstall…	解除安裝…
+	Installs	安裝位置
+	Scan	掃描
+	Evaluate gate	評估品質關卡
+	Deactivate	停用
+	Quarantine…	隔離…
+	Activate…	啟用…
+	Release…	解除隔離…
+	Release this skill from quarantine?	要將此技能解除隔離嗎？
+	Delete this skill and its reports? This cannot be undone.	要刪除此技能及其報告嗎？此操作無法復原。
+	Working…	處理中…
+	No skills. Import a skill file or folder.	沒有技能。請匯入技能檔案或資料夾。
+	The report shows the skill as it was when the report was made; evaluating the gate makes a new one.	報告顯示產生報告時的技能狀態；評估關卡會產生新報告。
+	Changes since the previous version:	與上一版本的差異：
+	Allowed tools	允許的工具
+	Reason for quarantine:	隔離原因：
+	The gate did not pass. Give the reason for overriding it:	未通過關卡。請輸入覆寫原因：
+	Activate this skill?	要啟用此技能嗎？
+	User folder	使用者資料夾
+	Project folder	專案資料夾
+	Install for Claude Code into:	為 Claude Code 安裝到：
+	Skill Manager…	技能管理員…
+skills.error	INSTALL_NOT_APPROVED	此技能未通過品質關卡，無法安裝。
+skills.error	INSTALL_TARGET_UNSUPPORTED	此執行框架沒有經過測試的安裝路徑；僅支援 Claude Code 的技能資料夾。
+skills.error	INSTALL_EXISTS	已安裝同名技能；僅在明確要求時覆寫。
+skills.error	INSTALL_PATH_ESCAPE	安裝目標會超出允許的技能資料夾。
+skills.error	INSTALL_HASH_MISMATCH	內容與已檢查的狀態不同，操作已停止。
+skills.error	UNINSTALL_NOT_OURS	此技能並非由 CFA4 安裝，因此不會移除。
+skills.error	SKILL_INSTALL_LEFT_BEHIND	已安裝的副本被保留，因為已遭修改或無法移除。請手動檢查。
+skills.error	SKILL_STILL_INSTALLED	此技能仍在安裝中，無法刪除。請先解除安裝、停用或隔離。
+skills.install	Dry run: would install the skill {name} into {target} ({count} files, {bytes} bytes). Nothing was written.	試執行：技能 {name} 將安裝到 {target}（{count} 個檔案，{bytes} 位元組）。未寫入任何內容。
+skills.install	Dry run: a skill already exists at {target}; it is replaced only on explicit request.	試執行：{target} 已有技能；僅在明確要求時取代。
+skills.install	Install the skill {name} into {target}?	要將技能 {name} 安裝到 {target} 嗎？
+skills.install	Installed the skill {name} into {target}.	已將技能 {name} 安裝到 {target}。
+skills.install	Dry run: would remove the skill {name} from {target}. Nothing was written.	試執行：將從 {target} 移除技能 {name}。未寫入任何內容。
+skills.install	Remove the skill {name} from {target}?	要從 {target} 移除技能 {name} 嗎？
+skills.install	Removed the skill {name} from {target}.	已從 {target} 移除技能 {name}。
+	Coverage	涵蓋範圍
+	Exact name	精確名稱
+	New executables	新增的可執行檔
+	Origin	來源
+	Policy version	政策版本
+	Quality gate	品質關卡
+# CFA4-BUI-ADAPTATION-001 N2: number field menu (machine translation, not reviewed by a native speaker)
+	Edit Value	編輯數值
+	Steps waiting for approval: {steps}	等待核准的步驟：{steps}
+	Local AI Servers	本機 AI 伺服器
+	Mark a server only if it runs its models on this computer. CFA4 cannot check this, and text you send to it goes there.	只有當伺服器在本機執行其模型時才勾選。CFA4 無法查證這一點，您傳送給它的文字會送到該伺服器。
+	Models: {list}	模型：{list}
+	No local server found.	找不到本機伺服器。
+	Only an address on this computer is accepted, for example http://127.0.0.1:11434	只接受本機位址，例如 http://127.0.0.1:11434
+	Runs on this computer	在本機執行
+	Search for Local Servers	搜尋本機伺服器
+	Show Models	顯示模型
+	The program that talks to AI servers is not installed.	未安裝與 AI 伺服器通訊的程式。
+	The request to the AI server failed.	傳送給 AI 伺服器的要求失敗。
+	The server asks for a key, which is not supported yet.	伺服器要求金鑰，目前尚不支援。
+	The server does not answer.	伺服器沒有回應。
+	{model} (runs in a cloud)	{model}（在雲端執行）
+	Smoothing	平滑
+	Taper in (px)	起筆漸細 (px)
+	Taper out (px)	收筆漸細 (px)
+	Pressure curve	壓力曲線
+	Symmetry centre X (%)	對稱中心 X (%)
+	Symmetry centre Y (%)	對稱中心 Y (%)
+	Mirror left to right	左右鏡像
+	Mirror top to bottom	上下鏡像
+	Symmetry	對稱
+	Radial copies	放射狀複本
+	Shift+drag draws a straight line.	按住 Shift 拖曳可畫直線。
+	3D View…	3D 檢視…
+	3D View	3D 檢視
+	Project camera	專案攝影機
+	Time (s):	時間（秒）：
+	Drag to rotate, scroll to zoom.	拖曳旋轉，捲動縮放。
+	No geometry to draw	沒有可繪製的幾何體
+	Shown without animation	顯示時不含動畫
+	The active animation is missing	缺少目前的動畫
+	Too large for the preview	對預覽而言過大
+# CFA4-VFX-001 E5c: particle sprite and trail (machine translation, not reviewed by a native speaker)
+	Sprite Source	精靈圖來源
+	Trail Length (seconds)	拖尾長度（秒）
+# CFA4-BUI-ADAPTATION-001 C1: colour picker (machine translation, not reviewed by a native speaker)
+	Hue and saturation	色相與飽和度
+	Before	之前
+	After	之後
+	The values are display (encoded) values.	這些值是顯示（編碼）值。
+	Hex value	十六進位值
+	Recent colors	最近使用的色彩
+	This file is already in the project.	此檔案已在專案中。
+	Some scene objects refer to a removed asset.	部分場景物件參照了已移除的素材。
+	Write Back Edits to Spreadsheet	將編輯寫回試算表
+	Write Back Edits to Spreadsheet…	將編輯寫回試算表…
+	Write Back Edits…	寫回編輯…
+	Put the text you edited on the pages back into the credits' table, row by row	把你在頁面上編輯的文字逐列寫回字幕表格
+	Also write the spreadsheet file (one that is not CSV gets a new CSV beside it)	同時寫入試算表檔案(非 CSV 檔案會在旁邊產生新的 CSV)
+	Your edits on the pages would change {n} rows of the credits' table. Untick what you do not want.	你在頁面上的編輯會變更字幕表格中的 {n} 列。取消勾選你不需要的內容。
+	None of your edits on the pages can be written back to the credits' table.	你在頁面上的編輯都無法寫回字幕表格。
+	These edited layers stay on the pages only, because their text is not one cell of the sheet: {names}	這些已編輯的圖層只保留在頁面上,因為它們的文字不是表格中的單一儲存格:{names}
+	Writing back…	正在寫回…
+	Written back: {n} rows changed.	已寫回:變更了 {n} 列。
+	Saved to {file}.	已儲存到 {file}。
+	Export Video…	匯出影片…
+	Make a video of the credits with the editor's export settings; no project is kept	用編輯器的匯出設定把字幕做成影片;不保留任何專案
+	Preparing the export…	正在準備匯出…
+	Gradient Stops	漸層色標
+	Gradient stops	漸層色標
+	Stop position	色標位置
+	Stop color	色標顏色
+	Add stop	新增色標
+	Remove stop	移除色標
+# CFA4-VFX-001 E9: Bilateral Blur effect (machine translation, not reviewed by a native speaker)
+	Bilateral Blur	雙邊模糊
+# CFA4-VFX-001 E6b: parenting and null object (machine translation, not reviewed by a native speaker)
+	Parent to Top Clip	以最上層剪輯為父級
+	Clear Parent	清除父級
+	Null Object	空物件
+	Set Parent	設定父級
+	New Null Object	新增空物件
+	Open in Editor	在編輯器中開啟
+	Place the credits in a new project in the CFA4 editor, with your edits	把字幕連同你的編輯放進 CFA4 編輯器的新專案
+	Opening in the editor…	正在編輯器中開啟…
+	Edit in CFA4 Credits…	在 CFA4 演職員表中編輯…
+	Opened in CFA4 Credits: {file}	已在 CFA4 演職員表中開啟:{file}
+	CFA4 Credits could not be started.	無法啟動 CFA4 演職員表。
+	Zoom to Fit	縮放至適合大小
+	Lock this curve against dragging	鎖定此曲線以防拖曳
+	Hide this curve	隱藏此曲線
+	Show the other open curves here	在此顯示其他已開啟的曲線
+	DVD regions	DVD區域
+	Tick the regions the disc may play in; all ticked plays everywhere	勾選光碟可以播放的區域；全部勾選表示任何地區都可播放
+	Link offset (µs)	連結偏移 (µs)
+	The file could not be read.	無法讀取該檔案。
+	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	每個未加密影像檔的每一幀都能完整解碼,尺寸與影像描述符一致,且為三個12位元分量(放映檢查,ISDCF-12)
+	Emitter Shape	發射器形狀
+	Emitter Width	發射器寬度
+	Emitter Height	發射器高度
+	Point	點
+	Turbulence	紊流
+	Turbulence Speed	紊流速度
+	Swirl	漩渦
+	Compatibility Report…	相容性報告…
+	Save Compatibility Report	儲存相容性報告
+	The report could not be saved: {error}	無法儲存報告：{error}
+	Dedicated	獨立
+	Integrated	內建
+	Display connected	已連接顯示器
+	Video memory	視訊記憶體
+	Compute capability	運算能力
+	Support level	支援層級
+	T0: detected only	T0：僅偵測到
+	T1: a driver starts on this device	T1：驅動程式可在此裝置上啟動
+	Driver version	驅動程式版本
+	Shader precision	著色器精度
+	Hardware encoding	硬體編碼
+	Backends	後端
+	JSON files (*.json)	JSON 檔案 (*.json)
+	GPU type	GPU 類型
+	needs an NVIDIA GPU on the proprietary driver	需要使用專有驅動程式的 NVIDIA GPU
+	needs another vendor's GPU	需要其他廠商的 GPU
+	needs a GPU with a VA-API driver	需要具備 VA-API 驅動程式的 GPU
+	Original status	原始狀態
+	Today	目前
+	Validity	有效性
+	Work without the network	不連網工作
+	New run…	新的執行…
+	Record judgement	記錄判定
+	Folder with the clones	含有複本的資料夾
+	Started	開始時間
+	The audit could not run: {reason}	稽核無法執行：{reason}
+	Expired	已過期
+	Judgement	判定
+	Evidence file	證據檔案
+	Runs	執行紀錄
+	Earlier audits	過往稽核
+	Audit	稽核
+	Workflows	工作流程清單
+	Workflow	工作流程
+	Current step	目前步驟
+	Attempt	嘗試
+	Depends on	相依於
+	Resources	資源
+	Checkpoint	檢查點
+	No workflows in this project.	此專案中沒有工作流程。
+	Read only: running workflows cannot be changed from here yet.	唯讀：目前尚無法在此變更執行中的工作流程。

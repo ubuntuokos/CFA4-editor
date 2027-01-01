@@ -102,3 +102,41 @@ fn a_painted_project_survives_save_and_reopen() {
     let c = stroke.strokes[0].clone.unwrap();
     assert_eq!((c.time, c.mirror), (CloneTime::Offset(-3), true));
 }
+
+#[test]
+fn smoothing_taper_and_symmetry_are_stored_changed_and_refused_when_wrong() {
+    let (mut s, clip) = demo();
+    s.execute(
+        "paint.addStroke",
+        json!({"clip": clip, "tool": "erase", "points": [[1, 1], [9, 9]], "smoothing": 0.5, "taperIn": 8, "taperOut": 4, "pressureCurve": 2,
+               "symmetry": "radial", "center": [100, 50], "copies": 5}),
+    )
+    .unwrap();
+    let l = strokes(&mut s, clip);
+    assert_eq!(l[0]["brush"]["smoothing"], json!(0.5));
+    assert_eq!(l[0]["brush"]["taper_in"], json!(8.0));
+    assert_eq!(l[0]["symmetry"], json!({"center": [100.0, 50.0], "mode": {"radial": 5}}));
+    // a new centre keeps the mode; another mode keeps the centre; "none" removes it
+    s.execute("paint.setStroke", json!({"clip": clip, "id": 1, "center": [10, 20]})).unwrap();
+    assert_eq!(strokes(&mut s, clip)[0]["symmetry"], json!({"center": [10.0, 20.0], "mode": {"radial": 5}}));
+    s.execute("paint.setStroke", json!({"clip": clip, "id": 1, "symmetry": "vertical"})).unwrap();
+    assert_eq!(strokes(&mut s, clip)[0]["symmetry"], json!({"center": [10.0, 20.0], "mode": "vertical"}));
+    s.execute("paint.setStroke", json!({"clip": clip, "id": 1, "symmetry": "none"})).unwrap();
+    assert_eq!(strokes(&mut s, clip)[0]["symmetry"], Value::Null);
+    for bad in [
+        json!({"symmetry": "diagonal", "center": [0, 0]}),
+        json!({"symmetry": "horizontal"}),
+        json!({"symmetry": "radial", "center": [0, 0], "copies": 1}),
+        json!({"symmetry": "radial", "center": [0, 0], "copies": 33}),
+        json!({"symmetry": "horizontal", "center": [0, 0], "copies": 3}),
+        json!({"center": [0, 0]}),
+        json!({"smoothing": 2}),
+        json!({"taperIn": -1}),
+        json!({"pressureCurve": 0}),
+    ] {
+        let mut p = json!({"clip": clip, "tool": "erase", "points": [[1, 1]]});
+        p.as_object_mut().unwrap().extend(bad.as_object().unwrap().clone());
+        assert!(s.execute("paint.addStroke", p.clone()).is_err(), "{p}");
+    }
+    assert_eq!(strokes(&mut s, clip).len(), 1);
+}

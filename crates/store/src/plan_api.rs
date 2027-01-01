@@ -1,7 +1,7 @@
 //! `plan.*` JSON methods (Plan Review, PLR-F1), shared by `cfa4-cli serve` and the MCP server: `plan.submit`, `plan.list`, `plan.get`,
 //! `plan.outline`. They are backed by the `plan` schema of the CFA4 PostgreSQL cluster, not by the
 //! project session. None of them approves anything: approval and execution authorization are `human_only`
-//! commands (ADR 0017) with no method here.
+//! commands (ADR 0026) with no method here.
 
 use crate::plan::SubmitContext;
 use crate::plan_annotations::{NewAnnotation, ReviseContext};

@@ -24,7 +24,6 @@ from PySide6.QtGui import QColor, QFont, QKeyEvent, QMouseEvent, QPainter, QPen
 from PySide6.QtWidgets import (
     QBoxLayout,
     QDialog,
-    QDoubleSpinBox,
     QHBoxLayout,
     QLabel,
     QLineEdit,
@@ -40,6 +39,7 @@ from ..design import scale
 from ..engine import EngineClient
 from ..i18n import fmt, tr
 from ..design import content_panels as CP
+from ..interaction.spin import CalcDoubleSpinBox
 
 if TYPE_CHECKING:
     from .monitor import FrameView
@@ -361,7 +361,7 @@ class AddGuideDialog(QDialog):
         lay.addLayout(o)
         p = QHBoxLayout()
         p.addWidget(QLabel(tr("Position:"), self))
-        self.position = QDoubleSpinBox(self)
+        self.position = CalcDoubleSpinBox(self)
         self.position.setObjectName("guides.add.position")
         self.position.setRange(-MAX_POS, MAX_POS)
         self.position.setDecimals(0)

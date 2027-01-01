@@ -121,7 +121,7 @@ def main(argv: list[str] | None = None) -> int:
     choose_audio_backend(log=lambda line: print(line, file=sys.stderr))
     try:
         from PySide6.QtCore import QSettings, QTimer
-        from PySide6.QtWidgets import QApplication, QMessageBox
+        from PySide6.QtWidgets import QApplication, QMessageBox, QWidget
     except ImportError as exc:
         parser.error(f"Qt 6 / PySide6 missing: {exc}; install: python -m pip install -e '.[qt]'")
 
@@ -223,17 +223,23 @@ def main(argv: list[str] | None = None) -> int:
             QTimer.singleShot(0, lambda: window.enter_quick_clip(request))
 
         engine.started.connect(quick)
+    elif (credits or args.credits is not None) and not (project or args.demo):
+        # F10-C23b: the credits app on its own, without a project; the editor stays hidden
+        def credits_app(_hello: dict[str, Any], path: str | None = credits) -> None:
+            QTimer.singleShot(0, lambda: window.enter_credits_app(path))
+
+        engine.started.connect(credits_app)
     else:
         window.show()
         import_at_start(engine, window, media)
-    if credits:
+    if (project or args.demo) and credits:
         # once the engine has a sequence: the workspace lays out against its frame
         def open_credits(_hello: dict[str, Any], path: str = credits) -> None:
             QTimer.singleShot(0, lambda: window.open_credits_file(path))
 
         engine.started.connect(open_credits)
-    elif args.credits is not None:
-        # the CFA4 Credits menu entry (F10-C23a) starts without a file: the empty workspace
+    elif (project or args.demo) and args.credits is not None:
+        # with a project: the empty workspace in the editor (F10-C23a)
         engine.started.connect(lambda _hello: QTimer.singleShot(0, window.open_credits_workspace))
 
     if args.smoke:
@@ -242,7 +248,10 @@ def main(argv: list[str] | None = None) -> int:
         def finish() -> None:
             if args.screenshot:
                 quick_window = window.quick_clip_window
-                shown = quick_window if quick_window is not None and quick_window.isVisible() else window
+                credits_window = window.credits_dialog
+                shown: QWidget = quick_window if quick_window is not None and quick_window.isVisible() else window
+                if credits_window is not None and credits_window.standalone and credits_window.isVisible():
+                    shown = credits_window
                 shown.grab().save(args.screenshot)
             window._quit_confirmed = True
             window.close()

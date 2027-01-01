@@ -7048,6 +7048,8 @@
 	MCA / MGA Labels	MCA / MGA 标签
 	MCA / MGA Labels…	MCA / MGA 标签…
 	Labels:	标签：
+	Post-Export Command	导出后命令
+	Set Post-Export Command	设置导出后命令
 	HEVC 1080p Full HD	HEVC 1080p Full HD
 	HEVC 2160p 4K Ultra HD	HEVC 2160p 4K Ultra HD
 	AV1 1080p Full HD	AV1 1080p Full HD
@@ -7063,8 +7065,6 @@
 	H.265 (HEVC) 1920×1080 in MP4 for Apple devices, VBR 1 pass, 10 Mbps target, AAC 320 kbps	H.265 (HEVC) 1920×1080（MP4，适用于 Apple 设备），VBR 1 遍，目标 10 Mbps，AAC 320 kbps
 	H.265 (HEVC) at the sequence's frame size and rate, constant quality (CRF 18), AAC 320 kbps	H.265 (HEVC)，沿用序列的帧尺寸和帧率，恒定质量 (CRF 18)，AAC 320 kbps
 	AV1 at the sequence's frame size and rate, constant quality (CRF 24), AAC 320 kbps	AV1，沿用序列的帧尺寸和帧率，恒定质量 (CRF 24)，AAC 320 kbps
-	Post-Export Command	导出后命令
-	Set Post-Export Command	设置导出后命令
 	ST 2046-1 Safe Areas	ST 2046-1 安全区域
 	Safe Area Preset:	安全区域预设：
 	3-D Camera	3D 摄像机
@@ -7088,6 +7088,22 @@
 	Manual setup. CFA4 runs none of these commands.	手动设置。CFA4 不会运行其中任何命令。
 	Install preview (not run)	安装预览（不会运行）
 	Undo preview (not run)	撤销预览（不会运行）
+	Ticked attributes are removed.	勾选的属性将被移除。
+	Three-Way Color Corrector	三向颜色校正器
+	Tonal Range	色调范围
+	Shadow Hue	阴影：色相
+	Shadow Balance	阴影：平衡
+	Shadow Level	阴影：级别
+	Shadow Softness	阴影：柔和度
+	Shadow Threshold	阴影：阈值
+	Midtone Hue	中间调：色相
+	Midtone Balance	中间调：平衡
+	Midtone Level	中间调：级别
+	Highlight Hue	高光：色相
+	Highlight Balance	高光：平衡
+	Highlight Level	高光：级别
+	Highlight Softness	高光：柔和度
+	Maintain Audio Pitch	保持音频音调
 	Humanoid profile	人形配置
 	Profile:	配置：
 	Technical animation check, not a medical or biomechanical assessment.	这是动画技术检查，并非医学或生物力学评估。
@@ -7280,6 +7296,12 @@
 	Render Audio…	渲染音频…
 	Export PDF…	导出 PDF…
 	Instrument files	乐器文件
+	Find Plugins	查找插件
+	Load Preset…	加载预设…
+	Looking for plugins…	正在查找插件…
+	No instrument plugin found.	未找到乐器插件。
+	Choose a plugin…	选择插件…
+	Preset files	预设文件
 	PDF saved: {path}	PDF 已保存：{path}
 	Could not write the PDF file.	无法写入 PDF 文件。
 	Time (s)	时间（秒）
@@ -7394,6 +7416,7 @@
 	H.266/VVC decoding (VVdeC)	H.266/VVC 解码 (VVdeC)
 	H.266/VVC decoding (separate process)	H.266/VVC 解码 (独立进程)
 	The installed restricted codecs package ({extras}) does not match CFA4 ({base}). Update both together: {command}	已安装的受限编解码器包 ({extras}) 与 CFA4 ({base}) 不匹配。请同时更新两者: {command}
+	Sliced Render	分段渲染
 	Narration script	旁白稿
 	Plan delivery	规划朗读
 	Phrase	短语
@@ -7466,3 +7489,260 @@
 	There are no character voice profiles	没有角色声音配置
 	Audio and picture offset needs a person to review it	音画偏移需要人工审核
 	Explanation	说明
+
+# CFA4-THREEJS-PLAN-001 G2: scene3d command labels
+	3D Scene Snapshot	3D 场景快照
+	Evaluate 3D Scene	评估 3D 场景
+	Set Virtual Camera	设置虚拟摄像机
+	Remove Virtual Camera	移除虚拟摄像机
+	Set 3D Light	设置 3D 灯光
+	Remove 3D Light	移除 3D 灯光
+	Set 3D Scene Node	设置 3D 场景节点
+	Remove 3D Scene Node	移除 3D 场景节点
+	Add 3D Animation Track	添加 3D 动画轨道
+	Set 3D Keyframe	设置 3D 关键帧
+	Remove 3D Keyframe	移除 3D 关键帧
+	Set 3D Viewport State	设置 3D 视口状态
+	Set 3D Selection	设置 3D 选择
+# CFA4-VFX-001 E5b: particle floor collision (machine translation, not reviewed by a native speaker)
+	Collide with Floor	与地面碰撞
+	Floor Position	地面位置
+	Bounciness	弹性
+	Friction	摩擦
+	This camera has no permanent identifier; its device number can change.	此摄像机没有固定标识符；其设备编号可能会改变。
+# CFA4-VFX-001 E9: Minimax effect (machine translation, not reviewed by a native speaker)
+	Minimax	极值滤镜
+	Minimum then Maximum	先最小后最大
+	Maximum then Minimum	先最大后最小
+	Color and Alpha	颜色和 Alpha
+	Picture (lip sync)	画面（口型同步）
+	Lip sync is not available yet	口型同步尚不可用
+	AI service: compute capability {version}	AI 服务：计算能力 {version}
+	Activate Skill	激活技能
+	Deactivate Skill	停用技能
+	Delete Skill	删除技能
+	Evaluate Skill Gate	评估技能质量关卡
+	Import Skill…	导入技能…
+	Install Skill into Harness	将技能安装到 harness
+	Uninstall Skill from Harness	从 harness 卸载技能
+	List Skills	列出技能
+	Quarantine Skill	隔离技能
+	Release Skill from Quarantine	解除技能隔离
+	Scan Skill for Security Issues	扫描技能的安全问题
+	Skill Report	技能报告
+	Skill State	技能状态
+	Validate Skill	验证技能
+	Quarantined	已隔离
+skills.error	AUDIT_UNAVAILABLE	审计日志不可写，因此无法执行该操作。
+skills.error	SCANNER_MISSING	未安装安全扫描器；未运行扫描。
+skills.error	SKILLQA_BAD_ARGUMENTS	参数无效。
+skills.error	SKILLQA_INTERNAL	技能检查发生内部错误。
+skills.error	SKILLQA_OUTPUT_INVALID	技能检查的输出无效，不予接受。
+skills.error	SKILLQA_POLICY_INVALID	质量关卡的规则文件无效。
+skills.error	SKILLQA_REVIEW_INVALID	审查证书无效。
+skills.error	SKILLQA_TIMEOUT	技能检查超时。
+skills.error	SKILL_AMBIGUOUS_ID	该标识符匹配多个技能；请提供更多字符。
+skills.error	SKILL_BAD_TRANSITION	当前状态下不允许此操作。
+skills.error	SKILL_BLOCKED	质量关卡已阻止该技能；无法激活。
+skills.error	SKILL_CONFIRM_REQUIRED	此操作需要明确确认。
+skills.error	SKILL_INVALID_ARCHIVE	技能包无效或无法读取。
+skills.error	SKILL_IO_ERROR	管理技能时文件操作失败。
+skills.error	SKILL_LIMIT_EXCEEDED	技能超出允许的大小或文件数量限制。
+skills.error	SKILL_NOT_FOUND	未找到技能。
+skills.error	SKILL_PATH_ESCAPE	技能将离开其自身目录（禁止的路径或符号链接）。
+skills.error	SKILL_UNKNOWN_ID	注册表中没有此标识符的技能。
+	Files	文件
+	Validated	已验证
+	Reviewed	已审阅
+	Review queue	待审阅队列
+	Released	已解除隔离
+	Skill Manager	技能管理器
+	Import File…	导入文件…
+	Import Folder…	导入文件夹…
+	Finding	发现项
+	Harness	运行框架
+	Uninstall…	卸载…
+	Installs	安装位置
+	Scan	扫描
+	Evaluate gate	评估质量门禁
+	Deactivate	停用
+	Quarantine…	隔离…
+	Activate…	启用…
+	Release…	解除隔离…
+	Release this skill from quarantine?	要将此技能解除隔离吗？
+	Delete this skill and its reports? This cannot be undone.	要删除此技能及其报告吗？此操作无法撤销。
+	Working…	处理中…
+	No skills. Import a skill file or folder.	没有技能。请导入技能文件或文件夹。
+	The report shows the skill as it was when the report was made; evaluating the gate makes a new one.	报告显示生成报告时的技能状态；评估门禁会生成新报告。
+	Changes since the previous version:	与上一版本相比的变化：
+	Allowed tools	允许的工具
+	Reason for quarantine:	隔离原因：
+	The gate did not pass. Give the reason for overriding it:	未通过门禁。请输入覆盖原因：
+	Activate this skill?	要启用此技能吗？
+	User folder	用户文件夹
+	Project folder	项目文件夹
+	Install for Claude Code into:	为 Claude Code 安装到：
+	Skill Manager…	技能管理器…
+skills.error	INSTALL_NOT_APPROVED	该技能未通过质量门禁，无法安装。
+skills.error	INSTALL_TARGET_UNSUPPORTED	该运行框架没有经过测试的安装路径；仅支持 Claude Code 的技能文件夹。
+skills.error	INSTALL_EXISTS	同名技能已安装；仅在明确要求时覆盖。
+skills.error	INSTALL_PATH_ESCAPE	安装目标会超出允许的技能文件夹。
+skills.error	INSTALL_HASH_MISMATCH	内容与已检查的状态不同，操作已停止。
+skills.error	UNINSTALL_NOT_OURS	该技能不是由 CFA4 安装的，因此不会删除。
+skills.error	SKILL_INSTALL_LEFT_BEHIND	已安装的副本被保留，因为它已被修改或无法删除。请手动检查。
+skills.error	SKILL_STILL_INSTALLED	该技能仍处于安装状态，无法删除。请先卸载、停用或隔离。
+skills.install	Dry run: would install the skill {name} into {target} ({count} files, {bytes} bytes). Nothing was written.	试运行：技能 {name} 将安装到 {target}（{count} 个文件，{bytes} 字节）。未写入任何内容。
+skills.install	Dry run: a skill already exists at {target}; it is replaced only on explicit request.	试运行：{target} 已存在技能；仅在明确要求时替换。
+skills.install	Install the skill {name} into {target}?	要将技能 {name} 安装到 {target} 吗？
+skills.install	Installed the skill {name} into {target}.	已将技能 {name} 安装到 {target}。
+skills.install	Dry run: would remove the skill {name} from {target}. Nothing was written.	试运行：将从 {target} 删除技能 {name}。未写入任何内容。
+skills.install	Remove the skill {name} from {target}?	要从 {target} 删除技能 {name} 吗？
+skills.install	Removed the skill {name} from {target}.	已从 {target} 删除技能 {name}。
+	Coverage	覆盖范围
+	Exact name	精确名称
+	New executables	新增可执行文件
+	Origin	来源
+	Policy version	策略版本
+	Quality gate	质量门禁
+# CFA4-BUI-ADAPTATION-001 N2: number field menu (machine translation, not reviewed by a native speaker)
+	Edit Value	编辑数值
+	Steps waiting for approval: {steps}	等待批准的步骤：{steps}
+	Local AI Servers	本地 AI 服务器
+	Mark a server only if it runs its models on this computer. CFA4 cannot check this, and text you send to it goes there.	仅当服务器在本机运行其模型时才勾选。CFA4 无法核实这一点，您发送给它的文本会到达该服务器。
+	Models: {list}	模型：{list}
+	No local server found.	未找到本地服务器。
+	Only an address on this computer is accepted, for example http://127.0.0.1:11434	只接受本机地址，例如 http://127.0.0.1:11434
+	Runs on this computer	在本机运行
+	Search for Local Servers	搜索本地服务器
+	Show Models	显示模型
+	The program that talks to AI servers is not installed.	未安装与 AI 服务器通信的程序。
+	The request to the AI server failed.	向 AI 服务器发送的请求失败。
+	The server asks for a key, which is not supported yet.	服务器要求提供密钥，目前尚不支持。
+	The server does not answer.	服务器没有响应。
+	{model} (runs in a cloud)	{model}（在云端运行）
+	Smoothing	平滑
+	Taper in (px)	起笔渐细 (px)
+	Taper out (px)	收笔渐细 (px)
+	Pressure curve	压力曲线
+	Symmetry centre X (%)	对称中心 X (%)
+	Symmetry centre Y (%)	对称中心 Y (%)
+	Mirror left to right	左右镜像
+	Mirror top to bottom	上下镜像
+	Symmetry	对称
+	Radial copies	放射状副本
+	Shift+drag draws a straight line.	按住 Shift 拖动可画直线。
+	3D View…	3D 视图…
+	3D View	3D 视图
+	Project camera	项目摄像机
+	Time (s):	时间（秒）：
+	Drag to rotate, scroll to zoom.	拖动旋转，滚动缩放。
+	No geometry to draw	没有可绘制的几何体
+	Shown without animation	显示时不含动画
+	The active animation is missing	缺少当前动画
+	Too large for the preview	对预览来说过大
+# CFA4-VFX-001 E5c: particle sprite and trail (machine translation, not reviewed by a native speaker)
+	Sprite Source	精灵图来源
+	Trail Length (seconds)	拖尾长度（秒）
+# CFA4-BUI-ADAPTATION-001 C1: colour picker (machine translation, not reviewed by a native speaker)
+	Hue and saturation	色相和饱和度
+	Before	之前
+	After	之后
+	The values are display (encoded) values.	这些值是显示（编码）值。
+	Hex value	十六进制值
+	Recent colors	最近使用的颜色
+	This file is already in the project.	此文件已在项目中。
+	Some scene objects refer to a removed asset.	部分场景对象引用了已移除的素材。
+	Write Back Edits to Spreadsheet	将编辑写回电子表格
+	Write Back Edits to Spreadsheet…	将编辑写回电子表格…
+	Write Back Edits…	写回编辑…
+	Put the text you edited on the pages back into the credits' table, row by row	把你在页面上编辑的文字逐行写回字幕表格
+	Also write the spreadsheet file (one that is not CSV gets a new CSV beside it)	同时写入电子表格文件(非 CSV 文件会在旁边生成新的 CSV)
+	Your edits on the pages would change {n} rows of the credits' table. Untick what you do not want.	你在页面上的编辑会更改字幕表格中的 {n} 行。取消勾选你不需要的内容。
+	None of your edits on the pages can be written back to the credits' table.	你在页面上的编辑都无法写回字幕表格。
+	These edited layers stay on the pages only, because their text is not one cell of the sheet: {names}	这些已编辑的图层只保留在页面上,因为它们的文字不是表格中的单个单元格:{names}
+	Writing back…	正在写回…
+	Written back: {n} rows changed.	已写回:更改了 {n} 行。
+	Saved to {file}.	已保存到 {file}。
+	Export Video…	导出视频…
+	Make a video of the credits with the editor's export settings; no project is kept	用编辑器的导出设置把字幕做成视频;不保留任何项目
+	Preparing the export…	正在准备导出…
+	Gradient Stops	渐变色标
+	Gradient stops	渐变色标
+	Stop position	色标位置
+	Stop color	色标颜色
+	Add stop	添加色标
+	Remove stop	删除色标
+# CFA4-VFX-001 E9: Bilateral Blur effect (machine translation, not reviewed by a native speaker)
+	Bilateral Blur	双边模糊
+# CFA4-VFX-001 E6b: parenting and null object (machine translation, not reviewed by a native speaker)
+	Parent to Top Clip	以最上层剪辑为父级
+	Clear Parent	清除父级
+	Null Object	空对象
+	Set Parent	设置父级
+	New Null Object	新建空对象
+	Open in Editor	在编辑器中打开
+	Place the credits in a new project in the CFA4 editor, with your edits	把字幕连同你的编辑放进 CFA4 编辑器的新项目
+	Opening in the editor…	正在编辑器中打开…
+	Edit in CFA4 Credits…	在 CFA4 演职员表中编辑…
+	Opened in CFA4 Credits: {file}	已在 CFA4 演职员表中打开:{file}
+	CFA4 Credits could not be started.	无法启动 CFA4 演职员表。
+	Zoom to Fit	缩放至适合
+	Lock this curve against dragging	锁定此曲线以防拖动
+	Hide this curve	隐藏此曲线
+	Show the other open curves here	在此显示其他已打开的曲线
+	DVD regions	DVD区域
+	Tick the regions the disc may play in; all ticked plays everywhere	勾选光盘可以播放的区域；全部勾选表示任何地区都可播放
+	Link offset (µs)	链路偏移 (µs)
+	The file could not be read.	无法读取该文件。
+	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	每个未加密图像文件的每一帧都能完整解码,尺寸与图像描述符一致,且为三个12位分量(放映检查,ISDCF-12)
+	Emitter Shape	发射器形状
+	Emitter Width	发射器宽度
+	Emitter Height	发射器高度
+	Point	点
+	Turbulence	湍流
+	Turbulence Speed	湍流速度
+	Swirl	旋涡
+	Compatibility Report…	兼容性报告…
+	Save Compatibility Report	保存兼容性报告
+	The report could not be saved: {error}	无法保存报告：{error}
+	Dedicated	独立
+	Integrated	集成
+	Display connected	已连接显示器
+	Video memory	显存
+	Compute capability	计算能力
+	Support level	支持级别
+	T0: detected only	T0：仅检测到
+	T1: a driver starts on this device	T1：驱动可在此设备上启动
+	Driver version	驱动版本
+	Shader precision	着色器精度
+	Hardware encoding	硬件编码
+	Backends	后端
+	JSON files (*.json)	JSON 文件 (*.json)
+	GPU type	GPU 类型
+	needs an NVIDIA GPU on the proprietary driver	需要使用专有驱动的 NVIDIA GPU
+	needs another vendor's GPU	需要其他厂商的 GPU
+	needs a GPU with a VA-API driver	需要带 VA-API 驱动的 GPU
+	Original status	原始状态
+	Today	当前
+	Validity	有效性
+	Work without the network	不联网工作
+	New run…	新建运行…
+	Record judgement	记录判定
+	Folder with the clones	包含克隆仓库的文件夹
+	Started	开始时间
+	The audit could not run: {reason}	审计无法运行：{reason}
+	Expired	已过期
+	Judgement	判定
+	Evidence file	证据文件
+	Runs	运行记录
+	Earlier audits	以往审计
+	Audit	审计
+	Workflows	工作流列表
+	Workflow	工作流
+	Current step	当前步骤
+	Attempt	尝试
+	Depends on	依赖于
+	Resources	资源
+	Checkpoint	检查点
+	No workflows in this project.	此项目中没有工作流。
+	Read only: running workflows cannot be changed from here yet.	只读：暂时无法在此处更改正在运行的工作流。

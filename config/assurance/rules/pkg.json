@@ -1,0 +1,25 @@
+{
+  "schema": "cfa4-assurance-rules-v1",
+  "rules": [
+    {
+      "id": "CAR-PKG-001",
+      "version": 1,
+      "title": "csak .deb és tar.gz, x86_64",
+      "severity": "HIGH",
+      "required_level": "tested",
+      "source": "meglévő: rules_guard + új"
+    },
+    {
+      "id": "CAR-PKG-002",
+      "version": 1,
+      "title": "telepítés és eltávolítás tiszta Ubuntu 26.04-en",
+      "severity": "BLOCKER",
+      "required_level": "tested",
+      "source": "fizikai vagy VM-teszt",
+      "manual": true,
+      "depends_on": [
+        "CAR-PKG-001"
+      ]
+    }
+  ]
+}

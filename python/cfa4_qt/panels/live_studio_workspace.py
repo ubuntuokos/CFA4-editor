@@ -19,7 +19,6 @@ from PySide6.QtCore import QSignalBlocker, Qt, QTimer
 from PySide6.QtGui import QColor
 from PySide6.QtWidgets import (
     QCheckBox,
-    QColorDialog,
     QComboBox,
     QDoubleSpinBox,
     QFileDialog,
@@ -40,16 +39,20 @@ from PySide6.QtWidgets import (
 )
 
 from ..engine import EngineClient
+from ..interaction.color import get_color
 from ..i18n import tr
 from .camera_controls import controls_dialog
 from .live_studio import LiveStudioPreview
 from ..design import content_panels as CP
+from ..interaction.spin import CalcDoubleSpinBox, CalcSpinBox
 
 IMAGE_FILTER = "Pictures (*.png *.jpg *.jpeg *.webp *.tif *.tiff *.bmp *.gif *.exr *.dpx *.tga);;All files (*)"
+SDP_FILTER = "SDP (*.sdp *.txt);;All files (*)"
+MAX_SDP_FILE_BYTES = 16 * 1024  # the engine's limit for the SDP text
 VIDEO_FILTER = "Video (*.mp4 *.mov *.mkv *.webm *.avi *.mxf *.mpg *.mpeg *.ts *.m2ts);;All files (*)"
-SOURCE_TYPES = ("color", "image", "text", "media", "liveGraphics", "camera", "screen", "audioInput", "audioOutput")
-FILE_TYPES = ("image", "media")  # sources that need a file before they can be added
-CAPTURE_TYPES = ("camera", "screen", "audioInput", "audioOutput")  # the host captures them (S2): they have a status
+SOURCE_TYPES = ("color", "image", "text", "media", "liveGraphics", "camera", "screen", "st2110", "audioInput", "audioOutput")
+FILE_TYPES = ("image", "media", "st2110")  # sources that need a file before they can be added
+CAPTURE_TYPES = ("camera", "screen", "st2110", "audioInput", "audioOutput")  # the host captures them (S2): they have a status
 DEVICE_TYPES = ("camera", "audioInput", "audioOutput")  # sources that pick a device from `live.studio.device.list`
 SOUND_TYPES = ("audioInput", "audioOutput")  # no picture: a level instead
 STATUS_POLL_MS = 1000
@@ -68,6 +71,7 @@ def source_type_label(kind: str) -> str:
         "liveGraphics": tr("Live Graphics"),
         "camera": tr("Camera"),
         "screen": tr("Screen"),
+        "st2110": "ST 2110",  # a standard's name, the same in every language
         "audioInput": tr("Audio Input"),
         "audioOutput": tr("Audio Output"),
     }.get(kind, kind)
@@ -295,7 +299,7 @@ class StudioWorkspace(QWidget):
         return box
 
     def _spin(self, key: str, whole: bool = False, tip: str = "", prefix: str = "") -> Any:
-        spin: Any = QSpinBox(self) if whole else QDoubleSpinBox(self)
+        spin: Any = CalcSpinBox(self) if whole else CalcDoubleSpinBox(self)
         spin.setObjectName(f"live_studio.prop.{key}")
         if whole:
             spin.setRange(0, 65535)
@@ -483,12 +487,35 @@ class StudioWorkspace(QWidget):
         """Add Source ▸ type: file types ask for the file first."""
         if kind in FILE_TYPES:
             title = source_type_label(kind)
-            path, _ = QFileDialog.getOpenFileName(self, title, "", IMAGE_FILTER if kind == "image" else VIDEO_FILTER)
+            path, _ = QFileDialog.getOpenFileName(self, title, "", self._filter_of(kind))
             if not path:
+                return
+            if kind == "st2110":
+                sdp = self.read_sdp(path)
+                if sdp is not None:
+                    self.add_source(kind, {"sdp": sdp})
                 return
             self.add_source(kind, {"path": path})
         else:
             self.add_source(kind)
+
+    @staticmethod
+    def _filter_of(kind: str) -> str:
+        return {"image": IMAGE_FILTER, "st2110": SDP_FILTER}.get(kind, VIDEO_FILTER)
+
+    def read_sdp(self, path: str) -> str | None:
+        """The text of an SDP file, or ``None`` (and a hint) when it cannot be read: the engine takes the
+        text, not the path, so the stream stays in the project when the file goes."""
+        try:
+            with open(path, "rb") as f:
+                raw = f.read(MAX_SDP_FILE_BYTES + 1)
+            if len(raw) > MAX_SDP_FILE_BYTES:
+                raise ValueError("too long")
+            return raw.decode("utf-8")
+        except (OSError, ValueError):
+            self.hint.setVisible(True)
+            self.hint.setText(tr("The file could not be read."))
+            return None
 
     def add_source(self, kind: str, params: dict[str, Any] | None = None) -> None:
         def added(result: Any) -> None:
@@ -626,13 +653,13 @@ class StudioWorkspace(QWidget):
             layout.addRow(tr("Color"), button)
         if kind == "color":
             for key, label in (("width", tr("Width")), ("height", tr("Height"))):
-                side = QSpinBox(self)
+                side = CalcSpinBox(self)
                 side.setObjectName(f"live_studio.prop.{key}")
                 side.setRange(1, 16384)
                 side.valueChanged.connect(lambda _v, k=key: self._set_source({k: self.kind_widgets[k].value()}, k))
                 self.kind_widgets[key] = side
                 layout.addRow(label, side)
-        if kind in FILE_TYPES:
+        if kind in ("image", "media"):
             row = QWidget(self)
             row_layout = QHBoxLayout(row)
             row_layout.setContentsMargins(0, 0, 0, 0)
@@ -648,6 +675,18 @@ class StudioWorkspace(QWidget):
             row_layout.addWidget(browse)
             self.kind_widgets["path"] = path
             layout.addRow(tr("File"), row)
+        if kind == "st2110":
+            load = QPushButton(tr("Browse…"), self)
+            load.setObjectName("live_studio.prop.sdp")
+            load.clicked.connect(lambda _c=False: self._browse("st2110"))
+            offset = CalcSpinBox(self)
+            offset.setObjectName("live_studio.prop.linkOffsetUs")
+            offset.setRange(0, 1_000_000)
+            offset.setSpecialValueText(tr("Automatic"))
+            offset.valueChanged.connect(lambda v: self._set_source({"linkOffsetUs": int(v)}, "linkOffsetUs"))
+            self.kind_widgets["linkOffsetUs"] = offset
+            layout.addRow("SDP", load)
+            layout.addRow(tr("Link offset (µs)"), offset)
         if kind == "media":
             loop = QCheckBox(tr("Loop"), self)
             loop.setObjectName("live_studio.prop.loop")
@@ -658,7 +697,7 @@ class StudioWorkspace(QWidget):
             text = QLineEdit(self)
             text.setObjectName("live_studio.prop.text")
             text.editingFinished.connect(lambda: self._set_source({"text": text.text()}))
-            size = QDoubleSpinBox(self)
+            size = CalcDoubleSpinBox(self)
             size.setObjectName("live_studio.prop.size")
             size.setRange(1.0, 4096.0)
             size.valueChanged.connect(lambda v: self._set_source({"size": float(v)}, "size"))
@@ -684,7 +723,7 @@ class StudioWorkspace(QWidget):
         if kind == "camera":
             # 0 is the camera's own mode: the boxes say "Automatic" there
             for key, label, top in (("width", tr("Width"), 16384), ("height", tr("Height"), 16384), ("fps", tr("Frame rate"), 240)):
-                box = QSpinBox(self)
+                box = CalcSpinBox(self)
                 box.setObjectName(f"live_studio.prop.{key}")
                 box.setRange(0, top)
                 box.setSpecialValueText(tr("Automatic"))
@@ -821,20 +860,21 @@ class StudioWorkspace(QWidget):
         if src is None:
             return
         kind_data = as_dict(src.get("kind"))
-        color = QColorDialog.getColor(
-            color_of(kind_data.get("color")),
-            self,
-            tr("Color"),
-            QColorDialog.ColorDialogOption.ShowAlphaChannel,
-        )
+        color = get_color(color_of(kind_data.get("color")), self, tr("Color"), alpha=True)
         if color.isValid():
             self._set_source({"color": color_hex(color)})
 
     def _browse(self, kind: str) -> None:
         title = source_type_label(kind)
-        path, _ = QFileDialog.getOpenFileName(self, title, "", IMAGE_FILTER if kind == "image" else VIDEO_FILTER)
-        if path:
-            self._set_source({"path": path})
+        path, _ = QFileDialog.getOpenFileName(self, title, "", self._filter_of(kind))
+        if not path:
+            return
+        if kind == "st2110":
+            sdp = self.read_sdp(path)
+            if sdp is not None:
+                self._set_source({"sdp": sdp})
+            return
+        self._set_source({"path": path})
 
     # ----- window -----
     def showEvent(self, event: Any) -> None:

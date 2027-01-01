@@ -416,7 +416,7 @@ fn paths(s: &Session, r: &Request, inputs: &Inputs, run: u64) -> Result<Placed> 
                 continue;
             }
             span = Some(TimeRange::from_bounds(span.map_or(t, |s| s.start), next));
-            let m = cfa4_render::motion_matrix(q, it, size, par, it.effect_time_at(t));
+            let m = cfa4_render::placement_matrix(&s.project, q, it, size, par, t, it.effect_time_at(t));
             let media = it.source_time_at(t);
             for (track, samples) in tracks.iter().zip(&mut of_clip) {
                 let Some(b) = seen_box(track, media) else { continue };
@@ -721,7 +721,7 @@ pub(crate) fn overlay(s: &Session) -> Value {
         let ph = s.playhead();
         for it in q.video_tracks.iter().rev().filter(|t| o.objects && t.enabled).filter_map(|t| t.item_at(ph)).filter(|it| it.enabled) {
             let (Some(tracks), Some(size)) = (s.project.objects.get(&it.item), cfa4_render::source_size(&s.project, it.item)) else { continue };
-            let m = cfa4_render::motion_matrix(q, it, size, cfa4_render::source_par(&s.project, it.item), it.effect_time_at(ph));
+            let m = cfa4_render::placement_matrix(&s.project, q, it, size, cfa4_render::source_par(&s.project, it.item), ph, it.effect_time_at(ph));
             let media = it.source_time_at(ph);
             for t in tracks.iter().filter(|t| !o.hidden_classes.contains(t.class.as_deref().unwrap_or(""))) {
                 let Some(b) = seen_box(t, media).filter(|b| placed(&m, b).is_some()) else { continue };

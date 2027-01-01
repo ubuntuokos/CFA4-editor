@@ -9,6 +9,7 @@ The editor reaches the local inference runtime only through three engine command
 | `aiRuntime.status` | `notInstalled`, `stopped`, `running` (with the service's own status), `unreachable`. |
 | `aiRuntime.start` | Starts the separate `cfa4-ai-service` process (loopback only, private random token). Needs `confirmExpert: true`, the user's yes to the expert-use warning. |
 | `aiRuntime.stop` | Closes the service's stdin, which stops it; kills it after 5 s if it does not. |
+| `aiRuntime.devices` | The running service's device profiles (`POST /v1/hardware`), with the per-card AI switch of the preferences applied. The Accelerators page shows each NVIDIA card's compute capability from it. |
 
 The service and its installation are found only through `CFA4_AI_SERVICE` (the `cfa4-ai-service` binary) and `CFA4_MAGNITUDE_INSTALLATION` (its `installation.json`), both from the CFA4-AI_modules repository. Without both, the status is `notInstalled` and start refuses. Nothing is downloaded and nothing leaves this computer; the service environment is cleared except its token.
 
@@ -16,9 +17,11 @@ Not here yet: model registration, load and inference commands, and the Qt enable
 
 ## Models and inference (synchronous)
 
-`aiRuntime.models`, `aiRuntime.register`, `aiRuntime.load`, `aiRuntime.unload`, `aiRuntime.infer` and `aiRuntime.cancel` pass straight to the running service and return its answer or its own error message. They are **synchronous** (inference waits up to 10 minutes): queueing, priority and resource planning belong to the task queue (ACS-6), whose owner wires them in (owner decision 2026-12-18). The service admits a model only when the registry finds it ready (size and hash re-checked, licence accepted).
+`aiRuntime.models`, `aiRuntime.register`, `aiRuntime.load`, `aiRuntime.unload` pass straight to the running service and return its answer or its own error message. The service admits a model only when the registry finds it ready (size and hash re-checked, licence accepted).
 
-`aiRuntime.acceptLicense` is `human_only` (R5.12, ADR 0017): only the GUI's own user-gesture path may run it; the control channel, CLI and MCP refuse it. It was added to the `HUMAN_ONLY` list on the owner's decision of 2026-12-18 ("Felvegyem az aiRuntime.acceptLicense parancsot a human_only listába (ADR 0017)?" → "Igen, human_only"). The GUI dialog that calls it belongs to the Model Manager and is not built here.
+A generation is a task of the CFA4 task queue (ACS-6, CFA4-DEV-OPENSET-LLM-002 H7). `aiRuntime.infer {"request": …}` returns `{jobId, state}` (`running`, or `waiting` with `waitReasons`) at once; `aiRuntime.inferPoll {jobId, after}` returns the new `chunks`, `next`, `done` and `error`, so a partial answer can be shown; `aiRuntime.cancel {jobId}` stops it. With `"wait": true` the command returns only when the answer is complete (at most 10 minutes). At most 4 generations are open at once. The engine adds the open project's `project_uuid` to the request; prompt and answer are not logged, journalled or kept in the task record.
+
+`aiRuntime.acceptLicense` is `human_only` (R5.12, ADR 0026): only the GUI's own user-gesture path may run it; the control channel, CLI and MCP refuse it. It was added to the `HUMAN_ONLY` list on the owner's decision of 2026-12-18 ("Felvegyem az aiRuntime.acceptLicense parancsot a human_only listába (ADR 0026)?" → "Igen, human_only"). The GUI dialog that calls it belongs to the Model Manager and is not built here.
 
 ## Error codes (AC-16)
 

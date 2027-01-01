@@ -29,10 +29,10 @@ háttér melyik eszközön (GPU, NPU, CPU) végzi a munkát. Ugyanaz a minta, mi
    valamit (Vulkan Video, VP9 és AV1 hardveresen), vagy ahol mérés igazolja, hogy jobb.
 2. **Gyártófüggetlen alap.** Minden családnak van útja, amely bármelyik gyártó GPU-ján fut
    (Vulkan, wgpu, VA-API). A gyártói gyorsító (CUDA, NVENC, OpenVINO) csak gyorsabb kiegészítő.
-3. **Mindig van CPU-tartalék.** Minden család sorrendje CPU-úttal zárul. A
-   `Router::families_without_cpu_route` ezt ellenőrzi, a beépített tábla tesztje őrzi. Egyetlen
-   kivétel a valós idejű MI-előnézet: GPU nélkül kikapcsol, de ugyanaz a funkció exportkor CPU-n
-   fut.
+3. **A CPU-tartalék a médiafeldolgozásra kötelező.** Minden család sorrendje CPU-úttal zárul. A
+   `Router::families_without_cpu_route` ezt ellenőrzi, a beépített tábla tesztje őrzi. AI-nál a CPU
+   csak a GPU melletti igazolt út: GPU nélküli AI-út nincs (VISION.md 5. fejezet, tulajdonosi döntés,
+   2026-11-07). A valós idejű MI-előnézet GPU nélkül kikapcsol.
 4. **Futásidejű felmérés.** A kiadott csomag minden gépre ugyanaz; a választás az induláskori
    eszközfelmérésből (`cfa4_route::probe`) és a hátterek saját képességvizsgálatából jön.
 5. **Bizonyíték, nem feltételezés** (VISION.md 2.5). Két képes út közül mérés dönti el az
@@ -136,8 +136,8 @@ A 2–4. fázis egymástól független. Minden fázis külön PR, tesztekkel.
 
 ## Döntések (elfogadva 2026-10-25)
 
-1. Kötelező CPU-tartalék minden funkcióhoz: **igen**; kivétel csak a valós idejű MI-előnézet,
-   amely GPU nélkül kikapcsol, de exportkor ugyanaz a funkció CPU-n fut.
+1. A CPU-tartalék a médiafeldolgozásra kötelező: **igen**; AI-nál a CPU csak a GPU melletti igazolt
+   út, GPU nélküli AI-út nincs (VISION.md 5. fejezet; igazítva a 2026-11-07-i döntéshez, 2026-12-30).
 2. „Ugyanúgy használható” jelentése: ugyanazok a funkciók minden gyártónál, családonkénti
    mércével (dekódolás bitre azonos, kódolás PSNR-küszöb, MI a 2. fázisban rögzített küszöb).
 3. NPU: első körben Intel (az Intel NPU Driver 1.38 hivatalosan támogatja az Ubuntu 26.04-et).

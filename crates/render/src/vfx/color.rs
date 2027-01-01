@@ -363,6 +363,109 @@ pub fn noise(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
     });
 }
 
+/// The running minimum or maximum over `[i - r, i + r]` (clipped to the line), in one pass per
+/// direction over blocks of the window size (van Herk / Gil-Werman): the cost does not grow with `r`.
+fn extreme_line(src: &[f32], out: &mut [f32], r: usize, pick: fn(f32, f32) -> f32) {
+    let n = src.len();
+    let k = 2 * r + 1;
+    let mut ahead = src.to_vec();
+    for block in ahead.chunks_mut(k) {
+        let mut acc = None;
+        for v in block {
+            acc = Some(acc.map_or(*v, |a| pick(a, *v)));
+            *v = acc.unwrap_or(*v);
+        }
+    }
+    let mut back = src.to_vec();
+    for block in back.chunks_mut(k) {
+        let mut acc = None;
+        for v in block.iter_mut().rev() {
+            acc = Some(acc.map_or(*v, |a| pick(a, *v)));
+            *v = acc.unwrap_or(*v);
+        }
+    }
+    for (i, o) in out.iter_mut().enumerate().take(n) {
+        let lo = i.saturating_sub(r);
+        let hi = (i + r).min(n - 1);
+        // `back[lo]` covers lo..end of its block, `ahead[hi]` the start of hi's block..hi
+        let (Some(&a), Some(&b)) = (back.get(lo), ahead.get(hi)) else { continue };
+        *o = if lo / k == hi / k { if lo % k == 0 { b } else { a } } else { pick(a, b) };
+    }
+}
+
+/// One separable min or max pass over the premultiplied pixels, horizontal then vertical.
+fn extreme(img: &mut Image, rx: usize, ry: usize, pick: fn(f32, f32) -> f32) {
+    let (w, h) = (img.w, img.h);
+    if w == 0 || h == 0 {
+        return;
+    }
+    if rx > 0 {
+        img.px.par_chunks_mut(w * 4).for_each(|row| {
+            let mut out = vec![0.0; w];
+            for c in 0..4 {
+                let line: Vec<f32> = row.iter().skip(c).step_by(4).copied().collect();
+                extreme_line(&line, &mut out, rx, pick);
+                row.iter_mut().skip(c).step_by(4).zip(&out).for_each(|(d, s)| *d = *s);
+            }
+        });
+    }
+    if ry > 0 {
+        let px = &img.px;
+        let columns: Vec<Vec<f32>> = (0..w * 4)
+            .into_par_iter()
+            .map(|i| {
+                let line: Vec<f32> = px.iter().skip(i).step_by(w * 4).copied().collect();
+                let mut out = vec![0.0; line.len()];
+                extreme_line(&line, &mut out, ry, pick);
+                out
+            })
+            .collect();
+        for (i, column) in columns.iter().enumerate() {
+            img.px.iter_mut().skip(i).step_by(w * 4).zip(column).for_each(|(d, s)| *d = *s);
+        }
+    }
+}
+
+/// Minimax (CFA4-VFX-001, E9): the darkest or brightest value within a rectangular radius, on
+/// colour, alpha or both. Alpha only keeps each pixel's straight colour (a pixel that had no
+/// coverage has none and grows in black); Color only keeps the alpha.
+pub(super) fn minimax(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
+    let radius = fv(e, "radius", cx) * cx.px_scale;
+    let radius = if radius.is_finite() { radius.clamp(0.0, 4000.0).round() as usize } else { 0 };
+    let (rx, ry) = match chv(e, "direction") {
+        1 => (radius, 0),
+        2 => (0, radius),
+        _ => (radius, radius),
+    };
+    if rx == 0 && ry == 0 {
+        return;
+    }
+    let (min, max): (fn(f32, f32) -> f32, fn(f32, f32) -> f32) = (f32::min, f32::max);
+    let steps: &[fn(f32, f32) -> f32] = match chv(e, "operation") {
+        0 => &[min],
+        2 => &[min, max],
+        3 => &[max, min],
+        _ => &[max],
+    };
+    let channel = chv(e, "channel");
+    let mut out = img.clone();
+    for &pick in steps {
+        extreme(&mut out, rx.min(img.w), ry.min(img.h), pick);
+    }
+    match channel {
+        1 => img.px.as_chunks_mut::<4>().0.iter_mut().zip(out.px.as_chunks::<4>().0).for_each(|(p, o)| {
+            // the filtered straight colour under the original coverage
+            let k = if o[3] > 1e-6 { p[3] / o[3] } else { 0.0 };
+            *p = [o[0] * k, o[1] * k, o[2] * k, p[3]];
+        }),
+        2 => img.px.as_chunks_mut::<4>().0.iter_mut().zip(out.px.as_chunks::<4>().0).for_each(|(p, o)| {
+            let k = if p[3] > 1e-6 { o[3] / p[3] } else { 0.0 };
+            *p = [p[0] * k, p[1] * k, p[2] * k, o[3]];
+        }),
+        _ => *img = out,
+    }
+}
+
 /// Black/white by level (CFA4-VFX-001, E9), compared on the display-encoded values: of the
 /// luminance, of each colour channel on its own, or of the alpha. Invert swaps the two sides.
 pub(super) fn threshold(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {

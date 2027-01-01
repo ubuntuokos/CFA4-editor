@@ -1,0 +1,17 @@
+# Required interface strings of the audit window (CFA4-AUDIT-PROJECT-001 F7).
+# One American-English source string per line; every key must have an entry in ALL 32 full catalogs.
+Original status
+Today
+Validity
+Work without the network
+New run…
+Record judgement
+Folder with the clones
+Started
+The audit could not run: {reason}
+Expired
+Judgement
+Evidence file
+Runs
+Earlier audits
+Audit

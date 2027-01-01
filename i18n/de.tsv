@@ -7112,6 +7112,21 @@
 	Manual setup. CFA4 runs none of these commands.	Manuelle Einrichtung. CFA4 führt keinen dieser Befehle aus.
 	Install preview (not run)	Vorschau der Installation (nicht ausgeführt)
 	Undo preview (not run)	Vorschau der Rücknahme (nicht ausgeführt)
+	Ticked attributes are removed.	Angehakte Attribute werden entfernt.
+	Three-Way Color Corrector	Dreiwege-Farbkorrektur
+	Tonal Range	Tonwertbereich
+	Shadow Hue	Tiefen: Farbton
+	Shadow Balance	Tiefen: Balance
+	Shadow Level	Tiefen: Pegel
+	Shadow Softness	Tiefen: Weichheit
+	Midtone Hue	Mitteltöne: Farbton
+	Midtone Balance	Mitteltöne: Balance
+	Midtone Level	Mitteltöne: Pegel
+	Highlight Hue	Lichter: Farbton
+	Highlight Balance	Lichter: Balance
+	Highlight Level	Lichter: Pegel
+	Highlight Softness	Lichter: Weichheit
+	Maintain Audio Pitch	Tonhöhe beibehalten
 	Humanoid profile	Humanoides Profil
 	Profile:	Profil:
 	Technical animation check, not a medical or biomechanical assessment.	Technische Animationsprüfung, keine medizinische oder biomechanische Bewertung.
@@ -7304,6 +7319,12 @@
 	Render Audio…	Audio rendern…
 	Export PDF…	Als PDF exportieren…
 	Instrument files	Instrumentdateien
+	Find Plugins	Plugins suchen
+	Load Preset…	Preset laden…
+	Looking for plugins…	Plugins werden gesucht…
+	No instrument plugin found.	Kein Instrument-Plugin gefunden.
+	Choose a plugin…	Plugin wählen…
+	Preset files	Preset-Dateien
 	PDF saved: {path}	PDF gespeichert: {path}
 	Could not write the PDF file.	Die PDF-Datei konnte nicht geschrieben werden.
 	Time (s)	Zeit (s)
@@ -7490,3 +7511,259 @@
 	There are no character voice profiles	Es gibt keine Stimmprofile für Figuren
 	Audio and picture offset needs a person to review it	Den Versatz zwischen Ton und Bild muss ein Mensch prüfen
 	Explanation	Erläuterung
+
+# CFA4-THREEJS-PLAN-001 G2: scene3d command labels
+	3D Scene Snapshot	3D-Szenen-Schnappschuss
+	Evaluate 3D Scene	3D-Szene auswerten
+	Set Virtual Camera	Virtuelle Kamera festlegen
+	Remove Virtual Camera	Virtuelle Kamera entfernen
+	Set 3D Light	3D-Licht festlegen
+	Remove 3D Light	3D-Licht entfernen
+	Set 3D Scene Node	3D-Szenenknoten festlegen
+	Remove 3D Scene Node	3D-Szenenknoten entfernen
+	Add 3D Animation Track	3D-Animationsspur hinzufügen
+	Set 3D Keyframe	3D-Keyframe festlegen
+	Remove 3D Keyframe	3D-Keyframe entfernen
+	Set 3D Viewport State	3D-Ansichtsfensterzustand festlegen
+	Set 3D Selection	3D-Auswahl festlegen
+# CFA4-VFX-001 E5b: particle floor collision (machine translation, not reviewed by a native speaker)
+	Collide with Floor	Mit Boden kollidieren
+	Floor Position	Bodenposition
+	Bounciness	Sprungkraft
+	Friction	Reibung
+	This camera has no permanent identifier; its device number can change.	Diese Kamera hat keine dauerhafte Kennung; ihre Gerätenummer kann sich ändern.
+# CFA4-VFX-001 E9: Minimax effect (machine translation, not reviewed by a native speaker)
+	Minimax	Minimax
+	Minimum then Maximum	Erst Minimum, dann Maximum
+	Maximum then Minimum	Erst Maximum, dann Minimum
+	Color and Alpha	Farbe und Alpha
+	Picture (lip sync)	Bild (Lippensync)
+	Lip sync is not available yet	Lippensynchronisation ist noch nicht verfügbar
+	AI service: compute capability {version}	KI-Dienst: Rechenfähigkeit {version}
+	Activate Skill	Skill aktivieren
+	Deactivate Skill	Skill deaktivieren
+	Delete Skill	Skill löschen
+	Evaluate Skill Gate	Qualitätstor des Skills auswerten
+	Import Skill…	Skill importieren…
+	Install Skill into Harness	Skill im Harness installieren
+	Uninstall Skill from Harness	Skill aus dem Harness entfernen
+	List Skills	Skills auflisten
+	Quarantine Skill	Skill unter Quarantäne stellen
+	Release Skill from Quarantine	Skill aus der Quarantäne holen
+	Scan Skill for Security Issues	Skill auf Sicherheitsprobleme prüfen
+	Skill Report	Skill-Bericht
+	Skill State	Skill-Status
+	Validate Skill	Skill validieren
+	Quarantined	In Quarantäne
+skills.error	AUDIT_UNAVAILABLE	Das Audit-Protokoll ist nicht beschreibbar, daher kann die Aktion nicht ausgeführt werden.
+skills.error	SCANNER_MISSING	Der Sicherheitsscanner ist nicht installiert; die Prüfung wurde nicht ausgeführt.
+skills.error	SKILLQA_BAD_ARGUMENTS	Ungültige Parameter.
+skills.error	SKILLQA_INTERNAL	Interner Fehler bei der Skill-Prüfung.
+skills.error	SKILLQA_OUTPUT_INVALID	Die Ausgabe der Skill-Prüfung ist ungültig und wird nicht akzeptiert.
+skills.error	SKILLQA_POLICY_INVALID	Die Regeldatei des Qualitätstors ist ungültig.
+skills.error	SKILLQA_REVIEW_INVALID	Das Prüfzertifikat ist ungültig.
+skills.error	SKILLQA_TIMEOUT	Die Skill-Prüfung hat das Zeitlimit überschritten.
+skills.error	SKILL_AMBIGUOUS_ID	Die Kennung passt auf mehrere Skills; gib mehr davon an.
+skills.error	SKILL_BAD_TRANSITION	Diese Aktion ist aus dem aktuellen Zustand nicht erlaubt.
+skills.error	SKILL_BLOCKED	Das Qualitätstor hat den Skill gesperrt; er kann nicht aktiviert werden.
+skills.error	SKILL_CONFIRM_REQUIRED	Die Aktion erfordert eine ausdrückliche Bestätigung.
+skills.error	SKILL_INVALID_ARCHIVE	Das Skill-Paket ist ungültig oder nicht lesbar.
+skills.error	SKILL_IO_ERROR	Dateivorgang beim Verwalten des Skills fehlgeschlagen.
+skills.error	SKILL_LIMIT_EXCEEDED	Der Skill überschreitet das erlaubte Größen- oder Dateianzahllimit.
+skills.error	SKILL_NOT_FOUND	Der Skill wurde nicht gefunden.
+skills.error	SKILL_PATH_ESCAPE	Der Skill würde sein eigenes Verzeichnis verlassen (verbotener Pfad oder symbolischer Link).
+skills.error	SKILL_UNKNOWN_ID	Im Register gibt es keinen Skill mit dieser Kennung.
+	Files	Dateien
+	Validated	Validiert
+	Reviewed	Geprüft
+	Review queue	Prüfwarteschlange
+	Released	Freigegeben
+	Skill Manager	Skill-Verwaltung
+	Import File…	Datei importieren…
+	Import Folder…	Ordner importieren…
+	Finding	Befund
+	Harness	Harness
+	Uninstall…	Deinstallieren…
+	Installs	Installationen
+	Scan	Scannen
+	Evaluate gate	Prüfschranke auswerten
+	Deactivate	Deaktivieren
+	Quarantine…	In Quarantäne…
+	Activate…	Aktivieren…
+	Release…	Freigeben…
+	Release this skill from quarantine?	Diesen Skill aus der Quarantäne freigeben?
+	Delete this skill and its reports? This cannot be undone.	Diesen Skill und seine Berichte löschen? Das kann nicht rückgängig gemacht werden.
+	Working…	Wird ausgeführt…
+	No skills. Import a skill file or folder.	Keine Skills. Importieren Sie eine Skill-Datei oder einen Ordner.
+	The report shows the skill as it was when the report was made; evaluating the gate makes a new one.	Der Bericht zeigt den Skill zum Zeitpunkt seiner Erstellung; die Auswertung der Prüfschranke erzeugt einen neuen.
+	Changes since the previous version:	Änderungen gegenüber der vorherigen Version:
+	Allowed tools	Erlaubte Werkzeuge
+	Reason for quarantine:	Grund für die Quarantäne:
+	The gate did not pass. Give the reason for overriding it:	Die Prüfschranke wurde nicht bestanden. Begründen Sie das Übergehen:
+	Activate this skill?	Diesen Skill aktivieren?
+	User folder	Benutzerordner
+	Project folder	Projektordner
+	Install for Claude Code into:	Für Claude Code installieren in:
+	Skill Manager…	Skill-Verwaltung…
+skills.error	INSTALL_NOT_APPROVED	Der Skill hat die Prüfschranke nicht bestanden und kann nicht installiert werden.
+skills.error	INSTALL_TARGET_UNSUPPORTED	Für diesen Harness gibt es keinen getesteten Installationspfad; nur der Skill-Ordner von Claude Code wird unterstützt.
+skills.error	INSTALL_EXISTS	Ein Skill dieses Namens ist bereits installiert; er wird nur auf ausdrücklichen Wunsch überschrieben.
+skills.error	INSTALL_PATH_ESCAPE	Das Installationsziel läge außerhalb des erlaubten Skill-Ordners.
+skills.error	INSTALL_HASH_MISMATCH	Der Inhalt weicht vom geprüften Stand ab, der Vorgang wurde abgebrochen.
+skills.error	UNINSTALL_NOT_OURS	CFA4 hat diesen Skill nicht installiert, daher wird er nicht entfernt.
+skills.error	SKILL_INSTALL_LEFT_BEHIND	Eine installierte Kopie ist geblieben, weil sie verändert wurde oder nicht entfernt werden kann. Bitte von Hand prüfen.
+skills.error	SKILL_STILL_INSTALLED	Der Skill ist noch installiert und kann nicht gelöscht werden. Zuerst deinstallieren, deaktivieren oder unter Quarantäne stellen.
+skills.install	Dry run: would install the skill {name} into {target} ({count} files, {bytes} bytes). Nothing was written.	Probelauf: Der Skill {name} würde in {target} installiert ({count} Dateien, {bytes} Bytes). Nichts wurde geschrieben.
+skills.install	Dry run: a skill already exists at {target}; it is replaced only on explicit request.	Probelauf: Unter {target} gibt es bereits einen Skill; er wird nur auf ausdrücklichen Wunsch ersetzt.
+skills.install	Install the skill {name} into {target}?	Den Skill {name} in {target} installieren?
+skills.install	Installed the skill {name} into {target}.	Skill {name} in {target} installiert.
+skills.install	Dry run: would remove the skill {name} from {target}. Nothing was written.	Probelauf: Der Skill {name} würde aus {target} entfernt. Nichts wurde geschrieben.
+skills.install	Remove the skill {name} from {target}?	Den Skill {name} aus {target} entfernen?
+skills.install	Removed the skill {name} from {target}.	Skill {name} aus {target} entfernt.
+	Coverage	Abdeckung
+	Exact name	Genauer Name
+	New executables	Neue ausführbare Dateien
+	Origin	Herkunft
+	Policy version	Regelversion
+	Quality gate	Prüfschranke
+# CFA4-BUI-ADAPTATION-001 N2: number field menu (machine translation, not reviewed by a native speaker)
+	Edit Value	Wert bearbeiten
+	Steps waiting for approval: {steps}	Schritte, die auf Freigabe warten: {steps}
+	Local AI Servers	Lokale KI-Server
+	Mark a server only if it runs its models on this computer. CFA4 cannot check this, and text you send to it goes there.	Markieren Sie einen Server nur, wenn er seine Modelle auf diesem Computer ausführt. CFA4 kann das nicht prüfen, und Text, den Sie an ihn senden, geht dorthin.
+	Models: {list}	Modelle: {list}
+	No local server found.	Kein lokaler Server gefunden.
+	Only an address on this computer is accepted, for example http://127.0.0.1:11434	Es wird nur eine Adresse auf diesem Computer akzeptiert, zum Beispiel http://127.0.0.1:11434
+	Runs on this computer	Läuft auf diesem Computer
+	Search for Local Servers	Lokale Server suchen
+	Show Models	Modelle anzeigen
+	The program that talks to AI servers is not installed.	Das Programm, das mit KI-Servern kommuniziert, ist nicht installiert.
+	The request to the AI server failed.	Die Anfrage an den KI-Server ist fehlgeschlagen.
+	The server asks for a key, which is not supported yet.	Der Server verlangt einen Schlüssel, was noch nicht unterstützt wird.
+	The server does not answer.	Der Server antwortet nicht.
+	{model} (runs in a cloud)	{model} (läuft in einer Cloud)
+	Smoothing	Glättung
+	Taper in (px)	Verjüngung am Anfang (px)
+	Taper out (px)	Verjüngung am Ende (px)
+	Pressure curve	Druckkurve
+	Symmetry centre X (%)	Symmetriezentrum X (%)
+	Symmetry centre Y (%)	Symmetriezentrum Y (%)
+	Mirror left to right	Links nach rechts spiegeln
+	Mirror top to bottom	Oben nach unten spiegeln
+	Symmetry	Symmetrie
+	Radial copies	Radiale Kopien
+	Shift+drag draws a straight line.	Umschalt+Ziehen zeichnet eine gerade Linie.
+	3D View…	3D-Ansicht…
+	3D View	3D-Ansicht
+	Project camera	Projektkamera
+	Time (s):	Zeit (s):
+	Drag to rotate, scroll to zoom.	Zum Drehen ziehen, zum Zoomen scrollen.
+	No geometry to draw	Keine Geometrie zum Zeichnen
+	Shown without animation	Ohne Animation angezeigt
+	The active animation is missing	Die aktive Animation fehlt
+	Too large for the preview	Zu groß für die Vorschau
+# CFA4-VFX-001 E5c: particle sprite and trail (machine translation, not reviewed by a native speaker)
+	Sprite Source	Sprite-Quelle
+	Trail Length (seconds)	Spurlänge (Sekunden)
+# CFA4-BUI-ADAPTATION-001 C1: colour picker (machine translation, not reviewed by a native speaker)
+	Hue and saturation	Farbton und Sättigung
+	Before	Vorher
+	After	Nachher
+	The values are display (encoded) values.	Die Werte sind Anzeigewerte (kodiert).
+	Hex value	Hex-Wert
+	Recent colors	Zuletzt verwendete Farben
+	This file is already in the project.	Diese Datei ist bereits im Projekt.
+	Some scene objects refer to a removed asset.	Einige Szenenobjekte verweisen auf ein entferntes Asset.
+	Write Back Edits to Spreadsheet	Änderungen in die Tabelle zurückschreiben
+	Write Back Edits to Spreadsheet…	Änderungen in die Tabelle zurückschreiben…
+	Write Back Edits…	Änderungen zurückschreiben…
+	Put the text you edited on the pages back into the credits' table, row by row	Schreibt den auf den Seiten bearbeiteten Text zeilenweise in die Tabelle des Abspanns zurück
+	Also write the spreadsheet file (one that is not CSV gets a new CSV beside it)	Auch in die Tabellendatei schreiben (eine Datei, die kein CSV ist, bekommt daneben ein neues CSV)
+	Your edits on the pages would change {n} rows of the credits' table. Untick what you do not want.	Ihre Änderungen auf den Seiten würden {n} Zeilen der Abspanntabelle ändern. Entfernen Sie das Häkchen bei allem, was Sie nicht möchten.
+	None of your edits on the pages can be written back to the credits' table.	Keine Ihrer Änderungen auf den Seiten kann in die Abspanntabelle zurückgeschrieben werden.
+	These edited layers stay on the pages only, because their text is not one cell of the sheet: {names}	Diese bearbeiteten Ebenen bleiben nur auf den Seiten, weil ihr Text keine einzelne Zelle der Tabelle ist: {names}
+	Writing back…	Wird zurückgeschrieben…
+	Written back: {n} rows changed.	Zurückgeschrieben: {n} Zeilen geändert.
+	Saved to {file}.	Gespeichert in {file}.
+	Export Video…	Video exportieren…
+	Make a video of the credits with the editor's export settings; no project is kept	Erstellt ein Video des Abspanns mit den Exporteinstellungen des Editors; es bleibt kein Projekt zurück
+	Preparing the export…	Export wird vorbereitet…
+	Gradient Stops	Verlaufsstopps
+	Gradient stops	Verlaufsstopps
+	Stop position	Position des Stopps
+	Stop color	Farbe des Stopps
+	Add stop	Stopp hinzufügen
+	Remove stop	Stopp entfernen
+# CFA4-VFX-001 E9: Bilateral Blur effect (machine translation, not reviewed by a native speaker)
+	Bilateral Blur	Bilateraler Weichzeichner
+# CFA4-VFX-001 E6b: parenting and null object (machine translation, not reviewed by a native speaker)
+	Parent to Top Clip	Oberstem Clip unterordnen
+	Clear Parent	Übergeordneten Clip entfernen
+	Null Object	Null-Objekt
+	Set Parent	Übergeordneten Clip festlegen
+	New Null Object	Neues Null-Objekt
+	Open in Editor	Im Editor öffnen
+	Place the credits in a new project in the CFA4 editor, with your edits	Legt den Abspann mit Ihren Änderungen in ein neues Projekt im CFA4-Editor
+	Opening in the editor…	Wird im Editor geöffnet…
+	Edit in CFA4 Credits…	In CFA4 Abspann bearbeiten…
+	Opened in CFA4 Credits: {file}	In CFA4 Abspann geöffnet: {file}
+	CFA4 Credits could not be started.	CFA4 Abspann konnte nicht gestartet werden.
+	Zoom to Fit	An Ansicht anpassen
+	Lock this curve against dragging	Kurve gegen Ziehen sperren
+	Hide this curve	Diese Kurve ausblenden
+	Show the other open curves here	Die anderen offenen Kurven hier zeigen
+	DVD regions	DVD-Regionen
+	Tick the regions the disc may play in; all ticked plays everywhere	Haken Sie die Regionen an, in denen die Disc abgespielt werden darf; alle angehakt heißt überall
+	Link offset (µs)	Link-Offset (µs)
+	The file could not be read.	Die Datei konnte nicht gelesen werden.
+	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	Jedes Bild jeder unverschlüsselten Bild-Track-Datei lässt sich vollständig dekodieren, in der Größe des Bilddeskriptors und mit drei 12-Bit-Komponenten (Abspielprüfung, ISDCF-12)
+	Emitter Shape	Emitterform
+	Emitter Width	Emitterbreite
+	Emitter Height	Emitterhöhe
+	Turbulence	Turbulenz
+	Turbulence Speed	Turbulenzgeschwindigkeit
+	Swirl	Wirbel
+	Compatibility Report…	Kompatibilitätsbericht…
+	Save Compatibility Report	Kompatibilitätsbericht speichern
+	The report could not be saved: {error}	Der Bericht konnte nicht gespeichert werden: {error}
+	Dedicated	Dediziert
+	Integrated	Integriert
+	Display connected	Bildschirm angeschlossen
+	Video memory	Videospeicher
+	Compute capability	Rechenfähigkeit
+	Support level	Unterstützungsstufe
+	T0: detected only	T0: nur erkannt
+	T1: a driver starts on this device	T1: ein Treiber startet auf diesem Gerät
+	Driver version	Treiberversion
+	Shader precision	Shader-Genauigkeit
+	Hardware encoding	Hardware-Kodierung
+	Backends	Backend-Systeme
+	JSON files (*.json)	JSON-Dateien (*.json)
+	GPU type	GPU-Typ
+	needs an NVIDIA GPU on the proprietary driver	benötigt eine NVIDIA-GPU mit dem proprietären Treiber
+	needs another vendor's GPU	benötigt die GPU eines anderen Herstellers
+	needs a GPU with a VA-API driver	benötigt eine GPU mit VA-API-Treiber
+	Original status	Ursprünglicher Status
+	Today	Heute
+	Validity	Gültigkeit
+	Work without the network	Ohne Netzwerk arbeiten
+	New run…	Neuer Lauf…
+	Record judgement	Urteil festhalten
+	Folder with the clones	Ordner mit den Klonen
+	Started	Gestartet
+	The audit could not run: {reason}	Die Prüfung konnte nicht laufen: {reason}
+	Expired	Abgelaufen
+	Judgement	Urteil
+	Evidence file	Nachweisdatei
+	Runs	Läufe
+	Earlier audits	Frühere Prüfungen
+	Audit	Prüfung
+	Workflows	Arbeitsabläufe
+	Workflow	Arbeitsablauf
+	Current step	Aktueller Schritt
+	Attempt	Versuch
+	Depends on	Hängt ab von
+	Resources	Ressourcen
+	Checkpoint	Prüfpunkt
+	No workflows in this project.	Keine Arbeitsabläufe in diesem Projekt.
+	Read only: running workflows cannot be changed from here yet.	Nur lesen: Laufende Arbeitsabläufe können hier noch nicht geändert werden.

@@ -46,6 +46,7 @@ cfa4-codecs = { workspace = true }
 cfa4-project = { workspace = true }
 cfa4-st2110 = { workspace = true }
 cfa4-midi = { workspace = true }
+cfa4-plugin-host-client = { workspace = true }
 cfa4-camera-core = { workspace = true }
 cfa4-model3d = { workspace = true }
 cfa4-usd-import = { workspace = true }
@@ -55,6 +56,7 @@ cfa4-style = { workspace = true }
 cfa4-gate = { workspace = true }
 cfa4-pack = { workspace = true }
 cfa4-sfx = { workspace = true }
+cfa4-skills = { workspace = true }
 cfa4-edit = { workspace = true }
 cfa4-render = { workspace = true }
 cfa4-face = { workspace = true }
@@ -87,6 +89,7 @@ cfa4-live = { workspace = true }
 cfa4-speech = { workspace = true }
 cfa4-ai-workers = { workspace = true }
 cfa4-tasks = { workspace = true }
+cfa4-render-slices = { path = "../render-slices" }
 cfa4-approval = { workspace = true }
 cfa4-audit = { workspace = true }
 cfa4-ai-jobs = { workspace = true }
@@ -105,6 +108,9 @@ cfa4-ingest = { workspace = true }
 cfa4-pkg-validate = { workspace = true }
 cfa4-qc = { workspace = true }
 cfa4-sandbox = { workspace = true }
+# the local AI servers (CFA4-AG-UI-INTEGRATION-001 F5): endpoint types and the client of the confined host
+cfa4-provider = { workspace = true }
+cfa4-provider-host = { workspace = true }
 cfa4-vdb = { workspace = true }
 cfa4-cfx = { workspace = true }
 serde = { workspace = true }

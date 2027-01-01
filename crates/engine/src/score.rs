@@ -15,7 +15,8 @@
 //! | `score.hitPoint.move` / `remove` | move a hit-point's picture position or drop it |
 //! | `score.hitPoint.align` | retime the tempo map so the hit-points land on their beats |
 //! | `score.import` / `score.export` | Standard MIDI File and MusicXML |
-//! | `score.render` | the score as a WAV file, on an SF2/SFZ instrument or the built-in synth |
+//! | `score.plugins` | installed CLAP and LV2 instruments |
+//! | `score.render` | the score as a WAV file, on a CLAP/LV2 or SF2/SFZ instrument or the built-in synth |
 //!
 //! All times are ticks from the start of the sequence.
 
@@ -380,6 +381,33 @@ const RENDER_RATE: u32 = cfa4_midi::DEFAULT_SAMPLE_RATE;
 /// Silence after the last note, for the instrument's release.
 const RENDER_TAIL_SECONDS: usize = 2;
 
+/// A `.clap` file or an `.lv2` folder, played by `cfa4-plugin-host`.
+fn is_plugin(instrument: &str) -> bool {
+    Path::new(instrument).extension().and_then(|e| e.to_str()).is_some_and(|e| e.eq_ignore_ascii_case("clap") || e.eq_ignore_ascii_case("lv2"))
+}
+
+/// A preset file, refused when larger than the host takes.
+fn read_preset(path: &Path) -> std::result::Result<Vec<u8>, String> {
+    use std::io::Read;
+    let mut bytes = Vec::new();
+    std::fs::File::open(path)
+        .and_then(|f| f.take(cfa4_plugin_host_client::MAX_PRESET as u64 + 1).read_to_end(&mut bytes))
+        .map_err(|e| format!("{}: {e}", path.display()))?;
+    if bytes.len() > cfa4_plugin_host_client::MAX_PRESET {
+        return Err("the preset file is too large".into());
+    }
+    Ok(bytes)
+}
+
+/// `score.plugins`: the installed CLAP and LV2 instruments.
+fn plugins(_s: &mut Session, _p: &Value) -> Result<Value> {
+    let cmd = "score.plugins";
+    let host = cfa4_plugin_host_client::Host::locate().ok_or_else(|| bad(cmd, "the plugin host is not installed"))?;
+    let (clap, lv2) = cfa4_plugin_host_client::default_dirs();
+    let scan = host.scan(&clap, &lv2).map_err(|e| bad(cmd, e.to_string()))?;
+    serde_json::to_value(scan).map_err(|e| bad(cmd, e.to_string()))
+}
+
 fn render(s: &mut Session, p: &Value) -> Result<Value> {
     let cmd = "score.render";
     let score = current(s, cmd)?;
@@ -395,16 +423,25 @@ fn render(s: &mut Session, p: &Value) -> Result<Value> {
     if frames > cfa4_midi::MAX_RENDER_FRAMES {
         return Err(bad(cmd, "the score is longer than ten minutes"));
     }
-    let audio = match str_p(p, "instrument").filter(|i| !i.is_empty()) {
+    let instrument = str_p(p, "instrument").filter(|i| !i.is_empty());
+    let audio = match instrument {
+        Some(library) if is_plugin(library) => {
+            let host = cfa4_plugin_host_client::Host::locate().ok_or_else(|| bad(cmd, "the plugin host is not installed"))?;
+            let plugin = str_p(p, "plugin").filter(|i| !i.is_empty());
+            let preset = match str_p(p, "preset").filter(|i| !i.is_empty()) {
+                Some(file) => Some(read_preset(Path::new(file)).map_err(|e| bad(cmd, e))?),
+                None => None,
+            };
+            host.render(Path::new(library), plugin, preset.as_deref(), &score, RENDER_RATE, frames).map_err(|e| bad(cmd, e.to_string()))?
+        }
         Some(instrument) => {
             let bank: u16 = narrow(int(p, "bank", cmd)?.unwrap_or(0), "bank", cmd)?;
             let program: u16 = narrow(int(p, "program", cmd)?.unwrap_or(0), "program", cmd)?;
             let instrument = cfa4_midi::open_instrument(Path::new(instrument), bank, program).map_err(midi(cmd))?;
-            BankSampler::new(instrument, RENDER_RATE).map_err(midi(cmd))?.render_offline(&score, frames)
+            BankSampler::new(instrument, RENDER_RATE).map_err(midi(cmd))?.render_offline(&score, frames).map_err(midi(cmd))?
         }
-        None => BuiltinSynth::default_48k().render_offline(&score, frames),
-    }
-    .map_err(midi(cmd))?;
+        None => BuiltinSynth::default_48k().render_offline(&score, frames).map_err(midi(cmd))?,
+    };
     let bytes = cfa4_midi::write_wav(&audio).map_err(midi(cmd))?;
     cfa4_format::atomic_write(path, &bytes).map_err(|e| bad(cmd, e.to_string()))?;
     Ok(json!({"path": path.display().to_string(), "frames": frames, "sampleRate": RENDER_RATE}))
@@ -415,6 +452,7 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
     let q = |id, label, params, run| CommandSpec { id, label, menu: &[], shortcut: None, params, enabled: has_seq, run, journal: false };
     vec![
         q("score.get", "Get Score", "{}", get),
+        q("score.plugins", "List Instrument Plugins", "{}", plugins),
         c("score.new", "New Score", r#"{"title":str?}"#, new_score),
         c("score.delete", "Delete Score", "{}", delete),
         c("score.track.add", "Add Score Track", r#"{"name":str?,"channel":0..15?}"#, track_add),
@@ -441,6 +479,6 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
         c("score.hitPoint.align", "Align Tempo to Hit Points", "{}", hit_point_align),
         c("score.import", "Import Score", r#"{"path":str}"#, import),
         q("score.export", "Export Score", r#"{"path":str}"#, export),
-        q("score.render", "Render Score Audio", r#"{"path":str,"instrument":str?,"bank":n?,"program":n?}"#, render),
+        q("score.render", "Render Score Audio", r#"{"path":str,"instrument":str?,"plugin":str?,"preset":str?,"bank":n?,"program":n?}"#, render),
     ]
 }

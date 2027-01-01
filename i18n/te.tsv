@@ -6481,9 +6481,9 @@ export.summary	Low	తక్కువ
 	A change applies after CFA4 restarts.	CFA4 పునఃప్రారంభమైన తర్వాత మార్పు అమలవుతుంది.
 	The saved choices cannot be used: {warning}	సేవ్ చేసిన ఎంపికలను ఉపయోగించలేము: {warning}
 	The choice was not saved: {error}	ఎంపిక సేవ్ కాలేదు: {error}
-	Add 3D Light	Add 3D Light
-	Add 3D Scene Node	Add 3D Scene Node
-	Add Virtual Camera	Add Virtual Camera
+	Add 3D Light	3D లైట్‌ను జోడించు
+	Add 3D Scene Node	3D సన్నివేశ నోడ్‌ను జోడించు
+	Add Virtual Camera	వర్చువల్ కెమెరాను జోడించు
 	Scene3d	Scene3d
 # CFA4-TITLE-CREDITS-001 1.1 §18 C25c: the credits desktop entry and MIME types (packaging/linux/l10n_entries.py writes them at packaging time; plain entries, as the Quick Clip entry)
 	CFA4 Credits	CFA4 క్రెడిట్స్
@@ -7036,6 +7036,22 @@ export.summary	Low	తక్కువ
 	Manual setup. CFA4 runs none of these commands.	మాన్యువల్ సెటప్. CFA4 ఈ ఆదేశాలలో ఏదీ అమలు చేయదు.
 	Install preview (not run)	ఇన్‌స్టాలేషన్ ప్రివ్యూ (అమలు చేయబడదు)
 	Undo preview (not run)	రద్దు ప్రివ్యూ (అమలు చేయబడదు)
+	Ticked attributes are removed.	టిక్ చేసిన లక్షణాలు తీసివేయబడతాయి.
+	Three-Way Color Corrector	మూడు-మార్గాల రంగు సవరణ
+	Tonal Range	టోనల్ పరిధి
+	Shadow Hue	నీడలు: హ్యూ
+	Shadow Balance	నీడలు: బ్యాలెన్స్
+	Shadow Level	నీడలు: స్థాయి
+	Shadow Softness	నీడలు: మెత్తదనం
+	Shadow Threshold	నీడలు: థ్రెషోల్డ్
+	Midtone Hue	మిడ్‌టోన్స్: హ్యూ
+	Midtone Balance	మిడ్‌టోన్స్: బ్యాలెన్స్
+	Midtone Level	మిడ్‌టోన్స్: స్థాయి
+	Highlight Hue	హైలైట్స్: హ్యూ
+	Highlight Balance	హైలైట్స్: బ్యాలెన్స్
+	Highlight Level	హైలైట్స్: స్థాయి
+	Highlight Softness	హైలైట్స్: మెత్తదనం
+	Maintain Audio Pitch	ఆడియో పిచ్‌ను నిలిపి ఉంచు
 	Humanoid profile	మానవాకృతి ప్రొఫైల్
 	Profile:	ప్రొఫైల్:
 	Technical animation check, not a medical or biomechanical assessment.	ఇది యానిమేషన్ సాంకేతిక తనిఖీ మాత్రమే, వైద్య లేదా జీవయాంత్రిక మూల్యాంకనం కాదు.
@@ -7228,6 +7244,12 @@ export.summary	Low	తక్కువ
 	Render Audio…	ఆడియో రెండర్ చేయి…
 	Export PDF…	PDF ఎగుమతి చేయి…
 	Instrument files	వాద్య ఫైళ్లు
+	Find Plugins	ప్లగిన్‌లను కనుగొను
+	Load Preset…	ప్రీసెట్ లోడ్ చేయి…
+	Looking for plugins…	ప్లగిన్‌ల కోసం వెతుకుతోంది…
+	No instrument plugin found.	వాయిద్య ప్లగిన్ ఏదీ కనబడలేదు.
+	Choose a plugin…	ప్లగిన్‌ను ఎంచుకోండి…
+	Preset files	ప్రీసెట్ ఫైల్‌లు
 	PDF saved: {path}	PDF సేవ్ అయింది: {path}
 	Could not write the PDF file.	PDF ఫైల్‌ను వ్రాయలేకపోయాం.
 	Time (s)	సమయం (సె)
@@ -7414,3 +7436,260 @@ export.summary	Low	తక్కువ
 	There are no character voice profiles	పాత్రల స్వర ప్రొఫైళ్లు లేవు
 	Audio and picture offset needs a person to review it	ధ్వని, చిత్రం మధ్య తేడాను ఒక వ్యక్తి సమీక్షించాలి
 	Explanation	వివరణ
+
+# CFA4-THREEJS-PLAN-001 G2: scene3d command labels
+	3D Scene Snapshot	3D సన్నివేశ స్నాప్‌షాట్
+	Evaluate 3D Scene	3D సన్నివేశాన్ని మూల్యాంకనం చేయి
+	Set Virtual Camera	వర్చువల్ కెమెరాను సెట్ చేయి
+	Remove Virtual Camera	వర్చువల్ కెమెరాను తీసివేయి
+	Set 3D Light	3D లైట్‌ను సెట్ చేయి
+	Remove 3D Light	3D లైట్‌ను తీసివేయి
+	Set 3D Scene Node	3D సన్నివేశ నోడ్‌ను సెట్ చేయి
+	Remove 3D Scene Node	3D సన్నివేశ నోడ్‌ను తీసివేయి
+	Add 3D Animation Track	3D యానిమేషన్ ట్రాక్‌ను జోడించు
+	Set 3D Keyframe	3D కీఫ్రేమ్‌ను సెట్ చేయి
+	Remove 3D Keyframe	3D కీఫ్రేమ్‌ను తీసివేయి
+	Set 3D Viewport State	3D వ్యూపోర్ట్ స్థితిని సెట్ చేయి
+	Set 3D Selection	3D ఎంపికను సెట్ చేయి
+# CFA4-VFX-001 E5b: particle floor collision (machine translation, not reviewed by a native speaker)
+	Collide with Floor	నేలను ఢీకొట్టు
+	Floor Position	నేల స్థానం
+	Bounciness	ఎగిరే గుణం
+	Friction	ఘర్షణ
+	This camera has no permanent identifier; its device number can change.	ఈ కెమెరాకు శాశ్వత గుర్తింపు లేదు; దాని పరికర సంఖ్య మారవచ్చు.
+# CFA4-VFX-001 E9: Minimax effect (machine translation, not reviewed by a native speaker)
+	Minimax	మినిమాక్స్
+	Minimum then Maximum	ముందు కనిష్ఠం, తర్వాత గరిష్ఠం
+	Maximum then Minimum	ముందు గరిష్ఠం, తర్వాత కనిష్ఠం
+	Color and Alpha	రంగు మరియు ఆల్ఫా
+	Picture (lip sync)	చిత్రం (లిప్ సింక్)
+	Lip sync is not available yet	లిప్ సింక్ ఇంకా అందుబాటులో లేదు
+	AI service: compute capability {version}	AI సేవ: గణన సామర్థ్యం {version}
+	Activate Skill	స్కిల్‌ను సక్రియం చేయండి
+	Deactivate Skill	స్కిల్‌ను నిష్క్రియం చేయండి
+	Delete Skill	స్కిల్‌ను తొలగించండి
+	Evaluate Skill Gate	స్కిల్ నాణ్యత గేట్‌ను మూల్యాంకనం చేయండి
+	Import Skill…	స్కిల్‌ను దిగుమతి చేయండి…
+	Install Skill into Harness	స్కిల్‌ను harnessలో ఇన్‌స్టాల్ చేయండి
+	Uninstall Skill from Harness	స్కిల్‌ను harness నుండి తొలగించండి
+	List Skills	స్కిల్‌ల జాబితా
+	Quarantine Skill	స్కిల్‌ను క్వారంటైన్‌లో ఉంచండి
+	Release Skill from Quarantine	స్కిల్‌ను క్వారంటైన్ నుండి విడుదల చేయండి
+	Scan Skill for Security Issues	స్కిల్ భద్రతా సమస్యల కోసం స్కాన్ చేయండి
+	Skill Report	స్కిల్ నివేదిక
+	Skill State	నైపుణ్యం స్థితి
+	Validate Skill	స్కిల్‌ను ధృవీకరించండి
+	Quarantined	క్వారంటైన్‌లో ఉంది
+skills.error	AUDIT_UNAVAILABLE	ఆడిట్ లాగ్‌లో వ్రాయలేము, కాబట్టి చర్యను అమలు చేయలేము.
+skills.error	SCANNER_MISSING	భద్రతా స్కానర్ ఇన్‌స్టాల్ చేయబడలేదు; స్కాన్ అమలు కాలేదు.
+skills.error	SKILLQA_BAD_ARGUMENTS	చెల్లని పారామితులు.
+skills.error	SKILLQA_INTERNAL	స్కిల్ తనిఖీలో అంతర్గత లోపం.
+skills.error	SKILLQA_OUTPUT_INVALID	స్కిల్ తనిఖీ అవుట్‌పుట్ చెల్లదు, అంగీకరించబడదు.
+skills.error	SKILLQA_POLICY_INVALID	నాణ్యత గేట్ నియమాల ఫైల్ చెల్లదు.
+skills.error	SKILLQA_REVIEW_INVALID	సమీక్ష ధృవపత్రం చెల్లదు.
+skills.error	SKILLQA_TIMEOUT	స్కిల్ తనిఖీ సమయ పరిమితిని మించిపోయింది.
+skills.error	SKILL_AMBIGUOUS_ID	ఐడెంటిఫైయర్ అనేక స్కిల్‌లకు సరిపోతుంది; మరిన్ని వివరాలు ఇవ్వండి.
+skills.error	SKILL_BAD_TRANSITION	ప్రస్తుత స్థితి నుండి ఈ చర్య అనుమతించబడదు.
+skills.error	SKILL_BLOCKED	నాణ్యత గేట్ స్కిల్‌ను నిరోధించింది; దాన్ని సక్రియం చేయలేము.
+skills.error	SKILL_CONFIRM_REQUIRED	ఈ చర్యకు స్పష్టమైన నిర్ధారణ అవసరం.
+skills.error	SKILL_INVALID_ARCHIVE	స్కిల్ ప్యాకేజీ చెల్లదు లేదా చదవలేనిది.
+skills.error	SKILL_IO_ERROR	స్కిల్‌ను నిర్వహిస్తున్నప్పుడు ఫైల్ ఆపరేషన్ విఫలమైంది.
+skills.error	SKILL_LIMIT_EXCEEDED	స్కిల్ అనుమతించబడిన పరిమాణం లేదా ఫైళ్ల సంఖ్యను మించిపోయింది.
+skills.error	SKILL_NOT_FOUND	స్కిల్ కనుగొనబడలేదు.
+skills.error	SKILL_PATH_ESCAPE	స్కిల్ తన సొంత డైరెక్టరీ నుండి బయటకు వెళ్తుంది (నిషేధిత మార్గం లేదా సింబాలిక్ లింక్).
+skills.error	SKILL_UNKNOWN_ID	రిజిస్ట్రీలో ఈ ఐడెంటిఫైయర్‌తో స్కిల్ లేదు.
+	Files	ఫైళ్లు
+	Validated	ధృవీకరించబడింది
+	Reviewed	సమీక్షించబడింది
+	Review queue	సమీక్ష వరుస
+	Released	విడుదల చేయబడింది
+	Skill Manager	స్కిల్ మేనేజర్
+	Import File…	ఫైల్ దిగుమతి…
+	Import Folder…	ఫోల్డర్ దిగుమతి…
+	Finding	గుర్తింపు
+	Harness	Harness
+	Uninstall…	అన్‌ఇన్‌స్టాల్…
+	Installs	ఇన్‌స్టాలేషన్‌లు
+	Scan	స్కాన్
+	Evaluate gate	నాణ్యత గేట్‌ను అంచనా వేయి
+	Deactivate	నిష్క్రియం చేయి
+	Quarantine…	క్వారంటైన్…
+	Activate…	సక్రియం చేయి…
+	Release…	విడుదల…
+	Release this skill from quarantine?	ఈ స్కిల్‌ను క్వారంటైన్ నుండి విడుదల చేయాలా?
+	Delete this skill and its reports? This cannot be undone.	ఈ స్కిల్‌ను, దాని నివేదికలను తొలగించాలా? దీన్ని వెనక్కి తీసుకోలేరు.
+	Working…	పని జరుగుతోంది…
+	No skills. Import a skill file or folder.	స్కిల్‌లు లేవు. స్కిల్ ఫైల్ లేదా ఫోల్డర్‌ను దిగుమతి చేయండి.
+	The report shows the skill as it was when the report was made; evaluating the gate makes a new one.	నివేదిక తయారైనప్పటి స్కిల్‌ను చూపుతుంది; గేట్ అంచనా కొత్త నివేదికను తయారు చేస్తుంది.
+	Changes since the previous version:	మునుపటి వెర్షన్ నుండి మార్పులు:
+	Allowed tools	అనుమతించిన సాధనాలు
+	Reason for quarantine:	క్వారంటైన్ కారణం:
+	The gate did not pass. Give the reason for overriding it:	గేట్ ఉత్తీర్ణం కాలేదు. అధిగమించడానికి కారణం ఇవ్వండి:
+	Activate this skill?	ఈ స్కిల్‌ను సక్రియం చేయాలా?
+	User folder	వినియోగదారు ఫోల్డర్
+	Project folder	ప్రాజెక్ట్ ఫోల్డర్
+	Install for Claude Code into:	Claude Code కోసం ఇక్కడ ఇన్‌స్టాల్ చేయి:
+	Skill Manager…	స్కిల్ మేనేజర్…
+skills.error	INSTALL_NOT_APPROVED	స్కిల్ నాణ్యత గేట్‌ను దాటలేదు, ఇన్‌స్టాల్ చేయలేరు.
+skills.error	INSTALL_TARGET_UNSUPPORTED	ఈ harness కు పరీక్షించిన ఇన్‌స్టాల్ మార్గం లేదు; Claude Code స్కిల్ ఫోల్డర్‌కు మాత్రమే మద్దతు ఉంది.
+skills.error	INSTALL_EXISTS	ఆ పేరుతో స్కిల్ ఇప్పటికే ఉంది; స్పష్టంగా కోరితేనే పైన రాస్తుంది.
+skills.error	INSTALL_PATH_ESCAPE	ఇన్‌స్టాల్ లక్ష్యం అనుమతించిన ఫోల్డర్ బయటకు వెళ్తుంది.
+skills.error	INSTALL_HASH_MISMATCH	విషయం తనిఖీ చేసిన స్థితికి భిన్నంగా ఉంది, చర్య ఆపబడింది.
+skills.error	UNINSTALL_NOT_OURS	ఈ స్కిల్‌ను CFA4 ఇన్‌స్టాల్ చేయలేదు, కాబట్టి తొలగించదు.
+skills.error	SKILL_INSTALL_LEFT_BEHIND	మార్చినందున లేదా తొలగించలేనందున ఇన్‌స్టాల్ చేసిన ప్రతి మిగిలింది. చేతితో తనిఖీ చేయండి.
+skills.error	SKILL_STILL_INSTALLED	స్కిల్ ఇంకా ఇన్‌స్టాల్ అయి ఉంది, తొలగించలేరు. ముందు అన్‌ఇన్‌స్టాల్, నిష్క్రియం లేదా క్వారంటైన్ చేయండి.
+skills.install	Dry run: would install the skill {name} into {target} ({count} files, {bytes} bytes). Nothing was written.	ప్రయోగం: స్కిల్ {name} {target} లో ఇన్‌స్టాల్ అవుతుంది ({count} ఫైల్‌లు, {bytes} బైట్లు). ఏమీ రాయలేదు.
+skills.install	Dry run: a skill already exists at {target}; it is replaced only on explicit request.	ప్రయోగం: {target} లో ఇప్పటికే స్కిల్ ఉంది; స్పష్టంగా కోరితేనే మారుస్తుంది.
+skills.install	Install the skill {name} into {target}?	స్కిల్ {name} ను {target} లో ఇన్‌స్టాల్ చేయాలా?
+skills.install	Installed the skill {name} into {target}.	స్కిల్ {name} {target} లో ఇన్‌స్టాల్ అయింది.
+skills.install	Dry run: would remove the skill {name} from {target}. Nothing was written.	ప్రయోగం: స్కిల్ {name} {target} నుండి తొలగుతుంది. ఏమీ రాయలేదు.
+skills.install	Remove the skill {name} from {target}?	స్కిల్ {name} ను {target} నుండి తొలగించాలా?
+skills.install	Removed the skill {name} from {target}.	స్కిల్ {name} {target} నుండి తొలగించబడింది.
+	Coverage	పరిధి
+	Exact name	ఖచ్చితమైన పేరు
+	New executables	కొత్త ఎగ్జిక్యూటబుల్‌లు
+	Origin	మూలం
+	Policy version	విధాన వెర్షన్
+	Quality gate	నాణ్యత గేట్
+# CFA4-BUI-ADAPTATION-001 N2: number field menu (machine translation, not reviewed by a native speaker)
+	Edit Value	విలువను సవరించు
+	Steps waiting for approval: {steps}	ఆమోదం కోసం వేచి ఉన్న దశలు: {steps}
+	Local AI Servers	స్థానిక AI సర్వర్‌లు
+	Mark a server only if it runs its models on this computer. CFA4 cannot check this, and text you send to it goes there.	సర్వర్ తన మోడళ్లను ఈ కంప్యూటర్‌లోనే నడిపితేనే గుర్తించండి. CFA4 దీన్ని తనిఖీ చేయలేదు, మీరు దానికి పంపే వచనం అక్కడికే వెళ్తుంది.
+	Models: {list}	మోడళ్లు: {list}
+	No local server found.	స్థానిక సర్వర్ కనబడలేదు.
+	Only an address on this computer is accepted, for example http://127.0.0.1:11434	ఈ కంప్యూటర్‌లోని చిరునామా మాత్రమే అంగీకరించబడుతుంది, ఉదాహరణకు http://127.0.0.1:11434
+	Runs on this computer	ఈ కంప్యూటర్‌లో నడుస్తుంది
+	Search for Local Servers	స్థానిక సర్వర్‌ల కోసం వెతకండి
+	Show Models	మోడళ్లను చూపించు
+	The program that talks to AI servers is not installed.	AI సర్వర్‌లతో సంభాషించే ప్రోగ్రామ్ ఇన్‌స్టాల్ కాలేదు.
+	The request to the AI server failed.	AI సర్వర్‌కు పంపిన అభ్యర్థన విఫలమైంది.
+	The server asks for a key, which is not supported yet.	సర్వర్ కీ అడుగుతోంది, దానికి ఇంకా మద్దతు లేదు.
+	The server does not answer.	సర్వర్ స్పందించడం లేదు.
+	{model} (runs in a cloud)	{model} (క్లౌడ్‌లో నడుస్తుంది)
+	Smoothing	నునుపు చేయడం
+	Taper in (px)	ప్రారంభంలో సన్నబడటం (px)
+	Taper out (px)	చివర సన్నబడటం (px)
+	Pressure curve	ఒత్తిడి వక్రరేఖ
+	Symmetry centre X (%)	సౌష్ఠవ కేంద్రం X (%)
+	Symmetry centre Y (%)	సౌష్ఠవ కేంద్రం Y (%)
+	Mirror left to right	ఎడమ నుండి కుడికి ప్రతిబింబం
+	Mirror top to bottom	పై నుండి కిందికి ప్రతిబింబం
+	Symmetry	సౌష్ఠవం
+	Radial copies	వృత్తాకార ప్రతులు
+	Shift+drag draws a straight line.	Shift+లాగడం సరళ రేఖను గీస్తుంది.
+	3D View…	3D వీక్షణ…
+	3D View	3D వీక్షణ
+	Project camera	ప్రాజెక్ట్ కెమెరా
+	Time (s):	సమయం (సె):
+	Drag to rotate, scroll to zoom.	తిప్పడానికి లాగండి, జూమ్ చేయడానికి స్క్రోల్ చేయండి.
+	No geometry to draw	గీయడానికి జ్యామితి లేదు
+	Shown without animation	యానిమేషన్ లేకుండా చూపబడింది
+	The active animation is missing	క్రియాశీల యానిమేషన్ కనిపించడం లేదు
+	Too large for the preview	ప్రివ్యూకు చాలా పెద్దది
+# CFA4-VFX-001 E5c: particle sprite and trail (machine translation, not reviewed by a native speaker)
+	Sprite Source	స్ప్రైట్ మూలం
+	Trail Length (seconds)	జాడ పొడవు (సెకన్లు)
+# CFA4-BUI-ADAPTATION-001 C1: colour picker (machine translation, not reviewed by a native speaker)
+	Hue and saturation	వర్ణం మరియు సంతృప్తత
+	Before	ముందు
+	After	తర్వాత
+	The values are display (encoded) values.	విలువలు ప్రదర్శన (ఎన్‌కోడ్ చేసిన) విలువలు.
+	Hex value	హెక్స్ విలువ
+	Recent colors	ఇటీవలి రంగులు
+	This file is already in the project.	ఈ ఫైల్ ఇప్పటికే ప్రాజెక్ట్‌లో ఉంది.
+	Some scene objects refer to a removed asset.	కొన్ని సన్నివేశ వస్తువులు తొలగించిన ఆస్తిని సూచిస్తున్నాయి.
+	Write Back Edits to Spreadsheet	సవరణలను స్ప్రెడ్‌షీట్‌లోకి తిరిగి రాయి
+	Write Back Edits to Spreadsheet…	సవరణలను స్ప్రెడ్‌షీట్‌లోకి తిరిగి రాయి…
+	Write Back Edits…	సవరణలను తిరిగి రాయి…
+	Put the text you edited on the pages back into the credits' table, row by row	పేజీలలో మీరు సవరించిన పాఠ్యాన్ని క్రెడిట్స్ పట్టికలోకి వరుస వారీగా తిరిగి చేరుస్తుంది
+	Also write the spreadsheet file (one that is not CSV gets a new CSV beside it)	స్ప్రెడ్‌షీట్ ఫైల్‌లోనూ రాయి (CSV కాని ఫైల్ పక్కన కొత్త CSV వస్తుంది)
+	Your edits on the pages would change {n} rows of the credits' table. Untick what you do not want.	పేజీలలో మీ సవరణలు క్రెడిట్స్ పట్టికలోని {n} వరుసలను మారుస్తాయి. మీకు వద్దనిదాని ఎంపికను తీసివేయండి.
+	None of your edits on the pages can be written back to the credits' table.	పేజీలలోని మీ సవరణలలో ఏదీ క్రెడిట్స్ పట్టికలోకి తిరిగి రాయలేము.
+	These edited layers stay on the pages only, because their text is not one cell of the sheet: {names}	ఈ సవరించిన లేయర్‌లు పేజీలలో మాత్రమే ఉంటాయి, ఎందుకంటే వాటి పాఠ్యం షీట్‌లోని ఒకే గడి కాదు: {names}
+	Writing back…	తిరిగి రాస్తోంది…
+	Written back: {n} rows changed.	తిరిగి రాయబడింది: {n} వరుసలు మారాయి.
+	Saved to {file}.	{file}లో సేవ్ చేయబడింది.
+	Export Video…	వీడియోను ఎగుమతి చేయి…
+	Make a video of the credits with the editor's export settings; no project is kept	ఎడిటర్ ఎగుమతి అమరికలతో క్రెడిట్స్ వీడియోను తయారు చేస్తుంది; ఏ ప్రాజెక్ట్ ఉంచబడదు
+	Preparing the export…	ఎగుమతిని సిద్ధం చేస్తోంది…
+	Gradient Stops	గ్రేడియంట్ స్టాప్‌లు
+	Gradient stops	గ్రేడియంట్ స్టాప్‌లు
+	Stop position	స్టాప్ స్థానం
+	Stop color	స్టాప్ రంగు
+	Add stop	స్టాప్‌ను జోడించు
+	Remove stop	స్టాప్‌ను తీసివేయి
+# CFA4-VFX-001 E9: Bilateral Blur effect (machine translation, not reviewed by a native speaker)
+	Bilateral Blur	ద్విపార్శ్వ బ్లర్
+# CFA4-VFX-001 E6b: parenting and null object (machine translation, not reviewed by a native speaker)
+	Parent to Top Clip	పై క్లిప్‌ను పేరెంట్‌గా చేయి
+	Clear Parent	పేరెంట్‌ను తొలగించు
+	Null Object	ఖాళీ వస్తువు
+	Set Parent	పేరెంట్‌ను సెట్ చేయి
+	New Null Object	కొత్త ఖాళీ వస్తువు
+	Open in Editor	ఎడిటర్‌లో తెరువు
+	Place the credits in a new project in the CFA4 editor, with your edits	మీ సవరణలతో క్రెడిట్స్‌ను CFA4 ఎడిటర్‌లోని కొత్త ప్రాజెక్ట్‌లో ఉంచుతుంది
+	Opening in the editor…	ఎడిటర్‌లో తెరుస్తోంది…
+	Edit in CFA4 Credits…	CFA4 క్రెడిట్స్‌లో సవరించు…
+	Opened in CFA4 Credits: {file}	CFA4 క్రెడిట్స్‌లో తెరవబడింది: {file}
+	CFA4 Credits could not be started.	CFA4 క్రెడిట్స్‌ను ప్రారంభించలేకపోయాము.
+	Zoom to Fit	వీక్షణకు సరిపోల్చు
+	Lock this curve against dragging	లాగకుండా ఈ వక్రరేఖను లాక్ చేయి
+	Hide this curve	ఈ వక్రరేఖను దాచు
+	Show the other open curves here	తెరిచిన ఇతర వక్రరేఖలను ఇక్కడ చూపు
+	DVD regions	DVD ప్రాంతాలు
+	Tick the regions the disc may play in; all ticked plays everywhere	డిస్క్ ప్లే కావలసిన ప్రాంతాలను టిక్ చేయండి; అన్నీ టిక్ చేస్తే ప్రతిచోటా ప్లే అవుతుంది
+	Link offset (µs)	లింక్ ఆఫ్‌సెట్ (µs)
+	The file could not be read.	ఫైల్‌ను చదవడం సాధ్యం కాలేదు.
+	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	గుప్తీకరించని ప్రతి చిత్ర ఫైల్‌లోని ప్రతి ఫ్రేమ్ చిత్ర డిస్క్రిప్టర్ పరిమాణానికి మరియు మూడు 12-బిట్ భాగాలతో పూర్తిగా డీకోడ్ అవుతుంది (ప్లేబ్యాక్ తనిఖీ, ISDCF-12)
+	Emitter Shape	ఎమిటర్ ఆకారం
+	Emitter Width	ఎమిటర్ వెడల్పు
+	Emitter Height	ఎమిటర్ ఎత్తు
+	Point	బిందువు
+	Turbulence	అల్లకల్లోలం
+	Turbulence Speed	అల్లకల్లోల వేగం
+	Swirl	సుడి
+	Compatibility Report…	అనుకూలత నివేదిక…
+	Save Compatibility Report	అనుకూలత నివేదికను సేవ్ చేయి
+	The report could not be saved: {error}	నివేదికను సేవ్ చేయలేకపోయాం: {error}
+	Dedicated	ప్రత్యేక
+	Integrated	ఇంటిగ్రేటెడ్
+	Display connected	డిస్‌ప్లే కనెక్ట్ అయింది
+	Video memory	వీడియో మెమరీ
+	Compute capability	కంప్యూట్ సామర్థ్యం
+	Support level	మద్దతు స్థాయి
+	T0: detected only	T0: గుర్తించబడింది మాత్రమే
+	T1: a driver starts on this device	T1: ఈ పరికరంలో డ్రైవర్ ప్రారంభమవుతుంది
+	Driver version	డ్రైవర్ వెర్షన్
+	Shader precision	షేడర్ ఖచ్చితత్వం
+	Hardware encoding	హార్డ్‌వేర్ ఎన్‌కోడింగ్
+	Backends	బ్యాకెండ్‌లు
+	JSON files (*.json)	JSON ఫైళ్లు (*.json)
+	GPU type	GPU రకం
+	needs an NVIDIA GPU on the proprietary driver	ప్రొప్రైటరీ డ్రైవర్‌తో NVIDIA GPU అవసరం
+	needs another vendor's GPU	మరో తయారీదారు GPU అవసరం
+	needs a GPU with a VA-API driver	VA-API డ్రైవర్ ఉన్న GPU అవసరం
+	Original status	అసలు స్థితి
+	Today	నేడు
+	Validity	చెల్లుబాటు
+	Work without the network	నెట్‌వర్క్ లేకుండా పని చేయండి
+	New run…	కొత్త రన్…
+	Record judgement	తీర్పును నమోదు చేయండి
+	Folder with the clones	క్లోన్‌లు ఉన్న ఫోల్డర్
+	Started	ప్రారంభించినది
+	The audit could not run: {reason}	ఆడిట్ నడవలేదు: {reason}
+	Expired	గడువు ముగిసింది
+	Judgement	తీర్పు
+	Evidence file	ఆధార ఫైల్
+	Runs	రన్‌లు
+	Earlier audits	మునుపటి ఆడిట్‌లు
+	Audit	ఆడిట్
+	Workflows	పని విధానాలు
+	Workflow	పని విధానం
+	Current step	ప్రస్తుత దశ
+	Attempt	ప్రయత్నం
+	Depends on	దీనిపై ఆధారపడింది
+	Resources	వనరులు
+	Checkpoint	తనిఖీ కేంద్రం
+	No workflows in this project.	ఈ ప్రాజెక్ట్‌లో పని విధానాలు లేవు.
+	Read only: running workflows cannot be changed from here yet.	చదవడానికి మాత్రమే: నడుస్తున్న పని విధానాలను ఇక్కడి నుండి ఇంకా మార్చలేరు.
