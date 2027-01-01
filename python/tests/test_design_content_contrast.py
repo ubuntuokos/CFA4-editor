@@ -36,6 +36,8 @@ KNOWN_WEAK: dict[str, set[str]] = {
         "WARN_AMBER_ENCRYPTION",
     },
     "cfa4": set(),
+    "charcoal": set(),  # DS8a
+    "classic": {"QC_FAIL", "EXPORT_ERROR_RED"},  # as Dark: a lighter dark panel; content colours stay theme-independent (D-DS11)
 }
 
 

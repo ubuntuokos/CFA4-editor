@@ -1773,7 +1773,7 @@ class MainWindow(QMainWindow):
         a.setObjectName("header.appearance.settings")
         a.triggered.connect(lambda: self.open_settings("appearance"))
         favourites = [str(x) for x in self.appearance.get("favoriteThemes") or [] if isinstance(x, str)]
-        for group in (("light",), ("darkest", "dark", "cfa4")):
+        for group in (("light",), ("darkest", "dark", "cfa4", "charcoal", "classic")):
             items = [(k, label) for k, label in theme.THEMES if k in group and k in favourites]
             if items:
                 menu.addSeparator()
