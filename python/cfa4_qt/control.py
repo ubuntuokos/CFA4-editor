@@ -51,6 +51,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+from .human_gate import INPUT_METHODS, input_locked
 from .human_only import HUMAN_ONLY_PROPERTY
 from .panels.clip_dialogs import ClipDialog
 from .panels.export_effects import SECTION_KEYS
@@ -397,6 +398,8 @@ class ControlServer(QObject):
     # ----- methods -----
     def dispatch(self, method: str, p: dict[str, Any], reply: Reply) -> None:
         win = self.window
+        if method in INPUT_METHODS and input_locked():
+            raise ControlError("HUMAN_ONLY_REFUSED: a decision waits for the person; input simulation is locked")
         if method == "engine.execute":
             cid, params = self._command(p)
             cmd = win.registry.commands.get(cid) if getattr(win, "registry", None) is not None else None
