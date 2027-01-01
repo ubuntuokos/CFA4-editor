@@ -15277,6 +15277,16 @@
    "to": "cfa4-time"
   },
   {
+   "from": "cfa4-engine/render_budget.rs",
+   "item": "Progress",
+   "to": "cfa4-export"
+  },
+  {
+   "from": "cfa4-engine/render_budget.rs",
+   "item": "scheduler",
+   "to": "cfa4-render"
+  },
+  {
    "from": "cfa4-engine/render_events.rs",
    "item": "Progress",
    "to": "cfa4-export"
