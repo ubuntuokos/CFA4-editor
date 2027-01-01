@@ -479,6 +479,8 @@ fn register_gpu_frame_renderer() {
 fn register_ffmpeg() {
     cfa4_codecs::vvc::register_status();
     cfa4_ffmpeg::register_status();
+    // MP3 writing encodes samples the engine decoded itself, so it stays in this process
+    cfa4_ffmpeg::mp3::register();
     // B4: when the media host is present, FFmpeg runs there so a C parser crash cannot take the engine
     if cfa4_media_host_client::locate().is_some() {
         cfa4_media_host_client::register_isolated_fallback("ffmpeg", "FFmpeg", cfa4_ffmpeg::EXTRA_VIDEO_EXTENSIONS, cfa4_ffmpeg::EXTRA_AUDIO_EXTENSIONS);

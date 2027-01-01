@@ -18,6 +18,8 @@
 
 use std::io::Write;
 
+mod mp3_hook;
+pub use mp3_hook::{Mp3Writer, mp3_writer, register_mp3_writer};
 mod aac_out;
 #[doc(hidden)]
 pub mod as02_share;

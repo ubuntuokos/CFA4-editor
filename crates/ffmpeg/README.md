@@ -88,3 +88,9 @@ AMF decoding on a real AMD GPU: no CI or reference machine has one. The cloud te
 fallback (a failed AMF attempt gives the software decoder's pictures byte for byte,
 `tests/amf.rs`); the AMD test is listed in
 [`docs/development/deferred-physical-tests.md`](../../docs/development/deferred-physical-tests.md).
+
+## MP3 writing
+
+`mp3` registers a `cfa4_export::Mp3Writer` over `libmp3lame` (router task `audio.encode.mp3`). The
+engine's `audio.atracConvert` command uses it for `"format": "mp3"`; without this backend MP3 is
+refused with the reason, and WAV and FLAC work as before.

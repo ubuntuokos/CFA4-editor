@@ -39,6 +39,7 @@ pub mod amf;
 #[cfg(feature = "ffmpeg")]
 mod backend;
 mod crosscheck;
+pub mod mp3;
 mod route;
 mod rw2;
 #[cfg(feature = "ffmpeg")]
