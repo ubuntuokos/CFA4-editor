@@ -7257,7 +7257,6 @@ export.summary	Low	төмен
 	Text to Speech script	Мәтінді дыбыстау сценарийі
 	Tidy up	Ретке келтіру
 	{count} sentences start with “{word}”	{count} сөйлем «{word}» сөзінен басталады
-<<<<<<< Updated upstream
 	Blocked: not permitted	Бұғатталған: рұқсат етілмейді
 	Blocked: worker missing	Бұғатталған: жұмыс процесі жоқ
 	Compress	Сығу
@@ -7750,7 +7749,5 @@ skills.install	Removed the skill {name} from {target}.	{name} скиллі {targ
 	Checkpoint	Бақылау нүктесі
 	No workflows in this project.	Бұл жобада жұмыс үдерістері жоқ.
 	Read only: running workflows cannot be changed from here yet.	Тек оқу үшін: орындалып жатқан жұмыс үдерістерін әзірге мұнда өзгерту мүмкін емес.
-=======
 	Blur Background…	Фонды бұлдырату…
 	Replace Background…	Фонды ауыстыру…
->>>>>>> Stashed changes

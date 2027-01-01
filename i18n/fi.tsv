@@ -7257,7 +7257,6 @@ export.summary	Low	matala
 	Text to Speech script	Puhesynteesin käsikirjoitus
 	Tidy up	Siisti
 	{count} sentences start with “{word}”	{count} virkettä alkaa sanalla ”{word}”
-<<<<<<< Updated upstream
 	Blocked: not permitted	Estetty: ei sallittu
 	Blocked: worker missing	Estetty: työprosessi puuttuu
 	Compress	Pakkaa
@@ -7750,7 +7749,5 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} poistettu ko
 	Checkpoint	Tarkistuspiste
 	No workflows in this project.	Tässä projektissa ei ole työnkulkuja.
 	Read only: running workflows cannot be changed from here yet.	Vain luku: käynnissä olevia työnkulkuja ei voi vielä muuttaa täältä.
-=======
 	Blur Background…	Sumenna tausta…
 	Replace Background…	Korvaa tausta…
->>>>>>> Stashed changes

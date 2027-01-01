@@ -7255,7 +7255,6 @@ export.summary	Low	nízká
 	Text to Speech script	Scénář pro převod textu na řeč
 	Tidy up	Upravit
 	{count} sentences start with “{word}”	{count} vět začíná slovem „{word}“
-<<<<<<< Updated upstream
 	Blocked: not permitted	Blokováno: není povoleno
 	Blocked: worker missing	Blokováno: chybí pracovní proces
 	Compress	Komprimovat
@@ -7748,7 +7747,5 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} odstraněn z
 	Checkpoint	Kontrolní bod
 	No workflows in this project.	V tomto projektu nejsou žádné pracovní postupy.
 	Read only: running workflows cannot be changed from here yet.	Jen ke čtení: běžící pracovní postupy zatím odsud nelze měnit.
-=======
 	Blur Background…	Rozostřit pozadí…
 	Replace Background…	Vyměnit pozadí…
->>>>>>> Stashed changes

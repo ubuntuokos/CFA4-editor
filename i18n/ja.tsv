@@ -7264,7 +7264,6 @@
 	Text to Speech script	テキスト読み上げの原稿
 	Tidy up	整える
 	{count} sentences start with “{word}”	{count}個の文が「{word}」で始まっています
-<<<<<<< Updated upstream
 	Blocked: not permitted	ブロック: 許可されていません
 	Blocked: worker missing	ブロック: ワーカーがありません
 	Compress	圧縮
@@ -7757,7 +7756,5 @@ skills.install	Removed the skill {name} from {target}.	スキル {name} を {tar
 	Checkpoint	チェックポイント
 	No workflows in this project.	このプロジェクトにはワークフローがありません。
 	Read only: running workflows cannot be changed from here yet.	読み取り専用：実行中のワークフローはまだここから変更できません。
-=======
 	Blur Background…	背景をぼかす…
 	Replace Background…	背景を置き換える…
->>>>>>> Stashed changes

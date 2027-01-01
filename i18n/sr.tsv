@@ -7255,7 +7255,6 @@ export.summary	Low	низак
 	Text to Speech script	Предложак за претварање текста у говор
 	Tidy up	Среди
 	{count} sentences start with “{word}”	Реченице које почињу речју „{word}“: {count}
-<<<<<<< Updated upstream
 	Blocked: not permitted	Блокирано: није дозвољено
 	Blocked: worker missing	Блокирано: недостаје радни процес
 	Compress	Компресуј
@@ -7748,7 +7747,5 @@ skills.install	Removed the skill {name} from {target}.	Скилл {name} укл�
 	Checkpoint	Контролна тачка
 	No workflows in this project.	У овом пројекту нема токова рада.
 	Read only: running workflows cannot be changed from here yet.	Само за читање: покренути токови рада одавде се још не могу мењати.
-=======
 	Blur Background…	Замути позадину…
 	Replace Background…	Замени позадину…
->>>>>>> Stashed changes

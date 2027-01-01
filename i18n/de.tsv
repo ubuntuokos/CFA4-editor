@@ -7276,7 +7276,6 @@
 	Text to Speech script	Sprechtext der Sprachausgabe
 	Tidy up	Aufräumen
 	{count} sentences start with “{word}”	{count} Sätze beginnen mit „{word}“
-<<<<<<< Updated upstream
 	Blocked: not permitted	Gesperrt: nicht erlaubt
 	Blocked: worker missing	Gesperrt: Worker fehlt
 	Compress	Komprimieren
@@ -7768,7 +7767,5 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} aus {target}
 	Checkpoint	Prüfpunkt
 	No workflows in this project.	Keine Arbeitsabläufe in diesem Projekt.
 	Read only: running workflows cannot be changed from here yet.	Nur lesen: Laufende Arbeitsabläufe können hier noch nicht geändert werden.
-=======
 	Blur Background…	Hintergrund weichzeichnen…
 	Replace Background…	Hintergrund ersetzen…
->>>>>>> Stashed changes

@@ -7257,7 +7257,6 @@ export.summary	Low	låg
 	Text to Speech script	Manus för text till tal
 	Tidy up	Snygga till
 	{count} sentences start with “{word}”	{count} meningar börjar med ”{word}”
-<<<<<<< Updated upstream
 	Blocked: not permitted	Blockerad: inte tillåten
 	Blocked: worker missing	Blockerad: arbetsprocess saknas
 	Compress	Komprimera
@@ -7750,7 +7749,5 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} borttagen fr
 	Checkpoint	Kontrollpunkt
 	No workflows in this project.	Inga arbetsflöden i det här projektet.
 	Read only: running workflows cannot be changed from here yet.	Skrivskyddat: pågående arbetsflöden kan ännu inte ändras härifrån.
-=======
 	Blur Background…	Gör bakgrunden oskarp…
 	Replace Background…	Byt bakgrund…
->>>>>>> Stashed changes

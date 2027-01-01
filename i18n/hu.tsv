@@ -7522,7 +7522,6 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Text to Speech script	A szövegfelolvasó szövege
 	Tidy up	Rendezés
 	{count} sentences start with “{word}”	{count} mondat kezdődik ezzel: „{word}”
-<<<<<<< Updated upstream
 	Blocked: not permitted	Letiltva: nem engedélyezett
 	Blocked: worker missing	Letiltva: hiányzik a munkafolyamat
 	Compress	Tömörítés
@@ -8128,7 +8127,5 @@ skills.install	Removed the skill {name} from {target}.	A(z) {name} skill eltávo
 	Checkpoint	Ellenőrzőpont
 	No workflows in this project.	Ebben a projektben nincs munkafolyamat.
 	Read only: running workflows cannot be changed from here yet.	Csak olvasható: a futó munkafolyamatok innen még nem módosíthatók.
-=======
 	Blur Background…	Háttér elmosása…
 	Replace Background…	Háttér cseréje…
->>>>>>> Stashed changes

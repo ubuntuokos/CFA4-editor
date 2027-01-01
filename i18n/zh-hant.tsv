@@ -7254,7 +7254,6 @@ export.summary	Low	低
 	Text to Speech script	文字轉語音腳本
 	Tidy up	整理
 	{count} sentences start with “{word}”	有 {count} 個句子以「{word}」開頭
-<<<<<<< Updated upstream
 	Blocked: not permitted	已封鎖：不允許
 	Blocked: worker missing	已封鎖：缺少工作程序
 	Compress	壓縮
@@ -7747,7 +7746,5 @@ skills.install	Removed the skill {name} from {target}.	已從 {target} 移除技
 	Checkpoint	檢查點
 	No workflows in this project.	此專案中沒有工作流程。
 	Read only: running workflows cannot be changed from here yet.	唯讀：目前尚無法在此變更執行中的工作流程。
-=======
 	Blur Background…	模糊背景…
 	Replace Background…	替換背景…
->>>>>>> Stashed changes

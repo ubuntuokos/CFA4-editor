@@ -7257,7 +7257,6 @@ export.summary	Low	madal
 	Text to Speech script	Kõnesünteesi tekst
 	Tidy up	Korrasta
 	{count} sentences start with “{word}”	{count} lauset algab sõnaga „{word}“
-<<<<<<< Updated upstream
 	Blocked: not permitted	Blokeeritud: pole lubatud
 	Blocked: worker missing	Blokeeritud: tööprotsess puudub
 	Compress	Tihenda
@@ -7750,7 +7749,5 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} eemaldati as
 	Checkpoint	Kontrollpunkt
 	No workflows in this project.	Selles projektis pole töövoogusid.
 	Read only: running workflows cannot be changed from here yet.	Ainult lugemiseks: käimasolevaid töövooge ei saa siit veel muuta.
-=======
 	Blur Background…	Hägusta taust…
 	Replace Background…	Asenda taust…
->>>>>>> Stashed changes

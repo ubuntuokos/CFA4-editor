@@ -7282,7 +7282,6 @@
 	Text to Speech script	Guion de texto a voz
 	Tidy up	Ordenar
 	{count} sentences start with “{word}”	{count} frases empiezan por «{word}»
-<<<<<<< Updated upstream
 	Blocked: not permitted	Bloqueado: no permitido
 	Blocked: worker missing	Bloqueado: falta el proceso de trabajo
 	Compress	Comprimir
@@ -7776,7 +7775,5 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} eliminado de
 	Checkpoint	Punto de control
 	No workflows in this project.	No hay flujos de trabajo en este proyecto.
 	Read only: running workflows cannot be changed from here yet.	Solo lectura: los flujos de trabajo en curso aún no se pueden modificar desde aquí.
-=======
 	Blur Background…	Desenfocar fondo…
 	Replace Background…	Reemplazar fondo…
->>>>>>> Stashed changes

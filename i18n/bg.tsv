@@ -7258,7 +7258,6 @@ export.summary	Low	ниско
 	Text to Speech script	Сценарий за синтез на реч
 	Tidy up	Подреждане
 	{count} sentences start with “{word}”	{count} изречения започват с „{word}“
-<<<<<<< Updated upstream
 	Blocked: not permitted	Блокирано: не е разрешено
 	Blocked: worker missing	Блокирано: липсва работен процес
 	Compress	Компресиране
@@ -7751,7 +7750,5 @@ skills.install	Removed the skill {name} from {target}.	Скилът {name} е п
 	Checkpoint	Контролна точка
 	No workflows in this project.	Няма работни процеси в този проект.
 	Read only: running workflows cannot be changed from here yet.	Само за четене: все още изпълняваните работни процеси не могат да се променят оттук.
-=======
 	Blur Background…	Размазване на фона…
 	Replace Background…	Замяна на фона…
->>>>>>> Stashed changes
