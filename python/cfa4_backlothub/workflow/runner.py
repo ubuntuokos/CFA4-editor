@@ -121,7 +121,7 @@ def available(conn: Connection, subject: Subject, actor: Actor, channel: str = "
             reason = WorkflowTransitionNotAllowed.code
         elif tr.human_only and channel != GUI_CHANNEL:
             reason = HumanOnlyRefused.code
-        elif not _role_ok(tr, role):
+        elif not _role_ok(tr, role) or not _actor_ok(conn, subject, actor, role, tr.code):
             reason = PermissionDenied.code
         elif tr.guard is not None:
             try:
@@ -136,6 +136,12 @@ def available(conn: Connection, subject: Subject, actor: Actor, channel: str = "
 
 def _role(conn: Connection, subject: Subject, actor: Actor) -> str:
     return _require_member(conn, subject.production_id, actor, None)
+
+
+def _actor_ok(conn: Connection, subject: Subject, actor: Actor, role: str, code: str) -> bool:
+    """An adapter may add a rule on *who* acts (a timesheet is submitted by its person); most have none."""
+    check = getattr(ADAPTERS[subject.kind], "actor_ok", None)
+    return True if check is None else bool(check(conn, subject, actor, role, code))
 
 
 def _role_ok(tr: wd.Transition, role: str) -> bool:
@@ -205,6 +211,8 @@ def _run(
     role = _role(conn, subject, u.actor)
     if not _role_ok(tr, role):
         raise PermissionDenied(f"role {role!r} may not run {code!r}")
+    if not _actor_ok(conn, subject, u.actor, role, tr.code):
+        raise PermissionDenied(f"{u.actor.ref} may not run {code!r} on this {subject.kind}")
     if tr.comment_required and not (comment and comment.strip()):
         raise WorkflowCommentRequired(code)
     if tr.guard is not None:

@@ -33,6 +33,15 @@ _MESSAGES = {
     "SEARCH_TIMEOUT": N_("The search took too long. Make it more specific."),
     "SEARCH_TYPE_UNKNOWN": N_("This kind of object cannot be searched."),
     "SAVED_SEARCH_NOT_FOUND": N_("The saved search no longer exists."),
+    "TIME_ENTRY_INVALID": N_("This time entry cannot be saved as it is."),
+    "TIME_ENTRY_TOO_SHORT": N_("The time is shorter than half a minute."),
+    "TIME_ENTRY_OVERLAP": N_("This overlaps another entry of yours."),
+    "TIME_TIMER_RUNNING": N_("A timer is already running."),
+    "TIME_TIMER_STALE": N_("The timer is too old to stop; discard it and add the entry by hand."),
+    "TIME_TIMER_NOT_FOUND": N_("No timer is running."),
+    "TIME_TIMESHEET_LOCKED": N_("The timesheet is submitted or approved and cannot be changed."),
+    "TIME_TASK_RETIRED": N_("This task is retired."),
+    "WF_GUARD_FAILED": N_("This step is not allowed yet."),
     "DB_UNAVAILABLE": N_("The database is not reachable."),
 }
 

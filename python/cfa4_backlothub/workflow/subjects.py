@@ -14,7 +14,7 @@ from typing import Any, Protocol
 from sqlalchemy import Connection, and_, func, or_, select, text, update
 
 from ..db import schema as t
-from ..errors import EntityNotFound, ProductionNotFound, StatusNotInList, StoryNotFound, TaskNotFound
+from ..errors import EntityNotFound, ProductionNotFound, StatusNotInList, StoryNotFound, TaskNotFound, TimeTimesheetNotFound
 
 
 @dataclass(frozen=True)
@@ -269,4 +269,67 @@ class StoryAdapter:
         return _Context(conn, None, None, {"description": row["summary"], "planned_duration_tick": row["planned_duration_tick"]})
 
 
-ADAPTERS: dict[str, Adapter] = {"production": ProductionAdapter(), "entity": EntityAdapter(), "task": TaskAdapter(), "story": StoryAdapter()}
+TIMESHEET_STATUS_LIST = "timesheet_default"
+
+
+class _TimesheetContext(_Context):
+    """Guard view of a timesheet: its person's running timer and its live entries (G2-16 section 4.3)."""
+
+    def __init__(self, conn: Connection, sheet_id: uuid.UUID, person_id: uuid.UUID) -> None:
+        super().__init__(conn, None, None, {})
+        self._sheet, self._person = sheet_id, person_id
+
+    def running_timer(self) -> bool:
+        return self._conn.execute(select(t.time_timer.c.person_id).where(t.time_timer.c.person_id == self._person)).first() is not None
+
+    def entry_count(self) -> int:
+        return int(
+            self._conn.execute(
+                select(func.count()).select_from(t.time_entry).where(
+                    and_(t.time_entry.c.timesheet_id == self._sheet, t.time_entry.c.retired_at.is_(None), t.time_entry.c.kind == "work")
+                )
+            ).scalar_one()
+        )
+
+
+class TimesheetAdapter:
+    kind = "timesheet"
+
+    def lock(self, conn: Connection, subject_id: uuid.UUID) -> Subject:
+        row = conn.execute(select(t.timesheet).where(t.timesheet.c.id == subject_id).with_for_update(of=t.timesheet)).mappings().first()
+        if row is None:
+            raise TimeTimesheetNotFound(str(subject_id))
+        list_id = conn.execute(select(t.status_list.c.id).where(t.status_list.c.code == TIMESHEET_STATUS_LIST)).scalar_one_or_none()
+        if list_id is None:
+            raise StatusNotInList(TIMESHEET_STATUS_LIST)
+        return Subject(
+            "timesheet", subject_id, row["production_id"], row["status_id"], status_code_of(conn, row["status_id"]),
+            list_id, row["row_version"], row["updated_at"], None,
+        )  # fmt: skip
+
+    def write_status(self, conn: Connection, subject: Subject, status_id: uuid.UUID, actor_ref: str) -> bool:
+        code = status_code_of(conn, status_id)
+        values: dict[str, Any] = {"status_id": status_id, "updated_at": func.now(), "updated_by": actor_ref, "row_version": subject.row_version + 1}
+        if code == "submitted":
+            values["submitted_at"], values["decided_at"] = func.now(), None
+        elif code in ("approved", "returned"):
+            values["decided_at"] = func.now()
+        res = conn.execute(
+            update(t.timesheet).where(and_(t.timesheet.c.id == subject.id, t.timesheet.c.row_version == subject.row_version)).values(**values)
+        )
+        return res.rowcount == 1
+
+    def guard_context(self, conn: Connection, subject: Subject) -> _TimesheetContext:
+        person = conn.execute(select(t.timesheet.c.person_id).where(t.timesheet.c.id == subject.id)).scalar_one()
+        return _TimesheetContext(conn, subject.id, uuid.UUID(str(person)))
+
+    def actor_ok(self, conn: Connection, subject: Subject, actor: Any, role: str, transition: str) -> bool:
+        """A timesheet is submitted by its person, or in their name by an owner / producer (G2-16 section 4.3)."""
+        if transition != "submit" or role in ("owner", "producer"):
+            return True
+        person = conn.execute(select(t.timesheet.c.person_id).where(t.timesheet.c.id == subject.id)).scalar_one()
+        mine = conn.execute(select(t.person.c.id).where(t.person.c.os_user_ref == actor.ref)).first()
+        return mine is not None and mine[0] == person
+
+
+ADAPTERS: dict[str, Adapter] = {"production": ProductionAdapter(), "entity": EntityAdapter(), "task": TaskAdapter(), "story": StoryAdapter(), "timesheet": TimesheetAdapter()}
