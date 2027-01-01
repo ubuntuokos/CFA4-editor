@@ -1,0 +1,20 @@
+[package]
+name = "cfa4-provider-host-bin"
+description = "Builds cfa4-provider-host, the confined process of the local AI servers (CFA4-AG-UI-INTEGRATION-001 F5), from the vendored source"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+# The source is the vendored `main.rs`, byte for byte.
+[[bin]]
+name = "cfa4-provider-host"
+path = "../../vendor/cfa4-ai/cfa4-provider-host/src/main.rs"
+
+[dependencies]
+cfa4-provider-host = { workspace = true }
+cfa4-sandbox = { workspace = true }
+serde_json = { workspace = true }

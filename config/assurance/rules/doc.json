@@ -1,0 +1,29 @@
+{
+  "schema": "cfa4-assurance-rules-v1",
+  "rules": [
+    {
+      "id": "CAR-DOC-001",
+      "version": 1,
+      "title": "nincs halott hivatkozás a szabálydokumentumokban",
+      "severity": "MEDIUM",
+      "required_level": "tested",
+      "source": "új"
+    },
+    {
+      "id": "CAR-DOC-002",
+      "version": 1,
+      "title": "terv és jelentés csak a CFA4-Plansban (R1.14d)",
+      "severity": "MEDIUM",
+      "required_level": "tested",
+      "source": "új"
+    },
+    {
+      "id": "CAR-DOC-003",
+      "version": 1,
+      "title": "egy projekt, egy tervfájl, változásnaplóval",
+      "severity": "MEDIUM",
+      "required_level": "tested",
+      "source": "meglévő: plan_index.py"
+    }
+  ]
+}

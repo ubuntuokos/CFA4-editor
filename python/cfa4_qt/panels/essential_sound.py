@@ -18,7 +18,6 @@ from PySide6.QtCore import QEvent, QPointF, QRectF, QSettings, Qt, QTimer, Signa
 from PySide6.QtGui import QColor, QFont, QKeyEvent, QMouseEvent, QPainter, QPainterPath, QPaintEvent, QPen
 from PySide6.QtWidgets import (
     QComboBox,
-    QDoubleSpinBox,
     QFrame,
     QHBoxLayout,
     QLabel,
@@ -38,6 +37,7 @@ from ..i18n import N_, fmt, tr
 from .effect_controls import SEND_DELAY_MS
 from .tab_ids import IdTabBar
 from ..design import content_panels as CP
+from ..interaction.spin import CalcDoubleSpinBox
 
 # (command id, label) of the four audio types, egui's order
 TYPES = (("dialogue", N_("Dialogue")), ("music", N_("Music")), ("sfx", N_("SFX")), ("ambience", N_("Ambience")))
@@ -205,7 +205,7 @@ class SoundSlider(QWidget):
         self.setObjectName(f"essentialSound.{key}")
         self.setFixedHeight(scale.px(46) if label else scale.px(26))
         self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
-        self.spin = QDoubleSpinBox(self)
+        self.spin = CalcDoubleSpinBox(self)
         self.spin.setObjectName(f"essentialSound.{key}.value")
         self.spin.setRange(lo, hi)
         self.spin.setDecimals(decimals)

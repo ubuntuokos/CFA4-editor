@@ -193,13 +193,15 @@ fn under(to_frame: &Affine, b: [f64; 4], at: Vec2) -> bool {
 }
 
 /// The front-most graphic layer of `it` under `at`, by its uid. The outer option: was there one.
-fn layer_under(seq: &Sequence, it: &TrackItem, canvas: (u32, u32), t: Tick, at: Vec2) -> Option<Option<u64>> {
+fn layer_under(project: &Project, seq: &Sequence, it: &TrackItem, canvas: (u32, u32), t: Tick, at: Vec2) -> Option<Option<u64>> {
     let mt = it.effect_time_at(t);
-    let base = cfa4_render::motion_matrix(seq, it, canvas, None, mt);
+    let base = cfa4_render::placement_matrix(project, seq, it, canvas, None, t, mt);
     cfa4_render::graphic_clip::item_layer_specs(it, mt, canvas).into_iter().rev().find_map(|(_, spec)| {
         // groups and cameras draw nothing, a mask layer only cuts
-        let drawn =
-            spec.enabled && spec.mask.is_none() && spec.transform.opacity > 0.0 && !matches!(spec.content, LayerContent::Group(_) | LayerContent::Camera(_));
+        let drawn = spec.enabled
+            && spec.mask.is_none()
+            && spec.transform.opacity > 0.0
+            && !matches!(spec.content, LayerContent::Group(_) | LayerContent::Camera(_) | LayerContent::Ink(_));
         let to_frame = base.then_apply(&cfa4_render::graphic_clip::layer_matrix(&spec));
         let local = cfa4_render::graphic_clip::layer_local_bounds(&spec).map(f64::from);
         (drawn && under(&to_frame, local, at)).then_some((spec.uid != 0).then_some(spec.uid))
@@ -215,13 +217,13 @@ fn hit(project: &Project, seq: &Sequence, t: Tick, at: Vec2) -> (Option<ClipId>,
         match project.item(it.item).map(|p| &p.kind) {
             Some(ItemKind::AdjustmentLayer { .. }) => {}
             Some(ItemKind::Graphic { width, height, .. }) => {
-                if let Some(uid) = layer_under(seq, it, (*width, *height), t, at) {
+                if let Some(uid) = layer_under(project, seq, it, (*width, *height), t, at) {
                     return (Some(it.id), uid);
                 }
             }
             _ => {
                 let size = cfa4_render::source_size(project, it.item).unwrap_or(frame);
-                let to_frame = cfa4_render::motion_matrix(seq, it, size, cfa4_render::source_par(project, it.item), it.effect_time_at(t));
+                let to_frame = cfa4_render::placement_matrix(project, seq, it, size, cfa4_render::source_par(project, it.item), t, it.effect_time_at(t));
                 if under(&to_frame, [0.0, 0.0, f64::from(size.0), f64::from(size.1)], at) {
                     return (Some(it.id), None);
                 }

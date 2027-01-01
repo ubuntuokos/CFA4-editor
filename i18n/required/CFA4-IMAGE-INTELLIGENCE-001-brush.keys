@@ -1,0 +1,14 @@
+# Required interface strings of CFA4-IMAGE-INTELLIGENCE-001 K2.3 (smoothing, taper, pressure curve, symmetry).
+# Every key here has an entry in ALL 32 full catalogs.
+Mirror left to right
+Mirror top to bottom
+None
+Pressure curve
+Radial copies
+Shift+drag draws a straight line.
+Smoothing
+Symmetry
+Symmetry centre X (%)
+Symmetry centre Y (%)
+Taper in (px)
+Taper out (px)

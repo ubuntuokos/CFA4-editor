@@ -1,0 +1,35 @@
+{
+  "schema": "cfa4-assurance-repos-v1",
+  "owner": "ubuntuokos",
+  "repos": [
+    {
+      "name": "CFA4-editor",
+      "required_checks": ["cargo-check", "full-validation-gate"],
+      "layer_jobs": ["Rust architecture and asset gates (Ubuntu)"],
+      "human_only_jobs": ["Rust workspace (Ubuntu)", "Python and Qt 6 (Ubuntu)"],
+      "advisory_jobs": ["Rust dependencies (cargo-deny)::Security advisories (blocking; accepted risks are in deny.toml with a reason)"],
+      "licence_jobs": ["Rust dependencies (cargo-deny)::Licences, sources and bans (blocking)"],
+      "clippy_jobs": ["Rust workspace (Ubuntu)"],
+      "asset_jobs": ["Rust architecture and asset gates (Ubuntu)::Asset attribution and licensing"],
+      "test_jobs": ["cargo-check", "Rust workspace (Ubuntu)", "Python and Qt 6 (Ubuntu)"],
+      "quality_jobs": ["Rust formatting (CFA4-owned crates)", "Python lint (Ruff)", "Python typing (mypy)", "Rust workspace (Ubuntu)"]
+    },
+    {
+      "name": "CFA4-AI_modules",
+      "required_checks": ["cargo-check", "full-validation-gate"],
+      "layer_jobs": ["Rust architecture and asset gates (Ubuntu)"],
+      "human_only_jobs": ["Rust workspace (Ubuntu)", "Python and Qt 6 (Ubuntu)"],
+      "advisory_jobs": ["Rust dependencies (cargo-deny)::Security advisories (blocking; accepted risks are in deny.toml with a reason)"],
+      "licence_jobs": ["Rust dependencies (cargo-deny)::Licences, sources and bans (blocking)"],
+      "clippy_jobs": ["Rust workspace (Ubuntu)"],
+      "asset_jobs": ["Rust architecture and asset gates (Ubuntu)::Asset attribution and licensing"],
+      "test_jobs": ["cargo-check", "Rust workspace (Ubuntu)", "Python and Qt 6 (Ubuntu)"],
+      "quality_jobs": ["Rust formatting (CFA4-owned crates)", "Python lint (Ruff)", "Python typing (mypy)", "Rust workspace (Ubuntu)"]
+    },
+    { "name": "CFA4-sdk", "test_jobs": ["Rust SDK (fmt, clippy, tests, licences)", "Python lint and workflow security (Ruff, actionlint, zizmor)", "Schemas, examples and licence headers"], "advisory_jobs": ["Rust SDK (fmt, clippy, tests, licences)::Security advisories (RustSec)"], "licence_jobs": ["Rust SDK (fmt, clippy, tests, licences)::Dependency licences, sources and bans (workers under any licence link this SDK)"], "clippy_jobs": ["Rust SDK (fmt, clippy, tests, licences)::Clippy"], "required_checks": ["cfa4-gate"], "quality_jobs": ["Rust SDK (fmt, clippy, tests, licences)", "Python lint and workflow security (Ruff, actionlint, zizmor)"] },
+    { "name": "CFA4-Codecs", "test_jobs": ["Agent rules core (AGENTS.md)"], "required_checks": ["Agent rules core (AGENTS.md)"] },
+    { "name": "CFA--ffmpeg", "test_jobs": ["cargo-check"], "required_checks": ["cargo-check", "cfa4-full-validation"] },
+    { "name": "CFA4-Plans", "test_jobs": ["Agent rules core (AGENTS.md)", "Plan index (one plan file per project)"], "plans": true },
+    { "name": "CFA4-private", "structure_only": true }
+  ]
+}

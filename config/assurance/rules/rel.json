@@ -1,0 +1,29 @@
+{
+  "schema": "cfa4-assurance-rules-v1",
+  "rules": [
+    {
+      "id": "CAR-REL-001",
+      "version": 1,
+      "title": "F9 kiadási kapu",
+      "severity": "BLOCKER",
+      "required_level": "tested",
+      "source": "meglévő: release_gate",
+      "depends_on": [
+        "CAR-TEST-001",
+        "CAR-LIC-001",
+        "CAR-SEC-002"
+      ]
+    },
+    {
+      "id": "CAR-REL-002",
+      "version": 1,
+      "title": "a kiadás címkéje, commitja és SHA256SUMS-a egyezik",
+      "severity": "BLOCKER",
+      "required_level": "tested",
+      "source": "új",
+      "depends_on": [
+        "CAR-REL-001"
+      ]
+    }
+  ]
+}

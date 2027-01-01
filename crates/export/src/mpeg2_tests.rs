@@ -705,6 +705,76 @@ fn a_dvd_video_export_with_a_menu_writes_the_menu_vobs() {
 }
 
 #[test]
+fn a_dvd_video_export_with_dvd_titles_writes_one_title_set_per_sequence_and_a_title_menu() {
+    let (p, seq, m) = project();
+    let mut pr = (*p).clone();
+    pr.sequence_mut(seq).unwrap().markers.push(cfa4_project::Marker {
+        shot_ref: None,
+        id: cfa4_project::MarkerId(1),
+        start: Tick(TICKS_PER_SECOND * 7 / 10),
+        duration: Tick::ZERO,
+        name: "Part 2".into(),
+        comment: String::new(),
+        kind: cfa4_project::MarkerKind::Chapter,
+        color: Label::Iris,
+    });
+    let p = Arc::new(pr);
+    let dir = tmp("disc-titles");
+    let _ = std::fs::remove_dir_all(&dir);
+    // the same sequence is title 1 and title 2
+    let s = ExportSettings {
+        dvd_titles: vec![seq.0],
+        dvd_menu: Some(crate::dvd_menu::DvdMenu { title: "Two".into(), ..Default::default() }),
+        ..dvd_settings(&dir)
+    };
+    s.validate().unwrap();
+    let r = export(&p, seq, &s, &m, &Progress::default()).unwrap();
+    assert_eq!(r.frames, 50, "both titles' pictures");
+    let video_ts = Path::new(&dir).join("VIDEO_TS");
+    let mut names: Vec<String> = std::fs::read_dir(&video_ts).unwrap().map(|e| e.unwrap().file_name().to_string_lossy().into_owned()).collect();
+    names.sort();
+    assert_eq!(
+        names,
+        [
+            "VIDEO_TS.BUP",
+            "VIDEO_TS.IFO",
+            "VIDEO_TS.VOB",
+            "VTS_01_0.BUP",
+            "VTS_01_0.IFO",
+            "VTS_01_0.VOB",
+            "VTS_01_1.VOB",
+            "VTS_02_0.BUP",
+            "VTS_02_0.IFO",
+            "VTS_02_0.VOB",
+            "VTS_02_1.VOB"
+        ]
+    );
+    assert_eq!(r.bytes, names.iter().map(|n| std::fs::metadata(video_ts.join(n)).unwrap().len()).sum::<u64>());
+    // no staging file is left behind
+    assert!(std::fs::read_dir(&dir).unwrap().all(|e| !e.unwrap().file_name().to_string_lossy().starts_with(".cfa4-dvd-stage")));
+    let ifo = std::fs::read(video_ts.join("VIDEO_TS.IFO")).unwrap();
+    assert_eq!(u16::from_be_bytes([ifo[0x3E], ifo[0x3F]]), 2, "two title sets");
+    if let Ok(out) = Command::new("lsdvd").args(["-x", &dir]).output() {
+        let text = String::from_utf8_lossy(&out.stdout).to_string();
+        assert!(out.status.success(), "{text}{}", String::from_utf8_lossy(&out.stderr));
+        assert!(text.contains("Title: 01") && text.contains("Title: 02"), "{text}");
+    }
+}
+
+#[test]
+fn dvd_titles_need_the_dvd_container_a_real_sequence_and_a_disc_that_holds_them() {
+    let s = ExportSettings { dvd_titles: vec![1], mpeg2_container: "ps".into(), ..dvd_settings("x") };
+    assert!(s.validate().unwrap_err().to_string().contains("DVD-Video container"));
+    let s = ExportSettings { dvd_titles: vec![1; 99], ..dvd_settings("x") };
+    assert!(s.validate().unwrap_err().to_string().contains("at most 99 titles"));
+    let (p, seq, m) = project();
+    let dir = tmp("disc-titles-bad");
+    let _ = std::fs::remove_dir_all(&dir);
+    let s = ExportSettings { dvd_titles: vec![9_999], ..dvd_settings(&dir) };
+    assert!(export(&p, seq, &s, &m, &Progress::default()).unwrap_err().to_string().contains("does not exist"));
+}
+
+#[test]
 fn a_dvd_menu_needs_the_dvd_container_and_a_valid_description() {
     let menu = Some(crate::dvd_menu::DvdMenu::default());
     let s = ExportSettings { dvd_menu: menu.clone(), mpeg2_container: "ps".into(), ..dvd_settings("x") };
@@ -732,6 +802,39 @@ fn dvd_video_refuses_what_a_disc_cannot_play() {
     assert!(go(&|s| s.keyframe_distance = Some(30)).contains("at most 15"));
     assert!(go(&|s| s.mpeg2_422 = true).contains("4:2:0"));
     assert!(go(&|s| s.audio.sample_rate = Some(44_100)).contains("kHz"));
+}
+
+/// CFA4-DVD-MENU-001 D3b: `dvd_region_mask` is written into `VIDEO_TS.IFO` (and `.BUP`) as the second
+/// byte of the disc category; 0 leaves the file as it was, and a mask of all eight regions, or one
+/// without the DVD container, is refused by name. A player is not available here: only the bytes
+/// are checked.
+#[test]
+fn a_dvd_region_mask_reaches_the_video_ts_ifo_and_a_disc_for_no_region_is_refused() {
+    let (p, seq, m) = project();
+    let write = |name: &str, mask: u8| {
+        let dir = tmp(name);
+        let _ = std::fs::remove_dir_all(&dir);
+        let mut s = dvd_settings(&dir);
+        s.dvd_region_mask = mask;
+        export(&p, seq, &s, &m, &Progress::default()).unwrap();
+        let ifo = std::fs::read(Path::new(&dir).join("VIDEO_TS").join("VIDEO_TS.IFO")).unwrap();
+        let bup = std::fs::read(Path::new(&dir).join("VIDEO_TS").join("VIDEO_TS.BUP")).unwrap();
+        assert_eq!(ifo, bup);
+        ifo
+    };
+    let all = write("region-all", 0);
+    let masked = write("region-masked", 0b0000_0110);
+    assert_eq!(&all[0x22..0x26], &[0, 0, 0, 0]);
+    assert_eq!(&masked[0x22..0x26], &[0, 0b0000_0110, 0, 0]);
+    let mut same = masked.clone();
+    same[0x23] = 0;
+    assert_eq!(same, all, "nothing else of the file changes");
+    let mut s = dvd_settings(&tmp("region-none"));
+    s.dvd_region_mask = 0xFF;
+    assert!(s.validate().unwrap_err().to_string().contains("dvdRegionMask"));
+    let mut s = settings(&tmp("region-no-dvd"));
+    s.dvd_region_mask = 1;
+    assert!(s.validate().unwrap_err().to_string().contains("dvdRegionMask"));
 }
 
 fn bd_settings(path: &str) -> ExportSettings {

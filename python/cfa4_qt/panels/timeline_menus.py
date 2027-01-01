@@ -45,7 +45,7 @@ CLIP_MENU: tuple[tuple[tuple[str, str], ...], ...] = (
     ),
     ((N_("Label"), "edit.label"),),
     ((N_("Add Marker"), "markers.add"),),
-    ((N_("Speed/Duration…"), "clip.speedDuration"), (N_("Scene Edit Detection…"), "clip.sceneEditDetection")),
+    ((N_("Speed/Duration…"), "clip.speedDuration"), (N_("Scene Edit Detection…"), "clip.sceneEditDetection"), (N_("HDR Vivid Analysis…"), "clip.hdrVividAnalyze")),
     (
         (N_("Frame Hold Options…"), "clip.frameHoldOptions"),
         (N_("Add Frame Hold"), "clip.frameHold"),
@@ -102,6 +102,10 @@ def clip_menu(
         a = menu.addAction(tr("Select Entire Credits"))
         a.setObjectName("timeline.clipMenu.graphics.credits.select")
         a.triggered.connect(lambda _c=False: host.run_menu_command("graphics.credits.select", {"clip": clicked}))
+        # F10-C23c: the credits, with the hand edits, in the CFA4 Credits app
+        a = menu.addAction(tr("Edit in CFA4 Credits…"))
+        a.setObjectName("timeline.clipMenu.credits.editInApp")
+        a.triggered.connect(lambda _c=False: host.run_menu_command("credits.editInApp", {"clip": clicked}))
         menu.addSeparator()
     for i, group in enumerate(CLIP_MENU):
         if i:

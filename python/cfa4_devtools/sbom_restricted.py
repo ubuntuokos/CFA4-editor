@@ -2,7 +2,7 @@
 
 `cfa4_devtools.sbom` describes the Rust code of the base `cfa4` package. The separate
 `cfa4-restricted-extras` .deb ships code that is not Rust: CFA4's FFmpeg build with x264 and x265
-and the VVdeC helper. This tool lists them, so that neither package stays outside the supply-chain
+and the VVdeC helper (and the VVenC library of a `libvvenc` build). This tool lists them, so that neither package stays outside the supply-chain
 record: the FFmpeg release with its pinned source SHA-256 and git commit (packaging/ffmpeg-version.env,
 R5.11), the SHA-256 of every shipped FFmpeg and VVdeC file, and the x264, x265 packages the build links.
 
@@ -167,14 +167,41 @@ def build_sbom(
         ],
     }
 
+    # VVenC (VVC-07f): present when the FFmpeg build has libvvenc; its commit is the pin staged by stage-ffmpeg.sh
+    ffmpeg_dir = f"opt/cfa4/ffmpeg-{ffmpeg_version}-restricted"
+    vvenc_libs = sorted((stage / ffmpeg_dir / "lib").glob("libvvenc.so*")) if (stage / ffmpeg_dir / "lib").is_dir() else []
+    vvenc: dict[str, Any] | None = None
+    if vvenc_libs:
+        vvenc_file = stage / ffmpeg_dir / "share/doc/vvenc/SOURCE-COMMIT"
+        vvenc_commit = vvenc_file.read_text(encoding="utf-8").strip() if vvenc_file.is_file() else ""
+        if not HEX40.fullmatch(vvenc_commit):
+            raise RestrictedSbomError("libvvenc is staged, but its SOURCE-COMMIT file is missing or not a 40-hex git commit")
+        vvenc_ref = f"pkg:generic/vvenc@{vvenc_commit}"
+        vvenc = {
+            "type": "library",
+            "bom-ref": vvenc_ref,
+            "name": "vvenc",
+            "version": vvenc_commit,
+            "purl": vvenc_ref,
+            "scope": "required",
+            "licenses": [{"license": {"id": "BSD-3-Clause-Clear"}}],
+            "properties": [
+                {"name": "cfa4:patent-restricted", "value": "true"},
+                {"name": "cfa4:install-dir", "value": f"/{ffmpeg_dir}/lib"},
+            ],
+        }
+        ffmpeg["properties"][0] = {"name": "cfa4:build", "value": "restricted (x264, x265, VVenC)"}
+
     encoders = encoder_components(depends)
     # the whole install directory: the libraries and the licence and BUILDINFO files under share/doc
     files = file_components(stage, f"opt/cfa4/ffmpeg-{ffmpeg_version}-restricted", ffmpeg_ref)
     files += file_components(stage, "opt/cfa4/vvc", vvdec_ref)
-    components = sorted([ffmpeg, vvdec, *encoders, *files], key=lambda c: c["bom-ref"])
+    components = sorted([ffmpeg, vvdec, *([vvenc] if vvenc else []), *encoders, *files], key=lambda c: c["bom-ref"])
 
     product_ref = f"pkg:generic/cfa4-restricted-extras@{version}"
-    depends_on = {ffmpeg_ref: [e["bom-ref"] for e in encoders], vvdec_ref: []}
+    depends_on = {ffmpeg_ref: [e["bom-ref"] for e in encoders] + ([vvenc["bom-ref"]] if vvenc else []), vvdec_ref: []}
+    if vvenc:
+        depends_on[vvenc["bom-ref"]] = []
     dependencies: list[dict[str, Any]] = [{"ref": product_ref, "dependsOn": sorted(depends_on)}]
     dependencies += [{"ref": ref, "dependsOn": sorted(deps)} for ref, deps in depends_on.items()]
     dependencies.sort(key=lambda d: d["ref"])

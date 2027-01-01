@@ -13,7 +13,7 @@ use std::sync::{Arc, Mutex, OnceLock};
 
 use crate::blend::Blend;
 use cfa4_geom::{Affine, Vec2};
-use cfa4_project::graphic::{LayerContent, LayerSpec, LinearGradient, Reveal, ShapeProps, TextProps, eval_layer};
+use cfa4_project::graphic::{LayerContent, LayerSpec, LinearGradient, Reveal, ShapeProps, Stroke, StrokeStyle, TextProps, eval_layer};
 use cfa4_project::graphic_design::{GraphicMeta, PinNode, remap_time, resolve_pins, roll_offset};
 use cfa4_project::{EffectInstance, TrackItem};
 use cfa4_text::charfx::{self, CharAnim, GlyphFx, Order, Unit};
@@ -24,6 +24,7 @@ use rayon::prelude::*;
 
 use crate::graphics::{premul_linear, premul_linear_lerp};
 use crate::image::Image;
+use crate::open_line::OpenLines;
 
 /// f64 affine → the text crate's f32 transform.
 pub fn xform(a: &Affine) -> Xform {
@@ -160,8 +161,17 @@ fn draw_text_run(l: &Layout, tfx: &TextFx, m: &Xform, out: &mut Mask, origin: (i
     }
 }
 
-/// A shape layer's outline in layer pixels (centred on the layer origin).
+/// A shape layer's outline in layer pixels (centred on the layer origin). With Trim Path on, the
+/// outline is drawn as a line of the trim's width, and only the trimmed part of it shows.
 pub fn shape_path(s: &ShapeProps) -> cfa4_text::Path {
+    match &s.trim {
+        Some(t) => crate::shape_trim::trimmed_line(&shape_outline(s), t),
+        None => shape_outline(s),
+    }
+}
+
+/// The untrimmed outline of a shape layer.
+fn shape_outline(s: &ShapeProps) -> cfa4_text::Path {
     let (w, h) = (s.size.0 / 2.0, s.size.1 / 2.0);
     match s.shape {
         1 => cfa4_text::Path::ellipse(0.0, 0.0, w, h),
@@ -176,6 +186,7 @@ pub fn shape_path(s: &ShapeProps) -> cfa4_text::Path {
             cfa4_text::Path::polygon(&pts)
         }
         3 if s.points.len() >= 3 => cfa4_text::Path::polygon(&s.points.iter().map(|p| (p[0], p[1])).collect::<Vec<_>>()),
+        cfa4_project::graphic::SHAPE_LINE => crate::line::line_path(s),
         _ => cfa4_text::Path::round_rect(-w, -h, w, h, s.corner_radius),
     }
 }
@@ -190,13 +201,17 @@ pub fn layer_local_bounds(spec: &LayerSpec) -> [f32; 4] {
                 None => l.bounds,
             }
         }
-        LayerContent::Shape(s) => match shape_path(s).bounds() {
-            Some(b) => [b.0, b.1, b.2, b.3],
+        // the box does not follow the trim, so a moving trim does not move pinned layouts
+        LayerContent::Shape(s) => match shape_outline(s).bounds() {
+            Some(b) => {
+                let g = s.trim.map_or(0.0, |t| t.width / 2.0);
+                [b.0 - g, b.1 - g, b.2 + g, b.3 + g]
+            }
             None => [0.0; 4],
         },
         LayerContent::Media(md) => [-md.size.0 / 2.0, -md.size.1 / 2.0, md.size.0 / 2.0, md.size.1 / 2.0],
         // a group has no box of its own: a point at its anchor
-        LayerContent::Group(_) | LayerContent::Camera(_) => [0.0; 4],
+        LayerContent::Group(_) | LayerContent::Camera(_) | LayerContent::Ink(_) => [0.0; 4],
     }
 }
 
@@ -302,6 +317,7 @@ fn over_linear_gradient(px: &mut [f32], msk: &Mask, grad: &LinearGradient, lb: [
     let half = corners.iter().map(|(x, y)| ((x - cx) * ax + (y - cy) * ay).abs()).fold(1e-3_f32, f32::max);
     let w = msk.w;
     let (start, end) = (grad.start, grad.end);
+    let stops = grad.stops.as_slice();
     px.par_chunks_mut(4 * w).enumerate().for_each(|(row, dest)| {
         let py = origin.1 as f32 + row as f32 + 0.5;
         let mrow = &msk.a[row * w..(row + 1) * w];
@@ -311,13 +327,32 @@ fn over_linear_gradient(px: &mut [f32], msk: &Mask, grad: &LinearGradient, lb: [
             }
             let (lx, ly) = apply(inv, origin.0 as f32 + col as f32 + 0.5, py);
             let t = (((((lx - cx) * ax + (ly - cy) * ay) / half) + 1.0) * 0.5).clamp(0.0, 1.0);
-            let c = premul_linear_lerp(start, end, t);
+            let c = gradient_at(stops, start, end, t);
             let k = 1.0 - c[3] * cov;
             for i in 0..4 {
                 p[i] = c[i] * cov + p[i] * k;
             }
         }
     });
+}
+
+/// The ramp's colour at `t` (premultiplied linear): between the two stops around `t`, the end
+/// stops' colours outside them; without stops, from `start` to `end`.
+fn gradient_at(stops: &[[f32; 5]], start: [f32; 4], end: [f32; 4], t: f32) -> [f32; 4] {
+    let Some((first, rest)) = stops.split_first() else {
+        return premul_linear_lerp(start, end, t);
+    };
+    let rgba = |s: &[f32; 5]| [s[1], s[2], s[3], s[4]];
+    let mut below = first;
+    for above in rest {
+        if t < above[0] {
+            let span = above[0] - below[0];
+            let f = if span > 1e-6 { ((t - below[0]) / span).clamp(0.0, 1.0) } else { 1.0 };
+            return premul_linear_lerp(rgba(below), rgba(above), f);
+        }
+        below = above;
+    }
+    premul_linear(rgba(below))
 }
 
 /// Solid fill, one mask per distinct colour when text runs carry their own.
@@ -349,6 +384,77 @@ fn paint_solid(
             draw_text_run(layout, tfx, m, &mut m_run, origin, Some(r));
         }
         over_mask(px, &m_run, premul_linear(col));
+    }
+}
+
+/// Shared coverage and coordinates for both strokes. Colour groups are rasterised one at a time,
+/// keeping memory bounded even when every character has a distinct stroke colour.
+struct StrokeCoverage<'a> {
+    cover: &'a Mask,
+    text: Option<&'a Layout>,
+    transform: &'a Xform,
+    origin: (i32, i32),
+    scale: f32,
+    filled: bool,
+}
+
+struct StrokeGroup {
+    style: StrokeStyle,
+    runs: Vec<u16>,
+}
+
+struct StrokePlan {
+    groups: Vec<StrokeGroup>,
+    /// A uniform layer keeps the existing one-mask fast path.
+    whole: Option<Mask>,
+}
+
+impl StrokeCoverage<'_> {
+    fn mask(&self, source: &Mask, stroke: &StrokeStyle) -> Mask {
+        let mut sm = mask::stroke(source, stroke.width * self.scale, stroke_kind(stroke.kind));
+        // Outer coverage includes the glyph for a seamless fill. With Fill off, retain only
+        // the ring outside all glyphs, including neighbours with another stroke colour.
+        if !self.filled && stroke.kind != 1 && stroke.kind != 2 {
+            sm.a.iter_mut().zip(&self.cover.a).for_each(|(v, c)| *v = v.min(1.0 - c));
+        }
+        sm
+    }
+
+    fn prepare(&self, stroke: &Stroke) -> StrokePlan {
+        if self.text.is_none() || stroke.runs.iter().all(|s| *s == stroke.style) {
+            return StrokePlan { groups: vec![StrokeGroup { style: stroke.style, runs: Vec::new() }], whole: Some(self.mask(self.cover, &stroke.style)) };
+        }
+        let mut groups: Vec<StrokeGroup> = Vec::new();
+        for (r, style) in std::iter::once(stroke.style).chain(stroke.runs.iter().copied()).enumerate() {
+            let Ok(run) = u16::try_from(r) else { break };
+            if !style.active() {
+                continue;
+            }
+            match groups.iter_mut().find(|g| g.style == style) {
+                Some(g) => g.runs.push(run),
+                None => groups.push(StrokeGroup { style, runs: vec![run] }),
+            }
+        }
+        StrokePlan { groups, whole: None }
+    }
+
+    /// Visit one coverage mask at a time, grouping independently of unrelated fill/font runs.
+    fn visit(&self, plan: &StrokePlan, keep: impl Fn(u32) -> bool, mut paint: impl FnMut(&Mask, StrokeStyle)) {
+        for group in &plan.groups {
+            if !group.style.active() || !keep(group.style.kind) {
+                continue;
+            }
+            if let Some(whole) = &plan.whole {
+                paint(whole, group.style);
+                continue;
+            }
+            let Some(layout) = self.text else { continue };
+            let mut coverage = Mask::new(self.cover.w, self.cover.h);
+            for &run in &group.runs {
+                render::draw_run(layout, self.transform, &mut coverage, self.origin, Some(run));
+            }
+            paint(&self.mask(&coverage, &group.style), group.style);
+        }
     }
 }
 
@@ -397,11 +503,34 @@ pub fn raster_layer(spec: &LayerSpec, m: &Xform, cw: usize, ch: usize) -> Option
 /// [`raster_layer`] with the picture of a media layer (F10-C19b); a media layer without one draws
 /// nothing.
 pub fn raster_layer_with(spec: &LayerSpec, m: &Xform, cw: usize, ch: usize, pic: Option<&Image>) -> Option<LayerRaster> {
+    raster_layer_core(spec, m, cw, ch, pic, None)
+}
+
+/// Rasterise open lines (CFA4-LINEART-001 L2b) as a layer: `lines` replaces the layer's own
+/// content (text, shape or picture), and the rest of `spec` styles it as it styles a shape: the
+/// fill is the colour of the lines, strokes outline them, then the background, shadow, glow,
+/// reveal, opacity and transform apply as for any layer. Without a fill the lines are not drawn.
+pub fn raster_open_lines(spec: &LayerSpec, lines: &OpenLines, m: &Xform, cw: usize, ch: usize) -> Option<LayerRaster> {
+    raster_layer_core(spec, m, cw, ch, None, Some(lines))
+}
+
+/// [`raster_open_lines`] through the small cache of [`raster_layer_cached`].
+pub fn raster_open_lines_cached(spec: &LayerSpec, lines: &OpenLines, m: &Xform, cw: usize, ch: usize) -> Option<Arc<LayerRaster>> {
+    let mut hs = std::collections::hash_map::DefaultHasher::new();
+    format!("{spec:?}").hash(&mut hs);
+    format!("{lines:?}").hash(&mut hs);
+    m.iter().for_each(|v| v.to_bits().hash(&mut hs));
+    (cw, ch).hash(&mut hs);
+    cached(hs.finish(), || raster_open_lines(spec, lines, m, cw, ch))
+}
+
+fn raster_layer_core(spec: &LayerSpec, m: &Xform, cw: usize, ch: usize, pic: Option<&Image>, open: Option<&OpenLines>) -> Option<LayerRaster> {
     if !spec.enabled || spec.transform.opacity <= 0.0 {
         return None;
     }
     // a media layer: where its picture goes, and the part of it its box shows
     let media = match (&spec.content, pic) {
+        _ if open.is_some() => None,
         (LayerContent::Media(md), Some(pic)) if pic.w > 0 && pic.h > 0 => {
             let r = media_rect(md, pic.w as f32, pic.h as f32);
             let (bw, bh) = (md.size.0 / 2.0, md.size.1 / 2.0);
@@ -411,12 +540,13 @@ pub fn raster_layer_with(spec: &LayerSpec, m: &Xform, cw: usize, ch: usize, pic:
             }
             Some((pic, r, shown, md.corner_radius))
         }
-        (LayerContent::Media(_), _) | (LayerContent::Group(_), _) | (LayerContent::Camera(_), _) => return None,
+        (LayerContent::Media(_), _) | (LayerContent::Group(_), _) | (LayerContent::Camera(_), _) | (LayerContent::Ink(_), _) => return None,
         _ => None,
     };
     let s = xform_scale(m).max(1e-6);
     let ap = &spec.appearance;
     let text = match &spec.content {
+        _ if open.is_some() => None,
         LayerContent::Text(t) => {
             let l = text_layout(t);
             if l.glyphs.is_empty() && l.underlines.is_empty() && ap.background.is_none() {
@@ -424,7 +554,7 @@ pub fn raster_layer_with(spec: &LayerSpec, m: &Xform, cw: usize, ch: usize, pic:
             }
             Some(l)
         }
-        LayerContent::Shape(_) | LayerContent::Media(_) | LayerContent::Group(_) | LayerContent::Camera(_) => None,
+        LayerContent::Shape(_) | LayerContent::Media(_) | LayerContent::Group(_) | LayerContent::Camera(_) | LayerContent::Ink(_) => None,
     };
     let frame = match (&spec.content, &text) {
         (LayerContent::Text(t), Some(l)) => text_warp_frame(t, l),
@@ -446,11 +576,12 @@ pub fn raster_layer_with(spec: &LayerSpec, m: &Xform, cw: usize, ch: usize, pic:
         (Some(l), Some(f)) => (f.bounds(l.bounds, 0.0), f.bounds(l.bounds, overhang)),
         (Some(l), None) => (l.bounds, l.bounds),
         (None, _) => {
-            let b = layer_local_bounds(spec);
+            let b = open.map_or_else(|| layer_local_bounds(spec), OpenLines::bounds);
             (b, b)
         }
     };
     let shape = match (&spec.content, &media) {
+        _ if open.is_some() => open.map(|o| o.path().transformed(m)),
         (LayerContent::Shape(sh), _) => Some(shape_path(sh).transformed(m)),
         (_, Some((_, _, b, r))) => Some(cfa4_text::Path::round_rect(b[0], b[1], b[2], b[3], *r).transformed(m)),
         _ => None,
@@ -459,13 +590,15 @@ pub fn raster_layer_with(spec: &LayerSpec, m: &Xform, cw: usize, ch: usize, pic:
     let stroke_out = ap
         .strokes
         .iter()
-        .map(|(_, w, k)| {
-            if *k == 2 {
+        .flat_map(|stroke| std::iter::once(stroke.style).chain(stroke.runs.iter().copied()))
+        .filter(StrokeStyle::active)
+        .map(|stroke| {
+            if stroke.kind == 2 {
                 0.0
-            } else if *k == 1 {
-                w / 2.0
+            } else if stroke.kind == 1 {
+                stroke.width / 2.0
             } else {
-                *w
+                stroke.width
             }
         })
         .fold(0.0f32, f32::max);
@@ -506,17 +639,9 @@ pub fn raster_layer_with(spec: &LayerSpec, m: &Xform, cw: usize, ch: usize, pic:
     if let Some(p) = &shape {
         fill_into(p, &mut cover, -x0 as f32, -y0 as f32);
     }
-    let mut strokes: Vec<(Mask, [f32; 4])> = ap.strokes.iter().map(|(c, sw, k)| (mask::stroke(&cover, sw * s, stroke_kind(*k)), *c)).collect();
+    let stroke_cover = StrokeCoverage { cover: &cover, text: text.as_deref(), transform: m, origin: (x0, y0), scale: s, filled: solid };
+    let strokes: Vec<_> = ap.strokes.iter().map(|stroke| stroke_cover.prepare(stroke)).collect();
     let outer = |k: u32| k != 1 && k != 2;
-    // an outer stroke mask includes the shape so the fill sits on it without a seam; with the
-    // fill off only the ring outside the edge shows (as in Premiere)
-    if !solid {
-        for ((sm, _), (_, _, k)) in strokes.iter_mut().zip(&ap.strokes) {
-            if outer(*k) {
-                sm.a.iter_mut().zip(&cover.a).for_each(|(v, c)| *v = v.min(1.0 - c));
-            }
-        }
-    }
     let bg = ap.background.map(|(c, pad, r)| {
         let p = cfa4_text::Path::round_rect(lb[0] - pad, lb[1] - pad, lb[2] + pad, lb[3] + pad, r).transformed(m);
         let mut bm = Mask::new(w, h);
@@ -526,8 +651,8 @@ pub fn raster_layer_with(spec: &LayerSpec, m: &Xform, cw: usize, ch: usize, pic:
     let mut px = vec![0.0f32; w * h * 4];
     if let Some(sh) = &ap.shadow {
         let mut u = if solid { cover.clone() } else { Mask::new(w, h) };
-        for (sm, _) in &strokes {
-            u.max_with(sm);
+        for stroke in &strokes {
+            stroke_cover.visit(stroke, |_| true, |sm, _| u.max_with(sm));
         }
         if let Some((bm, _)) = &bg {
             u.max_with(bm);
@@ -542,8 +667,8 @@ pub fn raster_layer_with(spec: &LayerSpec, m: &Xform, cw: usize, ch: usize, pic:
     // the glow: the layer's ink spread and blurred, over the shadow and under everything else
     if let Some(gl) = &ap.glow {
         let mut u = if solid { cover.clone() } else { Mask::new(w, h) };
-        for (sm, _) in &strokes {
-            u.max_with(sm);
+        for stroke in &strokes {
+            stroke_cover.visit(stroke, |_| true, |sm, _| u.max_with(sm));
         }
         if let Some((bm, _)) = &bg {
             u.max_with(bm);
@@ -558,10 +683,8 @@ pub fn raster_layer_with(spec: &LayerSpec, m: &Xform, cw: usize, ch: usize, pic:
         over_mask(&mut px, bm, premul_linear(*c));
     }
     // outer strokes sit under the fill; centre and inner strokes are drawn over it
-    for ((sm, c), (_, _, k)) in strokes.iter().zip(&ap.strokes).rev() {
-        if outer(*k) {
-            over_mask(&mut px, sm, premul_linear(*c));
-        }
+    for stroke in strokes.iter().rev() {
+        stroke_cover.visit(stroke, outer, |sm, style| over_mask(&mut px, sm, premul_linear(style.color)));
     }
     let run_fills: Vec<Option<[f32; 4]>> = match &spec.content {
         LayerContent::Text(t) => t.runs.iter().map(|(_, s)| s.fill).collect(),
@@ -594,10 +717,8 @@ pub fn raster_layer_with(spec: &LayerSpec, m: &Xform, cw: usize, ch: usize, pic:
     } else if let Some(c) = ap.fill {
         paint_solid(&mut px, &cover, c, text.as_deref(), &tfx, m, &run_fills, (x0, y0));
     }
-    for ((sm, c), (_, _, k)) in strokes.iter().zip(&ap.strokes).rev() {
-        if !outer(*k) {
-            over_mask(&mut px, sm, premul_linear(*c));
-        }
+    for stroke in strokes.iter().rev() {
+        stroke_cover.visit(stroke, |k| !outer(k), |sm, style| over_mask(&mut px, sm, premul_linear(style.color)));
     }
     if let Some(rv) = &spec.reveal
         && let Some(inv) = invert_xform(m)
@@ -756,21 +877,29 @@ pub fn raster_layer_cached(spec: &LayerSpec, m: &Xform, cw: usize, ch: usize) ->
     m.iter().for_each(|v| v.to_bits().hash(&mut hs));
     (cw, ch).hash(&mut hs);
     let key = hs.finish();
+    cached(key, || raster_layer(spec, m, cw, ch))
+}
+
+fn cached(key: u64, draw: impl FnOnce() -> Option<LayerRaster>) -> Option<Arc<LayerRaster>> {
     static CLOCK: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
     let now = CLOCK.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
     if let Some(e) = raster_cache().lock().unwrap_or_else(|e| e.into_inner()).get_mut(&key) {
         e.0 = now;
         return e.1.clone();
     }
-    let r = raster_layer(spec, m, cw, ch).map(Arc::new);
+    let r = draw().map(Arc::new);
+    cache_put(key, now, r.clone());
+    r
+}
+
+fn cache_put(key: u64, now: u64, r: Option<Arc<LayerRaster>>) {
     let mut c = raster_cache().lock().unwrap_or_else(|e| e.into_inner());
     if c.len() >= 96
         && let Some(k) = c.iter().min_by_key(|(_, v)| v.0).map(|(k, _)| *k)
     {
         c.remove(&k);
     }
-    c.insert(key, (now, r.clone()));
-    r
+    c.insert(key, (now, r));
 }
 
 /// Over-composite a raster at (`r.x` + `dx`, `r.y` + `dy`) onto `img`.
@@ -917,6 +1046,7 @@ fn unrolled_specs(item: &TrackItem, mt: Tick, canvas: (u32, u32)) -> (Vec<usize>
     apply_pins(&mut specs, canvas);
     apply_groups(&mut specs);
     apply_camera(&mut specs, canvas);
+    crate::line::resolve_connectors(&mut specs);
     (idx, specs)
 }
 
@@ -1495,6 +1625,40 @@ mod tests {
         assert_eq!(img.get(20, 20)[3], 0.0);
     }
 
+    /// The number of pixels a trimmed rectangle layer lights, and which ones.
+    fn trim_lit(start: f64, end: f64, offset: f64, width: f64) -> Vec<(usize, usize)> {
+        let mut e = new_shape_layer(0, Vec2::new(100.0, 100.0), Vec2::new(80.0, 40.0), vec![]);
+        set(&mut e, "fill_color", ParamValue::Color([1.0, 1.0, 1.0, 1.0]));
+        set(&mut e, "trim", ParamValue::Bool(true));
+        set(&mut e, "trim_start", ParamValue::Float(start));
+        set(&mut e, "trim_end", ParamValue::Float(end));
+        set(&mut e, "trim_offset", ParamValue::Float(offset));
+        set(&mut e, "trim_width", ParamValue::Float(width));
+        let mut img = Image::new(200, 200);
+        render_graphic_layers(&[e], Tick::ZERO, (200, 200), &Affine::IDENTITY, &mut img);
+        (0..200).flat_map(|y| (0..200).map(move |x| (x, y))).filter(|&(x, y)| img.get(x, y)[3] > 0.5).collect()
+    }
+
+    #[test]
+    fn trim_path_draws_only_the_asked_part_of_the_outline_as_a_line() {
+        let full = trim_lit(0.0, 100.0, 0.0, 4.0);
+        let quarter = trim_lit(0.0, 25.0, 0.0, 4.0);
+        // the outline is a line, not a filled box
+        assert!(!full.contains(&(100, 100)) && !quarter.contains(&(100, 100)));
+        assert!(full.len() > 800, "the whole outline lights {} px", full.len());
+        let ratio = quarter.len() as f64 / full.len() as f64;
+        assert!((0.2..0.32).contains(&ratio), "a quarter of the length lights about a quarter: {ratio}");
+        // moving the window moves the lit part; a wrapped window (0.9 + 0.25) is still a quarter
+        let moved = trim_lit(0.0, 25.0, 50.0, 4.0);
+        assert!(moved.iter().filter(|p| quarter.contains(p)).count() < moved.len() / 4);
+        let wrapped = trim_lit(0.0, 25.0, 90.0, 4.0);
+        assert!((wrapped.len() as f64 / quarter.len() as f64 - 1.0).abs() < 0.15, "{} vs {}", wrapped.len(), quarter.len());
+        // nothing to show, and a hostile width, draw nothing without panicking
+        assert!(trim_lit(30.0, 30.0, 0.0, 4.0).is_empty());
+        assert!(trim_lit(0.0, 100.0, 0.0, 0.0).is_empty());
+        let _ = trim_lit(-1e9, f64::NAN, 1e30, 1e12);
+    }
+
     #[test]
     fn linear_gradient_runs_left_to_right_on_a_shape_and_on_text() {
         let mut shape = new_shape_layer(0, Vec2::new(100.0, 100.0), Vec2::new(80.0, 40.0), vec![]);
@@ -1532,6 +1696,30 @@ mod tests {
         }
         assert!(ln > 30.0 && rn > 30.0, "ink on both ends of the title: {ln} {rn} x {minx}..{maxx}");
         assert!(ls / ln > rs / rn + 0.15, "text ramps from red to blue: {} {}", ls / ln, rs / rn);
+    }
+
+    #[test]
+    fn a_gradient_with_stops_passes_through_every_stop() {
+        let mut shape = new_shape_layer(0, Vec2::new(100.0, 100.0), Vec2::new(80.0, 40.0), vec![]);
+        set(&mut shape, "fill_kind", ParamValue::Choice(1));
+        // red, green in the middle, blue: the stops win over gradient_start / gradient_end
+        set(&mut shape, "gradient_start", ParamValue::Color([1.0, 1.0, 1.0, 1.0]));
+        let stops = vec![[0.0, 1.0, 0.0, 0.0, 1.0], [0.5, 0.0, 1.0, 0.0, 1.0], [1.0, 0.0, 0.0, 1.0, 1.0]];
+        shape.params.insert("gradient_stops".into(), cfa4_project::Param::new(ParamValue::Gradient(stops)));
+        let mut img = Image::new(200, 200);
+        render_graphic_layers(&[shape.clone()], Tick::ZERO, (200, 200), &Affine::IDENTITY, &mut img);
+        let (left, mid, right) = (img.get(62, 100), img.get(100, 100), img.get(138, 100));
+        assert!(left[0] > 0.8 && left[2] < 0.05, "red first {left:?}");
+        assert!(mid[1] > 0.9 && mid[0] < 0.05 && mid[2] < 0.05, "green in the middle {mid:?}");
+        assert!(right[2] > 0.8 && right[0] < 0.05, "blue last {right:?}");
+
+        // one stop, or numbers that are not numbers, draw the two-colour ramp instead of failing
+        for bad in [vec![[0.5, 0.0, 1.0, 0.0, 1.0]], vec![[f32::NAN; 5], [f32::INFINITY; 5]]] {
+            shape.params.insert("gradient_stops".into(), cfa4_project::Param::new(ParamValue::Gradient(bad)));
+            let mut img = Image::new(200, 200);
+            render_graphic_layers(&[shape.clone()], Tick::ZERO, (200, 200), &Affine::IDENTITY, &mut img);
+            assert!(img.get(62, 100)[2] > 0.5, "white-to-grey ramp: {:?}", img.get(62, 100));
+        }
     }
 
     #[test]
@@ -1980,5 +2168,129 @@ mod tests {
         let mut c = camera(|_| {});
         c.layer.get_or_insert_with(Default::default).group = 9;
         assert_eq!(cfa4_project::graphic::layer_group(&c), 0);
+    }
+
+    #[test]
+    fn character_stroke_kind_colour_and_width_match_their_individual_references() {
+        use cfa4_project::graphic_design::{LayerExtra, StyleRun};
+        for slot in ["stroke", "stroke2"] {
+            let mut e = new_text_layer("HH", Vec2::new(30.0, 110.0), 70.0);
+            set(&mut e, "tracking", ParamValue::Float(2000.0));
+            set(&mut e, slot, ParamValue::Bool(true));
+            set(&mut e, &format!("{slot}_color"), ParamValue::Color([1.0, 0.0, 0.0, 1.0]));
+            set(&mut e, &format!("{slot}_width"), ParamValue::Float(2.0));
+            let render = |e| {
+                let mut image = Image::new(400, 200);
+                render_graphic_layers(&[e], Tick::ZERO, (400, 200), &Affine::IDENTITY, &mut image);
+                image
+            };
+            let outer = render(e.clone());
+            let mut inner_layer = e.clone();
+            set(&mut inner_layer, &format!("{slot}_type"), ParamValue::Choice(2));
+            set(&mut inner_layer, &format!("{slot}_width"), ParamValue::Float(10.0));
+            set(&mut inner_layer, &format!("{slot}_color"), ParamValue::Color([0.0, 0.0, 1.0, 1.0]));
+            let inner = render(inner_layer);
+            let (colour, width, kind) =
+                if slot == "stroke" { ("strokeColor", "strokeWidth", "strokeType") } else { ("stroke2Color", "stroke2Width", "stroke2Type") };
+            let style = serde_json::from_value(serde_json::json!({colour: [0.0, 0.0, 1.0, 1.0], width: 10.0, kind: 2})).unwrap();
+            e.layer = Some(Box::new(LayerExtra { runs: vec![StyleRun { start: 0, end: 1, style }], ..Default::default() }));
+            let mixed = render(e);
+            for y in 0..mixed.h {
+                for x in 0..mixed.w {
+                    let reference = if x < 150 { inner.get(x, y) } else { outer.get(x, y) };
+                    let actual = mixed.get(x, y);
+                    assert!(actual.iter().zip(reference).all(|(a, b)| (a - b).abs() < 1e-5), "{slot} at {x},{y}: {actual:?} vs {reference:?}");
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn per_character_stroke_width_and_enablement_render_independently() {
+        use cfa4_project::graphic_design::{LayerExtra, StyleRun};
+        for slot in ["stroke", "stroke2"] {
+            for kind in [0, 1, 2] {
+                let mut e = new_text_layer("HH", Vec2::new(60.0, 100.0), 60.0);
+                set(&mut e, "fill", ParamValue::Bool(false));
+                set(&mut e, "tracking", ParamValue::Float(2000.0));
+                set(&mut e, slot, ParamValue::Bool(true));
+                set(&mut e, &format!("{slot}_width"), ParamValue::Float(2.0));
+                set(&mut e, &format!("{slot}_type"), ParamValue::Choice(kind));
+                let key = if slot == "stroke" { "strokeWidth" } else { "stroke2Width" };
+                let style = serde_json::from_value(serde_json::json!({key: 40.0})).unwrap();
+                e.layer = Some(Box::new(LayerExtra { runs: vec![StyleRun { start: 0, end: 1, style }], ..Default::default() }));
+                let mut img = Image::new(400, 200);
+                render_graphic_layers(&[e], Tick::ZERO, (400, 200), &Affine::IDENTITY, &mut img);
+                let (mut left, mut right, mut min_x) = (0, 0, 400);
+                for y in 0..img.h {
+                    for x in 0..img.w {
+                        if img.get(x, y)[3] > 0.5 {
+                            min_x = min_x.min(x);
+                            if x < 170 { left += 1 } else { right += 1 }
+                        }
+                    }
+                }
+                // An inner stroke saturates once it fills the glyph's narrow stems.
+                let thicker = if kind == 2 { left > right * 6 / 5 } else { left > right * 3 / 2 };
+                assert!(right > 50 && thicker, "{slot}, kind {kind}: selected {left}, inherited {right}");
+                if kind == 0 {
+                    assert!(min_x <= 28, "a wide character stroke must not be clipped to the layer's narrow width: {min_x}");
+                }
+            }
+            for enabled in [false, true] {
+                let mut e = new_text_layer("HH", Vec2::new(30.0, 100.0), 60.0);
+                set(&mut e, "fill", ParamValue::Bool(false));
+                set(&mut e, "tracking", ParamValue::Float(2000.0));
+                set(&mut e, slot, ParamValue::Bool(enabled));
+                let style = serde_json::from_value(serde_json::json!({slot: !enabled})).unwrap();
+                e.layer = Some(Box::new(LayerExtra { runs: vec![StyleRun { start: 0, end: 1, style }], ..Default::default() }));
+                let mut img = Image::new(400, 200);
+                render_graphic_layers(&[e], Tick::ZERO, (400, 200), &Affine::IDENTITY, &mut img);
+                let visible = |start, end| (start..end).any(|x| (0..img.h).any(|y| img.get(x, y)[3] > 0.5));
+                assert_eq!(visible(0, 140), !enabled, "{slot}: selected character's switch");
+                assert_eq!(visible(140, 400), enabled, "{slot}: unselected character's switch");
+            }
+        }
+    }
+
+    #[test]
+    fn per_character_stroke_colours_render_independently() {
+        use cfa4_project::graphic_design::{LayerExtra, StyleRun};
+        for slot in ["stroke", "stroke2"] {
+            for kind in [0, 1, 2] {
+                for filled in [false, true] {
+                    let mut e = new_text_layer("AAAA", Vec2::new(30.0, 110.0), 70.0);
+                    set(&mut e, "fill", ParamValue::Bool(filled));
+                    set(&mut e, slot, ParamValue::Bool(true));
+                    set(&mut e, &format!("{slot}_color"), ParamValue::Color([0.0, 0.0, 1.0, 1.0]));
+                    set(&mut e, &format!("{slot}_width"), ParamValue::Float(5.0));
+                    set(&mut e, &format!("{slot}_type"), ParamValue::Choice(kind));
+                    let key = if slot == "stroke" { "strokeColor" } else { "stroke2Color" };
+                    let style = serde_json::from_value(serde_json::json!({key: [1.0, 0.0, 0.0, 1.0]})).unwrap();
+                    e.layer = Some(Box::new(LayerExtra { runs: vec![StyleRun { start: 2, end: 4, style }], ..Default::default() }));
+                    let mut img = Image::new(300, 160);
+                    render_graphic_layers(&[e.clone()], Tick::ZERO, (300, 160), &Affine::IDENTITY, &mut img);
+                    let spec = eval_layer(&e, Tick::ZERO, (300, 160)).unwrap();
+                    let LayerContent::Text(t) = &spec.content else { panic!() };
+                    let split = 30.0 + text_layout(t).caret(2).0;
+                    let (mut red, mut blue) = (0, 0);
+                    for y in 0..img.h {
+                        for x in 0..img.w {
+                            let p = img.get(x, y);
+                            if p[3] > 0.9 && p[1] < 0.05 {
+                                if p[0] > 0.9 && p[2] < 0.05 {
+                                    red += 1;
+                                    assert!(x as f32 > split - 6.0, "red stays on the selected half");
+                                } else if p[2] > 0.9 && p[0] < 0.05 {
+                                    blue += 1;
+                                    assert!((x as f32) < split + 6.0, "blue stays on the unselected half");
+                                }
+                            }
+                        }
+                    }
+                    assert!(red > 50 && blue > 50, "{slot} kind={kind} filled={filled}: red={red}, blue={blue}");
+                }
+            }
+        }
     }
 }

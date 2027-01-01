@@ -28,6 +28,16 @@ if mode == "env":
                       "float": str(1 / 2), "formatted": locale.format_string("%.1f", 0.5), "argv": args}))
 elif mode == "ok":
     print(json.dumps({"status": "completed", "output": out}))
+elif mode == "cpus":
+    print(json.dumps({"status": "completed", "cpus": len(os.sched_getaffinity(0))}))
+elif mode == "home":
+    import tempfile
+    home = os.path.expanduser("~")
+    open(os.path.join(home, "probe.txt"), "w").write("x")
+    tmp = tempfile.NamedTemporaryFile(delete=False)
+    tmp.write(b"x")
+    tmp.close()
+    print(json.dumps({"status": "completed", "home": home, "tmp": tmp.name, "cwd": os.getcwd()}))
 elif mode == "long-message":
     print(json.dumps({"status": "failed", "error": {"kind": "ffmpeg", "message": "x" * 100000, "reason": "r" * 100000, "hint": "h"}}))
     sys.exit(1)
@@ -40,13 +50,13 @@ elif mode == "bad-encoding":
     sys.exit(1)
 "#;
 
-struct Env {
-    root: PathBuf,
-    rt: Runtime,
+pub(crate) struct Env {
+    pub(crate) root: PathBuf,
+    pub(crate) rt: Runtime,
 }
 
 impl Env {
-    fn new(tag: &str) -> Env {
+    pub(crate) fn new(tag: &str) -> Env {
         let root = std::fs::canonicalize(std::env::temp_dir()).unwrap().join(format!("cfa4-media-ops-i18n-{tag}-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&root);
         for d in ["work", "media", "skill/scripts", "bin"] {
@@ -60,19 +70,19 @@ impl Env {
         let rt = Runtime { skill_dir: root.join("skill"), ffmpeg_bin: root.join("bin"), python: "/usr/bin/python3".into(), min_ffmpeg: (4, 2, 0) };
         Env { root, rt }
     }
-    fn work(&self) -> PathBuf {
+    pub(crate) fn work(&self) -> PathBuf {
         self.root.join("work")
     }
-    fn media(&self) -> PathBuf {
+    pub(crate) fn media(&self) -> PathBuf {
         self.root.join("media")
     }
-    fn work_names(&self) -> Vec<Vec<u8>> {
+    pub(crate) fn work_names(&self) -> Vec<Vec<u8>> {
         let mut v: Vec<Vec<u8>> = std::fs::read_dir(self.work()).unwrap().map(|e| e.unwrap().file_name().as_bytes().to_vec()).collect();
         v.sort();
         v
     }
     /// `loudness` of `input` into `work/<out_name>`; `None` for the name means a measure-only call.
-    fn go(&self, input: &Path, out_name: &str, tag: &str) -> Result<crate::run::Report, crate::Reject> {
+    pub(crate) fn go(&self, input: &Path, out_name: &str, tag: &str) -> Result<crate::run::Report, crate::Reject> {
         let req = json!({"operation": "loudness", "inputs": [input], "output": self.work().join(out_name), "readRoots": [self.media()], "workDir": self.work(), "timeoutSeconds": 30});
         let p = plan::build(&Request::parse(&req.to_string())?, &self.rt, tag)?;
         run(&p, &self.rt, &RunOptions { allow_unconfined: true, ..RunOptions::default() })
@@ -149,9 +159,29 @@ fn i18n3_worker() {
     std::fs::write(out, serde_json::to_vec(&doc).unwrap()).unwrap();
 }
 
+/// Runs `i18n3_worker` in a child process with the language `lang` (and `extra` environment variables) and
+/// returns what it wrote to `out`.
+pub(crate) fn spawn_worker(lang: &str, extra: &[(&str, &str)], out: &Path, clip: Option<&Path>) -> Value {
+    let me = std::env::current_exe().unwrap();
+    let mut cmd = std::process::Command::new(me);
+    cmd.args(["--exact", "tests_i18n::i18n3_worker", "--test-threads=1"])
+        .env("LANG", lang)
+        .env("LC_ALL", lang)
+        .env("LANGUAGE", lang)
+        .env("CFA4_I18N3_OUT", out);
+    for (k, v) in extra {
+        cmd.env(k, v);
+    }
+    if let Some(clip) = clip {
+        cmd.env("CFA4_I18N3_CLIP", clip);
+    }
+    let status = cmd.output().unwrap();
+    assert!(status.status.success(), "{lang}: {}", String::from_utf8_lossy(&status.stdout));
+    serde_json::from_slice(&std::fs::read(out).unwrap()).unwrap()
+}
+
 #[test]
 fn i18n3_the_result_is_the_same_under_hu_ja_and_c() {
-    let me = std::env::current_exe().unwrap();
     let scratch = std::fs::canonicalize(std::env::temp_dir()).unwrap().join(format!("cfa4-media-ops-i18n3-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&scratch);
     std::fs::create_dir_all(&scratch).unwrap();
@@ -193,18 +223,7 @@ fn i18n3_the_result_is_the_same_under_hu_ja_and_c() {
     let mut docs: Vec<(String, Value)> = Vec::new();
     for (name, lang) in [("hu", "hu_HU.UTF-8"), ("ja", "ja_JP.UTF-8"), ("c", "C")] {
         let out = scratch.join(format!("{name}.json"));
-        let mut cmd = std::process::Command::new(&me);
-        cmd.args(["--exact", "tests_i18n::i18n3_worker", "--test-threads=1"])
-            .env("LANG", lang)
-            .env("LC_ALL", lang)
-            .env("LANGUAGE", lang)
-            .env("CFA4_I18N3_OUT", &out);
-        if let Some(clip) = &real {
-            cmd.env("CFA4_I18N3_CLIP", clip);
-        }
-        let status = cmd.output().unwrap();
-        assert!(status.status.success(), "{lang}: {}", String::from_utf8_lossy(&status.stdout));
-        docs.push((lang.to_string(), serde_json::from_slice(&std::fs::read(&out).unwrap()).unwrap()));
+        docs.push((lang.to_string(), spawn_worker(lang, &[], &out, real.as_deref())));
     }
     let (first_lang, first) = &docs[0];
     assert_eq!(first["fake"]["completed"], true, "{first}");

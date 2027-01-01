@@ -1,0 +1,169 @@
+{
+  "schema": "cfa4-assurance-components-v1",
+  "components": [
+    {
+      "name": "CUDA",
+      "terms": [
+        "CUDA"
+      ]
+    },
+    {
+      "name": "TensorRT",
+      "terms": [
+        "TensorRT"
+      ]
+    },
+    {
+      "name": "TensorRT-LLM",
+      "terms": [
+        "TensorRT-LLM",
+        "tensorrt_llm"
+      ]
+    },
+    {
+      "name": "cuDNN",
+      "terms": [
+        "cuDNN"
+      ]
+    },
+    {
+      "name": "cuVS",
+      "terms": [
+        "cuVS"
+      ]
+    },
+    {
+      "name": "ROCm",
+      "terms": [
+        "ROCm"
+      ]
+    },
+    {
+      "name": "Vulkan",
+      "terms": [
+        "Vulkan"
+      ]
+    },
+    {
+      "name": "wgpu",
+      "terms": [
+        "wgpu"
+      ]
+    },
+    {
+      "name": "FFmpeg GPU acceleration",
+      "terms": [
+        "hwaccel",
+        "nvenc",
+        "vaapi"
+      ]
+    },
+    {
+      "name": "PyTorch",
+      "terms": [
+        "PyTorch",
+        "torch"
+      ]
+    },
+    {
+      "name": "llama.cpp",
+      "terms": [
+        "llama.cpp",
+        "llama_cpp",
+        "llama-server"
+      ]
+    },
+    {
+      "name": "vLLM",
+      "terms": [
+        "vLLM"
+      ]
+    },
+    {
+      "name": "SGLang",
+      "terms": [
+        "SGLang"
+      ]
+    },
+    {
+      "name": "Ollama",
+      "terms": [
+        "Ollama"
+      ]
+    },
+    {
+      "name": "NVIDIA AI integrations",
+      "terms": [
+        "NVIDIA NIM",
+        "NeMo",
+        "Maxine",
+        "DeepStream"
+      ]
+    },
+    {
+      "name": "AI agents and MCP",
+      "terms": [
+        "MCP"
+      ]
+    },
+    {
+      "name": "Models and skills",
+      "terms": [
+        "SKILL.md",
+        "ModelRegistry"
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "id": "EX-004",
+      "packages": [
+        "ultralytics"
+      ]
+    },
+    {
+      "id": "EX-019",
+      "packages": [
+        "wandb"
+      ]
+    },
+    {
+      "id": "EX-025",
+      "packages": [
+        "streamlit"
+      ]
+    },
+    {
+      "id": "EX-040",
+      "packages": [
+        "meilisearch",
+        "meilisearch-sdk"
+      ]
+    },
+    {
+      "id": "EX-042",
+      "packages": [
+        "spiffworkflow"
+      ]
+    },
+    {
+      "id": "EX-044",
+      "packages": [
+        "pyav"
+      ]
+    },
+    {
+      "id": "EX-045",
+      "packages": [
+        "moviepy",
+        "vidgear"
+      ]
+    },
+    {
+      "id": "EX-046",
+      "packages": [
+        "movis"
+      ]
+    }
+  ]
+}

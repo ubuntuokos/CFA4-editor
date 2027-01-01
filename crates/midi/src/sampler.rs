@@ -9,6 +9,7 @@ use std::path::{Path, PathBuf};
 use cfa4_time::Tick;
 use sha2::{Digest, Sha256};
 
+use crate::automation::Automation;
 use crate::error::MidiError;
 use crate::limits::{DEFAULT_SAMPLE_RATE, MAX_BANK_BYTES, SUPPORTED_SAMPLE_RATES};
 use crate::score::ScoreDocument;
@@ -232,10 +233,13 @@ impl SamplerEngine for BuiltinSynth {
         let mut left = vec![0.0f32; frames];
         let mut right = vec![0.0f32; frames];
         let sr = self.sample_rate as i64;
+        let limit = crate::bank::MAX_VOICE_FRAMES;
+        let mut work = 0u64;
+        let automation = Automation::new(score, self.sample_rate);
         for track in &score.tracks {
             for note in &track.notes {
                 let start = tick_to_frame(note.start, sr);
-                let end = tick_to_frame(note.end(), sr);
+                let end = i64::try_from(automation.release(note, self.sample_rate)).unwrap_or(i64::MAX);
                 if start >= frames as i64 {
                     continue;
                 }
@@ -243,15 +247,22 @@ impl SamplerEngine for BuiltinSynth {
                 let amp = f32::from(note.velocity) / 127.0 * 0.2;
                 let from = start.max(0) as usize;
                 let to = end.min(frames as i64).max(0) as usize;
+                work += to.saturating_sub(from) as u64;
+                if work > limit {
+                    return Err(MidiError::range("score", "too many notes sounding to render"));
+                }
+                let mut channel = automation.voice(note.channel, from);
+                let mut phase = 0.0f64;
                 for i in from..to {
-                    let t = i as f32 / self.sample_rate as f32;
+                    let (left_level, right_level, ratio) = channel.at(i);
                     let env = envelope(i - from, to.saturating_sub(from));
-                    let sample = amp * env * (2.0 * std::f32::consts::PI * freq * t).sin();
+                    let sample = amp * env * (std::f64::consts::TAU * phase).sin() as f32;
+                    phase = (phase + f64::from(freq) * ratio / f64::from(self.sample_rate)).fract();
                     if let Some(l) = left.get_mut(i) {
-                        *l += sample;
+                        *l += sample * left_level;
                     }
                     if let Some(r) = right.get_mut(i) {
-                        *r += sample;
+                        *r += sample * right_level;
                     }
                 }
             }

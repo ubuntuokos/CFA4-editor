@@ -1,0 +1,26 @@
+{
+  "source_repository": "https://github.com/ubuntuokos/CFA4-AI_modules",
+  "source_commit": "dc0f7125a71fc943454ff6222c3666725f9e3b9b",
+  "original_crate_manifest_blob_sha1": "5e02374fd2b5e442ad4b512c4fd4ed86ceee79e8",
+  "note": "Sources and README copied byte-for-byte from the pinned upstream commit by scripts/dev/vendor_ai_jobs.py; Cargo.toml adapted (workspace fields resolved, cfa4-spatial-model and cfa4-time as local paths, no test targets). Used only by cfa4-engine for the reconstruction commands (CFA4-SPATIAL-MOTION-INTELLIGENCE-001 SMI-13).",
+  "files": {
+    "README.md": "f69b7ed8d79b5de853ff951155c6660cff95b3a9",
+    "src/colmap.rs": "3c0558ac6c1955f9e4bcbd7159c9eef8bb7e64e3",
+    "src/lib.rs": "b8351efd370e5583c3c412306e0a1297eb0863d3",
+    "src/manifest.rs": "2b937eb3ef0359d6a21fa4baa727dad1cdf26b76",
+    "src/ply.rs": "c73dd388d463b0808d87be80d8fb6f3b9faa0c93",
+    "src/pose.rs": "c10679a14f3e49245650786bf210df861b7a1773",
+    "src/quality.rs": "65556040b12588db453a652a85c4f1199d739e03",
+    "src/undistort.rs": "9d41618b8200b9e48f6ef79c00b52b4e36caa917"
+  },
+  "sha256": {
+    "README.md": "9070407aa2d3bf1bda6ec4fd670f14cbca39cf73f0b07858bd2109b6db96308a",
+    "src/colmap.rs": "38cc45a54568b27782b959dd854e6e33d1a5a161408f0b21c1980798fc3192b0",
+    "src/lib.rs": "93df4a9d04405461296e453cc64943252eeaa7809f3529c0a39460c6c37a705e",
+    "src/manifest.rs": "70de7c67c8d5022bf0db369439db9efa1a720076bca1c5f3b7747be1aec86bc2",
+    "src/ply.rs": "9f89ceadf7274ef40b31b395dd806c2fb2bcc446a2cd0135f3367cf28cb59233",
+    "src/pose.rs": "c2a6c6c4e6013c659b48a3f9a8febeacaf2dcf71c577f3af7cbf89020058aeab",
+    "src/quality.rs": "9b1f5940377e4faf17aaad6cca201e61fa70ca2d1cab94423ae84da50523c45e",
+    "src/undistort.rs": "137d1fa87c15845c263a2c6c48c3b52d86fe9bb7e50c70427ee98aaa8247947a"
+  }
+}

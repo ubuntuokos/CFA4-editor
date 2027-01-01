@@ -31,6 +31,8 @@ macro_rules! out {
 }
 
 mod args;
+#[cfg(feature = "assurance")]
+mod assurance_cmd;
 mod binaural;
 mod camera_host;
 mod codecs_cmd;
@@ -44,6 +46,7 @@ mod media_ops;
 mod mi_bench;
 mod probe;
 mod qc;
+mod render_worker;
 mod serve;
 mod serve_feedback;
 mod serve_graphics;
@@ -56,6 +59,7 @@ mod serve_media_browser;
 mod serve_monitor;
 mod serve_multicam;
 mod serve_project;
+mod serve_record;
 mod serve_scopes;
 mod serve_shm;
 mod serve_shuttle;
@@ -224,6 +228,15 @@ SUBCOMMANDS
   mcp                           MCP server on stdio (headless, or --bridge to the live app);
                                 --budget BYTES cuts a tool result larger than BYTES (1024 to
                                 67108864) to a summary with a ctx:// reference (docs/agents.md)
+  agent-host [--project FILE|--demo]
+                                the confined AgentHost of the AI jobs (CFA4-AI-JOBS-001 WP8):
+                                loads the project read-only, applies the AgentHost sandbox
+                                profile (strict: it does not start without it), then answers
+                                JSON-line tool calls on stdin/stdout; queries run, a writing
+                                command comes back as a proposal and never runs here
+  render-worker --project p --format f | --preset name [--settings json]
+                                worker of a sliced render (KDN-14): render-contracts handshake and
+                                slice jobs (time ranges in ticks) as JSON lines on stdin and stdout
   serve [--autosave]            headless engine server for the CFA4 Qt 6 GUI: JSON lines on
                                 stdin/stdout with binary frames (docs/qt-gui.md); --autosave
                                 starts auto-save and the crash-recovery journal in the data dir
@@ -310,6 +323,10 @@ impl Backend {
             }
             return Backend::Bridge(BridgeClient::new(addr).unwrap_or_else(|e| usage(e)));
         }
+        // `render.sliced` starts this same program as its slice worker (`render-worker`)
+        if let Ok(exe) = std::env::current_exe() {
+            cfa4_engine::render_sliced::set_worker_program(exe);
+        }
         let mut s = Session::default();
         s.camera_host = Some(std::sync::Arc::new(camera_host::V4l2Cameras));
         // user export presets (and other per-user libraries) from the data directory
@@ -328,6 +345,8 @@ impl Backend {
     }
 
     async fn exec(&mut self, id: &str, mut params: Value) -> Result<Value, String> {
+        // F3.4 (AC-16): the CLI must say which caption revision it edits (`"expectedRevision": "any"` overwrites knowingly)
+        cfa4_engine::caption_revision::require_expected(id, &params).map_err(|e| e.to_string())?;
         match self {
             // this process exits after the command, so a background export would never be written:
             // long commands wait unless the caller says otherwise (#2342)
@@ -586,6 +605,35 @@ async fn surfaces(a: &Args) {
     }
 }
 
+/// `cfa4-cli assurance run | rules | runs | report <runId> | legacy-import <inventory.json>`
+/// (CFA4-AUDIT-PROJECT-001): the same `assurance.*` methods `serve` offers.
+#[cfg(feature = "assurance")]
+fn assurance(a: &Args) {
+    if a.pos(1) == Some("run") {
+        match assurance_cmd::run(a) {
+            Ok(v) => print(a, &v),
+            Err(assurance_cmd::Refusal::Usage(e)) => usage(e),
+            Err(assurance_cmd::Refusal::Failed(e)) => fail(format!("assurance run: {e}")),
+        }
+        return;
+    }
+    if let Some(opt) = a.unknown_opt(&["--compact"]) {
+        usage(format!("unknown assurance option `{opt}`"));
+    }
+    let need = |what: &str| a.pos(2).unwrap_or_else(|| usage(format!("assurance {} <{what}>", a.pos(1).unwrap_or_default())));
+    let (method, params) = match a.pos(1) {
+        Some("rules") => ("assurance.rules", json!({})),
+        Some("runs") => ("assurance.runs", json!({})),
+        Some("report") => ("assurance.report", json!({ "runId": need("runId") })),
+        Some("legacy-import") => ("assurance.legacyImport", json!({ "path": need("inventory.json") })),
+        _ => usage("assurance run | rules | runs | report <runId> | legacy-import <inventory.json>"),
+    };
+    match cfa4_store::assurance_api::handle(method, &params) {
+        Ok(v) => print(a, &v),
+        Err(e) => fail(format!("{}: {}", e.code, e.message)),
+    }
+}
+
 async fn cli() {
     // `std::env::args` panics on an argument that is not Unicode (a Linux file name in Latin-1)
     let a = Args::parse(std::env::args_os().skip(1).map(|a| a.to_string_lossy().into_owned()));
@@ -608,6 +656,12 @@ async fn cli() {
     // a control surface adapter child process: it loads nothing of the media stack
     if a.pos(0) == Some("surfaces") {
         surfaces(&a).await;
+        return;
+    }
+    // the audit tool loads nothing of the media stack
+    #[cfg(feature = "assurance")]
+    if a.pos(0) == Some("assurance") {
+        assurance(&a);
         return;
     }
     register_hardware_decoders();
@@ -1026,6 +1080,29 @@ async fn cli() {
             check_offline(&a, &offline, &format!("render: {out}"));
             diag(format_args!("rendered {}x{} in {:.1} ms → {out}", img.w, img.h, dt.as_secs_f64() * 1000.0));
         }
+        "agent-host" => {
+            if let Some(opt) = a.unknown_opt(&["--project", "--demo", "--data-dir"]) {
+                usage(format!("unknown agent-host option `{opt}`"));
+            }
+            let Backend::Local(mut s) = Backend::open(&a) else { usage("agent-host is headless; it cannot use --bridge") };
+            // the project is loaded before the confinement (the profile makes it read-only), then nothing
+            // untrusted is read until the process is confined: strict, no fallback
+            if let Err(e) = cfa4_engine::agent_host::confine(&s) {
+                diag(format_args!("cfa4-cli agent-host: cannot confine the process ({e}); the host does not start"));
+                std::process::exit(1);
+            }
+            let stdin = std::io::stdin();
+            if let Err(e) = cfa4_engine::agent_host::serve(&mut s, stdin.lock(), std::io::stdout().lock()) {
+                diag(format_args!("cfa4-cli agent-host: {e}"));
+                std::process::exit(1);
+            }
+        }
+        "render-worker" => {
+            if let Some(opt) = a.unknown_opt(&["--project", "--demo", "--data-dir", "--preset", "--format", "--settings"]) {
+                usage(format!("unknown render-worker option `{opt}`"));
+            }
+            std::process::exit(render_worker::run(&a));
+        }
         "serve" => {
             if let Some(opt) = a.unknown_opt(&["--project", "--demo", "--data-dir", "--autosave", "--no-db", "--confine"]) {
                 usage(format!("unknown serve option `{opt}`"));
@@ -1050,6 +1127,11 @@ async fn cli() {
                 match cfa4_store::StoreConfig::load().and_then(|c| cfa4_store::mirror::SessionMirror::start(c, std::time::Duration::from_secs(5))) {
                     Ok(mirror) => s.tasks.set_journal(Box::new(mirror)),
                     Err(e) => diag(format_args!("cfa4-cli serve: the task record in PostgreSQL is off ({e}); tasks run as before")),
+                }
+                // reading that record back (`tasks.history`, CFA4-TASK-CONTROL-CENTER-001 T2)
+                match cfa4_store::StoreConfig::load().and_then(|c| cfa4_store::history::StoreHistory::start(c, std::time::Duration::from_secs(5))) {
+                    Ok(history) => s.tasks.set_history(std::sync::Arc::new(history)),
+                    Err(e) => diag(format_args!("cfa4-cli serve: the task history is off ({e}); tasks run as before")),
                 }
                 // the media index (CFA4-MEDIA-INTELLIGENCE-001 F1): search and status; without it the `mi.*` commands say so
                 match cfa4_store::StoreConfig::load().and_then(|c| cfa4_store::mi_engine::StoreIndex::start(c, std::time::Duration::from_secs(5))) {

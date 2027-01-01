@@ -454,6 +454,48 @@ fn read_indices(root: &Value, buffers: &[Vec<u8>], a: usize, limits: &Limits, fo
     Ok(out)
 }
 
+/// The triangle list of one primitive; empty for points and lines.
+fn triangulate(mode: u64, list: &[u32]) -> Vec<u32> {
+    let mut tri: Vec<u32> = Vec::new();
+    match mode {
+        4 => tri.extend(list.chunks_exact(3).flatten()),
+        5 => {
+            for (k, w) in list.windows(3).enumerate() {
+                if let &[a, b, c] = w {
+                    if k % 2 == 0 { tri.extend([a, b, c]) } else { tri.extend([b, a, c]) }
+                }
+            }
+        }
+        6 => {
+            if let Some((&first, rest)) = list.split_first() {
+                for w in rest.windows(2) {
+                    if let &[b, c] = w {
+                        tri.extend([first, b, c]);
+                    }
+                }
+            }
+        }
+        _ => {}
+    }
+    tri
+}
+
+/// The triangles of the primitive `p`, as indices into its `vertices` positions.
+pub(crate) fn primitive_triangles(p: &Value, vertices: usize, root: &Value, buffers: &[Vec<u8>], limits: &Limits, format: Format) -> Result<Vec<u32>, Error> {
+    let mode = p.get("mode").and_then(Value::as_u64).unwrap_or(4);
+    if !(4..=6).contains(&mode) {
+        return Ok(Vec::new());
+    }
+    let list = match idx(p, "indices") {
+        Some(i) => read_indices(root, buffers, i, limits, format)?,
+        None => (0..vertices as u32).collect(),
+    };
+    if list.iter().any(|&i| i as usize >= vertices) {
+        return Err(invalid(format, "an index points past the vertices"));
+    }
+    Ok(triangulate(mode, &list))
+}
+
 /// All triangle primitives of one mesh merged into one position list and one triangle list.
 fn mesh_geometry(m: &Value, _accessors: &[Value], root: &Value, buffers: &[Vec<u8>], limits: &Limits, format: Format) -> Result<MeshGeometry, Error> {
     let mut g = MeshGeometry::default();
@@ -472,21 +514,7 @@ fn mesh_geometry(m: &Value, _accessors: &[Value], root: &Value, buffers: &[Vec<u
             return Err(invalid(format, "an index points past the vertices"));
         }
         let base = g.positions.len() as u32;
-        let mut tri: Vec<u32> = Vec::new();
-        match mode {
-            4 => tri.extend(list.chunks_exact(3).flatten()),
-            5 => {
-                for k in 0..list.len().saturating_sub(2) {
-                    let (a, b, c) = (list[k], list[k + 1], list[k + 2]);
-                    if k % 2 == 0 { tri.extend([a, b, c]) } else { tri.extend([b, a, c]) }
-                }
-            }
-            _ => {
-                for k in 1..list.len().saturating_sub(1) {
-                    tri.extend([list[0], list[k], list[k + 1]]);
-                }
-            }
-        }
+        let tri = triangulate(mode, &list);
         let next = (g.positions.len() as u64).saturating_add(positions.len() as u64);
         if next > u64::from(u32::MAX) || next.saturating_mul(12) > limits.max_bytes {
             return Err(Error::TooLarge { what: "vertex data", limit: limits.max_bytes });

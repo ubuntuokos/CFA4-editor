@@ -1,0 +1,24 @@
+# Vendored by scripts/dev/vendor_ai_jobs.py from https://github.com/ubuntuokos/CFA4-AI_modules @ 6f6abd51a7498bceb9bfb3f168b4c2e2dce892f2.
+# Adapted: workspace fields resolved,
+# test targets and workspace lints dropped.
+[package]
+name = "cfa4-pmem"
+description = "CFA4 project memory core (layer L2): project identity, record states and transfer rules; pure logic, no database, no I/O"
+version = "0.10.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+rust-version = "1.97"
+repository = "https://github.com/ubuntuokos/CFA4-AI_modules"
+publish = false
+
+[dependencies]
+chrono = { version = "0.4.45", default-features = false, features = ["std", "serde"] }
+serde = { version = "1", features = ["derive", "rc"] }
+sha2 = { version = "0.11" }
+thiserror = { version = "2" }
+
+[lints.rust]
+unknown_lints = "allow"
+
+[lints.clippy]
+all = { level = "allow", priority = -1 }

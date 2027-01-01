@@ -35,7 +35,12 @@ pub(crate) fn subtitle_files(path: &str, n: usize) -> (String, String, String) {
 
 /// The WebVTT text of the cues of `doc` that overlap `[from, to)`.
 pub(crate) fn segment_text(doc: &Document, from: Tick, to: Tick) -> String {
-    let part = Document { cues: doc.cues.iter().filter(|c| c.start < to && c.end > from).cloned().collect(), blocks: doc.blocks.clone(), warnings: Vec::new() };
+    let part = Document {
+        cues: doc.cues.iter().filter(|c| c.start < to && c.end > from).cloned().collect(),
+        blocks: doc.blocks.clone(),
+        warnings: Vec::new(),
+        language: doc.language.clone(),
+    };
     let text = cfa4_captions::vtt::write(&part);
     // the header goes right after the signature line
     match text.split_once('\n') {
@@ -72,6 +77,7 @@ mod tests {
             cues: vec![cue(0, 1, "a"), cue(5, 8, "across"), cue(9, 10, "late")],
             blocks: vec!["STYLE\n::cue { color: yellow }".into()],
             warnings: Vec::new(),
+            language: None,
         };
         let sec = |s: i64| Tick(s * TICKS_PER_SECOND);
         let first = segment_text(&doc, sec(0), sec(6));

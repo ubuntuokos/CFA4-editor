@@ -443,6 +443,9 @@ pub struct PictureDesc {
     /// (clause 5); the descriptor's sample rate is twice the edit rate and it references the
     /// Stereoscopic Picture Sub-Descriptor (Annex A).
     pub stereo: bool,
+    /// [`Pattern::DCinema`] JPEG 2000 only: the ST 2084 (PQ) transfer characteristic of an HDR
+    /// picture track file (DCI HDR Addendum 1.2.2) instead of the DCDM one. `false`: the DCDM label.
+    pub st2084: bool,
 }
 
 impl PictureDesc {
@@ -474,6 +477,7 @@ impl PictureDesc {
             full_range: false,
             field_dominance: None,
             stereo: false,
+            st2084: false,
         }
     }
 
@@ -483,6 +487,14 @@ impl PictureDesc {
         let mut d = PictureDesc::new(PictureCoding::J2k { rsiz }, width, height);
         d.color = ColorSpace::DcdmXyz;
         d.j2k = Some(J2kSubDescriptor::single_tile(rsiz, width, height, 3, 12));
+        d
+    }
+
+    /// A D-Cinema HDR picture track (DCI HDR Addendum 1.2.2): [`PictureDesc::dcinema`] with the
+    /// ST 2084 transfer characteristic.
+    pub fn dcinema_hdr(rsiz: u16, width: u32, height: u32) -> Self {
+        let mut d = PictureDesc::dcinema(rsiz, width, height);
+        d.st2084 = true;
         d
     }
 }
@@ -2300,7 +2312,7 @@ impl<W: Write + Seek> MxfWriter<W> {
             .rat(0x320E, p.aspect)
             .p(0x320D, &batch(&[&0u32.to_be_bytes(), &0u32.to_be_bytes()], 4))
             .p(0x3201, &p.coding.coding_label())
-            .p(0x3210, &TC_DCDM)
+            .p(0x3210, if p.st2084 { &TC_ST2084 } else { &TC_DCDM })
             .u32(0x3406, max)
             .u32(0x3407, 0)
             // X', Y', Z' (D8h, D9h, DAh) of `depth` bits each; RGBALayout is always 8 pairs (ST 377-1)

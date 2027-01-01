@@ -593,3 +593,137 @@ fn secret_vault_host_tools_dry_run_and_closed_command_list() {
     assert!(!allowed(&a(&["systemctl", "start", "cfa4-secret-vault.service"])));
     assert!(!allowed(&a(&["systemctl", "daemon-reload", "--user"])));
 }
+
+// --- PG-V3: the postgresql component (CFA4-DATA-PG-001 §2.8) ---
+
+use cfa4_system_helper::components::{Ctx, Plan};
+use cfa4_system_helper::postgres;
+
+impl Fake {
+    /// A server of this PostgreSQL major version (`/usr/lib/postgresql/<N>/bin/initdb`).
+    fn pg_server(&self, major: u32) {
+        self.write(&format!("usr/lib/postgresql/{major}/bin/initdb"), "");
+    }
+    /// alice's `~/.config/cfa4/db.toml`, which `cfa4-db-setup` writes.
+    fn db_toml(&self) {
+        self.write("home/alice/.config/cfa4/db.toml", "port = 5433\n");
+    }
+}
+
+/// Records the commands and writes `db.toml` when `cfa4-db-setup` runs, as the real one does.
+struct PgRunner<'a> {
+    fake: &'a Fake,
+    ran: Vec<String>,
+}
+
+impl Runner for PgRunner<'_> {
+    fn run(&mut self, argv: &[String]) -> Result<(), String> {
+        assert!(allowed(argv), "not allowed: {argv:?}");
+        self.ran.push(argv.join(" "));
+        if argv[0] == "cfa4-db-setup" {
+            self.fake.db_toml();
+        }
+        Ok(())
+    }
+}
+
+fn pg_check(fake: &Fake) -> Value {
+    let mut none = cfa4_system_helper::NoRunner;
+    ok(run(&fake.opts(&["check", "--component", "postgresql"]), Some("5000"), Some(0), &mut none))["components"][0]["check"].clone()
+}
+
+fn pg_plan_with(fake: &Fake, distributed: Result<u32, String>) -> Result<Plan, String> {
+    let ctx: Ctx<'_> = cfa4_system_helper::context(fake.root(), Some("5000"), Some(0))?;
+    let mut plan =
+        Plan { component: "postgresql".into(), user: ctx.user.name.clone(), kind: "apply".into(), actions: vec![], notes: vec![], logout_needed: false };
+    postgres::plan_with(&ctx, &mut plan, || distributed)?;
+    Ok(plan)
+}
+
+#[test]
+fn pg_without_a_server_installs_the_distributed_version_and_pgvector_then_sets_up() {
+    let fake = Fake::new();
+    let c = pg_check(&fake);
+    assert_eq!(c["state"], "missing");
+    assert_eq!(c["can_apply"], true);
+    let plan = pg_plan_with(&fake, Ok(19)).unwrap();
+    let argv: Vec<String> = plan.actions.iter().map(|a| a.argv.join(" ")).collect();
+    assert_eq!(argv, ["apt-get install -y --no-install-recommends postgresql postgresql-19-pgvector", "cfa4-db-setup --os-user alice"]);
+    assert!(plan.actions.iter().all(|a| a.undo.is_none()), "no undo: a database server is never removed");
+    // below 18 there is nothing to install
+    assert!(pg_plan_with(&fake, Ok(17)).unwrap_err().contains("18 or newer"));
+    // a fake root has no apt to ask
+    assert!(pg_plan_with(&fake, Err("no apt".into())).is_err());
+    let mut none = cfa4_system_helper::NoRunner;
+    let (code, v) = run(&fake.opts(&["plan", "--component", "postgresql"]), Some("5000"), Some(0), &mut none);
+    assert_eq!(code, 1, "{v}");
+}
+
+#[test]
+fn pg_with_a_new_enough_server_installs_nothing_and_only_sets_up() {
+    let fake = Fake::new();
+    fake.pg_server(18);
+    fake.pg_server(19);
+    let c = pg_check(&fake);
+    assert_eq!(c["state"], "missing");
+    assert!(c["details"][0].as_str().unwrap().contains("PostgreSQL 19"), "{c}");
+    let plan = pg_plan_with(&fake, Err("apt must not be asked".into())).unwrap();
+    let argv: Vec<String> = plan.actions.iter().map(|a| a.argv.join(" ")).collect();
+    assert_eq!(argv, ["cfa4-db-setup --os-user alice"]);
+
+    // approve and apply through the real flow: the digest binds approval to execution
+    let (file, digest) = plan_file(&fake);
+    let mut runner = PgRunner { fake: &fake, ran: vec![] };
+    let v = ok(run(&fake.opts(&["apply", "--component", "postgresql", "--plan", &file, "--digest", &digest]), Some("5000"), Some(0), &mut runner));
+    assert_eq!(runner.ran, ["cfa4-db-setup --os-user alice"]);
+    assert_eq!(v["check"]["state"], "ok");
+    // the second run changes nothing
+    let plan = pg_plan_with(&fake, Err("apt must not be asked".into())).unwrap();
+    assert!(plan.actions.is_empty());
+}
+
+fn plan_file(fake: &Fake) -> (String, String) {
+    plan(fake, "postgresql", false, 0)
+}
+
+#[test]
+fn pg_older_than_18_is_left_alone() {
+    let fake = Fake::new();
+    fake.pg_server(16);
+    fake.pg_server(17);
+    let c = pg_check(&fake);
+    assert_eq!(c["state"], "missing");
+    assert_eq!(c["can_apply"], false);
+    assert!(c["details"][0].as_str().unwrap().contains("DB_SERVER_TOO_OLD"), "{c}");
+    let e = pg_plan_with(&fake, Ok(18)).unwrap_err();
+    assert!(e.contains("installs nothing") && e.contains("never upgrades"), "{e}");
+}
+
+#[test]
+fn pg_set_up_and_installed_is_ok_and_has_no_undo() {
+    let fake = Fake::new();
+    fake.pg_server(18);
+    fake.db_toml();
+    assert_eq!(pg_check(&fake)["state"], "ok");
+    let mut none = cfa4_system_helper::NoRunner;
+    for verb in ["uninstall", "disable"] {
+        let (code, v) = run(&fake.opts(&[verb, "--component", "postgresql"]), Some("5000"), Some(0), &mut none);
+        assert_eq!(code, 1);
+        assert!(v["error"].as_str().unwrap().contains("does not apply"), "{v}");
+    }
+}
+
+#[test]
+fn pg_command_list_is_closed() {
+    let s = |v: &[&str]| v.iter().map(|x| x.to_string()).collect::<Vec<_>>();
+    assert!(allowed(&s(&["apt-get", "install", "-y", "--no-install-recommends", "postgresql", "postgresql-18-pgvector"])));
+    assert!(allowed(&s(&["apt-get", "install", "-y", "--no-install-recommends", "postgresql", "postgresql-20-pgvector"])));
+    assert!(!allowed(&s(&["apt-get", "install", "-y", "--no-install-recommends", "postgresql-17-pgvector"])));
+    assert!(!allowed(&s(&["apt-get", "install", "-y", "--no-install-recommends", "postgresql-common", "openssh-server"])));
+    assert!(!allowed(&s(&["apt-get", "remove", "-y", "postgresql"])), "the helper never removes a database server");
+    assert!(allowed(&s(&["cfa4-db-setup", "--os-user", "alice"])));
+    assert!(!allowed(&s(&["cfa4-db-setup", "--os-user", "root"])));
+    assert!(!allowed(&s(&["cfa4-db-setup", "--os-user", "postgres"])));
+    assert!(!allowed(&s(&["cfa4-db-setup", "--os-user", "-x"])));
+    assert!(!allowed(&s(&["cfa4-db-setup", "--config-dir", "/etc", "--os-user", "alice"])));
+}

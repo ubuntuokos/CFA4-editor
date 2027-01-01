@@ -154,7 +154,7 @@ fn set_delete_and_models() {
     assert!(s.execute("transcript.delete", json!({})).is_err());
 
     let m = s.execute("transcript.models", json!({})).unwrap();
-    assert_eq!(m["available"], cfa4_speech::available());
+    assert_eq!(m["available"], crate::transcript::speech_available());
     assert!(m["models"].as_array().unwrap().iter().any(|x| x["id"] == "whisper-base"));
 }
 
@@ -164,12 +164,12 @@ fn generate_without_a_transcriber() {
     s.transcriber = None;
     let e = s.execute("transcript.generate", json!({"items": [item.0], "model": "nope"})).unwrap_err().to_string();
     // a build without speech-to-text says that first: the command is disabled (#97)
-    let why = if cfa4_speech::available() { "unknown speech model" } else { "not available in this build" };
+    let why = if crate::transcript::speech_available() { "unknown speech model" } else { "no speech worker is configured" };
     assert!(e.contains(why), "{e}");
-    if !cfa4_speech::available() {
+    if !crate::transcript::speech_available() {
         assert!(!s.is_enabled("sequence.transcribe"), "Transcribe Sequence follows transcript.generate");
         let e = s.execute("transcript.generate", json!({"items": [item.0]})).unwrap_err().to_string();
-        assert!(e.contains("whisper") && e.contains("not available"), "{e}");
+        assert!(e.contains("speech worker") && e.contains("not available"), "{e}");
         #[cfg(not(feature = "speech-download"))]
         assert!(s.execute("transcript.downloadModel", json!({})).unwrap_err().to_string().contains("not available"));
     }
@@ -198,10 +198,12 @@ fn vad_filter_is_validated_and_the_energy_filter_keeps_the_transcript_well_forme
     assert_eq!(t.source, "fixed");
 }
 
-/// The Silero pre-filter never falls back to the energy detector when the model is missing.
-#[cfg(not(feature = "silero"))]
+/// The Silero pre-filter never falls back to the energy detector when the worker is missing.
 #[test]
-fn silero_vad_filter_without_the_feature_is_an_error_not_a_fallback() {
+fn silero_vad_filter_without_the_worker_is_an_error_not_a_fallback() {
+    if crate::transcript::worker_configured() {
+        return;
+    }
     let (mut s, item, _) = session();
     let e = s.execute("transcript.generate", json!({"items": [item.0], "vadFilter": "silero"})).unwrap_err().to_string();
     assert!(e.contains("silero"), "{e}");

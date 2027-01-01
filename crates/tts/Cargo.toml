@@ -14,7 +14,15 @@ default = []
 # Kokoro-82M neural voices on the CPU via candle (pure Rust). Off by default and in wasm builds.
 kokoro = ["dep:candle-core", "dep:candle-nn", "dep:zip", "dep:serde_json", "dep:sha2", "dep:cfa4-tts-text", "dep:cfa4-audio-dsp"]
 
+# The Kokoro decoder and vocoder convolutions on the GPU through Burn (Vulkan), routed by `cfa4-route`
+# (ADR 0004, CFA4-ACCEL-G5-REMAINING-001 R3.3). Off by default; the candle CPU path stays the
+# fallback, and the LSTMs stay on the CPU (R3.0: no measured gain on the GPU).
+kokoro-burn = ["kokoro", "dep:burn", "dep:cfa4-ai-runtime", "dep:cfa4-route"]
+
 [dependencies]
+cfa4-ai-runtime = { workspace = true, features = ["vulkan"], optional = true }
+cfa4-route = { workspace = true, optional = true }
+burn = { version = "=0.22.1", default-features = false, features = ["flex", "vulkan"], optional = true }
 cfa4-tts-text = { workspace = true, optional = true }
 cfa4-audio-dsp = { workspace = true, optional = true }
 serde = { workspace = true }

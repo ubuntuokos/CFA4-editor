@@ -378,6 +378,8 @@ impl Cfa4Mcp {
 
     /// Run an engine command on whichever backend.
     pub async fn run(&self, id: &str, params: Value) -> Result<Value, AutomationError> {
+        // F3.4 (AC-16): MCP and the control channel must say which caption revision they edit
+        cfa4_engine::caption_revision::require_expected(id, &params).map_err(AutomationError::from)?;
         match &*self.backend {
             Backend::Headless(s) => {
                 let s = s.clone();

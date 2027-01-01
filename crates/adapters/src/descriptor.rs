@@ -32,6 +32,8 @@ pub enum AdapterKind {
     GpuBackend,
     #[serde(alias = "isolated_worker", alias = "native_worker")]
     IsolatedWorker,
+    /// Read-only derived descriptor from `cfa4-ai-model-registry` / `ai.runtime_provider`.
+    /// Not a second source of truth and not a primary Adapter Registry registration.
     #[serde(alias = "ai_worker")]
     AiWorker,
     #[serde(alias = "audio_tts")]
@@ -58,9 +60,14 @@ impl AdapterKind {
     pub fn is_worker(self) -> bool {
         matches!(self, Self::IsolatedWorker | Self::AiWorker)
     }
+
+    /// `ai_worker` descriptors are derived from the AI registries and are read-only here.
+    pub fn is_derived_ai_worker(self) -> bool {
+        matches!(self, Self::AiWorker)
+    }
 }
 
-/// GPL-3 compatibility of the adapter licence.
+/// GPL-3 compatibility of the adapter **code and dependency** licence.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Deserialize)]
 pub enum LicenseStatus {
     #[serde(alias = "compatible")]
@@ -106,7 +113,10 @@ pub enum ParamValue {
     Bool(bool),
 }
 
-/// Licence block of a descriptor.
+/// Licence block of a descriptor. `spdx` / `gpl3_compat` cover code and dependencies only.
+///
+/// An optional `weight_license` records a user-downloaded model-weight licence for display.
+/// Unknown or non-code weight licences never drive `gpl3_compat` and never cause `BlockedByLicense`.
 #[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct LicenseInfo {
@@ -198,8 +208,9 @@ pub struct AdapterDescriptor {
     pub capabilities: Vec<CapabilitySpec>,
     pub license: LicenseInfo,
     pub entrypoint: Entrypoint,
+    /// Worker protocol version. Accepted range is 1–5; current SDK protocol is 5.
     #[serde(default, deserialize_with = "de_worker_protocol")]
-    pub worker_protocol: Option<String>,
+    pub worker_protocol: Option<u32>,
     pub resource_profile: ResourceProfile,
     pub sandbox_profile: String,
     pub fallback_priority: i32,
@@ -216,7 +227,7 @@ pub struct AdapterDescriptor {
     pub notes: Option<String>,
 }
 
-fn de_worker_protocol<'de, D>(deserializer: D) -> Result<Option<String>, D::Error>
+fn de_worker_protocol<'de, D>(deserializer: D) -> Result<Option<u32>, D::Error>
 where
     D: serde::Deserializer<'de>,
 {
@@ -228,8 +239,8 @@ where
     }
     match Option::<Proto>::deserialize(deserializer)? {
         None => Ok(None),
-        Some(Proto::Int(n)) => Ok(Some(n.to_string())),
-        Some(Proto::Text(s)) => Ok(Some(s)),
+        Some(Proto::Int(n)) => u32::try_from(n).map(Some).map_err(|_| serde::de::Error::custom("worker_protocol out of range")),
+        Some(Proto::Text(s)) => s.parse::<u32>().map(Some).map_err(|_| serde::de::Error::custom("worker_protocol must be an integer")),
     }
 }
 
@@ -242,7 +253,7 @@ pub fn parse_descriptor_toml(text: &str) -> Result<AdapterDescriptor, AdapterErr
     if let Some(ver) = value.get("schema_version").and_then(toml::Value::as_str)
         && ver != SCHEMA_VERSION
     {
-        return Err(AdapterError::UnsupportedSchemaVersion(ver.to_string()));
+        return Err(AdapterError::SchemaInvalid(format!("schema_version {ver}")));
     }
     reject_floats(&value)?;
     let descriptor: AdapterDescriptor = value.try_into().map_err(|e: toml::de::Error| AdapterError::SchemaInvalid(e.to_string()))?;
@@ -253,21 +264,21 @@ pub fn parse_descriptor_toml(text: &str) -> Result<AdapterDescriptor, AdapterErr
 /// Check a descriptor against `cfa4.adapter/v1`.
 pub fn validate_descriptor(d: &AdapterDescriptor) -> Result<(), AdapterError> {
     if d.schema_version != SCHEMA_VERSION {
-        return Err(AdapterError::UnsupportedSchemaVersion(d.schema_version.clone()));
+        return Err(AdapterError::SchemaInvalid(format!("schema_version {}", d.schema_version)));
     }
     check_id("adapter_id", &d.adapter_id)?;
     check_display_name(&d.display_name)?;
     if !is_semver(&d.version) {
-        return Err(AdapterError::InvalidSemVer(d.version.clone()));
+        return Err(AdapterError::SchemaInvalid(format!("version {}", d.version)));
     }
     if d.capabilities.is_empty() {
-        return Err(AdapterError::EmptyCapabilities(d.adapter_id.clone()));
+        return Err(AdapterError::SchemaInvalid(format!("empty capabilities for {}", d.adapter_id)));
     }
     if d.capabilities.len() > MAX_CAPABILITIES {
         return Err(AdapterError::SchemaInvalid(format!("{} capabilities; the limit is {MAX_CAPABILITIES}", d.capabilities.len())));
     }
     for cap in &d.capabilities {
-        check_id("capability.id", &cap.id)?;
+        check_capability_id(&cap.id)?;
         if cap.version == 0 || cap.version > 65535 {
             return Err(AdapterError::SchemaInvalid(format!("capability {} version {}", cap.id, cap.version)));
         }
@@ -285,15 +296,15 @@ pub fn validate_descriptor(d: &AdapterDescriptor) -> Result<(), AdapterError> {
     }
     check_entrypoint(d)?;
     if d.kind.is_worker() {
-        match d.worker_protocol.as_deref() {
-            Some("3") => {}
+        match d.worker_protocol {
+            Some(n) if (1..=5).contains(&n) => {}
             Some(other) => {
-                return Err(AdapterError::SchemaInvalid(format!("worker_protocol {other} is not 3")));
+                return Err(AdapterError::ProtocolUnsupported(format!("worker_protocol {other} is outside 1..=5")));
             }
-            None => return Err(AdapterError::SchemaInvalid("worker_protocol is required for workers".into())),
+            None => return Err(AdapterError::ProtocolUnsupported("worker_protocol is required for workers".into())),
         }
         if d.sandbox_profile.is_empty() {
-            return Err(AdapterError::SchemaInvalid("sandbox_profile is required for workers".into()));
+            return Err(AdapterError::SandboxRequired("sandbox_profile is required for workers".into()));
         }
     }
     if d.sandbox_profile.is_empty() || d.sandbox_profile.len() > 64 {
@@ -308,12 +319,12 @@ pub fn validate_descriptor(d: &AdapterDescriptor) -> Result<(), AdapterError> {
         if let Some(os) = &platform.os
             && os != "ubuntu-26.04"
         {
-            return Err(AdapterError::SchemaInvalid(format!("platform.os {os}")));
+            return Err(AdapterError::PlatformUnsupported(format!("platform.os {os}")));
         }
         if let Some(arch) = &platform.arch
             && arch != "x86_64"
         {
-            return Err(AdapterError::SchemaInvalid(format!("platform.arch {arch}")));
+            return Err(AdapterError::PlatformUnsupported(format!("platform.arch {arch}")));
         }
     }
     if let Some(network) = &d.network
@@ -412,6 +423,17 @@ pub(crate) fn check_id(field: &str, id: &str) -> Result<(), AdapterError> {
     let ok =
         !id.is_empty() && id.len() <= MAX_ID_LEN && id.bytes().all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || matches!(b, b'.' | b'_' | b'-' | b':'));
     if ok { Ok(()) } else { Err(AdapterError::SchemaInvalid(format!("{field} {id:?}"))) }
+}
+
+/// Canonical SDK `capability.id` (`AU-010`, `AU-035`) or a dotted alias (`audio.tts.synthesize`).
+///
+/// `video.decode.h264` and `video.decode.hevc` stay transitional aliases; this crate does not
+/// invent SDK identifiers for them.
+pub(crate) fn check_capability_id(id: &str) -> Result<(), AdapterError> {
+    let bytes = id.as_bytes();
+    let first_ok = bytes.first().is_some_and(|b| b.is_ascii_alphanumeric());
+    let rest_ok = bytes.iter().all(|b| b.is_ascii_alphanumeric() || matches!(b, b'.' | b'_' | b'-' | b':'));
+    if first_ok && rest_ok && id.len() <= MAX_ID_LEN { Ok(()) } else { Err(AdapterError::SchemaInvalid(format!("capability.id {id:?}"))) }
 }
 
 fn reject_floats(value: &toml::Value) -> Result<(), AdapterError> {

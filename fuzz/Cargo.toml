@@ -22,6 +22,7 @@ cfa4-adpcm = { path = "../crates/adpcm" }
 cfa4-apv = { path = "../crates/apv" }
 cfa4-auro = { path = "../crates/auro" }
 cfa4-av1 = { path = "../crates/av1" }
+cfa4-brush = { path = "../crates/brush" }
 cfa4-avi = { path = "../crates/avi" }
 cfa4-captions = { path = "../crates/captions" }
 cfa4-cfb = { path = "../crates/cfb" }
@@ -112,6 +113,8 @@ cfa4-musepack = { path = "../crates/musepack" }
 cfa4-shorten = { path = "../crates/shorten" }
 cfa4-adx = { path = "../crates/adx" }
 cfa4-cfx = { path = "../crates/cfx" }
+cfa4-expr = { path = "../crates/expr" }
+cfa4-time = { path = "../crates/time" }
 cfa4-acm = { path = "../crates/acm" }
 cfa4-roq = { path = "../crates/roq" }
 cfa4-mve = { path = "../crates/mve" }
@@ -126,6 +129,7 @@ cfa4-anc = { path = "../crates/anc" }
 cfa4-ape = { path = "../crates/ape" }
 cfa4-bluray = { path = "../crates/bluray" }
 cfa4-wavpack = { path = "../crates/wavpack" }
+cfa4-media = { path = "../crates/media" }
 
 # Opt-level 3 and debug assertions (overflow checks) for every crate under test, as release fuzzing does.
 
@@ -934,3 +938,35 @@ path = "fuzz_targets/tsnc.rs"
 test = false
 doc = false
 bench = false
+
+[[bin]]
+name = "expr"
+path = "fuzz_targets/expr.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "psd"
+path = "fuzz_targets/psd.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "ora"
+path = "fuzz_targets/ora.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "brush"
+path = "fuzz_targets/brush.rs"
+test = false
+doc = false
+bench = false
+
+# As in the root workspace: the vendored brush core with the per-event work limits.
+[patch.crates-io]
+hokusai-core = { path = "../vendor/hokusai-core" }

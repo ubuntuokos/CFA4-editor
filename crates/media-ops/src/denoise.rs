@@ -73,6 +73,9 @@ pub struct Request {
     pub read_roots: Vec<String>,
     /// A `.tza` weights file the user loaded through the Model Manager.
     pub weights: Option<String>,
+    /// The SHA-256 (64 hex digits) the Model Manager verified for `weights` (§16): the file is hashed
+    /// again here and a difference refuses the request. `None` only for a path the user typed.
+    pub weights_sha256: Option<String>,
     pub hdr: bool,
     pub device: Device,
     pub quality: Quality,
@@ -218,6 +221,19 @@ pub fn plan(req: &Request) -> Result<Plan, Reject> {
         }
         None => None,
     };
+    match (&weights, req.weights_sha256.as_deref()) {
+        (Some(w), Some(expected)) => {
+            if expected.len() != 64 || !expected.bytes().all(|b| b.is_ascii_hexdigit()) {
+                return Err(Reject::Limit("weightsSha256 must be 64 hex digits".into()));
+            }
+            let actual = run::fingerprint(w).map_err(|e| bad("input", format!("{}: {e}", w.display())))?.sha256;
+            if !actual.eq_ignore_ascii_case(expected) {
+                return Err(bad("input", format!("{} does not match the SHA-256 the Model Manager verified", w.display())));
+            }
+        }
+        (None, Some(_)) => return Err(Reject::Limit("weightsSha256 without a weights file".into())),
+        _ => {}
+    }
     // every image the program reads must be a valid PFM of the same size
     let reference = check_pfm(&color).map_err(|e| bad("input", e))?;
     for aux in [albedo.as_ref(), normal.as_ref()].into_iter().flatten() {

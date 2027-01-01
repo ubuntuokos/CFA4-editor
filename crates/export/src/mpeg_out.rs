@@ -225,7 +225,15 @@ pub(crate) fn dvd_spec(
     } else {
         Vec::new()
     };
-    Ok(cfa4_dvd::TitleSetSpec { timing, widescreen, width: u16::try_from(w).unwrap_or(720), audio, subtitles, chapters: starts })
+    Ok(cfa4_dvd::TitleSetSpec {
+        timing,
+        widescreen,
+        width: u16::try_from(w).unwrap_or(720),
+        audio,
+        subtitles,
+        chapters: starts,
+        region_mask: settings.dvd_region_mask,
+    })
 }
 
 /// The Blu-ray video format and frame rate codes of an export: 1920x1080 at 23.976 / 24 fps
@@ -423,9 +431,10 @@ impl MpegMux {
             }
             let dir = std::path::PathBuf::from(&settings.path);
             std::fs::create_dir_all(&dir).map_err(|e| ExportError::Io(format!("{}: {e}", settings.path)))?;
-            let vob = dir.join(DVD_STAGE);
+            // a title of a multi-title disc has its own staging file and no menu of its own
+            let vob = dir.join(if settings.dvd_title > 0 { crate::dvd_titles::stage_name(settings.dvd_title) } else { DVD_STAGE.to_string() });
             let out = Out::create_path(settings, &vob.to_string_lossy())?;
-            let menus = settings.dvd_menu.as_ref().map(|m| crate::dvd_menu::build(m, &spec)).transpose()?;
+            let menus = if settings.dvd_title > 0 { None } else { settings.dvd_menu.as_ref().map(|m| crate::dvd_menu::build(m, &spec)).transpose()? };
             stage = Some(DvdStage { dir, vob, spec, menus });
             out
         } else {
@@ -690,6 +699,12 @@ impl MpegMux {
         let Some(stage) = stage else { return out.finish(settings) };
         let vob = stage.vob.to_string_lossy().into_owned();
         out.publish(&vob)?;
+        if settings.dvd_title > 0 {
+            // a title of a multi-title disc: the disc is written when all titles are staged
+            let bytes = std::fs::metadata(&stage.vob).map_err(|e| ExportError::Io(format!("{vob}: {e}")))?.len();
+            settings.dvd_collect.push(settings.dvd_title, crate::dvd_titles::StagedTitle { vob: stage.vob, spec: stage.spec });
+            return Ok(bytes);
+        }
         let authored = match &stage.menus {
             Some(menus) => cfa4_dvd::write_disc_with_menus(&stage.dir, &stage.vob, &stage.spec, menus).map(drop),
             None => cfa4_dvd::write_disc(&stage.dir, &stage.vob, &stage.spec).map(drop),

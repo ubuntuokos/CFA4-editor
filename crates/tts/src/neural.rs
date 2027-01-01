@@ -14,8 +14,9 @@ use cfa4_tts_text::{Chunk, Lang, Lexicon, Overrides};
 
 use crate::catalog;
 use crate::kokoro::{KOKORO_RATE, Kokoro, VoicePack};
+use crate::script::Segment;
 use crate::timing::{self, Spoken};
-use crate::{Audio, MAX_SECONDS, Params, TtsError, Voice, VoiceInfo, check_text, script};
+use crate::{Audio, MAX_PACE, MAX_SECONDS, MIN_PACE, Params, TtsError, Voice, VoiceInfo, check_text, script};
 
 /// Silence between sentences, ms.
 const SENTENCE_GAP_MS: u32 = 120;
@@ -49,7 +50,10 @@ pub fn load(id: &str, models_dir: &Path) -> Result<NeuralVoice, TtsError> {
     let dir = catalog::package_dir(models_dir);
     let mut guard = cache().lock().unwrap_or_else(PoisonError::into_inner);
     if guard.as_ref().is_none_or(|l| l.dir != dir) {
-        let model = Arc::new(Kokoro::load(&dir)?);
+        let model = Kokoro::load(&dir)?;
+        #[cfg(feature = "kokoro-burn")]
+        model.attach_gpu(&dir);
+        let model = Arc::new(model);
         let bytes = std::fs::read(dir.join("cmudict.dict")).map_err(|e| TtsError::Model(format!("cmudict.dict: {e}")))?;
         let lexicon = Arc::new(Lexicon::parse_cmudict(&bytes).map_err(|e| TtsError::Model(format!("cmudict.dict: {e}")))?);
         *guard = Some(Loaded { dir: dir.clone(), model, lexicon, packs: HashMap::new() });
@@ -74,16 +78,32 @@ impl Voice for NeuralVoice {
     fn synthesize(&self, text: &str, params: &Params) -> Result<Audio, TtsError> {
         check_text(text)?;
         params.check()?;
-        // cue markers are silent (check_text has validated them)
-        let (text, cue_marks) = script::strip_cues(text).map_err(TtsError::Invalid)?;
+        // say and cue markers are silent (check_text has validated them)
+        let (text, says) = script::strip_says(text).map_err(TtsError::Invalid)?;
+        let (text, cue_marks) = script::strip_cues(&text).map_err(TtsError::Invalid)?;
         let text = text.as_str();
-        let chunks = cfa4_tts_text::phonemize_spans(text, Lang::EnUs, &self.lexicon, &Overrides::default()).map_err(|e| TtsError::Invalid(e.to_string()))?;
+        let overrides = Overrides(says.into_iter().collect());
+        // each run of speech between [pace] markers is phonemized and spoken at its own pace
+        let mut chunks = Vec::new();
+        for (at, run, local) in pace_runs(text) {
+            let pace = params.pace * local;
+            if !(MIN_PACE..=MAX_PACE).contains(&pace) {
+                return Err(TtsError::Invalid(format!("the pace times a [pace] marker must be between {MIN_PACE} and {MAX_PACE}")));
+            }
+            let found = cfa4_tts_text::phonemize_spans(run, Lang::EnUs, &self.lexicon, &overrides).map_err(|e| TtsError::Invalid(e.to_string()))?;
+            for (chunk, mut words) in found {
+                for w in &mut words {
+                    w.source = w.source.start + at..w.source.end + at;
+                }
+                chunks.push((chunk, words, pace));
+            }
+        }
         let rate = KOKORO_RATE;
         let max = (MAX_SECONDS * f64::from(rate)) as usize;
         let mut out: Vec<f32> = Vec::new();
         let mut spoke = false;
         let mut spoken = Vec::new();
-        for (i, (c, words)) in chunks.iter().enumerate() {
+        for (i, (c, words, pace)) in chunks.iter().enumerate() {
             match c {
                 Chunk::Pause { millis } => {
                     let n = (u64::from(*millis) * u64::from(rate) / 1000) as usize;
@@ -96,7 +116,7 @@ impl Voice for NeuralVoice {
                     if spoke {
                         out.resize(out.len().saturating_add((SENTENCE_GAP_MS * rate / 1000) as usize), 0.0);
                     }
-                    let s = self.model.speak_timed(p, &self.pack, params.pace, i as u64 + 1)?;
+                    let s = self.model.speak_timed(p, &self.pack, *pace, i as u64 + 1)?;
                     let base = out.len();
                     spoken.extend(words.iter().map(|w| {
                         let r = self.model.span(p, &s, w.chars.clone());
@@ -127,6 +147,32 @@ impl Voice for NeuralVoice {
         let cues = timing::place_cues(text, &cue_marks, &words, out.len());
         Ok(Audio { samples: out, sample_rate: rate, words, cues })
     }
+}
+
+/// The script cut at its `[pace x]` markers: `(byte offset, text, local pace)`.
+fn pace_runs(text: &str) -> Vec<(usize, &str, f64)> {
+    let mut out = Vec::new();
+    let (mut start, mut from, mut pace) = (0usize, 0usize, 1.0f64);
+    while let Some(open) = text.get(from..).and_then(|t| t.find('[')).map(|i| from + i) {
+        let marker = text.get(open..).and_then(|t| t.find(']').and_then(|c| t.get(..=c)));
+        match marker.map(|m| (m.len(), script::parse(m))) {
+            Some((len, segments)) if matches!(segments.as_slice(), [Segment::Pace { .. }]) => {
+                if let Some(run) = text.get(start..open).filter(|r| !r.trim().is_empty()) {
+                    out.push((start, run, pace));
+                }
+                if let [Segment::Pace { milli }] = segments.as_slice() {
+                    pace = f64::from(*milli) / 1000.0;
+                }
+                start = open + len;
+                from = start;
+            }
+            _ => from = open + 1,
+        }
+    }
+    if let Some(run) = text.get(start..).filter(|r| !r.trim().is_empty()) {
+        out.push((start, run, pace));
+    }
+    out
 }
 
 /// Shift pitch by `semitones` keeping the length (latency compensated).

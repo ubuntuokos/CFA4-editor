@@ -1,0 +1,20 @@
+{
+  "source_repository": "https://github.com/ubuntuokos/CFA4-AI_modules",
+  "source_commit": "d1fb01cebffa645b861ed67c3d04af2758bd6f96",
+  "original_crate_manifest_blob_sha1": "6e6b125817532cecebe31115d5e9314289edf992",
+  "note": "Sources and README copied byte-for-byte from the pinned upstream commit by scripts/dev/vendor_ai_jobs.py; Cargo.toml adapted (workspace fields resolved, no workspace crate as local paths, no test targets). Used by cfa4-engine and cfa4-provider-host for the local AI servers (CFA4-AG-UI-INTEGRATION-001 F5).",
+  "files": {
+    "src/capability.rs": "f371c5ce2afa24392adfc807c4302bf83ee2bcb4",
+    "src/discovery.rs": "5b2a5fe469934597ad92e1e9d51c7030d2344766",
+    "src/endpoint.rs": "05d153ab1adb31239871d528e36b1e873d5536d8",
+    "src/lib.rs": "4564cc8ec84f1009de8de4e681fbecc7188548bf",
+    "src/tests.rs": "4b4c1f8428f3285eabb895278d917e8b9ebead2b"
+  },
+  "sha256": {
+    "src/capability.rs": "7f340ef0683df48cc7631816f232eedb7509ad11b444b4e3102406ee084cf9a1",
+    "src/discovery.rs": "73e122a164df4038d69353860c676554dbbd7e9a954b5ad9cba28babed2351f0",
+    "src/endpoint.rs": "396a4798af4f86c22bdb3c70c50157fc77b58c103c6d3934cf618b7f745d8c2b",
+    "src/lib.rs": "ff0c4a0c8ec8bac481b6c958d6df761ea9dd07e9559621b5ed646d94553dffa9",
+    "src/tests.rs": "58d56669962c85cf808c2d2e8bb3cf204c41bd4338839d9be2e00e4d07454692"
+  }
+}
