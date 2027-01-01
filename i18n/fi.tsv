@@ -7751,3 +7751,23 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} poistettu ko
 	Read only: running workflows cannot be changed from here yet.	Vain luku: käynnissä olevia työnkulkuja ei voi vielä muuttaa täältä.
 	Blur Background…	Sumenna tausta…
 	Replace Background…	Korvaa tausta…
+	Sound Design	Äänisuunnittelu
+	Footstep	Askel
+	Impact	Isku
+	Cloth rustle	Kankaan kahina
+	Wind	Tuuli
+	Rain	Sade
+	Water	Vesi
+	Engine	Moottori
+	Mechanical hum	Koneen hurina
+	Pitch (Hz)	Sävelkorkeus (Hz)
+	Water flow	Veden virtaus
+	Start RPM	Alkukierrokset
+	End RPM	Loppukierrokset
+	Cylinders	Sylinterit
+	Engine load	Moottorin kuorma
+	Mains frequency (Hz)	Verkkotaajuus (Hz)
+	Fan speed (Hz)	Tuulettimen nopeus (Hz)
+	Seed	Satunnaissiemen
+	To the end	Loppuun asti
+	The sound is louder than full scale: lower the gain.	Ääni ylittää täyden asteikon: pienennä vahvistusta.

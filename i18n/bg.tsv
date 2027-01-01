@@ -7752,3 +7752,23 @@ skills.install	Removed the skill {name} from {target}.	Скилът {name} е п
 	Read only: running workflows cannot be changed from here yet.	Само за четене: все още изпълняваните работни процеси не могат да се променят оттук.
 	Blur Background…	Размазване на фона…
 	Replace Background…	Замяна на фона…
+	Sound Design	Звуков дизайн
+	Footstep	Стъпка
+	Impact	Удар
+	Cloth rustle	Шумолене на плат
+	Wind	Вятър
+	Rain	Дъжд
+	Water	Вода
+	Engine	Двигател
+	Mechanical hum	Машинно бучене
+	Pitch (Hz)	Височина (Hz)
+	Water flow	Поток на водата
+	Start RPM	Начални обороти
+	End RPM	Крайни обороти
+	Cylinders	Цилиндри
+	Engine load	Натоварване на двигателя
+	Mains frequency (Hz)	Честота на мрежата (Hz)
+	Fan speed (Hz)	Скорост на вентилатора (Hz)
+	Seed	Случайно зърно
+	To the end	До края
+	The sound is louder than full scale: lower the gain.	Звукът е по-силен от пълната скала: намалете усилването.

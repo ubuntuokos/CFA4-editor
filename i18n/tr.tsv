@@ -7750,3 +7750,23 @@ skills.install	Removed the skill {name} from {target}.	{name} skill {target} kon
 	Read only: running workflows cannot be changed from here yet.	Salt okunur: çalışan iş akışları henüz buradan değiştirilemez.
 	Blur Background…	Arka planı bulanıklaştır…
 	Replace Background…	Arka planı değiştir…
+	Sound Design	Ses tasarımı
+	Footstep	Ayak sesi
+	Impact	Darbe
+	Cloth rustle	Kumaş hışırtısı
+	Wind	Rüzgâr
+	Rain	Yağmur
+	Water	Su
+	Engine	Motor
+	Mechanical hum	Makine uğultusu
+	Pitch (Hz)	Perde (Hz)
+	Water flow	Su akışı
+	Start RPM	Başlangıç devri
+	End RPM	Bitiş devri
+	Cylinders	Silindirler
+	Engine load	Motor yükü
+	Mains frequency (Hz)	Şebeke frekansı (Hz)
+	Fan speed (Hz)	Fan hızı (Hz)
+	Seed	Rastgelelik tohumu
+	To the end	Sonuna kadar
+	The sound is louder than full scale: lower the gain.	Ses tam ölçekten yüksek: kazancı azaltın.

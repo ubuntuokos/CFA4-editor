@@ -7751,3 +7751,23 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} fjernet fra 
 	Read only: running workflows cannot be changed from here yet.	Skrivebeskyttet: kørende arbejdsgange kan endnu ikke ændres herfra.
 	Blur Background…	Slør baggrund…
 	Replace Background…	Udskift baggrund…
+	Sound Design	Lyddesign
+	Footstep	Fodtrin
+	Impact	Anslag
+	Cloth rustle	Stofraslen
+	Wind	Vind
+	Rain	Regn
+	Water	Vand
+	Engine	Motor
+	Mechanical hum	Maskinbrummen
+	Pitch (Hz)	Tonehøjde (Hz)
+	Water flow	Vandstrøm
+	Start RPM	Startomdrejninger
+	End RPM	Slutomdrejninger
+	Cylinders	Cylindre
+	Engine load	Motorbelastning
+	Mains frequency (Hz)	Netfrekvens (Hz)
+	Fan speed (Hz)	Blæserhastighed (Hz)
+	Seed	Tilfældighedsfrø
+	To the end	Til slutningen
+	The sound is louder than full scale: lower the gain.	Lyden er kraftigere end fuld skala: sænk forstærkningen.

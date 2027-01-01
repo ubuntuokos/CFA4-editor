@@ -7777,3 +7777,23 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} eliminado de
 	Read only: running workflows cannot be changed from here yet.	Solo lectura: los flujos de trabajo en curso aún no se pueden modificar desde aquí.
 	Blur Background…	Desenfocar fondo…
 	Replace Background…	Reemplazar fondo…
+	Sound Design	Diseño de sonido
+	Footstep	Paso
+	Impact	Impacto
+	Cloth rustle	Roce de tela
+	Wind	Viento
+	Rain	Lluvia
+	Water	Agua
+	Engine	Motor
+	Mechanical hum	Zumbido mecánico
+	Pitch (Hz)	Tono (Hz)
+	Water flow	Caudal de agua
+	Start RPM	RPM iniciales
+	End RPM	RPM finales
+	Cylinders	Cilindros
+	Engine load	Carga del motor
+	Mains frequency (Hz)	Frecuencia de red (Hz)
+	Fan speed (Hz)	Velocidad del ventilador (Hz)
+	Seed	Semilla
+	To the end	Hasta el final
+	The sound is louder than full scale: lower the gain.	El sonido supera la escala completa: baje la ganancia.

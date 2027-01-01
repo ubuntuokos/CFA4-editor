@@ -603,6 +603,7 @@ graph LR
 | `cfa4-engine/social.rs` | `cfa4-geom` | `Vec2` |
 | `cfa4-engine/social.rs` | `cfa4-project` | `ClipId`, `Project`, `find_effect`, `par_ratio`, `sane_par` |
 | `cfa4-engine/social.rs` | `cfa4-render` | `source_par`, `source_size` |
+| `cfa4-engine/sound_design.rs` | `cfa4-time` | `Tick` |
 | `cfa4-engine/source_monitor.rs` | `cfa4-project` | `ClipId`, `ItemKind` |
 | `cfa4-engine/source_monitor.rs` | `cfa4-time` | `FrameRate` |
 | `cfa4-engine/spatial.rs` | `cfa4-project` | `object` |

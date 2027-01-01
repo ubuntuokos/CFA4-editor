@@ -7751,3 +7751,23 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} eemaldati as
 	Read only: running workflows cannot be changed from here yet.	Ainult lugemiseks: käimasolevaid töövooge ei saa siit veel muuta.
 	Blur Background…	Hägusta taust…
 	Replace Background…	Asenda taust…
+	Sound Design	Helikujundus
+	Footstep	Samm
+	Impact	Löök
+	Cloth rustle	Riide sahin
+	Wind	Tuul
+	Rain	Vihm
+	Water	Vesi
+	Engine	Mootor
+	Mechanical hum	Masina undamine
+	Pitch (Hz)	Helikõrgus (Hz)
+	Water flow	Veevool
+	Start RPM	Algpöörded
+	End RPM	Lõpppöörded
+	Cylinders	Silindrid
+	Engine load	Mootori koormus
+	Mains frequency (Hz)	Võrgusagedus (Hz)
+	Fan speed (Hz)	Ventilaatori kiirus (Hz)
+	Seed	Juhuseeme
+	To the end	Lõpuni
+	The sound is louder than full scale: lower the gain.	Heli on täisskaalast valjem: vähendage võimendust.

@@ -7752,3 +7752,23 @@ skills.install	Removed the skill {name} from {target}.	სქილი {name} �
 	Read only: running workflows cannot be changed from here yet.	მხოლოდ წასაკითხად: მიმდინარე სამუშაო პროცესების აქედან შეცვლა ჯერ შეუძლებელია.
 	Blur Background…	ფონის დაბინდვა…
 	Replace Background…	ფონის ჩანაცვლება…
+	Sound Design	ხმის დიზაინი
+	Footstep	ნაბიჯი
+	Impact	დარტყმა
+	Cloth rustle	ქსოვილის შრიალი
+	Wind	ქარი
+	Rain	წვიმა
+	Water	წყალი
+	Engine	ძრავა
+	Mechanical hum	მექანიკური გუგუნი
+	Pitch (Hz)	ბგერის სიმაღლე (Hz)
+	Water flow	წყლის დინება
+	Start RPM	საწყისი ბრუნები
+	End RPM	საბოლოო ბრუნები
+	Cylinders	ცილინდრები
+	Engine load	ძრავის დატვირთვა
+	Mains frequency (Hz)	ქსელის სიხშირე (Hz)
+	Fan speed (Hz)	ვენტილატორის სიჩქარე (Hz)
+	Seed	შემთხვევითობის მარცვალი
+	To the end	ბოლომდე
+	The sound is louder than full scale: lower the gain.	ხმა სრულ შკალაზე ხმამაღალია: შეამცირეთ გაძლიერება.

@@ -7749,3 +7749,23 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} verwijderd u
 	Read only: running workflows cannot be changed from here yet.	Alleen-lezen: lopende werkstromen kunnen hier nog niet worden gewijzigd.
 	Blur Background…	Achtergrond vervagen…
 	Replace Background…	Achtergrond vervangen…
+	Sound Design	Geluidsontwerp
+	Footstep	Voetstap
+	Impact	Klap
+	Cloth rustle	Stofgeritsel
+	Wind	Windgeluid
+	Rain	Regen
+	Water	Watergeluid
+	Engine	Motor
+	Mechanical hum	Machinegezoem
+	Pitch (Hz)	Toonhoogte (Hz)
+	Water flow	Waterstroom
+	Start RPM	Begintoerental
+	End RPM	Eindtoerental
+	Cylinders	Cilinders
+	Engine load	Motorbelasting
+	Mains frequency (Hz)	Netfrequentie (Hz)
+	Fan speed (Hz)	Ventilatorsnelheid (Hz)
+	Seed	Willekeurzaad
+	To the end	Tot het einde
+	The sound is louder than full scale: lower the gain.	Het geluid is luider dan de volle schaal: verlaag de versterking.

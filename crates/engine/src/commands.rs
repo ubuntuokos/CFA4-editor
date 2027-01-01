@@ -4365,6 +4365,7 @@ fn build() -> Vec<CommandSpec> {
     v.extend(crate::particle_emitter::commands());
     v.extend(crate::styles::commands());
     v.extend(crate::sfx::commands());
+    v.extend(crate::sound_design::commands());
     v.extend(crate::humanize::commands());
     v.extend(crate::gate::commands());
     v.extend(crate::project_manager::commands());

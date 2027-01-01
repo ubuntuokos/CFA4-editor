@@ -7751,3 +7751,23 @@ skills.install	Removed the skill {name} from {target}.	Το skill {name} αφα�
 	Read only: running workflows cannot be changed from here yet.	Μόνο για ανάγνωση: οι ροές εργασίας που εκτελούνται δεν μπορούν ακόμη να αλλάξουν από εδώ.
 	Blur Background…	Θάμπωμα φόντου…
 	Replace Background…	Αντικατάσταση φόντου…
+	Sound Design	Σχεδίαση ήχου
+	Footstep	Βήμα
+	Impact	Πρόσκρουση
+	Cloth rustle	Θρόισμα υφάσματος
+	Wind	Άνεμος
+	Rain	Βροχή
+	Water	Νερό
+	Engine	Κινητήρας
+	Mechanical hum	Βόμβος μηχανής
+	Pitch (Hz)	Τονικό ύψος (Hz)
+	Water flow	Ροή νερού
+	Start RPM	Στροφές αρχής
+	End RPM	Στροφές τέλους
+	Cylinders	Κύλινδροι
+	Engine load	Φορτίο κινητήρα
+	Mains frequency (Hz)	Συχνότητα δικτύου (Hz)
+	Fan speed (Hz)	Ταχύτητα ανεμιστήρα (Hz)
+	Seed	Σπόρος τυχαιότητας
+	To the end	Έως το τέλος
+	The sound is louder than full scale: lower the gain.	Ο ήχος ξεπερνά την πλήρη κλίμακα: μειώστε την ενίσχυση.

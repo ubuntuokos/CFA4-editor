@@ -67,6 +67,7 @@ from .panels.review_notes import ReviewNotesPanel
 from .panels.score import ScorePanel
 from .panels.production_board import ProductionBoardPanel
 from .panels.sfx import SfxPanel
+from .panels.sound_design import SoundDesignPanel
 from .panels.spatial_analysis import SpatialAnalysisPanel
 from .panels.spectrogram import SpectrogramPanel
 from .panels.essential_graphics import EssentialGraphicsPanel
@@ -196,7 +197,7 @@ TRACK_HEIGHT_COMMANDS = {
 }
 MAX_RESTARTS = 3
 RESTART_WINDOW_S = 60.0
-LAYOUT_VERSION = 34  # 2: Source monitor; 3: Effect Controls; 4: Properties (egui name); 5: proportional sizes; 6: Tools panel; 7: Audio Meters; 8: Info, Markers, Metadata, Project Notes, egui's groups; 9: Timecode, Progress; 10: Audio Track Mixer; 11: Audio Clip Mixer; 12: Reference Monitor; 13: Lumetri Scopes; 14: Lumetri Color; 15: Media Browser; 16: Text; 17: Essential Sound; 18: Essential Graphics; 19: Text to Speech; 20: Libraries; 21: Task Manager; 22: Plan Review; 23: Recipes; 24: Sound Effects; 25: Object View; 26: Production Board; 27: Spectrogram; 28: Creative Projects, Intelligent Canvas, Creative Skill Library; 29: Review Notes; 30: Music Score; 31: Humanizer; 32: Spatial Analysis; 33: Reconstruction; 34: Workflows
+LAYOUT_VERSION = 35  # 2: Source monitor; 3: Effect Controls; 4: Properties (egui name); 5: proportional sizes; 6: Tools panel; 7: Audio Meters; 8: Info, Markers, Metadata, Project Notes, egui's groups; 9: Timecode, Progress; 10: Audio Track Mixer; 11: Audio Clip Mixer; 12: Reference Monitor; 13: Lumetri Scopes; 14: Lumetri Color; 15: Media Browser; 16: Text; 17: Essential Sound; 18: Essential Graphics; 19: Text to Speech; 20: Libraries; 21: Task Manager; 22: Plan Review; 23: Recipes; 24: Sound Effects; 25: Object View; 26: Production Board; 27: Spectrogram; 28: Creative Projects, Intelligent Canvas, Creative Skill Library; 29: Review Notes; 30: Music Score; 31: Humanizer; 32: Spatial Analysis; 33: Reconstruction; 34: Workflows; 35: Sound Design
 # commands that can change which media an item shows, done or undone
 SOURCE_COMMANDS = frozenset({
     "media.relink", "media.replaceFootage", "media.makeOffline", "media.offlineAll", "media.autoRelink", "media.linkMedia",
@@ -227,6 +228,7 @@ DOCK_PLAN = (
     ("Workflows", Qt.DockWidgetArea.LeftDockWidgetArea),
     ("Recipes", Qt.DockWidgetArea.LeftDockWidgetArea),
     ("Sound Effects", Qt.DockWidgetArea.LeftDockWidgetArea),
+    ("Sound Design", Qt.DockWidgetArea.LeftDockWidgetArea),
     ("Spectrogram", Qt.DockWidgetArea.LeftDockWidgetArea),
     ("Production Board", Qt.DockWidgetArea.LeftDockWidgetArea),
     ("Object View", Qt.DockWidgetArea.LeftDockWidgetArea),
@@ -508,6 +510,7 @@ class MainWindow(QMainWindow):
         self.recipes.attach_settings(self.settings)
         self.sfx = SfxPanel(engine, self)
         self.sfx.attach_settings(self.settings)
+        self.sound_design = SoundDesignPanel(engine, self)
         self.spectrogram = SpectrogramPanel(engine, self)
         self.production_board = ProductionBoardPanel(engine, self)
         self.plan_review = PlanReviewPanel(engine, self)
@@ -600,6 +603,7 @@ class MainWindow(QMainWindow):
             "Workflows": self.workflows,
             "Recipes": self.recipes,
             "Sound Effects": self.sfx,
+            "Sound Design": self.sound_design,
             "Spectrogram": self.spectrogram,
             "Production Board": self.production_board,
             "Object View": self.object_view,
@@ -675,6 +679,7 @@ class MainWindow(QMainWindow):
             self.task_manager,
             self.recipes,
             self.sfx,
+            self.sound_design,
             self.production_board,
             self.plan_review,
             self.creative_projects,
@@ -775,6 +780,7 @@ class MainWindow(QMainWindow):
         self.docks["Workflows"].visibilityChanged.connect(self.workflows.watch)
         self.docks["Recipes"].visibilityChanged.connect(self.recipes.watch)
         self.docks["Sound Effects"].visibilityChanged.connect(self.sfx.watch)
+        self.docks["Sound Design"].visibilityChanged.connect(self.sound_design.watch)
         self.docks["Production Board"].visibilityChanged.connect(self.production_board.watch)
         self.docks["Plan Review"].visibilityChanged.connect(self.plan_review.watch)
         self.docks["Creative Projects"].visibilityChanged.connect(self.creative_projects.watch)
@@ -854,7 +860,8 @@ class MainWindow(QMainWindow):
         win.tabifyDockWidget(d["Workflows"], d["Plan Review"])
         win.tabifyDockWidget(d["Plan Review"], d["Recipes"])
         win.tabifyDockWidget(d["Recipes"], d["Sound Effects"])
-        win.tabifyDockWidget(d["Sound Effects"], d["Spectrogram"])
+        win.tabifyDockWidget(d["Sound Effects"], d["Sound Design"])
+        win.tabifyDockWidget(d["Sound Design"], d["Spectrogram"])
         win.tabifyDockWidget(d["Spectrogram"], d["Production Board"])
         win.tabifyDockWidget(d["Production Board"], d["Object View"])
         win.tabifyDockWidget(d["Object View"], d["Review Notes"])
@@ -864,7 +871,7 @@ class MainWindow(QMainWindow):
         win.tabifyDockWidget(d["3D Reconstruction"], d["Creative Projects"])
         win.tabifyDockWidget(d["Creative Projects"], d["Intelligent Canvas"])
         win.tabifyDockWidget(d["Intelligent Canvas"], d["Creative Skill Library"])
-        for closed in ("Project Notes", "Timecode", "Progress", "Task Manager", "Workflows", "Plan Review", "Recipes", "Sound Effects", "Spectrogram", "Production Board", "Object View", "Review Notes", "Music Score", "Spatial Analysis", "3D Reconstruction", "Creative Projects", "Intelligent Canvas", "Creative Skill Library"):  # opened from the Window menu
+        for closed in ("Project Notes", "Timecode", "Progress", "Task Manager", "Workflows", "Plan Review", "Recipes", "Sound Effects", "Sound Design", "Spectrogram", "Production Board", "Object View", "Review Notes", "Music Score", "Spatial Analysis", "3D Reconstruction", "Creative Projects", "Intelligent Canvas", "Creative Skill Library"):  # opened from the Window menu
             d[closed].hide()
         win.splitDockWidget(d["Tools"], d["Timeline"], Qt.Orientation.Horizontal)  # Tools left of it
         win.splitDockWidget(d["Timeline"], d["Audio Meters"], Qt.Orientation.Horizontal)

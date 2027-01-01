@@ -133,6 +133,7 @@
 {"id": "window.panel.PlanReview", "label": "Plan Review", "menu": ["Window"], "shortcut": ""},
 {"id": "window.panel.Recipes", "label": "Recipes", "menu": ["Window"], "shortcut": ""},
 {"id": "window.panel.SoundEffects", "label": "Sound Effects", "menu": ["Window"], "shortcut": ""},
+{"id": "window.panel.SoundDesign", "label": "Sound Design", "menu": ["Window"], "shortcut": ""},
 {"id": "window.panel.ReferenceMonitor", "label": "Reference Monitor", "menu": ["Window"], "shortcut": ""},
 {"id": "window.panel.Timecode", "label": "Timecode", "menu": ["Window"], "shortcut": ""},
 {"id": "window.panel.ProjectNotes", "label": "Project Notes", "menu": ["Window"], "shortcut": ""},

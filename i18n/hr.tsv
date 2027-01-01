@@ -7751,3 +7751,23 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} uklonjen iz 
 	Read only: running workflows cannot be changed from here yet.	Samo za čitanje: pokrenuti tijekovi rada odavde se još ne mogu mijenjati.
 	Blur Background…	Zamuti pozadinu…
 	Replace Background…	Zamijeni pozadinu…
+	Sound Design	Oblikovanje zvuka
+	Footstep	Korak
+	Impact	Udarac
+	Cloth rustle	Šuštanje tkanine
+	Wind	Vjetar
+	Rain	Kiša
+	Water	Voda
+	Engine	Motor
+	Mechanical hum	Brujanje stroja
+	Pitch (Hz)	Visina tona (Hz)
+	Water flow	Tok vode
+	Start RPM	Početni okretaji
+	End RPM	Završni okretaji
+	Cylinders	Cilindri
+	Engine load	Opterećenje motora
+	Mains frequency (Hz)	Mrežna frekvencija (Hz)
+	Fan speed (Hz)	Brzina ventilatora (Hz)
+	Seed	Sjeme slučajnosti
+	To the end	Do kraja
+	The sound is louder than full scale: lower the gain.	Zvuk je glasniji od pune skale: smanjite pojačanje.

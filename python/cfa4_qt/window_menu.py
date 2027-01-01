@@ -76,6 +76,7 @@ PANELS = (
     PanelEntry(N_("Creative Skill Library")),
     PanelEntry(N_("Recipes")),
     PanelEntry(N_("Sound Effects")),
+    PanelEntry(N_("Sound Design")),
     PanelEntry(N_("Spectrogram")),
     PanelEntry(N_("Production Board")),
     PanelEntry(N_("Object View")),

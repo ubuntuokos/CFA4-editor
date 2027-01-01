@@ -197,6 +197,7 @@ mod smart_cut_mpeg;
 mod smart_cut_ranges;
 mod smart_render;
 pub mod social;
+pub mod sound_design;
 pub mod source_monitor;
 pub mod spatial;
 pub mod spatial_analysis;
@@ -2293,6 +2294,8 @@ mod smart_cut_tests;
 mod smart_render_tests;
 #[cfg(test)]
 mod social_tests;
+#[cfg(test)]
+mod sound_design_tests;
 #[cfg(test)]
 mod spatial_analysis_tests;
 #[cfg(test)]

@@ -7757,3 +7757,23 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} dihapus dari
 	Read only: running workflows cannot be changed from here yet.	Hanya baca: alur kerja yang berjalan belum dapat diubah dari sini.
 	Blur Background…	Buramkan latar belakang…
 	Replace Background…	Ganti latar belakang…
+	Sound Design	Desain suara
+	Footstep	Langkah kaki
+	Impact	Benturan
+	Cloth rustle	Gesekan kain
+	Wind	Angin
+	Rain	Hujan
+	Water	Air
+	Engine	Mesin
+	Mechanical hum	Dengung mesin
+	Pitch (Hz)	Nada (Hz)
+	Water flow	Aliran air
+	Start RPM	RPM awal
+	End RPM	RPM akhir
+	Cylinders	Silinder
+	Engine load	Beban mesin
+	Mains frequency (Hz)	Frekuensi listrik (Hz)
+	Fan speed (Hz)	Kecepatan kipas (Hz)
+	Seed	Benih acak
+	To the end	Sampai akhir
+	The sound is louder than full scale: lower the gain.	Suara melebihi skala penuh: turunkan penguatan.

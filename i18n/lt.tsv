@@ -7752,3 +7752,23 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} pašalintas 
 	Read only: running workflows cannot be changed from here yet.	Tik skaitymui: vykdomų darbų eigų iš čia dar negalima keisti.
 	Blur Background…	Suliesti foną…
 	Replace Background…	Pakeisti foną…
+	Sound Design	Garso dizainas
+	Footstep	Žingsnis
+	Impact	Smūgis
+	Cloth rustle	Audinio šiugždesys
+	Wind	Vėjas
+	Rain	Lietus
+	Water	Vanduo
+	Engine	Variklis
+	Mechanical hum	Mechaninis ūžesys
+	Pitch (Hz)	Tono aukštis (Hz)
+	Water flow	Vandens srautas
+	Start RPM	Pradinės apsukos
+	End RPM	Galinės apsukos
+	Cylinders	Cilindrai
+	Engine load	Variklio apkrova
+	Mains frequency (Hz)	Tinklo dažnis (Hz)
+	Fan speed (Hz)	Ventiliatoriaus greitis (Hz)
+	Seed	Atsitiktinumo sėkla
+	To the end	Iki pabaigos
+	The sound is louder than full scale: lower the gain.	Garsas viršija pilną skalę: sumažinkite stiprinimą.

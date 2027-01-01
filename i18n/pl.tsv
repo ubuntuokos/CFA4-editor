@@ -7749,3 +7749,23 @@ skills.install	Removed the skill {name} from {target}.	Usunięto skill {name} z 
 	Read only: running workflows cannot be changed from here yet.	Tylko do odczytu: działających przepływów pracy nie można jeszcze stąd zmieniać.
 	Blur Background…	Rozmyj tło…
 	Replace Background…	Zamień tło…
+	Sound Design	Projektowanie dźwięku
+	Footstep	Krok
+	Impact	Uderzenie
+	Cloth rustle	Szelest tkaniny
+	Wind	Wiatr
+	Rain	Deszcz
+	Water	Woda
+	Engine	Silnik
+	Mechanical hum	Buczenie maszyny
+	Pitch (Hz)	Wysokość (Hz)
+	Water flow	Przepływ wody
+	Start RPM	Obroty początkowe
+	End RPM	Obroty końcowe
+	Cylinders	Cylindry
+	Engine load	Obciążenie silnika
+	Mains frequency (Hz)	Częstotliwość sieci (Hz)
+	Fan speed (Hz)	Prędkość wentylatora (Hz)
+	Seed	Ziarno losowości
+	To the end	Do końca
+	The sound is louder than full scale: lower the gain.	Dźwięk przekracza pełną skalę: zmniejsz wzmocnienie.

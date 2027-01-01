@@ -7743,3 +7743,23 @@ skills.install	Removed the skill {name} from {target}.	스킬 {name}을(를) {ta
 	Read only: running workflows cannot be changed from here yet.	읽기 전용: 실행 중인 워크플로는 아직 여기에서 변경할 수 없습니다.
 	Blur Background…	배경 흐리게…
 	Replace Background…	배경 바꾸기…
+	Sound Design	사운드 디자인
+	Footstep	발소리
+	Impact	충격음
+	Cloth rustle	옷감 스치는 소리
+	Wind	바람
+	Rain	비
+	Water	물
+	Engine	엔진
+	Mechanical hum	기계 웅웅거림
+	Pitch (Hz)	음높이 (Hz)
+	Water flow	물 흐름
+	Start RPM	시작 회전수
+	End RPM	끝 회전수
+	Cylinders	실린더
+	Engine load	엔진 부하
+	Mains frequency (Hz)	전원 주파수 (Hz)
+	Fan speed (Hz)	팬 속도 (Hz)
+	Seed	난수 시드
+	To the end	끝까지
+	The sound is louder than full scale: lower the gain.	소리가 풀 스케일보다 큽니다. 게인을 낮추세요.
