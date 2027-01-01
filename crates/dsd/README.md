@@ -41,7 +41,7 @@ signal processing. No FFmpeg source was read (docs/rules/assets.md §2); FFmpeg 
 | DSDIFF read: uncompressed DSD, channel ids to the WAV order | done |
 | DST-compressed DSDIFF | refused with a clear error (`Error::Dst`) |
 | `.dsf` / `.dff` import through `cfa4-codecs` (88.2 kHz float PCM) | done |
-| DSD (DSF) export, DSD64 and DSD128, File ▸ Export ▸ Media (Qt6 and egui) | done |
+| DSD (DSF) export, DSD64 and DSD128, File ▸ Export ▸ Media (Qt 6) | done |
 | Damaged input: errors, never panics | done |
 
 ## Measurements
