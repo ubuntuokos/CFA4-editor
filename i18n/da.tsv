@@ -7695,6 +7695,8 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} fjernet fra 
 	Show the other open curves here	Vis de andre åbne kurver her
 	DVD regions	DVD-regioner
 	Tick the regions the disc may play in; all ticked plays everywhere	Afkryds de regioner, disken må afspilles i; alle afkrydset afspilles overalt
+	Link offset (µs)	Linkforskydning (µs)
+	The file could not be read.	Filen kunne ikke læses.
 	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	Hvert billede i hver ukrypteret billedfil dekodes helt, til billeddeskriptorens størrelse og tre 12-bit-komponenter (afspilningskontrol, ISDCF-12)
 	Emitter Shape	Emitterform
 	Emitter Width	Emitterbredde
