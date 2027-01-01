@@ -15,6 +15,7 @@ from cfa4_qt.i18n import N_, tr
 from .backend import Backend, BackendError
 from .dashboard import DashboardPage
 from .planning import PlanningPage
+from .timetrack import TimePage
 from .detail import TaskPanel
 from .dialogs import AssignDialog, NewPersonDialog, NewTaskDialog
 from .search import SearchPage
@@ -79,6 +80,8 @@ class BacklotWindow(QMainWindow):
         self.dashboard = DashboardPage(backend, "production")
         self.planning = PlanningPage(backend)
         self.planning.failed.connect(self.say)
+        self.time = TimePage(backend)
+        self.time.failed.connect(self.say)
         self.drill_filter: dict[str, Any] = {}
         self.drill_label = QLabel()
         self.drill_label.setObjectName("backlot.drill_label")
@@ -94,7 +97,7 @@ class BacklotWindow(QMainWindow):
         lay.insertWidget(1, self.drill_row)
         self.tabs = QTabWidget()
         self.tabs.setObjectName("backlot.tabs")
-        for page, name in ((self.overview, N_("Overview")), (self.dashboard, N_("Dashboard")), (self.planning, N_("Planning")), (self.search, N_("Search")), (split, N_("Tasks"))):
+        for page, name in ((self.overview, N_("Overview")), (self.dashboard, N_("Dashboard")), (self.planning, N_("Planning")), (self.time, N_("Time")), (self.search, N_("Search")), (split, N_("Tasks"))):
             self.tabs.addTab(page, tr(name))
         self.setCentralWidget(self.tabs)
         for page in (self.overview, self.dashboard):
@@ -125,6 +128,7 @@ class BacklotWindow(QMainWindow):
         self.overview.set_production(None)
         self.dashboard.set_production(self.production.currentData())
         self.planning.set_production(self.production.currentData())
+        self.time.set_production(self.production.currentData())
         self.search.set_production(self.production.currentData())
         if task_id:
             self.tabs.setCurrentWidget(split)
@@ -135,6 +139,7 @@ class BacklotWindow(QMainWindow):
         self.set_drill({}, refresh=False)
         self.dashboard.set_production(self.production.currentData())
         self.planning.set_production(self.production.currentData())
+        self.time.set_production(self.production.currentData())
         self.search.set_production(self.production.currentData())
         self.refresh()
 
@@ -194,7 +199,7 @@ class BacklotWindow(QMainWindow):
     def ui_state(self) -> dict[str, Any]:
         return {"production_id": self.production.currentData(), "tasks": list(self._items), "mine": self.mine.isChecked(),
                 "overdue": self.overdue.isChecked(), "category": self.category.currentData(), "panel": self.panel.ui_state(),
-                "drill": self.drill_filter, "dashboard": self.dashboard.ui_state(), "overview": self.overview.ui_state(), "planning": self.planning.ui_state(), "search": self.search.ui_state()}
+                "drill": self.drill_filter, "dashboard": self.dashboard.ui_state(), "overview": self.overview.ui_state(), "planning": self.planning.ui_state(), "time": self.time.ui_state(), "search": self.search.ui_state()}
 
     def _load_productions(self, wanted: str | None) -> None:
         try:
