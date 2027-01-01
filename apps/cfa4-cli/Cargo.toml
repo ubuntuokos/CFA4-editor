@@ -59,6 +59,8 @@ zeroize = { workspace = true }
 cfa4-frame = { workspace = true }
 cfa4-hrtf = { workspace = true }
 cfa4-codecs = { workspace = true }
+cfa4-isobmff = { workspace = true }
+cfa4-h264enc = { workspace = true }
 cfa4-format = { workspace = true }
 cfa4-qc = { workspace = true }
 cfa4-platform = { workspace = true }

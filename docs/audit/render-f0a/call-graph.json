@@ -2958,6 +2958,13 @@
    "class": "other",
    "crate": "cfa4-cli",
    "kind": "struct",
+   "module": "gpu_conformance.rs",
+   "name": "Options"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-cli",
+   "kind": "struct",
    "module": "gpu_multi.rs",
    "name": "Options"
   },
@@ -10195,6 +10202,31 @@
    "from": "cfa4-cli/ff_cmd.rs",
    "item": "Tick",
    "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-cli/gpu_conformance.rs",
+   "item": "EncoderFrame",
+   "to": "cfa4-export"
+  },
+  {
+   "from": "cfa4-cli/gpu_conformance.rs",
+   "item": "rgba_to_yuv420_8",
+   "to": "cfa4-export"
+  },
+  {
+   "from": "cfa4-cli/gpu_conformance.rs",
+   "item": "PixelData",
+   "to": "cfa4-frame"
+  },
+  {
+   "from": "cfa4-cli/gpu_conformance.rs",
+   "item": "export_renderer",
+   "to": "cfa4-gpu"
+  },
+  {
+   "from": "cfa4-cli/gpu_conformance.rs",
+   "item": "transfer",
+   "to": "cfa4-gpu"
   },
   {
    "from": "cfa4-cli/gpu_multi.rs",
