@@ -7741,3 +7741,12 @@ skills.install	Removed the skill {name} from {target}.	სქილი {name} �
 	Runs	გაშვებები
 	Earlier audits	წინა აუდიტები
 	Audit	აუდიტი
+	Workflows	სამუშაო პროცესები
+	Workflow	სამუშაო პროცესი
+	Current step	მიმდინარე ნაბიჯი
+	Attempt	მცდელობა
+	Depends on	დამოკიდებულია
+	Resources	რესურსები
+	Checkpoint	საკონტროლო წერტილი
+	No workflows in this project.	ამ პროექტში სამუშაო პროცესები არ არის.
+	Read only: running workflows cannot be changed from here yet.	მხოლოდ წასაკითხად: მიმდინარე სამუშაო პროცესების აქედან შეცვლა ჯერ შეუძლებელია.

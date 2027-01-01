@@ -129,7 +129,7 @@ graph LR
 | `cfa4-cli/gpu_report.rs` | `cfa4-gpu` | `transfer` |
 | `cfa4-cli/gpu_report.rs` | `cfa4-route` | `Vendor` |
 | `cfa4-cli/gpu_transfer.rs` | `cfa4-gpu` | `export_renderer`, `transfer` |
-| `cfa4-cli/main.rs` | `cfa4-engine` | `Session`, `agent_host`, `autosave`, `caption_revision`, `media_pool`, `render`, `render_sliced`, `security` |
+| `cfa4-cli/main.rs` | `cfa4-engine` | `Session`, `agent_host`, `autosave`, `caption_revision`, `media_pool`, `render`, `render_sliced`, `security`, `workflow` |
 | `cfa4-cli/main.rs` | `cfa4-export` | `FrameRenderer`, `register_frame_renderer` |
 | `cfa4-cli/main.rs` | `cfa4-ffmpeg` | `EXTRA_AUDIO_EXTENSIONS`, `EXTRA_VIDEO_EXTENSIONS`, `register`, `register_status` |
 | `cfa4-cli/main.rs` | `cfa4-frame` | `PixelData`, `VideoFrame` |
@@ -1177,7 +1177,7 @@ graph LR
 
 ## 4. Nyilvános típusok osztályonként
 
-A többi 1016 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
+A többi 1017 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
 
 ### Képkocka, kép, pixel (44)
 

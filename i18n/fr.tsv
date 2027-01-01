@@ -7743,3 +7743,12 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} supprimé de
 	Runs	Exécutions
 	Earlier audits	Audits précédents
 	Audit	Contrôle
+	Workflows	Flux de travail
+	Workflow	Flux de production
+	Current step	Étape en cours
+	Attempt	Tentative
+	Depends on	Dépend de
+	Resources	Ressources
+	Checkpoint	Point de contrôle
+	No workflows in this project.	Aucun flux de travail dans ce projet.
+	Read only: running workflows cannot be changed from here yet.	Lecture seule : les flux de travail en cours ne peuvent pas encore être modifiés ici.

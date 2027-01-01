@@ -7732,3 +7732,12 @@ skills.install	Removed the skill {name} from {target}.	스킬 {name}을(를) {ta
 	Runs	실행 목록
 	Earlier audits	이전 감사
 	Audit	감사
+	Workflows	워크플로 목록
+	Workflow	워크플로
+	Current step	현재 단계
+	Attempt	시도
+	Depends on	의존 대상
+	Resources	리소스
+	Checkpoint	체크포인트
+	No workflows in this project.	이 프로젝트에는 워크플로가 없습니다.
+	Read only: running workflows cannot be changed from here yet.	읽기 전용: 실행 중인 워크플로는 아직 여기에서 변경할 수 없습니다.

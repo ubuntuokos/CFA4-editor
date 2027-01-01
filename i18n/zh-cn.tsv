@@ -7737,3 +7737,12 @@ skills.install	Removed the skill {name} from {target}.	已从 {target} 删除技
 	Runs	运行记录
 	Earlier audits	以往审计
 	Audit	审计
+	Workflows	工作流列表
+	Workflow	工作流
+	Current step	当前步骤
+	Attempt	尝试
+	Depends on	依赖于
+	Resources	资源
+	Checkpoint	检查点
+	No workflows in this project.	此项目中没有工作流。
+	Read only: running workflows cannot be changed from here yet.	只读：暂时无法在此处更改正在运行的工作流。

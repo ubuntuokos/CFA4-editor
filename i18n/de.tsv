@@ -7758,3 +7758,12 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} aus {target}
 	Runs	Läufe
 	Earlier audits	Frühere Prüfungen
 	Audit	Prüfung
+	Workflows	Arbeitsabläufe
+	Workflow	Arbeitsablauf
+	Current step	Aktueller Schritt
+	Attempt	Versuch
+	Depends on	Hängt ab von
+	Resources	Ressourcen
+	Checkpoint	Prüfpunkt
+	No workflows in this project.	Keine Arbeitsabläufe in diesem Projekt.
+	Read only: running workflows cannot be changed from here yet.	Nur lesen: Laufende Arbeitsabläufe können hier noch nicht geändert werden.

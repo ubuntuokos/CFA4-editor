@@ -7740,3 +7740,12 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} uklonjen iz 
 	Runs	Pokretanja
 	Earlier audits	Ranije revizije
 	Audit	Revizija
+	Workflows	Tijekovi rada
+	Workflow	Tijek rada
+	Current step	Trenutačni korak
+	Attempt	Pokušaj
+	Depends on	Ovisi o
+	Resources	Resursi
+	Checkpoint	Kontrolna točka
+	No workflows in this project.	U ovom projektu nema tijekova rada.
+	Read only: running workflows cannot be changed from here yet.	Samo za čitanje: pokrenuti tijekovi rada odavde se još ne mogu mijenjati.

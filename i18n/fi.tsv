@@ -7740,3 +7740,12 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} poistettu ko
 	Runs	Ajot
 	Earlier audits	Aiemmat auditoinnit
 	Audit	Auditointi
+	Workflows	Työnkulut
+	Workflow	Työnkulku
+	Current step	Nykyinen vaihe
+	Attempt	Yritys
+	Depends on	Riippuu
+	Resources	Resurssit
+	Checkpoint	Tarkistuspiste
+	No workflows in this project.	Tässä projektissa ei ole työnkulkuja.
+	Read only: running workflows cannot be changed from here yet.	Vain luku: käynnissä olevia työnkulkuja ei voi vielä muuttaa täältä.

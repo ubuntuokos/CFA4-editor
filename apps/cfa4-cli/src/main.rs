@@ -1134,6 +1134,11 @@ async fn cli() {
                     Ok(history) => s.tasks.set_history(std::sync::Arc::new(history)),
                     Err(e) => diag(format_args!("cfa4-cli serve: the task history is off ({e}); tasks run as before")),
                 }
+                // the durable WorkPlan runs (`workflow.*`, CFA4-DONOR-UPSTASH-WORKFLOW-001)
+                match cfa4_store::StoreConfig::load().and_then(|c| cfa4_store::workflow::StoreWorkflows::start(c, std::time::Duration::from_secs(5))) {
+                    Ok(workflows) => s.tasks.set_workflows(std::sync::Arc::new(Workflows(workflows))),
+                    Err(e) => diag(format_args!("cfa4-cli serve: the workflow view is off ({e}); tasks run as before")),
+                }
                 // the media index (CFA4-MEDIA-INTELLIGENCE-001 F1): search and status; without it the `mi.*` commands say so
                 match cfa4_store::StoreConfig::load().and_then(|c| cfa4_store::mi_engine::StoreIndex::start(c, std::time::Duration::from_secs(5))) {
                     Ok(index) => s.set_media_index(std::sync::Arc::new(index)),
@@ -1291,6 +1296,19 @@ fn set_custom_bounds(p: &mut Value, start: Option<&str>, end: Option<&str>) {
     }
     if let Some(s1) = end {
         p["endSeconds"] = parse_value(s1);
+    }
+}
+
+/// The engine's view of the stored WorkPlan runs.
+struct Workflows(cfa4_store::workflow::StoreWorkflows);
+
+impl cfa4_engine::workflow::WorkflowReader for Workflows {
+    fn runs(&self, project: &str, limit: usize) -> Result<serde_json::Value, String> {
+        self.0.runs(project, limit)
+    }
+
+    fn run(&self, project: &str, run_id: &str) -> Result<serde_json::Value, String> {
+        self.0.run(project, run_id)
     }
 }
 
