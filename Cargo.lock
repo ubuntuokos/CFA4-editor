@@ -3554,6 +3554,7 @@ dependencies = [
 name = "cfa4-store"
 version = "0.10.0"
 dependencies = [
+ "cfa4-ai-workers",
  "cfa4-assurance",
  "cfa4-audit",
  "cfa4-captions",
@@ -3563,8 +3564,10 @@ dependencies = [
  "cfa4-mi",
  "cfa4-plan-review",
  "cfa4-pmem",
+ "cfa4-project",
  "cfa4-render",
  "cfa4-route",
+ "cfa4-speech",
  "cfa4-tasks",
  "cfa4-texture-orch",
  "cfa4-time",

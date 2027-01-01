@@ -28,8 +28,10 @@ use crate::mi_indexer::Indexer;
 
 mod probe;
 mod shots;
+mod speech;
 pub use probe::MediaProbe;
 pub use shots::RenderShotDetector;
+pub use speech::{WorkerRecogniser, default_models_dir};
 
 use crate::{Store, StoreConfig, StoreError};
 
@@ -199,7 +201,12 @@ fn run_indexer(config: StoreConfig, jobs: Receiver<IndexJob>, stop: Arc<AtomicBo
         log::warn!("media index: the indexer could not connect; index requests stay pending");
         return;
     };
-    let indexer = Indexer::new(store, Arc::new(FsSource), Arc::new(MediaProbe)).with_shot_detector(Arc::new(RenderShotDetector::new()));
+    let mut indexer = Indexer::new(store, Arc::new(FsSource), Arc::new(MediaProbe)).with_shot_detector(Arc::new(RenderShotDetector::new()));
+    // the transcript stage runs only where the user installed the speech worker and a model
+    match default_models_dir().and_then(|dir| WorkerRecogniser::from_env(&dir, cfa4_speech::models::DEFAULT_MODEL)) {
+        Some(recogniser) => indexer = indexer.with_speech_recogniser(Arc::new(recogniser)),
+        None => log::info!("media index: no speech worker or model; the index has no transcript"),
+    }
     while let Ok(job) = jobs.recv() {
         if stop.load(std::sync::atomic::Ordering::Relaxed) {
             return;
