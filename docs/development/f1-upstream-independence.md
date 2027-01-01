@@ -17,7 +17,7 @@ original authorship of the inherited code.
 | Installed command tool | `cfa4-cli` (temporarily built from `cfa4-cli`) |
 | Original project format | `.fcproj`, `application/x-cfa4` retained for backward compatibility |
 | Platforms | **Linux only** |
-| Frontend | PySide6/Qt6 in development; inherited egui still exists and is not rebranded internally |
+| Frontend | PySide6/Qt6 GUI; the inherited egui editor was removed on 2026-12-24 |
 | Native source / engine | Rust/Cargo, original crate names retained for compatibility |
 | Upstream credits | MIT/Apache-2.0/NOTICE and per-asset attribution retained |
 
@@ -66,7 +66,7 @@ not a forced dependency of the default Rust build.
 - [x] Block experimental packaging by default.
 - [x] Keep the existing `.fcproj` project file type while migrating.
 - [ ] Complete `cargo xtask ci` and independent CLI smoke tests on the F1 branch.
-- [x] Replace inherited upstream naming/icons embedded in Rust runtime and egui.
+- [x] Replace inherited upstream naming/icons embedded in the Rust runtime and the former egui frontend.
 - [ ] Provide actual Qt6 video editing GUI, not only a smoke shell.
 - [ ] Validate installer and package metadata on supported Linux distributions.
 - [ ] Review legal rights and attribution for all inherited runtime assets.

@@ -7691,4 +7691,6 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} verwijderd u
 	Lock this curve against dragging	Deze curve vergrendelen tegen slepen
 	Hide this curve	Deze curve verbergen
 	Show the other open curves here	De andere open curven hier tonen
+	DVD regions	Dvd-regio's
+	Tick the regions the disc may play in; all ticked plays everywhere	Vink de regio's aan waarin de schijf mag worden afgespeeld; alles aangevinkt betekent overal
 	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	Elk beeld van elk niet-versleuteld beeldbestand wordt volledig gedecodeerd, op de grootte van de beelddescriptor en met drie 12-bitscomponenten (afspeelcontrole, ISDCF-12)
