@@ -7748,3 +7748,8 @@ skills.install	Removed the skill {name} from {target}.	{name} skill {target} kon
 	Checkpoint	Denetim noktası
 	No workflows in this project.	Bu projede iş akışı yok.
 	Read only: running workflows cannot be changed from here yet.	Salt okunur: çalışan iş akışları henüz buradan değiştirilemez.
+	Place	Yerleştir
+	Save as prefab	Prefab olarak kaydet
+	Save 3D Prefab	3B prefab kaydet
+	Place 3D Prefab	3B prefab yerleştir
+	Remove 3D Prefab	3B prefab kaldır

@@ -7767,3 +7767,8 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} aus {target}
 	Checkpoint	Prüfpunkt
 	No workflows in this project.	Keine Arbeitsabläufe in diesem Projekt.
 	Read only: running workflows cannot be changed from here yet.	Nur lesen: Laufende Arbeitsabläufe können hier noch nicht geändert werden.
+	Place	Platzieren
+	Save as prefab	Als Prefab speichern
+	Save 3D Prefab	3D-Prefab speichern
+	Place 3D Prefab	3D-Prefab platzieren
+	Remove 3D Prefab	3D-Prefab entfernen

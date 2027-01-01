@@ -7730,3 +7730,8 @@ skills.install	Removed the skill {name} from {target}.	Скіл {name} вида�
 	Checkpoint	Контрольна точка
 	No workflows in this project.	У цьому проєкті немає робочих процесів.
 	Read only: running workflows cannot be changed from here yet.	Лише читання: запущені робочі процеси поки що не можна змінювати звідси.
+	Place	Розмістити
+	Save as prefab	Зберегти як префаб
+	Save 3D Prefab	Зберегти 3D-префаб
+	Place 3D Prefab	Розмістити 3D-префаб
+	Remove 3D Prefab	Видалити 3D-префаб

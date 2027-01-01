@@ -7749,3 +7749,8 @@ skills.install	Removed the skill {name} from {target}.	{name} скиллі {targ
 	Checkpoint	Бақылау нүктесі
 	No workflows in this project.	Бұл жобада жұмыс үдерістері жоқ.
 	Read only: running workflows cannot be changed from here yet.	Тек оқу үшін: орындалып жатқан жұмыс үдерістерін әзірге мұнда өзгерту мүмкін емес.
+	Place	Орналастыру
+	Save as prefab	Үлгі ретінде сақтау
+	Save 3D Prefab	3D үлгісін сақтау
+	Place 3D Prefab	3D үлгісін орналастыру
+	Remove 3D Prefab	3D үлгісін жою

@@ -7749,3 +7749,8 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} uklonjen iz 
 	Checkpoint	Kontrolna tačka
 	No workflows in this project.	U ovom projektu nema tokova rada.
 	Read only: running workflows cannot be changed from here yet.	Samo za čitanje: pokrenuti tokovi rada odavde se još ne mogu menjati.
+	Place	Postavi
+	Save as prefab	Sačuvaj kao prefab
+	Save 3D Prefab	Sačuvaj 3D prefab
+	Place 3D Prefab	Postavi 3D prefab
+	Remove 3D Prefab	Ukloni 3D prefab

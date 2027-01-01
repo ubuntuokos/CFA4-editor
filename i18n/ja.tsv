@@ -7756,3 +7756,8 @@ skills.install	Removed the skill {name} from {target}.	スキル {name} を {tar
 	Checkpoint	チェックポイント
 	No workflows in this project.	このプロジェクトにはワークフローがありません。
 	Read only: running workflows cannot be changed from here yet.	読み取り専用：実行中のワークフローはまだここから変更できません。
+	Place	配置
+	Save as prefab	プレハブとして保存
+	Save 3D Prefab	3Dプレハブを保存
+	Place 3D Prefab	3Dプレハブを配置
+	Remove 3D Prefab	3Dプレハブを削除

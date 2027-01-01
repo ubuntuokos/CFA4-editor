@@ -7750,3 +7750,8 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} pašalintas 
 	Checkpoint	Kontrolinis taškas
 	No workflows in this project.	Šiame projekte nėra darbų eigų.
 	Read only: running workflows cannot be changed from here yet.	Tik skaitymui: vykdomų darbų eigų iš čia dar negalima keisti.
+	Place	Įdėti
+	Save as prefab	Įrašyti kaip šabloną
+	Save 3D Prefab	Įrašyti 3D šabloną
+	Place 3D Prefab	Įdėti 3D šabloną
+	Remove 3D Prefab	Pašalinti 3D šabloną

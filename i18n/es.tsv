@@ -7775,3 +7775,8 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} eliminado de
 	Checkpoint	Punto de control
 	No workflows in this project.	No hay flujos de trabajo en este proyecto.
 	Read only: running workflows cannot be changed from here yet.	Solo lectura: los flujos de trabajo en curso aún no se pueden modificar desde aquí.
+	Place	Colocar
+	Save as prefab	Guardar como prefab
+	Save 3D Prefab	Guardar prefab 3D
+	Place 3D Prefab	Colocar prefab 3D
+	Remove 3D Prefab	Quitar prefab 3D

@@ -7749,3 +7749,8 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} eemaldati as
 	Checkpoint	Kontrollpunkt
 	No workflows in this project.	Selles projektis pole töövoogusid.
 	Read only: running workflows cannot be changed from here yet.	Ainult lugemiseks: käimasolevaid töövooge ei saa siit veel muuta.
+	Place	Paiguta
+	Save as prefab	Salvesta prefabina
+	Save 3D Prefab	Salvesta 3D-prefab
+	Place 3D Prefab	Paiguta 3D-prefab
+	Remove 3D Prefab	Eemalda 3D-prefab

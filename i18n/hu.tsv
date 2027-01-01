@@ -8127,3 +8127,8 @@ skills.install	Removed the skill {name} from {target}.	A(z) {name} skill eltávo
 	Checkpoint	Ellenőrzőpont
 	No workflows in this project.	Ebben a projektben nincs munkafolyamat.
 	Read only: running workflows cannot be changed from here yet.	Csak olvasható: a futó munkafolyamatok innen még nem módosíthatók.
+	Place	Elhelyezés
+	Save as prefab	Mentés sablonként
+	Save 3D Prefab	3D sablon mentése
+	Place 3D Prefab	3D sablon elhelyezése
+	Remove 3D Prefab	3D sablon eltávolítása

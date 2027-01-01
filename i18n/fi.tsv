@@ -7749,3 +7749,8 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} poistettu ko
 	Checkpoint	Tarkistuspiste
 	No workflows in this project.	Tässä projektissa ei ole työnkulkuja.
 	Read only: running workflows cannot be changed from here yet.	Vain luku: käynnissä olevia työnkulkuja ei voi vielä muuttaa täältä.
+	Place	Sijoita
+	Save as prefab	Tallenna prefabiksi
+	Save 3D Prefab	Tallenna 3D-prefab
+	Place 3D Prefab	Sijoita 3D-prefab
+	Remove 3D Prefab	Poista 3D-prefab

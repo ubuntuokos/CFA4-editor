@@ -7749,3 +7749,8 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} fjernet fra 
 	Checkpoint	Kontrolpunkt
 	No workflows in this project.	Ingen arbejdsgange i dette projekt.
 	Read only: running workflows cannot be changed from here yet.	Skrivebeskyttet: kørende arbejdsgange kan endnu ikke ændres herfra.
+	Place	Placer
+	Save as prefab	Gem som prefab
+	Save 3D Prefab	Gem 3D-prefab
+	Place 3D Prefab	Placer 3D-prefab
+	Remove 3D Prefab	Fjern 3D-prefab

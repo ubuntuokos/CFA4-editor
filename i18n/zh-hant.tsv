@@ -7746,3 +7746,8 @@ skills.install	Removed the skill {name} from {target}.	已從 {target} 移除技
 	Checkpoint	檢查點
 	No workflows in this project.	此專案中沒有工作流程。
 	Read only: running workflows cannot be changed from here yet.	唯讀：目前尚無法在此變更執行中的工作流程。
+	Place	放置
+	Save as prefab	儲存為預製件
+	Save 3D Prefab	儲存 3D 預製件
+	Place 3D Prefab	放置 3D 預製件
+	Remove 3D Prefab	移除 3D 預製件

@@ -7747,3 +7747,8 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} odstraněn z
 	Checkpoint	Kontrolní bod
 	No workflows in this project.	V tomto projektu nejsou žádné pracovní postupy.
 	Read only: running workflows cannot be changed from here yet.	Jen ke čtení: běžící pracovní postupy zatím odsud nelze měnit.
+	Place	Umístit
+	Save as prefab	Uložit jako prefab
+	Save 3D Prefab	Uložit 3D prefab
+	Place 3D Prefab	Umístit 3D prefab
+	Remove 3D Prefab	Odebrat 3D prefab

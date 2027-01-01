@@ -7749,3 +7749,8 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} borttagen fr
 	Checkpoint	Kontrollpunkt
 	No workflows in this project.	Inga arbetsflöden i det här projektet.
 	Read only: running workflows cannot be changed from here yet.	Skrivskyddat: pågående arbetsflöden kan ännu inte ändras härifrån.
+	Place	Placera
+	Save as prefab	Spara som prefab
+	Save 3D Prefab	Spara 3D-prefab
+	Place 3D Prefab	Placera 3D-prefab
+	Remove 3D Prefab	Ta bort 3D-prefab

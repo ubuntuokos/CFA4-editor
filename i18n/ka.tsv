@@ -7750,3 +7750,8 @@ skills.install	Removed the skill {name} from {target}.	სქილი {name} �
 	Checkpoint	საკონტროლო წერტილი
 	No workflows in this project.	ამ პროექტში სამუშაო პროცესები არ არის.
 	Read only: running workflows cannot be changed from here yet.	მხოლოდ წასაკითხად: მიმდინარე სამუშაო პროცესების აქედან შეცვლა ჯერ შეუძლებელია.
+	Place	განთავსება
+	Save as prefab	შაბლონად შენახვა
+	Save 3D Prefab	3D შაბლონის შენახვა
+	Place 3D Prefab	3D შაბლონის განთავსება
+	Remove 3D Prefab	3D შაბლონის წაშლა

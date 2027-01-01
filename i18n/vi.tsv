@@ -7747,3 +7747,8 @@ skills.install	Removed the skill {name} from {target}.	Đã gỡ skill {name} kh
 	Checkpoint	Điểm kiểm tra
 	No workflows in this project.	Dự án này không có quy trình làm việc nào.
 	Read only: running workflows cannot be changed from here yet.	Chỉ đọc: chưa thể thay đổi từ đây các quy trình đang chạy.
+	Place	Đặt
+	Save as prefab	Lưu thành prefab
+	Save 3D Prefab	Lưu prefab 3D
+	Place 3D Prefab	Đặt prefab 3D
+	Remove 3D Prefab	Xóa prefab 3D

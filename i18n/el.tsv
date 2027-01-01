@@ -7749,3 +7749,8 @@ skills.install	Removed the skill {name} from {target}.	Το skill {name} αφα�
 	Checkpoint	Σημείο ελέγχου
 	No workflows in this project.	Δεν υπάρχουν ροές εργασίας σε αυτό το έργο.
 	Read only: running workflows cannot be changed from here yet.	Μόνο για ανάγνωση: οι ροές εργασίας που εκτελούνται δεν μπορούν ακόμη να αλλάξουν από εδώ.
+	Place	Τοποθέτηση
+	Save as prefab	Αποθήκευση ως prefab
+	Save 3D Prefab	Αποθήκευση 3D prefab
+	Place 3D Prefab	Τοποθέτηση 3D prefab
+	Remove 3D Prefab	Αφαίρεση 3D prefab

@@ -7747,3 +7747,8 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} verwijderd u
 	Checkpoint	Controlepunt
 	No workflows in this project.	Geen werkstromen in dit project.
 	Read only: running workflows cannot be changed from here yet.	Alleen-lezen: lopende werkstromen kunnen hier nog niet worden gewijzigd.
+	Place	Plaatsen
+	Save as prefab	Opslaan als prefab
+	Save 3D Prefab	3D-prefab opslaan
+	Place 3D Prefab	3D-prefab plaatsen
+	Remove 3D Prefab	3D-prefab verwijderen

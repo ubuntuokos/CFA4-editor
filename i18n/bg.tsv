@@ -7750,3 +7750,8 @@ skills.install	Removed the skill {name} from {target}.	Скилът {name} е п
 	Checkpoint	Контролна точка
 	No workflows in this project.	Няма работни процеси в този проект.
 	Read only: running workflows cannot be changed from here yet.	Само за четене: все още изпълняваните работни процеси не могат да се променят оттук.
+	Place	Постави
+	Save as prefab	Запази като шаблон
+	Save 3D Prefab	Запазване на 3D шаблон
+	Place 3D Prefab	Поставяне на 3D шаблон
+	Remove 3D Prefab	Премахване на 3D шаблон

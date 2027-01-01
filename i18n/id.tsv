@@ -7755,3 +7755,8 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} dihapus dari
 	Checkpoint	Titik periksa
 	No workflows in this project.	Tidak ada alur kerja dalam proyek ini.
 	Read only: running workflows cannot be changed from here yet.	Hanya baca: alur kerja yang berjalan belum dapat diubah dari sini.
+	Place	Tempatkan
+	Save as prefab	Simpan sebagai prefab
+	Save 3D Prefab	Simpan prefab 3D
+	Place 3D Prefab	Tempatkan prefab 3D
+	Remove 3D Prefab	Hapus prefab 3D
