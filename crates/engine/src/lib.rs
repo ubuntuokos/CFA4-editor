@@ -9,6 +9,8 @@
 //! thanks to structural sharing: the tracks of a sequence and the clips of a track are
 //! `cfa4_project::Shared` values, so an edit copies only what it changes).
 
+// `sequence.inspect` builds a clip's JSON with one `json!` call, past the default limit
+#![recursion_limit = "256"]
 #![cfg_attr(not(test), deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable))]
 
 pub mod aaf_omf;
@@ -18,6 +20,7 @@ pub mod ai_jobs_approval;
 pub mod ai_jobs_commands;
 pub mod ai_provider;
 pub mod ai_runtime;
+pub mod ai_runtime_infer;
 pub mod ai_tools;
 pub mod as02_import;
 mod atrac_convert;
@@ -129,6 +132,7 @@ mod opatom;
 mod pack;
 pub mod paint;
 pub mod panels;
+pub mod parenting;
 pub mod paste_media;
 pub mod perf;
 pub mod pkg;
@@ -161,8 +165,10 @@ pub mod recon;
 mod redline;
 pub mod relink;
 pub mod remix;
+pub mod render_budget;
 pub mod render_events;
 pub mod render_job;
+pub mod render_sliced;
 mod route_cmd;
 pub mod scene3d;
 pub mod scene3d_core;
@@ -225,6 +231,7 @@ pub mod vfx_graph;
 pub mod viewport3d;
 pub mod viewport3d_geometry;
 pub mod voiceover;
+pub mod workflow;
 pub mod youtube_chapters;
 
 use std::sync::Arc;
@@ -797,6 +804,8 @@ pub struct Session {
     pub ai_job_audit: ai_jobs_approval::AiJobAudit,
     /// The session's AI jobs (`ai.job.submit|list|cancel`, CFA4-AI-JOBS-001 WP8) and their journal slot.
     pub ai_jobs: ai_jobs_commands::AiJobs,
+    /// Open `aiRuntime.infer` generations.
+    pub ai_infer: ai_runtime_infer::AiInfer,
     /// Auto-save ring + crash-recovery journal (native frontends start it; None = off).
     pub persistence: Option<autosave::Persistence>,
     /// Schema version of the file at `path` as found on disk (older = upgraded on load; the first
@@ -988,6 +997,7 @@ impl Session {
             approvals: Arc::new(std::sync::Mutex::new(cfa4_approval::ApprovalLedger::new())),
             ai_job_audit: ai_jobs_approval::AiJobAudit::new(),
             ai_jobs: Default::default(),
+            ai_infer: Default::default(),
             persistence: None,
             loaded_schema: cfa4_format::SCHEMA_VERSION,
             previews: Arc::new(previews::PreviewStore::temp()),
@@ -1454,6 +1464,7 @@ impl Session {
         let mut st = self.state.clone();
         let r = f(&mut p, &mut st)?;
         self.refuse_self_nesting(&p)?;
+        p.drop_dangling_parents();
         let old = std::mem::replace(&mut self.project, Arc::new(p));
         // inside a group only the first edit keeps its "before" state: the group's one undo step
         // is that state, so the later ones are dropped here, not at the end of the group
@@ -1490,6 +1501,7 @@ impl Session {
         };
         match r {
             Ok(r) => {
+                Arc::make_mut(&mut self.project).drop_dangling_parents();
                 self.history.redo.clear();
                 self.history.merge_key = None;
                 self.state = st;
@@ -2117,6 +2129,8 @@ mod ingest_tests;
 #[cfg(test)]
 mod interchange_auto_points_tests;
 #[cfg(test)]
+mod interchange_bin_tests;
+#[cfg(test)]
 mod keyboard_tests;
 #[cfg(test)]
 mod keyframe_nav_tests;
@@ -2166,6 +2180,8 @@ mod otio_size_tests;
 mod panels_tests;
 #[cfg(test)]
 mod par_tests;
+#[cfg(test)]
+mod parenting_tests;
 #[cfg(test)]
 mod particle_emitter_tests;
 #[cfg(test)]

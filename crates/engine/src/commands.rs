@@ -59,7 +59,7 @@ pub fn command_specs() -> &'static [CommandSpec] {
 /// `external.log` joined on the owner's DP-15 decision (Horváth István, 2026-12-13 20:42).
 /// `ingest.release` (taking a recording out of quarantine) joined on the owner's decision of 2026-12-24.
 /// `export.postCommand.set` (the command run after an export, KDN-15 c) joined on the owner's approval of D-18 (2026-12-25).
-/// `ai.provider.declareLocal` (the statement that an AI server runs on this computer) awaits the owner's decision on the F5 card.
+/// `ai.provider.declareLocal` (the statement that an AI server runs on this computer) joined on the owner's decision of 2026-12-30 ("Igen, csak ember").
 /// `surface.osc.lan.set` (opening the OSC socket to the network) is the human decision of plan CFA4-CONTROL-SURFACE-001 D-5 (approved 2026-12-23).
 pub const HUMAN_ONLY: &[&str] = &[
     "expr.approve",
@@ -1212,6 +1212,36 @@ fn place_items(s: &mut Session, p: &Value, items: &Value) -> Result<Value> {
     })
 }
 
+impl Session {
+    /// How many video and audio tracks placing `item` (its `range`) fills, counted from the
+    /// destination tracks: video lanes go up from the video destination, audio lanes down from the
+    /// audio destination. It follows [`place_item`]: one lane per stream the item carries, one
+    /// audio lane per Modify ▸ Audio Channels clip and further container stream, and with the nest
+    /// toggle off one lane per source-sequence track that has clips in `range`. `video` / `audio`
+    /// off leave that kind out. Used by the Timeline's drop preview (#1887).
+    pub fn placement_lanes(&self, item: ItemId, range: TimeRange, video: bool, audio: bool) -> (usize, usize) {
+        let Some(pi) = self.project.item(item) else { return (0, 0) };
+        if self.state.sequences_as_clips
+            && let Some(q) = pi.as_sequence().filter(|q| q.multicam.is_none())
+        {
+            let lanes = |tracks: &[cfa4_project::Shared<Track>]| {
+                tracks.iter().filter(|t| t.items.iter().any(|it| edit::through::clip_item_to(it, range).is_some())).count()
+            };
+            return (if video { lanes(&q.video_tracks) } else { 0 }, if audio { lanes(&q.audio_tracks) } else { 0 });
+        }
+        let (has_video, has_audio) = self.project.source_streams(item);
+        let audio_lanes = if audio && has_audio {
+            let media = self.project.resolve_media(item);
+            let clips = media.and_then(|(_, m, _)| m.interpret.audio_channels.as_ref()).map(|m| m.clips.clone()).unwrap_or_default();
+            let streams = media.map_or(1, |(_, m, _)| m.info.audio_streams.len());
+            audio_placement_specs(&clips, streams).len()
+        } else {
+            0
+        };
+        (usize::from(video && has_video), audio_lanes)
+    }
+}
+
 /// Place a project item on the timeline (drag from Project, or Insert/Overwrite from source).
 pub(crate) fn place_item(
     s: &mut Session,
@@ -1715,12 +1745,12 @@ fn build() -> Vec<CommandSpec> {
                                     Err(e) => errors.push(format!("{path}: {e}")),
                                 }
                             } else if let Some(fmt) = crate::captions::detect(&path, &b) {
-                                match crate::captions::import(s, &path, &b, fmt, None) {
+                                match crate::captions::import(s, &path, &b, fmt, None, None) {
                                     Ok(r) => reports.push(r),
                                     Err(e) => errors.push(format!("{path}: {e}")),
                                 }
                             } else if let Some(fmt) = crate::interchange::detect(&path, &b) {
-                                match crate::interchange::import(s, &path, &b, fmt) {
+                                match crate::interchange::import(s, &path, &b, fmt, bin) {
                                     Ok(r) => {
                                         sequences.extend(r["sequences"].as_array().cloned().unwrap_or_default());
                                         reports.push(r);
@@ -1845,7 +1875,9 @@ fn build() -> Vec<CommandSpec> {
             has_seq,
             |s, p| crate::aaf_omf::export_omf(s, p)
         ),
-        cmd!("file.importAaf", "Import AAF…", [], None, r#"{"path":str}"#, always, |s, p| crate::aaf_omf::import_document(s, p, "file.importAaf")),
+        cmd!("file.importAaf", "Import AAF…", [], None, r#"{"path":str,"bin":binId?}"#, always, |s, p| {
+            crate::aaf_omf::import_document(s, p, "file.importAaf")
+        }),
         cmd!("file.save", "Save", ["File"], Some("Cmd+S"), r#"{"path":str?}"#, always, |s, p| {
             let path = str_p(p, "path").map(str::to_string).or_else(|| s.path.clone()).ok_or_else(|| bad("file.save", "no path (use Save As)"))?;
             write_project(s, &path, true)
@@ -2003,7 +2035,7 @@ fn build() -> Vec<CommandSpec> {
             "Media…",
             ["File", "Export"],
             None,
-            r#"{"path":str,"preset":str?,"settings":ExportSettings?,"format":"h264|hevc|prores|dnxhr|apv|cineform|mjpeg|mxf-op1a|mxf-opatom|mpeg2|dcp|imf|png|tiff|bmp|jpg|tga|dpx|exr|gif|wav|aiff|aac|flac"?,"audioCodec":"auto|aac|pcm|flac|opus|ac3|mp2"?,"flacLevel":0..8=5,"width":u32?,"height":u32?,"fps":f64?,"bitrateKbps":u32?,"bitrateMode":"cbr|vbr1Pass|vbr2Pass|crf"?,"crf":0..51=23,"hardwareEncoding":"off|auto"?,"scale":f32=1,"audio":bool=true,"quality":0..100,"burnCaptions":bool=false,"dither":bool=false,"dashManifest":bool=false,"alpha":bool=false,"exrCompression":"none|rle|zips|zip|piz"?,"captionSidecar":"srt|vtt"?,"loudnessLufs":f64?,"proresProfile":"proxy|lt|standard|hq|4444|4444xq"?,"dnxProfile":"lb|sq|hq|hqx|hd1235|hd1241|hd1242|hd1243|hd1237|hd1238|hd1250|hd1251|hd1252|hd1253"?,"dnxFfmpegCompat":bool=false,"dpxBitDepth":"10|12|16"?,"apvProfile":"422-10|422-12|444-10|444-12"?,"cineformProfile":"422|444|4444"?,"cineformQuality":"filmscan3|filmscan2|filmscan1|high|medium|low"?,"mxfVideoCodec":"dnxhr|proRes|h264|mpeg2|d10|xdcamHd422|v210|uyvy"?,"mxfAncCaptions":bool=false,"mxfAs02":bool=false,"mxfAs02Versions":[id]?,"mxfAs02Share":bool=true,"mxfAs11Core":str?,"mxfAs11Segments":str?,"mxfAs11Ukdpp":str?,"mxfAs03":str?,"mxfAs12":str?,"mxfAs10":str?,"mpeg2Container":"ps|ts|m2ts|es|dvd|bdmv"?,"dvdPulldown":"off|soft"?,"dvdTitles":[id]?,"dvdMenu":{"title":str,"playLabel":str,"chaptersLabel":str,"titleLabel":str,"chapterLabel":str,"backLabel":str,"background":"rrggbb","backgroundImage":str?,"language":"en","chapterMenu":bool}|null?,"dvdSubtitles":bool?,"dvdSubtitleLanguage":str?,"bdSubtitles":bool?,"bdSubtitleLanguage":str?,"encryptionPasswordFile":str?,"cencKeyFile":str?,"mpeg2Chroma":"420|422"?,"mpeg2Quantizer":1..31?,"mpeg2BFrames":0..7?,"dcpResolution":"2k|4k"?,"dcpAspect":"flat|scope|full"?,"dcpStereo":"off|side-by-side|over-under"?,"dcpContentKind":"feature|trailer|teaser|short|advertisement|test|transitional|rating|policy|psa"?,"dcpImmersive":"off|bed|file"?,"dcpIabSource":str?,"dcpIabFallback":"5.1|mix|none"?,"dcpLanguage":str?,"dcpSubtitles":bool?,"dcpSubtitleLanguage":str?,"dcpSubtitleFont":str?,"dcpSubtitleDepth":-100..100?,"dcpClosedText":"off|caption|subtitle"?,"dcpVolindex":bool=false,"imfLossless":bool?,"imfContentKind":"feature|trailer|teaser|short|advertisement|test|transitional|rating|psa|episode|highlights|event"?,"imfTimedTextKind":"subtitles|captions|forcedNarrative"?,"fieldOrder":"progressive|upperFirst|lowerFirst"?,"sequence":id?,"range":"entire|inOut|workArea|custom"?,"startSeconds":f64?,"endSeconds":f64?,"wait":bool=false}"#,
+            r#"{"path":str,"preset":str?,"settings":ExportSettings?,"format":"h264|hevc|prores|dnxhr|apv|cineform|mjpeg|mxf-op1a|mxf-opatom|mpeg2|dcp|imf|png|tiff|bmp|jpg|tga|dpx|exr|gif|wav|aiff|aac|flac"?,"audioCodec":"auto|aac|pcm|flac|opus|ac3|mp2"?,"flacLevel":0..8=5,"width":u32?,"height":u32?,"fps":f64?,"bitrateKbps":u32?,"bitrateMode":"cbr|vbr1Pass|vbr2Pass|crf"?,"crf":0..51=23,"hardwareEncoding":"off|auto"?,"scale":f32=1,"audio":bool=true,"quality":0..100,"burnCaptions":bool=false,"dither":bool=false,"dashManifest":bool=false,"alpha":bool=false,"exrCompression":"none|rle|zips|zip|piz"?,"captionSidecar":"srt|vtt"?,"loudnessLufs":f64?,"proresProfile":"proxy|lt|standard|hq|4444|4444xq"?,"dnxProfile":"lb|sq|hq|hqx|hd1235|hd1241|hd1242|hd1243|hd1237|hd1238|hd1250|hd1251|hd1252|hd1253"?,"dnxFfmpegCompat":bool=false,"dpxBitDepth":"10|12|16"?,"apvProfile":"422-10|422-12|444-10|444-12"?,"cineformProfile":"422|444|4444"?,"cineformQuality":"filmscan3|filmscan2|filmscan1|high|medium|low"?,"mxfVideoCodec":"dnxhr|proRes|h264|mpeg2|d10|xdcamHd422|v210|uyvy"?,"mxfAncCaptions":bool=false,"mxfAs02":bool=false,"mxfAs02Versions":[id]?,"mxfAs02Share":bool=true,"mxfAs11Core":str?,"mxfAs11Segments":str?,"mxfAs11Ukdpp":str?,"mxfAs03":str?,"mxfAs12":str?,"mxfAs10":str?,"mpeg2Container":"ps|ts|m2ts|es|dvd|bdmv"?,"dvdPulldown":"off|soft"?,"dvdTitles":[id]?,"dvdRegionMask":0..254?,"dvdMenu":{"title":str,"playLabel":str,"chaptersLabel":str,"titleLabel":str,"chapterLabel":str,"backLabel":str,"background":"rrggbb","backgroundImage":str?,"language":"en","chapterMenu":bool}|null?,"dvdSubtitles":bool?,"dvdSubtitleLanguage":str?,"bdSubtitles":bool?,"bdSubtitleLanguage":str?,"encryptionPasswordFile":str?,"cencKeyFile":str?,"mpeg2Chroma":"420|422"?,"mpeg2Quantizer":1..31?,"mpeg2BFrames":0..7?,"dcpResolution":"2k|4k"?,"dcpAspect":"flat|scope|full"?,"dcpStereo":"off|side-by-side|over-under"?,"dcpContentKind":"feature|trailer|teaser|short|advertisement|test|transitional|rating|policy|psa"?,"dcpImmersive":"off|bed|file"?,"dcpIabSource":str?,"dcpIabFallback":"5.1|mix|none"?,"dcpLanguage":str?,"dcpSubtitles":bool?,"dcpSubtitleLanguage":str?,"dcpSubtitleFont":str?,"dcpSubtitleDepth":-100..100?,"dcpClosedText":"off|caption|subtitle"?,"dcpVolindex":bool=false,"imfLossless":bool?,"imfContentKind":"feature|trailer|teaser|short|advertisement|test|transitional|rating|psa|episode|highlights|event"?,"imfTimedTextKind":"subtitles|captions|forcedNarrative"?,"fieldOrder":"progressive|upperFirst|lowerFirst"?,"sequence":id?,"range":"entire|inOut|workArea|custom"?,"startSeconds":f64?,"endSeconds":f64?,"wait":bool=false}"#,
             has_seq,
             crate::export_tools::export_media
         ),
@@ -2012,6 +2044,9 @@ fn build() -> Vec<CommandSpec> {
         query!("tasks.list", "List Tasks", "{}", |s, _| Ok(s.tasks.to_json())),
         // CFA4-TASK-CONTROL-CENTER-001 T2: the ended tasks of this and earlier sessions, read only
         query!("tasks.history", "Task History", r#"{"limit":u64=100,"before":{updatedUs,session,id}?}"#, crate::task_history::history),
+        // CFA4-DONOR-UPSTASH-WORKFLOW-001 UI-1: the durable WorkPlan runs of the open project, read only
+        query!("workflow.list", "List Workflows", r#"{"limit":u64=50}"#, crate::workflow::list),
+        query!("workflow.get", "Workflow Details", r#"{"runId":str}"#, crate::workflow::get),
         // CFA4-TASK-CONTROL-CENTER-001 T5: reorder a task that has not started, within its class
         cmd!("tasks.setPriority", "Set Task Priority", [], None, r#"{"id":str,"version":u64,"priority":"low|normal|high"}"#, always, |s, p| {
             const CMD: &str = "tasks.setPriority";
@@ -2366,12 +2401,13 @@ fn build() -> Vec<CommandSpec> {
             "Speed/Duration…",
             ["Clip"],
             Some("Cmd+R"),
-            r#"{"clips":[id]?,"speed":percent=100,"reverse":bool,"ripple":bool,"interpolation":"frameSampling|frameBlending|opticalFlow"?}"#,
+            r#"{"clips":[id]?,"speed":percent=100,"reverse":bool,"ripple":bool,"maintainPitch":bool? (Maintain Audio Pitch; unchanged when left out),"interpolation":"frameSampling|frameBlending|opticalFlow"?}"#,
             has_selection,
             |s, p| {
                 let speed = f64_p(p, "speed").unwrap_or(100.0) / 100.0;
                 let reverse = bool_p(p, "reverse").unwrap_or(false);
                 let ripple = bool_p(p, "ripple").unwrap_or(false);
+                let maintain_pitch = bool_p(p, "maintainPitch");
                 let interp = match str_p(p, "interpolation") {
                     Some(m) => Some(cfa4_project::TimeInterpolation::from_name(m).ok_or_else(|| bad("clip.speedDuration", "unknown interpolation"))?),
                     None => None,
@@ -2403,8 +2439,16 @@ fn build() -> Vec<CommandSpec> {
                         edit::set_speed_group(q, &unlocked, speed, reverse, ripple, ctx)?;
                     }
                     for c in &sel {
-                        if let (Some(m), Some((_, it))) = (interp, q.find_item_mut(*c)) {
-                            it.time_interpolation = m;
+                        // a linked partner on a locked track keeps its speed (above) and how its sound
+                        // follows that speed
+                        let locked = q.find_item(*c).is_some_and(|(t, _)| q.track(t).is_some_and(|tr| tr.locked));
+                        if let Some((_, it)) = q.find_item_mut(*c) {
+                            if let Some(m) = interp {
+                                it.time_interpolation = m;
+                            }
+                            if let Some(keep) = maintain_pitch.filter(|_| !locked) {
+                                it.maintain_pitch = keep;
+                            }
                         }
                     }
                     Ok(())
@@ -3272,6 +3316,12 @@ fn build() -> Vec<CommandSpec> {
                 s.execute(if ripple { "edit.rippleDelete" } else { "edit.clear" }, p.clone())
             }
         ),
+        query!("timeline.placementLanes", "Placement Lanes", r#"{"item":id}"#, |s, p| {
+            let item = item_p(p, "item").ok_or_else(|| bad("timeline.placementLanes", "need `item`"))?;
+            let length = s.project.item(item).ok_or_else(|| bad("timeline.placementLanes", "no such item"))?.duration();
+            let (video, audio) = s.placement_lanes(item, TimeRange::new(Tick::ZERO, length), true, true);
+            Ok(json!({"video": video, "audio": audio}))
+        }),
         cmd!("timeline.select", "Select Clips", [], None, r#"{"clips":[id],"transitions":[id]?,"add":bool,"toggle":bool,"linked":bool?}"#, has_seq, |s, p| {
             if let Some(ids) = p.get("transitions") {
                 return select_transitions(s, ids, bool_p(p, "add").unwrap_or(false), bool_p(p, "toggle").unwrap_or(false));
@@ -4059,7 +4109,7 @@ fn build() -> Vec<CommandSpec> {
             "Edit Keyframe",
             [],
             None,
-            r#"{"clip":id,"effect":str|index,"param":str,"mediaTime":ticks,"value":any?,"inInfluence":0..1?,"outInfluence":0..1?,"merge":bool?,"begin":bool?}"#,
+            r#"{"clip":id,"effect":str|index,"param":str,"mediaTime":ticks,"value":any?,"inInfluence":0..1?,"outInfluence":0..1?,"outY":-4..5?,"inY":-4..5?,"merge":bool?,"begin":bool?}"#,
             has_seq,
             |s, p| keyframe_op(s, p, "set")
         ),
@@ -4279,6 +4329,7 @@ fn build() -> Vec<CommandSpec> {
     v.extend(crate::color::commands());
     v.extend(crate::grade_exchange::commands());
     v.extend(crate::graphics::commands());
+    v.extend(crate::parenting::commands());
     v.extend(crate::graphic_templates::commands());
     v.extend(crate::graphic_merge::commands());
     v.extend(crate::graphic_lines::commands());
@@ -4348,6 +4399,7 @@ fn build() -> Vec<CommandSpec> {
     v.extend(crate::qc::commands());
     v.extend(crate::ingest::commands());
     v.extend(crate::post_export::commands());
+    v.extend(crate::render_sliced::commands());
     v.extend(crate::pkg::commands());
     v.extend(crate::dcp_validation::commands());
     v.extend(crate::texture_cmds::commands());
@@ -4423,6 +4475,32 @@ fn reset_params(e: &mut cfa4_project::EffectInstance, only: Option<&str>, frame:
 /// the playhead fallback is pinned to the clip's last tick. `add` replies `{added, mediaTime}`:
 /// whether it added the keyframe or (it is a toggle) removed the one there, and the media time of
 /// that keyframe. `delete` replies `{removed}`: whether a keyframe sat exactly at `mediaTime`.
+/// Turn the segment leaving keyframe `i` into a free curve (`Interpolation::Curve`) with the given
+/// value handle(s), in units of the segment (0 = its start value, 1 = its end value). A handle not
+/// given keeps the curve's own, or the one that draws the same shape as the current ease. `None`
+/// without a keyframe after `i`.
+fn set_curve_handle(keys: &mut [cfa4_project::Keyframe], i: usize, out_y: Option<f64>, in_y: Option<f64>) -> Option<()> {
+    use cfa4_project::Interpolation as I;
+    let next = keys.get(i.checked_add(1)?)?;
+    let (next_interp, next_in) = (next.interp, next.in_influence);
+    let k = keys.get_mut(i)?;
+    let (y1, y2) = match k.interp {
+        I::Curve { y1, y2 } => (f64::from(y1) / 1000.0, f64::from(y2) / 1000.0),
+        a => {
+            let out_ease = matches!(a, I::Bezier | I::AutoBezier | I::ContinuousBezier | I::EaseOut);
+            let in_ease = matches!(next_interp, I::Bezier | I::AutoBezier | I::ContinuousBezier | I::EaseIn) || matches!(a, I::Bezier | I::ContinuousBezier);
+            // a straight handle sits where the time handle is, so an un-eased side stays straight
+            let y1 = if out_ease { 0.0 } else { k.out_influence.clamp(0.01, 1.0) };
+            let y2 = if in_ease { 1.0 } else { 1.0 - next_in.clamp(0.01, 1.0) };
+            (y1, y2)
+        }
+    };
+    let milli = |y: f64| (y.clamp(-4.0, 5.0) * 1000.0).round() as i16;
+    let pick = |given: Option<f64>, old: f64| milli(given.filter(|y| y.is_finite()).unwrap_or(old));
+    k.interp = I::Curve { y1: pick(out_y, y1), y2: pick(in_y, y2) };
+    Some(())
+}
+
 fn keyframe_op(s: &mut Session, p: &Value, op: &str) -> Result<Value> {
     let c = clip_p(p, "clip").ok_or_else(|| bad("keyframe", "need `clip`"))?;
     let pid = str_p(p, "param").ok_or_else(|| bad("keyframe", "need `param`"))?.to_string();
@@ -4493,6 +4571,21 @@ fn keyframe_op(s: &mut Session, p: &Value, op: &str) -> Result<Value> {
                 }
                 if let Some(x) = f64_p(p, "outInfluence") {
                     k.out_influence = x.clamp(0.01, 1.0);
+                }
+                // the value handles of the curve leaving this keyframe (`outY`) and of the one
+                // arriving at it (`inY`, which lives on the keyframe before)
+                if let Some(y) = f64_p(p, "outY") {
+                    let i = prm.keyframes.iter().position(|k| k.time == at).ok_or_else(|| bad("keyframe", "no keyframe at that time"))?;
+                    set_curve_handle(&mut prm.keyframes, i, Some(y), None).ok_or_else(|| bad("keyframe", "no keyframe after it"))?;
+                }
+                if let Some(y) = f64_p(p, "inY") {
+                    let i = prm
+                        .keyframes
+                        .iter()
+                        .position(|k| k.time == at)
+                        .and_then(|i| i.checked_sub(1))
+                        .ok_or_else(|| bad("keyframe", "no keyframe before it"))?;
+                    set_curve_handle(&mut prm.keyframes, i, None, Some(y)).ok_or_else(|| bad("keyframe", "no keyframe after it"))?;
                 }
             }
             _ => {
@@ -4619,7 +4712,28 @@ pub(crate) fn json_to_param(template: &ParamValue, v: &Value) -> Option<ParamVal
         ParamValue::Curve(_) => {
             ParamValue::Curve(v.as_array()?.iter().filter_map(|p| Some([p.get(0)?.as_f64()? as f32, p.get(1)?.as_f64()? as f32])).collect())
         }
+        ParamValue::Gradient(_) => ParamValue::Gradient(gradient_from_json(v)?),
     })
+}
+
+/// `[[position, r, g, b, a], …]`: none (the two-colour ramp) or 2 to 32 stops, every number in
+/// 0..1; returned sorted by position. A single bad stop refuses the whole list.
+fn gradient_from_json(v: &Value) -> Option<Vec<[f32; 5]>> {
+    let list = v.as_array()?;
+    if !list.is_empty() && !(2..=cfa4_project::graphic::GRADIENT_STOPS_MAX).contains(&list.len()) {
+        return None;
+    }
+    let mut stops = Vec::with_capacity(list.len());
+    for item in list {
+        let item = item.as_array().filter(|a| a.len() == 5)?;
+        let mut stop = [0.0_f32; 5];
+        for (slot, n) in stop.iter_mut().zip(item) {
+            *slot = n.as_f64().filter(|n| (0.0..=1.0).contains(n))? as f32;
+        }
+        stops.push(stop);
+    }
+    stops.sort_by(|a, b| a[0].total_cmp(&b[0]));
+    Some(stops)
 }
 
 /// Encode the accepted parameter value in the JSON shape returned to command callers.
@@ -4632,6 +4746,7 @@ pub(crate) fn param_value_to_json(value: &ParamValue) -> Value {
         ParamValue::Choice(value) => json!(value),
         ParamValue::Text(value) => json!(value),
         ParamValue::Curve(value) => json!(value),
+        ParamValue::Gradient(value) => json!(value),
         ParamValue::Path(value) => crate::masks::path_to_json(value),
     }
 }
@@ -4739,6 +4854,7 @@ fn paste(s: &mut Session, insert: bool) -> Result<Value> {
             }
             placements.push((t.id, it));
         }
+        cfa4_project::remap_parents(placements.iter_mut().map(|(_, it)| it), &ids);
         // pasted credits pages form a credits group of their own
         cfa4_project::graphic_design::remap_copied_credits(placements.iter_mut().map(|(_, it)| it), &ids, || ctx.alloc());
         let end = placements.iter().map(|p| p.1.end()).max().unwrap_or(at);
@@ -4969,6 +5085,7 @@ pub(crate) fn param_value_json(v: &ParamValue) -> Value {
         ParamValue::Choice(i) => json!(i),
         ParamValue::Text(t) => json!(t),
         ParamValue::Curve(c) => json!(c),
+        ParamValue::Gradient(g) => json!(g),
         ParamValue::Path(_) => serde_json::to_value(v).unwrap_or_default(),
     }
 }
@@ -5250,6 +5367,10 @@ fn param_state_json(
                     "interpolation": interpolation_id(k.interp),
                     "inInfluence": k.in_influence,
                     "outInfluence": k.out_influence,
+                    "curve": match k.interp {
+                        cfa4_project::Interpolation::Curve { y1, y2 } => json!([f64::from(y1) / 1000.0, f64::from(y2) / 1000.0]),
+                        _ => Value::Null,
+                    },
                 })
             })
             .collect(),
@@ -5292,6 +5413,7 @@ fn param_info(p: &cfa4_project::ParamDef) -> Value {
         K::Angle => "angle",
         K::Text => "text",
         K::Curve { .. } => "curve",
+        K::Gradient => "gradient",
         K::Wheel => "wheel",
         K::Path => "path",
     };
@@ -5792,7 +5914,7 @@ pub fn inspect_sequence(s: &Session, id: ItemId, q: &cfa4_project::Sequence) -> 
             "label": t.label.map(|l| l.name()),
             "items": t.items.iter().map(|i| (i, json!({
                 "clip": i.id.0, "item": i.item.0, "name": i.name, "start": i.start.0, "duration": i.duration.0,
-                "startFrame": rate.frame_at(i.start), "durationFrames": rate.frame_at(i.duration), "sourceIn": i.source_in.0, "speed": i.speed, "reverse": i.reverse, "frameHold": i.frame_hold.map(|t| t.0),
+                "startFrame": rate.frame_at(i.start), "durationFrames": rate.frame_at(i.duration), "sourceIn": i.source_in.0, "speed": i.speed, "reverse": i.reverse, "maintainPitch": i.maintain_pitch, "frameHold": i.frame_hold.map(|t| t.0),
                 "end": i.end().0, "endFrame": rate.frame_at(i.end()), "sourceOut": i.source_out().0, "gainDb": i.gain_db, "audioStream": i.audio_stream,
                 "enabled": i.enabled, "link": i.link, "label": i.label.name(),
                 // the clip menu's Multi-Camera submenu: nested sequences, their switch and cameras

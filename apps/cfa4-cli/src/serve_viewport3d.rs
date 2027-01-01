@@ -6,8 +6,8 @@
 
 use cfa4_engine::Session;
 use cfa4_engine::viewport3d::{self, AdapterState};
-use cfa4_engine::viewport3d_geometry::{GeometryCache, scene_meshes};
-use cfa4_gpu::Viewport3d;
+use cfa4_engine::viewport3d_geometry::{GeometryCache, gizmo_frame, scene_meshes};
+use cfa4_gpu::{Orbit, Viewport3d};
 use serde_json::{Value, json};
 
 /// Whether the native viewport adapter is enabled for this process.
@@ -52,20 +52,41 @@ pub fn render(s: &mut Session, params: &Value) -> Result<(Value, Vec<u8>), Strin
     let width = params.get("width").and_then(Value::as_u64).unwrap_or(640) as u32;
     let height = params.get("height").and_then(Value::as_u64).unwrap_or(360) as u32;
     let time = params.get("time").and_then(Value::as_i64).map(cfa4_time::Tick).unwrap_or(s.project.scene3d.viewport.time);
+    // degrees; only the preview moves, the project's cameras stay
+    let orbit = params.get("orbit").and_then(Value::as_object).map(|o| {
+        let number = |key: &str, or: f64| o.get(key).and_then(Value::as_f64).unwrap_or(or);
+        Orbit { yaw: number("yaw", 0.0).to_radians(), pitch: number("pitch", 0.0).to_radians(), zoom: number("zoom", 1.0) }
+    });
+    // the nodes to highlight; a view setting, not stored in the project
+    let selection: Vec<String> = params
+        .get("selection")
+        .and_then(Value::as_array)
+        .map(|a| a.iter().take(64).filter_map(|v| v.as_str().map(str::to_string)).collect())
+        .unwrap_or_default();
     let mut evaluated = s.project.scene3d.evaluate(time);
     // the viewport's chosen camera draws; without a choice the first one does
     let chosen = s.project.scene3d.viewport.camera_uuid.as_deref();
     if let Some(i) = chosen.and_then(|u| evaluated.cameras.iter().position(|c| c.uuid == u)) {
         evaluated.cameras.swap(0, i);
     }
-    let drawn = ASSETS.with(|a| scene_meshes(s, &evaluated, time, &mut a.borrow_mut()));
+    let drawn = ASSETS.with(|a| scene_meshes(s, &evaluated, time, &mut a.borrow_mut(), &selection));
+    // one selected node gets a move gizmo
+    let gizmo_at = match selection.as_slice() {
+        [uuid] => gizmo_frame(&s.project.scene3d.nodes, uuid),
+        _ => None,
+    };
+    let mut gizmo = None;
     let pixels = GPU.with(|slot| {
         let mut gpu = slot.borrow_mut();
         if gpu.is_none() {
             *gpu = Some(Viewport3d::open()?);
         }
         match gpu.as_mut() {
-            Some(v) => v.draw(&evaluated, &drawn.meshes, width, height),
+            Some(v) => {
+                let pixels = v.draw(&evaluated, &drawn.meshes, &drawn.selected, orbit, width, height)?;
+                gizmo = gizmo_at.and_then(|(origin, axes)| v.gizmo(origin, axes, width, height));
+                Ok::<_, String>(pixels)
+            }
             None => Err("viewport GPU missing".into()),
         }
     })?;
@@ -76,6 +97,7 @@ pub fn render(s: &mut Session, params: &Value) -> Result<(Value, Vec<u8>), Strin
         "revision": s.project.scene3d.revision,
         "time": time.0,
         "preview": true,
+        "gizmo": gizmo.map(|g| json!({"origin": g.origin, "tips": g.tips, "step": g.step})),
         "warnings": drawn.warnings.iter().map(|(asset, code)| json!({"asset": asset, "code": code})).collect::<Vec<_>>(),
     });
     Ok((meta, pixels))

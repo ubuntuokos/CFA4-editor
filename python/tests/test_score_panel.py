@@ -256,3 +256,44 @@ def test_events_are_listed_edited_and_drawn_in_the_lane() -> None:
     ]
     panel.close()
     app.processEvents()
+
+
+def test_a_listed_plugin_and_its_preset_go_into_the_render() -> None:
+    from PySide6.QtWidgets import QApplication
+
+    from cfa4_qt.panels.score import ScorePanel
+
+    app = QApplication.instance() or QApplication([])
+    found = [{"format": "lv2", "path": "/usr/lib/lv2/mda.lv2", "id": "urn:piano", "name": "Piano"}]
+
+    class Plugins(_Engine):
+        asked: dict[str, Any] = {}
+
+        def execute(self, command: str, params: dict[str, Any], on_reply: Any = None, on_error: Any = None) -> None:
+            if command == "score.plugins":
+                on_reply({"plugins": found, "failed": []}, None)
+            elif command == "score.render":
+                self.asked = params
+            else:
+                super().execute(command, params, on_reply, on_error)
+
+    engine = Plugins()
+    panel = ScorePanel(engine)  # type: ignore[arg-type]
+    panel.show()
+    panel.set_sequence(SEQUENCE)
+    assert not panel.plugins.isVisible() and not panel.preset_button.isEnabled()
+    panel.plugins_button.click()
+    assert panel.plugins.isVisible() and panel.plugins.count() == 2 and panel.plugins_button.isEnabled()
+    panel.plugins.setCurrentIndex(1)
+    panel.plugins.activated.emit(1)
+    assert panel.preset_button.isEnabled() and not panel.program.isEnabled()
+    panel.preset = "/tmp/bright.ttl"
+    panel.render_to("/tmp/a.wav")
+    assert engine.asked == {"path": "/tmp/a.wav", "instrument": "/usr/lib/lv2/mda.lv2", "plugin": "urn:piano", "preset": "/tmp/bright.ttl"}
+    panel.plugins.activated.emit(panel.plugins.currentIndex())  # choosing again drops the preset
+    panel.plugins.setCurrentIndex(0)
+    panel.plugins.activated.emit(0)
+    panel.render_to("/tmp/b.wav")
+    assert engine.asked == {"path": "/tmp/b.wav"}
+    panel.close()
+    app.processEvents()

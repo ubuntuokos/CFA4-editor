@@ -14,6 +14,7 @@ fn rule(id: &str, severity: Severity, depends_on: &[&str]) -> Rule {
         severity,
         required_level: EvidenceLevel::Tested,
         source: "test".into(),
+        max_age_hours: None,
         manual: false,
         depends_on: depends_on.iter().map(|d| (*d).to_owned()).collect(),
     }
@@ -113,7 +114,7 @@ fn bad_rule_sets_are_refused() {
 #[test]
 fn the_builtin_rules_and_profiles_load() {
     let rules = RuleSet::builtin().unwrap();
-    assert_eq!(rules.len(), 38);
+    assert_eq!(rules.len(), 49);
     assert_eq!(rules.selected("full").unwrap().len(), rules.len());
     assert!(!rules.selected("static").unwrap().is_empty());
     assert!(rules.selected("nope").is_err());

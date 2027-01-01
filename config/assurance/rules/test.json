@@ -16,6 +16,14 @@
       "severity": "LOW",
       "required_level": "tested",
       "source": "ma nincs mérés: NOT_TESTED"
+    },
+    {
+      "id": "CAR-TEST-003",
+      "version": 1,
+      "title": "rögzített toolchain és zárfájlok, kétszeri build egyezik",
+      "severity": "MEDIUM",
+      "required_level": "tested",
+      "source": "terv 6.1: build reproducibility"
     }
   ]
 }

@@ -33,7 +33,10 @@ pub const GLITCH_INTERVALS: &[&str] = &["Infinite", "Periodic"];
 pub const PIXELATE_SHAPES: &[&str] = &["Square", "Hexagon", "Circle", "Diamond", "Triangle", "LED"];
 pub const ECHO_OPERATORS: &[&str] = &["Add", "Maximum", "Minimum", "Screen", "Composite In Back", "Composite In Front", "Blend"];
 /// Particles: how a particle is drawn (`cfa4_render` `vfx::stylize::particles`, in this order).
-pub const PARTICLE_SHAPES: &[&str] = &["Sprite", "Point"];
+pub const PARTICLE_SHAPES: &[&str] = &["Sprite", "Point", "Square", "Star"];
+/// Particles: where around the emitter position a particle is born (VFX-6.1).
+pub const PARTICLE_AREAS: &[&str] = &["Point", "Line", "Circle", "Box"];
+pub const PARTICLE_SOURCES: &[&str] = &["None", "Video 1", "Video 2", "Video 3", "Video 4"];
 pub const SIMPLE_BLEND: &[&str] = &["Normal", "Add", "Screen", "Multiply", "Overlay"];
 
 const LIGHT_TYPES: &[&str] = &["None", "Directional", "Omni", "Spotlight"];
@@ -566,6 +569,9 @@ pub(super) fn defs() -> Vec<EffectDef> {
             GENERATE,
             vec![
                 pt("emitter", "Emitter Position", f64::NAN, f64::NAN),
+                ch("area", "Emitter Shape", PARTICLE_AREAS, 0),
+                px("area_width", "Emitter Width", 100.0, 5000.0, 1000.0),
+                px("area_height", "Emitter Height", 100.0, 5000.0, 1000.0),
                 fs("rate", "Birth Rate", 40.0, (0.0, 500.0), (0.0, 200.0), "/s", 1),
                 fs("life", "Lifetime (seconds)", 2.0, (0.05, 10.0), (0.05, 5.0), "", 2),
                 ang("direction", "Direction", 0.0),
@@ -575,6 +581,9 @@ pub(super) fn defs() -> Vec<EffectDef> {
                 fs("gravity", "Gravity", 200.0, (-5000.0, 5000.0), (-1000.0, 1000.0), "", 0),
                 fs("wind", "Wind", 0.0, (-5000.0, 5000.0), (-1000.0, 1000.0), "", 0),
                 fs("drag", "Air Resistance", 0.0, (0.0, 20.0), (0.0, 5.0), "", 2),
+                px("turbulence", "Turbulence", 0.0, 500.0, 100.0),
+                fs("turbulence_speed", "Turbulence Speed", 1.0, (0.0, 100.0), (0.0, 10.0), "", 2),
+                fs("swirl", "Swirl", 0.0, (-3600.0, 3600.0), (-360.0, 360.0), "°", 0),
                 b("floor", "Collide with Floor", false),
                 pct("floor_height", "Floor Position", 90.0),
                 pct("bounce", "Bounciness", 50.0),
@@ -582,6 +591,8 @@ pub(super) fn defs() -> Vec<EffectDef> {
                 px("size", "Particle Size", 6.0, 200.0, 50.0),
                 fs("size_end", "Size at End of Life", 100.0, (0.0, 400.0), (0.0, 200.0), "%", 0),
                 ch("shape", "Shape", PARTICLE_SHAPES, 0),
+                ch("sprite_source", "Sprite Source", PARTICLE_SOURCES, 0),
+                fs("trail", "Trail Length (seconds)", 0.0, (0.0, 2.0), (0.0, 1.0), "", 2),
                 col("color", "Color", [1.0, 0.85, 0.4, 1.0]),
                 b("use_end_color", "Change Color Over Life", false),
                 col("color_end", "End Color", [1.0, 0.85, 0.4, 1.0]),
@@ -602,6 +613,7 @@ pub(super) fn defs() -> Vec<EffectDef> {
                 ch("direction", "Direction", &["Horizontal and Vertical", "Horizontal", "Vertical"], 0),
             ],
         ),
+        video("bilateral_blur", "Bilateral Blur", BLUR, vec![px("radius", "Radius", 0.0, 100.0, 30.0), pct("threshold", "Threshold", 10.0)]),
         video(
             "channel_mix",
             "Channel Mix",
@@ -1630,6 +1642,7 @@ pub(super) fn apply_badges(v: &mut [EffectDef]) {
                 | "fill"
                 | "channel_mix"
                 | "rounded_crop"
+                | "bilateral_blur"
                 | "minimax"
                 | "logo_cutout"
                 | "luma_key"
@@ -1653,7 +1666,7 @@ pub(super) fn apply_badges(v: &mut [EffectDef]) {
             Some("Legacy") => !matches!(id, "camera_blur"),
             _ if folder == "Obsolete" => false,
             // CFA4's own CPU-only effects get no badge
-            _ => !matches!(id, "clone" | "stroke" | "temporal_denoise" | "fill" | "minimax"),
+            _ => !matches!(id, "clone" | "stroke" | "temporal_denoise" | "fill" | "bilateral_blur" | "minimax"),
         };
         e.accelerated = accel;
         e.float32 = a32;

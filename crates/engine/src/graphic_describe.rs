@@ -23,6 +23,7 @@ fn type_name(v: &ParamValue) -> &'static str {
         ParamValue::Choice(_) => "choice",
         ParamValue::Text(_) => "text",
         ParamValue::Curve(_) => "curve",
+        ParamValue::Gradient(_) => "gradient",
         ParamValue::Path(_) => "path",
     }
 }

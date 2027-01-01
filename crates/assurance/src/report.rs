@@ -3,7 +3,9 @@
 
 use serde_json::{Value, json};
 
-use crate::{AssuranceError, Run, Status, sha256_hex};
+use chrono::{DateTime, TimeDelta, Utc};
+
+use crate::{AssuranceError, RuleSet, Run, Status, sha256_hex};
 
 pub const REPORT_SCHEMA: &str = "cfa4-assurance-report-v1";
 
@@ -39,4 +41,23 @@ pub fn verify(report: &Value) -> Result<(), AssuranceError> {
         Some(stored) if stored == sha256_hex(&cfa4_audit::canonical_bytes(&body)?) => Ok(()),
         _ => Err(AssuranceError::Report("the report does not match its SHA-256".into())),
     }
+}
+
+/// The results of a stored report whose `PASS` has expired at `now`, as `rule scope`. The report
+/// itself is not changed.
+pub fn expired(report: &Value, rules: &RuleSet, now: DateTime<Utc>) -> Vec<String> {
+    let started = report.pointer("/run/started_at").and_then(Value::as_str).and_then(|t| DateTime::parse_from_rfc3339(t).ok());
+    let results = report.pointer("/run/results").and_then(Value::as_array);
+    results
+        .into_iter()
+        .flatten()
+        .filter(|r| r.get("status").and_then(Value::as_str) == Some("PASS"))
+        .filter_map(|r| {
+            let id = r.get("rule_id").and_then(Value::as_str)?;
+            let limit = TimeDelta::try_hours(rules.get(id).ok()?.max_age_hours?.into())?;
+            // An unreadable start time cannot prove that the result is still young.
+            let old = started.is_none_or(|at| now.signed_duration_since(at) > limit);
+            old.then(|| format!("{id} {}", r.get("scope").and_then(Value::as_str).unwrap_or_default()))
+        })
+        .collect()
 }

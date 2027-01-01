@@ -51,6 +51,8 @@ class SearchType:
     fields: tuple[Field, ...] = ()
     retired_sql: str | None = "x.retired_at"
     scope_sql: str | None = None  # how an object without a production belongs to one (uses :production_id)
+    text_search: bool = True  # False: no search_vector, so a free text never matches this type (filters still work)
+    access_sql: str | None = None  # an extra visibility condition on top of the membership (uses :actor_ref)
 
     def field_map(self) -> dict[str, Field]:
         return {f.name: f for f in self.fields}
@@ -167,6 +169,40 @@ register_type(
     )
 )
 register_type(
+    SearchType(  # G2-16 section 5: the time entries; the detail is only for the person and the owner / producer (SEC-06)
+        name="time_entry",
+        from_sql=(
+            "backlot.time_entry x JOIN backlot.person tp ON tp.id = x.person_id JOIN backlot.time_category tc ON tc.id = x.category_id "
+            "JOIN backlot.timesheet ts ON ts.id = x.timesheet_id JOIN backlot.status s ON s.id = ts.status_id "
+            "LEFT JOIN backlot.task tk ON tk.id = x.task_id LEFT JOIN backlot.production_entity te ON te.id = tk.entity_id"
+        ),
+        production_sql="x.production_id",
+        title_sql="coalesce(tk.title, coalesce(tc.name, tc.code)) || ' · ' || x.minutes || ' min'",
+        code_sql=None,
+        status_sql="s.code",
+        path_sql="te.path::text",
+        snippet_sql="x.note",
+        text_columns=(),
+        default_order="x.work_date DESC, x.created_at",
+        fields=(
+            Field("production", "x.production_id", "uuid"),
+            Field("task", "x.task_id", "uuid"),
+            Field("entity", "tk.entity_id", "entity_ref", sortable=False),
+            Field("person", "x.person_id", "uuid"),
+            Field("category", "x.category_id", "uuid"),
+            Field("date", "x.work_date", "date"),
+            Field("minutes", "x.minutes", "int"),
+            Field("kind", "x.kind", "enum"),
+            _STATUS,
+        ),
+        text_search=False,
+        access_sql=(
+            "(tp.os_user_ref = :actor_ref OR EXISTS (SELECT 1 FROM backlot.production_member ap WHERE ap.production_id = x.production_id "
+            "AND ap.actor_kind = :actor_kind AND ap.actor_ref = :actor_ref AND ap.role IN ('owner', 'producer')))"
+        ),
+    )
+)
+register_type(
     SearchType(
         name="comment",
         from_sql="backlot.comment x",
@@ -237,5 +273,24 @@ register_type(
         default_order="x.planned_start ASC NULLS LAST, x.code",
         fields=(Field("code", "x.code", "text"), Field("title", "x.title", "text"), _STATUS, _CATEGORY, Field("planned_start", "x.planned_start", "date")),
         retired_sql="x.archived_at",
+    )
+)
+
+# Resource Planning (step 15, G2-15): the team. A resource is found as its person (the "person" type); a team belongs to a production or
+# to the organisation, and in M1 it is visible like the organisations (its name and code carry no personal data).
+register_type(
+    SearchType(
+        name="team",
+        from_sql="backlot.team x",
+        production_sql=None,
+        title_sql="x.name",
+        code_sql="x.code",
+        status_sql=None,
+        path_sql=None,
+        snippet_sql=None,
+        text_columns=("x.code", "x.name"),
+        default_order="x.name",
+        fields=(Field("code", "x.code", "text"), Field("name", "x.name", "text"), Field("kind", "x.kind", "enum")),
+        scope_sql="(x.production_id IS NULL OR x.production_id = :production_id)",
     )
 )

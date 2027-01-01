@@ -55,7 +55,7 @@ pub use export_renderer::{AdapterSelector, ExportRenderer, register_adapter_sele
 pub use lut::GpuLut;
 pub use mask::GpuMask;
 pub use objmask::GpuObjectMask;
-pub use viewport3d::Viewport3d;
+pub use viewport3d::{Gizmo, Orbit, Viewport3d};
 
 /// Output texture format: gamma-encoded RGBA8 (what egui expects of native textures); the resolve
 /// shader applies the sRGB encoding.

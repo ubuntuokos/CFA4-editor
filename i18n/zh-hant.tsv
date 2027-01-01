@@ -7090,6 +7090,21 @@ export.summary	Low	低
 	Manual setup. CFA4 runs none of these commands.	手動設定。CFA4 不會執行其中任何指令。
 	Install preview (not run)	安裝預覽（不會執行）
 	Undo preview (not run)	還原預覽（不會執行）
+	Ticked attributes are removed.	勾選的屬性會被移除。
+	Three-Way Color Corrector	三向色彩校正器
+	Tonal Range	色調範圍
+	Shadow Hue	陰影：色相
+	Shadow Balance	陰影：平衡
+	Shadow Level	陰影：位準
+	Shadow Softness	陰影：柔和度
+	Midtone Hue	中間調：色相
+	Midtone Balance	中間調：平衡
+	Midtone Level	中間調：位準
+	Highlight Hue	亮部：色相
+	Highlight Balance	亮部：平衡
+	Highlight Level	亮部：位準
+	Highlight Softness	亮部：柔和度
+	Maintain Audio Pitch	維持音訊音高
 	Humanoid profile	人形設定檔
 	Profile:	設定檔：
 	Technical animation check, not a medical or biomechanical assessment.	這是動畫技術檢查，並非醫學或生物力學評估。
@@ -7282,6 +7297,12 @@ export.summary	Low	低
 	Render Audio…	算繪音訊…
 	Export PDF…	匯出 PDF…
 	Instrument files	樂器檔案
+	Find Plugins	尋找外掛程式
+	Load Preset…	載入預設…
+	Looking for plugins…	正在尋找外掛程式…
+	No instrument plugin found.	找不到樂器外掛程式。
+	Choose a plugin…	選擇外掛程式…
+	Preset files	預設檔案
 	PDF saved: {path}	PDF 已儲存：{path}
 	Could not write the PDF file.	無法寫入 PDF 檔案。
 	Time (s)	時間（秒）
@@ -7599,3 +7620,131 @@ skills.install	Removed the skill {name} from {target}.	已從 {target} 移除技
 	The server asks for a key, which is not supported yet.	伺服器要求金鑰，目前尚不支援。
 	The server does not answer.	伺服器沒有回應。
 	{model} (runs in a cloud)	{model}（在雲端執行）
+	Smoothing	平滑
+	Taper in (px)	起筆漸細 (px)
+	Taper out (px)	收筆漸細 (px)
+	Pressure curve	壓力曲線
+	Symmetry centre X (%)	對稱中心 X (%)
+	Symmetry centre Y (%)	對稱中心 Y (%)
+	Mirror left to right	左右鏡像
+	Mirror top to bottom	上下鏡像
+	Symmetry	對稱
+	Radial copies	放射狀複本
+	Shift+drag draws a straight line.	按住 Shift 拖曳可畫直線。
+	3D View…	3D 檢視…
+	3D View	3D 檢視
+	Project camera	專案攝影機
+	Time (s):	時間（秒）：
+	Drag to rotate, scroll to zoom.	拖曳旋轉，捲動縮放。
+	No geometry to draw	沒有可繪製的幾何體
+	Shown without animation	顯示時不含動畫
+	The active animation is missing	缺少目前的動畫
+	Too large for the preview	對預覽而言過大
+# CFA4-VFX-001 E5c: particle sprite and trail (machine translation, not reviewed by a native speaker)
+	Sprite Source	精靈圖來源
+	Trail Length (seconds)	拖尾長度（秒）
+# CFA4-BUI-ADAPTATION-001 C1: colour picker (machine translation, not reviewed by a native speaker)
+	Hue and saturation	色相與飽和度
+	Before	之前
+	After	之後
+	The values are display (encoded) values.	這些值是顯示（編碼）值。
+	Hex value	十六進位值
+	Recent colors	最近使用的色彩
+	This file is already in the project.	此檔案已在專案中。
+	Some scene objects refer to a removed asset.	部分場景物件參照了已移除的素材。
+	Write Back Edits to Spreadsheet	將編輯寫回試算表
+	Write Back Edits to Spreadsheet…	將編輯寫回試算表…
+	Write Back Edits…	寫回編輯…
+	Put the text you edited on the pages back into the credits' table, row by row	把你在頁面上編輯的文字逐列寫回字幕表格
+	Also write the spreadsheet file (one that is not CSV gets a new CSV beside it)	同時寫入試算表檔案(非 CSV 檔案會在旁邊產生新的 CSV)
+	Your edits on the pages would change {n} rows of the credits' table. Untick what you do not want.	你在頁面上的編輯會變更字幕表格中的 {n} 列。取消勾選你不需要的內容。
+	None of your edits on the pages can be written back to the credits' table.	你在頁面上的編輯都無法寫回字幕表格。
+	These edited layers stay on the pages only, because their text is not one cell of the sheet: {names}	這些已編輯的圖層只保留在頁面上,因為它們的文字不是表格中的單一儲存格:{names}
+	Writing back…	正在寫回…
+	Written back: {n} rows changed.	已寫回:變更了 {n} 列。
+	Saved to {file}.	已儲存到 {file}。
+	Export Video…	匯出影片…
+	Make a video of the credits with the editor's export settings; no project is kept	用編輯器的匯出設定把字幕做成影片;不保留任何專案
+	Preparing the export…	正在準備匯出…
+	Gradient Stops	漸層色標
+	Gradient stops	漸層色標
+	Stop position	色標位置
+	Stop color	色標顏色
+	Add stop	新增色標
+	Remove stop	移除色標
+# CFA4-VFX-001 E9: Bilateral Blur effect (machine translation, not reviewed by a native speaker)
+	Bilateral Blur	雙邊模糊
+# CFA4-VFX-001 E6b: parenting and null object (machine translation, not reviewed by a native speaker)
+	Parent to Top Clip	以最上層剪輯為父級
+	Clear Parent	清除父級
+	Null Object	空物件
+	Set Parent	設定父級
+	New Null Object	新增空物件
+	Open in Editor	在編輯器中開啟
+	Place the credits in a new project in the CFA4 editor, with your edits	把字幕連同你的編輯放進 CFA4 編輯器的新專案
+	Opening in the editor…	正在編輯器中開啟…
+	Edit in CFA4 Credits…	在 CFA4 演職員表中編輯…
+	Opened in CFA4 Credits: {file}	已在 CFA4 演職員表中開啟:{file}
+	CFA4 Credits could not be started.	無法啟動 CFA4 演職員表。
+	Zoom to Fit	縮放至適合大小
+	Lock this curve against dragging	鎖定此曲線以防拖曳
+	Hide this curve	隱藏此曲線
+	Show the other open curves here	在此顯示其他已開啟的曲線
+	DVD regions	DVD區域
+	Tick the regions the disc may play in; all ticked plays everywhere	勾選光碟可以播放的區域；全部勾選表示任何地區都可播放
+	Link offset (µs)	連結偏移 (µs)
+	The file could not be read.	無法讀取該檔案。
+	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	每個未加密影像檔的每一幀都能完整解碼,尺寸與影像描述符一致,且為三個12位元分量(放映檢查,ISDCF-12)
+	Emitter Shape	發射器形狀
+	Emitter Width	發射器寬度
+	Emitter Height	發射器高度
+	Point	點
+	Turbulence	紊流
+	Turbulence Speed	紊流速度
+	Swirl	漩渦
+	Compatibility Report…	相容性報告…
+	Save Compatibility Report	儲存相容性報告
+	The report could not be saved: {error}	無法儲存報告：{error}
+	Dedicated	獨立
+	Integrated	內建
+	Display connected	已連接顯示器
+	Video memory	視訊記憶體
+	Compute capability	運算能力
+	Support level	支援層級
+	T0: detected only	T0：僅偵測到
+	T1: a driver starts on this device	T1：驅動程式可在此裝置上啟動
+	Driver version	驅動程式版本
+	Shader precision	著色器精度
+	Hardware encoding	硬體編碼
+	Backends	後端
+	JSON files (*.json)	JSON 檔案 (*.json)
+	GPU type	GPU 類型
+	needs an NVIDIA GPU on the proprietary driver	需要使用專有驅動程式的 NVIDIA GPU
+	needs another vendor's GPU	需要其他廠商的 GPU
+	needs a GPU with a VA-API driver	需要具備 VA-API 驅動程式的 GPU
+	Original status	原始狀態
+	Today	目前
+	Validity	有效性
+	Work without the network	不連網工作
+	New run…	新的執行…
+	Record judgement	記錄判定
+	Folder with the clones	含有複本的資料夾
+	Started	開始時間
+	The audit could not run: {reason}	稽核無法執行：{reason}
+	Expired	已過期
+	Judgement	判定
+	Evidence file	證據檔案
+	Runs	執行紀錄
+	Earlier audits	過往稽核
+	Audit	稽核
+	Workflows	工作流程清單
+	Workflow	工作流程
+	Current step	目前步驟
+	Attempt	嘗試
+	Depends on	相依於
+	Resources	資源
+	Checkpoint	檢查點
+	No workflows in this project.	此專案中沒有工作流程。
+	Read only: running workflows cannot be changed from here yet.	唯讀：目前尚無法在此變更執行中的工作流程。
+	Blur Background…	模糊背景…
+	Replace Background…	替換背景…

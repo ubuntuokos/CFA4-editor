@@ -683,6 +683,19 @@ fn is_zero_stream(stream: &usize) -> bool {
     *stream == 0
 }
 
+/// The most parents a clip may have above it ([`Sequence::parent_chain`]).
+pub const MAX_PARENT_DEPTH: usize = 32;
+
+/// Point the parents of copied clips at the copies (`ids`: original → copy). A parent that was not
+/// copied is kept, so a duplicate in the same sequence follows the same clip.
+pub fn remap_parents<'a>(items: impl Iterator<Item = &'a mut TrackItem>, ids: &std::collections::HashMap<ClipId, ClipId>) {
+    for it in items {
+        if let Some(copy) = it.parent.and_then(|p| ids.get(&p)) {
+            it.parent = Some(*copy);
+        }
+    }
+}
+
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct TrackItem {
     pub id: ClipId,
@@ -726,6 +739,10 @@ pub struct TrackItem {
     /// Video Options ▸ Time Interpolation: how frames are made when the clip's speed is changed.
     #[serde(default, skip_serializing_if = "TimeInterpolation::is_default")]
     pub time_interpolation: TimeInterpolation,
+    /// Speed/Duration ▸ Maintain Audio Pitch: at another speed the clip's audio is time-stretched
+    /// and keeps its pitch, instead of being resampled (varispeed) and sounding higher or lower.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub maintain_pitch: bool,
     /// Frame Hold Options ▸ Hold Filters: effects are evaluated at the held frame's time instead
     /// of animating through the hold.
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
@@ -748,6 +765,11 @@ pub struct TrackItem {
     /// keys other than CFA4's own), written back unchanged on export. Empty for CFA4's own work.
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     pub interchange: BTreeMap<String, serde_json::Value>,
+    /// The video clip of the same sequence whose Motion this clip inherits (Position, Scale,
+    /// Rotation; not Opacity). Follow it only through [`Sequence::parent_chain`], which ignores
+    /// a broken reference.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub parent: Option<ClipId>,
 }
 
 /// Time interpolation for speed-changed clips (Clip ▸ Video Options ▸ Time Interpolation).
@@ -1288,6 +1310,21 @@ impl Sequence {
         let tid = self.find_item(id)?.0;
         self.track_mut(tid)?.item_mut(id).map(|i| (tid, i))
     }
+    /// The clips `item` is parented to, nearest first. A missing parent ends the chain; a cycle,
+    /// or a chain deeper than [`MAX_PARENT_DEPTH`], is broken and gives no parent at all.
+    pub fn parent_chain(&self, item: &TrackItem) -> Vec<&TrackItem> {
+        let mut chain: Vec<&TrackItem> = Vec::new();
+        let mut next = item.parent;
+        while let Some(id) = next {
+            let Some(p) = self.video_tracks.iter().find_map(|t| t.item(id)) else { break };
+            if id == item.id || chain.len() >= MAX_PARENT_DEPTH || chain.iter().any(|c| c.id == id) {
+                return Vec::new();
+            }
+            chain.push(p);
+            next = p.parent;
+        }
+        chain
+    }
     pub fn frame_rate(&self) -> FrameRate {
         self.settings.frame_rate
     }
@@ -1521,7 +1558,7 @@ pub struct Project {
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     pub scores: BTreeMap<ItemId, std::sync::Arc<cfa4_midi::ScoreDocument>>,
     /// VFX node graphs (editing data only, no evaluator); absent when the project has none.
-    /// Schema v33 (CFA4-VFX-001, VFX-2).
+    /// Schema v35 (CFA4-VFX-001, VFX-2).
     #[serde(default, skip_serializing_if = "vfx_graph::VfxGraphs::is_empty")]
     pub vfx_graphs: vfx_graph::VfxGraphs,
 }
@@ -2006,11 +2043,13 @@ impl Project {
             essential: None,
             multicam,
             time_interpolation: TimeInterpolation::default(),
+            maintain_pitch: false,
             hold_filters: false,
             field_options: None,
             source_channels,
             audio_stream: 0,
             graphic: source_graphic.and_then(|sg| sg.meta.map(Box::new)),
+            parent: None,
         })
     }
 
@@ -2081,6 +2120,25 @@ impl Project {
             }
         }
         None
+    }
+
+    /// Unparent every clip whose parent is no longer a video clip of its sequence (it was deleted
+    /// or moved away). Sequences with nothing to fix are not touched.
+    pub fn drop_dangling_parents(&mut self) {
+        let mut lost = Vec::new();
+        for (id, item) in &self.items {
+            let ItemKind::Sequence(q) = &item.kind else { continue };
+            for it in q.all_tracks().flat_map(|t| t.items.iter()) {
+                if it.parent.is_some_and(|p| !q.video_tracks.iter().any(|t| t.item(p).is_some())) {
+                    lost.push((*id, it.id));
+                }
+            }
+        }
+        for (seq, clip) in lost {
+            if let Some((_, it)) = self.sequence_mut(seq).and_then(|q| q.find_item_mut(clip)) {
+                it.parent = None;
+            }
+        }
     }
 
     /// Size in pixels of what an item shows: a media clip's picture, a sequence's frame, an

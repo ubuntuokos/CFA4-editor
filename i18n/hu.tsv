@@ -7327,6 +7327,8 @@ gesture.error	{key} is required	{key} megadása kötelező
 	MCA / MGA Labels	MCA / MGA Címkék
 	MCA / MGA Labels…	MCA / MGA Címkék…
 	Labels:	Címkék:
+	Post-Export Command	Export utáni parancs
+	Set Post-Export Command	Export utáni parancs beállítása
 	HEVC 1080p Full HD	HEVC 1080p Full HD
 	HEVC 2160p 4K Ultra HD	HEVC 2160p 4K Ultra HD
 	AV1 1080p Full HD	AV1 1080p Full HD
@@ -7342,8 +7344,6 @@ gesture.error	{key} is required	{key} megadása kötelező
 	H.265 (HEVC) 1920×1080 in MP4 for Apple devices, VBR 1 pass, 10 Mbps target, AAC 320 kbps	H.265 (HEVC) 1920×1080 MP4-ben Apple-eszközökhöz, VBR, 1 menet, 10 Mbps cél, AAC 320 kbps
 	H.265 (HEVC) at the sequence's frame size and rate, constant quality (CRF 18), AAC 320 kbps	H.265 (HEVC) a sorozat képméretén és képsebességén, állandó minőség (CRF 18), AAC 320 kbps
 	AV1 at the sequence's frame size and rate, constant quality (CRF 24), AAC 320 kbps	AV1 a sorozat képméretén és képsebességén, állandó minőség (CRF 24), AAC 320 kbps
-	Post-Export Command	Export utáni parancs
-	Set Post-Export Command	Export utáni parancs beállítása
 	ST 2046-1 Safe Areas	ST 2046-1 Biztonsági területek
 	Safe Area Preset:	Biztonsági terület előbeállítása:
 	3-D Camera	3D kamera
@@ -7367,6 +7367,21 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Manual setup. CFA4 runs none of these commands.	Kézi beállítás. A CFA4 ezen parancsok egyikét sem futtatja.
 	Install preview (not run)	Telepítési előnézet (nem fut le)
 	Undo preview (not run)	Visszavonási előnézet (nem fut le)
+	Ticked attributes are removed.	A bejelölt attribútumok törlődnek.
+	Three-Way Color Corrector	Háromutas színkorrektor
+	Tonal Range	Tónustartomány
+	Shadow Hue	Árnyékok: Színárnyalat
+	Shadow Balance	Árnyékok: Egyensúly
+	Shadow Level	Árnyékok: Szint
+	Shadow Softness	Árnyékok: Lágyság
+	Midtone Hue	Középtónusok: Színárnyalat
+	Midtone Balance	Középtónusok: Egyensúly
+	Midtone Level	Középtónusok: Szint
+	Highlight Hue	Csúcsfények: Színárnyalat
+	Highlight Balance	Csúcsfények: Egyensúly
+	Highlight Level	Csúcsfények: Szint
+	Highlight Softness	Csúcsfények: Lágyság
+	Maintain Audio Pitch	Hangmagasság megtartása
 	Humanoid profile	Humanoid profil
 	Profile:	Profil:
 	Technical animation check, not a medical or biomechanical assessment.	Technikai animáció-ellenőrzés, nem orvosi vagy biomechanikai minősítés.
@@ -7559,6 +7574,12 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Render Audio…	Hang renderelése…
 	Export PDF…	Exportálás PDF-be…
 	Instrument files	Hangszerfájlok
+	Find Plugins	Bővítmények keresése
+	Load Preset…	Preset betöltése…
+	Looking for plugins…	Bővítmények keresése…
+	No instrument plugin found.	Nem található hangszerbővítmény.
+	Choose a plugin…	Válasszon bővítményt…
+	Preset files	Presetfájlok
 	PDF saved: {path}	PDF mentve: {path}
 	Could not write the PDF file.	A PDF-fájlt nem sikerült megírni.
 	Time (s)	Idő (mp)
@@ -7655,6 +7676,12 @@ gesture.error	{key} is required	{key} megadása kötelező
 	New screenplay	Új forgatókönyv
 	Revision {number}	{number}. mentett állapot
 	Series episode	Sorozatepizód
+	Short film	Rövidfilm
+	Series	Filmsorozat
+	Music video	Videoklip
+	Game story	Játéktörténet
+	Screenplay settings	Forgatókönyv beállításai
+	Settings…	Beállítások…
 	Some content cannot be carried over completely:	Néhány tartalom nem vihető át teljesen:
 	TV movie	Tévéfilm
 	The file is larger than 5 MiB.	A fájl nagyobb 5 MiB-nál.
@@ -7696,6 +7723,7 @@ gesture.error	{key} is required	{key} megadása kötelező
 	H.266/VVC decoding (VVdeC)	H.266/VVC dekódolás (VVdeC)
 	H.266/VVC decoding (separate process)	H.266/VVC dekódolás (külön folyamat)
 	The installed restricted codecs package ({extras}) does not match CFA4 ({base}). Update both together: {command}	A telepített korlátozott kodekcsomag ({extras}) nem egyezik a CFA4-gyel ({base}). Frissítse mindkettőt együtt: {command}
+	Sliced Render	Szeletelt renderelés
 	Narration script	Narrációs szöveg
 	Plan delivery	Előadás megtervezése
 	Phrase	Mondatrész
@@ -7751,8 +7779,26 @@ gesture.error	{key} is required	{key} megadása kötelező
 # Story & Screenplay studio of CFA4 AI modules: scenes (CFA4-CREATIVE-AI-WORKFLOW-001 B)
 	Time of day	Napszak
 	Move up	Feljebb
+	Scene card…	Jelenetkártya…
+	Scene card	Jelenetkártya
+	Scene function	A jelenet funkciója
+	Scene state	A jelenet állapota
+	Number scenes	Jelenetek számozása
 	Move down	Lejjebb
 	Show in text	Megjelenítés a szövegben
+	Inner traits	Belső tulajdonságok
+	Motivation	Motiváció
+	Goals	Célok
+	Conflicts	Konfliktusok
+	Character arc	Karakterív
+	Dialogue style	Dialógusstílus
+	Historical background	Történeti háttér
+	Environment	Környezet
+	Three-act structure	Háromfelvonásos szerkezet
+	Act I: Setup	I. felvonás: expozíció
+	Act II: Confrontation	II. felvonás: konfrontáció
+	Act III: Resolution	III. felvonás: megoldás
+	Not saved automatically: use Save to review what would be lost.	Nem történt automatikus mentés: a Mentés gombbal nézze át, mi veszne el.
 # CFA4-VFX-001 E5a: particle air resistance (machine translation, not reviewed by a native speaker)
 	Air Resistance	Légellenállás
 	Check narration	Narráció ellenőrzése
@@ -7929,3 +7975,166 @@ skills.install	Removed the skill {name} from {target}.	A(z) {name} skill eltávo
 	The server asks for a key, which is not supported yet.	A szerver kulcsot kér, ez még nem támogatott.
 	The server does not answer.	A szerver nem válaszol.
 	{model} (runs in a cloud)	{model} (felhőben fut)
+	Smoothing	Simítás
+	Taper in (px)	Vékonyítás az elején (px)
+	Taper out (px)	Vékonyítás a végén (px)
+	Pressure curve	Nyomásgörbe
+	Symmetry centre X (%)	Szimmetria középpontja X (%)
+	Symmetry centre Y (%)	Szimmetria középpontja Y (%)
+	Mirror left to right	Tükrözés balról jobbra
+	Mirror top to bottom	Tükrözés fentről lefelé
+	Symmetry	Szimmetria
+	Radial copies	Sugaras másolatok
+	Shift+drag draws a straight line.	Shift+húzás egyenes vonalat rajzol.
+	3D View…	3D nézet…
+	3D View	3D nézet
+	Project camera	Projektkamera
+	Time (s):	Idő (s):
+	Drag to rotate, scroll to zoom.	Húzással forgat, görgetéssel nagyít.
+	No geometry to draw	Nincs kirajzolható geometria
+	Shown without animation	Animáció nélkül látható
+	The active animation is missing	Az aktív animáció hiányzik
+	Too large for the preview	Túl nagy az előnézethez
+# CFA4-VFX-001 E5c: particle sprite and trail (machine translation, not reviewed by a native speaker)
+	Sprite Source	Sprite forrása
+	Trail Length (seconds)	Nyomvonal hossza (másodperc)
+# CFA4-BUI-ADAPTATION-001 C1: colour picker (machine translation, not reviewed by a native speaker)
+	Hue and saturation	Színárnyalat és telítettség
+	Before	Előtte
+	After	Utána
+	The values are display (encoded) values.	Az értékek megjelenítési (kódolt) értékek.
+	Hex value	Hexadecimális érték
+	Recent colors	Legutóbbi színek
+	Planning	Tervezés
+	Overloaded resources	Túlterhelt erőforrások
+	Utilization	Kihasználtság
+	{n} overloaded resources in the next {days} days	{n} túlterhelt erőforrás a következő {days} napban
+	Utilization: {p} % of the next {days} days	Kihasználtság: {p} % a következő {days} napra
+	Day	Nap
+	Week	Hét
+	Month	Hónap
+	Zoom:	Nagyítás:
+	Gantt	Gantt-diagram
+	Resources	Erőforrások
+	{n} tasks, {c} critical, {v} dependency violations	{n} feladat, ebből {c} kritikus, {v} függőségsértés
+	This file is already in the project.	Ez a fájl már a projektben van.
+	Some scene objects refer to a removed asset.	Egyes jelenetobjektumok eltávolított elemre hivatkoznak.
+	Write Back Edits to Spreadsheet	Módosítások visszaírása a táblázatba
+	Write Back Edits to Spreadsheet…	Módosítások visszaírása a táblázatba…
+	Write Back Edits…	Módosítások visszaírása…
+	Put the text you edited on the pages back into the credits' table, row by row	Az oldalakon átírt szöveget soronként visszaírja a stáblista táblázatába
+	Also write the spreadsheet file (one that is not CSV gets a new CSV beside it)	A táblázatfájlba is (a nem CSV fájl mellé új CSV készül)
+	Your edits on the pages would change {n} rows of the credits' table. Untick what you do not want.	Az oldalakon tett módosításaid a stáblista táblázatának {n} sorát változtatnák meg. Vedd ki a pipát abból, amit nem kérsz.
+	None of your edits on the pages can be written back to the credits' table.	Az oldalakon tett módosításaid közül egyik sem írható vissza a stáblista táblázatába.
+	These edited layers stay on the pages only, because their text is not one cell of the sheet: {names}	Ezek a módosított rétegek csak az oldalakon maradnak, mert a szövegük nem a táblázat egyetlen cellája: {names}
+	Writing back…	Visszaírás…
+	Written back: {n} rows changed.	Visszaírva: {n} sor változott.
+	Saved to {file}.	Mentve ide: {file}.
+	Export Video…	Videó exportálása…
+	Make a video of the credits with the editor's export settings; no project is kept	Videót készít a stáblistából a szerkesztő exportbeállításaival; projekt nem marad meg
+	Preparing the export…	Az exportálás előkészítése…
+	Gradient Stops	Színátmenet megállói
+	Gradient stops	Színátmenet megállói
+	Stop position	Megálló helye
+	Stop color	Megálló színe
+	Add stop	Megálló hozzáadása
+	Remove stop	Megálló törlése
+# CFA4-VFX-001 E9: Bilateral Blur effect (machine translation, not reviewed by a native speaker)
+	Bilateral Blur	Bilaterális elmosás
+# CFA4-VFX-001 E6b: parenting and null object (machine translation, not reviewed by a native speaker)
+	Parent to Top Clip	A legfelső klip legyen a szülő
+	Clear Parent	Szülő törlése
+	Null Object	Üres objektum
+	Set Parent	Szülő beállítása
+	New Null Object	Új üres objektum
+	Open in Editor	Megnyitás a szerkesztőben
+	Place the credits in a new project in the CFA4 editor, with your edits	A stáblistát a módosításaiddal együtt új projektbe helyezi a CFA4 szerkesztőben
+	Opening in the editor…	Megnyitás a szerkesztőben…
+	Edit in CFA4 Credits…	Szerkesztés a CFA4 stáblistában…
+	Opened in CFA4 Credits: {file}	Megnyitva a CFA4 stáblistában: {file}
+	CFA4 Credits could not be started.	A CFA4 stáblista nem indítható el.
+	Zoom to Fit	Nézethez igazítás
+	Lock this curve against dragging	Görbe zárolása húzás ellen
+	Hide this curve	Görbe elrejtése
+	Show the other open curves here	A többi megnyitott görbe megjelenítése itt
+	DVD regions	DVD-régiók
+	Tick the regions the disc may play in; all ticked plays everywhere	Jelölje be azokat a régiókat, ahol a lemez lejátszható; mind bejelölve mindenhol lejátszható
+	Link offset (µs)	Kapcsolati eltolás (µs)
+	The file could not be read.	A fájl nem olvasható.
+	Task:	Feladat:
+	(no task)	(nincs feladat)
+	No timer running.	Nem fut stopper.
+	Running: {t}	Fut: {t}
+	The timer is more than {h} hours old: discard it and add the entry by hand.	A stopper {h} óránál régebbi: vesd el, és vidd fel kézzel a bejegyzést.
+	Submit timesheet	Időlap beküldése
+	Date	Dátum
+	Minutes	Perc
+	Category	Kategória
+	Add entry	Bejegyzés hozzáadása
+	Timesheet	Időlap
+	Time report	Időriport
+	Group by:	Csoportosítás:
+	Entries	Bejegyzések
+	Week of {d}	{d} hete
+	Total: {m} min	Összesen: {m} perc
+	Status: {s}	Állapot: {s}
+	This time entry cannot be saved as it is.	Ez az időbejegyzés így nem menthető.
+	The time is shorter than half a minute.	Az idő rövidebb fél percnél.
+	This overlaps another entry of yours.	Ez átfedi egy másik bejegyzésedet.
+	A timer is already running.	Már fut egy stopper.
+	The timer is too old to stop; discard it and add the entry by hand.	A stopper túl régi a leállításhoz: vesd el, és vidd fel kézzel a bejegyzést.
+	No timer is running.	Nem fut stopper.
+	The timesheet is submitted or approved and cannot be changed.	Az időlap be van küldve vagy jóvá van hagyva, nem módosítható.
+	This task is retired.	Ez a feladat ki van vezetve.
+	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	Minden titkosítatlan képfájl minden képkockája hiánytalanul dekódolható, a képleíró méretére és három 12 bites komponenssel (lejátszás-ellenőrzés, ISDCF-12)
+	Emitter Shape	Kibocsátó alakja
+	Emitter Width	Kibocsátó szélessége
+	Emitter Height	Kibocsátó magassága
+	Turbulence	Turbulencia
+	Turbulence Speed	Turbulencia sebessége
+	Swirl	Örvény
+	Compatibility Report…	Kompatibilitási jelentés…
+	Save Compatibility Report	Kompatibilitási jelentés mentése
+	The report could not be saved: {error}	A jelentés nem menthető: {error}
+	Dedicated	Dedikált
+	Integrated	Integrált
+	Display connected	Kijelző csatlakoztatva
+	Video memory	Videomemória
+	Compute capability	Számítási képesség
+	Support level	Támogatási szint
+	T0: detected only	T0: csak felismerve
+	T1: a driver starts on this device	T1: egy illesztőprogram elindul ezen az eszközön
+	Driver version	Illesztőprogram verziója
+	Shader precision	Shader-pontosság
+	Hardware encoding	Hardveres kódolás
+	Backends	Háttérrendszerek
+	JSON files (*.json)	JSON-fájlok (*.json)
+	GPU type	GPU típusa
+	needs an NVIDIA GPU on the proprietary driver	NVIDIA GPU kell a gyártói illesztőprogrammal
+	needs another vendor's GPU	másik gyártó GPU-ja kell
+	needs a GPU with a VA-API driver	VA-API-illesztőprogrammal rendelkező GPU kell
+	Original status	Eredeti állapot
+	Today	Ma
+	Validity	Érvényesség
+	Work without the network	Munka hálózat nélkül
+	New run…	Új futás…
+	Record judgement	Ítélet rögzítése
+	Folder with the clones	Mappa a klónokkal
+	Started	Elindítva
+	The audit could not run: {reason}	Az audit nem futott le: {reason}
+	Expired	Lejárt
+	Judgement	Ítélet
+	Evidence file	Bizonyítékfájl
+	Runs	Futások
+	Earlier audits	Korábbi auditok
+	Audit	Ellenőrzés
+	Workflows	Munkafolyamatok
+	Workflow	Munkafolyamat
+	Current step	Aktuális lépés
+	Attempt	Kísérlet
+	Depends on	Ettől függ
+	Checkpoint	Ellenőrzőpont
+	No workflows in this project.	Ebben a projektben nincs munkafolyamat.
+	Read only: running workflows cannot be changed from here yet.	Csak olvasható: a futó munkafolyamatok innen még nem módosíthatók.
+	Blur Background…	Háttér elmosása…
+	Replace Background…	Háttér cseréje…

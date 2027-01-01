@@ -7099,6 +7099,21 @@
 	Manual setup. CFA4 runs none of these commands.	Penyiapan manual. CFA4 tidak menjalankan perintah apa pun di sini.
 	Install preview (not run)	Pratinjau pemasangan (tidak dijalankan)
 	Undo preview (not run)	Pratinjau pembatalan (tidak dijalankan)
+	Ticked attributes are removed.	Atribut yang dicentang akan dihapus.
+	Three-Way Color Corrector	Korektor Warna Tiga Arah
+	Tonal Range	Rentang Tonal
+	Shadow Hue	Bayangan: Hue
+	Shadow Balance	Bayangan: Keseimbangan
+	Shadow Level	Bayangan: Level
+	Shadow Softness	Bayangan: Kelembutan
+	Midtone Hue	Nada Tengah: Hue
+	Midtone Balance	Nada Tengah: Keseimbangan
+	Midtone Level	Nada Tengah: Level
+	Highlight Hue	Sorotan: Hue
+	Highlight Balance	Sorotan: Keseimbangan
+	Highlight Level	Sorotan: Level
+	Highlight Softness	Sorotan: Kelembutan
+	Maintain Audio Pitch	Pertahankan Nada Audio
 	Humanoid profile	Profil humanoid
 	Profile:	Profil:
 	Technical animation check, not a medical or biomechanical assessment.	Pemeriksaan teknis animasi, bukan penilaian medis atau biomekanis.
@@ -7291,6 +7306,12 @@
 	Render Audio…	Render audio…
 	Export PDF…	Ekspor PDF…
 	Instrument files	Berkas instrumen
+	Find Plugins	Cari plugin
+	Load Preset…	Muat preset…
+	Looking for plugins…	Mencari plugin…
+	No instrument plugin found.	Plugin instrumen tidak ditemukan.
+	Choose a plugin…	Pilih plugin…
+	Preset files	Berkas preset
 	PDF saved: {path}	PDF disimpan: {path}
 	Could not write the PDF file.	Berkas PDF tidak dapat ditulis.
 	Time (s)	Waktu (dtk)
@@ -7608,3 +7629,131 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} dihapus dari
 	The server asks for a key, which is not supported yet.	Server meminta kunci, yang belum didukung.
 	The server does not answer.	Server tidak menjawab.
 	{model} (runs in a cloud)	{model} (berjalan di cloud)
+	Smoothing	Penghalusan
+	Taper in (px)	Penirisan awal (px)
+	Taper out (px)	Penirisan akhir (px)
+	Pressure curve	Kurva tekanan
+	Symmetry centre X (%)	Pusat simetri X (%)
+	Symmetry centre Y (%)	Pusat simetri Y (%)
+	Mirror left to right	Cerminkan kiri ke kanan
+	Mirror top to bottom	Cerminkan atas ke bawah
+	Symmetry	Simetri
+	Radial copies	Salinan radial
+	Shift+drag draws a straight line.	Shift+seret menggambar garis lurus.
+	3D View…	Tampilan 3D…
+	3D View	Tampilan 3D
+	Project camera	Kamera proyek
+	Time (s):	Waktu (d):
+	Drag to rotate, scroll to zoom.	Seret untuk memutar, gulir untuk memperbesar.
+	No geometry to draw	Tidak ada geometri untuk digambar
+	Shown without animation	Ditampilkan tanpa animasi
+	The active animation is missing	Animasi aktif tidak ditemukan
+	Too large for the preview	Terlalu besar untuk pratinjau
+# CFA4-VFX-001 E5c: particle sprite and trail (machine translation, not reviewed by a native speaker)
+	Sprite Source	Sumber sprite
+	Trail Length (seconds)	Panjang jejak (detik)
+# CFA4-BUI-ADAPTATION-001 C1: colour picker (machine translation, not reviewed by a native speaker)
+	Hue and saturation	Rona dan saturasi
+	Before	Sebelum
+	After	Sesudah
+	The values are display (encoded) values.	Nilai-nilai ini adalah nilai tampilan (terenkode).
+	Hex value	Nilai heksa
+	Recent colors	Warna terbaru
+	This file is already in the project.	Berkas ini sudah ada di proyek.
+	Some scene objects refer to a removed asset.	Beberapa objek adegan merujuk ke aset yang sudah dihapus.
+	Write Back Edits to Spreadsheet	Tulis balik suntingan ke lembar kerja
+	Write Back Edits to Spreadsheet…	Tulis balik suntingan ke lembar kerja…
+	Write Back Edits…	Tulis balik suntingan…
+	Put the text you edited on the pages back into the credits' table, row by row	Mengembalikan teks yang Anda sunting di halaman ke tabel kredit, baris demi baris
+	Also write the spreadsheet file (one that is not CSV gets a new CSV beside it)	Tulis juga ke berkas lembar kerja (berkas yang bukan CSV mendapat CSV baru di sampingnya)
+	Your edits on the pages would change {n} rows of the credits' table. Untick what you do not want.	Suntingan Anda di halaman akan mengubah {n} baris tabel kredit. Hapus centang yang tidak Anda inginkan.
+	None of your edits on the pages can be written back to the credits' table.	Tidak ada suntingan Anda di halaman yang bisa ditulis balik ke tabel kredit.
+	These edited layers stay on the pages only, because their text is not one cell of the sheet: {names}	Lapisan yang disunting ini tetap hanya di halaman, karena teksnya bukan satu sel lembar: {names}
+	Writing back…	Menulis balik…
+	Written back: {n} rows changed.	Ditulis balik: {n} baris berubah.
+	Saved to {file}.	Disimpan ke {file}.
+	Export Video…	Ekspor video…
+	Make a video of the credits with the editor's export settings; no project is kept	Membuat video dari kredit dengan pengaturan ekspor editor; tidak ada proyek yang disimpan
+	Preparing the export…	Menyiapkan ekspor…
+	Gradient Stops	Perhentian gradien
+	Gradient stops	Perhentian gradien
+	Stop position	Posisi perhentian
+	Stop color	Warna perhentian
+	Add stop	Tambah perhentian
+	Remove stop	Hapus perhentian
+# CFA4-VFX-001 E9: Bilateral Blur effect (machine translation, not reviewed by a native speaker)
+	Bilateral Blur	Blur bilateral
+# CFA4-VFX-001 E6b: parenting and null object (machine translation, not reviewed by a native speaker)
+	Parent to Top Clip	Jadikan klip teratas induk
+	Clear Parent	Hapus induk
+	Null Object	Objek kosong
+	Set Parent	Atur induk
+	New Null Object	Objek kosong baru
+	Open in Editor	Buka di editor
+	Place the credits in a new project in the CFA4 editor, with your edits	Menempatkan kredit di proyek baru di editor CFA4, dengan suntingan Anda
+	Opening in the editor…	Membuka di editor…
+	Edit in CFA4 Credits…	Sunting di CFA4 Kredit…
+	Opened in CFA4 Credits: {file}	Dibuka di CFA4 Kredit: {file}
+	CFA4 Credits could not be started.	CFA4 Kredit tidak dapat dijalankan.
+	Zoom to Fit	Paskan ke tampilan
+	Lock this curve against dragging	Kunci kurva ini dari seretan
+	Hide this curve	Sembunyikan kurva ini
+	Show the other open curves here	Tampilkan kurva lain yang terbuka di sini
+	DVD regions	Wilayah DVD
+	Tick the regions the disc may play in; all ticked plays everywhere	Centang wilayah tempat cakram boleh diputar; semua tercentang berarti di mana saja
+	Link offset (µs)	Offset tautan (µs)
+	The file could not be read.	Berkas tidak dapat dibaca.
+	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	Setiap bingkai dari setiap berkas gambar yang tidak dienkripsi didekode sepenuhnya, ke ukuran deskriptor gambar dan tiga komponen 12-bit (pemeriksaan pemutaran, ISDCF-12)
+	Emitter Shape	Bentuk emitor
+	Emitter Width	Lebar emitor
+	Emitter Height	Tinggi emitor
+	Point	Titik
+	Turbulence	Turbulensi
+	Turbulence Speed	Kecepatan turbulensi
+	Swirl	Pusaran
+	Compatibility Report…	Laporan Kompatibilitas…
+	Save Compatibility Report	Simpan Laporan Kompatibilitas
+	The report could not be saved: {error}	Laporan tidak dapat disimpan: {error}
+	Dedicated	Diskret
+	Integrated	Terintegrasi
+	Display connected	Layar terhubung
+	Video memory	Memori video
+	Compute capability	Kemampuan komputasi
+	Support level	Tingkat dukungan
+	T0: detected only	T0: hanya terdeteksi
+	T1: a driver starts on this device	T1: driver dapat dimulai pada perangkat ini
+	Driver version	Versi driver
+	Shader precision	Presisi shader
+	Hardware encoding	Pengodean perangkat keras
+	Backends	Backend
+	JSON files (*.json)	Berkas JSON (*.json)
+	GPU type	Jenis GPU
+	needs an NVIDIA GPU on the proprietary driver	memerlukan GPU NVIDIA dengan driver propietari
+	needs another vendor's GPU	memerlukan GPU dari vendor lain
+	needs a GPU with a VA-API driver	memerlukan GPU dengan driver VA-API
+	Original status	Status asli
+	Today	Hari ini
+	Validity	Keabsahan
+	Work without the network	Bekerja tanpa jaringan
+	New run…	Proses baru…
+	Record judgement	Catat penilaian
+	Folder with the clones	Folder berisi klona
+	Started	Dimulai
+	The audit could not run: {reason}	Audit tidak dapat dijalankan: {reason}
+	Expired	Kedaluwarsa
+	Judgement	Penilaian
+	Evidence file	Berkas bukti
+	Runs	Proses
+	Earlier audits	Audit sebelumnya
+	Audit	Pemeriksaan
+	Workflows	Alur kerja
+	Workflow	Alur proses
+	Current step	Langkah saat ini
+	Attempt	Percobaan
+	Depends on	Bergantung pada
+	Resources	Sumber daya
+	Checkpoint	Titik periksa
+	No workflows in this project.	Tidak ada alur kerja dalam proyek ini.
+	Read only: running workflows cannot be changed from here yet.	Hanya baca: alur kerja yang berjalan belum dapat diubah dari sini.
+	Blur Background…	Buramkan latar belakang…
+	Replace Background…	Ganti latar belakang…

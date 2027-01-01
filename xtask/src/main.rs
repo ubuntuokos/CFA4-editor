@@ -35,6 +35,7 @@ const LAYERS: &[(&str, u8)] = &[
     ("testkit", 0),
     ("time", 0),
     ("geom", 0),
+    ("brush", 1),
     ("color", 0),
     ("bitstream", 0),
     ("isobmff", 0),
@@ -364,6 +365,7 @@ fn workspace_crates(md: &Value) -> Vec<(String, Vec<String>)> {
                         | "cfa4-spatial-model"
                         | "cfa4-spatial"
                         | "cfa4-recon"
+                        | "cfa4-pmem"
                         | "cfa4-ai-protocol"
                 )
             )
@@ -621,6 +623,7 @@ fn ci() -> Result<(), String> {
         "warnings",
     ]))?;
     run(Command::new(cargo).args(["test", "-p", "cfa4-store", "--release", "--features", "assurance", "--lib", "assurance"]))?;
+    run(Command::new(cargo).args(["test", "-p", "cfa4-assurance", "--release", "--features", "github"]))?;
     // Full optimized release tests (including FFmpeg oracles) run in the dedicated CI job.
     layers()?;
     assets()?;

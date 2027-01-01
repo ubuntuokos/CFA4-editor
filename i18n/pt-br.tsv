@@ -7101,6 +7101,21 @@
 	Manual setup. CFA4 runs none of these commands.	Configuração manual. O CFA4 não executa nenhum destes comandos.
 	Install preview (not run)	Prévia da instalação (não executada)
 	Undo preview (not run)	Prévia da reversão (não executada)
+	Ticked attributes are removed.	Os atributos marcados são removidos.
+	Three-Way Color Corrector	Corretor de cores de três vias
+	Tonal Range	Faixa tonal
+	Shadow Hue	Sombras: Matiz
+	Shadow Balance	Sombras: Balanço
+	Shadow Level	Sombras: Nível
+	Shadow Softness	Sombras: Suavidade
+	Midtone Hue	Meios-tons: Matiz
+	Midtone Balance	Meios-tons: Balanço
+	Midtone Level	Meios-tons: Nível
+	Highlight Hue	Realces: Matiz
+	Highlight Balance	Realces: Balanço
+	Highlight Level	Realces: Nível
+	Highlight Softness	Realces: Suavidade
+	Maintain Audio Pitch	Manter o tom do áudio
 	Humanoid profile	Perfil humanoide
 	Profile:	Perfil:
 	Technical animation check, not a medical or biomechanical assessment.	Verificação técnica da animação, não uma avaliação médica ou biomecânica.
@@ -7293,6 +7308,12 @@
 	Render Audio…	Renderizar áudio…
 	Export PDF…	Exportar PDF…
 	Instrument files	Arquivos de instrumento
+	Find Plugins	Procurar plugins
+	Load Preset…	Carregar predefinição…
+	Looking for plugins…	Procurando plugins…
+	No instrument plugin found.	Nenhum plugin de instrumento encontrado.
+	Choose a plugin…	Escolha um plugin…
+	Preset files	Arquivos de predefinição
 	PDF saved: {path}	PDF salvo: {path}
 	Could not write the PDF file.	Não foi possível gravar o arquivo PDF.
 	Time (s)	Tempo (s)
@@ -7610,3 +7631,131 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} removida de 
 	The server asks for a key, which is not supported yet.	O servidor pede uma chave, o que ainda não é compatível.
 	The server does not answer.	O servidor não responde.
 	{model} (runs in a cloud)	{model} (executado em nuvem)
+	Smoothing	Suavização
+	Taper in (px)	Afinamento inicial (px)
+	Taper out (px)	Afinamento final (px)
+	Pressure curve	Curva de pressão
+	Symmetry centre X (%)	Centro de simetria X (%)
+	Symmetry centre Y (%)	Centro de simetria Y (%)
+	Mirror left to right	Espelhar da esquerda para a direita
+	Mirror top to bottom	Espelhar de cima para baixo
+	Symmetry	Simetria
+	Radial copies	Cópias radiais
+	Shift+drag draws a straight line.	Shift+arrastar desenha uma linha reta.
+	3D View…	Vista 3D…
+	3D View	Vista 3D
+	Project camera	Câmera do projeto
+	Time (s):	Tempo (s):
+	Drag to rotate, scroll to zoom.	Arraste para girar, role para ampliar.
+	No geometry to draw	Nenhuma geometria para desenhar
+	Shown without animation	Exibido sem animação
+	The active animation is missing	A animação ativa está ausente
+	Too large for the preview	Grande demais para a prévia
+# CFA4-VFX-001 E5c: particle sprite and trail (machine translation, not reviewed by a native speaker)
+	Sprite Source	Fonte do sprite
+	Trail Length (seconds)	Comprimento do rastro (segundos)
+# CFA4-BUI-ADAPTATION-001 C1: colour picker (machine translation, not reviewed by a native speaker)
+	Hue and saturation	Matiz e saturação
+	Before	Antes
+	After	Depois
+	The values are display (encoded) values.	Os valores são de exibição (codificados).
+	Hex value	Valor hexadecimal
+	Recent colors	Cores recentes
+	This file is already in the project.	Este arquivo já está no projeto.
+	Some scene objects refer to a removed asset.	Alguns objetos da cena apontam para um recurso removido.
+	Write Back Edits to Spreadsheet	Gravar as edições de volta na planilha
+	Write Back Edits to Spreadsheet…	Gravar as edições de volta na planilha…
+	Write Back Edits…	Gravar as edições de volta…
+	Put the text you edited on the pages back into the credits' table, row by row	Leva o texto que você editou nas páginas de volta à tabela dos créditos, linha por linha
+	Also write the spreadsheet file (one that is not CSV gets a new CSV beside it)	Gravar também o arquivo da planilha (um arquivo que não é CSV ganha um novo CSV ao lado)
+	Your edits on the pages would change {n} rows of the credits' table. Untick what you do not want.	Suas edições nas páginas mudariam {n} linhas da tabela dos créditos. Desmarque o que não quiser.
+	None of your edits on the pages can be written back to the credits' table.	Nenhuma das suas edições nas páginas pode ser gravada de volta na tabela dos créditos.
+	These edited layers stay on the pages only, because their text is not one cell of the sheet: {names}	Estas camadas editadas ficam só nas páginas, porque o texto delas não é uma única célula da planilha: {names}
+	Writing back…	Gravando de volta…
+	Written back: {n} rows changed.	Gravado de volta: {n} linhas alteradas.
+	Saved to {file}.	Salvo em {file}.
+	Export Video…	Exportar vídeo…
+	Make a video of the credits with the editor's export settings; no project is kept	Cria um vídeo dos créditos com as configurações de exportação do editor; nenhum projeto é mantido
+	Preparing the export…	Preparando a exportação…
+	Gradient Stops	Paradas do degradê
+	Gradient stops	Paradas do degradê
+	Stop position	Posição da parada
+	Stop color	Cor da parada
+	Add stop	Adicionar parada
+	Remove stop	Remover parada
+# CFA4-VFX-001 E9: Bilateral Blur effect (machine translation, not reviewed by a native speaker)
+	Bilateral Blur	Desfoque bilateral
+# CFA4-VFX-001 E6b: parenting and null object (machine translation, not reviewed by a native speaker)
+	Parent to Top Clip	Vincular ao clipe superior
+	Clear Parent	Remover pai
+	Null Object	Objeto nulo
+	Set Parent	Definir pai
+	New Null Object	Novo objeto nulo
+	Open in Editor	Abrir no editor
+	Place the credits in a new project in the CFA4 editor, with your edits	Coloca os créditos em um novo projeto no editor do CFA4, com suas edições
+	Opening in the editor…	Abrindo no editor…
+	Edit in CFA4 Credits…	Editar no CFA4 Créditos…
+	Opened in CFA4 Credits: {file}	Aberto no CFA4 Créditos: {file}
+	CFA4 Credits could not be started.	Não foi possível iniciar o CFA4 Créditos.
+	Zoom to Fit	Ajustar à visualização
+	Lock this curve against dragging	Bloquear esta curva contra arrasto
+	Hide this curve	Ocultar esta curva
+	Show the other open curves here	Mostrar aqui as outras curvas abertas
+	DVD regions	Regiões do DVD
+	Tick the regions the disc may play in; all ticked plays everywhere	Marque as regiões em que o disco pode ser reproduzido; todas marcadas significa em qualquer lugar
+	Link offset (µs)	Deslocamento do link (µs)
+	The file could not be read.	Não foi possível ler o arquivo.
+	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	Cada quadro de cada arquivo de imagem não cifrado é decodificado por completo, no tamanho do descritor de imagem e com três componentes de 12 bits (verificação de reprodução, ISDCF-12)
+	Emitter Shape	Forma do emissor
+	Emitter Width	Largura do emissor
+	Emitter Height	Altura do emissor
+	Point	Ponto
+	Turbulence	Turbulência
+	Turbulence Speed	Velocidade da turbulência
+	Swirl	Redemoinho
+	Compatibility Report…	Relatório de compatibilidade…
+	Save Compatibility Report	Salvar relatório de compatibilidade
+	The report could not be saved: {error}	Não foi possível salvar o relatório: {error}
+	Dedicated	Dedicada
+	Integrated	Integrada
+	Display connected	Tela conectada
+	Video memory	Memória de vídeo
+	Compute capability	Capacidade de computação
+	Support level	Nível de suporte
+	T0: detected only	T0: apenas detectado
+	T1: a driver starts on this device	T1: um driver inicia neste dispositivo
+	Driver version	Versão do driver
+	Shader precision	Precisão de shader
+	Hardware encoding	Codificação por hardware
+	Backends	Back-ends
+	JSON files (*.json)	Arquivos JSON (*.json)
+	GPU type	Tipo de GPU
+	needs an NVIDIA GPU on the proprietary driver	requer uma GPU NVIDIA com o driver proprietário
+	needs another vendor's GPU	requer uma GPU de outro fabricante
+	needs a GPU with a VA-API driver	requer uma GPU com driver VA-API
+	Original status	Status original
+	Today	Hoje
+	Validity	Validade
+	Work without the network	Trabalhar sem rede
+	New run…	Nova execução…
+	Record judgement	Registrar julgamento
+	Folder with the clones	Pasta com os clones
+	Started	Iniciado
+	The audit could not run: {reason}	Não foi possível executar a auditoria: {reason}
+	Expired	Expirado
+	Judgement	Julgamento
+	Evidence file	Arquivo de evidência
+	Runs	Execuções
+	Earlier audits	Auditorias anteriores
+	Audit	Auditoria
+	Workflows	Fluxos de trabalho
+	Workflow	Fluxo de trabalho
+	Current step	Etapa atual
+	Attempt	Tentativa
+	Depends on	Depende de
+	Resources	Recursos
+	Checkpoint	Ponto de verificação
+	No workflows in this project.	Não há fluxos de trabalho neste projeto.
+	Read only: running workflows cannot be changed from here yet.	Somente leitura: os fluxos de trabalho em execução ainda não podem ser alterados aqui.
+	Blur Background…	Desfocar fundo…
+	Replace Background…	Substituir fundo…

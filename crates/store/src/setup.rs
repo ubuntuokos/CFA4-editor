@@ -41,6 +41,7 @@ const SCHEMAS: &[&str] = &[
     "cfa4_store",
     "plan",
     "story",
+    "pmem",
     #[cfg(feature = "assurance")]
     "cfa4_assurance",
 ];
@@ -54,6 +55,7 @@ const MIGRATE_SCHEMAS: &[&str] = &[
     "cfa4_store",
     "plan",
     "story",
+    "pmem",
     #[cfg(feature = "assurance")]
     "cfa4_assurance",
 ];
@@ -367,8 +369,9 @@ fn ensure_roles(port: u16) -> Result<bool, SetupError> {
             changed = true;
         }
     }
-    // pgvector for the embeddings; unaccent for the accent-insensitive word search (`mi.hu`)
-    for extension in ["vector", "unaccent"] {
+    // pgvector for the embeddings; unaccent for the accent-insensitive word search (`mi.hu`, and with
+    // pg_trgm `pmem.fold`)
+    for extension in ["vector", "unaccent", "pg_trgm"] {
         if ensure_extension(port, extension)? {
             changed = true;
         }

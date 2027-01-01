@@ -7096,6 +7096,21 @@
 	Manual setup. CFA4 runs none of these commands.	Configuration manuelle. CFA4 n'exécute aucune de ces commandes.
 	Install preview (not run)	Aperçu de l'installation (non exécuté)
 	Undo preview (not run)	Aperçu de l'annulation (non exécuté)
+	Ticked attributes are removed.	Les attributs cochés sont supprimés.
+	Three-Way Color Corrector	Correcteur colorimétrique trois voies
+	Tonal Range	Plage tonale
+	Shadow Hue	Tons foncés: Teinte
+	Shadow Balance	Tons foncés: Balance
+	Shadow Level	Tons foncés: Niveau
+	Shadow Softness	Tons foncés: Adoucissement
+	Midtone Hue	Tons moyens: Teinte
+	Midtone Balance	Tons moyens: Balance
+	Midtone Level	Tons moyens: Niveau
+	Highlight Hue	Tons clairs: Teinte
+	Highlight Balance	Tons clairs: Balance
+	Highlight Level	Tons clairs: Niveau
+	Highlight Softness	Tons clairs: Adoucissement
+	Maintain Audio Pitch	Conserver la hauteur du son
 	Humanoid profile	Profil humanoïde
 	Profile:	Profil :
 	Technical animation check, not a medical or biomechanical assessment.	Contrôle technique de l’animation, et non une évaluation médicale ou biomécanique.
@@ -7288,6 +7303,12 @@
 	Render Audio…	Générer l’audio…
 	Export PDF…	Exporter en PDF…
 	Instrument files	Fichiers d’instrument
+	Find Plugins	Rechercher des plugins
+	Load Preset…	Charger un préréglage…
+	Looking for plugins…	Recherche de plugins…
+	No instrument plugin found.	Aucun plugin d’instrument trouvé.
+	Choose a plugin…	Choisir un plugin…
+	Preset files	Fichiers de préréglage
 	PDF saved: {path}	PDF enregistré : {path}
 	Could not write the PDF file.	Impossible d’écrire le fichier PDF.
 	Time (s)	Temps (s)
@@ -7605,3 +7626,131 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} supprimé de
 	The server asks for a key, which is not supported yet.	Le serveur demande une clé, ce qui n’est pas encore pris en charge.
 	The server does not answer.	Le serveur ne répond pas.
 	{model} (runs in a cloud)	{model} (s’exécute dans un cloud)
+	Smoothing	Lissage
+	Taper in (px)	Effilage au début (px)
+	Taper out (px)	Effilage à la fin (px)
+	Pressure curve	Courbe de pression
+	Symmetry centre X (%)	Centre de symétrie X (%)
+	Symmetry centre Y (%)	Centre de symétrie Y (%)
+	Mirror left to right	Miroir de gauche à droite
+	Mirror top to bottom	Miroir de haut en bas
+	Symmetry	Symétrie
+	Radial copies	Copies radiales
+	Shift+drag draws a straight line.	Maj+glisser trace une ligne droite.
+	3D View…	Vue 3D…
+	3D View	Vue 3D
+	Project camera	Caméra du projet
+	Time (s):	Temps (s) :
+	Drag to rotate, scroll to zoom.	Glissez pour pivoter, faites défiler pour zoomer.
+	No geometry to draw	Aucune géométrie à dessiner
+	Shown without animation	Affiché sans animation
+	The active animation is missing	L’animation active est absente
+	Too large for the preview	Trop volumineux pour l’aperçu
+# CFA4-VFX-001 E5c: particle sprite and trail (machine translation, not reviewed by a native speaker)
+	Sprite Source	Source du sprite
+	Trail Length (seconds)	Longueur de la traînée (secondes)
+# CFA4-BUI-ADAPTATION-001 C1: colour picker (machine translation, not reviewed by a native speaker)
+	Hue and saturation	Teinte et saturation
+	Before	Avant
+	After	Après
+	The values are display (encoded) values.	Les valeurs sont des valeurs d’affichage (encodées).
+	Hex value	Valeur hexadécimale
+	Recent colors	Couleurs récentes
+	This file is already in the project.	Ce fichier est déjà dans le projet.
+	Some scene objects refer to a removed asset.	Certains objets de la scène renvoient à une ressource supprimée.
+	Write Back Edits to Spreadsheet	Réécrire les modifications dans le tableur
+	Write Back Edits to Spreadsheet…	Réécrire les modifications dans le tableur…
+	Write Back Edits…	Réécrire les modifications…
+	Put the text you edited on the pages back into the credits' table, row by row	Reporte le texte modifié sur les pages dans le tableau du générique, ligne par ligne
+	Also write the spreadsheet file (one that is not CSV gets a new CSV beside it)	Écrire aussi le fichier du tableur (un fichier qui n’est pas CSV reçoit un nouveau CSV à côté)
+	Your edits on the pages would change {n} rows of the credits' table. Untick what you do not want.	Vos modifications sur les pages changeraient {n} lignes du tableau du générique. Décochez ce que vous ne voulez pas.
+	None of your edits on the pages can be written back to the credits' table.	Aucune de vos modifications sur les pages ne peut être réécrite dans le tableau du générique.
+	These edited layers stay on the pages only, because their text is not one cell of the sheet: {names}	Ces calques modifiés restent seulement sur les pages, car leur texte n’est pas une seule cellule de la feuille : {names}
+	Writing back…	Réécriture…
+	Written back: {n} rows changed.	Réécrit : {n} lignes modifiées.
+	Saved to {file}.	Enregistré dans {file}.
+	Export Video…	Exporter la vidéo…
+	Make a video of the credits with the editor's export settings; no project is kept	Crée une vidéo du générique avec les réglages d’exportation de l’éditeur ; aucun projet n’est conservé
+	Preparing the export…	Préparation de l’exportation…
+	Gradient Stops	Points de couleur du dégradé
+	Gradient stops	Points de couleur du dégradé
+	Stop position	Position du point
+	Stop color	Couleur du point
+	Add stop	Ajouter un point
+	Remove stop	Supprimer le point
+# CFA4-VFX-001 E9: Bilateral Blur effect (machine translation, not reviewed by a native speaker)
+	Bilateral Blur	Flou bilatéral
+# CFA4-VFX-001 E6b: parenting and null object (machine translation, not reviewed by a native speaker)
+	Parent to Top Clip	Associer au clip supérieur
+	Clear Parent	Supprimer le parent
+	Null Object	Objet nul
+	Set Parent	Définir le parent
+	New Null Object	Nouvel objet nul
+	Open in Editor	Ouvrir dans l’éditeur
+	Place the credits in a new project in the CFA4 editor, with your edits	Place le générique dans un nouveau projet de l’éditeur CFA4, avec vos modifications
+	Opening in the editor…	Ouverture dans l’éditeur…
+	Edit in CFA4 Credits…	Modifier dans CFA4 Générique…
+	Opened in CFA4 Credits: {file}	Ouvert dans CFA4 Générique : {file}
+	CFA4 Credits could not be started.	Impossible de démarrer CFA4 Générique.
+	Zoom to Fit	Ajuster à la vue
+	Lock this curve against dragging	Verrouiller cette courbe contre le glissement
+	Hide this curve	Masquer cette courbe
+	Show the other open curves here	Afficher ici les autres courbes ouvertes
+	DVD regions	Régions du DVD
+	Tick the regions the disc may play in; all ticked plays everywhere	Cochez les régions où le disque peut être lu ; toutes cochées signifie partout
+	Link offset (µs)	Décalage de liaison (µs)
+	The file could not be read.	Le fichier n'a pas pu être lu.
+	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	Chaque image de chaque fichier image non chiffré se décode entièrement, à la taille du descripteur d'image et avec trois composantes de 12 bits (contrôle de lecture, ISDCF-12)
+	Emitter Shape	Forme de l'émetteur
+	Emitter Width	Largeur de l'émetteur
+	Emitter Height	Hauteur de l'émetteur
+	Point	Point
+	Turbulence	Turbulence
+	Turbulence Speed	Vitesse de turbulence
+	Swirl	Tourbillon
+	Compatibility Report…	Rapport de compatibilité…
+	Save Compatibility Report	Enregistrer le rapport de compatibilité
+	The report could not be saved: {error}	Impossible d’enregistrer le rapport : {error}
+	Dedicated	Dédié
+	Integrated	Intégré
+	Display connected	Écran connecté
+	Video memory	Mémoire vidéo
+	Compute capability	Capacité de calcul
+	Support level	Niveau de prise en charge
+	T0: detected only	T0 : détecté seulement
+	T1: a driver starts on this device	T1 : un pilote démarre sur ce périphérique
+	Driver version	Version du pilote
+	Shader precision	Précision des shaders
+	Hardware encoding	Encodage matériel
+	Backends	Moteurs
+	JSON files (*.json)	Fichiers JSON (*.json)
+	GPU type	Type de GPU
+	needs an NVIDIA GPU on the proprietary driver	nécessite un GPU NVIDIA avec le pilote propriétaire
+	needs another vendor's GPU	nécessite un GPU d’un autre fabricant
+	needs a GPU with a VA-API driver	nécessite un GPU avec un pilote VA-API
+	Original status	Statut d’origine
+	Today	Aujourd’hui
+	Validity	Validité
+	Work without the network	Travailler sans réseau
+	New run…	Nouvelle exécution…
+	Record judgement	Enregistrer le jugement
+	Folder with the clones	Dossier contenant les clones
+	Started	Démarré
+	The audit could not run: {reason}	L’audit n’a pas pu s’exécuter : {reason}
+	Expired	Expiré
+	Judgement	Jugement
+	Evidence file	Fichier de preuve
+	Runs	Exécutions
+	Earlier audits	Audits précédents
+	Audit	Contrôle
+	Workflows	Flux de travail
+	Workflow	Flux de production
+	Current step	Étape en cours
+	Attempt	Tentative
+	Depends on	Dépend de
+	Resources	Ressources
+	Checkpoint	Point de contrôle
+	No workflows in this project.	Aucun flux de travail dans ce projet.
+	Read only: running workflows cannot be changed from here yet.	Lecture seule : les flux de travail en cours ne peuvent pas encore être modifiés ici.
+	Blur Background…	Flouter l'arrière-plan…
+	Replace Background…	Remplacer l'arrière-plan…

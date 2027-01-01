@@ -7093,6 +7093,21 @@ export.summary	Low	madal
 	Manual setup. CFA4 runs none of these commands.	Käsitsi seadistamine. CFA4 ei käivita ühtegi neist käskudest.
 	Install preview (not run)	Paigaldamise eelvaade (ei käivitata)
 	Undo preview (not run)	Tagasivõtmise eelvaade (ei käivitata)
+	Ticked attributes are removed.	Märgitud atribuudid eemaldatakse.
+	Three-Way Color Corrector	Kolmesuunaline värvikorrektor
+	Tonal Range	Toonivahemik
+	Shadow Hue	Varjud: Toon
+	Shadow Balance	Varjud: Tasakaal
+	Shadow Level	Varjud: Tase
+	Shadow Softness	Varjud: Pehmus
+	Midtone Hue	Keskmised toonid: Toon
+	Midtone Balance	Keskmised toonid: Tasakaal
+	Midtone Level	Keskmised toonid: Tase
+	Highlight Hue	Heledad alad: Toon
+	Highlight Balance	Heledad alad: Tasakaal
+	Highlight Level	Heledad alad: Tase
+	Highlight Softness	Heledad alad: Pehmus
+	Maintain Audio Pitch	Säilita heli helikõrgus
 	Humanoid profile	Humanoidi profiil
 	Profile:	Profiil:
 	Technical animation check, not a medical or biomechanical assessment.	Animatsiooni tehniline kontroll, mitte meditsiiniline ega biomehaaniline hinnang.
@@ -7285,6 +7300,12 @@ export.summary	Low	madal
 	Render Audio…	Renderda heli…
 	Export PDF…	Ekspordi PDF…
 	Instrument files	Pillifailid
+	Find Plugins	Otsi pluginaid
+	Load Preset…	Laadi eelseadistus…
+	Looking for plugins…	Pluginate otsimine…
+	No instrument plugin found.	Ühtegi pillipluginat ei leitud.
+	Choose a plugin…	Vali plugin…
+	Preset files	Eelseadistuse failid
 	PDF saved: {path}	PDF salvestatud: {path}
 	Could not write the PDF file.	PDF-faili ei saanud kirjutada.
 	Time (s)	Aeg (s)
@@ -7602,3 +7623,131 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} eemaldati as
 	The server asks for a key, which is not supported yet.	Server küsib võtit, mida veel ei toetata.
 	The server does not answer.	Server ei vasta.
 	{model} (runs in a cloud)	{model} (töötab pilves)
+	Smoothing	Silumine
+	Taper in (px)	Ahenemine alguses (px)
+	Taper out (px)	Ahenemine lõpus (px)
+	Pressure curve	Survekõver
+	Symmetry centre X (%)	Sümmeetriakese X (%)
+	Symmetry centre Y (%)	Sümmeetriakese Y (%)
+	Mirror left to right	Peegelda vasakult paremale
+	Mirror top to bottom	Peegelda ülalt alla
+	Symmetry	Sümmeetria
+	Radial copies	Radiaalsed koopiad
+	Shift+drag draws a straight line.	Shift+lohistamine joonistab sirgjoone.
+	3D View…	3D-vaade…
+	3D View	3D-vaade
+	Project camera	Projekti kaamera
+	Time (s):	Aeg (s):
+	Drag to rotate, scroll to zoom.	Pööramiseks lohista, suumimiseks keri.
+	No geometry to draw	Joonistatav geomeetria puudub
+	Shown without animation	Näidatud ilma animatsioonita
+	The active animation is missing	Aktiivne animatsioon puudub
+	Too large for the preview	Eelvaate jaoks liiga suur
+# CFA4-VFX-001 E5c: particle sprite and trail (machine translation, not reviewed by a native speaker)
+	Sprite Source	Spraidi allikas
+	Trail Length (seconds)	Jälje pikkus (sekundites)
+# CFA4-BUI-ADAPTATION-001 C1: colour picker (machine translation, not reviewed by a native speaker)
+	Hue and saturation	Toon ja küllastus
+	Before	Enne
+	After	Pärast
+	The values are display (encoded) values.	Väärtused on kuvaväärtused (kodeeritud).
+	Hex value	Hex-väärtus
+	Recent colors	Hiljutised värvid
+	This file is already in the project.	See fail on juba projektis.
+	Some scene objects refer to a removed asset.	Mõned stseeni objektid viitavad eemaldatud varale.
+	Write Back Edits to Spreadsheet	Kirjuta muudatused tabelisse tagasi
+	Write Back Edits to Spreadsheet…	Kirjuta muudatused tabelisse tagasi…
+	Write Back Edits…	Kirjuta muudatused tagasi…
+	Put the text you edited on the pages back into the credits' table, row by row	Viib lehtedel muudetud teksti rida-realt tiitrite tabelisse tagasi
+	Also write the spreadsheet file (one that is not CSV gets a new CSV beside it)	Kirjuta ka tabelifaili (kui see pole CSV, tehakse selle kõrvale uus CSV)
+	Your edits on the pages would change {n} rows of the credits' table. Untick what you do not want.	Sinu muudatused lehtedel muudaksid tiitrite tabelis {n} rida. Võta linnuke ära sellelt, mida sa ei soovi.
+	None of your edits on the pages can be written back to the credits' table.	Ühtegi sinu muudatust lehtedel ei saa tiitrite tabelisse tagasi kirjutada.
+	These edited layers stay on the pages only, because their text is not one cell of the sheet: {names}	Need muudetud kihid jäävad ainult lehtedele, sest nende tekst pole tabeli üks lahter: {names}
+	Writing back…	Kirjutatakse tagasi…
+	Written back: {n} rows changed.	Tagasi kirjutatud: muudetud ridu {n}.
+	Saved to {file}.	Salvestatud: {file}.
+	Export Video…	Ekspordi video…
+	Make a video of the credits with the editor's export settings; no project is kept	Teeb tiitritest video redaktori ekspordiseadetega; projekti ei säilitata
+	Preparing the export…	Eksporti ettevalmistamine…
+	Gradient Stops	Ülemineku värvipunktid
+	Gradient stops	Ülemineku värvipunktid
+	Stop position	Värvipunkti asukoht
+	Stop color	Värvipunkti värv
+	Add stop	Lisa värvipunkt
+	Remove stop	Eemalda värvipunkt
+# CFA4-VFX-001 E9: Bilateral Blur effect (machine translation, not reviewed by a native speaker)
+	Bilateral Blur	Bilateraalne hägu
+# CFA4-VFX-001 E6b: parenting and null object (machine translation, not reviewed by a native speaker)
+	Parent to Top Clip	Määra ülemine klipp ülemklipiks
+	Clear Parent	Eemalda ülemklipp
+	Null Object	Tühiobjekt
+	Set Parent	Määra ülemklipp
+	New Null Object	Uus tühiobjekt
+	Open in Editor	Ava redaktoris
+	Place the credits in a new project in the CFA4 editor, with your edits	Paigutab tiitrid koos sinu muudatustega uude projekti CFA4 redaktoris
+	Opening in the editor…	Avatakse redaktoris…
+	Edit in CFA4 Credits…	Muuda rakenduses CFA4 Tiitrid…
+	Opened in CFA4 Credits: {file}	Avatud rakenduses CFA4 Tiitrid: {file}
+	CFA4 Credits could not be started.	CFA4 Tiitreid ei saanud käivitada.
+	Zoom to Fit	Sobita vaatesse
+	Lock this curve against dragging	Lukusta see kõver lohistamise vastu
+	Hide this curve	Peida see kõver
+	Show the other open curves here	Näita siin teisi avatud kõveraid
+	DVD regions	DVD regioonid
+	Tick the regions the disc may play in; all ticked plays everywhere	Märkige regioonid, kus ketast tohib esitada; kõik märgitud tähendab kõikjal
+	Link offset (µs)	Lingi nihe (µs)
+	The file could not be read.	Faili ei õnnestunud lugeda.
+	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	Iga krüpteerimata pildifaili iga kaader dekodeeritakse täielikult, pildidekriptori suuruses ja kolme 12-bitise komponendiga (taasesituse kontroll, ISDCF-12)
+	Emitter Shape	Emitteri kuju
+	Emitter Width	Emitteri laius
+	Emitter Height	Emitteri kõrgus
+	Point	Punkt
+	Turbulence	Turbulents
+	Turbulence Speed	Turbulentsi kiirus
+	Swirl	Keeris
+	Compatibility Report…	Ühilduvusaruanne…
+	Save Compatibility Report	Salvesta ühilduvusaruanne
+	The report could not be saved: {error}	Aruannet ei saanud salvestada: {error}
+	Dedicated	Eraldiseisev
+	Integrated	Integreeritud
+	Display connected	Ekraan ühendatud
+	Video memory	Videomälu
+	Compute capability	Arvutusvõime
+	Support level	Toe tase
+	T0: detected only	T0: ainult tuvastatud
+	T1: a driver starts on this device	T1: draiver käivitub sellel seadmel
+	Driver version	Draiveri versioon
+	Shader precision	Varjutaja täpsus
+	Hardware encoding	Riistvaraline kodeerimine
+	Backends	Taustasüsteemid
+	JSON files (*.json)	JSON-failid (*.json)
+	GPU type	GPU tüüp
+	needs an NVIDIA GPU on the proprietary driver	vajab NVIDIA GPU-d koos tootja draiveriga
+	needs another vendor's GPU	vajab teise tootja GPU-d
+	needs a GPU with a VA-API driver	vajab VA-API draiveriga GPU-d
+	Original status	Algne olek
+	Today	Täna
+	Validity	Kehtivus
+	Work without the network	Tööta ilma võrguta
+	New run…	Uus käivitus…
+	Record judgement	Salvesta hinnang
+	Folder with the clones	Kloonidega kaust
+	Started	Alustatud
+	The audit could not run: {reason}	Auditit ei saanud käivitada: {reason}
+	Expired	Aegunud
+	Judgement	Hinnang
+	Evidence file	Tõendifail
+	Runs	Käivitused
+	Earlier audits	Varasemad auditid
+	Audit	Audit ja kontroll
+	Workflows	Töövood
+	Workflow	Töövoog
+	Current step	Praegune samm
+	Attempt	Katse
+	Depends on	Sõltub
+	Resources	Ressursid
+	Checkpoint	Kontrollpunkt
+	No workflows in this project.	Selles projektis pole töövoogusid.
+	Read only: running workflows cannot be changed from here yet.	Ainult lugemiseks: käimasolevaid töövooge ei saa siit veel muuta.
+	Blur Background…	Hägusta taust…
+	Replace Background…	Asenda taust…

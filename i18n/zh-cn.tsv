@@ -7048,6 +7048,8 @@
 	MCA / MGA Labels	MCA / MGA 标签
 	MCA / MGA Labels…	MCA / MGA 标签…
 	Labels:	标签：
+	Post-Export Command	导出后命令
+	Set Post-Export Command	设置导出后命令
 	HEVC 1080p Full HD	HEVC 1080p Full HD
 	HEVC 2160p 4K Ultra HD	HEVC 2160p 4K Ultra HD
 	AV1 1080p Full HD	AV1 1080p Full HD
@@ -7063,8 +7065,6 @@
 	H.265 (HEVC) 1920×1080 in MP4 for Apple devices, VBR 1 pass, 10 Mbps target, AAC 320 kbps	H.265 (HEVC) 1920×1080（MP4，适用于 Apple 设备），VBR 1 遍，目标 10 Mbps，AAC 320 kbps
 	H.265 (HEVC) at the sequence's frame size and rate, constant quality (CRF 18), AAC 320 kbps	H.265 (HEVC)，沿用序列的帧尺寸和帧率，恒定质量 (CRF 18)，AAC 320 kbps
 	AV1 at the sequence's frame size and rate, constant quality (CRF 24), AAC 320 kbps	AV1，沿用序列的帧尺寸和帧率，恒定质量 (CRF 24)，AAC 320 kbps
-	Post-Export Command	导出后命令
-	Set Post-Export Command	设置导出后命令
 	ST 2046-1 Safe Areas	ST 2046-1 安全区域
 	Safe Area Preset:	安全区域预设：
 	3-D Camera	3D 摄像机
@@ -7088,6 +7088,22 @@
 	Manual setup. CFA4 runs none of these commands.	手动设置。CFA4 不会运行其中任何命令。
 	Install preview (not run)	安装预览（不会运行）
 	Undo preview (not run)	撤销预览（不会运行）
+	Ticked attributes are removed.	勾选的属性将被移除。
+	Three-Way Color Corrector	三向颜色校正器
+	Tonal Range	色调范围
+	Shadow Hue	阴影：色相
+	Shadow Balance	阴影：平衡
+	Shadow Level	阴影：级别
+	Shadow Softness	阴影：柔和度
+	Shadow Threshold	阴影：阈值
+	Midtone Hue	中间调：色相
+	Midtone Balance	中间调：平衡
+	Midtone Level	中间调：级别
+	Highlight Hue	高光：色相
+	Highlight Balance	高光：平衡
+	Highlight Level	高光：级别
+	Highlight Softness	高光：柔和度
+	Maintain Audio Pitch	保持音频音调
 	Humanoid profile	人形配置
 	Profile:	配置：
 	Technical animation check, not a medical or biomechanical assessment.	这是动画技术检查，并非医学或生物力学评估。
@@ -7280,6 +7296,12 @@
 	Render Audio…	渲染音频…
 	Export PDF…	导出 PDF…
 	Instrument files	乐器文件
+	Find Plugins	查找插件
+	Load Preset…	加载预设…
+	Looking for plugins…	正在查找插件…
+	No instrument plugin found.	未找到乐器插件。
+	Choose a plugin…	选择插件…
+	Preset files	预设文件
 	PDF saved: {path}	PDF 已保存：{path}
 	Could not write the PDF file.	无法写入 PDF 文件。
 	Time (s)	时间（秒）
@@ -7394,6 +7416,7 @@
 	H.266/VVC decoding (VVdeC)	H.266/VVC 解码 (VVdeC)
 	H.266/VVC decoding (separate process)	H.266/VVC 解码 (独立进程)
 	The installed restricted codecs package ({extras}) does not match CFA4 ({base}). Update both together: {command}	已安装的受限编解码器包 ({extras}) 与 CFA4 ({base}) 不匹配。请同时更新两者: {command}
+	Sliced Render	分段渲染
 	Narration script	旁白稿
 	Plan delivery	规划朗读
 	Phrase	短语
@@ -7597,3 +7620,131 @@ skills.install	Removed the skill {name} from {target}.	已从 {target} 删除技
 	The server asks for a key, which is not supported yet.	服务器要求提供密钥，目前尚不支持。
 	The server does not answer.	服务器没有响应。
 	{model} (runs in a cloud)	{model}（在云端运行）
+	Smoothing	平滑
+	Taper in (px)	起笔渐细 (px)
+	Taper out (px)	收笔渐细 (px)
+	Pressure curve	压力曲线
+	Symmetry centre X (%)	对称中心 X (%)
+	Symmetry centre Y (%)	对称中心 Y (%)
+	Mirror left to right	左右镜像
+	Mirror top to bottom	上下镜像
+	Symmetry	对称
+	Radial copies	放射状副本
+	Shift+drag draws a straight line.	按住 Shift 拖动可画直线。
+	3D View…	3D 视图…
+	3D View	3D 视图
+	Project camera	项目摄像机
+	Time (s):	时间（秒）：
+	Drag to rotate, scroll to zoom.	拖动旋转，滚动缩放。
+	No geometry to draw	没有可绘制的几何体
+	Shown without animation	显示时不含动画
+	The active animation is missing	缺少当前动画
+	Too large for the preview	对预览来说过大
+# CFA4-VFX-001 E5c: particle sprite and trail (machine translation, not reviewed by a native speaker)
+	Sprite Source	精灵图来源
+	Trail Length (seconds)	拖尾长度（秒）
+# CFA4-BUI-ADAPTATION-001 C1: colour picker (machine translation, not reviewed by a native speaker)
+	Hue and saturation	色相和饱和度
+	Before	之前
+	After	之后
+	The values are display (encoded) values.	这些值是显示（编码）值。
+	Hex value	十六进制值
+	Recent colors	最近使用的颜色
+	This file is already in the project.	此文件已在项目中。
+	Some scene objects refer to a removed asset.	部分场景对象引用了已移除的素材。
+	Write Back Edits to Spreadsheet	将编辑写回电子表格
+	Write Back Edits to Spreadsheet…	将编辑写回电子表格…
+	Write Back Edits…	写回编辑…
+	Put the text you edited on the pages back into the credits' table, row by row	把你在页面上编辑的文字逐行写回字幕表格
+	Also write the spreadsheet file (one that is not CSV gets a new CSV beside it)	同时写入电子表格文件(非 CSV 文件会在旁边生成新的 CSV)
+	Your edits on the pages would change {n} rows of the credits' table. Untick what you do not want.	你在页面上的编辑会更改字幕表格中的 {n} 行。取消勾选你不需要的内容。
+	None of your edits on the pages can be written back to the credits' table.	你在页面上的编辑都无法写回字幕表格。
+	These edited layers stay on the pages only, because their text is not one cell of the sheet: {names}	这些已编辑的图层只保留在页面上,因为它们的文字不是表格中的单个单元格:{names}
+	Writing back…	正在写回…
+	Written back: {n} rows changed.	已写回:更改了 {n} 行。
+	Saved to {file}.	已保存到 {file}。
+	Export Video…	导出视频…
+	Make a video of the credits with the editor's export settings; no project is kept	用编辑器的导出设置把字幕做成视频;不保留任何项目
+	Preparing the export…	正在准备导出…
+	Gradient Stops	渐变色标
+	Gradient stops	渐变色标
+	Stop position	色标位置
+	Stop color	色标颜色
+	Add stop	添加色标
+	Remove stop	删除色标
+# CFA4-VFX-001 E9: Bilateral Blur effect (machine translation, not reviewed by a native speaker)
+	Bilateral Blur	双边模糊
+# CFA4-VFX-001 E6b: parenting and null object (machine translation, not reviewed by a native speaker)
+	Parent to Top Clip	以最上层剪辑为父级
+	Clear Parent	清除父级
+	Null Object	空对象
+	Set Parent	设置父级
+	New Null Object	新建空对象
+	Open in Editor	在编辑器中打开
+	Place the credits in a new project in the CFA4 editor, with your edits	把字幕连同你的编辑放进 CFA4 编辑器的新项目
+	Opening in the editor…	正在编辑器中打开…
+	Edit in CFA4 Credits…	在 CFA4 演职员表中编辑…
+	Opened in CFA4 Credits: {file}	已在 CFA4 演职员表中打开:{file}
+	CFA4 Credits could not be started.	无法启动 CFA4 演职员表。
+	Zoom to Fit	缩放至适合
+	Lock this curve against dragging	锁定此曲线以防拖动
+	Hide this curve	隐藏此曲线
+	Show the other open curves here	在此显示其他已打开的曲线
+	DVD regions	DVD区域
+	Tick the regions the disc may play in; all ticked plays everywhere	勾选光盘可以播放的区域；全部勾选表示任何地区都可播放
+	Link offset (µs)	链路偏移 (µs)
+	The file could not be read.	无法读取该文件。
+	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	每个未加密图像文件的每一帧都能完整解码,尺寸与图像描述符一致,且为三个12位分量(放映检查,ISDCF-12)
+	Emitter Shape	发射器形状
+	Emitter Width	发射器宽度
+	Emitter Height	发射器高度
+	Point	点
+	Turbulence	湍流
+	Turbulence Speed	湍流速度
+	Swirl	旋涡
+	Compatibility Report…	兼容性报告…
+	Save Compatibility Report	保存兼容性报告
+	The report could not be saved: {error}	无法保存报告：{error}
+	Dedicated	独立
+	Integrated	集成
+	Display connected	已连接显示器
+	Video memory	显存
+	Compute capability	计算能力
+	Support level	支持级别
+	T0: detected only	T0：仅检测到
+	T1: a driver starts on this device	T1：驱动可在此设备上启动
+	Driver version	驱动版本
+	Shader precision	着色器精度
+	Hardware encoding	硬件编码
+	Backends	后端
+	JSON files (*.json)	JSON 文件 (*.json)
+	GPU type	GPU 类型
+	needs an NVIDIA GPU on the proprietary driver	需要使用专有驱动的 NVIDIA GPU
+	needs another vendor's GPU	需要其他厂商的 GPU
+	needs a GPU with a VA-API driver	需要带 VA-API 驱动的 GPU
+	Original status	原始状态
+	Today	当前
+	Validity	有效性
+	Work without the network	不联网工作
+	New run…	新建运行…
+	Record judgement	记录判定
+	Folder with the clones	包含克隆仓库的文件夹
+	Started	开始时间
+	The audit could not run: {reason}	审计无法运行：{reason}
+	Expired	已过期
+	Judgement	判定
+	Evidence file	证据文件
+	Runs	运行记录
+	Earlier audits	以往审计
+	Audit	审计
+	Workflows	工作流列表
+	Workflow	工作流
+	Current step	当前步骤
+	Attempt	尝试
+	Depends on	依赖于
+	Resources	资源
+	Checkpoint	检查点
+	No workflows in this project.	此项目中没有工作流。
+	Read only: running workflows cannot be changed from here yet.	只读：暂时无法在此处更改正在运行的工作流。
+	Blur Background…	模糊背景…
+	Replace Background…	替换背景…

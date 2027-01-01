@@ -33,6 +33,7 @@ VENDORED = {
     "cfa4-runtime-supervisor": "vendor/cfa4-ai/cfa4-runtime-supervisor",
     "cfa4-provider": "vendor/cfa4-ai/cfa4-provider",
     "cfa4-provider-host": "vendor/cfa4-ai/cfa4-provider-host",
+    "cfa4-pmem": "vendor/cfa4-ai/cfa4-pmem",
     # the CFA4-sdk worker protocol (MIT OR Apache-2.0), used by crates/ai-workers (AI-MOVE phase 3)
     "cfa4-ai-protocol": "vendor/cfa4-sdk/cfa4-ai-protocol",
 }
@@ -49,6 +50,7 @@ VENDORED_UPSTREAM = {
     "cfa4-runtime-supervisor": "https://github.com/ubuntuokos/CFA4-AI_modules",
     "cfa4-provider": "https://github.com/ubuntuokos/CFA4-AI_modules",
     "cfa4-provider-host": "https://github.com/ubuntuokos/CFA4-AI_modules",
+    "cfa4-pmem": "https://github.com/ubuntuokos/CFA4-AI_modules",
     "cfa4-ai-protocol": "https://github.com/ubuntuokos/CFA4-sdk",
 }
 

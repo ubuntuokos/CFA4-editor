@@ -1210,6 +1210,7 @@ dependencies = [
 name = "cfa4-ac3"
 version = "0.10.0"
 dependencies = [
+ "cfa4-bitstream",
  "cfa4-testkit",
  "thiserror 2.0.21",
 ]
@@ -1412,10 +1413,14 @@ version = "0.10.0"
 dependencies = [
  "cfa4-audit",
  "chrono",
+ "rustls",
  "serde",
  "serde_json",
  "sha2",
+ "tempfile",
  "thiserror 2.0.21",
+ "toml",
+ "ureq",
 ]
 
 [[package]]
@@ -1547,6 +1552,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "cfa4-brush"
+version = "0.10.0"
+dependencies = [
+ "hokusai-brush",
+ "hokusai-core",
+ "thiserror 2.0.21",
+]
+
+[[package]]
 name = "cfa4-camera-core"
 version = "0.10.0"
 dependencies = [
@@ -1658,6 +1672,7 @@ name = "cfa4-cli"
 version = "0.10.0"
 dependencies = [
  "blake3",
+ "cfa4-assurance",
  "cfa4-audio-dsp",
  "cfa4-automation",
  "cfa4-capture",
@@ -1689,6 +1704,7 @@ dependencies = [
  "cfa4-route",
  "cfa4-sandbox",
  "cfa4-scopes",
+ "cfa4-secret-broker",
  "cfa4-st2110",
  "cfa4-store",
  "cfa4-surface",
@@ -1708,6 +1724,7 @@ dependencies = [
  "sha2",
  "tempfile",
  "tokio",
+ "uuid",
  "wgpu",
  "zeroize",
 ]
@@ -2096,6 +2113,7 @@ dependencies = [
  "cfa4-recon",
  "cfa4-redline",
  "cfa4-render",
+ "cfa4-render-slices",
  "cfa4-route",
  "cfa4-sandbox",
  "cfa4-scopes",
@@ -3085,6 +3103,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "cfa4-pmem"
+version = "0.10.0"
+dependencies = [
+ "chrono",
+ "serde",
+ "sha2",
+ "thiserror 2.0.21",
+]
+
+[[package]]
 name = "cfa4-preview"
 version = "0.10.0"
 dependencies = [
@@ -3534,6 +3562,7 @@ dependencies = [
  "cfa4-media",
  "cfa4-mi",
  "cfa4-plan-review",
+ "cfa4-pmem",
  "cfa4-render",
  "cfa4-route",
  "cfa4-tasks",
@@ -4013,6 +4042,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "5431821880927e54cba8ee9780c01a498b96e7ae3e8fc9916bdd85c073c1e8cb"
 dependencies = [
  "num-traits",
+ "serde",
 ]
 
 [[package]]
@@ -4072,6 +4102,7 @@ dependencies = [
  "bitflags 2.13.2",
  "clack-common",
  "clack-host",
+ "clack-plugin",
  "clap-sys",
 ]
 
@@ -6398,6 +6429,25 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "6303bc9732ae41b04cb554b844a762b4115a61bfaa81e3e83050991eeb56863f"
 dependencies = [
  "digest",
+]
+
+[[package]]
+name = "hokusai-brush"
+version = "0.3.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "553185ffcdcf55251cd02a2d0be297cd2ac0bf9f8fae50cffb70ddbadc70fee4"
+dependencies = [
+ "hokusai-core",
+ "serde",
+ "serde_json",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "hokusai-core"
+version = "0.3.0"
+dependencies = [
+ "thiserror 2.0.21",
 ]
 
 [[package]]

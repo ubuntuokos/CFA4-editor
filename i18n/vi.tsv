@@ -7091,6 +7091,21 @@ export.summary	Low	thấp
 	Manual setup. CFA4 runs none of these commands.	Thiết lập thủ công. CFA4 không chạy bất kỳ lệnh nào trong số này.
 	Install preview (not run)	Xem trước cài đặt (không chạy)
 	Undo preview (not run)	Xem trước hoàn tác (không chạy)
+	Ticked attributes are removed.	Các thuộc tính được đánh dấu sẽ bị xóa.
+	Three-Way Color Corrector	Trình chỉnh màu ba hướng
+	Tonal Range	Dải tông màu
+	Shadow Hue	Vùng tối: Sắc độ
+	Shadow Balance	Vùng tối: Cân bằng
+	Shadow Level	Vùng tối: Mức
+	Shadow Softness	Vùng tối: Độ mềm
+	Midtone Hue	Tông trung gian: Sắc độ
+	Midtone Balance	Tông trung gian: Cân bằng
+	Midtone Level	Tông trung gian: Mức
+	Highlight Hue	Vùng sáng: Sắc độ
+	Highlight Balance	Vùng sáng: Cân bằng
+	Highlight Level	Vùng sáng: Mức
+	Highlight Softness	Vùng sáng: Độ mềm
+	Maintain Audio Pitch	Giữ nguyên cao độ âm thanh
 	Humanoid profile	Hồ sơ dạng người
 	Profile:	Hồ sơ:
 	Technical animation check, not a medical or biomechanical assessment.	Đây là kiểm tra kỹ thuật hoạt ảnh, không phải đánh giá y khoa hay cơ sinh học.
@@ -7283,6 +7298,12 @@ export.summary	Low	thấp
 	Render Audio…	Kết xuất âm thanh…
 	Export PDF…	Xuất PDF…
 	Instrument files	Tệp nhạc cụ
+	Find Plugins	Tìm plugin
+	Load Preset…	Nạp preset…
+	Looking for plugins…	Đang tìm plugin…
+	No instrument plugin found.	Không tìm thấy plugin nhạc cụ.
+	Choose a plugin…	Chọn một plugin…
+	Preset files	Tệp preset
 	PDF saved: {path}	Đã lưu PDF: {path}
 	Could not write the PDF file.	Không thể ghi tệp PDF.
 	Time (s)	Thời gian (giây)
@@ -7600,3 +7621,131 @@ skills.install	Removed the skill {name} from {target}.	Đã gỡ skill {name} kh
 	The server asks for a key, which is not supported yet.	Máy chủ yêu cầu khóa, hiện chưa được hỗ trợ.
 	The server does not answer.	Máy chủ không phản hồi.
 	{model} (runs in a cloud)	{model} (chạy trên đám mây)
+	Smoothing	Làm mượt
+	Taper in (px)	Vuốt nhọn đầu nét (px)
+	Taper out (px)	Vuốt nhọn cuối nét (px)
+	Pressure curve	Đường cong lực nhấn
+	Symmetry centre X (%)	Tâm đối xứng X (%)
+	Symmetry centre Y (%)	Tâm đối xứng Y (%)
+	Mirror left to right	Lật trái sang phải
+	Mirror top to bottom	Lật trên xuống dưới
+	Symmetry	Đối xứng
+	Radial copies	Bản sao toả tròn
+	Shift+drag draws a straight line.	Shift+kéo để vẽ đường thẳng.
+	3D View…	Khung nhìn 3D…
+	3D View	Khung nhìn 3D
+	Project camera	Máy quay của dự án
+	Time (s):	Thời gian (giây):
+	Drag to rotate, scroll to zoom.	Kéo để xoay, cuộn để thu phóng.
+	No geometry to draw	Không có hình học để vẽ
+	Shown without animation	Hiển thị không có hoạt ảnh
+	The active animation is missing	Thiếu hoạt ảnh đang dùng
+	Too large for the preview	Quá lớn để xem trước
+# CFA4-VFX-001 E5c: particle sprite and trail (machine translation, not reviewed by a native speaker)
+	Sprite Source	Nguồn sprite
+	Trail Length (seconds)	Độ dài vệt (giây)
+# CFA4-BUI-ADAPTATION-001 C1: colour picker (machine translation, not reviewed by a native speaker)
+	Hue and saturation	Sắc độ và độ bão hòa
+	Before	Trước
+	After	Sau
+	The values are display (encoded) values.	Các giá trị là giá trị hiển thị (đã mã hóa).
+	Hex value	Giá trị hex
+	Recent colors	Màu gần đây
+	This file is already in the project.	Tệp này đã có trong dự án.
+	Some scene objects refer to a removed asset.	Một số đối tượng trong cảnh tham chiếu đến tài nguyên đã bị xóa.
+	Write Back Edits to Spreadsheet	Ghi lại chỉnh sửa vào bảng tính
+	Write Back Edits to Spreadsheet…	Ghi lại chỉnh sửa vào bảng tính…
+	Write Back Edits…	Ghi lại chỉnh sửa…
+	Put the text you edited on the pages back into the credits' table, row by row	Đưa văn bản bạn đã sửa trên các trang trở lại bảng phần giới thiệu, từng hàng một
+	Also write the spreadsheet file (one that is not CSV gets a new CSV beside it)	Ghi cả vào tệp bảng tính (tệp không phải CSV sẽ có một tệp CSV mới bên cạnh)
+	Your edits on the pages would change {n} rows of the credits' table. Untick what you do not want.	Các chỉnh sửa của bạn trên trang sẽ thay đổi {n} hàng của bảng phần giới thiệu. Bỏ chọn những gì bạn không muốn.
+	None of your edits on the pages can be written back to the credits' table.	Không chỉnh sửa nào của bạn trên trang có thể ghi lại vào bảng phần giới thiệu.
+	These edited layers stay on the pages only, because their text is not one cell of the sheet: {names}	Các lớp đã sửa này chỉ ở lại trên trang, vì văn bản của chúng không phải là một ô của bảng: {names}
+	Writing back…	Đang ghi lại…
+	Written back: {n} rows changed.	Đã ghi lại: {n} hàng thay đổi.
+	Saved to {file}.	Đã lưu vào {file}.
+	Export Video…	Xuất video…
+	Make a video of the credits with the editor's export settings; no project is kept	Tạo video phần giới thiệu bằng thiết lập xuất của trình biên tập; không giữ lại dự án nào
+	Preparing the export…	Đang chuẩn bị xuất…
+	Gradient Stops	Điểm dừng chuyển màu
+	Gradient stops	Điểm dừng chuyển màu
+	Stop position	Vị trí điểm dừng
+	Stop color	Màu điểm dừng
+	Add stop	Thêm điểm dừng
+	Remove stop	Xóa điểm dừng
+# CFA4-VFX-001 E9: Bilateral Blur effect (machine translation, not reviewed by a native speaker)
+	Bilateral Blur	Làm mờ song phương
+# CFA4-VFX-001 E6b: parenting and null object (machine translation, not reviewed by a native speaker)
+	Parent to Top Clip	Đặt clip trên cùng làm cha
+	Clear Parent	Bỏ đối tượng cha
+	Null Object	Đối tượng rỗng
+	Set Parent	Đặt đối tượng cha
+	New Null Object	Đối tượng rỗng mới
+	Open in Editor	Mở trong trình biên tập
+	Place the credits in a new project in the CFA4 editor, with your edits	Đặt phần giới thiệu cùng các chỉnh sửa của bạn vào một dự án mới trong trình biên tập CFA4
+	Opening in the editor…	Đang mở trong trình biên tập…
+	Edit in CFA4 Credits…	Chỉnh sửa trong CFA4 Danh đề…
+	Opened in CFA4 Credits: {file}	Đã mở trong CFA4 Danh đề: {file}
+	CFA4 Credits could not be started.	Không thể khởi động CFA4 Danh đề.
+	Zoom to Fit	Vừa khung nhìn
+	Lock this curve against dragging	Khóa đường cong này, không cho kéo
+	Hide this curve	Ẩn đường cong này
+	Show the other open curves here	Hiện các đường cong đang mở khác tại đây
+	DVD regions	Vùng DVD
+	Tick the regions the disc may play in; all ticked plays everywhere	Đánh dấu các vùng mà đĩa được phép phát; đánh dấu tất cả nghĩa là phát ở mọi nơi
+	Link offset (µs)	Độ lệch liên kết (µs)
+	The file could not be read.	Không thể đọc tệp.
+	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	Mọi khung hình của mọi tệp hình ảnh không mã hóa đều giải mã được trọn vẹn, theo kích thước bộ mô tả hình ảnh và ba thành phần 12 bit (kiểm tra phát lại, ISDCF-12)
+	Emitter Shape	Hình dạng bộ phát
+	Emitter Width	Chiều rộng bộ phát
+	Emitter Height	Chiều cao bộ phát
+	Point	Điểm
+	Turbulence	Nhiễu loạn
+	Turbulence Speed	Tốc độ nhiễu loạn
+	Swirl	Xoáy
+	Compatibility Report…	Báo cáo tương thích…
+	Save Compatibility Report	Lưu báo cáo tương thích
+	The report could not be saved: {error}	Không thể lưu báo cáo: {error}
+	Dedicated	Rời
+	Integrated	Tích hợp
+	Display connected	Đã nối màn hình
+	Video memory	Bộ nhớ video
+	Compute capability	Khả năng tính toán
+	Support level	Mức hỗ trợ
+	T0: detected only	T0: chỉ phát hiện
+	T1: a driver starts on this device	T1: trình điều khiển khởi động được trên thiết bị này
+	Driver version	Phiên bản trình điều khiển
+	Shader precision	Độ chính xác shader
+	Hardware encoding	Mã hóa phần cứng
+	Backends	Phần phụ trợ
+	JSON files (*.json)	Tệp JSON (*.json)
+	GPU type	Loại GPU
+	needs an NVIDIA GPU on the proprietary driver	cần GPU NVIDIA dùng trình điều khiển độc quyền
+	needs another vendor's GPU	cần GPU của hãng khác
+	needs a GPU with a VA-API driver	cần GPU có trình điều khiển VA-API
+	Original status	Trạng thái ban đầu
+	Today	Hôm nay
+	Validity	Hiệu lực
+	Work without the network	Làm việc không cần mạng
+	New run…	Lần chạy mới…
+	Record judgement	Ghi nhận đánh giá
+	Folder with the clones	Thư mục chứa các bản sao
+	Started	Bắt đầu lúc
+	The audit could not run: {reason}	Không chạy được kiểm toán: {reason}
+	Expired	Hết hạn
+	Judgement	Đánh giá
+	Evidence file	Tệp bằng chứng
+	Runs	Các lần chạy
+	Earlier audits	Các lần kiểm toán trước
+	Audit	Kiểm toán
+	Workflows	Các quy trình làm việc
+	Workflow	Quy trình làm việc
+	Current step	Bước hiện tại
+	Attempt	Lần thử
+	Depends on	Phụ thuộc vào
+	Resources	Tài nguyên
+	Checkpoint	Điểm kiểm tra
+	No workflows in this project.	Dự án này không có quy trình làm việc nào.
+	Read only: running workflows cannot be changed from here yet.	Chỉ đọc: chưa thể thay đổi từ đây các quy trình đang chạy.
+	Blur Background…	Làm mờ nền…
+	Replace Background…	Thay nền…

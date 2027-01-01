@@ -18,7 +18,7 @@ from ..design import scale
 
 
 class HistoryPanel(QWidget):
-    """egui's History: Open, then every undo step (the current one highlighted), then the
+    """History: Open, then every undo step (the current one highlighted), then the
     redo steps dimmed; a click undoes or redoes to that step."""
 
     command = Signal(str, dict)
@@ -61,12 +61,11 @@ class HistoryPanel(QWidget):
 
 
 class LibrariesPanel(QLabel):
-    """Libraries: egui shows this panel as a placeholder for a later milestone, and so does the Qt
-    GUI (``crates/ui-egui/src/dock.rs`` ``placeholder``)."""
+    """Libraries: the Qt GUI shows this panel as a placeholder for a later milestone."""
 
     def __init__(self, parent: QWidget | None = None) -> None:
         super().__init__(fmt("{panel} — coming in a later milestone", panel=tr("Libraries")), parent)
         self.setObjectName("panel.Libraries")
         self.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.setWordWrap(True)
-        self.setEnabled(False)  # drawn dimmed, as egui's placeholder text
+        self.setEnabled(False)  # drawn dimmed, as placeholder text

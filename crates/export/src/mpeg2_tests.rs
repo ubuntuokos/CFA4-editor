@@ -804,6 +804,39 @@ fn dvd_video_refuses_what_a_disc_cannot_play() {
     assert!(go(&|s| s.audio.sample_rate = Some(44_100)).contains("kHz"));
 }
 
+/// CFA4-DVD-MENU-001 D3b: `dvd_region_mask` is written into `VIDEO_TS.IFO` (and `.BUP`) as the second
+/// byte of the disc category; 0 leaves the file as it was, and a mask of all eight regions, or one
+/// without the DVD container, is refused by name. A player is not available here: only the bytes
+/// are checked.
+#[test]
+fn a_dvd_region_mask_reaches_the_video_ts_ifo_and_a_disc_for_no_region_is_refused() {
+    let (p, seq, m) = project();
+    let write = |name: &str, mask: u8| {
+        let dir = tmp(name);
+        let _ = std::fs::remove_dir_all(&dir);
+        let mut s = dvd_settings(&dir);
+        s.dvd_region_mask = mask;
+        export(&p, seq, &s, &m, &Progress::default()).unwrap();
+        let ifo = std::fs::read(Path::new(&dir).join("VIDEO_TS").join("VIDEO_TS.IFO")).unwrap();
+        let bup = std::fs::read(Path::new(&dir).join("VIDEO_TS").join("VIDEO_TS.BUP")).unwrap();
+        assert_eq!(ifo, bup);
+        ifo
+    };
+    let all = write("region-all", 0);
+    let masked = write("region-masked", 0b0000_0110);
+    assert_eq!(&all[0x22..0x26], &[0, 0, 0, 0]);
+    assert_eq!(&masked[0x22..0x26], &[0, 0b0000_0110, 0, 0]);
+    let mut same = masked.clone();
+    same[0x23] = 0;
+    assert_eq!(same, all, "nothing else of the file changes");
+    let mut s = dvd_settings(&tmp("region-none"));
+    s.dvd_region_mask = 0xFF;
+    assert!(s.validate().unwrap_err().to_string().contains("dvdRegionMask"));
+    let mut s = settings(&tmp("region-no-dvd"));
+    s.dvd_region_mask = 1;
+    assert!(s.validate().unwrap_err().to_string().contains("dvdRegionMask"));
+}
+
 fn bd_settings(path: &str) -> ExportSettings {
     ExportSettings {
         mpeg2_container: "bdmv".into(),
