@@ -37,6 +37,11 @@ min_free_vram_mb = 1024
 [compute.task."qc.crosscheck"]
 order = ["ffmpeg"]
 
+# MP3 writing (the audio converter) through FFmpeg's libmp3lame; a table that leaves ffmpeg out
+# switches MP3 off. WAV and FLAC are CFA4's own.
+[compute.task."audio.encode.mp3"]
+order = ["ffmpeg"]
+
 # H.266/VVC (docs/adr/ADR-0013-vvc-integration.md, VVC-02). VVdeC runs in its own process and comes
 # with the cfa4-restricted-extras package; FFmpeg's native vvc decoder takes the file when it is
 # not there. A hardware VVC path is added after a runtime test on a device that has one (the

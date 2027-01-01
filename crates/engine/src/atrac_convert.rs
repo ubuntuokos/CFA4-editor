@@ -9,6 +9,10 @@
 //!   105 or 132 (LP2) kbit/s, resampled to 44.1 kHz; mono stays mono, more than two channels keep
 //!   the front left and right.
 //!
+//! - **To MP3:** the same inputs at a constant bit rate (320 kbit/s by default), only when the
+//!   FFmpeg backend with `libmp3lame` is there ([`cfa4_export::mp3_writer`]); up to two channels,
+//!   resampled to 48 kHz unless the source is at 32, 44.1 or 48 kHz.
+//!
 //! Encoding ATRAC3plus and ATRAC9 (`.at9`) is not available yet (separate backlog items).
 //!
 //! Command: `audio.atracConvert` (a background job in `jobs.list`; `wait` runs it in place).
@@ -31,6 +35,7 @@ const CHUNK: usize = 1 << 16;
 /// Longest source converted (6 hours): beyond it the samples would not fit in memory comfortably
 /// and AT3 files hit RIFF's 4 GiB limit anyway.
 const MAX_SECONDS: i64 = 6 * 3600;
+const MP3_KBPS: [u32; 4] = [128, 192, 256, 320];
 
 /// The output of a conversion.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -39,6 +44,8 @@ pub enum Target {
     Wav(SampleFormat),
     /// ATRAC3 in an AT3 file.
     At3(atrac3::Mode),
+    /// Constant bit rate MP3, kbit/s.
+    Mp3(u32),
 }
 
 /// What to convert.
@@ -69,8 +76,17 @@ pub(crate) fn request_from_params(p: &Value) -> Result<Request> {
                 atrac3::MODES.iter().copied().find(|m| u64::from(m.kbps()) == kbps || (kbps == 64 && m.kbps() == 66) || (kbps == 128 && m.kbps() == 132));
             Target::At3(mode.ok_or_else(|| bad(CMD, format!("bitrateKbps: {kbps} (ATRAC3 has 66, 105 and 132)")))?)
         }
+        "mp3" => {
+            let kbps = u64_p(p, "bitrateKbps").unwrap_or(320);
+            let rate = MP3_KBPS.iter().copied().find(|k| u64::from(*k) == kbps);
+            let kbps = rate.ok_or_else(|| bad(CMD, format!("bitrateKbps: {kbps} (MP3 has 128, 192, 256 and 320)")))?;
+            if cfa4_export::mp3_writer().is_none() {
+                return Err(bad(CMD, "format: MP3 needs the FFmpeg backend with libmp3lame"));
+            }
+            Target::Mp3(kbps)
+        }
         "at9" => return Err(bad(CMD, "format: encoding ATRAC9 (.at9) is not available yet; AT9 files convert to WAV")),
-        f => return Err(bad(CMD, format!("format: `{f}` (wav or at3)"))),
+        f => return Err(bad(CMD, format!("format: `{f}` (wav, at3 or mp3)"))),
     };
     if Path::new(input) == Path::new(output) {
         return Err(bad(CMD, "output: the output must be another file than the input"));
@@ -102,13 +118,14 @@ pub fn convert(r: &Request, progress: &mut dyn FnMut(f32, &str) -> bool) -> std:
     let (rate, out_channels) = match r.target {
         Target::Wav(_) => (stream.sample_rate, src_channels.min(usize::from(u16::MAX))),
         Target::At3(_) => (atrac3::SAMPLE_RATE, src_channels.min(2)),
+        Target::Mp3(_) => (if [32_000, 44_100, 48_000].contains(&stream.sample_rate) { stream.sample_rate } else { 48_000 }, src_channels.min(2)),
     };
     let dur = info.duration.0.clamp(0, MAX_SECONDS * TICKS_PER_SECOND);
     let total = usize::try_from((i128::from(dur) * i128::from(rate) + i128::from(TICKS_PER_SECOND) - 1) / i128::from(TICKS_PER_SECOND)).unwrap_or(0);
     if total == 0 {
         return Err(format!("{}: the audio is empty", r.input.display()));
     }
-    let share = if matches!(r.target, Target::At3(_)) { 0.5 } else { 0.9 };
+    let share = if matches!(r.target, Target::Wav(_)) { 0.9 } else { 0.5 };
     let mut pcm = Vec::with_capacity(total.saturating_mul(out_channels).min(1 << 30));
     let mut at = 0usize;
     while at < total {
@@ -129,6 +146,22 @@ pub fn convert(r: &Request, progress: &mut dyn FnMut(f32, &str) -> bool) -> std:
         }
     }
     let channels = u16::try_from(out_channels).map_err(|_| "too many channels".to_string())?;
+    let tmp = temp_path(&r.output);
+    if let Target::Mp3(kbps) = r.target {
+        // the backend writes the file itself and takes the container from the extension
+        let tmp = tmp.with_extension("cfa4-partial.mp3");
+        let writer = cfa4_export::mp3_writer().ok_or("MP3 needs the FFmpeg backend with libmp3lame")?;
+        if !progress(share, "encoding MP3") {
+            return Err("cancelled".into());
+        }
+        let written = (writer.write)(&pcm, channels, rate, kbps, &tmp).and_then(|()| std::fs::metadata(&tmp).map(|m| m.len()).map_err(|e| e.to_string()));
+        let bytes = written.and_then(|n| std::fs::rename(&tmp, &r.output).map(|()| n).map_err(|e| format!("{}: {e}", r.output.display())));
+        let bytes = bytes.inspect_err(|_| {
+            let _ = std::fs::remove_file(&tmp);
+        })?;
+        progress(1.0, "done");
+        return Ok(Outcome { bytes, seconds: at as f64 / f64::from(rate), sample_rate: rate, channels, codec_in: stream.codec.clone() });
+    }
     let bytes = match r.target {
         Target::Wav(fmt) => cfa4_export::write_wav(&pcm, channels, rate, fmt)?,
         Target::At3(mode) => {
@@ -140,8 +173,8 @@ pub fn convert(r: &Request, progress: &mut dyn FnMut(f32, &str) -> bool) -> std:
             .map_err(|e| e.to_string())?;
             file.ok_or_else(|| "cancelled".to_string())?
         }
+        Target::Mp3(_) => return Err("MP3 is written above".into()),
     };
-    let tmp = temp_path(&r.output);
     std::fs::write(&tmp, &bytes).map_err(|e| format!("{}: {e}", tmp.display()))?;
     if let Err(e) = std::fs::rename(&tmp, &r.output) {
         let _ = std::fs::remove_file(&tmp);
@@ -166,6 +199,7 @@ fn run(s: &mut Session, p: &Value) -> Result<Value> {
     let label = match request.target {
         Target::Wav(_) => format!("AT9/AT3 Converter: {name} → WAV"),
         Target::At3(m) => format!("AT9/AT3 Converter: {name} → AT3 {} kbit/s", m.kbps()),
+        Target::Mp3(kbps) => format!("AT9/AT3 Converter: {name} → MP3 {kbps} kbit/s"),
     };
     let job = crate::Job { id, label, progress: Default::default(), result: Default::default() };
     job.progress.total.store(STEPS, Ordering::Relaxed);
@@ -224,7 +258,7 @@ fn formats(_s: &mut Session, _p: &Value) -> Result<Value> {
             {"format": "wav", "label": "WAV (PCM)", "bits": [16, 24, 32]},
             {"format": "at3", "label": "AT3 (ATRAC3, PSP / PS3)", "bitrateKbps": atrac3::MODES.iter().map(|m| m.kbps()).collect::<Vec<_>>(), "default": 132},
         ],
-        "notYet": ["AT3 with ATRAC3plus", "AT9 (ATRAC9)", "MP3"],
+        "notYet": if cfa4_export::mp3_writer().is_some() { vec!["AT3 with ATRAC3plus", "AT9 (ATRAC9)"] } else { vec!["AT3 with ATRAC3plus", "AT9 (ATRAC9)", "MP3"] },
     }))
 }
 
@@ -235,7 +269,7 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
             label: "AT9/AT3 Converter…",
             menu: &[],
             shortcut: None,
-            params: r#"{"input":str,"output":str,"format":"wav|at3"?,"bitrateKbps":66|105|132=132,"bits":16|24|32=16,"wait":bool=false}"#,
+            params: r#"{"input":str,"output":str,"format":"wav|at3|mp3"?,"bitrateKbps":at3 66|105|132=132, mp3 128|192|256|320=320,"bits":16|24|32=16,"wait":bool=false}"#,
             enabled: always,
             run,
             journal: false,

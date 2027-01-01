@@ -119,3 +119,29 @@ fn bad_requests_are_errors() {
     assert!(s.execute(CMD, json!({"input": junk, "output": d.join("y.wav"), "wait": true})).is_err());
     assert!(!d.join("y.wav").exists());
 }
+
+/// Without a registered MP3 backend the request is refused up front and nothing is written; with
+/// one, the decoded samples reach it at an MP3 rate and the file lands at the output.
+#[test]
+fn mp3_goes_through_the_registered_writer_only() {
+    let d = dir("mp3");
+    let src = source_wav(&d, 2, 96_000);
+    let out = d.join("out.mp3");
+    let mut s = Session::default();
+    let refused = s.execute(CMD, json!({"input": src, "output": out, "wait": true}));
+    assert!(refused.is_err_and(|e| e.to_string().contains("libmp3lame")));
+    assert!(!out.exists());
+
+    fn yes() -> bool {
+        true
+    }
+    fn write(pcm: &[f32], channels: u16, rate: u32, kbps: u32, path: &std::path::Path) -> std::result::Result<(), String> {
+        std::fs::write(path, format!("{channels} {rate} {kbps} {}", pcm.len() / usize::from(channels))).map_err(|e| e.to_string())
+    }
+    cfa4_export::register_mp3_writer(cfa4_export::Mp3Writer { available: yes, write });
+    s.execute(CMD, json!({"input": src, "output": out, "wait": true})).unwrap();
+    assert_eq!(std::fs::read_to_string(&out).unwrap(), "2 48000 320 96000");
+    assert!(s.execute(CMD, json!({"input": src, "output": out, "bitrateKbps": 999, "wait": true})).is_err());
+    assert_eq!(std::fs::read_dir(&d).unwrap().count(), 2, "no partial file left");
+    let _ = std::fs::remove_dir_all(&d);
+}

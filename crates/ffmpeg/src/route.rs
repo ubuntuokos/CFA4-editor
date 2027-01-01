@@ -26,8 +26,9 @@ impl Backend for FfmpegRoute {
 
     fn accepts(&self, task: &Task, _device: &Device) -> Result<(), String> {
         let crosscheck = task.family == Family::Compute && task.id.as_str() == crate::CROSSCHECK_TASK_ID;
-        if task.family != Family::CodecDecode && !crosscheck {
-            return Err("FFmpeg only decodes, and reads files for Media QC's second opinion, in this version of CFA4".into());
+        let mp3 = task.family == Family::CodecEncode && task.id.as_str() == crate::mp3::MP3_TASK;
+        if task.family != Family::CodecDecode && !crosscheck && !mp3 {
+            return Err("FFmpeg only decodes, writes MP3 and reads files for Media QC's second opinion in this version of CFA4".into());
         }
         if !crate::compiled_in() {
             return Err("this build of CFA4 was made without the FFmpeg backend".into());
