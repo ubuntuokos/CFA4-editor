@@ -428,7 +428,7 @@ változásai nincsenek ebben a táblában, mert a D6 csak a craft-media bitstrea
 | 0.21.0 | #4924 | Stills: replace local Radiance HDR decoder with craft-hdr | C | tulajdonosi döntés | kézi port | – | – | tervezett |
 | 0.21.0 | #5005 | engine: migrate legacy still sizes and Motion anchors on open | C | tulajdonosi döntés | kézi port | – | – | tervezett |
 | 0.21.0 | #5006 | Export: software MJPEG through shared JPEG encoder | C | tulajdonosi döntés | a fájl nincs a CFA4-ben | – | – | tervezett |
-| 0.21.0 | #5069 | still: decode PSD composite via craft-psd Merged | C | tulajdonosi döntés | a fájl nincs a CFA4-ben | – | – | tervezett |
+| 0.21.0 | #5069 | still: decode PSD composite via craft-psd Merged | C | kihagy: a külső könyvtárra cserét a terv (D7) csak A/B tételnél veszi át; az összetett PSD-képet a saját dekóder olvassa (U1-D58) | a fájl nincs a CFA4-ben | – | – | lezárva |
 | 0.21.0 | #5132 | media: use shared OpenEXR scanline inflation | C | tulajdonosi döntés | kézi port | – | – | tervezett |
 | 0.21.0 | #5134 | Delegate [upstream] media cancellation to the shared request context | C | tulajdonosi döntés | tisztán | – | – | tervezett |
 | 0.21.0 | #5171 | export: use the shared writer for 8-bit PNG stills | C | tulajdonosi döntés | kézi port | – | – | tervezett |
