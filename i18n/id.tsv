@@ -7746,3 +7746,12 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} dihapus dari
 	Runs	Proses
 	Earlier audits	Audit sebelumnya
 	Audit	Pemeriksaan
+	Workflows	Alur kerja
+	Workflow	Alur proses
+	Current step	Langkah saat ini
+	Attempt	Percobaan
+	Depends on	Bergantung pada
+	Resources	Sumber daya
+	Checkpoint	Titik periksa
+	No workflows in this project.	Tidak ada alur kerja dalam proyek ini.
+	Read only: running workflows cannot be changed from here yet.	Hanya baca: alur kerja yang berjalan belum dapat diubah dari sini.

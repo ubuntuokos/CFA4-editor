@@ -5056,6 +5056,13 @@
   },
   {
    "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "trait",
+   "module": "workflow.rs",
+   "name": "WorkflowReader"
+  },
+  {
+   "class": "other",
    "crate": "cfa4-export",
    "kind": "struct",
    "module": "as02_share.rs",
@@ -10325,6 +10332,11 @@
   {
    "from": "cfa4-cli/main.rs",
    "item": "security",
+   "to": "cfa4-engine"
+  },
+  {
+   "from": "cfa4-cli/main.rs",
+   "item": "workflow",
    "to": "cfa4-engine"
   },
   {

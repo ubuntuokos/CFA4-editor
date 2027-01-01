@@ -7738,3 +7738,12 @@ skills.install	Removed the skill {name} from {target}.	Usunięto skill {name} z 
 	Runs	Uruchomienia
 	Earlier audits	Wcześniejsze audyty
 	Audit	Audyt
+	Workflows	Przepływy pracy
+	Workflow	Przepływ pracy
+	Current step	Bieżący krok
+	Attempt	Próba
+	Depends on	Zależy od
+	Resources	Zasoby
+	Checkpoint	Punkt kontrolny
+	No workflows in this project.	W tym projekcie nie ma przepływów pracy.
+	Read only: running workflows cannot be changed from here yet.	Tylko do odczytu: działających przepływów pracy nie można jeszcze stąd zmieniać.

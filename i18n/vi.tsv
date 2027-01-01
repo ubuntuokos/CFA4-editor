@@ -7738,3 +7738,12 @@ skills.install	Removed the skill {name} from {target}.	Đã gỡ skill {name} kh
 	Runs	Các lần chạy
 	Earlier audits	Các lần kiểm toán trước
 	Audit	Kiểm toán
+	Workflows	Các quy trình làm việc
+	Workflow	Quy trình làm việc
+	Current step	Bước hiện tại
+	Attempt	Lần thử
+	Depends on	Phụ thuộc vào
+	Resources	Tài nguyên
+	Checkpoint	Điểm kiểm tra
+	No workflows in this project.	Dự án này không có quy trình làm việc nào.
+	Read only: running workflows cannot be changed from here yet.	Chỉ đọc: chưa thể thay đổi từ đây các quy trình đang chạy.

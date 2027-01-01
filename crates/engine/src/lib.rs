@@ -231,6 +231,7 @@ pub mod vdb;
 pub mod viewport3d;
 pub mod viewport3d_geometry;
 pub mod voiceover;
+pub mod workflow;
 pub mod youtube_chapters;
 
 use std::sync::Arc;

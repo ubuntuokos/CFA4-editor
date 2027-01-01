@@ -7739,3 +7739,12 @@ skills.install	Removed the skill {name} from {target}.	{name} skill {target} kon
 	Runs	Çalıştırmalar
 	Earlier audits	Önceki denetimler
 	Audit	Denetim
+	Workflows	İş akışları
+	Workflow	İş akışı
+	Current step	Geçerli adım
+	Attempt	Deneme
+	Depends on	Bağlı olduğu
+	Resources	Kaynaklar
+	Checkpoint	Denetim noktası
+	No workflows in this project.	Bu projede iş akışı yok.
+	Read only: running workflows cannot be changed from here yet.	Salt okunur: çalışan iş akışları henüz buradan değiştirilemez.

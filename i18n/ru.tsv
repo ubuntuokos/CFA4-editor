@@ -7721,3 +7721,12 @@ skills.install	Removed the skill {name} from {target}.	Скилл {name} уда�
 	Runs	Запуски
 	Earlier audits	Прежние аудиты
 	Audit	Аудит
+	Workflows	Рабочие процессы
+	Workflow	Рабочий процесс
+	Current step	Текущий шаг
+	Attempt	Попытка
+	Depends on	Зависит от
+	Resources	Ресурсы
+	Checkpoint	Контрольная точка
+	No workflows in this project.	В этом проекте нет рабочих процессов.
+	Read only: running workflows cannot be changed from here yet.	Только чтение: выполняющиеся рабочие процессы пока нельзя изменять отсюда.

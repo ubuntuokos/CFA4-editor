@@ -7740,3 +7740,12 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} eemaldati as
 	Runs	Käivitused
 	Earlier audits	Varasemad auditid
 	Audit	Audit ja kontroll
+	Workflows	Töövood
+	Workflow	Töövoog
+	Current step	Praegune samm
+	Attempt	Katse
+	Depends on	Sõltub
+	Resources	Ressursid
+	Checkpoint	Kontrollpunkt
+	No workflows in this project.	Selles projektis pole töövoogusid.
+	Read only: running workflows cannot be changed from here yet.	Ainult lugemiseks: käimasolevaid töövooge ei saa siit veel muuta.

@@ -2052,6 +2052,9 @@ fn build() -> Vec<CommandSpec> {
         query!("tasks.list", "List Tasks", "{}", |s, _| Ok(s.tasks.to_json())),
         // CFA4-TASK-CONTROL-CENTER-001 T2: the ended tasks of this and earlier sessions, read only
         query!("tasks.history", "Task History", r#"{"limit":u64=100,"before":{updatedUs,session,id}?}"#, crate::task_history::history),
+        // CFA4-DONOR-UPSTASH-WORKFLOW-001 UI-1: the durable WorkPlan runs of the open project, read only
+        query!("workflow.list", "List Workflows", r#"{"limit":u64=50}"#, crate::workflow::list),
+        query!("workflow.get", "Workflow Details", r#"{"runId":str}"#, crate::workflow::get),
         // CFA4-TASK-CONTROL-CENTER-001 T5: reorder a task that has not started, within its class
         cmd!("tasks.setPriority", "Set Task Priority", [], None, r#"{"id":str,"version":u64,"priority":"low|normal|high"}"#, always, |s, p| {
             const CMD: &str = "tasks.setPriority";

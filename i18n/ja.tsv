@@ -7747,3 +7747,12 @@ skills.install	Removed the skill {name} from {target}.	スキル {name} を {tar
 	Runs	実行履歴
 	Earlier audits	過去の監査
 	Audit	監査
+	Workflows	ワークフロー一覧
+	Workflow	ワークフロー
+	Current step	現在のステップ
+	Attempt	試行
+	Depends on	依存先
+	Resources	リソース
+	Checkpoint	チェックポイント
+	No workflows in this project.	このプロジェクトにはワークフローがありません。
+	Read only: running workflows cannot be changed from here yet.	読み取り専用：実行中のワークフローはまだここから変更できません。

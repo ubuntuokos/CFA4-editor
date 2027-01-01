@@ -7737,3 +7737,12 @@ skills.install	Removed the skill {name} from {target}.	已從 {target} 移除技
 	Runs	執行紀錄
 	Earlier audits	過往稽核
 	Audit	稽核
+	Workflows	工作流程清單
+	Workflow	工作流程
+	Current step	目前步驟
+	Attempt	嘗試
+	Depends on	相依於
+	Resources	資源
+	Checkpoint	檢查點
+	No workflows in this project.	此專案中沒有工作流程。
+	Read only: running workflows cannot be changed from here yet.	唯讀：目前尚無法在此變更執行中的工作流程。
