@@ -111,6 +111,18 @@ painting. A clone from another frame (source frame offset) has no source preview
 stroke list (enable, delete, clear) are in Effect Controls; the strokes live in the project and are
 edited with the `paint.*` commands.
 
+**Heal** is the clone brush with the colour and light of the surroundings: the texture comes from the
+source, the rim of the stroke keeps the picture (Poisson blending, no contrast adjustment). One
+healing stroke covers at most 4096 × 4096 pixels.
+
+**Following the picture.** Pick a stroke in the list, put the playhead on the frame it was painted on
+and press **Track and Follow**: the surface around the stroke is tracked forward and backward with
+the plane tracker, and the stroke (with its clone source) moves, turns and scales with it. On frames
+where the track was lost the stroke is hidden rather than carried on, and those frames are named.
+**Move Track at This Frame** corrects the position, or fills such a frame, by hand. A stroke with a
+source frame offset cannot follow. By command, `paint.follow` also takes an object of
+`objects.track`, and `paint.setTrackKey` the four corners of a frame.
+
 **Smoothing** evens out the path, **Taper in/out** grows the size from nothing at the start and
 shrinks it at the end, and **Pressure curve** is the exponent on the pen pressure (below 1 reacts to a
 light touch). **Shift+drag** draws a straight line. **Symmetry** draws mirrored (left to right, top to

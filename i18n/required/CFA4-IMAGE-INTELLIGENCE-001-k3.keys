@@ -1,0 +1,11 @@
+# CFA4-IMAGE-INTELLIGENCE-001 K3: healing and followed retouch.
+# Every key here has an entry in ALL 32 full catalogs.
+Heal
+Track and Follow
+Stop Following
+Move Track at This Frame
+Stroke {n}: {tool}, follows a track
+Not tracked on frames {frames}: the stroke is hidden there.
+Make Paint Strokes Follow a Track
+Stop Paint Strokes Following
+Correct a Paint Track

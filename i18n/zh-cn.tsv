@@ -7746,3 +7746,12 @@ skills.install	Removed the skill {name} from {target}.	已从 {target} 删除技
 	Checkpoint	检查点
 	No workflows in this project.	此项目中没有工作流。
 	Read only: running workflows cannot be changed from here yet.	只读：暂时无法在此处更改正在运行的工作流。
+	Heal	修复
+	Track and Follow	跟踪并跟随
+	Stop Following	停止跟随
+	Move Track at This Frame	在此帧移动轨迹
+	Stroke {n}: {tool}, follows a track	笔画 {n}：{tool}，跟随轨迹
+	Not tracked on frames {frames}: the stroke is hidden there.	帧 {frames} 未跟踪：该处笔画被隐藏。
+	Make Paint Strokes Follow a Track	让绘画笔画跟随轨迹
+	Stop Paint Strokes Following	停止绘画笔画跟随
+	Correct a Paint Track	校正绘画轨迹

@@ -7750,3 +7750,12 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} pašalintas 
 	Checkpoint	Kontrolinis taškas
 	No workflows in this project.	Šiame projekte nėra darbų eigų.
 	Read only: running workflows cannot be changed from here yet.	Tik skaitymui: vykdomų darbų eigų iš čia dar negalima keisti.
+	Heal	Gydymas
+	Track and Follow	Sekti ir judėti kartu
+	Stop Following	Nebejudėti kartu
+	Move Track at This Frame	Perkelti taką šiame kadre
+	Stroke {n}: {tool}, follows a track	Potėpis {n}: {tool}, juda su taku
+	Not tracked on frames {frames}: the stroke is hidden there.	Nesekama {frames} kadruose: ten potėpis paslėptas.
+	Make Paint Strokes Follow a Track	Priskirti potėpius takui
+	Stop Paint Strokes Following	Atsieti potėpius nuo tako
+	Correct a Paint Track	Pataisyti piešimo taką

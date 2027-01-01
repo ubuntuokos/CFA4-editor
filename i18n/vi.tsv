@@ -7747,3 +7747,12 @@ skills.install	Removed the skill {name} from {target}.	Đã gỡ skill {name} kh
 	Checkpoint	Điểm kiểm tra
 	No workflows in this project.	Dự án này không có quy trình làm việc nào.
 	Read only: running workflows cannot be changed from here yet.	Chỉ đọc: chưa thể thay đổi từ đây các quy trình đang chạy.
+	Heal	Chữa lành
+	Track and Follow	Theo dõi và bám theo
+	Stop Following	Ngừng bám theo
+	Move Track at This Frame	Dời đường theo dõi ở khung hình này
+	Stroke {n}: {tool}, follows a track	Nét {n}: {tool}, bám theo đường theo dõi
+	Not tracked on frames {frames}: the stroke is hidden there.	Không theo dõi được ở các khung hình {frames}: nét bị ẩn tại đó.
+	Make Paint Strokes Follow a Track	Cho nét vẽ bám theo đường theo dõi
+	Stop Paint Strokes Following	Ngừng cho nét vẽ bám theo
+	Correct a Paint Track	Sửa đường theo dõi vẽ

@@ -7750,3 +7750,12 @@ skills.install	Removed the skill {name} from {target}.	Скилът {name} е п
 	Checkpoint	Контролна точка
 	No workflows in this project.	Няма работни процеси в този проект.
 	Read only: running workflows cannot be changed from here yet.	Само за четене: все още изпълняваните работни процеси не могат да се променят оттук.
+	Heal	Лекуване
+	Track and Follow	Проследи и следвай
+	Stop Following	Спри следването
+	Move Track at This Frame	Премести трака в този кадър
+	Stroke {n}: {tool}, follows a track	Щрих {n}: {tool}, следва трак
+	Not tracked on frames {frames}: the stroke is hidden there.	Няма проследяване в кадри {frames}: там щрихът е скрит.
+	Make Paint Strokes Follow a Track	Щрихите за рисуване да следват трак
+	Stop Paint Strokes Following	Спри следването на щрихите
+	Correct a Paint Track	Коригиране на трак за рисуване

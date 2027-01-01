@@ -7544,6 +7544,13 @@
    "crate": "cfa4-project",
    "kind": "struct",
    "module": "paint.rs",
+   "name": "PaintTrack"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "struct",
+   "module": "paint.rs",
    "name": "Symmetry"
   },
   {
@@ -7552,6 +7559,13 @@
    "kind": "enum",
    "module": "paint.rs",
    "name": "SymmetryMode"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "struct",
+   "module": "paint.rs",
+   "name": "TrackKey"
   },
   {
    "class": "other",
@@ -14397,6 +14411,31 @@
    "to": "cfa4-time"
   },
   {
+   "from": "cfa4-engine/paint/follow.rs",
+   "item": "Vec2",
+   "to": "cfa4-geom"
+  },
+  {
+   "from": "cfa4-engine/paint/follow.rs",
+   "item": "ClipId",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/paint/follow.rs",
+   "item": "EffectInstance",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/paint/follow.rs",
+   "item": "paint",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/paint/follow.rs",
+   "item": "Tick",
+   "to": "cfa4-time"
+  },
+  {
    "from": "cfa4-engine/panels.rs",
    "item": "ColorSpace",
    "to": "cfa4-color"
@@ -19438,11 +19477,26 @@
   },
   {
    "from": "cfa4-render/paint.rs",
+   "item": "Vec2",
+   "to": "cfa4-geom"
+  },
+  {
+   "from": "cfa4-render/paint.rs",
    "item": "EffectInstance",
    "to": "cfa4-project"
   },
   {
    "from": "cfa4-render/paint.rs",
+   "item": "paint",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-render/paint.rs",
+   "item": "Tick",
+   "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-render/paint/heal.rs",
    "item": "paint",
    "to": "cfa4-project"
   },

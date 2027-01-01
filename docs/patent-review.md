@@ -183,3 +183,12 @@ szabadalommal védett formátumot.
 | Smart Cut / Smart Render: H.264, HEVC, AV1, MPEG-2 videó | bitfolyam-elemzés (GOP-index), csomagmásolás, határ-újrakódolás (`crates/h264enc`) | `crates/smart-edit` | alap | függőben | | |
 | KTX2 textúra-konténer és a benne lévő tömörítések: UASTC és ETC1S (Basis Universal), ASTC 4×4 / 6×6, BC1–BC7 átkódolás | kódolás, átkódolás, ellenőrzés (a `ktx` v4.4.2 worker; a terv: CFA4-TECH-INTEL-TSNC-001, P3) | `crates/texture-ktx`, `crates/texture-orch` (a `crates/texture-host` futtatja a workert; a `texture-orch` csak vezényli a `texture-ktx`-et, saját kódolót nem tartalmaz; a KTX-Software és a Basis Universal Apache-2.0, a szabadalmi vizsgálat még nem történt meg) | alap (a crate); a `ktx` worker: külön letöltés | függőben | | |
 | NNTC (Non-Neural Texture Compression): PBR-anyagkészlet két latens textúrára (BC4/BC5 + 8 bit) és affin dekóderre kódolása | kódolás (a `nntc_encode` worker, csak CPU-ág; a terv: CFA4-TECH-INTEL-TSNC-001, P4) | `crates/texture-nntc` (a `crates/texture-host` futtatja a workert; a donor Apache-2.0, védekező nyilvános közzététellel (`PRIOR_ART_DISCLOSURE.md`), a szabadalmi vizsgálat még nem történt meg; a P4-6 kapuja előtt kell) | alap (a crate); a `nntc_encode` worker: külön letöltés | függőben | | |
+
+## Képfeldolgozó eljárások
+
+A CFA4-IMAGE-INTELLIGENCE-001 K3 gyógyító ecsetje. Az állapot a Google Patents jelzése szerint
+(2026-12-25), nem jogi vélemény.
+
+| Formátum | Irány | Komponens | Csomag | Eredmény | Dátum | Vizsgáló / forrás |
+|---|---|---|---|---|---|---|
+| Poisson-egyenletes beillesztés (Pérez, Gangnet, Blake 2003), rögzített forrásgradienssel, kontrasztigazítás nélkül | képfeldolgozás | `crates/render` (`paint/heal.rs`) | alap | tisztázatlan | 2026-12-25 | a terv készítője, Google Patents: US 6,587,592 lejártként (2021-11), US 6,856,705 díjfizetés hiányában megszűntként (2017) jelölve. US 7,605,821 (textúrakontraszt-igazító Poisson-szerkesztés) élőként jelölve 2028-03-17-ig: kontrasztigazítást nem valósítunk meg |

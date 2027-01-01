@@ -7747,3 +7747,12 @@ skills.install	Removed the skill {name} from {target}.	Скилл {name} укл�
 	Checkpoint	Контролна тачка
 	No workflows in this project.	У овом пројекту нема токова рада.
 	Read only: running workflows cannot be changed from here yet.	Само за читање: покренути токови рада одавде се још не могу мењати.
+	Heal	Лечење
+	Track and Follow	Прати и следи
+	Stop Following	Престани да следиш
+	Move Track at This Frame	Помери путању у овом кадру
+	Stroke {n}: {tool}, follows a track	Потез {n}: {tool}, следи путању
+	Not tracked on frames {frames}: the stroke is hidden there.	Нема праћења у кадровима {frames}: потез је тамо сакривен.
+	Make Paint Strokes Follow a Track	Нека потези следе путању
+	Stop Paint Strokes Following	Заустави слеђење потеза
+	Correct a Paint Track	Исправи путању цртања

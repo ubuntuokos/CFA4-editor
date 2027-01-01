@@ -7747,3 +7747,12 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} odstraněn z
 	Checkpoint	Kontrolní bod
 	No workflows in this project.	V tomto projektu nejsou žádné pracovní postupy.
 	Read only: running workflows cannot be changed from here yet.	Jen ke čtení: běžící pracovní postupy zatím odsud nelze měnit.
+	Heal	Retušování (hojení)
+	Track and Follow	Sledovat a následovat
+	Stop Following	Přestat následovat
+	Move Track at This Frame	Posunout stopu na tomto snímku
+	Stroke {n}: {tool}, follows a track	Tah {n}: {tool}, sleduje stopu
+	Not tracked on frames {frames}: the stroke is hidden there.	Bez sledování na snímcích {frames}: tah je tam skrytý.
+	Make Paint Strokes Follow a Track	Nastavit tahy malby, aby sledovaly stopu
+	Stop Paint Strokes Following	Přestat sledovat tahy malby
+	Correct a Paint Track	Opravit stopu malby

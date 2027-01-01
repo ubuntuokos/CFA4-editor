@@ -8127,3 +8127,12 @@ skills.install	Removed the skill {name} from {target}.	A(z) {name} skill eltávo
 	Checkpoint	Ellenőrzőpont
 	No workflows in this project.	Ebben a projektben nincs munkafolyamat.
 	Read only: running workflows cannot be changed from here yet.	Csak olvasható: a futó munkafolyamatok innen még nem módosíthatók.
+	Heal	Gyógyítás
+	Track and Follow	Követés és rögzítés
+	Stop Following	Követés leállítása
+	Move Track at This Frame	A követés eltolása ezen a kockán
+	Stroke {n}: {tool}, follows a track	{n}. vonás: {tool}, követést használ
+	Not tracked on frames {frames}: the stroke is hidden there.	Nincs követés a(z) {frames} kockákon: ott a vonás rejtve van.
+	Make Paint Strokes Follow a Track	Festésvonások követéshez kötése
+	Stop Paint Strokes Following	Festésvonások leválasztása a követésről
+	Correct a Paint Track	Festéskövetés javítása

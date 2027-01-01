@@ -7756,3 +7756,12 @@ skills.install	Removed the skill {name} from {target}.	スキル {name} を {tar
 	Checkpoint	チェックポイント
 	No workflows in this project.	このプロジェクトにはワークフローがありません。
 	Read only: running workflows cannot be changed from here yet.	読み取り専用：実行中のワークフローはまだここから変更できません。
+	Heal	修復
+	Track and Follow	トラッキングして追従
+	Stop Following	追従を停止
+	Move Track at This Frame	このフレームでトラックを移動
+	Stroke {n}: {tool}, follows a track	ストローク {n}: {tool}（トラックに追従）
+	Not tracked on frames {frames}: the stroke is hidden there.	フレーム {frames} は未追跡です。そこではストロークは表示されません。
+	Make Paint Strokes Follow a Track	ペイントストロークをトラックに追従させる
+	Stop Paint Strokes Following	ペイントストロークの追従を停止
+	Correct a Paint Track	ペイントトラックを修正

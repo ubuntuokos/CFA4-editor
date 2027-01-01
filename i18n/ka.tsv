@@ -7750,3 +7750,12 @@ skills.install	Removed the skill {name} from {target}.	სქილი {name} �
 	Checkpoint	საკონტროლო წერტილი
 	No workflows in this project.	ამ პროექტში სამუშაო პროცესები არ არის.
 	Read only: running workflows cannot be changed from here yet.	მხოლოდ წასაკითხად: მიმდინარე სამუშაო პროცესების აქედან შეცვლა ჯერ შეუძლებელია.
+	Heal	აღდგენა
+	Track and Follow	მიდევნება და მიყოლა
+	Stop Following	მიყოლის შეწყვეტა
+	Move Track at This Frame	ტრეკის გადაადგილება ამ კადრში
+	Stroke {n}: {tool}, follows a track	მონასმი {n}: {tool}, მიჰყვება ტრეკს
+	Not tracked on frames {frames}: the stroke is hidden there.	კადრებში {frames} მიდევნება არ არის: იქ მონასმი დამალულია.
+	Make Paint Strokes Follow a Track	მონასმები ტრეკს მიჰყვეს
+	Stop Paint Strokes Following	მონასმების მიყოლის შეწყვეტა
+	Correct a Paint Track	ხატვის ტრეკის გასწორება

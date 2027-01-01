@@ -7752,3 +7752,12 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} supprimé de
 	Checkpoint	Point de contrôle
 	No workflows in this project.	Aucun flux de travail dans ce projet.
 	Read only: running workflows cannot be changed from here yet.	Lecture seule : les flux de travail en cours ne peuvent pas encore être modifiés ici.
+	Heal	Corriger
+	Track and Follow	Suivre et attacher
+	Stop Following	Ne plus suivre
+	Move Track at This Frame	Déplacer la piste à cette image
+	Stroke {n}: {tool}, follows a track	Trait {n} : {tool}, suit une piste
+	Not tracked on frames {frames}: the stroke is hidden there.	Non suivi sur les images {frames} : le trait y est masqué.
+	Make Paint Strokes Follow a Track	Faire suivre une piste aux traits
+	Stop Paint Strokes Following	Les traits ne suivent plus
+	Correct a Paint Track	Corriger une piste de peinture

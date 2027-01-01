@@ -1,8 +1,9 @@
-"""The Paint effect in Effect Controls (CFA4-IMAGE-INTELLIGENCE-001 K2.4/2): the switch that arms
+"""The Paint effect in Effect Controls (CFA4-IMAGE-INTELLIGENCE-001 K2.4/2, K3): the switch that arms
 painting on the Program monitor, the brush and clone settings, and the stroke list.
 
 The settings are the monitor's (``overlay.brush.settings``), shared by every Paint effect; the
-strokes are the project's, read with ``paint.list`` and edited with the ``paint.*`` commands.
+strokes are the project's, read with ``paint.list`` and edited with the ``paint.*`` commands. Following
+a tracked surface is :mod:`.paint_follow`.
 
 Automation: ``effectControls.<i>.paint.<toggle|tool|size|…|strokes|delete|clear|source>``.
 """
@@ -29,6 +30,7 @@ from PySide6.QtWidgets import (
 
 from ..design import scale
 from ..i18n import N_, fmt, tr
+from .paint_follow import PaintFollow
 from .program_paint import MAX_COPIES, MAX_SIZE, MAX_TAPER, SYMMETRIES, BrushSettings
 from ..interaction.spin import CalcDoubleSpinBox, CalcSpinBox
 
@@ -57,7 +59,7 @@ FLAGS: tuple[tuple[str, str], ...] = (
     ("pressure_opacity", N_("Opacity follows pressure")),
     ("this_frame", N_("Paint this frame only")),
 )
-TOOL_NAMES = {"clone": N_("Clone"), "erase": N_("Erase")}
+TOOL_NAMES = {"clone": N_("Clone"), "heal": N_("Heal"), "erase": N_("Erase")}
 SYMMETRY_NAMES = {"none": N_("None"), "horizontal": N_("Mirror left to right"),
                   "vertical": N_("Mirror top to bottom"), "radial": N_("Radial")}
 
@@ -67,7 +69,8 @@ class PaintControls(QWidget):
     Program monitor), ``send`` runs an engine command through the panel."""
 
     def __init__(self, parent: QWidget, clip: int, effect: int, name: str,
-                 overlay: Callable[[], Any], send: Callable[[str, dict[str, Any]], None]) -> None:
+                 overlay: Callable[[], Any], send: Callable[[str, dict[str, Any]], None],
+                 engine: Callable[[], Any] = lambda: None) -> None:
         super().__init__(parent)
         self.clip, self.effect = clip, effect
         self.overlay, self.send = overlay, send
@@ -162,6 +165,10 @@ class PaintControls(QWidget):
         row.addWidget(self.delete)
         row.addWidget(self.clear)
         v.addLayout(row)
+        self._stroke_data: dict[int, dict[str, Any]] = {}
+        self.follow = PaintFollow(self, clip, effect, name, engine, send, self.selected_stroke)
+        self.strokes.currentItemChanged.connect(lambda _now, _before: self.follow.refresh())
+        v.addWidget(self.follow)
         self.show_source()
 
     def _settings(self) -> BrushSettings:
@@ -201,16 +208,24 @@ class PaintControls(QWidget):
         else:
             self.source.setText(fmt("Clone source: {x}, {y}", x=round(at.x()), y=round(at.y())))
 
+    def selected_stroke(self) -> dict[str, Any] | None:
+        """The picked stroke as ``paint.list`` gave it."""
+        stroke = self._selected()
+        return self._stroke_data.get(stroke) if stroke is not None else None
+
     def set_strokes(self, strokes: Any) -> None:
         """``paint.list``'s ``strokes``, newest last; anything malformed is left out."""
         selected = self._selected()
         self.strokes.blockSignals(True)
         self.strokes.clear()
+        self._stroke_data = {}
         for s in strokes if isinstance(strokes, list) else []:
             if not isinstance(s, dict) or not isinstance(s.get("id"), int):
                 continue
             label = TOOL_NAMES.get(str(s.get("tool")))
-            item = QListWidgetItem(fmt("Stroke {n}: {tool}", n=s["id"], tool=tr(label) if label else str(s.get("tool"))))
+            self._stroke_data[s["id"]] = s
+            template = "Stroke {n}: {tool}, follows a track" if s.get("follow") is not None else "Stroke {n}: {tool}"
+            item = QListWidgetItem(fmt(template, n=s["id"], tool=tr(label) if label else str(s.get("tool"))))
             item.setData(Qt.ItemDataRole.UserRole, s["id"])
             item.setFlags(item.flags() | Qt.ItemFlag.ItemIsUserCheckable)
             item.setCheckState(Qt.CheckState.Checked if s.get("enabled", True) else Qt.CheckState.Unchecked)
@@ -220,6 +235,7 @@ class PaintControls(QWidget):
         self.strokes.blockSignals(False)
         self.delete.setEnabled(self.strokes.count() > 0)
         self.clear.setEnabled(self.strokes.count() > 0)
+        self.follow.refresh()
 
     def _selected(self) -> int | None:
         item = self.strokes.currentItem()

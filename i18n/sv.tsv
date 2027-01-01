@@ -7749,3 +7749,12 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} borttagen fr
 	Checkpoint	Kontrollpunkt
 	No workflows in this project.	Inga arbetsflöden i det här projektet.
 	Read only: running workflows cannot be changed from here yet.	Skrivskyddat: pågående arbetsflöden kan ännu inte ändras härifrån.
+	Heal	Reparera
+	Track and Follow	Spåra och följ
+	Stop Following	Sluta följa
+	Move Track at This Frame	Flytta spåret i den här bildrutan
+	Stroke {n}: {tool}, follows a track	Penseldrag {n}: {tool}, följer ett spår
+	Not tracked on frames {frames}: the stroke is hidden there.	Inte spårad i bildrutorna {frames}: draget är dolt där.
+	Make Paint Strokes Follow a Track	Låt penseldrag följa ett spår
+	Stop Paint Strokes Following	Låt penseldrag sluta följa
+	Correct a Paint Track	Rätta till ett målningsspår

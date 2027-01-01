@@ -7767,3 +7767,12 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} aus {target}
 	Checkpoint	Prüfpunkt
 	No workflows in this project.	Keine Arbeitsabläufe in diesem Projekt.
 	Read only: running workflows cannot be changed from here yet.	Nur lesen: Laufende Arbeitsabläufe können hier noch nicht geändert werden.
+	Heal	Reparieren
+	Track and Follow	Verfolgen und folgen
+	Stop Following	Nicht mehr folgen
+	Move Track at This Frame	Spur in diesem Bild verschieben
+	Stroke {n}: {tool}, follows a track	Strich {n}: {tool}, folgt einer Spur
+	Not tracked on frames {frames}: the stroke is hidden there.	In den Bildern {frames} nicht verfolgt: Dort ist der Strich ausgeblendet.
+	Make Paint Strokes Follow a Track	Malstriche einer Spur folgen lassen
+	Stop Paint Strokes Following	Malstriche nicht mehr folgen lassen
+	Correct a Paint Track	Malspur korrigieren

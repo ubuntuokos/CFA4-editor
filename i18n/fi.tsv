@@ -7749,3 +7749,12 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} poistettu ko
 	Checkpoint	Tarkistuspiste
 	No workflows in this project.	Tässä projektissa ei ole työnkulkuja.
 	Read only: running workflows cannot be changed from here yet.	Vain luku: käynnissä olevia työnkulkuja ei voi vielä muuttaa täältä.
+	Heal	Korjaa
+	Track and Follow	Seuraa ja kiinnitä
+	Stop Following	Lopeta seuraaminen
+	Move Track at This Frame	Siirrä rataa tässä ruudussa
+	Stroke {n}: {tool}, follows a track	Veto {n}: {tool}, seuraa rataa
+	Not tracked on frames {frames}: the stroke is hidden there.	Ei seurantaa ruuduissa {frames}: veto on niissä piilossa.
+	Make Paint Strokes Follow a Track	Aseta maalausvedot seuraamaan rataa
+	Stop Paint Strokes Following	Lopeta vetojen seuraaminen
+	Correct a Paint Track	Korjaa maalausrata

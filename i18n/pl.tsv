@@ -7747,3 +7747,12 @@ skills.install	Removed the skill {name} from {target}.	Usunięto skill {name} z 
 	Checkpoint	Punkt kontrolny
 	No workflows in this project.	W tym projekcie nie ma przepływów pracy.
 	Read only: running workflows cannot be changed from here yet.	Tylko do odczytu: działających przepływów pracy nie można jeszcze stąd zmieniać.
+	Heal	Korekta (leczenie)
+	Track and Follow	Śledź i podążaj
+	Stop Following	Przestań podążać
+	Move Track at This Frame	Przesuń ścieżkę śledzenia w tej klatce
+	Stroke {n}: {tool}, follows a track	Pociągnięcie {n}: {tool}, podąża za śledzeniem
+	Not tracked on frames {frames}: the stroke is hidden there.	Brak śledzenia w klatkach {frames}: pociągnięcie jest tam ukryte.
+	Make Paint Strokes Follow a Track	Powiąż pociągnięcia ze śledzeniem
+	Stop Paint Strokes Following	Odłącz pociągnięcia od śledzenia
+	Correct a Paint Track	Popraw śledzenie malowania

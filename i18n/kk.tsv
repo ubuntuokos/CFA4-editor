@@ -7749,3 +7749,12 @@ skills.install	Removed the skill {name} from {target}.	{name} скиллі {targ
 	Checkpoint	Бақылау нүктесі
 	No workflows in this project.	Бұл жобада жұмыс үдерістері жоқ.
 	Read only: running workflows cannot be changed from here yet.	Тек оқу үшін: орындалып жатқан жұмыс үдерістерін әзірге мұнда өзгерту мүмкін емес.
+	Heal	Емдеу
+	Track and Follow	Бақылап, соңынан еру
+	Stop Following	Еруді тоқтату
+	Move Track at This Frame	Осы кадрда тректі жылжыту
+	Stroke {n}: {tool}, follows a track	Жағын {n}: {tool}, трекке ереді
+	Not tracked on frames {frames}: the stroke is hidden there.	{frames} кадрларында бақылау жоқ: ол жерде жағын жасырылады.
+	Make Paint Strokes Follow a Track	Жағындарды трекке ерту
+	Stop Paint Strokes Following	Жағындардың еруін тоқтату
+	Correct a Paint Track	Сурет салу трегін түзету

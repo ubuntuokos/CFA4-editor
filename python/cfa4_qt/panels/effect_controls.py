@@ -2680,7 +2680,8 @@ class EffectControlsPanel(QWidget):
                     self.custom_rows[(cid, index)] = custom
                     self._add(custom)
                 if str(e.get("effect") or "") == "paint" and n == 0:
-                    brush = PaintControls(self.column, cid, index, f"{prefix}.{index}", self.program_overlay, self.send)
+                    brush = PaintControls(self.column, cid, index, f"{prefix}.{index}", self.program_overlay, self.send,
+                                          lambda: self.engine)
                     self.paint_rows[(cid, index)] = brush
                     self._add(brush)
                 if str(e.get("effect") or "") in PLANE_TARGETS:
@@ -2836,6 +2837,7 @@ class EffectControlsPanel(QWidget):
 
     def _show_strokes(self, key: tuple[int, int], row: PaintControls, reply: Any) -> None:
         if self.paint_rows.get(key) is row and isinstance(reply, dict):
+            row.follow.set_tracks(reply.get("tracks"))
             row.set_strokes(reply.get("strokes"))
 
     def mask_pen(self, clip: int, effect: int, on: bool) -> None:

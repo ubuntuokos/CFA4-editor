@@ -7750,3 +7750,12 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} odstranjen i
 	Checkpoint	Kontrolna točka
 	No workflows in this project.	V tem projektu ni delovnih tokov.
 	Read only: running workflows cannot be changed from here yet.	Samo za branje: delujočih delovnih tokov od tu še ni mogoče spreminjati.
+	Heal	Zdravljenje
+	Track and Follow	Sledi in se premikaj z njim
+	Stop Following	Nehaj slediti
+	Move Track at This Frame	Premakni sled v tej sličici
+	Stroke {n}: {tool}, follows a track	Poteza {n}: {tool}, sledi sledi gibanja
+	Not tracked on frames {frames}: the stroke is hidden there.	V sličicah {frames} ni sledenja: tam je poteza skrita.
+	Make Paint Strokes Follow a Track	Poteze naj sledijo sledi gibanja
+	Stop Paint Strokes Following	Nehaj slediti s potezami
+	Correct a Paint Track	Popravi sled slikanja

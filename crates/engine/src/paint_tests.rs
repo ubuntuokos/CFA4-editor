@@ -140,3 +140,92 @@ fn smoothing_taper_and_symmetry_are_stored_changed_and_refused_when_wrong() {
     }
     assert_eq!(strokes(&mut s, clip).len(), 1);
 }
+
+#[test]
+fn a_healing_stroke_needs_a_source_and_a_limited_extent() {
+    let (mut s, clip) = demo();
+    assert!(s.execute("paint.addStroke", json!({"clip": clip, "tool": "heal", "points": [[1, 1]]})).is_err());
+    assert!(s.execute("paint.addStroke", json!({"clip": clip, "tool": "heal", "points": [[0, 0], [5000, 0]], "source": [9, 9]})).is_err());
+    let r = s.execute("paint.addStroke", json!({"clip": clip, "tool": "heal", "points": [[100, 100]], "source": [9, 9]})).unwrap();
+    assert_eq!(strokes(&mut s, clip)[0]["tool"], "heal");
+    assert_eq!(strokes(&mut s, clip)[0]["bounds"], json!([100.0, 100.0, 100.0, 100.0]));
+    assert!(s.execute("paint.setStroke", json!({"clip": clip, "id": r["id"], "size": 2000})).is_ok());
+}
+
+#[test]
+fn a_stroke_follows_a_tracked_plane_within_a_pixel() {
+    use crate::masks_tests::{tracking_session, truth};
+    use cfa4_geom::Vec2;
+    let (mut s, clip) = tracking_session();
+    let clip = clip.0;
+    let seq = s.active_sequence().unwrap();
+    let start = seq.find_item(cfa4_project::ClipId(clip)).unwrap().1.start;
+    let frame = seq.settings.frame_rate.frame_duration();
+    let time = start.0 + frame.0 * 10;
+    s.execute("playhead.set", json!({"time": time})).unwrap();
+    let at = |k: f64, x: f64, y: f64| truth(k).apply(Vec2::new(x, y));
+    let spot = at(10.0, 5.0, -5.0);
+    let r = s.execute("paint.addStroke", json!({"clip": clip, "tool": "heal", "points": [[spot.x, spot.y]], "source": [spot.x + 20.0, spot.y]})).unwrap();
+    let id = r["id"].as_u64().unwrap();
+    let corners: Vec<[f64; 2]> =
+        [(-40.0, -40.0), (40.0, -40.0), (40.0, 40.0), (-40.0, 40.0)].iter().map(|&(x, y)| at(10.0, x, y)).map(|p| [p.x, p.y]).collect();
+    let job = s.execute("tracking.plane", json!({"clip": clip, "corners": corners, "frames": 8, "wait": true})).unwrap()["job"].clone();
+    let followed = s.execute("paint.follow", json!({"clip": clip, "ids": [id], "plane": [job]})).unwrap();
+    assert_eq!(followed["keys"], 9);
+
+    let it = s.active_sequence().unwrap().find_item(cfa4_project::ClipId(clip)).unwrap().1.clone();
+    let paint = it.effects.iter().find_map(|e| e.paint.as_deref()).unwrap();
+    let track = &paint.tracks[0];
+    let map = |k: i64, p: Vec2| {
+        let q = track.quad_at(it.effect_time_at(cfa4_time::Tick(start.0 + frame.0 * k))).unwrap();
+        let narrow = |q: [[f32; 2]; 4]| q.map(|c| Vec2::new(f64::from(c[0]), f64::from(c[1])));
+        cfa4_render::homography::Homography::from_points(&narrow(track.reference), &narrow(q)).unwrap().apply(p).unwrap()
+    };
+    let mut worst = 0.0f64;
+    for k in 10..=18 {
+        let (got, want) = (map(k, spot), at(k as f64, 5.0, -5.0));
+        worst = worst.max(((got.x - want.x).powi(2) + (got.y - want.y).powi(2)).sqrt());
+    }
+    eprintln!("followed retouch: worst slip {worst:.2} px");
+    assert!(worst <= 1.0, "the patch slips {worst} px");
+
+    // the frames the track does not cover are named
+    let list = s.execute("paint.list", json!({"clip": clip})).unwrap();
+    assert_eq!(list["strokes"][0]["follow"], 1);
+    let first = start.0 / frame.0;
+    assert_eq!(list["tracks"][0]["missing"][0], json!([first, first + 9]));
+    assert_eq!(list["tracks"][0]["missing"][1][0], first + 19);
+
+    // a hand correction fills a missing frame, and is one undo step
+    let lost = it.effect_time_at(cfa4_time::Tick(start.0 + frame.0 * 19)).0;
+    s.execute("paint.setTrackKey", json!({"clip": clip, "track": 1, "time": lost, "offset": [1.0, 0.0]})).unwrap();
+    let list = s.execute("paint.list", json!({"clip": clip})).unwrap();
+    assert_eq!(list["tracks"][0]["keys"], 10);
+    assert_eq!(list["tracks"][0]["missing"][1][0], first + 20);
+    s.execute("edit.undo", json!({})).unwrap();
+    assert_eq!(s.execute("paint.list", json!({"clip": clip})).unwrap()["tracks"][0]["keys"], 9);
+
+    for bad in [
+        json!({"clip": clip, "track": 9, "offset": [0, 0]}),
+        json!({"clip": clip, "track": 1}),
+        json!({"clip": clip, "track": 1, "offset": [0, 0], "corners": [[0, 0], [1, 0], [1, 1], [0, 1]]}),
+        json!({"clip": clip, "track": 1, "offset": [1.0e9, 0]}),
+        json!({"clip": clip, "track": 1, "corners": [[0, 0]]}),
+    ] {
+        assert!(s.execute("paint.setTrackKey", bad.clone()).is_err(), "{bad}");
+    }
+    for bad in [
+        json!({"clip": clip, "ids": [id]}),
+        json!({"clip": clip, "ids": [], "plane": job}),
+        json!({"clip": clip, "ids": [99], "plane": job}),
+        json!({"clip": clip, "ids": [id], "plane": 12345}),
+        json!({"clip": clip, "ids": [id], "object": 12345}),
+        json!({"clip": clip, "ids": [id], "plane": job, "time": start.0}),
+    ] {
+        assert!(s.execute("paint.follow", bad.clone()).is_err(), "{bad}");
+    }
+
+    // without a follower the track goes
+    s.execute("paint.unfollow", json!({"clip": clip, "ids": [id]})).unwrap();
+    assert_eq!(s.execute("paint.list", json!({"clip": clip})).unwrap()["tracks"], json!([]));
+}

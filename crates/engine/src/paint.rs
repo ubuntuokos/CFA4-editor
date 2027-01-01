@@ -1,4 +1,5 @@
-//! The Paint effect's strokes: `paint.*` commands (CFA4-IMAGE-INTELLIGENCE-001 K2).
+//! The Paint effect's strokes: `paint.*` commands (CFA4-IMAGE-INTELLIGENCE-001 K2, K3). Making
+//! strokes follow a track is in [`follow`].
 //!
 //! Commands address a video clip (`clip`, default: the first selected video clip) and its Paint
 //! effect (`effect`: index or `"paint"`, default: the first one; `paint.addStroke` adds the effect
@@ -8,8 +9,8 @@
 use std::sync::Arc;
 
 use cfa4_project::paint::{
-    CLONE_SCALE, CloneSource, CloneTime, MAX_COORD, MAX_DIAMETER, MAX_POINTS_PER_STROKE, MAX_STROKES, MAX_TAPER, PAINT_VERSION, PRESSURE_CURVE, PaintBrush,
-    PaintData, PaintPoint, PaintRange, PaintStroke, PaintTool, RADIAL_COPIES, Symmetry, SymmetryMode,
+    CLONE_SCALE, CloneSource, CloneTime, MAX_COORD, MAX_DIAMETER, MAX_HEAL_SIDE, MAX_POINTS_PER_STROKE, MAX_STROKES, MAX_TAPER, PAINT_VERSION, PRESSURE_CURVE,
+    PaintBrush, PaintData, PaintPoint, PaintRange, PaintStroke, PaintTool, RADIAL_COPIES, Symmetry, SymmetryMode,
 };
 use cfa4_project::{ClipId, EffectInstance, TrackItem, TrackKind};
 use cfa4_time::Tick;
@@ -17,6 +18,8 @@ use serde_json::{Value, json};
 
 use crate::commands::{CommandSpec, bad, bool_p, clip_p, has_seq, str_p, u64_p};
 use crate::{EngineError, Result, Session};
+
+mod follow;
 
 type Run = fn(&mut Session, &Value) -> Result<Value>;
 
@@ -27,11 +30,11 @@ fn spec(id: &'static str, label: &'static str, params: &'static str, run: Run) -
 }
 
 pub(crate) fn commands() -> Vec<CommandSpec> {
-    vec![
+    let mut out = vec![
         spec(
             "paint.addStroke",
             "Add Paint Stroke",
-            r#"{"clip":id?,"effect":index|"paint"?,"tool":"clone"|"erase"?,"points":[[x,y,pressure?,ticks?]],"source":[x,y] (clone),"anchor":[x,y]?,"size":px?,"hardness":0..1?,"opacity":0..1?,"flow":0..1?,"spacing":0.01..10?,"pressureSize":bool?,"pressureOpacity":bool?,"pressureCurve":0.1..10?,"smoothing":0..1?,"taperIn":px?,"taperOut":px?,"symmetry":"none"|"horizontal"|"vertical"|"radial"?,"center":[x,y] (symmetry),"copies":2..32 (radial)?,"scale":n?,"rotation":deg?,"mirror":bool?,"frameOffset":n?,"sourceTime":ticks?,"includeStrokes":bool?,"range":"clip"|"frame"|{"start":ticks,"end":ticks}?}"#,
+            r#"{"clip":id?,"effect":index|"paint"?,"tool":"clone"|"heal"|"erase"?,"points":[[x,y,pressure?,ticks?]],"source":[x,y] (clone, heal),"anchor":[x,y]?,"size":px?,"hardness":0..1?,"opacity":0..1?,"flow":0..1?,"spacing":0.01..10?,"pressureSize":bool?,"pressureOpacity":bool?,"pressureCurve":0.1..10?,"smoothing":0..1?,"taperIn":px?,"taperOut":px?,"symmetry":"none"|"horizontal"|"vertical"|"radial"?,"center":[x,y] (symmetry),"copies":2..32 (radial)?,"scale":n?,"rotation":deg?,"mirror":bool?,"frameOffset":n?,"sourceTime":ticks?,"includeStrokes":bool?,"range":"clip"|"frame"|{"start":ticks,"end":ticks}?}"#,
             add,
         ),
         spec("paint.removeStroke", "Remove Paint Stroke", r#"{"clip":id?,"effect":index|"paint"?,"id":n}"#, remove),
@@ -52,7 +55,9 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
             run: list,
             journal: false,
         },
-    ]
+    ];
+    out.extend(follow::commands());
+    out
 }
 
 fn target_clip(s: &Session, p: &Value, cmd: &str) -> Result<ClipId> {
@@ -121,6 +126,24 @@ fn edit_strokes<R>(s: &mut Session, p: &Value, cmd: &str, label: &str, f: impl F
         let i = effect_index(&it.effects, p, cmd)?.ok_or_else(|| bad(cmd, "the clip has no Paint effect"))?;
         let data = it.effects.get_mut(i).and_then(|e| e.paint.as_mut()).ok_or_else(|| bad(cmd, "the Paint effect has no strokes"))?;
         f(Arc::make_mut(data), now)
+    })
+}
+
+/// A healing stroke is solved as one area, so its extent is limited.
+fn heal_fits(points: &[PaintPoint], size: f32, cmd: &str) -> Result<()> {
+    let Some([x0, y0, x1, y1]) = bounds(points) else { return Ok(()) };
+    let side = (x1 - x0).max(y1 - y0) + size + 2.0;
+    if side > MAX_HEAL_SIDE as f32 {
+        return Err(bad(cmd, format!("a healing stroke covers at most {MAX_HEAL_SIDE} pixels in either direction")));
+    }
+    Ok(())
+}
+
+/// `[x0, y0, x1, y1]` of the points, source pixels.
+fn bounds(points: &[PaintPoint]) -> Option<[f32; 4]> {
+    points.iter().filter(|p| p.x.is_finite() && p.y.is_finite()).fold(None, |b, p| {
+        let [x0, y0, x1, y1] = b.unwrap_or([p.x, p.y, p.x, p.y]);
+        Some([x0.min(p.x), y0.min(p.y), x1.max(p.x), y1.max(p.y)])
     })
 }
 
@@ -275,16 +298,20 @@ fn add(s: &mut Session, p: &Value) -> Result<Value> {
     let tool = match p.get("tool").map(|_| str_p(p, "tool")) {
         None | Some(Some("clone")) => PaintTool::Clone,
         Some(Some("erase")) => PaintTool::Erase,
-        _ => return Err(bad(CMD, "`tool` must be \"clone\" or \"erase\"")),
+        Some(Some("heal")) => PaintTool::Heal,
+        _ => return Err(bad(CMD, "`tool` must be \"clone\", \"heal\" or \"erase\"")),
     };
     let points = points_of(p, CMD)?;
     let first = *points.first().ok_or_else(|| bad(CMD, "`points` is empty"))?;
     let clone = match tool {
-        PaintTool::Clone => Some(clone_of(p, first, CMD)?),
+        PaintTool::Clone | PaintTool::Heal => Some(clone_of(p, first, CMD)?),
         PaintTool::Erase => None,
     };
     let brush = brush_of(p, PaintBrush::default(), CMD)?;
     let symmetry = symmetry_of(p, None, CMD)?;
+    if tool == PaintTool::Heal {
+        heal_fits(&points, brush.size, CMD)?;
+    }
     let (index, id) = edit_clip(s, p, CMD, "Add Paint Stroke", |it, now| {
         let range = range_of(p, now, None, CMD)?;
         let index = match effect_index(&it.effects, p, CMD)? {
@@ -296,13 +323,14 @@ fn add(s: &mut Session, p: &Value) -> Result<Value> {
             }
         };
         let e = it.effects.get_mut(index).ok_or_else(|| bad(CMD, "no such effect"))?;
-        let data = Arc::make_mut(e.paint.get_or_insert_with(|| Arc::new(PaintData { version: PAINT_VERSION, next_id: 1, strokes: Vec::new() })));
+        let data =
+            Arc::make_mut(e.paint.get_or_insert_with(|| Arc::new(PaintData { version: PAINT_VERSION, next_id: 1, strokes: Vec::new(), tracks: Vec::new() })));
         if data.strokes.len() >= MAX_STROKES {
             return Err(bad(CMD, format!("a Paint effect has at most {MAX_STROKES} strokes")));
         }
         let id = data.next_id.max(1);
         data.next_id = id.saturating_add(1);
-        data.strokes.push(Arc::new(PaintStroke { id, tool, brush, points, range, clone, enabled: true, symmetry }));
+        data.strokes.push(Arc::new(PaintStroke { id, tool, brush, points, range, clone, enabled: true, symmetry, follow: None }));
         Ok((index, id))
     })?;
     Ok(json!({"effect": index, "id": id}))
@@ -318,6 +346,7 @@ fn remove(s: &mut Session, p: &Value) -> Result<Value> {
     edit_strokes(s, p, CMD, "Remove Paint Stroke", |data, _| {
         let i = stroke_index(data, p, CMD)?;
         data.strokes.remove(i);
+        follow::drop_unused(data);
         Ok(json!({"strokes": data.strokes.len()}))
     })
 }
@@ -331,6 +360,9 @@ fn set(s: &mut Session, p: &Value) -> Result<Value> {
         let range = range_of(p, now, stroke.range, CMD)?;
         let enabled = flag(p, "enabled", stroke.enabled, CMD)?;
         let symmetry = symmetry_of(p, stroke.symmetry, CMD)?;
+        if stroke.tool == PaintTool::Heal {
+            heal_fits(&stroke.points, brush.size, CMD)?;
+        }
         let stroke = Arc::make_mut(stroke);
         (stroke.brush, stroke.range, stroke.enabled, stroke.symmetry) = (brush, range, enabled, symmetry);
         Ok(json!({"id": stroke.id}))
@@ -342,6 +374,7 @@ fn clear(s: &mut Session, p: &Value) -> Result<Value> {
     edit_strokes(s, p, CMD, "Clear Paint Strokes", |data, _| {
         let n = data.strokes.len();
         data.strokes.clear();
+        data.tracks.clear();
         Ok(json!({"removed": n}))
     })
 }
@@ -351,14 +384,15 @@ fn list(s: &mut Session, p: &Value) -> Result<Value> {
     let clip = target_clip(s, p, CMD)?;
     let seq = s.active_sequence().ok_or(EngineError::NoSequence)?;
     let (_, it) = seq.find_item(clip).ok_or(cfa4_edit::EditError::NoItem(clip))?;
+    let tracks = follow::status(seq, it, p, CMD)?;
     let index = effect_index(&it.effects, p, CMD)?;
     let data = index.and_then(|i| it.effects.get(i)).and_then(|e| e.paint.as_deref());
     let strokes: Vec<Value> = data
         .into_iter()
         .flat_map(|d| &d.strokes)
-        .map(|s| json!({"id": s.id, "tool": s.tool, "enabled": s.enabled, "points": s.points.len(), "brush": s.brush, "range": s.range, "clone": s.clone, "symmetry": s.symmetry}))
+        .map(|s| json!({"id": s.id, "tool": s.tool, "enabled": s.enabled, "points": s.points.len(), "brush": s.brush, "range": s.range, "clone": s.clone, "symmetry": s.symmetry, "follow": s.follow, "bounds": bounds(&s.points)}))
         .collect();
-    Ok(json!({"clip": clip.0, "effect": index, "strokes": strokes}))
+    Ok(json!({"clip": clip.0, "effect": index, "strokes": strokes, "tracks": tracks}))
 }
 
 #[cfg(test)]

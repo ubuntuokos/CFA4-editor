@@ -1,4 +1,5 @@
-//! The Paint effect (CFA4-IMAGE-INTELLIGENCE-001 K2): clone and erase strokes, drawn on the CPU.
+//! The Paint effect (CFA4-IMAGE-INTELLIGENCE-001 K2, K3): clone, heal and erase strokes, drawn on
+//! the CPU. Healing is in [`heal`]; strokes that follow a track are moved with it by [`Motion`].
 //! The reference for preview and export alike.
 //!
 //! The dabs of a stroke accumulate (`flow`) into one coverage map whose ceiling is the stroke's
@@ -10,13 +11,17 @@
 
 use cfa4_project::EffectInstance;
 use cfa4_project::paint::{
-    CloneSource, CloneTime, MAX_COORD, MAX_DIAMETER, MAX_POINTS_PER_STROKE, MAX_STROKES, MAX_TAPER, PRESSURE_CURVE, PaintPoint, PaintStroke, PaintTool,
-    RADIAL_COPIES, Symmetry, SymmetryMode,
+    CloneSource, CloneTime, MAX_COORD, MAX_DIAMETER, MAX_POINTS_PER_STROKE, MAX_STROKES, MAX_TAPER, MAX_TRACK_KEYS, MAX_TRACKS, PRESSURE_CURVE, PaintData,
+    PaintPoint, PaintStroke, PaintTool, PaintTrack, RADIAL_COPIES, Symmetry, SymmetryMode,
 };
+use cfa4_time::Tick;
 use rayon::prelude::*;
 
 use crate::Image;
 use crate::effects::FxCtx;
+use crate::homography::Homography;
+
+mod heal;
 
 /// Dab pixels one effect may visit in one frame (about 500 full 4K frames).
 const WORK_LIMIT: u64 = 1 << 32;
@@ -41,12 +46,37 @@ pub fn apply(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
         if !s.enabled || s.range.is_some_and(|r| !r.contains(cx.t)) {
             continue;
         }
+        // a stroke that follows a track is not drawn where the track knows nothing
+        let (track, motion) = match s.follow {
+            None => (None, None),
+            Some(id) => {
+                let Some(track) = track_of(data, id) else { continue };
+                let Some(motion) = Motion::new(track, cx.t, scale) else { continue };
+                (Some(track), Some(motion))
+            }
+        };
         let path = path(s, scale);
         // a later copy of a symmetric stroke must not read the earlier copies
         let copies = copies(s.symmetry, scale);
-        let before = (copies.len() > 1 && s.clone.is_some_and(|c| c.include_strokes)).then(|| img.clone());
+        let reads_strokes = s.clone.is_some_and(|c| c.include_strokes);
+        let before = (copies.len() > 1 && reads_strokes).then(|| img.clone());
         for copy in &copies {
-            let Some(cov) = coverage(s, &path, copy, scale, img.w, img.h, &mut work) else { continue };
+            // where this copy lands in the current frame, and how much the track scaled it
+            let moved;
+            let (drawn, place, grow) = match &motion {
+                None => (&path, *copy, 1.0),
+                Some(m) => {
+                    moved = path
+                        .iter()
+                        .filter_map(|p| {
+                            let (x, y) = copy.apply(p.0, p.1);
+                            m.forward(x, y).map(|(x, y)| (x, y, p.2))
+                        })
+                        .collect::<Vec<_>>();
+                    (&moved, Placement::IDENTITY, m.scale)
+                }
+            };
+            let Some(cov) = coverage(s, drawn, &place, scale * grow, img.w, img.h, &mut work) else { continue };
             match (s.tool, s.clone) {
                 (PaintTool::Erase, _) => {
                     // nothing painted yet: there is nothing to bring back
@@ -54,17 +84,38 @@ pub fn apply(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
                         blend(img, &cov, |x, y| Some(orig.get(x, y)));
                     }
                 }
-                (PaintTool::Clone, Some(c)) => {
+                (PaintTool::Clone | PaintTool::Heal, Some(c)) => {
+                    // the source moves with the track too: at the current frame, or at the fixed
+                    // source frame. A frame offset has no known source time to follow.
+                    let source_motion = match (track, c.time) {
+                        (None, _) => None,
+                        (Some(_), CloneTime::Same) => motion,
+                        (Some(tr), CloneTime::Frame(t)) => match Motion::new(tr, t, scale) {
+                            Some(m) => Some(m),
+                            None => continue,
+                        },
+                        (Some(_), CloneTime::Offset(_)) => continue,
+                    };
                     if input.is_none() {
                         input = Some(img.clone());
                     }
                     let map = CloneMap::new(&c, scale);
-                    if c.time == CloneTime::Same {
-                        let patch = {
-                            let from = if c.include_strokes { before.as_ref().unwrap_or(img) } else { input.as_ref().unwrap_or(img) };
-                            sample(from, &cov, &map, copy)
+                    // destination pixel centre to source pixel coordinates
+                    let read = |x: f32, y: f32| {
+                        let (x, y) = match &motion {
+                            Some(m) => m.back(x, y)?,
+                            None => (x, y),
                         };
-                        paste(img, &cov, &patch);
+                        // a copy reads what the drawn stroke reads, mirrored or turned with it
+                        let (x, y) = copy.invert(x, y);
+                        let (x, y) = map.at(x, y);
+                        match &source_motion {
+                            Some(m) => m.forward(x, y),
+                            None => Some((x, y)),
+                        }
+                    };
+                    let other = if c.time == CloneTime::Same {
+                        None
                     } else {
                         let i = match frames.iter().position(|(t, _)| *t == c.time) {
                             Some(i) => i,
@@ -75,13 +126,70 @@ pub fn apply(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
                             None => continue,
                         };
                         let Some((_, Some(from))) = frames.get(i) else { continue };
-                        let patch = sample(from, &cov, &map, copy);
+                        Some(from)
+                    };
+                    let from = match other {
+                        Some(from) => from,
+                        None if c.include_strokes => before.as_ref().unwrap_or(img),
+                        None => input.as_ref().unwrap_or(img),
+                    };
+                    if s.tool == PaintTool::Heal {
+                        let Some((ring, patch)) = heal::patch(img, from, &cov, &read, &mut work) else { continue };
+                        paste_in(img, &cov, &ring, &patch);
+                    } else {
+                        let patch = sample(from, &cov, &read);
                         paste(img, &cov, &patch);
                     }
                 }
-                (PaintTool::Clone, None) => {}
+                (PaintTool::Clone | PaintTool::Heal, None) => {}
             }
         }
+    }
+}
+
+fn track_of(data: &PaintData, id: u32) -> Option<&PaintTrack> {
+    data.tracks.iter().take(MAX_TRACKS).find(|t| t.id == id).map(|t| &**t).filter(|t| t.keys.len() <= MAX_TRACK_KEYS)
+}
+
+/// The motion of a followed track from where the strokes were drawn to one frame, in working
+/// pixels.
+#[derive(Clone, Copy)]
+struct Motion {
+    to: Homography,
+    from: Homography,
+    /// Mean linear scale, for the brush size.
+    scale: f32,
+}
+
+impl Motion {
+    fn new(track: &PaintTrack, t: Tick, scale: f32) -> Option<Self> {
+        let usable = |q: [[f32; 2]; 4]| {
+            let ok = q.iter().flatten().all(|v| v.is_finite() && v.abs() <= MAX_COORD);
+            ok.then(|| q.map(|p| cfa4_geom::Vec2::new(f64::from(p[0] * scale), f64::from(p[1] * scale))))
+        };
+        let (a, b) = (usable(track.reference)?, usable(track.quad_at(t)?)?);
+        let area = |q: &[cfa4_geom::Vec2; 4]| (0..4).map(|i| q[i].x * q[(i + 1) % 4].y - q[(i + 1) % 4].x * q[i].y).sum::<f64>().abs() * 0.5;
+        let (before, after) = (area(&a), area(&b));
+        if !(before > 1e-6 && after > 1e-6) {
+            return None;
+        }
+        let to = Homography::from_points(&a, &b)?;
+        let from = to.inverse()?;
+        Some(Self { to, from, scale: finite((after / before).sqrt() as f32, 0.05, 20.0, 1.0) })
+    }
+
+    fn map(h: &Homography, x: f32, y: f32) -> Option<(f32, f32)> {
+        let p = h.apply(cfa4_geom::Vec2::new(f64::from(x), f64::from(y)))?;
+        let (x, y) = (p.x as f32, p.y as f32);
+        (x.is_finite() && y.is_finite() && x.abs() <= 1.0e7 && y.abs() <= 1.0e7).then_some((x, y))
+    }
+
+    fn forward(&self, x: f32, y: f32) -> Option<(f32, f32)> {
+        Self::map(&self.to, x, y)
+    }
+
+    fn back(&self, x: f32, y: f32) -> Option<(f32, f32)> {
+        Self::map(&self.from, x, y)
     }
 }
 
@@ -389,15 +497,12 @@ fn bilinear(img: &Image, x: f32, y: f32) -> Option<[f32; 4]> {
 }
 
 /// What a clone stroke reads for every pixel of its box, taken before anything is written.
-fn sample(from: &Image, cov: &Coverage, map: &CloneMap, copy: &Placement) -> Vec<Option<[f32; 4]>> {
+fn sample(from: &Image, cov: &Coverage, read: &(impl Fn(f32, f32) -> Option<(f32, f32)> + Sync)) -> Vec<Option<[f32; 4]>> {
     let mut out = vec![None; cov.a.len()];
     out.par_chunks_mut(cov.w).zip(cov.a.par_chunks(cov.w)).enumerate().for_each(|(row, (out, a))| {
         for (i, (o, &f)) in out.iter_mut().zip(a).enumerate() {
             if f > 0.0 {
-                // a copy reads what the drawn stroke reads, mirrored or turned with it
-                let (x, y) = copy.invert((cov.x0 + i) as f32 + 0.5, (cov.y0 + row) as f32 + 0.5);
-                let (x, y) = map.at(x, y);
-                *o = bilinear(from, x, y);
+                *o = read((cov.x0 + i) as f32 + 0.5, (cov.y0 + row) as f32 + 0.5).and_then(|(x, y)| bilinear(from, x, y));
             }
         }
     });
@@ -406,6 +511,11 @@ fn sample(from: &Image, cov: &Coverage, map: &CloneMap, copy: &Placement) -> Vec
 
 fn paste(img: &mut Image, cov: &Coverage, patch: &[Option<[f32; 4]>]) {
     blend(img, cov, |x, y| patch.get((y - cov.y0) * cov.w + (x - cov.x0)).copied().flatten());
+}
+
+/// [`paste`] of a patch laid out over `area`, a box that holds `cov`'s.
+fn paste_in(img: &mut Image, cov: &Coverage, area: &Coverage, patch: &[Option<[f32; 4]>]) {
+    blend(img, cov, |x, y| patch.get((y - area.y0) * area.w + (x - area.x0)).copied().flatten());
 }
 
 fn blend(img: &mut Image, cov: &Coverage, src: impl Fn(usize, usize) -> Option<[f32; 4]> + Sync) {
@@ -429,3 +539,7 @@ fn blend(img: &mut Image, cov: &Coverage, src: impl Fn(usize, usize) -> Option<[
 #[cfg(test)]
 #[path = "paint_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "paint_heal_tests.rs"]
+mod heal_tests;

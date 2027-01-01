@@ -7693,3 +7693,12 @@ skills.install	Removed the skill {name} from {target}.	స్కిల్ {name}
 	Checkpoint	తనిఖీ కేంద్రం
 	No workflows in this project.	ఈ ప్రాజెక్ట్‌లో పని విధానాలు లేవు.
 	Read only: running workflows cannot be changed from here yet.	చదవడానికి మాత్రమే: నడుస్తున్న పని విధానాలను ఇక్కడి నుండి ఇంకా మార్చలేరు.
+	Heal	హీల్
+	Track and Follow	ట్రాక్ చేసి అనుసరించు
+	Stop Following	అనుసరించడం ఆపు
+	Move Track at This Frame	ఈ ఫ్రేమ్‌లో ట్రాక్‌ను జరుపు
+	Stroke {n}: {tool}, follows a track	స్ట్రోక్ {n}: {tool}, ట్రాక్‌ను అనుసరిస్తుంది
+	Not tracked on frames {frames}: the stroke is hidden there.	{frames} ఫ్రేమ్‌లలో ట్రాక్ లేదు: అక్కడ స్ట్రోక్ దాచబడుతుంది.
+	Make Paint Strokes Follow a Track	పెయింట్ స్ట్రోక్‌లు ట్రాక్‌ను అనుసరించేలా చేయి
+	Stop Paint Strokes Following	పెయింట్ స్ట్రోక్‌లు అనుసరించడం ఆపు
+	Correct a Paint Track	పెయింట్ ట్రాక్‌ను సరిచేయి

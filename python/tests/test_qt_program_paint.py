@@ -266,3 +266,51 @@ def test_the_symmetry_copies_match_the_renderer() -> None:
     turned = symmetry_copies("radial", 4, center)[1].map(QtCore.QPointF(42, 16))
     assert (turned.x(), turned.y()) == pytest.approx((32.0, 26.0))  # clockwise on screen
     assert len(symmetry_copies("radial", 4, center)) == 4 and len(symmetry_copies("none", 4, center)) == 1
+
+
+def test_a_healing_stroke_sends_its_source_like_a_clone() -> None:
+    params = stroke_params(BrushSettings(tool="heal"), 7, 1, [[5, 5, 1, 0]], QtCore.QPointF(1, 2), None)
+    assert params["tool"] == "heal" and params["source"] == [1.0, 2.0]
+
+
+class Jobs:
+    """The engine of "Track and Follow": every plane job finishes at once."""
+
+    running = True
+
+    def __init__(self) -> None:
+        self.calls: list[tuple[str, dict[str, Any]]] = []
+
+    def execute(self, command: str, params: dict[str, Any], on_reply: Any, on_error: Any) -> None:
+        self.calls.append((command, params))
+        if command == "tracking.plane":
+            if params["direction"] == "backward":
+                on_error("already at the clip's first frame")
+            else:
+                on_reply({"job": 4})
+        elif command == "jobs.list":
+            on_reply([{"id": 4, "finished": True, "result": {}}])
+
+
+def test_track_and_follow_tracks_around_the_stroke_and_names_untracked_frames(app: QtWidgets.QApplication) -> None:
+    engine, sent = Jobs(), list[tuple[str, dict[str, Any]]]()
+    parent = QtWidgets.QWidget()
+    row = PaintControls(parent, 7, 0, "effectControls.0", lambda: None,
+                        lambda c, p: sent.append((c, p)), lambda: engine)
+    stroke = {"id": 3, "tool": "heal", "brush": {"size": 20.0}, "bounds": [100, 100, 110, 100], "follow": None}
+    row.set_strokes([stroke])
+    assert not row.follow.track.isEnabled(), "nothing is picked"
+    row.strokes.setCurrentRow(0)
+    row.follow.track.click()
+    row.follow.poll()
+    assert engine.calls[0][1]["corners"] == [[60.0, 60.0], [150.0, 60.0], [150.0, 140.0], [60.0, 140.0]]
+    assert sent == [("paint.follow", {"clip": 7, "effect": 0, "ids": [3], "plane": [4]})]
+
+    row.follow.set_tracks([{"id": 1, "keys": 5, "missing": [[3, 7], [12, 12]]}])
+    row.set_strokes([{**stroke, "follow": 1}])
+    assert "3–7, 12" in row.follow.status.text()
+    row.follow.offsets[0].setValue(2.0)
+    row.follow.move_button.click()
+    assert sent[-1] == ("paint.setTrackKey", {"clip": 7, "effect": 0, "track": 1, "offset": [2.0, 0.0]})
+    row.follow.unfollow.click()
+    assert sent[-1] == ("paint.unfollow", {"clip": 7, "effect": 0, "ids": [3]})

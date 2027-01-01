@@ -7730,3 +7730,12 @@ skills.install	Removed the skill {name} from {target}.	Скилл {name} уда�
 	Checkpoint	Контрольная точка
 	No workflows in this project.	В этом проекте нет рабочих процессов.
 	Read only: running workflows cannot be changed from here yet.	Только чтение: выполняющиеся рабочие процессы пока нельзя изменять отсюда.
+	Heal	Лечение
+	Track and Follow	Отследить и привязать
+	Stop Following	Отменить привязку
+	Move Track at This Frame	Сдвинуть трек в этом кадре
+	Stroke {n}: {tool}, follows a track	Мазок {n}: {tool}, следует за треком
+	Not tracked on frames {frames}: the stroke is hidden there.	Нет отслеживания в кадрах {frames}: там мазок скрыт.
+	Make Paint Strokes Follow a Track	Привязать мазки к треку
+	Stop Paint Strokes Following	Отвязать мазки от трека
+	Correct a Paint Track	Исправить трек рисования

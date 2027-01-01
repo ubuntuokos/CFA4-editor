@@ -3,7 +3,7 @@
 Effect Controls arms it for one clip's Paint effect. A drag draws one stroke, sent on release as
 ``paint.addStroke`` (one command, one undo step); the points are in the clip's source pixels, mapped
 back through the clip's Motion (``clipToFrame`` of ``program.overlay``). Ctrl+click picks the clone
-source. A pen's pressure goes with the points and its eraser end erases; a mouse draws with full
+source (for cloning and healing). A pen's pressure goes with the points and its eraser end erases; a mouse draws with full
 pressure. The brush outline follows the pointer and, for a clone on the current frame, a half
 transparent copy of the source shows under it, so textures can be lined up.
 
@@ -40,11 +40,12 @@ MAX_POINTS = 20_000
 MAX_TAPER = 100_000.0
 MAX_COPIES = 32
 SYMMETRIES = ("none", "horizontal", "vertical", "radial")
+SOURCED = ("clone", "heal")  # the tools that read a clone source
 
 
 @dataclass
 class BrushSettings:
-    tool: str = "clone"  # "clone" | "erase"
+    tool: str = "clone"  # "clone" | "heal" | "erase"
     size: float = 40.0  # source pixels
     hardness: float = 0.5
     opacity: float = 1.0
@@ -117,7 +118,7 @@ def stroke_params(brush: BrushSettings, clip: int, effect: int, points: list[lis
         out.update(symmetry=brush.symmetry, center=[center.x(), center.y()])
         if brush.symmetry == "radial":
             out["copies"] = brush.copies
-    if tool == "clone" and source is not None:
+    if tool in SOURCED and source is not None:
         out["source"] = [source.x(), source.y()]
         if anchor is not None:
             out["anchor"] = [anchor.x(), anchor.y()]
@@ -227,7 +228,7 @@ class PaintTool:
     def source_outside(self) -> bool:
         """The source under the pointer falls outside the picture, so nothing would be painted."""
         to_clip, size = self.view_to_clip(), self.picture_size()
-        if to_clip is None or size is None or self.hover is None or self.settings.tool != "clone":
+        if to_clip is None or size is None or self.hover is None or self.settings.tool not in SOURCED:
             return False
         at = to_clip.map(self.hover)
         m = self._map_at(at)
@@ -306,7 +307,7 @@ class PaintTool:
         return True
 
     def _begin(self, sample: TabletSample | None, tool: str, to_clip: QTransform, straight: bool = False) -> None:
-        if tool == "clone" and self.source is None:
+        if tool in SOURCED and self.source is None:
             self.overlay.paint_message.emit(tr("Ctrl+click on the picture to set the clone source."))
             return
         if self.tracker.press(sample):
@@ -328,7 +329,7 @@ class PaintTool:
             ticks = max(0, s.t_ms - t0) * TICKS_PER_SECOND // 1000
             pts.append([p.x(), p.y(), 1.0 if s.pressure is None else s.pressure, ticks])
         anchor = None
-        if self._stroke_tool == "clone" and self.settings.aligned:
+        if self._stroke_tool in SOURCED and self.settings.aligned:
             if self.anchor is None:
                 self.anchor = QPointF(pts[0][0], pts[0][1])
             anchor = self.anchor
@@ -437,7 +438,7 @@ class PaintTool:
         """The source under the pointer: the picture on screen moved by the inverse clone map.
         A source on another frame is not shown (that frame is not on screen)."""
         s = self.settings
-        if not s.preview or s.tool != "clone" or s.frame_offset or self.source is None:
+        if not s.preview or s.tool not in SOURCED or s.frame_offset or self.source is None:
             return
         image = getattr(self.overlay.view, "shown", None)
         if image is None or image.isNull():

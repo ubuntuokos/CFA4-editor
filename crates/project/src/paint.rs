@@ -26,6 +26,12 @@ pub const MAX_TAPER: f32 = 100_000.0;
 pub const PRESSURE_CURVE: (f32, f32) = (0.1, 10.0);
 /// Range of the copies of a radial symmetry.
 pub const RADIAL_COPIES: (u32, u32) = (2, 32);
+/// Most follow tracks on one Paint effect.
+pub const MAX_TRACKS: usize = 64;
+/// Most keys (frames) of one follow track.
+pub const MAX_TRACK_KEYS: usize = 100_000;
+/// Longest side of the area one healing stroke works on, working pixels.
+pub const MAX_HEAL_SIDE: usize = 4_096;
 
 /// The strokes of one Paint effect, in drawing order.
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
@@ -35,6 +41,48 @@ pub struct PaintData {
     pub next_id: u64,
     /// Each stroke is shared, so an edit copies the list and not the points.
     pub strokes: Vec<std::sync::Arc<PaintStroke>>,
+    /// Tracked motion that strokes follow; a stroke names its track with `follow`.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub tracks: Vec<std::sync::Arc<PaintTrack>>,
+}
+
+/// Where a tracked surface or object was, frame by frame. The strokes that follow it keep their
+/// place relative to the four corners; nothing is tracked again while rendering.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct PaintTrack {
+    pub id: u32,
+    /// Source time of one frame: a key covers the times closer to it than this.
+    pub step: Tick,
+    /// The corners where the following strokes were drawn, source pixels.
+    pub reference: [[f32; 2]; 4],
+    /// Sorted by time.
+    pub keys: Vec<TrackKey>,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
+pub struct TrackKey {
+    pub t: Tick,
+    pub quad: [[f32; 2]; 4],
+}
+
+impl PaintTrack {
+    /// The corners at source time `t`; `None` where the track knows nothing (before, after, or
+    /// where it was lost), so that a stroke is never carried on silently.
+    pub fn quad_at(&self, t: Tick) -> Option<[[f32; 2]; 4]> {
+        let reach = self.step.0.max(1);
+        let near = |k: &&TrackKey| k.t.0.saturating_sub(t.0).saturating_abs() < reach;
+        let i = self.keys.partition_point(|k| k.t <= t);
+        let before = i.checked_sub(1).and_then(|i| self.keys.get(i)).filter(near);
+        let after = self.keys.get(i).filter(near);
+        match (before, after) {
+            (Some(a), Some(b)) => {
+                let span = b.t.0.saturating_sub(a.t.0);
+                let f = if span > 0 { (t.0.saturating_sub(a.t.0) as f64 / span as f64) as f32 } else { 0.0 };
+                Some(std::array::from_fn(|c| std::array::from_fn(|d| a.quad[c][d] + (b.quad[c][d] - a.quad[c][d]) * f)))
+            }
+            (a, b) => a.or(b).map(|k| k.quad),
+        }
+    }
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
@@ -54,6 +102,9 @@ pub struct PaintStroke {
     /// Mirrored or rotated copies of the stroke, drawn with it.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub symmetry: Option<Symmetry>,
+    /// The id of the track (in [`PaintData::tracks`]) this stroke moves with.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub follow: Option<u32>,
 }
 
 /// The copies a symmetric stroke draws, around `center` (source pixels).
@@ -81,6 +132,8 @@ pub enum PaintTool {
     Clone,
     /// Bring back the effect's input where earlier strokes painted over it.
     Erase,
+    /// Clone the texture and fit its colour and light to the surroundings (needs a clone source).
+    Heal,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]

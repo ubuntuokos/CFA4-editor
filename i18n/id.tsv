@@ -7755,3 +7755,12 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} dihapus dari
 	Checkpoint	Titik periksa
 	No workflows in this project.	Tidak ada alur kerja dalam proyek ini.
 	Read only: running workflows cannot be changed from here yet.	Hanya baca: alur kerja yang berjalan belum dapat diubah dari sini.
+	Heal	Pulihkan
+	Track and Follow	Lacak dan ikuti
+	Stop Following	Berhenti mengikuti
+	Move Track at This Frame	Geser lintasan pada bingkai ini
+	Stroke {n}: {tool}, follows a track	Goresan {n}: {tool}, mengikuti lintasan
+	Not tracked on frames {frames}: the stroke is hidden there.	Tidak terlacak pada bingkai {frames}: goresan disembunyikan di sana.
+	Make Paint Strokes Follow a Track	Buat goresan mengikuti lintasan
+	Stop Paint Strokes Following	Hentikan goresan mengikuti
+	Correct a Paint Track	Perbaiki lintasan lukisan

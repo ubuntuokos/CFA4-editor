@@ -7748,3 +7748,12 @@ skills.install	Removed the skill {name} from {target}.	{name} skill {target} kon
 	Checkpoint	Denetim noktası
 	No workflows in this project.	Bu projede iş akışı yok.
 	Read only: running workflows cannot be changed from here yet.	Salt okunur: çalışan iş akışları henüz buradan değiştirilemez.
+	Heal	İyileştir
+	Track and Follow	İzle ve takip et
+	Stop Following	Takibi bırak
+	Move Track at This Frame	İzi bu karede taşı
+	Stroke {n}: {tool}, follows a track	Fırça darbesi {n}: {tool}, bir izi takip ediyor
+	Not tracked on frames {frames}: the stroke is hidden there.	{frames} karelerinde izleme yok: darbe orada gizlenir.
+	Make Paint Strokes Follow a Track	Boya darbelerine bir izi takip ettir
+	Stop Paint Strokes Following	Boya darbelerinin takibini durdur
+	Correct a Paint Track	Boya izini düzelt

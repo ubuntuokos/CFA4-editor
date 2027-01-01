@@ -7747,3 +7747,12 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} verwijderd u
 	Checkpoint	Controlepunt
 	No workflows in this project.	Geen werkstromen in dit project.
 	Read only: running workflows cannot be changed from here yet.	Alleen-lezen: lopende werkstromen kunnen hier nog niet worden gewijzigd.
+	Heal	Herstellen
+	Track and Follow	Volgen en meebewegen
+	Stop Following	Niet meer volgen
+	Move Track at This Frame	Spoor bij dit frame verplaatsen
+	Stroke {n}: {tool}, follows a track	Streek {n}: {tool}, volgt een spoor
+	Not tracked on frames {frames}: the stroke is hidden there.	Niet gevolgd op frames {frames}: daar is de streek verborgen.
+	Make Paint Strokes Follow a Track	Verfstreken een spoor laten volgen
+	Stop Paint Strokes Following	Verfstreken niet meer laten volgen
+	Correct a Paint Track	Een verfspoor corrigeren

@@ -7741,3 +7741,12 @@ skills.install	Removed the skill {name} from {target}.	스킬 {name}을(를) {ta
 	Checkpoint	체크포인트
 	No workflows in this project.	이 프로젝트에는 워크플로가 없습니다.
 	Read only: running workflows cannot be changed from here yet.	읽기 전용: 실행 중인 워크플로는 아직 여기에서 변경할 수 없습니다.
+	Heal	복구
+	Track and Follow	추적하고 따라가기
+	Stop Following	따라가기 중지
+	Move Track at This Frame	이 프레임에서 트랙 이동
+	Stroke {n}: {tool}, follows a track	획 {n}: {tool}, 트랙을 따라감
+	Not tracked on frames {frames}: the stroke is hidden there.	{frames} 프레임은 추적되지 않아 획이 숨겨집니다.
+	Make Paint Strokes Follow a Track	페인트 획이 트랙을 따라가게 하기
+	Stop Paint Strokes Following	페인트 획 따라가기 중지
+	Correct a Paint Track	페인트 트랙 보정

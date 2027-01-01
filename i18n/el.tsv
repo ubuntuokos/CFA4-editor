@@ -7749,3 +7749,12 @@ skills.install	Removed the skill {name} from {target}.	Το skill {name} αφα�
 	Checkpoint	Σημείο ελέγχου
 	No workflows in this project.	Δεν υπάρχουν ροές εργασίας σε αυτό το έργο.
 	Read only: running workflows cannot be changed from here yet.	Μόνο για ανάγνωση: οι ροές εργασίας που εκτελούνται δεν μπορούν ακόμη να αλλάξουν από εδώ.
+	Heal	Επούλωση
+	Track and Follow	Παρακολούθηση και ακολούθηση
+	Stop Following	Διακοπή ακολούθησης
+	Move Track at This Frame	Μετακίνηση της τροχιάς σε αυτό το καρέ
+	Stroke {n}: {tool}, follows a track	Πινελιά {n}: {tool}, ακολουθεί τροχιά
+	Not tracked on frames {frames}: the stroke is hidden there.	Χωρίς παρακολούθηση στα καρέ {frames}: εκεί η πινελιά είναι κρυμμένη.
+	Make Paint Strokes Follow a Track	Οι πινελιές να ακολουθούν τροχιά
+	Stop Paint Strokes Following	Διακοπή ακολούθησης των πινελιών
+	Correct a Paint Track	Διόρθωση τροχιάς ζωγραφικής

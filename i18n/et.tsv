@@ -7749,3 +7749,12 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} eemaldati as
 	Checkpoint	Kontrollpunkt
 	No workflows in this project.	Selles projektis pole töövoogusid.
 	Read only: running workflows cannot be changed from here yet.	Ainult lugemiseks: käimasolevaid töövooge ei saa siit veel muuta.
+	Heal	Parandamine
+	Track and Follow	Jälgi ja järgne
+	Stop Following	Lõpeta järgimine
+	Move Track at This Frame	Nihuta rada selles kaadris
+	Stroke {n}: {tool}, follows a track	Pintslitõmme {n}: {tool}, järgib rada
+	Not tracked on frames {frames}: the stroke is hidden there.	Kaadrites {frames} pole jälgitud: seal on tõmme peidetud.
+	Make Paint Strokes Follow a Track	Pane pintslitõmbed rada järgima
+	Stop Paint Strokes Following	Lõpeta pintslitõmmete järgimine
+	Correct a Paint Track	Paranda maalimisrada
