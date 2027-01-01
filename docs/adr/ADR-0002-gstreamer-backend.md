@@ -88,7 +88,7 @@ mindent tud, ami a 2–5. lépéshez kell (Vulkan Video dekódolás, `qml6glsink
   - LGPL: a bináris mellé a forrás is elérhető.
   - **A biztonsági frissítések a CFA4 felelőssége:** az elkülönített futtatókörnyezetet a CFA4
     minden kiadásával frissítjük (és biztonsági hiba esetén soron kívül).
-- **A rendszer GStreamerét soha nem cseréljük le:** nem készül ilyen tároló (az a GNOME-ot, a
+- **A rendszer GStreamerét soha nem cseréljük le:** nem készül ilyen tároló (az a
   lejátszókat, a böngészőket és a PipeWire-t is érintené), és harmadik féltől származó ilyen PPA-t
   sem ajánlunk.
 

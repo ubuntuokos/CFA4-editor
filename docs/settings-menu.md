@@ -146,7 +146,7 @@ Again, never polled) as a third kind on the same page: Details (manufacturer, pr
 serial number, `/dev/bus/usb/BBB/DDD`), Capabilities (protocol, available as files, user access),
 Settings (**Open in Media Browser** on the gvfs folder `/run/user/<uid>/gvfs/gphoto2:host=…` or
 `mtp:host=…`, matched by bus and device number or by name and only when unique; without one a note
-says that GNOME-based desktops mount it when the file manager opens it) and Diagnostics. Without
+says that opening the file manager mounts it) and Diagnostics. Without
 access to the device node the page names the udev rule's package (libgphoto2 for PTP, libmtp for
 MTP), and the Overview's camera row, which counts these devices too, warns. CFA4 mounts nothing and
 has no PTP/MTP code of its own.

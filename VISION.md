@@ -65,27 +65,17 @@ támogatási idő. A CFA4 **önkéntes adománnyal** támogatható. A licencszab
    programfájl vagy a `cfa4` program saját indítási módja legyen, az adott terület terve dönti el.
    Első alkalmazása: a feliratozó terve ([`SUBTITLE-STUDIO-PLAN-001-FINAL-1.2`](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/SUBTITLE-STUDIO-PLAN-001-FINAL-1.2.md), D1).
 
-## 3. Célplatform: minden grafikus Ubuntu-változat
+## 3. Célplatform: KDE Plasma (Ubuntu 26.04)
 
-A Qt6 alkalmazásnak Waylanden **és** X11-en is működnie kell, mert a 26.04 változatai közül
-a GNOME-os és a Budgie csak Waylandet használ, több másik pedig még X11-et is kínál.
+A Qt6 alkalmazásnak KDE Plasma alatt Waylanden **és** X11-en is működnie kell (tulajdonosi
+döntés, 2026-12-31: csak KDE; a GNOME és a többi asztali környezet nem cél).
 
 | Változat (26.04 LTS) | Asztali környezet | Megjegyzés |
 |---|---|---|
-| Ubuntu | GNOME 50 | csak Wayland |
 | Kubuntu | KDE Plasma | **elsődleges fejlesztői környezet** |
 | Ubuntu Studio | KDE Plasma | kreatív célközönség, kiemelten fontos; **a tulajdonos referenciagépe** ([`docs/development/reference-machine.md`](docs/development/reference-machine.md)) |
-| Xubuntu | Xfce | |
-| Lubuntu | LXQt | Qt-alapú, könnyű |
-| Ubuntu Budgie | Budgie | csak Wayland |
-| Ubuntu Cinnamon | Cinnamon | |
-| Edubuntu | GNOME | |
-| Ubuntu Kylin | UKUI | |
 
-Az Ubuntu MATE-nek nincs 26.04-es kiadása, az Ubuntu Unity 26.04 nem LTS. Ezeket akkor
-vesszük fel, ha LTS-kiadásuk lesz.
-
-Minden változaton ellenőrizendő: telepítés és eltávolítás, menübejegyzés és ikon,
+Mindkét változaton ellenőrizendő: telepítés és eltávolítás, menübejegyzés és ikon,
 fájltársítás, megnyitás/mentés párbeszédablak, hang, GPU-gyorsítás és CPU-s tartalék.
 Csomagformátumok: `.deb` és `tar.gz`. Az AppImage és a Flatpak nem része a terjesztésnek (tulajdonosi döntés, 2026-12-29).
 
