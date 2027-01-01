@@ -4,7 +4,7 @@ use cfa4_media::{DemoScene, Generator, MediaSource};
 use cfa4_project::{Label, MediaClip, MediaRef, SequenceSettings, TrackKind};
 use cfa4_time::{FrameRate, TICKS_PER_SECOND, TimeRange};
 
-fn setup() -> (Project, ItemId, ItemId, ItemId, SourceMap) {
+pub(crate) fn setup() -> (Project, ItemId, ItemId, ItemId, SourceMap) {
     let mut p = Project::new("r");
     let mut map = SourceMap::default();
     let mut add = |p: &mut Project, g: GeneratorSource| {
@@ -37,7 +37,7 @@ fn setup() -> (Project, ItemId, ItemId, ItemId, SourceMap) {
     (p, red, ocean, seq, map)
 }
 
-fn place(p: &mut Project, seq: ItemId, track: usize, item: ItemId, start_f: i64, dur_f: i64) -> cfa4_project::ClipId {
+pub(crate) fn place(p: &mut Project, seq: ItemId, track: usize, item: ItemId, start_f: i64, dur_f: i64) -> cfa4_project::ClipId {
     let r = FrameRate::FPS_24;
     let ti = p.make_track_item(item, TrackKind::Video, r.tick_of(start_f), TimeRange::new(Tick::ZERO, r.tick_of(dur_f)), r).unwrap();
     let id = ti.id;
