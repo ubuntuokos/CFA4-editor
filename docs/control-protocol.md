@@ -387,4 +387,5 @@ helper. Without it the calls are anonymous; `--offline` makes none. `--sarif <re
 scanning alerts.
 `--profile arch` selects the architecture, module, interface, database and Qt rules instead of the repository rules, `--profile ai-gpu` the media, AI, model, GPU and
 performance rules (nothing is run on a device, so no runtime capability passes), `--profile security` the security and
-licence rules (the vulnerability alerts need the "Dependabot alerts" read permission).
+licence rules (the vulnerability alerts need the "Dependabot alerts" read permission), `--profile release` the testing, packaging and
+release rules with the security and licence rules they depend on (no result authorises a release).

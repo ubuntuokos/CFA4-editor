@@ -9,8 +9,9 @@
 //! thanks to structural sharing: the tracks of a sequence and the clips of a track are
 //! `cfa4_project::Shared` values, so an edit copies only what it changes).
 
-#![cfg_attr(not(test), deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable))]
+// `sequence.inspect` builds a clip's JSON with one `json!` call, past the default limit
 #![recursion_limit = "256"]
+#![cfg_attr(not(test), deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable))]
 
 pub mod aaf_omf;
 mod adm_swap;
@@ -134,6 +135,7 @@ mod palette;
 pub use palette::saved_colors;
 pub mod paint;
 pub mod panels;
+pub mod parenting;
 pub mod paste_media;
 pub mod perf;
 pub mod pkg;
@@ -169,6 +171,7 @@ pub mod relink;
 pub mod remix;
 pub mod render_events;
 pub mod render_job;
+pub mod render_sliced;
 mod route_cmd;
 pub mod scene3d;
 pub mod scene3d_core;
@@ -1514,6 +1517,7 @@ impl Session {
         let r = f(&mut p, &mut st)?;
         self.refuse_self_nesting(&p)?;
         self.drop_orphan_transitions(&mut p);
+        p.drop_dangling_parents();
         let old = std::mem::replace(&mut self.project, Arc::new(p));
         // inside a group only the first edit keeps its "before" state: the group's one undo step
         // is that state, so the later ones are dropped here, not at the end of the group
@@ -1550,6 +1554,7 @@ impl Session {
         };
         match r {
             Ok(r) => {
+                Arc::make_mut(&mut self.project).drop_dangling_parents();
                 self.history.redo.clear();
                 self.history.merge_key = None;
                 self.state = st;
@@ -2234,6 +2239,8 @@ mod otio_size_tests;
 mod panels_tests;
 #[cfg(test)]
 mod par_tests;
+#[cfg(test)]
+mod parenting_tests;
 #[cfg(test)]
 mod particle_emitter_tests;
 #[cfg(test)]

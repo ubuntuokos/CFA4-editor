@@ -174,6 +174,9 @@ pub fn video_segments(project: &Project, seq_id: ItemId) -> Vec<Segment> {
                 Layer::Item(ti, it) => {
                     h.json(&("item", ti));
                     hash_item(&mut h, project, it, t, TrackKind::Video, 0);
+                    for p in seq.parent_chain(it) {
+                        hash_item(&mut h, project, p, t, TrackKind::Video, 0);
+                    }
                     absolute |= prints_time(it);
                     clips.push(it.id);
                 }
@@ -188,6 +191,9 @@ pub fn video_segments(project: &Project, seq_id: ItemId) -> Vec<Segment> {
                         match side {
                             Some(it) => {
                                 hash_item(&mut h, project, it, t, TrackKind::Video, 0);
+                                for p in seq.parent_chain(it) {
+                                    hash_item(&mut h, project, p, t, TrackKind::Video, 0);
+                                }
                                 absolute |= prints_time(it);
                                 clips.push(it.id);
                             }
@@ -559,7 +565,13 @@ fn estimate_cost(project: &Project, seq: &Sequence, layers: &[Layer<'_>]) -> f64
 /// A single clip that plays natively: no standard effects, untouched fixed effects, normal speed,
 /// source frame size and rate equal to the sequence's.
 fn native(project: &Project, seq: &Sequence, it: &TrackItem) -> bool {
-    if it.has_standard_effects() || it.has_modified_intrinsics() || (it.speed - 1.0).abs() > 1e-9 || it.reverse || it.frame_hold.is_some() {
+    if it.has_standard_effects()
+        || it.has_modified_intrinsics()
+        || (it.speed - 1.0).abs() > 1e-9
+        || it.reverse
+        || it.frame_hold.is_some()
+        || it.parent.is_some()
+    {
         return false;
     }
     match project.item(it.item).map(|p| &p.kind) {

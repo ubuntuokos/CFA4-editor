@@ -7099,6 +7099,21 @@
 	Manual setup. CFA4 runs none of these commands.	Penyiapan manual. CFA4 tidak menjalankan perintah apa pun di sini.
 	Install preview (not run)	Pratinjau pemasangan (tidak dijalankan)
 	Undo preview (not run)	Pratinjau pembatalan (tidak dijalankan)
+	Ticked attributes are removed.	Atribut yang dicentang akan dihapus.
+	Three-Way Color Corrector	Korektor Warna Tiga Arah
+	Tonal Range	Rentang Tonal
+	Shadow Hue	Bayangan: Hue
+	Shadow Balance	Bayangan: Keseimbangan
+	Shadow Level	Bayangan: Level
+	Shadow Softness	Bayangan: Kelembutan
+	Midtone Hue	Nada Tengah: Hue
+	Midtone Balance	Nada Tengah: Keseimbangan
+	Midtone Level	Nada Tengah: Level
+	Highlight Hue	Sorotan: Hue
+	Highlight Balance	Sorotan: Keseimbangan
+	Highlight Level	Sorotan: Level
+	Highlight Softness	Sorotan: Kelembutan
+	Maintain Audio Pitch	Pertahankan Nada Audio
 	Humanoid profile	Profil humanoid
 	Profile:	Profil:
 	Technical animation check, not a medical or biomechanical assessment.	Pemeriksaan teknis animasi, bukan penilaian medis atau biomekanis.
@@ -7666,6 +7681,27 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} dihapus dari
 	Stop color	Warna perhentian
 	Add stop	Tambah perhentian
 	Remove stop	Hapus perhentian
+# CFA4-VFX-001 E9: Bilateral Blur effect (machine translation, not reviewed by a native speaker)
+	Bilateral Blur	Blur bilateral
+# CFA4-VFX-001 E6b: parenting and null object (machine translation, not reviewed by a native speaker)
+	Parent to Top Clip	Jadikan klip teratas induk
+	Clear Parent	Hapus induk
+	Null Object	Objek kosong
+	Set Parent	Atur induk
+	New Null Object	Objek kosong baru
+	Open in Editor	Buka di editor
+	Place the credits in a new project in the CFA4 editor, with your edits	Menempatkan kredit di proyek baru di editor CFA4, dengan suntingan Anda
+	Opening in the editor…	Membuka di editor…
+	Edit in CFA4 Credits…	Sunting di CFA4 Kredit…
+	Opened in CFA4 Credits: {file}	Dibuka di CFA4 Kredit: {file}
+	CFA4 Credits could not be started.	CFA4 Kredit tidak dapat dijalankan.
+	Zoom to Fit	Paskan ke tampilan
+	Lock this curve against dragging	Kunci kurva ini dari seretan
+	Hide this curve	Sembunyikan kurva ini
+	Show the other open curves here	Tampilkan kurva lain yang terbuka di sini
+	DVD regions	Wilayah DVD
+	Tick the regions the disc may play in; all ticked plays everywhere	Centang wilayah tempat cakram boleh diputar; semua tercentang berarti di mana saja
+	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	Setiap bingkai dari setiap berkas gambar yang tidak dienkripsi didekode sepenuhnya, ke ukuran deskriptor gambar dan tiga komponen 12-bit (pemeriksaan pemutaran, ISDCF-12)
 	Project saved to {path}	Proyek disimpan ke {path}
 	Copy of the project saved to {path}	Salinan proyek disimpan ke {path}
 	Set as Default Transition	Tetapkan sebagai transisi default

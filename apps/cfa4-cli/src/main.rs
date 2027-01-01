@@ -323,6 +323,10 @@ impl Backend {
             }
             return Backend::Bridge(BridgeClient::new(addr).unwrap_or_else(|e| usage(e)));
         }
+        // `render.sliced` starts this same program as its slice worker (`render-worker`)
+        if let Ok(exe) = std::env::current_exe() {
+            cfa4_engine::render_sliced::set_worker_program(exe);
+        }
         let mut s = Session::default();
         s.camera_host = Some(std::sync::Arc::new(camera_host::V4l2Cameras));
         // user export presets (and other per-user libraries) from the data directory

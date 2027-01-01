@@ -329,6 +329,7 @@ fn new_layer_menu_items_make_shapes_and_vertical_text() {
             "graphics.newEllipse",
             "graphics.newPolygon",
             "graphics.newFromFile",
+            "graphics.newNull",
             "graphics.newLine"
         ]
     );

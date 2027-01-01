@@ -10,7 +10,7 @@ ideas from the same review are listed in [gaps.md](gaps.md) G12.
 Every tool is a command (UI, CLI, control channel and MCP dispatch by id) and sits in a menu.
 The engine commands appear in the Qt6 GUI's menus from the command registry; the Social Safe
 Zones overlay, the spreadsheet picker and the result messages are Qt6 features
-(`python/cfa4_qt`), since the egui editor is frozen ([VISION.md](../VISION.md) §2.1).
+(`python/cfa4_qt`); the egui editor was removed on 2026-12-24 ([VISION.md](../VISION.md) §2.1).
 
 | Tool | Menu | Command | Code |
 |---|---|---|---|

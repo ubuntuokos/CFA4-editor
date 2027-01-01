@@ -7074,6 +7074,21 @@
 	Manual setup. CFA4 runs none of these commands.	Ручне налаштування. CFA4 не виконує жодної з цих команд.
 	Install preview (not run)	Попередній перегляд встановлення (не виконується)
 	Undo preview (not run)	Попередній перегляд скасування (не виконується)
+	Ticked attributes are removed.	Позначені атрибути видаляються.
+	Three-Way Color Corrector	Трисмуговий коректор кольору
+	Tonal Range	Тональний діапазон
+	Shadow Hue	Тіні: Відтінок
+	Shadow Balance	Тіні: Баланс
+	Shadow Level	Тіні: Рівень
+	Shadow Softness	Тіні: М'якість
+	Midtone Hue	Середні тони: Відтінок
+	Midtone Balance	Середні тони: Баланс
+	Midtone Level	Середні тони: Рівень
+	Highlight Hue	Світлі ділянки: Відтінок
+	Highlight Balance	Світлі ділянки: Баланс
+	Highlight Level	Світлі ділянки: Рівень
+	Highlight Softness	Світлі ділянки: М'якість
+	Maintain Audio Pitch	Зберігати висоту тону
 	Humanoid profile	Профіль гуманоїда
 	Profile:	Профіль:
 	Technical animation check, not a medical or biomechanical assessment.	Технічна перевірка анімації, а не медична чи біомеханічна оцінка.
@@ -7641,6 +7656,27 @@ skills.install	Removed the skill {name} from {target}.	Скіл {name} вида�
 	Stop color	Колір точки
 	Add stop	Додати точку
 	Remove stop	Видалити точку
+# CFA4-VFX-001 E9: Bilateral Blur effect (machine translation, not reviewed by a native speaker)
+	Bilateral Blur	Білатеральне розмиття
+# CFA4-VFX-001 E6b: parenting and null object (machine translation, not reviewed by a native speaker)
+	Parent to Top Clip	Зробити верхній кліп батьківським
+	Clear Parent	Прибрати батьківський
+	Null Object	Порожній об’єкт
+	Set Parent	Призначити батьківський
+	New Null Object	Новий порожній об’єкт
+	Open in Editor	Відкрити в редакторі
+	Place the credits in a new project in the CFA4 editor, with your edits	Розміщує титри з вашими правками в новому проєкті в редакторі CFA4
+	Opening in the editor…	Відкриття в редакторі…
+	Edit in CFA4 Credits…	Редагувати в CFA4 Титри…
+	Opened in CFA4 Credits: {file}	Відкрито в CFA4 Титри: {file}
+	CFA4 Credits could not be started.	Не вдалося запустити CFA4 Титри.
+	Zoom to Fit	Вмістити у вікні
+	Lock this curve against dragging	Заборонити перетягування кривої
+	Hide this curve	Сховати цю криву
+	Show the other open curves here	Показати тут інші відкриті криві
+	DVD regions	Регіони DVD
+	Tick the regions the disc may play in; all ticked plays everywhere	Позначте регіони, у яких дозволено відтворення диска; усі позначені означає скрізь
+	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	Кожен кадр кожного нешифрованого файла зображення повністю декодується до розміру дескриптора зображення та з трьома 12-бітними компонентами (перевірка відтворення, ISDCF-12)
 	Project saved to {path}	Проєкт збережено в {path}
 	Copy of the project saved to {path}	Копію проєкту збережено в {path}
 	Set as Default Transition	Зробити типовим переходом

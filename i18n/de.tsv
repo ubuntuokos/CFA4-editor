@@ -7112,6 +7112,21 @@
 	Manual setup. CFA4 runs none of these commands.	Manuelle Einrichtung. CFA4 führt keinen dieser Befehle aus.
 	Install preview (not run)	Vorschau der Installation (nicht ausgeführt)
 	Undo preview (not run)	Vorschau der Rücknahme (nicht ausgeführt)
+	Ticked attributes are removed.	Angehakte Attribute werden entfernt.
+	Three-Way Color Corrector	Dreiwege-Farbkorrektur
+	Tonal Range	Tonwertbereich
+	Shadow Hue	Tiefen: Farbton
+	Shadow Balance	Tiefen: Balance
+	Shadow Level	Tiefen: Pegel
+	Shadow Softness	Tiefen: Weichheit
+	Midtone Hue	Mitteltöne: Farbton
+	Midtone Balance	Mitteltöne: Balance
+	Midtone Level	Mitteltöne: Pegel
+	Highlight Hue	Lichter: Farbton
+	Highlight Balance	Lichter: Balance
+	Highlight Level	Lichter: Pegel
+	Highlight Softness	Lichter: Weichheit
+	Maintain Audio Pitch	Tonhöhe beibehalten
 	Humanoid profile	Humanoides Profil
 	Profile:	Profil:
 	Technical animation check, not a medical or biomechanical assessment.	Technische Animationsprüfung, keine medizinische oder biomechanische Bewertung.
@@ -7679,6 +7694,27 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} aus {target}
 	Stop color	Farbe des Stopps
 	Add stop	Stopp hinzufügen
 	Remove stop	Stopp entfernen
+# CFA4-VFX-001 E9: Bilateral Blur effect (machine translation, not reviewed by a native speaker)
+	Bilateral Blur	Bilateraler Weichzeichner
+# CFA4-VFX-001 E6b: parenting and null object (machine translation, not reviewed by a native speaker)
+	Parent to Top Clip	Oberstem Clip unterordnen
+	Clear Parent	Übergeordneten Clip entfernen
+	Null Object	Null-Objekt
+	Set Parent	Übergeordneten Clip festlegen
+	New Null Object	Neues Null-Objekt
+	Open in Editor	Im Editor öffnen
+	Place the credits in a new project in the CFA4 editor, with your edits	Legt den Abspann mit Ihren Änderungen in ein neues Projekt im CFA4-Editor
+	Opening in the editor…	Wird im Editor geöffnet…
+	Edit in CFA4 Credits…	In CFA4 Abspann bearbeiten…
+	Opened in CFA4 Credits: {file}	In CFA4 Abspann geöffnet: {file}
+	CFA4 Credits could not be started.	CFA4 Abspann konnte nicht gestartet werden.
+	Zoom to Fit	An Ansicht anpassen
+	Lock this curve against dragging	Kurve gegen Ziehen sperren
+	Hide this curve	Diese Kurve ausblenden
+	Show the other open curves here	Die anderen offenen Kurven hier zeigen
+	DVD regions	DVD-Regionen
+	Tick the regions the disc may play in; all ticked plays everywhere	Haken Sie die Regionen an, in denen die Disc abgespielt werden darf; alle angehakt heißt überall
+	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	Jedes Bild jeder unverschlüsselten Bild-Track-Datei lässt sich vollständig dekodieren, in der Größe des Bilddeskriptors und mit drei 12-Bit-Komponenten (Abspielprüfung, ISDCF-12)
 	Project saved to {path}	Projekt gespeichert unter {path}
 	Copy of the project saved to {path}	Kopie des Projekts gespeichert unter {path}
 	Set as Default Transition	Als Standardübergang festlegen

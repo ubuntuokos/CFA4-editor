@@ -701,6 +701,20 @@ class ExportDialog(QDialog):
         self.dvd_titles.setToolTip(tr("Tick the sequences to write as further titles of the DVD"))
         self.dvd_titles.setMaximumHeight(scale.px(110))
         self.dvd_titles.setEnabled(False)
+        # DVD-Video region code: tick the regions 1 to 8 the disc may play in (all ticked = everywhere)
+        self.dvd_regions = QWidget(self)
+        self.dvd_regions.setObjectName("export.dvdRegions")
+        self.dvd_regions.setToolTip(tr("Tick the regions the disc may play in; all ticked plays everywhere"))
+        rl = QHBoxLayout(self.dvd_regions)
+        rl.setContentsMargins(0, 0, 0, 0)
+        self.dvd_region_boxes: list[QCheckBox] = []
+        for n in range(1, 9):
+            box = QCheckBox(str(n), self.dvd_regions)
+            box.setObjectName(f"export.dvdRegion{n}")
+            box.setChecked(True)
+            rl.addWidget(box)
+            self.dvd_region_boxes.append(box)
+        self.dvd_regions.setEnabled(False)
         # MXF OP1a: AMWA AS-11 metadata in bmx's text forms (empty Core = no AS-11 metadata)
         self.as11_text: dict[str, QPlainTextEdit] = {}
         # the placeholders show bmx's text forms (item names and time codes, not translated)
@@ -772,6 +786,7 @@ class ExportDialog(QDialog):
         f.addRow("", self.dvd_subtitles)
         f.addRow("", self.dvd_subtitle_language)
         f.addRow(tr("DVD titles"), self.dvd_titles)
+        f.addRow(tr("DVD regions"), self.dvd_regions)
         f.addRow("", self.bd_subtitles)
         f.addRow("", self.bd_subtitle_language)
         self.encryption.add_to(f)
@@ -1066,6 +1081,8 @@ class ExportDialog(QDialog):
         self.mxf_as02.toggled.connect(lambda _on: self._sync_format_rows())
         self.as02_versions.itemChanged.connect(lambda _i: self._touch("mxfAs02Versions"))
         self.dvd_titles.itemChanged.connect(lambda _i: self._changed())
+        for box in self.dvd_region_boxes:
+            box.toggled.connect(self._changed)
         for key, t in self.as11_text.items():
             t.textChanged.connect(lambda k=key: self._touch(k))
         for key, c in self.format_choices.items():
@@ -1124,6 +1141,10 @@ class ExportDialog(QDialog):
 
     def chosen_versions(self) -> list[int]:
         return self._ticked_ids(self.as02_versions)
+
+    def dvd_region_mask(self) -> int:
+        """The prohibited regions as a bit mask (bit n-1 for region n): the regions left unticked."""
+        return sum(1 << n for n, box in enumerate(self.dvd_region_boxes) if not box.isChecked())  # none ticked = 255: the engine refuses it
 
     def chosen_dvd_titles(self) -> list[int]:
         """The sequences ticked as further titles of the DVD (title 2, 3 …), in list order."""
@@ -1350,6 +1371,10 @@ class ExportDialog(QDialog):
         self.dvd_menu_title.setText(str(menu.get("title") or ""))
         self.dvd_menu_chapters.setChecked(bool(menu.get("chapterMenu", True)))
         self.dvd_subtitles.setChecked(bool(preset.get("dvdSubtitles")))
+        mask = preset.get("dvdRegionMask")
+        mask = mask if isinstance(mask, int) and 0 <= mask < 255 else 0
+        for n, box in enumerate(self.dvd_region_boxes):
+            box.setChecked(not mask >> n & 1)
         self.dvd_subtitle_language.setText(str(preset.get("dvdSubtitleLanguage") or ""))
         self._fill_versions(set(self.chosen_versions()), {int(i) for i in preset.get("dvdTitles") or [] if isinstance(i, int)})
         self.bd_subtitles.setChecked(bool(preset.get("bdSubtitles")))
@@ -1468,6 +1493,7 @@ class ExportDialog(QDialog):
         self.dvd_subtitles.setEnabled(dvd)
         self.dvd_subtitle_language.setEnabled(dvd and self.dvd_subtitles.isChecked())
         self.dvd_titles.setEnabled(dvd and self.dvd_titles.count() > 0)
+        self.dvd_regions.setEnabled(bool(dvd))
         bd = fmt == "mpeg2" and self.container.currentData() == "bdmv"
         self.bd_subtitles.setEnabled(bd)
         self.bd_subtitle_language.setEnabled(bd and self.bd_subtitles.isChecked())
@@ -1842,6 +1868,7 @@ class ExportDialog(QDialog):
         self.dvd_subtitles.setEnabled(dvd)
         self.dvd_subtitle_language.setEnabled(dvd and self.dvd_subtitles.isChecked())
         self.dvd_titles.setEnabled(dvd and self.dvd_titles.count() > 0)
+        self.dvd_regions.setEnabled(bool(dvd))
         bd = mpeg2 and self.container.currentData() == "bdmv"
         self.bd_subtitles.setEnabled(bd)
         self.bd_subtitle_language.setEnabled(bd and self.bd_subtitles.isChecked())
@@ -1979,6 +2006,8 @@ class ExportDialog(QDialog):
             p["dvdPulldown"] = self.dvd_pulldown.currentData()
         if self.dvd_menu.isEnabled():
             p["dvdMenu"] = {"title": self.dvd_menu_title.text().strip(), "chapterMenu": self.dvd_menu_chapters.isChecked()} if self.dvd_menu.isChecked() else None
+        if self.dvd_regions.isEnabled() and self.dvd_region_mask():
+            p["dvdRegionMask"] = self.dvd_region_mask()
         if self.dvd_titles.isEnabled() and self.chosen_dvd_titles():
             p["dvdTitles"] = self.chosen_dvd_titles()
         if self.dvd_subtitles.isEnabled():

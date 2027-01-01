@@ -315,6 +315,18 @@ pub fn ogg(data: &[u8]) {
     }
 }
 
+pub fn brush(data: &[u8]) {
+    let Ok(preset) = cfa4_brush::Brush::from_myb(data) else { return };
+    let Ok(mut stroke) = cfa4_brush::Stroke::new(preset, 256, 256) else { return };
+    for i in 0..6u8 {
+        let at = f32::from(i) * 45.0;
+        if stroke.push(cfa4_brush::Point { x: at, y: 250.0 - at, pressure: f32::from(i) / 5.0, tilt: [0.0, 0.0], dt: 0.01 }).is_err() {
+            return;
+        }
+    }
+    std::hint::black_box(stroke.finish().ok());
+}
+
 pub fn cfb(data: &[u8]) {
     if let Ok(f) = cfa4_cfb::CompoundFile::open(data) {
         std::hint::black_box(f);
@@ -1441,6 +1453,7 @@ pub const TARGETS: &[(&str, &str, Target)] = &[
     ("dirac", "cfa4-dirac", dirac),
     ("speex", "cfa4-speex", speex),
     ("cfb", "cfa4-cfb", cfb),
+    ("brush", "cfa4-brush", brush),
     ("heif", "cfa4-heif", heif),
     ("psd", "cfa4-media", psd),
     ("ora", "cfa4-media", ora),

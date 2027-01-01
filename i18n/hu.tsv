@@ -7318,6 +7318,8 @@ gesture.error	{key} is required	{key} megadása kötelező
 	MCA / MGA Labels	MCA / MGA Címkék
 	MCA / MGA Labels…	MCA / MGA Címkék…
 	Labels:	Címkék:
+	Post-Export Command	Export utáni parancs
+	Set Post-Export Command	Export utáni parancs beállítása
 	HEVC 1080p Full HD	HEVC 1080p Full HD
 	HEVC 2160p 4K Ultra HD	HEVC 2160p 4K Ultra HD
 	AV1 1080p Full HD	AV1 1080p Full HD
@@ -7333,8 +7335,6 @@ gesture.error	{key} is required	{key} megadása kötelező
 	H.265 (HEVC) 1920×1080 in MP4 for Apple devices, VBR 1 pass, 10 Mbps target, AAC 320 kbps	H.265 (HEVC) 1920×1080 MP4-ben Apple-eszközökhöz, VBR, 1 menet, 10 Mbps cél, AAC 320 kbps
 	H.265 (HEVC) at the sequence's frame size and rate, constant quality (CRF 18), AAC 320 kbps	H.265 (HEVC) a sorozat képméretén és képsebességén, állandó minőség (CRF 18), AAC 320 kbps
 	AV1 at the sequence's frame size and rate, constant quality (CRF 24), AAC 320 kbps	AV1 a sorozat képméretén és képsebességén, állandó minőség (CRF 24), AAC 320 kbps
-	Post-Export Command	Export utáni parancs
-	Set Post-Export Command	Export utáni parancs beállítása
 	ST 2046-1 Safe Areas	ST 2046-1 Biztonsági területek
 	Safe Area Preset:	Biztonsági terület előbeállítása:
 	3-D Camera	3D kamera
@@ -7358,6 +7358,21 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Manual setup. CFA4 runs none of these commands.	Kézi beállítás. A CFA4 ezen parancsok egyikét sem futtatja.
 	Install preview (not run)	Telepítési előnézet (nem fut le)
 	Undo preview (not run)	Visszavonási előnézet (nem fut le)
+	Ticked attributes are removed.	A bejelölt attribútumok törlődnek.
+	Three-Way Color Corrector	Háromutas színkorrektor
+	Tonal Range	Tónustartomány
+	Shadow Hue	Árnyékok: Színárnyalat
+	Shadow Balance	Árnyékok: Egyensúly
+	Shadow Level	Árnyékok: Szint
+	Shadow Softness	Árnyékok: Lágyság
+	Midtone Hue	Középtónusok: Színárnyalat
+	Midtone Balance	Középtónusok: Egyensúly
+	Midtone Level	Középtónusok: Szint
+	Highlight Hue	Csúcsfények: Színárnyalat
+	Highlight Balance	Csúcsfények: Egyensúly
+	Highlight Level	Csúcsfények: Szint
+	Highlight Softness	Csúcsfények: Lágyság
+	Maintain Audio Pitch	Hangmagasság megtartása
 	Humanoid profile	Humanoid profil
 	Profile:	Profil:
 	Technical animation check, not a medical or biomechanical assessment.	Technikai animáció-ellenőrzés, nem orvosi vagy biomechanikai minősítés.
@@ -7652,6 +7667,12 @@ gesture.error	{key} is required	{key} megadása kötelező
 	New screenplay	Új forgatókönyv
 	Revision {number}	{number}. mentett állapot
 	Series episode	Sorozatepizód
+	Short film	Rövidfilm
+	Series	Filmsorozat
+	Music video	Videoklip
+	Game story	Játéktörténet
+	Screenplay settings	Forgatókönyv beállításai
+	Settings…	Beállítások…
 	Some content cannot be carried over completely:	Néhány tartalom nem vihető át teljesen:
 	TV movie	Tévéfilm
 	The file is larger than 5 MiB.	A fájl nagyobb 5 MiB-nál.
@@ -7693,6 +7714,7 @@ gesture.error	{key} is required	{key} megadása kötelező
 	H.266/VVC decoding (VVdeC)	H.266/VVC dekódolás (VVdeC)
 	H.266/VVC decoding (separate process)	H.266/VVC dekódolás (külön folyamat)
 	The installed restricted codecs package ({extras}) does not match CFA4 ({base}). Update both together: {command}	A telepített korlátozott kodekcsomag ({extras}) nem egyezik a CFA4-gyel ({base}). Frissítse mindkettőt együtt: {command}
+	Sliced Render	Szeletelt renderelés
 	Narration script	Narrációs szöveg
 	Plan delivery	Előadás megtervezése
 	Phrase	Mondatrész
@@ -7748,6 +7770,10 @@ gesture.error	{key} is required	{key} megadása kötelező
 # Story & Screenplay studio of CFA4 AI modules: scenes (CFA4-CREATIVE-AI-WORKFLOW-001 B)
 	Time of day	Napszak
 	Move up	Feljebb
+	Scene card…	Jelenetkártya…
+	Scene card	Jelenetkártya
+	Scene function	A jelenet funkciója
+	Scene state	A jelenet állapota
 	Number scenes	Jelenetek számozása
 	Move down	Lejjebb
 	Show in text	Megjelenítés a szövegben
@@ -7759,6 +7785,10 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Dialogue style	Dialógusstílus
 	Historical background	Történeti háttér
 	Environment	Környezet
+	Three-act structure	Háromfelvonásos szerkezet
+	Act I: Setup	I. felvonás: expozíció
+	Act II: Confrontation	II. felvonás: konfrontáció
+	Act III: Resolution	III. felvonás: megoldás
 	Not saved automatically: use Save to review what would be lost.	Nem történt automatikus mentés: a Mentés gombbal nézze át, mi veszne el.
 # CFA4-VFX-001 E5a: particle air resistance (machine translation, not reviewed by a native speaker)
 	Air Resistance	Légellenállás
@@ -7966,6 +7996,18 @@ skills.install	Removed the skill {name} from {target}.	A(z) {name} skill eltávo
 	The values are display (encoded) values.	Az értékek megjelenítési (kódolt) értékek.
 	Hex value	Hexadecimális érték
 	Recent colors	Legutóbbi színek
+	Planning	Tervezés
+	Overloaded resources	Túlterhelt erőforrások
+	Utilization	Kihasználtság
+	{n} overloaded resources in the next {days} days	{n} túlterhelt erőforrás a következő {days} napban
+	Utilization: {p} % of the next {days} days	Kihasználtság: {p} % a következő {days} napra
+	Day	Nap
+	Week	Hét
+	Month	Hónap
+	Zoom:	Nagyítás:
+	Gantt	Gantt-diagram
+	Resources	Erőforrások
+	{n} tasks, {c} critical, {v} dependency violations	{n} feladat, ebből {c} kritikus, {v} függőségsértés
 	This file is already in the project.	Ez a fájl már a projektben van.
 	Some scene objects refer to a removed asset.	Egyes jelenetobjektumok eltávolított elemre hivatkoznak.
 	Write Back Edits to Spreadsheet	Módosítások visszaírása a táblázatba
@@ -7988,6 +8030,27 @@ skills.install	Removed the skill {name} from {target}.	A(z) {name} skill eltávo
 	Stop color	Megálló színe
 	Add stop	Megálló hozzáadása
 	Remove stop	Megálló törlése
+# CFA4-VFX-001 E9: Bilateral Blur effect (machine translation, not reviewed by a native speaker)
+	Bilateral Blur	Bilaterális elmosás
+# CFA4-VFX-001 E6b: parenting and null object (machine translation, not reviewed by a native speaker)
+	Parent to Top Clip	A legfelső klip legyen a szülő
+	Clear Parent	Szülő törlése
+	Null Object	Üres objektum
+	Set Parent	Szülő beállítása
+	New Null Object	Új üres objektum
+	Open in Editor	Megnyitás a szerkesztőben
+	Place the credits in a new project in the CFA4 editor, with your edits	A stáblistát a módosításaiddal együtt új projektbe helyezi a CFA4 szerkesztőben
+	Opening in the editor…	Megnyitás a szerkesztőben…
+	Edit in CFA4 Credits…	Szerkesztés a CFA4 stáblistában…
+	Opened in CFA4 Credits: {file}	Megnyitva a CFA4 stáblistában: {file}
+	CFA4 Credits could not be started.	A CFA4 stáblista nem indítható el.
+	Zoom to Fit	Nézethez igazítás
+	Lock this curve against dragging	Görbe zárolása húzás ellen
+	Hide this curve	Görbe elrejtése
+	Show the other open curves here	A többi megnyitott görbe megjelenítése itt
+	DVD regions	DVD-régiók
+	Tick the regions the disc may play in; all ticked plays everywhere	Jelölje be azokat a régiókat, ahol a lemez lejátszható; mind bejelölve mindenhol lejátszható
+	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	Minden titkosítatlan képfájl minden képkockája hiánytalanul dekódolható, a képleíró méretére és három 12 bites komponenssel (lejátszás-ellenőrzés, ISDCF-12)
 	Project saved to {path}	Projekt mentve ide: {path}
 	Copy of the project saved to {path}	A projekt másolata mentve ide: {path}
 	Set as Default Transition	Beállítás alapértelmezett átmenetnek

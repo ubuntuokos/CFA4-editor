@@ -205,6 +205,8 @@ class CreditsDialog(QDialog):
     # F10-C23b, the credits app on its own (no editor shown): Export Video… and the window closed
     export_requested = Signal()
     standalone_closed = Signal()
+    # F10-C23c: Open in Editor (the credits app hands the credits to the editor)
+    editor_requested = Signal()
 
     def __init__(self, engine: EngineClient, parent: QWidget | None = None) -> None:
         super().__init__(parent)
@@ -419,6 +421,11 @@ class CreditsDialog(QDialog):
         self.export_button.setToolTip(tr("Make a video of the credits with the editor's export settings; no project is kept"))
         self.export_button.clicked.connect(self.export_requested.emit)
         self.export_button.setVisible(False)
+        self.editor_button = QPushButton(tr("Open in Editor"), self)
+        self.editor_button.setObjectName("credits.openInEditor")
+        self.editor_button.setToolTip(tr("Place the credits in a new project in the CFA4 editor, with your edits"))
+        self.editor_button.clicked.connect(self.editor_requested.emit)
+        self.editor_button.setVisible(False)
         close = QPushButton(tr("Close"), self)
         close.setObjectName("credits.close")
         close.clicked.connect(self.close)
@@ -427,6 +434,7 @@ class CreditsDialog(QDialog):
         buttons.addWidget(self.save_button)
         buttons.addWidget(self.import_button)
         buttons.addWidget(self.export_button)
+        buttons.addWidget(self.editor_button)
         buttons.addWidget(close)
 
         layout = QVBoxLayout(self)
@@ -484,6 +492,7 @@ class CreditsDialog(QDialog):
         self.setWindowTitle(tr("CFA4 Credits") if self.standalone else tr("Credits from a Spreadsheet"))
         self.import_button.setVisible(not self.standalone)
         self.export_button.setVisible(self.standalone)
+        self.editor_button.setVisible(self.standalone)
         self.view_button.setVisible(not self.standalone)
         self.set_full_view(True if self.standalone else self.full_view)
 
@@ -860,6 +869,7 @@ class CreditsDialog(QDialog):
         self.import_button.setEnabled(bool(pages) and self.placed is None)
         self.save_button.setEnabled(bool(pages))
         self.export_button.setEnabled(bool(pages) and self.placed is None)
+        self.editor_button.setEnabled(bool(pages) and self.placed is None)
         if error:
             self.status.setText(error)
         elif pages:

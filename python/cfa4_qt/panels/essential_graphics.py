@@ -533,6 +533,15 @@ CHAR_STYLE_KEYS = {
     "tracking": "tracking",
     "baseline_shift": "baselineShift",
     "caps": "caps",
+    # per-character strokes (upstream #3938)
+    "stroke": "stroke",
+    "stroke_color": "strokeColor",
+    "stroke_width": "strokeWidth",
+    "stroke_type": "strokeType",
+    "stroke2": "stroke2",
+    "stroke2_color": "stroke2Color",
+    "stroke2_width": "stroke2Width",
+    "stroke2_type": "stroke2Type",
 }
 
 
@@ -613,25 +622,22 @@ class GraphicEditor(QWidget):
         r = self.panel.text_selection(self.clip, self.layer)
         return r if isinstance(r, tuple) and len(r) == 2 else None
 
-    def style_value(self, pid: str, key: str) -> Any:
-        """What a Style button shows (upstream #3673): the layer's ``pid``, or with a Type-tool
-        selection the value every selected character has (its own ``key`` override, else the
-        layer's), None when they differ."""
-        layer, chars = self.param(pid), self.char_range()
-        if chars is None:
-            return layer
-        start, end = max(0, chars[0]), min(chars[1], len(str(self.param("text") or "")))
-        runs = [r for r in self.data.get("styles") or [] if isinstance(r, dict) and key in r]
-        # a run changes the value only where it starts or ends
-        points = {start, *(p for r in runs for p in (r.get("start", 0), r.get("end", 0)) if start < p < end)}
-        values = set()
-        for i in points:
-            value = layer
-            for r in runs:
-                if r.get("start", 0) <= i < r.get("end", 0):
-                    value = r[key]
-            values.add(value)
-        return values.pop() if len(values) == 1 else None
+    def shown(self, pid: str) -> Any:
+        """The value a Style button shows: the layer's, or with characters selected the value
+        all of them share (own override, else the layer's); None when they differ (upstream #3673)."""
+        chars, key = self.char_range(), CHAR_STYLE_KEYS.get(pid)
+        if chars is None or key is None or chars[1] <= chars[0]:
+            return self.param(pid)
+        layer = next((x for x in self.data.get("layers") or [] if isinstance(x, dict) and x.get("layer") == self.layer), {})
+        values = [self.param(pid)] * (chars[1] - chars[0])
+        # the engine reports the faux styles under their full names
+        full = {"bold": "fauxBold", "italic": "fauxItalic"}.get(key, key)
+        runs = self.data.get("styles") or layer.get("styles") or []  # the panel's data is the shown layer's
+        for run in runs:
+            if isinstance(run, dict) and (key in run or full in run):
+                for i in range(max(chars[0], int(run.get("start") or 0)), min(chars[1], int(run.get("end") or 0))):
+                    values[i - chars[0]] = run[full if full in run else key]
+        return values[0] if all(v == values[0] for v in values) else None
 
     def selection_changed(self) -> None:
         """The Type tool's selection moved: stopwatches follow it (queued: it is noticed while painting)."""
@@ -707,8 +713,8 @@ class GraphicEditor(QWidget):
         monitor = getattr(self.window(), "monitor", None)
         if monitor is not None and getattr(monitor, "playing", False) and isinstance(getattr(monitor, "playhead", None), int):
             params["time"] = monitor.playhead  # the shown frame: the engine's playhead stays where playback started
-        group = self.data.get("group")
-        if "style" not in params and isinstance(group, list) and len(group) > 1 and group[0] == self.clip:
+        group = None if "style" in params else self.data.get("group")
+        if isinstance(group, list) and len(group) > 1 and group[0] == self.clip:
             # several graphic clips selected: a layer property goes to all of them (upstream #4793)
             del params["clip"]
             params["clips"] = group
@@ -1396,14 +1402,15 @@ class GraphicEditor(QWidget):
             b.setFixedSize(scale.px(26), scale.px(22))
             if css:
                 b.setStyleSheet(f"QToolButton {{ {css} }}")
-            if pid in ("all_caps", "small_caps"):
-                mode = 1 if pid == "all_caps" else 2
-                is_on: Callable[[], bool] = lambda m=mode: self.style_value("caps", "caps") == m
-                b.clicked.connect(lambda _c=False, m=mode: self.set("caps", 0 if self.style_value("caps", "caps") == m else m))
+            if pid == "all_caps":
+                is_on: Callable[[], bool] = lambda: self.shown("caps") == 1
+                b.clicked.connect(lambda _c=False: self.set("caps", 0 if self.shown("caps") == 1 else 1))
+            elif pid == "small_caps":
+                is_on = lambda: self.shown("caps") == 2
+                b.clicked.connect(lambda _c=False: self.set("caps", 0 if self.shown("caps") == 2 else 2))
             else:
-                key = {"faux_bold": "fauxBold", "faux_italic": "fauxItalic"}.get(pid, pid)
-                is_on = lambda p=pid, k=key: bool(self.style_value(p, k))
-                b.clicked.connect(lambda _c=False, p=pid, k=key: self.set(p, not bool(self.style_value(p, k))))
+                is_on = lambda p=pid: bool(self.shown(p))
+                b.clicked.connect(lambda _c=False, p=pid: self.set(p, not bool(self.shown(p))))
             row.addWidget(b)
             letters.append((b, is_on))
         row.addStretch(1)

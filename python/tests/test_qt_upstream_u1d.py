@@ -71,11 +71,11 @@ def test_real_engine_u1d_effect_controls_and_saving(app: Any, tmp_path: Path) ->
         win.docks["Effect Controls"].raise_()
         ec.setFocus()
         assert wait_until(app, ec.has_focus, 10_000)
-        assert ec.clear_selected("edit.clear")
+        assert ec.clear_selected()
         assert wait_until(app, lambda: not any(e["effect"] == "gaussian_blur" for e in shown_effects()), 30_000)
         assert len((win.sequence or {})["video"][0]["items"]) >= 2
         # only fixed effects left: the key is consumed and nothing is removed
-        assert ec.clear_selected("edit.rippleDelete")
+        assert ec.clear_selected()
 
         # a double-click on the value graph adds a keyframe at the pointer (upstream #1311)
         win.execute("effects.toggleAnimation", {"clip": clip["clip"], "effect": motion, "param": "rotation"})

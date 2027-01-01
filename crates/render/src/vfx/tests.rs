@@ -64,6 +64,7 @@ fn max_diff(a: &Image, b: &Image) -> f32 {
 const NEW_IDS: &[&str] = &[
     "fill",
     "lighting_effects",
+    "bilateral_blur",
     "minimax",
     "duotone",
     "gradient_map",
@@ -1269,6 +1270,55 @@ fn rack_focus_moves_the_sharp_area_from_a_to_b() {
         setf(&mut e, "amount", if v.is_finite() { v.clamp(-1e3, 1e3) } else { v });
         let o = run("rack", &e, &pic, &cx());
         assert!(o.px.iter().all(|c| c.is_finite()), "v={v}");
+    }
+}
+
+/// Bokeh Blur gathers through a kernel of whole-pixel weights (`bokeh_kernel`). It must give what
+/// the mean of the bilinear taps it replaced gave (that gather, kept here), at the image's edges
+/// too, for every shape, rotation and radius, and radii larger than the image (3e9: offsets past
+/// `i32`, which the kernel keeps within its reach).
+#[test]
+fn bokeh_kernel_matches_the_bilinear_taps() {
+    use super::blur::{KERNEL_REACH, bokeh_kernel};
+    let img = picture(37, 23);
+    for (sides, rot, rr, rings) in
+        [(0u32, 0.0f32, 0.7f32, 1u32), (6, 0.35, 10.0, 10), (3, -1.3, 4.5, 5), (5, 7.0, 6.2, 7), (8, 2.0, 12.0, 12), (4, 0.0, 60.0, 12), (6, 0.3, 3e9, 12)]
+    {
+        let mut taps: Vec<(f32, f32)> = vec![(0.0, 0.0)];
+        for ring in 1..=rings as usize {
+            let rad = rr * ring as f32 / rings as f32;
+            let n = (ring * 8).max(6);
+            for i in 0..n {
+                let th = std::f32::consts::TAU * (i as f32 + 0.5 * (ring % 2) as f32) / n as f32;
+                let pr = rad * blur::poly_radius(sides, th, rot);
+                taps.push((th.cos() * pr, th.sin() * pr));
+            }
+        }
+        let kernel = bokeh_kernel(sides, rot, rr, rings);
+        assert!(kernel.len() <= taps.len() * 4);
+        assert!(kernel.iter().all(|c| c.0.abs() <= KERNEL_REACH && c.1.abs() <= KERNEL_REACH), "offsets past the reach");
+        assert!(close(kernel.iter().map(|c| c.2).sum::<f32>(), 1.0, 1e-5));
+        let mut worst = 0f32;
+        for y in 0..img.h {
+            for x in 0..img.w {
+                let mut want = [0f32; 4];
+                for &(dx, dy) in &taps {
+                    let p = img.sample_bilinear_clamped(x as f32 + 0.5 + dx, y as f32 + 0.5 + dy);
+                    for k in 0..4 {
+                        want[k] += p[k] / taps.len() as f32;
+                    }
+                }
+                let mut got = [0f32; 4];
+                for &(dx, dy, wt) in &kernel {
+                    let p = img.get_clamped(x as isize + dx as isize, y as isize + dy as isize);
+                    for k in 0..4 {
+                        got[k] += p[k] * wt;
+                    }
+                }
+                worst = (0..4).map(|k| (want[k] - got[k]).abs()).fold(worst, f32::max);
+            }
+        }
+        assert!(worst < 2e-5, "{sides} sides, {rot} rad, radius {rr}: off by {worst}");
     }
 }
 
@@ -3261,4 +3311,25 @@ fn minimax_matches_the_plain_window_search() {
             }
         }
     }
+}
+
+#[test]
+fn bilateral_blur_smooths_noise_and_keeps_edges() {
+    // two flat halves with a small checker pattern on each
+    let mut img = Image::new(32, 8);
+    for (i, p) in img.px.as_chunks_mut::<4>().0.iter_mut().enumerate() {
+        let (x, y) = (i % 32, i / 32);
+        let v = if x < 16 { 0.2 } else { 0.8 } + if (x + y) % 2 == 0 { 0.02 } else { -0.02 };
+        let l = dec([v; 3]);
+        *p = [l[0], l[1], l[2], 1.0];
+    }
+    let mut e = inst("bilateral_blur");
+    setf(&mut e, "radius", 4.0);
+    let out = run("bilateral_blur", &e, &img, &cx());
+    for (x, want) in [(8, 0.2), (15, 0.2), (16, 0.8), (24, 0.8)] {
+        let p = enc_px(&out, x, 4);
+        assert!(close(p[0], want, 6e-3), "{x}: {p:?}");
+    }
+    setf(&mut e, "radius", 0.0);
+    assert_eq!(run("bilateral_blur", &e, &img, &cx()).px, img.px);
 }

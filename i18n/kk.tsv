@@ -7093,6 +7093,21 @@ export.summary	Low	төмен
 	Manual setup. CFA4 runs none of these commands.	Қолмен орнату. CFA4 бұл пәрмендердің ешқайсысын орындамайды.
 	Install preview (not run)	Орнатуды алдын ала қарау (орындалмайды)
 	Undo preview (not run)	Болдырмауды алдын ала қарау (орындалмайды)
+	Ticked attributes are removed.	Белгіленген атрибуттар жойылады.
+	Three-Way Color Corrector	Үш бағытты түс түзеткіш
+	Tonal Range	Тондық ауқым
+	Shadow Hue	Көлеңкелер: Реңк
+	Shadow Balance	Көлеңкелер: Баланс
+	Shadow Level	Көлеңкелер: Деңгей
+	Shadow Softness	Көлеңкелер: Жұмсақтық
+	Midtone Hue	Орта реңктер: Реңк
+	Midtone Balance	Орта реңктер: Баланс
+	Midtone Level	Орта реңктер: Деңгей
+	Highlight Hue	Ашық аймақтар: Реңк
+	Highlight Balance	Ашық аймақтар: Баланс
+	Highlight Level	Ашық аймақтар: Деңгей
+	Highlight Softness	Ашық аймақтар: Жұмсақтық
+	Maintain Audio Pitch	Дыбыс биіктігін сақтау
 	Humanoid profile	Гуманоид профилі
 	Profile:	Профиль:
 	Technical animation check, not a medical or biomechanical assessment.	Бұл анимацияны техникалық тексеру, медициналық немесе биомеханикалық бағалау емес.
@@ -7660,6 +7675,27 @@ skills.install	Removed the skill {name} from {target}.	{name} скиллі {targ
 	Stop color	Нүктенің түсі
 	Add stop	Нүкте қосу
 	Remove stop	Нүктені жою
+# CFA4-VFX-001 E9: Bilateral Blur effect (machine translation, not reviewed by a native speaker)
+	Bilateral Blur	Билатералды бұлдырату
+# CFA4-VFX-001 E6b: parenting and null object (machine translation, not reviewed by a native speaker)
+	Parent to Top Clip	Жоғарғы клипті ата-ана ету
+	Clear Parent	Ата-ананы алып тастау
+	Null Object	Бос нысан
+	Set Parent	Ата-ананы орнату
+	New Null Object	Жаңа бос нысан
+	Open in Editor	Редакторда ашу
+	Place the credits in a new project in the CFA4 editor, with your edits	Титрлерді өзгерістеріңізбен бірге CFA4 редакторындағы жаңа жобаға орналастырады
+	Opening in the editor…	Редакторда ашылуда…
+	Edit in CFA4 Credits…	CFA4 Титрлерде өңдеу…
+	Opened in CFA4 Credits: {file}	CFA4 Титрлерде ашылды: {file}
+	CFA4 Credits could not be started.	CFA4 Титрлерді іске қосу мүмкін болмады.
+	Zoom to Fit	Көрініске сыйғызу
+	Lock this curve against dragging	Қисықты сүйреуден құлыптау
+	Hide this curve	Бұл қисықты жасыру
+	Show the other open curves here	Басқа ашық қисықтарды осында көрсету
+	DVD regions	DVD аймақтары
+	Tick the regions the disc may play in; all ticked plays everywhere	Диск ойнатылатын аймақтарды белгілеңіз; барлығы белгіленсе, барлық жерде ойнатылады
+	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	Шифрланбаған әр кескін файлының әр кадры кескін дескрипторының өлшемімен және үш 12 биттік құраушымен толық декодталады (ойнатуды тексеру, ISDCF-12)
 	Project saved to {path}	Жоба {path} ішіне сақталды
 	Copy of the project saved to {path}	Жобаның көшірмесі {path} ішіне сақталды
 	Set as Default Transition	Әдепкі ауысу ретінде орнату

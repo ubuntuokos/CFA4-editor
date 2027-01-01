@@ -240,7 +240,7 @@ fn import(s: &mut Session, p: &Value) -> Result<Value> {
             let name = str_p(p, "name").map(str::to_string);
             let format = crate::captions::detect(&path, &bytes).ok_or_else(|| EngineError::Other(format!("{}: not a caption file", base_name(&path))))?;
             s.edit_group("Import External Captions", |s| {
-                let r = crate::captions::import(s, &path, &bytes, format, name.as_deref())?;
+                let r = crate::captions::import(s, &path, &bytes, format, name.as_deref(), None)?;
                 let seq =
                     r.get("sequence").and_then(Value::as_u64).map(ItemId).ok_or_else(|| EngineError::Other("the caption import named no sequence".into()))?;
                 let record = make_record(s, seq, kind, &path, &bytes, BTreeMap::new(), vec![Produced::Captions])?;

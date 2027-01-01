@@ -64,6 +64,8 @@ mod pcm;
 mod pipeline;
 pub mod presets;
 mod raster;
+#[cfg(test)]
+mod sce_conformance_tests;
 pub mod settings;
 pub mod smart_cut;
 pub mod smart_cut_cross;
@@ -679,6 +681,10 @@ pub struct ExportSettings {
     /// At most 98 (a disc holds 99 titles). Empty: a one-title disc, as before.
     #[serde(default)]
     pub dvd_titles: Vec<u64>,
+    /// DVD-Video export: the regions the disc must not play in (CFA4-DVD-MENU-001 D3b). Bit `n - 1`
+    /// set prohibits region `n` (1 to 8); 0 (the default) plays everywhere, 255 is refused.
+    #[serde(default)]
+    pub dvd_region_mask: u8,
     /// Internal: the number (1 and up) of the title being exported into a multi-title disc.
     #[serde(skip)]
     pub dvd_title: u32,
@@ -1155,6 +1161,7 @@ impl Default for ExportSettings {
             mxf_as12: String::new(),
             mpeg2_container: String::new(),
             dvd_pulldown: String::new(),
+            dvd_region_mask: 0,
             dvd_menu: None,
             dvd_titles: Vec::new(),
             dvd_title: 0,
@@ -1531,6 +1538,14 @@ impl ExportSettings {
                     }
                 }
                 other => return Err(ExportError::Unsupported(format!("dvdPulldown {other:?}: off or soft"))),
+            }
+            if self.dvd_region_mask != 0 {
+                if self.format != Format::Mpeg2 || Mpeg2Container::from_name(&self.mpeg2_container) != Some(Mpeg2Container::Dvd) {
+                    return Err(ExportError::Unsupported("a DVD region mask (dvdRegionMask) needs the DVD-Video container (mpeg2Container dvd)".into()));
+                }
+                if self.dvd_region_mask == 0xFF {
+                    return Err(ExportError::Unsupported("dvdRegionMask 255 prohibits all eight regions: the disc would play nowhere".into()));
+                }
             }
             if self.dvd_subtitles && (self.format != Format::Mpeg2 || Mpeg2Container::from_name(&self.mpeg2_container) != Some(Mpeg2Container::Dvd)) {
                 return Err(ExportError::Unsupported("DVD subtitles (dvdSubtitles) need the DVD-Video container (mpeg2Container dvd)".into()));
@@ -4265,6 +4280,8 @@ fn export_here(project: &Arc<Project>, seq: ItemId, settings: &ExportSettings, s
             let deep = matches!(settings.format, Format::DpxSequence | Format::ExrSequence);
             let pipe = pipeline::Pipeline::new(project.clone(), seq, settings, false)?.with_deep_sdr(deep);
             let batch = pipe.render_batch_limit(batch);
+            // F3-7b (feature flag, numbered stills only): resume after an interruption
+            let pipe = pipe.with_render_graph(job::render_graph_flag() && settings.format != Format::Gif);
             let (f0, f1) = frame_span(pipe.rate, range);
             let count = (f1 - f0) as u64;
             let (w, h) = (pipe.w, pipe.h);
@@ -4273,6 +4290,10 @@ fn export_here(project: &Arc<Project>, seq: ItemId, settings: &ExportSettings, s
                 progress.set_status(format!("Exporting {count} frames ({})", settings.format.label()));
             }
             let mut total = 0u64;
+            let resume = still_resume::StillResume::open(settings, &pipe, count);
+            let skip = resume.skip_and_total(settings, count);
+            total = total.saturating_add(skip.1);
+            progress.done.fetch_add(skip.0, Ordering::Relaxed);
             let gif_buf = SharedBuf::default();
             let mut gif = if settings.format == Format::Gif {
                 let mut enc = image::codecs::gif::GifEncoder::new_with_speed(gif_buf.clone(), 10);
@@ -4281,7 +4302,7 @@ fn export_here(project: &Arc<Project>, seq: ItemId, settings: &ExportSettings, s
             } else {
                 None
             };
-            let mut f = f0;
+            let mut f = f0.saturating_add(i64::try_from(skip.0).unwrap_or(0)).min(f1);
             while f < f1 {
                 if cancelled() {
                     return Err(ExportError::Cancelled);
@@ -4331,7 +4352,9 @@ fn export_here(project: &Arc<Project>, seq: ItemId, settings: &ExportSettings, s
                 }
                 progress.done.fetch_add((end - f) as u64, Ordering::Relaxed);
                 f = end;
+                resume.save((f - f0) as u64, total);
             }
+            resume.finish();
             if let Some(enc) = gif {
                 let buf = gif_buf.clone();
                 drop(enc);
@@ -4411,6 +4434,8 @@ mod determinism_tests;
 
 #[cfg(test)]
 mod hdr_tests;
+
+mod still_resume;
 
 #[cfg(test)]
 mod deep_sdr_tests;

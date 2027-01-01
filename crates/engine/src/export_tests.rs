@@ -1929,6 +1929,19 @@ fn the_dvd_titles_parameter_is_checked() {
     assert!(run(json!("x")).unwrap_err().to_string().contains("dvdTitles: an array"));
 }
 
+/// CFA4-DVD-MENU-001 D3b: `dvdRegionMask` reaches the settings; a value that is not a mask of at most
+/// seven regions is refused by name, and a region mask needs the DVD-Video container.
+#[test]
+fn the_dvd_region_mask_parameter_is_checked() {
+    let s = demo();
+    let run =
+        |v: Value| crate::export_tools::settings_from_params(&s, &json!({"format": "mpeg2", "mpeg2Container": "dvd", "dvdRegionMask": v}), "file.exportMedia");
+    let (_, set) = run(json!(5)).unwrap();
+    assert_eq!(set.dvd_region_mask, 5);
+    assert!(run(json!(255)).unwrap_err().to_string().contains("dvdRegionMask"));
+    assert!(run(json!("x")).unwrap_err().to_string().contains("dvdRegionMask"));
+}
+
 /// CFA4-BLURAY-001 B3: `bdSubtitles` and `bdSubtitleLanguage` reach the settings; a language that
 /// is not three lowercase letters is refused by name.
 #[test]

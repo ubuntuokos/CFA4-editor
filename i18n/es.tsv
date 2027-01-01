@@ -7078,6 +7078,8 @@
 	MCA / MGA Labels	MCA / MGA Etiquetas
 	MCA / MGA Labels…	MCA / MGA Etiquetas…
 	Labels:	Etiquetas:
+	Post-Export Command	Comando posterior a la exportación
+	Set Post-Export Command	Establecer el comando posterior a la exportación
 	HEVC 1080p Full HD	HEVC 1080p Full HD
 	HEVC 2160p 4K Ultra HD	HEVC 2160p 4K Ultra HD
 	AV1 1080p Full HD	AV1 1080p Full HD
@@ -7093,8 +7095,6 @@
 	H.265 (HEVC) 1920×1080 in MP4 for Apple devices, VBR 1 pass, 10 Mbps target, AAC 320 kbps	H.265 (HEVC) 1920×1080 en MP4 para dispositivos Apple, VBR de 1 pasada, objetivo de 10 Mbps, AAC 320 kbps
 	H.265 (HEVC) at the sequence's frame size and rate, constant quality (CRF 18), AAC 320 kbps	H.265 (HEVC) con el tamaño y la velocidad de fotogramas de la secuencia, calidad constante (CRF 18), AAC 320 kbps
 	AV1 at the sequence's frame size and rate, constant quality (CRF 24), AAC 320 kbps	AV1 con el tamaño y la velocidad de fotogramas de la secuencia, calidad constante (CRF 24), AAC 320 kbps
-	Post-Export Command	Comando posterior a la exportación
-	Set Post-Export Command	Establecer el comando posterior a la exportación
 	ST 2046-1 Safe Areas	ST 2046-1 Áreas seguras
 	Safe Area Preset:	Ajuste preestablecido de área segura:
 	3-D Camera	Cámara 3D
@@ -7118,6 +7118,21 @@
 	Manual setup. CFA4 runs none of these commands.	Configuración manual. CFA4 no ejecuta ninguno de estos comandos.
 	Install preview (not run)	Vista previa de la instalación (no se ejecuta)
 	Undo preview (not run)	Vista previa de la reversión (no se ejecuta)
+	Ticked attributes are removed.	Los atributos marcados se eliminan.
+	Three-Way Color Corrector	Corrector de color de tres vías
+	Tonal Range	Rango tonal
+	Shadow Hue	Sombras: Tono
+	Shadow Balance	Sombras: Balance
+	Shadow Level	Sombras: Nivel
+	Shadow Softness	Sombras: Suavidad
+	Midtone Hue	Medios tonos: Tono
+	Midtone Balance	Medios tonos: Balance
+	Midtone Level	Medios tonos: Nivel
+	Highlight Hue	Iluminaciones: Tono
+	Highlight Balance	Iluminaciones: Balance
+	Highlight Level	Iluminaciones: Nivel
+	Highlight Softness	Iluminaciones: Suavidad
+	Maintain Audio Pitch	Mantener el tono del audio
 	Humanoid profile	Perfil humanoide
 	Profile:	Perfil:
 	Technical animation check, not a medical or biomechanical assessment.	Comprobación técnica de la animación, no una evaluación médica ni biomecánica.
@@ -7430,6 +7445,7 @@
 	H.266/VVC decoding (VVdeC)	Decodificación H.266/VVC (VVdeC)
 	H.266/VVC decoding (separate process)	Decodificación H.266/VVC (proceso independiente)
 	The installed restricted codecs package ({extras}) does not match CFA4 ({base}). Update both together: {command}	El paquete de códecs restringidos instalado ({extras}) no coincide con CFA4 ({base}). Actualice ambos a la vez: {command}
+	Sliced Render	Renderizado por segmentos
 	Narration script	Guion de narración
 	Plan delivery	Planificar la locución
 	Phrase	Frase
@@ -7685,6 +7701,27 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} eliminado de
 	Stop color	Color de la parada
 	Add stop	Añadir parada
 	Remove stop	Quitar parada
+# CFA4-VFX-001 E9: Bilateral Blur effect (machine translation, not reviewed by a native speaker)
+	Bilateral Blur	Desenfoque bilateral
+# CFA4-VFX-001 E6b: parenting and null object (machine translation, not reviewed by a native speaker)
+	Parent to Top Clip	Vincular al clip superior
+	Clear Parent	Quitar el principal
+	Null Object	Objeto nulo
+	Set Parent	Definir principal
+	New Null Object	Nuevo objeto nulo
+	Open in Editor	Abrir en el editor
+	Place the credits in a new project in the CFA4 editor, with your edits	Coloca los créditos en un proyecto nuevo del editor de CFA4, con tus cambios
+	Opening in the editor…	Abriendo en el editor…
+	Edit in CFA4 Credits…	Editar en CFA4 Créditos…
+	Opened in CFA4 Credits: {file}	Abierto en CFA4 Créditos: {file}
+	CFA4 Credits could not be started.	No se pudo iniciar CFA4 Créditos.
+	Zoom to Fit	Ajustar a la vista
+	Lock this curve against dragging	Bloquear esta curva contra el arrastre
+	Hide this curve	Ocultar esta curva
+	Show the other open curves here	Mostrar aquí las otras curvas abiertas
+	DVD regions	Regiones del DVD
+	Tick the regions the disc may play in; all ticked plays everywhere	Marque las regiones en las que se puede reproducir el disco; todas marcadas significa en todas partes
+	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	Cada fotograma de cada archivo de imagen sin cifrar se decodifica por completo, con el tamaño del descriptor de imagen y tres componentes de 12 bits (comprobación de reproducción, ISDCF-12)
 	Project saved to {path}	Proyecto guardado en {path}
 	Copy of the project saved to {path}	Copia del proyecto guardada en {path}
 	Set as Default Transition	Establecer como transición predeterminada

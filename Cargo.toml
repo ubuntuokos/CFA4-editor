@@ -8,6 +8,7 @@ exclude = [
     # CFA4-SECURITY-001 B2: cargo-fuzz targets, their own workspace (nightly + libFuzzer; fuzz/README.md)
     "fuzz",
     "vendor/cfa4-libs/docpath",
+    "vendor/hokusai-core",
     "vendor/cfa4-sdk/cfa4-ai-protocol",
     "vendor/ffmpeg-bindings/rsmedia",
     "vendor/ffmpeg-bindings/rsmpeg",
@@ -20,6 +21,7 @@ exclude = [
     "vendor/cfa4-ai/cfa4-runtime-supervisor",
     "vendor/cfa4-ai/cfa4-provider",
     "vendor/cfa4-ai/cfa4-provider-host",
+    "vendor/cfa4-ai/cfa4-pmem",
 ]
 
 [workspace.package]
@@ -42,6 +44,7 @@ cfa4-audit = { path = "crates/audit" }
 cfa4-assurance = { path = "crates/assurance" }
 cfa4-adapters = { path = "crates/adapters" }
 cfa4-geom = { path = "crates/geom" }
+cfa4-brush = { path = "crates/brush" }
 cfa4-motion = { path = "crates/motion" }
 cfa4-color = { path = "crates/color" }
 cfa4-bitstream = { path = "crates/bitstream" }
@@ -286,6 +289,7 @@ cfa4-recon = { version = "0.10.0", path = "vendor/cfa4-ai/cfa4-recon" }
 cfa4-runtime-supervisor = { version = "0.10.0", path = "vendor/cfa4-ai/cfa4-runtime-supervisor" }
 cfa4-provider = { version = "0.10.0", path = "vendor/cfa4-ai/cfa4-provider" }
 cfa4-provider-host = { version = "0.10.0", path = "vendor/cfa4-ai/cfa4-provider-host" }
+cfa4-pmem = { version = "0.10.0", path = "vendor/cfa4-ai/cfa4-pmem" }
 
 [workspace.lints.rust]
 unsafe_code = "forbid"
@@ -510,3 +514,8 @@ opt-level = 3
 [profile.release]
 lto = "thin"
 codegen-units = 1
+
+# CFA4-IMAGE-INTELLIGENCE-001 K2.3: hokusai-brush must use the vendored core, which bounds the work
+# one input event may do (docs/licensing.md §5).
+[patch.crates-io]
+hokusai-core = { path = "vendor/hokusai-core" }
