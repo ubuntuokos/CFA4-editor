@@ -7696,6 +7696,8 @@ skills.install	Removed the skill {name} from {target}.	Скилът {name} е п
 	Show the other open curves here	Показване на другите отворени криви тук
 	DVD regions	DVD региони
 	Tick the regions the disc may play in; all ticked plays everywhere	Отбележете регионите, в които дискът може да се възпроизвежда; всички отбелязани означава навсякъде
+	Link offset (µs)	Отместване на връзката (µs)
+	The file could not be read.	Файлът не можа да бъде прочетен.
 	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	Всеки кадър на всеки некриптиран файл с картина се декодира изцяло, до размера на дескриптора на картината и три 12-битови компонента (проверка на възпроизвеждането, ISDCF-12)
 	Emitter Shape	Форма на емитера
 	Emitter Width	Ширина на емитера
