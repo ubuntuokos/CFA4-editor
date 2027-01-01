@@ -67,6 +67,23 @@ fn a_dry_run_reports_drift_and_correction_is_opt_in() {
         q.audio_tracks[0].items[0].speed
     };
     assert_eq!(speed_of(&s, &plain), 1.0, "off by default");
+
+    // the analysis as a background job: nothing changes, its report is the same, and applying it
+    // uses what it measured
+    let job = s.execute("clip.mergeClips", json!({"items": items, "method": "audio", "dryRun": true, "background": true})).unwrap()["job"].as_u64().unwrap();
+    let t0 = web_time::Instant::now();
+    while !s.jobs.iter().any(|j| j.id == job && j.result.lock().unwrap().is_some()) {
+        assert!(t0.elapsed().as_secs() < 120, "the job does not finish");
+        std::thread::sleep(std::time::Duration::from_millis(10));
+    }
+    let listed = s.execute("jobs.list", json!({})).unwrap();
+    assert!(listed.as_array().unwrap().iter().any(|j| j["id"] == job), "{listed}");
+    let again = s.execute("clip.mergeClips", json!({"items": items, "method": "audio", "dryRun": true, "job": job})).unwrap();
+    assert_eq!(again["clips"], dry["clips"]);
+    let applied = s.execute("clip.mergeClips", json!({"items": items, "method": "audio", "correctDrift": true, "job": job})).unwrap();
+    assert!((speed_of(&s, &applied) - 1.0001).abs() < 5e-6, "{}", speed_of(&s, &applied));
+    assert!(s.execute("clip.mergeClips", json!({"items": items, "method": "audio", "job": job})).is_err(), "applied once");
+    assert!(s.execute("clip.mergeClips", json!({"items": items, "method": "in", "background": true})).is_err());
     assert!((speed_of(&s, &fixed) - 1.0001).abs() < 5e-6, "{}", speed_of(&s, &fixed));
     let _ = std::fs::remove_dir_all(&dir);
 }

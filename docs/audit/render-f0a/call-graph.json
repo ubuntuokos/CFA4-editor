@@ -4875,6 +4875,13 @@
   {
    "class": "other",
    "crate": "cfa4-engine",
+   "kind": "type",
+   "module": "sync.rs",
+   "name": "Measured"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
    "kind": "enum",
    "module": "sync.rs",
    "name": "Method"
@@ -16253,6 +16260,21 @@
   },
   {
    "from": "cfa4-engine/sync.rs",
+   "item": "SourceProvider",
+   "to": "cfa4-render"
+  },
+  {
+   "from": "cfa4-engine/sync.rs",
+   "item": "FrameRate",
+   "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-engine/sync_job.rs",
+   "item": "Report",
+   "to": "cfa4-export"
+  },
+  {
+   "from": "cfa4-engine/sync_job.rs",
    "item": "FrameRate",
    "to": "cfa4-time"
   },

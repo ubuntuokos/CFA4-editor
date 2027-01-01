@@ -30,7 +30,7 @@ import functools
 from collections.abc import Callable
 from typing import Any
 
-from PySide6.QtCore import QLocale, QObject, QPointF, QRectF, Qt, Signal
+from PySide6.QtCore import QTimer, QLocale, QObject, QPointF, QRectF, Qt, Signal
 from PySide6.QtGui import QColor, QImage, QMouseEvent, QPainter, QPaintEvent, QPen, QPixmap
 from PySide6.QtWidgets import (
     QButtonGroup,
@@ -495,6 +495,12 @@ class SyncDialog(QDialog):
         lay.addWidget(box)
         # audio sync is analysed first: the report is shown, and a second click applies it
         self.previewed = False
+        # the analysis runs as a job: its id while it runs, then what applying it reuses
+        self._job: int | None = None
+        self._heard: int | None = None
+        self._timer = QTimer(self)
+        self._timer.setInterval(200)
+        self._timer.timeout.connect(self._poll)
         self.results = QLabel("", self)
         self.results.setObjectName(f"{pre}.results")
         self.results.setWordWrap(True)
@@ -625,6 +631,8 @@ class SyncDialog(QDialog):
 
     def _reset_preview(self, *_a: Any) -> None:
         """The shown report no longer matches the inputs: analyse again."""
+        self._cancel_job()
+        self._heard = None
         self.previewed = False
         self.results.hide()
         self.correct_drift.setChecked(False)
@@ -670,21 +678,73 @@ class SyncDialog(QDialog):
         self.correct_drift.setVisible(correctable)
         self.ok.setText(tr("Apply Anyway") if unreliable else tr("Apply"))
 
+    def _failed(self, message: str) -> None:
+        self._timer.stop()
+        self._job = None
+        self._heard = None
+        self.ok.setEnabled(True)
+        self.results.hide()
+        self.show_error(message)
+
+    def _cancel_job(self) -> None:
+        self._timer.stop()
+        if self._job is not None:
+            self.engine.execute("jobs.cancel", {"job": self._job}, on_error=lambda _m: None)
+            self._job = None
+            self.ok.setEnabled(True)
+
+    def _analyse(self, params: dict[str, Any]) -> None:
+        self.error.hide()
+        self.results.setText(tr("Analyzing audio…"))
+        self.results.show()
+        self.ok.setEnabled(False)
+
+        def started(result: Any, _b: bytes | None) -> None:
+            job = whole(result.get("job")) if isinstance(result, dict) else 0
+            if job:
+                self._job = job
+                self._timer.start()
+            else:
+                self._preview(result)
+
+        self.engine.execute(self.command, {**params, "dryRun": True, "background": True}, on_reply=started, on_error=self._failed)
+
+    def _poll(self) -> None:
+        job = self._job
+        if job is None:
+            return
+
+        def got(result: Any, _b: bytes | None) -> None:
+            if self._job != job or not isinstance(result, list):
+                return
+            mine = next((j for j in result if isinstance(j, dict) and j.get("id") == job), None)
+            if mine is None:
+                self._failed(tr("Analysis failed."))
+                return
+            if not mine.get("finished"):
+                return
+            self._timer.stop()
+            self._job = None
+            res = mine.get("result")
+            if isinstance(res, dict) and res.get("error"):
+                self._failed(str(res["error"]))
+                return
+            self._heard = job
+            self.engine.execute(self.command, {**self.values(), "dryRun": True, "job": job}, on_reply=self._preview, on_error=self._failed)
+
+        self.engine.execute("jobs.list", {}, on_reply=got, on_error=lambda _m: None)
+
+    def done(self, result: int) -> None:
+        self._cancel_job()
+        super().done(result)
+
     def apply(self) -> None:
         params = self.values()
         if self.method() == "audio" and not self.previewed:
-
-            def failed(message: str) -> None:
-                self.ok.setEnabled(True)
-                self.results.hide()
-                self.show_error(message)
-
-            self.error.hide()
-            self.results.setText(tr("Analyzing audio…"))
-            self.results.show()
-            self.ok.setEnabled(False)
-            self.engine.execute(self.command, {**params, "dryRun": True}, on_reply=self._preview, on_error=failed)
+            self._analyse(params)
             return
+        if self.method() == "audio" and self._heard is not None:
+            params["job"] = self._heard
         if self.correct_drift.isChecked():
             params["correctDrift"] = True
 

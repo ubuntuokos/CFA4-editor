@@ -40,6 +40,7 @@ use serde_json::{Value, json};
 
 use crate::commands::{CommandSpec, always, bad, bool_p, clips_p, has_selection, has_seq, item_p, str_p, time_p, track_p, u64_p, with_links};
 use crate::sync::{self, Method, SyncClip};
+use crate::sync_job;
 use crate::{EngineError, MediaPool, Result, Session};
 
 type Run = fn(&mut Session, &Value) -> Result<Value>;
@@ -140,7 +141,7 @@ fn base_commands() -> Vec<CommandSpec> {
             "clip.synchronize",
             "Synchronize…",
             &["Clip"],
-            r#"{"method":"in|out|timecode|marker|audio","clips":[id]?,"reference":clip?,"track":"V1"|"A1"?,"ignoreHours":bool?,"marker":str?,"offset":frames?,"dryRun":bool?,"correctDrift":bool?}"#,
+            r#"{"method":"in|out|timecode|marker|audio","clips":[id]?,"reference":clip?,"track":"V1"|"A1"?,"ignoreHours":bool?,"marker":str?,"offset":frames?,"dryRun":bool?,"correctDrift":bool?,"background":bool?,"job":id?}"#,
             can_synchronize,
             synchronize,
             true,
@@ -149,7 +150,7 @@ fn base_commands() -> Vec<CommandSpec> {
             "clip.mergeClips",
             "Merge Clips…",
             &["Clip"],
-            r#"{"items":[id]?,"method":"in|out|timecode|marker|audio","name":str?,"removeVideoAudio":bool?,"ignoreHours":bool?,"marker":str?,"offset":frames?,"dryRun":bool?,"correctDrift":bool?}"#,
+            r#"{"items":[id]?,"method":"in|out|timecode|marker|audio","name":str?,"removeVideoAudio":bool?,"ignoreHours":bool?,"marker":str?,"offset":frames?,"dryRun":bool?,"correctDrift":bool?,"background":bool?,"job":id?}"#,
             has_two_items,
             merge_clips,
             true,
@@ -158,7 +159,7 @@ fn base_commands() -> Vec<CommandSpec> {
             "clip.createMulticam",
             "Create Multi-Camera Source Sequence…",
             &["Clip"],
-            r#"{"items":[id]?,"name":str?,"method":"in|out|timecode|marker|audio","ignoreHours":bool?,"marker":str?,"offset":frames?,"audio":"camera1|all|switch","cameraNames":"clip|track|metadata","processedBin":bool?,"reference":item?,"dryRun":bool?,"correctDrift":bool?}"#,
+            r#"{"items":[id]?,"name":str?,"method":"in|out|timecode|marker|audio","ignoreHours":bool?,"marker":str?,"offset":frames?,"audio":"camera1|all|switch","cameraNames":"clip|track|metadata","processedBin":bool?,"reference":item?,"dryRun":bool?,"correctDrift":bool?,"background":bool?,"job":id?}"#,
             has_items,
             create_multicam,
             true,
@@ -305,6 +306,38 @@ fn seq_edit<R>(p: &mut Project, seq_id: ItemId, media: &Arc<MediaPool>, f: impl 
     Ok(r)
 }
 
+/// Anchors for a command, or the reply to hand back when the audio is analysed as a job.
+enum Analysis {
+    Anchors(Vec<sync::Anchor>),
+    Started(Value),
+}
+
+/// [`sync::anchors`], with the audio analysis optionally run as a cancellable job
+/// (`background: true` starts it and returns `{job}`; `job` then reuses what it measured, for a
+/// `dryRun` report or for applying, without listening again).
+fn analyse(s: &mut Session, p: &Value, clips: &[SyncClip], reference: usize, method: &Method, rate: FrameRate, cmd: &str) -> Result<Analysis> {
+    let background = bool_p(p, "background").unwrap_or(false);
+    let job = u64_p(p, "job");
+    if (background || job.is_some()) && *method != Method::Audio {
+        return Err(bad(cmd, "`background` and `job` are for the `audio` method"));
+    }
+    let offset = offset_p(p, rate);
+    let drift = drift_p(p, rate);
+    if let Some(id) = job {
+        let measured = sync_job::result(s, id, clips, reference, rate, cmd)?;
+        let correct = drift.is_some_and(|d| d.correct);
+        let a = sync::anchors_from(clips, reference, method, offset, correct, &measured)?;
+        if !bool_p(p, "dryRun").unwrap_or(false) {
+            sync_job::forget(id);
+        }
+        return Ok(Analysis::Anchors(a));
+    }
+    if background {
+        return sync_job::start(s, clips.to_vec(), reference, rate).map(Analysis::Started);
+    }
+    sync::anchors(s, clips, reference, method, offset, drift).map(Analysis::Anchors)
+}
+
 /// Frame-aligned placement that keeps sub-frame (sample) accuracy: a clip whose media range should
 /// start at the exact timeline time `exact` starts at the next frame boundary instead, with its
 /// source In moved by the difference. Returns (start, source In shift).
@@ -402,7 +435,10 @@ fn synchronize(s: &mut Session, p: &Value) -> Result<Value> {
         (0..units.len()).min_by_key(|&i| (if units[i].rep_track.0 == TrackKind::Video { 0 } else { 1 }, units[i].rep_track.1)).unwrap_or(0)
     };
     let clips: Vec<SyncClip> = units.iter().map(|u| sync::timeline_clip(&s.project, &u.rep)).collect();
-    let mut anchors = sync::anchors(s, &clips, reference, &method, offset_p(p, rate), drift_p(p, rate))?;
+    let mut anchors = match analyse(s, p, &clips, reference, &method, rate, cmd)? {
+        Analysis::Anchors(a) => a,
+        Analysis::Started(v) => return Ok(v),
+    };
     // a corrected clip plays at the reference's speed times its drift factor; a clip whose speed
     // already differs from the reference's by more than a drift is left as the user set it
     let ref_speed = units[reference].rep.speed.abs();
@@ -558,14 +594,18 @@ fn merge_clips(s: &mut Session, p: &Value) -> Result<Value> {
     let mut order: Vec<usize> = vec![reference];
     order.extend((0..clips.len()).filter(|&i| i != reference));
     let clips: Vec<SyncClip> = order.iter().map(|&i| clips[i].clone()).collect();
+    let first_has_audio = has_a(&clips[0]);
     let settings = settings_for(s, clips[0].item);
     let rate = settings.frame_rate;
-    let anchors = sync::anchors(s, &clips, 0, &method, offset_p(p, rate), drift_p(p, rate))?;
+    let anchors = match analyse(s, p, &clips, 0, &method, rate, cmd)? {
+        Analysis::Anchors(a) => a,
+        Analysis::Started(v) => return Ok(v),
+    };
     let starts = sync::placements(&clips, &anchors, rate, false);
     let remove_video_audio = bool_p(p, "removeVideoAudio").unwrap_or(false);
     let name = str_p(p, "name").map(str::to_string).unwrap_or_else(|| format!("{} - Merged", clips[0].name));
     let video = videos.first().map(|_| clips[0].item);
-    let vid_audio = video.is_some() && has_a(&clips[0]) && !remove_video_audio;
+    let vid_audio = video.is_some() && first_has_audio && !remove_video_audio;
     let audio_items: Vec<usize> = (1..clips.len()).collect();
     let n_audio = audio_items.len() + vid_audio as usize;
     let rep = sync::report(&clips, &anchors, &starts, rate);
@@ -642,7 +682,10 @@ fn create_multicam(s: &mut Session, p: &Value) -> Result<Value> {
     };
     let settings = settings_for(s, clips[reference].item);
     let rate = settings.frame_rate;
-    let anchors = sync::anchors(s, &clips, reference, &method, offset_p(p, rate), drift_p(p, rate))?;
+    let anchors = match analyse(s, p, &clips, reference, &method, rate, cmd)? {
+        Analysis::Anchors(a) => a,
+        Analysis::Started(v) => return Ok(v),
+    };
     let starts = sync::placements(&clips, &anchors, rate, false);
     let rep = sync::report(&clips, &anchors, &starts, rate);
     if bool_p(p, "dryRun").unwrap_or(false) {

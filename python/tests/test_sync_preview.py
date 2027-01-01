@@ -48,3 +48,50 @@ def test_audio_sync_shows_the_report_before_applying() -> None:
     assert not d.previewed and d.results.isHidden() and not d.correct_drift.isChecked()
     d.close()
     app.processEvents()
+
+
+class JobEngine(FakeEngine):
+    """Answers the analysis with a job, as the engine does for ``background: true``."""
+
+    def __init__(self, report: dict[str, Any]) -> None:
+        super().__init__(report)
+        self.commands: list[str] = []
+        self.finished = False
+
+    def execute(self, command: str, params: dict[str, Any], on_reply: Any = None, on_error: Any = None) -> None:
+        self.commands.append(command)
+        if command == "jobs.list":
+            on_reply([{"id": 7, "finished": self.finished, "result": {"path": "sync-analysis:7"}}], None)
+        elif command == "jobs.cancel":
+            return
+        elif params.get("background"):
+            self.executed.append(params)
+            on_reply({"job": 7}, None)
+        else:
+            self.executed.append(params)
+            on_reply(self.report, None)
+
+
+def test_the_analysis_runs_as_a_job_that_applying_reuses_and_closing_cancels() -> None:
+    from cfa4_qt.panels.multicam import SyncDialog
+
+    app = QtWidgets.QApplication.instance() or QtWidgets.QApplication([])
+    engine = JobEngine({"clips": [{"name": "A"}, {"name": "B", "audio": {"lagSamples": 0, "reliable": True}}]})
+    parent = QtWidgets.QWidget()
+    d = SyncDialog(parent, engine, "synchronize", lambda _m: None)  # type: ignore[arg-type]
+    d.method_buttons["audio"].setChecked(True)
+    d.apply()
+    assert engine.executed[-1]["background"] is True and not d.ok.isEnabled()
+    d._poll()
+    assert not d.previewed
+    engine.finished = True
+    d._poll()
+    assert d.previewed and d.ok.isEnabled() and engine.executed[-1]["job"] == 7
+    d.apply()
+    assert engine.executed[-1]["job"] == 7 and "dryRun" not in engine.executed[-1]
+    closed = SyncDialog(parent, engine, "synchronize", lambda _m: None)
+    closed.method_buttons["audio"].setChecked(True)
+    closed.apply()
+    closed.reject()
+    assert engine.commands[-1] == "jobs.cancel"
+    app.processEvents()

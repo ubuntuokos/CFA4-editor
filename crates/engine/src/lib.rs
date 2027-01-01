@@ -215,6 +215,7 @@ pub mod surface_profile;
 pub mod surface_project;
 pub mod surface_runtime;
 pub mod sync;
+mod sync_job;
 pub mod tacks;
 mod task_history;
 pub mod task_host;
