@@ -129,7 +129,7 @@ pub struct AppearancePrefs {
     pub ui_scale: String,
     /// "UI Font Size" of the Qt6 GUI (CFA4-DESIGN-SYSTEM-001 DS6): the base font size in points,
     /// [`UI_FONT_SIZE_MIN`] to [`UI_FONT_SIZE_MAX`]; every other size, spacing and control height of
-    /// the Qt GUI scales with it ([`UI_FONT_SIZE_DEFAULT`] = today's size). The egui editor ignores it.
+    /// the Qt GUI scales with it ([`UI_FONT_SIZE_DEFAULT`] = today's size).
     pub ui_font_size: u32,
     /// "Animate zoom, scrolling and menus" (#2325): off, the Timeline zooms and scrolls in one
     /// step and menus, collapsing sections and tooltips appear without a fade.
@@ -662,7 +662,7 @@ impl Session {
 }
 
 /// Settings ▸ Media & Playback ▸ Media Backends (ADR 0005): which supplementary backends take
-/// files the own engine cannot open. Shown by the Qt Settings window (egui is frozen).
+/// files the own engine cannot open. Shown by the Qt Settings window.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", default)]
 pub struct MediaBackendPrefs {
@@ -799,7 +799,7 @@ impl DiagnosticsPrefs {
 
 /// Whether [`crate::autosave::Preferences::apply_hardware_decoding`] also sets the process's log
 /// level from Logs and Diagnostics. Off unless the host asks for it: `cfa4-cli serve` turns it on
-/// (unless `RUST_LOG` is set, which then wins); the egui app keeps its own filter.
+/// (unless `RUST_LOG` is set, which then wins).
 static LOG_LEVEL_FROM_PREFS: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
 
 /// Let the Logs and Diagnostics setting decide the process's log level (`log::set_max_level`)
