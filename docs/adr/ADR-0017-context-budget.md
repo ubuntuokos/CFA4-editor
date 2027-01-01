@@ -1,7 +1,7 @@
 # ADR 0017 – Kimenet-költségvetés és munkanapló az MCP/asszisztens felé (CFA4-APP-CONTEXT-MODE-001)
 
 **Dátum:** 2026-11-28 · **Állapot:** elfogadva (a tulajdonos, `ubuntuokos`, 2026-11-28; a [terv](https://github.com/ubuntuokos/CFA4-AI_modules/blob/main/docs/plans/CFA4-APP-CONTEXT-MODE-001.md) D1–D9) ·
-**Érintett rész:** `crates/automation` (MCP), új `crates/ctx` (C1), később `crates/store` és a Qt6 Események panel (C2–C3).
+**Érintett rész:** `crates/automation` (MCP), új `crates/ctx` (C1; **2027-01-01 óta az AI_modules tárolóban**, lásd a Módosítás szakaszt), később `crates/store` és a Qt6 Események panel (C2–C3).
 Ez az ADR kódot nem változtat; a fázisok a tervben vannak, a C0 után a C1 csak a mérés igazolásával indul.
 
 ## Háttér
@@ -56,3 +56,11 @@ alatt áll (`LICENSE`, `package.json`: `Elastic-2.0`), amely nem GPL-3.0-or-late
 - [`docs/plans/CFA4-APP-CONTEXT-MODE-001-1.0.md`](https://github.com/ubuntuokos/CFA4-AI_modules/blob/main/docs/plans/CFA4-APP-CONTEXT-MODE-001.md) – a terv
 - [`docs/plans/CFA4-DATA-PG-001-1.0.md`](https://github.com/ubuntuokos/CFA4-AI_modules/blob/main/docs/plans/CFA4-DATA-PG-001-1.0.md), [`docs/plans/CFA4-MEDIA-INTELLIGENCE-001-FINAL-2.0.md`](../plans/CFA4-MEDIA-INTELLIGENCE-001-FINAL-2.0.md)
 - [ADR 0006](ADR-0006-backlothub-postgresql.md), [ADR 0008 (audit)](ADR-0008-cfa4-audit.md), [`docs/agents.md`](../agents.md)
+
+## Módosítás (2027-01-01, tulajdonosi döntés, A változat)
+
+Az editori `crates/ctx` (`cfa4-ctx`) példány megszűnik; a `CFA4-AI_modules` tároló példánya a mérvadó (összevetés és
+terv 6. fejezet: `CFA4-Plans` #247). Az editorból kikerült a kimenet-költségvetés is: a `cfa4-automation` `--budget`
+kapcsolója, a `ctx_get` eszköz és a `ctx://` erőforrás, vagyis a 3. és a 4. pont editori megvalósítása. A C1b
+`sequence.inspect` szűrés (vetítés és lapozás) az editorban marad. A C2 és a C3 a fenti 5–9. pont szerint az
+AI_modules tárolóban folytatódik; a 3–4. pont (hely, kivétel a „minden parancs” szabály alól) a visszakeresésre ott érvényes.

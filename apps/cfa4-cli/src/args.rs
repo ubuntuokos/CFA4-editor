@@ -28,7 +28,6 @@ const VALUED: &[&str] = &[
     "--expect",
     "--contact-sheet",
     "--adapter",
-    "--budget",
     "--hrtf",
     "--room",
     "--lfe-db",
@@ -205,8 +204,8 @@ mod tests {
         assert_eq!(args("mcp --automation-read-root X").unknown_opt(&allowed), Some("--automation-read-root"));
         assert_eq!(args("mcp --bridge=a --typo=1").unknown_opt(&allowed), Some("--typo"));
         assert_eq!(args("mcp --project p --bridge a").unknown_opt(&allowed), None);
-        let a = args("mcp --demo --budget 16384");
-        assert_eq!((a.opt("--budget"), a.positionals.len()), (Some("16384"), 1), "the size is the option's value, not a positional");
+        let a = args("mcp --demo --data-dir /tmp/x");
+        assert_eq!((a.opt("--data-dir"), a.positionals.len()), (Some("/tmp/x"), 1), "the path is the option's value, not a positional");
     }
 
     #[test]
