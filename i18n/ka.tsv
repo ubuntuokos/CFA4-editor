@@ -7258,6 +7258,7 @@ export.summary	Low	დაბალი
 	Text to Speech script	ტექსტის გახმოვანების სცენარი
 	Tidy up	მოწესრიგება
 	{count} sentences start with “{word}”	{count} წინადადება იწყება სიტყვით „{word}“
+<<<<<<< Updated upstream
 	Blocked: not permitted	დაბლოკილია: დაუშვებელია
 	Blocked: worker missing	დაბლოკილია: სამუშაო პროცესი აკლია
 	Compress	შეკუმშვა
@@ -7750,3 +7751,7 @@ skills.install	Removed the skill {name} from {target}.	სქილი {name} �
 	Checkpoint	საკონტროლო წერტილი
 	No workflows in this project.	ამ პროექტში სამუშაო პროცესები არ არის.
 	Read only: running workflows cannot be changed from here yet.	მხოლოდ წასაკითხად: მიმდინარე სამუშაო პროცესების აქედან შეცვლა ჯერ შეუძლებელია.
+=======
+	Blur Background…	ფონის დაბინდვა…
+	Replace Background…	ფონის ჩანაცვლება…
+>>>>>>> Stashed changes

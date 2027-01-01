@@ -7255,6 +7255,7 @@ export.summary	Low	laag
 	Text to Speech script	Script voor tekst-naar-spraak
 	Tidy up	Opschonen
 	{count} sentences start with “{word}”	{count} zinnen beginnen met ‘{word}’
+<<<<<<< Updated upstream
 	Blocked: not permitted	Geblokkeerd: niet toegestaan
 	Blocked: worker missing	Geblokkeerd: werkproces ontbreekt
 	Compress	Comprimeren
@@ -7747,3 +7748,7 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} verwijderd u
 	Checkpoint	Controlepunt
 	No workflows in this project.	Geen werkstromen in dit project.
 	Read only: running workflows cannot be changed from here yet.	Alleen-lezen: lopende werkstromen kunnen hier nog niet worden gewijzigd.
+=======
+	Blur Background…	Achtergrond vervagen…
+	Replace Background…	Achtergrond vervangen…
+>>>>>>> Stashed changes

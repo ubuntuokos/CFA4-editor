@@ -7255,6 +7255,7 @@ export.summary	Low	thấp
 	Text to Speech script	Kịch bản chuyển văn bản thành giọng nói
 	Tidy up	Dọn gọn
 	{count} sentences start with “{word}”	{count} câu bắt đầu bằng “{word}”
+<<<<<<< Updated upstream
 	Blocked: not permitted	Bị chặn: không được phép
 	Blocked: worker missing	Bị chặn: thiếu tiến trình xử lý
 	Compress	Nén
@@ -7747,3 +7748,7 @@ skills.install	Removed the skill {name} from {target}.	Đã gỡ skill {name} kh
 	Checkpoint	Điểm kiểm tra
 	No workflows in this project.	Dự án này không có quy trình làm việc nào.
 	Read only: running workflows cannot be changed from here yet.	Chỉ đọc: chưa thể thay đổi từ đây các quy trình đang chạy.
+=======
+	Blur Background…	Làm mờ nền…
+	Replace Background…	Thay nền…
+>>>>>>> Stashed changes

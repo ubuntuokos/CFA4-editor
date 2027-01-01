@@ -7238,6 +7238,7 @@
 	Text to Speech script	Сценарий озвучивания текста
 	Tidy up	Привести в порядок
 	{count} sentences start with “{word}”	Предложений, начинающихся с «{word}»: {count}
+<<<<<<< Updated upstream
 	Blocked: not permitted	Заблокировано: не разрешено
 	Blocked: worker missing	Заблокировано: отсутствует рабочий процесс
 	Compress	Сжать
@@ -7730,3 +7731,7 @@ skills.install	Removed the skill {name} from {target}.	Скилл {name} уда�
 	Checkpoint	Контрольная точка
 	No workflows in this project.	В этом проекте нет рабочих процессов.
 	Read only: running workflows cannot be changed from here yet.	Только чтение: выполняющиеся рабочие процессы пока нельзя изменять отсюда.
+=======
+	Blur Background…	Размыть фон…
+	Replace Background…	Заменить фон…
+>>>>>>> Stashed changes

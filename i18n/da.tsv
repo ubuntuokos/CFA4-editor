@@ -7257,6 +7257,7 @@ export.summary	Low	lav
 	Text to Speech script	Manuskript til tekst til tale
 	Tidy up	Ryd op
 	{count} sentences start with “{word}”	{count} sætninger begynder med “{word}”
+<<<<<<< Updated upstream
 	Blocked: not permitted	Blokeret: ikke tilladt
 	Blocked: worker missing	Blokeret: arbejdsproces mangler
 	Compress	Komprimér
@@ -7749,3 +7750,7 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} fjernet fra 
 	Checkpoint	Kontrolpunkt
 	No workflows in this project.	Ingen arbejdsgange i dette projekt.
 	Read only: running workflows cannot be changed from here yet.	Skrivebeskyttet: kørende arbejdsgange kan endnu ikke ændres herfra.
+=======
+	Blur Background…	Slør baggrund…
+	Replace Background…	Udskift baggrund…
+>>>>>>> Stashed changes

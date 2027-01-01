@@ -7256,6 +7256,7 @@ export.summary	Low	düşük
 	Text to Speech script	Metinden konuşmaya metni
 	Tidy up	Derle toparla
 	{count} sentences start with “{word}”	{count} cümle “{word}” ile başlıyor
+<<<<<<< Updated upstream
 	Blocked: not permitted	Engellendi: izin verilmiyor
 	Blocked: worker missing	Engellendi: çalışan işlem eksik
 	Compress	Sıkıştır
@@ -7748,3 +7749,7 @@ skills.install	Removed the skill {name} from {target}.	{name} skill {target} kon
 	Checkpoint	Denetim noktası
 	No workflows in this project.	Bu projede iş akışı yok.
 	Read only: running workflows cannot be changed from here yet.	Salt okunur: çalışan iş akışları henüz buradan değiştirilemez.
+=======
+	Blur Background…	Arka planı bulanıklaştır…
+	Replace Background…	Arka planı değiştir…
+>>>>>>> Stashed changes

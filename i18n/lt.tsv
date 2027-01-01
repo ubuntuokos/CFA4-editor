@@ -7258,6 +7258,7 @@ export.summary	Low	žema
 	Text to Speech script	Teksto įgarsinimo scenarijus
 	Tidy up	Sutvarkyti
 	{count} sentences start with “{word}”	Sakinių, prasidedančių žodžiu „{word}“: {count}
+<<<<<<< Updated upstream
 	Blocked: not permitted	Užblokuota: neleidžiama
 	Blocked: worker missing	Užblokuota: trūksta darbinio proceso
 	Compress	Suspausti
@@ -7750,3 +7751,7 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} pašalintas 
 	Checkpoint	Kontrolinis taškas
 	No workflows in this project.	Šiame projekte nėra darbų eigų.
 	Read only: running workflows cannot be changed from here yet.	Tik skaitymui: vykdomų darbų eigų iš čia dar negalima keisti.
+=======
+	Blur Background…	Suliesti foną…
+	Replace Background…	Pakeisti foną…
+>>>>>>> Stashed changes

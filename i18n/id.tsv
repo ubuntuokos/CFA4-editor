@@ -7263,6 +7263,7 @@
 	Text to Speech script	Naskah teks ke ucapan
 	Tidy up	Rapikan
 	{count} sentences start with “{word}”	{count} kalimat diawali dengan “{word}”
+<<<<<<< Updated upstream
 	Blocked: not permitted	Diblokir: tidak diizinkan
 	Blocked: worker missing	Diblokir: proses pekerja tidak ada
 	Compress	Kompres
@@ -7755,3 +7756,7 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} dihapus dari
 	Checkpoint	Titik periksa
 	No workflows in this project.	Tidak ada alur kerja dalam proyek ini.
 	Read only: running workflows cannot be changed from here yet.	Hanya baca: alur kerja yang berjalan belum dapat diubah dari sini.
+=======
+	Blur Background…	Buramkan latar belakang…
+	Replace Background…	Ganti latar belakang…
+>>>>>>> Stashed changes

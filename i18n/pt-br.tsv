@@ -7265,6 +7265,7 @@
 	Text to Speech script	Roteiro da conversão de texto em fala
 	Tidy up	Arrumar
 	{count} sentences start with “{word}”	{count} frases começam com “{word}”
+<<<<<<< Updated upstream
 	Blocked: not permitted	Bloqueado: não permitido
 	Blocked: worker missing	Bloqueado: processo de trabalho ausente
 	Compress	Comprimir
@@ -7757,3 +7758,7 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} removida de 
 	Checkpoint	Ponto de verificação
 	No workflows in this project.	Não há fluxos de trabalho neste projeto.
 	Read only: running workflows cannot be changed from here yet.	Somente leitura: os fluxos de trabalho em execução ainda não podem ser alterados aqui.
+=======
+	Blur Background…	Desfocar fundo…
+	Replace Background…	Substituir fundo…
+>>>>>>> Stashed changes

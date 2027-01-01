@@ -7258,6 +7258,7 @@ export.summary	Low	nizka
 	Text to Speech script	Scenarij za pretvorbo besedila v govor
 	Tidy up	Uredi
 	{count} sentences start with “{word}”	Stavki, ki se začnejo z „{word}“: {count}
+<<<<<<< Updated upstream
 	Blocked: not permitted	Blokirano: ni dovoljeno
 	Blocked: worker missing	Blokirano: manjka delovni proces
 	Compress	Stisni
@@ -7750,3 +7751,7 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} odstranjen i
 	Checkpoint	Kontrolna točka
 	No workflows in this project.	V tem projektu ni delovnih tokov.
 	Read only: running workflows cannot be changed from here yet.	Samo za branje: delujočih delovnih tokov od tu še ni mogoče spreminjati.
+=======
+	Blur Background…	Zamegli ozadje…
+	Replace Background…	Zamenjaj ozadje…
+>>>>>>> Stashed changes

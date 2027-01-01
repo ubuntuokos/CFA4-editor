@@ -7255,6 +7255,7 @@
 	Text to Speech script	Copione della sintesi vocale
 	Tidy up	Riordina
 	{count} sentences start with “{word}”	{count} frasi iniziano con «{word}»
+<<<<<<< Updated upstream
 	Blocked: not permitted	Bloccato: non consentito
 	Blocked: worker missing	Bloccato: processo di lavoro mancante
 	Compress	Comprimi
@@ -7747,3 +7748,7 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} rimossa da {
 	Checkpoint	Punto di controllo
 	No workflows in this project.	Nessun flusso di lavoro in questo progetto.
 	Read only: running workflows cannot be changed from here yet.	Sola lettura: i flussi di lavoro in corso non possono ancora essere modificati da qui.
+=======
+	Blur Background…	Sfoca sfondo…
+	Replace Background…	Sostituisci sfondo…
+>>>>>>> Stashed changes

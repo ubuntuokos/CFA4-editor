@@ -7253,6 +7253,7 @@
 	Text to Speech script	文本转语音脚本
 	Tidy up	整理
 	{count} sentences start with “{word}”	有 {count} 个句子以“{word}”开头
+<<<<<<< Updated upstream
 	Blocked: not permitted	已阻止：不允许
 	Blocked: worker missing	已阻止：缺少工作进程
 	Compress	压缩
@@ -7746,3 +7747,7 @@ skills.install	Removed the skill {name} from {target}.	已从 {target} 删除技
 	Checkpoint	检查点
 	No workflows in this project.	此项目中没有工作流。
 	Read only: running workflows cannot be changed from here yet.	只读：暂时无法在此处更改正在运行的工作流。
+=======
+	Blur Background…	模糊背景…
+	Replace Background…	替换背景…
+>>>>>>> Stashed changes
