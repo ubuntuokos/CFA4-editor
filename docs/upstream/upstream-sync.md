@@ -514,10 +514,10 @@ változásai nincsenek ebben a táblában, mert a D6 csak a craft-media bitstrea
 | 0.20.0 | #4233 | engine: stream Render Audio previews to disk instead of sizing buffers from the segment length | B | átvesz | tisztán | U1-B | #1931 | PR nyitva |
 | 0.20.0 | #2558 | #2553: fall back to the integrated GPU when the chosen one can't draw to the window | C | kihagy: a felső alkalmazás saját ablakának indítása, a CFA4-ben nincs megfelelője (egui nincs) | kézi port | – | – | lezárva |
 | 0.20.0 | #4107 | cfb: look children up through a sorted per-storage name index | C | átvesz | kézi port | U1-C1 | – | ágon, PR a #1931 után |
-| 0.20.0 | #4184 | engine: size proxy and scene-detect work from the media, not stored durations | C | átvesz: függ a #1931 beolvadásától | kézi port | – | – | tervezett |
-| 0.20.0 | #4194 | export: write a reserved GIF output through its handle | C | átvesz: függ a #1931 beolvadásától | kézi port | – | – | tervezett |
+| 0.20.0 | #4184 | engine: size proxy and scene-detect work from the media, not stored durations | C | átvesz | kézi port | U1-C26 | – | ágon, PR a #2514 után |
+| 0.20.0 | #4194 | export: write a reserved GIF output through its handle | C | átvesz | kézi port | U1-C26 | – | ágon, PR a #2514 után |
 | 0.20.0 | #4227 | render: do not give style runs without glyphs a colour group, and hold graphic shadow values to their range | C | átvesz | kézi port | U1-C2 | – | ágon, PR a #1931 után |
-| 0.20.0 | #4230 | av1: refuse a chunk that shows an absurd number of pictures | C | átvesz: függ a #1931 beolvadásától | kézi port | – | – | tervezett |
+| 0.20.0 | #4230 | av1: refuse a chunk that shows an absurd number of pictures | C | már megvan | kézi port | – | – | lezárva |
 | 0.20.0 | #4240 | engine: hold each clip once in Frame Hold Options and stop Project Manager folder walks following links | C | átvesz | kézi port | U1-C3 | – | ágon, PR a #1931 után |
 | 0.20.0 | #4243 | media, engine, export, cli: read only regular files, and check before opening | C | átvesz | kézi port | U1-C2 | – | ágon, PR a #1931 után |
 | 0.20.0 | #4616 | Graphics start: a failed fallback goes back up, and the error lists every mode tried (#2581) | C | kihagy: a felső alkalmazás saját ablakának indítása, a CFA4-ben nincs megfelelője (egui nincs) | kézi port | – | – | lezárva |
@@ -624,7 +624,7 @@ változásai nincsenek ebben a táblában, mert a D6 csak a craft-media bitstrea
 | 0.18.0 | #4020 | engine: AAF/OMF export takes bitDepth as "24" too, and refuses anything but 16 or 24 (#4019) | C | átvesz | tisztán | U1-C4 | – | ágon, PR a #1931 után |
 | 0.18.0 | #4036 | captions: SCC and MCC export name the characters they drop or replace (#4023) | C | átvesz | kézi port | U1-C8 | – | ágon, PR a #1931 után |
 | 0.18.0 | #4041 | project: ducking.against takes the type names setType takes (#4039) | C | átvesz | tisztán | U1-C4 | – | ágon, PR a #1931 után |
-| 0.18.0 | #4066 | ogg: stop reading when the packet list passes 256 MiB | C | átvesz: függ a #1931 beolvadásától | kézi port | – | – | tervezett |
+| 0.18.0 | #4066 | ogg: stop reading when the packet list passes 256 MiB | C | már megvan | kézi port | – | – | lezárva |
 | 0.18.0 | #4089 | media: say which colour values no tag gave (#4086) | C | átvesz | kézi port | U1-C15 | – | ágon, PR a #1931 után |
 | 0.18.0 | #4105 | captions: escape a TTML cue's unclosed '<' tail in one pass | C | átvesz | tisztán | U1-C1 | – | ágon, PR a #1931 után |
 | 0.18.0 | #4106 | avi: hold child chunks to their container so lists cannot overlap | C | átvesz | tisztán | U1-C1 | – | ágon, PR a #1931 után |
