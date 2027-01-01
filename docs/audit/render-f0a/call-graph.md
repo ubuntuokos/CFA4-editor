@@ -942,6 +942,8 @@ graph LR
 | `cfa4-render/image.rs` | `cfa4-color` | `linear_to_srgb_index`, `linear_to_srgb_u8_table` |
 | `cfa4-render/image.rs` | `cfa4-frame` | `linear_premul_to_srgb8` |
 | `cfa4-render/image.rs` | `cfa4-geom` | `Affine`, `Rect` |
+| `cfa4-render/ink_layer.rs` | `cfa4-color` | `srgb_to_linear` |
+| `cfa4-render/ink_layer.rs` | `cfa4-project` | `graphic`, `graphic_ink` |
 | `cfa4-render/lib.rs` | `cfa4-color` | `ColorPipeline` |
 | `cfa4-render/lib.rs` | `cfa4-frame` | `PixelData` |
 | `cfa4-render/lib.rs` | `cfa4-geom` | `Affine` |
