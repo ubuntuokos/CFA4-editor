@@ -618,19 +618,26 @@ fn assurance(a: &Args) {
         }
         return;
     }
-    if let Some(opt) = a.unknown_opt(&["--compact"]) {
+    if let Some(opt) = a.unknown_opt(&["--compact", "--md"]) {
         usage(format!("unknown assurance option `{opt}`"));
     }
     let need = |what: &str| a.pos(2).unwrap_or_else(|| usage(format!("assurance {} <{what}>", a.pos(1).unwrap_or_default())));
     let (method, params) = match a.pos(1) {
         Some("rules") => ("assurance.rules", json!({})),
         Some("runs") => ("assurance.runs", json!({})),
-        Some("report") => ("assurance.report", json!({ "runId": need("runId") })),
+        Some("report") => ("assurance.report", json!({ "runId": need("runId"), "markdown": a.opt("--md").is_some() })),
         Some("legacy-import") => ("assurance.legacyImport", json!({ "path": need("inventory.json") })),
         _ => usage("assurance run | rules | runs | report <runId> | legacy-import <inventory.json>"),
     };
     match cfa4_store::assurance_api::handle(method, &params) {
-        Ok(v) => print(a, &v),
+        Ok(v) => match (a.opt("--md"), v.get("markdown").and_then(serde_json::Value::as_str)) {
+            (Some(path), Some(text)) => {
+                if let Err(e) = std::fs::write(path, text) {
+                    fail(format!("{path}: {e}"));
+                }
+            }
+            _ => print(a, &v),
+        },
         Err(e) => fail(format!("{}: {}", e.code, e.message)),
     }
 }

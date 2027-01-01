@@ -1,0 +1,51 @@
+name: CFA4 audit (scheduled, not a gate)
+
+# CFA4-AUDIT-PROJECT-001 plan ch. 9: the static profile of this repository, on demand and weekly on
+# main. Never on a pull request and never a required check (D-4). It runs offline: the rules that
+# need GitHub data are BLOCKED, never PASS.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 3 * * 2"   # weekly
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cfa4-assurance
+  cancel-in-progress: false
+
+jobs:
+  assurance:
+    name: CFA4 audit report
+    runs-on: ubuntu-26.04
+    timeout-minutes: 150
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          path: CFA4-editor
+      - name: Install native build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential pkg-config clang cmake ninja-build \
+            libasound2-dev libudev-dev libxkbcommon-dev libwayland-dev \
+            libx11-dev libx11-xcb-dev libxi-dev libxcursor-dev libxrandr-dev \
+            libvulkan-dev libegl1-mesa-dev libgl1-mesa-dev nasm curl xz-utils
+      - name: Build the engine with the audit commands
+        working-directory: CFA4-editor
+        run: cargo build --locked --release -p cfa4-cli --features assurance
+      - name: Audit
+        run: |
+          mkdir report
+          CFA4-editor/target/release/cfa4-cli assurance run --root . --repo CFA4-editor --profile static --offline \
+            --out report/assurance.json --md report/assurance.md
+      - name: Keep the report
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: cfa4-assurance-report
+          path: report/
+          retention-days: 30
+          if-no-files-found: error

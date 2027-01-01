@@ -28,6 +28,9 @@ pub struct Rule {
     /// Rules whose `BLOCKER` failure makes this one `BLOCKED`.
     #[serde(default)]
     pub depends_on: Vec<String>,
+    /// The path prefixes whose committed content the result depends on; empty means every file.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub inputs: Vec<String>,
 }
 
 #[derive(Debug, Deserialize)]

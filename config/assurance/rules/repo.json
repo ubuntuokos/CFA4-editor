@@ -15,7 +15,8 @@
       "title": "a workflow-k akciói rögzített commit SHA-val",
       "severity": "HIGH",
       "required_level": "tested",
-      "source": "helyi klón"
+      "source": "helyi klón",
+      "inputs": [".github/"]
     },
     {
       "id": "CAR-REPO-003",
@@ -31,7 +32,8 @@
       "title": "a kötelező gyökérfájlok megvannak",
       "severity": "HIGH",
       "required_level": "tested",
-      "source": "helyi klón"
+      "source": "helyi klón",
+      "inputs": ["AGENTS.md", "CLAUDE.md", "README.md", "LICENSE", "COPYING"]
     },
     {
       "id": "CAR-REPO-005",

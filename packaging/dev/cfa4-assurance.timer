@@ -1,0 +1,11 @@
+# Weekly; not enabled by anything (see cfa4-assurance.service).
+[Unit]
+Description=CFA4 audit, weekly
+
+[Timer]
+OnCalendar=weekly
+Persistent=true
+RandomizedDelaySec=1h
+
+[Install]
+WantedBy=timers.target

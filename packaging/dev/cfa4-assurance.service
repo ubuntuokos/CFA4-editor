@@ -1,0 +1,19 @@
+# CFA4-AUDIT-PROJECT-001: a scheduled audit run (developer tool, not part of any package).
+#
+#   cargo build --release -p cfa4-cli --features assurance
+#   ln -s "$PWD/target/release/cfa4-cli" ~/.local/bin/cfa4-cli-assurance
+#   echo 'CFA4_ASSURANCE_ROOT=/path/to/the/clones' > ~/.config/cfa4/assurance.env
+#   cp packaging/dev/cfa4-assurance.{service,timer} ~/.config/systemd/user/
+#   systemctl --user enable --now cfa4-assurance.timer    # off until you do this
+#
+# Reports: ~/.local/share/cfa4/assurance/reports/. Without a token the run reads no GitHub data,
+# so the rules that need it are BLOCKED, never PASS.
+[Unit]
+Description=CFA4 audit (scheduled)
+
+[Service]
+Type=oneshot
+EnvironmentFile=%h/.config/cfa4/assurance.env
+ExecStart=%h/.local/bin/cfa4-cli-assurance assurance run --root ${CFA4_ASSURANCE_ROOT} --profile static --offline --scheduled --save
+Nice=10
+IOSchedulingClass=idle
