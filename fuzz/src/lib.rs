@@ -93,6 +93,28 @@ pub fn model3d(data: &[u8]) {
             std::hint::black_box(s);
         }
     }
+    rig(data, &limits);
+}
+
+/// The skeleton, pose and humanoid readers (CFA4-ANATOMICAL-INTELLIGENCE-001 E-4) read a file, so the
+/// input goes through one per thread.
+fn rig(data: &[u8], limits: &cfa4_model3d::Limits) {
+    use cfa4_model3d::{HUMANOID_BONES, Humanoid, PoseAsset, validate_file, validate_humanoid};
+    let name = format!("cfa4-fuzz-rig-{}-{:?}", std::process::id(), std::thread::current().id());
+    let ext = if data.starts_with(b"glTF") { "glb" } else { "gltf" };
+    let path = std::env::temp_dir().join(name).with_extension(ext);
+    if std::fs::write(&path, data).is_err() {
+        return;
+    }
+    std::hint::black_box(validate_file(&path, limits).is_ok());
+    let roles = HUMANOID_BONES.iter().enumerate().map(|(i, n)| ((*n).to_string(), i)).collect();
+    std::hint::black_box(validate_humanoid(&path, limits, &Humanoid { roles, ..Humanoid::default() }).is_ok());
+    if let Ok(a) = PoseAsset::load(&path, limits) {
+        for i in 0..a.animation_count().min(3) {
+            std::hint::black_box(a.evaluate(Some(i), cfa4_time::Tick(cfa4_time::TICKS_PER_SECOND / 2)).is_ok());
+        }
+    }
+    let _ = std::fs::remove_file(&path);
 }
 
 pub fn matroska(data: &[u8]) {
@@ -293,9 +315,43 @@ pub fn ogg(data: &[u8]) {
     }
 }
 
+pub fn brush(data: &[u8]) {
+    let Ok(preset) = cfa4_brush::Brush::from_myb(data) else { return };
+    let Ok(mut stroke) = cfa4_brush::Stroke::new(preset, 256, 256) else { return };
+    for i in 0..6u8 {
+        let at = f32::from(i) * 45.0;
+        if stroke.push(cfa4_brush::Point { x: at, y: 250.0 - at, pressure: f32::from(i) / 5.0, tilt: [0.0, 0.0], dt: 0.01 }).is_err() {
+            return;
+        }
+    }
+    std::hint::black_box(stroke.finish().ok());
+}
+
 pub fn cfb(data: &[u8]) {
     if let Ok(f) = cfa4_cfb::CompoundFile::open(data) {
         std::hint::black_box(f);
+    }
+}
+
+pub fn psd(data: &[u8]) {
+    if data.starts_with(b"8BPS") {
+        layered(data);
+    }
+}
+
+pub fn ora(data: &[u8]) {
+    if data.starts_with(b"PK") {
+        layered(data);
+    }
+}
+
+/// CFA4-IMAGE-INTELLIGENCE-001 K1: the layer tree, the first layers and the merged picture.
+fn layered(data: &[u8]) {
+    if let Ok(mut doc) = cfa4_media::layered::Document::open(data) {
+        for i in 0..4 {
+            let _ = doc.layer(i);
+        }
+        let _ = doc.merged();
     }
 }
 
@@ -440,6 +496,10 @@ pub fn tsnc(data: &[u8]) {
         }
         for l in &b.latents {
             assert_eq!(l.mip_range(l.mip_count.saturating_sub(1)).map(|r| r.end), Some(l.data.len()));
+        }
+        // P6-1: the CPU decoder accepts or refuses, and never panics on what parses.
+        if let Ok(d) = b.decoder() {
+            let _ = d.decode(&[[0.5; 3]; 4]);
         }
     }
 }
@@ -1085,6 +1145,30 @@ pub fn cfx(data: &[u8]) {
     }
 }
 
+/// Property expressions (CFA4-VFX-001 VFX-4): the bytes as expression text, syntax-checked and, when it
+/// passes, evaluated at two times with a host that has no properties. The work budgets of `cfa4-expr`
+/// must end every input with a value or an error, never a panic or a hang.
+pub fn expr(data: &[u8]) {
+    use cfa4_expr::{Evaluation, NoHost, Value, check_syntax, evaluate};
+    let text = String::from_utf8_lossy(data);
+    if check_syntax(&text).is_err() {
+        return;
+    }
+    for t in [0.0, 1.25] {
+        let e = Evaluation {
+            text: &text,
+            time: cfa4_time::Tick::from_seconds_f64(t),
+            value: Value::Vec(vec![1.0, 2.0]),
+            property: "layer/position",
+            property_uid: 1,
+            layer_index: 1,
+            frame_duration: 0.04,
+            host: &NoHost,
+        };
+        let _ = evaluate(&e);
+    }
+}
+
 pub fn hca(data: &[u8]) {
     let _ = cfa4_hca::decode_file(data, None);
     let _ = cfa4_hca::decode_file(data, Some(cfa4_hca::Key { key: 0xCF22_2F1F_E074_8978, subkey: 0x3B8E }));
@@ -1348,6 +1432,7 @@ pub const TARGETS: &[(&str, &str, Target)] = &[
     ("isobmff", "cfa4-isobmff", isobmff),
     ("matroska", "cfa4-matroska", matroska),
     ("mxf", "cfa4-mxf", mxf),
+    ("model3d", "cfa4-model3d", model3d),
     ("avi", "cfa4-avi", avi),
     ("mpegts", "cfa4-mpegts", mpegts),
     ("ogg", "cfa4-ogg", ogg),
@@ -1368,7 +1453,10 @@ pub const TARGETS: &[(&str, &str, Target)] = &[
     ("dirac", "cfa4-dirac", dirac),
     ("speex", "cfa4-speex", speex),
     ("cfb", "cfa4-cfb", cfb),
+    ("brush", "cfa4-brush", brush),
     ("heif", "cfa4-heif", heif),
+    ("psd", "cfa4-media", psd),
+    ("ora", "cfa4-media", ora),
     ("dcp", "cfa4-dcp", dcp),
     ("iab", "cfa4-iab", iab),
     ("dv", "cfa4-dv", dv),
@@ -1432,6 +1520,7 @@ pub const TARGETS: &[(&str, &str, Target)] = &[
     ("shorten", "cfa4-shorten", shorten),
     ("adx", "cfa4-adx", adx),
     ("cfx", "cfa4-cfx", cfx),
+    ("expr", "cfa4-expr", expr),
     ("acm", "cfa4-acm", acm),
     ("roq", "cfa4-roq", roq),
     ("mve", "cfa4-mve", mve),

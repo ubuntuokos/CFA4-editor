@@ -1,7 +1,7 @@
 # ADR 0018 – Rendszerszintű komponensek (root-segéd)
 
 **Dátum:** 2026-11-28 (a tárolóba írva 2026-12-06) · **Állapot:** elfogadva (a tulajdonos, `ubuntuokos`,
-2026-11-28, a [CFA4-SETTINGS-HW-003](../plans/CFA4-SETTINGS-HW-003.md) D1 döntése) ·
+2026-11-28, a [CFA4-SETTINGS-HW-003](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/CFA4-SETTINGS-HW-003.md) D1 döntése) ·
 **Érintett rész:** új `apps/cfa4-system-helper`, `apps/cfa4-cli` (serve `system.*`), a Qt6 Beállítások
 „Rendszerszintű beállítások (root)” oldala, `packaging/linux/org.cfa4.system-helper.policy`.
 
@@ -47,6 +47,17 @@ terv 3. pontjával azonos.
    `systemctl daemon-reload`) és `uninstall` visszavonással. Idegen fájlhoz és szimbolikus hivatkozáshoz
    nem nyúl; eltávolításkor a meglévő titkosított képfájlt (`container.img`) és kulcsot (`vault.key.cred`)
    megőrzi.
+
+10. A `postgresql` komponens (CFA4-DATA-PG-001 2.8 PG-V3, 2026-12-28, a tulajdonos jóváhagyásával) a feladatsor és
+    az AI PostgreSQL-kiszolgálóját adja. Ha a gépen nincs PostgreSQL, a terv a terjesztett (Ubuntu `postgresql`
+    csomag által megkívánt) főverziót és a `postgresql-<N>-pgvector` csomagot telepíti, majd lefuttatja a
+    `cfa4-db-setup`-ot a jóváhagyó felhasználóra; ha van 18-as vagy újabb főverziójú kiszolgáló, semmit nem
+    telepít (legfeljebb a `cfa4-db-setup` fut, ha a felhasználónak még nincs `db.toml`-ja); ha csak 18-nál
+    régebbi van, nem nyúl hozzá (`DB_SERVER_TOO_OLD`). Zárt parancsok: `apt-get install` kizárólag
+    `postgresql` és `postgresql-<N>-pgvector` (N ≥ 18) csomaggal, és `cfa4-db-setup --os-user <felhasználó>`
+    (nem `root`, nem `postgres`). Adatbázis-kiszolgálót a segédprogram **soha nem távolít el és nem frissít**:
+    nincs visszavonó igéje (`uninstall`/`disable` elutasítva). A Beállítások gyökéroldalán nem szerepel, azonosító
+    alapján kérhető (`system.plan`/`system.apply`), mint a `deck-udev-rule`.
 
 ## Következmények
 

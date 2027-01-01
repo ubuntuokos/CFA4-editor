@@ -65,8 +65,8 @@ attribution and original copyright/licence requirements remain in force.
     in-process or separate, and no proprietary plug-ins (docs/licensing.md §4).
   - Inherited upstream code keeps its MIT/Apache notices (`LICENSE-MIT`, `LICENSE-APACHE`, `NOTICE`).
   - PySide6/Qt6 (LGPLv3) is compatible. The .deb and the tarball use Ubuntu's `python3-pyside6.*`;
-    the AppImage and the Flatpak carry PySide6 / Qt 6 unmodified and replaceable (owner decision
-    2026-11-09; rules in [docs/development/linux.md](../../docs/development/linux.md), "Python / Qt license
+    there is no AppImage and no Flatpak (owner decision
+    2026-12-29; rules in [docs/development/linux.md](../../docs/development/linux.md), "Python / Qt license
     and origin requirements").
 - Upstream brand names, marks and icons are removed from CFA4 and must not be reintroduced
   (`python/tests/test_independence.py` guards this). Retain the upstream MIT/Apache copyright
@@ -99,7 +99,7 @@ attribution and original copyright/licence requirements remain in force.
   `cfa4-restricted-extras` model for patent-encumbered components
   ([docs/licensing.md](../../docs/licensing.md) §7).
 - **Conditionally excluded technologies: the performance gate** (owner decision, 2026-11-28;
-  [CFA4-RULE-PERF-GATE-001](../../docs/plans/CFA4-RULE-PERF-GATE-001.md)). A technology CFA4
+  [CFA4-RULE-PERF-GATE-001](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/CFA4-RULE-PERF-GATE-001.md)). A technology CFA4
   excludes or does not prefer is not banned outright: it may be used if it provably does not degrade CFA4's operation, performance,
   stability or user experience. An excluded technology is not an automatically rejected donor:
   the agent must examine whether integration, optimisation, isolation or optional background
@@ -195,7 +195,7 @@ Never commit large binary fixtures to this repo; fetch them pinned by commit and
 - [docs/agents.md](../../docs/agents.md): driving CFA4 over MCP / the control channel, and the agent work loop
 - [docs/control-protocol.md](../../docs/control-protocol.md): control-channel method reference
 - [ATTRIBUTION.md](../../ATTRIBUTION.md): asset index
-- [ROADMAP.md](../../ROADMAP.md), [docs/target-app-parity.md](../../docs/target-app-parity.md), [docs/gaps.md](../../docs/gaps.md): stage, parity with Premiere Pro and the ranked work list
+- [docs/target-app-parity.md](../../docs/target-app-parity.md), [docs/gaps.md](../../docs/gaps.md): stage, parity with Premiere Pro and the ranked work list
 
 ## Contributor credits (About window)
 

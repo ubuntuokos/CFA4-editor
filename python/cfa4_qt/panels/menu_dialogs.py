@@ -13,7 +13,7 @@ Automation ids (egui's, ``<p>`` from :data:`MENU_DIALOGS`): ``<p>.ok``, ``<p>.ca
 ``find.row.<n>.column|operator|text`` and ``find.match.<all|any>``; Project Settings tabs
 ``projectSettings.tab.<general|scratchDisks|ingest>``, scratch rows ``projectSettings.scratch.<key>``
 with ``.browse`` / ``.same``, ``projectSettings.ingest.<enabled|action|destination>``,
-``projectSettings.<titleSafe|actionSafe>.<horizontal|vertical>``.
+``projectSettings.<titleSafe|actionSafe>.<horizontal|vertical>``, the safe area preset ``projectSettings.safePreset``.
 """
 
 from __future__ import annotations
@@ -27,7 +27,6 @@ from PySide6.QtGui import QColor
 from PySide6.QtWidgets import (
     QButtonGroup,
     QCheckBox,
-    QColorDialog,
     QComboBox,
     QDoubleSpinBox,
     QFileDialog,
@@ -44,10 +43,13 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+from ..interaction.color import get_color
 from ..i18n import N_, fmt, tr
+from ..safe_areas import ST2046_ACTION_SAFE, ST2046_TITLE_SAFE, is_st2046
 from .clip_dialogs import ClipDialog, _num
 from ..design import content_panels as CP
 from ..design import scale
+from ..interaction.spin import CalcDoubleSpinBox, CalcSpinBox
 
 # command -> (title, automation prefix, OK text)
 MENU_DIALOGS: dict[str, tuple[str, str, str]] = {
@@ -60,6 +62,7 @@ MENU_DIALOGS: dict[str, tuple[str, str, str]] = {
     "clip.updateMetadata": (N_("Update Metadata"), "updateMetadata", N_("OK")),
     "clip.automateToSequence": (N_("Automate To Sequence"), "automate", N_("OK")),
     "clip.sceneEditDetection": (N_("Scene Edit Detection"), "sceneDetect", N_("Analyze")),
+    "clip.hdrVividAnalyze": (N_("HDR Vivid Analysis"), "hdrVivid", N_("Analyze")),
     "sequence.normalizeMixTrack": (N_("Normalize Mix Track"), "normalizeMix", N_("OK")),
     "sequence.simplify": (N_("Simplify Sequence"), "simplify", N_("Simplify")),
     "sequence.transcribe": (N_("Transcribe Sequence"), "transcribe", N_("Transcribe")),
@@ -143,6 +146,7 @@ class MenuDialog(ClipDialog):
             "clip.updateMetadata": self._update_metadata,
             "clip.automateToSequence": self._automate,
             "clip.sceneEditDetection": self._scene_detect,
+            "clip.hdrVividAnalyze": self._hdr_vivid,
             "sequence.normalizeMixTrack": lambda: self.number("db", N_("Normalize Mix Track to:"), -96, 24, " dB"),
             "sequence.simplify": self._simplify,
             "sequence.transcribe": self._transcribe,
@@ -224,7 +228,7 @@ class MenuDialog(ClipDialog):
             hex_label.setText(c.name())
 
         def pick() -> None:
-            c = QColorDialog.getColor(QColor(_str(self.params.get(key)) or CP.BLACK), self, tr(label))
+            c = get_color(QColor(_str(self.params.get(key)) or CP.BLACK), self, tr(label))
             if c.isValid():
                 self.params[key] = c.name()
                 show()
@@ -379,12 +383,31 @@ class MenuDialog(ClipDialog):
         self._heading(N_("Capture"))
         self.combo("projectSettings.captureFormat", N_("Capture Format:"), p.get("captureFormat"), [("DV", "DV"), ("HDV", "HDV")], lambda v: p.__setitem__("captureFormat", v))
         self._heading(N_("Action and Title Safe Areas"))
-        for key, label in (("titleSafe", N_("Title Safe Area")), ("actionSafe", N_("Action Safe Area"))):
+        spins: dict[tuple[str, int], QDoubleSpinBox] = {}
+        for key in ("titleSafe", "actionSafe"):
             pair = p.get(key)
             p[key] = [_num(pair[i], 0.0) if isinstance(pair, list) and i < len(pair) else 0.0 for i in range(2)]
+
+        def apply_preset(preset: Any) -> None:
+            # ST 2046-1 sets the title and action margins; "Custom" keeps what is typed
+            if preset == "st2046":
+                for key, values in (("titleSafe", ST2046_TITLE_SAFE), ("actionSafe", ST2046_ACTION_SAFE)):
+                    for i, v in enumerate(values):
+                        spins[(key, i)].setValue(v)
+
+        now = is_st2046((p["titleSafe"][0], p["titleSafe"][1]), (p["actionSafe"][0], p["actionSafe"][1]))
+        self.combo(
+            "projectSettings.safePreset",
+            N_("Safe Area Preset:"),
+            "st2046" if now else "custom",
+            [("custom", N_("Custom")), ("st2046", N_("ST 2046-1 Safe Areas"))],
+            apply_preset,
+        )
+        for key, label in (("titleSafe", N_("Title Safe Area")), ("actionSafe", N_("Action Safe Area"))):
             row = self._row(label)
             for i, axis in enumerate(("horizontal", "vertical")):
-                s = QDoubleSpinBox(self)
+                s = CalcDoubleSpinBox(self)
+                spins[(key, i)] = s
                 s.setObjectName(f"projectSettings.{key}.{axis}")
                 s.setRange(0.0, 50.0)
                 s.setDecimals(1)
@@ -557,6 +580,39 @@ class MenuDialog(ClipDialog):
         s.setValue(round(max(0.0, min(100.0, _num(self.params.get("sensitivity"), 50.0)))))
         s.valueChanged.connect(lambda v: self.params.__setitem__("sensitivity", float(v)))
         row.addWidget(s, 1)
+
+    def _hdr_vivid(self) -> None:
+        """HDR Vivid Analysis: the sidecar file, the averaging length and the scene-change sensitivity."""
+        row = self._row(N_("Sidecar file:"))
+        e = QLineEdit(str(self.params.get("path") or ""), self)
+        e.setObjectName("hdrVivid.path")
+        e.setMinimumWidth(260)
+        e.textChanged.connect(lambda t: self.params.__setitem__("path", t))
+        browse = QPushButton(tr("Browse…"), self)
+        browse.setObjectName("hdrVivid.browse")
+        browse.clicked.connect(lambda _c=False: self._browse_save(e))
+        row.addWidget(e, 1)
+        row.addWidget(browse)
+        row = self._row(N_("Frames to average:"))
+        n = CalcSpinBox(self)
+        n.setObjectName("hdrVivid.filter")
+        n.setRange(1, 64)
+        n.setValue(max(1, min(64, round(_num(self.params.get("filter"), 8.0)))))
+        n.valueChanged.connect(lambda v: self.params.__setitem__("filter", int(v)))
+        row.addWidget(n)
+        row.addStretch(1)
+        row = self._row(N_("Sensitivity:"))
+        s = QSlider(Qt.Orientation.Horizontal, self)
+        s.setObjectName("hdrVivid.sensitivity")
+        s.setRange(0, 100)
+        s.setValue(round(max(0.0, min(100.0, _num(self.params.get("sensitivity"), 50.0)))))
+        s.valueChanged.connect(lambda v: self.params.__setitem__("sensitivity", float(v)))
+        row.addWidget(s, 1)
+
+    def _browse_save(self, edit: QLineEdit) -> None:
+        path, _filter = QFileDialog.getSaveFileName(self, tr("Browse…"), edit.text(), "JSON (*.json)")
+        if path:
+            edit.setText(path)
 
     def _simplify(self) -> None:
         self.text("name", N_("Sequence Name:"), 240)

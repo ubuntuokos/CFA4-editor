@@ -1118,7 +1118,14 @@ impl ExportSettings {
                     v += &format!(", {}", crate::cineform_label(f, crate::cineform_quality(&self.cineform_quality)))
                 }
                 Format::Mjpeg | Format::JpegSequence => v += &format!(", quality {}", self.quality),
-                Format::Dv => v += if crate::dv_out::dv_profile(&self.dv_profile) == cfa4_dv::Format::Dvcpro25 { ", DVCPRO 25" } else { ", DV" },
+                Format::Dv => {
+                    v += match crate::dv_out::dv_profile(&self.dv_profile) {
+                        cfa4_dv::Format::Dvcpro25 => ", DVCPRO 25",
+                        cfa4_dv::Format::Dvcpro50 => ", DVCPRO 50",
+                        cfa4_dv::Format::DvcproHd => ", DVCPRO HD",
+                        cfa4_dv::Format::Dv25 => ", DV",
+                    }
+                }
                 Format::DpxSequence => v += &format!(", {}-bit RGB{}", self.dpx_bit_depth, if self.keeps_alpha() { "A" } else { "" }),
                 Format::Dcp => {
                     let res = if crate::DcpResolution::of(self) == crate::DcpResolution::FourK { "4K" } else { "2K" };

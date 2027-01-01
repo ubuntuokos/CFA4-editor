@@ -1,0 +1,16 @@
+{
+  "schema": "cfa4-assurance-profile-v1",
+  "id": "static",
+  "title": "Statikus ellenőrzés (hálózat és fizikai gép nélkül)",
+  "groups": [
+    "ARCH",
+    "MOD",
+    "API",
+    "INT",
+    "DB",
+    "SEC",
+    "LIC",
+    "DOC",
+    "QT"
+  ]
+}

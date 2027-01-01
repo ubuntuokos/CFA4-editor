@@ -26,6 +26,11 @@ Copyright (c) 2026 ArtCraft Team and the craft-i18n contributors.
 Licensed under the MIT License or the Apache License, Version 2.0, at your option
 (LICENSE-MIT, LICENSE-APACHE).
 
+craft-libs, <https://github.com/storytold/craft-libs> (security and bug fixes ported into the CFA4 codec and container crates)
+Copyright (c) 2026 ArtCraft Team and the craft-libs contributors.
+Licensed under the MIT License or the Apache License, Version 2.0, at your option
+(LICENSE-MIT, LICENSE-APACHE).
+
 Code and assets inherited from the upstream work remain available under those original terms; their
 copyright notices and licence texts are kept in this repository and in every package. CFA4 as a
 whole, including all changes made after the relicensing, is distributed under GPL-3.0-or-later.
@@ -81,6 +86,13 @@ modules linux-v4l2, linux-pipewire and linux-pulseaudio, all GPL-2.0-or-later, l
 it include its COPYING, BUILDINFO (source URL and SHA-256) and SHA256SUMS in share/doc/libobs. The
 C declarations in crates/obs/src/libobs/ffi.rs are transcribed from its headers. CFA4 is not made,
 sponsored or endorsed by the OBS Project and uses none of its trademarks or logos.
+
+H.266/VVC decoding (the separate cfa4-restricted-extras package only, never the base package) uses VVdeC,
+Copyright (c) Fraunhofer-Gesellschaft zur Foerderung der angewandten Forschung e.V. (Fraunhofer HHI) and
+the VVdeC contributors, licensed under the BSD-3-Clause-Clear licence, unmodified, in its own process
+(helper cfa4-vvc-decode). The VVenC encoder (same licence) will follow through FFmpeg `libvvenc`. That
+licence grants no patent rights, and H.266/VVC is covered by patents (docs/licensing.md section 7,
+docs/patent-review.md). CFA4 is not made, sponsored or endorsed by Fraunhofer HHI.
 
 DCP mastering (Interop, 3D, subtitles, encrypted DCPs and KDMs) runs the command-line tools of
 DCP-o-matic (https://dcpomatic.com): Copyright (C) Carl Hetherington and the DCP-o-matic

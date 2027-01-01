@@ -14,8 +14,8 @@ from __future__ import annotations
 import math
 from typing import Any
 
-from PySide6.QtCore import QElapsedTimer, QPointF, QRectF, QSettings, QSize, Qt, QTimer, Signal
-from PySide6.QtGui import QColor, QConicalGradient, QFont, QMouseEvent, QPainter, QPaintEvent, QPen, QPolygonF
+from PySide6.QtCore import QElapsedTimer, QEvent, QPointF, QRectF, QSettings, QSize, QTimer, Qt, Signal
+from PySide6.QtGui import QColor, QConicalGradient, QFont, QKeyEvent, QMouseEvent, QPaintEvent, QPainter, QPen, QPolygonF
 from PySide6.QtWidgets import (
     QCheckBox,
     QComboBox,
@@ -133,6 +133,7 @@ class Slider(QWidget):
 
     changed = Signal(str, float, bool)  # param id, value, immediate
     gesture = Signal()  # a new undo step starts: a press on the track, a scrub, a typed value
+    cancelled = Signal(str, float, str)  # Esc in a scrub: param id, the value to go back to, gesture key
 
     def __init__(self, pid: str, label: str, gradient: str | None, parent: QWidget | None = None) -> None:
         super().__init__(parent)
@@ -148,9 +149,11 @@ class Slider(QWidget):
         self.spin = HotSpin(self)
         self.spin.setObjectName(f"lumetri.param.{pid}.value")
         self.spin.setAlignment(Qt.AlignmentFlag.AlignRight)
-        self.spin.setFixedWidth(VALUE_W - scale.px(4))
+        self.spin.setFixedWidth(scale.px(VALUE_W) - scale.px(4))
         # a typed value applies at once; a scrub is sent like a drag of the track (one undo step)
         self.spin.edited.connect(self._edited)
+        self.spin.cancelled.connect(self._cancelled)
+        self.spin.setAccessibleName(label)
         row = QHBoxLayout(self)
         row.setContentsMargins(0, scale.px(3), 0, scale.px(3))
         row.addStretch(1)
@@ -163,8 +166,15 @@ class Slider(QWidget):
             self.gesture.emit()
         self.changed.emit(self.pid, value, begin and not self.spin._scrubbing)
 
+    def _cancelled(self, key: str) -> None:
+        self.value = self.spin.value()
+        self.update()
+        self.cancelled.emit(self.pid, self.value, key)
+
     def set_info(self, info: dict[str, Any]) -> None:
         self.info = info
+        self.spin.set_default(info.get("default"))
+        self.spin.set_animated(bool(info.get("animated")))
         self.spin.restyle()
         decimals = int(finite(info.get("decimals"), 1))
         self.spin.blockSignals(True)
@@ -186,7 +196,7 @@ class Slider(QWidget):
 
     def track(self) -> QRectF:
         mid = self.height() / 2
-        return QRectF(LABEL_W, mid - 1, max(10.0, self.width() - LABEL_W - VALUE_W), 2)
+        return QRectF(scale.px(LABEL_W), mid - 1, max(10.0, self.width() - scale.px(LABEL_W) - scale.px(VALUE_W)), 2)
 
     def knob_x(self) -> float:
         lo, hi = self.soft()
@@ -198,7 +208,7 @@ class Slider(QWidget):
         p = QPainter(self)
         p.setRenderHint(QPainter.RenderHint.Antialiasing)
         p.setPen(t.c("text_dim"))
-        p.drawText(QRectF(4, 0, LABEL_W - 8, self.height()), Qt.AlignmentFlag.AlignVCenter | Qt.AlignmentFlag.AlignLeft, self.label)
+        p.drawText(QRectF(scale.px(4), 0, scale.px(LABEL_W) - scale.px(8), self.height()), Qt.AlignmentFlag.AlignVCenter | Qt.AlignmentFlag.AlignLeft, self.label)
         tr_ = self.track()
         if self.gradient:
             n = 24
@@ -279,9 +289,13 @@ class ChannelButton(QToolButton):
 class CurveEditor(QWidget):
     """egui's curve editor: drag a point, press on the curve area to add one, double-click a point
     to remove it (not an end point of an RGB curve) or the empty area to reset an RGB curve. The
-    drawn line is the engine's (``line`` of ``lumetri.inspect``)."""
+    drawn line is the engine's (``line`` of ``lumetri.inspect``).
+
+    With the keyboard (CFA4-BUI-ADAPTATION-001 G1): PageUp/PageDown choose a point, the arrows
+    move it (Shift: finely), Insert adds one after it, Delete removes it."""
 
     changed = Signal(str, list, bool)
+    started = Signal()  # a key press begins its own undo step
 
     def __init__(self, pid: str, hue: bool, color: QColor, parent: QWidget | None = None) -> None:
         super().__init__(parent)
@@ -292,12 +306,14 @@ class CurveEditor(QWidget):
         self.points: list[list[float]] = []
         self.line: list[float] = []
         self.dragging: int | None = None
+        self.selected: int | None = None
+        self.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
         self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
         self.setMinimumWidth(scale.px(80))
 
     def set_curve(self, pid: str, color: QColor, info: dict[str, Any]) -> None:
         if pid != self.pid:
-            self.dragging = None
+            self.dragging = self.selected = None
         self.pid, self.color = pid, color
         self.setObjectName(f"lumetri.curve.{pid}")
         if self.dragging is None:
@@ -361,6 +377,10 @@ class CurveEditor(QWidget):
         for i, q in enumerate(self.points):
             p.setBrush(t.c("hot_text") if self.dragging == i else self.color)
             p.drawEllipse(self.to_screen(q), 4, 4)
+        if self.hasFocus() and self.selected is not None and self.selected < len(self.points):
+            p.setPen(QPen(t.c("accent"), 1.5))
+            p.setBrush(Qt.BrushStyle.NoBrush)
+            p.drawEllipse(self.to_screen(self.points[self.selected]), 7, 7)
 
     def _send(self, immediate: bool) -> None:
         self.update()
@@ -374,7 +394,68 @@ class CurveEditor(QWidget):
             self.points.append(self.from_screen(e.position()))
             i = len(self.points) - 1
             self._send(False)
-        self.dragging = i
+        self.dragging = self.selected = i
+
+    def removable(self, i: int) -> bool:
+        """Any point of a hue curve; of an RGB curve, not an end point. The end points are the
+        leftmost and rightmost, not the first and last stored: an added point is appended."""
+        xs = [q[0] for q in self.points]
+        return self.hue or (len(self.points) > 2 and min(xs) < xs[i] < max(xs))
+
+    KEYS = (Qt.Key.Key_Left, Qt.Key.Key_Right, Qt.Key.Key_Up, Qt.Key.Key_Down,
+            Qt.Key.Key_PageUp, Qt.Key.Key_PageDown, Qt.Key.Key_Delete, Qt.Key.Key_Insert)
+
+    def event(self, e: QEvent) -> bool:
+        if e.type() == QEvent.Type.ShortcutOverride and isinstance(e, QKeyEvent) and e.key() in self.KEYS:
+            e.accept()
+            return True
+        return super().event(e)
+
+    def keyPressEvent(self, e: QKeyEvent) -> None:
+        key = e.key()
+        if key not in self.KEYS:
+            super().keyPressEvent(e)
+            return
+        order = sorted(range(len(self.points)), key=lambda i: self.points[i][0])
+        sel = self.selected if self.selected is not None and self.selected < len(self.points) else None
+        if key in (Qt.Key.Key_PageUp, Qt.Key.Key_PageDown) or (sel is None and key != Qt.Key.Key_Insert):
+            if order:
+                move = -1 if key == Qt.Key.Key_PageUp else 1
+                at = 0 if sel is None else max(0, min(len(order) - 1, order.index(sel) + move))
+                self.selected = order[at]
+                self.update()
+            return
+        if key == Qt.Key.Key_Insert:
+            # halfway to the next point (a flat middle when there is none)
+            if sel is None:
+                new = [0.5, 0.5]
+            else:
+                at = order.index(sel)
+                other = self.points[order[at + 1]] if at + 1 < len(order) else self.points[order[at - 1]]
+                new = [round((self.points[sel][k] + other[k]) / 2, 4) for k in (0, 1)]
+            self.started.emit()
+            self.points.append(new)
+            self.selected = len(self.points) - 1
+            self._send(True)
+            return
+        assert sel is not None
+        if key == Qt.Key.Key_Delete:
+            if self.removable(sel):
+                self.started.emit()
+                del self.points[sel]
+                self.selected = None
+                self._send(True)
+            return
+        step = 0.001 if e.modifiers() & Qt.KeyboardModifier.ShiftModifier else 0.01
+        dx = step * ((key == Qt.Key.Key_Right) - (key == Qt.Key.Key_Left))
+        dy = step * ((key == Qt.Key.Key_Up) - (key == Qt.Key.Key_Down))
+        old = self.points[sel]
+        new = [round(min(1.0, max(0.0, old[0] + dx)), 4), round(min(1.0, max(0.0, old[1] + dy)), 4)]
+        if new != old:
+            if not e.isAutoRepeat():
+                self.started.emit()
+            self.points[sel] = new
+            self._send(True)
 
     def mouseMoveEvent(self, e: QMouseEvent) -> None:
         if self.dragging is not None and self.dragging < len(self.points):
@@ -391,11 +472,9 @@ class CurveEditor(QWidget):
         self.dragging = None
         i = self.near(e.position())
         if i is not None:
-            # the end points are the leftmost and rightmost, not the first and last stored: an
-            # added point is appended after them
-            xs = [q[0] for q in self.points]
-            if self.hue or (len(self.points) > 2 and min(xs) < xs[i] < max(xs)):
+            if self.removable(i):
                 del self.points[i]
+                self.selected = None
                 self._send(True)
         elif not self.hue:
             self.points = [[0.0, 0.0], [1.0, 1.0]]
@@ -561,7 +640,7 @@ class SectionHeader(QWidget):
 
 class LumetriColorPanel(QWidget):
     command = Signal(str, dict)
-    cdl_import = Signal(str, int)  # file, clip: the main window asks which correction when needed
+    cdl_import = Signal(str, object)  # file, clip (64-bit safe): the main window asks which correction when needed
     refresh_wanted = Signal()  # the user LUT folder is still being read
     eyedropper_armed = Signal(object)  # the White Balance Selector's target (effects.eyedropper) or None
 
@@ -625,11 +704,11 @@ class LumetriColorPanel(QWidget):
         self.body_layout = QVBoxLayout(self.body)
         self.body_layout.setContentsMargins(scale.px(12), 0, scale.px(12), scale.px(20))
         self.body_layout.setSpacing(scale.px(2))
-        self.scroll = QScrollArea(self)
-        self.scroll.setWidgetResizable(True)
-        self.scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
-        self.scroll.setFrameShape(QFrame.Shape.NoFrame)
-        self.scroll.setWidget(self.body)
+        self.scroll_area = QScrollArea(self)
+        self.scroll_area.setWidgetResizable(True)
+        self.scroll_area.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+        self.scroll_area.setFrameShape(QFrame.Shape.NoFrame)
+        self.scroll_area.setWidget(self.body)
         layout = QVBoxLayout(self)
         layout.setContentsMargins(0, 0, 0, 0)
         layout.addWidget(self.header)
@@ -640,7 +719,7 @@ class LumetriColorPanel(QWidget):
         add_row.addWidget(self.add_button)
         add_row.addStretch(1)
         layout.addLayout(add_row)
-        layout.addWidget(self.scroll, 1)
+        layout.addWidget(self.scroll_area, 1)
         self.sliders: dict[str, Slider] = {}
         self.headers: dict[str, SectionHeader] = {}
         self.bodies: dict[str, QWidget] = {}
@@ -695,8 +774,9 @@ class LumetriColorPanel(QWidget):
 
     def _slider(self, v: QVBoxLayout, pid: str, label: str, gradient: str | None = None) -> Slider:
         s = Slider(pid, tr(label), gradient)
-        s.changed.connect(lambda p, val, now: self.set_param(p, val, now))
+        s.changed.connect(lambda p, val, now, row=s: self.set_param(p, val, now, row.spin.merge))
         s.gesture.connect(self.new_gesture)
+        s.cancelled.connect(self.cancel_gesture)
         v.addWidget(s)
         self.sliders[pid] = s
         return s
@@ -706,7 +786,7 @@ class LumetriColorPanel(QWidget):
         h = QHBoxLayout(row)
         h.setContentsMargins(scale.px(4), scale.px(2), 0, scale.px(2))
         text = QLabel(tr(label))
-        text.setFixedWidth(LABEL_W - scale.px(4))
+        text.setFixedWidth(scale.px(LABEL_W) - scale.px(4))
         text.setEnabled(False)
         combo = QComboBox(row)
         combo.setObjectName(f"lumetri.{key}")
@@ -729,9 +809,9 @@ class LumetriColorPanel(QWidget):
             check.clicked.connect(lambda _c=False: self._check_clf_profile())
             h.addWidget(check)
             self.profile_buttons[key] = check
-            h.addSpacing(max(0, VALUE_W - 18 - export.sizeHint().width() - check.sizeHint().width()))
+            h.addSpacing(max(0, scale.px(VALUE_W) - scale.px(18) - export.sizeHint().width() - check.sizeHint().width()))
         else:
-            h.addSpacing(VALUE_W - 18)
+            h.addSpacing(scale.px(VALUE_W) - scale.px(18))
         v.addWidget(row)
         self.combos[key] = combo
         if key in LUT_KEYS:
@@ -807,6 +887,7 @@ class LumetriColorPanel(QWidget):
         v.addLayout(row)
         self.rgb_curve = CurveEditor(CHANNELS[0][0], False, CHANNELS[0][1])
         self.rgb_curve.changed.connect(lambda p, pts, now: self.set_param(p, pts, now))
+        self.rgb_curve.started.connect(self.new_gesture)
         v.addWidget(self.rgb_curve)
         self.curves.append(self.rgb_curve)
         self.hdr_widgets.append(self._slider(v, "curves_hdr_range", N_("HDR Range")))
@@ -817,6 +898,7 @@ class LumetriColorPanel(QWidget):
             v.addWidget(text)
             c = CurveEditor(pid, True, QColor(content.ON_CONTENT))
             c.changed.connect(lambda p, pts, now: self.set_param(p, pts, now))
+            c.started.connect(self.new_gesture)
             v.addWidget(c)
             self.curves.append(c)
         # Color Wheels & Match
@@ -845,7 +927,7 @@ class LumetriColorPanel(QWidget):
         ref_row = QHBoxLayout()
         ref_row.setContentsMargins(scale.px(4), scale.px(2), 0, scale.px(2))
         text = QLabel(tr("Reference"))
-        text.setFixedWidth(LABEL_W - scale.px(4))
+        text.setFixedWidth(scale.px(LABEL_W) - scale.px(4))
         text.setEnabled(False)
         self.reference = QLineEdit("00:00:00:00")
         self.reference.setObjectName("lumetri.match.reference")
@@ -925,7 +1007,7 @@ class LumetriColorPanel(QWidget):
         self.header.setVisible(has_clip)
         self.grade_row.setVisible(has_clip)
         self.add_button.setVisible(has_clip and not has_fx)
-        self.scroll.setVisible(has_fx)
+        self.scroll_area.setVisible(has_fx)
         self.fx.setVisible(has_fx)
         self.title.setText(fmt("Master · {name}", name=str(data.get("name") or "")) if has_clip else "")
         if not has_fx:
@@ -1246,15 +1328,16 @@ class LumetriColorPanel(QWidget):
         if not (self.params.get(pid) or {}).get("animated"):
             return None
         start, end, ph = self.data.get("start"), self.data.get("end"), self.playhead
-        if not all(isinstance(v, int) for v in (start, end, ph)):
+        if not (isinstance(start, int) and isinstance(end, int) and isinstance(ph, int)):
             return None
         return max(start, min(ph, max(start, end - 1)))
 
-    def set_param(self, pid: str, value: Any, immediate: bool = False) -> None:
+    def set_param(self, pid: str, value: Any, immediate: bool = False, merge: str | bool = True) -> None:
         """A new value; drags are coalesced into one undo step (as Effect Controls)."""
         if self.clip_id is None or self.effect is None:
             return
         self._pending[(self.clip_id, self.effect, pid, self._edit_time(pid))] = value
+        self._merge = merge
         if pid in self.params:
             self.params[pid]["value"] = value
         if immediate:
@@ -1267,6 +1350,14 @@ class LumetriColorPanel(QWidget):
         self.flush()
         self._new_gesture = True
 
+    def cancel_gesture(self, pid: str, value: float, key: str) -> None:
+        """Esc during a drag: the unsent values are dropped and the sent ones taken back."""
+        self._send_timer.stop()
+        self._pending.clear()
+        if pid in self.params:
+            self.params[pid]["value"] = value
+        self.command.emit("history.cancelGesture", {"key": key})
+
     def send(self, command: str, params: dict[str, Any]) -> None:
         self.flush()
         self.command.emit(command, params)
@@ -1275,10 +1366,13 @@ class LumetriColorPanel(QWidget):
         self._send_timer.stop()
         if not self._pending:
             return
-        begin = getattr(self, "_new_gesture", False) or not self._last_send.isValid() or self._last_send.elapsed() > GESTURE_GAP_MS
+        merge = getattr(self, "_merge", True)
+        idle = not self._last_send.isValid() or self._last_send.elapsed() > GESTURE_GAP_MS
+        # a drag with its own key stays one step however long the pointer rests
+        begin = getattr(self, "_new_gesture", False) or (merge is True and idle)
         self._new_gesture = False
         for (clip, effect, param, at), value in self._pending.items():
-            params: dict[str, Any] = {"clip": clip, "effect": effect, "param": param, "value": value, "merge": True, "begin": begin}
+            params: dict[str, Any] = {"clip": clip, "effect": effect, "param": param, "value": value, "merge": merge, "begin": begin}
             if at is not None:
                 params["time"] = at
             self.command.emit("effects.setParam", params)

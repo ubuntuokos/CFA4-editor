@@ -610,6 +610,18 @@ fn vfx_stylize() -> Scene {
     b.at(12)
 }
 
+/// CFA4-VFX-001 E5c: particles that carry the picture of a switched-off track, with trails.
+fn vfx_particle_sprites() -> Scene {
+    let mut b = Builder::new(2);
+    let pl = b.demo(DemoScene::Plasma);
+    let c = b.place(0, pl, 0, 48);
+    let sprite = b.demo(DemoScene::Plasma);
+    b.place(1, sprite, 0, 48);
+    b.p.sequence_mut(b.seq).unwrap().video_tracks[1].enabled = false;
+    b.effect(c, "particles", &[("sprite_source", ParamValue::Choice(2)), ("size", fl(40.0)), ("rate", fl(12.0)), ("trail", fl(0.25)), ("speed", fl(200.0))]);
+    b.at(36)
+}
+
 /// (name, title, scene).
 fn scenes() -> Vec<(&'static str, &'static str, fn() -> Scene)> {
     vec![
@@ -639,6 +651,7 @@ fn scenes() -> Vec<(&'static str, &'static str, fn() -> Scene)> {
         ("vfx_spacer_stroke_shadow", "Spacer, Stroke and Long Shadow over a Gradient", vfx_spacer_stroke_shadow),
         ("vfx_vr_rotate", "VR Rotate Sphere", vfx_vr_rotate),
         ("vfx_stylize", "Channel Mix, Color Emboss and Rounded Crop", vfx_stylize),
+        ("vfx_particle_sprites", "Particles with a sprite from a switched-off track and trails", vfx_particle_sprites),
     ]
 }
 
@@ -706,7 +719,8 @@ goldens!(
     vfx_glows,
     vfx_spacer_stroke_shadow,
     vfx_vr_rotate,
-    vfx_stylize
+    vfx_stylize,
+    vfx_particle_sprites
 );
 
 /// Effects panel ▸ Lumetri Presets thumbnail grid: every built-in preset graded by our Lumetri on

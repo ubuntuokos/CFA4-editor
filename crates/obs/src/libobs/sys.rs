@@ -9,7 +9,7 @@
 #![allow(unsafe_code)]
 
 use super::ffi;
-use crate::sources::{AudioKind, CameraSpec, Device, ScreenSpec, ScreenTarget};
+use crate::sources::{AudioKind, AudioMix, CameraSpec, Device, ScreenSpec, ScreenTarget};
 use crate::{Frame, PixelFormat, Result, StudioError};
 use libloading::Library;
 use std::ffi::{CStr, CString, c_char, c_void};
@@ -45,6 +45,7 @@ pub struct Api {
     set_nix_platform_display: ffi::FnSetNixPlatformDisplay,
     startup: ffi::FnStartup,
     shutdown: ffi::FnShutdown,
+    add_data_path: ffi::FnAddDataPath,
     reset_video: ffi::FnResetVideo,
     reset_audio: ffi::FnResetAudio,
     open_module: ffi::FnOpenModule,
@@ -63,6 +64,9 @@ pub struct Api {
     register_source: ffi::FnRegisterSource,
     source_create_private: ffi::FnSourceCreatePrivate,
     source_release: ffi::FnSourceRelease,
+    source_set_volume: ffi::FnSourceSetVolume,
+    source_set_muted: ffi::FnSourceSetMuted,
+    source_set_sync_offset: ffi::FnSourceSetSyncOffset,
     source_output_video: ffi::FnSourceOutputVideo,
     source_set_async_unbuffered: ffi::FnSourceSetAsyncUnbuffered,
     scene_add: ffi::FnSceneAdd,
@@ -117,6 +121,7 @@ impl Api {
                 set_nix_platform_display: symbol(&lib, b"obs_set_nix_platform_display\0")?,
                 startup: symbol(&lib, b"obs_startup\0")?,
                 shutdown: symbol(&lib, b"obs_shutdown\0")?,
+                add_data_path: symbol(&lib, b"obs_add_data_path\0")?,
                 reset_video: symbol(&lib, b"obs_reset_video\0")?,
                 reset_audio: symbol(&lib, b"obs_reset_audio\0")?,
                 open_module: symbol(&lib, b"obs_open_module\0")?,
@@ -132,6 +137,9 @@ impl Api {
                 register_source: symbol(&lib, b"obs_register_source_s\0")?,
                 source_create_private: symbol(&lib, b"obs_source_create_private\0")?,
                 source_release: symbol(&lib, b"obs_source_release\0")?,
+                source_set_volume: symbol(&lib, b"obs_source_set_volume\0")?,
+                source_set_muted: symbol(&lib, b"obs_source_set_muted\0")?,
+                source_set_sync_offset: symbol(&lib, b"obs_source_set_sync_offset\0")?,
                 source_output_video: symbol(&lib, b"obs_source_output_video\0")?,
                 source_set_async_unbuffered: symbol(&lib, b"obs_source_set_async_unbuffered\0")?,
                 scene_add: symbol(&lib, b"obs_scene_add\0")?,
@@ -191,6 +199,17 @@ impl Api {
         // are documented as allowed.
         let ok = unsafe { (self.startup)(c"en-US".as_ptr(), std::ptr::null(), std::ptr::null_mut()) };
         if ok { Ok(()) } else { Err(StudioError::Backend("obs_startup failed".into())) }
+    }
+
+    /// `obs_add_data_path`: where libobs and its graphics module look for their data files (the `*.effect`
+    /// shaders). libobs knows only the paths compiled into it (its build prefix, `../share/obs` of the running
+    /// program), so an installed or relocated bundle has to name its own.
+    pub fn add_data_path(&self, dir: &Path) -> Result<()> {
+        let path =
+            CString::new(libobs_data_dir(dir).to_string_lossy().into_owned()).map_err(|_| StudioError::Invalid("libobs directory contains NUL".into()))?;
+        // SAFETY: a NUL-terminated path, copied by libobs; valid before `obs_startup` and after.
+        unsafe { (self.add_data_path)(path.as_ptr()) };
+        Ok(())
     }
 
     /// `obs_shutdown()`.
@@ -604,7 +623,7 @@ unsafe impl Send for AudioCapture {}
 impl Api {
     /// Starts capturing `device` (empty: the default one) on output channel `channel` and measuring
     /// its level.
-    pub fn create_audio(&self, id: u64, kind: AudioKind, device: &str, channel: u32) -> Result<AudioCapture> {
+    pub fn create_audio(&self, id: u64, kind: AudioKind, device: &str, channel: u32, mix: AudioMix) -> Result<AudioCapture> {
         let device = if device.is_empty() { "default" } else { device };
         let device = CString::new(device).map_err(|_| StudioError::Invalid("device id contains NUL".into()))?;
         let name = CString::new(format!("CFA4 sound {id}")).map_err(|_| StudioError::Invalid("source name".into()))?;
@@ -623,6 +642,7 @@ impl Api {
         if source.is_null() {
             return Err(StudioError::Backend(format!("{} is not available (the linux-pulseaudio module is not loaded)", audio_type(kind).to_string_lossy())));
         }
+        self.set_audio_mix_raw(source, mix);
         // SAFETY: a valid fader type; returns a meter we own.
         let volmeter = unsafe { (self.volmeter_create)(ffi::OBS_FADER_LOG) };
         if volmeter.is_null() {
@@ -640,6 +660,21 @@ impl Api {
         // SAFETY: channel 1.. is a valid audio channel; libobs takes its own reference.
         unsafe { (self.set_output_source)(channel, source) };
         Ok(AudioCapture { source, volmeter, channel, param, level })
+    }
+
+    fn set_audio_mix_raw(&self, source: *mut ffi::obs_source_t, mix: AudioMix) {
+        // SAFETY: `source` is a live source of ours; the three calls only store a number and are
+        // thread-safe in libobs.
+        unsafe {
+            (self.source_set_volume)(source, mix.gain());
+            (self.source_set_muted)(source, mix.muted);
+            (self.source_set_sync_offset)(source, mix.sync_offset_ns());
+        }
+    }
+
+    /// Applies a changed mixer strip to a running sound source, without restarting it.
+    pub fn set_audio_mix(&self, a: &AudioCapture, mix: AudioMix) {
+        self.set_audio_mix_raw(a.source, mix);
     }
 
     /// Stops a sound source and frees what it holds.
@@ -1053,5 +1088,24 @@ impl Drop for Display {
             // SAFETY: as above, for Wayland.
             Closer::Wayland(disconnect) => unsafe { disconnect(self.ptr) },
         }
+    }
+}
+
+/// The directory of libobs's own data files in the build `dir`: `share/obs/libobs/`. The trailing slash is
+/// needed: libobs appends the file name to the path as it is.
+pub fn libobs_data_dir(dir: &Path) -> std::path::PathBuf {
+    let mut p = dir.join("share/obs/libobs").into_os_string();
+    p.push("/");
+    p.into()
+}
+
+#[cfg(test)]
+mod data_dir_tests {
+    use super::*;
+
+    #[test]
+    fn the_libobs_data_dir_is_inside_the_build_and_ends_with_a_slash() {
+        let d = libobs_data_dir(Path::new("/opt/cfa4-install-test/lib/cfa4/libobs-33.0.1"));
+        assert_eq!(d.to_str(), Some("/opt/cfa4-install-test/lib/cfa4/libobs-33.0.1/share/obs/libobs/"));
     }
 }

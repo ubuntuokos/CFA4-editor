@@ -31,7 +31,7 @@ three `human_only` decisions, the first measured checks (`gate.measure`) and the
 What is left, and what each item waits for:
 
 - **The confirmation dialog for the three `human_only` decisions** (challenge, audit event, a GUI-only call path;
-  ADR 0017 §2–6). It belongs to the Plan Review project (PLANNOTATOR, PLR-F2), which defines the shared challenge
+  ADR 0026 §2–6). It belongs to the Plan Review project (PLANNOTATOR, PLR-F2), which defines the shared challenge
   and the dialog; reported as an overlap (R1.4), not built here. The board shows no decision button until it exists.
 - **Gate result into the approval record** (`ApprovalRecord` input): the engine has no approval ledger yet; it comes
   with the E1 transaction (ticket #49, F4's open part). `gate.get` already returns `approval: {ready, warnings}`.
@@ -41,4 +41,4 @@ What is left, and what each item waits for:
 - **AC-01…AC-22 mapping**: the detailed acceptance list is not in the repo; the mapping to tests is added when it
   is supplied (AC-14, AC-19, AC-22 first).
 - **Rules beyond the first set**, added one at a time in OBSERVE mode.
-- **F9 onwards** wait by plan (H-15): no AI layer, Event Fabric or PG driver decision (S-7) in the code yet.
+- **F9 onwards** wait by plan (H-15): no AI layer or Event Fabric in the code yet; the PG driver is decided (`tokio-postgres`, FINAL-PLAN ch. 20 X-3); entry also needs AGENTIC-E1/E2 (`project_uuid`) and E5.

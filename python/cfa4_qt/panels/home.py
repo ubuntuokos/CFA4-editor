@@ -87,7 +87,7 @@ class HomePage(QScrollArea):
             b.setObjectName(f"import.{cmd}")
             b.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonTextUnderIcon)
             b.setIcon(self.style().standardIcon(icon))
-            b.setIconSize(QSize(48, 48))
+            b.setIconSize(QSize(scale.px(48), scale.px(48)))
             b.setText(f"{tr(title)}\n{tr(subtitle)}")
             b.setToolTip(tr(subtitle))
             b.setMinimumSize(scale.px(220), scale.px(130))

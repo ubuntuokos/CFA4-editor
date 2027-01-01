@@ -46,6 +46,16 @@ fn h264(size: Option<(u32, u32)>, kbps: u32, max_kbps: u32) -> ExportSettings {
     }
 }
 
+/// An HEVC or AV1 delivery preset (KDN-11): `format` at `size` (`None` = the sequence's size), VBR 1 pass.
+fn modern(format: Format, size: Option<(u32, u32)>, kbps: u32, max_kbps: u32) -> ExportSettings {
+    ExportSettings { format, ..h264(size, kbps, max_kbps) }
+}
+
+/// A constant-quality archive copy at the sequence's size and rate (HEVC or AV1), AAC 320 kbps.
+fn archive(format: Format, crf: u8) -> ExportSettings {
+    ExportSettings { format, bitrate_mode: BitrateMode::Crf, crf: f32::from(crf), ..h264(None, 0, 0) }
+}
+
 /// The target bitrate (kbit/s) of an HLS rendition `height` lines high, for 30 fps: the values of
 /// the "HLS ABR ladder" preset for 1080p, 720p, 480p and 360p, else scaled by the picture area from
 /// 6 Mbit/s at 1080p (never below 100).
@@ -231,6 +241,38 @@ pub fn builtin_presets() -> Vec<ExportPreset> {
             web,
             "H.264 3840×2160, VBR 2 pass, 50 Mbps",
             ExportSettings { bitrate_mode: BitrateMode::Vbr2Pass, ..h264(Some((3840, 2160)), 50_000, 65_000) },
+        ),
+        p(
+            "HEVC 1080p Full HD",
+            web,
+            "H.265 (HEVC) 1920×1080, VBR 1 pass, 8 Mbps target, AAC 320 kbps",
+            modern(Format::Hevc, Some((1920, 1080)), 8_000, 12_000),
+        ),
+        p(
+            "HEVC 2160p 4K Ultra HD",
+            web,
+            "H.265 (HEVC) 3840×2160, VBR 1 pass, 24 Mbps target, AAC 320 kbps",
+            modern(Format::Hevc, Some((3840, 2160)), 24_000, 36_000),
+        ),
+        p("AV1 1080p Full HD", web, "AV1 1920×1080, VBR 1 pass, 6 Mbps target, AAC 320 kbps", modern(Format::Av1, Some((1920, 1080)), 6_000, 9_000)),
+        p("AV1 2160p 4K Ultra HD", web, "AV1 3840×2160, VBR 1 pass, 18 Mbps target, AAC 320 kbps", modern(Format::Av1, Some((3840, 2160)), 18_000, 27_000)),
+        p(
+            "iPhone and iPad 1080p HEVC",
+            web,
+            "H.265 (HEVC) 1920×1080 in MP4 for Apple devices, VBR 1 pass, 10 Mbps target, AAC 320 kbps",
+            modern(Format::Hevc, Some((1920, 1080)), 10_000, 14_000),
+        ),
+        p(
+            "Archive HEVC High Quality",
+            "Archive",
+            "H.265 (HEVC) at the sequence's frame size and rate, constant quality (CRF 18), AAC 320 kbps",
+            archive(Format::Hevc, 18),
+        ),
+        p(
+            "Archive AV1 High Quality",
+            "Archive",
+            "AV1 at the sequence's frame size and rate, constant quality (CRF 24), AAC 320 kbps",
+            archive(Format::Av1, 24),
         ),
         p("Social Vertical 1080×1920", web, "H.264 9:16 portrait for short-form social video, scaled to fill, 12 Mbps", vertical),
         p(

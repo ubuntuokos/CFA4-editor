@@ -78,7 +78,7 @@ fn spawn(s: &mut Session, job: u64, task: String, name: &str, run: Run) -> Resul
             Ok(())
         }
         Err(e) => {
-            s.tasks.end(&task, Outcome::Failed);
+            s.tasks.fail(&task, &e.to_string());
             Err(EngineError::Other(e.to_string()))
         }
     }
@@ -99,7 +99,7 @@ pub fn start(s: &mut Session, job: u64, need: Need, name: &str, run: impl FnOnce
             Ok(())
         }
         Admission::Refused(reason) => {
-            s.tasks.end(&task, Outcome::Failed);
+            s.tasks.fail(&task, &reason);
             fail(s, job, format!("no resources for this job: {reason}"));
             Ok(())
         }
@@ -118,7 +118,11 @@ pub fn pump(s: &mut Session) {
             }
             Some(Some(Ok(_))) => Outcome::Succeeded,
             Some(Some(Err(e))) if e == "cancelled" => Outcome::Cancelled,
-            Some(Some(Err(_))) | None => Outcome::Failed,
+            Some(Some(Err(e))) => {
+                s.tasks.fail(&task, &e);
+                continue;
+            }
+            None => Outcome::Failed,
         };
         s.tasks.end(&task, outcome);
     }
@@ -142,7 +146,7 @@ pub fn pump(s: &mut Session) {
                 s.background.waiting.push(w);
             }
             Admission::Refused(reason) => {
-                s.tasks.end(&w.task, Outcome::Failed);
+                s.tasks.fail(&w.task, &reason);
                 fail(s, w.job, format!("no resources for this job: {reason}"));
             }
         }

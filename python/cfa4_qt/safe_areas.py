@@ -1,0 +1,56 @@
+"""Safe action and safe title areas of SMPTE ST 2046-1:2009 (clause 5), without any Qt.
+
+The standard gives both areas as a percentage of the full image, concentric with it: the Safe Action
+Area is 93 % of the width and height, the Safe Title Area 90 %. The project setting "Action and Title
+Safe Areas" stores the *margins* instead (percent of the width / height left uncovered in total), so
+the ST 2046-1 values are 7 % and 10 %. The older SMPTE RP 218 areas (90 % and 80 %, margins 10 % and
+20 %) are what the Safe Margins overlay of the monitors draws.
+"""
+
+from __future__ import annotations
+
+# the areas as fractions of the picture (width, height alike)
+ST2046_ACTION_AREA = 0.93
+ST2046_TITLE_AREA = 0.90
+# the same as project-setting margins in percent: (horizontal, vertical)
+ST2046_ACTION_SAFE: tuple[float, float] = (7.0, 7.0)
+ST2046_TITLE_SAFE: tuple[float, float] = (10.0, 10.0)
+
+
+# SMPTE RP 2046-2: protected aspect ratios for 16:9 pictures that are also shown on 4:3 displays. The
+# recommended practice text is not in the repository; these values come from secondary sources given by
+# the owner (the NAB 2010 summary, "SMPTE RP 2046-2 defines only 90%, 90% safe areas", and an After
+# Effects guide) and are *user-supplied, without the standard's text* (R4.3, R4.6). Only the 4:3 centre-cut
+# graticule is drawn: the 4:3 area cut from the sides of the picture and the 90 % x 90 % area inside it.
+# The letterbox graticule is the 90 % area of the whole 16:9 picture (the ST 2046-1 title area).
+RP2046_2_AREA = 0.90
+RP2046_2_ASPECT = 4.0 / 3.0
+
+
+def centre_cut_rect(w: float, h: float, aspect: float = RP2046_2_ASPECT) -> tuple[float, float, float, float]:
+    """The ``aspect`` (width / height) area (x0, y0, x1, y1) cut from the sides of a ``w`` × ``h`` picture."""
+    cw = min(w, h * aspect)
+    dx = (w - cw) / 2.0
+    return (dx, 0.0, w - dx, h)
+
+
+def protected_rects(w: float, h: float) -> list[tuple[float, float, float, float]]:
+    """RP 2046-2 frames of a ``w`` × ``h`` picture: the 4:3 centre-cut area, and in it the 90 % x 90 % area."""
+    x0, y0, x1, y1 = centre_cut_rect(w, h)
+    ix0, iy0, ix1, iy1 = area_rect(x1 - x0, y1 - y0, RP2046_2_AREA)
+    return [(x0, y0, x1, y1), (x0 + ix0, y0 + iy0, x0 + ix1, y0 + iy1)]
+
+
+def is_st2046(title: tuple[float, float], action: tuple[float, float]) -> bool:
+    """Whether the project's title and action safe margins are the ST 2046-1 ones."""
+    return _close(title, ST2046_TITLE_SAFE) and _close(action, ST2046_ACTION_SAFE)
+
+
+def _close(a: tuple[float, float], b: tuple[float, float]) -> bool:
+    return abs(a[0] - b[0]) < 1e-6 and abs(a[1] - b[1]) < 1e-6
+
+
+def area_rect(w: float, h: float, fraction: float) -> tuple[float, float, float, float]:
+    """The concentric area (x0, y0, x1, y1) covering ``fraction`` of a ``w`` × ``h`` picture."""
+    dx, dy = w * (1.0 - fraction) / 2.0, h * (1.0 - fraction) / 2.0
+    return (dx, dy, w - dx, h - dy)

@@ -100,23 +100,24 @@ fn hex(c: [u8; 4]) -> String {
 }
 
 /// The caption format of a file, if it is one (extension `.srt` / `.vtt` / `.scc` / `.mcc` /
-/// `.stl` / `.ttml` / `.dfxp` / `.xml`, confirmed by content).
+/// `.stl` / `.ttml` / `.dfxp` / `.xml` / `.smptett`, confirmed by content).
 pub fn detect(path: &str, bytes: &[u8]) -> Option<Format> {
     let ext = std::path::Path::new(path).extension().and_then(|e| e.to_str()).map(str::to_ascii_lowercase);
-    if !matches!(ext.as_deref(), Some("srt" | "vtt" | "scc" | "webvtt" | "mcc" | "stl" | "ttml" | "dfxp" | "ass" | "ssa" | "xml")) {
+    if !matches!(ext.as_deref(), Some("srt" | "vtt" | "scc" | "webvtt" | "mcc" | "stl" | "ttml" | "dfxp" | "ass" | "ssa" | "xml" | "smptett")) {
         return None;
     }
     cfa4_captions::detect(bytes, ext.as_deref())
 }
 
 /// Import a caption file as a new caption track in the active sequence (a new sequence is made
-/// when none is open), snapped to the sequence's frames. One undo step.
-pub fn import(s: &mut Session, path: &str, bytes: &[u8], format: Format, name: Option<&str>) -> Result<Value> {
+/// when none is open), snapped to the sequence's frames. The track's language is `language`, else
+/// the file's (TTML `xml:lang`), else `en`. One undo step.
+pub fn import(s: &mut Session, path: &str, bytes: &[u8], format: Format, name: Option<&str>, language: Option<&str>) -> Result<Value> {
     if format == Format::Ass {
         return import_ass(s, path, bytes, name);
     }
-    let doc = cfa4_captions::parse(bytes, format).map_err(|e| EngineError::Other(format!("{path}: {e}")))?;
-    import_document(s, path, doc, format.name(), format.track_format(), format == Format::Scc, name)
+    let doc = cfa4_captions::parse_with_rate(bytes, format, Some(s.sequence_rate())).map_err(|e| EngineError::Other(format!("{path}: {e}")))?;
+    import_document(s, path, doc, format.name(), format.track_format(), format == Format::Scc, name, language)
 }
 
 /// Import an ASS/SSA file: styles, script info and unknown lines are kept on the track (AC-02), and
@@ -398,7 +399,7 @@ fn import_reel(s: &mut Session, path: &str, td: TimedTextDoc, name: Option<&str>
     let TimedTextDoc { doc, format, images, intrinsic_resolution, .. } = td;
     let stem = std::path::Path::new(path).file_stem().map(|n| n.to_string_lossy().to_string()).unwrap_or_else(|| "Subtitles".into());
     let mut report = if !doc.cues.is_empty() || images.is_empty() {
-        import_document(s, path, doc, format, CaptionFormat::Subtitle, false, name)?
+        import_document(s, path, doc, format, CaptionFormat::Subtitle, false, name, None)?
     } else {
         let seq = target_sequence(s, &stem)?;
         json!({"format": format, "sequence": seq.0, "captions": 0, "warnings": doc.warnings})
@@ -617,7 +618,7 @@ pub fn import_anc_captions(s: &mut Session, path: &str) -> Option<Result<Vec<Val
             // the file's warnings go with its first track
             let doc = Document { cues: ch.cues, warnings: std::mem::take(&mut warnings), ..Default::default() };
             let format = if ch.cea708 { CaptionFormat::Cea708 } else { CaptionFormat::Cea608 };
-            match import_document(s, path, doc, "MXF ANC captions", format, false, Some(&format!("{stem} ({})", ch.name))) {
+            match import_document(s, path, doc, "MXF ANC captions", format, false, Some(&format!("{stem} ({})", ch.name)), None) {
                 Ok(r) => reports.push(r),
                 Err(e) => return Some(Err(e)),
             }
@@ -635,7 +636,7 @@ pub fn import_anc_captions(s: &mut Session, path: &str) -> Option<Result<Vec<Val
             continue;
         }
         let doc = Document { cues, warnings: std::mem::take(&mut warnings), ..Default::default() };
-        match import_document(s, path, doc, "MXF line 21 captions", CaptionFormat::Cea608, false, Some(&format!("{stem} ({name})"))) {
+        match import_document(s, path, doc, "MXF line 21 captions", CaptionFormat::Cea608, false, Some(&format!("{stem} ({name})")), None) {
             Ok(r) => reports.push(r),
             Err(e) => return Some(Err(e)),
         }
@@ -697,6 +698,7 @@ fn import_document(
     track_format: CaptionFormat,
     black_background: bool,
     name: Option<&str>,
+    language: Option<&str>,
 ) -> Result<Value> {
     let stem = std::path::Path::new(path).file_stem().map(|n| n.to_string_lossy().to_string()).unwrap_or_else(|| "Captions".into());
     let track_name = name.map(str::to_string).unwrap_or_else(|| stem.clone());
@@ -705,7 +707,7 @@ fn import_document(
     doc.snap_to_frames(rate);
     let n = doc.cues.len();
     let warnings = doc.warnings.clone();
-    let tid = s.edit(&format!("Import Captions {stem}"), |p, st| {
+    let (tid, language) = s.edit(&format!("Import Captions {stem}"), |p, st| {
         let tid = TrackId(p.alloc_id());
         let mut next = p.next_id;
         let mut alloc = || {
@@ -714,6 +716,10 @@ fn import_document(
             v
         };
         let mut track = cfa4_captions::track_from_document(&doc, tid, &track_name, track_format, &mut alloc);
+        if let Some(language) = language {
+            track.language = language.to_string();
+        }
+        let language = track.language.clone();
         if black_background {
             track.style.background_color = [0, 0, 0, 255];
         }
@@ -722,9 +728,9 @@ fn import_document(
         q.caption_tracks.insert(0, track);
         q.check().map_err(EngineError::Other)?;
         st.caption_selection.clear();
-        Ok(tid)
+        Ok((tid, language))
     })?;
-    Ok(json!({"format": format_name, "sequence": seq_id.0, "track": tid.0, "captions": n, "warnings": warnings}))
+    Ok(json!({"format": format_name, "sequence": seq_id.0, "track": tid.0, "language": language, "captions": n, "warnings": warnings}))
 }
 
 /// Delete captions (Clear / Ripple Delete with captions selected).
@@ -836,6 +842,15 @@ fn caption_json(s: &Session, c: &cfa4_project::Caption) -> Value {
     })
 }
 
+fn style_json(y: &CaptionStyle) -> Value {
+    json!({
+        "font": y.font, "size": y.size, "color": hex(y.color),
+        "background": y.background, "backgroundColor": hex(y.background_color),
+        "align": format!("{:?}", y.align).to_lowercase(), "anchor": format!("{:?}", y.anchor).to_lowercase(),
+        "margin": y.margin, "lineSpacing": y.line_spacing, "outline": y.outline, "outlineColor": hex(y.outline_color),
+    })
+}
+
 fn track_json(s: &Session, t: &CaptionTrack, index: usize) -> Value {
     json!({
         "id": t.id.0,
@@ -848,12 +863,12 @@ fn track_json(s: &Session, t: &CaptionTrack, index: usize) -> Value {
         "locked": t.locked,
         "syncLock": t.sync_lock,
         "styles": t.styles.iter().map(|n| n.name.clone()).collect::<Vec<_>>(),
-        "style": {
-            "font": t.style.font, "size": t.style.size, "color": hex(t.style.color),
-            "background": t.style.background, "backgroundColor": hex(t.style.background_color),
-            "align": format!("{:?}", t.style.align).to_lowercase(), "anchor": format!("{:?}", t.style.anchor).to_lowercase(),
-            "margin": t.style.margin, "lineSpacing": t.style.line_spacing, "outline": t.style.outline, "outlineColor": hex(t.style.outline_color),
-        },
+        "style": style_json(&t.style),
+        "namedStyles": t.styles.iter().map(|n| {
+            let mut v = style_json(&n.style);
+            v["name"] = json!(n.name);
+            v
+        }).collect::<Vec<_>>(),
         "captions": t.captions.iter().map(|c| caption_json(s, c)).collect::<Vec<_>>(),
     })
 }
@@ -980,56 +995,68 @@ pub fn commands() -> Vec<CommandSpec> {
                 s.edit("Caption Style", |pr, st| {
                     let seq = st.active_sequence.ok_or(EngineError::NoSequence)?;
                     let t = pr.sequence_mut(seq).and_then(|q| q.caption_track_mut(tid)).ok_or(EngineError::NoSequence)?;
-                    let y = &mut t.style;
-                    if bool_p(&p, "reset").unwrap_or(false) {
-                        *y = CaptionStyle::default();
-                    }
-                    if let Some(v) = str_p(&p, "font") {
-                        y.font = v.to_string();
-                    }
-                    if let Some(v) = f64_p(&p, "size") {
-                        y.size = (v as f32).clamp(4.0, 400.0);
-                    }
-                    if let Some(c) = p.get("color").and_then(parse_color) {
-                        y.color = c;
-                    }
-                    if let Some(b) = bool_p(&p, "background") {
-                        y.background = b;
-                    }
-                    if let Some(c) = p.get("backgroundColor").and_then(parse_color) {
-                        y.background_color = c;
-                    }
-                    if let Some(c) = p.get("outlineColor").and_then(parse_color) {
-                        y.outline_color = c;
-                    }
-                    if let Some(v) = f64_p(&p, "outline") {
-                        y.outline = (v as f32).clamp(0.0, 40.0);
-                    }
-                    if let Some(v) = f64_p(&p, "margin") {
-                        y.margin = (v as f32).clamp(0.0, 0.45);
-                    }
-                    if let Some(v) = f64_p(&p, "lineSpacing") {
-                        y.line_spacing = (v as f32).clamp(0.8, 4.0);
-                    }
-                    match str_p(&p, "align") {
-                        Some("left") => y.align = CaptionAlign::Left,
-                        Some("right") => y.align = CaptionAlign::Right,
-                        Some("center") => y.align = CaptionAlign::Center,
-                        Some(o) => return Err(bad("captions.setStyle", format!("unknown align `{o}`"))),
-                        None => {}
-                    }
-                    match str_p(&p, "anchor") {
-                        Some("top") => y.anchor = CaptionAnchor::Top,
-                        Some("middle") => y.anchor = CaptionAnchor::Middle,
-                        Some("bottom") => y.anchor = CaptionAnchor::Bottom,
-                        Some(o) => return Err(bad("captions.setStyle", format!("unknown anchor `{o}`"))),
-                        None => {}
-                    }
+                    apply_style_fields(&mut t.style, &p, "captions.setStyle")?;
                     Ok(())
                 })?;
                 Ok(Value::Null)
             },
         ),
+        spec(
+            "captions.addStyle",
+            "Add Named Caption Style",
+            &[],
+            None,
+            r##"{"track":id|"C1"?,"name":str,"from":str? (copy this named style, else the track style),"font":str?,"size":f32?,"color":"#rrggbb[aa]"?,"background":bool?,"backgroundColor":"#rrggbbaa"?,"align":"left|center|right"?,"anchor":"top|middle|bottom"?,"margin":0..0.45?,"lineSpacing":f32?,"outline":f32?,"outlineColor":str?}"##,
+            has_caption_track,
+            |s, p| {
+                let tid = track_param(s, p).ok_or_else(|| bad("captions.addStyle", "no such caption track"))?;
+                let name = str_p(p, "name").ok_or_else(|| bad("captions.addStyle", "need `name`"))?.to_string();
+                let q = s.active_sequence().ok_or(EngineError::NoSequence)?;
+                let t = q.caption_track(tid).ok_or_else(|| bad("captions.addStyle", "no such caption track"))?;
+                let mut style = match str_p(p, "from") {
+                    Some(f) => t
+                        .styles
+                        .iter()
+                        .find(|n| n.name == f)
+                        .map(|n| n.style.clone())
+                        .ok_or_else(|| bad("captions.addStyle", format!("no style named `{f}` to copy")))?,
+                    None => t.style.clone(),
+                };
+                apply_style_fields(&mut style, p, "captions.addStyle")?;
+                s.edit_sequence("Add Caption Style", |q, _, _| Ok(edit::captions::add_named_style(q, tid, &name, style)?))?;
+                Ok(Value::Null)
+            },
+        ),
+        spec(
+            "captions.setNamedStyle",
+            "Edit Named Caption Style",
+            &[],
+            None,
+            r##"{"track":id|"C1"?,"name":str,"rename":str?,"font":str?,"size":f32?,"color":"#rrggbb[aa]"?,"background":bool?,"backgroundColor":"#rrggbbaa"?,"align":"left|center|right"?,"anchor":"top|middle|bottom"?,"margin":0..0.45?,"lineSpacing":f32?,"outline":f32?,"outlineColor":str?,"reset":bool?}"##,
+            has_caption_track,
+            |s, p| {
+                let tid = track_param(s, p).ok_or_else(|| bad("captions.setNamedStyle", "no such caption track"))?;
+                let name = str_p(p, "name").ok_or_else(|| bad("captions.setNamedStyle", "need `name`"))?.to_string();
+                let rename = str_p(p, "rename").map(str::to_string);
+                let q = s.active_sequence().ok_or(EngineError::NoSequence)?;
+                let t = q.caption_track(tid).ok_or_else(|| bad("captions.setNamedStyle", "no such caption track"))?;
+                let mut style = t
+                    .styles
+                    .iter()
+                    .find(|n| n.name == name)
+                    .map(|n| n.style.clone())
+                    .ok_or_else(|| bad("captions.setNamedStyle", format!("no style named `{name}`")))?;
+                apply_style_fields(&mut style, p, "captions.setNamedStyle")?;
+                s.edit_sequence("Edit Caption Style", |q, _, _| Ok(edit::captions::replace_named_style(q, tid, &name, rename.as_deref(), style)?))?;
+                Ok(Value::Null)
+            },
+        ),
+        spec("captions.deleteStyle", "Delete Named Caption Style", &[], None, r#"{"track":id|"C1"?,"name":str}"#, has_caption_track, |s, p| {
+            let tid = track_param(s, p).ok_or_else(|| bad("captions.deleteStyle", "no such caption track"))?;
+            let name = str_p(p, "name").ok_or_else(|| bad("captions.deleteStyle", "need `name`"))?.to_string();
+            let n = s.edit_sequence("Delete Caption Style", |q, _, _| Ok(edit::captions::delete_named_style(q, tid, &name)?))?;
+            Ok(json!({"reassigned": n}))
+        }),
         spec(
             "captions.add",
             "Add Caption at Playhead",
@@ -1235,19 +1262,19 @@ pub fn commands() -> Vec<CommandSpec> {
         spec("captions.previous", "Go to Previous Caption Segment", &["Sequence", "Captions"], Some("Cmd+Alt+Up"), "{}", has_captions, |s, _| step(s, false)),
         spec("captions.showAll", "Show All Caption Tracks", &["Sequence", "Captions"], None, "{}", has_caption_track, |s, _| show_all(s, true)),
         spec("captions.hideAll", "Hide All Caption Tracks", &["Sequence", "Captions"], None, "{}", has_caption_track, |s, _| show_all(s, false)),
-        spec("captions.import", "Import Captions…", &[], None, r#"{"path":str,"name":str?}"#, always, |s, p| {
+        spec("captions.import", "Import Captions…", &[], None, r#"{"path":str,"name":str?,"language":str?}"#, always, |s, p| {
             let path = str_p(p, "path").ok_or_else(|| bad("captions.import", "need `path`"))?.to_string();
             let bytes = s.services.read_file(&path).map_err(|e| EngineError::Other(format!("{path}: {e}")))?;
             let ext = std::path::Path::new(&path).extension().and_then(|e| e.to_str()).map(str::to_ascii_lowercase);
             let format = cfa4_captions::detect(&bytes, ext.as_deref()).ok_or_else(|| EngineError::Other(format!("{path}: not a caption file")))?;
-            import(s, &path, &bytes, format, str_p(p, "name"))
+            import(s, &path, &bytes, format, str_p(p, "name"), str_p(p, "language"))
         }),
         spec(
             "captions.export",
             "Captions…",
             &["File", "Export"],
             None,
-            r#"{"path":str,"format":"srt|vtt|scc|mcc|stl|ttml|dfxp"? (default: from the extension),"track":id|"C1"?,"dropFrame":bool=true}"#,
+            r#"{"path":str,"format":"srt|vtt|scc|mcc|stl|ttml|dfxp|smptett|ass"? (default: from the extension),"track":id|"C1"?,"dropFrame":bool=true}"#,
             has_caption_track,
             export,
         ),
@@ -1282,6 +1309,55 @@ pub fn commands() -> Vec<CommandSpec> {
             journal: false,
         },
     ]
+}
+
+/// Apply the style fields of `p` (`font`, `size`, `color`, …; `reset` first) to `y`.
+fn apply_style_fields(y: &mut CaptionStyle, p: &Value, cmd: &str) -> std::result::Result<(), EngineError> {
+    if bool_p(p, "reset").unwrap_or(false) {
+        *y = CaptionStyle::default();
+    }
+    if let Some(v) = str_p(p, "font") {
+        y.font = v.to_string();
+    }
+    if let Some(v) = f64_p(p, "size") {
+        y.size = (v as f32).clamp(4.0, 400.0);
+    }
+    if let Some(c) = p.get("color").and_then(parse_color) {
+        y.color = c;
+    }
+    if let Some(b) = bool_p(p, "background") {
+        y.background = b;
+    }
+    if let Some(c) = p.get("backgroundColor").and_then(parse_color) {
+        y.background_color = c;
+    }
+    if let Some(c) = p.get("outlineColor").and_then(parse_color) {
+        y.outline_color = c;
+    }
+    if let Some(v) = f64_p(p, "outline") {
+        y.outline = (v as f32).clamp(0.0, 40.0);
+    }
+    if let Some(v) = f64_p(p, "margin") {
+        y.margin = (v as f32).clamp(0.0, 0.45);
+    }
+    if let Some(v) = f64_p(p, "lineSpacing") {
+        y.line_spacing = (v as f32).clamp(0.8, 4.0);
+    }
+    match str_p(p, "align") {
+        Some("left") => y.align = CaptionAlign::Left,
+        Some("right") => y.align = CaptionAlign::Right,
+        Some("center") => y.align = CaptionAlign::Center,
+        Some(o) => return Err(bad(cmd, format!("unknown align `{o}`"))),
+        None => {}
+    }
+    match str_p(p, "anchor") {
+        Some("top") => y.anchor = CaptionAnchor::Top,
+        Some("middle") => y.anchor = CaptionAnchor::Middle,
+        Some("bottom") => y.anchor = CaptionAnchor::Bottom,
+        Some(o) => return Err(bad(cmd, format!("unknown anchor `{o}`"))),
+        None => {}
+    }
+    Ok(())
 }
 
 fn step(s: &mut Session, forward: bool) -> Result<Value> {

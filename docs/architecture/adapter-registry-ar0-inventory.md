@@ -1,10 +1,10 @@
 # CFA4-TECH-ADAPTATION-MASTER-001 — F0 / AR-0: belső adapterleltár és licencmátrix
 
-**Dátum:** 2026-12-22  
-**Alap:** `ubuntuokos/CFA4-editor` `main` @ `bd67a4a6e06dc01437e04635db0cdd93a6cc1573`  
+**Dátum:** 2026-12-22 (leltár); igazítva 2026-12-27 a jóváhagyott `CFA4-TECH-ADAPTATION-MASTER-001` 1.3 és `CFA4-ADAPTER-REGISTRY-001` 1.1 szerint  
+**Alap:** `ubuntuokos/CFA4-editor` `main` @ `bd67a4a6e06dc01437e04635db0cdd93a6cc1573` (eredeti leltár); a `crates/adapters` azóta a `main`-en van  
 **Módszer:** csak olvasás (fájlrendszer, `Cargo.toml`, `Cargo.lock`, forrás, `docs/`). Fordítás, `cargo build` / `check` / `test` és `cargo deny` ebben a körben nem futott.  
-**Terv:** `CFA4-TECH-ADAPTATION-MASTER-001` v1.2, F0 és AR-0. A tervfájl a leltár napján a `main`-en még nincs; a jóváhagyott szöveg a nyitott [#1229](https://github.com/ubuntuokos/CFA4-editor/pull/1229) PR-ban van. Ez a leltár a `main` tényleges állapotát írja le, nem a nyitott PR ágát.  
-**Séma:** a tervezett azonosítók a `cfa4.adapter/v1` konvenciót követik (`cfa4.<terület>.<név>`). A `crates/adapters` crate a `main`-en **nincs**.
+**Terv:** `CFA4-TECH-ADAPTATION-MASTER-001` 1.3 (4., 9., 10. és 12. fejezet) és `CFA4-ADAPTER-REGISTRY-001` 1.1. A kanonikus tervhely az `ubuntuokos/CFA4-Plans` tároló. Ez a leltár a belső backendeket írja le, és szétválasztja az Adapter Registry (render- és médiabackendek) valamint az AI-nyilvántartások (`ai.runtime_provider`, `cfa4-ai-model-registry`) hatókörét.  
+**Séma:** a tervezett render- és médiaazonosítók a `cfa4.adapter/v1` konvenciót követik (`cfa4.<terület>.<név>`). Az Adapter Registry **nem** az AI-runtime-ok nyilvántartása.
 
 Hatókörön kívül, a terv szerint: Unsloth és más külső projektek integrációja; az OxiMedia nem renderelőmotor-jelölt (`docs/excluded-technologies.md` EX-049). A `crates/metrics` CIEDE2000/SSIM átírása Apache-2.0 eredetű, nyilvántartott (`docs/licensing.md` §5); ez nem média-backend.
 
@@ -18,7 +18,7 @@ Hatókörön kívül, a terv szerint: Unsloth és más külső projektek integr�
 | Natív kodek-, konténer- és felirat-crate a lenti 1.3 táblában | 99 | a `crates/` alatti formátum-crate-ek; a hub `crates/codecs` külön |
 | `workers/` könyvtár | 3 | `usd-import`, `usd-probe`, `vdb` |
 | További külön folyamatú végrehajtó a repóban | 10 | 2.2 tábla |
-| Magréteg-útvonal a feladat listáján | 11 | mind létezik; `crates/adapters` hiányzik |
+| Magréteg-útvonal a feladat listáján | 11 | mind létezik; `crates/adapters` a leltár után bekerült, L1 |
 | Modellkatalógus / letöltési rekord | 6 | Whisper tiny/base/small, Silero VAD, Kokoro-82M, YuNet |
 | `Cargo.lock` `[[package]]` | 1037 | workspace + külső; a 2026-10-25-i SBOM 473 külső csomagot rögzített, azóta a lock nőtt |
 | Workspace crate + app | 190 + 5 | `crates/*`, `apps/*` |
@@ -44,35 +44,39 @@ A `crates/media` fallback-lánca (`register_fallback`) az FFmpeg-et a GStreamer 
 
 ### 1.2 `routing.toml` / `CATALOG` — tervezett `adapter_id`
 
-Képességjelölés: D = dekód, E = kódolás, R = render/megjelenítés, A = hang/MI, C = számítás. A `kind` a registry tervezett értéke.
+Képességjelölés: D = dekód, E = kódolás, R = render/megjelenítés, A = hang/MI, C = számítás.
 
-| Család | Backend id | Érettség | Otthon | Képesség | Tervezett `adapter_id` | `kind` |
+Az Adapter Registry a **render- és médiabackendek** nyilvántartása. Az `ai` család sorai **nem** Adapter Registry `adapter_id`-k: az AI-runtime-ok az `ai.runtime_provider` táblában, a modell- és AI-workermanifestek a `cfa4-ai-model-registry`-ben vannak. Egy `ai_worker` sor az Adapter Registryben szükség esetén csak olvasható, származtatott leíró.
+
+Kanonikus képességazonosító az SDK `capability.id` (például `AU-010` beszédgenerálás, `AU-035` beszédfelismerés). A pontozott nevek álnevek. A `video.decode.h264` és a `video.decode.hevc` átmeneti álnév marad; ez a leltár nem talál ki hozzájuk SDK-azonosítót.
+
+| Család | Backend id | Érettség | Otthon | Képesség | Nyilvántartás | Tervezett azonosító | `kind` |
 |---|---|---|---|---|---|---|
-| display | `wgpu` | Implemented | `crates/gpu` | R: WGSL kompozit, effekt, LUT, maszk, átmenet | `cfa4.render.wgpu` | `in_process` |
-| display | `cpu-compositor` | Implemented | `crates/render` | R: CPU referencia-kompozitor | `cfa4.render.cpu-compositor` | `in_process` |
-| codec_decode | `nvdec` | Implemented | `crates/platform/src/nvdec` | D: H.264, HEVC Main/Main 10; NVIDIA | `cfa4.decode.nvdec` | `in_process` |
-| codec_decode | `vaapi` | Implemented | `crates/platform/src/vaapi` | D: H.264, HEVC; AMD/Intel/nouveau | `cfa4.decode.vaapi` | `in_process` |
-| codec_decode | `software` | Implemented | `crates/codecs` | D: saját Rust dekóderek | `cfa4.decode.software` | `in_process` |
-| codec_decode | `ffmpeg-amf` | Implemented | `crates/ffmpeg/src/amf.rs` | D: H.264, HEVC, AV1, VP9 AMF-fel; AMD | `cfa4.decode.ffmpeg-amf` | `system_library` |
-| codec_decode | `vvdec` | Implemented | `crates/codecs` + `packaging/vvc-decode` | D: H.266/VVC külön folyamat | `cfa4.decode.vvdec` | `native_worker` |
-| codec_decode | `ffmpeg` | Implemented | `crates/ffmpeg` | D: amit a motor nem nyit | `cfa4.decode.ffmpeg` | `system_library` |
-| codec_decode | `gstreamer` | Implemented | `crates/gstreamer` | D/probe: amit a motor és az FFmpeg sem nyit | `cfa4.decode.gstreamer` | `system_library` |
-| codec_decode | `gstreamer-vulkan-video` | Planned | `crates/gstreamer` | D: Vulkan Video | `cfa4.decode.gstreamer-vulkan-video` | `system_library` |
-| codec_encode | `nvenc` | Implemented | `crates/platform/src/nvenc` | E: H.264, HEVC; NVIDIA | `cfa4.encode.nvenc` | `in_process` |
-| codec_encode | `vaapi` | Planned | `crates/platform/src/vaapi` | E: még nincs | `cfa4.encode.vaapi` | `in_process` |
-| codec_encode | `software` | Implemented | `crates/h264enc`, `prores`, `dnx`, `apv` | E: beépített kódolók | `cfa4.encode.software` | `in_process` |
-| codec_encode | `ffmpeg` | Planned | ADR 0005 | E: a route ma elutasítja | `cfa4.encode.ffmpeg` | `system_library` |
-| codec_encode | `ffmpeg-libvvenc` | Planned | ADR 0013 | E: VVC, restricted extras | `cfa4.encode.ffmpeg-libvvenc` | `system_library` |
-| codec_encode | `gstreamer-va` | Planned | `crates/gstreamer` | E: VA kódolók | `cfa4.encode.gstreamer-va` | `system_library` |
-| ai | `candle-cpu` | Implemented | `crates/speech`, `crates/tts` | A: Whisper és Kokoro, candle CPU | `cfa4.ai.candle-cpu` | `in_process` |
-| ai | `openvino-npu` | Planned | `crates/platform` | A | `cfa4.ai.openvino-npu` | `in_process` |
-| ai | `burn-cuda` | Planned | `crates/speech`, `crates/tts` | A | `cfa4.ai.burn-cuda` | `in_process` |
-| ai | `burn-rocm` | Planned | `crates/speech`, `crates/tts` | A | `cfa4.ai.burn-rocm` | `in_process` |
-| ai | `migraphx` | Planned | `CFA4-AI_modules` (külön tároló) | A | `cfa4.ai.migraphx` | `ai_worker` |
-| ai | `pytorch-rocm` | Planned | `CFA4-AI_modules` | A | `cfa4.ai.pytorch-rocm` | `ai_worker` |
-| ai | `burn-vulkan` | Planned | `crates/speech`, `crates/tts` | A | `cfa4.ai.burn-vulkan` | `in_process` |
-| compute | `cpu` | Implemented | `crates/engine`, `crates/audio-dsp` | C | `cfa4.compute.cpu` | `in_process` |
-| compute | `wgpu-compute` | Planned | `crates/gpu` | C | `cfa4.compute.wgpu` | `in_process` |
+| display | `wgpu` | Implemented | `crates/gpu` | R: WGSL kompozit, effekt, LUT, maszk, átmenet | Adapter Registry | `cfa4.render.wgpu` | `in_process` |
+| display | `cpu-compositor` | Implemented | `crates/render` | R: CPU referencia-kompozitor | Adapter Registry | `cfa4.render.cpu-compositor` | `in_process` |
+| codec_decode | `nvdec` | Implemented | `crates/platform/src/nvdec` | D: H.264, HEVC Main/Main 10; NVIDIA | Adapter Registry | `cfa4.decode.nvdec` | `in_process` |
+| codec_decode | `vaapi` | Implemented | `crates/platform/src/vaapi` | D: H.264, HEVC; AMD/Intel/nouveau | Adapter Registry | `cfa4.decode.vaapi` | `in_process` |
+| codec_decode | `software` | Implemented | `crates/codecs` | D: saját Rust dekóderek | Adapter Registry | `cfa4.decode.software` | `in_process` |
+| codec_decode | `ffmpeg-amf` | Implemented | `crates/ffmpeg/src/amf.rs` | D: H.264, HEVC, AV1, VP9 AMF-fel; AMD | Adapter Registry | `cfa4.decode.ffmpeg-amf` | `system_library` |
+| codec_decode | `vvdec` | Implemented | `crates/codecs` + `packaging/vvc-decode` | D: H.266/VVC külön folyamat | Adapter Registry | `cfa4.decode.vvdec` | `native_worker` |
+| codec_decode | `ffmpeg` | Implemented | `crates/ffmpeg` | D: amit a motor nem nyit | Adapter Registry | `cfa4.decode.ffmpeg` | `system_library` |
+| codec_decode | `gstreamer` | Implemented | `crates/gstreamer` | D/probe: amit a motor és az FFmpeg sem nyit | Adapter Registry | `cfa4.decode.gstreamer` | `system_library` |
+| codec_decode | `gstreamer-vulkan-video` | Planned | `crates/gstreamer` | D: Vulkan Video | Adapter Registry | `cfa4.decode.gstreamer-vulkan-video` | `system_library` |
+| codec_encode | `nvenc` | Implemented | `crates/platform/src/nvenc` | E: H.264, HEVC; NVIDIA | Adapter Registry | `cfa4.encode.nvenc` | `in_process` |
+| codec_encode | `vaapi` | Planned | `crates/platform/src/vaapi` | E: még nincs | Adapter Registry | `cfa4.encode.vaapi` | `in_process` |
+| codec_encode | `software` | Implemented | `crates/h264enc`, `prores`, `dnx`, `apv` | E: beépített kódolók | Adapter Registry | `cfa4.encode.software` | `in_process` |
+| codec_encode | `ffmpeg` | Planned | ADR 0005 | E: a route ma elutasítja | Adapter Registry | `cfa4.encode.ffmpeg` | `system_library` |
+| codec_encode | `ffmpeg-libvvenc` | Planned | ADR 0013 | E: VVC, restricted extras | Adapter Registry | `cfa4.encode.ffmpeg-libvvenc` | `system_library` |
+| codec_encode | `gstreamer-va` | Planned | `crates/gstreamer` | E: VA kódolók | Adapter Registry | `cfa4.encode.gstreamer-va` | `system_library` |
+| ai | `candle-cpu` | Implemented | `crates/speech`, `crates/tts` | A: Whisper (`AU-035`) és Kokoro (`AU-010`), candle CPU | `ai.runtime_provider` / `cfa4-ai-model-registry` | nem Adapter Registry bejegyzés | — |
+| ai | `openvino-npu` | Planned | `crates/platform` | A | `ai.runtime_provider` | nem Adapter Registry bejegyzés | — |
+| ai | `burn-cuda` | Planned | `crates/speech`, `crates/tts` | A | `ai.runtime_provider` | nem Adapter Registry bejegyzés | — |
+| ai | `burn-rocm` | Planned | `crates/speech`, `crates/tts` | A | `ai.runtime_provider` | nem Adapter Registry bejegyzés | — |
+| ai | `migraphx` | Planned | `CFA4-AI_modules` (külön tároló) | A | `ai.runtime_provider` / `cfa4-ai-model-registry` | csak olvasható `ai_worker` leíró, ha kell | `ai_worker` |
+| ai | `pytorch-rocm` | Planned | `CFA4-AI_modules` | A | `ai.runtime_provider` / `cfa4-ai-model-registry` | csak olvasható `ai_worker` leíró, ha kell | `ai_worker` |
+| ai | `burn-vulkan` | Planned | `crates/speech`, `crates/tts` | A | `ai.runtime_provider` | nem Adapter Registry bejegyzés | — |
+| compute | `cpu` | Implemented | `crates/engine`, `crates/audio-dsp` | C | Adapter Registry | `cfa4.compute.cpu` | `in_process` |
+| compute | `wgpu-compute` | Planned | `crates/gpu` | C | Adapter Registry | `cfa4.compute.wgpu` | `in_process` |
 
 Feladatsorok a szállított táblában: `ai.speech.whisper`, `qc.crosscheck` (csak `ffmpeg`), `video.decode.vvc` (`vvdec`, majd `ffmpeg`), `video.encode.vvc` (`ffmpeg-libvvenc`). A `media.fallback` feladat a motorban van (`FALLBACK_TASK`), a szállított `routing.toml`-ban nincs külön sor.
 
@@ -205,34 +209,34 @@ A `docs/architecture.md` §1 összefoglaló L0-sora rövidebb, mint a tényleges
 
 ### 2.1 `workers/`
 
-Mindhárom C++ worker. A CFA4-kód `GPL-3.0-or-later`. IPC: **egy parancs folyamatonként**, argv, **egyetlen JSON objektum a stdout-on**; hiba: `{"error":"..."}` és kilépési kód 2. Ez **nem** `cfa4-ai-protocol` v3: nincs handshake, heartbeat, cancel-üzenet, `shm` puffer, JSON-lines munkamenet. A `cfa4-ai-protocol` crate a `CFA4-editor` egyetlen `Cargo.toml`-jában sem függőség.
+Mindhárom C++ worker. A CFA4-kód `GPL-3.0-or-later`. IPC: **egy parancs folyamatonként**, argv, **egyetlen JSON objektum a stdout-on**; hiba: `{"error":"..."}` és kilépési kód 2. Ez **nem** `cfa4-ai-protocol`: nincs handshake, heartbeat, cancel-üzenet, `shm` puffer, JSON-lines munkamenet. A támogatott worker-protokoll tartomány **1–5**; a jelenlegi SDK-protokoll az **5**. A `cfa4-ai-protocol` crate a `CFA4-editor` egyetlen `Cargo.toml`-jában sem függőség.
 
-| Worker | Host crate | Indító | Külső könyvtár | Tervezett `adapter_id` | v3 állapot |
+| Worker | Host crate | Indító | Külső könyvtár | Tervezett `adapter_id` | Protokoll 1–5 |
 |---|---|---|---|---|---|
-| `workers/usd-probe` (`cfa4-usd-probe`) | `crates/usd-probe` | `cfa4-usd-probe-launch` | OpenUSD 26.11.1, TOST-1.0 | `cfa4.worker.usd-probe` | nem v3 |
-| `workers/usd-import` (`cfa4-usd-import`) | `crates/usd-import` | ugyanaz a probe-launcher | OpenUSD 26.11.1, TOST-1.0 | `cfa4.worker.usd-import` | nem v3 |
-| `workers/vdb` (`cfa4-vdb-worker`) | `crates/vdb` | `cfa4-vdb-launch` | rendszer OpenVDB | `cfa4.worker.vdb` | nem v3; a tile I/O `CFXTILE1` mellékfájl |
+| `workers/usd-probe` (`cfa4-usd-probe`) | `crates/usd-probe` | `cfa4-usd-probe-launch` | OpenUSD 26.11.1, TOST-1.0 | `cfa4.worker.usd-probe` | még nem beszéli |
+| `workers/usd-import` (`cfa4-usd-import`) | `crates/usd-import` | ugyanaz a probe-launcher | OpenUSD 26.11.1, TOST-1.0 | `cfa4.worker.usd-import` | még nem beszéli |
+| `workers/vdb` (`cfa4-vdb-worker`) | `crates/vdb` | `cfa4-vdb-launch` | rendszer OpenVDB | `cfa4.worker.vdb` | még nem beszéli; a tile I/O `CFXTILE1` mellékfájl |
 
 Pin: `packaging/usd-version.env` (commit `96c1989167d2aaab5bd34627f32a321a6b79866b`, forrás SHA-256 `6577d11b…`). A workerek opcionálisak, a cargo/CI nem fordítja őket.
 
 ### 2.2 További külön folyamatok
 
-| Végrehajtó | Útvonal | IPC | Tervezett `adapter_id` | v3 |
-|---|---|---|---|---|
-| VVdeC segéd | `packaging/vvc-decode/cfa4-vvc-decode.c` | frame protocol v1, hello `CFA4VVCD` | `cfa4.decode.vvdec` | nem |
-| AV2 segéd | `packaging/av2-decode/cfa4-av2-decode.c` | frame protocol v1, hello `CFA4AV2D` | `cfa4.decode.av2` | nem |
-| RAW adapter | `crates/rawadapter` | keretezett stdin/stdout, protokoll v1 | `cfa4.raw.adapter` | nem |
-| REDline | `crates/redline` | külső CLI, fájlok | `cfa4.raw.redline` | nem |
-| DCP-o-matic | `crates/dcpomatic` | argv, `/usr/lib/cfa4/dcpomatic/` | `cfa4.dcp.dcpomatic` | nem |
-| dcp_inspect | `crates/dcp-inspect` | külön Ruby folyamat, rögzített commit | `cfa4.dcp.inspect` | nem |
-| Stúdió-gazda | `apps/cfa4-studio-host` | JSON lines + `cfa4-io-core` gyűrű | `cfa4.studio.host` | nem |
-| Letöltő | `apps/cfa4-fetch` | egy JSON kérés, JSON lines esemény | `cfa4.fetch.downloader` | nem |
-| Media-ops | `crates/media-ops` | launcher + python3 skill | `cfa4.media-ops.ffmpeg-skill` | nem |
-| MI-szolgáltatás híd | `crates/engine/src/ai_runtime.rs` | loopback HTTP + token; a bináris a `CFA4-AI_modules`-ban van | `cfa4.ai.runtime` | a híd nem v3 worker |
+| Végrehajtó | Útvonal | IPC | Nyilvántartás | Tervezett azonosító | Protokoll 1–5 |
+|---|---|---|---|---|---|
+| VVdeC segéd | `packaging/vvc-decode/cfa4-vvc-decode.c` | frame protocol v1, hello `CFA4VVCD` | Adapter Registry | `cfa4.decode.vvdec` | nem |
+| AV2 segéd | `packaging/av2-decode/cfa4-av2-decode.c` | frame protocol v1, hello `CFA4AV2D` | Adapter Registry | `cfa4.decode.av2` | nem |
+| RAW adapter | `crates/rawadapter` | keretezett stdin/stdout, protokoll v1 | Adapter Registry | `cfa4.raw.adapter` | nem |
+| REDline | `crates/redline` | külső CLI, fájlok | Adapter Registry | `cfa4.raw.redline` | nem |
+| DCP-o-matic | `crates/dcpomatic` | argv, `/usr/lib/cfa4/dcpomatic/` | Adapter Registry | `cfa4.dcp.dcpomatic` | nem |
+| dcp_inspect | `crates/dcp-inspect` | külön Ruby folyamat, rögzített commit | Adapter Registry | `cfa4.dcp.inspect` | nem |
+| Stúdió-gazda | `apps/cfa4-studio-host` | JSON lines + `cfa4-io-core` gyűrű | Adapter Registry | `cfa4.studio.host` | nem |
+| Letöltő | `apps/cfa4-fetch` | egy JSON kérés, JSON lines esemény | Adapter Registry | `cfa4.fetch.downloader` | nem |
+| Media-ops | `crates/media-ops` | launcher + python3 skill | Adapter Registry | `cfa4.media-ops.ffmpeg-skill` | nem |
+| MI-szolgáltatás híd | `crates/engine/src/ai_runtime.rs` | loopback HTTP + token; a bináris a `CFA4-AI_modules`-ban van | `ai.runtime_provider` / `cfa4-ai-model-registry` | nem Adapter Registry bejegyzés | a híd nem worker-protokoll |
 
-Nincs a lemezen: `crates/adapters`, `cfa4-io-host` / DeckLink host, `cfa4-media-host`. A `crates/sandbox` `ProcessKind::MediaHost` profilja elő van készítve.
+A `crates/adapters` a leltár után a `main`-re került. Nincs a lemezen: `cfa4-io-host` / DeckLink host. A `cfa4-media-host` a B4 csomagban készült el; a `crates/sandbox` `ProcessKind::MediaHost` profilja él.
 
-`cfa4-ai-protocol` v3 megfelelés ebben a tárolóban: **egyetlen worker sem beszéli**. A protokoll a `CFA4-sdk` tárolóé; az editor csak tervekben hivatkozik rá.
+`cfa4-ai-protocol` megfelelés ebben a tárolóban: **egyetlen worker sem beszéli** a 1–5 tartományt. A jelenlegi SDK-protokoll az 5. A protokoll a `CFA4-sdk` tárolóé.
 
 ---
 
@@ -254,7 +258,7 @@ Minden alábbi útvonal a `main` fájlrendszerén megvan.
 | `crates/store` | `cfa4-store` | L5 | `Store::connect`, `tasks`, `mi_*`, outbox; PostgreSQL kliens |
 | `crates/engine/src/ai_runtime.rs` | `cfa4-engine` | L4 | `aiRuntime.status` / `start` / `stop`; `confirmExpert`; `CFA4_AI_SERVICE` |
 
-`crates/adapters`: **nincs**. A registry bekötése AR-1…AR-5.
+`crates/adapters`: **van** (`cfa4-adapters`, L1) az AR-1/AR-2 alapcsomaggal. A route-, store- és Qt-bekötés AR-3…AR-5. Az AI-runtime-ok továbbra sem ennek a crate-nek a nyilvántartása.
 
 ---
 
@@ -326,7 +330,7 @@ Külső Rust-függőség: a `Cargo.lock` 1037 csomagot tartalmaz. A `deny.toml` 
 Két `pending_review` sor van. Ezek nem STOP-ok a belső kódkapun, mert a licenc megnevezett és a GPL-3 irányában összeférő, a hiány a bizonyíték pontossága:
 
 1. **OpenVDB SPDX a worker README-ben** Apache-2.0, miközben a 26.04-es csomag a DNEG-jegyzet szerint 10.0.1 / MPL-2.0. Teendő AR-1 előtt: a tényleges csomag `copyright` fájljának rögzítése a mátrixban. MPL-2.0 dinamikus, kódátvétel nélküli használata a licensing szabály szerint megengedett.
-2. **Kokoro-82M súlylicenc** a modellkártya Apache-2.0 állításán áll, LICENSE fájl nélkül. A súly nincs a repóban és a csomagban; a letöltés licenc-elfogadáshoz kötött. A registry `Enabled` állapota előtt a súlylicenc bizonyítékát rögzíteni kell.
+2. **Kokoro-82M súlylicenc** a modellkártya Apache-2.0 állításán áll, LICENSE fájl nélkül. A súly nincs a repóban és a csomagban. A felhasználó által letöltött modellsúly ismeretlen licence **figyelmeztetés és egyszeri emberi elfogadás**, nem Adapter Registry `Enabled`-kapu és nem `BlockedByLicense`. A kód- és függőséglicenc továbbra is kizáró.
 
 Ha a tulajdonos a F0 kaput a szó szerinti „tisztázatlan licenc = STOP” olvasattal kéri, ez a két sor `BLOCKED`. A belső CFA4-kód, a workerek CFA4-oldala és a szállított külső programok licence ismert.
 
@@ -342,14 +346,15 @@ Indoklás:
 - A workspace licence `GPL-3.0-or-later`; összetett SPDX csak GPL-3-kompatibilis portlicenccel áll.
 - Nincs becsomagolt modellsúly.
 - Unsloth nincs a fában; OxiMedia nem render-backend.
-- A `cfa4-ai-protocol` v3 hiánya a meglévő workereken **szerződésbeli rés**, nem licenc-STOP. Az AR-4 dolga.
+- A `cfa4-ai-protocol` 1–5 (jelenlegi SDK: 5) hiánya a meglévő workereken **szerződésbeli rés**, nem licenc-STOP. Az AR-4 dolga.
+- Az AI-backendek nem Adapter Registry igazságforrások; a render- és médiabackendek igen.
 - A két `pending_review` sor a 6. fejezetben van; egyik sem GPL-3-inkompatibilis és egyik sem ismeretlen eredetű.
 
 **FAIL** akkor lenne, ha a leltár hiányos vagy a kapu bizonyíték nélkül készülne. A leltár a `main` olvasásán alapul.
 
 **BLOCKED** akkor lenne, ha belső komponens licence tisztázatlan vagy inkompatibilis lenne. Ilyen tétel nincs.
 
-Következő lépés a terv szerint: AR-1 (`cfa4.adapter/v1`, `crates/adapters`), külön tulajdonosi fázisengedéllyel. Ez a dokumentum nem implementáció.
+Az AR-1/AR-2 alapcsomag beolvadt. A 2026-12-27-i igazítás a jóváhagyott 1.3 / 1.1 tervekhez a nyilvántartási határt, a worker-protokoll 1–5 tartományt és a modellsúly-licenc külön kezelését rögzíti. Ez a dokumentum leltár, nem új tervfájl.
 
 ---
 

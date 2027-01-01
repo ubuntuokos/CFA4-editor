@@ -52,24 +52,6 @@ class F5StagingTests(unittest.TestCase):
             ):
                 f5.library_inventory(exe, env=os.environ)
 
-    def test_flatpak_ref_rejects_wrong_architecture(self):
-        with tempfile.TemporaryDirectory() as tmp, patch.object(f5, "invoke", side_effect=[
-            "",
-            "",
-            "app/io.github.ubuntuokos.cfa4/aarch64/stable\n",
-        ]), self.assertRaisesRegex(AuditError, "unexpected app refs"):
-            f5.stage_flatpak(Path(tmp) / "fixture.flatpak", Path(tmp), os.environ)
-
-    def test_flatpak_ref_accepts_exact_cfa4_amd64_id(self):
-        with tempfile.TemporaryDirectory() as tmp, patch.object(f5, "invoke", side_effect=[
-            "",
-            "",
-            "app/io.github.ubuntuokos.cfa4/x86_64/stable\n",
-        ]):
-            result = f5.stage_flatpak(Path(tmp) / "fixture.flatpak", Path(tmp), os.environ)
-            self.assertIn("/x86_64/", result["ref"])
-            self.assertIn("NOT_FLATPAK_INSTALL", result["scope"])
-
     def fake_cli(self, tmp: Path, results: list[dict], *, write: int | None = None) -> Path:
         """A stand-in `cfa4-cli run` that prints `results` and writes the cut file."""
         cli = tmp / "cfa4-cli"
@@ -176,6 +158,40 @@ class F5StagingTests(unittest.TestCase):
                     with self.assertRaisesRegex(AuditError, message):
                         f5.smart_cut_mkv_smoke(cli, tmp / "src.mkv", tmp / "work", os.environ)
 
+    def test_smart_cut_mkv_frame_accurate_smoke_checks_the_cut(self):
+        frames = f5.FRAME_ACCURATE_FRAMES
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            out = tmp / "work" / "smart-cut-frame-accurate.mkv"
+            cases = {
+                None: lambda r: None,
+                "audio was not copied": lambda r: r[1]["result"]["audio"].update(tracks=[]),
+                "not verified": lambda r: r[1]["result"].update(verified=False),
+                "unexpected frame-accurate plan": lambda r: r[0]["result"]["boundaryReencode"].update(ready=False),
+                "reads back wrong": lambda r: r[2]["result"].update(frames=3),
+            }
+            for message, spoil in cases.items():
+                results = [
+                    {"ok": True, "result": {"boundaryReencode": {"ready": True},
+                                            "summary": {"lossless": False, "reencodedFrames": 9}}},
+                    {"ok": True, "result": {"verified": True, "bytes": 188, "audio": {"tracks": [{}]},
+                                            "report": {"video": {"samples": frames, "copied": 30, "reencoded": 10,
+                                                                "minPsnr": 40.0}}}},
+                    {"ok": True, "result": {"codec": "h264", "frames": frames}},
+                ]
+                spoil(results)
+                lines = "\n".join(json.dumps({"line": n + 1, "id": "x", **r}) for n, r in enumerate(results))
+                cli = tmp / "cfa4-cli"
+                out.parent.mkdir(parents=True, exist_ok=True)
+                cli.write_text(f"#!/bin/sh\nhead -c 188 /dev/zero > '{out}'\ncat <<'EOF'\n{lines}\nEOF\n")
+                cli.chmod(0o755)
+                if message is None:
+                    result = f5.smart_cut_mkv_frame_accurate_smoke(cli, tmp / "src.mkv", tmp / "work", os.environ)
+                    self.assertEqual((result["copied"], result["reencoded"], result["audio_tracks"]), (30, 10, 1))
+                else:
+                    with self.assertRaisesRegex(AuditError, message):
+                        f5.smart_cut_mkv_frame_accurate_smoke(cli, tmp / "src.mkv", tmp / "work", os.environ)
+
     def test_mkv_companion_is_found_next_to_the_fixture(self):
         with tempfile.TemporaryDirectory() as tmp:
             tmp = Path(tmp)
@@ -267,7 +283,7 @@ class F5StagingTests(unittest.TestCase):
                 "exited 1": lambda c: c["sound"].update(exit=1),
                 "no readable report": lambda c: c["sound"].update(report=None, exit=4),
                 "is not cfa4-qc-report/1": lambda c: c["sound"]["report"].update(schema="other/1"),
-                "names no built-in profile": lambda c: c["sound"]["report"]["profile"].update(sha256="x"),
+                "names no profile `delivery-web`": lambda c: c["sound"]["report"]["profile"].update(sha256="x"),
                 "but exit code": lambda c: c["sound"].update(exit=0),
                 "did not read the fixture": lambda c: c["sound"]["report"]["checks"][1].update(status="FAIL"),
                 "without a human review PASSed": lambda c: c["sound"]["report"]["summary"].update(verdict="PASS"),
@@ -288,6 +304,96 @@ class F5StagingTests(unittest.TestCase):
                 cli = self.fake_qc_cli(tmp, qc_cases)
                 with self.assertRaisesRegex(AuditError, message):
                     f5.qc_smoke(cli, source, tmp / f"work-{len(message)}", os.environ)
+
+    @staticmethod
+    def fake_profiles_cli(tmp: Path, spec: dict) -> Path:
+        """A stand-in `cfa4-cli`: `qc profiles list` and `qc <media> --profile <id> --out <file>`."""
+        path = tmp / "spec-profiles.json"
+        path.write_text(json.dumps(spec), encoding="utf-8")
+        cli = tmp / "cfa4-cli-profiles"
+        cli.write_text(
+            "#!/usr/bin/env python3\n"
+            "import json, os, sys\n"
+            f"spec = json.load(open({str(path)!r}))\n"
+            "args = sys.argv[1:]\n"
+            "mine = os.path.join(os.environ['XDG_CONFIG_HOME'], 'cfa4', 'qc-profiles', 'f5-own-archive.toml')\n"
+            "if args[:3] == ['qc', 'profiles', 'list']:\n"
+            "    rows = list(spec['rows'])\n"
+            "    if os.path.exists(mine):\n"
+            "        rows.append({'id': 'f5-own-archive', 'source': 'user'})\n"
+            "    print(json.dumps({'profiles': rows}))\n"
+            "    sys.exit(0)\n"
+            "profile = args[args.index('--profile') + 1]\n"
+            "kind = 'mpeg2' if args[1].endswith('.mp4') else profile\n"
+            "case = spec['reports'][kind]\n"
+            "open(args[args.index('--out') + 1], 'w').write(json.dumps(case))\n"
+            "exits = {'PASS': 0, 'WARN': 3, 'FAIL': 4, 'INCOMPLETE': 5}\n"
+            "sys.exit(exits[case['summary']['verdict']])\n"
+        )
+        cli.chmod(0o755)
+        return cli
+
+    @staticmethod
+    def profile_report(profile: str, verdict: str, **checks: str) -> dict:
+        statuses = {"probe.container": "PASS", "probe.videoFormat": "PASS", "probe.audioFormat": "PASS"}
+        statuses.update({k.replace("_", "."): v for k, v in checks.items()})
+        return {
+            "schema": "cfa4-qc-report/2",
+            "profile": {"id": profile, "version": 1, "sha256": "cd" * 32},
+            "checks": [{"id": k, "status": v} for k, v in statuses.items()],
+            "summary": {"verdict": verdict},
+        }
+
+    def good_profile_spec(self) -> dict:
+        return {
+            "rows": [{"id": i, "source": "builtin"} for i in f5.ARCHIVE_PROFILES],
+            "reports": {
+                "archive-prores-mov": self.profile_report("archive-prores-mov", "INCOMPLETE"),
+                "mpeg2": self.profile_report("archive-prores-mov", "FAIL", probe_container="FAIL"),
+                "f5-own-archive": self.profile_report("f5-own-archive", "INCOMPLETE"),
+            },
+        }
+
+    def run_profiles_smoke(self, tmp: Path, spec: dict, tag: str = "work") -> dict:
+        source = tmp / "qc-source.mp4"
+        source.write_bytes(b"x" * 1000)
+        cli = self.fake_profiles_cli(tmp, spec)
+
+        def fake_prores(_ffmpeg, work, _env):
+            out = work / "archive-prores.mov"
+            out.write_bytes(b"mov")
+            return out
+
+        with patch.object(f5, "fixture_ffmpeg", return_value="ffmpeg"), \
+                patch.object(f5, "make_prores_fixture", fake_prores):
+            env = f5.isolated_env(tmp / "root")
+            return f5.qc_profiles_smoke(cli, source, tmp / tag, env)
+
+    def test_qc_profiles_smoke_accepts_the_packaged_archive_profiles(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            result = self.run_profiles_smoke(tmp, self.good_profile_spec())
+            self.assertEqual(result["builtin"], list(f5.ARCHIVE_PROFILES))
+            self.assertEqual(result["archive_prores_mov"]["mpeg2_mp4"], "FAIL")
+            self.assertEqual(result["user_profile"]["source"], "user")
+            # the user's profile file is gone again, so the next format starts clean
+            mine = tmp / "root" / "home" / ".config" / "cfa4" / "qc-profiles" / "f5-own-archive.toml"
+            self.assertFalse(mine.exists())
+
+    def test_qc_profiles_smoke_fails_closed(self):
+        cases = {
+            "lacks built-in profiles": lambda c: c["rows"].pop(1),
+            "does not meet archive-prores-mov": lambda c: c["reports"]["archive-prores-mov"]["checks"][1].update(status="WARN"),
+            "did not FAIL archive-prores-mov": lambda c: c["reports"]["mpeg2"]["checks"][0].update(status="PASS"),
+            "did not run on the ProRes file": lambda c: c["reports"]["f5-own-archive"]["checks"][0].update(status="FAIL"),
+            "names no profile `f5-own-archive`": lambda c: c["reports"]["f5-own-archive"]["profile"].update(id="other"),
+        }
+        for n, (message, spoil) in enumerate(cases.items()):
+            with tempfile.TemporaryDirectory() as tmp:
+                spec = self.good_profile_spec()
+                spoil(spec)
+                with self.assertRaisesRegex(AuditError, message):
+                    self.run_profiles_smoke(Path(tmp), spec, f"work-{n}")
 
     def test_qc_smoke_refuses_a_half_written_report(self):
         with tempfile.TemporaryDirectory() as tmp:

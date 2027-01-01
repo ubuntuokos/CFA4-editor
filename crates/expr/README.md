@@ -15,11 +15,11 @@ properties only through the `Host` trait.
   walks its elements (spread, `for…of`, `join`, `fill`, `map`, `sort`, `Array.from`, `apply`,
   `JSON.stringify`, …) with a `RangeError`; the length itself can still be read. Memory and wall-clock
   limits for a hostile project still belong to a confined worker (`cfa4-sandbox`, CFA4-SECURITY-001);
-  until then a host should not evaluate expressions from untrusted projects in the editor process.
+  the confined worker is the crate [`cfa4-expr-host`](../expr-host) (`cfa4-expr-worker`, separate process, Landlock and seccomp, `prlimit` address-space limit, timeout): a host should not evaluate expressions from untrusted projects in the editor process.
 - **Not here yet**: the layer, comp and effect object model of After Effects, text and path values,
   and the `VfxGraph` binding (VFX-2); those need the `VfxGraph` edit model, which does not exist yet.
 
 Origin: ported from the EC-donor (#11) expression crate, MIT OR Apache-2.0 (`LICENSE-MIT`,
 `LICENSE-APACHE`; register row in [`docs/licensing.md`](../../docs/licensing.md) §5). Audit and
-decision: [`CFA4-VFX-001-VFX-4-EXPRESSION-CORE-AUDIT.md`](../../docs/plans/CFA4-VFX-001-VFX-4-EXPRESSION-CORE-AUDIT.md).
+decision: [`CFA4-VFX-001-VFX-4-EXPRESSION-CORE-AUDIT.md`](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/CFA4-VFX-001-VFX-4-EXPRESSION-CORE-AUDIT.md).
 Dependency: `boa_engine` 0.22 (`Unlicense OR MIT`).

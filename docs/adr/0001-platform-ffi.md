@@ -192,7 +192,7 @@ introduced it.
 
 The first binding under the 2026-11-07 addendum: `crates/obs` (`cfa4-obs`, L5) binds libobs 33.0.1,
 the OBS Studio core (C, GPL-2.0-or-later), for the live studio
-([CFA4-LIVE-STUDIO-001](../plans/CFA4-LIVE-STUDIO-001.md) S0). It follows the containment rules
+([CFA4-LIVE-STUDIO-001](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/CFA4-LIVE-STUDIO-001.md) S0). It follows the containment rules
 above: `unsafe_code = "deny"` with `#[allow(unsafe_code)]` only on `libobs::sys`, a `// SAFETY:`
 comment on every block, a safe `Result` API behind the `StudioBackend` trait, the declarations
 (`libobs::ffi`) checked against the installed headers by `ffi::abi_tests`, and the raw-video
@@ -203,3 +203,17 @@ loaded at run time from the pinned CFA4 build, never the system's. Two choices o
   and restarts it after a crash, so a libobs fault is a status change, not a CFA4 crash.
 - **Rust fallback:** the pure-Rust software backend behind the same trait; `auto` uses it when
   libobs cannot start, and later phases replace libobs with Rust part by part (plan S12+).
+
+## Addendum (2026-12-30): CLAP plugin loading (`cfa4-plugin-host`, owner decision)
+
+Playing a CLAP instrument means loading its library, which is `unsafe`
+([CFA4-AUDIO-LAYER-MASTER-PLAN-001](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-AUDIO-LAYER-MASTER-PLAN-001.md)
+chapter 16, decision T2). `unsafe` is allowed in `apps/cfa4-plugin-host/src/plugin.rs` only (and in
+the exported entry of its test plugin), under the containment rules above. The plugin never runs in
+the engine or the GUI: one `cfa4-plugin-host` process per render, confined with the `pluginHost`
+sandbox profile before the library is loaded, with time, memory and output limits. A crash, hang or
+flood is an error of that render; the built-in synth and the SF2/SFZ sampler remain.
+
+LV2 (step H2, same decision T2 and T4): the host links the system `liblilv` through `livi`
+(MIT). Its `unsafe` calls (instantiate, run) are in `apps/cfa4-plugin-host/src/lv2.rs` only, under the
+same containment.

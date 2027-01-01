@@ -62,7 +62,10 @@ fn max_diff(a: &Image, b: &Image) -> f32 {
 
 /// The ids this milestone added or rebuilt.
 const NEW_IDS: &[&str] = &[
+    "fill",
     "lighting_effects",
+    "bilateral_blur",
+    "minimax",
     "duotone",
     "gradient_map",
     "night_vision",
@@ -233,6 +236,23 @@ fn every_effect_is_finite_in_range_and_deterministic() {
             }
         }
     }
+}
+
+#[test]
+fn fill_replaces_colour_and_keeps_alpha() {
+    let img = picture(32, 24);
+    let mut e = inst("fill");
+    set(&mut e, "color", ParamValue::Color([0.0, 1.0, 0.0, 1.0]));
+    let full = run("fill", &e, &img, &cx());
+    for (o, s) in full.px.as_chunks::<4>().0.iter().zip(img.px.as_chunks::<4>().0) {
+        assert_eq!(o[3], s[3], "alpha changed");
+        assert!(o[0].abs() < 1e-4 && o[2].abs() < 1e-4 && (o[1] - o[3]).abs() < 1e-4, "{o:?}");
+    }
+    setf(&mut e, "opacity", 0.0);
+    assert_eq!(run("fill", &e, &img, &cx()).px, img.px);
+    set(&mut e, "color", ParamValue::Color([f32::NAN, 2.0, -1.0, f32::INFINITY]));
+    setf(&mut e, "opacity", f64::NAN);
+    assert!(run("fill", &e, &img, &cx()).px.iter().all(|v| v.is_finite()));
 }
 
 #[test]
@@ -1225,6 +1245,55 @@ fn rack_focus_moves_the_sharp_area_from_a_to_b() {
     }
 }
 
+/// Bokeh Blur gathers through a kernel of whole-pixel weights (`bokeh_kernel`). It must give what
+/// the mean of the bilinear taps it replaced gave (that gather, kept here), at the image's edges
+/// too, for every shape, rotation and radius, and radii larger than the image (3e9: offsets past
+/// `i32`, which the kernel keeps within its reach).
+#[test]
+fn bokeh_kernel_matches_the_bilinear_taps() {
+    use super::blur::{KERNEL_REACH, bokeh_kernel};
+    let img = picture(37, 23);
+    for (sides, rot, rr, rings) in
+        [(0u32, 0.0f32, 0.7f32, 1u32), (6, 0.35, 10.0, 10), (3, -1.3, 4.5, 5), (5, 7.0, 6.2, 7), (8, 2.0, 12.0, 12), (4, 0.0, 60.0, 12), (6, 0.3, 3e9, 12)]
+    {
+        let mut taps: Vec<(f32, f32)> = vec![(0.0, 0.0)];
+        for ring in 1..=rings as usize {
+            let rad = rr * ring as f32 / rings as f32;
+            let n = (ring * 8).max(6);
+            for i in 0..n {
+                let th = std::f32::consts::TAU * (i as f32 + 0.5 * (ring % 2) as f32) / n as f32;
+                let pr = rad * blur::poly_radius(sides, th, rot);
+                taps.push((th.cos() * pr, th.sin() * pr));
+            }
+        }
+        let kernel = bokeh_kernel(sides, rot, rr, rings);
+        assert!(kernel.len() <= taps.len() * 4);
+        assert!(kernel.iter().all(|c| c.0.abs() <= KERNEL_REACH && c.1.abs() <= KERNEL_REACH), "offsets past the reach");
+        assert!(close(kernel.iter().map(|c| c.2).sum::<f32>(), 1.0, 1e-5));
+        let mut worst = 0f32;
+        for y in 0..img.h {
+            for x in 0..img.w {
+                let mut want = [0f32; 4];
+                for &(dx, dy) in &taps {
+                    let p = img.sample_bilinear_clamped(x as f32 + 0.5 + dx, y as f32 + 0.5 + dy);
+                    for k in 0..4 {
+                        want[k] += p[k] / taps.len() as f32;
+                    }
+                }
+                let mut got = [0f32; 4];
+                for &(dx, dy, wt) in &kernel {
+                    let p = img.get_clamped(x as isize + dx as isize, y as isize + dy as isize);
+                    for k in 0..4 {
+                        got[k] += p[k] * wt;
+                    }
+                }
+                worst = (0..4).map(|k| (want[k] - got[k]).abs()).fold(worst, f32::max);
+            }
+        }
+        assert!(worst < 2e-5, "{sides} sides, {rot} rad, radius {rr}: off by {worst}");
+    }
+}
+
 #[test]
 fn echo_combines_operators() {
     let a = Image::filled(1, 1, [0.2, 0.4, 0.1, 1.0]);
@@ -1352,6 +1421,26 @@ fn posterize_time_and_echo_read_other_frames() {
 }
 
 #[test]
+fn particle_trails_and_a_missing_sprite_source() {
+    let img = solid(64, 48, [0.0, 0.0, 0.0]);
+    let mut e = inst("particles");
+    set(&mut e, "emitter", ParamValue::Vec2(cfa4_geom::Vec2::new(32.0, 40.0)));
+    setf(&mut e, "gravity", 0.0);
+    setf(&mut e, "speed", 20.0);
+    let at = |e: &EffectInstance| run("particles", e, &img, &FxCtx { seconds: 1.0, ..cx() });
+    let lit = |i: &Image| i.px.chunks(4).filter(|p| p[0] > 0.01).count();
+    let plain = at(&e);
+    setf(&mut e, "trail", 0.5);
+    let tail = at(&e);
+    assert!(lit(&tail) > lit(&plain), "a trail lights more pixels: {} and {}", lit(&tail), lit(&plain));
+    assert_eq!(max_diff(&tail, &at(&e)), 0.0);
+    // a sprite source that cannot be read is shown in magenta, never silently replaced by dots
+    set(&mut e, "sprite_source", ParamValue::Choice(2));
+    let marked = at(&e);
+    assert!(marked.px.chunks(4).any(|p| p[0] > 0.5 && p[1] < 0.01 && p[2] > 0.5));
+}
+
+#[test]
 fn particles_are_a_pure_function_of_time() {
     let img = solid(64, 48, [0.0, 0.0, 0.0]);
     let mut e = inst("particles");
@@ -1437,7 +1526,23 @@ fn particles_survive_hostile_values() {
     let img = picture(16, 12);
     let mut e = inst("particles");
     for v in [f64::NAN, f64::INFINITY, f64::NEG_INFINITY, -1e9, 1e9] {
-        for k in ["rate", "life", "direction", "spread", "speed", "speed_random", "gravity", "wind", "size", "size_end", "seed"] {
+        for k in [
+            "rate",
+            "life",
+            "direction",
+            "spread",
+            "speed",
+            "speed_random",
+            "gravity",
+            "wind",
+            "drag",
+            "floor_height",
+            "bounce",
+            "friction",
+            "size",
+            "size_end",
+            "seed",
+        ] {
             setf(&mut e, k, v);
         }
         set(&mut e, "emitter", ParamValue::Vec2(cfa4_geom::Vec2::new(v, v)));
@@ -2799,4 +2904,230 @@ fn lengths_past_the_picture_keep_their_fade_and_weighting() {
     assert!(shadow_320 < shadow_far, "the fade still follows the requested length: {shadow_320} vs {shadow_far}");
     let (glint_32, glint_320) = (total(&render("glint", 32.0)), total(&render("glint", 320.0)));
     assert!((glint_32 - glint_320).abs() > 0.01 * glint_32.abs(), "glint weighting follows the requested length: {glint_32} vs {glint_320}");
+}
+
+#[test]
+fn camera_3d_method_stabilises_or_falls_back_and_never_breaks_the_other_methods() {
+    let (raw, sub) = stabilise_frames(3, parallax_shaky, 0x5B10);
+    let (_, cam) = stabilise_frames(4, parallax_shaky, 0x5B10);
+    eprintln!("3-D camera test: raw {raw}, subspace {sub}, 3-D camera {cam}, fallback {:?}", camera_fallback());
+    assert!(cam.is_finite() && cam < raw * 0.5, "3-D camera {cam} vs raw {raw}");
+    // the Field of View is read by the 3-D method only: the others render the same for any value
+    let (w, h) = (96, 64);
+    let env = ClipEnv { w, h, fps: 24.0, secs: 1.0, now: 0.5, key: 0x5B11, seq: (w as u32, h as u32), pic: parallax_shaky };
+    for method in [1u32, 2, 3] {
+        let mut e = inst("warp_stabilizer");
+        set(&mut e, "method", ParamValue::Choice(method));
+        let render = |e: &EffectInstance| {
+            clear_stabilizer_cache();
+            let mut st = env.render(0.5, 1.0);
+            crate::effects::apply(&mut st, e, &FxCtx { seconds: 0.5, env: Some(&env), ..cx() });
+            st
+        };
+        let a = render(&e);
+        setf(&mut e, "fov", 120.0);
+        assert_eq!(a.px, render(&e).px, "method {method} ignores Field of View");
+    }
+}
+
+#[test]
+fn camera_3d_method_falls_back_on_a_steady_clip_and_keeps_it_still() {
+    fn steady(x: f64, y: f64, _t: f64) -> [f32; 3] {
+        texture(x, y)
+    }
+    let (w, h) = (192, 128);
+    let env = ClipEnv { w, h, fps: 24.0, secs: 1.0, now: 0.5, key: 0x5B12, seq: (w as u32, h as u32), pic: steady };
+    let mut e = inst("warp_stabilizer");
+    set(&mut e, "method", ParamValue::Choice(4));
+    set(&mut e, "framing", ParamValue::Choice(0));
+    clear_stabilizer_cache();
+    let raw = env.render(0.5, 1.0);
+    let mut st = raw.clone();
+    crate::effects::apply(&mut st, &e, &FxCtx { seconds: 0.5, env: Some(&env), ..cx() });
+    let worst = (8..h - 8).flat_map(|y| (8..w - 8).map(move |x| (x, y))).map(|(x, y)| (raw.get(x, y)[0] - st.get(x, y)[0]).abs()).fold(0.0f32, f32::max);
+    assert!(worst < 0.02, "a steady shot moved by {worst}");
+    assert!(camera_fallback().is_some(), "no parallax: the Subspace Warp's smoothing is used");
+    assert!(st.px.iter().all(|v| v.is_finite()));
+}
+
+#[test]
+fn camera_path_file_round_trips_and_refuses_anything_else() {
+    use crate::camera_path::{CameraPath, Step};
+    let id = [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]];
+    let p = CameraPath {
+        rotations: vec![id; 3],
+        centers: vec![[0.0; 3], [0.1, 0.0, 0.2], [0.2, 0.1, 0.4]],
+        steps: vec![Step { ok: true, low_parallax: false, inliers: 40, scale: 1.0 }, Step { ok: false, low_parallax: true, inliers: 3, scale: 0.5 }],
+    };
+    let key = 0xABCDu64;
+    let b = subspace_warp::encode_camera(key, &p);
+    let back = subspace_warp::decode_camera(key, &b).expect("round trip");
+    assert_eq!((back.rotations, back.centers, back.steps), (p.rotations.clone(), p.centers.clone(), p.steps.clone()));
+    assert!(subspace_warp::decode_camera(key + 1, &b).is_none(), "another key");
+    for cut in [0, 7, 8, 15, 20, b.len() - 1] {
+        assert!(subspace_warp::decode_camera(key, &b[..cut]).is_none(), "truncated at {cut}");
+    }
+    let mut long = b.clone();
+    long.push(0);
+    assert!(subspace_warp::decode_camera(key, &long).is_none(), "trailing bytes");
+    let mut nan = b.clone();
+    nan[20..28].copy_from_slice(&f64::NAN.to_le_bytes());
+    assert!(subspace_warp::decode_camera(key, &nan).is_none(), "non-finite number");
+    let mut huge = b.clone();
+    huge[16..20].copy_from_slice(&u32::MAX.to_le_bytes());
+    assert!(subspace_warp::decode_camera(key, &huge).is_none(), "absurd frame count");
+    let mut flag = b;
+    let last_flags = flag.len() - 14;
+    flag[last_flags] = 7;
+    assert!(subspace_warp::decode_camera(key, &flag).is_none(), "bad flag byte");
+}
+
+/// A camera that shakes sideways in front of two walls at different depths (the near one moves
+/// three times as far as the far one): a scene a single homography cannot follow, with a real
+/// translation parallax for the 3-D path.
+fn two_walls_shaky(x: f64, y: f64, t: f64) -> [f32; 3] {
+    let f = (t * 24.0).round() as i64;
+    let r = |i: i64| hash01(f, i, 0, 9) as f64 - 0.5;
+    if x < 96.0 { texture(x + r(0) * 18.0, y + r(1) * 18.0) } else { texture(x + r(0) * 6.0 + 400.0, y + r(1) * 6.0 + 400.0) }
+}
+
+#[test]
+fn camera_3d_method_uses_the_3d_path_on_a_clip_with_translation_parallax() {
+    let (raw, sub) = stabilise_frames(3, two_walls_shaky, 0x5B20);
+    let (_, cam) = stabilise_frames(4, two_walls_shaky, 0x5B20);
+    // measured: raw 0.147, subspace 0.067, 3-D camera 0.109. On this rendered clip the 3-D path is
+    // used (no fallback) and still stabilises, but does not beat the Subspace Warp: the seam between
+    // the walls is fixed on screen, which no camera model explains. The pair-level gain is in
+    // `camera_warp`'s tests; real footage is an R1.15 row.
+    assert!(camera_fallback().is_none(), "the 3-D path is used");
+    assert!(cam < raw * 0.85, "3-D camera {cam} vs raw {raw} (subspace {sub})");
+}
+
+#[test]
+fn camera_path_is_stored_once_reused_and_healed_when_the_file_is_damaged() {
+    let (w, h) = (192, 128);
+    let env = ClipEnv { w, h, fps: 24.0, secs: 1.0, now: 0.25, key: 0x5B30, seq: (w as u32, h as u32), pic: two_walls_shaky };
+    let dir = Scratch::new("camera");
+    clear_stabilizer_cache();
+    let (tr, _) = subspace_warp::trajectories_in(&env, 0.25, false, Some(&dir.0)).expect("trajectories");
+    let cam = |d: Option<&std::path::Path>| subspace_warp::camera_path_in(&env, &tr, 50.0, false, false, d).expect("camera path");
+    let first = cam(Some(&dir.0));
+    let camera_files =
+        || dir.files().into_iter().filter(|f| f.file_name().is_some_and(|n| n.to_string_lossy().starts_with("stabilizer-camera-"))).collect::<Vec<_>>();
+    assert_eq!(camera_files().len(), 1, "one camera file: {:?}", dir.files());
+    // a fresh run reads the stored path back exactly; another field of view is another file
+    clear_stabilizer_cache();
+    let again = cam(Some(&dir.0));
+    assert_eq!((&again.rotations, &again.centers, &again.steps), (&first.rotations, &first.centers, &first.steps));
+    let other = subspace_warp::camera_path_in(&env, &tr, 70.0, false, false, Some(&dir.0)).expect("another field of view");
+    assert_eq!(other.rotations.len(), first.rotations.len());
+    assert_eq!(camera_files().len(), 2);
+    // a damaged file is re-estimated and healed
+    let file = camera_files().remove(0);
+    let good = std::fs::read(&file).unwrap();
+    std::fs::write(&file, &good[..good.len() - 3]).unwrap();
+    clear_stabilizer_cache();
+    let healed = cam(Some(&dir.0)).clone();
+    assert_eq!(healed.rotations.len(), first.rotations.len());
+    assert!(std::fs::read(&file).unwrap().len() >= good.len() - 3);
+    // without a folder nothing is written
+    clear_stabilizer_cache();
+    let none = Scratch::new("camera-none");
+    let _ = cam(None);
+    assert!(none.files().is_empty());
+}
+
+#[test]
+fn camera_3d_plan_time_is_measured_on_a_300_frame_clip() {
+    let (w, h) = (192, 128);
+    let env = ClipEnv { w, h, fps: 24.0, secs: 12.0, now: 6.0, key: 0x5B40, seq: (w as u32, h as u32), pic: two_walls_shaky };
+    let mut e = inst("warp_stabilizer");
+    let mut time = |method: u32| {
+        set(&mut e, "method", ParamValue::Choice(method));
+        clear_stabilizer_cache();
+        let mut st = env.render(6.0, 1.0);
+        crate::effects::apply(&mut st, &e, &FxCtx { seconds: 6.0, env: Some(&env), ..cx() }); // warms the analysis
+        let t = std::time::Instant::now();
+        // the plan (smoothing, meshes) is what a method adds on top of the shared analysis
+        subspace_warp::drop_plans();
+        let mut st = env.render(6.0, 1.0);
+        crate::effects::apply(&mut st, &e, &FxCtx { seconds: 6.0, env: Some(&env), ..cx() });
+        t.elapsed().as_secs_f64()
+    };
+    let (sub, cam) = (time(3), time(4));
+    // the camera path is estimated once per clip and setting, then kept (memory and disk)
+    let (tr, _) = subspace_warp::trajectories_in(&env, 6.0, false, None).expect("trajectories");
+    let t = std::time::Instant::now();
+    let path = crate::camera_path::estimate(&tr, 50.0, &|| false).expect("path");
+    let est = t.elapsed().as_secs_f64();
+    eprintln!(
+        "S7e: 288 frames at 192x128: first plan+frame subspace {sub:.3} s, 3-D camera {cam:.3} s (path already estimated); camera path estimate {est:.3} s for {} frames",
+        path.rotations.len()
+    );
+    assert!(sub.is_finite() && cam.is_finite() && est.is_finite());
+}
+
+#[test]
+fn minimax_grows_and_shrinks_a_dot() {
+    let mut img = solid(9, 9, [0.0; 3]);
+    img.px[(4 * 9 + 4) * 4..][..3].copy_from_slice(&[1.0; 3]);
+    let with = |operation: u32, direction: u32, radius: f64| {
+        let mut e = inst("minimax");
+        setf(&mut e, "radius", radius);
+        e.params.get_mut("operation").unwrap().value = ParamValue::Choice(operation);
+        e.params.get_mut("direction").unwrap().value = ParamValue::Choice(direction);
+        let o = run("minimax", &e, &img, &cx());
+        o.px.as_chunks::<4>().0.iter().filter(|p| p[0] > 0.5).count()
+    };
+    assert_eq!(with(1, 0, 2.0), 25);
+    assert_eq!(with(1, 1, 2.0), 5);
+    assert_eq!(with(1, 2, 3.0), 7);
+    assert_eq!(with(0, 0, 1.0), 0);
+    assert_eq!(with(3, 0, 2.0), 1, "closing keeps the dot");
+    assert_eq!(with(1, 0, 0.0), 1);
+    assert_eq!(with(1, 0, 1.0e9), 81);
+}
+
+#[test]
+fn minimax_matches_the_plain_window_search() {
+    let img = picture(23, 17);
+    for radius in [1usize, 3, 8, 30] {
+        let mut e = inst("minimax");
+        setf(&mut e, "radius", radius as f64);
+        let out = run("minimax", &e, &img, &cx());
+        for y in 0..17usize {
+            for x in 0..23usize {
+                for c in 0..4 {
+                    let mut want = 0.0f32;
+                    for yy in y.saturating_sub(radius)..=(y + radius).min(16) {
+                        for xx in x.saturating_sub(radius)..=(x + radius).min(22) {
+                            want = want.max(img.px[(yy * 23 + xx) * 4 + c]);
+                        }
+                    }
+                    assert_eq!(out.px[(y * 23 + x) * 4 + c], want, "r={radius} at {x},{y},{c}");
+                }
+            }
+        }
+    }
+}
+
+#[test]
+fn bilateral_blur_smooths_noise_and_keeps_edges() {
+    // two flat halves with a small checker pattern on each
+    let mut img = Image::new(32, 8);
+    for (i, p) in img.px.as_chunks_mut::<4>().0.iter_mut().enumerate() {
+        let (x, y) = (i % 32, i / 32);
+        let v = if x < 16 { 0.2 } else { 0.8 } + if (x + y) % 2 == 0 { 0.02 } else { -0.02 };
+        let l = dec([v; 3]);
+        *p = [l[0], l[1], l[2], 1.0];
+    }
+    let mut e = inst("bilateral_blur");
+    setf(&mut e, "radius", 4.0);
+    let out = run("bilateral_blur", &e, &img, &cx());
+    for (x, want) in [(8, 0.2), (15, 0.2), (16, 0.8), (24, 0.8)] {
+        let p = enc_px(&out, x, 4);
+        assert!(close(p[0], want, 6e-3), "{x}: {p:?}");
+    }
+    setf(&mut e, "radius", 0.0);
+    assert_eq!(run("bilateral_blur", &e, &img, &cx()).px, img.px);
 }

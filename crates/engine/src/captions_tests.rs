@@ -596,6 +596,35 @@ fn ass_import_keeps_styles_and_export_writes_them_back() {
     assert_eq!(back.events[0].text, "Hello\\Nworld");
 }
 
+/// F3.6 prerequisite: every imported cue gets a stable `cue_uuid` (ASS and the other formats), and
+/// ASS karaoke tags become word times (offsets from the cue start).
+#[test]
+fn imported_cues_get_uuids_and_ass_karaoke_becomes_word_times() {
+    let dir = std::env::temp_dir().join(format!("fc-uuid-{}", std::process::id()));
+    std::fs::create_dir_all(&dir).unwrap();
+    let ass = dir.join("k.ass");
+    let text = "[Script Info]\nPlayResX: 1280\n\n[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\nStyle: Default,Arial,40,&H00FFFFFF,&H000000FF,&H00112233,&H80000000,-1,0,0,0,100,100,0,0,1,2,1,8,10,10,30,1\n\n[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\nDialogue: 0,0:00:01.00,0:00:03.00,Default,,0,0,0,,{\\k50}Ka{\\k150}ra\nDialogue: 0,0:00:04.00,0:00:05.00,Default,,0,0,0,,plain\n";
+    std::fs::write(&ass, text).unwrap();
+    let srt = dir.join("a.srt");
+    std::fs::write(&srt, "1\n00:00:01,000 --> 00:00:02,000\none\n\n2\n00:00:03,000 --> 00:00:04,000\ntwo\n").unwrap();
+    let mut s = demo();
+    s.execute("captions.import", json!({"path": ass.to_string_lossy()})).unwrap();
+    s.execute("captions.import", json!({"path": srt.to_string_lossy()})).unwrap();
+    let q = s.active_sequence().unwrap();
+    let mut all = std::collections::HashSet::new();
+    for t in &q.caption_tracks {
+        for c in &t.captions {
+            assert!(!c.ext.cue_uuid.is_empty());
+            assert!(all.insert(c.ext.cue_uuid.clone()), "uuids are distinct across tracks");
+        }
+    }
+    assert_eq!(all.len(), 4);
+    let karaoke = q.caption_tracks.iter().flat_map(|t| t.captions.iter()).find(|c| c.text.contains("Ka")).unwrap();
+    let cs = cfa4_time::TICKS_PER_SECOND / 100;
+    let w: Vec<(i64, i64)> = karaoke.ext.word_times.iter().map(|w| (w.start.0, w.end.0)).collect();
+    assert_eq!(w, vec![(0, 50 * cs), (50 * cs, 200 * cs)].into_iter().map(|(a, b)| (a, b.min(karaoke.duration.0))).collect::<Vec<_>>());
+}
+
 /// F2.5: a stale-revision error says what changed since the caller's revision, and
 /// `captions.changes` returns the logged steps with a UUIDv7 `opId`.
 #[test]
@@ -687,4 +716,170 @@ fn set_cue_edits_properties_and_edit_lock_refuses_edits() {
     assert!(s.execute("captions.setText", json!({"caption": cue, "text": "changed"})).is_err());
     s.execute("captions.setCue", json!({"caption": cue, "editLock": false})).unwrap();
     s.execute("captions.setText", json!({"caption": cue, "text": "changed"})).unwrap();
+}
+
+#[test]
+fn smpte_tt_imports_and_exports_through_the_caption_commands() {
+    let dir = std::env::temp_dir().join(format!("fc-smptett-{}", std::process::id()));
+    std::fs::create_dir_all(&dir).unwrap();
+    let srt = dir.join("talk.srt");
+    std::fs::write(&srt, "1\n00:00:00,500 --> 00:00:02,000\nHello there\n\n2\n00:00:02,500 --> 00:00:04,000\nSecond line\n").unwrap();
+    let mut s = demo();
+    s.execute("captions.import", json!({"path": srt.to_string_lossy()})).unwrap();
+    // export by extension and by name, in SMPTE-TT
+    for (file, params) in [("out.smptett", json!({})), ("out.xml", json!({"format": "smptett"}))] {
+        let path = dir.join(file).to_string_lossy().to_string();
+        let mut p = params;
+        p["path"] = json!(path);
+        let r = s.execute("captions.export", p).unwrap();
+        assert_eq!(r["captions"], 2, "{r}");
+        assert_eq!(r["format"], "SMPTE-TT (ST 2052-1)", "{r}");
+        let bytes = std::fs::read(&path).unwrap();
+        assert!(String::from_utf8_lossy(&bytes).contains("smpte"), "{file}: the SMPTE namespace is written");
+        assert_eq!(cfa4_captions::detect(&bytes, Some("xml")), Some(cfa4_captions::Format::SmpteTt));
+    }
+    // a SMPTE-TT file imports as a caption track with the same texts
+    let mut t = demo();
+    let path = dir.join("out.smptett").to_string_lossy().to_string();
+    let r = t.execute("captions.import", json!({"path": path})).unwrap();
+    assert_eq!(r["captions"], 2, "{r}");
+    let list = t.execute("captions.list", json!({})).unwrap();
+    assert_eq!(list["tracks"][0]["captions"][0]["text"], "Hello there");
+    // an import of a file that only carries the CEA-608 tunnel gives a caption track too
+    let (p1, p2) = cfa4_captions::cea608::encode_pac(14, 0);
+    let stream: Vec<[u8; 2]> = [[0x14, 0x20], [0x14, 0x20], [p1, p2], [0x48, 0x49], [0x14, 0x2f], [0x14, 0x2f], [0, 0], [0x14, 0x2c], [0x14, 0x2c]]
+        .iter()
+        .flat_map(|p| [*p, [0, 0]])
+        .collect();
+    let ext = cfa4_captions::smpte_tt::SmpteTt {
+        information: Some(cfa4_captions::smpte_tt::SmpteInformation {
+            origin: None,
+            threshold: None,
+            mode: cfa4_captions::smpte_tt::ConversionMode::Preserved,
+            cea608: Some(cfa4_captions::smpte_tt::Cea608Info {
+                channel: Some(cfa4_captions::smpte_tt::Cea608Channel::Cc1),
+                field_start: Some(1),
+                ..Default::default()
+            }),
+        }),
+        data: vec![cfa4_captions::smpte_tt::cea608_tunnel(&stream)],
+        ..Default::default()
+    };
+    let xml = cfa4_captions::smpte_tt::write(&cfa4_captions::Document::default(), None, "en", &ext).unwrap();
+    let tunnel = dir.join("tunnel.smptett");
+    std::fs::write(&tunnel, xml).unwrap();
+    let mut u = demo();
+    let r = u.execute("captions.import", json!({"path": tunnel.to_string_lossy()})).unwrap();
+    assert_eq!(r["captions"], 1, "{r}");
+    let list = u.execute("captions.list", json!({})).unwrap();
+    assert!(list["tracks"][0]["captions"][0]["text"].as_str().unwrap().contains("HI"), "{list}");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// The caption track language reaches TTML, and import can set it (#4025).
+#[test]
+fn caption_track_language_survives_import_and_ttml_export() {
+    let dir = std::env::temp_dir().join(format!("fc-cap-lang-{}", std::process::id()));
+    std::fs::create_dir_all(&dir).unwrap();
+    let srt = dir.join("pt.srt");
+    std::fs::write(&srt, "1\n00:00:01,000 --> 00:00:02,000\nOlá\n").unwrap();
+    let ttml = dir.join("out.ttml").to_string_lossy().to_string();
+    let mut s = demo();
+    let r = s.execute("captions.import", json!({"path": srt.to_string_lossy()})).unwrap();
+    s.execute("captions.setTrack", json!({"track": "C1", "language": "pt-BR"})).unwrap();
+    s.execute("captions.export", json!({"path": ttml, "track": "C1"})).unwrap();
+    let xml = std::fs::read_to_string(&ttml).unwrap();
+    assert!(xml.contains(r#"xml:lang="pt-BR""#), "{xml}");
+    assert_eq!(r["language"], "en", "an SRT says nothing of its language: {r}");
+    // import takes a language, and a TTML file brings its own
+    let r = s.execute("captions.import", json!({"path": srt.to_string_lossy(), "language": "es-419"})).unwrap();
+    assert_eq!(r["language"], "es-419");
+    let r = s.execute("captions.import", json!({"path": ttml})).unwrap();
+    assert_eq!(r["language"], "pt-BR");
+    let list = s.execute("captions.list", json!({})).unwrap();
+    let langs: Vec<&str> = list["tracks"].as_array().unwrap().iter().map(|t| t["language"].as_str().unwrap()).collect();
+    assert_eq!(langs, ["pt-BR", "es-419", "pt-BR"], "new tracks go on top: {list}");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// F3.3: named styles are listed with their values and edited through commands only: add, edit
+/// and rename (cues follow), delete (cues fall back); each is revision-guarded and undoable.
+#[test]
+fn named_styles_are_added_edited_renamed_and_deleted() {
+    let dir = std::env::temp_dir().join(format!("fc-nstyle-{}", std::process::id()));
+    std::fs::create_dir_all(&dir).unwrap();
+    let src = dir.join("ns.ass");
+    let text = "[Script Info]\nPlayResX: 1280\n\n[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\nStyle: Default,Arial,40,&H00FFFFFF,&H000000FF,&H00112233,&H80000000,0,0,0,0,100,100,0,0,1,2,1,2,10,10,30,1\n\n[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\nDialogue: 0,0:00:01.00,0:00:02.50,Default,,0,0,0,,Hello\n";
+    std::fs::write(&src, text).unwrap();
+    let mut s = demo();
+    s.execute("file.import", json!({"paths": [src.to_string_lossy()]})).unwrap();
+    let list = s.execute("captions.list", json!({})).unwrap();
+    let cue = list["tracks"][0]["captions"][0]["id"].as_u64().unwrap();
+    assert_eq!(list["tracks"][0]["namedStyles"][0]["name"], "Default");
+    assert_eq!(list["tracks"][0]["namedStyles"][0]["font"], "Arial");
+    let rev = list["tracks"][0]["revision"].as_u64().unwrap();
+
+    s.execute(
+        "captions.addStyle",
+        json!({"name": "Sign", "from": "Default", "size": 30, "color": "#ff0000", "align": "left", "anchor": "top", "expectedRevision": rev}),
+    )
+    .unwrap();
+    let ns = s.execute("captions.list", json!({})).unwrap()["tracks"][0]["namedStyles"].clone();
+    assert_eq!(
+        (ns[1]["name"].as_str(), ns[1]["size"].as_f64(), ns[1]["color"].as_str(), ns[1]["align"].as_str()),
+        (Some("Sign"), Some(30.0), Some("#ff0000ff"), Some("left"))
+    );
+    assert_eq!(ns[1]["font"], "Arial", "copied from Default");
+    assert!(s.execute("captions.addStyle", json!({"name": "Sign"})).is_err(), "duplicate");
+    assert!(s.execute("captions.addStyle", json!({"name": "a,b"})).is_err(), "comma");
+    assert!(s.execute("captions.addStyle", json!({"name": "X", "from": "Nope"})).is_err());
+    assert!(s.execute("captions.addStyle", json!({"name": "Y", "align": "sideways"})).is_err());
+    // a stale revision is refused
+    let err = s.execute("captions.addStyle", json!({"name": "Z", "expectedRevision": rev})).unwrap_err();
+    assert!(err.to_string().starts_with("CONFLICT_STALE_REVISION"));
+
+    s.execute("captions.setCue", json!({"caption": cue, "style": "Sign"})).unwrap();
+    s.execute("captions.setNamedStyle", json!({"name": "Sign", "rename": "Top", "size": 22, "outline": 3})).unwrap();
+    let l = s.execute("captions.list", json!({})).unwrap();
+    assert_eq!(l["tracks"][0]["captions"][0]["style"], "Top", "the cue follows the rename");
+    assert_eq!((l["tracks"][0]["namedStyles"][1]["size"].as_f64(), l["tracks"][0]["namedStyles"][1]["outline"].as_f64()), (Some(22.0), Some(3.0)));
+    assert!(s.execute("captions.setNamedStyle", json!({"name": "Nope", "size": 10})).is_err());
+    assert!(s.execute("captions.setNamedStyle", json!({"name": "Top", "rename": "Default"})).is_err());
+
+    let r = s.execute("captions.deleteStyle", json!({"name": "Top"})).unwrap();
+    assert_eq!(r["reassigned"], 1);
+    let l = s.execute("captions.list", json!({})).unwrap();
+    assert!(l["tracks"][0]["captions"][0]["style"].is_null());
+    assert_eq!(l["tracks"][0]["styles"], json!(["Default"]));
+    s.execute("edit.undo", json!({})).unwrap();
+    let l = s.execute("captions.list", json!({})).unwrap();
+    assert_eq!(l["tracks"][0]["captions"][0]["style"], "Top", "undo restores the style and the cue's reference");
+}
+
+/// F3.4 (AC-16): the external entries (CLI, control channel, MCP) must name the revision they edit;
+/// `"any"` overwrites knowingly, a read-only command needs nothing.
+#[test]
+fn external_entries_must_name_the_caption_revision() {
+    use crate::caption_revision::{is_guarded, require_expected};
+    let mut s = demo();
+    s.execute("captions.newTrack", json!({})).unwrap();
+    s.execute("playhead.set", json!({"seconds": 1.0})).unwrap();
+    let one = s.execute("captions.add", json!({"text": "One"})).unwrap()["caption"].as_u64().unwrap();
+
+    let err = require_expected("captions.setText", &json!({"caption": one, "text": "x"})).unwrap_err();
+    assert!(matches!(err, crate::EngineError::ExpectedRevisionRequired(_)), "{err}");
+    assert!(err.to_string().starts_with("EXPECTED_REVISION_REQUIRED"), "{err}");
+    assert!(require_expected("captions.setText", &json!({"caption": one, "text": "x", "expectedRevision": 1})).is_ok());
+    assert!(require_expected("captions.setText", &json!({"caption": one, "text": "x", "expectedRevision": "any"})).is_ok());
+    assert!(!is_guarded("captions.list") && !is_guarded("captions.changes") && !is_guarded("captions.select"));
+    assert!(require_expected("captions.list", &json!({})).is_ok());
+    assert!(require_expected("clip.razor", &json!({})).is_ok());
+
+    // "any" runs without a revision check, even when the track moved on
+    s.execute("captions.setText", json!({"caption": one, "text": "A"})).unwrap();
+    s.execute("captions.setText", json!({"caption": one, "text": "B", "expectedRevision": "any"})).unwrap();
+    assert!(matches!(
+        s.execute("captions.setText", json!({"caption": one, "text": "C", "expectedRevision": "x"})).unwrap_err(),
+        crate::EngineError::BadParams { .. }
+    ));
 }

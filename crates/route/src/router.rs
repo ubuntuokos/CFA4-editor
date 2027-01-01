@@ -684,7 +684,7 @@ mod tests {
         let enc = r.choose(&task("video.encode.h264", Family::CodecEncode)).unwrap();
         assert_eq!(enc.backend.as_str(), "software");
         let vaapi = enc.declined.iter().find(|x| x.backend.as_str() == "vaapi").unwrap();
-        assert_eq!(vaapi.reason, Reason::NotImplemented, "VA-API encoding is planned, not written");
+        assert_eq!(vaapi.reason, Reason::NotRegistered, "this backend registered for decoding only");
     }
 
     #[test]

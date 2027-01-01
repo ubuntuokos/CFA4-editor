@@ -8,9 +8,18 @@
 
 use crate::queue::Task;
 
+/// What the user knows about a task beyond the queue's own fields.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct Note<'a> {
+    /// The job's or export's name.
+    pub label: Option<&'a str>,
+    /// Why it failed.
+    pub error: Option<&'a str>,
+}
+
 /// Told about every task the in-memory queue changed.
 pub trait TaskJournal: Send {
     /// `task` is the whole task as it is now (state, version, transitions). Called once per change,
-    /// in the order the changes happened. Must return quickly.
-    fn record(&mut self, task: &Task);
+    /// in the order the changes happened (and again when its note changes). Must return quickly.
+    fn record(&mut self, task: &Task, note: Note<'_>);
 }

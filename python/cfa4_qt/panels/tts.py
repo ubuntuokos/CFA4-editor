@@ -97,15 +97,15 @@ class TextToSpeechPanel(QWidget):
         self._poll.timeout.connect(self._poll_jobs)
 
         t = theme.current()
-        self.scroll = QScrollArea(self)
-        self.scroll.setWidgetResizable(True)
-        self.scroll.setFrameShape(QFrame.Shape.NoFrame)
-        self.scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
-        body = QWidget(self.scroll)
+        self.scroll_area = QScrollArea(self)
+        self.scroll_area.setWidgetResizable(True)
+        self.scroll_area.setFrameShape(QFrame.Shape.NoFrame)
+        self.scroll_area.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+        body = QWidget(self.scroll_area)
         self.lay = QVBoxLayout(body)
         self.lay.setContentsMargins(scale.px(14), scale.px(8), scale.px(14), scale.px(8))
         self.lay.setSpacing(scale.px(2))
-        self.scroll.setWidget(body)
+        self.scroll_area.setWidget(body)
 
         mode = QHBoxLayout()
         self.mode = QLabel(body)
@@ -266,7 +266,7 @@ class TextToSpeechPanel(QWidget):
         v = QVBoxLayout(self)
         v.setContentsMargins(0, 0, 0, 0)
         v.setSpacing(0)
-        v.addWidget(self.scroll, 1)
+        v.addWidget(self.scroll_area, 1)
         v.addLayout(foot)
         self._sync()
 
@@ -387,20 +387,21 @@ class TextToSpeechPanel(QWidget):
     def params(self) -> dict[str, Any]:
         return {"text": self.text.toPlainText(), "voice": self.voice, "pitch": self.pitch, "pace": round(self.pace, 2)}
 
-    def start(self, cmd: str, params: dict[str, Any], play: bool) -> None:
-        """Synthesize in the background (or reuse the cache), then run ``cmd``."""
+    def start(self, cmd: str, params: dict[str, Any], play: bool, then: Callable[[], None] | None = None) -> None:
+        """Synthesize in the background (or reuse the cache), then run ``cmd``, or call ``then``."""
         if not self.running or self.pending is not None:
             return
         render = {k: v for k, v in params.items() if k not in ("dir", "time")}
         # the project and sequence it is for: a narration finished after another one was opened is not placed there
-        self.pending = {"cmd": cmd, "params": params, "play": play, "job": None, "context": self.context()}
+        run = then or (lambda: self.run_now(cmd, params, play))
+        self.pending = {"cmd": cmd, "params": params, "play": play, "job": None, "context": self.context(), "run": run}
         self._sync()
 
         def rendered(r: Any, _b: bytes | None) -> None:
             job = r.get("job") if isinstance(r, dict) else None
             if job is None:
                 self.pending = None
-                self.run_now(cmd, params, play)
+                run()
             else:
                 assert self.pending is not None
                 self.pending["job"] = int(job)
@@ -497,7 +498,7 @@ class TextToSpeechPanel(QWidget):
                     elif p.get("context") != self.context():
                         self.status.emit(tr("Text to Speech: another sequence is open now; the narration was not placed"))
                     else:
-                        self.run_now(p["cmd"], p["params"], p["play"])
+                        p["run"]()
             if self.download_job is not None:
                 j = jobs.get(self.download_job)
                 if j is None or j.get("finished"):

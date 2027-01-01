@@ -22,9 +22,7 @@ def run(files: dict[str, str]) -> tuple[int, str]:
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(text, encoding="utf-8")
         subprocess.run(["git", "-C", tmp, "add", "-A"], check=True)
-        done = subprocess.run(
-            [sys.executable, "-I", str(SCRIPT), tmp], capture_output=True, text=True, check=False
-        )
+        done = subprocess.run([sys.executable, "-I", str(SCRIPT), tmp], capture_output=True, text=True, check=False)
         return done.returncode, done.stdout
 
 
@@ -68,6 +66,33 @@ class I18nCheckTests(unittest.TestCase):
         rc, out = run({"i18n/hu.tsv": HEADER})
         self.assertEqual(rc, 0)
         self.assertIn("FINDINGS", out)
+
+    def test_a_machine_share_above_a_fifth_asks_for_review(self) -> None:
+        rows = "".join(f"\tk{i}\tv{i}\n" for i in range(10))
+        rc, out = run({"i18n/pl.tsv": HEADER + "# machine-translated-rows: 3\n" + rows})
+        self.assertEqual(rc, 0)
+        self.assertIn("30% machine-translated", out)
+
+    def test_a_small_machine_share_with_a_deferred_row_is_quiet(self) -> None:
+        rows = "".join(f"\tk{i}\tv{i}\n" for i in range(10))
+        rc, out = run(
+            {
+                "i18n/pl.tsv": HEADER + "# machine-translated-rows: 2\n" + rows,
+                "docs/development/deferred-physical-tests.md": "| i18n/pl.tsv review |\n",
+            }
+        )
+        self.assertEqual(rc, 0)
+        self.assertNotIn("machine-translated", out)
+        self.assertNotIn("deferred-physical-tests", out)
+
+    def test_a_machine_row_without_a_deferred_row_asks_for_review(self) -> None:
+        rows = "".join(f"\tk{i}\tv{i}\n" for i in range(10))
+        _, out = run({"i18n/pl.tsv": HEADER + "# machine-translated-rows: 2\n" + rows})
+        self.assertIn("deferred-physical-tests.md", out)
+
+    def test_machine_rows_in_hungarian_are_flagged(self) -> None:
+        _, out = run({"i18n/hu.tsv": HEADER + "# machine-translated-rows: 1\n\ta\tb\n"})
+        self.assertIn("hu and es are human-reviewed", out)
 
 
 if __name__ == "__main__":

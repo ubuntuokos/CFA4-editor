@@ -26,6 +26,7 @@ UI commands ``multicam.toggleView`` (Shift+0), ``multicam.recordToggle`` (0) and
 
 from __future__ import annotations
 
+import functools
 from collections.abc import Callable
 from typing import Any
 
@@ -42,7 +43,6 @@ from PySide6.QtWidgets import (
     QPushButton,
     QRadioButton,
     QScrollArea,
-    QSpinBox,
     QToolButton,
     QVBoxLayout,
     QWidget,
@@ -53,6 +53,7 @@ from ..design import scale
 from ..engine import EngineClient
 from ..i18n import N_, fmt, tr
 from ..design import content_panels as CP
+from ..interaction.spin import CalcSpinBox
 
 YELLOW = QColor(CP.ANGLE_YELLOW)  # the active angle
 RED = QColor(CP.ANGLE_RED)  # the active angle while recording
@@ -223,7 +224,7 @@ class MulticamGrid(QWidget):
         self.engine.call(
             "multicam.frame",
             {"time": t, "maxWidth": min(8192, width), "maxHeight": min(8192, height), "scale": scale, "playing": playing},
-            on_reply=lambda r, b, k=key: self._on_frame(k, r, b),
+            on_reply=functools.partial(self._on_frame, key),
             on_error=self._on_error,
         )
 
@@ -370,7 +371,8 @@ class MulticamController(QObject):
 
     @property
     def grid(self) -> MulticamGrid:
-        return self.monitor.grid
+        grid: MulticamGrid = self.monitor.grid
+        return grid
 
     def toggle_record(self, on: bool | None = None) -> None:
         self.grid.set_record(not self.grid.record_on if on is None else bool(on))
@@ -482,10 +484,11 @@ class SyncDialog(QDialog):
             grid.addLayout(row)
         row = QHBoxLayout()
         row.addWidget(QLabel(tr("Offset Audio by:") if pre == "merge" else tr("Offset:"), self))
-        self.offset = QSpinBox(self)
+        self.offset = CalcSpinBox(self)
         self.offset.setObjectName(f"{pre}.offset")
         self.offset.setRange(-100_000, 100_000)
         self.offset.setSuffix(tr(" frames"))
+        self.offset.unit = "frame"
         row.addWidget(self.offset)
         row.addStretch(1)
         grid.addLayout(row)
@@ -751,7 +754,7 @@ class EditCamerasDialog(QDialog):
                 engine.call(
                     "multicam.angleFrame",
                     {"sequence": self.sequence, "angle": a, "time": source_time, "maxWidth": self.THUMB_W * 2},
-                    on_reply=lambda r, b, lab=thumb: self._thumb(lab, r, b),
+                    on_reply=functools.partial(self._thumb, thumb),
                 )
         scroll = QScrollArea(self)
         scroll.setWidgetResizable(True)

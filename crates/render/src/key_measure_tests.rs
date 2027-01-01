@@ -1,6 +1,7 @@
 //! Z0 measurement (CFA4-GREENSCREEN-MATTING-INTEGRATION-001): how well Ultra Key and Color Key recover a
 //! known matte from synthetic green-screen pictures. Run `cargo test -p cfa4-render key_measure -- --nocapture`
-//! to print the table that `docs/audit/GREENSCREEN-Z0-KEYER-MEASUREMENT-2026-11-24.md` quotes.
+//! to print the table that the GREENSCREEN Z0 measurement in CFA4-Plans
+//! (`archive/source-documents/CFA4-editor/docs/audit/GREENSCREEN-Z0-KEYER-MEASUREMENT-2026-11-24.md`) quotes.
 //! The assertions are sanity bounds only (finite, ordered); the numbers are the deliverable.
 
 use cfa4_project::{ParamValue, find_effect};

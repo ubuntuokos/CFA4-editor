@@ -53,10 +53,14 @@ pub enum Format {
     Dfxp,
     /// Advanced SubStation Alpha (`.ass`; `.ssa` is read too).
     Ass,
+    /// SMPTE-TT (SMPTE ST 2052-1): TTML with the `smpte:` namespace. Reading gives the text cues, or
+    /// the cues of the CEA-608 tunnel (RP 2052-10) when there are none; writing gives a SMPTE-TT
+    /// document of the text cues (images and data blocks are not carried by a [`Document`]).
+    SmpteTt,
 }
 
 impl Format {
-    pub const ALL: [Format; 8] = [Format::Srt, Format::WebVtt, Format::Scc, Format::Mcc, Format::Stl, Format::Ttml, Format::Dfxp, Format::Ass];
+    pub const ALL: [Format; 9] = [Format::Srt, Format::WebVtt, Format::Scc, Format::Mcc, Format::Stl, Format::Ttml, Format::Dfxp, Format::Ass, Format::SmpteTt];
     pub fn name(self) -> &'static str {
         match self {
             Format::Srt => "SubRip (SRT)",
@@ -67,6 +71,7 @@ impl Format {
             Format::Ttml => "TTML (IMSC1)",
             Format::Dfxp => "DFXP (TTML1)",
             Format::Ass => "Advanced SubStation Alpha (ASS)",
+            Format::SmpteTt => "SMPTE-TT (ST 2052-1)",
         }
     }
     pub fn extension(self) -> &'static str {
@@ -79,6 +84,7 @@ impl Format {
             Format::Ttml => "ttml",
             Format::Dfxp => "dfxp",
             Format::Ass => "ass",
+            Format::SmpteTt => "smptett",
         }
     }
     pub fn from_name(s: &str) -> Option<Format> {
@@ -91,6 +97,7 @@ impl Format {
             "ttml" | "imsc" | "imsc1" | "xml" => Some(Format::Ttml),
             "dfxp" => Some(Format::Dfxp),
             "ass" | "ssa" => Some(Format::Ass),
+            "smptett" | "smpte-tt" | "st2052" => Some(Format::SmpteTt),
             _ => None,
         }
     }
@@ -142,6 +149,9 @@ pub struct Document {
     pub blocks: Vec<String>,
     /// Non-fatal problems found while reading (skipped cues…).
     pub warnings: Vec<String>,
+    /// BCP 47 language tag of the text, when known: TTML's `xml:lang` on import, the caption
+    /// track's language on export. TTML and DFXP write it (else `en`).
+    pub language: Option<String>,
 }
 
 impl Document {
@@ -205,6 +215,11 @@ pub fn detect(bytes: &[u8], ext: Option<&str>) -> Option<Format> {
     if (head.starts_with('<') && (head.contains("<tt ") || head.contains("<tt>") || head.contains(":tt ")))
         && (head.contains("ns/ttml") || head.contains("ttaf1"))
     {
+        // the SMPTE namespace is declared on the root element, so the head shows it; the whole
+        // document is then read to be sure (the head is cut at 4096 bytes)
+        if head.to_ascii_lowercase().contains("smpte") && smpte_tt::is_smpte_tt(&decode_text(bytes)) {
+            return Some(Format::SmpteTt);
+        }
         let legacy = head.contains("ttaf1") || head.contains("dfxp");
         return Some(if ext.as_deref() == Some("dfxp") || (legacy && ext.as_deref() != Some("ttml")) { Format::Dfxp } else { Format::Ttml });
     }
@@ -212,7 +227,7 @@ pub fn detect(bytes: &[u8], ext: Option<&str>) -> Option<Format> {
     match ext.as_deref() {
         Some("srt") if has_arrow_timing || head.is_empty() => Some(Format::Srt),
         Some("vtt") if has_arrow_timing => Some(Format::WebVtt),
-        Some("srt" | "vtt" | "scc" | "mcc" | "stl" | "ttml" | "dfxp" | "ass" | "ssa" | "xml") => None,
+        Some("srt" | "vtt" | "scc" | "mcc" | "stl" | "ttml" | "dfxp" | "ass" | "ssa" | "xml" | "smptett") => None,
         _ if has_arrow_timing => Some(Format::Srt),
         _ => None,
     }
@@ -220,6 +235,12 @@ pub fn detect(bytes: &[u8], ext: Option<&str>) -> Option<Format> {
 
 /// Parse caption bytes.
 pub fn parse(bytes: &[u8], format: Format) -> Result<Document> {
+    parse_with_rate(bytes, format, None)
+}
+
+/// Parse caption bytes. `rate` (the sequence frame rate) is used by SMPTE-TT, whose CEA-608 tunnel
+/// counts frames (None = 29.97 fps); other formats ignore it.
+pub fn parse_with_rate(bytes: &[u8], format: Format, rate: Option<FrameRate>) -> Result<Document> {
     if format == Format::Stl {
         return stl::parse(bytes);
     }
@@ -231,6 +252,14 @@ pub fn parse(bytes: &[u8], format: Format) -> Result<Document> {
         Format::Mcc => mcc::parse(&text),
         Format::Ttml | Format::Dfxp => ttml::parse(&text),
         Format::Ass => ass::parse(&text).map(|a| ass::to_document(&a)),
+        Format::SmpteTt => {
+            let mut doc = ttml::parse(&text)?;
+            if doc.cues.is_empty() {
+                let ext = smpte_tt::read(&text)?;
+                doc.cues = smpte_tt::cea608_cues(&ext, rate.unwrap_or(FrameRate::FPS_29_97));
+            }
+            Ok(doc)
+        }
         Format::Stl => stl::parse(bytes),
     }
 }
@@ -259,9 +288,13 @@ pub fn write(doc: &Document, format: Format, opts: WriteOptions) -> Vec<u8> {
         Format::Scc => scc::write(doc, opts.drop_frame).into_bytes(),
         Format::Mcc => mcc::write(doc, opts.drop_frame).into_bytes(),
         Format::Stl => stl::write(doc, opts.rate),
-        Format::Ttml => ttml::write(doc, ttml::Flavor::Imsc1, opts.rate, "en").into_bytes(),
-        Format::Dfxp => ttml::write(doc, ttml::Flavor::Dfxp, opts.rate, "en").into_bytes(),
+        Format::Ttml => ttml::write(doc, ttml::Flavor::Imsc1, opts.rate, doc.language.as_deref().unwrap_or("")).into_bytes(),
+        Format::Dfxp => ttml::write(doc, ttml::Flavor::Dfxp, opts.rate, doc.language.as_deref().unwrap_or("")).into_bytes(),
         Format::Ass => ass::write(&ass::from_document(doc)).text.into_bytes(),
+        // a document without images or data blocks always writes; the fallback keeps the writer total
+        Format::SmpteTt => smpte_tt::write(doc, opts.rate, "en", &smpte_tt::SmpteTt::default())
+            .unwrap_or_else(|_| ttml::write(doc, ttml::Flavor::Imsc1, opts.rate, "en"))
+            .into_bytes(),
     }
 }
 
@@ -331,9 +364,13 @@ pub fn format_clock(t: Tick, sep: char) -> String {
     format!("{h:02}:{m:02}:{s:02}{sep}{f:03}")
 }
 
-/// Build a caption track from a document. Ids are allocated with `alloc`.
+/// Build a caption track from a document, in the document's language when it has one (else
+/// the default, `en`). Ids are allocated with `alloc`.
 pub fn track_from_document(doc: &Document, id: TrackId, name: &str, format: CaptionFormat, alloc: &mut dyn FnMut() -> u64) -> CaptionTrack {
     let mut t = CaptionTrack::new(id, name.to_string(), format);
+    if let Some(language) = &doc.language {
+        t.language = language.clone();
+    }
     t.vtt_blocks = doc.blocks.clone();
     t.captions = doc
         .cues
@@ -347,7 +384,7 @@ pub fn track_from_document(doc: &Document, id: TrackId, name: &str, format: Capt
             speaker: c.speaker.clone(),
             cue_id: c.id.clone(),
             settings: c.settings.clone(),
-            ext: Default::default(),
+            ext: cfa4_project::CueExt { cue_uuid: cfa4_project::new_cue_uuid(), ..Default::default() },
         })
         .collect();
     t.sort();
@@ -373,6 +410,7 @@ pub fn document_from_track(t: &CaptionTrack, offset: Tick) -> Document {
             .collect(),
         blocks: t.vtt_blocks.clone(),
         warnings: Vec::new(),
+        language: Some(t.language.clone()).filter(|l| !l.is_empty()),
     }
 }
 

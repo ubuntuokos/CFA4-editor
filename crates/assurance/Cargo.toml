@@ -1,0 +1,28 @@
+[package]
+name = "cfa4-assurance"
+description = "CFA4 central audit and repository audit (CFA4-AUDIT-PROJECT-001): statuses, rules, evidence and reports, without a database"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+cfa4-audit = { workspace = true }
+chrono = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+sha2 = { workspace = true }
+thiserror = { workspace = true }
+toml = "1"
+# The HTTPS transport of the read-only GitHub client; the database side does not need it.
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"], optional = true }
+ureq = { version = "3", default-features = false, features = ["rustls-no-provider", "platform-verifier"], optional = true }
+
+[dev-dependencies]
+tempfile = "3.27"
+
+[features]
+github = ["dep:ureq", "dep:rustls"]

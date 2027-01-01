@@ -1,0 +1,4 @@
+# Required interface strings of SUBTITLE-STUDIO-PLAN-001 (F3.4, the caption conflict dialog).
+# One American-English source string per line; every key needs an entry in all 32 full catalogs.
+# Do not reorder or reformat existing lines (R1.10).
+This caption track was changed by someone else after you loaded it. Your change was not applied.

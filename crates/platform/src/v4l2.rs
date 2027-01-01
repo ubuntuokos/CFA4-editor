@@ -1,5 +1,5 @@
-//! Read-only access to a camera's V4L2 API: identity, capture modes and controls
-//! (CFA4-PRO-CAMERA-SYSTEM-001 P1). No streaming and no writes.
+//! A camera's V4L2 API: identity, capture modes, and reading and writing controls
+//! (CFA4-PRO-CAMERA-SYSTEM-001 P1, P2). No streaming.
 //!
 //! The kernel structures are read through byte buffers at the offsets of
 //! `linux/videodev2.h` (checked by the tests), so the only `unsafe` code is the two ioctl calls
@@ -34,6 +34,7 @@ mod req {
     pub const QUERY_EXT_CTRL: u32 = 0xc0e8_5667;
     pub const QUERYMENU: u32 = 0xc02c_5625;
     pub const G_EXT_CTRLS: u32 = 0xc020_5647;
+    pub const S_EXT_CTRLS: u32 = 0xc020_5648;
 }
 
 const NEXT_CTRL: u32 = 0x8000_0000;
@@ -51,6 +52,8 @@ pub trait Ioctl {
     fn call(&self, request: u32, arg: &mut [u8]) -> io::Result<()>;
     /// The current value of control `id`; with `payload`, a buffer of that many bytes.
     fn value(&self, id: u32, payload: Option<usize>) -> io::Result<RawValue>;
+    /// Write control `id`. The caller has checked type and range.
+    fn set(&self, id: u32, value: &RawValue) -> io::Result<()>;
 }
 
 /// A control value as the driver returns it.
@@ -103,21 +106,36 @@ impl Ioctl for Device {
         if r < 0 { Err(io::Error::last_os_error()) } else { Ok(()) }
     }
 
-    #[allow(unsafe_code)]
     fn value(&self, id: u32, payload: Option<usize>) -> io::Result<RawValue> {
         let mut buf = vec![0u8; payload.unwrap_or(0).min(MAX_STRING_BYTES)];
-        let mut control = ExtControl { id, size: buf.len() as u32, reserved: 0, value: 0 };
-        if !buf.is_empty() {
-            control.value = buf.as_mut_ptr().expose_provenance() as i64;
+        let value = self.ext_control(req::G_EXT_CTRLS, id, 0, &mut buf)?;
+        Ok(if buf.is_empty() { RawValue::Number(value) } else { RawValue::Bytes(buf) })
+    }
+
+    fn set(&self, id: u32, value: &RawValue) -> io::Result<()> {
+        let (number, mut buf) = match value {
+            RawValue::Number(n) => (*n, Vec::new()),
+            // a string control wants the terminating zero
+            RawValue::Bytes(bytes) => (0, bytes.iter().copied().take(MAX_STRING_BYTES - 1).chain([0]).collect()),
+        };
+        self.ext_control(req::S_EXT_CTRLS, id, number, &mut buf).map(|_| ())
+    }
+}
+
+impl Device {
+    /// `VIDIOC_G_EXT_CTRLS` or `VIDIOC_S_EXT_CTRLS` for one control. With a non-empty `payload`
+    /// the value is in that buffer, otherwise in `number`; returns the number afterwards.
+    #[allow(unsafe_code)]
+    fn ext_control(&self, request: u32, id: u32, number: i64, payload: &mut [u8]) -> io::Result<i64> {
+        let mut control = ExtControl { id, size: payload.len() as u32, reserved: 0, value: number };
+        if !payload.is_empty() {
+            control.value = payload.as_mut_ptr().expose_provenance() as i64;
         }
         let mut controls = ExtControls { which: 0, count: 1, error_idx: 0, request_fd: 0, reserved: 0, controls: &mut control };
         // SAFETY: `controls` points at one `control`, whose payload address (when its size is not
-        // zero) is `buf`, of exactly that size; all three outlive the call.
-        let r = unsafe { libc::ioctl(self.0.as_raw_fd(), libc::Ioctl::from(req::G_EXT_CTRLS), &mut controls as *mut ExtControls) };
-        if r < 0 {
-            return Err(io::Error::last_os_error());
-        }
-        Ok(if buf.is_empty() { RawValue::Number(control.value) } else { RawValue::Bytes(buf) })
+        // zero) is `payload`, of exactly that size; all three outlive the call.
+        let r = unsafe { libc::ioctl(self.0.as_raw_fd(), libc::Ioctl::from(request), &mut controls as *mut ExtControls) };
+        if r < 0 { Err(io::Error::last_os_error()) } else { Ok(control.value) }
     }
 }
 

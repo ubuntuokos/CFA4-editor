@@ -858,6 +858,7 @@
 	Pinned Edges	Vastgemaakte randen
 	Point Text	Punttekst
 	Polygon Sides	Zijden veelhoek
+	Trim Path	Pad bijsnijden
 	Postroll	Naloop
 	Preroll	Voorloop
 	Responsive Design - Position	Responsief ontwerp - positie
@@ -1287,6 +1288,7 @@
 	Show Event Indicator	Gebeurtenisindicator tonen
 	Show Home	Startscherm tonen
 	Show Mask Tracker Preview	Voorbeeld van maskervolger tonen
+	Desktop notifications for long work and decisions	Bureaubladmeldingen voor lange taken en beslissingen
 	Show Open Dialog	Dialoogvenster Openen tonen
 	Show Project Load Error Dialog	Dialoogvenster voor laadfouten van project tonen
 	Show Rich Tool Tips	Uitgebreide tooltips tonen
@@ -5303,6 +5305,8 @@ export.summary	Low	laag
 	Chapter menu	Hoofdstukkenmenu
 	DVD subtitles	DVD-ondertitels
 	Subtitle language (en)	Taal van de ondertitels (en)
+	Blu-ray subtitles	Blu-ray-ondertitels
+	Subtitle language (eng)	Taal van de ondertitels (eng)
 	System	Systeem
 	Locations	Locaties
 	External Programs	Externe programma’s
@@ -6439,77 +6443,75 @@ export.summary	Low	laag
 	Spectrogram	Spectrogramweergave
 	No audio to show	Geen audio om te tonen
 	Sequence mix	Sequentiemix
-	Create project	Create project
+	Create project	Project maken
 	Creative Projects	Creative Projects
 	Creative Skill Library	Creative Skill Library
 	Intelligent Canvas	Intelligent Canvas
-	Approve project	Approve project
-	Cancel execution	Cancel execution
-	Kill Switch	Kill Switch
-	No creative project yet.	No creative project yet.
-	Project id	Project id
-	Project id and title are required.	Project id and title are required.
-	Waiting for approval	Waiting for approval
-	Waiting for approval: {ids}	Waiting for approval: {ids}
-	Active step: {id}	Active step: {id}
+	Approve project	Project goedkeuren
+	Cancel execution	Uitvoering annuleren
+	Kill Switch	Noodstop
+	No creative project yet.	Nog geen creatief project.
+	Project id	Project-ID
+	Project id and title are required.	Project-ID en titel zijn verplicht.
+	Waiting for approval	Wacht op goedkeuring
+	Waiting for approval: {ids}	Wacht op goedkeuring: {ids}
+	Active step: {id}	Actieve stap: {id}
 	{title} · {state} · runtime {runtime}	{title} · {state} · runtime {runtime}
-	Manual	Manual
-	Hybrid	Hybrid
-	Proposal	Proposal
-	No canvas yet.	No canvas yet.
-	New payload	New payload
-	Preview impact	Preview impact
-	Apply to selected object	Apply to selected object
-	Restore version	Restore version
-	Impact preview	Impact preview
-	Impact: {n} objects	Impact: {n} objects
-	{n} canvas objects	{n} canvas objects
-	No skills yet.	No skills yet.
-	Skill id	Skill id
-	Skill name	Skill name
-	Import skill	Import skill
-	Review selected	Review selected
-	Make available	Make available
-	Skill id and name are required.	Skill id and name are required.
-	{n} skill versions, {blocked} blocked	{n} skill versions, {blocked} blocked
-	Model recommendation	Model recommendation
-	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.
-	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.
-	Create Creative Project	Create Creative Project
-	List Creative Projects	List Creative Projects
-	Load Creative Project	Load Creative Project
-	Creative Project State	Creative Project State
-	Change Creative Project State	Change Creative Project State
-	Approve Creative Project	Approve Creative Project
-	Creative Project Snapshot	Creative Project Snapshot
+	Manual	Handmatig
+	Hybrid	Hybride
+	Proposal	Voorstel
+	No canvas yet.	Nog geen canvas.
+	New payload	Nieuwe inhoud
+	Preview impact	Impact bekijken
+	Apply to selected object	Toepassen op geselecteerd object
+	Restore version	Versie herstellen
+	Impact preview	Voorbeeld van de impact
+	Impact: {n} objects	Impact: {n} objecten
+	{n} canvas objects	{n} canvasobjecten
+	No skills yet.	Nog geen vaardigheden.
+	Skill id	Vaardigheids-ID
+	Skill name	Naam van vaardigheid
+	Import skill	Vaardigheid importeren
+	Review selected	Selectie beoordelen
+	Make available	Beschikbaar maken
+	Skill id and name are required.	Vaardigheids-ID en naam zijn verplicht.
+	{n} skill versions, {blocked} blocked	{n} vaardigheidsversies, {blocked} geblokkeerd
+	Model recommendation	Modelaanbeveling
+	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.	CFA4 verspreidt geen modellen. Je start elke download zelf. Alleen jij beslist of je een modellicentie accepteert. Handmatig monteren werkt ook zonder model.
+	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.	Functie: {function}. Hardware: {hardware}. Bron: {source}. Licentie: {license}.
+	Create Creative Project	Creatief project maken
+	List Creative Projects	Creatieve projecten weergeven
+	Load Creative Project	Creatief project laden
+	Creative Project State	Status van creatief project
+	Change Creative Project State	Status van creatief project wijzigen
+	Approve Creative Project	Creatief project goedkeuren
+	Creative Project Snapshot	Momentopname van creatief project
 	Add Creative Workflow Step	Add Creative Workflow Step
-	Creative Workflow State	Creative Workflow State
-	Start Creative Execution	Start Creative Execution
-	Pause Creative Execution	Pause Creative Execution
-	Resume Creative Execution	Resume Creative Execution
-	Cancel Creative Execution	Cancel Creative Execution
-	Start Creative Step	Start Creative Step
-	Complete Creative Step	Complete Creative Step
-	Creative Kill Switch	Creative Kill Switch
+	Creative Workflow State	Status van creatieve workflow
+	Start Creative Execution	Creatieve uitvoering starten
+	Pause Creative Execution	Creatieve uitvoering pauzeren
+	Resume Creative Execution	Creatieve uitvoering hervatten
+	Cancel Creative Execution	Creatieve uitvoering annuleren
+	Start Creative Step	Creatieve stap starten
+	Complete Creative Step	Creatieve stap voltooien
+	Creative Kill Switch	Creatieve noodstop
 	Submit Creative Proposal	Submit Creative Proposal
-	List Creative Proposals	List Creative Proposals
-	Approve Creative Proposal	Approve Creative Proposal
+	List Creative Proposals	Creatieve voorstellen weergeven
+	Approve Creative Proposal	Creatief voorstel goedkeuren
 	Import Creative Skill	Import Creative Skill
-	Review Creative Skill	Review Creative Skill
-	Make Creative Skill Available	Make Creative Skill Available
-	Run Creative Skill	Run Creative Skill
-	List Creative Skills	List Creative Skills
-	Creative Canvas State	Creative Canvas State
-	Insert Canvas Object	Insert Canvas Object
-	Link Canvas Objects	Link Canvas Objects
-	Preview Canvas Impact	Preview Canvas Impact
-	Apply Canvas Change	Apply Canvas Change
+	Review Creative Skill	Creatieve vaardigheid beoordelen
+	Make Creative Skill Available	Creatieve vaardigheid beschikbaar maken
+	Run Creative Skill	Creatieve vaardigheid uitvoeren
+	List Creative Skills	Creatieve vaardigheden weergeven
+	Creative Canvas State	Status van creatief canvas
+	Insert Canvas Object	Canvasobject invoegen
+	Link Canvas Objects	Canvasobjecten koppelen
+	Preview Canvas Impact	Impact op canvas bekijken
+	Apply Canvas Change	Canvaswijziging toepassen
 	Apply Critical Canvas Change	Apply Critical Canvas Change
-	Undo Canvas Change	Undo Canvas Change
-	Restore Canvas Version	Restore Canvas Version
-	Recommend Creative Model	Recommend Creative Model
-	Download Creative Model	Download Creative Model
-	Accept Creative Model License	Accept Creative Model License
+	Undo Canvas Change	Canvaswijziging ongedaan maken
+	Restore Canvas Version	Canvasversie herstellen
+	Recommend Creative Model	Creatief model aanbevelen
 	AI	Kunstmatige intelligentie
 	Kind	Soort
 	Object	Voorwerp
@@ -6525,6 +6527,14 @@ export.summary	Low	laag
 	No changes	Geen wijzigingen
 	The project changed; this plan was not applied.	Het project is gewijzigd; dit plan is niet toegepast.
 	H.266 (VVC)	H.266 (VVC)
+	Device choice	Apparaatkeuze
+	Preview and compositing	Voorbeeld en compositing
+	CPU only	Alleen CPU
+	Allow vendor-specific backends (such as NVIDIA's decoder)	Fabrikantspecifieke backends toestaan (zoals de NVIDIA-decoder)
+	Reset to Automatic	Terugzetten naar Automatisch
+	A change applies after CFA4 restarts.	Een wijziging geldt na het herstarten van CFA4.
+	The saved choices cannot be used: {warning}	De opgeslagen keuzes zijn onbruikbaar: {warning}
+	The choice was not saved: {error}	De keuze is niet opgeslagen: {error}
 	Add 3D Light	3D-licht toevoegen
 	Add 3D Scene Node	3D-scenenode toevoegen
 	Add Virtual Camera	Virtuele camera toevoegen
@@ -6646,6 +6656,30 @@ export.summary	Low	laag
 	The driver catalog could not be read.	De stuurprogrammacatalogus kon niet worden gelezen.
 	The CompositionMetadataAsset names the DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 and gives a valid MainSoundConfiguration (RDD 52 section 8.6, ST 429-16)	Het CompositionMetadataAsset noemt het DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 en geeft een geldige MainSoundConfiguration (RDD 52, sectie 8.6, ST 429-16)
 	Cloner…	Kloner…
+	Aligned	Uitgelijnd
+	Clear All Strokes	Alle streken wissen
+	Clone source: {x}, {y}	Kloonbron: {x}, {y}
+	Ctrl+click on the picture to set the clone source.	Ctrl+klik op het beeld om de kloonbron in te stellen.
+	Delete Stroke	Streek verwijderen
+	Erase	Gum
+	Flow	Stroom
+	Hardness	Hardheid
+	Mirror source	Bron spiegelen
+	No clone source: Ctrl+click on the picture.	Geen kloonbron: Ctrl+klik op het beeld.
+	Opacity follows pressure	Dekking volgt de druk
+	Paint on monitor	Schilderen op de monitor
+	Paint this frame only	Alleen op dit frame schilderen
+	Sample earlier strokes	Ook eerdere streken bemonsteren
+	Show source under the pointer	Bron onder de aanwijzer tonen
+	Size follows pressure	Grootte volgt de druk
+	Source frame offset	Frameverschuiving van de bron
+	Source rotation	Rotatie van de bron
+	Source scale	Schaal van de bron
+	Spacing	Tussenruimte
+	Stroke {n}: {tool}	Streek {n}: {tool}
+	Strokes	Streken
+	The source is outside the picture: nothing is painted here.	De bron ligt buiten het beeld: hier wordt niets geschilderd.
+	Tool	Gereedschap
 # CFA4-CFA3-CREATIVE-001 1.0 F4: activity indicator
 	TRANSCRIPT	TRANSCRIPTIE
 	GENERATING	GENEREREN
@@ -6698,6 +6732,12 @@ export.summary	Low	laag
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: klokafwijking {ppm} ppm, {ms} ms over {minutes} min
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: de afwijking is niet constant (rond {times} s) en wordt daarom niet automatisch gecorrigeerd
 	Analyzing audio…	Audio analyseren…
+	unknown	onbekend
+	Free memory {free}, reserved {reserved}	Vrij geheugen {free}, gereserveerd {reserved}
+	Processors reserved {reserved} of {budget}	Gereserveerde processors {reserved} van {budget}
+	{gpu}: free VRAM {free}, reserved {reserved}	{gpu}: vrij VRAM {free}, gereserveerd {reserved}
+	Waiting for your decision	Wacht op uw beslissing
+	External request: {who}	Extern verzoek: {who}
 	Insert the selected words at the playhead	Geselecteerde woorden invoegen bij de afspeelkop
 	Overwrite with the selected words at the playhead	Bij de afspeelkop overschrijven met de geselecteerde woorden
 	Show Source Transcript (Shift+Z)	Brontranscriptie tonen (Shift+Z)
@@ -6719,6 +6759,10 @@ export.summary	Low	laag
 	Track plane forward and apply	Vlak vooruit volgen en toepassen
 	Tracking {done}/{total}	Volgen {done}/{total}
 	Plane applied	Vlak toegepast
+# CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
+	Detected by the kernel	Door de kernel gedetecteerd
+	Kernel driver	Kernelstuurprogramma
+	Reported by the hardware, not measured.	Gemeld door de hardware, niet gemeten.
 	External source: {summary}	Externe bron: {summary}
 	{provider}, revision {revision}, {file}	{provider}, revisie {revision}, {file}
 	{provider}, revision {revision}	{provider}, revisie {revision}
@@ -6959,9 +7003,6 @@ export.summary	Low	laag
 	The levels must ascend.	De niveaus moeten oplopen.
 	The monitoring LUT is no longer in the project.	De monitoring-LUT staat niet meer in het project.
 # CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
-	Detected by the kernel	Door de kernel gedetecteerd
-	Kernel driver	Kernelstuurprogramma
-	Reported by the hardware, not measured.	Gemeld door de hardware, niet gemeten.
 	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	Een versleutelde Interop-compositie heeft haar ondertitels onversleuteld, omdat Interop-ondertitels niet kunnen worden versleuteld (ISDCF Doc 14)
 	Note on Picture	Notitie op het beeld
 	Click or drag on the Program monitor	Klik of sleep op de programmamonitor
@@ -6991,3 +7032,665 @@ export.summary	Low	laag
 	Not verifiable	Niet te controleren
 	Check error	Controlefout
 	The report was saved.	Het rapport is opgeslagen.
+	Bank {bank} of {banks}	Bank {bank} van {banks}
+	Show the timecode on the device display	Timecode tonen op het display van het apparaat
+	This profile does not say how to show a timecode, so the switch has no effect.	Dit profiel geeft niet aan hoe een timecode wordt getoond, dus de schakelaar heeft geen effect.
+	The template must start with F0, end with F7 and contain exactly one TC marker.	De sjabloon moet met F0 beginnen, op F7 eindigen en precies één TC-markering bevatten.
+	Digits	Cijfers
+	OSC remote control	OSC-afstandsbediening
+	Allow other computers	Andere computers toestaan
+	Allowed senders (one IP address per line)	Toegestane afzenders (één IP-adres per regel)
+	Other computers can control CFA4 only from the addresses listed here. Leave it off unless you trust your network.	Andere computers kunnen CFA4 alleen bedienen vanaf de hier genoemde adressen. Laat het uit als u uw netwerk niet vertrouwt.
+	OSC on {address}: {messages} messages, {rejected} rejected, {malformed} malformed	OSC op {address}: {messages} berichten, {rejected} geweigerd, {malformed} beschadigd
+	This codec cannot go into the chosen container.	Deze codec kan niet in de gekozen container.
+	This container is not supported for copying.	Deze container wordt niet ondersteund voor kopiëren.
+	This cut point cannot be copied without re-encoding.	Dit knippunt kan niet zonder hercoderen worden gekopieerd.
+	The settings do not match the source.	De instellingen komen niet overeen met de bron.
+	The source has invalid timestamps.	De bron heeft ongeldige tijdstempels.
+	This stream format cannot be copied unchanged.	Dit streamformaat kan niet ongewijzigd worden gekopieerd.
+	A bit-exact copy would need a change to the stream data.	Een bitexacte kopie zou een wijziging van de streamgegevens vereisen.
+	This change is not allowed in this copy mode.	Deze wijziging is in deze kopieermodus niet toegestaan.
+	The bit-exact copy failed its check.	De bitexacte kopie is niet door de controle gekomen.
+	The compatible copy failed its check.	De compatibele kopie is niet door de controle gekomen.
+	The source file changed during the copy.	Het bronbestand is tijdens het kopiëren gewijzigd.
+	Reading or writing the file failed.	Het bestand lezen of schrijven is mislukt.
+	Copy cancelled.	Kopiëren geannuleerd.
+	The output file could not be written safely.	Het uitvoerbestand kon niet veilig worden geschreven.
+	HFR Timecode	HFR-tijdcode
+	HFR Timecode…	HFR-tijdcode…
+	Frame count:	Aantal frames:
+	Codeword:	Codewoord:
+	TLX Inspector	TLX-inspecteur
+	TLX Inspector…	TLX-inspecteur…
+	Inspect	Inspecteren
+	Items:	Onderdelen:
+	Profiles:	Profielen:
+	MCA / MGA Labels	MCA / MGA Etiketten
+	MCA / MGA Labels…	MCA / MGA Etiketten…
+	Labels:	Etiketten:
+	ST 2046-1 Safe Areas	ST 2046-1 Veilige gebieden
+	Safe Area Preset:	Voorinstelling veilig gebied:
+	3-D Camera	3D-camera
+	Field of View	Gezichtsveld
+	3-D Camera: follows the real 3-D camera path, so shots with depth and a moving camera stay natural. Needs a camera that really moves; otherwise it uses the Subspace Warp.	3D-camera: volgt het echte 3D-pad van de camera, zodat opnamen met diepte en een bewegende camera natuurlijk blijven. Vereist een camera die echt beweegt; anders wordt Subspace Warp gebruikt.
+	List Cameras	Camera's weergeven
+	Get Camera	Camera ophalen
+	Set Camera	Camera instellen
+	Delete Camera	Camera verwijderen
+	Stopped with the engine	Samen met de engine gestopt
+	No finished tasks yet.	Nog geen beëindigde taken.
+	{n} unreadable records left out	{n} onleesbare records weggelaten
+	Low priority	Lage prioriteit
+	High priority	Hoge prioriteit
+	Move earlier in the queue	Eerder in de wachtrij zetten
+	Move later in the queue	Later in de wachtrij zetten
+# CFA4-DIGITAL-DRAWING-001 D2: live pen test
+	Draw here with the pen to test it.	Teken hier met de pen om hem te testen.
+	Copy the report	Rapport kopiëren
+# CFA4-DIGITAL-DRAWING-001 D6: manual setup guide
+	Manual setup. CFA4 runs none of these commands.	Handmatige installatie. CFA4 voert geen van deze opdrachten uit.
+	Install preview (not run)	Voorbeeld van de installatie (niet uitgevoerd)
+	Undo preview (not run)	Voorbeeld van het ongedaan maken (niet uitgevoerd)
+	Ticked attributes are removed.	Aangevinkte kenmerken worden verwijderd.
+	Three-Way Color Corrector	Drieweg-kleurcorrectie
+	Tonal Range	Toonbereik
+	Shadow Hue	Schaduwen: Kleurtoon
+	Shadow Balance	Schaduwen: Balans
+	Shadow Level	Schaduwen: Niveau
+	Shadow Softness	Schaduwen: Zachtheid
+	Midtone Hue	Middentonen: Kleurtoon
+	Midtone Balance	Middentonen: Balans
+	Midtone Level	Middentonen: Niveau
+	Highlight Hue	Hooglichten: Kleurtoon
+	Highlight Balance	Hooglichten: Balans
+	Highlight Level	Hooglichten: Niveau
+	Highlight Softness	Hooglichten: Zachtheid
+	Maintain Audio Pitch	Toonhoogte van audio behouden
+	Humanoid profile	Mensachtig profiel
+	Profile:	Profiel:
+	Technical animation check, not a medical or biomechanical assessment.	Technische controle van de animatie, geen medische of biomechanische beoordeling.
+	Facing:	Kijkrichting:
+	Left/right length difference (%):	Lengteverschil links/rechts (%):
+	Ignored bend (degrees):	Genegeerde buiging (graden):
+	Bone roles:	Botrollen:
+	RP 2046-2 Protected Aspect Ratios	RP 2046-2 Beschermde beeldverhoudingen
+	Paint	Schilderen
+	Add Paint Stroke	Penseelstreek toevoegen
+	Remove Paint Stroke	Penseelstreek verwijderen
+	Change Paint Stroke	Penseelstreek wijzigen
+	Clear Paint Strokes	Penseelstreken wissen
+	List Paint Strokes	Penseelstreken weergeven
+	Camera controls…	Camera-instellingen…
+	Camera controls	Camera-instellingen
+	Reset to Defaults	Standaardwaarden herstellen
+	Restore when the camera is reconnected	Herstellen wanneer de camera opnieuw wordt aangesloten
+	This camera has no controls.	Deze camera heeft geen instellingen.
+	No camera found.	Geen camera gevonden.
+	Remove the camera profile {name}?	Cameraprofiel {name} verwijderen?
+	Some values were not applied:	Sommige waarden zijn niet toegepast:
+	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	De camera’s en opnamekaarten die het systeem meldt, en de aangesloten camerakaarten. CFA4 neemt hier niets op.
+	Build Explainer Video	Uitlegvideo maken
+	Update Explainer Video	Uitlegvideo bijwerken
+	Cancel Explainer Video	Uitlegvideo annuleren
+	Explainer Build	Uitlegvideo maken
+	Explainer Update	Uitlegvideo bijwerken
+	Explainer Script	Script van uitlegvideo
+	Update	Bijwerken
+	Build	Maken
+	Explainer video scenes: {count}	Scènes in de uitlegvideo: {count}
+	Caption styles	Ondertitelstijlen
+	Line spacing	Regelafstand
+	Margin	Marge
+	Outline	Omtrek
+	Database setup	Database instellen
+	Don't ask again	Niet meer vragen
+	Install and set up	Installeren en instellen
+	Not now	Nu niet
+	Set up	Instellen
+	The task queue and the AI features need a PostgreSQL database, which is not installed on this computer. Editing, playback and saving work without it.	De taakwachtrij en de AI-functies hebben een PostgreSQL-database nodig, die niet op deze computer is geïnstalleerd. Bewerken, afspelen en opslaan werken ook zonder.
+	The task queue and the AI features need the CFA4 database cluster, which is not set up for you yet. Editing, playback and saving work without it.	De taakwachtrij en de AI-functies hebben het CFA4-databasecluster nodig, dat nog niet voor u is ingesteld. Bewerken, afspelen en opslaan werken ook zonder.
+	These commands run as administrator, only after you approve this plan and enter your password:	Deze opdrachten worden als beheerder uitgevoerd, pas nadat u dit plan goedkeurt en uw wachtwoord invoert:
+	PostgreSQL older than 18 is installed. CFA4 does not change or upgrade it, so the task queue and the AI features stay off. Editing is not affected.	Er is een PostgreSQL ouder dan 18 geïnstalleerd. CFA4 wijzigt of upgradet die niet, dus de taakwachtrij en de AI-functies blijven uit. Bewerken wordt niet beïnvloed.
+	This caption track was changed by someone else after you loaded it. Your change was not applied.	Dit ondertitelspoor is door iemand anders gewijzigd nadat u het had geladen. Uw wijziging is niet toegepast.
+	Camera control is not available in this package.	Camerabediening is niet beschikbaar in dit pakket.
+# CFA4-CREATIVE-AI-WORKFLOW-001: studios
+	The studio {name} could not be loaded: {error}	De studio {name} kon niet worden geladen: {error}
+	Audio Input	Audio-ingang
+	Audio Output	Audio-uitgang
+# DCP validation: the KDM rules (CFA4-DCP-VALIDATION-001 20, DCP-32)
+	The KDM is well-formed and names a composition, a validity window and keys (ST 430-1 section 6.3)	De KDM is correct opgebouwd en noemt een compositie, een geldigheidsperiode en sleutels (ST 430-1 sectie 6.3)
+	The KDM signature verifies and covers both authenticated parts (ST 430-1 section 8, ST 430-3)	De handtekening van de KDM wordt geverifieerd en dekt beide geauthenticeerde delen (ST 430-1 sectie 8, ST 430-3)
+	The KDM validity window contains the time of the check (ST 430-1 sections 6.3.7 and 6.3.8)	De geldigheidsperiode van de KDM omvat het tijdstip van de controle (ST 430-1 secties 6.3.7 en 6.3.8)
+	The KDM is for a composition of the package (ST 430-1 section 6.3.3)	De KDM is bedoeld voor een compositie van het pakket (ST 430-1 sectie 6.3.3)
+	The KDM has a key for every encrypted track file of its composition (ST 430-1 section 6.3.9)	De KDM heeft een sleutel voor elk versleuteld sporenbestand van zijn compositie (ST 430-1 sectie 6.3.9)
+	The KDM recipient is the given target certificate (ST 430-1 section 6.3.2)	De ontvanger van de KDM is het opgegeven certificaat van het doelapparaat (ST 430-1 sectie 6.3.2)
+	The KDM has no key its composition does not use (ST 430-1 section 6.3.9)	De KDM heeft geen sleutel die zijn compositie niet gebruikt (ST 430-1 sectie 6.3.9)
+	KDM Delivery	KDM-levering
+	Layers are blended in linear light, so soft edges and half-transparent layers can differ from the drawing program. Import merged to match the file exactly.	Lagen worden in lineair licht gemengd, dus zachte randen en halftransparante lagen kunnen afwijken van het tekenprogramma. Importeer samengevoegd om exact met het bestand overeen te komen.
+	The file stores no merged picture: it was built from the layers.	Het bestand bevat geen samengevoegde afbeelding: die is uit de lagen opgebouwd.
+	16 bits per channel were reduced to 8.	16 bits per kanaal zijn teruggebracht tot 8.
+	Text came in as pixels and cannot be edited.	Tekst is als pixels binnengekomen en kan niet worden bewerkt.
+	A smart object came in as its stored pixels.	Een slim object is met de opgeslagen pixels binnengekomen.
+	Layer effects were left out.	Laageffecten zijn weggelaten.
+	A vector mask was left out.	Een vectormasker is weggelaten.
+	An adjustment or fill layer was left out.	Een aanpassings- of vullaag is weggelaten.
+	Layer data that is not understood was skipped.	Onbegrepen laaggegevens zijn overgeslagen.
+	A clipping mask was applied to the layer's transparency; moving the layer moves it away from its base.	Een uitknipmasker is op de transparantie van de laag toegepast; de laag verplaatsen haalt die weg van de basis.
+	Clipping to a group is not supported: the layer was imported unclipped.	Uitknippen op een groep wordt niet ondersteund: de laag is zonder uitknippen geïmporteerd.
+	The svg:plus mode was imported as Linear Dodge (Add), which only approximates it.	De modus svg:plus is geïmporteerd als Linear Dodge (Add), wat slechts een benadering is.
+	The blend mode is not supported and was imported as Normal.	De overvloeimodus wordt niet ondersteund en is als Normal geïmporteerd.
+	A pass-through group with less than full opacity can look different.	Een doorlaatgroep met minder dan volledige dekking kan er anders uitzien.
+	An empty layer was left out.	Een lege laag is weggelaten.
+	Music Score	Muziekpartituur
+	New Score	Nieuwe partituur
+	Add Track	Spoor toevoegen
+	Remove Track	Spoor verwijderen
+	Piano Roll	Pianorol
+	Sheet Music	Bladmuziek
+	Quantize	Kwantiseren
+	Transpose Up	Omhoog transponeren
+	Transpose Down	Omlaag transponeren
+	This sequence has no score.	Deze reeks heeft geen partituur.
+	MIDI and MusicXML files	MIDI- en MusicXML-bestanden
+	Use for AI tasks	Gebruiken voor AI-taken
+	This card drives the display, so a large AI task can make it stutter.	Deze kaart stuurt het beeldscherm aan, dus een grote AI-taak kan haperingen veroorzaken.
+	CFA4 cannot tell whether this card drives a display, so it is treated as if it did.	CFA4 kan niet vaststellen of deze kaart een beeldscherm aanstuurt en behandelt haar daarom alsof dat zo is.
+	CFA4 cannot read this card’s memory size or address, so it cannot be set for AI tasks.	CFA4 kan de geheugengrootte of het adres van deze kaart niet lezen, dus kan ze niet voor AI-taken worden ingesteld.
+	CFA4 lists the GPUs and NPUs the system reports and changes nothing on the system; “Use for AI tasks” is a setting of CFA4 only. Every job also runs on the CPU when no accelerator can take it.	CFA4 toont de gpu's en npu's die het systeem meldt en wijzigt niets aan het systeem; ‘Gebruiken voor AI-taken’ is alleen een instelling van CFA4. Elke taak draait ook op de cpu als geen enkele versneller hem kan overnemen.
+	Automatic Switching…	Automatisch schakelen…
+	Automatic Switching	Automatisch schakelen
+	Separate microphones	Afzonderlijke microfoons
+	Transcript speakers (less accurate)	Sprekers uit het transcript (minder nauwkeurig)
+	Wide camera:	Totaalcamera:
+	Shortest shot (s):	Kortste shot (s):
+	Cut before speech (s):	Snede vóór spraak (s):
+	Not a microphone	Geen microfoon
+	No camera	Geen camera
+	None (keep the shot)	Geen (shot behouden)
+	The multi-camera source has no transcript with speakers.	De multicamerabron heeft geen transcript met sprekers.
+	Starts on {camera}	Begint op {camera}
+	No cuts: nobody speaks long enough to switch.	Geen sneden: niemand spreekt lang genoeg om te schakelen.
+	{n} cut(s)	{n} snede(n)
+# AC-16 (CFA4-MAGNITUDE-RUNTIME-ADOPTION-001): translated runtime error sentences
+	The local inference runtime is not installed.	De lokale inferentieruntime is niet geïnstalleerd.
+	The local inference runtime is not running. Turn it on first.	De lokale inferentieruntime draait niet. Zet hem eerst aan.
+	Confirm the expert-use warning first.	Bevestig eerst de waarschuwing voor expertgebruik.
+	The inference engine did not answer or has stopped. Turn the runtime off and on again.	De inferentie-engine antwoordde niet of is gestopt. Zet de runtime uit en weer aan.
+	The runtime does not support this model or this engine version.	De runtime ondersteunt dit model of deze engineversie niet.
+	The model files are missing or have changed. Check the model in the Model Manager.	De modelbestanden ontbreken of zijn gewijzigd. Controleer het model in de Modelbeheerder.
+	The license of this model has not been accepted yet. Accept it in the Model Manager.	De licentie van dit model is nog niet geaccepteerd. Accepteer haar in de Modelbeheerder.
+	There is not enough memory, or the device is busy or unavailable. Try again later or choose a smaller model.	Er is niet genoeg geheugen, of het apparaat is bezet of niet beschikbaar. Probeer het later opnieuw of kies een kleiner model.
+	The security policy refused the request.	Het beveiligingsbeleid heeft het verzoek geweigerd.
+	The runtime could not complete the request. The details are in the diagnostics export.	De runtime kon het verzoek niet voltooien. De details staan in de diagnostische export.
+	Arrow	Pijl
+	Straight	Recht
+	Elbow	Haaks
+	Line Width	Lijndikte
+	Start Cap	Beginuiteinde
+	End Cap	Eindpunt
+	Route	Verloop
+	New Arrow	Nieuwe pijl
+	Connect Line	Lijn verbinden
+	Disconnect Line	Lijn loskoppelen
+# CFA4-HUMANIZER-001
+	Accept	Accepteren
+	Added: {kind} “{value}”	Toegevoegd: {kind} ‘{value}’
+	Check rewrite	Herschrijving controleren
+	Formal and informal address are mixed	Je en u worden door elkaar gebruikt
+	Humanizer	Tekstvermenselijker
+	Long sentences: {words} words on average	Lange zinnen: gemiddeld {words} woorden
+	Missing or changed: {kind} “{value}”	Ontbreekt of gewijzigd: {kind} ‘{value}’
+	No style hints	Geen stijltips
+	Nothing protected changed	Niets beschermds is gewijzigd
+	Number	Getal
+	Original	Origineel
+	Pasted text	Geplakte tekst
+	Protected content	Beschermde inhoud
+	Quotation	Citaat
+	Rewrite	Herschrijving
+	Rewrite applied	Herschrijving toegepast
+	Stock phrase: “{phrase}”	Cliché: ‘{phrase}’
+	Style hints	Stijltips
+	Term	Vakterm
+	Text to Speech script	Script voor tekst-naar-spraak
+	Tidy up	Opschonen
+	{count} sentences start with “{word}”	{count} zinnen beginnen met ‘{word}’
+	Blocked: not permitted	Geblokkeerd: niet toegestaan
+	Blocked: worker missing	Geblokkeerd: werkproces ontbreekt
+	Compress	Comprimeren
+	Compression job {job} started	Compressietaak {job} gestart
+	GPU features, comma separated	GPU-functies, gescheiden door komma's
+	Manifest file	Manifestbestand
+	Missing GPU features: {features}	Ontbrekende GPU-functies: {features}
+	Not valid: {count} problems	Ongeldig: {count} problemen
+	Other	Overig
+	Scratch directory	Tijdelijke map
+	Source files, comma separated	Bronbestanden, gescheiden door komma's
+	Store directory	Opslagmap
+	Supported	Ondersteund
+	Supported with limitations	Ondersteund met beperkingen
+	Template manifest	Sjabloonmanifest
+	Texture Compression…	Texturecompressie…
+	Valid: {files} files checked	Geldig: {files} bestanden gecontroleerd
+	H.266/VVC software encoding (VVenC)	H.266/VVC-softwarecodering (VVenC)
+	Import notes	Opmerkingen bij importeren
+	Export notes	Opmerkingen bij exporteren
+	Caption files	Ondertitelbestanden
+	No camera parallax: using the Subspace Warp	Geen cameraparallax: Subspace Warp wordt gebruikt
+	No camera pose found: using the Subspace Warp	Geen camerapositie gevonden: Subspace Warp wordt gebruikt
+	Shows the 3-D Camera effect that was rendered last.	Toont het laatst gerenderde 3D-cameraeffect.
+	Do not change	Niet wijzigen
+# CFA4-DCP-VALIDATION-001 DCP-33 (KDM in the Qt panel)
+	KDM…	KDM…
+	Target certificate…	Doelcertificaat…
+	Choose the KDM files	Kies de KDM-bestanden
+	KDM files (*.xml);;All files (*)	KDM-bestanden (*.xml);;Alle bestanden (*)
+	Choose the target device certificate	Kies het certificaat van het doelapparaat
+	Certificates (*.pem *.crt *.cer *.der);;All files (*)	Certificaten (*.pem *.crt *.cer *.der);;Alle bestanden (*)
+	No KDM selected	Geen KDM gekozen
+	KDM files: {n}	KDM-bestanden: {n}
+	Target certificate: {name}	Doelcertificaat: {name}
+	KDM checks	KDM-controles
+	All KDMs	Alle KDM's
+	Choose Instrument…	Instrument kiezen…
+	Built-in synthesizer	Ingebouwde synthesizer
+	Preset number	Presetnummer
+	Render Audio…	Audio renderen…
+	Export PDF…	PDF exporteren…
+	Instrument files	Instrumentbestanden
+	Find Plugins	Plug-ins zoeken
+	Load Preset…	Preset laden…
+	Looking for plugins…	Plug-ins zoeken…
+	No instrument plugin found.	Geen instrumentplug-in gevonden.
+	Choose a plugin…	Kies een plug-in…
+	Preset files	Presetbestanden
+	PDF saved: {path}	PDF opgeslagen: {path}
+	Could not write the PDF file.	Het PDF-bestand kon niet worden geschreven.
+	Time (s)	Tijd (s)
+	Musical Note	Muzieknoot
+	Key Velocity	Aanslagsterkte
+	Controller	Regelaar
+	Pitch Bend	Toonhoogtebuiging
+	Aftertouch	Nadruk
+	Controller number	Controllernummer
+	Delete Event	Gebeurtenis verwijderen
+	Humanize	Vermenselijken
+	Event List	Gebeurtenissenlijst
+	Record MIDI	MIDI opnemen
+	Stop Recording	Opname stoppen
+	Bar number	Maatnummer
+	Beat number	Telnummer
+	Add at Playhead	Toevoegen bij afspeelkop
+	Move to Playhead	Naar afspeelkop verplaatsen
+	Remove Hit Point	Synchronisatiepunt verwijderen
+	Align Tempo	Tempo uitlijnen
+	Bar {bar}, beat {beat}: {seconds} s	Maat {bar}, tel {beat}: {seconds} s
+	Explainers	Uitleg
+	Explainer – Process	Uitleg – proces
+	Explainer – Comparison	Uitleg – vergelijking
+	Explainer – Timeline	Uitleg – tijdlijn
+	Explainer – Big Number	Uitleg – groot getal
+	Explainer – List	Uitleg – lijst
+	Explainer – Architecture	Uitleg – architectuur
+	Three to six steps joined by arrows.	Drie tot zes stappen, verbonden met pijlen.
+	Two sides with a heading and three points each.	Twee kanten met elk een kop en drie punten.
+	Up to five dated events down a line.	Tot vijf gedateerde gebeurtenissen langs een lijn.
+	A large figure with a heading and an explanation.	Een groot getal met een kop en toelichting.
+	Up to five points that can appear one by one.	Tot vijf punten die één voor één kunnen verschijnen.
+	Four boxes joined by connectors that follow them.	Vier vakken, verbonden door meebewegende verbindingslijnen.
+	Step {n}	Stap {n}
+	Show Step {n}	Stap {n} tonen
+	Event {n}	Gebeurtenis {n}
+	Show Event {n}	Gebeurtenis {n} tonen
+	Point {n}	Punt {n}
+	Show Point {n}	Punt {n} tonen
+	Box {n}	Vak {n}
+	Show Box {n}	Vak {n} tonen
+	Left Heading	Linkerkop
+	Right Heading	Rechterkop
+	Left Point {n}	Linkerpunt {n}
+	Right Point {n}	Rechterpunt {n}
+	Number Color	Kleur van het getal
+	Caption	Bijschrift
+	Import layered image	Afbeelding met lagen importeren
+	{name} has several layers. How should it be imported?	{name} heeft meerdere lagen. Hoe moet het worden geïmporteerd?
+	As layers	Als lagen
+	Spatial Analysis	Ruimtelijke analyse
+	Objects	Objecten
+	Motion and Events	Beweging en gebeurtenissen
+	Object Boxes	Objectkaders
+	There are no tracked objects in this project.	Dit project bevat geen gevolgde objecten.
+	No class	Geen klasse
+	Zones	Zones tonen
+	Draw Zone	Zone tekenen
+	Draw Line	Lijn tekenen
+	Click the corners on the Program monitor. Enter closes the zone, Esc cancels.	Klik op de hoeken in de programmamonitor. Enter sluit de zone, Esc annuleert.
+	Click the two ends on the Program monitor. Esc cancels.	Klik op de twee uiteinden in de programmamonitor. Esc annuleert.
+	Shortest stay that is listed	Kortste verblijf dat wordt vermeld
+	Enters	Komt binnen
+	Leaves	Gaat weg
+	Stays	Blijft
+	Crosses	Kruist
+	The sequence changed since this analysis. Analyze again.	De sequentie is sinds deze analyse gewijzigd. Analyseer opnieuw.
+	Set Zone	Zone instellen
+	Remove Zone	Zone verwijderen
+	List Zones	Zones weergeven
+	Set Spatial Overlay	Ruimtelijke overlay instellen
+	Add Zone	Zone toevoegen
+	Change Zone	Zone wijzigen
+	DVD titles	DVD-titels
+	Tick the sequences to write as further titles of the DVD	Vink de sequenties aan die als extra titels op de dvd worden geschreven
+	HDR Vivid Analysis…	HDR Vivid-analyse…
+	HDR Vivid Analysis	HDR Vivid-analyse
+	Sidecar file:	Bijbehorend bestand:
+	Frames to average:	Te middelen beelden:
+	An HDR picture track file and its composition signal HDR the same way (DCI HDR Addendum 1.2.2 section 7.2)	Een HDR-beeldtrackbestand en zijn composition geven HDR op dezelfde manier aan (DCI HDR Addendum 1.2.2, sectie 7.2)
+	An HDR picture keeps the edit rates, size and codestream sizes of the DCI HDR Addendum 1.2.2 (tables 2, 3 and 5)	Een HDR-beeld houdt zich aan de beeldsnelheden, de grootte en de codestreamgroottes van het DCI HDR Addendum 1.2.2 (tabellen 2, 3 en 5)
+	A P-HFR picture track file (ISDCF 2012) is recognised and its rates are checked; it is not written	Een P-HFR-beeldtrackbestand (ISDCF 2012) wordt herkend en de snelheden worden gecontroleerd; het wordt niet geschreven
+	Relations	Relaties
+	Trajectories	Bewegingsbanen
+	Appears	Verschijnt
+	Disappears	Verdwijnt
+	Stops	Stopt
+	Gets closer to	Nadert
+	Stands still	Staat stil
+	Moves steadily	Beweegt gelijkmatig
+	Speeds up	Versnelt
+	Slows down	Vertraagt
+	Turns	Draait af
+	Left of	Links van
+	Right of	Rechts van
+	Overlaps	Overlapt
+	Moves away from	Verwijdert zich van
+	Add Markers	Markeringen toevoegen
+	These may be the same object, hidden for a while:	Dit kan hetzelfde object zijn dat even verborgen was:
+	Join Objects	Objecten samenvoegen
+	Motion on the picture: the movement of the camera is included.	Beweging in het beeld: de beweging van de camera is inbegrepen.
+	Too many objects to compare with each other. Analyze fewer at once.	Te veel objecten om met elkaar te vergelijken. Analyseer er minder tegelijk.
+	Analyze the tracked objects to see results here.	Analyseer de gevolgde objecten om hier resultaten te zien.
+	Nothing was found.	Niets gevonden.
+	{shown} of {total} results	{shown} van {total} resultaten
+	Analyze Tracked Objects	Gevolgde objecten analyseren
+	Spatial Analysis Results	Resultaten van de ruimtelijke analyse
+	Apply Spatial Findings	Ruimtelijke resultaten toepassen
+	Add Spatial Markers	Ruimtelijke markeringen toevoegen
+# VVC-07d: the restricted codecs package in Settings ▸ Media Backends (CFA4-VVC-PLAN-001, 14.1)
+	H.266/VVC decoding (VVdeC)	H.266/VVC-decodering (VVdeC)
+	H.266/VVC decoding (separate process)	H.266/VVC-decodering (apart proces)
+	The installed restricted codecs package ({extras}) does not match CFA4 ({base}). Update both together: {command}	Het geïnstalleerde pakket met beperkte codecs ({extras}) komt niet overeen met CFA4 ({base}). Werk beide samen bij: {command}
+	Narration script	Vertelscript
+	Plan delivery	Voordracht plannen
+	Phrase	Zinsdeel
+	Length scale	Lengtefactor
+	Pause in milliseconds	Pauze (ms)
+	Pronunciations, one per line: written = spoken	Uitspraken, één per regel: geschreven = gesproken
+	Target length (seconds)	Doellengte (seconden)
+	Fit length	Lengte passend maken
+	Save take	Take opslaan
+	Send to Text to Speech	Naar tekst-naar-spraak sturen
+	The length fits	De lengte klopt
+	Tempo adjusted to the length	Tempo aangepast aan de lengte
+	A shorter text is needed	Er is een kortere tekst nodig
+	A longer text is needed	Er is een langere tekst nodig
+	Length scale and pause must be numbers	Lengtefactor en pauze moeten getallen zijn
+	{verdict}: {seconds} seconds	{verdict}: {seconds} s
+	Saved take {n}	Take {n}
+	Sign language video is on channel 15 with the SLVS label, a valid block header and the Sign Language Video metadata of the composition (RDD 52 section 10.3.3 and Annex A, ISDCF Doc 13)	Gebarentaalvideo staat op kanaal 15 met het SLVS-label, een geldige blokkop en de metadata Sign Language Video van de composition (RDD 52 sectie 10.3.3 en bijlage A, ISDCF Doc 13)
+	3D Reconstruction	3D-reconstructie
+	Check Dataset…	Dataset controleren…
+	Choose the folder of a COLMAP dataset.	Kies de map van een COLMAP-dataset.
+	Starting a reconstruction is not available yet.	Een reconstructie starten is nog niet mogelijk.
+	Import Result…	Resultaat importeren…
+	There are no reconstructions in this project.	Er zijn geen reconstructies in dit project.
+	There is no 3D preview yet.	Er is nog geen 3D-voorbeeld.
+	COLMAP dataset folder	Map van de COLMAP-dataset
+	Reconstruction result folder	Map met reconstructieresultaat
+	{images} images, {cameras} cameras, {points} points	{images} afbeeldingen, {cameras} camera’s, {points} punten
+	Expected time: not measured	Verwachte tijd: niet gemeten
+	Gaussian points: {n}	Gauss-punten: {n}
+	Files are missing	Bestanden ontbreken
+	The size of the scene is not known.	De grootte van de scène is niet bekend.
+	Check Reconstruction Dataset	Reconstructiedataset controleren
+	Import Reconstruction	Reconstructie importeren
+	List Reconstructions	Reconstructies weergeven
+# CFA4-FFMPEG-9.1-001 P7 (R15): the texts of the launcher entries, the software-centre metadata and the polkit prompt (packaging/linux/l10n_entries.py)
+	Video Editor	Video-editor
+	Linux video editor under development	Video-editor voor Linux in ontwikkeling
+	video;editor;film;timeline;color;grading;nle;	video;editor;film;tijdlijn;kleur;kleurcorrectie;nle;
+	short;vertical;reels;shorts;tiktok;clip;video;	kort;verticaal;reels;shorts;tiktok;clip;video;
+	video;video editor;timeline;color grading;nle;	video;video-editor;tijdlijn;kleurcorrectie;nle;
+	CFA4 is a native video editor under development for Ubuntu 26.04 on AMD64 systems. It provides a timeline editing interface, local media import and export, and tools for working with picture and sound. The application is developed separately from its upstream parent, and this development build is not yet approved for general release.	CFA4 is een in ontwikkeling zijnde native video-editor voor Ubuntu 26.04 op AMD64-systemen. Hij biedt een bewerkingsomgeving met tijdlijn, lokale import en export van media en hulpmiddelen voor beeld en geluid. De toepassing wordt los van het oorspronkelijke project ontwikkeld, en deze ontwikkelversie is nog niet goedgekeurd voor algemene release.
+	Change system settings for CFA4 (GPU access, VA-API drivers, the udev rule of control surface decks, optional encrypted secret vault, the PostgreSQL server of the task queue and the AI features)	Systeeminstellingen voor CFA4 wijzigen (GPU-toegang, VA-API-stuurprogramma’s, de udev-regel van bedieningspanelen, optionele versleutelde geheimenkluis, de PostgreSQL-server van de taakwachtrij en de AI-functies)
+	CFA4 needs your password to apply the change you approved	CFA4 heeft uw wachtwoord nodig om de door u goedgekeurde wijziging door te voeren
+	CFA4 Quick Clip	CFA4 Snelle clip
+# CFA4-VFX-001 E5a: particle air resistance (machine translation, not reviewed by a native speaker)
+	Air Resistance	Luchtweerstand
+	Check narration	Vertelling controleren
+	The sequence has no narration clips	De sequentie heeft geen vertelclips
+	Narration {n}	Vertelling {n}
+	Partly	Gedeeltelijk
+	Differs	Wijkt af
+	Cannot be checked	Niet te controleren
+	Captions and speech	Ondertitels en spraak
+	Speech length	Spraakduur
+	Protected content in the audio	Beschermde inhoud in de audio
+	Character voice	Stem van het personage
+	Audio and picture offset	Verschuiving tussen geluid en beeld
+	The voice gave no word times	De stem gaf geen woordtijden
+	There are no captions over the narration	Er zijn geen ondertitels boven de vertelling
+	The captions and the speech say different words	De ondertitels en de spraak bevatten andere woorden
+	A caption starts more than 200 ms from its speech	Een ondertitel begint meer dan 200 ms naast de spraak
+	The captions follow the speech	De ondertitels volgen de spraak
+	The speech is within 5% of the target length	De spraak ligt binnen 5% van de doellengte
+	The speech misses the target length by more than 5%	De spraak wijkt meer dan 5% af van de doellengte
+	No target length was given	Er is geen doellengte opgegeven
+	The narration audio has no transcript	De audio van de vertelling heeft geen transcript
+	Some protected content was not recognised in the audio	Sommige beschermde inhoud is niet herkend in de audio
+	The protected content is recognised in the audio	De beschermde inhoud wordt herkend in de audio
+	There are no character voice profiles	Er zijn geen stemprofielen voor personages
+	Audio and picture offset needs a person to review it	De verschuiving tussen geluid en beeld moet door een mens worden beoordeeld
+	Explanation	Toelichting
+
+# CFA4-THREEJS-PLAN-001 G2: scene3d command labels
+	3D Scene Snapshot	3D-scènemomentopname
+	Evaluate 3D Scene	3D-scène evalueren
+	Set Virtual Camera	Virtuele camera instellen
+	Remove Virtual Camera	Virtuele camera verwijderen
+	Set 3D Light	3D-licht instellen
+	Remove 3D Light	3D-licht verwijderen
+	Set 3D Scene Node	3D-scenenode instellen
+	Remove 3D Scene Node	3D-scenenode verwijderen
+	Add 3D Animation Track	3D-animatiespoor toevoegen
+	Set 3D Keyframe	3D-keyframe instellen
+	Remove 3D Keyframe	3D-keyframe verwijderen
+	Set 3D Viewport State	Status van 3D-viewport instellen
+	Set 3D Selection	3D-selectie instellen
+# CFA4-VFX-001 E5b: particle floor collision (machine translation, not reviewed by a native speaker)
+	Collide with Floor	Botsen met vloer
+	Floor Position	Vloerpositie
+	Bounciness	Stuitering
+	Friction	Wrijving
+	This camera has no permanent identifier; its device number can change.	Deze camera heeft geen permanente identificatie; het apparaatnummer kan veranderen.
+# CFA4-VFX-001 E9: Minimax effect (machine translation, not reviewed by a native speaker)
+	Minimax	Minimax
+	Minimum then Maximum	Eerst minimum, dan maximum
+	Maximum then Minimum	Eerst maximum, dan minimum
+	Color and Alpha	Kleur en alfa
+	Picture (lip sync)	Beeld (lipsync)
+	Lip sync is not available yet	Lipsynchronisatie is nog niet beschikbaar
+	AI service: compute capability {version}	AI-dienst: rekencapaciteit {version}
+	Activate Skill	Skill activeren
+	Deactivate Skill	Skill deactiveren
+	Delete Skill	Skill verwijderen
+	Evaluate Skill Gate	Kwaliteitspoort van skill evalueren
+	Import Skill…	Skill importeren…
+	Install Skill into Harness	Skill in de harness installeren
+	Uninstall Skill from Harness	Skill uit de harness verwijderen
+	List Skills	Skills weergeven
+	Quarantine Skill	Skill in quarantaine plaatsen
+	Release Skill from Quarantine	Skill uit quarantaine halen
+	Scan Skill for Security Issues	Skill scannen op beveiligingsproblemen
+	Skill Report	Skillrapport
+	Skill State	Skillstatus
+	Validate Skill	Skill valideren
+	Quarantined	In quarantaine
+skills.error	AUDIT_UNAVAILABLE	Het auditlogboek is niet beschrijfbaar, dus de actie kan niet worden uitgevoerd.
+skills.error	SCANNER_MISSING	De beveiligingsscanner is niet geïnstalleerd; de controle is niet uitgevoerd.
+skills.error	SKILLQA_BAD_ARGUMENTS	Ongeldige parameters.
+skills.error	SKILLQA_INTERNAL	Interne fout bij de skillcontrole.
+skills.error	SKILLQA_OUTPUT_INVALID	De uitvoer van de skillcontrole is ongeldig en wordt niet geaccepteerd.
+skills.error	SKILLQA_POLICY_INVALID	Het regelbestand van de kwaliteitspoort is ongeldig.
+skills.error	SKILLQA_REVIEW_INVALID	Het beoordelingscertificaat is ongeldig.
+skills.error	SKILLQA_TIMEOUT	De skillcontrole heeft de tijdslimiet overschreden.
+skills.error	SKILL_AMBIGUOUS_ID	De id komt overeen met meerdere skills; geef er meer van op.
+skills.error	SKILL_BAD_TRANSITION	Deze actie is vanuit de huidige status niet toegestaan.
+skills.error	SKILL_BLOCKED	De kwaliteitspoort heeft de skill geblokkeerd; activeren kan niet.
+skills.error	SKILL_CONFIRM_REQUIRED	De actie vereist uitdrukkelijke bevestiging.
+skills.error	SKILL_INVALID_ARCHIVE	Het skillpakket is ongeldig of onleesbaar.
+skills.error	SKILL_IO_ERROR	Bestandsbewerking mislukt tijdens het beheren van de skill.
+skills.error	SKILL_LIMIT_EXCEEDED	De skill overschrijdt de toegestane grootte of het toegestane aantal bestanden.
+skills.error	SKILL_NOT_FOUND	Skill niet gevonden.
+skills.error	SKILL_PATH_ESCAPE	De skill zou zijn eigen map verlaten (verboden pad of symbolische koppeling).
+skills.error	SKILL_UNKNOWN_ID	Er is geen skill met deze id in het register.
+	Files	Bestanden
+	Validated	Gevalideerd
+	Reviewed	Beoordeeld
+	Review queue	Beoordelingswachtrij
+	Released	Vrijgegeven
+	Skill Manager	Skillbeheer
+	Import File…	Bestand importeren…
+	Import Folder…	Map importeren…
+	Finding	Bevinding
+	Harness	Harness
+	Uninstall…	Verwijderen van installatie…
+	Installs	Installaties
+	Scan	Scannen
+	Evaluate gate	Kwaliteitspoort beoordelen
+	Deactivate	Deactiveren
+	Quarantine…	In quarantaine…
+	Activate…	Activeren…
+	Release…	Vrijgeven…
+	Release this skill from quarantine?	Deze skill uit quarantaine vrijgeven?
+	Delete this skill and its reports? This cannot be undone.	Deze skill en de rapporten verwijderen? Dit kan niet ongedaan worden gemaakt.
+	Working…	Bezig…
+	No skills. Import a skill file or folder.	Geen skills. Importeer een skillbestand of -map.
+	The report shows the skill as it was when the report was made; evaluating the gate makes a new one.	Het rapport toont de skill zoals die was bij het maken ervan; het beoordelen van de kwaliteitspoort maakt een nieuw rapport.
+	Changes since the previous version:	Wijzigingen ten opzichte van de vorige versie:
+	Allowed tools	Toegestane hulpmiddelen
+	Reason for quarantine:	Reden voor quarantaine:
+	The gate did not pass. Give the reason for overriding it:	De kwaliteitspoort is niet gehaald. Geef de reden om dit te negeren:
+	Activate this skill?	Deze skill activeren?
+	User folder	Gebruikersmap
+	Project folder	Projectmap
+	Install for Claude Code into:	Installeren voor Claude Code in:
+	Skill Manager…	Skillbeheer…
+skills.error	INSTALL_NOT_APPROVED	De skill heeft de kwaliteitspoort niet gehaald en kan niet worden geïnstalleerd.
+skills.error	INSTALL_TARGET_UNSUPPORTED	Deze harness heeft geen getest installatiepad; alleen de skillmap van Claude Code wordt ondersteund.
+skills.error	INSTALL_EXISTS	Er is al een skill met die naam geïnstalleerd; die wordt alleen op uitdrukkelijk verzoek overschreven.
+skills.error	INSTALL_PATH_ESCAPE	Het installatiedoel zou buiten de toegestane skillmap vallen.
+skills.error	INSTALL_HASH_MISMATCH	De inhoud wijkt af van de gecontroleerde toestand, de bewerking is gestopt.
+skills.error	UNINSTALL_NOT_OURS	CFA4 heeft deze skill niet geïnstalleerd en verwijdert hem daarom niet.
+skills.error	SKILL_INSTALL_LEFT_BEHIND	Een geïnstalleerde kopie is blijven staan omdat die is gewijzigd of niet kan worden verwijderd. Controleer handmatig.
+skills.error	SKILL_STILL_INSTALLED	De skill is nog geïnstalleerd en kan niet worden gewist. Verwijder de installatie, deactiveer of zet in quarantaine.
+skills.install	Dry run: would install the skill {name} into {target} ({count} files, {bytes} bytes). Nothing was written.	Proefrun: skill {name} zou in {target} worden geïnstalleerd ({count} bestanden, {bytes} bytes). Er is niets geschreven.
+skills.install	Dry run: a skill already exists at {target}; it is replaced only on explicit request.	Proefrun: er staat al een skill in {target}; die wordt alleen op uitdrukkelijk verzoek vervangen.
+skills.install	Install the skill {name} into {target}?	Skill {name} in {target} installeren?
+skills.install	Installed the skill {name} into {target}.	Skill {name} geïnstalleerd in {target}.
+skills.install	Dry run: would remove the skill {name} from {target}. Nothing was written.	Proefrun: skill {name} zou uit {target} worden verwijderd. Er is niets geschreven.
+skills.install	Remove the skill {name} from {target}?	Skill {name} uit {target} verwijderen?
+skills.install	Removed the skill {name} from {target}.	Skill {name} verwijderd uit {target}.
+	Coverage	Dekking
+	Exact name	Exacte naam
+	New executables	Nieuwe uitvoerbare bestanden
+	Origin	Herkomst
+	Policy version	Beleidsversie
+	Quality gate	Kwaliteitspoort
+# CFA4-BUI-ADAPTATION-001 N2: number field menu (machine translation, not reviewed by a native speaker)
+	Edit Value	Waarde bewerken
+	Steps waiting for approval: {steps}	Stappen die op goedkeuring wachten: {steps}
+	Local AI Servers	Lokale AI-servers
+	Mark a server only if it runs its models on this computer. CFA4 cannot check this, and text you send to it goes there.	Markeer een server alleen als hij zijn modellen op deze computer uitvoert. CFA4 kan dit niet controleren, en tekst die u ernaar stuurt komt daar terecht.
+	Models: {list}	Modellen: {list}
+	No local server found.	Geen lokale server gevonden.
+	Only an address on this computer is accepted, for example http://127.0.0.1:11434	Alleen een adres op deze computer wordt geaccepteerd, bijvoorbeeld http://127.0.0.1:11434
+	Runs on this computer	Draait op deze computer
+	Search for Local Servers	Lokale servers zoeken
+	Show Models	Modellen tonen
+	The program that talks to AI servers is not installed.	Het programma dat met AI-servers communiceert, is niet geïnstalleerd.
+	The request to the AI server failed.	Het verzoek aan de AI-server is mislukt.
+	The server asks for a key, which is not supported yet.	De server vraagt om een sleutel, wat nog niet wordt ondersteund.
+	The server does not answer.	De server antwoordt niet.
+	{model} (runs in a cloud)	{model} (draait in een cloud)
+	Smoothing	Afvlakking
+	Taper in (px)	Versmalling aan begin (px)
+	Taper out (px)	Versmalling aan einde (px)
+	Pressure curve	Drukcurve
+	Symmetry centre X (%)	Symmetriecentrum X (%)
+	Symmetry centre Y (%)	Symmetriecentrum Y (%)
+	Mirror left to right	Spiegelen van links naar rechts
+	Mirror top to bottom	Spiegelen van boven naar beneden
+	Symmetry	Symmetrie
+	Radial copies	Radiale kopieën
+	Shift+drag draws a straight line.	Shift+slepen tekent een rechte lijn.
+	3D View…	3D-weergave…
+	3D View	3D-weergave
+	Project camera	Projectcamera
+	Time (s):	Tijd (s):
+	Drag to rotate, scroll to zoom.	Sleep om te draaien, scrol om te zoomen.
+	No geometry to draw	Geen geometrie om te tekenen
+	Shown without animation	Weergegeven zonder animatie
+	The active animation is missing	De actieve animatie ontbreekt
+	Too large for the preview	Te groot voor het voorbeeld
+# CFA4-VFX-001 E5c: particle sprite and trail (machine translation, not reviewed by a native speaker)
+	Sprite Source	Spritebron
+	Trail Length (seconds)	Lengte van spoor (seconden)
+# CFA4-BUI-ADAPTATION-001 C1: colour picker (machine translation, not reviewed by a native speaker)
+	Hue and saturation	Tint en verzadiging
+	Before	Voor
+	After	Na
+	The values are display (encoded) values.	De waarden zijn weergavewaarden (gecodeerd).
+	Hex value	Hex-waarde
+	Recent colors	Recente kleuren
+	This file is already in the project.	Dit bestand staat al in het project.
+	Some scene objects refer to a removed asset.	Sommige objecten in de scène verwijzen naar een verwijderd onderdeel.
+	Write Back Edits to Spreadsheet	Bewerkingen terugschrijven naar het werkblad
+	Write Back Edits to Spreadsheet…	Bewerkingen terugschrijven naar het werkblad…
+	Write Back Edits…	Bewerkingen terugschrijven…
+	Put the text you edited on the pages back into the credits' table, row by row	Zet de tekst die je op de pagina’s hebt bewerkt rij voor rij terug in de tabel van de aftiteling
+	Also write the spreadsheet file (one that is not CSV gets a new CSV beside it)	Ook het werkbladbestand schrijven (een bestand dat geen CSV is krijgt een nieuwe CSV ernaast)
+	Your edits on the pages would change {n} rows of the credits' table. Untick what you do not want.	Je bewerkingen op de pagina’s zouden {n} rijen van de aftitelingstabel veranderen. Vink uit wat je niet wilt.
+	None of your edits on the pages can be written back to the credits' table.	Geen van je bewerkingen op de pagina’s kan worden teruggeschreven naar de aftitelingstabel.
+	These edited layers stay on the pages only, because their text is not one cell of the sheet: {names}	Deze bewerkte lagen blijven alleen op de pagina’s, omdat hun tekst niet één cel van het werkblad is: {names}
+	Writing back…	Terugschrijven…
+	Written back: {n} rows changed.	Teruggeschreven: {n} rijen gewijzigd.
+	Saved to {file}.	Opgeslagen in {file}.
+	Export Video…	Video exporteren…
+	Make a video of the credits with the editor's export settings; no project is kept	Maakt een video van de aftiteling met de exportinstellingen van de editor; er blijft geen project bewaard
+	Preparing the export…	Export voorbereiden…
+	Gradient Stops	Verloopstops
+	Gradient stops	Verloopstops
+	Stop position	Positie van de stop
+	Stop color	Kleur van de stop
+	Add stop	Stop toevoegen
+	Remove stop	Stop verwijderen
+# CFA4-VFX-001 E9: Bilateral Blur effect (machine translation, not reviewed by a native speaker)
+	Bilateral Blur	Bilateraal vervagen
+# CFA4-VFX-001 E6b: parenting and null object (machine translation, not reviewed by a native speaker)
+	Parent to Top Clip	Bovenste clip als bovenliggend
+	Clear Parent	Bovenliggend wissen
+	Null Object	Leeg object
+	Set Parent	Bovenliggend instellen
+	New Null Object	Nieuw leeg object
+	Open in Editor	Openen in de editor
+	Place the credits in a new project in the CFA4 editor, with your edits	Zet de aftiteling met je bewerkingen in een nieuw project in de CFA4-editor
+	Opening in the editor…	Openen in de editor…
+	Edit in CFA4 Credits…	Bewerken in CFA4 Aftiteling…
+	Opened in CFA4 Credits: {file}	Geopend in CFA4 Aftiteling: {file}
+	CFA4 Credits could not be started.	CFA4 Aftiteling kon niet worden gestart.
+	Zoom to Fit	Passend in weergave
+	Lock this curve against dragging	Deze curve vergrendelen tegen slepen
+	Hide this curve	Deze curve verbergen
+	Show the other open curves here	De andere open curven hier tonen
+	DVD regions	Dvd-regio's
+	Tick the regions the disc may play in; all ticked plays everywhere	Vink de regio's aan waarin de schijf mag worden afgespeeld; alles aangevinkt betekent overal
+	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	Elk beeld van elk niet-versleuteld beeldbestand wordt volledig gedecodeerd, op de grootte van de beelddescriptor en met drie 12-bitscomponenten (afspeelcontrole, ISDCF-12)

@@ -42,6 +42,11 @@ pub(crate) struct Audio<'a> {
 /// The source `name/source.<ext>`: the clip in `video` (FFmpeg encoder and options) with a 2 s
 /// tone in each of `audio`.
 pub(crate) fn source(name: &str, video: &[&str], audio: &[Audio<'_>], ext: &str) -> Option<PathBuf> {
+    source_at("25", name, video, audio, ext)
+}
+
+/// [`source`] at the frame rate `rate` (an FFmpeg rate such as `24000/1001`).
+pub(crate) fn source_at(rate: &str, name: &str, video: &[&str], audio: &[Audio<'_>], ext: &str) -> Option<PathBuf> {
     let context = format!("Smart Cut into Matroska {name}");
     let ff = ffmpeg_or_skip(&context)?;
     let encoders: Vec<&str> = std::iter::once(video[0]).chain(audio.iter().map(|a| a.encoder)).collect();
@@ -50,7 +55,7 @@ pub(crate) fn source(name: &str, video: &[&str], audio: &[Audio<'_>], ext: &str)
     }
     let path = dir(name).join(format!("source.{ext}"));
     let mut c = Command::new(&ff);
-    c.args(["-hide_banner", "-loglevel", "error", "-y", "-f", "lavfi", "-i", "testsrc2=size=128x96:rate=25"]);
+    c.args(["-hide_banner", "-loglevel", "error", "-y", "-f", "lavfi", "-i", &format!("testsrc2=size=128x96:rate={rate}")]);
     for a in audio {
         // TrueHD restart points fall on the 40 ms picture grid: start the tone 5 ms late so the
         // cut lies between two of them
