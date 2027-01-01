@@ -52,7 +52,11 @@ impl Palette {
         let width = targets[0].width();
         let height = targets[0].height();
         let channels = targets.len();
-        assert_eq!(channels, palette.height());
+        // A palette whose row count differs from the channel count is hostile input (found by the
+        // jxl fuzz target); leave the samples as they are instead of panicking (R2.1, R2.2).
+        if channels != palette.height() {
+            return;
+        }
         for y in 0..height {
             for x in 0..width {
                 let index = targets[0].get(x, y).to_i32();
@@ -165,5 +169,24 @@ fn inverse_simple<S: Sample>(palette: SharedSubgrid<'_, S>, targets: Vec<Mutable
         for sample in grid_row {
             *sample = palette[sample.to_i32() as usize];
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::grid::{MutableSubgrid, SharedSubgrid};
+    use crate::modular::predictor::Predictor;
+
+    /// Regression: the slow path asserted `channels == palette.height()` and aborted the fuzz
+    /// target when an empty palette met one index channel with an out-of-range index.
+    #[test]
+    fn inverse_with_mismatched_palette_height_does_not_panic() {
+        let palette = Palette { begin_c: 0, num_c: 1, nb_colours: 2, nb_deltas: 0, d_pred: Predictor::Zero, wp_header: None };
+        let mut index = [5i32, 7, 9, 11];
+        let pal: [i32; 0] = [];
+        let targets = vec![MutableSubgrid::from_buf(&mut index, 2, 2, 2)];
+        palette.inverse_inner(SharedSubgrid::from_buf(&pal, 2, 0, 2), targets, 8);
+        assert_eq!(index, [5, 7, 9, 11]);
     }
 }
