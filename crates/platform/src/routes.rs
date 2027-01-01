@@ -391,7 +391,10 @@ pub fn vaapi_hevc_allowed() -> Result<(), String> {
 pub fn gpu_compositor_allowed() -> Result<(), String> {
     match current() {
         None => Ok(()),
-        Some(r) if r.compositor() == "wgpu" => Ok(()),
+        Some(r) if r.compositor() == "wgpu" => match r.display.decision.as_ref().and_then(|d| cfa4_route::exclusion::shared().why(&d.backend, &d.device)) {
+            Some(why) => Err(format!("the GPU failed earlier in this session: {why}")),
+            None => Ok(()),
+        },
         Some(r) => Err(format!("the compute router chose {} for compositing (wgpu: {})", r.compositor(), r.display.why_not("wgpu"))),
     }
 }

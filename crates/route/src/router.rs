@@ -6,6 +6,7 @@ use std::sync::Arc;
 use serde::Serialize;
 
 use crate::catalog::{self, Maturity};
+use crate::exclusion::{self, Exclusions};
 use crate::{BackendId, Device, DeviceId, DeviceKind, Error, Family, Inventory, Preference, Preferences, Table, Task, TaskId, Vendor};
 
 /// Longest reason text kept from a backend (a backend's message cannot grow the report unbounded).
@@ -59,6 +60,9 @@ pub enum Reason {
     NotEnoughMemory { need_mb: u64, free_mb: u64 },
     /// The route was tried and failed while running; [`Router::next_after`] moved past it.
     Failed,
+    /// The device failed while the route used it; it is not tried again in this session
+    /// ([`crate::exclusion`]).
+    Excluded { why: String },
 }
 
 /// One route passed over, and why.
@@ -118,9 +122,10 @@ pub struct Router {
     preferences: Preferences,
     backends: Vec<Arc<dyn Backend>>,
     disabled: BTreeSet<BackendId>,
+    exclusions: Arc<Exclusions>,
 }
 
-fn clip(mut s: String) -> String {
+pub(crate) fn clip(mut s: String) -> String {
     if s.len() > MAX_REASON_LEN {
         let mut end = MAX_REASON_LEN;
         while !s.is_char_boundary(end) {
@@ -133,7 +138,7 @@ fn clip(mut s: String) -> String {
 
 impl Router {
     pub fn new(table: Table, inventory: Inventory, preferences: Preferences) -> Router {
-        Router { table, inventory, preferences, backends: Vec::new(), disabled: BTreeSet::new() }
+        Router { table, inventory, preferences, backends: Vec::new(), disabled: BTreeSet::new(), exclusions: exclusion::shared() }
     }
 
     /// Registers a backend. A second backend with the same id replaces the first.
@@ -148,6 +153,25 @@ impl Router {
             self.disabled.remove(id);
         } else {
             self.disabled.insert(id.clone());
+        }
+    }
+
+    /// Replaces the process-wide set of excluded routes with `exclusions` (tests).
+    #[must_use]
+    pub fn with_exclusions(mut self, exclusions: Arc<Exclusions>) -> Router {
+        self.exclusions = exclusions;
+        self
+    }
+
+    pub fn exclusions(&self) -> &Exclusions {
+        &self.exclusions
+    }
+
+    /// Records that the device of `decision` failed: a GPU or NPU route is passed over for the
+    /// rest of the session. A CPU route is never excluded.
+    pub fn exclude_failed(&self, decision: &Decision, why: &str) {
+        if self.inventory.get(&decision.device).is_some_and(|d| d.kind != DeviceKind::Cpu) {
+            self.exclusions.exclude(decision.backend.clone(), decision.device.clone(), why);
         }
     }
 
@@ -268,6 +292,12 @@ impl Router {
                 let mut decline = |reason| declined.push(Declined { backend: backend_id.clone(), device: Some(device.id.clone()), reason });
                 if !Self::allowed(pref, device) {
                     decline(Reason::NotPreferred);
+                    continue;
+                }
+                if device.kind != DeviceKind::Cpu
+                    && let Some(why) = self.exclusions.why(backend_id, &device.id)
+                {
+                    decline(Reason::Excluded { why });
                     continue;
                 }
                 if let Err(why) = backend.accepts(task, device) {

@@ -7695,3 +7695,6 @@ skills.install	Removed the skill {name} from {target}.	{name} skill {target} kon
 	DVD regions	DVD bölgeleri
 	Tick the regions the disc may play in; all ticked plays everywhere	Diskin oynatılabileceği bölgeleri işaretleyin; hepsi işaretliyse her yerde oynatılır
 	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	Şifrelenmemiş her görüntü dosyasının her kare, görüntü tanımlayıcısının boyutunda ve üç 12 bitlik bileşenle tamamen çözülür (oynatma denetimi, ISDCF-12)
+	switched off after the device failed	aygıt arızalandıktan sonra kapatıldı
+	Switched off after a device error	Aygıt hatasından sonra kapatıldı
+	Try Again	Yeniden Dene

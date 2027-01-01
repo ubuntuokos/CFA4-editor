@@ -202,6 +202,10 @@
   },
   {
    "from": "cfa4-gpu",
+   "to": "cfa4-route"
+  },
+  {
+   "from": "cfa4-gpu",
    "to": "cfa4-time"
   },
   {
@@ -8845,6 +8849,27 @@
    "class": "other",
    "crate": "cfa4-route",
    "kind": "struct",
+   "module": "exclusion.rs",
+   "name": "Excluded"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-route",
+   "kind": "struct",
+   "module": "exclusion.rs",
+   "name": "Exclusions"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-route",
+   "kind": "struct",
+   "module": "exclusion.rs",
+   "name": "LostGpu"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-route",
+   "kind": "struct",
    "module": "gpu_unlock.rs",
    "name": "Card"
   },
@@ -15278,6 +15303,11 @@
   },
   {
    "from": "cfa4-engine/route_cmd.rs",
+   "item": "exclusion",
+   "to": "cfa4-route"
+  },
+  {
+   "from": "cfa4-engine/route_cmd.rs",
    "item": "report",
    "to": "cfa4-route"
   },
@@ -17670,6 +17700,11 @@
    "from": "cfa4-gpu/export_renderer.rs",
    "item": "render_sequence",
    "to": "cfa4-render"
+  },
+  {
+   "from": "cfa4-gpu/export_renderer.rs",
+   "item": "exclusion",
+   "to": "cfa4-route"
   },
   {
    "from": "cfa4-gpu/export_renderer.rs",

@@ -30,6 +30,7 @@ SKIP_REASONS = {
     "failed": N_("failed while running"),
     "not_enough_memory": N_("not enough free memory"),
     "declined": N_("the backend does not take this job here"),
+    "excluded": N_("switched off after the device failed"),
 }
 
 # cfa4_route::Family: the jobs the routing table plans
@@ -243,6 +244,16 @@ class LiveRoute:
             first = hops[0] if hops else ("none", "")
             routes.append(LiveRoute(c["task"], first[0], first[1], tuple(f"{b}@{d}" for b, d in hops[1:]), declined))
         return tuple(sorted(routes, key=lambda r: r.task))
+
+
+def parse_excluded(raw: Any) -> tuple[tuple[str, str], ...]:
+    """The routes switched off after a device failure (``perf.stats`` ``route.excluded``) as
+    ``(backend@device, the error)``."""
+    entries = _obj(_obj(raw).get("route")).get("excluded")
+    return tuple(
+        (f"{_str(e.get('backend'))}@{_str(e.get('device'))}", _str(e.get("why")))
+        for e in (entries if isinstance(entries, list) else [])[:MAX_LIVE_DECLINED] if isinstance(e, dict)
+    )
 
 
 # cfa4_route::Family the user chooses a device for (``route.preferences``)

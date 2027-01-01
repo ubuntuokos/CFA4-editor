@@ -7677,3 +7677,6 @@ skills.install	Removed the skill {name} from {target}.	Скіл {name} вида�
 	DVD regions	Регіони DVD
 	Tick the regions the disc may play in; all ticked plays everywhere	Позначте регіони, у яких дозволено відтворення диска; усі позначені означає скрізь
 	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	Кожен кадр кожного нешифрованого файла зображення повністю декодується до розміру дескриптора зображення та з трьома 12-бітними компонентами (перевірка відтворення, ISDCF-12)
+	switched off after the device failed	вимкнено після збою пристрою
+	Switched off after a device error	Вимкнено після помилки пристрою
+	Try Again	Спробувати ще раз

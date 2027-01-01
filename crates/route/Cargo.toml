@@ -10,6 +10,7 @@ rust-version.workspace = true
 workspace = true
 
 [dependencies]
+log = { workspace = true }
 serde = { workspace = true }
 # the route preferences file (route-preferences.json)
 serde_json = { workspace = true }

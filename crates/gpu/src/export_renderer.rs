@@ -88,6 +88,18 @@ fn device_failed() -> bool {
     DEVICE_FAILED.load(std::sync::atomic::Ordering::SeqCst)
 }
 
+/// Records a fault of the adapter's GPU in the router's excluded routes
+/// (CFA4-GPUOPEN-TECHNOLOGY-ADAPTATION-001 U3). Called from wgpu's callbacks: it must not unwind.
+pub(crate) fn lost_gpu_reporter(info: wgpu::AdapterInfo) -> std::sync::Arc<dyn Fn(&str) + Send + Sync> {
+    std::sync::Arc::new(move |why: &str| {
+        let gpu = cfa4_route::exclusion::LostGpu { vendor: info.vendor, device: info.device, bus: &info.device_pci_bus_id };
+        let recorded = std::panic::catch_unwind(|| cfa4_route::exclusion::exclude_lost_gpu(&["wgpu", "wgpu-compute"], gpu, why));
+        if recorded.is_err() {
+            log::error!("could not record the failed GPU");
+        }
+    })
+}
+
 /// Whether an adapter is a software rasteriser: a CPU device, or one of those that report another
 /// device type but are named for it (SwiftShader, llvmpipe, softpipe), as the desktop app decides.
 pub fn is_software_rasterizer(name: &str, device_type: wgpu::DeviceType) -> bool {
@@ -186,8 +198,22 @@ impl ExportRenderer {
                 let _ = ADAPTER.set(info);
                 // wgpu's default handler panics on a validation or out-of-memory error; log it and
                 // send the remaining frames to the CPU instead.
-                device.on_uncaptured_error(std::sync::Arc::new(|e: wgpu::Error| mark_device_failed(&format!("GPU error: {e}"))));
-                device.set_device_lost_callback(|reason, msg| mark_device_failed(&format!("GPU device lost ({reason:?}): {msg}")));
+                let lost = lost_gpu_reporter(adapter.get_info());
+                let on_error = lost.clone();
+                device.on_uncaptured_error(std::sync::Arc::new(move |e: wgpu::Error| {
+                    mark_device_failed(&format!("GPU error: {e}"));
+                    // running out of memory or a bad request says nothing about the device
+                    if !matches!(e, wgpu::Error::OutOfMemory { .. } | wgpu::Error::Validation { .. }) {
+                        on_error(&format!("GPU error: {e}"));
+                    }
+                }));
+                device.set_device_lost_callback(move |reason, msg| {
+                    mark_device_failed(&format!("GPU device lost ({reason:?}): {msg}"));
+                    // `Destroyed` is our own shutdown, not a fault
+                    if !matches!(reason, wgpu::DeviceLostReason::Destroyed) {
+                        lost(&format!("GPU device lost ({reason:?}): {msg}"));
+                    }
+                });
                 Some((instance, device, queue, software))
             })
             .as_ref()?

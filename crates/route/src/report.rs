@@ -67,6 +67,8 @@ pub struct Snapshot {
     /// The ROCm runtime found, `None` before it was probed; with the AMD assessment.
     pub rocm: Option<crate::rocm::Runtime>,
     pub amd: Option<crate::rocm::Assessment>,
+    /// The routes excluded after a device failure ([`crate::exclusion`]).
+    pub excluded: Vec<crate::exclusion::Excluded>,
 }
 
 /// The published chains and inventory, with the coverage report.
@@ -83,6 +85,7 @@ pub fn snapshot() -> Snapshot {
         preferences: s.preferences.clone(),
         rocm: s.rocm.clone(),
         amd,
+        excluded: crate::exclusion::shared().list(),
     }
 }
 

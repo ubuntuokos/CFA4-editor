@@ -36,7 +36,7 @@ from PySide6.QtWidgets import (
 
 from .. import theme
 from ..design import scale
-from ..hardware_report import CHOICE_TITLES, TASK_TITLES, WORKLOAD_TITLES, Codecs, Hardware, LiveRoute, ReportError, RouteChoices, ai_compute, pci_name
+from ..hardware_report import CHOICE_TITLES, TASK_TITLES, WORKLOAD_TITLES, Codecs, Hardware, LiveRoute, ReportError, RouteChoices, ai_compute, parse_excluded, pci_name
 from ..human_only import HUMAN_ONLY_PROPERTY
 from ..i18n import N_, fmt, tr
 from .settings_gpu_unlock import accelerator_line
@@ -227,6 +227,8 @@ class HardwarePages:
         self.codecs_error = ""
         # the routes the running engine chose (perf.stats), None until they arrive
         self.live: tuple[LiveRoute, ...] | None = None
+        # the routes switched off after a device failure: (backend@device, error)
+        self.excluded: tuple[tuple[str, str], ...] = ()
         # the device choices saved for the next start (route.preferences), None for an engine without them
         self.choices: RouteChoices | None = None
         self.choice_error = ""
@@ -270,6 +272,7 @@ class HardwarePages:
 
         def got(result: Any, _b: Any = None) -> None:
             self.live = LiveRoute.parse_all(result)
+            self.excluded = parse_excluded(result)
             self.changed(ACCELERATORS_PAGE)
 
         def failed(_m: Any) -> None:
@@ -277,6 +280,12 @@ class HardwarePages:
             self.changed(ACCELERATORS_PAGE)
 
         call("perf.stats", {}, got, failed)
+
+    def retry_excluded(self) -> None:
+        """Let the routes switched off after a device failure be tried again (``route.retry``)."""
+        call = getattr(self.engine, "call", None)
+        if call is not None:
+            call("route.retry", {}, lambda _r, _b=None: self._load_live(), lambda _m: self._load_live())
 
     def _load_ai_devices(self) -> None:
         """Ask the AI service for its devices; without a running service the page shows nothing of it."""
@@ -519,6 +528,16 @@ class HardwarePages:
         col = QVBoxLayout(wrap)
         col.setContentsMargins(0, scale.px(8), 0, 0)
         col.addWidget(_label(wrap, tr("Routes in use"), bold=True))
+        if self.excluded:
+            col.addWidget(_label(wrap, tr("Switched off after a device error"), "settings.accelerators.excluded"))
+            for route, why in self.excluded:
+                line = _label(wrap, f"{route}: {why}", dim=True)
+                line.setTextFormat(Qt.TextFormat.PlainText)  # the error is a driver's text
+                col.addWidget(line)
+            retry = QPushButton(tr("Try Again"), wrap)
+            retry.setObjectName("settings.accelerators.excluded.retry")
+            retry.clicked.connect(lambda _checked=False: self.retry_excluded())
+            col.addWidget(retry, 0, Qt.AlignmentFlag.AlignLeft)
         live = self.live or ()
         if not live:
             col.addWidget(_label(wrap, tr("No job has chosen a route yet.") if self.live is not None else tr("Detecting…"),

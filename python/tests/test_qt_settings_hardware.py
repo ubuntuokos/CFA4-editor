@@ -136,7 +136,7 @@ class StubEngine:
                 self.choices["families"] = [{**f, "preference": p["preference"]} if f["family"] == p["family"] else f for f in self.choices["families"]]
             if "allowVendorLocked" in p:
                 self.choices["allowVendorLocked"] = p["allowVendorLocked"]
-        answers = {"hardware.inventory": HARDWARE, "codecs.capabilities": CODECS, "perf.stats": PERF,
+        answers = {"hardware.inventory": HARDWARE, "codecs.capabilities": CODECS, "perf.stats": PERF, "route.retry": {"cleared": 1},
                    "route.preferences": self.choices, "route.setPreference": self.choices}
         if method in self.fail:
             on_error(f"{method} failed")
@@ -445,3 +445,18 @@ def test_the_ai_service_compute_capability_is_read_by_pci_address() -> None:
     assert ai_compute(AI_DEVICES) == {"0000:07:00.0": "8.6"}
     for damaged in (None, {}, {"devices": 3}, {"devices": [None, {"topology": 1}]}):
         assert ai_compute(damaged) == {}
+
+
+def test_excluded_routes_are_listed_and_can_be_tried_again(app: Any, monkeypatch: pytest.MonkeyPatch) -> None:
+    """CFA4-GPUOPEN-TECHNOLOGY-ADAPTATION-001 U3: what was switched off after a device failure is shown."""
+    excluded = [{"backend": "burn-vulkan", "device": "gpu:renderd128", "why": "GPU <b>lost</b>", "seconds_ago": 5}, "odd"]
+    monkeypatch.setitem(PERF["route"], "excluded", excluded)
+    engine = StubEngine()
+    d = PreferencesDialog(None, engine, "accelerators")
+    heading = find(d, QtWidgets.QLabel, "settings.accelerators.excluded")
+    assert heading.text() == "Switched off after a device error"
+    assert any(x.text() == "burn-vulkan@gpu:renderd128: GPU <b>lost</b>" for x in d.findChildren(QtWidgets.QLabel))
+    find(d, QtWidgets.QPushButton, "settings.accelerators.excluded.retry").click()
+    assert ("route.retry", {}) in engine.sent
+    assert engine.sent.count(("perf.stats", {})) == 2
+    d.close()

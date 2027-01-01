@@ -7704,3 +7704,6 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} removida de 
 	DVD regions	Regiões do DVD
 	Tick the regions the disc may play in; all ticked plays everywhere	Marque as regiões em que o disco pode ser reproduzido; todas marcadas significa em qualquer lugar
 	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	Cada quadro de cada arquivo de imagem não cifrado é decodificado por completo, no tamanho do descritor de imagem e com três componentes de 12 bits (verificação de reprodução, ISDCF-12)
+	switched off after the device failed	desativado após a falha do dispositivo
+	Switched off after a device error	Desativado após um erro do dispositivo
+	Try Again	Tentar novamente
