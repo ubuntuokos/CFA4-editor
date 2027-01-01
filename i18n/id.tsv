@@ -7755,3 +7755,13 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} dihapus dari
 	Checkpoint	Titik periksa
 	No workflows in this project.	Tidak ada alur kerja dalam proyek ini.
 	Read only: running workflows cannot be changed from here yet.	Hanya baca: alur kerja yang berjalan belum dapat diubah dari sini.
+	Add FCC Proxy	Tambah proxy FCC
+	Allow providers outside this computer	Izinkan penyedia di luar komputer ini
+	FCC forwards what it gets to other services. CFA4 cannot check where it goes.	FCC meneruskan yang diterimanya ke layanan lain. CFA4 tidak dapat memeriksa ke mana perginya.
+	May get project text	Boleh menerima teks proyek
+	May get text I type	Boleh menerima teks yang saya ketik
+	Needs a key	Memerlukan kunci
+	Store the key in the secret store as: {name}	Simpan kunci di penyimpanan rahasia sebagai: {name}
+	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	Basis data CFA4 tidak tersedia, jadi tidak ada yang bisa diizinkan dan tidak ada yang dikirim.
+	The server asks for a key. Store it in the secret store.	Server meminta kunci. Simpan di penyimpanan rahasia.
+	Use http:// for a server on this computer, or https:// for a provider on the internet.	Gunakan http:// untuk server di komputer ini, atau https:// untuk penyedia di internet.

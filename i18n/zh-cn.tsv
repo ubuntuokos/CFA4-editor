@@ -7746,3 +7746,13 @@ skills.install	Removed the skill {name} from {target}.	已从 {target} 删除技
 	Checkpoint	检查点
 	No workflows in this project.	此项目中没有工作流。
 	Read only: running workflows cannot be changed from here yet.	只读：暂时无法在此处更改正在运行的工作流。
+	Add FCC Proxy	添加 FCC 代理
+	Allow providers outside this computer	允许本机以外的提供商
+	FCC forwards what it gets to other services. CFA4 cannot check where it goes.	FCC 会把收到的内容转发给其他服务。CFA4 无法检查其去向。
+	May get project text	可以接收项目文本
+	May get text I type	可以接收我输入的文本
+	Needs a key	需要密钥
+	Store the key in the secret store as: {name}	请在密钥库中按此名称保存密钥：{name}
+	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	CFA4 数据库不可用，因此无法授权，也不会发送任何内容。
+	The server asks for a key. Store it in the secret store.	服务器要求密钥。请将其保存到密钥库。
+	Use http:// for a server on this computer, or https:// for a provider on the internet.	本机上的服务器请使用 http://，互联网上的提供商请使用 https://。

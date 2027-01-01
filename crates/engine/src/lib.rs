@@ -880,6 +880,9 @@ pub struct Session {
     /// ([`Session::set_media_index`]); the commands then say it is not available, editing is
     /// unaffected.
     pub media_index: Option<std::sync::Arc<dyn cfa4_mi::MediaIndex>>,
+    /// The durable consents for external AI providers (CFA4-AG-UI-INTEGRATION-001 F6); `None`
+    /// without the database: nothing can be consented to, so nothing is sent.
+    pub provider_records: Option<std::sync::Arc<dyn ai_provider::ProviderRecords>>,
     /// Background jobs waiting for, or holding, their resources ([`background`]).
     pub background: background::Background,
     /// Media QC jobs whose results are still to be applied (`qc.*` commands).
@@ -1032,6 +1035,7 @@ impl Session {
             hte: Default::default(),
             creative: Default::default(),
             media_index: None,
+            provider_records: None,
             background: Default::default(),
             qc: Default::default(),
             dcp_validation: Default::default(),

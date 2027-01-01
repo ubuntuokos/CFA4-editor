@@ -7749,3 +7749,13 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} poistettu ko
 	Checkpoint	Tarkistuspiste
 	No workflows in this project.	Tässä projektissa ei ole työnkulkuja.
 	Read only: running workflows cannot be changed from here yet.	Vain luku: käynnissä olevia työnkulkuja ei voi vielä muuttaa täältä.
+	Add FCC Proxy	Lisää FCC-välityspalvelin
+	Allow providers outside this computer	Salli tämän tietokoneen ulkopuoliset palveluntarjoajat
+	FCC forwards what it gets to other services. CFA4 cannot check where it goes.	FCC välittää saamansa muille palveluille. CFA4 ei voi tarkistaa, minne se päätyy.
+	May get project text	Saa vastaanottaa projektin tekstiä
+	May get text I type	Saa vastaanottaa kirjoittamani tekstin
+	Needs a key	Vaatii avaimen
+	Store the key in the secret store as: {name}	Tallenna avain salaisuuksien säilöön nimellä: {name}
+	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	CFA4-tietokanta ei ole käytettävissä, joten mitään ei voi sallia eikä mitään lähetetä.
+	The server asks for a key. Store it in the secret store.	Palvelin pyytää avainta. Tallenna se salaisuuksien säilöön.
+	Use http:// for a server on this computer, or https:// for a provider on the internet.	Käytä tämän tietokoneen palvelimelle http:// ja internetin palveluntarjoajalle https://.

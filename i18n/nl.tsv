@@ -7747,3 +7747,13 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} verwijderd u
 	Checkpoint	Controlepunt
 	No workflows in this project.	Geen werkstromen in dit project.
 	Read only: running workflows cannot be changed from here yet.	Alleen-lezen: lopende werkstromen kunnen hier nog niet worden gewijzigd.
+	Add FCC Proxy	FCC-proxy toevoegen
+	Allow providers outside this computer	Aanbieders buiten deze computer toestaan
+	FCC forwards what it gets to other services. CFA4 cannot check where it goes.	FCC stuurt wat het ontvangt door naar andere diensten. CFA4 kan niet controleren waar het terechtkomt.
+	May get project text	Mag projecttekst ontvangen
+	May get text I type	Mag de tekst ontvangen die ik typ
+	Needs a key	Vereist een sleutel
+	Store the key in the secret store as: {name}	Bewaar de sleutel in de geheimenopslag als: {name}
+	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	De CFA4-database is niet beschikbaar, dus er kan niets worden toegestaan en er wordt niets verzonden.
+	The server asks for a key. Store it in the secret store.	De server vraagt om een sleutel. Bewaar die in de geheimenopslag.
+	Use http:// for a server on this computer, or https:// for a provider on the internet.	Gebruik http:// voor een server op deze computer, of https:// voor een aanbieder op internet.

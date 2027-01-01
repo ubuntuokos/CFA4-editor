@@ -7757,3 +7757,13 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} removida de 
 	Checkpoint	Ponto de verificação
 	No workflows in this project.	Não há fluxos de trabalho neste projeto.
 	Read only: running workflows cannot be changed from here yet.	Somente leitura: os fluxos de trabalho em execução ainda não podem ser alterados aqui.
+	Add FCC Proxy	Adicionar proxy FCC
+	Allow providers outside this computer	Permitir provedores fora deste computador
+	FCC forwards what it gets to other services. CFA4 cannot check where it goes.	O FCC encaminha o que recebe a outros serviços. O CFA4 não pode verificar para onde vai.
+	May get project text	Pode receber texto do projeto
+	May get text I type	Pode receber o texto que eu digito
+	Needs a key	Precisa de uma chave
+	Store the key in the secret store as: {name}	Guarde a chave no cofre de segredos como: {name}
+	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	O banco de dados do CFA4 não está disponível, então nada pode ser permitido e nada é enviado.
+	The server asks for a key. Store it in the secret store.	O servidor pede uma chave. Guarde-a no cofre de segredos.
+	Use http:// for a server on this computer, or https:// for a provider on the internet.	Use http:// para um servidor neste computador ou https:// para um provedor na internet.

@@ -7749,3 +7749,13 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} borttagen fr
 	Checkpoint	Kontrollpunkt
 	No workflows in this project.	Inga arbetsflöden i det här projektet.
 	Read only: running workflows cannot be changed from here yet.	Skrivskyddat: pågående arbetsflöden kan ännu inte ändras härifrån.
+	Add FCC Proxy	Lägg till FCC-proxy
+	Allow providers outside this computer	Tillåt leverantörer utanför den här datorn
+	FCC forwards what it gets to other services. CFA4 cannot check where it goes.	FCC skickar vidare det den får till andra tjänster. CFA4 kan inte kontrollera vart det tar vägen.
+	May get project text	Får ta emot projekttext
+	May get text I type	Får ta emot text som jag skriver
+	Needs a key	Kräver en nyckel
+	Store the key in the secret store as: {name}	Spara nyckeln i hemlighetslagret som: {name}
+	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	CFA4-databasen är inte tillgänglig, så inget kan tillåtas och inget skickas.
+	The server asks for a key. Store it in the secret store.	Servern begär en nyckel. Spara den i hemlighetslagret.
+	Use http:// for a server on this computer, or https:// for a provider on the internet.	Använd http:// för en server på den här datorn och https:// för en leverantör på internet.

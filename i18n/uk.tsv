@@ -7730,3 +7730,13 @@ skills.install	Removed the skill {name} from {target}.	Скіл {name} вида�
 	Checkpoint	Контрольна точка
 	No workflows in this project.	У цьому проєкті немає робочих процесів.
 	Read only: running workflows cannot be changed from here yet.	Лише читання: запущені робочі процеси поки що не можна змінювати звідси.
+	Add FCC Proxy	Додати проксі FCC
+	Allow providers outside this computer	Дозволити постачальників за межами цього комп’ютера
+	FCC forwards what it gets to other services. CFA4 cannot check where it goes.	FCC пересилає отримане іншим службам. CFA4 не може перевірити, куди воно потрапляє.
+	May get project text	Може отримувати текст проєкту
+	May get text I type	Може отримувати набраний мною текст
+	Needs a key	Потрібен ключ
+	Store the key in the secret store as: {name}	Збережіть ключ у сховищі секретів під назвою: {name}
+	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	База даних CFA4 недоступна, тому нічого не можна дозволити і нічого не надсилається.
+	The server asks for a key. Store it in the secret store.	Сервер просить ключ. Збережіть його у сховищі секретів.
+	Use http:// for a server on this computer, or https:// for a provider on the internet.	Для сервера на цьому комп’ютері використовуйте http://, а для постачальника в інтернеті — https://.

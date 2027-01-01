@@ -7747,3 +7747,13 @@ skills.install	Removed the skill {name} from {target}.	Скилл {name} укл�
 	Checkpoint	Контролна тачка
 	No workflows in this project.	У овом пројекту нема токова рада.
 	Read only: running workflows cannot be changed from here yet.	Само за читање: покренути токови рада одавде се још не могу мењати.
+	Add FCC Proxy	Додај FCC прокси
+	Allow providers outside this computer	Дозволи добављаче ван овог рачунара
+	FCC forwards what it gets to other services. CFA4 cannot check where it goes.	FCC прослеђује примљено другим услугама. CFA4 не може да провери куда иде.
+	May get project text	Сме да прима текст пројекта
+	May get text I type	Сме да прима текст који куцам
+	Needs a key	Потребан је кључ
+	Store the key in the secret store as: {name}	Сачувајте кључ у складишту тајни као: {name}
+	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	CFA4 база података није доступна, па ништа не може да се дозволи и ништа се не шаље.
+	The server asks for a key. Store it in the secret store.	Сервер тражи кључ. Сачувајте га у складишту тајни.
+	Use http:// for a server on this computer, or https:// for a provider on the internet.	За сервер на овом рачунару користите http://, а за добављача на интернету https://.

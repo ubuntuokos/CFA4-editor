@@ -7747,3 +7747,13 @@ skills.install	Removed the skill {name} from {target}.	Đã gỡ skill {name} kh
 	Checkpoint	Điểm kiểm tra
 	No workflows in this project.	Dự án này không có quy trình làm việc nào.
 	Read only: running workflows cannot be changed from here yet.	Chỉ đọc: chưa thể thay đổi từ đây các quy trình đang chạy.
+	Add FCC Proxy	Thêm proxy FCC
+	Allow providers outside this computer	Cho phép nhà cung cấp bên ngoài máy tính này
+	FCC forwards what it gets to other services. CFA4 cannot check where it goes.	FCC chuyển tiếp những gì nhận được tới dịch vụ khác. CFA4 không thể kiểm tra nó đi đâu.
+	May get project text	Được nhận văn bản của dự án
+	May get text I type	Được nhận văn bản tôi nhập
+	Needs a key	Cần khóa
+	Store the key in the secret store as: {name}	Lưu khóa vào kho bí mật với tên: {name}
+	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	Không dùng được cơ sở dữ liệu CFA4 nên không thể cho phép gì và không có gì được gửi đi.
+	The server asks for a key. Store it in the secret store.	Máy chủ yêu cầu khóa. Hãy lưu nó vào kho bí mật.
+	Use http:// for a server on this computer, or https:// for a provider on the internet.	Dùng http:// cho máy chủ trên máy tính này, hoặc https:// cho nhà cung cấp trên internet.

@@ -7749,3 +7749,13 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} eemaldati as
 	Checkpoint	Kontrollpunkt
 	No workflows in this project.	Selles projektis pole töövoogusid.
 	Read only: running workflows cannot be changed from here yet.	Ainult lugemiseks: käimasolevaid töövooge ei saa siit veel muuta.
+	Add FCC Proxy	Lisa FCC puhverserver
+	Allow providers outside this computer	Luba teenusepakkujad väljaspool seda arvutit
+	FCC forwards what it gets to other services. CFA4 cannot check where it goes.	FCC edastab saadu teistele teenustele. CFA4 ei saa kontrollida, kuhu see läheb.
+	May get project text	Võib saada projekti teksti
+	May get text I type	Võib saada minu sisestatud teksti
+	Needs a key	Vajab võtit
+	Store the key in the secret store as: {name}	Salvesta võti saladuste hoidlasse nimega: {name}
+	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	CFA4 andmebaas pole saadaval, seega ei saa midagi lubada ja midagi ei saadeta.
+	The server asks for a key. Store it in the secret store.	Server küsib võtit. Salvesta see saladuste hoidlasse.
+	Use http:// for a server on this computer, or https:// for a provider on the internet.	Kasuta selle arvuti serveri jaoks http:// ja internetis oleva teenusepakkuja jaoks https://.
