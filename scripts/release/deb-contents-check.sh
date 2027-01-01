@@ -100,6 +100,8 @@ python3 "$HERE/l10n_entries.py" metainfo --i18n "$ROOT/i18n" \
   "$STAGE/usr/share/metainfo/$APP_ID.metainfo.xml" "$STAGE/usr/share/metainfo/$APP_ID.metainfo.xml"
 install -d "$STAGE/usr/share/cfa4/control-surfaces"
 install -m644 "$ROOT"/crates/engine/profiles/*.json "$STAGE/usr/share/cfa4/control-surfaces/"
+install -d "$STAGE/usr/share/cfa4/brushes"
+cp -R "$ROOT/assets/brushes/." "$STAGE/usr/share/cfa4/brushes/"
 for f in "$ROOT"/crates/engine/profiles/*.json; do
   cmp -s "$f" "$STAGE/usr/share/cfa4/control-surfaces/$(basename "$f")" || { echo "profile $(basename "$f") differs from its source" >&2; exit 1; }
   [ "$(stat -c %a "$STAGE/usr/share/cfa4/control-surfaces/$(basename "$f")")" = 644 ] || { echo "profile $(basename "$f") is not mode 0644" >&2; exit 1; }
