@@ -7693,3 +7693,4 @@ skills.install	Removed the skill {name} from {target}.	స్కిల్ {name}
 	Checkpoint	తనిఖీ కేంద్రం
 	No workflows in this project.	ఈ ప్రాజెక్ట్‌లో పని విధానాలు లేవు.
 	Read only: running workflows cannot be changed from here yet.	చదవడానికి మాత్రమే: నడుస్తున్న పని విధానాలను ఇక్కడి నుండి ఇంకా మార్చలేరు.
+	A skill is untrusted text and code. CFA4 never runs it. This decision is yours alone and is written to the audit log.	స్కిల్ అనేది విశ్వసించలేని టెక్స్ట్ మరియు కోడ్. CFA4 దానిని ఎప్పుడూ అమలు చేయదు. ఈ నిర్ణయం పూర్తిగా మీదే, మరియు ఇది ఆడిట్ లాగ్‌లో నమోదు అవుతుంది.

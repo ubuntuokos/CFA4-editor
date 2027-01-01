@@ -129,6 +129,8 @@ if [ "$SKIP_BUILD" = 0 ]; then
   (cd "$ROOT" && cargo build --release --locked -p cfa4-fetch)
   # the sandboxed process that talks to local AI servers (CFA4-AG-UI-INTEGRATION-001 F5)
   (cd "$ROOT" && cargo build --release --locked -p cfa4-provider-host-bin)
+  # the launcher that confines the skill scanner (CFA4-SKILLS-PLAN-001 S3-2)
+  (cd "$ROOT" && cargo build --release --locked -p cfa4-sandbox --bin cfa4-skillscan-launch)
 fi
 BIN="$CARGO_TARGET_DIR/release"
 WORK="$CARGO_TARGET_DIR/linux-package"
@@ -166,6 +168,9 @@ cp -R "$ROOT/python/cfa4_qt" "$QT_PY/"
 # The skill manager (CFA4-SKILLS-PLAN-001 chapter 16, D55/D56): the entry point the engine runs, its audit
 # library, policy, schemas and the pinned scanner installer (the scanner itself only on the user's request).
 bash "$HERE/stage-skillqa.sh" "$ROOT" "$STAGE/usr"
+# skillqa/scan.py starts the scanner only through this launcher and looks for it here (S3-2)
+install -Dm755 "$BIN/cfa4-skillscan-launch" "$STAGE/usr/lib/cfa4/bin/cfa4-skillscan-launch"
+strip "$STAGE/usr/lib/cfa4/bin/cfa4-skillscan-launch" 2>/dev/null || true
 find "$QT_PY" -name __pycache__ -type d -prune -exec rm -rf {} +
 mkdir -p "$QT_PY/cfa4_qt/i18n"
 cp "$ROOT"/i18n/*.tsv "$ROOT"/i18n/*.tsv.attribution "$QT_PY/cfa4_qt/i18n/"

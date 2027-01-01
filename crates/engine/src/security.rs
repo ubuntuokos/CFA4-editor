@@ -173,7 +173,8 @@ mod tests {
                 "account",
                 "mediaOps",
                 "agentHost",
-                "providerHost"
+                "providerHost",
+                "skillScanner"
             ]
         );
         // in-process Session tests do not confine; `cfa4-cli serve` does (phase B3)

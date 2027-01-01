@@ -7747,3 +7747,4 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} odstraněn z
 	Checkpoint	Kontrolní bod
 	No workflows in this project.	V tomto projektu nejsou žádné pracovní postupy.
 	Read only: running workflows cannot be changed from here yet.	Jen ke čtení: běžící pracovní postupy zatím odsud nelze měnit.
+	A skill is untrusted text and code. CFA4 never runs it. This decision is yours alone and is written to the audit log.	Skill je nedůvěryhodný text a kód. CFA4 jej nikdy nespouští. Toto rozhodnutí je výhradně tvé a zapisuje se do auditního záznamu.
