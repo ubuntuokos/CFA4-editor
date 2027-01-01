@@ -7749,3 +7749,23 @@ skills.install	Removed the skill {name} from {target}.	Usunięto skill {name} z 
 	Read only: running workflows cannot be changed from here yet.	Tylko do odczytu: działających przepływów pracy nie można jeszcze stąd zmieniać.
 	Blur Background…	Rozmyj tło…
 	Replace Background…	Zamień tło…
+	List Drawings	Lista rysunków
+	Go to Next Drawing	Przejdź do następnego rysunku
+	Go to Previous Drawing	Przejdź do poprzedniego rysunku
+	New Drawing	Nowy rysunek
+	Hold Drawing	Przytrzymaj rysunek
+	Duplicate Drawing	Duplikuj rysunek
+	Delete Drawing	Usuń rysunek
+	Onion Skin	Kalka cebulowa
+	Frame-by-frame drawing	Rysowanie klatka po klatce
+	Keys while painting: , previous drawing, . next drawing, N new drawing, O onion skin.	Klawisze podczas malowania: , poprzedni rysunek, . następny rysunek, N nowy rysunek, O kalka cebulowa.
+	Frames per drawing	Klatek na rysunek
+	Drawings before	Rysunki wstecz
+	Drawings after	Rysunki w przód
+	Onion skin opacity	Krycie kalki cebulowej
+	Fade per drawing	Zanikanie na rysunek
+	Colour before	Kolor wcześniejszych
+	Colour after	Kolor późniejszych
+	Under the current drawing	Pod bieżącym rysunkiem
+	Onion skin colour	Kolor kalki cebulowej
+	Drawings	Rysunki

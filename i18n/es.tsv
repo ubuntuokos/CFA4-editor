@@ -7777,3 +7777,23 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} eliminado de
 	Read only: running workflows cannot be changed from here yet.	Solo lectura: los flujos de trabajo en curso aún no se pueden modificar desde aquí.
 	Blur Background…	Desenfocar fondo…
 	Replace Background…	Reemplazar fondo…
+	List Drawings	Listar dibujos
+	Go to Next Drawing	Ir al dibujo siguiente
+	Go to Previous Drawing	Ir al dibujo anterior
+	New Drawing	Nuevo dibujo
+	Hold Drawing	Mantener dibujo
+	Duplicate Drawing	Duplicar dibujo
+	Delete Drawing	Eliminar dibujo
+	Onion Skin	Papel cebolla
+	Frame-by-frame drawing	Dibujo fotograma a fotograma
+	Keys while painting: , previous drawing, . next drawing, N new drawing, O onion skin.	Teclas al pintar: , dibujo anterior, . dibujo siguiente, N dibujo nuevo, O papel cebolla.
+	Frames per drawing	Fotogramas por dibujo
+	Drawings before	Dibujos anteriores
+	Drawings after	Dibujos posteriores
+	Onion skin opacity	Opacidad del papel cebolla
+	Fade per drawing	Atenuación por dibujo
+	Colour before	Color anterior
+	Colour after	Color posterior
+	Under the current drawing	Debajo del dibujo actual
+	Onion skin colour	Color del papel cebolla
+	Drawings	Dibujos

@@ -351,15 +351,22 @@ fn render_frame_at(s: &Session, p: &Value) -> Result<(Value, Vec<u8>), String> {
         Some(_) => return Err("`gpu` must be true or false".into()),
     };
     // the Alpha display needs the linear picture: no compositor for it
-    let display = if gpu == Some(false) || keep_alpha { None } else { display_renderer().filter(|r| gpu == Some(true) || !r.1) };
+    // `onion`: the monitor is paused and wants the onion skin, if it is switched on
+    let onion = match p.get("onion") {
+        None | Some(Value::Null) | Some(Value::Bool(false)) => None,
+        Some(Value::Bool(true)) => s.state.onion_skin.view(),
+        Some(_) => return Err("`onion` must be true or false".into()),
+    };
+    let display = if gpu == Some(false) || keep_alpha || onion.is_some() { None } else { display_renderer().filter(|r| gpu == Some(true) || !r.1) };
     let mut guard = display.map(|(m, _)| m.lock().unwrap_or_else(std::sync::PoisonError::into_inner));
     let renderer = guard.as_mut().map(|r| &mut **r as &mut dyn cfa4_engine::DisplayRenderer);
     let mut drew_on_gpu = false;
     let mut assist_meta = None;
-    let (fw, fh, bytes, offline) = if let Some(assist) = &assist {
-        let f = s.try_render_program_assist(scale, t, assist, keep_alpha, renderer).map_err(|e| e.to_string())?;
+    let (fw, fh, bytes, offline) = if assist.is_some() || onion.is_some() {
+        let views = assist.clone().unwrap_or_default();
+        let f = s.try_render_program_assist(scale, t, &views, keep_alpha, onion, renderer).map_err(|e| e.to_string())?;
         drew_on_gpu = f.on_gpu;
-        assist_meta = Some(json!({"unit": f.unit, "legend": f.legend, "lutMissing": f.lut_missing}));
+        assist_meta = assist.is_some().then(|| json!({"unit": f.unit, "legend": f.legend, "lutMissing": f.lut_missing}));
         (f.w, f.h, f.px, f.offline)
     } else if keep_alpha {
         let (img, offline) = s.try_render_program_with_offline_at(scale, t).map_err(|e| e.to_string())?;

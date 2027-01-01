@@ -119,6 +119,19 @@ stroke shows, mirrored or turned. Where copies overlap, a brush that is not full
 each stroke (project schema 33).
 
 
+### Frame-by-frame drawing and onion skin
+
+**Frame-by-frame drawing** in the Paint controls makes each stroke part of the *drawing* on screen,
+or starts one held for **Frames per drawing**. The strip shows the clip's drawings (click one to go
+there); the buttons go to the previous or next drawing, start a new one on the next free frame,
+duplicate it, change how long it is held and delete it (`paint.*Drawing`). While painting, the keys
+**,** **.** **N** and **O** are previous, next, new drawing and onion skin.
+
+The **Onion Skin** shows up to five drawings before (reddish) and after (greenish) as tinted shapes,
+fading with distance, over or under the drawing on screen. It is a view setting of the paused
+Program monitor (`paint.onionSkin`, `frame.render {onion}`): playback, export, thumbnails and frame
+export never show it. The frame with it is composited on the CPU.
+
 ## Keyframe graphs and curves
 
 View settings below are not saved in the project.

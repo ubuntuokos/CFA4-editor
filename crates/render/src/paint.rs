@@ -18,6 +18,9 @@ use rayon::prelude::*;
 use crate::Image;
 use crate::effects::FxCtx;
 
+mod onion;
+pub use onion::OnionSkin;
+
 /// Dab pixels one effect may visit in one frame (about 500 full 4K frames).
 const WORK_LIMIT: u64 = 1 << 32;
 /// Other frames one effect may render for time-offset clones in one frame.
@@ -82,6 +85,9 @@ pub fn apply(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
                 (PaintTool::Clone, None) => {}
             }
         }
+    }
+    if let Some(onion) = cx.env.and_then(|e| e.onion_skin()) {
+        onion::overlay(img, data, cx.t, scale, &onion);
     }
 }
 

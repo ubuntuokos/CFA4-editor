@@ -7757,3 +7757,23 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} dihapus dari
 	Read only: running workflows cannot be changed from here yet.	Hanya baca: alur kerja yang berjalan belum dapat diubah dari sini.
 	Blur Background…	Buramkan latar belakang…
 	Replace Background…	Ganti latar belakang…
+	List Drawings	Daftar gambar
+	Go to Next Drawing	Ke gambar berikutnya
+	Go to Previous Drawing	Ke gambar sebelumnya
+	New Drawing	Gambar baru
+	Hold Drawing	Tahan gambar
+	Duplicate Drawing	Duplikat gambar
+	Delete Drawing	Hapus gambar
+	Onion Skin	Kulit bawang
+	Frame-by-frame drawing	Menggambar bingkai demi bingkai
+	Keys while painting: , previous drawing, . next drawing, N new drawing, O onion skin.	Tombol saat melukis: , gambar sebelumnya, . gambar berikutnya, N gambar baru, O kulit bawang.
+	Frames per drawing	Bingkai per gambar
+	Drawings before	Gambar sebelum
+	Drawings after	Gambar sesudah
+	Onion skin opacity	Opasitas kulit bawang
+	Fade per drawing	Pemudaran per gambar
+	Colour before	Warna sebelum
+	Colour after	Warna sesudah
+	Under the current drawing	Di bawah gambar saat ini
+	Onion skin colour	Warna kulit bawang
+	Drawings	Gambar

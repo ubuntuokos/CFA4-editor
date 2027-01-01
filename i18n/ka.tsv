@@ -7752,3 +7752,23 @@ skills.install	Removed the skill {name} from {target}.	სქილი {name} �
 	Read only: running workflows cannot be changed from here yet.	მხოლოდ წასაკითხად: მიმდინარე სამუშაო პროცესების აქედან შეცვლა ჯერ შეუძლებელია.
 	Blur Background…	ფონის დაბინდვა…
 	Replace Background…	ფონის ჩანაცვლება…
+	List Drawings	ნახატების სია
+	Go to Next Drawing	შემდეგ ნახატზე გადასვლა
+	Go to Previous Drawing	წინა ნახატზე გადასვლა
+	New Drawing	ახალი ნახატი
+	Hold Drawing	ნახატის შეყოვნება
+	Duplicate Drawing	ნახატის დუბლირება
+	Delete Drawing	ნახატის წაშლა
+	Onion Skin	ხახვის კანი
+	Frame-by-frame drawing	კადრ-კადრ ხატვა
+	Keys while painting: , previous drawing, . next drawing, N new drawing, O onion skin.	კლავიშები ხატვისას: , წინა ნახატი, . შემდეგი ნახატი, N ახალი ნახატი, O ხახვის კანი.
+	Frames per drawing	კადრები ერთ ნახატზე
+	Drawings before	ნახატები მანამდე
+	Drawings after	ნახატები შემდეგ
+	Onion skin opacity	ხახვის კანის გაუმჭვირვალობა
+	Fade per drawing	გაფერმკრთალება ნახატზე
+	Colour before	ფერი მანამდე
+	Colour after	ფერი შემდეგ
+	Under the current drawing	მიმდინარე ნახატის ქვეშ
+	Onion skin colour	ხახვის კანის ფერი
+	Drawings	ნახატები

@@ -371,7 +371,7 @@ graph LR
 | `cfa4-engine/lib.rs` | `cfa4-export` | `Exporter`, `Progress`, `Report`, `Step` |
 | `cfa4-engine/lib.rs` | `cfa4-media` | `MediaError`, `MediaKind`, `SharedReader`, `SharedSource`, `reader`, `sequence` |
 | `cfa4-engine/lib.rs` | `cfa4-project` | `AutomationMode`, `Caption`, `ClipId`, `EffectInstance`, `ItemKind`, `Label`, `Marker`, `MediaIdentity`, `ProjectView`, `SequenceView`, `TrackItem`, `TransitionId`, `validate_frame_size` |
-| `cfa4-engine/lib.rs` | `cfa4-render` | `Image`, `RenderOptions`, `SourceProvider`, `assist`, `luts`, `output_size`, `render_sequence`, `render_sequence_rgba8` |
+| `cfa4-engine/lib.rs` | `cfa4-render` | `Image`, `OnionSkin`, `RenderOptions`, `SourceProvider`, `assist`, `luts`, `output_size`, `render_sequence`, `render_sequence_rgba8` |
 | `cfa4-engine/lib.rs` | `cfa4-time` | `FrameRate` |
 | `cfa4-engine/live.rs` | `cfa4-export` | `encode_png` |
 | `cfa4-engine/live.rs` | `cfa4-geom` | `Affine` |
@@ -439,6 +439,10 @@ graph LR
 | `cfa4-engine/opatom.rs` | `cfa4-media` | `SharedReader` |
 | `cfa4-engine/paint.rs` | `cfa4-project` | `ClipId`, `find_effect`, `paint` |
 | `cfa4-engine/paint.rs` | `cfa4-time` | `Tick` |
+| `cfa4-engine/paint_drawing.rs` | `cfa4-color` | `srgb_to_linear` |
+| `cfa4-engine/paint_drawing.rs` | `cfa4-project` | `ClipId`, `paint` |
+| `cfa4-engine/paint_drawing.rs` | `cfa4-render` | `OnionSkin` |
+| `cfa4-engine/paint_drawing.rs` | `cfa4-time` | `Tick` |
 | `cfa4-engine/panels.rs` | `cfa4-color` | `ColorSpace` |
 | `cfa4-engine/panels.rs` | `cfa4-project` | `ClipId`, `ItemId`, `ItemKind`, `find` |
 | `cfa4-engine/panels.rs` | `cfa4-render` | `colorman` |
@@ -972,6 +976,8 @@ graph LR
 | `cfa4-render/multicam.rs` | `cfa4-time` | `Tick` |
 | `cfa4-render/offline.rs` | `cfa4-geom` | `Vec2` |
 | `cfa4-render/paint.rs` | `cfa4-project` | `EffectInstance`, `paint` |
+| `cfa4-render/paint/onion.rs` | `cfa4-project` | `paint` |
+| `cfa4-render/paint/onion.rs` | `cfa4-time` | `Tick` |
 | `cfa4-render/plan.rs` | `cfa4-color` | `InputTransform` |
 | `cfa4-render/plan.rs` | `cfa4-frame` | `VideoFrame` |
 | `cfa4-render/plan.rs` | `cfa4-geom` | `Affine` |
@@ -1181,7 +1187,7 @@ graph LR
 
 ## 4. Nyilvános típusok osztályonként
 
-A többi 1017 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
+A többi 1019 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
 
 ### Képkocka, kép, pixel (44)
 

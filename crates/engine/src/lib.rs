@@ -131,6 +131,7 @@ pub mod objects_track;
 mod opatom;
 mod pack;
 pub mod paint;
+pub mod paint_drawing;
 pub mod panels;
 pub mod parenting;
 pub mod paste_media;
@@ -697,6 +698,9 @@ pub struct EditorState {
     /// Zones and object boxes over the Program monitor's picture (`spatial.overlay.set`).
     #[serde(default)]
     pub spatial_overlay: spatial_analysis::SpatialOverlay,
+    /// The Paint effect's onion skin on the Program monitor (`paint.onionSkin`).
+    #[serde(default)]
+    pub onion_skin: paint_drawing::OnionSkinSettings,
     /// Multi-Camera Audio Follows Video: switching a multi-camera clip's angle switches its linked
     /// audio clips too.
     #[serde(default)]
@@ -1898,12 +1902,16 @@ impl Session {
     /// warning; [`cfa4_render::assist`]). These are view parameters of this frame only: nothing is
     /// stored, and export, previews and scopes never see them. `keep_alpha` leaves the picture's
     /// alpha in the fourth byte.
+    ///
+    /// `onion` adds the Paint effect's onion skin (`paint.onionSkin`), likewise to this view only;
+    /// such a frame is drawn by the CPU renderer.
     pub fn try_render_program_assist(
         &self,
         scale: f32,
         t: Tick,
         assist: &cfa4_render::assist::Assist,
         keep_alpha: bool,
+        onion: Option<cfa4_render::OnionSkin>,
         mut display: Option<&mut dyn DisplayRenderer>,
     ) -> Result<AssistFrame> {
         assist.check().map_err(EngineError::Other)?;
@@ -1912,7 +1920,7 @@ impl Session {
         let pipe = sequence.settings.color;
         let lut = cfa4_render::luts::resolve(Some(&self.project), &assist.lut);
         let lut_missing = !assist.lut.is_empty() && lut.is_none();
-        let frame = if !keep_alpha && !assist.needs_linear(&pipe) {
+        let frame = if onion.is_none() && !keep_alpha && !assist.needs_linear(&pipe) {
             // the ordinary monitor frame (GPU or CPU), marked afterwards, on the GPU if it can
             let renderer = display.as_mut().map(|d| &mut **d as &mut dyn DisplayRenderer);
             let (w, h, mut px, offline, on_gpu) = self.try_render_program_rgba8_using(scale, t, renderer)?;
@@ -1923,7 +1931,7 @@ impl Session {
         } else {
             let provider = self.media.provider(self.project.clone(), self.services.clone()).recording();
             let t = self.sequence_rate().snap(t.max(Tick::ZERO));
-            let opts = cfa4_render::RenderOptions { scale, captions: true, working_output: true, ..Default::default() };
+            let opts = cfa4_render::RenderOptions { scale, captions: true, working_output: true, onion, ..Default::default() };
             let img = cfa4_render::render_sequence(&self.project, seq, t, opts, &provider);
             let px = cfa4_render::assist::apply_linear(assist, lut.as_deref(), &pipe, &img, keep_alpha);
             (img.w, img.h, px, provider.offline_used(), false)

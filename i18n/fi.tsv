@@ -7751,3 +7751,23 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} poistettu ko
 	Read only: running workflows cannot be changed from here yet.	Vain luku: käynnissä olevia työnkulkuja ei voi vielä muuttaa täältä.
 	Blur Background…	Sumenna tausta…
 	Replace Background…	Korvaa tausta…
+	List Drawings	Luettele piirrokset
+	Go to Next Drawing	Siirry seuraavaan piirrokseen
+	Go to Previous Drawing	Siirry edelliseen piirrokseen
+	New Drawing	Uusi piirros
+	Hold Drawing	Pidä piirros
+	Duplicate Drawing	Monista piirros
+	Delete Drawing	Poista piirros
+	Onion Skin	Sipulinkuori
+	Frame-by-frame drawing	Ruutu ruudulta piirtäminen
+	Keys while painting: , previous drawing, . next drawing, N new drawing, O onion skin.	Näppäimet maalatessa: , edellinen piirros, . seuraava piirros, N uusi piirros, O sipulinkuori.
+	Frames per drawing	Ruutuja piirrosta kohti
+	Drawings before	Piirroksia ennen
+	Drawings after	Piirroksia jälkeen
+	Onion skin opacity	Sipulinkuoren peittävyys
+	Fade per drawing	Haalistuminen piirrosta kohti
+	Colour before	Väri ennen
+	Colour after	Väri jälkeen
+	Under the current drawing	Nykyisen piirroksen alla
+	Onion skin colour	Sipulinkuoren väri
+	Drawings	Piirrokset

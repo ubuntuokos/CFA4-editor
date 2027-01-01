@@ -7749,3 +7749,23 @@ skills.install	Removed the skill {name} from {target}.	Скилл {name} укл�
 	Read only: running workflows cannot be changed from here yet.	Само за читање: покренути токови рада одавде се још не могу мењати.
 	Blur Background…	Замути позадину…
 	Replace Background…	Замени позадину…
+	List Drawings	Списак цртежа
+	Go to Next Drawing	Иди на следећи цртеж
+	Go to Previous Drawing	Иди на претходни цртеж
+	New Drawing	Нови цртеж
+	Hold Drawing	Задржи цртеж
+	Duplicate Drawing	Дуплирај цртеж
+	Delete Drawing	Обриши цртеж
+	Onion Skin	Лукова љуска
+	Frame-by-frame drawing	Цртање кадар по кадар
+	Keys while painting: , previous drawing, . next drawing, N new drawing, O onion skin.	Тастери током сликања: , претходни цртеж, . следећи цртеж, N нови цртеж, O лукова љуска.
+	Frames per drawing	Кадрова по цртежу
+	Drawings before	Цртежа пре
+	Drawings after	Цртежа после
+	Onion skin opacity	Непрозирност лукове љуске
+	Fade per drawing	Бледење по цртежу
+	Colour before	Боја пре
+	Colour after	Боја после
+	Under the current drawing	Испод тренутног цртежа
+	Onion skin colour	Боја лукове љуске
+	Drawings	Цртежи

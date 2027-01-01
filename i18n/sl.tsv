@@ -7752,3 +7752,23 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} odstranjen i
 	Read only: running workflows cannot be changed from here yet.	Samo za branje: delujočih delovnih tokov od tu še ni mogoče spreminjati.
 	Blur Background…	Zamegli ozadje…
 	Replace Background…	Zamenjaj ozadje…
+	List Drawings	Seznam risb
+	Go to Next Drawing	Pojdi na naslednjo risbo
+	Go to Previous Drawing	Pojdi na prejšnjo risbo
+	New Drawing	Nova risba
+	Hold Drawing	Zadrži risbo
+	Duplicate Drawing	Podvoji risbo
+	Delete Drawing	Izbriši risbo
+	Onion Skin	Čebulna lupina
+	Frame-by-frame drawing	Risanje sličico za sličico
+	Keys while painting: , previous drawing, . next drawing, N new drawing, O onion skin.	Tipke med slikanjem: , prejšnja risba, . naslednja risba, N nova risba, O čebulna lupina.
+	Frames per drawing	Sličic na risbo
+	Drawings before	Risb prej
+	Drawings after	Risb pozneje
+	Onion skin opacity	Prekrivnost čebulne lupine
+	Fade per drawing	Bledenje na risbo
+	Colour before	Barva prej
+	Colour after	Barva pozneje
+	Under the current drawing	Pod trenutno risbo
+	Onion skin colour	Barva čebulne lupine
+	Drawings	Risbe

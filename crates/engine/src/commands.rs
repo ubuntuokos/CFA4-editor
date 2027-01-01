@@ -4370,6 +4370,7 @@ fn build() -> Vec<CommandSpec> {
     v.extend(crate::project_manager::commands());
     v.extend(crate::masks::commands());
     v.extend(crate::paint::commands());
+    v.extend(crate::paint_drawing::commands());
     v.extend(crate::track_apply::commands());
     v.extend(crate::objects::commands());
     v.extend(crate::objects_track::commands());
@@ -5942,6 +5943,7 @@ pub fn inspect_sequence(s: &Session, id: ItemId, q: &cfa4_project::Sequence) -> 
         "duration": q.duration().0,
         "durationFrames": f1 - f0,
         "playhead": s.state.playheads.get(&id).map(|t| t.0),
+        "onionSkin": s.state.onion_skin,
         "in": q.mark_in.map(|t| t.0),
         "out": q.mark_out.map(|t| t.0),
         // the work area bar, when shown (Qt GUI; upstream #3087)

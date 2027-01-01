@@ -4148,6 +4148,13 @@
    "class": "other",
    "crate": "cfa4-engine",
    "kind": "struct",
+   "module": "paint_drawing.rs",
+   "name": "OnionSkinSettings"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
    "module": "panels.rs",
    "name": "EventLog"
   },
@@ -8644,6 +8651,13 @@
    "kind": "struct",
    "module": "open_line.rs",
    "name": "Wobble"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-render",
+   "kind": "struct",
+   "module": "paint/onion.rs",
+   "name": "OnionSkin"
   },
   {
    "class": "other",
@@ -13623,6 +13637,11 @@
   },
   {
    "from": "cfa4-engine/lib.rs",
+   "item": "OnionSkin",
+   "to": "cfa4-render"
+  },
+  {
+   "from": "cfa4-engine/lib.rs",
    "item": "RenderOptions",
    "to": "cfa4-render"
   },
@@ -14393,6 +14412,31 @@
   },
   {
    "from": "cfa4-engine/paint.rs",
+   "item": "Tick",
+   "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-engine/paint_drawing.rs",
+   "item": "srgb_to_linear",
+   "to": "cfa4-color"
+  },
+  {
+   "from": "cfa4-engine/paint_drawing.rs",
+   "item": "ClipId",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/paint_drawing.rs",
+   "item": "paint",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/paint_drawing.rs",
+   "item": "OnionSkin",
+   "to": "cfa4-render"
+  },
+  {
+   "from": "cfa4-engine/paint_drawing.rs",
    "item": "Tick",
    "to": "cfa4-time"
   },
@@ -19445,6 +19489,16 @@
    "from": "cfa4-render/paint.rs",
    "item": "paint",
    "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-render/paint/onion.rs",
+   "item": "paint",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-render/paint/onion.rs",
+   "item": "Tick",
+   "to": "cfa4-time"
   },
   {
    "from": "cfa4-render/plan.rs",

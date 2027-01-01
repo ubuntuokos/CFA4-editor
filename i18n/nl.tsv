@@ -7749,3 +7749,23 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} verwijderd u
 	Read only: running workflows cannot be changed from here yet.	Alleen-lezen: lopende werkstromen kunnen hier nog niet worden gewijzigd.
 	Blur Background…	Achtergrond vervagen…
 	Replace Background…	Achtergrond vervangen…
+	List Drawings	Tekeningen weergeven
+	Go to Next Drawing	Naar volgende tekening
+	Go to Previous Drawing	Naar vorige tekening
+	New Drawing	Nieuwe tekening
+	Hold Drawing	Tekening vasthouden
+	Duplicate Drawing	Tekening dupliceren
+	Delete Drawing	Tekening verwijderen
+	Onion Skin	Uienschil
+	Frame-by-frame drawing	Beeld voor beeld tekenen
+	Keys while painting: , previous drawing, . next drawing, N new drawing, O onion skin.	Toetsen tijdens schilderen: , vorige tekening, . volgende tekening, N nieuwe tekening, O uienschil.
+	Frames per drawing	Beelden per tekening
+	Drawings before	Tekeningen ervoor
+	Drawings after	Tekeningen erna
+	Onion skin opacity	Dekking van uienschil
+	Fade per drawing	Vervaging per tekening
+	Colour before	Kleur ervoor
+	Colour after	Kleur erna
+	Under the current drawing	Onder de huidige tekening
+	Onion skin colour	Kleur van uienschil
+	Drawings	Tekeningen

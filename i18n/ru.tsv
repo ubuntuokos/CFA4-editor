@@ -7732,3 +7732,23 @@ skills.install	Removed the skill {name} from {target}.	Скилл {name} уда�
 	Read only: running workflows cannot be changed from here yet.	Только чтение: выполняющиеся рабочие процессы пока нельзя изменять отсюда.
 	Blur Background…	Размыть фон…
 	Replace Background…	Заменить фон…
+	List Drawings	Список рисунков
+	Go to Next Drawing	К следующему рисунку
+	Go to Previous Drawing	К предыдущему рисунку
+	New Drawing	Новый рисунок
+	Hold Drawing	Удерживать рисунок
+	Duplicate Drawing	Дублировать рисунок
+	Delete Drawing	Удалить рисунок
+	Onion Skin	Луковая кожура
+	Frame-by-frame drawing	Покадровое рисование
+	Keys while painting: , previous drawing, . next drawing, N new drawing, O onion skin.	Клавиши при рисовании: , предыдущий рисунок, . следующий рисунок, N новый рисунок, O луковая кожура.
+	Frames per drawing	Кадров на рисунок
+	Drawings before	Рисунков до
+	Drawings after	Рисунков после
+	Onion skin opacity	Непрозрачность луковой кожуры
+	Fade per drawing	Затухание на рисунок
+	Colour before	Цвет предыдущих
+	Colour after	Цвет следующих
+	Under the current drawing	Под текущим рисунком
+	Onion skin colour	Цвет луковой кожуры
+	Drawings	Рисунки
