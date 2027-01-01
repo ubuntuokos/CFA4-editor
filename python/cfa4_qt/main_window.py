@@ -803,6 +803,7 @@ class MainWindow(QMainWindow):
 
         # installed creative studios (ADR 0025): before the layout is restored, so their docks get theirs back
         self.studios = studio_host.load_studios(self)
+        self.timeline.canvas.audio_track_actions = [a for s in self.studios for a in s.audio_track_actions]
         self._build_local_actions()
         self.menuBar().addMenu(tr("File"))  # placeholder until the registry arrives
         self.resize(1440, 900)
