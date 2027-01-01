@@ -532,6 +532,8 @@ graph LR
 | `cfa4-engine/remix.rs` | `cfa4-project` | `ClipId`, `ItemKind` |
 | `cfa4-engine/remix.rs` | `cfa4-render` | `SourceProvider`, `remix` |
 | `cfa4-engine/remix.rs` | `cfa4-time` | `Tick`, `parse_timecode` |
+| `cfa4-engine/render_budget.rs` | `cfa4-export` | `Progress` |
+| `cfa4-engine/render_budget.rs` | `cfa4-render` | `scheduler` |
 | `cfa4-engine/render_events.rs` | `cfa4-export` | `Progress` |
 | `cfa4-engine/render_job.rs` | `cfa4-export` | `ExportError`, `Progress`, `Report` |
 | `cfa4-engine/render_sliced.rs` | `cfa4-export` | `ExportSettings`, `export_range` |
