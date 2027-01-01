@@ -40,6 +40,11 @@ def profile_entries(base: str, sizes: bool = False) -> dict:
     return {f"{base}/{name}": (len(data) if sizes else data) for name, data in audit.repo_profiles().items()}
 
 
+def brush_entries(base: str, sizes: bool = False) -> dict:
+    """The bundled brushes of the checkout under `<base>` (their real bytes, or sizes)."""
+    return {f"{base}/{name}": (len(data) if sizes else data) for name, data in audit.repo_brushes().items()}
+
+
 def dcpomatic_entries() -> dict[str, int]:
     """The .deb's DCP-o-matic folder (D9), one file for each required entry."""
     files = {}
@@ -114,6 +119,7 @@ class FourFormatArtifactTests(unittest.TestCase):
             **doc_entries(DOC),
             **catalog_entries("lib/cfa4/python"),
             **profile_entries("share/cfa4/control-surfaces"),
+            **brush_entries("share/cfa4/brushes"),
             **{name: b"fixture" for name in extra},
         }
         with tarfile.open(path, "w:gz") as archive:
@@ -177,6 +183,7 @@ class FourFormatArtifactTests(unittest.TestCase):
                 **{f"usr/{DOC}/{doc}": 9 for doc in audit.package_docs()},
                 **catalog_entries("usr/lib/cfa4/python", 9),
                 **profile_entries("usr/share/cfa4/control-surfaces", sizes=True),
+                **brush_entries("usr/share/cfa4/brushes", sizes=True),
                 **dcpomatic_entries(),
             }
             lines = ["drwxr-xr-x root/root 0 2026-11-10 12:00 ./usr/"]
@@ -300,6 +307,22 @@ class FourFormatArtifactTests(unittest.TestCase):
         with self.assertRaisesRegex(audit.AuditError, "SHA-256"):
             audit.verify_surface_profiles(good, base, "tarball", read=data.__getitem__)
         audit.verify_surface_profiles(good, base, "tarball", read=profile_entries(base).__getitem__)
+
+    def test_bundled_brushes_must_match_the_checkout_exactly(self):
+        base = "usr/share/cfa4/brushes"
+        good = brush_entries(base, sizes=True)
+        audit.verify_brushes({**good, f"{base}/mypaint/": 0}, base, ".deb")
+        name = sorted(good)[0]
+        with self.assertRaisesRegex(audit.AuditError, "missing"):
+            audit.verify_brushes({k: v for k, v in good.items() if k != name}, base, ".deb")
+        with self.assertRaisesRegex(audit.AuditError, "unexpected"):
+            audit.verify_brushes({**good, f"{base}/extra.myb": 5}, base, ".deb")
+        with self.assertRaisesRegex(audit.AuditError, "size"):
+            audit.verify_brushes({**good, name: good[name] + 1}, base, ".deb")
+        data = brush_entries(base)
+        data[name] = bytes(len(data[name]))
+        with self.assertRaisesRegex(audit.AuditError, "SHA-256"):
+            audit.verify_brushes(good, base, "tarball", read=data.__getitem__)
 
     def test_tarball_without_a_builtin_profile_is_refused(self):
         path = self.dist / self.names[1]
