@@ -7750,3 +7750,9 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} pašalintas 
 	Checkpoint	Kontrolinis taškas
 	No workflows in this project.	Šiame projekte nėra darbų eigų.
 	Read only: running workflows cannot be changed from here yet.	Tik skaitymui: vykdomų darbų eigų iš čia dar negalima keisti.
+	Normal duration	Įprasta trukmė
+	Slower than usual	Lėčiau nei įprasta
+	Very long (still possible)	Labai ilgai (vis tiek įmanoma)
+	Cannot run now	Dabar paleisti negalima
+	Call a task slower above	Užduotis laikoma lėtesne virš
+	Call a task very long above	Užduotis laikoma labai ilga virš

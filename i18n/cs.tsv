@@ -7747,3 +7747,9 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} odstraněn z
 	Checkpoint	Kontrolní bod
 	No workflows in this project.	V tomto projektu nejsou žádné pracovní postupy.
 	Read only: running workflows cannot be changed from here yet.	Jen ke čtení: běžící pracovní postupy zatím odsud nelze měnit.
+	Normal duration	Běžná doba trvání
+	Slower than usual	Pomalejší než obvykle
+	Very long (still possible)	Velmi dlouhé (stále možné)
+	Cannot run now	Nyní nelze spustit
+	Call a task slower above	Úlohu označit jako pomalejší nad
+	Call a task very long above	Úlohu označit jako velmi dlouhou nad

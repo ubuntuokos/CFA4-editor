@@ -7767,3 +7767,9 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} aus {target}
 	Checkpoint	Prüfpunkt
 	No workflows in this project.	Keine Arbeitsabläufe in diesem Projekt.
 	Read only: running workflows cannot be changed from here yet.	Nur lesen: Laufende Arbeitsabläufe können hier noch nicht geändert werden.
+	Normal duration	Normale Dauer
+	Slower than usual	Langsamer als üblich
+	Very long (still possible)	Sehr lang (trotzdem möglich)
+	Cannot run now	Derzeit nicht ausführbar
+	Call a task slower above	Aufgabe gilt als langsamer ab
+	Call a task very long above	Aufgabe gilt als sehr lang ab

@@ -7749,3 +7749,9 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} uklonjen iz 
 	Checkpoint	Kontrolna tačka
 	No workflows in this project.	U ovom projektu nema tokova rada.
 	Read only: running workflows cannot be changed from here yet.	Samo za čitanje: pokrenuti tokovi rada odavde se još ne mogu menjati.
+	Normal duration	Uobičajeno trajanje
+	Slower than usual	Sporije nego obično
+	Very long (still possible)	Veoma dugo (ipak moguće)
+	Cannot run now	Trenutno ne može da se pokrene
+	Call a task slower above	Zadatak je sporiji iznad
+	Call a task very long above	Zadatak je veoma dug iznad

@@ -8127,3 +8127,9 @@ skills.install	Removed the skill {name} from {target}.	A(z) {name} skill eltávo
 	Checkpoint	Ellenőrzőpont
 	No workflows in this project.	Ebben a projektben nincs munkafolyamat.
 	Read only: running workflows cannot be changed from here yet.	Csak olvasható: a futó munkafolyamatok innen még nem módosíthatók.
+	Normal duration	Szokásos időtartam
+	Slower than usual	A szokásosnál lassabb
+	Very long (still possible)	Nagyon hosszú (így is elindítható)
+	Cannot run now	Jelenleg nem futtatható
+	Call a task slower above	Lassabbnak számít a feladat e felett
+	Call a task very long above	Nagyon hosszúnak számít a feladat e felett

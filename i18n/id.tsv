@@ -7755,3 +7755,9 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} dihapus dari
 	Checkpoint	Titik periksa
 	No workflows in this project.	Tidak ada alur kerja dalam proyek ini.
 	Read only: running workflows cannot be changed from here yet.	Hanya baca: alur kerja yang berjalan belum dapat diubah dari sini.
+	Normal duration	Durasi normal
+	Slower than usual	Lebih lambat dari biasanya
+	Very long (still possible)	Sangat lama (tetap bisa dijalankan)
+	Cannot run now	Tidak dapat dijalankan sekarang
+	Call a task slower above	Anggap tugas lebih lambat di atas
+	Call a task very long above	Anggap tugas sangat lama di atas

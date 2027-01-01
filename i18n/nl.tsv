@@ -7747,3 +7747,9 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} verwijderd u
 	Checkpoint	Controlepunt
 	No workflows in this project.	Geen werkstromen in dit project.
 	Read only: running workflows cannot be changed from here yet.	Alleen-lezen: lopende werkstromen kunnen hier nog niet worden gewijzigd.
+	Normal duration	Normale duur
+	Slower than usual	Trager dan gewoonlijk
+	Very long (still possible)	Zeer lang (toch mogelijk)
+	Cannot run now	Kan nu niet worden uitgevoerd
+	Call a task slower above	Noem een taak trager boven
+	Call a task very long above	Noem een taak zeer lang boven

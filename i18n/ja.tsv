@@ -7756,3 +7756,9 @@ skills.install	Removed the skill {name} from {target}.	スキル {name} を {tar
 	Checkpoint	チェックポイント
 	No workflows in this project.	このプロジェクトにはワークフローがありません。
 	Read only: running workflows cannot be changed from here yet.	読み取り専用：実行中のワークフローはまだここから変更できません。
+	Normal duration	通常の所要時間
+	Slower than usual	通常より時間がかかる
+	Very long (still possible)	非常に長い（実行は可能）
+	Cannot run now	現在は実行できません
+	Call a task slower above	これを超えると「時間がかかる」タスク
+	Call a task very long above	これを超えると「非常に長い」タスク

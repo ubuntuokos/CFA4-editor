@@ -7749,3 +7749,9 @@ skills.install	Removed the skill {name} from {target}.	{name} скиллі {targ
 	Checkpoint	Бақылау нүктесі
 	No workflows in this project.	Бұл жобада жұмыс үдерістері жоқ.
 	Read only: running workflows cannot be changed from here yet.	Тек оқу үшін: орындалып жатқан жұмыс үдерістерін әзірге мұнда өзгерту мүмкін емес.
+	Normal duration	Қалыпты ұзақтық
+	Slower than usual	Әдеттегіден баяу
+	Very long (still possible)	Өте ұзақ (әлі де мүмкін)
+	Cannot run now	Қазір іске қосу мүмкін емес
+	Call a task slower above	Тапсырма баяу саналатын шек
+	Call a task very long above	Тапсырма өте ұзақ саналатын шек

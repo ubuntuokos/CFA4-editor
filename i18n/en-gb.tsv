@@ -279,3 +279,9 @@
 # CFA4-BUI-ADAPTATION-001 C1: colour picker
 	Recent colors	Recent colours
 	Stop color	Stop colour
+	Normal duration	Normal duration
+	Slower than usual	Slower than usual
+	Very long (still possible)	Very long (still possible)
+	Cannot run now	Cannot run now
+	Call a task slower above	Call a task slower above
+	Call a task very long above	Call a task very long above

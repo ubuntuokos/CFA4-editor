@@ -7748,3 +7748,9 @@ skills.install	Removed the skill {name} from {target}.	{name} skill {target} kon
 	Checkpoint	Denetim noktası
 	No workflows in this project.	Bu projede iş akışı yok.
 	Read only: running workflows cannot be changed from here yet.	Salt okunur: çalışan iş akışları henüz buradan değiştirilemez.
+	Normal duration	Normal süre
+	Slower than usual	Normalden yavaş
+	Very long (still possible)	Çok uzun (yine de mümkün)
+	Cannot run now	Şu anda çalıştırılamaz
+	Call a task slower above	Görevi şunun üzerinde yavaş say
+	Call a task very long above	Görevi şunun üzerinde çok uzun say

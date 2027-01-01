@@ -7757,3 +7757,9 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} removida de 
 	Checkpoint	Ponto de verificação
 	No workflows in this project.	Não há fluxos de trabalho neste projeto.
 	Read only: running workflows cannot be changed from here yet.	Somente leitura: os fluxos de trabalho em execução ainda não podem ser alterados aqui.
+	Normal duration	Duração normal
+	Slower than usual	Mais lento que o normal
+	Very long (still possible)	Muito longo (ainda possível)
+	Cannot run now	Não pode ser executado agora
+	Call a task slower above	Considerar a tarefa lenta acima de
+	Call a task very long above	Considerar a tarefa muito longa acima de

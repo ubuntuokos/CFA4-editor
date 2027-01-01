@@ -7741,3 +7741,9 @@ skills.install	Removed the skill {name} from {target}.	스킬 {name}을(를) {ta
 	Checkpoint	체크포인트
 	No workflows in this project.	이 프로젝트에는 워크플로가 없습니다.
 	Read only: running workflows cannot be changed from here yet.	읽기 전용: 실행 중인 워크플로는 아직 여기에서 변경할 수 없습니다.
+	Normal duration	보통 소요 시간
+	Slower than usual	평소보다 느림
+	Very long (still possible)	매우 오래 걸림(실행은 가능)
+	Cannot run now	지금은 실행할 수 없음
+	Call a task slower above	이보다 길면 느린 작업
+	Call a task very long above	이보다 길면 매우 긴 작업

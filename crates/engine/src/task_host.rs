@@ -28,6 +28,7 @@ use cfa4_tasks::{
     Manager, MissedStart, Monitor, NewTask, Note, Priority, Queue, QueueBackend, QueueConfig, QueueEvent, Snapshot, StartMode, State, Task, TaskHistory,
     TaskJournal,
 };
+use cfa4_tasks::{Outlook, OutlookSettings};
 
 /// Reads the machine's resources (tests install a fixed one).
 pub type Sampler = Arc<dyn Fn() -> Snapshot + Send + Sync>;
@@ -89,6 +90,8 @@ pub struct Preview {
     pub reasons: Vec<String>,
     /// Tasks that would go before it.
     pub ahead: usize,
+    /// The time category (`Outlook::of`); `None` while the time is unknown.
+    pub outlook: Option<Outlook>,
 }
 
 /// Longest label kept (labels come from file and sequence names).
@@ -345,7 +348,7 @@ impl TaskHost {
 
     /// Would a media task asking for `ram_bytes` and `cpu_milli` start now? Nothing is submitted or
     /// reserved: this is the notice before the user starts it (`tasks.check`).
-    pub fn preview(&mut self, class: Class, ram_bytes: u64, cpu_milli: u64) -> Preview {
+    pub fn preview(&mut self, class: Class, ram_bytes: u64, cpu_milli: u64, settings: &OutlookSettings) -> Preview {
         self.refresh(false);
         let request = self.fit(class, ram_bytes, cpu_milli);
         // a new task has normal priority: a lowered one of its class does not go before it
@@ -357,19 +360,23 @@ impl TaskHost {
                 matches!(t.state, State::Queued | State::Waiting) && (rank < class_rank(class) || (rank == class_rank(class) && t.priority >= Priority::Normal))
             })
             .count();
+        // no media task has a time estimate: only "not executable" can be said about one
+        let outlook = |available| Outlook::of(available, None, settings);
         let queued = |ahead: usize| if ahead == 1 { "1 task is ahead in the queue".to_owned() } else { format!("{ahead} tasks are ahead in the queue") };
         match self.manager.check(&request, &self.snap, &self.monitor) {
-            Ok(_) if ahead == 0 => Preview { verdict: "start", reasons: Vec::new(), ahead },
-            Ok(_) => Preview { verdict: "wait", reasons: vec![queued(ahead)], ahead },
+            Ok(_) if ahead == 0 => Preview { verdict: "start", reasons: Vec::new(), ahead, outlook: outlook(true) },
+            Ok(_) => Preview { verdict: "wait", reasons: vec![queued(ahead)], ahead, outlook: outlook(true) },
             Err(Denied::Wait { reasons }) => {
                 let mut reasons: Vec<String> = reasons.iter().map(describe).collect();
                 if ahead > 0 {
                     reasons.push(queued(ahead));
                 }
-                Preview { verdict: "wait", reasons, ahead }
+                Preview { verdict: "wait", reasons, ahead, outlook: outlook(true) }
             }
-            Err(Denied::NeverFits { resource, .. }) => Preview { verdict: "never", reasons: vec![format!("not enough {resource:?} on this machine")], ahead },
-            Err(Denied::IdsExhausted) => Preview { verdict: "never", reasons: vec!["no reservation can be granted".into()], ahead },
+            Err(Denied::NeverFits { resource, .. }) => {
+                Preview { verdict: "never", reasons: vec![format!("not enough {resource:?} on this machine")], ahead, outlook: outlook(false) }
+            }
+            Err(Denied::IdsExhausted) => Preview { verdict: "never", reasons: vec!["no reservation can be granted".into()], ahead, outlook: outlook(false) },
         }
     }
 
@@ -652,20 +659,20 @@ mod tests {
     #[test]
     fn preview_tells_before_a_task_starts_and_reserves_nothing() {
         let mut h = host_with(Some(14 * GIB));
-        let p = h.preview(Class::FinalRender, 10 * GIB, 4000);
+        let p = h.preview(Class::FinalRender, 10 * GIB, 4000, &OutlookSettings::default());
         assert_eq!((p.verdict, p.ahead, h.held()), ("start", 0, 0), "{p:?}");
         h.set_label("export-1", "Export: Main");
         assert_eq!(h.admit("export-1", |h| h.fit(Class::FinalRender, 10 * GIB, 4000)), Admission::Start);
-        let p = h.preview(Class::FinalRender, 10 * GIB, 4000);
+        let p = h.preview(Class::FinalRender, 10 * GIB, 4000, &OutlookSettings::default());
         assert_eq!(p.verdict, "wait");
         assert!(p.reasons.iter().any(|r| r.contains("memory")), "{p:?}");
         // a second one waits too: a third would be behind it
         assert!(matches!(h.admit("export-2", |h| h.fit(Class::FinalRender, 10 * GIB, 4000)), Admission::Wait(_)));
-        let p = h.preview(Class::Background, GIB, 1000);
+        let p = h.preview(Class::Background, GIB, 1000, &OutlookSettings::default());
         assert_eq!((p.verdict, p.ahead), ("wait", 1), "{p:?}");
         assert!(p.reasons.iter().any(|r| r.contains("ahead")), "{p:?}");
         // speculative work goes after background work, an interactive task before it
-        assert_eq!(h.preview(Class::Interactive, GIB, 1000).ahead, 0);
+        assert_eq!(h.preview(Class::Interactive, GIB, 1000, &OutlookSettings::default()).ahead, 0);
         assert_eq!(h.held(), 1, "preview reserves nothing");
         let json = h.to_json();
         let first = json.as_array().and_then(|a| a.first()).cloned().unwrap_or_default();
@@ -721,10 +728,10 @@ mod tests {
         let big = |h: &mut TaskHost| h.fit(Class::Background, 10 * GIB, 1000);
         assert_eq!(h.admit("job-1", big), Admission::Start);
         assert!(matches!(h.admit("job-2", big), Admission::Wait(_)));
-        assert_eq!(h.preview(Class::Background, GIB, 1000).ahead, 1);
+        assert_eq!(h.preview(Class::Background, GIB, 1000, &OutlookSettings::default()).ahead, 1);
         let version = h.task("job-2").map_or(0, |t| t.version);
         h.set_priority("job-2", version, "low").expect("lowered");
-        assert_eq!(h.preview(Class::Background, GIB, 1000).ahead, 0);
+        assert_eq!(h.preview(Class::Background, GIB, 1000, &OutlookSettings::default()).ahead, 0);
     }
 
     #[test]

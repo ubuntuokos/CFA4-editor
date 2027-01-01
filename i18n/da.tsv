@@ -7749,3 +7749,9 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} fjernet fra 
 	Checkpoint	Kontrolpunkt
 	No workflows in this project.	Ingen arbejdsgange i dette projekt.
 	Read only: running workflows cannot be changed from here yet.	Skrivebeskyttet: kørende arbejdsgange kan endnu ikke ændres herfra.
+	Normal duration	Normal varighed
+	Slower than usual	Langsommere end normalt
+	Very long (still possible)	Meget lang (stadig mulig)
+	Cannot run now	Kan ikke køre nu
+	Call a task slower above	Kald en opgave langsommere over
+	Call a task very long above	Kald en opgave meget lang over

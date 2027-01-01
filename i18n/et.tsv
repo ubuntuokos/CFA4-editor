@@ -7749,3 +7749,9 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} eemaldati as
 	Checkpoint	Kontrollpunkt
 	No workflows in this project.	Selles projektis pole töövoogusid.
 	Read only: running workflows cannot be changed from here yet.	Ainult lugemiseks: käimasolevaid töövooge ei saa siit veel muuta.
+	Normal duration	Tavaline kestus
+	Slower than usual	Tavapärasest aeglasem
+	Very long (still possible)	Väga pikk (siiski võimalik)
+	Cannot run now	Praegu ei saa käivitada
+	Call a task slower above	Nimeta ülesanne aeglasemaks üle
+	Call a task very long above	Nimeta ülesanne väga pikaks üle

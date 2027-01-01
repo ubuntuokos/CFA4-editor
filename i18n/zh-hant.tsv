@@ -7746,3 +7746,9 @@ skills.install	Removed the skill {name} from {target}.	已從 {target} 移除技
 	Checkpoint	檢查點
 	No workflows in this project.	此專案中沒有工作流程。
 	Read only: running workflows cannot be changed from here yet.	唯讀：目前尚無法在此變更執行中的工作流程。
+	Normal duration	正常耗時
+	Slower than usual	比平常慢
+	Very long (still possible)	耗時很長（仍可執行）
+	Cannot run now	目前無法執行
+	Call a task slower above	超過此時間視為較慢工作
+	Call a task very long above	超過此時間視為極長工作

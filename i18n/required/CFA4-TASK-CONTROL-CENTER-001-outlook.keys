@@ -1,0 +1,8 @@
+# Task Control Center T6: time category of waiting tasks and its two settings.
+# One American-English source string per line; every key must have an entry in ALL 32 full catalogs.
+Normal duration
+Slower than usual
+Very long (still possible)
+Cannot run now
+Call a task slower above
+Call a task very long above

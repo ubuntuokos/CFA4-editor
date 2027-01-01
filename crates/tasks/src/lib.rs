@@ -72,7 +72,7 @@ pub use lifecycle::{
 };
 pub use manager::{Class, Denied, GpuRequest, Grant, Manager, Request, ReservationId, Resource, WaitReason};
 pub use monitor::{Event, Level, Monitor, MonitorConfig, NominalChange, Signal};
-pub use plan::{Assessment, Confidence, Decision, Estimate, ExecutionPath, Fit, Job, Metric, Plan, Provider, Tolerance, plan};
+pub use plan::{Assessment, Confidence, Decision, Estimate, ExecutionPath, Fit, Job, Metric, Outlook, OutlookSettings, Plan, Provider, Tolerance, plan};
 pub use queue::{Actor, MissedStart, NewTask, Priority, Queue, QueueConfig, QueueError, QueueEvent, StartMode, State, Task, Transition, UtcMs};
 pub use render::{RenderEvent, RenderEventKind, RenderFallback, RenderProgress, RenderState};
 pub use render_workers::{Assignment, Choice, Limit, PRESSURE_HIGH_BP, WorkerNeed, choose_workers};

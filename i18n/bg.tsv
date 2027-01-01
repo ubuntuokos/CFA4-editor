@@ -7750,3 +7750,9 @@ skills.install	Removed the skill {name} from {target}.	Скилът {name} е п
 	Checkpoint	Контролна точка
 	No workflows in this project.	Няма работни процеси в този проект.
 	Read only: running workflows cannot be changed from here yet.	Само за четене: все още изпълняваните работни процеси не могат да се променят оттук.
+	Normal duration	Обичайна продължителност
+	Slower than usual	По-бавно от обичайното
+	Very long (still possible)	Много дълго (все пак възможно)
+	Cannot run now	Не може да се изпълни сега
+	Call a task slower above	Задачата е по-бавна над
+	Call a task very long above	Задачата е много дълга над

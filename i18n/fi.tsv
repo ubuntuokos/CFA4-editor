@@ -7749,3 +7749,9 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} poistettu ko
 	Checkpoint	Tarkistuspiste
 	No workflows in this project.	Tässä projektissa ei ole työnkulkuja.
 	Read only: running workflows cannot be changed from here yet.	Vain luku: käynnissä olevia työnkulkuja ei voi vielä muuttaa täältä.
+	Normal duration	Normaali kesto
+	Slower than usual	Tavallista hitaampi
+	Very long (still possible)	Erittäin pitkä (silti mahdollinen)
+	Cannot run now	Ei voida suorittaa nyt
+	Call a task slower above	Tehtävä on tavallista hitaampi yli
+	Call a task very long above	Tehtävä on erittäin pitkä yli

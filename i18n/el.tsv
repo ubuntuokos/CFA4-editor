@@ -7749,3 +7749,9 @@ skills.install	Removed the skill {name} from {target}.	Το skill {name} αφα�
 	Checkpoint	Σημείο ελέγχου
 	No workflows in this project.	Δεν υπάρχουν ροές εργασίας σε αυτό το έργο.
 	Read only: running workflows cannot be changed from here yet.	Μόνο για ανάγνωση: οι ροές εργασίας που εκτελούνται δεν μπορούν ακόμη να αλλάξουν από εδώ.
+	Normal duration	Κανονική διάρκεια
+	Slower than usual	Πιο αργό από το συνηθισμένο
+	Very long (still possible)	Πολύ μεγάλη διάρκεια (παραμένει εφικτό)
+	Cannot run now	Δεν μπορεί να εκτελεστεί τώρα
+	Call a task slower above	Μια εργασία θεωρείται πιο αργή πάνω από
+	Call a task very long above	Μια εργασία θεωρείται πολύ μεγάλη πάνω από

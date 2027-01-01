@@ -7747,3 +7747,9 @@ skills.install	Removed the skill {name} from {target}.	Đã gỡ skill {name} kh
 	Checkpoint	Điểm kiểm tra
 	No workflows in this project.	Dự án này không có quy trình làm việc nào.
 	Read only: running workflows cannot be changed from here yet.	Chỉ đọc: chưa thể thay đổi từ đây các quy trình đang chạy.
+	Normal duration	Thời lượng bình thường
+	Slower than usual	Chậm hơn thường lệ
+	Very long (still possible)	Rất lâu (vẫn có thể chạy)
+	Cannot run now	Hiện không thể chạy
+	Call a task slower above	Coi tác vụ là chậm khi vượt quá
+	Call a task very long above	Coi tác vụ là rất lâu khi vượt quá
