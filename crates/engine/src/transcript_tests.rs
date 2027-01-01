@@ -171,7 +171,7 @@ fn generate_without_a_transcriber() {
         let e = s.execute("transcript.generate", json!({"items": [item.0]})).unwrap_err().to_string();
         assert!(e.contains("speech worker") && e.contains("not available"), "{e}");
         #[cfg(not(feature = "speech-download"))]
-        assert!(s.execute("transcript.downloadModel", json!({})).unwrap_err().to_string().contains("not available"));
+        assert!(s.execute_human("transcript.downloadModel", json!({})).unwrap_err().to_string().contains("not available"));
     }
     // defaults to the media of the open sequence's audio clips
     s.transcriber = Some(Arc::new(FixedTranscriber { transcript: Transcript::default(), id: "empty".into() }));
@@ -216,9 +216,18 @@ fn silero_vad_filter_without_the_worker_is_an_error_not_a_fallback() {
 fn download_model_needs_the_accepted_licence() {
     let (mut s, _, _) = session();
     for p in [json!({}), json!({"licenseAccepted": false}), json!({"licenseAccepted": "yes"})] {
-        let e = s.execute("transcript.downloadModel", p.clone()).unwrap_err().to_string();
+        let e = s.execute_human("transcript.downloadModel", p.clone()).unwrap_err().to_string();
         assert!(e.contains("licenseAccepted"), "{p}: {e}");
     }
+}
+
+/// R5.12: accepting a model licence is the person's decision; the shared entry point (control
+/// channel, CLI, MCP, agent) cannot do it for them, even with `licenseAccepted: true`.
+#[test]
+fn download_model_is_human_only() {
+    let (mut s, _, _) = session();
+    let e = s.execute("transcript.downloadModel", json!({"licenseAccepted": true})).unwrap_err().to_string();
+    assert!(e.starts_with("HUMAN_ONLY_REFUSED"), "{e}");
 }
 
 #[test]

@@ -4,7 +4,8 @@ The release packages are built with speech-to-text, but the Whisper model is nev
 Transcribe finds no installed model, this dialog shows the engine's record of the default model
 (``transcript.models``: size, licence, source); only after the user ticks the licence acceptance
 does **Download the speech model** run ``transcript.downloadModel`` with ``licenseAccepted: true``
-(the engine refuses without it). Then the transcription starts with that model.
+(the engine refuses without it). The command is ``human_only`` (R5.12): only this person's click runs
+it, and the control channel cannot operate the two widgets. Then the transcription starts with that model.
 
 The choice of what to do is in :mod:`cfa4_qt.speech_models` (no Qt), tested in the plain Python job. Automation ids: ``speechModel.info``, ``speechModel.acceptLicence``,
 ``speechModel.download``, ``speechModel.cancel``, ``speechModel.status``.
@@ -17,6 +18,7 @@ from typing import Any
 
 from PySide6.QtWidgets import QCheckBox, QDialog, QHBoxLayout, QLabel, QPushButton, QVBoxLayout, QWidget
 
+from .human_only import HUMAN_ONLY_PROPERTY
 from .i18n import tr
 from .speech_models import describe
 
@@ -49,6 +51,7 @@ class SpeechModelDialog(QDialog):
             lay.addWidget(src)
         self.accept_licence = QCheckBox(tr("I have read the model's licence and accept it"), self)
         self.accept_licence.setObjectName("speechModel.acceptLicence")
+        self.accept_licence.setProperty(HUMAN_ONLY_PROPERTY, True)
         self.accept_licence.toggled.connect(self._refresh)
         lay.addWidget(self.accept_licence)
         self.status = QLabel("", self)
@@ -63,6 +66,7 @@ class SpeechModelDialog(QDialog):
         row.addWidget(self.cancel)
         self.download = QPushButton(tr("Download the speech model"), self)
         self.download.setObjectName("speechModel.download")
+        self.download.setProperty(HUMAN_ONLY_PROPERTY, True)
         self.download.clicked.connect(self.run_download)
         row.addWidget(self.download)
         lay.addLayout(row)
@@ -92,6 +96,6 @@ class SpeechModelDialog(QDialog):
             self.status.setText(message)
             self._refresh()
 
-        self.engine.execute(
+        self.engine.execute_human(
             "transcript.downloadModel", {"model": model_id, "licenseAccepted": True}, on_reply=done, on_error=failed
         )
