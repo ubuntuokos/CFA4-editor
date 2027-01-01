@@ -12,6 +12,7 @@ pub mod cdf_default;
 pub mod block_flags;
 pub mod block_tables;
 pub mod cdf_set;
+pub mod decode_partition;
 pub mod dequant;
 pub mod frame;
 pub mod intra_frame_info;
