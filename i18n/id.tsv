@@ -7702,3 +7702,10 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} dihapus dari
 	DVD regions	Wilayah DVD
 	Tick the regions the disc may play in; all ticked plays everywhere	Centang wilayah tempat cakram boleh diputar; semua tercentang berarti di mana saja
 	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	Setiap bingkai dari setiap berkas gambar yang tidak dienkripsi didekode sepenuhnya, ke ukuran deskriptor gambar dan tiga komponen 12-bit (pemeriksaan pemutaran, ISDCF-12)
+	Emitter Shape	Bentuk emitor
+	Emitter Width	Lebar emitor
+	Emitter Height	Tinggi emitor
+	Point	Titik
+	Turbulence	Turbulensi
+	Turbulence Speed	Kecepatan turbulensi
+	Swirl	Pusaran

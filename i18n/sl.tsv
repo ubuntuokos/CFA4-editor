@@ -7697,3 +7697,10 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} odstranjen i
 	DVD regions	Regije DVD
 	Tick the regions the disc may play in; all ticked plays everywhere	Označite regije, v katerih se disk sme predvajati; vse označeno pomeni povsod
 	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	Vsak okvir vsake nešifrirane slikovne datoteke se v celoti dekodira, na velikost opisnika slike in s tremi 12-bitnimi komponentami (preverjanje predvajanja, ISDCF-12)
+	Emitter Shape	Oblika oddajnika
+	Emitter Width	Širina oddajnika
+	Emitter Height	Višina oddajnika
+	Point	Točka
+	Turbulence	Turbulenca
+	Turbulence Speed	Hitrost turbulence
+	Swirl	Vrtinec

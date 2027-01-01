@@ -7693,3 +7693,10 @@ skills.install	Removed the skill {name} from {target}.	已從 {target} 移除技
 	DVD regions	DVD區域
 	Tick the regions the disc may play in; all ticked plays everywhere	勾選光碟可以播放的區域；全部勾選表示任何地區都可播放
 	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	每個未加密影像檔的每一幀都能完整解碼,尺寸與影像描述符一致,且為三個12位元分量(放映檢查,ISDCF-12)
+	Emitter Shape	發射器形狀
+	Emitter Width	發射器寬度
+	Emitter Height	發射器高度
+	Point	點
+	Turbulence	紊流
+	Turbulence Speed	紊流速度
+	Swirl	漩渦

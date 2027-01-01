@@ -7722,3 +7722,10 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} eliminado de
 	DVD regions	Regiones del DVD
 	Tick the regions the disc may play in; all ticked plays everywhere	Marque las regiones en las que se puede reproducir el disco; todas marcadas significa en todas partes
 	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	Cada fotograma de cada archivo de imagen sin cifrar se decodifica por completo, con el tamaño del descriptor de imagen y tres componentes de 12 bits (comprobación de reproducción, ISDCF-12)
+	Emitter Shape	Forma del emisor
+	Emitter Width	Ancho del emisor
+	Emitter Height	Alto del emisor
+	Point	Punto
+	Turbulence	Turbulencia
+	Turbulence Speed	Velocidad de turbulencia
+	Swirl	Remolino
