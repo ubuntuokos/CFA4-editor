@@ -17,7 +17,9 @@ Not here yet: model registration, load and inference commands, and the Qt enable
 
 ## Models and inference (synchronous)
 
-`aiRuntime.models`, `aiRuntime.register`, `aiRuntime.load`, `aiRuntime.unload`, `aiRuntime.infer` and `aiRuntime.cancel` pass straight to the running service and return its answer or its own error message. They are **synchronous** (inference waits up to 10 minutes): queueing, priority and resource planning belong to the task queue (ACS-6), whose owner wires them in (owner decision 2026-12-18). The service admits a model only when the registry finds it ready (size and hash re-checked, licence accepted).
+`aiRuntime.models`, `aiRuntime.register`, `aiRuntime.load`, `aiRuntime.unload` pass straight to the running service and return its answer or its own error message. The service admits a model only when the registry finds it ready (size and hash re-checked, licence accepted).
+
+A generation is a task of the CFA4 task queue (ACS-6, CFA4-DEV-OPENSET-LLM-002 H7). `aiRuntime.infer {"request": …}` returns `{jobId, state}` (`running`, or `waiting` with `waitReasons`) at once; `aiRuntime.inferPoll {jobId, after}` returns the new `chunks`, `next`, `done` and `error`, so a partial answer can be shown; `aiRuntime.cancel {jobId}` stops it. With `"wait": true` the command returns only when the answer is complete (at most 10 minutes). At most 4 generations are open at once. The engine adds the open project's `project_uuid` to the request; prompt and answer are not logged, journalled or kept in the task record.
 
 `aiRuntime.acceptLicense` is `human_only` (R5.12, ADR 0026): only the GUI's own user-gesture path may run it; the control channel, CLI and MCP refuse it. It was added to the `HUMAN_ONLY` list on the owner's decision of 2026-12-18 ("Felvegyem az aiRuntime.acceptLicense parancsot a human_only listába (ADR 0026)?" → "Igen, human_only"). The GUI dialog that calls it belongs to the Model Manager and is not built here.
 

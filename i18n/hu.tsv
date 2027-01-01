@@ -8050,4 +8050,80 @@ skills.install	Removed the skill {name} from {target}.	A(z) {name} skill eltávo
 	Show the other open curves here	A többi megnyitott görbe megjelenítése itt
 	DVD regions	DVD-régiók
 	Tick the regions the disc may play in; all ticked plays everywhere	Jelölje be azokat a régiókat, ahol a lemez lejátszható; mind bejelölve mindenhol lejátszható
+	Link offset (µs)	Kapcsolati eltolás (µs)
+	The file could not be read.	A fájl nem olvasható.
+	Task:	Feladat:
+	(no task)	(nincs feladat)
+	No timer running.	Nem fut stopper.
+	Running: {t}	Fut: {t}
+	The timer is more than {h} hours old: discard it and add the entry by hand.	A stopper {h} óránál régebbi: vesd el, és vidd fel kézzel a bejegyzést.
+	Submit timesheet	Időlap beküldése
+	Date	Dátum
+	Minutes	Perc
+	Category	Kategória
+	Add entry	Bejegyzés hozzáadása
+	Timesheet	Időlap
+	Time report	Időriport
+	Group by:	Csoportosítás:
+	Entries	Bejegyzések
+	Week of {d}	{d} hete
+	Total: {m} min	Összesen: {m} perc
+	Status: {s}	Állapot: {s}
+	This time entry cannot be saved as it is.	Ez az időbejegyzés így nem menthető.
+	The time is shorter than half a minute.	Az idő rövidebb fél percnél.
+	This overlaps another entry of yours.	Ez átfedi egy másik bejegyzésedet.
+	A timer is already running.	Már fut egy stopper.
+	The timer is too old to stop; discard it and add the entry by hand.	A stopper túl régi a leállításhoz: vesd el, és vidd fel kézzel a bejegyzést.
+	No timer is running.	Nem fut stopper.
+	The timesheet is submitted or approved and cannot be changed.	Az időlap be van küldve vagy jóvá van hagyva, nem módosítható.
+	This task is retired.	Ez a feladat ki van vezetve.
 	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	Minden titkosítatlan képfájl minden képkockája hiánytalanul dekódolható, a képleíró méretére és három 12 bites komponenssel (lejátszás-ellenőrzés, ISDCF-12)
+	Emitter Shape	Kibocsátó alakja
+	Emitter Width	Kibocsátó szélessége
+	Emitter Height	Kibocsátó magassága
+	Turbulence	Turbulencia
+	Turbulence Speed	Turbulencia sebessége
+	Swirl	Örvény
+	Compatibility Report…	Kompatibilitási jelentés…
+	Save Compatibility Report	Kompatibilitási jelentés mentése
+	The report could not be saved: {error}	A jelentés nem menthető: {error}
+	Dedicated	Dedikált
+	Integrated	Integrált
+	Display connected	Kijelző csatlakoztatva
+	Video memory	Videomemória
+	Compute capability	Számítási képesség
+	Support level	Támogatási szint
+	T0: detected only	T0: csak felismerve
+	T1: a driver starts on this device	T1: egy illesztőprogram elindul ezen az eszközön
+	Driver version	Illesztőprogram verziója
+	Shader precision	Shader-pontosság
+	Hardware encoding	Hardveres kódolás
+	Backends	Háttérrendszerek
+	JSON files (*.json)	JSON-fájlok (*.json)
+	GPU type	GPU típusa
+	needs an NVIDIA GPU on the proprietary driver	NVIDIA GPU kell a gyártói illesztőprogrammal
+	needs another vendor's GPU	másik gyártó GPU-ja kell
+	needs a GPU with a VA-API driver	VA-API-illesztőprogrammal rendelkező GPU kell
+	Original status	Eredeti állapot
+	Today	Ma
+	Validity	Érvényesség
+	Work without the network	Munka hálózat nélkül
+	New run…	Új futás…
+	Record judgement	Ítélet rögzítése
+	Folder with the clones	Mappa a klónokkal
+	Started	Elindítva
+	The audit could not run: {reason}	Az audit nem futott le: {reason}
+	Expired	Lejárt
+	Judgement	Ítélet
+	Evidence file	Bizonyítékfájl
+	Runs	Futások
+	Earlier audits	Korábbi auditok
+	Audit	Ellenőrzés
+	Workflows	Munkafolyamatok
+	Workflow	Munkafolyamat
+	Current step	Aktuális lépés
+	Attempt	Kísérlet
+	Depends on	Ettől függ
+	Checkpoint	Ellenőrzőpont
+	No workflows in this project.	Ebben a projektben nincs munkafolyamat.
+	Read only: running workflows cannot be changed from here yet.	Csak olvasható: a futó munkafolyamatok innen még nem módosíthatók.

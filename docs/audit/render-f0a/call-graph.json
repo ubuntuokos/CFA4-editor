@@ -2965,6 +2965,27 @@
    "class": "other",
    "crate": "cfa4-cli",
    "kind": "struct",
+   "module": "gpu_report.rs",
+   "name": "AdapterFacts"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-cli",
+   "kind": "struct",
+   "module": "gpu_report.rs",
+   "name": "NvencSupport"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-cli",
+   "kind": "struct",
+   "module": "gpu_report.rs",
+   "name": "Probes"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-cli",
+   "kind": "struct",
    "module": "serve.rs",
    "name": "Reply"
   },
@@ -3289,6 +3310,13 @@
    "kind": "struct",
    "module": "ai_provider.rs",
    "name": "AiProviderPrefs"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "ai_runtime_infer.rs",
+   "name": "AiInfer"
   },
   {
    "class": "other",
@@ -5011,6 +5039,13 @@
    "kind": "struct",
    "module": "voiceover.rs",
    "name": "VoiceOverPrefs"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "trait",
+   "module": "workflow.rs",
+   "name": "WorkflowReader"
   },
   {
    "class": "other",
@@ -10212,6 +10247,16 @@
    "to": "cfa4-gpu"
   },
   {
+   "from": "cfa4-cli/gpu_report.rs",
+   "item": "transfer",
+   "to": "cfa4-gpu"
+  },
+  {
+   "from": "cfa4-cli/gpu_report.rs",
+   "item": "Vendor",
+   "to": "cfa4-route"
+  },
+  {
    "from": "cfa4-cli/gpu_transfer.rs",
    "item": "export_renderer",
    "to": "cfa4-gpu"
@@ -10259,6 +10304,11 @@
   {
    "from": "cfa4-cli/main.rs",
    "item": "security",
+   "to": "cfa4-engine"
+  },
+  {
+   "from": "cfa4-cli/main.rs",
+   "item": "workflow",
    "to": "cfa4-engine"
   },
   {
@@ -15227,6 +15277,16 @@
    "to": "cfa4-time"
   },
   {
+   "from": "cfa4-engine/render_budget.rs",
+   "item": "Progress",
+   "to": "cfa4-export"
+  },
+  {
+   "from": "cfa4-engine/render_budget.rs",
+   "item": "scheduler",
+   "to": "cfa4-render"
+  },
+  {
    "from": "cfa4-engine/render_events.rs",
    "item": "Progress",
    "to": "cfa4-export"
@@ -19095,6 +19155,21 @@
    "from": "cfa4-render/image.rs",
    "item": "Rect",
    "to": "cfa4-geom"
+  },
+  {
+   "from": "cfa4-render/ink_layer.rs",
+   "item": "srgb_to_linear",
+   "to": "cfa4-color"
+  },
+  {
+   "from": "cfa4-render/ink_layer.rs",
+   "item": "graphic",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-render/ink_layer.rs",
+   "item": "graphic_ink",
+   "to": "cfa4-project"
   },
   {
    "from": "cfa4-render/lib.rs",

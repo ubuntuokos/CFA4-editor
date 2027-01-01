@@ -126,6 +126,8 @@ def _tsquery(binds: fl.Binds) -> str:
 def _text_match(spec: SearchType, q: Query) -> tuple[str, str]:
     """(the match condition, the rank expression) of the free text for one type."""
     assert q.text is not None
+    if not spec.text_search:
+        return "false", "0::float8"
     ts = _tsquery(fl.Binds())
     folded = "backlot.f_norm(CAST(:q AS text))"
     like = "backlot.f_norm(CAST(:qlike AS text))"
@@ -152,6 +154,8 @@ def _conditions(spec: SearchType, q: Query, binds: fl.Binds) -> tuple[list[str],
             "EXISTS (SELECT 1 FROM backlot.production_member pm "
             f"WHERE pm.production_id = {spec.production_sql} AND pm.actor_kind = :actor_kind AND pm.actor_ref = :actor_ref)"
         )
+    if spec.access_sql:  # an extra visibility rule of the type (the time entries: detail only for the person and the approvers)
+        where.append(spec.access_sql)
     if q.production_id is not None:
         if spec.production_sql:
             where.append(f"{spec.production_sql} = :production_id")

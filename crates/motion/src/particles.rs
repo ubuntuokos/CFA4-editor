@@ -32,6 +32,8 @@ const MIN_DRAG: f64 = 1.0e-6;
 pub const MAX_BOUNCES: u32 = 16;
 /// A rebound slower than this (pixels per second) ends the bouncing.
 const REST_SPEED: f64 = 1.0;
+/// Largest swirl, degrees per second.
+pub const MAX_SWIRL_DEG: f64 = 3600.0;
 /// Halvings per bisection; the interval is at most `MAX_LIFE` seconds long.
 const BISECT_STEPS: u32 = 40;
 
@@ -43,6 +45,25 @@ pub enum Shape {
     /// A soft round sprite whose diameter follows the size curve.
     #[default]
     Sprite,
+    /// A filled square whose side is the size curve (VFX-6.4).
+    Square,
+    /// A five-point star that fits the size curve's circle (VFX-6.4).
+    Star,
+}
+
+/// Where on the emitter a particle is born (CFA4-VFX-001, VFX-6.1). The area is centred on the
+/// origin; `width` and `height` are the [`Emitter`]'s `area_width` and `area_height`.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Default)]
+pub enum Area {
+    /// Every particle leaves the origin itself.
+    #[default]
+    Point,
+    /// A horizontal line `area_width` long.
+    Line,
+    /// A filled ellipse of `area_width` by `area_height`.
+    Circle,
+    /// A filled rectangle of `area_width` by `area_height`.
+    Box,
 }
 
 /// A horizontal floor (y grows down) that particles cannot fall through.
@@ -60,6 +81,11 @@ pub struct Floor {
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Emitter {
     pub origin: Vec2,
+    /// Where around the origin particles are born ([`Area::Point`] = at the origin).
+    pub area: Area,
+    /// Width and height of the birth area, pixels (unused by [`Area::Point`]; a line has no height).
+    pub area_width: f64,
+    pub area_height: f64,
     /// Particles born per second.
     pub rate: f64,
     /// Seconds a particle lives.
@@ -76,6 +102,13 @@ pub struct Emitter {
     pub gravity: Vec2,
     /// Air resistance, per second (0 = none).
     pub drag: f64,
+    /// Wobble: each particle sways around its path by up to this many pixels (0 = none). A smooth
+    /// function of the particle's age and its seed, so it is as repeatable as the flight itself.
+    pub turbulence: f64,
+    /// How fast the wobble changes, cycles per second.
+    pub turbulence_speed: f64,
+    /// Swirl: the path turns around the origin by this many degrees per second of age (0 = none).
+    pub swirl_deg: f64,
     /// The floor particles bounce off (none = they fall forever).
     pub floor: Option<Floor>,
     /// Sprite diameter at birth and at death, pixels.
@@ -108,6 +141,9 @@ impl Default for Emitter {
     fn default() -> Self {
         Self {
             origin: Vec2::ZERO,
+            area: Area::Point,
+            area_width: 100.0,
+            area_height: 100.0,
             rate: 40.0,
             life: 2.0,
             direction_deg: 0.0,
@@ -116,6 +152,9 @@ impl Default for Emitter {
             speed_random: 0.3,
             gravity: Vec2::new(0.0, 200.0),
             drag: 0.0,
+            turbulence: 0.0,
+            turbulence_speed: 1.0,
+            swirl_deg: 0.0,
             floor: None,
             size_start: 6.0,
             size_end: 6.0,
@@ -160,6 +199,8 @@ impl Emitter {
         };
         ok("origin.x", self.origin.x, -MAX_COORD, MAX_COORD)?;
         ok("origin.y", self.origin.y, -MAX_COORD, MAX_COORD)?;
+        ok("area_width", self.area_width, 0.0, MAX_COORD)?;
+        ok("area_height", self.area_height, 0.0, MAX_COORD)?;
         ok("rate", self.rate, 0.0, MAX_RATE)?;
         ok("life", self.life, 0.01, MAX_LIFE)?;
         ok("direction", self.direction_deg, -1.0e6, 1.0e6)?;
@@ -169,6 +210,9 @@ impl Emitter {
         ok("gravity.x", self.gravity.x, -1.0e5, 1.0e5)?;
         ok("gravity.y", self.gravity.y, -1.0e5, 1.0e5)?;
         ok("drag", self.drag, 0.0, MAX_DRAG)?;
+        ok("turbulence", self.turbulence, 0.0, MAX_COORD)?;
+        ok("turbulence_speed", self.turbulence_speed, 0.0, 100.0)?;
+        ok("swirl", self.swirl_deg, -MAX_SWIRL_DEG, MAX_SWIRL_DEG)?;
         if let Some(f) = self.floor {
             ok("floor.y", f.y, -MAX_COORD, MAX_COORD)?;
             ok("floor.bounce", f.bounce, 0.0, 1.0)?;
@@ -188,7 +232,7 @@ impl Emitter {
     fn radius_at(&self, u: f64) -> f64 {
         match self.shape {
             Shape::Point => 0.5,
-            Shape::Sprite => (lerp(self.size_start, self.size_end, u) / 2.0).max(0.5),
+            Shape::Sprite | Shape::Square | Shape::Star => (lerp(self.size_start, self.size_end, u) / 2.0).max(0.5),
         }
     }
 
@@ -240,8 +284,8 @@ impl Emitter {
     }
 
     /// Where a particle that left the origin with `velocity` is after `age` seconds.
-    fn position(&self, velocity: Vec2, age: f64) -> Vec2 {
-        let mut p = self.origin;
+    fn position(&self, start: Vec2, velocity: Vec2, age: f64) -> Vec2 {
+        let mut p = start;
         let mut v = velocity;
         let mut left = age;
         let Some(floor) = self.floor else {
@@ -268,6 +312,52 @@ impl Emitter {
         Vec2::new(p.x + v.x * run + self.gravity.x * fall, floor.y)
     }
 
+    /// Where particle `index` is born: the origin plus a seeded point of the birth area. A separate
+    /// random stream from [`start_velocity`](Self::start_velocity), so the area never changes the
+    /// directions or speeds, and [`Area::Point`] draws nothing (the old frames stay the same).
+    fn start_point(&self, index: u64) -> Vec2 {
+        let mut rng = Rng(self.seed.wrapping_mul(0x9E37_79B9_7F4A_7C15) ^ index.wrapping_mul(0xD6E8_FEB8_6659_FD93) ^ 0xA5A5_5A5A);
+        let (w, h) = (self.area_width, self.area_height);
+        let (dx, dy) = match self.area {
+            Area::Point => (0.0, 0.0),
+            Area::Line => (rng.signed() * w / 2.0, 0.0),
+            Area::Box => (rng.signed() * w / 2.0, rng.signed() * h / 2.0),
+            Area::Circle => {
+                // uniform over the ellipse: radius from the square root of a uniform number
+                let a = rng.next() * std::f64::consts::TAU;
+                let r = rng.next().sqrt();
+                (a.cos() * r * w / 2.0, a.sin() * r * h / 2.0)
+            }
+        };
+        Vec2::new(self.origin.x + dx, self.origin.y + dy)
+    }
+
+    /// Where particle `index` is at `age`: the flight, then the swirl around the origin, then the wobble
+    /// (the wobble is zero at birth). A resting particle stays on the floor line.
+    fn path(&self, index: u64, age: f64) -> Vec2 {
+        let mut p = self.position(self.start_point(index), self.start_velocity(index), age);
+        if self.swirl_deg != 0.0 {
+            let (sin, cos) = (self.swirl_deg.to_radians() * age).sin_cos();
+            let (dx, dy) = (p.x - self.origin.x, p.y - self.origin.y);
+            p = Vec2::new(self.origin.x + dx * cos - dy * sin, self.origin.y + dx * sin + dy * cos);
+        }
+        if self.turbulence > 0.0 {
+            let mut rng = Rng(self.seed.wrapping_mul(0xC2B2_AE3D_27D4_EB4F) ^ index.wrapping_mul(0x1656_67B1_9E37_79F9) ^ 0x5EED);
+            let w = std::f64::consts::TAU * self.turbulence_speed * age;
+            let sway = |rng: &mut Rng| {
+                let (p1, p2) = (rng.next() * std::f64::consts::TAU, rng.next() * std::f64::consts::TAU);
+                // two slow sines of different speed, both zero at age 0, summing to at most 1
+                ((w + p1).sin() - p1.sin() + 0.5 * ((2.3 * w + p2).sin() - p2.sin())) / 3.0
+            };
+            let (sx, sy) = (sway(&mut rng), sway(&mut rng));
+            p = Vec2::new(p.x + self.turbulence * sx, p.y + self.turbulence * sy);
+        }
+        if let Some(f) = self.floor {
+            p.y = p.y.min(f.y);
+        }
+        p
+    }
+
     /// The velocity particle `index` leaves the origin with (from the seed alone).
     fn start_velocity(&self, index: u64) -> Vec2 {
         let mut rng = Rng(self.seed.wrapping_mul(0x2545_F491_4F6C_DD1D) ^ index.wrapping_mul(0x9E37_79B9));
@@ -283,7 +373,7 @@ impl Emitter {
         if !(0.0..self.life).contains(&age) {
             return None;
         }
-        Some(self.position(self.start_velocity(index), age)).filter(|p| p.x.is_finite() && p.y.is_finite())
+        Some(self.path(index, age)).filter(|p| p.x.is_finite() && p.y.is_finite())
     }
 
     /// The particles alive at `now`, oldest first, at most `limit` of them (the newest ones; `limit` is
@@ -306,7 +396,7 @@ impl Emitter {
             if !(0.0..self.life).contains(&age) {
                 continue;
             }
-            let pos = self.position(self.start_velocity(i as u64), age);
+            let pos = self.path(i as u64, age);
             let u = age / self.life;
             let mut color = [0.0f32; 4];
             for (k, c) in color.iter_mut().enumerate() {
@@ -511,5 +601,128 @@ mod tests {
         // the largest time and the largest rate are still fine
         assert!(Emitter { rate: MAX_RATE, ..base() }.particles_at(Tick::MAX, 10).is_ok());
         assert!(base().particles_at(Tick::MIN, 10).unwrap().is_empty());
+    }
+
+    // ---- VFX-6.1: birth areas ----
+
+    #[test]
+    fn a_point_area_is_the_old_emitter_bit_for_bit() {
+        let old = Emitter { area: Area::Point, area_width: 1.0e5, area_height: 7.0, ..base() };
+        let a = old.particles_at(secs(0.9), 100).unwrap();
+        let b = Emitter { area_width: 3.0, area_height: 3.0, ..base() }.particles_at(secs(0.9), 100).unwrap();
+        assert_eq!(a, b);
+        // the birth point is exactly the origin, whatever the index
+        for i in 0..20 {
+            assert_eq!(old.start_point(i), old.origin);
+        }
+    }
+
+    #[test]
+    fn areas_keep_particles_inside_and_do_not_change_the_flight() {
+        let point = base();
+        for area in [Area::Line, Area::Circle, Area::Box] {
+            let e = Emitter { area, area_width: 80.0, area_height: 40.0, ..base() };
+            let (mut sx, mut sy) = (0.0f64, 0.0f64);
+            for i in 0..2000u64 {
+                let p = e.start_point(i);
+                let (dx, dy) = (p.x - 100.0, p.y - 100.0);
+                assert!(dx.abs() <= 40.0 + 1e-9 && dy.abs() <= 20.0 + 1e-9, "{area:?} {dx} {dy}");
+                if area == Area::Line {
+                    assert_eq!(dy, 0.0);
+                }
+                if area == Area::Circle {
+                    assert!((dx / 40.0).powi(2) + (dy / 20.0).powi(2) <= 1.0 + 1e-9);
+                }
+                sx += dx;
+                sy += dy;
+                // the direction and speed come from the other stream, so they are the same
+                assert_eq!(e.start_velocity(i), point.start_velocity(i));
+            }
+            // roughly centred
+            assert!((sx / 2000.0).abs() < 3.0 && (sy / 2000.0).abs() < 2.0, "{area:?}");
+        }
+    }
+
+    #[test]
+    fn an_area_particle_is_the_same_at_any_frame_and_hostile_sizes_are_refused() {
+        let e = Emitter { area: Area::Circle, area_width: 200.0, area_height: 200.0, gravity: Vec2::new(0.0, 100.0), ..base() };
+        let direct = e.particles_at(secs(0.8), 100).unwrap();
+        // visit other frames first (random access), then the same frame again
+        for t in [0.1, 3.0, 0.5] {
+            e.particles_at(secs(t), 100).unwrap();
+        }
+        assert_eq!(direct, e.particles_at(secs(0.8), 100).unwrap());
+        assert_eq!(e.position_at(direct[0].index, direct[0].age), Some(direct[0].pos));
+        for bad in [f64::NAN, -1.0, 1.0e300, f64::INFINITY] {
+            assert!(Emitter { area_width: bad, ..e }.validate().is_err(), "{bad}");
+            assert!(Emitter { area_height: bad, ..e }.validate().is_err(), "{bad}");
+        }
+    }
+
+    // ---- VFX-6.2: swirl and turbulence ----
+
+    #[test]
+    fn swirl_and_turbulence_off_are_the_old_emitter_bit_for_bit() {
+        let old = base().particles_at(secs(0.9), 100).unwrap();
+        let off = Emitter { turbulence: 0.0, turbulence_speed: 77.0, swirl_deg: 0.0, ..base() }.particles_at(secs(0.9), 100).unwrap();
+        assert_eq!(old, off);
+    }
+
+    #[test]
+    fn swirl_turns_the_path_around_the_origin() {
+        // straight up 50 px/s; after 0.5 s it is 25 px above the origin; a swirl of 90°/s turns it 45°
+        let e = Emitter { swirl_deg: 90.0, ..base() };
+        let p = e.particles_at(secs(0.5), 100).unwrap()[0].pos;
+        let a = 45.0f64.to_radians();
+        assert!((p.x - (100.0 + 25.0 * a.sin())).abs() < 1e-9 && (p.y - (100.0 - 25.0 * a.cos())).abs() < 1e-9, "{p:?}");
+        // the distance from the origin is unchanged by the swirl
+        assert!(((p.x - 100.0).hypot(p.y - 100.0) - 25.0).abs() < 1e-9);
+    }
+
+    #[test]
+    fn turbulence_starts_at_zero_stays_in_range_and_is_repeatable() {
+        let e = Emitter { turbulence: 30.0, turbulence_speed: 2.0, ..base() };
+        let plain = base();
+        for i in 0..200u64 {
+            assert_eq!(e.position_at(i, 0.0), plain.position_at(i, 0.0));
+            for k in 1..20 {
+                let age = k as f64 * 0.05;
+                let (a, b) = (e.position_at(i, age).unwrap(), plain.position_at(i, age).unwrap());
+                assert!((a.x - b.x).abs() <= 30.0 + 1e-9 && (a.y - b.y).abs() <= 30.0 + 1e-9, "{i} {age}");
+            }
+        }
+        // some wobble really happens, and it differs between particles
+        let d = |i| {
+            let (a, b) = (e.position_at(i, 0.6).unwrap(), plain.position_at(i, 0.6).unwrap());
+            (a.x - b.x, a.y - b.y)
+        };
+        assert!(d(1) != (0.0, 0.0) && d(1) != d(2));
+        // the same frame after visiting others
+        let first = e.particles_at(secs(0.8), 100).unwrap();
+        e.particles_at(secs(0.1), 100).unwrap();
+        assert_eq!(first, e.particles_at(secs(0.8), 100).unwrap());
+    }
+
+    #[test]
+    fn hostile_swirl_and_turbulence_are_refused_and_nothing_sinks_below_the_floor() {
+        for bad in [f64::NAN, -1.0, 1.0e300] {
+            assert!(Emitter { turbulence: bad, ..base() }.validate().is_err(), "{bad}");
+            assert!(Emitter { turbulence_speed: bad, ..base() }.validate().is_err(), "{bad}");
+        }
+        for bad in [f64::NAN, 3601.0, -3601.0] {
+            assert!(Emitter { swirl_deg: bad, ..base() }.validate().is_err(), "{bad}");
+        }
+        let e = Emitter {
+            turbulence: 500.0,
+            swirl_deg: 3600.0,
+            floor: Some(Floor { y: 120.0, bounce: 0.5, friction: 0.1 }),
+            gravity: Vec2::new(0.0, 300.0),
+            ..base()
+        };
+        for t in [0.3, 0.9, 5.0] {
+            for p in e.particles_at(secs(t), 100).unwrap() {
+                assert!(p.pos.y <= 120.0 + 1e-9, "{:?}", p.pos);
+            }
+        }
     }
 }

@@ -7676,4 +7676,57 @@ skills.install	Removed the skill {name} from {target}.	Скіл {name} вида�
 	Show the other open curves here	Показати тут інші відкриті криві
 	DVD regions	Регіони DVD
 	Tick the regions the disc may play in; all ticked plays everywhere	Позначте регіони, у яких дозволено відтворення диска; усі позначені означає скрізь
+	Link offset (µs)	Зміщення каналу (µs)
+	The file could not be read.	Не вдалося прочитати файл.
 	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	Кожен кадр кожного нешифрованого файла зображення повністю декодується до розміру дескриптора зображення та з трьома 12-бітними компонентами (перевірка відтворення, ISDCF-12)
+	Emitter Shape	Форма емітера
+	Emitter Width	Ширина емітера
+	Emitter Height	Висота емітера
+	Point	Точка
+	Turbulence	Турбулентність
+	Turbulence Speed	Швидкість турбулентності
+	Swirl	Вир
+	Compatibility Report…	Звіт про сумісність…
+	Save Compatibility Report	Зберегти звіт про сумісність
+	The report could not be saved: {error}	Не вдалося зберегти звіт: {error}
+	Dedicated	Дискретна
+	Integrated	Вбудована
+	Display connected	Дисплей підключено
+	Video memory	Відеопам’ять
+	Compute capability	Обчислювальні можливості
+	Support level	Рівень підтримки
+	T0: detected only	T0: лише виявлено
+	T1: a driver starts on this device	T1: на цьому пристрої запускається драйвер
+	Driver version	Версія драйвера
+	Shader precision	Точність шейдерів
+	Hardware encoding	Апаратне кодування
+	Backends	Бекенди
+	JSON files (*.json)	Файли JSON (*.json)
+	GPU type	Тип GPU
+	needs an NVIDIA GPU on the proprietary driver	потрібен GPU NVIDIA з пропрієтарним драйвером
+	needs another vendor's GPU	потрібен GPU іншого виробника
+	needs a GPU with a VA-API driver	потрібен GPU з драйвером VA-API
+	Original status	Початковий стан
+	Today	Сьогодні
+	Validity	Чинність
+	Work without the network	Працювати без мережі
+	New run…	Новий запуск…
+	Record judgement	Записати висновок
+	Folder with the clones	Тека з клонами
+	Started	Запущено
+	The audit could not run: {reason}	Не вдалося виконати аудит: {reason}
+	Expired	Прострочено
+	Judgement	Висновок
+	Evidence file	Файл доказу
+	Runs	Запуски
+	Earlier audits	Попередні аудити
+	Audit	Аудит
+	Workflows	Робочі процеси
+	Workflow	Робочий процес
+	Current step	Поточний крок
+	Attempt	Спроба
+	Depends on	Залежить від
+	Resources	Ресурси
+	Checkpoint	Контрольна точка
+	No workflows in this project.	У цьому проєкті немає робочих процесів.
+	Read only: running workflows cannot be changed from here yet.	Лише читання: запущені робочі процеси поки що не можна змінювати звідси.

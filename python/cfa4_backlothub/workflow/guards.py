@@ -79,6 +79,11 @@ def _task_category(params: Mapping[str, Any], kind: str) -> None:
     _category(params, kind)
 
 
+def _timesheet_only(_params: Mapping[str, Any], kind: str) -> None:
+    if kind != "timesheet":
+        raise WorkflowDefinitionInvalid(f"this predicate is for timesheets, not {kind!r}")
+
+
 def _is_set(value: Any) -> bool:
     return value is not None and value != ""
 
@@ -107,6 +112,9 @@ PREDICATES: dict[str, Predicate] = {
         {"category": str}, _task_category, lambda c, p: all(x == p["category"] for x in c.child_categories())
     ),
     "predecessors_done": Predicate({}, _task_only, lambda c, p: c.open_predecessors() == 0),
+    # step 16 (G2-16 section 4.3): a timesheet is submitted with the timer stopped and at least one entry
+    "no_running_timer": Predicate({}, _timesheet_only, lambda c, p: not c.running_timer()),  # type: ignore[attr-defined]
+    "has_entries": Predicate({}, _timesheet_only, lambda c, p: c.entry_count() > 0),  # type: ignore[attr-defined]
     "linked_count": Predicate(
         {"link_type": str, "op": str, "value": int}, _linked, lambda c, p: _OPS[p["op"]](c.link_count(p["link_type"]), p["value"])
     ),

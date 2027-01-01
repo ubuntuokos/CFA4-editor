@@ -7698,4 +7698,57 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} supprimé de
 	Show the other open curves here	Afficher ici les autres courbes ouvertes
 	DVD regions	Régions du DVD
 	Tick the regions the disc may play in; all ticked plays everywhere	Cochez les régions où le disque peut être lu ; toutes cochées signifie partout
+	Link offset (µs)	Décalage de liaison (µs)
+	The file could not be read.	Le fichier n'a pas pu être lu.
 	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	Chaque image de chaque fichier image non chiffré se décode entièrement, à la taille du descripteur d'image et avec trois composantes de 12 bits (contrôle de lecture, ISDCF-12)
+	Emitter Shape	Forme de l'émetteur
+	Emitter Width	Largeur de l'émetteur
+	Emitter Height	Hauteur de l'émetteur
+	Point	Point
+	Turbulence	Turbulence
+	Turbulence Speed	Vitesse de turbulence
+	Swirl	Tourbillon
+	Compatibility Report…	Rapport de compatibilité…
+	Save Compatibility Report	Enregistrer le rapport de compatibilité
+	The report could not be saved: {error}	Impossible d’enregistrer le rapport : {error}
+	Dedicated	Dédié
+	Integrated	Intégré
+	Display connected	Écran connecté
+	Video memory	Mémoire vidéo
+	Compute capability	Capacité de calcul
+	Support level	Niveau de prise en charge
+	T0: detected only	T0 : détecté seulement
+	T1: a driver starts on this device	T1 : un pilote démarre sur ce périphérique
+	Driver version	Version du pilote
+	Shader precision	Précision des shaders
+	Hardware encoding	Encodage matériel
+	Backends	Moteurs
+	JSON files (*.json)	Fichiers JSON (*.json)
+	GPU type	Type de GPU
+	needs an NVIDIA GPU on the proprietary driver	nécessite un GPU NVIDIA avec le pilote propriétaire
+	needs another vendor's GPU	nécessite un GPU d’un autre fabricant
+	needs a GPU with a VA-API driver	nécessite un GPU avec un pilote VA-API
+	Original status	Statut d’origine
+	Today	Aujourd’hui
+	Validity	Validité
+	Work without the network	Travailler sans réseau
+	New run…	Nouvelle exécution…
+	Record judgement	Enregistrer le jugement
+	Folder with the clones	Dossier contenant les clones
+	Started	Démarré
+	The audit could not run: {reason}	L’audit n’a pas pu s’exécuter : {reason}
+	Expired	Expiré
+	Judgement	Jugement
+	Evidence file	Fichier de preuve
+	Runs	Exécutions
+	Earlier audits	Audits précédents
+	Audit	Contrôle
+	Workflows	Flux de travail
+	Workflow	Flux de production
+	Current step	Étape en cours
+	Attempt	Tentative
+	Depends on	Dépend de
+	Resources	Ressources
+	Checkpoint	Point de contrôle
+	No workflows in this project.	Aucun flux de travail dans ce projet.
+	Read only: running workflows cannot be changed from here yet.	Lecture seule : les flux de travail en cours ne peuvent pas encore être modifiés ici.
