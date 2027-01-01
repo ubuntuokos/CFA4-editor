@@ -7725,3 +7725,18 @@ skills.install	Removed the skill {name} from {target}.	Το skill {name} αφα�
 	needs an NVIDIA GPU on the proprietary driver	απαιτεί GPU NVIDIA με τον ιδιόκτητο οδηγό
 	needs another vendor's GPU	απαιτεί GPU άλλου κατασκευαστή
 	needs a GPU with a VA-API driver	απαιτεί GPU με οδηγό VA-API
+	Original status	Αρχική κατάσταση
+	Today	Σήμερα
+	Validity	Εγκυρότητα
+	Work without the network	Εργασία χωρίς δίκτυο
+	New run…	Νέα εκτέλεση…
+	Record judgement	Καταγραφή κρίσης
+	Folder with the clones	Φάκελος με τους κλώνους
+	Started	Ξεκίνησε
+	The audit could not run: {reason}	Δεν ήταν δυνατή η εκτέλεση του ελέγχου: {reason}
+	Expired	Έληξε
+	Judgement	Κρίση
+	Evidence file	Αρχείο τεκμηρίου
+	Runs	Εκτελέσεις
+	Earlier audits	Προηγούμενοι έλεγχοι
+	Audit	Έλεγχος

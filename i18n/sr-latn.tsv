@@ -7725,3 +7725,18 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} uklonjen iz 
 	needs an NVIDIA GPU on the proprietary driver	potreban je NVIDIA GPU sa vlasničkim upravljačkim programom
 	needs another vendor's GPU	potreban je GPU drugog proizvođača
 	needs a GPU with a VA-API driver	potreban je GPU sa VA-API upravljačkim programom
+	Original status	Prvobitni status
+	Today	Danas
+	Validity	Važenje
+	Work without the network	Rad bez mreže
+	New run…	Novo pokretanje…
+	Record judgement	Zabeleži ocenu
+	Folder with the clones	Fascikla sa klonovima
+	Started	Pokrenuto
+	The audit could not run: {reason}	Provera nije mogla da se pokrene: {reason}
+	Expired	Isteklo
+	Judgement	Ocena
+	Evidence file	Datoteka dokaza
+	Runs	Pokretanja
+	Earlier audits	Ranije provere
+	Audit	Provera

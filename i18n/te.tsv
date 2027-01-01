@@ -7669,3 +7669,18 @@ skills.install	Removed the skill {name} from {target}.	స్కిల్ {name}
 	needs an NVIDIA GPU on the proprietary driver	ప్రొప్రైటరీ డ్రైవర్‌తో NVIDIA GPU అవసరం
 	needs another vendor's GPU	మరో తయారీదారు GPU అవసరం
 	needs a GPU with a VA-API driver	VA-API డ్రైవర్ ఉన్న GPU అవసరం
+	Original status	అసలు స్థితి
+	Today	నేడు
+	Validity	చెల్లుబాటు
+	Work without the network	నెట్‌వర్క్ లేకుండా పని చేయండి
+	New run…	కొత్త రన్…
+	Record judgement	తీర్పును నమోదు చేయండి
+	Folder with the clones	క్లోన్‌లు ఉన్న ఫోల్డర్
+	Started	ప్రారంభించినది
+	The audit could not run: {reason}	ఆడిట్ నడవలేదు: {reason}
+	Expired	గడువు ముగిసింది
+	Judgement	తీర్పు
+	Evidence file	ఆధార ఫైల్
+	Runs	రన్‌లు
+	Earlier audits	మునుపటి ఆడిట్‌లు
+	Audit	ఆడిట్

@@ -7722,3 +7722,18 @@ skills.install	Removed the skill {name} from {target}.	已从 {target} 删除技
 	needs an NVIDIA GPU on the proprietary driver	需要使用专有驱动的 NVIDIA GPU
 	needs another vendor's GPU	需要其他厂商的 GPU
 	needs a GPU with a VA-API driver	需要带 VA-API 驱动的 GPU
+	Original status	原始状态
+	Today	当前
+	Validity	有效性
+	Work without the network	不联网工作
+	New run…	新建运行…
+	Record judgement	记录判定
+	Folder with the clones	包含克隆仓库的文件夹
+	Started	开始时间
+	The audit could not run: {reason}	审计无法运行：{reason}
+	Expired	已过期
+	Judgement	判定
+	Evidence file	证据文件
+	Runs	运行记录
+	Earlier audits	以往审计
+	Audit	审计

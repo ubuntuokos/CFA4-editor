@@ -7725,3 +7725,18 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} borttagen fr
 	needs an NVIDIA GPU on the proprietary driver	kräver en NVIDIA-GPU med den proprietära drivrutinen
 	needs another vendor's GPU	kräver en GPU från en annan tillverkare
 	needs a GPU with a VA-API driver	kräver en GPU med VA-API-drivrutin
+	Original status	Ursprunglig status
+	Today	I dag
+	Validity	Giltighet
+	Work without the network	Arbeta utan nätverk
+	New run…	Ny körning…
+	Record judgement	Registrera bedömning
+	Folder with the clones	Mapp med klonerna
+	Started	Startad
+	The audit could not run: {reason}	Granskningen kunde inte köras: {reason}
+	Expired	Utgången
+	Judgement	Bedömning
+	Evidence file	Beviset (fil)
+	Runs	Körningar
+	Earlier audits	Tidigare granskningar
+	Audit	Granskning

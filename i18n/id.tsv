@@ -7731,3 +7731,18 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} dihapus dari
 	needs an NVIDIA GPU on the proprietary driver	memerlukan GPU NVIDIA dengan driver propietari
 	needs another vendor's GPU	memerlukan GPU dari vendor lain
 	needs a GPU with a VA-API driver	memerlukan GPU dengan driver VA-API
+	Original status	Status asli
+	Today	Hari ini
+	Validity	Keabsahan
+	Work without the network	Bekerja tanpa jaringan
+	New run…	Proses baru…
+	Record judgement	Catat penilaian
+	Folder with the clones	Folder berisi klona
+	Started	Dimulai
+	The audit could not run: {reason}	Audit tidak dapat dijalankan: {reason}
+	Expired	Kedaluwarsa
+	Judgement	Penilaian
+	Evidence file	Berkas bukti
+	Runs	Proses
+	Earlier audits	Audit sebelumnya
+	Audit	Pemeriksaan

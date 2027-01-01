@@ -7723,3 +7723,18 @@ skills.install	Removed the skill {name} from {target}.	Usunięto skill {name} z 
 	needs an NVIDIA GPU on the proprietary driver	wymaga GPU NVIDIA z własnościowym sterownikiem
 	needs another vendor's GPU	wymaga GPU innego producenta
 	needs a GPU with a VA-API driver	wymaga GPU ze sterownikiem VA-API
+	Original status	Pierwotny status
+	Today	Dzisiaj
+	Validity	Ważność
+	Work without the network	Pracuj bez sieci
+	New run…	Nowe uruchomienie…
+	Record judgement	Zapisz ocenę
+	Folder with the clones	Folder z klonami
+	Started	Uruchomiono
+	The audit could not run: {reason}	Nie udało się przeprowadzić audytu: {reason}
+	Expired	Wygasło
+	Judgement	Ocena
+	Evidence file	Plik dowodowy
+	Runs	Uruchomienia
+	Earlier audits	Wcześniejsze audyty
+	Audit	Audyt
