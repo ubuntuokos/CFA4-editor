@@ -1229,8 +1229,16 @@ name = "cfa4-account"
 version = "0.10.0"
 dependencies = [
  "cfa4-account-client",
+ "cfa4-fetch-client",
+ "cfa4-sandbox",
  "cfa4-secret-broker",
+ "chrono",
+ "getrandom 0.4.4",
+ "rustls",
+ "serde",
+ "serde_json",
  "tempfile",
+ "ureq",
 ]
 
 [[package]]
