@@ -538,7 +538,7 @@ graph LR
 | `cfa4-engine/render_sliced.rs` | `cfa4-export` | `ExportSettings`, `export_range` |
 | `cfa4-engine/render_sliced.rs` | `cfa4-time` | `FrameRate`, `Tick` |
 | `cfa4-engine/route_cmd.rs` | `cfa4-route` | `Device`, `DeviceId`, `report` |
-| `cfa4-engine/scene3d.rs` | `cfa4-project` | `Project`, `scene3d` |
+| `cfa4-engine/scene3d.rs` | `cfa4-project` | `ItemKind`, `Label`, `Project`, `scene3d` |
 | `cfa4-engine/scene3d.rs` | `cfa4-time` | `Tick` |
 | `cfa4-engine/scene3d_core.rs` | `cfa4-project` | `scene3d` |
 | `cfa4-engine/scene3d_core.rs` | `cfa4-time` | `Tick` |
