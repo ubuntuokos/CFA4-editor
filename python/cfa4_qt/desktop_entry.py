@@ -1,6 +1,6 @@
 """Desktop entry for running the Qt GUI from a source checkout (Linux).
 
-KDE and GNOME show a window's name and icon from the ``.desktop`` file that matches its app id
+KDE shows a window's name and icon from the ``.desktop`` file that matches its app id
 (``io.github.ubuntuokos.cfa4``). Packages install one; a checkout run has none, so the panel
 shows the interpreter ("python3") and a generic icon. ``cfa4-qt --install-desktop-entry`` (or
 ``CFA4_DEV_DESKTOP_ENTRY=1``, the same flag as the egui launcher's) writes

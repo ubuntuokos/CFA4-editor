@@ -24,7 +24,7 @@ python3 -m venv .venv
 
 `source .venv/bin/activate` lets you type `cfa4-qt` without the path in that terminal.
 
-**Taskbar name and logo.** KDE and GNOME take a window's name and icon from the installed
+**Taskbar name and logo.** KDE takes a window's name and icon from the installed
 `.desktop` file of its app id (`io.github.ubuntuokos.cfa4`). Packages install it; a checkout
 run has none, so the panel shows "python3". Install a user-level entry once (it is never done
 without asking, and an installed package's entry is never overridden):
