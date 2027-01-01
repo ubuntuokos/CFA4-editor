@@ -18,6 +18,7 @@ QtGui = pytest.importorskip("PySide6.QtGui")
 
 from cfa4_qt.engine import EngineClient, locate_engine
 from cfa4_qt.panels.live_studio import LiveStudioPreview, rgba_image, status_text
+from cfa4_qt.panels.live_studio_mixer import mix_of
 from cfa4_qt.panels.live_studio_workspace import (
     SOURCE_TYPES,
     StudioWorkspace,
@@ -167,6 +168,7 @@ class FakeEngine:
                     if k in ("path", "color", "device", "width", "height", "fps", "sdp", "linkOffsetUs")
                 },
             }
+            mix = {"volumeDb": 0.0, "muted": False, "syncOffsetMs": 0}
             src = {
                 "id": sid,
                 "name": params["type"],
@@ -175,6 +177,8 @@ class FakeEngine:
                 "visible": True,
                 "transform": {"x": 0.0, "y": 0.0, "scaleX": 1.0, "scaleY": 1.0, "rotation": 0.0, "crop": [0, 0, 0, 0]},
             }
+            if params["type"] in ("audioInput", "audioOutput"):
+                src["mix"] = mix
             next(s for s in self.scenes if s["id"] == self.current)["sources"].append(src)
             result = {"source": src}
         elif command == "live.studio.source.set":
@@ -189,6 +193,9 @@ class FakeEngine:
                             if key in params:
                                 src["kind"][key] = params[key]
                         src["transform"].update(params.get("transform", {}))
+                        for key in ("volumeDb", "muted", "syncOffsetMs"):
+                            if key in params:
+                                src["mix"][key] = params[key]
         elif command == "live.studio.source.remove":
             for sc in self.scenes:
                 sc["sources"] = [s for s in sc["sources"] if s["id"] != params["id"]]
@@ -409,3 +416,64 @@ def test_workspace_adds_an_st2110_source_from_an_sdp_file(app: Any, tmp_path: An
         assert len(engine.calls) == count and ws.hint.isVisibleTo(ws)
     finally:
         ws.close()
+
+
+def test_workspace_mixer_edits_sound_sources_and_shows_their_levels(app: Any) -> None:
+    engine = FakeEngine()
+    ws = StudioWorkspace(engine, auto_start=False)  # type: ignore[arg-type]
+    try:
+        ws.show()
+        ws.refresh()
+        ws.add_scene("Studio")
+        assert wait_until(app, lambda: ws.scene_list.count() == 1)
+        ws.add_source("color")
+        assert wait_until(app, lambda: ws.source_list.count() == 1)
+        assert not ws.mixer.strips and ws.mixer.empty.isVisibleTo(ws), "a picture source has no strip"
+        ws.add_source("audioInput")
+        assert wait_until(app, lambda: len(ws.mixer.strips) == 1)
+        (source_id, strip) = next(iter(ws.mixer.strips.items()))
+        assert not ws.mixer.empty.isVisibleTo(ws)
+        assert (strip.db.value(), strip.mute.isChecked(), strip.sync.value()) == (0.0, False, 0)
+
+        # the fader and the box move together; a drag is one undo step
+        strip.fader.setValue(-125)
+        assert strip.db.value() == -12.5
+        assert engine.calls[-1] == ("live.studio.source.set", {"id": source_id, "volumeDb": -12.5, "merge": "volumeDb"})
+        strip.db.setValue(6.0)
+        assert strip.fader.value() == 60 and engine.calls[-1][1]["volumeDb"] == 6.0
+        strip.mute.click()
+        assert engine.calls[-1] == ("live.studio.source.set", {"id": source_id, "muted": True})
+        strip.sync.setValue(120)
+        assert engine.calls[-1][1] == {"id": source_id, "syncOffsetMs": 120, "merge": "syncOffsetMs"}
+
+        # the refresh keeps the same strip and shows the project's values without sending them back
+        engine.scenes[0]["sources"][1]["mix"] = {"volumeDb": -3.0, "muted": False, "syncOffsetMs": -40}
+        count = len(engine.calls)
+        ws.refresh()
+        assert ws.mixer.strips[source_id] is strip
+        assert (strip.db.value(), strip.fader.value(), strip.sync.value()) == (-3.0, -30, -40)
+        assert not strip.mute.isChecked()
+        assert [c for c, _p in engine.calls[count:]] == ["live.studio.scenes"]
+
+        # the meter follows the host's peak, also when the source is not the selected one
+        ws.source_list.setCurrentRow(1)
+        engine.status[source_id] = {"id": source_id, "state": "ok", "peakDb": -15.0}
+        ws.poll_levels()
+        assert strip.meter.value() == 75
+        engine.status[source_id] = {"id": source_id, "state": "idle"}
+        ws.poll_levels()
+        assert strip.meter.value() == 0
+
+        ws.source_list.setCurrentRow(0)
+        ws.remove_source()
+        assert wait_until(app, lambda: not ws.mixer.strips)
+        assert ws.mixer.empty.isVisibleTo(ws)
+    finally:
+        ws.close()
+
+
+def test_a_bad_mix_is_shown_as_the_default() -> None:
+    assert mix_of({}) == (0.0, False, 0)
+    assert mix_of({"mix": "x"}) == (0.0, False, 0)
+    assert mix_of({"mix": {"volumeDb": float("nan"), "muted": 1, "syncOffsetMs": True}}) == (0.0, False, 0)
+    assert mix_of({"mix": {"volumeDb": 99, "muted": True, "syncOffsetMs": 10**9}}) == (20.0, True, 20000)
