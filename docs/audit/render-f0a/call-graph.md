@@ -126,8 +126,10 @@ graph LR
 | `cfa4-cli/ff_args.rs` | `cfa4-time` | `TICKS_PER_SECOND` |
 | `cfa4-cli/ff_cmd.rs` | `cfa4-time` | `TICKS_PER_SECOND`, `Tick` |
 | `cfa4-cli/gpu_multi.rs` | `cfa4-gpu` | `export_renderer`, `multi`, `transfer` |
+| `cfa4-cli/gpu_report.rs` | `cfa4-gpu` | `transfer` |
+| `cfa4-cli/gpu_report.rs` | `cfa4-route` | `Vendor` |
 | `cfa4-cli/gpu_transfer.rs` | `cfa4-gpu` | `export_renderer`, `transfer` |
-| `cfa4-cli/main.rs` | `cfa4-engine` | `Session`, `agent_host`, `autosave`, `caption_revision`, `media_pool`, `render`, `render_sliced`, `security` |
+| `cfa4-cli/main.rs` | `cfa4-engine` | `Session`, `agent_host`, `autosave`, `caption_revision`, `media_pool`, `render`, `render_sliced`, `security`, `workflow` |
 | `cfa4-cli/main.rs` | `cfa4-export` | `FrameRenderer`, `register_frame_renderer` |
 | `cfa4-cli/main.rs` | `cfa4-ffmpeg` | `EXTRA_AUDIO_EXTENSIONS`, `EXTRA_VIDEO_EXTENSIONS`, `register`, `register_status` |
 | `cfa4-cli/main.rs` | `cfa4-frame` | `PixelData`, `VideoFrame` |
@@ -529,6 +531,8 @@ graph LR
 | `cfa4-engine/remix.rs` | `cfa4-project` | `ClipId`, `ItemKind` |
 | `cfa4-engine/remix.rs` | `cfa4-render` | `SourceProvider`, `remix` |
 | `cfa4-engine/remix.rs` | `cfa4-time` | `Tick`, `parse_timecode` |
+| `cfa4-engine/render_budget.rs` | `cfa4-export` | `Progress` |
+| `cfa4-engine/render_budget.rs` | `cfa4-render` | `scheduler` |
 | `cfa4-engine/render_events.rs` | `cfa4-export` | `Progress` |
 | `cfa4-engine/render_job.rs` | `cfa4-export` | `ExportError`, `Progress`, `Report` |
 | `cfa4-engine/render_sliced.rs` | `cfa4-export` | `ExportSettings`, `export_range` |
@@ -939,6 +943,8 @@ graph LR
 | `cfa4-render/image.rs` | `cfa4-color` | `linear_to_srgb_index`, `linear_to_srgb_u8_table` |
 | `cfa4-render/image.rs` | `cfa4-frame` | `linear_premul_to_srgb8` |
 | `cfa4-render/image.rs` | `cfa4-geom` | `Affine`, `Rect` |
+| `cfa4-render/ink_layer.rs` | `cfa4-color` | `srgb_to_linear` |
+| `cfa4-render/ink_layer.rs` | `cfa4-project` | `graphic`, `graphic_ink` |
 | `cfa4-render/lib.rs` | `cfa4-color` | `ColorPipeline` |
 | `cfa4-render/lib.rs` | `cfa4-frame` | `PixelData` |
 | `cfa4-render/lib.rs` | `cfa4-geom` | `Affine` |
@@ -1175,7 +1181,7 @@ graph LR
 
 ## 4. Nyilvános típusok osztályonként
 
-A többi 1012 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
+A többi 1017 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
 
 ### Képkocka, kép, pixel (44)
 

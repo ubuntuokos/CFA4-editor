@@ -7695,4 +7695,57 @@ skills.install	Removed the skill {name} from {target}.	Το skill {name} αφα�
 	Show the other open curves here	Εμφάνιση των άλλων ανοιχτών καμπυλών εδώ
 	DVD regions	Περιοχές DVD
 	Tick the regions the disc may play in; all ticked plays everywhere	Επιλέξτε τις περιοχές όπου επιτρέπεται η αναπαραγωγή του δίσκου· όλες επιλεγμένες σημαίνει παντού
+	Link offset (µs)	Μετατόπιση συνδέσμου (µs)
+	The file could not be read.	Δεν ήταν δυνατή η ανάγνωση του αρχείου.
 	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	Κάθε καρέ κάθε μη κρυπτογραφημένου αρχείου εικόνας αποκωδικοποιείται πλήρως, στο μέγεθος του περιγραφέα εικόνας και με τρεις συνιστώσες 12 bit (έλεγχος αναπαραγωγής, ISDCF-12)
+	Emitter Shape	Σχήμα εκπομπέα
+	Emitter Width	Πλάτος εκπομπέα
+	Emitter Height	Ύψος εκπομπέα
+	Point	Σημείο
+	Turbulence	Αναταράξεις
+	Turbulence Speed	Ταχύτητα αναταράξεων
+	Swirl	Δίνη
+	Compatibility Report…	Αναφορά συμβατότητας…
+	Save Compatibility Report	Αποθήκευση αναφοράς συμβατότητας
+	The report could not be saved: {error}	Η αναφορά δεν ήταν δυνατό να αποθηκευτεί: {error}
+	Dedicated	Αποκλειστική
+	Integrated	Ενσωματωμένη
+	Display connected	Συνδεδεμένη οθόνη
+	Video memory	Μνήμη βίντεο
+	Compute capability	Υπολογιστική δυνατότητα
+	Support level	Επίπεδο υποστήριξης
+	T0: detected only	T0: μόνο εντοπίστηκε
+	T1: a driver starts on this device	T1: ένας οδηγός ξεκινά σε αυτήν τη συσκευή
+	Driver version	Έκδοση οδηγού
+	Shader precision	Ακρίβεια shader
+	Hardware encoding	Κωδικοποίηση υλικού
+	Backends	Συστήματα υποστήριξης
+	JSON files (*.json)	Αρχεία JSON (*.json)
+	GPU type	Τύπος GPU
+	needs an NVIDIA GPU on the proprietary driver	απαιτεί GPU NVIDIA με τον ιδιόκτητο οδηγό
+	needs another vendor's GPU	απαιτεί GPU άλλου κατασκευαστή
+	needs a GPU with a VA-API driver	απαιτεί GPU με οδηγό VA-API
+	Original status	Αρχική κατάσταση
+	Today	Σήμερα
+	Validity	Εγκυρότητα
+	Work without the network	Εργασία χωρίς δίκτυο
+	New run…	Νέα εκτέλεση…
+	Record judgement	Καταγραφή κρίσης
+	Folder with the clones	Φάκελος με τους κλώνους
+	Started	Ξεκίνησε
+	The audit could not run: {reason}	Δεν ήταν δυνατή η εκτέλεση του ελέγχου: {reason}
+	Expired	Έληξε
+	Judgement	Κρίση
+	Evidence file	Αρχείο τεκμηρίου
+	Runs	Εκτελέσεις
+	Earlier audits	Προηγούμενοι έλεγχοι
+	Audit	Έλεγχος
+	Workflows	Ροές εργασίας
+	Workflow	Ροή εργασίας
+	Current step	Τρέχον βήμα
+	Attempt	Προσπάθεια
+	Depends on	Εξαρτάται από
+	Resources	Πόροι
+	Checkpoint	Σημείο ελέγχου
+	No workflows in this project.	Δεν υπάρχουν ροές εργασίας σε αυτό το έργο.
+	Read only: running workflows cannot be changed from here yet.	Μόνο για ανάγνωση: οι ροές εργασίας που εκτελούνται δεν μπορούν ακόμη να αλλάξουν από εδώ.

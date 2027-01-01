@@ -7703,4 +7703,57 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} removida de 
 	Show the other open curves here	Mostrar aqui as outras curvas abertas
 	DVD regions	Regiões do DVD
 	Tick the regions the disc may play in; all ticked plays everywhere	Marque as regiões em que o disco pode ser reproduzido; todas marcadas significa em qualquer lugar
+	Link offset (µs)	Deslocamento do link (µs)
+	The file could not be read.	Não foi possível ler o arquivo.
 	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	Cada quadro de cada arquivo de imagem não cifrado é decodificado por completo, no tamanho do descritor de imagem e com três componentes de 12 bits (verificação de reprodução, ISDCF-12)
+	Emitter Shape	Forma do emissor
+	Emitter Width	Largura do emissor
+	Emitter Height	Altura do emissor
+	Point	Ponto
+	Turbulence	Turbulência
+	Turbulence Speed	Velocidade da turbulência
+	Swirl	Redemoinho
+	Compatibility Report…	Relatório de compatibilidade…
+	Save Compatibility Report	Salvar relatório de compatibilidade
+	The report could not be saved: {error}	Não foi possível salvar o relatório: {error}
+	Dedicated	Dedicada
+	Integrated	Integrada
+	Display connected	Tela conectada
+	Video memory	Memória de vídeo
+	Compute capability	Capacidade de computação
+	Support level	Nível de suporte
+	T0: detected only	T0: apenas detectado
+	T1: a driver starts on this device	T1: um driver inicia neste dispositivo
+	Driver version	Versão do driver
+	Shader precision	Precisão de shader
+	Hardware encoding	Codificação por hardware
+	Backends	Back-ends
+	JSON files (*.json)	Arquivos JSON (*.json)
+	GPU type	Tipo de GPU
+	needs an NVIDIA GPU on the proprietary driver	requer uma GPU NVIDIA com o driver proprietário
+	needs another vendor's GPU	requer uma GPU de outro fabricante
+	needs a GPU with a VA-API driver	requer uma GPU com driver VA-API
+	Original status	Status original
+	Today	Hoje
+	Validity	Validade
+	Work without the network	Trabalhar sem rede
+	New run…	Nova execução…
+	Record judgement	Registrar julgamento
+	Folder with the clones	Pasta com os clones
+	Started	Iniciado
+	The audit could not run: {reason}	Não foi possível executar a auditoria: {reason}
+	Expired	Expirado
+	Judgement	Julgamento
+	Evidence file	Arquivo de evidência
+	Runs	Execuções
+	Earlier audits	Auditorias anteriores
+	Audit	Auditoria
+	Workflows	Fluxos de trabalho
+	Workflow	Fluxo de trabalho
+	Current step	Etapa atual
+	Attempt	Tentativa
+	Depends on	Depende de
+	Resources	Recursos
+	Checkpoint	Ponto de verificação
+	No workflows in this project.	Não há fluxos de trabalho neste projeto.
+	Read only: running workflows cannot be changed from here yet.	Somente leitura: os fluxos de trabalho em execução ainda não podem ser alterados aqui.

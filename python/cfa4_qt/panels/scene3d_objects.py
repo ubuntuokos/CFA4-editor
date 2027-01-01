@@ -1,5 +1,5 @@
 """The object list of the 3D View (CFA4-THREEJS-PLAN-001 G3): the project's scene nodes, with
-placing an asset, removing a node, visibility and position / rotation / scale. Every change is one
+placing an asset, grouping, removing a node, visibility and position / rotation / scale. Every change is one
 ``scene3d.addNode`` / ``setNode`` / ``removeNode`` command; the widget stores nothing.
 
 Automation ids: ``scene3d.view.objects.*``; state as JSON (``ui_state`` / ``set_ui_state``).
@@ -45,6 +45,29 @@ def numbers(value: Any, count: int, default: float) -> list[float]:
     return [default] * count
 
 
+def tree(nodes: dict[str, dict[str, Any]]) -> list[tuple[str, int]]:
+    """``(uuid, depth)`` in tree order; a node with a missing or circular parent is shown at the top."""
+    children: dict[str, list[str]] = {}
+    roots: list[str] = []
+    for uuid, node in nodes.items():
+        parent = node.get("parent")
+        if isinstance(parent, str) and parent in nodes and parent != uuid:
+            children.setdefault(parent, []).append(uuid)
+        else:
+            roots.append(uuid)
+    out: list[tuple[str, int]] = []
+    seen: set[str] = set()
+    for start in [*roots, *nodes]:  # the second pass picks up nodes caught in a cycle
+        stack = [(start, 0)]
+        while stack:
+            uuid, depth = stack.pop()
+            if uuid not in seen:
+                seen.add(uuid)
+                out.append((uuid, depth))
+                stack.extend((c, depth + 1) for c in reversed(children.get(uuid, [])))
+    return out
+
+
 class Scene3dObjects(QWidget):
     def __init__(self, win: Any, changed: Callable[[], None]) -> None:
         super().__init__()
@@ -72,6 +95,14 @@ class Scene3dObjects(QWidget):
         self.add_button.clicked.connect(lambda _c=False: self.add())
         add_row.addWidget(self.add_button)
         root.addLayout(add_row)
+
+        parent_row = QHBoxLayout()
+        parent_row.addWidget(QLabel(tr("Group")))
+        self.parent_box = QComboBox()
+        self.parent_box.setObjectName("scene3d.view.objects.parent")
+        self.parent_box.activated.connect(lambda _i: self._set({"parent": self.parent_box.currentData() or None}))
+        parent_row.addWidget(self.parent_box, 1)
+        root.addLayout(parent_row)
 
         self.visible = QCheckBox(tr("Visible"))
         self.visible.setObjectName("scene3d.view.objects.visible")
@@ -132,8 +163,8 @@ class Scene3dObjects(QWidget):
         for a in scene.get("assets") or []:
             if isinstance(a, dict) and isinstance(a.get("uuid"), str):
                 self.asset.addItem(str(a.get("name", "")), a["uuid"])
+        self.asset.addItem(tr("(none)"), "")  # an empty node, to group others under
         self.asset.setCurrentIndex(max(0, self.asset.findData(asset)))
-        self.add_button.setEnabled(self.asset.count() > 0)
 
         self.list.blockSignals(True)
         self.list.clear()
@@ -141,18 +172,21 @@ class Scene3dObjects(QWidget):
         for n in scene.get("nodes") or []:
             if isinstance(n, dict) and isinstance(n.get("uuid"), str):
                 self._nodes[n["uuid"]] = n
-                item = QListWidgetItem(str(n.get("name", "")))
-                item.setData(UUID_ROLE, n["uuid"])
-                self.list.addItem(item)
-                if n["uuid"] == keep:
-                    self.list.setCurrentItem(item)
+        for uuid, depth in tree(self._nodes):
+            item = QListWidgetItem("    " * depth + str(self._nodes[uuid].get("name", "")))
+            item.setData(UUID_ROLE, uuid)
+            self.list.addItem(item)
+            if uuid == keep:
+                self.list.setCurrentItem(item)
         self.list.blockSignals(False)
         self._show_current(redraw=False)
         self.changed()
 
     def _show_current(self, redraw: bool = True) -> None:
-        node = self._nodes.get(self.selected_uuid() or "")
-        for widget in [self.visible, self.remove_button, *(b for boxes in self.fields.values() for b in boxes)]:
+        selected = self.selected_uuid() or ""
+        node = self._nodes.get(selected)
+        self._fill_parents(selected)
+        for widget in [self.parent_box, self.visible, self.remove_button, *(b for boxes in self.fields.values() for b in boxes)]:
             widget.setEnabled(node is not None)
         node = node or {}
         self.visible.setChecked(node.get("visible", True) is not False)
@@ -172,6 +206,19 @@ class Scene3dObjects(QWidget):
                 box.blockSignals(False)
         if redraw:
             self.changed()
+
+    def _fill_parents(self, uuid: str) -> None:
+        """The nodes the selected one may go under: every node outside its own subtree."""
+        self.parent_box.clear()
+        self.parent_box.addItem(tr("(none)"), "")
+        below: set[str] = set()
+        for other, depth in tree(self._nodes):
+            if other == uuid or (other in self._nodes and self._nodes[other].get("parent") in below | {uuid}):
+                below.add(other)
+                continue
+            self.parent_box.addItem("    " * depth + str(self._nodes[other].get("name", "")), other)
+        parent = self._nodes.get(uuid, {}).get("parent")
+        self.parent_box.setCurrentIndex(max(0, self.parent_box.findData(parent)))
 
     def _transform(self, key: str) -> None:
         a, b, c = (box.value() for box in self.fields[key])
@@ -196,6 +243,7 @@ class Scene3dObjects(QWidget):
         asset = self.asset.currentData()
         if asset is None:
             return
+        params = {"name": self.asset.currentText(), "assetUuid": asset} if asset else {"name": tr("Group")}
 
         def done(result: Any, _blob: bytes | None) -> None:
             uuid = result.get("uuid") if isinstance(result, dict) else None
@@ -203,7 +251,6 @@ class Scene3dObjects(QWidget):
             self.status.setText("")
             self.reload()
 
-        params = {"name": self.asset.currentText(), "assetUuid": asset}
         self.engine.execute("scene3d.addNode", params, on_reply=done, on_error=self._failed)
 
     def remove(self) -> None:
@@ -222,7 +269,7 @@ class Scene3dObjects(QWidget):
 
     def ui_state(self) -> dict[str, Any]:
         return {
-            "objects": [self.list.item(i).text() for i in range(self.list.count())],
+            "objects": [self.list.item(i).text().strip() for i in range(self.list.count())],
             "selected": self.selected_uuid(),
             "status": self.status.text(),
         }

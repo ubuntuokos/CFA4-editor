@@ -7687,4 +7687,57 @@ skills.install	Removed the skill {name} from {target}.	스킬 {name}을(를) {ta
 	Show the other open curves here	열린 다른 곡선을 여기에 표시
 	DVD regions	DVD 지역
 	Tick the regions the disc may play in; all ticked plays everywhere	디스크를 재생할 수 있는 지역을 선택하세요. 모두 선택하면 어디서나 재생됩니다
+	Link offset (µs)	링크 오프셋 (µs)
+	The file could not be read.	파일을 읽을 수 없습니다.
 	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	암호화되지 않은 각 픽처 파일의 모든 프레임이 픽처 디스크립터의 크기와 12비트 3성분으로 완전히 디코딩됩니다(재생 점검, ISDCF-12)
+	Emitter Shape	방출기 모양
+	Emitter Width	방출기 너비
+	Emitter Height	방출기 높이
+	Point	점
+	Turbulence	난류
+	Turbulence Speed	난류 속도
+	Swirl	소용돌이
+	Compatibility Report…	호환성 보고서…
+	Save Compatibility Report	호환성 보고서 저장
+	The report could not be saved: {error}	보고서를 저장할 수 없습니다: {error}
+	Dedicated	외장
+	Integrated	내장
+	Display connected	디스플레이 연결됨
+	Video memory	비디오 메모리
+	Compute capability	연산 기능
+	Support level	지원 수준
+	T0: detected only	T0: 감지만 됨
+	T1: a driver starts on this device	T1: 이 장치에서 드라이버가 시작됨
+	Driver version	드라이버 버전
+	Shader precision	셰이더 정밀도
+	Hardware encoding	하드웨어 인코딩
+	Backends	백엔드
+	JSON files (*.json)	JSON 파일 (*.json)
+	GPU type	GPU 유형
+	needs an NVIDIA GPU on the proprietary driver	독점 드라이버를 사용하는 NVIDIA GPU가 필요함
+	needs another vendor's GPU	다른 제조사의 GPU가 필요함
+	needs a GPU with a VA-API driver	VA-API 드라이버가 있는 GPU가 필요함
+	Original status	원래 상태
+	Today	현재
+	Validity	유효성
+	Work without the network	네트워크 없이 작업
+	New run…	새 실행…
+	Record judgement	판정 기록
+	Folder with the clones	클론이 있는 폴더
+	Started	시작 시각
+	The audit could not run: {reason}	감사를 실행할 수 없습니다: {reason}
+	Expired	만료됨
+	Judgement	판정
+	Evidence file	증거 파일
+	Runs	실행 목록
+	Earlier audits	이전 감사
+	Audit	감사
+	Workflows	워크플로 목록
+	Workflow	워크플로
+	Current step	현재 단계
+	Attempt	시도
+	Depends on	의존 대상
+	Resources	리소스
+	Checkpoint	체크포인트
+	No workflows in this project.	이 프로젝트에는 워크플로가 없습니다.
+	Read only: running workflows cannot be changed from here yet.	읽기 전용: 실행 중인 워크플로는 아직 여기에서 변경할 수 없습니다.

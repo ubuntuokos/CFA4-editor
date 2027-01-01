@@ -1536,6 +1536,11 @@ fn particles_survive_hostile_values() {
             "gravity",
             "wind",
             "drag",
+            "area_width",
+            "area_height",
+            "turbulence",
+            "turbulence_speed",
+            "swirl",
             "floor_height",
             "bounce",
             "friction",
@@ -1551,6 +1556,61 @@ fn particles_survive_hostile_values() {
             assert!(o.px.iter().all(|c| c.is_finite()), "{v} at {s}s");
         }
     }
+}
+
+/// VFX-6 (V-E4): every new control on at once. A frame is the same whatever was rendered before it
+/// (seek 200 -> 1 -> 300 and back), over more than 1000 frames, and the new shapes draw something.
+#[test]
+fn particles_vfx6_random_access_gives_the_same_frame() {
+    let img = solid(64, 48, [0.0, 0.0, 0.0]);
+    let mut e = inst("particles");
+    set(&mut e, "emitter", ParamValue::Vec2(cfa4_geom::Vec2::new(32.0, 40.0)));
+    set(&mut e, "area", ParamValue::Choice(2));
+    setf(&mut e, "area_width", 30.0);
+    setf(&mut e, "area_height", 10.0);
+    setf(&mut e, "turbulence", 6.0);
+    setf(&mut e, "swirl", 90.0);
+    set(&mut e, "shape", ParamValue::Choice(3));
+    set(&mut e, "floor", ParamValue::Bool(true));
+    setf(&mut e, "size", 10.0);
+    let at = |s: f64| run("particles", &e, &img, &FxCtx { seconds: s, ..cx() });
+    let hash = |i: &Image| i.px.iter().fold(0u64, |h, v| h.wrapping_mul(0x100_0000_01b3) ^ u64::from(v.to_bits()));
+    let frame = |n: u32| f64::from(n) / 24.0;
+    // sequential pass, then the awkward order the plan names, then a long jump
+    let order: Vec<u32> = (0..300).collect();
+    let seq: Vec<u64> = order.iter().map(|n| hash(&at(frame(*n)))).collect();
+    for n in [200u32, 1, 300, 1, 299, 150] {
+        let want = hash(&at(frame(n)));
+        let again = if n < 300 { seq[n as usize] } else { want };
+        assert_eq!(want, again, "frame {n}");
+    }
+    // 1000+ frames in: the same frame twice, with other frames between
+    let far = hash(&at(frame(1500)));
+    at(frame(7));
+    at(frame(1200));
+    assert_eq!(far, hash(&at(frame(1500))));
+    assert!(max_diff(&at(frame(30)), &img) > 0.1, "the star shape draws");
+}
+
+/// VFX-6.1: the birth area spreads the particles; the point area keeps the old frame exactly.
+#[test]
+fn particles_birth_area_spreads_the_particles_and_point_is_unchanged() {
+    let img = solid(96, 64, [0.0, 0.0, 0.0]);
+    let mut e = inst("particles");
+    set(&mut e, "emitter", ParamValue::Vec2(cfa4_geom::Vec2::new(48.0, 32.0)));
+    setf(&mut e, "speed", 0.0);
+    setf(&mut e, "gravity", 0.0);
+    setf(&mut e, "size", 4.0);
+    let at = |e: &EffectInstance| run("particles", e, &img, &FxCtx { seconds: 1.0, ..cx() });
+    let width = |o: &Image| {
+        let xs: Vec<usize> = (0..o.w).filter(|&x| (0..o.h).any(|y| o.get(x, y)[0] > 0.05)).collect();
+        xs.last().copied().unwrap_or(0) - xs.first().copied().unwrap_or(0)
+    };
+    let point = at(&e);
+    setf(&mut e, "area_width", 70.0);
+    assert_eq!(max_diff(&at(&e), &point), 0.0, "the point area ignores the width");
+    set(&mut e, "area", ParamValue::Choice(1));
+    assert!(width(&at(&e)) > width(&point) + 15);
 }
 
 #[test]

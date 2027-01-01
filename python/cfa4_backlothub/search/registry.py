@@ -51,6 +51,8 @@ class SearchType:
     fields: tuple[Field, ...] = ()
     retired_sql: str | None = "x.retired_at"
     scope_sql: str | None = None  # how an object without a production belongs to one (uses :production_id)
+    text_search: bool = True  # False: no search_vector, so a free text never matches this type (filters still work)
+    access_sql: str | None = None  # an extra visibility condition on top of the membership (uses :actor_ref)
 
     def field_map(self) -> dict[str, Field]:
         return {f.name: f for f in self.fields}
@@ -163,6 +165,40 @@ register_type(
             Field("open", f"(s.category NOT IN {NOT_FINISHED})", "bool", sortable=False),
             Field("overdue", f"(x.due_date < current_date AND s.category NOT IN {NOT_FINISHED})", "bool", sortable=False),
             Field("mine", "EXISTS (SELECT 1 FROM backlot.task_assignment ma JOIN backlot.person mp ON mp.id = ma.person_id WHERE ma.task_id = x.id AND mp.os_user_ref = :actor_ref)", "bool", sortable=False),
+        ),
+    )
+)
+register_type(
+    SearchType(  # G2-16 section 5: the time entries; the detail is only for the person and the owner / producer (SEC-06)
+        name="time_entry",
+        from_sql=(
+            "backlot.time_entry x JOIN backlot.person tp ON tp.id = x.person_id JOIN backlot.time_category tc ON tc.id = x.category_id "
+            "JOIN backlot.timesheet ts ON ts.id = x.timesheet_id JOIN backlot.status s ON s.id = ts.status_id "
+            "LEFT JOIN backlot.task tk ON tk.id = x.task_id LEFT JOIN backlot.production_entity te ON te.id = tk.entity_id"
+        ),
+        production_sql="x.production_id",
+        title_sql="coalesce(tk.title, coalesce(tc.name, tc.code)) || ' · ' || x.minutes || ' min'",
+        code_sql=None,
+        status_sql="s.code",
+        path_sql="te.path::text",
+        snippet_sql="x.note",
+        text_columns=(),
+        default_order="x.work_date DESC, x.created_at",
+        fields=(
+            Field("production", "x.production_id", "uuid"),
+            Field("task", "x.task_id", "uuid"),
+            Field("entity", "tk.entity_id", "entity_ref", sortable=False),
+            Field("person", "x.person_id", "uuid"),
+            Field("category", "x.category_id", "uuid"),
+            Field("date", "x.work_date", "date"),
+            Field("minutes", "x.minutes", "int"),
+            Field("kind", "x.kind", "enum"),
+            _STATUS,
+        ),
+        text_search=False,
+        access_sql=(
+            "(tp.os_user_ref = :actor_ref OR EXISTS (SELECT 1 FROM backlot.production_member ap WHERE ap.production_id = x.production_id "
+            "AND ap.actor_kind = :actor_kind AND ap.actor_ref = :actor_ref AND ap.role IN ('owner', 'producer')))"
         ),
     )
 )

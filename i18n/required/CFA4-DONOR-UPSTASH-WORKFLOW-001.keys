@@ -1,0 +1,11 @@
+# Required interface strings of the Workflows view (CFA4-DONOR-UPSTASH-WORKFLOW-001, UI-1).
+# One American-English source string per line; every key is translated in all 32 full catalogs.
+Workflows
+Workflow
+Current step
+Attempt
+Depends on
+Resources
+Checkpoint
+No workflows in this project.
+Read only: running workflows cannot be changed from here yet.

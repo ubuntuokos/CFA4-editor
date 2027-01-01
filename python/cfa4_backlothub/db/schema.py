@@ -613,3 +613,65 @@ schedule_scenario_assignment = Table(
     Column("person_id", Uuid, primary_key=True),
     Column("op", Text, nullable=False),
 )
+
+# ---- TimeTracker (migration 0011, G2-16 section 4)
+time_category = Table(
+    "time_category",
+    metadata,
+    Column("id", Uuid, primary_key=True),
+    Column("production_id", Uuid),
+    Column("code", Text, nullable=False),
+    Column("label_key", Text, nullable=False),
+    Column("name", Text),
+    Column("requires_task", Boolean, nullable=False),
+    Column("ordinal", SmallInteger, nullable=False),
+    Column("retired_at", TIMESTAMP(timezone=True)),
+    *_common(),
+)
+
+time_timer = Table(
+    "time_timer",
+    metadata,
+    Column("person_id", Uuid, primary_key=True),
+    Column("production_id", Uuid, nullable=False),
+    Column("task_id", Uuid),
+    Column("category_id", Uuid, nullable=False),
+    Column("note", Text),
+    Column("started_at", TIMESTAMP(timezone=True), nullable=False),
+    Column("created_at", TIMESTAMP(timezone=True), nullable=False),
+)
+
+timesheet = Table(
+    "timesheet",
+    metadata,
+    Column("id", Uuid, primary_key=True),
+    Column("production_id", Uuid, nullable=False),
+    Column("person_id", Uuid, nullable=False),
+    Column("week_start", Date, nullable=False),
+    Column("status_id", Uuid, nullable=False),
+    Column("submitted_at", TIMESTAMP(timezone=True)),
+    Column("decided_at", TIMESTAMP(timezone=True)),
+    *_common(),
+)
+
+time_entry = Table(
+    "time_entry",
+    metadata,
+    Column("id", Uuid, primary_key=True),
+    Column("production_id", Uuid, nullable=False),
+    Column("timesheet_id", Uuid, nullable=False),
+    Column("person_id", Uuid, nullable=False),
+    Column("task_id", Uuid),
+    Column("category_id", Uuid, nullable=False),
+    Column("kind", Text, nullable=False),
+    Column("source", Text, nullable=False),
+    Column("work_date", Date, nullable=False),
+    Column("started_at", TIMESTAMP(timezone=True)),
+    Column("ended_at", TIMESTAMP(timezone=True)),
+    Column("minutes", Integer, nullable=False),
+    Column("note", Text),
+    Column("corrects_entry_id", Uuid),
+    Column("split_group_id", Uuid),
+    Column("retired_at", TIMESTAMP(timezone=True)),
+    *_common(),
+)

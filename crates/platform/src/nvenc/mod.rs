@@ -133,6 +133,12 @@ pub struct Nvenc {
 /// The H.264 encoder (the name it had before HEVC joined it).
 pub type NvencH264 = Nvenc;
 
+/// The PCI address of the CUDA device the encoder and the decoder open (the first one), or `None`
+/// without an NVIDIA driver.
+pub fn cuda_pci_bus_id() -> Option<String> {
+    device::Device::new().ok()?.pci_bus_id()
+}
+
 /// Whether this system has an NVIDIA GPU with a driver that has NVENC.
 pub fn available() -> bool {
     Session::open().is_ok()
