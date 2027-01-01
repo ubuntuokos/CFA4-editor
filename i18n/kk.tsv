@@ -7705,3 +7705,23 @@ skills.install	Removed the skill {name} from {target}.	{name} скиллі {targ
 	Turbulence	Турбуленттілік
 	Turbulence Speed	Турбуленттілік жылдамдығы
 	Swirl	Құйын
+	Compatibility Report…	Үйлесімділік есебі…
+	Save Compatibility Report	Үйлесімділік есебін сақтау
+	The report could not be saved: {error}	Есепті сақтау мүмкін болмады: {error}
+	Dedicated	Дискретті
+	Integrated	Кіріктірілген
+	Display connected	Дисплей қосылған
+	Video memory	Бейне жады
+	Compute capability	Есептеу мүмкіндігі
+	Support level	Қолдау деңгейі
+	T0: detected only	T0: тек анықталды
+	T1: a driver starts on this device	T1: бұл құрылғыда драйвер іске қосылады
+	Driver version	Драйвер нұсқасы
+	Shader precision	Шейдер дәлдігі
+	Hardware encoding	Аппараттық кодтау
+	Backends	Бэкендтер
+	JSON files (*.json)	JSON файлдары (*.json)
+	GPU type	GPU түрі
+	needs an NVIDIA GPU on the proprietary driver	меншікті драйвері бар NVIDIA GPU қажет
+	needs another vendor's GPU	басқа өндірушінің GPU-ы қажет
+	needs a GPU with a VA-API driver	VA-API драйвері бар GPU қажет
