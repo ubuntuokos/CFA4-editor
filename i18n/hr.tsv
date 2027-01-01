@@ -7696,3 +7696,4 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} uklonjen iz 
 	DVD regions	DVD regije
 	Tick the regions the disc may play in; all ticked plays everywhere	Označite regije u kojima se disk smije reproducirati; sve označeno znači posvuda
 	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	Svaki okvir svake nešifrirane slikovne datoteke dekodira se u cijelosti, na veličinu opisnika slike i s tri 12-bitne komponente (provjera reprodukcije, ISDCF-12)
+	Set 3D Asset Details	Postavi podatke o 3D resursu

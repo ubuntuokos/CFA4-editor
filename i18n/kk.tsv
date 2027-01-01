@@ -7696,3 +7696,4 @@ skills.install	Removed the skill {name} from {target}.	{name} скиллі {targ
 	DVD regions	DVD аймақтары
 	Tick the regions the disc may play in; all ticked plays everywhere	Диск ойнатылатын аймақтарды белгілеңіз; барлығы белгіленсе, барлық жерде ойнатылады
 	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	Шифрланбаған әр кескін файлының әр кадры кескін дескрипторының өлшемімен және үш 12 биттік құраушымен толық декодталады (ойнатуды тексеру, ISDCF-12)
+	Set 3D Asset Details	3D активінің мәліметтерін орнату

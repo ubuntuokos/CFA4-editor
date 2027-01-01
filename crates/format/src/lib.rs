@@ -695,6 +695,7 @@ mod tests {
             active_animation: None,
             overrides: Vec::new(),
             humanoid: None,
+            record: Default::default(),
             extra: Default::default(),
         });
         let mut old: Value = serde_json::from_slice(&encode(&p, false)).unwrap();

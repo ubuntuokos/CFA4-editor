@@ -7697,3 +7697,4 @@ skills.install	Removed the skill {name} from {target}.	სქილი {name} �
 	DVD regions	DVD-ს რეგიონები
 	Tick the regions the disc may play in; all ticked plays everywhere	მონიშნეთ რეგიონები, სადაც დისკის დაკვრა შეიძლება; ყველა მონიშნული ნიშნავს ყველგან
 	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	დაუშიფრავი სურათის ფაილის ყოველი კადრი სრულად დეკოდირდება სურათის აღწერის ზომით და სამი 12-ბიტიანი კომპონენტით (დაკვრის შემოწმება, ISDCF-12)
+	Set 3D Asset Details	3D რესურსის მონაცემების დაყენება

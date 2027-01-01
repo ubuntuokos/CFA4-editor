@@ -7697,3 +7697,4 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} pašalintas 
 	DVD regions	DVD regionai
 	Tick the regions the disc may play in; all ticked plays everywhere	Pažymėkite regionus, kuriuose diską galima leisti; visi pažymėti reiškia visur
 	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	Kiekvienas neužšifruoto vaizdo failo kadras visiškai dekoduojamas į vaizdo deskriptoriaus dydį ir tris 12 bitų komponentus (atkūrimo patikra, ISDCF-12)
+	Set 3D Asset Details	Nustatyti 3D ištekliaus duomenis
