@@ -5593,7 +5593,7 @@ export.summary	Low	lav
 	Product	Produkt
 	Protocol	Protokol
 	Reading the USB devices failed: {error}	Læsning af USB-enhederne mislykkedes: {error}
-	The system has not mounted it as files; on GNOME-based desktops opening the file manager mounts it.	Systemet har ikke monteret den som filer; på GNOME-baserede skriveborde monteres den, når filhåndteringen åbnes.
+	The system has not mounted it as files; opening the file manager mounts it.	Systemet har ikke monteret den som filer; den monteres, når filhåndteringen åbnes.
 	USB camera / phone (PTP/MTP)	USB-kamera / telefon (PTP/MTP)
 	USB device {id}	USB-enhed {id}
 	USB ids	USB-id'er

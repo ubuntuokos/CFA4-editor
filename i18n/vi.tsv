@@ -5591,7 +5591,7 @@ export.summary	Low	thấp
 	Product	Sản phẩm
 	Protocol	Giao thức
 	Reading the USB devices failed: {error}	Không đọc được thiết bị USB: {error}
-	The system has not mounted it as files; on GNOME-based desktops opening the file manager mounts it.	Hệ thống chưa gắn nó dưới dạng tệp; trên các môi trường dựa trên GNOME, mở trình quản lý tệp sẽ gắn nó.
+	The system has not mounted it as files; opening the file manager mounts it.	Hệ thống chưa gắn nó dưới dạng tệp; mở trình quản lý tệp sẽ gắn nó.
 	USB camera / phone (PTP/MTP)	Máy ảnh / điện thoại USB (PTP/MTP)
 	USB device {id}	Thiết bị USB {id}
 	USB ids	Mã USB

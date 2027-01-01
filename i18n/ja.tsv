@@ -5625,7 +5625,7 @@
 	Product	製品
 	Protocol	プロトコル
 	Reading the USB devices failed: {error}	USB デバイスの読み取りに失敗しました: {error}
-	The system has not mounted it as files; on GNOME-based desktops opening the file manager mounts it.	システムはこれをファイルとしてマウントしていません。GNOME ベースのデスクトップでは、ファイルマネージャーを開くとマウントされます。
+	The system has not mounted it as files; opening the file manager mounts it.	システムはこれをファイルとしてマウントしていません。ファイルマネージャーを開くとマウントされます。
 	USB camera / phone (PTP/MTP)	USB カメラ / 電話 (PTP/MTP)
 	USB device {id}	USB デバイス {id}
 	USB ids	USB ID

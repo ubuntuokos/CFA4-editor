@@ -5591,7 +5591,7 @@ export.summary	Low	laag
 	Product	Product
 	Protocol	Protocol
 	Reading the USB devices failed: {error}	Lezen van de USB-apparaten mislukt: {error}
-	The system has not mounted it as files; on GNOME-based desktops opening the file manager mounts it.	Het systeem heeft het niet als bestanden aangekoppeld; op GNOME-gebaseerde desktops koppelt het openen van de bestandsbeheerder het aan.
+	The system has not mounted it as files; opening the file manager mounts it.	Het systeem heeft het niet als bestanden aangekoppeld; het openen van de bestandsbeheerder koppelt het aan.
 	USB camera / phone (PTP/MTP)	USB-camera / telefoon (PTP/MTP)
 	USB device {id}	USB-apparaat {id}
 	USB ids	USB-id's

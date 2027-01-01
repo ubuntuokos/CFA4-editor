@@ -5597,7 +5597,7 @@
 	Product	产品
 	Protocol	协议
 	Reading the USB devices failed: {error}	读取 USB 设备失败：{error}
-	The system has not mounted it as files; on GNOME-based desktops opening the file manager mounts it.	系统尚未将其挂载为文件；在基于 GNOME 的桌面上，打开文件管理器即可挂载。
+	The system has not mounted it as files; opening the file manager mounts it.	系统尚未将其挂载为文件；打开文件管理器即可挂载。
 	USB camera / phone (PTP/MTP)	USB 相机 / 手机 (PTP/MTP)
 	USB device {id}	USB 设备 {id}
 	USB ids	USB ID

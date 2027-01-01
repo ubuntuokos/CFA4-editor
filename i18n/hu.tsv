@@ -5677,7 +5677,7 @@ export.summary	Low	alacsony
 	Product	Termék
 	Protocol	Protokoll
 	Reading the USB devices failed: {error}	Az USB-eszközök beolvasása nem sikerült: {error}
-	The system has not mounted it as files; on GNOME-based desktops opening the file manager mounts it.	A rendszer nem csatolta fájlként; a GNOME-alapú asztalokon a fájlkezelő megnyitása csatolja.
+	The system has not mounted it as files; opening the file manager mounts it.	A rendszer nem csatolta fájlként; a fájlkezelő megnyitása csatolja.
 	USB camera / phone (PTP/MTP)	USB-fényképezőgép / telefon (PTP/MTP)
 	USB device {id}	USB-eszköz: {id}
 	USB ids	USB-azonosítók
