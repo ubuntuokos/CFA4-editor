@@ -111,6 +111,8 @@ from .panels.tasks import TaskManagerPanel
 from .panels.workflows import WorkflowsPanel
 from .panels.recovery import RecoveryDialog, recovery_lines
 from .panels.reference import ReferenceMonitor
+from .panels.background import COMMANDS as BACKGROUND_COMMANDS
+from .panels.background import BackgroundDialog
 from .panels.remix import RemixPropertiesDialog
 from .panels.explainer import ExplainerDialog
 from .panels.scopes import ScopesPanel
@@ -2163,6 +2165,19 @@ class MainWindow(QMainWindow):
 
         self.engine.execute("clip.remix.properties", {}, on_reply=got, on_error=lambda m: self._command_failed("clip.remix.properties", m))
 
+    def open_background_dialog(self, command: str) -> None:
+        """Blur Background… / Replace Background…: the dialog of ``ai.matting.background.*``
+        (with parameters the command applies directly, as for every command)."""
+
+        def done(text: str) -> None:
+            self.statusBar().showMessage(text, 6000)
+            self.schedule_refresh()
+
+        dialog = BackgroundDialog(self, self.engine, command, done)
+        dialog.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
+        self.last_dialog = dialog
+        dialog.open()
+
     def open_explainer(self) -> None:
         """Build Explainer Video without parameters: the explainer script window."""
 
@@ -3378,6 +3393,9 @@ class MainWindow(QMainWindow):
             return
         if cmd.id == "clip.remix.properties":
             self.open_remix_properties()
+            return
+        if cmd.id in BACKGROUND_COMMANDS and not given:
+            self.open_background_dialog(cmd.id)
             return
         project_path = (self.project or {}).get("path")
         params = given if given is not None else path_params(cmd, self, project_path if isinstance(project_path, str) else None)
