@@ -44,6 +44,7 @@ mod gpu_multi;
 mod gpu_transfer;
 mod media_ops;
 mod mi_bench;
+mod plan_backend;
 mod probe;
 mod qc;
 mod render_worker;
@@ -328,6 +329,7 @@ impl Backend {
             cfa4_engine::render_sliced::set_worker_program(exe);
         }
         let mut s = Session::default();
+        crate::plan_backend::install_recorder(&mut s);
         s.camera_host = Some(std::sync::Arc::new(camera_host::V4l2Cameras));
         // user export presets (and other per-user libraries) from the data directory
         if let Some(dir) = a.opt("--data-dir").map(std::path::PathBuf::from).or_else(cfa4_engine::autosave::default_data_dir) {

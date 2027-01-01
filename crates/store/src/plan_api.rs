@@ -1,5 +1,5 @@
 //! `plan.*` JSON methods (Plan Review, PLR-F1), shared by `cfa4-cli serve` and the MCP server: `plan.submit`, `plan.list`, `plan.get`,
-//! `plan.outline`. They are backed by the `plan` schema of the CFA4 PostgreSQL cluster, not by the
+//! `plan.outline`, `plan.status` (read only). They are backed by the `plan` schema of the CFA4 PostgreSQL cluster, not by the
 //! project session. None of them approves anything: approval and execution authorization are `human_only`
 //! commands (ADR 0026) with no method here.
 
@@ -16,7 +16,7 @@ pub struct PlanError {
     pub message: String,
 }
 
-fn bad(message: impl Into<String>) -> PlanError {
+pub(crate) fn bad(message: impl Into<String>) -> PlanError {
     PlanError { code: "PLAN_BAD_PARAMS", message: message.into() }
 }
 
@@ -40,7 +40,7 @@ fn refusal_code(detail: &str) -> Option<&'static str> {
     REFUSAL_CODES.iter().copied().find(|c| *c == head)
 }
 
-fn store_error(e: StoreError) -> PlanError {
+pub(crate) fn store_error(e: StoreError) -> PlanError {
     let code = match &e {
         StoreError::Unavailable { .. } => "PLAN_STORE_UNAVAILABLE",
         StoreError::Query { detail } => refusal_code(detail).unwrap_or("PLAN_STORE_REFUSED"),
@@ -53,11 +53,11 @@ fn store_error(e: StoreError) -> PlanError {
     PlanError { code, message }
 }
 
-fn text<'a>(p: &'a Value, key: &str) -> Result<&'a str, PlanError> {
+pub(crate) fn text<'a>(p: &'a Value, key: &str) -> Result<&'a str, PlanError> {
     p.get(key).and_then(Value::as_str).ok_or_else(|| bad(format!("`{key}` must be a string")))
 }
 
-fn opt_text<'a>(p: &'a Value, key: &str) -> Result<Option<&'a str>, PlanError> {
+pub(crate) fn opt_text<'a>(p: &'a Value, key: &str) -> Result<Option<&'a str>, PlanError> {
     match p.get(key) {
         None | Some(Value::Null) => Ok(None),
         Some(Value::String(s)) => Ok(Some(s)),
@@ -66,7 +66,7 @@ fn opt_text<'a>(p: &'a Value, key: &str) -> Result<Option<&'a str>, PlanError> {
 }
 
 /// A UUIDv7 from the clock and `/dev/urandom` (Linux only, like the whole project).
-fn uuid_v7() -> Result<String, PlanError> {
+pub(crate) fn uuid_v7() -> Result<String, PlanError> {
     use std::io::Read;
     let ms = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_millis()) as u64;
     let mut rnd = [0u8; 10];
@@ -82,7 +82,7 @@ fn uuid_v7() -> Result<String, PlanError> {
 
 /// Run one async store operation on its own thread and runtime: `handle` is synchronous and can be called
 /// from inside a process-wide runtime, where blocking on another one would panic.
-fn run<F, Fut>(op: F) -> Result<Value, PlanError>
+pub(crate) fn run<F, Fut>(op: F) -> Result<Value, PlanError>
 where
     F: FnOnce(Store) -> Fut + Send,
     Fut: std::future::Future<Output = Result<Value, PlanError>>,
@@ -122,6 +122,7 @@ pub fn owns(method: &str) -> bool {
             | "plan.annotation.reanchor"
             | "plan.annotation.list"
             | "plan.annotation.history"
+            | "plan.status"
     )
 }
 
@@ -275,6 +276,11 @@ pub fn handle(method: &str, p: &Value) -> Result<Value, PlanError> {
                     .collect();
                 Ok(json!({ "versionId": id, "sections": outline }))
             })
+        }
+        // read only: the decision state, the valid approval, the open authorization and the history
+        "plan.status" => {
+            let id = text(p, "versionId")?.to_owned();
+            run(|store| async move { store.plan().decision_status(&id).await })
         }
         _ => Err(bad(format!("unknown plan method `{method}`"))),
     }

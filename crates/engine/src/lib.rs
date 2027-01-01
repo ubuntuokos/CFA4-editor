@@ -97,6 +97,7 @@ pub mod graphic_templates;
 pub mod graphics;
 pub mod hardware_prefs;
 pub mod hte;
+pub mod human_gate;
 pub mod humanize;
 pub mod ingest;
 mod inspect_filter;
@@ -136,6 +137,7 @@ pub mod paste_media;
 pub mod perf;
 pub mod pkg;
 pub mod plan;
+pub mod plan_review;
 pub mod plane_track;
 pub mod post_export;
 pub mod presets;
@@ -359,6 +361,9 @@ pub enum EngineError {
     /// A `human_only` command (ADR 0026, R5.12) reached the shared entry point.
     #[error("HUMAN_ONLY_REFUSED: command `{0}` can only be run from the GUI's own user-gesture path")]
     HumanOnlyRefused(String),
+    /// `engine.executeHuman` was asked to run a command that is not `human_only` (use `engine.execute`).
+    #[error("NOT_HUMAN_ONLY: `{0}` is not a human_only command; engine.executeHuman runs human_only commands only (use engine.execute)")]
+    NotHumanOnly(String),
     /// A `human_only` preference (DP-14: the external-source switches) reached the shared entry point.
     #[error("HUMAN_ONLY_REFUSED: preference `{0}` can only be set from the GUI's own user-gesture path")]
     HumanOnlyPrefRefused(String),
@@ -786,6 +791,10 @@ pub struct Session {
     pub external_log_path: Option<std::path::PathBuf>,
     /// External requests waiting for a person's decision, and the single-use grants (memory only).
     pub external_approvals: external_approval::Approvals,
+    /// The Plan Review Approval Gate: the backend and the GUI session id (F3, `human_only` commands).
+    pub plan_review: plan_review::PlanReview,
+    /// The key the GUI process hands to the engine for `engine.executeHuman` (memory only; `human_gate`).
+    human_gate_key: Option<String>,
     /// Prepared E1 edit plans waiting for `plan.commit` or `plan.discard` (memory only).
     pub prepared_plans: plan::PlanStore,
     /// Review notes on time ranges (`tack.*`); memory only, gone with the project.
@@ -985,6 +994,8 @@ impl Session {
             prefs_path: None,
             external_log_path: None,
             external_approvals: Default::default(),
+            plan_review: Default::default(),
+            human_gate_key: None,
             prepared_plans: Default::default(),
             tacks: Default::default(),
             expr_trust: Default::default(),
@@ -1246,6 +1257,7 @@ impl Session {
         if commands::is_human_only(id) {
             let e = EngineError::HumanOnlyRefused(id.to_string());
             self.log.push(panels::Level::Warning, id, e.to_string());
+            self.report_human_only_refused(id, "engine.execute");
             return Err(e);
         }
         // DP-14: the external-source switches are `human_only` preferences, whatever their value

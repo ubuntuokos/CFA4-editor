@@ -103,6 +103,10 @@ impl PlanStore {
         PlanStore { store }
     }
 
+    pub(crate) fn store(&self) -> &Store {
+        &self.store
+    }
+
     /// Record a new plan with its first version, its sections, the `draft` and `in_review` state events and
     /// the audit event `plan.submitted`, in one transaction.
     pub async fn submit(&self, ctx: &SubmitContext, plan: &ValidatedPlan) -> Result<Submitted, StoreError> {
