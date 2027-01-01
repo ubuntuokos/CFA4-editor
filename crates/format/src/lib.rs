@@ -75,7 +75,7 @@
 //!   (`Project::scores`). No-op step; older builds would drop the scores when saving.
 //! - **v30** (CFA4-SPATIAL-MOTION-INTELLIGENCE-001 SMI-4): zones and lines on a sequence's picture
 //!   (`Sequence::zones`). No-op step; older builds would drop them when saving.
-//! - **v33** (CFA4-PROFESSIONAL-COLOR-SUITE-001 C4): the project setting for the ICC profiles of
+//! - **v35** (CFA4-PROFESSIONAL-COLOR-SUITE-001 C4): the project setting for the ICC profiles of
 //!   stills. No-op step (an older project reads with it off, so its pictures keep their look);
 //!   older builds would drop it when saving.
 
@@ -106,7 +106,7 @@ pub type Migration = fn(Value) -> Result<Value, String>;
 pub const MIGRATIONS: &[Migration] = &[
     v1_to_v2, v2_to_v3, v3_to_v4, v4_to_v5, v5_to_v6, v6_to_v7, v7_to_v8, v8_to_v9, v9_to_v10, v10_to_v11, v11_to_v12, v12_to_v13, v13_to_v14, v14_to_v15,
     v15_to_v16, v16_to_v17, v17_to_v18, v18_to_v19, v19_to_v20, v20_to_v21, v21_to_v22, v22_to_v23, v23_to_v24, v24_to_v25, v25_to_v26, v26_to_v27, v27_to_v28,
-    v28_to_v29, v29_to_v30, v30_to_v31, v31_to_v32, v32_to_v33,
+    v28_to_v29, v29_to_v30, v30_to_v31, v31_to_v32, v32_to_v33, v33_to_v34, v34_to_v35,
 ];
 
 /// The schema version this build writes (and the newest it reads).
@@ -561,8 +561,22 @@ fn v31_to_v32(doc: Value) -> Result<Value, String> {
     Ok(doc)
 }
 
-/// v32 → v33: the ICC profile setting of stills; nothing to change.
+/// v32 → v33: smoothing, tapering, the pressure curve and symmetry of Paint strokes
+/// (CFA4-IMAGE-INTELLIGENCE-001 K2.3). Nothing to convert: older files have none. The number goes
+/// up so that an older build refuses the file instead of drawing the strokes differently.
 fn v32_to_v33(doc: Value) -> Result<Value, String> {
+    Ok(doc)
+}
+
+/// v33 → v34: multi-stop gradient fills of graphic layers (CFA4-BUI-ADAPTATION-001 C2). Nothing to
+/// convert: an older layer has no stops and keeps its two-colour ramp. The number goes up so that
+/// an older build refuses the file instead of drawing the gradient with two colours.
+fn v33_to_v34(doc: Value) -> Result<Value, String> {
+    Ok(doc)
+}
+
+/// v34 → v35: the ICC profile setting of stills; nothing to change.
+fn v34_to_v35(doc: Value) -> Result<Value, String> {
     Ok(doc)
 }
 
@@ -640,7 +654,7 @@ mod tests {
 
     #[test]
     fn schema_version_matches_table() {
-        assert_eq!(SCHEMA_VERSION, 33);
+        assert_eq!(SCHEMA_VERSION, 35);
     }
 
     /// AC-23: a v20 file with caption tracks opens in v21 with every cue's content unchanged and

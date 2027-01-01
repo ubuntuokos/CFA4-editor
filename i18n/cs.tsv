@@ -7091,6 +7091,21 @@ export.summary	Low	nízká
 	Manual setup. CFA4 runs none of these commands.	Ruční nastavení. CFA4 žádný z těchto příkazů nespouští.
 	Install preview (not run)	Náhled instalace (nespuštěno)
 	Undo preview (not run)	Náhled odinstalace (nespuštěno)
+	Ticked attributes are removed.	Zaškrtnuté atributy se odstraní.
+	Three-Way Color Corrector	Třícestná korekce barev
+	Tonal Range	Tónový rozsah
+	Shadow Hue	Stíny: Odstín
+	Shadow Balance	Stíny: Vyvážení
+	Shadow Level	Stíny: Úroveň
+	Shadow Softness	Stíny: Měkkost
+	Midtone Hue	Střední tóny: Odstín
+	Midtone Balance	Střední tóny: Vyvážení
+	Midtone Level	Střední tóny: Úroveň
+	Highlight Hue	Světla: Odstín
+	Highlight Balance	Světla: Vyvážení
+	Highlight Level	Světla: Úroveň
+	Highlight Softness	Světla: Měkkost
+	Maintain Audio Pitch	Zachovat výšku tónu
 	Humanoid profile	Humanoidní profil
 	Profile:	Profil:
 	Technical animation check, not a medical or biomechanical assessment.	Technická kontrola animace, nikoli lékařské ani biomechanické posouzení.
@@ -7283,6 +7298,12 @@ export.summary	Low	nízká
 	Render Audio…	Vykreslit zvuk…
 	Export PDF…	Exportovat PDF…
 	Instrument files	Soubory nástrojů
+	Find Plugins	Najít pluginy
+	Load Preset…	Načíst předvolbu…
+	Looking for plugins…	Hledání pluginů…
+	No instrument plugin found.	Nebyl nalezen žádný nástrojový plugin.
+	Choose a plugin…	Vyberte plugin…
+	Preset files	Soubory předvoleb
 	PDF saved: {path}	PDF uloženo: {path}
 	Could not write the PDF file.	Soubor PDF se nepodařilo zapsat.
 	Time (s)	Čas (s)
@@ -7469,6 +7490,210 @@ export.summary	Low	nízká
 	There are no character voice profiles	Profily hlasu postav neexistují
 	Audio and picture offset needs a person to review it	Posun zvuku a obrazu musí posoudit člověk
 	Explanation	Vysvětlení
+
+# CFA4-THREEJS-PLAN-001 G2: scene3d command labels
+	3D Scene Snapshot	Snímek 3D scény
+	Evaluate 3D Scene	Vyhodnotit 3D scénu
+	Set Virtual Camera	Nastavit virtuální kameru
+	Remove Virtual Camera	Odebrat virtuální kameru
+	Set 3D Light	Nastavit 3D světlo
+	Remove 3D Light	Odebrat 3D světlo
+	Set 3D Scene Node	Nastavit uzel 3D scény
+	Remove 3D Scene Node	Odebrat uzel 3D scény
+	Add 3D Animation Track	Přidat 3D animační stopu
+	Set 3D Keyframe	Nastavit 3D klíčový snímek
+	Remove 3D Keyframe	Odebrat 3D klíčový snímek
+	Set 3D Viewport State	Nastavit stav 3D pohledu
+	Set 3D Selection	Nastavit 3D výběr
+# CFA4-VFX-001 E5b: particle floor collision (machine translation, not reviewed by a native speaker)
+	Collide with Floor	Kolize s podlahou
+	Floor Position	Poloha podlahy
+	Bounciness	Pružnost
+	Friction	Tření
+	This camera has no permanent identifier; its device number can change.	Tato kamera nemá trvalý identifikátor; číslo zařízení se může změnit.
+# CFA4-VFX-001 E9: Minimax effect (machine translation, not reviewed by a native speaker)
+	Minimax	Minimax
+	Minimum then Maximum	Minimum, pak maximum
+	Maximum then Minimum	Maximum, pak minimum
+	Color and Alpha	Barva a alfa
+	Picture (lip sync)	Obraz (synchronizace rtů)
+	Lip sync is not available yet	Synchronizace rtů zatím není k dispozici
+	AI service: compute capability {version}	Služba AI: výpočetní schopnost {version}
+	Activate Skill	Aktivovat skill
+	Deactivate Skill	Deaktivovat skill
+	Delete Skill	Smazat skill
+	Evaluate Skill Gate	Vyhodnotit bránu kvality skillu
+	Import Skill…	Importovat skill…
+	Install Skill into Harness	Nainstalovat skill do harnessu
+	Uninstall Skill from Harness	Odinstalovat skill z harnessu
+	List Skills	Vypsat skilly
+	Quarantine Skill	Dát skill do karantény
+	Release Skill from Quarantine	Uvolnit skill z karantény
+	Scan Skill for Security Issues	Zkontrolovat zabezpečení skillu
+	Skill Report	Zpráva o skillu
+	Skill State	Stav skillu
+	Validate Skill	Ověřit skill
+	Quarantined	V karanténě
+skills.error	AUDIT_UNAVAILABLE	Auditní protokol nelze zapisovat, akci proto nelze provést.
+skills.error	SCANNER_MISSING	Bezpečnostní skener není nainstalován; kontrola neproběhla.
+skills.error	SKILLQA_BAD_ARGUMENTS	Neplatné parametry.
+skills.error	SKILLQA_INTERNAL	Vnitřní chyba kontroly skillu.
+skills.error	SKILLQA_OUTPUT_INVALID	Výstup kontroly skillu je neplatný a nebude přijat.
+skills.error	SKILLQA_POLICY_INVALID	Soubor pravidel brány kvality je neplatný.
+skills.error	SKILLQA_REVIEW_INVALID	Revizní certifikát je neplatný.
+skills.error	SKILLQA_TIMEOUT	Kontrola skillu překročila časový limit.
+skills.error	SKILL_AMBIGUOUS_ID	Identifikátor odpovídá více skillům; zadejte jej přesněji.
+skills.error	SKILL_BAD_TRANSITION	Tato akce není z aktuálního stavu povolena.
+skills.error	SKILL_BLOCKED	Brána kvality skill zablokovala; nelze jej aktivovat.
+skills.error	SKILL_CONFIRM_REQUIRED	Akce vyžaduje výslovné potvrzení.
+skills.error	SKILL_INVALID_ARCHIVE	Balíček skillu je neplatný nebo nečitelný.
+skills.error	SKILL_IO_ERROR	Souborová operace při správě skillu selhala.
+skills.error	SKILL_LIMIT_EXCEEDED	Skill překračuje povolenou velikost nebo počet souborů.
+skills.error	SKILL_NOT_FOUND	Skill nebyl nalezen.
+skills.error	SKILL_PATH_ESCAPE	Skill by opustil vlastní adresář (zakázaná cesta nebo symbolický odkaz).
+skills.error	SKILL_UNKNOWN_ID	V registru není skill s tímto identifikátorem.
+	Files	Soubory
+	Validated	Ověřeno
+	Reviewed	Zkontrolováno
+	Review queue	Fronta ke kontrole
+	Released	Uvolněno
+	Skill Manager	Správce skillů
+	Import File…	Importovat soubor…
+	Import Folder…	Importovat složku…
+	Finding	Nález
+	Harness	Harness
+	Uninstall…	Odinstalovat…
+	Installs	Instalace
+	Scan	Skenovat
+	Evaluate gate	Vyhodnotit bránu kvality
+	Deactivate	Deaktivovat
+	Quarantine…	Dát do karantény…
+	Activate…	Aktivovat…
+	Release…	Uvolnit…
+	Release this skill from quarantine?	Uvolnit tento skill z karantény?
+	Delete this skill and its reports? This cannot be undone.	Smazat tento skill a jeho zprávy? Tuto akci nelze vrátit.
+	Working…	Probíhá…
+	No skills. Import a skill file or folder.	Žádné skilly. Importujte soubor nebo složku skillu.
+	The report shows the skill as it was when the report was made; evaluating the gate makes a new one.	Zpráva ukazuje skill v době jejího vytvoření; vyhodnocení brány vytvoří novou.
+	Changes since the previous version:	Změny oproti předchozí verzi:
+	Allowed tools	Povolené nástroje
+	Reason for quarantine:	Důvod karantény:
+	The gate did not pass. Give the reason for overriding it:	Brána neprošla. Uveďte důvod jejího obejití:
+	Activate this skill?	Aktivovat tento skill?
+	User folder	Složka uživatele
+	Project folder	Složka projektu
+	Install for Claude Code into:	Nainstalovat pro Claude Code do:
+	Skill Manager…	Správce skillů…
+skills.error	INSTALL_NOT_APPROVED	Skill neprošel bránou kvality a nelze jej nainstalovat.
+skills.error	INSTALL_TARGET_UNSUPPORTED	Tento harness nemá ověřenou instalační cestu; podporována je jen složka skillů Claude Code.
+skills.error	INSTALL_EXISTS	Skill s tímto názvem je už nainstalován; přepíše se jen na výslovnou žádost.
+skills.error	INSTALL_PATH_ESCAPE	Cíl instalace by vedl mimo povolenou složku skillů.
+skills.error	INSTALL_HASH_MISMATCH	Obsah se liší od ověřeného stavu, operace byla zastavena.
+skills.error	UNINSTALL_NOT_OURS	CFA4 tento skill neinstalovalo, proto jej neodstraní.
+skills.error	SKILL_INSTALL_LEFT_BEHIND	Zůstala nainstalovaná kopie, protože byla změněna nebo ji nelze odstranit. Zkontrolujte ručně.
+skills.error	SKILL_STILL_INSTALLED	Skill je stále nainstalován a nelze jej smazat. Nejprve odinstalujte, deaktivujte nebo dejte do karantény.
+skills.install	Dry run: would install the skill {name} into {target} ({count} files, {bytes} bytes). Nothing was written.	Zkouška: skill {name} by se nainstaloval do {target} (souborů: {count}, bajtů: {bytes}). Nic se nezapsalo.
+skills.install	Dry run: a skill already exists at {target}; it is replaced only on explicit request.	Zkouška: v {target} už skill je; nahradí se jen na výslovnou žádost.
+skills.install	Install the skill {name} into {target}?	Nainstalovat skill {name} do {target}?
+skills.install	Installed the skill {name} into {target}.	Skill {name} nainstalován do {target}.
+skills.install	Dry run: would remove the skill {name} from {target}. Nothing was written.	Zkouška: skill {name} by se odstranil z {target}. Nic se nezapsalo.
+skills.install	Remove the skill {name} from {target}?	Odstranit skill {name} z {target}?
+skills.install	Removed the skill {name} from {target}.	Skill {name} odstraněn z {target}.
+	Coverage	Pokrytí
+	Exact name	Přesný název
+	New executables	Nové spustitelné soubory
+	Origin	Původ
+	Policy version	Verze pravidel
+	Quality gate	Brána kvality
+# CFA4-BUI-ADAPTATION-001 N2: number field menu (machine translation, not reviewed by a native speaker)
+	Edit Value	Upravit hodnotu
+	Steps waiting for approval: {steps}	Kroky čekající na schválení: {steps}
+	Local AI Servers	Místní servery AI
+	Mark a server only if it runs its models on this computer. CFA4 cannot check this, and text you send to it goes there.	Server označte jen tehdy, když spouští své modely na tomto počítači. CFA4 to nemůže ověřit a text, který mu pošlete, se dostane tam.
+	Models: {list}	Modely: {list}
+	No local server found.	Nebyl nalezen žádný místní server.
+	Only an address on this computer is accepted, for example http://127.0.0.1:11434	Přijímá se jen adresa na tomto počítači, například http://127.0.0.1:11434
+	Runs on this computer	Běží na tomto počítači
+	Search for Local Servers	Hledat místní servery
+	Show Models	Zobrazit modely
+	The program that talks to AI servers is not installed.	Program komunikující se servery AI není nainstalován.
+	The request to the AI server failed.	Požadavek na server AI se nezdařil.
+	The server asks for a key, which is not supported yet.	Server vyžaduje klíč, což zatím není podporováno.
+	The server does not answer.	Server neodpovídá.
+	{model} (runs in a cloud)	{model} (běží v cloudu)
+	Smoothing	Vyhlazení
+	Taper in (px)	Zúžení na začátku (px)
+	Taper out (px)	Zúžení na konci (px)
+	Pressure curve	Křivka přítlaku
+	Symmetry centre X (%)	Střed symetrie X (%)
+	Symmetry centre Y (%)	Střed symetrie Y (%)
+	Mirror left to right	Zrcadlit zleva doprava
+	Mirror top to bottom	Zrcadlit shora dolů
+	Symmetry	Symetrie
+	Radial copies	Radiální kopie
+	Shift+drag draws a straight line.	Shift+tažení nakreslí přímku.
+	3D View…	3D pohled…
+	3D View	3D pohled
+	Project camera	Kamera projektu
+	Time (s):	Čas (s):
+	Drag to rotate, scroll to zoom.	Tažením otáčejte, kolečkem přibližujte.
+	No geometry to draw	Není žádná geometrie k vykreslení
+	Shown without animation	Zobrazeno bez animace
+	The active animation is missing	Aktivní animace chybí
+	Too large for the preview	Příliš velké pro náhled
+# CFA4-VFX-001 E5c: particle sprite and trail (machine translation, not reviewed by a native speaker)
+	Sprite Source	Zdroj spritu
+	Trail Length (seconds)	Délka stopy (sekundy)
+# CFA4-BUI-ADAPTATION-001 C1: colour picker (machine translation, not reviewed by a native speaker)
+	Hue and saturation	Odstín a sytost
+	Before	Před
+	After	Po
+	The values are display (encoded) values.	Hodnoty jsou zobrazovací (kódované).
+	Hex value	Hexadecimální hodnota
+	Recent colors	Nedávné barvy
+	This file is already in the project.	Tento soubor už v projektu je.
+	Some scene objects refer to a removed asset.	Některé objekty scény odkazují na odebraný prvek.
+	Write Back Edits to Spreadsheet	Zapsat úpravy zpět do tabulky
+	Write Back Edits to Spreadsheet…	Zapsat úpravy zpět do tabulky…
+	Write Back Edits…	Zapsat úpravy zpět…
+	Put the text you edited on the pages back into the credits' table, row by row	Vrátí text upravený na stránkách do tabulky titulků, řádek po řádku
+	Also write the spreadsheet file (one that is not CSV gets a new CSV beside it)	Zapsat i do souboru tabulky (u jiného formátu než CSV vznikne vedle nový CSV)
+	Your edits on the pages would change {n} rows of the credits' table. Untick what you do not want.	Vaše úpravy na stránkách by změnily {n} řádků tabulky titulků. Zrušte zaškrtnutí u toho, co nechcete.
+	None of your edits on the pages can be written back to the credits' table.	Žádnou z vašich úprav na stránkách nelze zapsat zpět do tabulky titulků.
+	These edited layers stay on the pages only, because their text is not one cell of the sheet: {names}	Tyto upravené vrstvy zůstanou jen na stránkách, protože jejich text není jedna buňka tabulky: {names}
+	Writing back…	Zapisuje se zpět…
+	Written back: {n} rows changed.	Zapsáno zpět: změněné řádky: {n}.
+	Saved to {file}.	Uloženo do {file}.
+	Export Video…	Exportovat video…
+	Make a video of the credits with the editor's export settings; no project is kept	Vytvoří video z titulků s nastavením exportu editoru; žádný projekt se neuchová
+	Preparing the export…	Příprava exportu…
+	Gradient Stops	Zarážky přechodu
+	Gradient stops	Zarážky přechodu
+	Stop position	Pozice zarážky
+	Stop color	Barva zarážky
+	Add stop	Přidat zarážku
+	Remove stop	Odebrat zarážku
+# CFA4-VFX-001 E9: Bilateral Blur effect (machine translation, not reviewed by a native speaker)
+	Bilateral Blur	Bilaterální rozostření
+# CFA4-VFX-001 E6b: parenting and null object (machine translation, not reviewed by a native speaker)
+	Parent to Top Clip	Nadřadit horní klip
+	Clear Parent	Zrušit nadřazený klip
+	Null Object	Prázdný objekt
+	Set Parent	Nastavit nadřazený klip
+	New Null Object	Nový prázdný objekt
+	Open in Editor	Otevřít v editoru
+	Place the credits in a new project in the CFA4 editor, with your edits	Umístí titulky do nového projektu v editoru CFA4, s vašimi úpravami
+	Opening in the editor…	Otevírá se v editoru…
+	Edit in CFA4 Credits…	Upravit v CFA4 Titulky tvůrců…
+	Opened in CFA4 Credits: {file}	Otevřeno v CFA4 Titulky tvůrců: {file}
+	CFA4 Credits could not be started.	CFA4 Titulky tvůrců nelze spustit.
+	Zoom to Fit	Přizpůsobit zobrazení
+	Lock this curve against dragging	Zamknout křivku proti přetažení
+	Hide this curve	Skrýt tuto křivku
+	Show the other open curves here	Zobrazit zde ostatní otevřené křivky
+	DVD regions	Regiony DVD
+	Tick the regions the disc may play in; all ticked plays everywhere	Zaškrtněte regiony, ve kterých se disk smí přehrávat; všechny zaškrtnuté znamená všude
+	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	Každý snímek každého nešifrovaného obrazového souboru se dekóduje celý, na velikost popisovače obrazu a tři 12bitové složky (kontrola přehrání, ISDCF-12)
 	Use embedded ICC color profiles in still images	Používat vložené barevné profily ICC ve statických snímcích
 	ICC profile: {profile}	Profil ICC: {profile}
 	ICC profile: damaged or unsupported, shown as sRGB	Profil ICC: poškozený nebo nepodporovaný, zobrazeno jako sRGB

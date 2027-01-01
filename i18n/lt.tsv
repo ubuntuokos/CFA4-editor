@@ -7094,6 +7094,21 @@ export.summary	Low	žema
 	Manual setup. CFA4 runs none of these commands.	Rankinis nustatymas. CFA4 nevykdo nė vienos iš šių komandų.
 	Install preview (not run)	Diegimo peržiūra (nevykdoma)
 	Undo preview (not run)	Atšaukimo peržiūra (nevykdoma)
+	Ticked attributes are removed.	Pažymėti atributai pašalinami.
+	Three-Way Color Corrector	Trijų krypčių spalvų korektorius
+	Tonal Range	Tonų diapazonas
+	Shadow Hue	Šešėliai: Atspalvis
+	Shadow Balance	Šešėliai: Balansas
+	Shadow Level	Šešėliai: Lygis
+	Shadow Softness	Šešėliai: Švelnumas
+	Midtone Hue	Vidutiniai tonai: Atspalvis
+	Midtone Balance	Vidutiniai tonai: Balansas
+	Midtone Level	Vidutiniai tonai: Lygis
+	Highlight Hue	Šviesiosios sritys: Atspalvis
+	Highlight Balance	Šviesiosios sritys: Balansas
+	Highlight Level	Šviesiosios sritys: Lygis
+	Highlight Softness	Šviesiosios sritys: Švelnumas
+	Maintain Audio Pitch	Išlaikyti garso aukštį
 	Humanoid profile	Humanoido profilis
 	Profile:	Profilis:
 	Technical animation check, not a medical or biomechanical assessment.	Techninis animacijos patikrinimas, o ne medicininis ar biomechaninis įvertinimas.
@@ -7286,6 +7301,12 @@ export.summary	Low	žema
 	Render Audio…	Atvaizduoti garsą…
 	Export PDF…	Eksportuoti PDF…
 	Instrument files	Instrumentų failai
+	Find Plugins	Ieškoti įskiepių
+	Load Preset…	Įkelti ruošinį…
+	Looking for plugins…	Ieškoma įskiepių…
+	No instrument plugin found.	Instrumentų įskiepių nerasta.
+	Choose a plugin…	Pasirinkite įskiepį…
+	Preset files	Ruošinių failai
 	PDF saved: {path}	PDF įrašytas: {path}
 	Could not write the PDF file.	Nepavyko įrašyti PDF failo.
 	Time (s)	Laikas (s)
@@ -7472,6 +7493,210 @@ export.summary	Low	žema
 	There are no character voice profiles	Nėra veikėjų balso profilių
 	Audio and picture offset needs a person to review it	Garso ir vaizdo poslinkį turi įvertinti žmogus
 	Explanation	Paaiškinimas
+
+# CFA4-THREEJS-PLAN-001 G2: scene3d command labels
+	3D Scene Snapshot	3D scenos momentinė kopija
+	Evaluate 3D Scene	Įvertinti 3D sceną
+	Set Virtual Camera	Nustatyti virtualią kamerą
+	Remove Virtual Camera	Pašalinti virtualią kamerą
+	Set 3D Light	Nustatyti 3D šviesą
+	Remove 3D Light	Pašalinti 3D šviesą
+	Set 3D Scene Node	Nustatyti 3D scenos mazgą
+	Remove 3D Scene Node	Pašalinti 3D scenos mazgą
+	Add 3D Animation Track	Pridėti 3D animacijos takelį
+	Set 3D Keyframe	Nustatyti 3D rakto kadrą
+	Remove 3D Keyframe	Pašalinti 3D rakto kadrą
+	Set 3D Viewport State	Nustatyti 3D rodinio būseną
+	Set 3D Selection	Nustatyti 3D žymėjimą
+# CFA4-VFX-001 E5b: particle floor collision (machine translation, not reviewed by a native speaker)
+	Collide with Floor	Susidurti su grindimis
+	Floor Position	Grindų padėtis
+	Bounciness	Tamprumas
+	Friction	Trintis
+	This camera has no permanent identifier; its device number can change.	Ši kamera neturi nuolatinio identifikatoriaus; įrenginio numeris gali pasikeisti.
+# CFA4-VFX-001 E9: Minimax effect (machine translation, not reviewed by a native speaker)
+	Minimax	Minimax
+	Minimum then Maximum	Minimumas, tada maksimumas
+	Maximum then Minimum	Maksimumas, tada minimumas
+	Color and Alpha	Spalva ir alfa
+	Picture (lip sync)	Vaizdas (lūpų sinchronizacija)
+	Lip sync is not available yet	Lūpų sinchronizacija dar negalima
+	AI service: compute capability {version}	DI paslauga: skaičiavimo galimybės {version}
+	Activate Skill	Aktyvuoti skill
+	Deactivate Skill	Išjungti skill
+	Delete Skill	Ištrinti skill
+	Evaluate Skill Gate	Įvertinti skill kokybės vartus
+	Import Skill…	Importuoti skill…
+	Install Skill into Harness	Įdiegti skill į harness
+	Uninstall Skill from Harness	Pašalinti skill iš harness
+	List Skills	Rodyti skill sąrašą
+	Quarantine Skill	Pateikti skill į karantiną
+	Release Skill from Quarantine	Išimti skill iš karantino
+	Scan Skill for Security Issues	Tikrinti skill saugumą
+	Skill Report	Skill ataskaita
+	Skill State	Įgūdžio būsena
+	Validate Skill	Patikrinti skill
+	Quarantined	Karantine
+skills.error	AUDIT_UNAVAILABLE	Audito žurnalo rašyti negalima, todėl veiksmo atlikti nepavyksta.
+skills.error	SCANNER_MISSING	Saugos skaitytuvas neįdiegtas; patikra nevykdyta.
+skills.error	SKILLQA_BAD_ARGUMENTS	Netinkami parametrai.
+skills.error	SKILLQA_INTERNAL	Vidinė skillo patikros klaida.
+skills.error	SKILLQA_OUTPUT_INVALID	Skillo patikros išvestis netinkama ir nepriimama.
+skills.error	SKILLQA_POLICY_INVALID	Kokybės vartų taisyklių failas netinkamas.
+skills.error	SKILLQA_REVIEW_INVALID	Peržiūros sertifikatas netinkamas.
+skills.error	SKILLQA_TIMEOUT	Skillo patikra viršijo laiko ribą.
+skills.error	SKILL_AMBIGUOUS_ID	Identifikatorius atitinka kelis skillus; nurodykite daugiau.
+skills.error	SKILL_BAD_TRANSITION	Šis veiksmas iš dabartinės būsenos neleidžiamas.
+skills.error	SKILL_BLOCKED	Kokybės vartai užblokavo skillą; jo aktyvuoti negalima.
+skills.error	SKILL_CONFIRM_REQUIRED	Veiksmui reikia aiškaus patvirtinimo.
+skills.error	SKILL_INVALID_ARCHIVE	Skillo paketas netinkamas arba neperskaitomas.
+skills.error	SKILL_IO_ERROR	Failo operacija nepavyko tvarkant skillą.
+skills.error	SKILL_LIMIT_EXCEEDED	Skillas viršija leidžiamą dydį arba failų skaičių.
+skills.error	SKILL_NOT_FOUND	Skillas nerastas.
+skills.error	SKILL_PATH_ESCAPE	Skillas išeitų iš savo katalogo (draudžiamas kelias arba simbolinė nuoroda).
+skills.error	SKILL_UNKNOWN_ID	Registre nėra skillo su šiuo identifikatoriumi.
+	Files	Failai
+	Validated	Patikrinta
+	Reviewed	Peržiūrėta
+	Review queue	Peržiūros eilė
+	Released	Paleista
+	Skill Manager	Skill tvarkytuvė
+	Import File…	Importuoti failą…
+	Import Folder…	Importuoti aplanką…
+	Finding	Radinys
+	Harness	Harness
+	Uninstall…	Išdiegti…
+	Installs	Įdiegimai
+	Scan	Nuskaityti
+	Evaluate gate	Įvertinti kokybės vartus
+	Deactivate	Išjungti
+	Quarantine…	Perkelti į karantiną…
+	Activate…	Aktyvinti…
+	Release…	Paleisti…
+	Release this skill from quarantine?	Paleisti šį skill iš karantino?
+	Delete this skill and its reports? This cannot be undone.	Ištrinti šį skill ir jo ataskaitas? Šio veiksmo atšaukti negalima.
+	Working…	Vykdoma…
+	No skills. Import a skill file or folder.	Skill nėra. Importuokite skill failą arba aplanką.
+	The report shows the skill as it was when the report was made; evaluating the gate makes a new one.	Ataskaita rodo, koks skill buvo ją kuriant; įvertinus vartus sukuriama nauja.
+	Changes since the previous version:	Pakeitimai nuo ankstesnės versijos:
+	Allowed tools	Leidžiami įrankiai
+	Reason for quarantine:	Karantino priežastis:
+	The gate did not pass. Give the reason for overriding it:	Vartai nepraeiti. Nurodykite, kodėl jų nepaisote:
+	Activate this skill?	Aktyvinti šį skill?
+	User folder	Naudotojo aplankas
+	Project folder	Projekto aplankas
+	Install for Claude Code into:	Įdiegti Claude Code į:
+	Skill Manager…	Skill tvarkytuvė…
+skills.error	INSTALL_NOT_APPROVED	Skill nepraėjo kokybės vartų ir negali būti įdiegtas.
+skills.error	INSTALL_TARGET_UNSUPPORTED	Šis harness neturi išbandyto diegimo kelio; palaikomas tik Claude Code skill aplankas.
+skills.error	INSTALL_EXISTS	Tokio pavadinimo skill jau įdiegtas; jis perrašomas tik aiškiai paprašius.
+skills.error	INSTALL_PATH_ESCAPE	Diegimo vieta būtų už leidžiamo skill aplanko ribų.
+skills.error	INSTALL_HASH_MISMATCH	Turinys skiriasi nuo patikrintos būsenos, veiksmas sustabdytas.
+skills.error	UNINSTALL_NOT_OURS	CFA4 šio skill neįdiegė, todėl jo nešalina.
+skills.error	SKILL_INSTALL_LEFT_BEHIND	Įdiegta kopija liko, nes ji pakeista arba jos negalima pašalinti. Patikrinkite rankiniu būdu.
+skills.error	SKILL_STILL_INSTALLED	Skill vis dar įdiegtas ir jo ištrinti negalima. Pirma išdiekite, išjunkite arba perkelkite į karantiną.
+skills.install	Dry run: would install the skill {name} into {target} ({count} files, {bytes} bytes). Nothing was written.	Bandymas: skill {name} būtų įdiegtas į {target} ({count} failų, {bytes} baitų). Nieko neįrašyta.
+skills.install	Dry run: a skill already exists at {target}; it is replaced only on explicit request.	Bandymas: {target} jau yra skill; jis pakeičiamas tik aiškiai paprašius.
+skills.install	Install the skill {name} into {target}?	Įdiegti skill {name} į {target}?
+skills.install	Installed the skill {name} into {target}.	Skill {name} įdiegtas į {target}.
+skills.install	Dry run: would remove the skill {name} from {target}. Nothing was written.	Bandymas: skill {name} būtų pašalintas iš {target}. Nieko neįrašyta.
+skills.install	Remove the skill {name} from {target}?	Pašalinti skill {name} iš {target}?
+skills.install	Removed the skill {name} from {target}.	Skill {name} pašalintas iš {target}.
+	Coverage	Aprėptis
+	Exact name	Tikslus pavadinimas
+	New executables	Nauji vykdomieji failai
+	Origin	Kilmė
+	Policy version	Taisyklių versija
+	Quality gate	Kokybės vartai
+# CFA4-BUI-ADAPTATION-001 N2: number field menu (machine translation, not reviewed by a native speaker)
+	Edit Value	Keisti reikšmę
+	Steps waiting for approval: {steps}	Patvirtinimo laukiantys žingsniai: {steps}
+	Local AI Servers	Vietiniai DI serveriai
+	Mark a server only if it runs its models on this computer. CFA4 cannot check this, and text you send to it goes there.	Pažymėkite serverį tik jei jis savo modelius vykdo šiame kompiuteryje. CFA4 to patikrinti negali, o jam siunčiamas tekstas patenka ten.
+	Models: {list}	Modeliai: {list}
+	No local server found.	Vietinis serveris nerastas.
+	Only an address on this computer is accepted, for example http://127.0.0.1:11434	Priimamas tik šio kompiuterio adresas, pavyzdžiui, http://127.0.0.1:11434
+	Runs on this computer	Veikia šiame kompiuteryje
+	Search for Local Servers	Ieškoti vietinių serverių
+	Show Models	Rodyti modelius
+	The program that talks to AI servers is not installed.	Su DI serveriais bendraujanti programa neįdiegta.
+	The request to the AI server failed.	Užklausa DI serveriui nepavyko.
+	The server asks for a key, which is not supported yet.	Serveris prašo rakto, o tai dar nepalaikoma.
+	The server does not answer.	Serveris neatsako.
+	{model} (runs in a cloud)	{model} (veikia debesyje)
+	Smoothing	Glotninimas
+	Taper in (px)	Smailėjimas pradžioje (px)
+	Taper out (px)	Smailėjimas pabaigoje (px)
+	Pressure curve	Spaudimo kreivė
+	Symmetry centre X (%)	Simetrijos centras X (%)
+	Symmetry centre Y (%)	Simetrijos centras Y (%)
+	Mirror left to right	Atspindėti iš kairės į dešinę
+	Mirror top to bottom	Atspindėti iš viršaus į apačią
+	Symmetry	Simetrija
+	Radial copies	Spindulinės kopijos
+	Shift+drag draws a straight line.	Shift+vilkimas nubrėžia tiesią liniją.
+	3D View…	3D rodinys…
+	3D View	3D rodinys
+	Project camera	Projekto kamera
+	Time (s):	Laikas (s):
+	Drag to rotate, scroll to zoom.	Vilkite, kad pasuktumėte, slinkite, kad priartintumėte.
+	No geometry to draw	Nėra piešiamos geometrijos
+	Shown without animation	Rodoma be animacijos
+	The active animation is missing	Trūksta aktyvios animacijos
+	Too large for the preview	Per didelis peržiūrai
+# CFA4-VFX-001 E5c: particle sprite and trail (machine translation, not reviewed by a native speaker)
+	Sprite Source	Spraito šaltinis
+	Trail Length (seconds)	Pėdsako ilgis (sekundėmis)
+# CFA4-BUI-ADAPTATION-001 C1: colour picker (machine translation, not reviewed by a native speaker)
+	Hue and saturation	Atspalvis ir sotis
+	Before	Prieš
+	After	Po
+	The values are display (encoded) values.	Reikšmės yra rodymo (užkoduotos) reikšmės.
+	Hex value	Šešioliktainė reikšmė
+	Recent colors	Naujausios spalvos
+	This file is already in the project.	Šis failas jau yra projekte.
+	Some scene objects refer to a removed asset.	Kai kurie scenos objektai nurodo į pašalintą išteklių.
+	Write Back Edits to Spreadsheet	Įrašyti pakeitimus atgal į skaičiuoklę
+	Write Back Edits to Spreadsheet…	Įrašyti pakeitimus atgal į skaičiuoklę…
+	Write Back Edits…	Įrašyti pakeitimus atgal…
+	Put the text you edited on the pages back into the credits' table, row by row	Puslapiuose pakeistą tekstą eilutė po eilutės grąžina į titrų lentelę
+	Also write the spreadsheet file (one that is not CSV gets a new CSV beside it)	Įrašyti ir į skaičiuoklės failą (ne CSV failui šalia sukuriamas naujas CSV)
+	Your edits on the pages would change {n} rows of the credits' table. Untick what you do not want.	Jūsų pakeitimai puslapiuose pakeistų {n} titrų lentelės eilutes. Nuimkite žymę nuo to, ko nenorite.
+	None of your edits on the pages can be written back to the credits' table.	Nė vieno jūsų pakeitimo puslapiuose negalima įrašyti atgal į titrų lentelę.
+	These edited layers stay on the pages only, because their text is not one cell of the sheet: {names}	Šie pakeisti sluoksniai lieka tik puslapiuose, nes jų tekstas nėra vienas lentelės langelis: {names}
+	Writing back…	Įrašoma atgal…
+	Written back: {n} rows changed.	Įrašyta atgal: pakeista eilučių: {n}.
+	Saved to {file}.	Įrašyta į {file}.
+	Export Video…	Eksportuoti vaizdo įrašą…
+	Make a video of the credits with the editor's export settings; no project is kept	Sukuria titrų vaizdo įrašą su redaktoriaus eksporto nustatymais; projektas nesaugomas
+	Preparing the export…	Ruošiamas eksportas…
+	Gradient Stops	Perėjimo taškai
+	Gradient stops	Perėjimo taškai
+	Stop position	Taško padėtis
+	Stop color	Taško spalva
+	Add stop	Pridėti tašką
+	Remove stop	Pašalinti tašką
+# CFA4-VFX-001 E9: Bilateral Blur effect (machine translation, not reviewed by a native speaker)
+	Bilateral Blur	Dvišalis suliejimas
+# CFA4-VFX-001 E6b: parenting and null object (machine translation, not reviewed by a native speaker)
+	Parent to Top Clip	Viršutinį klipą padaryti pirminiu
+	Clear Parent	Pašalinti pirminį
+	Null Object	Tuščias objektas
+	Set Parent	Nustatyti pirminį
+	New Null Object	Naujas tuščias objektas
+	Open in Editor	Atverti redaktoriuje
+	Place the credits in a new project in the CFA4 editor, with your edits	Titrus su jūsų pakeitimais įdeda į naują projektą CFA4 redaktoriuje
+	Opening in the editor…	Atveriama redaktoriuje…
+	Edit in CFA4 Credits…	Redaguoti CFA4 Titruose…
+	Opened in CFA4 Credits: {file}	Atverta CFA4 Titruose: {file}
+	CFA4 Credits could not be started.	Nepavyko paleisti CFA4 Titrų.
+	Zoom to Fit	Sutalpinti rodinyje
+	Lock this curve against dragging	Užrakinti kreivę nuo tempimo
+	Hide this curve	Slėpti šią kreivę
+	Show the other open curves here	Čia rodyti kitas atvertas kreives
+	DVD regions	DVD regionai
+	Tick the regions the disc may play in; all ticked plays everywhere	Pažymėkite regionus, kuriuose diską galima leisti; visi pažymėti reiškia visur
+	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	Kiekvienas neužšifruoto vaizdo failo kadras visiškai dekoduojamas į vaizdo deskriptoriaus dydį ir tris 12 bitų komponentus (atkūrimo patikra, ISDCF-12)
 	Use embedded ICC color profiles in still images	Naudoti nuotraukose įterptus ICC spalvų profilius
 	ICC profile: {profile}	ICC profilis: {profile}
 	ICC profile: damaged or unsupported, shown as sRGB	ICC profilis: sugadintas arba nepalaikomas, rodoma kaip sRGB

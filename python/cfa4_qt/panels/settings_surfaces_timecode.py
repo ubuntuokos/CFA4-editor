@@ -13,9 +13,10 @@ import re
 from collections.abc import Callable
 from typing import Any
 
-from PySide6.QtWidgets import QCheckBox, QComboBox, QHBoxLayout, QLabel, QLineEdit, QSpinBox, QVBoxLayout, QWidget
+from PySide6.QtWidgets import QCheckBox, QComboBox, QHBoxLayout, QLabel, QLineEdit, QVBoxLayout, QWidget
 
 from ..i18n import tr
+from ..interaction.spin import CalcSpinBox
 
 MARKER = "{tc}"
 MAX_TOKENS = 64
@@ -82,7 +83,7 @@ def timecode_box(parent: QWidget, layout: QVBoxLayout, device: str, setting: dic
     encoding.setCurrentIndex(max(encoding.findData(str(carrier.get("encoding") or "ascii")), 0))
     row.addWidget(encoding)
     row.addWidget(QLabel(tr("Interval"), parent))
-    interval = QSpinBox(parent)
+    interval = CalcSpinBox(parent)
     interval.setObjectName(f"{prefix}.interval")
     interval.setRange(MIN_INTERVAL_MS, MAX_INTERVAL_MS)
     interval.setSuffix(" ms")

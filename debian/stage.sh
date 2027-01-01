@@ -12,6 +12,7 @@ BIN="$CARGO_TARGET_DIR/release"
 
 install -Dm755 "$BIN/cfa4-cli" "$STAGE/usr/bin/cfa4-cli"
 install -Dm755 "$BIN/cfa4-fetch" "$STAGE/usr/bin/cfa4-fetch"
+install -Dm755 "$BIN/cfa4-provider-host" "$STAGE/usr/bin/cfa4-provider-host"
 install -Dm755 "$HERE/cfa4-qt" "$STAGE/usr/bin/cfa4-qt"
 install -Dm755 "$HERE/cfa4-qt" "$STAGE/usr/bin/cfa4"
 install -Dm755 "$BIN/cfa4-system-helper" "$STAGE/usr/libexec/cfa4/cfa4-system-helper"

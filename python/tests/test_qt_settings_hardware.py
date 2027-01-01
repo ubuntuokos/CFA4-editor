@@ -21,7 +21,7 @@ if TYPE_CHECKING:
 else:
     QtWidgets = pytest.importorskip("PySide6.QtWidgets", exc_type=ImportError)
 
-from cfa4_qt.hardware_report import Codecs, Hardware, LiveRoute, ReportError, RouteChoices, pci_name  # noqa: E402
+from cfa4_qt.hardware_report import Codecs, Hardware, LiveRoute, ReportError, RouteChoices, ai_compute, pci_name  # noqa: E402
 from cfa4_qt.panels.settings import PreferencesDialog  # noqa: E402
 from cfa4_qt.panels.settings_hardware import arrange  # noqa: E402
 
@@ -110,6 +110,12 @@ CHOICES: dict[str, Any] = {
 }
 
 
+AI_DEVICES: dict[str, Any] = {"devices": [
+    {"topology": {"pci_bus_id": "0000:07:00.0"}, "compute": {"architecture": {"NvidiaSm": {"major": 8, "minor": 6}}}},
+    {"topology": {"pci_bus_id": None}, "compute": {"architecture": "Unknown"}},
+]}
+
+
 class StubEngine:
     """Answers at once, as the engine would; remembers every request. ``fail`` names methods that
     answer with an error; ``hold`` methods that do not answer until ``release``."""
@@ -147,7 +153,7 @@ class StubEngine:
 
     def execute(self, command: str, params: dict[str, Any] | None = None, on_reply: Any = None, on_error: Any = None) -> int:
         self.sent.append((command, params or {}))
-        replies = {"prefs.schema": SCHEMA, "prefs.get": {"values": self.values}, "prefs.set": {}}
+        replies = {"prefs.schema": SCHEMA, "prefs.get": {"values": self.values}, "prefs.set": {}, "aiRuntime.devices": AI_DEVICES}
         if command in replies and on_reply:
             on_reply(replies[command], None)
         return len(self.sent)
@@ -433,3 +439,9 @@ def test_accelerators_page_shows_a_refused_choice_and_hides_the_box_on_old_engin
     assert d.findChild(QtWidgets.QComboBox, "settings.accelerators.choice.display") is None
     assert find(d, QtWidgets.QTableWidget, "settings.accelerators.plans").rowCount() == 2
     d.close()
+
+
+def test_the_ai_service_compute_capability_is_read_by_pci_address() -> None:
+    assert ai_compute(AI_DEVICES) == {"0000:07:00.0": "8.6"}
+    for damaged in (None, {}, {"devices": 3}, {"devices": [None, {"topology": 1}]}):
+        assert ai_compute(damaged) == {}

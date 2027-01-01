@@ -2902,6 +2902,13 @@
    "class": "other",
    "crate": "cfa4-audio-dsp",
    "kind": "struct",
+   "module": "stretch.rs",
+   "name": "Wsola"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-audio-dsp",
+   "kind": "struct",
    "module": "sync.rs",
    "name": "DriftFit"
   },
@@ -2925,6 +2932,13 @@
    "kind": "struct",
    "module": "args.rs",
    "name": "Args"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-cli",
+   "kind": "enum",
+   "module": "assurance_cmd.rs",
+   "name": "Refusal"
   },
   {
    "class": "other",
@@ -3275,6 +3289,13 @@
    "kind": "struct",
    "module": "ai_jobs_approval.rs",
    "name": "LedgerApprovalPort"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "ai_provider.rs",
+   "name": "AiProviderPrefs"
   },
   {
    "class": "other",
@@ -4939,6 +4960,20 @@
    "class": "other",
    "crate": "cfa4-engine",
    "kind": "struct",
+   "module": "viewport3d_geometry.rs",
+   "name": "Drawn"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "viewport3d_geometry.rs",
+   "name": "GeometryCache"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
    "module": "voiceover.rs",
    "name": "HostInput"
   },
@@ -5983,6 +6018,20 @@
    "crate": "cfa4-gpu",
    "kind": "struct",
    "module": "viewport3d.rs",
+   "name": "Gizmo"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-gpu",
+   "kind": "struct",
+   "module": "viewport3d.rs",
+   "name": "Orbit"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-gpu",
+   "kind": "struct",
+   "module": "viewport3d.rs",
    "name": "Viewport3d"
   },
   {
@@ -6795,6 +6844,20 @@
    "crate": "cfa4-project",
    "kind": "struct",
    "module": "graphic.rs",
+   "name": "Stroke"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "struct",
+   "module": "graphic.rs",
+   "name": "StrokeStyle"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "struct",
+   "module": "graphic.rs",
    "name": "TextProps"
   },
   {
@@ -7454,6 +7517,20 @@
    "kind": "enum",
    "module": "paint.rs",
    "name": "PaintTool"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "struct",
+   "module": "paint.rs",
+   "name": "Symmetry"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "enum",
+   "module": "paint.rs",
+   "name": "SymmetryMode"
   },
   {
    "class": "other",
@@ -9468,6 +9545,13 @@
    "class": "render",
    "crate": "cfa4-engine",
    "kind": "enum",
+   "module": "external_fetch_plan.rs",
+   "name": "FetchPlanError"
+  },
+  {
+   "class": "render",
+   "crate": "cfa4-engine",
+   "kind": "enum",
    "module": "gesture_evdev.rs",
    "name": "HandSource"
   },
@@ -10183,6 +10267,11 @@
   },
   {
    "from": "cfa4-cli/main.rs",
+   "item": "render_sliced",
+   "to": "cfa4-engine"
+  },
+  {
+   "from": "cfa4-cli/main.rs",
    "item": "security",
    "to": "cfa4-engine"
   },
@@ -10858,7 +10947,12 @@
   },
   {
    "from": "cfa4-cli/serve_viewport3d.rs",
-   "item": "Viewport3d",
+   "item": "viewport3d_geometry",
+   "to": "cfa4-engine"
+  },
+  {
+   "from": "cfa4-cli/serve_viewport3d.rs",
+   "item": "Orbit",
    "to": "cfa4-gpu"
   },
   {
@@ -10985,6 +11079,11 @@
    "from": "cfa4-engine/aaf_omf.rs",
    "item": "export",
    "to": "cfa4-export"
+  },
+  {
+   "from": "cfa4-engine/aaf_omf.rs",
+   "item": "BinId",
+   "to": "cfa4-project"
   },
   {
    "from": "cfa4-engine/aaf_omf.rs",
@@ -11548,6 +11647,11 @@
   },
   {
    "from": "cfa4-engine/commands.rs",
+   "item": "Keyframe",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/commands.rs",
    "item": "MediaIdentity",
    "to": "cfa4-project"
   },
@@ -11584,6 +11688,11 @@
   {
    "from": "cfa4-engine/commands.rs",
    "item": "Sequence",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/commands.rs",
+   "item": "Shared",
    "to": "cfa4-project"
   },
   {
@@ -11659,6 +11768,11 @@
   {
    "from": "cfa4-engine/commands.rs",
    "item": "plain_text",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/commands.rs",
+   "item": "remap_parents",
    "to": "cfa4-project"
   },
   {
@@ -12083,7 +12197,7 @@
   },
   {
    "from": "cfa4-engine/delivery_check.rs",
-   "item": "motion_matrix",
+   "item": "placement_matrix",
    "to": "cfa4-render"
   },
   {
@@ -12179,11 +12293,6 @@
   {
    "from": "cfa4-engine/dialog_defaults.rs",
    "item": "find",
-   "to": "cfa4-project"
-  },
-  {
-   "from": "cfa4-engine/dialog_defaults.rs",
-   "item": "graphic",
    "to": "cfa4-project"
   },
   {
@@ -13033,7 +13142,7 @@
   },
   {
    "from": "cfa4-engine/graphics.rs",
-   "item": "motion_matrix",
+   "item": "placement_matrix",
    "to": "cfa4-render"
   },
   {
@@ -13108,7 +13217,7 @@
   },
   {
    "from": "cfa4-engine/interchange.rs",
-   "item": "ItemId",
+   "item": "BinId",
    "to": "cfa4-project"
   },
   {
@@ -14307,6 +14416,16 @@
    "to": "cfa4-time"
   },
   {
+   "from": "cfa4-engine/parenting.rs",
+   "item": "ClipId",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/parenting.rs",
+   "item": "Tick",
+   "to": "cfa4-time"
+  },
+  {
    "from": "cfa4-engine/particle_emitter.rs",
    "item": "Vec2",
    "to": "cfa4-geom"
@@ -14548,7 +14667,7 @@
   },
   {
    "from": "cfa4-engine/program_overlay.rs",
-   "item": "motion_matrix",
+   "item": "placement_matrix",
    "to": "cfa4-render"
   },
   {
@@ -15157,6 +15276,26 @@
    "to": "cfa4-export"
   },
   {
+   "from": "cfa4-engine/render_sliced.rs",
+   "item": "ExportSettings",
+   "to": "cfa4-export"
+  },
+  {
+   "from": "cfa4-engine/render_sliced.rs",
+   "item": "export_range",
+   "to": "cfa4-export"
+  },
+  {
+   "from": "cfa4-engine/render_sliced.rs",
+   "item": "FrameRate",
+   "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-engine/render_sliced.rs",
+   "item": "Tick",
+   "to": "cfa4-time"
+  },
+  {
    "from": "cfa4-engine/route_cmd.rs",
    "item": "Device",
    "to": "cfa4-route"
@@ -15399,6 +15538,11 @@
   {
    "from": "cfa4-engine/sequence_tools.rs",
    "item": "TransitionId",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/sequence_tools.rs",
+   "item": "remap_parents",
    "to": "cfa4-project"
   },
   {
@@ -15913,7 +16057,7 @@
   },
   {
    "from": "cfa4-engine/spatial_analysis.rs",
-   "item": "motion_matrix",
+   "item": "placement_matrix",
    "to": "cfa4-render"
   },
   {
@@ -16108,7 +16252,7 @@
   },
   {
    "from": "cfa4-engine/tacks.rs",
-   "item": "motion_matrix",
+   "item": "placement_matrix",
    "to": "cfa4-render"
   },
   {
@@ -16258,6 +16402,16 @@
   },
   {
    "from": "cfa4-engine/viewport3d.rs",
+   "item": "Tick",
+   "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-engine/viewport3d_geometry.rs",
+   "item": "scene3d",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/viewport3d_geometry.rs",
    "item": "Tick",
    "to": "cfa4-time"
   },
@@ -17070,6 +17224,26 @@
    "from": "cfa4-export/still_gainmap.rs",
    "item": "Tick",
    "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-export/still_resume.rs",
+   "item": "ItemId",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-export/still_resume.rs",
+   "item": "Project",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-export/still_resume.rs",
+   "item": "checkpoint",
+   "to": "cfa4-render"
+  },
+  {
+   "from": "cfa4-export/still_resume.rs",
+   "item": "graph",
+   "to": "cfa4-render"
   },
   {
    "from": "cfa4-export/timeline_audio.rs",
@@ -18893,6 +19067,11 @@
   },
   {
    "from": "cfa4-render/graphic_clip.rs",
+   "item": "Param",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-render/graphic_clip.rs",
    "item": "ParamValue",
    "to": "cfa4-project"
   },
@@ -19348,6 +19527,11 @@
   },
   {
    "from": "cfa4-render/preview.rs",
+   "item": "ParamValue",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-render/preview.rs",
    "item": "FrameRate",
    "to": "cfa4-time"
   },
@@ -19380,6 +19564,26 @@
    "from": "cfa4-render/shape_trim.rs",
    "item": "graphic",
    "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-render/stretch.rs",
+   "item": "stretch",
+   "to": "cfa4-audio-dsp"
+  },
+  {
+   "from": "cfa4-render/stretch.rs",
+   "item": "AudioBuffer",
+   "to": "cfa4-frame"
+  },
+  {
+   "from": "cfa4-render/stretch.rs",
+   "item": "TrackItem",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-render/stretch.rs",
+   "item": "Tick",
+   "to": "cfa4-time"
   },
   {
    "from": "cfa4-render/subspace.rs",

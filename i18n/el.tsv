@@ -7093,6 +7093,21 @@ export.summary	Low	χαμηλή
 	Manual setup. CFA4 runs none of these commands.	Μη αυτόματη ρύθμιση. Το CFA4 δεν εκτελεί καμία από αυτές τις εντολές.
 	Install preview (not run)	Προεπισκόπηση εγκατάστασης (δεν εκτελείται)
 	Undo preview (not run)	Προεπισκόπηση αναίρεσης (δεν εκτελείται)
+	Ticked attributes are removed.	Τα επιλεγμένα χαρακτηριστικά αφαιρούνται.
+	Three-Way Color Corrector	Διορθωτής χρώματος τριών κατευθύνσεων
+	Tonal Range	Τονικό εύρος
+	Shadow Hue	Σκιές: Απόχρωση
+	Shadow Balance	Σκιές: Ισορροπία
+	Shadow Level	Σκιές: Στάθμη
+	Shadow Softness	Σκιές: Απαλότητα
+	Midtone Hue	Μεσαίοι τόνοι: Απόχρωση
+	Midtone Balance	Μεσαίοι τόνοι: Ισορροπία
+	Midtone Level	Μεσαίοι τόνοι: Στάθμη
+	Highlight Hue	Φωτεινές περιοχές: Απόχρωση
+	Highlight Balance	Φωτεινές περιοχές: Ισορροπία
+	Highlight Level	Φωτεινές περιοχές: Στάθμη
+	Highlight Softness	Φωτεινές περιοχές: Απαλότητα
+	Maintain Audio Pitch	Διατήρηση τονικού ύψους ήχου
 	Humanoid profile	Ανθρωποειδές προφίλ
 	Profile:	Προφίλ:
 	Technical animation check, not a medical or biomechanical assessment.	Τεχνικός έλεγχος κίνησης, όχι ιατρική ή εμβιομηχανική αξιολόγηση.
@@ -7285,6 +7300,12 @@ export.summary	Low	χαμηλή
 	Render Audio…	Απόδοση ήχου…
 	Export PDF…	Εξαγωγή PDF…
 	Instrument files	Αρχεία οργάνων
+	Find Plugins	Εύρεση προσθέτων
+	Load Preset…	Φόρτωση προεπιλογής…
+	Looking for plugins…	Αναζήτηση προσθέτων…
+	No instrument plugin found.	Δεν βρέθηκε πρόσθετο οργάνου.
+	Choose a plugin…	Επιλέξτε πρόσθετο…
+	Preset files	Αρχεία προεπιλογών
 	PDF saved: {path}	Το PDF αποθηκεύτηκε: {path}
 	Could not write the PDF file.	Δεν ήταν δυνατή η εγγραφή του αρχείου PDF.
 	Time (s)	Χρόνος (s)
@@ -7471,6 +7492,210 @@ export.summary	Low	χαμηλή
 	There are no character voice profiles	Δεν υπάρχουν φωνητικά προφίλ χαρακτήρων
 	Audio and picture offset needs a person to review it	Την απόκλιση ήχου και εικόνας πρέπει να την ελέγξει άνθρωπος
 	Explanation	Εξήγηση
+
+# CFA4-THREEJS-PLAN-001 G2: scene3d command labels
+	3D Scene Snapshot	Στιγμιότυπο σκηνής 3D
+	Evaluate 3D Scene	Αξιολόγηση σκηνής 3D
+	Set Virtual Camera	Ορισμός εικονικής κάμερας
+	Remove Virtual Camera	Αφαίρεση εικονικής κάμερας
+	Set 3D Light	Ορισμός φωτός 3D
+	Remove 3D Light	Αφαίρεση φωτός 3D
+	Set 3D Scene Node	Ορισμός κόμβου σκηνής 3D
+	Remove 3D Scene Node	Αφαίρεση κόμβου σκηνής 3D
+	Add 3D Animation Track	Προσθήκη κομματιού κίνησης 3D
+	Set 3D Keyframe	Ορισμός καρέ-κλειδιού 3D
+	Remove 3D Keyframe	Αφαίρεση καρέ-κλειδιού 3D
+	Set 3D Viewport State	Ορισμός κατάστασης προβολής 3D
+	Set 3D Selection	Ορισμός επιλογής 3D
+# CFA4-VFX-001 E5b: particle floor collision (machine translation, not reviewed by a native speaker)
+	Collide with Floor	Σύγκρουση με το δάπεδο
+	Floor Position	Θέση δαπέδου
+	Bounciness	Ελαστικότητα
+	Friction	Τριβή
+	This camera has no permanent identifier; its device number can change.	Αυτή η κάμερα δεν έχει μόνιμο αναγνωριστικό· ο αριθμός συσκευής μπορεί να αλλάξει.
+# CFA4-VFX-001 E9: Minimax effect (machine translation, not reviewed by a native speaker)
+	Minimax	Minimax
+	Minimum then Maximum	Ελάχιστο και μετά μέγιστο
+	Maximum then Minimum	Μέγιστο και μετά ελάχιστο
+	Color and Alpha	Χρώμα και άλφα
+	Picture (lip sync)	Εικόνα (συγχρονισμός χειλιών)
+	Lip sync is not available yet	Ο συγχρονισμός χειλιών δεν είναι ακόμη διαθέσιμος
+	AI service: compute capability {version}	Υπηρεσία ΤΝ: υπολογιστική ικανότητα {version}
+	Activate Skill	Ενεργοποίηση skill
+	Deactivate Skill	Απενεργοποίηση skill
+	Delete Skill	Διαγραφή skill
+	Evaluate Skill Gate	Αξιολόγηση πύλης ποιότητας του skill
+	Import Skill…	Εισαγωγή skill…
+	Install Skill into Harness	Εγκατάσταση skill στο harness
+	Uninstall Skill from Harness	Κατάργηση skill από το harness
+	List Skills	Λίστα skill
+	Quarantine Skill	Καραντίνα skill
+	Release Skill from Quarantine	Αποδέσμευση skill από την καραντίνα
+	Scan Skill for Security Issues	Έλεγχος ασφάλειας του skill
+	Skill Report	Αναφορά skill
+	Skill State	Κατάσταση δεξιότητας
+	Validate Skill	Επικύρωση skill
+	Quarantined	Σε καραντίνα
+skills.error	AUDIT_UNAVAILABLE	Το αρχείο καταγραφής ελέγχου δεν είναι εγγράψιμο, οπότε η ενέργεια δεν μπορεί να εκτελεστεί.
+skills.error	SCANNER_MISSING	Ο σαρωτής ασφαλείας δεν είναι εγκατεστημένος· η σάρωση δεν εκτελέστηκε.
+skills.error	SKILLQA_BAD_ARGUMENTS	Μη έγκυρες παράμετροι.
+skills.error	SKILLQA_INTERNAL	Εσωτερικό σφάλμα στον έλεγχο του skill.
+skills.error	SKILLQA_OUTPUT_INVALID	Η έξοδος του ελέγχου του skill δεν είναι έγκυρη και δεν γίνεται δεκτή.
+skills.error	SKILLQA_POLICY_INVALID	Το αρχείο κανόνων της πύλης ποιότητας δεν είναι έγκυρο.
+skills.error	SKILLQA_REVIEW_INVALID	Το πιστοποιητικό ανασκόπησης δεν είναι έγκυρο.
+skills.error	SKILLQA_TIMEOUT	Ο έλεγχος του skill υπερέβη το χρονικό όριο.
+skills.error	SKILL_AMBIGUOUS_ID	Το αναγνωριστικό ταιριάζει σε πολλά skill· δώστε περισσότερα από αυτό.
+skills.error	SKILL_BAD_TRANSITION	Αυτή η ενέργεια δεν επιτρέπεται από την τρέχουσα κατάσταση.
+skills.error	SKILL_BLOCKED	Η πύλη ποιότητας απέκλεισε το skill· δεν μπορεί να ενεργοποιηθεί.
+skills.error	SKILL_CONFIRM_REQUIRED	Η ενέργεια απαιτεί ρητή επιβεβαίωση.
+skills.error	SKILL_INVALID_ARCHIVE	Το πακέτο του skill δεν είναι έγκυρο ή δεν είναι αναγνώσιμο.
+skills.error	SKILL_IO_ERROR	Η λειτουργία αρχείου απέτυχε κατά τη διαχείριση του skill.
+skills.error	SKILL_LIMIT_EXCEEDED	Το skill υπερβαίνει το επιτρεπόμενο μέγεθος ή αριθμό αρχείων.
+skills.error	SKILL_NOT_FOUND	Το skill δεν βρέθηκε.
+skills.error	SKILL_PATH_ESCAPE	Το skill θα έβγαινε από τον δικό του κατάλογο (απαγορευμένη διαδρομή ή συμβολικός σύνδεσμος).
+skills.error	SKILL_UNKNOWN_ID	Δεν υπάρχει skill με αυτό το αναγνωριστικό στο μητρώο.
+	Files	Αρχεία
+	Validated	Επικυρώθηκε
+	Reviewed	Ελέγχθηκε
+	Review queue	Ουρά ελέγχου
+	Released	Αποδεσμεύτηκε
+	Skill Manager	Διαχείριση skill
+	Import File…	Εισαγωγή αρχείου…
+	Import Folder…	Εισαγωγή φακέλου…
+	Finding	Εύρημα
+	Harness	Harness
+	Uninstall…	Απεγκατάσταση…
+	Installs	Εγκαταστάσεις
+	Scan	Σάρωση
+	Evaluate gate	Αξιολόγηση πύλης ποιότητας
+	Deactivate	Απενεργοποίηση
+	Quarantine…	Καραντίνα…
+	Activate…	Ενεργοποίηση…
+	Release…	Αποδέσμευση…
+	Release this skill from quarantine?	Να αποδεσμευτεί αυτό το skill από την καραντίνα;
+	Delete this skill and its reports? This cannot be undone.	Να διαγραφεί αυτό το skill και οι αναφορές του; Η ενέργεια δεν αναιρείται.
+	Working…	Εκτελείται…
+	No skills. Import a skill file or folder.	Δεν υπάρχουν skill. Εισαγάγετε αρχείο ή φάκελο skill.
+	The report shows the skill as it was when the report was made; evaluating the gate makes a new one.	Η αναφορά δείχνει το skill όπως ήταν όταν δημιουργήθηκε· η αξιολόγηση της πύλης δημιουργεί νέα.
+	Changes since the previous version:	Αλλαγές από την προηγούμενη έκδοση:
+	Allowed tools	Επιτρεπόμενα εργαλεία
+	Reason for quarantine:	Λόγος καραντίνας:
+	The gate did not pass. Give the reason for overriding it:	Η πύλη δεν πέρασε. Δώστε τον λόγο της παράκαμψης:
+	Activate this skill?	Να ενεργοποιηθεί αυτό το skill;
+	User folder	Φάκελος χρήστη
+	Project folder	Φάκελος έργου
+	Install for Claude Code into:	Εγκατάσταση για το Claude Code σε:
+	Skill Manager…	Διαχείριση skill…
+skills.error	INSTALL_NOT_APPROVED	Το skill δεν πέρασε την πύλη ποιότητας και δεν μπορεί να εγκατασταθεί.
+skills.error	INSTALL_TARGET_UNSUPPORTED	Αυτό το harness δεν έχει δοκιμασμένη διαδρομή εγκατάστασης· υποστηρίζεται μόνο ο φάκελος skill του Claude Code.
+skills.error	INSTALL_EXISTS	Υπάρχει ήδη εγκατεστημένο skill με αυτό το όνομα· αντικαθίσταται μόνο με ρητό αίτημα.
+skills.error	INSTALL_PATH_ESCAPE	Ο προορισμός θα έβγαινε από τον επιτρεπόμενο φάκελο skill.
+skills.error	INSTALL_HASH_MISMATCH	Το περιεχόμενο διαφέρει από την ελεγμένη κατάσταση, η ενέργεια διακόπηκε.
+skills.error	UNINSTALL_NOT_OURS	Το CFA4 δεν εγκατέστησε αυτό το skill, γι’ αυτό δεν το αφαιρεί.
+skills.error	SKILL_INSTALL_LEFT_BEHIND	Έμεινε εγκατεστημένο αντίγραφο επειδή άλλαξε ή δεν μπορεί να αφαιρεθεί. Ελέγξτε το χειροκίνητα.
+skills.error	SKILL_STILL_INSTALLED	Το skill είναι ακόμη εγκατεστημένο και δεν διαγράφεται. Πρώτα απεγκαταστήστε, απενεργοποιήστε ή βάλτε σε καραντίνα.
+skills.install	Dry run: would install the skill {name} into {target} ({count} files, {bytes} bytes). Nothing was written.	Δοκιμή: το skill {name} θα εγκαθίστατο στο {target} ({count} αρχεία, {bytes} byte). Δεν γράφτηκε τίποτα.
+skills.install	Dry run: a skill already exists at {target}; it is replaced only on explicit request.	Δοκιμή: υπάρχει ήδη skill στο {target}· αντικαθίσταται μόνο με ρητό αίτημα.
+skills.install	Install the skill {name} into {target}?	Εγκατάσταση του skill {name} στο {target};
+skills.install	Installed the skill {name} into {target}.	Το skill {name} εγκαταστάθηκε στο {target}.
+skills.install	Dry run: would remove the skill {name} from {target}. Nothing was written.	Δοκιμή: το skill {name} θα αφαιρούνταν από το {target}. Δεν γράφτηκε τίποτα.
+skills.install	Remove the skill {name} from {target}?	Αφαίρεση του skill {name} από το {target};
+skills.install	Removed the skill {name} from {target}.	Το skill {name} αφαιρέθηκε από το {target}.
+	Coverage	Κάλυψη
+	Exact name	Ακριβές όνομα
+	New executables	Νέα εκτελέσιμα
+	Origin	Προέλευση
+	Policy version	Έκδοση πολιτικής
+	Quality gate	Πύλη ποιότητας
+# CFA4-BUI-ADAPTATION-001 N2: number field menu (machine translation, not reviewed by a native speaker)
+	Edit Value	Επεξεργασία τιμής
+	Steps waiting for approval: {steps}	Βήματα που περιμένουν έγκριση: {steps}
+	Local AI Servers	Τοπικοί διακομιστές ΤΝ
+	Mark a server only if it runs its models on this computer. CFA4 cannot check this, and text you send to it goes there.	Επισημάνετε έναν διακομιστή μόνο αν εκτελεί τα μοντέλα του σε αυτόν τον υπολογιστή. Το CFA4 δεν μπορεί να το ελέγξει, και το κείμενο που του στέλνετε πηγαίνει εκεί.
+	Models: {list}	Μοντέλα: {list}
+	No local server found.	Δεν βρέθηκε τοπικός διακομιστής.
+	Only an address on this computer is accepted, for example http://127.0.0.1:11434	Γίνεται δεκτή μόνο διεύθυνση σε αυτόν τον υπολογιστή, για παράδειγμα http://127.0.0.1:11434
+	Runs on this computer	Εκτελείται σε αυτόν τον υπολογιστή
+	Search for Local Servers	Αναζήτηση τοπικών διακομιστών
+	Show Models	Εμφάνιση μοντέλων
+	The program that talks to AI servers is not installed.	Το πρόγραμμα που επικοινωνεί με διακομιστές ΤΝ δεν είναι εγκατεστημένο.
+	The request to the AI server failed.	Το αίτημα προς τον διακομιστή ΤΝ απέτυχε.
+	The server asks for a key, which is not supported yet.	Ο διακομιστής ζητά κλειδί, κάτι που δεν υποστηρίζεται ακόμη.
+	The server does not answer.	Ο διακομιστής δεν απαντά.
+	{model} (runs in a cloud)	{model} (εκτελείται στο νέφος)
+	Smoothing	Εξομάλυνση
+	Taper in (px)	Λέπτυνση στην αρχή (px)
+	Taper out (px)	Λέπτυνση στο τέλος (px)
+	Pressure curve	Καμπύλη πίεσης
+	Symmetry centre X (%)	Κέντρο συμμετρίας X (%)
+	Symmetry centre Y (%)	Κέντρο συμμετρίας Y (%)
+	Mirror left to right	Κατοπτρισμός αριστερά προς δεξιά
+	Mirror top to bottom	Κατοπτρισμός πάνω προς κάτω
+	Symmetry	Συμμετρία
+	Radial copies	Ακτινικά αντίγραφα
+	Shift+drag draws a straight line.	Το Shift+σύρσιμο σχεδιάζει ευθεία γραμμή.
+	3D View…	Προβολή 3D…
+	3D View	Προβολή 3D
+	Project camera	Κάμερα έργου
+	Time (s):	Χρόνος (s):
+	Drag to rotate, scroll to zoom.	Σύρετε για περιστροφή, κυλήστε για ζουμ.
+	No geometry to draw	Δεν υπάρχει γεωμετρία για σχεδίαση
+	Shown without animation	Εμφανίζεται χωρίς κίνηση
+	The active animation is missing	Η ενεργή κίνηση λείπει
+	Too large for the preview	Πολύ μεγάλο για την προεπισκόπηση
+# CFA4-VFX-001 E5c: particle sprite and trail (machine translation, not reviewed by a native speaker)
+	Sprite Source	Πηγή sprite
+	Trail Length (seconds)	Μήκος ίχνους (δευτερόλεπτα)
+# CFA4-BUI-ADAPTATION-001 C1: colour picker (machine translation, not reviewed by a native speaker)
+	Hue and saturation	Απόχρωση και κορεσμός
+	Before	Πριν
+	After	Μετά
+	The values are display (encoded) values.	Οι τιμές είναι τιμές προβολής (κωδικοποιημένες).
+	Hex value	Δεκαεξαδική τιμή
+	Recent colors	Πρόσφατα χρώματα
+	This file is already in the project.	Το αρχείο υπάρχει ήδη στο έργο.
+	Some scene objects refer to a removed asset.	Ορισμένα αντικείμενα της σκηνής αναφέρονται σε στοιχείο που αφαιρέθηκε.
+	Write Back Edits to Spreadsheet	Επιστροφή αλλαγών στο υπολογιστικό φύλλο
+	Write Back Edits to Spreadsheet…	Επιστροφή αλλαγών στο υπολογιστικό φύλλο…
+	Write Back Edits…	Επιστροφή αλλαγών…
+	Put the text you edited on the pages back into the credits' table, row by row	Επιστρέφει το κείμενο που άλλαξες στις σελίδες στον πίνακα των τίτλων, γραμμή προς γραμμή
+	Also write the spreadsheet file (one that is not CSV gets a new CSV beside it)	Εγγραφή και στο αρχείο του φύλλου (ένα αρχείο που δεν είναι CSV παίρνει δίπλα ένα νέο CSV)
+	Your edits on the pages would change {n} rows of the credits' table. Untick what you do not want.	Οι αλλαγές σου στις σελίδες θα άλλαζαν {n} γραμμές του πίνακα των τίτλων. Ξετίκαρε ό,τι δεν θέλεις.
+	None of your edits on the pages can be written back to the credits' table.	Καμία από τις αλλαγές σου στις σελίδες δεν μπορεί να επιστρέψει στον πίνακα των τίτλων.
+	These edited layers stay on the pages only, because their text is not one cell of the sheet: {names}	Αυτά τα επεξεργασμένα επίπεδα μένουν μόνο στις σελίδες, επειδή το κείμενό τους δεν είναι ένα κελί του φύλλου: {names}
+	Writing back…	Επιστροφή…
+	Written back: {n} rows changed.	Επιστράφηκαν: άλλαξαν {n} γραμμές.
+	Saved to {file}.	Αποθηκεύτηκε στο {file}.
+	Export Video…	Εξαγωγή βίντεο…
+	Make a video of the credits with the editor's export settings; no project is kept	Δημιουργεί βίντεο από τους τίτλους με τις ρυθμίσεις εξαγωγής του επεξεργαστή· δεν κρατιέται έργο
+	Preparing the export…	Προετοιμασία της εξαγωγής…
+	Gradient Stops	Στάσεις διαβάθμισης
+	Gradient stops	Στάσεις διαβάθμισης
+	Stop position	Θέση στάσης
+	Stop color	Χρώμα στάσης
+	Add stop	Προσθήκη στάσης
+	Remove stop	Αφαίρεση στάσης
+# CFA4-VFX-001 E9: Bilateral Blur effect (machine translation, not reviewed by a native speaker)
+	Bilateral Blur	Διμερής θόλωση
+# CFA4-VFX-001 E6b: parenting and null object (machine translation, not reviewed by a native speaker)
+	Parent to Top Clip	Γονικό το επάνω κλιπ
+	Clear Parent	Κατάργηση γονικού
+	Null Object	Κενό αντικείμενο
+	Set Parent	Ορισμός γονικού
+	New Null Object	Νέο κενό αντικείμενο
+	Open in Editor	Άνοιγμα στον επεξεργαστή
+	Place the credits in a new project in the CFA4 editor, with your edits	Τοποθετεί τους τίτλους σε νέο έργο στον επεξεργαστή CFA4, με τις αλλαγές σου
+	Opening in the editor…	Άνοιγμα στον επεξεργαστή…
+	Edit in CFA4 Credits…	Επεξεργασία στο CFA4 Τίτλοι συντελεστών…
+	Opened in CFA4 Credits: {file}	Άνοιξε στο CFA4 Τίτλοι συντελεστών: {file}
+	CFA4 Credits could not be started.	Το CFA4 Τίτλοι συντελεστών δεν ξεκίνησε.
+	Zoom to Fit	Προσαρμογή στην προβολή
+	Lock this curve against dragging	Κλείδωμα της καμπύλης από σύρσιμο
+	Hide this curve	Απόκρυψη αυτής της καμπύλης
+	Show the other open curves here	Εμφάνιση των άλλων ανοιχτών καμπυλών εδώ
+	DVD regions	Περιοχές DVD
+	Tick the regions the disc may play in; all ticked plays everywhere	Επιλέξτε τις περιοχές όπου επιτρέπεται η αναπαραγωγή του δίσκου· όλες επιλεγμένες σημαίνει παντού
+	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	Κάθε καρέ κάθε μη κρυπτογραφημένου αρχείου εικόνας αποκωδικοποιείται πλήρως, στο μέγεθος του περιγραφέα εικόνας και με τρεις συνιστώσες 12 bit (έλεγχος αναπαραγωγής, ISDCF-12)
 	Use embedded ICC color profiles in still images	Χρήση των ενσωματωμένων προφίλ χρώματος ICC στις στατικές εικόνες
 	ICC profile: {profile}	Προφίλ ICC: {profile}
 	ICC profile: damaged or unsupported, shown as sRGB	Προφίλ ICC: κατεστραμμένο ή μη υποστηριζόμενο, εμφανίζεται ως sRGB

@@ -13,10 +13,10 @@ A skill nem telepíti és nem futtatja a célkódot, nem írja át a célkönyvt
 - **A felhős Claude Code-munkamenetek** (tulajdonosi döntés, 2026-10-30): a SkillSpector ott fut, a fejlesztő gépére nem kell telepíteni. A munkakörnyezet jelenleg Ubuntu 24.04.5, x86_64.
 - Minden új felhős munkamenetben egyszer telepíteni kell (a venv nem marad meg a munkamenetek között); ehhez GitHub- és PyPI-elérés kell.
 - Python 3.12, 3.13 vagy 3.14, saját virtuális környezetben.
-- SkillSpector 2.13.2, rögzített Python-csomagverzió.
+- SkillSpector 2.13.7, rögzített commit és hash-zárolt függőségek.
 - Claude Code projekt-skill útvonala: `.claude/skills/cfa4-skill-review/SKILL.md`.
 
-A SkillSpector nem CFA4 futásidejű vagy kiadási függőség. Nincs telepítve rendszer-Pythonba, nem kerül a CFA4 .deb/tar csomagokba, és nem változtatja meg a CFA4 vagy az upstream szülőprojekt telepítéseit.
+A SkillSpector futtatókörnyezete (a venv) nincs telepítve rendszer-Pythonba, és **egyik CFA4-csomagba sem kerül bele**; nem változtatja meg a CFA4 vagy az upstream szülőprojekt telepítéseit. Ez a fejezet a fejlesztői használatot írja le. A termékben (SKILLEVALUATOR-001 FINAL 1.3, 15. fejezet) a csomagok csak a telepítőt (`install-scanner`), a hash-zárolt függőséglistákat és a licencfájlokat hordozzák; a SkillSpector a felhasználó kérésére települ (lásd „Csomagolt telepítés” alább).
 
 ## Kifejezett telepítés
 
@@ -24,13 +24,13 @@ A telepítés csak akkor történik meg, ha a fejlesztő külön elindítja a te
 
     bash scripts/dev/install-skillspector.sh
 
-A SkillSpector **nincs fent a PyPI-n**. A szkript a GitHubon közzétett v2.13.2 címke commitját (`abd82935b67f765a9541013c0866c6349251dcdf`) telepíti egy elkülönített venv-be (`pip install "skillspector @ git+https://github.com/NVIDIA/SkillSpector.git@<commit>"`); ehhez `git` kell. Ha a telepítés nem fejeződik be, a szkript csak az általa ebben a futásban létrehozott venv-et törli. Alapértelmezett helye:
+A SkillSpector **nincs fent a PyPI-n**. A szkript a GitHubon közzétett v2.13.7 címke commitját (`c323ad4c43e3c8f2de051572cc25b2711d11e648`) telepíti egy elkülönített venv-be: előbb a függőségek a `docs/development/skillevaluator/skillspector-2.13.7.lock` fájlból (`pip install --require-hashes -r`), majd maga a SkillSpector `--no-deps` mellett a rögzített commitról; ehhez `git` kell. Ha a telepítés nem fejeződik be, a szkript csak az általa ebben a futásban létrehozott venv-et törli. Alapértelmezett helye:
 
-    ${XDG_DATA_HOME:-~/.local/share}/cfa4/tools/skillspector/2.13.2/venv
+    ${XDG_DATA_HOME:-~/.local/share}/cfa4/tools/skillspector/2.13.7/venv
 
 A CFA4_SKILLSPECTOR_HOME változóval a cfa4/tools gyökérkönyvtár külön megadható. A szkript nem használ sudo-t, nem aktiválja a venv-et a shellben, nem frissít meglévő telepítést, és a célkönyvtáron kívül nem ír.
 
-A SkillSpector commitra rögzített, de a PyPI-ről telepített tranzitív Python-függőségei nem mind verzió- és hash-rögzítettek ebben az első változatban. Ezért ez fejlesztői, egyedi használatú eszköz; nem szabad a CFA4 kiadási csomagjába vagy általános CI-kapujába tenni. Telepítés után a pip check lefut, majd a CLI verziója megjelenik.
+A tranzitív függőségek hash-zároltak (76 csomag, SkillEvaluator D3.0), de ez fejlesztői, egyedi használatú eszköz marad; nem szabad a CFA4 kiadási csomagjába vagy általános CI-kapujába tenni. Telepítés után a pip check lefut, majd a CLI verziója megjelenik.
 
 ## Kézi CLI-használat
 
@@ -50,6 +50,7 @@ A jelentést egyedi, védett ideiglenes fájlba kell írni, a felülvizsgálat v
 
 ## Verdict- és hibaszabályok
 
+- **A `SAFE` ajánlás önmagában nem APPROVE.** A 2.13.7 kimenetében az `analysis_completeness` mezők (`is_complete`, `status`) döntenek: csak `is_complete: true` és lezárt forrásfelülvizsgálat adhat APPROVE-ot; a `complete_with_caveats` kifogásait külön kell mérlegelni.
 - APPROVE csak teljes statikus lefedettség és lezárt forrásfelülvizsgálat esetén adható.
 - CAUTION emberi döntést igényel; ide tartozik minden hiányos vagy nem futott szkennelés.
 - REJECT indokolt, ha a forrás rosszindulatú vagy megtévesztő, illetve megmagyarázatlan kritikus viselkedést mutat.
@@ -78,4 +79,24 @@ A `partial` státusz és a CAUTION a tervezett, biztonságos viselkedés: hiány
 
 ## Forrás és licenc
 
-A CLI a NVIDIA SkillSpector v2.13.2 kiadását rögzíti (tag commit: abd82935b67f765a9541013c0866c6349251dcdf). A CFA4-skill a projekt Skill Inspector útmutatójának magyar, CFA4-specifikus adaptációja a 54921c8c7c23008c8af2328d5ab492a904b6ece4 revízióból. Az upstream licenc Apache-2.0; a CFA4-ben található licencszöveg a LICENSE-APACHE fájlban, az átvétel nyilvántartása a docs/licensing.md fájlban van.
+A CLI a NVIDIA SkillSpector v2.13.7 kiadását rögzíti (tag commit: c323ad4c43e3c8f2de051572cc25b2711d11e648). A CFA4-skill a projekt Skill Inspector útmutatójának magyar, CFA4-specifikus adaptációja a 54921c8c7c23008c8af2328d5ab492a904b6ece4 revízióból. Az upstream licenc Apache-2.0; a CFA4-ben található licencszöveg a LICENSE-APACHE fájlban, az átvétel nyilvántartása a docs/licensing.md fájlban van.
+
+## Frissítés 2.13.2 → 2.13.7 (SkillEvaluator D3.0, 2026-12)
+
+A frissítés külön PR-ban történt (FINAL 1.2 D-Q5). Változások: hash-zárolt függőségek a telepítőben, rögzített commit `c323ad4c43e3c8f2de051572cc25b2711d11e648`, új verziót váró runner és teszt. A D0 mérése szerint (3.13 és 3.14) a 2.13.7 a `cfa4-elephant` skillre `SAFE`/`complete_with_caveats` eredményt ad, míg a 2.13.2 `CAUTION`/`partial`-t; a JSON-szerkezet eltérhet, az adapter (D3) ezért a lefedettségi mezőkre épül.
+
+**Validálva (2026-12-20, PK-0):** a telepítés és a két példa skill vizsgálata nyilvános klónból lefutott (Ubuntu 24.04, Python 3.13): a `v2.13.7` címke a rögzített commitra mutat, a `pip check` tiszta, a `scan` eredménye `complete_with_caveats` (1, illetve 0 találat), egyezik a D0 méréssel. A célgép (Ubuntu 26.04) mérései a `docs/development/deferred-physical-tests.md` soraiban várnak.
+
+## Csomagolt telepítés (PK-2, PK-3, PK-5)
+
+A CFA4-csomagokban (deb, tar.gz) a `lib/cfa4/skills/install-scanner` telepíti a SkillSpectort **a felhasználó kérésére**; a futtatókörnyezet sosem része a csomagnak.
+
+- **Online:** `install-scanner` (a rögzített commitot tölti le, a forrás SHA-256-ját ellenőrzi, `--require-hashes` mellett telepít).
+- **Offline:** előbb `install-scanner --prepare-wheelhouse DIR` egy hálózattal rendelkező gépen, majd `install-scanner --wheelhouse DIR`; a második nem használ hálózatot és nincs tartalék letöltés.
+- **Eltávolítás:** `install-scanner --remove 2.13.7` csak a telepítő által létrehozott (`.cfa4-managed` jelölésű) könyvtárat törli.
+- **Licenc:** a SkillSpector licence és értesítései, valamint a függőségleltár a `usr/share/doc/cfa4/skillspector/` alatt van (három függőség MPL-2.0: certifi, orjson, pathspec).
+- **A csomag eltávolítása** a rendszerfájlokat törli, a felhasználói adatot (registry, scanner) nem; a megőrzés a felhasználó döntése.
+- **Registry-tartalom törlése:** `skill.delete` (`confirm: true`, opcionális `reason`). Először auditsor készül (az elem hash-e és az esemény, tartalom nélkül; audit nélkül a törlés nem fut le), majd a skill teljes registry-bejegyzése (tartalom, jelentések, állapotnapló) törlődik; csak egy tartalom nélküli sírkő marad a `.deleted/tombstones.jsonl` fájlban (hash, idő, szereplő típusa, korábbi állapot). Aktív skill nem törölhető: előbb ki kell kapcsolni.
+- **Telepítés a harness-ba (P4b, terv 23. fejezet):** `skill.harness.install` / `skill.harness.uninstall` (`harness` alap: `claude-code`, `scope`: `user` = `~/.claude/skills` vagy `project` + `project_dir` = `<projekt>/.claude/skills`). Alapból szárazfutás (kiírja, mit másolna hova, nem ír); a tényleges másoláshoz `dry_run: false` **és** `confirm: true` kell. Csak olyan skill telepíthető, amelynek az utolsó kapuja PASS vagy WARN, állapota `approved`/`active`, nem karanténban van és nem felülbírálással aktivált; `NOT_TESTED`/`UNSUPPORTED` harness elutasítva. Meglévő azonos nevű skillt csak `overwrite: true` ír felül. Útvonal-ellenőrzés (nincs `..`, szimbolikus link, a név biztonságos mappanév), másolás a registry-másolat bájtjaiból, futtatási jog nélkül, másolás előtt és után hash-ellenőrzés. Minden telepítés és szárazfutás auditsor (audit nélkül nem fut), a telepítések az `installs.jsonl` naplóba kerülnek; az eltávolítás csak naplózott, változatlan telepítést töröl. A karantén, a kikapcsolás és a `review`/`blocked` eredményű kapu a sértetlen telepített másolatokat maga is eltávolítja; a módosított másolat marad, `left_behind` listában (`SKILL_INSTALL_LEFT_BEHIND`). A `skill.report` az `installs` mezőben mutatja a másolatok állapotát (`intact`, `changed`, `missing`, `replaced`); sértetlen másolat mellett a törlés `SKILL_STILL_INSTALLED` hibát ad. A harness már futó munkamenete a skillt a kontextusában tovább tarthatja.
+- **Frissítés (SM-2):** ha a registryben van azonos nevű változat, a jelentés `previous` blokkja mutatja az eltérést (fájlok, `allowed-tools`, új futtatható fájlok, új és megszűnt megállapítások). Nevenként egy változat lehet aktív: az új aktiválása kikapcsolja a régit (`deactivated` a válaszban), a régi telepített másolatai lekerülnek. Visszaállás: a régi bejegyzésen `gate`, `activate`, `harness.install`. Hibakódok: `INSTALL_NOT_APPROVED`, `INSTALL_TARGET_UNSUPPORTED`, `INSTALL_EXISTS`, `INSTALL_PATH_ESCAPE`, `INSTALL_HASH_MISMATCH`, `UNINSTALL_NOT_OURS`. A `skill.harness.install` `human_only` (R5.12, editor ADR 0017, 1. módosítás), a `skill.activate`, `skill.release` és `skill.delete` parancsokkal együtt: MCP-n, `cfa4-cli`-n, vezérlőcsatornán és AI-jobból `HUMAN_ONLY` hibát adnak, csak a GUI saját gesztus-útja futtatja őket. Amíg nincs skill-panel, az ember a `python -m cfa4_devtools.skillqa` parancssorát használja. A naplóbeli szereplőt az engine adja (`os_user` a GUI-útról, egyébként `agent`), a hívó nem. Nyelv: `skills.install` névtér (hu, es).
+- **Nyelv:** a parancscímkék és a hibaszövegek minden teljes nyelven fordítva vannak (`i18n/<nyelv>.tsv`).

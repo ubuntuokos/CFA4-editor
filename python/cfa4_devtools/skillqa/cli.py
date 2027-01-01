@@ -12,9 +12,13 @@ import sys
 from pathlib import Path
 from typing import Any
 
-from . import registry
+from . import audit, harness_install, lifecycle, registry, report
 from .errors import SKILLQA_BAD_ARGUMENTS, SKILLQA_INTERNAL, SkillQaError
+from .gate import Policy, load_policy
 from .intake import read_skill
+from .scan import run_scan
+from .harness import HARNESSES
+from .validate import DEFAULT_HARNESS, MODES, diff_findings, validate
 
 ENVELOPE_SCHEMA = "cfa4.skillqa.result/1"
 
@@ -36,10 +40,156 @@ def _build_parser() -> _Parser:
     imp.add_argument("--origin", default=None)
     imp.add_argument("--registry", default=None)
     imp.add_argument("--json", action="store_true")
+    val = verbs.add_parser("validate", add_help=False)
+    val.add_argument("target")
+    val.add_argument("--mode", choices=MODES, default="full")
+    val.add_argument("--harness", choices=HARNESSES, default=DEFAULT_HARNESS)
+    val.add_argument("--origin", default=None)
+    val.add_argument("--registry", default=None)
+    val.add_argument("--json", action="store_true")
+    scn = verbs.add_parser("scan", add_help=False)
+    scn.add_argument("target")
+    scn.add_argument("--origin", default=None)
+    scn.add_argument("--registry", default=None)
+    scn.add_argument("--record", action="store_true")
+    scn.add_argument("--json", action="store_true")
+    rev = verbs.add_parser("review", add_help=False)
+    rev.add_argument("target")
+    rev.add_argument("--reviewer", required=True)
+    rev.add_argument("--verdict", required=True)
+    rev.add_argument("--note", required=True)
+    rev.add_argument("--registry", default=None)
+    rev.add_argument("--json", action="store_true")
+    for name in ("gate", "activate", "deactivate", "quarantine", "release", "delete"):
+        sub = verbs.add_parser(name, add_help=False)
+        sub.add_argument("target")
+        sub.add_argument("--actor", choices=lifecycle.ACTORS, default="os_user")
+        sub.add_argument("--registry", default=None)
+        sub.add_argument("--policy", default=None)
+        sub.add_argument("--confirm", action="store_true")
+        sub.add_argument("--override-reason", default=None)
+        sub.add_argument("--reason", default=None)
+        sub.add_argument("--json", action="store_true")
+    for name in ("harness-install", "harness-uninstall"):
+        hin = verbs.add_parser(name, add_help=False)
+        hin.add_argument("target")
+        hin.add_argument("--actor", choices=lifecycle.ACTORS, default="os_user")
+        hin.add_argument("--registry", default=None)
+        hin.add_argument("--harness", default="claude-code")
+        hin.add_argument("--scope", default="user")
+        hin.add_argument("--project-dir", default=None)
+        hin.add_argument("--no-dry-run", action="store_true")
+        hin.add_argument("--confirm", action="store_true")
+        hin.add_argument("--overwrite", action="store_true")
+        hin.add_argument("--json", action="store_true")
+    ins = verbs.add_parser("installs", add_help=False)
+    ins.add_argument("target")
+    ins.add_argument("--registry", default=None)
+    ins.add_argument("--json", action="store_true")
+    rep = verbs.add_parser("report", add_help=False)
+    rep.add_argument("target")
+    rep.add_argument("--format", choices=("json", "md"), default="json")
+    rep.add_argument("--policy", default=None)
+    rep.add_argument("--registry", default=None)
+    rep.add_argument("--json", action="store_true")
     lst = verbs.add_parser("list", add_help=False)
+    lst.add_argument("--stale", action="store_true")
+    lst.add_argument("--policy", default=None)
     lst.add_argument("--registry", default=None)
     lst.add_argument("--json", action="store_true")
     return parser
+
+
+def _scan(args: argparse.Namespace, root: Path) -> dict[str, Any]:
+    """Run the scanner on the registry copy (read only); nothing is written to the registry here."""
+    if Path(args.target).is_dir():
+        source = read_skill(args.target)
+        directory, _ = registry.import_skill(source, root, args.origin)
+    else:
+        directory = registry.resolve_id(root, args.target)
+        source = read_skill(directory / "source")
+    if source.input_sha256 != directory.name:
+        raise SkillQaError(SKILLQA_INTERNAL, "registry copy does not match its id")
+    result = run_scan(directory / "source")
+    if getattr(args, "record", False):
+        registry.record_scan(directory, result.to_dict())
+    return _envelope(True, {"input_sha256": source.input_sha256, "scan": result.to_dict(), "registry_path": str(directory)})
+
+
+def _validate(args: argparse.Namespace, root: Path) -> dict[str, Any]:
+    if args.mode == "security":
+        return _scan(args, root)
+    if Path(args.target).is_dir():  # a path is imported first (D1), then validated from the registry copy
+        source = read_skill(args.target)
+        directory, _ = registry.import_skill(source, root, args.origin)
+        dir_name: str | None = Path(args.target).resolve().name
+    else:
+        directory = registry.resolve_id(root, args.target)
+        source = read_skill(directory / "source")
+        dir_name = None
+    result = validate(source, args.mode, dir_name=dir_name, executable=registry.executable_paths(directory), harness=args.harness)
+    if source.input_sha256 != directory.name:
+        raise SkillQaError(SKILLQA_INTERNAL, "registry copy does not match its id")
+    if args.mode == "revalidate":
+        previous = registry.last_validation(directory)
+        result["previous"] = None if previous is None else {
+            "rules_version": previous.get("rules_version"),
+            "at": previous.get("at"),
+            "diff": diff_findings(previous.get("findings", []), result["findings"]),
+        }
+    if args.mode in ("full", "revalidate"):
+        registry.record_validation(directory, result)
+    return _envelope(True, {"validation": result, "registry_path": str(directory)})
+
+
+def _lifecycle(args: argparse.Namespace, root: Path) -> dict[str, Any]:
+    directory = registry.resolve_id(root, args.target)
+    sink = audit.default_sink()  # fail closed: no audit log, no change
+    policy = load_policy(Path(args.policy) if args.policy else None)
+    verb = args.verb
+    if verb == "gate":
+        data = lifecycle.gate(directory, policy, sink, args.actor)
+    elif verb == "activate":
+        data = lifecycle.activate(directory, policy, sink, args.actor, args.confirm, args.override_reason)
+    elif verb == "deactivate":
+        data = lifecycle.deactivate(directory, sink, args.actor)
+    elif verb == "quarantine":
+        data = lifecycle.quarantine(directory, sink, args.actor, args.reason)
+    elif verb == "delete":
+        data = lifecycle.delete(root, directory, sink, args.actor, args.confirm, args.reason)
+        return _envelope(True, {**data, "input_sha256": directory.name})
+    else:
+        data = lifecycle.release(directory, sink, args.actor)
+    if verb in ("gate", "activate"):
+        data.update(_fresh_report(directory, policy))
+    return _envelope(True, {**data, "input_sha256": directory.name, "registry_path": str(directory)})
+
+
+def _fresh_report(directory: Path, policy: Policy) -> dict[str, str]:
+    """A report of the evidence this verdict or activation rests on. Without it an older report, made before the
+    scan or the review, stays the newest one and ``skill.state`` refuses the skill. The verb has already happened,
+    so a failure is named, not raised."""
+    try:
+        doc = report.build_report(directory, policy)
+        report.store_report(directory, doc)
+    except SkillQaError as exc:
+        return {"report_error": exc.code}
+    return {"report_id": str(doc["report_id"])}
+
+
+def _harness(args: argparse.Namespace, root: Path) -> dict[str, Any]:
+    directory = registry.resolve_id(root, args.target)
+    sink = audit.default_sink()  # fail closed, a dry run is audited too
+    common: dict[str, Any] = {
+        "harness": args.harness,
+        "scope": args.scope,
+        "project_dir": args.project_dir,
+        "dry_run": not args.no_dry_run,
+        "confirm": args.confirm,
+    }
+    if args.verb == "harness-install":
+        return _envelope(True, harness_install.install(directory, sink, args.actor, overwrite=args.overwrite, **common))
+    return _envelope(True, harness_install.uninstall(directory, sink, args.actor, **common))
 
 
 def run(argv: list[str]) -> dict[str, Any]:
@@ -62,7 +212,37 @@ def run(argv: list[str]) -> dict[str, Any]:
                     "registry_path": str(directory),
                 },
             )
-        return _envelope(True, {"skills": registry.list_skills(root)})
+        if args.verb == "scan":
+            return _scan(args, root)
+        if args.verb == "validate":
+            return _validate(args, root)
+        if args.verb in ("gate", "activate", "deactivate", "quarantine", "release", "delete"):
+            return _lifecycle(args, root)
+        if args.verb in ("harness-install", "harness-uninstall"):
+            return _harness(args, root)
+        if args.verb == "review":
+            directory = registry.resolve_id(root, args.target)
+            entry = registry.record_review(directory, args.reviewer, args.verdict, args.note)
+            return _envelope(True, {"review": entry, "registry_path": str(directory)})
+        if args.verb == "installs":
+            directory = registry.resolve_id(root, args.target)
+            return _envelope(True, {"installs": harness_install.install_status(directory)})
+        if args.verb == "report":
+            directory = registry.resolve_id(root, args.target)
+            doc = report.build_report(directory, load_policy(Path(args.policy) if args.policy else None))
+            path = report.store_report(directory, doc)
+            data: dict[str, Any] = {"report": doc, "report_path": str(path)}
+            if args.format == "md":
+                data["markdown"] = report.render_markdown(doc)
+            return _envelope(True, data)
+        skills = registry.list_skills(root)
+        if args.stale:
+            policy = load_policy(Path(args.policy) if args.policy else None)
+            for row in skills:
+                latest = report.latest_report(root / row["input_sha256"])
+                row["stale_reasons"] = report.stale_reasons(latest, policy)
+            skills = [row for row in skills if row["stale_reasons"]]
+        return _envelope(True, {"skills": skills})
     except SkillQaError as exc:
         return _envelope(False, code=exc.code, detail=exc.detail)
     except Exception as exc:  # last resort: a bug here is an error envelope, never a traceback

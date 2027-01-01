@@ -128,18 +128,26 @@ class Strip(QWidget):
         self._value: float = 0.0  # the dragged value, shown while the engine catches up
         self.regions: dict[str, QRectF] = {}
         self.hot_volume = hot(self, FADER_MIN_DB, FADER_MAX_DB, 0.1)
-        self.hot_volume.edited.connect(lambda v, _b: self.command.emit("mixer.setValue", {"strip": self.sid(), "lane": "volume", "value": v, "time": self.panel.now}))
+        self._wire(self.hot_volume, "volume")
         self.hot_pan = hot(self, -100.0, 100.0, 1.0, centered=True)
-        self.hot_pan.edited.connect(lambda v, _b: self.command.emit("mixer.setValue", {"strip": self.sid(), "lane": "pan", "value": v, "time": self.panel.now}))
+        self._wire(self.hot_pan, "pan")
         # the 5.1 panner's Center % and LFE
         self.hot_center = hot(self, 0.0, 100.0, 1.0, decimals=0, suffix="%")
-        self.hot_center.edited.connect(lambda v, _b: self.command.emit("mixer.setValue", {"strip": self.sid(), "lane": "pan51.center", "value": v, "time": self.panel.now}))
+        self._wire(self.hot_center, "pan51.center")
         self.hot_lfe = hot(self, FADER_MIN_DB, FADER_MAX_DB, 0.5)
-        self.hot_lfe.edited.connect(lambda v, _b: self.command.emit("mixer.setValue", {"strip": self.sid(), "lane": "pan51.lfe", "value": v, "time": self.panel.now}))
+        self._wire(self.hot_lfe, "pan51.lfe")
         # the height to the top surrounds, on a strip feeding a 7.1.2 bus (#406)
         self.hot_height = hot(self, 0.0, 100.0, 1.0, decimals=0, suffix="%")
-        self.hot_height.edited.connect(lambda v, _b: self.command.emit("mixer.setValue", {"strip": self.sid(), "lane": "pan51.height", "value": v, "time": self.panel.now}))
+        self._wire(self.hot_height, "pan51.height")
         self._puck = (0.0, 0.0)  # the dragged 5.1 puck
+        self.hot_volume.set_default(0.0)
+        self.hot_pan.set_default(0.0)
+
+    def _wire(self, spin: HotSpin, lane: str) -> None:
+        """A hot number of the strip: a drag is one undo step, Esc takes it back."""
+        spin.edited.connect(lambda v, begin, s=spin: self.command.emit(
+            "mixer.setValue", {"strip": self.sid(), "lane": lane, "value": v, "time": self.panel.now, "merge": s.merge, "begin": begin}))
+        spin.cancelled.connect(lambda key: self.command.emit("history.cancelGesture", {"key": key}))
 
     # ----- data -----
     @property

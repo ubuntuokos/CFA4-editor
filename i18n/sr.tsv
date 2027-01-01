@@ -7091,6 +7091,21 @@ export.summary	Low	низак
 	Manual setup. CFA4 runs none of these commands.	Ручно подешавање. CFA4 не покреће ниједну од ових команди.
 	Install preview (not run)	Преглед инсталације (не извршава се)
 	Undo preview (not run)	Преглед поништавања (не извршава се)
+	Ticked attributes are removed.	Означени атрибути се уклањају.
+	Three-Way Color Corrector	Тросмерни коректор боја
+	Tonal Range	Тонски опсег
+	Shadow Hue	Сенке: Нијанса
+	Shadow Balance	Сенке: Баланс
+	Shadow Level	Сенке: Ниво
+	Shadow Softness	Сенке: Мекоћа
+	Midtone Hue	Средњи тонови: Нијанса
+	Midtone Balance	Средњи тонови: Баланс
+	Midtone Level	Средњи тонови: Ниво
+	Highlight Hue	Светли тонови: Нијанса
+	Highlight Balance	Светли тонови: Баланс
+	Highlight Level	Светли тонови: Ниво
+	Highlight Softness	Светли тонови: Мекоћа
+	Maintain Audio Pitch	Задржи висину тона
 	Humanoid profile	Хуманоидни профил
 	Profile:	Профил:
 	Technical animation check, not a medical or biomechanical assessment.	Техничка провера анимације, а не медицинска или биомеханичка процена.
@@ -7283,6 +7298,12 @@ export.summary	Low	низак
 	Render Audio…	Рендеруј звук…
 	Export PDF…	Извези PDF…
 	Instrument files	Датотеке инструмената
+	Find Plugins	Пронађи додатке
+	Load Preset…	Учитај пресет…
+	Looking for plugins…	Тражење додатака…
+	No instrument plugin found.	Није пронађен ниједан додатак инструмента.
+	Choose a plugin…	Изаберите додатак…
+	Preset files	Датотеке пресета
 	PDF saved: {path}	PDF је сачуван: {path}
 	Could not write the PDF file.	PDF датотека није могла да се упише.
 	Time (s)	Време (s)
@@ -7469,6 +7490,210 @@ export.summary	Low	низак
 	There are no character voice profiles	Нема гласовних профила ликова
 	Audio and picture offset needs a person to review it	Помак звука и слике мора да оцени човек
 	Explanation	Објашњење
+
+# CFA4-THREEJS-PLAN-001 G2: scene3d command labels
+	3D Scene Snapshot	Снимак 3D сцене
+	Evaluate 3D Scene	Процењи 3D сцену
+	Set Virtual Camera	Подеси виртуелну камеру
+	Remove Virtual Camera	Уклони виртуелну камеру
+	Set 3D Light	Подеси 3D светло
+	Remove 3D Light	Уклони 3D светло
+	Set 3D Scene Node	Подеси чвор 3D сцене
+	Remove 3D Scene Node	Уклони чвор 3D сцене
+	Add 3D Animation Track	Додај 3D анимациону траку
+	Set 3D Keyframe	Подеси 3D кључни кадар
+	Remove 3D Keyframe	Уклони 3D кључни кадар
+	Set 3D Viewport State	Подеси стање 3D приказа
+	Set 3D Selection	Подеси 3D избор
+# CFA4-VFX-001 E5b: particle floor collision (machine translation, not reviewed by a native speaker)
+	Collide with Floor	Судар са подом
+	Floor Position	Положај пода
+	Bounciness	Еластичност
+	Friction	Трење
+	This camera has no permanent identifier; its device number can change.	Ова камера нема трајни идентификатор; број уређаја може да се промени.
+# CFA4-VFX-001 E9: Minimax effect (machine translation, not reviewed by a native speaker)
+	Minimax	Минимакс
+	Minimum then Maximum	Прво минимум, затим максимум
+	Maximum then Minimum	Прво максимум, затим минимум
+	Color and Alpha	Боја и алфа
+	Picture (lip sync)	Слика (синхронизација усана)
+	Lip sync is not available yet	Синхронизација усана још није доступна
+	AI service: compute capability {version}	Услуга вештачке интелигенције: рачунска способност {version}
+	Activate Skill	Активирај скил
+	Deactivate Skill	Деактивирај скил
+	Delete Skill	Избриши скил
+	Evaluate Skill Gate	Процени капију квалитета скила
+	Import Skill…	Увези скил…
+	Install Skill into Harness	Инсталирај скил у harness
+	Uninstall Skill from Harness	Уклони скил из harnessa
+	List Skills	Прикажи скилове
+	Quarantine Skill	Стави скил у карантин
+	Release Skill from Quarantine	Извади скил из карантина
+	Scan Skill for Security Issues	Скенирај скил због безбедносних проблема
+	Skill Report	Извештај о скилу
+	Skill State	Стање вештине
+	Validate Skill	Провери скил
+	Quarantined	У карантину
+skills.error	AUDIT_UNAVAILABLE	У дневник ревизије није могуће писати, па се радња не може извршити.
+skills.error	SCANNER_MISSING	Безбедносни скенер није инсталиран; провера није покренута.
+skills.error	SKILLQA_BAD_ARGUMENTS	Неисправни параметри.
+skills.error	SKILLQA_INTERNAL	Интерна грешка провере скила.
+skills.error	SKILLQA_OUTPUT_INVALID	Излаз провере скила је неисправан и не прихвата се.
+skills.error	SKILLQA_POLICY_INVALID	Датотека правила контроле квалитета је неисправна.
+skills.error	SKILLQA_REVIEW_INVALID	Потврда прегледа је неисправна.
+skills.error	SKILLQA_TIMEOUT	Провера скила је прекорачила временско ограничење.
+skills.error	SKILL_AMBIGUOUS_ID	Идентификатор одговара већем броју скилова; наведи га потпуније.
+skills.error	SKILL_BAD_TRANSITION	Ова радња није дозвољена из тренутног стања.
+skills.error	SKILL_BLOCKED	Контрола квалитета је блокирала скил; не може се активирати.
+skills.error	SKILL_CONFIRM_REQUIRED	Радња захтева изричиту потврду.
+skills.error	SKILL_INVALID_ARCHIVE	Пакет скила је неисправан или нечитљив.
+skills.error	SKILL_IO_ERROR	Радња над датотеком није успела при управљању скилом.
+skills.error	SKILL_LIMIT_EXCEEDED	Скил прекорачује дозвољену величину или број датотека.
+skills.error	SKILL_NOT_FOUND	Скил није пронађен.
+skills.error	SKILL_PATH_ESCAPE	Скил би изашао из сопственог директоријума (забрањена путања или симболичка веза).
+skills.error	SKILL_UNKNOWN_ID	У регистру нема скила са тим идентификатором.
+	Files	Датотеке
+	Validated	Проверено
+	Reviewed	Прегледано
+	Review queue	Ред за преглед
+	Released	Пуштено
+	Skill Manager	Управљач skillovima
+	Import File…	Увези датотеку…
+	Import Folder…	Увези фасциклу…
+	Finding	Налаз
+	Harness	Harness
+	Uninstall…	Деинсталирај…
+	Installs	Инсталације
+	Scan	Скенирај
+	Evaluate gate	Оцени капију квалитета
+	Deactivate	Деактивирај
+	Quarantine…	Стави у карантин…
+	Activate…	Активирај…
+	Release…	Пусти…
+	Release this skill from quarantine?	Пустити овај skill из карантина?
+	Delete this skill and its reports? This cannot be undone.	Обрисати овај skill и његове извештаје? Ово се не може опозвати.
+	Working…	Радим…
+	No skills. Import a skill file or folder.	Нема skillova. Увезите датотеку или фасциклу skilla.
+	The report shows the skill as it was when the report was made; evaluating the gate makes a new one.	Извештај приказује skill какав је био при изради извештаја; оцена капије прави нови.
+	Changes since the previous version:	Измене у односу на претходну верзију:
+	Allowed tools	Дозвољени алати
+	Reason for quarantine:	Разлог карантина:
+	The gate did not pass. Give the reason for overriding it:	Капија није прошла. Наведите разлог заобилажења:
+	Activate this skill?	Активирати овај skill?
+	User folder	Корисничка фасцикла
+	Project folder	Фасцикла пројекта
+	Install for Claude Code into:	Инсталирај за Claude Code у:
+	Skill Manager…	Управљач skillovima…
+skills.error	INSTALL_NOT_APPROVED	Скилл није прошао капију квалитета и не може се инсталирати.
+skills.error	INSTALL_TARGET_UNSUPPORTED	Овај harness нема проверену путању инсталације; подржана је само фасцикла skillova за Claude Code.
+skills.error	INSTALL_EXISTS	Скилл са тим називом већ је инсталиран; преписује се само на изричит захтев.
+skills.error	INSTALL_PATH_ESCAPE	Одредиште инсталације изашло би из дозвољене фасцикле skillova.
+skills.error	INSTALL_HASH_MISMATCH	Садржај се разликује од провереног стања, радња је заустављена.
+skills.error	UNINSTALL_NOT_OURS	CFA4 није инсталирао овај skill па га не уклања.
+skills.error	SKILL_INSTALL_LEFT_BEHIND	Остала је инсталирана копија јер је измењена или се не може уклонити. Проверите ручно.
+skills.error	SKILL_STILL_INSTALLED	Скилл је још инсталиран и не може се обрисати. Најпре га деинсталирајте, деактивирајте или ставите у карантин.
+skills.install	Dry run: would install the skill {name} into {target} ({count} files, {bytes} bytes). Nothing was written.	Проба: skill {name} би се инсталирао у {target} (датотека: {count}, бајтова: {bytes}). Ништа није уписано.
+skills.install	Dry run: a skill already exists at {target}; it is replaced only on explicit request.	Проба: у {target} већ постоји skill; замењује се само на изричит захтев.
+skills.install	Install the skill {name} into {target}?	Инсталирати skill {name} у {target}?
+skills.install	Installed the skill {name} into {target}.	Скилл {name} инсталиран у {target}.
+skills.install	Dry run: would remove the skill {name} from {target}. Nothing was written.	Проба: skill {name} би се уклонио из {target}. Ништа није уписано.
+skills.install	Remove the skill {name} from {target}?	Уклонити skill {name} из {target}?
+skills.install	Removed the skill {name} from {target}.	Скилл {name} уклоњен из {target}.
+	Coverage	Покривеност
+	Exact name	Тачан назив
+	New executables	Нове извршне датотеке
+	Origin	Порекло
+	Policy version	Верзија правила
+	Quality gate	Капија квалитета
+# CFA4-BUI-ADAPTATION-001 N2: number field menu (machine translation, not reviewed by a native speaker)
+	Edit Value	Уреди вредност
+	Steps waiting for approval: {steps}	Кораци који чекају одобрење: {steps}
+	Local AI Servers	Локални AI сервери
+	Mark a server only if it runs its models on this computer. CFA4 cannot check this, and text you send to it goes there.	Означите сервер само ако своје моделе извршава на овом рачунару. CFA4 то не може да провери, а текст који му пошаљете одлази тамо.
+	Models: {list}	Модели: {list}
+	No local server found.	Није пронађен локални сервер.
+	Only an address on this computer is accepted, for example http://127.0.0.1:11434	Прихвата се само адреса на овом рачунару, на пример http://127.0.0.1:11434
+	Runs on this computer	Ради на овом рачунару
+	Search for Local Servers	Претражи локалне сервере
+	Show Models	Прикажи моделе
+	The program that talks to AI servers is not installed.	Програм који комуницира са AI серверима није инсталиран.
+	The request to the AI server failed.	Захтев AI серверу није успео.
+	The server asks for a key, which is not supported yet.	Сервер тражи кључ, што још није подржано.
+	The server does not answer.	Сервер не одговара.
+	{model} (runs in a cloud)	{model} (ради у облаку)
+	Smoothing	Ублажавање
+	Taper in (px)	Сужавање на почетку (px)
+	Taper out (px)	Сужавање на крају (px)
+	Pressure curve	Крива притиска
+	Symmetry centre X (%)	Центар симетрије X (%)
+	Symmetry centre Y (%)	Центар симетрије Y (%)
+	Mirror left to right	Пресликај слева надесно
+	Mirror top to bottom	Пресликај одозго надоле
+	Symmetry	Симетрија
+	Radial copies	Радијалне копије
+	Shift+drag draws a straight line.	Shift+превлачење црта праву линију.
+	3D View…	3D приказ…
+	3D View	3D приказ
+	Project camera	Камера пројекта
+	Time (s):	Време (s):
+	Drag to rotate, scroll to zoom.	Превуците за ротацију, скролујте за зум.
+	No geometry to draw	Нема геометрије за цртање
+	Shown without animation	Приказано без анимације
+	The active animation is missing	Активна анимација недостаје
+	Too large for the preview	Превелико за преглед
+# CFA4-VFX-001 E5c: particle sprite and trail (machine translation, not reviewed by a native speaker)
+	Sprite Source	Извор спрајта
+	Trail Length (seconds)	Дужина трага (секунде)
+# CFA4-BUI-ADAPTATION-001 C1: colour picker (machine translation, not reviewed by a native speaker)
+	Hue and saturation	Нијанса и засићеност
+	Before	Пре
+	After	После
+	The values are display (encoded) values.	Вредности су приказне (кодиране).
+	Hex value	Хексадецимална вредност
+	Recent colors	Недавне боје
+	This file is already in the project.	Ова датотека је већ у пројекту.
+	Some scene objects refer to a removed asset.	Неки објекти сцене упућују на уклоњен ресурс.
+	Write Back Edits to Spreadsheet	Врати измене у табелу
+	Write Back Edits to Spreadsheet…	Врати измене у табелу…
+	Write Back Edits…	Врати измене…
+	Put the text you edited on the pages back into the credits' table, row by row	Враћа текст измењен на страницама у табелу одјавне шпице, ред по ред
+	Also write the spreadsheet file (one that is not CSV gets a new CSV beside it)	Упиши и у датотеку табеле (датотека која није CSV добија нови CSV поред себе)
+	Your edits on the pages would change {n} rows of the credits' table. Untick what you do not want.	Ваше измене на страницама промениле би редова табеле одјавне шпице: {n}. Уклоните ознаку са онога што не желите.
+	None of your edits on the pages can be written back to the credits' table.	Ниједна ваша измена на страницама не може да се врати у табелу одјавне шпице.
+	These edited layers stay on the pages only, because their text is not one cell of the sheet: {names}	Ови измењени слојеви остају само на страницама јер њихов текст није једна ћелија табеле: {names}
+	Writing back…	Враћање…
+	Written back: {n} rows changed.	Враћено: промењених редова: {n}.
+	Saved to {file}.	Сачувано у {file}.
+	Export Video…	Извези видео…
+	Make a video of the credits with the editor's export settings; no project is kept	Прави видео одјавне шпице са подешавањима извоза уређивача; пројекат се не чува
+	Preparing the export…	Припрема извоза…
+	Gradient Stops	Тачке прелива
+	Gradient stops	Тачке прелива
+	Stop position	Положај тачке
+	Stop color	Боја тачке
+	Add stop	Додај тачку
+	Remove stop	Уклони тачку
+# CFA4-VFX-001 E9: Bilateral Blur effect (machine translation, not reviewed by a native speaker)
+	Bilateral Blur	Билатерално замућење
+# CFA4-VFX-001 E6b: parenting and null object (machine translation, not reviewed by a native speaker)
+	Parent to Top Clip	Горњи клип као родитељ
+	Clear Parent	Уклони родитеља
+	Null Object	Празан објекат
+	Set Parent	Постави родитеља
+	New Null Object	Нови празан објекат
+	Open in Editor	Отвори у уређивачу
+	Place the credits in a new project in the CFA4 editor, with your edits	Поставља одјавну шпицу са вашим изменама у нови пројекат у уређивачу CFA4
+	Opening in the editor…	Отварање у уређивачу…
+	Edit in CFA4 Credits…	Уреди у CFA4 Шпица…
+	Opened in CFA4 Credits: {file}	Отворено у CFA4 Шпица: {file}
+	CFA4 Credits could not be started.	CFA4 Шпица није могла да се покрене.
+	Zoom to Fit	Уклопи у приказ
+	Lock this curve against dragging	Закључај криву од превлачења
+	Hide this curve	Сакриј ову криву
+	Show the other open curves here	Овде прикажи остале отворене криве
+	DVD regions	DVD региони
+	Tick the regions the disc may play in; all ticked plays everywhere	Означите регионе у којима диск сме да се репродукује; све означено значи свуда
+	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	Сваки кадар сваке нешифроване сликовне датотеке декодира се у целости, на величину дескриптора слике и са три 12-битне компоненте (провера репродукције, ISDCF-12)
 	Use embedded ICC color profiles in still images	Користи уграђене ICC профиле боја у непокретним сликама
 	ICC profile: {profile}	ICC профил: {profile}
 	ICC profile: damaged or unsupported, shown as sRGB	ICC профил: оштећен или неподржан, приказује се као sRGB

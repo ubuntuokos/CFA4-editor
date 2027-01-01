@@ -1,0 +1,9 @@
+{
+  "schema": "cfa4-assurance-profile-v1",
+  "id": "security",
+  "title": "Biztonság, licenc és függőség audit",
+  "groups": [
+    "SEC",
+    "LIC"
+  ]
+}

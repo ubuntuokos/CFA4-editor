@@ -17,7 +17,7 @@ original authorship of the inherited code.
 | Installed command tool | `cfa4-cli` (temporarily built from `cfa4-cli`) |
 | Original project format | `.fcproj`, `application/x-cfa4` retained for backward compatibility |
 | Platforms | **Linux only** |
-| Frontend | PySide6/Qt6 in development; inherited egui still exists and is not rebranded internally |
+| Frontend | PySide6/Qt6 GUI; the inherited egui editor was removed on 2026-12-24 |
 | Native source / engine | Rust/Cargo, original crate names retained for compatibility |
 | Upstream credits | MIT/Apache-2.0/NOTICE and per-asset attribution retained |
 
@@ -66,7 +66,7 @@ not a forced dependency of the default Rust build.
 - [x] Block experimental packaging by default.
 - [x] Keep the existing `.fcproj` project file type while migrating.
 - [ ] Complete `cargo xtask ci` and independent CLI smoke tests on the F1 branch.
-- [x] Replace inherited upstream naming/icons embedded in Rust runtime and egui.
+- [x] Replace inherited upstream naming/icons embedded in the Rust runtime and the former egui frontend.
 - [ ] Provide actual Qt6 video editing GUI, not only a smoke shell.
 - [ ] Validate installer and package metadata on supported Linux distributions.
 - [ ] Review legal rights and attribution for all inherited runtime assets.
@@ -138,3 +138,9 @@ move without touching the AI job crates. Its `SOURCE_MANIFEST.json` also carries
 every copied file; the F1-02 audit verifies both the Git blob IDs and the SHA-256 list.
 `cfa4-time` and `cfa4-geom` stay the editor's own crates. `crates/engine/src/spatial.rs` turns the
 project's object tracks into this contract and back.
+
+## F1-02/5: cfa4-pmem local source (CFA4-AGENTIC-INTELLIGENCE-001 E2)
+
+The same script copies the project memory core `cfa4-pmem` from its own pinned CFA4-AI_modules
+commit. `cfa4-store` uses it for the `pmem` schema; the schema SQL and `PmemStore` in
+`crates/store` follow the AI_modules `cfa4-store`, which owns the migration.

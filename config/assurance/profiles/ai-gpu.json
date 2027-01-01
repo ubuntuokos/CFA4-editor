@@ -1,0 +1,12 @@
+{
+  "schema": "cfa4-assurance-profile-v1",
+  "id": "ai-gpu",
+  "title": "AI, GPU és média audit",
+  "groups": [
+    "MEDIA",
+    "AI",
+    "MODEL",
+    "GPU",
+    "PERF"
+  ]
+}

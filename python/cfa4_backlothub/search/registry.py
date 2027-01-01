@@ -239,3 +239,22 @@ register_type(
         retired_sql="x.archived_at",
     )
 )
+
+# Resource Planning (step 15, G2-15): the team. A resource is found as its person (the "person" type); a team belongs to a production or
+# to the organisation, and in M1 it is visible like the organisations (its name and code carry no personal data).
+register_type(
+    SearchType(
+        name="team",
+        from_sql="backlot.team x",
+        production_sql=None,
+        title_sql="x.name",
+        code_sql="x.code",
+        status_sql=None,
+        path_sql=None,
+        snippet_sql=None,
+        text_columns=("x.code", "x.name"),
+        default_order="x.name",
+        fields=(Field("code", "x.code", "text"), Field("name", "x.name", "text"), Field("kind", "x.kind", "enum")),
+        scope_sql="(x.production_id IS NULL OR x.production_id = :production_id)",
+    )
+)

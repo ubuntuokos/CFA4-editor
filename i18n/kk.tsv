@@ -7093,6 +7093,21 @@ export.summary	Low	төмен
 	Manual setup. CFA4 runs none of these commands.	Қолмен орнату. CFA4 бұл пәрмендердің ешқайсысын орындамайды.
 	Install preview (not run)	Орнатуды алдын ала қарау (орындалмайды)
 	Undo preview (not run)	Болдырмауды алдын ала қарау (орындалмайды)
+	Ticked attributes are removed.	Белгіленген атрибуттар жойылады.
+	Three-Way Color Corrector	Үш бағытты түс түзеткіш
+	Tonal Range	Тондық ауқым
+	Shadow Hue	Көлеңкелер: Реңк
+	Shadow Balance	Көлеңкелер: Баланс
+	Shadow Level	Көлеңкелер: Деңгей
+	Shadow Softness	Көлеңкелер: Жұмсақтық
+	Midtone Hue	Орта реңктер: Реңк
+	Midtone Balance	Орта реңктер: Баланс
+	Midtone Level	Орта реңктер: Деңгей
+	Highlight Hue	Ашық аймақтар: Реңк
+	Highlight Balance	Ашық аймақтар: Баланс
+	Highlight Level	Ашық аймақтар: Деңгей
+	Highlight Softness	Ашық аймақтар: Жұмсақтық
+	Maintain Audio Pitch	Дыбыс биіктігін сақтау
 	Humanoid profile	Гуманоид профилі
 	Profile:	Профиль:
 	Technical animation check, not a medical or biomechanical assessment.	Бұл анимацияны техникалық тексеру, медициналық немесе биомеханикалық бағалау емес.
@@ -7285,6 +7300,12 @@ export.summary	Low	төмен
 	Render Audio…	Аудионы рендерлеу…
 	Export PDF…	PDF экспорттау…
 	Instrument files	Аспап файлдары
+	Find Plugins	Плагиндерді іздеу
+	Load Preset…	Пресетті жүктеу…
+	Looking for plugins…	Плагиндер ізделуде…
+	No instrument plugin found.	Аспап плагині табылмады.
+	Choose a plugin…	Плагинді таңдаңыз…
+	Preset files	Пресет файлдары
 	PDF saved: {path}	PDF сақталды: {path}
 	Could not write the PDF file.	PDF файлын жазу мүмкін болмады.
 	Time (s)	Уақыт (с)
@@ -7471,6 +7492,210 @@ export.summary	Low	төмен
 	There are no character voice profiles	Кейіпкерлердің дауыс профильдері жоқ
 	Audio and picture offset needs a person to review it	Дыбыс пен бейне ығысуын адам тексеруі керек
 	Explanation	Түсініктеме
+
+# CFA4-THREEJS-PLAN-001 G2: scene3d command labels
+	3D Scene Snapshot	3D сахна лездік суреті
+	Evaluate 3D Scene	3D сахнаны есептеу
+	Set Virtual Camera	Виртуалды камераны орнату
+	Remove Virtual Camera	Виртуалды камераны жою
+	Set 3D Light	3D жарықты орнату
+	Remove 3D Light	3D жарықты жою
+	Set 3D Scene Node	3D сахна түйінін орнату
+	Remove 3D Scene Node	3D сахна түйінін жою
+	Add 3D Animation Track	3D анимация жолын қосу
+	Set 3D Keyframe	3D негізгі кадрды орнату
+	Remove 3D Keyframe	3D негізгі кадрды жою
+	Set 3D Viewport State	3D көрініс күйін орнату
+	Set 3D Selection	3D таңдауды орнату
+# CFA4-VFX-001 E5b: particle floor collision (machine translation, not reviewed by a native speaker)
+	Collide with Floor	Еденмен соқтығысу
+	Floor Position	Еденнің орны
+	Bounciness	Серпімділік
+	Friction	Үйкеліс
+	This camera has no permanent identifier; its device number can change.	Бұл камераның тұрақты идентификаторы жоқ; құрылғы нөмірі өзгеруі мүмкін.
+# CFA4-VFX-001 E9: Minimax effect (machine translation, not reviewed by a native speaker)
+	Minimax	Минимакс
+	Minimum then Maximum	Алдымен минимум, сосын максимум
+	Maximum then Minimum	Алдымен максимум, сосын минимум
+	Color and Alpha	Түс және альфа
+	Picture (lip sync)	Бейне (ерін синхроны)
+	Lip sync is not available yet	Ерін синхрондау әзірге қолжетімсіз
+	AI service: compute capability {version}	ЖИ қызметі: есептеу мүмкіндігі {version}
+	Activate Skill	Skill-ді белсендіру
+	Deactivate Skill	Skill-ді өшіру
+	Delete Skill	Skill-ді жою
+	Evaluate Skill Gate	Skill сапа қақпасын бағалау
+	Import Skill…	Skill импорттау…
+	Install Skill into Harness	Skill-ді harness-ке орнату
+	Uninstall Skill from Harness	Skill-ді harness-тен жою
+	List Skills	Skill тізімі
+	Quarantine Skill	Skill-ді карантинге қою
+	Release Skill from Quarantine	Skill-ді карантиннен шығару
+	Scan Skill for Security Issues	Skill қауіпсіздігін сканерлеу
+	Skill Report	Skill есебі
+	Skill State	Дағды күйі
+	Validate Skill	Skill тексеру
+	Quarantined	Карантинде
+skills.error	AUDIT_UNAVAILABLE	Аудит журналына жазу мүмкін емес, сондықтан әрекетті орындау мүмкін емес.
+skills.error	SCANNER_MISSING	Қауіпсіздік сканері орнатылмаған; сканерлеу орындалмады.
+skills.error	SKILLQA_BAD_ARGUMENTS	Жарамсыз параметрлер.
+skills.error	SKILLQA_INTERNAL	Скилді тексерудегі ішкі қате.
+skills.error	SKILLQA_OUTPUT_INVALID	Скилді тексеру нәтижесі жарамсыз және қабылданбайды.
+skills.error	SKILLQA_POLICY_INVALID	Сапа қақпасының ереже файлы жарамсыз.
+skills.error	SKILLQA_REVIEW_INVALID	Қарау сертификаты жарамсыз.
+skills.error	SKILLQA_TIMEOUT	Скилді тексеру уақыт шегінен асты.
+skills.error	SKILL_AMBIGUOUS_ID	Идентификатор бірнеше скилге сәйкес келеді; көбірек көрсетіңіз.
+skills.error	SKILL_BAD_TRANSITION	Бұл әрекетке ағымдағы күйден рұқсат етілмейді.
+skills.error	SKILL_BLOCKED	Сапа қақпасы скилді бұғаттады; оны белсендіруге болмайды.
+skills.error	SKILL_CONFIRM_REQUIRED	Әрекетке нақты растау қажет.
+skills.error	SKILL_INVALID_ARCHIVE	Скил пакеті жарамсыз немесе оқылмайды.
+skills.error	SKILL_IO_ERROR	Скилді басқару кезінде файл операциясы сәтсіз аяқталды.
+skills.error	SKILL_LIMIT_EXCEEDED	Скил рұқсат етілген өлшемнен немесе файл санынан асады.
+skills.error	SKILL_NOT_FOUND	Скил табылмады.
+skills.error	SKILL_PATH_ESCAPE	Скил өз каталогынан шығып кетер еді (тыйым салынған жол немесе символдық сілтеме).
+skills.error	SKILL_UNKNOWN_ID	Тізілімде мұндай идентификаторы бар скил жоқ.
+	Files	Файлдар
+	Validated	Тексерілді
+	Reviewed	Қарап шығылды
+	Review queue	Қарау кезегі
+	Released	Босатылды
+	Skill Manager	Скилл менеджері
+	Import File…	Файлды импорттау…
+	Import Folder…	Қалтаны импорттау…
+	Finding	Табылған мәселе
+	Harness	Harness
+	Uninstall…	Жою (орнатуды)…
+	Installs	Орнатулар
+	Scan	Сканерлеу
+	Evaluate gate	Сапа шлюзін бағалау
+	Deactivate	Өшіру
+	Quarantine…	Карантинге қою…
+	Activate…	Белсендіру…
+	Release…	Босату…
+	Release this skill from quarantine?	Бұл скиллді карантиннен босату керек пе?
+	Delete this skill and its reports? This cannot be undone.	Бұл скилл мен оның есептерін жою керек пе? Бұл әрекетті қайтару мүмкін емес.
+	Working…	Орындалуда…
+	No skills. Import a skill file or folder.	Скиллдер жоқ. Скилл файлын немесе қалтасын импорттаңыз.
+	The report shows the skill as it was when the report was made; evaluating the gate makes a new one.	Есеп скиллдің есеп жасалған кездегі күйін көрсетеді; шлюзді бағалау жаңасын жасайды.
+	Changes since the previous version:	Алдыңғы нұсқадан өзгерістер:
+	Allowed tools	Рұқсат етілген құралдар
+	Reason for quarantine:	Карантин себебі:
+	The gate did not pass. Give the reason for overriding it:	Шлюзден өтпеді. Елемеу себебін жазыңыз:
+	Activate this skill?	Бұл скиллді белсендіру керек пе?
+	User folder	Пайдаланушы қалтасы
+	Project folder	Жоба қалтасы
+	Install for Claude Code into:	Claude Code үшін мында орнату:
+	Skill Manager…	Скилл менеджері…
+skills.error	INSTALL_NOT_APPROVED	Скилл сапа шлюзінен өтпеді, сондықтан орнатылмайды.
+skills.error	INSTALL_TARGET_UNSUPPORTED	Бұл harness үшін тексерілген орнату жолы жоқ; тек Claude Code скилл қалтасына қолдау бар.
+skills.error	INSTALL_EXISTS	Осы атаумен скилл орнатылып қойған; тек анық сұралса ғана қайта жазылады.
+skills.error	INSTALL_PATH_ESCAPE	Орнату орны рұқсат етілген скилл қалтасынан шығып кетер еді.
+skills.error	INSTALL_HASH_MISMATCH	Мазмұны тексерілген күйден өзгеше, әрекет тоқтатылды.
+skills.error	UNINSTALL_NOT_OURS	Бұл скиллді CFA4 орнатпаған, сондықтан жойылмайды.
+skills.error	SKILL_INSTALL_LEFT_BEHIND	Орнатылған көшірме қалды, себебі ол өзгертілген немесе жойылмайды. Қолмен тексеріңіз.
+skills.error	SKILL_STILL_INSTALLED	Скилл әлі орнатулы, оны жою мүмкін емес. Алдымен орнатуды жойыңыз, өшіріңіз немесе карантинге қойыңыз.
+skills.install	Dry run: would install the skill {name} into {target} ({count} files, {bytes} bytes). Nothing was written.	Сынақ: {name} скиллі {target} орнына орнатылар еді ({count} файл, {bytes} байт). Ештеңе жазылмады.
+skills.install	Dry run: a skill already exists at {target}; it is replaced only on explicit request.	Сынақ: {target} орнында скилл бар; тек анық сұралса ғана ауыстырылады.
+skills.install	Install the skill {name} into {target}?	{name} скиллін {target} орнына орнату керек пе?
+skills.install	Installed the skill {name} into {target}.	{name} скиллі {target} орнына орнатылды.
+skills.install	Dry run: would remove the skill {name} from {target}. Nothing was written.	Сынақ: {name} скиллі {target} орнынан жойылар еді. Ештеңе жазылмады.
+skills.install	Remove the skill {name} from {target}?	{name} скиллін {target} орнынан жою керек пе?
+skills.install	Removed the skill {name} from {target}.	{name} скиллі {target} орнынан жойылды.
+	Coverage	Қамту
+	Exact name	Дәл атауы
+	New executables	Жаңа орындалатын файлдар
+	Origin	Шығу тегі
+	Policy version	Саясат нұсқасы
+	Quality gate	Сапа шлюзі
+# CFA4-BUI-ADAPTATION-001 N2: number field menu (machine translation, not reviewed by a native speaker)
+	Edit Value	Мәнді өңдеу
+	Steps waiting for approval: {steps}	Мақұлдауды күтіп тұрған қадамдар: {steps}
+	Local AI Servers	Жергілікті ЖИ серверлері
+	Mark a server only if it runs its models on this computer. CFA4 cannot check this, and text you send to it goes there.	Серверді модельдерін осы компьютерде іске қосса ғана белгілеңіз. CFA4 мұны тексере алмайды, ал оған жіберген мәтін сонда барады.
+	Models: {list}	Модельдер: {list}
+	No local server found.	Жергілікті сервер табылмады.
+	Only an address on this computer is accepted, for example http://127.0.0.1:11434	Тек осы компьютердегі мекенжай қабылданады, мысалы http://127.0.0.1:11434
+	Runs on this computer	Осы компьютерде жұмыс істейді
+	Search for Local Servers	Жергілікті серверлерді іздеу
+	Show Models	Модельдерді көрсету
+	The program that talks to AI servers is not installed.	ЖИ серверлерімен байланысатын бағдарлама орнатылмаған.
+	The request to the AI server failed.	ЖИ серверіне сұрау сәтсіз аяқталды.
+	The server asks for a key, which is not supported yet.	Сервер кілт сұрайды, бұған әзірге қолдау жоқ.
+	The server does not answer.	Сервер жауап бермейді.
+	{model} (runs in a cloud)	{model} (бұлтта жұмыс істейді)
+	Smoothing	Тегістеу
+	Taper in (px)	Басында жіңішкерту (px)
+	Taper out (px)	Соңында жіңішкерту (px)
+	Pressure curve	Қысым қисығы
+	Symmetry centre X (%)	Симметрия орталығы X (%)
+	Symmetry centre Y (%)	Симметрия орталығы Y (%)
+	Mirror left to right	Солдан оңға айналау
+	Mirror top to bottom	Жоғарыдан төменге айналау
+	Symmetry	Симметрия
+	Radial copies	Радиалды көшірмелер
+	Shift+drag draws a straight line.	Shift+сүйреу түзу сызық сызады.
+	3D View…	3D көрінісі…
+	3D View	3D көрінісі
+	Project camera	Жоба камерасы
+	Time (s):	Уақыт (с):
+	Drag to rotate, scroll to zoom.	Бұру үшін сүйреңіз, масштабтау үшін айналдырыңыз.
+	No geometry to draw	Сызатын геометрия жоқ
+	Shown without animation	Анимациясыз көрсетілген
+	The active animation is missing	Белсенді анимация жоқ
+	Too large for the preview	Алдын ала қарау үшін тым үлкен
+# CFA4-VFX-001 E5c: particle sprite and trail (machine translation, not reviewed by a native speaker)
+	Sprite Source	Спрайт көзі
+	Trail Length (seconds)	Із ұзындығы (секунд)
+# CFA4-BUI-ADAPTATION-001 C1: colour picker (machine translation, not reviewed by a native speaker)
+	Hue and saturation	Реңк пен қанықтық
+	Before	Дейін
+	After	Кейін
+	The values are display (encoded) values.	Мәндер — көрсету (кодталған) мәндері.
+	Hex value	Он алтылық мән
+	Recent colors	Соңғы түстер
+	This file is already in the project.	Бұл файл жобада бар.
+	Some scene objects refer to a removed asset.	Кейбір сахна нысандары жойылған ресурсқа сілтейді.
+	Write Back Edits to Spreadsheet	Өзгерістерді кестеге қайта жазу
+	Write Back Edits to Spreadsheet…	Өзгерістерді кестеге қайта жазу…
+	Write Back Edits…	Өзгерістерді қайта жазу…
+	Put the text you edited on the pages back into the credits' table, row by row	Беттерде өңделген мәтінді титрлер кестесіне жол-жолымен қайтарады
+	Also write the spreadsheet file (one that is not CSV gets a new CSV beside it)	Кесте файлына да жазу (CSV емес файлдың жанында жаңа CSV жасалады)
+	Your edits on the pages would change {n} rows of the credits' table. Untick what you do not want.	Беттердегі өзгерістеріңіз титрлер кестесінің {n} жолын өзгертеді. Қаламайтыныңыздан белгіні алыңыз.
+	None of your edits on the pages can be written back to the credits' table.	Беттердегі өзгерістеріңіздің ешқайсысын титрлер кестесіне қайта жазу мүмкін емес.
+	These edited layers stay on the pages only, because their text is not one cell of the sheet: {names}	Бұл өңделген қабаттар тек беттерде қалады, себебі олардың мәтіні кестенің бір ұяшығы емес: {names}
+	Writing back…	Қайта жазылуда…
+	Written back: {n} rows changed.	Қайта жазылды: {n} жол өзгерді.
+	Saved to {file}.	{file} ішіне сақталды.
+	Export Video…	Бейнені экспорттау…
+	Make a video of the credits with the editor's export settings; no project is kept	Редактордың экспорт баптауларымен титрлердің бейнесін жасайды; жоба сақталмайды
+	Preparing the export…	Экспорт дайындалуда…
+	Gradient Stops	Градиент нүктелері
+	Gradient stops	Градиент нүктелері
+	Stop position	Нүктенің орны
+	Stop color	Нүктенің түсі
+	Add stop	Нүкте қосу
+	Remove stop	Нүктені жою
+# CFA4-VFX-001 E9: Bilateral Blur effect (machine translation, not reviewed by a native speaker)
+	Bilateral Blur	Билатералды бұлдырату
+# CFA4-VFX-001 E6b: parenting and null object (machine translation, not reviewed by a native speaker)
+	Parent to Top Clip	Жоғарғы клипті ата-ана ету
+	Clear Parent	Ата-ананы алып тастау
+	Null Object	Бос нысан
+	Set Parent	Ата-ананы орнату
+	New Null Object	Жаңа бос нысан
+	Open in Editor	Редакторда ашу
+	Place the credits in a new project in the CFA4 editor, with your edits	Титрлерді өзгерістеріңізбен бірге CFA4 редакторындағы жаңа жобаға орналастырады
+	Opening in the editor…	Редакторда ашылуда…
+	Edit in CFA4 Credits…	CFA4 Титрлерде өңдеу…
+	Opened in CFA4 Credits: {file}	CFA4 Титрлерде ашылды: {file}
+	CFA4 Credits could not be started.	CFA4 Титрлерді іске қосу мүмкін болмады.
+	Zoom to Fit	Көрініске сыйғызу
+	Lock this curve against dragging	Қисықты сүйреуден құлыптау
+	Hide this curve	Бұл қисықты жасыру
+	Show the other open curves here	Басқа ашық қисықтарды осында көрсету
+	DVD regions	DVD аймақтары
+	Tick the regions the disc may play in; all ticked plays everywhere	Диск ойнатылатын аймақтарды белгілеңіз; барлығы белгіленсе, барлық жерде ойнатылады
+	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	Шифрланбаған әр кескін файлының әр кадры кескін дескрипторының өлшемімен және үш 12 биттік құраушымен толық декодталады (ойнатуды тексеру, ISDCF-12)
 	Use embedded ICC color profiles in still images	Қозғалмайтын суреттердегі кірістірілген ICC түс профильдерін пайдалану
 	ICC profile: {profile}	ICC профилі: {profile}
 	ICC profile: damaged or unsupported, shown as sRGB	ICC профилі: бүлінген немесе қолдау көрсетілмейді, sRGB ретінде көрсетіледі

@@ -7100,6 +7100,21 @@
 	Manual setup. CFA4 runs none of these commands.	手動設定です。CFA4 はこれらのコマンドを一切実行しません。
 	Install preview (not run)	インストールのプレビュー（実行されません）
 	Undo preview (not run)	元に戻す手順のプレビュー（実行されません）
+	Ticked attributes are removed.	チェックした属性は削除されます。
+	Three-Way Color Corrector	3ウェイカラー補正
+	Tonal Range	階調範囲
+	Shadow Hue	シャドウ：色相
+	Shadow Balance	シャドウ：バランス
+	Shadow Level	シャドウ：レベル
+	Shadow Softness	シャドウ：柔らかさ
+	Midtone Hue	中間調：色相
+	Midtone Balance	中間調：バランス
+	Midtone Level	中間調：レベル
+	Highlight Hue	ハイライト：色相
+	Highlight Balance	ハイライト：バランス
+	Highlight Level	ハイライト：レベル
+	Highlight Softness	ハイライト：柔らかさ
+	Maintain Audio Pitch	オーディオのピッチを維持
 	Humanoid profile	ヒューマノイド プロファイル
 	Profile:	プロファイル:
 	Technical animation check, not a medical or biomechanical assessment.	アニメーションの技術的な検査であり、医学的・生体力学的な評価ではありません。
@@ -7292,6 +7307,12 @@
 	Render Audio…	オーディオを書き出し…
 	Export PDF…	PDF を書き出し…
 	Instrument files	音源ファイル
+	Find Plugins	プラグインを検索
+	Load Preset…	プリセットを読み込む…
+	Looking for plugins…	プラグインを検索中…
+	No instrument plugin found.	楽器プラグインが見つかりません。
+	Choose a plugin…	プラグインを選択…
+	Preset files	プリセットファイル
 	PDF saved: {path}	PDF を保存しました: {path}
 	Could not write the PDF file.	PDF ファイルを書き込めませんでした。
 	Time (s)	時間（秒）
@@ -7478,6 +7499,210 @@
 	There are no character voice profiles	登場人物の声のプロファイルがありません
 	Audio and picture offset needs a person to review it	音声と映像のずれは人が確認する必要があります
 	Explanation	説明
+
+# CFA4-THREEJS-PLAN-001 G2: scene3d command labels
+	3D Scene Snapshot	3Dシーンのスナップショット
+	Evaluate 3D Scene	3Dシーンを評価
+	Set Virtual Camera	仮想カメラを設定
+	Remove Virtual Camera	仮想カメラを削除
+	Set 3D Light	3Dライトを設定
+	Remove 3D Light	3Dライトを削除
+	Set 3D Scene Node	3Dシーンノードを設定
+	Remove 3D Scene Node	3Dシーンノードを削除
+	Add 3D Animation Track	3Dアニメーショントラックを追加
+	Set 3D Keyframe	3Dキーフレームを設定
+	Remove 3D Keyframe	3Dキーフレームを削除
+	Set 3D Viewport State	3Dビューポート状態を設定
+	Set 3D Selection	3D選択を設定
+# CFA4-VFX-001 E5b: particle floor collision (machine translation, not reviewed by a native speaker)
+	Collide with Floor	床と衝突
+	Floor Position	床の位置
+	Bounciness	弾性
+	Friction	摩擦
+	This camera has no permanent identifier; its device number can change.	このカメラには固定の識別子がありません。デバイス番号は変わることがあります。
+# CFA4-VFX-001 E9: Minimax effect (machine translation, not reviewed by a native speaker)
+	Minimax	ミニマックス
+	Minimum then Maximum	最小値の後に最大値
+	Maximum then Minimum	最大値の後に最小値
+	Color and Alpha	カラーとアルファ
+	Picture (lip sync)	映像（リップシンク）
+	Lip sync is not available yet	リップシンクはまだ利用できません
+	AI service: compute capability {version}	AIサービス: 演算性能レベル {version}
+	Activate Skill	スキルを有効化
+	Deactivate Skill	スキルを無効化
+	Delete Skill	スキルを削除
+	Evaluate Skill Gate	スキルの品質ゲートを評価
+	Import Skill…	スキルをインポート…
+	Install Skill into Harness	スキルをハーネスにインストール
+	Uninstall Skill from Harness	スキルをハーネスから削除
+	List Skills	スキルを一覧表示
+	Quarantine Skill	スキルを隔離
+	Release Skill from Quarantine	スキルの隔離を解除
+	Scan Skill for Security Issues	スキルのセキュリティ問題をスキャン
+	Skill Report	スキルレポート
+	Skill State	スキルの状態
+	Validate Skill	スキルを検証
+	Quarantined	隔離中
+skills.error	AUDIT_UNAVAILABLE	監査ログに書き込めないため、操作を実行できません。
+skills.error	SCANNER_MISSING	セキュリティスキャナーがインストールされていません。スキャンは実行されませんでした。
+skills.error	SKILLQA_BAD_ARGUMENTS	パラメーターが無効です。
+skills.error	SKILLQA_INTERNAL	スキル検査で内部エラーが発生しました。
+skills.error	SKILLQA_OUTPUT_INVALID	スキル検査の出力が無効なため、受け付けられません。
+skills.error	SKILLQA_POLICY_INVALID	品質ゲートのルールファイルが無効です。
+skills.error	SKILLQA_REVIEW_INVALID	レビュー証明書が無効です。
+skills.error	SKILLQA_TIMEOUT	スキル検査がタイムアウトしました。
+skills.error	SKILL_AMBIGUOUS_ID	この ID は複数のスキルに一致します。より詳しく指定してください。
+skills.error	SKILL_BAD_TRANSITION	現在の状態ではこの操作は許可されていません。
+skills.error	SKILL_BLOCKED	品質ゲートがスキルをブロックしました。有効化できません。
+skills.error	SKILL_CONFIRM_REQUIRED	この操作には明示的な確認が必要です。
+skills.error	SKILL_INVALID_ARCHIVE	スキルパッケージが無効、または読み取れません。
+skills.error	SKILL_IO_ERROR	スキルの管理中にファイル操作が失敗しました。
+skills.error	SKILL_LIMIT_EXCEEDED	スキルが許可されたサイズまたはファイル数の上限を超えています。
+skills.error	SKILL_NOT_FOUND	スキルが見つかりません。
+skills.error	SKILL_PATH_ESCAPE	スキルが自身のディレクトリの外に出ようとしています（禁止されたパスまたはシンボリックリンク）。
+skills.error	SKILL_UNKNOWN_ID	この ID のスキルはレジストリにありません。
+	Files	ファイル
+	Validated	検証済み
+	Reviewed	レビュー済み
+	Review queue	レビュー待ち
+	Released	解放済み
+	Skill Manager	スキルマネージャー
+	Import File…	ファイルをインポート…
+	Import Folder…	フォルダーをインポート…
+	Finding	検出項目
+	Harness	ハーネス
+	Uninstall…	アンインストール…
+	Installs	インストール先
+	Scan	スキャン
+	Evaluate gate	品質ゲートを評価
+	Deactivate	無効化
+	Quarantine…	隔離…
+	Activate…	有効化…
+	Release…	解放…
+	Release this skill from quarantine?	このスキルを隔離から解放しますか？
+	Delete this skill and its reports? This cannot be undone.	このスキルとレポートを削除しますか？元に戻せません。
+	Working…	処理中…
+	No skills. Import a skill file or folder.	スキルがありません。スキルのファイルかフォルダーをインポートしてください。
+	The report shows the skill as it was when the report was made; evaluating the gate makes a new one.	レポートは作成時点のスキルを示します。ゲートを評価すると新しいレポートが作られます。
+	Changes since the previous version:	前のバージョンからの変更点:
+	Allowed tools	許可されたツール
+	Reason for quarantine:	隔離の理由:
+	The gate did not pass. Give the reason for overriding it:	ゲートに合格していません。上書きする理由を入力してください:
+	Activate this skill?	このスキルを有効化しますか？
+	User folder	ユーザーフォルダー
+	Project folder	プロジェクトフォルダー
+	Install for Claude Code into:	Claude Code 用のインストール先:
+	Skill Manager…	スキルマネージャー…
+skills.error	INSTALL_NOT_APPROVED	スキルは品質ゲートに合格していないため、インストールできません。
+skills.error	INSTALL_TARGET_UNSUPPORTED	このハーネスには検証済みのインストール先がありません。対応しているのは Claude Code のスキルフォルダーのみです。
+skills.error	INSTALL_EXISTS	同じ名前のスキルが既にインストールされています。明示的に指定した場合のみ上書きします。
+skills.error	INSTALL_PATH_ESCAPE	インストール先が許可されたスキルフォルダーの外になります。
+skills.error	INSTALL_HASH_MISMATCH	内容が検証時の状態と異なるため、操作を中止しました。
+skills.error	UNINSTALL_NOT_OURS	このスキルは CFA4 がインストールしたものではないため、削除しません。
+skills.error	SKILL_INSTALL_LEFT_BEHIND	変更されたか削除できないため、インストール済みのコピーが残っています。手動で確認してください。
+skills.error	SKILL_STILL_INSTALLED	スキルはまだインストールされているため削除できません。先にアンインストール、無効化、または隔離してください。
+skills.install	Dry run: would install the skill {name} into {target} ({count} files, {bytes} bytes). Nothing was written.	試行: スキル {name} を {target} にインストールします（{count} ファイル、{bytes} バイト）。何も書き込んでいません。
+skills.install	Dry run: a skill already exists at {target}; it is replaced only on explicit request.	試行: {target} には既にスキルがあります。明示的に指定した場合のみ置き換えます。
+skills.install	Install the skill {name} into {target}?	スキル {name} を {target} にインストールしますか？
+skills.install	Installed the skill {name} into {target}.	スキル {name} を {target} にインストールしました。
+skills.install	Dry run: would remove the skill {name} from {target}. Nothing was written.	試行: スキル {name} を {target} から削除します。何も書き込んでいません。
+skills.install	Remove the skill {name} from {target}?	スキル {name} を {target} から削除しますか？
+skills.install	Removed the skill {name} from {target}.	スキル {name} を {target} から削除しました。
+	Coverage	カバレッジ
+	Exact name	正確な名前
+	New executables	新しい実行ファイル
+	Origin	入手元
+	Policy version	ポリシーのバージョン
+	Quality gate	品質ゲート
+# CFA4-BUI-ADAPTATION-001 N2: number field menu (machine translation, not reviewed by a native speaker)
+	Edit Value	値を編集
+	Steps waiting for approval: {steps}	承認待ちのステップ: {steps}
+	Local AI Servers	ローカル AI サーバー
+	Mark a server only if it runs its models on this computer. CFA4 cannot check this, and text you send to it goes there.	モデルをこのコンピューターで実行するサーバーだけにチェックを付けてください。CFA4 はこれを確認できず、送ったテキストはそのサーバーに渡ります。
+	Models: {list}	モデル: {list}
+	No local server found.	ローカルサーバーが見つかりません。
+	Only an address on this computer is accepted, for example http://127.0.0.1:11434	このコンピューター上のアドレスのみ指定できます（例: http://127.0.0.1:11434）
+	Runs on this computer	このコンピューターで実行
+	Search for Local Servers	ローカルサーバーを検索
+	Show Models	モデルを表示
+	The program that talks to AI servers is not installed.	AI サーバーと通信するプログラムがインストールされていません。
+	The request to the AI server failed.	AI サーバーへのリクエストに失敗しました。
+	The server asks for a key, which is not supported yet.	サーバーがキーを要求していますが、まだ対応していません。
+	The server does not answer.	サーバーが応答しません。
+	{model} (runs in a cloud)	{model}（クラウドで実行）
+	Smoothing	スムージング
+	Taper in (px)	入り抜き：始点（px）
+	Taper out (px)	入り抜き：終点（px）
+	Pressure curve	筆圧カーブ
+	Symmetry centre X (%)	対称の中心 X（%）
+	Symmetry centre Y (%)	対称の中心 Y（%）
+	Mirror left to right	左右反転
+	Mirror top to bottom	上下反転
+	Symmetry	対称
+	Radial copies	放射状コピー
+	Shift+drag draws a straight line.	Shift+ドラッグで直線を描きます。
+	3D View…	3D ビュー…
+	3D View	3D ビュー
+	Project camera	プロジェクトのカメラ
+	Time (s):	時間（秒）：
+	Drag to rotate, scroll to zoom.	ドラッグで回転、スクロールでズーム。
+	No geometry to draw	描画するジオメトリがありません
+	Shown without animation	アニメーションなしで表示
+	The active animation is missing	有効なアニメーションがありません
+	Too large for the preview	プレビューには大きすぎます
+# CFA4-VFX-001 E5c: particle sprite and trail (machine translation, not reviewed by a native speaker)
+	Sprite Source	スプライトのソース
+	Trail Length (seconds)	軌跡の長さ（秒）
+# CFA4-BUI-ADAPTATION-001 C1: colour picker (machine translation, not reviewed by a native speaker)
+	Hue and saturation	色相と彩度
+	Before	変更前
+	After	変更後
+	The values are display (encoded) values.	値は表示用（エンコード済み）の値です。
+	Hex value	16進値
+	Recent colors	最近使った色
+	This file is already in the project.	このファイルはすでにプロジェクトにあります。
+	Some scene objects refer to a removed asset.	削除されたアセットを参照しているシーンオブジェクトがあります。
+	Write Back Edits to Spreadsheet	編集内容をスプレッドシートに書き戻す
+	Write Back Edits to Spreadsheet…	編集内容をスプレッドシートに書き戻す…
+	Write Back Edits…	編集内容を書き戻す…
+	Put the text you edited on the pages back into the credits' table, row by row	ページで編集したテキストを、クレジットの表に行ごとに書き戻します
+	Also write the spreadsheet file (one that is not CSV gets a new CSV beside it)	スプレッドシートのファイルにも書き込む(CSV 以外のファイルには横に新しい CSV を作成)
+	Your edits on the pages would change {n} rows of the credits' table. Untick what you do not want.	ページでの編集により、クレジットの表の {n} 行が変わります。不要なものはチェックを外してください。
+	None of your edits on the pages can be written back to the credits' table.	ページでの編集のうち、クレジットの表に書き戻せるものはありません。
+	These edited layers stay on the pages only, because their text is not one cell of the sheet: {names}	これらの編集したレイヤーはページ上だけに残ります。テキストが表の 1 つのセルではないためです: {names}
+	Writing back…	書き戻し中…
+	Written back: {n} rows changed.	書き戻しました: {n} 行が変更されました。
+	Saved to {file}.	{file} に保存しました。
+	Export Video…	ビデオを書き出し…
+	Make a video of the credits with the editor's export settings; no project is kept	エディターの書き出し設定でクレジットのビデオを作成します。プロジェクトは残りません
+	Preparing the export…	書き出しを準備中…
+	Gradient Stops	グラデーションの分岐点
+	Gradient stops	グラデーションの分岐点
+	Stop position	分岐点の位置
+	Stop color	分岐点のカラー
+	Add stop	分岐点を追加
+	Remove stop	分岐点を削除
+# CFA4-VFX-001 E9: Bilateral Blur effect (machine translation, not reviewed by a native speaker)
+	Bilateral Blur	バイラテラルブラー
+# CFA4-VFX-001 E6b: parenting and null object (machine translation, not reviewed by a native speaker)
+	Parent to Top Clip	一番上のクリップを親にする
+	Clear Parent	親を解除
+	Null Object	ヌルオブジェクト
+	Set Parent	親を設定
+	New Null Object	新規ヌルオブジェクト
+	Open in Editor	エディターで開く
+	Place the credits in a new project in the CFA4 editor, with your edits	編集内容を含めて、クレジットを CFA4 エディターの新しいプロジェクトに配置します
+	Opening in the editor…	エディターで開いています…
+	Edit in CFA4 Credits…	CFA4 クレジットで編集…
+	Opened in CFA4 Credits: {file}	CFA4 クレジットで開きました: {file}
+	CFA4 Credits could not be started.	CFA4 クレジットを起動できませんでした。
+	Zoom to Fit	全体を表示
+	Lock this curve against dragging	このカーブをドラッグできないようにロック
+	Hide this curve	このカーブを隠す
+	Show the other open curves here	開いている他のカーブをここに表示
+	DVD regions	DVDリージョン
+	Tick the regions the disc may play in; all ticked plays everywhere	ディスクを再生できるリージョンにチェックを付けてください。すべてチェックすると、どこでも再生できます
+	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	暗号化されていない各ピクチャーファイルのすべてのフレームが、ピクチャー記述子のサイズと12ビット3成分で完全にデコードできる(再生チェック、ISDCF-12)
 	Use embedded ICC color profiles in still images	静止画に埋め込まれた ICC カラープロファイルを使用
 	ICC profile: {profile}	ICC プロファイル: {profile}
 	ICC profile: damaged or unsupported, shown as sRGB	ICC プロファイル: 破損または非対応のため sRGB として表示

@@ -9,6 +9,8 @@
 //! thanks to structural sharing: the tracks of a sequence and the clips of a track are
 //! `cfa4_project::Shared` values, so an edit copies only what it changes).
 
+// `sequence.inspect` builds a clip's JSON with one `json!` call, past the default limit
+#![recursion_limit = "256"]
 #![cfg_attr(not(test), deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable))]
 
 pub mod aaf_omf;
@@ -16,6 +18,7 @@ mod adm_swap;
 pub mod agent_host;
 pub mod ai_jobs_approval;
 pub mod ai_jobs_commands;
+pub mod ai_provider;
 pub mod ai_runtime;
 pub mod ai_tools;
 pub mod as02_import;
@@ -64,6 +67,7 @@ pub mod export_queue_store;
 pub mod export_tools;
 pub mod expr;
 pub mod external_approval;
+pub mod external_fetch_plan;
 pub mod external_import;
 pub mod external_log;
 pub mod external_prefs;
@@ -127,6 +131,7 @@ mod opatom;
 mod pack;
 pub mod paint;
 pub mod panels;
+pub mod parenting;
 pub mod paste_media;
 pub mod perf;
 pub mod pkg;
@@ -161,6 +166,7 @@ pub mod relink;
 pub mod remix;
 pub mod render_events;
 pub mod render_job;
+pub mod render_sliced;
 mod route_cmd;
 pub mod scene3d;
 pub mod scene3d_core;
@@ -182,6 +188,7 @@ pub mod shortcut_presets;
 pub mod shortcuts;
 pub mod shots;
 pub mod silence;
+mod skills;
 pub mod smart_cut;
 mod smart_cut_mkv;
 mod smart_cut_mpeg;
@@ -219,6 +226,7 @@ mod user_luts;
 pub mod variants;
 pub mod vdb;
 pub mod viewport3d;
+pub mod viewport3d_geometry;
 pub mod voiceover;
 pub mod youtube_chapters;
 
@@ -348,7 +356,7 @@ pub enum EngineError {
     Disabled(String, String),
     #[error("invalid parameters for `{cmd}`: {msg}")]
     BadParams { cmd: String, msg: String },
-    /// A `human_only` command (ADR 0017, R5.12) reached the shared entry point.
+    /// A `human_only` command (ADR 0026, R5.12) reached the shared entry point.
     #[error("HUMAN_ONLY_REFUSED: command `{0}` can only be run from the GUI's own user-gesture path")]
     HumanOnlyRefused(String),
     /// A `human_only` preference (DP-14: the external-source switches) reached the shared entry point.
@@ -751,6 +759,8 @@ pub enum Event {
 }
 
 pub struct Session {
+    /// Set only while [`Session::execute_human`] runs; the audit names the person only then.
+    human_gesture: bool,
     pub project: Arc<Project>,
     pub history: History,
     pub revision: u64,
@@ -1029,6 +1039,7 @@ impl Session {
             log: Default::default(),
             browser: Default::default(),
             exec_depth: 0,
+            human_gesture: false,
             gesture: None,
             layer_refs: None,
             caption_log: Default::default(),
@@ -1249,11 +1260,15 @@ impl Session {
         self.execute_unchecked(id, params)
     }
 
-    /// The GUI's own user-gesture path for a `human_only` command (ADR 0017). Only the confirmation
+    /// The GUI's own user-gesture path for a `human_only` command (ADR 0026). Only the confirmation
     /// dialog of the GUI process may call this. `cfa4-cli serve` exposes it as `engine.executeHuman`
     /// for the Qt parent process; `engine.execute`, the control channel, MCP and the CLI refuse it.
     pub fn execute_human(&mut self, id: &str, params: Value) -> Result<Value> {
-        self.execute_unchecked(id, params)
+        let previous = self.human_gesture;
+        self.human_gesture = true;
+        let result = self.execute_unchecked(id, params);
+        self.human_gesture = previous;
+        result
     }
 
     fn execute_unchecked(&mut self, id: &str, params: Value) -> Result<Value> {
@@ -1442,6 +1457,7 @@ impl Session {
         let mut st = self.state.clone();
         let r = f(&mut p, &mut st)?;
         self.refuse_self_nesting(&p)?;
+        p.drop_dangling_parents();
         let old = std::mem::replace(&mut self.project, Arc::new(p));
         // inside a group only the first edit keeps its "before" state: the group's one undo step
         // is that state, so the later ones are dropped here, not at the end of the group
@@ -1478,6 +1494,7 @@ impl Session {
         };
         match r {
             Ok(r) => {
+                Arc::make_mut(&mut self.project).drop_dangling_parents();
                 self.history.redo.clear();
                 self.history.merge_key = None;
                 self.state = st;
@@ -2105,6 +2122,8 @@ mod ingest_tests;
 #[cfg(test)]
 mod interchange_auto_points_tests;
 #[cfg(test)]
+mod interchange_bin_tests;
+#[cfg(test)]
 mod keyboard_tests;
 #[cfg(test)]
 mod keyframe_nav_tests;
@@ -2154,6 +2173,8 @@ mod otio_size_tests;
 mod panels_tests;
 #[cfg(test)]
 mod par_tests;
+#[cfg(test)]
+mod parenting_tests;
 #[cfg(test)]
 mod particle_emitter_tests;
 #[cfg(test)]

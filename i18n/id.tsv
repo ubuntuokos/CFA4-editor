@@ -7099,6 +7099,21 @@
 	Manual setup. CFA4 runs none of these commands.	Penyiapan manual. CFA4 tidak menjalankan perintah apa pun di sini.
 	Install preview (not run)	Pratinjau pemasangan (tidak dijalankan)
 	Undo preview (not run)	Pratinjau pembatalan (tidak dijalankan)
+	Ticked attributes are removed.	Atribut yang dicentang akan dihapus.
+	Three-Way Color Corrector	Korektor Warna Tiga Arah
+	Tonal Range	Rentang Tonal
+	Shadow Hue	Bayangan: Hue
+	Shadow Balance	Bayangan: Keseimbangan
+	Shadow Level	Bayangan: Level
+	Shadow Softness	Bayangan: Kelembutan
+	Midtone Hue	Nada Tengah: Hue
+	Midtone Balance	Nada Tengah: Keseimbangan
+	Midtone Level	Nada Tengah: Level
+	Highlight Hue	Sorotan: Hue
+	Highlight Balance	Sorotan: Keseimbangan
+	Highlight Level	Sorotan: Level
+	Highlight Softness	Sorotan: Kelembutan
+	Maintain Audio Pitch	Pertahankan Nada Audio
 	Humanoid profile	Profil humanoid
 	Profile:	Profil:
 	Technical animation check, not a medical or biomechanical assessment.	Pemeriksaan teknis animasi, bukan penilaian medis atau biomekanis.
@@ -7291,6 +7306,12 @@
 	Render Audio…	Render audio…
 	Export PDF…	Ekspor PDF…
 	Instrument files	Berkas instrumen
+	Find Plugins	Cari plugin
+	Load Preset…	Muat preset…
+	Looking for plugins…	Mencari plugin…
+	No instrument plugin found.	Plugin instrumen tidak ditemukan.
+	Choose a plugin…	Pilih plugin…
+	Preset files	Berkas preset
 	PDF saved: {path}	PDF disimpan: {path}
 	Could not write the PDF file.	Berkas PDF tidak dapat ditulis.
 	Time (s)	Waktu (dtk)
@@ -7477,6 +7498,210 @@
 	There are no character voice profiles	Tidak ada profil suara karakter
 	Audio and picture offset needs a person to review it	Selisih audio dan gambar perlu ditinjau oleh orang
 	Explanation	Penjelasan
+
+# CFA4-THREEJS-PLAN-001 G2: scene3d command labels
+	3D Scene Snapshot	Cuplikan adegan 3D
+	Evaluate 3D Scene	Evaluasi adegan 3D
+	Set Virtual Camera	Atur kamera virtual
+	Remove Virtual Camera	Hapus kamera virtual
+	Set 3D Light	Atur lampu 3D
+	Remove 3D Light	Hapus lampu 3D
+	Set 3D Scene Node	Atur node adegan 3D
+	Remove 3D Scene Node	Hapus node adegan 3D
+	Add 3D Animation Track	Tambah trek animasi 3D
+	Set 3D Keyframe	Atur bingkai kunci 3D
+	Remove 3D Keyframe	Hapus bingkai kunci 3D
+	Set 3D Viewport State	Atur status viewport 3D
+	Set 3D Selection	Atur seleksi 3D
+# CFA4-VFX-001 E5b: particle floor collision (machine translation, not reviewed by a native speaker)
+	Collide with Floor	Bertabrakan dengan lantai
+	Floor Position	Posisi lantai
+	Bounciness	Daya pantul
+	Friction	Gesekan
+	This camera has no permanent identifier; its device number can change.	Kamera ini tidak memiliki pengenal permanen; nomor perangkatnya dapat berubah.
+# CFA4-VFX-001 E9: Minimax effect (machine translation, not reviewed by a native speaker)
+	Minimax	Minimax
+	Minimum then Maximum	Minimum lalu maksimum
+	Maximum then Minimum	Maksimum lalu minimum
+	Color and Alpha	Warna dan alfa
+	Picture (lip sync)	Gambar (sinkron bibir)
+	Lip sync is not available yet	Sinkronisasi bibir belum tersedia
+	AI service: compute capability {version}	Layanan AI: kemampuan komputasi {version}
+	Activate Skill	Aktifkan skill
+	Deactivate Skill	Nonaktifkan skill
+	Delete Skill	Hapus skill
+	Evaluate Skill Gate	Evaluasi gerbang kualitas skill
+	Import Skill…	Impor skill…
+	Install Skill into Harness	Instal skill ke harness
+	Uninstall Skill from Harness	Hapus skill dari harness
+	List Skills	Daftar skill
+	Quarantine Skill	Karantina skill
+	Release Skill from Quarantine	Keluarkan skill dari karantina
+	Scan Skill for Security Issues	Pindai skill untuk masalah keamanan
+	Skill Report	Laporan skill
+	Skill State	Status skill
+	Validate Skill	Validasi skill
+	Quarantined	Dikarantina
+skills.error	AUDIT_UNAVAILABLE	Log audit tidak dapat ditulis, sehingga tindakan tidak dapat dijalankan.
+skills.error	SCANNER_MISSING	Pemindai keamanan belum terpasang; pemindaian tidak dijalankan.
+skills.error	SKILLQA_BAD_ARGUMENTS	Parameter tidak valid.
+skills.error	SKILLQA_INTERNAL	Kesalahan internal pada pemeriksaan skill.
+skills.error	SKILLQA_OUTPUT_INVALID	Keluaran pemeriksaan skill tidak valid dan tidak diterima.
+skills.error	SKILLQA_POLICY_INVALID	Berkas aturan gerbang kualitas tidak valid.
+skills.error	SKILLQA_REVIEW_INVALID	Sertifikat tinjauan tidak valid.
+skills.error	SKILLQA_TIMEOUT	Pemeriksaan skill melampaui batas waktu.
+skills.error	SKILL_AMBIGUOUS_ID	ID cocok dengan beberapa skill; berikan lebih banyak.
+skills.error	SKILL_BAD_TRANSITION	Tindakan ini tidak diizinkan dari status saat ini.
+skills.error	SKILL_BLOCKED	Gerbang kualitas memblokir skill; tidak dapat diaktifkan.
+skills.error	SKILL_CONFIRM_REQUIRED	Tindakan ini memerlukan konfirmasi eksplisit.
+skills.error	SKILL_INVALID_ARCHIVE	Paket skill tidak valid atau tidak terbaca.
+skills.error	SKILL_IO_ERROR	Operasi berkas gagal saat mengelola skill.
+skills.error	SKILL_LIMIT_EXCEEDED	Skill melampaui batas ukuran atau jumlah berkas yang diizinkan.
+skills.error	SKILL_NOT_FOUND	Skill tidak ditemukan.
+skills.error	SKILL_PATH_ESCAPE	Skill akan keluar dari direktorinya sendiri (jalur terlarang atau tautan simbolis).
+skills.error	SKILL_UNKNOWN_ID	Tidak ada skill dengan ID itu di registri.
+	Files	Berkas
+	Validated	Tervalidasi
+	Reviewed	Sudah ditinjau
+	Review queue	Antrean tinjauan
+	Released	Dilepas
+	Skill Manager	Pengelola skill
+	Import File…	Impor berkas…
+	Import Folder…	Impor folder…
+	Finding	Temuan
+	Harness	Harness
+	Uninstall…	Copot…
+	Installs	Pemasangan
+	Scan	Pindai
+	Evaluate gate	Nilai gerbang mutu
+	Deactivate	Nonaktifkan
+	Quarantine…	Karantina…
+	Activate…	Aktifkan…
+	Release…	Lepaskan…
+	Release this skill from quarantine?	Lepaskan skill ini dari karantina?
+	Delete this skill and its reports? This cannot be undone.	Hapus skill ini beserta laporannya? Tindakan ini tidak dapat dibatalkan.
+	Working…	Sedang diproses…
+	No skills. Import a skill file or folder.	Tidak ada skill. Impor berkas atau folder skill.
+	The report shows the skill as it was when the report was made; evaluating the gate makes a new one.	Laporan menunjukkan skill seperti saat laporan dibuat; menilai gerbang mutu membuat laporan baru.
+	Changes since the previous version:	Perubahan sejak versi sebelumnya:
+	Allowed tools	Alat yang diizinkan
+	Reason for quarantine:	Alasan karantina:
+	The gate did not pass. Give the reason for overriding it:	Gerbang mutu tidak lolos. Berikan alasan untuk mengabaikannya:
+	Activate this skill?	Aktifkan skill ini?
+	User folder	Folder pengguna
+	Project folder	Folder proyek
+	Install for Claude Code into:	Pasang untuk Claude Code ke:
+	Skill Manager…	Pengelola skill…
+skills.error	INSTALL_NOT_APPROVED	Skill tidak lolos gerbang mutu sehingga tidak dapat dipasang.
+skills.error	INSTALL_TARGET_UNSUPPORTED	Harness ini belum memiliki lokasi pemasangan yang teruji; hanya folder skill Claude Code yang didukung.
+skills.error	INSTALL_EXISTS	Skill dengan nama itu sudah terpasang; hanya ditimpa bila diminta secara tegas.
+skills.error	INSTALL_PATH_ESCAPE	Tujuan pemasangan akan keluar dari folder skill yang diizinkan.
+skills.error	INSTALL_HASH_MISMATCH	Isinya berbeda dari keadaan yang telah diperiksa, operasi dihentikan.
+skills.error	UNINSTALL_NOT_OURS	CFA4 tidak memasang skill ini sehingga tidak dihapus.
+skills.error	SKILL_INSTALL_LEFT_BEHIND	Salinan terpasang masih ada karena telah diubah atau tidak dapat dihapus. Periksa secara manual.
+skills.error	SKILL_STILL_INSTALLED	Skill masih terpasang dan tidak dapat dihapus. Copot, nonaktifkan, atau karantina dahulu.
+skills.install	Dry run: would install the skill {name} into {target} ({count} files, {bytes} bytes). Nothing was written.	Uji coba: skill {name} akan dipasang ke {target} ({count} berkas, {bytes} bita). Tidak ada yang ditulis.
+skills.install	Dry run: a skill already exists at {target}; it is replaced only on explicit request.	Uji coba: sudah ada skill di {target}; hanya diganti bila diminta secara tegas.
+skills.install	Install the skill {name} into {target}?	Pasang skill {name} ke {target}?
+skills.install	Installed the skill {name} into {target}.	Skill {name} dipasang ke {target}.
+skills.install	Dry run: would remove the skill {name} from {target}. Nothing was written.	Uji coba: skill {name} akan dihapus dari {target}. Tidak ada yang ditulis.
+skills.install	Remove the skill {name} from {target}?	Hapus skill {name} dari {target}?
+skills.install	Removed the skill {name} from {target}.	Skill {name} dihapus dari {target}.
+	Coverage	Cakupan
+	Exact name	Nama persis
+	New executables	Berkas eksekusi baru
+	Origin	Asal
+	Policy version	Versi kebijakan
+	Quality gate	Gerbang mutu
+# CFA4-BUI-ADAPTATION-001 N2: number field menu (machine translation, not reviewed by a native speaker)
+	Edit Value	Edit Nilai
+	Steps waiting for approval: {steps}	Langkah yang menunggu persetujuan: {steps}
+	Local AI Servers	Server AI Lokal
+	Mark a server only if it runs its models on this computer. CFA4 cannot check this, and text you send to it goes there.	Tandai server hanya jika ia menjalankan modelnya di komputer ini. CFA4 tidak dapat memeriksanya, dan teks yang Anda kirim akan sampai ke sana.
+	Models: {list}	Model: {list}
+	No local server found.	Server lokal tidak ditemukan.
+	Only an address on this computer is accepted, for example http://127.0.0.1:11434	Hanya alamat di komputer ini yang diterima, misalnya http://127.0.0.1:11434
+	Runs on this computer	Berjalan di komputer ini
+	Search for Local Servers	Cari Server Lokal
+	Show Models	Tampilkan Model
+	The program that talks to AI servers is not installed.	Program yang berkomunikasi dengan server AI tidak terpasang.
+	The request to the AI server failed.	Permintaan ke server AI gagal.
+	The server asks for a key, which is not supported yet.	Server meminta kunci, yang belum didukung.
+	The server does not answer.	Server tidak menjawab.
+	{model} (runs in a cloud)	{model} (berjalan di cloud)
+	Smoothing	Penghalusan
+	Taper in (px)	Penirisan awal (px)
+	Taper out (px)	Penirisan akhir (px)
+	Pressure curve	Kurva tekanan
+	Symmetry centre X (%)	Pusat simetri X (%)
+	Symmetry centre Y (%)	Pusat simetri Y (%)
+	Mirror left to right	Cerminkan kiri ke kanan
+	Mirror top to bottom	Cerminkan atas ke bawah
+	Symmetry	Simetri
+	Radial copies	Salinan radial
+	Shift+drag draws a straight line.	Shift+seret menggambar garis lurus.
+	3D View…	Tampilan 3D…
+	3D View	Tampilan 3D
+	Project camera	Kamera proyek
+	Time (s):	Waktu (d):
+	Drag to rotate, scroll to zoom.	Seret untuk memutar, gulir untuk memperbesar.
+	No geometry to draw	Tidak ada geometri untuk digambar
+	Shown without animation	Ditampilkan tanpa animasi
+	The active animation is missing	Animasi aktif tidak ditemukan
+	Too large for the preview	Terlalu besar untuk pratinjau
+# CFA4-VFX-001 E5c: particle sprite and trail (machine translation, not reviewed by a native speaker)
+	Sprite Source	Sumber sprite
+	Trail Length (seconds)	Panjang jejak (detik)
+# CFA4-BUI-ADAPTATION-001 C1: colour picker (machine translation, not reviewed by a native speaker)
+	Hue and saturation	Rona dan saturasi
+	Before	Sebelum
+	After	Sesudah
+	The values are display (encoded) values.	Nilai-nilai ini adalah nilai tampilan (terenkode).
+	Hex value	Nilai heksa
+	Recent colors	Warna terbaru
+	This file is already in the project.	Berkas ini sudah ada di proyek.
+	Some scene objects refer to a removed asset.	Beberapa objek adegan merujuk ke aset yang sudah dihapus.
+	Write Back Edits to Spreadsheet	Tulis balik suntingan ke lembar kerja
+	Write Back Edits to Spreadsheet…	Tulis balik suntingan ke lembar kerja…
+	Write Back Edits…	Tulis balik suntingan…
+	Put the text you edited on the pages back into the credits' table, row by row	Mengembalikan teks yang Anda sunting di halaman ke tabel kredit, baris demi baris
+	Also write the spreadsheet file (one that is not CSV gets a new CSV beside it)	Tulis juga ke berkas lembar kerja (berkas yang bukan CSV mendapat CSV baru di sampingnya)
+	Your edits on the pages would change {n} rows of the credits' table. Untick what you do not want.	Suntingan Anda di halaman akan mengubah {n} baris tabel kredit. Hapus centang yang tidak Anda inginkan.
+	None of your edits on the pages can be written back to the credits' table.	Tidak ada suntingan Anda di halaman yang bisa ditulis balik ke tabel kredit.
+	These edited layers stay on the pages only, because their text is not one cell of the sheet: {names}	Lapisan yang disunting ini tetap hanya di halaman, karena teksnya bukan satu sel lembar: {names}
+	Writing back…	Menulis balik…
+	Written back: {n} rows changed.	Ditulis balik: {n} baris berubah.
+	Saved to {file}.	Disimpan ke {file}.
+	Export Video…	Ekspor video…
+	Make a video of the credits with the editor's export settings; no project is kept	Membuat video dari kredit dengan pengaturan ekspor editor; tidak ada proyek yang disimpan
+	Preparing the export…	Menyiapkan ekspor…
+	Gradient Stops	Perhentian gradien
+	Gradient stops	Perhentian gradien
+	Stop position	Posisi perhentian
+	Stop color	Warna perhentian
+	Add stop	Tambah perhentian
+	Remove stop	Hapus perhentian
+# CFA4-VFX-001 E9: Bilateral Blur effect (machine translation, not reviewed by a native speaker)
+	Bilateral Blur	Blur bilateral
+# CFA4-VFX-001 E6b: parenting and null object (machine translation, not reviewed by a native speaker)
+	Parent to Top Clip	Jadikan klip teratas induk
+	Clear Parent	Hapus induk
+	Null Object	Objek kosong
+	Set Parent	Atur induk
+	New Null Object	Objek kosong baru
+	Open in Editor	Buka di editor
+	Place the credits in a new project in the CFA4 editor, with your edits	Menempatkan kredit di proyek baru di editor CFA4, dengan suntingan Anda
+	Opening in the editor…	Membuka di editor…
+	Edit in CFA4 Credits…	Sunting di CFA4 Kredit…
+	Opened in CFA4 Credits: {file}	Dibuka di CFA4 Kredit: {file}
+	CFA4 Credits could not be started.	CFA4 Kredit tidak dapat dijalankan.
+	Zoom to Fit	Paskan ke tampilan
+	Lock this curve against dragging	Kunci kurva ini dari seretan
+	Hide this curve	Sembunyikan kurva ini
+	Show the other open curves here	Tampilkan kurva lain yang terbuka di sini
+	DVD regions	Wilayah DVD
+	Tick the regions the disc may play in; all ticked plays everywhere	Centang wilayah tempat cakram boleh diputar; semua tercentang berarti di mana saja
+	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	Setiap bingkai dari setiap berkas gambar yang tidak dienkripsi didekode sepenuhnya, ke ukuran deskriptor gambar dan tiga komponen 12-bit (pemeriksaan pemutaran, ISDCF-12)
 	Use embedded ICC color profiles in still images	Gunakan profil warna ICC tertanam pada gambar diam
 	ICC profile: {profile}	Profil ICC: {profile}
 	ICC profile: damaged or unsupported, shown as sRGB	Profil ICC: rusak atau tidak didukung, ditampilkan sebagai sRGB

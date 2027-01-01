@@ -43,7 +43,6 @@ from PySide6.QtWidgets import (
     QPushButton,
     QRadioButton,
     QScrollArea,
-    QSpinBox,
     QToolButton,
     QVBoxLayout,
     QWidget,
@@ -54,6 +53,7 @@ from ..design import scale
 from ..engine import EngineClient
 from ..i18n import N_, fmt, tr
 from ..design import content_panels as CP
+from ..interaction.spin import CalcSpinBox
 
 YELLOW = QColor(CP.ANGLE_YELLOW)  # the active angle
 RED = QColor(CP.ANGLE_RED)  # the active angle while recording
@@ -484,10 +484,11 @@ class SyncDialog(QDialog):
             grid.addLayout(row)
         row = QHBoxLayout()
         row.addWidget(QLabel(tr("Offset Audio by:") if pre == "merge" else tr("Offset:"), self))
-        self.offset = QSpinBox(self)
+        self.offset = CalcSpinBox(self)
         self.offset.setObjectName(f"{pre}.offset")
         self.offset.setRange(-100_000, 100_000)
         self.offset.setSuffix(tr(" frames"))
+        self.offset.unit = "frame"
         row.addWidget(self.offset)
         row.addStretch(1)
         grid.addLayout(row)

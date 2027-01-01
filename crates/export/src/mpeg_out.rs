@@ -225,7 +225,15 @@ pub(crate) fn dvd_spec(
     } else {
         Vec::new()
     };
-    Ok(cfa4_dvd::TitleSetSpec { timing, widescreen, width: u16::try_from(w).unwrap_or(720), audio, subtitles, chapters: starts })
+    Ok(cfa4_dvd::TitleSetSpec {
+        timing,
+        widescreen,
+        width: u16::try_from(w).unwrap_or(720),
+        audio,
+        subtitles,
+        chapters: starts,
+        region_mask: settings.dvd_region_mask,
+    })
 }
 
 /// The Blu-ray video format and frame rate codes of an export: 1920x1080 at 23.976 / 24 fps

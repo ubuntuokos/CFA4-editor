@@ -1,0 +1,29 @@
+# Vendored by scripts/dev/vendor_ai_jobs.py from https://github.com/ubuntuokos/CFA4-AI_modules @ d1fb01cebffa645b861ed67c3d04af2758bd6f96.
+# Adapted: workspace fields resolved, cfa4-provider, cfa4-ai-runtime-api, cfa4-runtime-supervisor and cfa4-sandbox are local paths,
+# test targets and workspace lints dropped.
+[package]
+name = "cfa4-provider-host"
+description = "CFA4 AI provider host (CFA4-AG-UI-INTEGRATION-001 F5): the confined process that talks to declared local OpenAI-compatible servers, and its InferenceRuntime client; loopback only, no retry, no redirect"
+version = "0.10.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+rust-version = "1.97"
+repository = "https://github.com/ubuntuokos/CFA4-AI_modules"
+publish = false
+
+[dependencies]
+cfa4-provider = { path = "../cfa4-provider" }
+cfa4-ai-runtime-api = { path = "../cfa4-ai-runtime-api" }
+cfa4-runtime-supervisor = { path = "../cfa4-runtime-supervisor" }
+cfa4-sandbox = { path = "../../../crates/sandbox" }
+serde = { version = "1", features = ["derive", "rc"] }
+serde_json = { version = "1" }
+async-trait = "0.1.92"
+tokio = { version = "1.54.1", features = ["sync", "rt"] }
+tokio-util = { version = "0.7.19", default-features = false }
+
+[lints.rust]
+unknown_lints = "allow"
+
+[lints.clippy]
+all = { level = "allow", priority = -1 }

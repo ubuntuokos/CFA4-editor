@@ -7093,6 +7093,21 @@ export.summary	Low	låg
 	Manual setup. CFA4 runs none of these commands.	Manuell inställning. CFA4 kör inget av dessa kommandon.
 	Install preview (not run)	Förhandsvisning av installation (körs inte)
 	Undo preview (not run)	Förhandsvisning av ångra (körs inte)
+	Ticked attributes are removed.	Markerade attribut tas bort.
+	Three-Way Color Corrector	Trevägs färgkorrigering
+	Tonal Range	Tonområde
+	Shadow Hue	Skuggor: Nyans
+	Shadow Balance	Skuggor: Balans
+	Shadow Level	Skuggor: Nivå
+	Shadow Softness	Skuggor: Mjukhet
+	Midtone Hue	Mellantoner: Nyans
+	Midtone Balance	Mellantoner: Balans
+	Midtone Level	Mellantoner: Nivå
+	Highlight Hue	Högdagrar: Nyans
+	Highlight Balance	Högdagrar: Balans
+	Highlight Level	Högdagrar: Nivå
+	Highlight Softness	Högdagrar: Mjukhet
+	Maintain Audio Pitch	Behåll ljudets tonhöjd
 	Humanoid profile	Humanoid profil
 	Profile:	Profil:
 	Technical animation check, not a medical or biomechanical assessment.	Teknisk kontroll av animationen, inte en medicinsk eller biomekanisk bedömning.
@@ -7285,6 +7300,12 @@ export.summary	Low	låg
 	Render Audio…	Rendera ljud…
 	Export PDF…	Exportera PDF…
 	Instrument files	Instrumentfiler
+	Find Plugins	Sök insticksmoduler
+	Load Preset…	Läs in förinställning…
+	Looking for plugins…	Söker insticksmoduler…
+	No instrument plugin found.	Ingen instrumentinsticksmodul hittades.
+	Choose a plugin…	Välj en insticksmodul…
+	Preset files	Förinställningsfiler
 	PDF saved: {path}	PDF sparad: {path}
 	Could not write the PDF file.	PDF-filen kunde inte skrivas.
 	Time (s)	Tid (s)
@@ -7471,6 +7492,210 @@ export.summary	Low	låg
 	There are no character voice profiles	Det finns inga röstprofiler för rollfigurer
 	Audio and picture offset needs a person to review it	Förskjutningen mellan ljud och bild måste bedömas av en människa
 	Explanation	Förklaring
+
+# CFA4-THREEJS-PLAN-001 G2: scene3d command labels
+	3D Scene Snapshot	Ögonblicksbild av 3D-scen
+	Evaluate 3D Scene	Utvärdera 3D-scen
+	Set Virtual Camera	Ange virtuell kamera
+	Remove Virtual Camera	Ta bort virtuell kamera
+	Set 3D Light	Ange 3D-ljus
+	Remove 3D Light	Ta bort 3D-ljus
+	Set 3D Scene Node	Ange 3D-scennod
+	Remove 3D Scene Node	Ta bort 3D-scennod
+	Add 3D Animation Track	Lägg till 3D-animationsspår
+	Set 3D Keyframe	Ange 3D-nyckelruta
+	Remove 3D Keyframe	Ta bort 3D-nyckelruta
+	Set 3D Viewport State	Ange 3D-vyports tillstånd
+	Set 3D Selection	Ange 3D-markering
+# CFA4-VFX-001 E5b: particle floor collision (machine translation, not reviewed by a native speaker)
+	Collide with Floor	Kollidera med golvet
+	Floor Position	Golvets läge
+	Bounciness	Studsighet
+	Friction	Friktion
+	This camera has no permanent identifier; its device number can change.	Den här kameran har ingen permanent identifierare; enhetsnumret kan ändras.
+# CFA4-VFX-001 E9: Minimax effect (machine translation, not reviewed by a native speaker)
+	Minimax	Minimax
+	Minimum then Maximum	Minimum sedan maximum
+	Maximum then Minimum	Maximum sedan minimum
+	Color and Alpha	Färg och alfa
+	Picture (lip sync)	Bild (läppsynk)
+	Lip sync is not available yet	Läppsynk är inte tillgänglig ännu
+	AI service: compute capability {version}	AI-tjänst: beräkningsförmåga {version}
+	Activate Skill	Aktivera skill
+	Deactivate Skill	Inaktivera skill
+	Delete Skill	Ta bort skill
+	Evaluate Skill Gate	Utvärdera skillens kvalitetsgrind
+	Import Skill…	Importera skill…
+	Install Skill into Harness	Installera skill i harness
+	Uninstall Skill from Harness	Avinstallera skill från harness
+	List Skills	Lista skills
+	Quarantine Skill	Sätt skill i karantän
+	Release Skill from Quarantine	Släpp skill från karantän
+	Scan Skill for Security Issues	Skanna skill efter säkerhetsproblem
+	Skill Report	Skillrapport
+	Skill State	Skillstatus
+	Validate Skill	Validera skill
+	Quarantined	I karantän
+skills.error	AUDIT_UNAVAILABLE	Granskningsloggen går inte att skriva till, så åtgärden kan inte utföras.
+skills.error	SCANNER_MISSING	Säkerhetsskannern är inte installerad; kontrollen kördes inte.
+skills.error	SKILLQA_BAD_ARGUMENTS	Ogiltiga parametrar.
+skills.error	SKILLQA_INTERNAL	Internt fel i skillkontrollen.
+skills.error	SKILLQA_OUTPUT_INVALID	Skillkontrollens utdata är ogiltiga och accepteras inte.
+skills.error	SKILLQA_POLICY_INVALID	Kvalitetsportens regelfil är ogiltig.
+skills.error	SKILLQA_REVIEW_INVALID	Granskningsintyget är ogiltigt.
+skills.error	SKILLQA_TIMEOUT	Skillkontrollen överskred tidsgränsen.
+skills.error	SKILL_AMBIGUOUS_ID	Id:t matchar flera skills; ange mer av det.
+skills.error	SKILL_BAD_TRANSITION	Åtgärden är inte tillåten från det nuvarande tillståndet.
+skills.error	SKILL_BLOCKED	Kvalitetsporten har blockerat skillen; den kan inte aktiveras.
+skills.error	SKILL_CONFIRM_REQUIRED	Åtgärden kräver uttryckligt godkännande.
+skills.error	SKILL_INVALID_ARCHIVE	Skillpaketet är ogiltigt eller oläsligt.
+skills.error	SKILL_IO_ERROR	Filåtgärd misslyckades vid hantering av skillen.
+skills.error	SKILL_LIMIT_EXCEEDED	Skillen överskrider tillåten storlek eller antal filer.
+skills.error	SKILL_NOT_FOUND	Skillen hittades inte.
+skills.error	SKILL_PATH_ESCAPE	Skillen skulle lämna sin egen katalog (förbjuden sökväg eller symbolisk länk).
+skills.error	SKILL_UNKNOWN_ID	Det finns ingen skill med det id:t i registret.
+	Files	Filer
+	Validated	Validerad
+	Reviewed	Granskad
+	Review queue	Granskningskö
+	Released	Frisläppt
+	Skill Manager	Skillhanteraren
+	Import File…	Importera fil…
+	Import Folder…	Importera mapp…
+	Finding	Fynd
+	Harness	Harness
+	Uninstall…	Avinstallera…
+	Installs	Installationer
+	Scan	Skanna
+	Evaluate gate	Utvärdera kvalitetsspärren
+	Deactivate	Inaktivera
+	Quarantine…	Sätt i karantän…
+	Activate…	Aktivera…
+	Release…	Släpp fri…
+	Release this skill from quarantine?	Släppa denna skill ur karantänen?
+	Delete this skill and its reports? This cannot be undone.	Ta bort denna skill och dess rapporter? Det går inte att ångra.
+	Working…	Arbetar…
+	No skills. Import a skill file or folder.	Inga skills. Importera en skillfil eller mapp.
+	The report shows the skill as it was when the report was made; evaluating the gate makes a new one.	Rapporten visar skillen som den var när rapporten skapades; en utvärdering av spärren skapar en ny.
+	Changes since the previous version:	Ändringar sedan förra versionen:
+	Allowed tools	Tillåtna verktyg
+	Reason for quarantine:	Skäl till karantän:
+	The gate did not pass. Give the reason for overriding it:	Spärren godkändes inte. Ange skälet till att gå förbi den:
+	Activate this skill?	Aktivera denna skill?
+	User folder	Användarmapp
+	Project folder	Projektmapp
+	Install for Claude Code into:	Installera för Claude Code i:
+	Skill Manager…	Skillhanteraren…
+skills.error	INSTALL_NOT_APPROVED	Skillen klarade inte kvalitetsspärren och kan inte installeras.
+skills.error	INSTALL_TARGET_UNSUPPORTED	Denna harness har ingen testad installationssökväg; endast Claude Codes skillmapp stöds.
+skills.error	INSTALL_EXISTS	En skill med det namnet är redan installerad; den skrivs bara över på uttrycklig begäran.
+skills.error	INSTALL_PATH_ESCAPE	Installationsmålet skulle hamna utanför den tillåtna skillmappen.
+skills.error	INSTALL_HASH_MISMATCH	Innehållet skiljer sig från det kontrollerade läget, åtgärden avbröts.
+skills.error	UNINSTALL_NOT_OURS	CFA4 installerade inte denna skill och tar därför inte bort den.
+skills.error	SKILL_INSTALL_LEFT_BEHIND	En installerad kopia finns kvar eftersom den ändrats eller inte kan tas bort. Kontrollera manuellt.
+skills.error	SKILL_STILL_INSTALLED	Skillen är fortfarande installerad och kan inte raderas. Avinstallera, inaktivera eller sätt i karantän först.
+skills.install	Dry run: would install the skill {name} into {target} ({count} files, {bytes} bytes). Nothing was written.	Testkörning: skill {name} skulle installeras i {target} ({count} filer, {bytes} byte). Inget skrevs.
+skills.install	Dry run: a skill already exists at {target}; it is replaced only on explicit request.	Testkörning: det finns redan en skill i {target}; den ersätts bara på uttrycklig begäran.
+skills.install	Install the skill {name} into {target}?	Installera skill {name} i {target}?
+skills.install	Installed the skill {name} into {target}.	Skill {name} installerad i {target}.
+skills.install	Dry run: would remove the skill {name} from {target}. Nothing was written.	Testkörning: skill {name} skulle tas bort från {target}. Inget skrevs.
+skills.install	Remove the skill {name} from {target}?	Ta bort skill {name} från {target}?
+skills.install	Removed the skill {name} from {target}.	Skill {name} borttagen från {target}.
+	Coverage	Täckning
+	Exact name	Exakt namn
+	New executables	Nya körbara filer
+	Origin	Ursprung
+	Policy version	Regelversion
+	Quality gate	Kvalitetsspärr
+# CFA4-BUI-ADAPTATION-001 N2: number field menu (machine translation, not reviewed by a native speaker)
+	Edit Value	Redigera värde
+	Steps waiting for approval: {steps}	Steg som väntar på godkännande: {steps}
+	Local AI Servers	Lokala AI-servrar
+	Mark a server only if it runs its models on this computer. CFA4 cannot check this, and text you send to it goes there.	Markera en server bara om den kör sina modeller på den här datorn. CFA4 kan inte kontrollera det, och text du skickar till den hamnar där.
+	Models: {list}	Modeller: {list}
+	No local server found.	Ingen lokal server hittades.
+	Only an address on this computer is accepted, for example http://127.0.0.1:11434	Endast en adress på den här datorn godtas, till exempel http://127.0.0.1:11434
+	Runs on this computer	Körs på den här datorn
+	Search for Local Servers	Sök efter lokala servrar
+	Show Models	Visa modeller
+	The program that talks to AI servers is not installed.	Programmet som kommunicerar med AI-servrar är inte installerat.
+	The request to the AI server failed.	Förfrågan till AI-servern misslyckades.
+	The server asks for a key, which is not supported yet.	Servern begär en nyckel, vilket inte stöds ännu.
+	The server does not answer.	Servern svarar inte.
+	{model} (runs in a cloud)	{model} (körs i ett moln)
+	Smoothing	Utjämning
+	Taper in (px)	Avsmalning i början (px)
+	Taper out (px)	Avsmalning i slutet (px)
+	Pressure curve	Tryckkurva
+	Symmetry centre X (%)	Symmetricentrum X (%)
+	Symmetry centre Y (%)	Symmetricentrum Y (%)
+	Mirror left to right	Spegla vänster till höger
+	Mirror top to bottom	Spegla uppifrån och ned
+	Symmetry	Symmetri
+	Radial copies	Radiella kopior
+	Shift+drag draws a straight line.	Skift+dra ritar en rak linje.
+	3D View…	3D-vy…
+	3D View	3D-vy
+	Project camera	Projektkamera
+	Time (s):	Tid (s):
+	Drag to rotate, scroll to zoom.	Dra för att rotera, rulla för att zooma.
+	No geometry to draw	Ingen geometri att rita
+	Shown without animation	Visas utan animering
+	The active animation is missing	Den aktiva animeringen saknas
+	Too large for the preview	För stort för förhandsvisningen
+# CFA4-VFX-001 E5c: particle sprite and trail (machine translation, not reviewed by a native speaker)
+	Sprite Source	Spritekälla
+	Trail Length (seconds)	Spårlängd (sekunder)
+# CFA4-BUI-ADAPTATION-001 C1: colour picker (machine translation, not reviewed by a native speaker)
+	Hue and saturation	Nyans och mättnad
+	Before	Före
+	After	Efter
+	The values are display (encoded) values.	Värdena är visningsvärden (kodade).
+	Hex value	Hexvärde
+	Recent colors	Senaste färgerna
+	This file is already in the project.	Filen finns redan i projektet.
+	Some scene objects refer to a removed asset.	Vissa scenobjekt hänvisar till en borttagen resurs.
+	Write Back Edits to Spreadsheet	Skriv tillbaka ändringar till kalkylbladet
+	Write Back Edits to Spreadsheet…	Skriv tillbaka ändringar till kalkylbladet…
+	Write Back Edits…	Skriv tillbaka ändringar…
+	Put the text you edited on the pages back into the credits' table, row by row	För tillbaka texten du ändrat på sidorna till eftertextens tabell, rad för rad
+	Also write the spreadsheet file (one that is not CSV gets a new CSV beside it)	Skriv även kalkylbladsfilen (en fil som inte är CSV får en ny CSV bredvid sig)
+	Your edits on the pages would change {n} rows of the credits' table. Untick what you do not want.	Dina ändringar på sidorna skulle ändra {n} rader i eftertextens tabell. Avmarkera det du inte vill ha.
+	None of your edits on the pages can be written back to the credits' table.	Ingen av dina ändringar på sidorna kan skrivas tillbaka till eftertextens tabell.
+	These edited layers stay on the pages only, because their text is not one cell of the sheet: {names}	Dessa ändrade lager stannar bara på sidorna, eftersom deras text inte är en enda cell i bladet: {names}
+	Writing back…	Skriver tillbaka…
+	Written back: {n} rows changed.	Tillbakaskrivet: {n} rader ändrade.
+	Saved to {file}.	Sparat i {file}.
+	Export Video…	Exportera video…
+	Make a video of the credits with the editor's export settings; no project is kept	Gör en video av eftertexterna med redigerarens exportinställningar; inget projekt sparas
+	Preparing the export…	Förbereder exporten…
+	Gradient Stops	Toningsstopp
+	Gradient stops	Toningsstopp
+	Stop position	Stoppets position
+	Stop color	Stoppets färg
+	Add stop	Lägg till stopp
+	Remove stop	Ta bort stopp
+# CFA4-VFX-001 E9: Bilateral Blur effect (machine translation, not reviewed by a native speaker)
+	Bilateral Blur	Bilateral oskärpa
+# CFA4-VFX-001 E6b: parenting and null object (machine translation, not reviewed by a native speaker)
+	Parent to Top Clip	Gör översta klippet överordnat
+	Clear Parent	Ta bort överordnad
+	Null Object	Tomt objekt
+	Set Parent	Ange överordnad
+	New Null Object	Nytt tomt objekt
+	Open in Editor	Öppna i redigeraren
+	Place the credits in a new project in the CFA4 editor, with your edits	Lägger eftertexterna med dina ändringar i ett nytt projekt i CFA4-redigeraren
+	Opening in the editor…	Öppnar i redigeraren…
+	Edit in CFA4 Credits…	Redigera i CFA4 Eftertexter…
+	Opened in CFA4 Credits: {file}	Öppnat i CFA4 Eftertexter: {file}
+	CFA4 Credits could not be started.	CFA4 Eftertexter kunde inte startas.
+	Zoom to Fit	Anpassa till vyn
+	Lock this curve against dragging	Lås kurvan mot dragning
+	Hide this curve	Dölj denna kurva
+	Show the other open curves here	Visa de andra öppna kurvorna här
+	DVD regions	DVD-regioner
+	Tick the regions the disc may play in; all ticked plays everywhere	Kryssa i de regioner där skivan får spelas upp; alla ikryssade betyder överallt
+	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	Varje bildruta i varje okrypterad bildfil avkodas helt, till bilddeskriptorns storlek och tre 12-bitarskomponenter (uppspelningskontroll, ISDCF-12)
 	Use embedded ICC color profiles in still images	Använd inbäddade ICC-färgprofiler i stillbilder
 	ICC profile: {profile}	ICC-profil: {profile}
 	ICC profile: damaged or unsupported, shown as sRGB	ICC-profil: skadad eller stöds inte, visas som sRGB

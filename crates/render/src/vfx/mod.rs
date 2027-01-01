@@ -544,6 +544,7 @@ pub fn apply(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) -> bool {
     };
     match e.effect.as_str() {
         // Adjust / Color / Image Control / Keying / Utility colour
+        "minimax" => color::minimax(img, e, cx),
         "lighting_effects" => color::lighting(img, e, cx),
         "logo_cutout" => color::logo_cutout(img, e, cx),
         "ultra_key" => color::ultra_key(img, e, cx),
@@ -556,6 +557,7 @@ pub fn apply(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) -> bool {
         "background_blur" => blur::background(img, e, cx),
         "background_replace" => blur::background_replace(img, e, cx),
         "light_wrap" => blur::light_wrap(img, e, cx),
+        "bilateral_blur" => blur::bilateral(img, e, cx),
         "compound_blur" => blur::compound(img, e, cx),
         "focus_blur" => blur::focus(img, e, cx),
         "rack_focus" => blur::rack_focus(img, e, cx),

@@ -121,7 +121,15 @@ fn check(s: &mut Session, p: &Value) -> Result<Value> {
             let mid = it.source_in + Tick(it.duration.0 / 2);
             // layers are laid out on the graphic's canvas; its Motion places that canvas in the
             // sequence frame (which differs after Auto Reframe Sequence)
-            let motion = cfa4_render::motion_matrix(&q, it, canvas, cfa4_render::source_par(&s.project, it.item), mid);
+            let motion = cfa4_render::placement_matrix(
+                &s.project,
+                &q,
+                it,
+                canvas,
+                cfa4_render::source_par(&s.project, it.item),
+                it.start + Tick(it.duration.0 / 2),
+                mid,
+            );
             let frame_rect = [0.0, 0.0, w, h];
             let mut off = false;
             let mut unsafe_text = false;

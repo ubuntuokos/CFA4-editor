@@ -5,7 +5,7 @@
 > Ha egy terv, PR vagy audit ellentmond ennek a dokumentumnak, ez a dokumentum az irányadó,
 > és az ellentmondást jelezni kell a tulajdonosnak (`ubuntuokos`), nem csendben feloldani.
 
-**Utolsó módosítás:** 2026-12-24 · **Tulajdonos:** ubuntuokos
+**Utolsó módosítás:** 2026-12-30 · **Tulajdonos:** ubuntuokos
 
 ## 1. Mi a CFA4?
 
@@ -33,10 +33,10 @@ támogatási idő. A CFA4 **önkéntes adománnyal** támogatható. A licencszab
 1. **Qt6-felület az első prioritás.** A célfelület Qt6 (Qt6 Widgets + PySide6). A meglévő Rust
    motor (projekt, idővonal, lejátszás, render, kodekek, GPU, export) marad alatta.
    Részletek: `docs/adr/ADR-F8-QT6-RUST-ENGINE-2026-10-23.md`.
-   Az örökölt egui-szerkesztő addig marad a működő program, amíg a Qt6-os változat **pontról pontra**
-   nem tudja ugyanazt, amit az egui (lista és bizonyítékok: `docs/qt-parity.md`). Addig az egui
-   befagyasztva: csak hibajavítás kerülhet bele, új funkció csak a Qt6-os felületbe
-   (tulajdonosi döntés, 2026-10-24). Törölni csak a tulajdonos kifejezett jóváhagyásával lehet.
+   Az örökölt egui-szerkesztőt a tulajdonos kifejezett utasítására 2026-12-24-én eltávolítottuk
+   (`crates/ui-egui`, `apps/cfa4`, `vendor/cfa4-libs/ui`); a Qt6-os felület az egyetlen
+   szerkesztőfelület. Hogy az egui tudásából mi van meg a Qt6-ban, és mely sorok nyitottak még:
+   `docs/qt-parity.md`.
    A **saját Rust-motor az alap**. Mellette kiegészítő háttérmotorok: az **FFmpeg** (legalább a `packaging/ffmpeg-version.env` `CFA4_FFMPEG_MIN_VERSION` értéke; az előre fordított csomag helye: [`docs/ffmpeg.md`](docs/ffmpeg.md))
    és a **GStreamer** (hardveres kódolás nem NVIDIA GPU-n, VP9/AV1 hardveres dekódolás,
    Qt6-előnézet, felvétel, egyéb formátumok), később további motorok is. Alapértelmezés az Ubuntu
@@ -63,7 +63,7 @@ támogatási idő. A CFA4 **önkéntes adománnyal** támogatható. A licencszab
    csomagjával együtt települ: külön kódbázis vagy külön motor nem készül. A munka egy lépésben
    átadható a külön indított rész és a CFA4 között, oda és vissza. Hogy a külön alkalmazás saját
    programfájl vagy a `cfa4` program saját indítási módja legyen, az adott terület terve dönti el.
-   Első alkalmazása: a feliratozó terve (`docs/plans/SUBTITLE-STUDIO-PLAN-001-FINAL-1.2.md`, D1).
+   Első alkalmazása: a feliratozó terve ([`SUBTITLE-STUDIO-PLAN-001-FINAL-1.2`](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/SUBTITLE-STUDIO-PLAN-001-FINAL-1.2.md), D1).
 
 ## 3. Célplatform: minden grafikus Ubuntu-változat
 
@@ -132,7 +132,7 @@ További, eddig hiányzó területek:
   Tulajdonosi döntés (2026-11-09): az **OBS Studio képességeit teljesen átveszi** a CFA4 egy
   önálló „Élő” munkaterületen (jelenetek, források, stúdió mód, műsorterv, kimenetek, kódolók),
   most a libobs-szal külön folyamatban, később részenként saját Rust kódra cserélve. Terv és
-  ütemezés: [`docs/plans/CFA4-LIVE-STUDIO-001.md`](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/CFA4-LIVE-STUDIO-001.md).
+  ütemezés: [`CFA4-LIVE-STUDIO-001`](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-LIVE-STUDIO-001.md).
 
 ## 5. MI-funkciók (alapvetően helyi)
 

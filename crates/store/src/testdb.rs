@@ -215,6 +215,12 @@ BEGIN
   IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'cfa4_app_story') THEN
     CREATE ROLE cfa4_app_story NOLOGIN;
   END IF;
+  IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'cfa4_owner_pmem') THEN
+    CREATE ROLE cfa4_owner_pmem NOLOGIN;
+  END IF;
+  IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'cfa4_app_pmem') THEN
+    CREATE ROLE cfa4_app_pmem NOLOGIN;
+  END IF;
 END $$;
 GRANT cfa4_owner_tasks TO cfa4_login;
 GRANT cfa4_app_tasks TO cfa4_login;
@@ -237,6 +243,21 @@ GRANT CREATE ON DATABASE postgres TO cfa4_owner_plan;
 GRANT cfa4_owner_story TO cfa4_login;
 GRANT cfa4_app_story TO cfa4_login;
 GRANT CREATE ON DATABASE postgres TO cfa4_owner_story;
+DO $$
+BEGIN
+  IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'cfa4_owner_cfa4_assurance') THEN
+    CREATE ROLE cfa4_owner_cfa4_assurance NOLOGIN;
+  END IF;
+  IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'cfa4_app_cfa4_assurance') THEN
+    CREATE ROLE cfa4_app_cfa4_assurance NOLOGIN;
+  END IF;
+END $$;
+GRANT cfa4_owner_cfa4_assurance TO cfa4_login;
+GRANT cfa4_app_cfa4_assurance TO cfa4_login;
+GRANT CREATE ON DATABASE postgres TO cfa4_owner_cfa4_assurance;
+GRANT cfa4_owner_pmem TO cfa4_login;
+GRANT cfa4_app_pmem TO cfa4_login;
+GRANT CREATE ON DATABASE postgres TO cfa4_owner_pmem;
 ";
 
 pub(crate) fn skip_or_fail(reason: impl std::fmt::Display) -> Option<(TestDb, Store)> {

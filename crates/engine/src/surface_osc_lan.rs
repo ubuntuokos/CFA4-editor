@@ -101,7 +101,7 @@ fn get(s: &mut Session, _: &Value) -> Result<Value> {
     Ok(view(&dir_of(s).map(|d| load(&d)).unwrap_or_default()))
 }
 
-/// `human_only` (R5.12, ADR 0017): opening the OSC socket to the network is a human decision.
+/// `human_only` (R5.12, ADR 0026): opening the OSC socket to the network is a human decision.
 fn set(s: &mut Session, p: &Value) -> Result<Value> {
     let cmd = "surface.osc.lan.set";
     let c: OscLan = serde_json::from_value(p.clone()).map_err(|e| bad(cmd, format!("expected {{enabled, allow}}: {e}")))?;

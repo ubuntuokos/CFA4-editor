@@ -7074,6 +7074,21 @@
 	Manual setup. CFA4 runs none of these commands.	Ручная настройка. CFA4 не выполняет ни одну из этих команд.
 	Install preview (not run)	Предпросмотр установки (не выполняется)
 	Undo preview (not run)	Предпросмотр отмены (не выполняется)
+	Ticked attributes are removed.	Отмеченные атрибуты удаляются.
+	Three-Way Color Corrector	Трёхполосный цветокорректор
+	Tonal Range	Тональный диапазон
+	Shadow Hue	Тени: Тон
+	Shadow Balance	Тени: Баланс
+	Shadow Level	Тени: Уровень
+	Shadow Softness	Тени: Мягкость
+	Midtone Hue	Средние тона: Тон
+	Midtone Balance	Средние тона: Баланс
+	Midtone Level	Средние тона: Уровень
+	Highlight Hue	Света: Тон
+	Highlight Balance	Света: Баланс
+	Highlight Level	Света: Уровень
+	Highlight Softness	Света: Мягкость
+	Maintain Audio Pitch	Сохранять высоту тона
 	Humanoid profile	Профиль гуманоида
 	Profile:	Профиль:
 	Technical animation check, not a medical or biomechanical assessment.	Техническая проверка анимации, а не медицинская или биомеханическая оценка.
@@ -7266,6 +7281,12 @@
 	Render Audio…	Отрендерить аудио…
 	Export PDF…	Экспорт в PDF…
 	Instrument files	Файлы инструментов
+	Find Plugins	Найти плагины
+	Load Preset…	Загрузить пресет…
+	Looking for plugins…	Поиск плагинов…
+	No instrument plugin found.	Плагины инструментов не найдены.
+	Choose a plugin…	Выберите плагин…
+	Preset files	Файлы пресетов
 	PDF saved: {path}	PDF сохранён: {path}
 	Could not write the PDF file.	Не удалось записать файл PDF.
 	Time (s)	Время (с)
@@ -7452,6 +7473,210 @@
 	There are no character voice profiles	Голосовых профилей персонажей нет
 	Audio and picture offset needs a person to review it	Сдвиг звука и изображения должен проверить человек
 	Explanation	Пояснение
+
+# CFA4-THREEJS-PLAN-001 G2: scene3d command labels
+	3D Scene Snapshot	Снимок 3D-сцены
+	Evaluate 3D Scene	Вычислить 3D-сцену
+	Set Virtual Camera	Задать виртуальную камеру
+	Remove Virtual Camera	Удалить виртуальную камеру
+	Set 3D Light	Задать 3D-свет
+	Remove 3D Light	Удалить 3D-свет
+	Set 3D Scene Node	Задать узел 3D-сцены
+	Remove 3D Scene Node	Удалить узел 3D-сцены
+	Add 3D Animation Track	Добавить дорожку 3D-анимации
+	Set 3D Keyframe	Задать 3D-ключевой кадр
+	Remove 3D Keyframe	Удалить 3D-ключевой кадр
+	Set 3D Viewport State	Задать состояние 3D-вида
+	Set 3D Selection	Задать 3D-выделение
+# CFA4-VFX-001 E5b: particle floor collision (machine translation, not reviewed by a native speaker)
+	Collide with Floor	Столкновение с полом
+	Floor Position	Положение пола
+	Bounciness	Упругость
+	Friction	Трение
+	This camera has no permanent identifier; its device number can change.	У этой камеры нет постоянного идентификатора; номер устройства может измениться.
+# CFA4-VFX-001 E9: Minimax effect (machine translation, not reviewed by a native speaker)
+	Minimax	Минимакс
+	Minimum then Maximum	Сначала минимум, затем максимум
+	Maximum then Minimum	Сначала максимум, затем минимум
+	Color and Alpha	Цвет и альфа
+	Picture (lip sync)	Изображение (липсинк)
+	Lip sync is not available yet	Синхронизация губ пока недоступна
+	AI service: compute capability {version}	Служба ИИ: вычислительная способность {version}
+	Activate Skill	Активировать скилл
+	Deactivate Skill	Деактивировать скилл
+	Delete Skill	Удалить скилл
+	Evaluate Skill Gate	Оценить шлюз качества скилла
+	Import Skill…	Импортировать скилл…
+	Install Skill into Harness	Установить скилл в harness
+	Uninstall Skill from Harness	Удалить скилл из harness
+	List Skills	Список скиллов
+	Quarantine Skill	Поместить скилл в карантин
+	Release Skill from Quarantine	Вывести скилл из карантина
+	Scan Skill for Security Issues	Проверить скилл на проблемы безопасности
+	Skill Report	Отчёт о скилле
+	Skill State	Состояние навыка
+	Validate Skill	Валидировать скилл
+	Quarantined	В карантине
+skills.error	AUDIT_UNAVAILABLE	Журнал аудита недоступен для записи, поэтому действие выполнить нельзя.
+skills.error	SCANNER_MISSING	Сканер безопасности не установлен; проверка не выполнялась.
+skills.error	SKILLQA_BAD_ARGUMENTS	Недопустимые параметры.
+skills.error	SKILLQA_INTERNAL	Внутренняя ошибка проверки навыка.
+skills.error	SKILLQA_OUTPUT_INVALID	Результат проверки навыка недопустим и не принимается.
+skills.error	SKILLQA_POLICY_INVALID	Файл правил контроля качества недопустим.
+skills.error	SKILLQA_REVIEW_INVALID	Сертификат проверки недопустим.
+skills.error	SKILLQA_TIMEOUT	Проверка навыка превысила лимит времени.
+skills.error	SKILL_AMBIGUOUS_ID	Идентификатор подходит нескольким навыкам; укажите больше символов.
+skills.error	SKILL_BAD_TRANSITION	Это действие недопустимо из текущего состояния.
+skills.error	SKILL_BLOCKED	Контроль качества заблокировал навык; активировать его нельзя.
+skills.error	SKILL_CONFIRM_REQUIRED	Для действия требуется явное подтверждение.
+skills.error	SKILL_INVALID_ARCHIVE	Пакет навыка недопустим или нечитаем.
+skills.error	SKILL_IO_ERROR	Сбой файловой операции при работе с навыком.
+skills.error	SKILL_LIMIT_EXCEEDED	Навык превышает допустимый размер или число файлов.
+skills.error	SKILL_NOT_FOUND	Навык не найден.
+skills.error	SKILL_PATH_ESCAPE	Навык вышел бы за пределы собственного каталога (запрещённый путь или символическая ссылка).
+skills.error	SKILL_UNKNOWN_ID	В реестре нет навыка с таким идентификатором.
+	Files	Файлы
+	Validated	Проверен
+	Reviewed	Просмотрен
+	Review queue	Очередь на проверку
+	Released	Выпущен
+	Skill Manager	Менеджер скиллов
+	Import File…	Импортировать файл…
+	Import Folder…	Импортировать папку…
+	Finding	Находка
+	Harness	Harness
+	Uninstall…	Удалить установку…
+	Installs	Установки
+	Scan	Сканировать
+	Evaluate gate	Оценить контроль качества
+	Deactivate	Отключить
+	Quarantine…	В карантин…
+	Activate…	Активировать…
+	Release…	Выпустить…
+	Release this skill from quarantine?	Выпустить этот скилл из карантина?
+	Delete this skill and its reports? This cannot be undone.	Удалить этот скилл и его отчёты? Это действие нельзя отменить.
+	Working…	Выполняется…
+	No skills. Import a skill file or folder.	Скиллов нет. Импортируйте файл или папку скилла.
+	The report shows the skill as it was when the report was made; evaluating the gate makes a new one.	Отчёт показывает скилл на момент создания отчёта; оценка контроля качества создаёт новый.
+	Changes since the previous version:	Изменения по сравнению с предыдущей версией:
+	Allowed tools	Разрешённые инструменты
+	Reason for quarantine:	Причина карантина:
+	The gate did not pass. Give the reason for overriding it:	Контроль качества не пройден. Укажите причину обхода:
+	Activate this skill?	Активировать этот скилл?
+	User folder	Папка пользователя
+	Project folder	Папка проекта
+	Install for Claude Code into:	Установить для Claude Code в:
+	Skill Manager…	Менеджер скиллов…
+skills.error	INSTALL_NOT_APPROVED	Скилл не прошёл контроль качества и не может быть установлен.
+skills.error	INSTALL_TARGET_UNSUPPORTED	Для этого harness нет проверенного пути установки; поддерживается только папка скиллов Claude Code.
+skills.error	INSTALL_EXISTS	Скилл с таким именем уже установлен; он перезаписывается только по явному запросу.
+skills.error	INSTALL_PATH_ESCAPE	Цель установки вышла бы за пределы разрешённой папки скиллов.
+skills.error	INSTALL_HASH_MISMATCH	Содержимое отличается от проверенного состояния, операция остановлена.
+skills.error	UNINSTALL_NOT_OURS	CFA4 не устанавливал этот скилл, поэтому не удаляет его.
+skills.error	SKILL_INSTALL_LEFT_BEHIND	Установленная копия осталась, так как она изменена или не может быть удалена. Проверьте вручную.
+skills.error	SKILL_STILL_INSTALLED	Скилл всё ещё установлен и не может быть удалён. Сначала удалите установку, отключите или поместите в карантин.
+skills.install	Dry run: would install the skill {name} into {target} ({count} files, {bytes} bytes). Nothing was written.	Пробный запуск: скилл {name} был бы установлен в {target} (файлов: {count}, байт: {bytes}). Ничего не записано.
+skills.install	Dry run: a skill already exists at {target}; it is replaced only on explicit request.	Пробный запуск: в {target} уже есть скилл; он заменяется только по явному запросу.
+skills.install	Install the skill {name} into {target}?	Установить скилл {name} в {target}?
+skills.install	Installed the skill {name} into {target}.	Скилл {name} установлен в {target}.
+skills.install	Dry run: would remove the skill {name} from {target}. Nothing was written.	Пробный запуск: скилл {name} был бы удалён из {target}. Ничего не записано.
+skills.install	Remove the skill {name} from {target}?	Удалить скилл {name} из {target}?
+skills.install	Removed the skill {name} from {target}.	Скилл {name} удалён из {target}.
+	Coverage	Охват
+	Exact name	Точное имя
+	New executables	Новые исполняемые файлы
+	Origin	Происхождение
+	Policy version	Версия правил
+	Quality gate	Контроль качества
+# CFA4-BUI-ADAPTATION-001 N2: number field menu (machine translation, not reviewed by a native speaker)
+	Edit Value	Изменить значение
+	Steps waiting for approval: {steps}	Шаги, ожидающие одобрения: {steps}
+	Local AI Servers	Локальные серверы ИИ
+	Mark a server only if it runs its models on this computer. CFA4 cannot check this, and text you send to it goes there.	Отмечайте сервер, только если он запускает свои модели на этом компьютере. CFA4 не может это проверить, и отправленный ему текст попадёт туда.
+	Models: {list}	Модели: {list}
+	No local server found.	Локальный сервер не найден.
+	Only an address on this computer is accepted, for example http://127.0.0.1:11434	Принимается только адрес на этом компьютере, например http://127.0.0.1:11434
+	Runs on this computer	Работает на этом компьютере
+	Search for Local Servers	Найти локальные серверы
+	Show Models	Показать модели
+	The program that talks to AI servers is not installed.	Программа для связи с серверами ИИ не установлена.
+	The request to the AI server failed.	Запрос к серверу ИИ не выполнен.
+	The server asks for a key, which is not supported yet.	Сервер требует ключ, а это пока не поддерживается.
+	The server does not answer.	Сервер не отвечает.
+	{model} (runs in a cloud)	{model} (работает в облаке)
+	Smoothing	Сглаживание
+	Taper in (px)	Сужение в начале (px)
+	Taper out (px)	Сужение в конце (px)
+	Pressure curve	Кривая нажима
+	Symmetry centre X (%)	Центр симметрии X (%)
+	Symmetry centre Y (%)	Центр симметрии Y (%)
+	Mirror left to right	Отразить слева направо
+	Mirror top to bottom	Отразить сверху вниз
+	Symmetry	Симметрия
+	Radial copies	Радиальные копии
+	Shift+drag draws a straight line.	Shift+перетаскивание рисует прямую линию.
+	3D View…	3D-вид…
+	3D View	3D-вид
+	Project camera	Камера проекта
+	Time (s):	Время (с):
+	Drag to rotate, scroll to zoom.	Перетаскивайте для поворота, прокручивайте для масштаба.
+	No geometry to draw	Нет геометрии для отрисовки
+	Shown without animation	Показано без анимации
+	The active animation is missing	Активная анимация отсутствует
+	Too large for the preview	Слишком большой объект для просмотра
+# CFA4-VFX-001 E5c: particle sprite and trail (machine translation, not reviewed by a native speaker)
+	Sprite Source	Источник спрайта
+	Trail Length (seconds)	Длина следа (секунды)
+# CFA4-BUI-ADAPTATION-001 C1: colour picker (machine translation, not reviewed by a native speaker)
+	Hue and saturation	Оттенок и насыщенность
+	Before	До
+	After	После
+	The values are display (encoded) values.	Значения — отображаемые (кодированные).
+	Hex value	Шестнадцатеричное значение
+	Recent colors	Недавние цвета
+	This file is already in the project.	Этот файл уже есть в проекте.
+	Some scene objects refer to a removed asset.	Некоторые объекты сцены ссылаются на удалённый ресурс.
+	Write Back Edits to Spreadsheet	Записать правки обратно в таблицу
+	Write Back Edits to Spreadsheet…	Записать правки обратно в таблицу…
+	Write Back Edits…	Записать правки обратно…
+	Put the text you edited on the pages back into the credits' table, row by row	Переносит текст, исправленный на страницах, обратно в таблицу титров, строка за строкой
+	Also write the spreadsheet file (one that is not CSV gets a new CSV beside it)	Записать и в файл таблицы (рядом с файлом не в CSV создаётся новый CSV)
+	Your edits on the pages would change {n} rows of the credits' table. Untick what you do not want.	Ваши правки на страницах изменят строк таблицы титров: {n}. Снимите отметку с того, что не нужно.
+	None of your edits on the pages can be written back to the credits' table.	Ни одну из ваших правок на страницах нельзя записать обратно в таблицу титров.
+	These edited layers stay on the pages only, because their text is not one cell of the sheet: {names}	Эти изменённые слои остаются только на страницах, потому что их текст — не одна ячейка таблицы: {names}
+	Writing back…	Запись обратно…
+	Written back: {n} rows changed.	Записано обратно: изменено строк: {n}.
+	Saved to {file}.	Сохранено в {file}.
+	Export Video…	Экспорт видео…
+	Make a video of the credits with the editor's export settings; no project is kept	Создаёт видео титров с настройками экспорта редактора; проект не сохраняется
+	Preparing the export…	Подготовка экспорта…
+	Gradient Stops	Опорные точки градиента
+	Gradient stops	Опорные точки градиента
+	Stop position	Положение точки
+	Stop color	Цвет точки
+	Add stop	Добавить точку
+	Remove stop	Удалить точку
+# CFA4-VFX-001 E9: Bilateral Blur effect (machine translation, not reviewed by a native speaker)
+	Bilateral Blur	Билатеральное размытие
+# CFA4-VFX-001 E6b: parenting and null object (machine translation, not reviewed by a native speaker)
+	Parent to Top Clip	Сделать верхний клип родительским
+	Clear Parent	Убрать родителя
+	Null Object	Пустой объект
+	Set Parent	Назначить родителя
+	New Null Object	Новый пустой объект
+	Open in Editor	Открыть в редакторе
+	Place the credits in a new project in the CFA4 editor, with your edits	Помещает титры с вашими правками в новый проект в редакторе CFA4
+	Opening in the editor…	Открытие в редакторе…
+	Edit in CFA4 Credits…	Править в CFA4 Титры…
+	Opened in CFA4 Credits: {file}	Открыто в CFA4 Титры: {file}
+	CFA4 Credits could not be started.	Не удалось запустить CFA4 Титры.
+	Zoom to Fit	Вписать в окно
+	Lock this curve against dragging	Запретить перетаскивание кривой
+	Hide this curve	Скрыть эту кривую
+	Show the other open curves here	Показать здесь другие открытые кривые
+	DVD regions	Регионы DVD
+	Tick the regions the disc may play in; all ticked plays everywhere	Отметьте регионы, в которых разрешено воспроизведение диска; все отмечены означает везде
+	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	Каждый кадр каждого нешифрованного файла изображения декодируется полностью, до размера дескриптора изображения и с тремя 12-битными компонентами (проверка воспроизведения, ISDCF-12)
 	Use embedded ICC color profiles in still images	Использовать встроенные цветовые профили ICC в неподвижных изображениях
 	ICC profile: {profile}	Профиль ICC: {profile}
 	ICC profile: damaged or unsupported, shown as sRGB	Профиль ICC: повреждён или не поддерживается, показано как sRGB

@@ -19,7 +19,6 @@ from PySide6.QtCore import QSignalBlocker, Qt, QTimer
 from PySide6.QtGui import QColor
 from PySide6.QtWidgets import (
     QCheckBox,
-    QColorDialog,
     QComboBox,
     QDoubleSpinBox,
     QFileDialog,
@@ -40,10 +39,12 @@ from PySide6.QtWidgets import (
 )
 
 from ..engine import EngineClient
+from ..interaction.color import get_color
 from ..i18n import tr
 from .camera_controls import controls_dialog
 from .live_studio import LiveStudioPreview
 from ..design import content_panels as CP
+from ..interaction.spin import CalcDoubleSpinBox, CalcSpinBox
 
 IMAGE_FILTER = "Pictures (*.png *.jpg *.jpeg *.webp *.tif *.tiff *.bmp *.gif *.exr *.dpx *.tga);;All files (*)"
 VIDEO_FILTER = "Video (*.mp4 *.mov *.mkv *.webm *.avi *.mxf *.mpg *.mpeg *.ts *.m2ts);;All files (*)"
@@ -295,7 +296,7 @@ class StudioWorkspace(QWidget):
         return box
 
     def _spin(self, key: str, whole: bool = False, tip: str = "", prefix: str = "") -> Any:
-        spin: Any = QSpinBox(self) if whole else QDoubleSpinBox(self)
+        spin: Any = CalcSpinBox(self) if whole else CalcDoubleSpinBox(self)
         spin.setObjectName(f"live_studio.prop.{key}")
         if whole:
             spin.setRange(0, 65535)
@@ -626,7 +627,7 @@ class StudioWorkspace(QWidget):
             layout.addRow(tr("Color"), button)
         if kind == "color":
             for key, label in (("width", tr("Width")), ("height", tr("Height"))):
-                side = QSpinBox(self)
+                side = CalcSpinBox(self)
                 side.setObjectName(f"live_studio.prop.{key}")
                 side.setRange(1, 16384)
                 side.valueChanged.connect(lambda _v, k=key: self._set_source({k: self.kind_widgets[k].value()}, k))
@@ -658,7 +659,7 @@ class StudioWorkspace(QWidget):
             text = QLineEdit(self)
             text.setObjectName("live_studio.prop.text")
             text.editingFinished.connect(lambda: self._set_source({"text": text.text()}))
-            size = QDoubleSpinBox(self)
+            size = CalcDoubleSpinBox(self)
             size.setObjectName("live_studio.prop.size")
             size.setRange(1.0, 4096.0)
             size.valueChanged.connect(lambda v: self._set_source({"size": float(v)}, "size"))
@@ -684,7 +685,7 @@ class StudioWorkspace(QWidget):
         if kind == "camera":
             # 0 is the camera's own mode: the boxes say "Automatic" there
             for key, label, top in (("width", tr("Width"), 16384), ("height", tr("Height"), 16384), ("fps", tr("Frame rate"), 240)):
-                box = QSpinBox(self)
+                box = CalcSpinBox(self)
                 box.setObjectName(f"live_studio.prop.{key}")
                 box.setRange(0, top)
                 box.setSpecialValueText(tr("Automatic"))
@@ -821,12 +822,7 @@ class StudioWorkspace(QWidget):
         if src is None:
             return
         kind_data = as_dict(src.get("kind"))
-        color = QColorDialog.getColor(
-            color_of(kind_data.get("color")),
-            self,
-            tr("Color"),
-            QColorDialog.ColorDialogOption.ShowAlphaChannel,
-        )
+        color = get_color(color_of(kind_data.get("color")), self, tr("Color"), alpha=True)
         if color.isValid():
             self._set_source({"color": color_hex(color)})
 
