@@ -2031,7 +2031,7 @@ class TimelineCanvas(QWidget):
             if band_h >= 10 and peaks:
                 p.setPen(QPen(base.lighter(210), 1))
                 f = p.font()
-                f.setPixelSize(max(7, min(10, int(band_h) - 2)))
+                f.setPixelSize(scale.font_px(max(7, min(10, int(band_h) - 2))))
                 p.save()
                 p.setFont(f)
                 p.drawText(QRectF(max(band.left(), z(HEADER_W)) + 2, band.top(), 40, band_h), int(Qt.AlignmentFlag.AlignVCenter | Qt.AlignmentFlag.AlignLeft), labels[i])
@@ -2300,7 +2300,7 @@ class TimelineCanvas(QWidget):
         p.setPen(QPen(LANE_COL, 1.5))
         p.drawPolyline(QPolygonF(pts))
         f = QFont(self.font_small)
-        f.setPointSizeF(max(6.0, f.pointSizeF() * 0.9))
+        f.setPointSizeF(max(float(scale.MIN_PT), f.pointSizeF() * 0.9))
         p.setFont(f)
         p.drawText(QRectF(vis.left(), b.top() + 1, vis.width() - 4, 14), Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignTop, lane_label(lane))
         p.setPen(Qt.PenStyle.NoPen)

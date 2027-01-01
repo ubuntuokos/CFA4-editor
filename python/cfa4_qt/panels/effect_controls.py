@@ -1265,7 +1265,7 @@ class GraphRow(LinedRow):
         p = QPainter(self)
         t = theme.current()
         small = QFont(self.font())
-        small.setPointSizeF(max(6.0, small.pointSizeF() * 0.85))
+        small.setPointSizeF(max(float(scale.MIN_PT), small.pointSizeF() * 0.85))
         p.setFont(small)
         vh = self.VALUE_H
         right = QRectF(0, 0, self.width() - 30, 0)
@@ -2016,7 +2016,7 @@ class Ruler(QWidget):
         f0 = (start + int(view.lo * (end - start))) // frame
         f1 = (start + int(view.hi * (end - start))) // frame + 1
         small = QFont(self.font())
-        small.setPointSizeF(max(6.0, small.pointSizeF() * 0.8))
+        small.setPointSizeF(max(float(scale.MIN_PT), small.pointSizeF() * 0.8))
         p.setFont(small)
         base = RULER_H - 1
         for step, h, labelled in ((minor, 3, False), (label_step, 7, True)):

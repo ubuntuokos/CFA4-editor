@@ -174,7 +174,7 @@ class TransitionLane(QWidget):
         p.fillRect(lane, t.c("tl_bg"))
         self._paint_ruler(p, d, t)
         small = QFont(self.font())
-        small.setPointSizeF(max(6.0, small.pointSizeF() * 0.8))
+        small.setPointSizeF(max(float(scale.MIN_PT), small.pointSizeF() * 0.8))
         p.setFont(small)
         for key in ("a", "b"):
             r = self.clip_rect(key)
@@ -223,7 +223,7 @@ class TransitionLane(QWidget):
         minor = next((s for s in steps if s * frame_px >= 8 and (label_step is None or label_step % s == 0)), None)
         f0, f1 = v0 // frame, v1 // frame
         small = QFont(self.font())
-        small.setPointSizeF(max(6.0, small.pointSizeF() * 0.8))
+        small.setPointSizeF(max(float(scale.MIN_PT), small.pointSizeF() * 0.8))
         p.setFont(small)
         base = ruler.bottom() - 1
         for step, h, labelled in ((minor, 3, False), (label_step, 7, True)):
