@@ -5924,7 +5924,6 @@ export.summary	Low	低
 	Calibration: press the left button, then the right button, on the selected mouse, then Stop.	校正：在所選滑鼠上先按左鍵，再按右鍵，然後按停止。
 	Evdev devices	evdev 裝置
 	Evdev reads only the devices switched on here, and only while a CFA4 window is active.	evdev 只讀取在此開啟的裝置，而且只在 CFA4 視窗為使用中時讀取。
-	Flatpak has no access to input devices: flatpak override --user --device=input io.github.ubuntuokos.cfa4 (Flatpak 1.15.6 or newer).	Flatpak 無權存取輸入裝置：flatpak override --user --device=input io.github.ubuntuokos.cfa4（需要 Flatpak 1.15.6 或更新版本）。
 	Left/right swap	左右互換
 	Middle-button emulation is on for this mouse.	此滑鼠已開啟中鍵模擬。
 	No permission to read this device: install CFA4's udev rule (uaccess) and plug it in again.	無權讀取此裝置：請安裝 CFA4 的 udev 規則（uaccess）並重新插入裝置。
@@ -7151,7 +7150,6 @@ export.summary	Low	低
 	These commands run as administrator, only after you approve this plan and enter your password:	這些指令以管理員身分執行，只有在您核准此計畫並輸入密碼之後才會執行：
 	PostgreSQL older than 18 is installed. CFA4 does not change or upgrade it, so the task queue and the AI features stay off. Editing is not affected.	已安裝低於 18 版的 PostgreSQL。CFA4 不會變更或升級它，因此工作佇列和 AI 功能維持關閉。剪輯不受影響。
 	This caption track was changed by someone else after you loaded it. Your change was not applied.	載入後，此字幕軌已被其他人變更。您的變更未被套用。
-	Camera control is not available in this package.	此套件無法使用攝影機控制。
 # CFA4-CREATIVE-AI-WORKFLOW-001: studios
 	The studio {name} could not be loaded: {error}	無法載入工作室 {name}：{error}
 	Audio Input	音訊輸入

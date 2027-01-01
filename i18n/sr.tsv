@@ -5900,7 +5900,6 @@ export.summary	Low	низак
 	Calibration: press the left button, then the right button, on the selected mouse, then Stop.	Калибрација: на изабраном мишу притисните леви, па десни тастер, а затим Заустави.
 	Evdev devices	Evdev уређаји
 	Evdev reads only the devices switched on here, and only while a CFA4 window is active.	Evdev чита само овде укључене уређаје и само док је прозор CFA4 активан.
-	Flatpak has no access to input devices: flatpak override --user --device=input io.github.ubuntuokos.cfa4 (Flatpak 1.15.6 or newer).	Flatpak нема приступ улазним уређајима: flatpak override --user --device=input io.github.ubuntuokos.cfa4 (Flatpak 1.15.6 или новији).
 	Left/right swap	Замена лево/десно
 	Middle-button emulation is on for this mouse.	Емулација средњег тастера је укључена за овај миш.
 	No permission to read this device: install CFA4's udev rule (uaccess) and plug it in again.	Нема дозволе за читање уређаја: инсталирајте udev правило за CFA4 (uaccess) и поново прикључите уређај.
@@ -7152,7 +7151,6 @@ export.summary	Low	низак
 	These commands run as administrator, only after you approve this plan and enter your password:	Ове команде се извршавају као администратор, тек пошто одобрите овај план и унесете лозинку:
 	PostgreSQL older than 18 is installed. CFA4 does not change or upgrade it, so the task queue and the AI features stay off. Editing is not affected.	Инсталиран је PostgreSQL старији од верзије 18. CFA4 га не мења нити надограђује, па ред задатака и АИ функције остају искључени. Монтажа није погођена.
 	This caption track was changed by someone else after you loaded it. Your change was not applied.	Ову стазу титлова је променио неко други након што сте је учитали. Ваша промена није примењена.
-	Camera control is not available in this package.	Управљање камером није доступно у овом пакету.
 # CFA4-CREATIVE-AI-WORKFLOW-001: studios
 	The studio {name} could not be loaded: {error}	Студио {name} није могуће учитати: {error}
 	Audio Input	Аудио улаз

@@ -5905,7 +5905,6 @@
 	Calibration: press the left button, then the right button, on the selected mouse, then Stop.	Calibrage : appuyez sur le bouton gauche puis sur le bouton droit de la souris choisie, puis sur Arrêter.
 	Evdev devices	Périphériques evdev
 	Evdev reads only the devices switched on here, and only while a CFA4 window is active.	Evdev ne lit que les périphériques activés ici, et seulement quand une fenêtre CFA4 est active.
-	Flatpak has no access to input devices: flatpak override --user --device=input io.github.ubuntuokos.cfa4 (Flatpak 1.15.6 or newer).	Flatpak n'a pas accès aux périphériques d'entrée : flatpak override --user --device=input io.github.ubuntuokos.cfa4 (Flatpak 1.15.6 ou plus récent).
 	Left/right swap	Inversion gauche/droite
 	Middle-button emulation is on for this mouse.	L'émulation du bouton central est activée pour cette souris.
 	No permission to read this device: install CFA4's udev rule (uaccess) and plug it in again.	Pas d'autorisation de lire ce périphérique : installez la règle udev de CFA4 (uaccess) et rebranchez-le.
@@ -7157,7 +7156,6 @@
 	These commands run as administrator, only after you approve this plan and enter your password:	Ces commandes s'exécutent en tant qu'administrateur, uniquement après que vous avez approuvé ce plan et saisi votre mot de passe :
 	PostgreSQL older than 18 is installed. CFA4 does not change or upgrade it, so the task queue and the AI features stay off. Editing is not affected.	Une version de PostgreSQL antérieure à 18 est installée. CFA4 ne la modifie pas et ne la met pas à jour ; la file de tâches et les fonctions d'IA restent donc désactivées. Le montage n'est pas affecté.
 	This caption track was changed by someone else after you loaded it. Your change was not applied.	Cette piste de sous-titres a été modifiée par quelqu'un d'autre après son chargement. Votre modification n'a pas été appliquée.
-	Camera control is not available in this package.	Le contrôle de la caméra n’est pas disponible dans ce paquet.
 # CFA4-CREATIVE-AI-WORKFLOW-001: studios
 	The studio {name} could not be loaded: {error}	Impossible de charger le studio {name} : {error}
 	Audio Input	Entrée audio

@@ -5900,7 +5900,6 @@ export.summary	Low	thấp
 	Calibration: press the left button, then the right button, on the selected mouse, then Stop.	Hiệu chỉnh: nhấn nút trái, rồi nút phải trên chuột đã chọn, sau đó nhấn Dừng.
 	Evdev devices	Thiết bị evdev
 	Evdev reads only the devices switched on here, and only while a CFA4 window is active.	Evdev chỉ đọc các thiết bị được bật ở đây, và chỉ khi một cửa sổ CFA4 đang hoạt động.
-	Flatpak has no access to input devices: flatpak override --user --device=input io.github.ubuntuokos.cfa4 (Flatpak 1.15.6 or newer).	Flatpak không có quyền truy cập thiết bị nhập: flatpak override --user --device=input io.github.ubuntuokos.cfa4 (Flatpak 1.15.6 trở lên).
 	Left/right swap	Đổi trái/phải
 	Middle-button emulation is on for this mouse.	Giả lập nút giữa đang bật cho chuột này.
 	No permission to read this device: install CFA4's udev rule (uaccess) and plug it in again.	Không có quyền đọc thiết bị này: cài quy tắc udev của CFA4 (uaccess) rồi cắm lại thiết bị.
@@ -7152,7 +7151,6 @@ export.summary	Low	thấp
 	These commands run as administrator, only after you approve this plan and enter your password:	Các lệnh này chạy với quyền quản trị, chỉ sau khi bạn chấp thuận kế hoạch này và nhập mật khẩu:
 	PostgreSQL older than 18 is installed. CFA4 does not change or upgrade it, so the task queue and the AI features stay off. Editing is not affected.	Đã cài PostgreSQL cũ hơn phiên bản 18. CFA4 không thay đổi hay nâng cấp nó, nên hàng đợi tác vụ và các tính năng AI vẫn tắt. Việc dựng phim không bị ảnh hưởng.
 	This caption track was changed by someone else after you loaded it. Your change was not applied.	Track phụ đề này đã bị người khác thay đổi sau khi bạn tải nó. Thay đổi của bạn chưa được áp dụng.
-	Camera control is not available in this package.	Không thể điều khiển máy ảnh trong gói này.
 # CFA4-CREATIVE-AI-WORKFLOW-001: studios
 	The studio {name} could not be loaded: {error}	Không thể tải studio {name}: {error}
 	Audio Input	Đầu vào âm thanh

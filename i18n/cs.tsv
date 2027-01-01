@@ -5900,7 +5900,6 @@ export.summary	Low	nízká
 	Calibration: press the left button, then the right button, on the selected mouse, then Stop.	Kalibrace: stiskněte na vybrané myši levé, pak pravé tlačítko a potom Zastavit.
 	Evdev devices	Zařízení evdev
 	Evdev reads only the devices switched on here, and only while a CFA4 window is active.	Evdev čte jen zařízení zapnutá zde a jen tehdy, když je aktivní okno CFA4.
-	Flatpak has no access to input devices: flatpak override --user --device=input io.github.ubuntuokos.cfa4 (Flatpak 1.15.6 or newer).	Flatpak nemá přístup ke vstupním zařízením: flatpak override --user --device=input io.github.ubuntuokos.cfa4 (Flatpak 1.15.6 nebo novější).
 	Left/right swap	Prohození levé/pravé
 	Middle-button emulation is on for this mouse.	Emulace prostředního tlačítka je pro tuto myš zapnutá.
 	No permission to read this device: install CFA4's udev rule (uaccess) and plug it in again.	Chybí oprávnění ke čtení zařízení: nainstalujte pravidlo udev CFA4 (uaccess) a zařízení znovu připojte.
@@ -7152,7 +7151,6 @@ export.summary	Low	nízká
 	These commands run as administrator, only after you approve this plan and enter your password:	Tyto příkazy se spustí jako správce, až poté, co tento plán schválíte a zadáte heslo:
 	PostgreSQL older than 18 is installed. CFA4 does not change or upgrade it, so the task queue and the AI features stay off. Editing is not affected.	Je nainstalován PostgreSQL starší než 18. CFA4 jej nemění ani neaktualizuje, proto fronta úloh a funkce AI zůstávají vypnuté. Střih tím není dotčen.
 	This caption track was changed by someone else after you loaded it. Your change was not applied.	Tuto stopu titulků změnil někdo jiný poté, co jste ji načetli. Vaše změna nebyla použita.
-	Camera control is not available in this package.	Ovládání kamery není v tomto balíčku dostupné.
 # CFA4-CREATIVE-AI-WORKFLOW-001: studios
 	The studio {name} could not be loaded: {error}	Studio {name} se nepodařilo načíst: {error}
 	Audio Input	Zvukový vstup

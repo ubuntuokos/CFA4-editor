@@ -14,8 +14,7 @@
 //!   (`evdev_left_handed_get_default`, libinput `src/evdev.c` 732), and middle emulation off when
 //!   the node has `BTN_MIDDLE` (`evdev-fallback.c` 1884–1899). The user file follows 6/23
 //!   ([`kcminputrc_path`]). Under it, KConfig also cascades `$XDG_CONFIG_DIRS/kcminputrc` (default
-//!   `/etc/xdg`; in Flatpak `$HOST_XDG_CONFIG_DIRS` when set, else `$XDG_CONFIG_DIRS`, else
-//!   `/etc/xdg` if that file is already visible — no new Flatpak permission). The user file wins
+//!   `/etc/xdg`). The user file wins
 //!   per key, except a lower-layer `[$i]` (group, key, or file-level empty header) which KConfig
 //!   treats as immutable (`kconfigini.cpp` 132–162, 198–205; `kconfigdata.cpp` 96–114;
 //!   `kconfig.cpp` 987–1021, 1058–1082; KDE/kconfig `7667f34a`). Group names, keys and values use
@@ -23,9 +22,8 @@
 //!   keep-as-is forms) as `printableToString` / `charFromHex` do (`kconfigini.cpp` 718–809). A
 //!   missing, unreadable, too large or binary file is skipped ("unknown" when no layer remains).
 //! - **GNOME** ([`GnomeProbe`], best effort, 6/15): `/usr/bin/gsettings get
-//!   org.gnome.desktop.peripherals.mouse left-handed` outside Flatpak only, in a background
-//!   thread with a time limit, at most every [`GNOME_REFRESH`]; in Flatpak "unknown" (no dconf
-//!   permission, 6/23).
+//!   org.gnome.desktop.peripherals.mouse left-handed` in a background
+//!   thread with a time limit, at most every [`GNOME_REFRESH`].
 //! - [`middle_forced`]: the sysfs level of V-14 (6/14 level 1): a node with `BTN_LEFT` and
 //!   `BTN_RIGHT` but no `BTN_MIDDLE` has libinput's middle emulation on, and it cannot be
 //!   switched off. A set `BTN_MIDDLE` bit says nothing (libinput: set on mice even without the
@@ -78,24 +76,21 @@ pub fn desktop_from(xdg_current_desktop: Option<&str>) -> Desktop {
     Desktop::Other
 }
 
-/// The host's user-level `kcminputrc` (plan 9.6, decision 6/23): in Flatpak `$HOST_XDG_CONFIG_HOME`
-/// when set, outside it `$XDG_CONFIG_HOME`, else `$HOME/.config`. Only absolute values count (the
+/// The host's user-level `kcminputrc` (plan 9.6, decision 6/23): `$XDG_CONFIG_HOME`, else `$HOME/.config`. Only absolute values count (the
 /// XDG base directory rule); `None` without a usable `HOME`.
-pub fn kcminputrc_path(in_flatpak: bool, env: &dyn Fn(&str) -> Option<String>) -> Option<PathBuf> {
+pub fn kcminputrc_path(env: &dyn Fn(&str) -> Option<String>) -> Option<PathBuf> {
     let absolute = |name: &str| env(name).filter(|v| v.starts_with('/')).map(PathBuf::from);
-    let base = if in_flatpak { absolute("HOST_XDG_CONFIG_HOME") } else { absolute("XDG_CONFIG_HOME") };
+    let base = absolute("XDG_CONFIG_HOME");
     base.or_else(|| absolute("HOME").map(|home| home.join(".config"))).map(|dir| dir.join("kcminputrc"))
 }
 
 /// System-level `kcminputrc` paths in XDG preference order (first is higher priority), as
 /// `QStandardPaths::locateAll(GenericConfigLocation, "kcminputrc")` lists them after the user file
 /// (`kconfig.cpp` 996–1004). `$XDG_CONFIG_DIRS` is a colon-separated list of absolute directories;
-/// when unset the default is `/etc/xdg`. In Flatpak `$HOST_XDG_CONFIG_DIRS` is preferred when set
-/// (same pattern as 6/23's `HOST_XDG_CONFIG_HOME`); otherwise the sandbox's `$XDG_CONFIG_DIRS`, then
-/// `/etc/xdg`. A path is only *used* when the file is readable — no new Flatpak permission is
-/// requested. Duplicates are dropped, first occurrence kept.
-pub fn kcminputrc_system_paths(in_flatpak: bool, env: &dyn Fn(&str) -> Option<String>) -> Vec<PathBuf> {
-    let raw = if in_flatpak { env("HOST_XDG_CONFIG_DIRS").or_else(|| env("XDG_CONFIG_DIRS")) } else { env("XDG_CONFIG_DIRS") };
+/// when unset the default is `/etc/xdg`. A path is only *used* when the file is readable.
+/// Duplicates are dropped, first occurrence kept.
+pub fn kcminputrc_system_paths(env: &dyn Fn(&str) -> Option<String>) -> Vec<PathBuf> {
+    let raw = env("XDG_CONFIG_DIRS");
     let list = raw.unwrap_or_else(|| "/etc/xdg".into());
     let mut out = Vec::new();
     for dir in list.split(':') {
@@ -113,9 +108,9 @@ pub fn kcminputrc_system_paths(in_flatpak: bool, env: &dyn Fn(&str) -> Option<St
 /// Absolute `kcminputrc` layers, lowest priority first (system dirs reversed, then the 6/23 user
 /// file), ready for [`merge_kconfig`]. The user path is last even when it also appears in the
 /// system list.
-pub fn kcminputrc_layers(in_flatpak: bool, env: &dyn Fn(&str) -> Option<String>) -> Vec<PathBuf> {
-    let mut paths: Vec<PathBuf> = kcminputrc_system_paths(in_flatpak, env).into_iter().rev().collect();
-    if let Some(user) = kcminputrc_path(in_flatpak, env) {
+pub fn kcminputrc_layers(env: &dyn Fn(&str) -> Option<String>) -> Vec<PathBuf> {
+    let mut paths: Vec<PathBuf> = kcminputrc_system_paths(env).into_iter().rev().collect();
+    if let Some(user) = kcminputrc_path(env) {
         paths.retain(|p| p != &user);
         paths.push(user);
     }
@@ -554,7 +549,6 @@ pub struct NodeDesktop {
 /// Reads the desktop settings of the scanned nodes (the KConfig layers once per call).
 pub struct DesktopReader {
     desktop: Desktop,
-    in_flatpak: bool,
     /// The 6/23 user file (highest priority).
     kcminputrc: Option<PathBuf>,
     /// `$XDG_CONFIG_DIRS` files in preference order (first is higher priority).
@@ -563,8 +557,8 @@ pub struct DesktopReader {
 }
 
 impl DesktopReader {
-    pub fn new(desktop: Desktop, in_flatpak: bool, kcminputrc: Option<PathBuf>, gnome: GnomeProbe) -> Self {
-        DesktopReader { desktop, in_flatpak, kcminputrc, kcminputrc_system: Vec::new(), gnome }
+    pub fn new(desktop: Desktop, kcminputrc: Option<PathBuf>, gnome: GnomeProbe) -> Self {
+        DesktopReader { desktop, kcminputrc, kcminputrc_system: Vec::new(), gnome }
     }
 
     /// System-level `kcminputrc` paths in preference order (first is higher priority). Additive;
@@ -574,14 +568,12 @@ impl DesktopReader {
         self
     }
 
-    /// From this process's environment; Flatpak when `root/.flatpak-info` exists (as
-    /// `pointer_reader::global_access`).
-    pub fn from_env(root: &Path) -> Self {
-        let in_flatpak = root.join(".flatpak-info").exists();
+    /// From this process's environment.
+    pub fn from_env() -> Self {
         let env = |name: &str| std::env::var(name).ok();
         let desktop = desktop_from(env("XDG_CURRENT_DESKTOP").as_deref());
-        DesktopReader::new(desktop, in_flatpak, kcminputrc_path(in_flatpak, &env), GnomeProbe::new(PathBuf::from(GSETTINGS), GNOME_TIMEOUT, GNOME_REFRESH))
-            .with_system_paths(kcminputrc_system_paths(in_flatpak, &env))
+        DesktopReader::new(desktop, kcminputrc_path(&env), GnomeProbe::new(PathBuf::from(GSETTINGS), GNOME_TIMEOUT, GNOME_REFRESH))
+            .with_system_paths(kcminputrc_system_paths(&env))
     }
 
     pub fn desktop(&self) -> Desktop {
@@ -601,7 +593,7 @@ impl DesktopReader {
             _ => None,
         };
         let gnome = match self.desktop {
-            Desktop::Gnome if !self.in_flatpak => DesktopSetting { value: self.gnome.poll(now), origin: Origin::Gnome },
+            Desktop::Gnome => DesktopSetting { value: self.gnome.poll(now), origin: Origin::Gnome },
             _ => DesktopSetting::default(),
         };
         nodes
@@ -642,44 +634,26 @@ mod tests {
     /// Plan 9.6 tests (E5): the three paths of 6/23.
     #[test]
     fn kcminputrc_path_follows_decision_6_23() {
-        let flatpak = env_of(&[("HOST_XDG_CONFIG_HOME", "/home/u/.cfg"), ("XDG_CONFIG_HOME", "/home/u/.var/app/x/config"), ("HOME", "/home/u")]);
-        assert_eq!(kcminputrc_path(true, &flatpak), Some(PathBuf::from("/home/u/.cfg/kcminputrc")), "Flatpak: the host's dir");
-        let flatpak_unset = env_of(&[("XDG_CONFIG_HOME", "/home/u/.var/app/x/config"), ("HOME", "/home/u")]);
-        assert_eq!(kcminputrc_path(true, &flatpak_unset), Some(PathBuf::from("/home/u/.config/kcminputrc")), "never the sandbox's own XDG_CONFIG_HOME");
-        let host = env_of(&[("XDG_CONFIG_HOME", "/home/u/.xdg"), ("HOST_XDG_CONFIG_HOME", "/elsewhere"), ("HOME", "/home/u")]);
-        assert_eq!(kcminputrc_path(false, &host), Some(PathBuf::from("/home/u/.xdg/kcminputrc")), "outside Flatpak: XDG_CONFIG_HOME");
+        let host = env_of(&[("XDG_CONFIG_HOME", "/home/u/.xdg"), ("HOME", "/home/u")]);
+        assert_eq!(kcminputrc_path(&host), Some(PathBuf::from("/home/u/.xdg/kcminputrc")), "XDG_CONFIG_HOME");
         let plain = env_of(&[("XDG_CONFIG_HOME", "relative/dir"), ("HOME", "/home/u")]);
-        assert_eq!(kcminputrc_path(false, &plain), Some(PathBuf::from("/home/u/.config/kcminputrc")), "a relative value is ignored");
-        assert_eq!(kcminputrc_path(false, &env_of(&[])), None, "no HOME: nothing to read");
+        assert_eq!(kcminputrc_path(&plain), Some(PathBuf::from("/home/u/.config/kcminputrc")), "a relative value is ignored");
+        assert_eq!(kcminputrc_path(&env_of(&[])), None, "no HOME: nothing to read");
     }
 
     #[test]
     fn kcminputrc_system_paths_follow_xdg_config_dirs() {
         let host = env_of(&[("XDG_CONFIG_DIRS", "/etc/xdg:/usr/share/xdg"), ("XDG_CONFIG_HOME", "/home/u/.xdg"), ("HOME", "/home/u")]);
-        assert_eq!(kcminputrc_system_paths(false, &host), vec![PathBuf::from("/etc/xdg/kcminputrc"), PathBuf::from("/usr/share/xdg/kcminputrc")]);
+        assert_eq!(kcminputrc_system_paths(&host), vec![PathBuf::from("/etc/xdg/kcminputrc"), PathBuf::from("/usr/share/xdg/kcminputrc")]);
         assert_eq!(
-            kcminputrc_layers(false, &host),
+            kcminputrc_layers(&host),
             vec![PathBuf::from("/usr/share/xdg/kcminputrc"), PathBuf::from("/etc/xdg/kcminputrc"), PathBuf::from("/home/u/.xdg/kcminputrc")],
             "lowest system dir first, user last"
         );
         let unset = env_of(&[("HOME", "/home/u")]);
-        assert_eq!(kcminputrc_system_paths(false, &unset), vec![PathBuf::from("/etc/xdg/kcminputrc")], "default /etc/xdg");
+        assert_eq!(kcminputrc_system_paths(&unset), vec![PathBuf::from("/etc/xdg/kcminputrc")], "default /etc/xdg");
         let relative = env_of(&[("XDG_CONFIG_DIRS", "relative:/etc/xdg:relative")]);
-        assert_eq!(kcminputrc_system_paths(false, &relative), vec![PathBuf::from("/etc/xdg/kcminputrc")], "relative entries dropped");
-        let flatpak_host = env_of(&[("HOST_XDG_CONFIG_DIRS", "/host/etc/xdg:/host/opt/xdg"), ("XDG_CONFIG_DIRS", "/sandbox/etc/xdg"), ("HOME", "/home/u")]);
-        assert_eq!(
-            kcminputrc_system_paths(true, &flatpak_host),
-            vec![PathBuf::from("/host/etc/xdg/kcminputrc"), PathBuf::from("/host/opt/xdg/kcminputrc")],
-            "Flatpak: HOST_XDG_CONFIG_DIRS wins"
-        );
-        let flatpak_sandbox = env_of(&[("XDG_CONFIG_DIRS", "/sandbox/etc/xdg"), ("HOME", "/home/u")]);
-        assert_eq!(kcminputrc_system_paths(true, &flatpak_sandbox), vec![PathBuf::from("/sandbox/etc/xdg/kcminputrc")]);
-        let flatpak_default = env_of(&[("HOME", "/home/u")]);
-        assert_eq!(
-            kcminputrc_system_paths(true, &flatpak_default),
-            vec![PathBuf::from("/etc/xdg/kcminputrc")],
-            "Flatpak with no DIRS set: /etc/xdg only if later visible"
-        );
+        assert_eq!(kcminputrc_system_paths(&relative), vec![PathBuf::from("/etc/xdg/kcminputrc")], "relative entries dropped");
     }
 
     #[test]
@@ -752,10 +726,9 @@ LeftHanded[de]=true
         let user = d.join("user");
         assert!(std::fs::create_dir_all(&sys_lo).is_ok() && std::fs::create_dir_all(&sys_hi).is_ok() && std::fs::create_dir_all(&user).is_ok());
         // lowest: Defaults and a locked key / locked group / ordinary device
-        assert!(
-            std::fs::write(
-                sys_lo.join("kcminputrc"),
-                "[Libinput][Defaults][Pointer]
+        assert!(std::fs::write(
+            sys_lo.join("kcminputrc"),
+            "[Libinput][Defaults][Pointer]
 LeftHanded=true
 MiddleButtonEmulation=true
 
@@ -769,27 +742,23 @@ LeftHanded=true
 LeftHanded=true
 MiddleButtonEmulation=true
 ",
-            )
-            .is_ok()
-        );
+        )
+        .is_ok());
         // mid-priority system dir: would change Ordinary's middle emulation and Defaults
-        assert!(
-            std::fs::write(
-                sys_hi.join("kcminputrc"),
-                "[Libinput][Defaults][Pointer]
+        assert!(std::fs::write(
+            sys_hi.join("kcminputrc"),
+            "[Libinput][Defaults][Pointer]
 LeftHanded=false
 
 [Libinput][1][2][Ordinary]
 MiddleButtonEmulation=false
 ",
-            )
-            .is_ok()
-        );
+        )
+        .is_ok());
         // user: wins on Ordinary.LeftHanded; must not win on LockedKey / LockedGroup
-        assert!(
-            std::fs::write(
-                user.join("kcminputrc"),
-                "[Libinput][1][2][Ordinary]
+        assert!(std::fs::write(
+            user.join("kcminputrc"),
+            "[Libinput][1][2][Ordinary]
 LeftHanded=false
 
 [Libinput][1][2][LockedKey]
@@ -799,9 +768,8 @@ LeftHanded=false
 LeftHanded=false
 MiddleButtonEmulation=false
 ",
-            )
-            .is_ok()
-        );
+        )
+        .is_ok());
         let cfg = read_kconfig_layers(&[sys_lo.join("kcminputrc"), sys_hi.join("kcminputrc"), user.join("kcminputrc")]).expect("layers");
         let ordinary = kde_lookup(&cfg, 1, 2, "Ordinary", true);
         assert_eq!(ordinary.left_handed, DesktopSetting { value: Some(false), origin: Origin::KdeDevice }, "user wins per key");
@@ -825,7 +793,7 @@ MiddleButtonEmulation=false
         assert_eq!(kde_lookup(&locked_file, 1, 2, "Ordinary", true).middle_emulation.origin, Origin::LibinputDefault);
         // the reader uses the same cascade
         let gnome = || GnomeProbe::new(d.join("none"), Duration::from_millis(100), GNOME_REFRESH);
-        let mut reader = DesktopReader::new(Desktop::Kde, false, Some(user.join("kcminputrc")), gnome())
+        let mut reader = DesktopReader::new(Desktop::Kde, Some(user.join("kcminputrc")), gnome())
             .with_system_paths(vec![sys_hi.join("kcminputrc"), sys_lo.join("kcminputrc")]);
         let mut ordinary_node = node("a", "Ordinary", &[0x110, 0x111, 0x112]);
         ordinary_node.key = crate::pointer_scan::device_key(3, 1, 2, "Ordinary", &ordinary_node.phys, "");
@@ -939,24 +907,21 @@ MiddleButtonEmulation=false
         }
     }
 
-    /// Plan 9.6 tests (E5): the reader on a fake config dir; KDE reads the file, Flatpak GNOME
-    /// is "unknown", another desktop is "unknown"; the sysfs level is given in every case.
+    /// Plan 9.6 tests (E5): the reader on a fake config dir; KDE reads the file, another desktop is "unknown"; the sysfs level is given in every case.
     #[test]
     fn the_reader_gives_per_node_settings() {
         let d = dir("reader");
         assert!(std::fs::write(d.join("kcminputrc"), RC).is_ok());
         let nodes = [node("a", "Logitech G502 HERO Gaming Mouse", &[0x110, 0x111, 0x112]), node("b", "Two Button", &[0x110, 0x111])];
         let gnome = || GnomeProbe::new(d.join("none"), Duration::from_millis(100), GNOME_REFRESH);
-        let mut kde = DesktopReader::new(Desktop::Kde, false, Some(d.join("kcminputrc")), gnome());
+        let mut kde = DesktopReader::new(Desktop::Kde, Some(d.join("kcminputrc")), gnome());
         let got = kde.read_all(&nodes, Instant::now());
         assert_eq!(got.len(), 2);
         assert_eq!(got.first().map(|n| n.settings.left_handed.value), Some(Some(true)));
         assert_eq!(got.get(1).map(|n| (n.middle_forced, n.settings.left_handed.origin)), Some((true, Origin::LibinputDefault)));
-        let mut kde_missing = DesktopReader::new(Desktop::Kde, true, Some(d.join("nope")), gnome());
+        let mut kde_missing = DesktopReader::new(Desktop::Kde, Some(d.join("nope")), gnome());
         assert!(kde_missing.read_all(&nodes, Instant::now()).iter().all(|n| n.settings == DesktopPointer::default()));
-        let mut flatpak_gnome = DesktopReader::new(Desktop::Gnome, true, None, gnome());
-        assert!(flatpak_gnome.read_all(&nodes, Instant::now()).iter().all(|n| n.settings == DesktopPointer::default()));
-        let mut other = DesktopReader::new(Desktop::Other, false, Some(d.join("kcminputrc")), gnome());
+        let mut other = DesktopReader::new(Desktop::Other, Some(d.join("kcminputrc")), gnome());
         let got = other.read_all(&nodes, Instant::now());
         assert!(got.iter().all(|n| n.settings == DesktopPointer::default()), "kcminputrc is read on KDE only");
         assert_eq!(got.iter().map(|n| n.middle_forced).collect::<Vec<_>>(), vec![false, true]);
