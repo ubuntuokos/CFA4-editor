@@ -134,14 +134,26 @@ impl GpuObjectMask {
             mapped_at_creation: false,
         });
         let mut enc = d.create_command_encoder(&wgpu::CommandEncoderDescriptor { label: Some("objmask") });
+        let mut timers = Vec::new();
         for pipeline in [&self.resample, &self.column, &self.row] {
-            let mut pass = enc.begin_compute_pass(&wgpu::ComputePassDescriptor { label: Some("objmask"), timestamp_writes: None });
-            pass.set_pipeline(pipeline);
-            pass.set_bind_group(0, &bg, &[]);
-            pass.dispatch_workgroups((w as u32).div_ceil(8), (h as u32).div_ceil(8), 1);
+            let timer = crate::timing::KernelTimer::new(d);
+            {
+                let mut pass =
+                    enc.begin_compute_pass(&wgpu::ComputePassDescriptor { label: Some("objmask"), timestamp_writes: timer.as_ref().map(|t| t.writes()) });
+                pass.set_pipeline(pipeline);
+                pass.set_bind_group(0, &bg, &[]);
+                pass.dispatch_workgroups((w as u32).div_ceil(8), (h as u32).div_ceil(8), 1);
+            }
+            if let Some(t) = timer {
+                t.resolve(&mut enc);
+                timers.push(t);
+            }
         }
         enc.copy_buffer_to_buffer(&cov, 0, &read, 0, cov_size);
         self.queue.submit([enc.finish()]);
+        for t in timers {
+            t.submitted(&self.queue, "objmask");
+        }
         let slice = read.slice(..);
         let (tx, rx) = std::sync::mpsc::channel();
         slice.map_async(wgpu::MapMode::Read, move |r| {

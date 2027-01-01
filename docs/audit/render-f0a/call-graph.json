@@ -8508,6 +8508,13 @@
   {
    "class": "other",
    "crate": "cfa4-render",
+   "kind": "struct",
+   "module": "kernel_times.rs",
+   "name": "KernelTime"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-render",
    "kind": "enum",
    "module": "key_synth.rs",
    "name": "Scene"
@@ -14438,6 +14445,11 @@
   },
   {
    "from": "cfa4-engine/perf.rs",
+   "item": "kernel_times",
+   "to": "cfa4-render"
+  },
+  {
+   "from": "cfa4-engine/perf.rs",
    "item": "report",
    "to": "cfa4-route"
   },
@@ -17790,6 +17802,11 @@
    "from": "cfa4-gpu/shared.rs",
    "item": "Tick",
    "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-gpu/timing.rs",
+   "item": "kernel_times",
+   "to": "cfa4-render"
   },
   {
    "from": "cfa4-gpu/transition.rs",

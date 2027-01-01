@@ -134,15 +134,22 @@ impl GpuAssist {
             ],
         });
         let mut enc = d.create_command_encoder(&wgpu::CommandEncoderDescriptor { label: Some("assist") });
+        let timer = crate::timing::KernelTimer::new(d);
         {
-            let mut pass = enc.begin_compute_pass(&wgpu::ComputePassDescriptor { label: Some("assist"), timestamp_writes: None });
+            let mut pass = enc.begin_compute_pass(&wgpu::ComputePassDescriptor { label: Some("assist"), timestamp_writes: timer.as_ref().map(|t| t.writes()) });
             pass.set_pipeline(&self.pipeline);
             pass.set_bind_group(0, &bg, &[]);
             let groups = count.div_ceil(64);
             pass.dispatch_workgroups(groups.min(65535), groups.div_ceil(65535), 1);
         }
+        if let Some(t) = &timer {
+            t.resolve(&mut enc);
+        }
         enc.copy_buffer_to_buffer(&ob, 0, &rb, 0, size);
         self.queue.submit([enc.finish()]);
+        if let Some(t) = timer {
+            t.submitted(&self.queue, "assist");
+        }
         let slice = rb.slice(..);
         let (tx, rx) = std::sync::mpsc::channel();
         slice.map_async(wgpu::MapMode::Read, move |r| {

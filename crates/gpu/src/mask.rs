@@ -144,15 +144,22 @@ impl GpuMask {
         let rc = read(cov_size);
         let rp = read(px_size);
         let mut enc = d.create_command_encoder(&wgpu::CommandEncoderDescriptor { label: Some("mask") });
+        let timer = crate::timing::KernelTimer::new(d);
         {
-            let mut pass = enc.begin_compute_pass(&wgpu::ComputePassDescriptor { label: Some("mask"), timestamp_writes: None });
+            let mut pass = enc.begin_compute_pass(&wgpu::ComputePassDescriptor { label: Some("mask"), timestamp_writes: timer.as_ref().map(|t| t.writes()) });
             pass.set_pipeline(&self.pipeline);
             pass.set_bind_group(0, &bg, &[]);
             pass.dispatch_workgroups((w as u32).div_ceil(8), (h as u32).div_ceil(8), 1);
         }
+        if let Some(t) = &timer {
+            t.resolve(&mut enc);
+        }
         enc.copy_buffer_to_buffer(&cov_b, 0, &rc, 0, cov_size);
         enc.copy_buffer_to_buffer(&px_b, 0, &rp, 0, px_size);
         self.queue.submit([enc.finish()]);
+        if let Some(t) = timer {
+            t.submitted(&self.queue, "mask");
+        }
         let fetch = |b: &wgpu::Buffer| -> Option<Vec<f32>> {
             let slice = b.slice(..);
             let (tx, rx) = std::sync::mpsc::channel();

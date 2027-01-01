@@ -24,6 +24,7 @@ use std::sync::Arc;
 use cfa4_tasks::budget::{Budget, BudgetSettings};
 use cfa4_tasks::manager::{Class, Denied, Request, WaitReason};
 use cfa4_tasks::queue::class_rank;
+use cfa4_tasks::resources::TelemetrySource;
 use cfa4_tasks::{
     Manager, MissedStart, Monitor, NewTask, Note, Priority, Queue, QueueBackend, QueueConfig, QueueEvent, Snapshot, StartMode, State, Task, TaskHistory,
     TaskJournal,
@@ -64,6 +65,8 @@ pub struct TaskHost {
     monitor: Monitor,
     snap: Snapshot,
     sampler: Sampler,
+    /// How long the last reading of the machine took.
+    sample_micros: Option<u64>,
     settings: BudgetSettings,
     sampled: Option<web_time::Instant>,
     next: u64,
@@ -150,6 +153,7 @@ impl TaskHost {
             monitor: Monitor::default(),
             snap: Snapshot::default(),
             sampler,
+            sample_micros: None,
             settings: BudgetSettings::default(),
             sampled: None,
             next: 0,
@@ -218,7 +222,9 @@ impl TaskHost {
         if !force && self.sampled.is_some_and(|t| t.elapsed() < SAMPLE_EVERY) {
             return;
         }
+        let begin = web_time::Instant::now();
         self.snap = (self.sampler)();
+        self.sample_micros = u64::try_from(begin.elapsed().as_micros()).ok();
         self.manager.set_budget(Budget::new(&self.snap.nominal, &self.settings));
         self.monitor.observe(&self.snap);
         self.manager.observe_sample();
@@ -303,8 +309,11 @@ impl TaskHost {
             .gpus
             .iter()
             .map(|g| {
+                let sensors = |source| self.snap.current.telemetry.iter().find(|t| t.node == g.node && t.source == source);
                 serde_json::json!({
                     "node": g.node,
+                    "nvml": sensors(TelemetrySource::Nvml),
+                    "amdgpu": sensors(TelemetrySource::Amdgpu),
                     "vramTotalBytes": g.vram_total_bytes,
                     "vramFreeBytes": self.snap.vram_free_bytes(&g.node),
                     "vramReservedBytes": self.manager.reserved_vram_bytes(&g.node),
@@ -317,6 +326,7 @@ impl TaskHost {
             "cpuBudgetMilli": budget.cpu_milli,
             "cpuReservedMilli": self.manager.reserved_cpu_milli(),
             "gpus": gpus,
+            "sampleMicros": self.sample_micros,
         })
     }
 
@@ -516,6 +526,7 @@ impl TaskHost {
 
     /// The tasks, their states and wait reasons, for `tasks.list`.
     pub fn to_json(&self) -> serde_json::Value {
+        let now = now_ms();
         serde_json::Value::Array(
             self.all()
                 .iter()
@@ -534,6 +545,8 @@ impl TaskHost {
                         "submittedAt": t.submitted_at,
                         "startedAt": started,
                         "endedAt": ended,
+                        "runMs": started.map(|s| ended.unwrap_or(now).saturating_sub(s)),
+                        "vramReservedBytes": t.request.gpu.as_ref().map(|g| g.vram_bytes),
                         "waitingFor": t.wait_reasons.iter().map(describe).collect::<Vec<_>>(),
                         "startAt": t.start.at(),
                         "timeZone": t.time_zone,

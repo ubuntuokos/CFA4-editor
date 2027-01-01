@@ -47,6 +47,7 @@ pub mod mask;
 pub mod multi;
 mod objmask;
 pub mod shared;
+mod timing;
 pub mod transfer;
 mod transition;
 pub mod viewport3d;
@@ -1002,6 +1003,9 @@ impl GpuCompositor {
             pass.draw(0..3, 0..1);
         }
         self.queue.submit([enc.finish()]);
+        if let Some(f) = self.fx.as_ref() {
+            f.submitted(&self.queue);
+        }
         (if resolve { out_view } else { accum_view }, (w, h))
     }
 
@@ -1096,6 +1100,7 @@ impl GpuCompositor {
             wgpu::Extent3d { width: w, height: h, depth_or_array_layers: 1 },
         );
         self.queue.submit([enc.finish()]);
+        stage.submitted(&self.queue);
         stage.end_frame();
         let slice = buf.slice(..);
         let (tx, rx) = std::sync::mpsc::channel();

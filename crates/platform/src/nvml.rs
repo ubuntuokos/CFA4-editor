@@ -8,7 +8,8 @@
 use std::path::Path;
 
 use cfa4_tasks::Snapshot;
-use cfa4_tasks::gpumem::{PciAddress, PciMemoryReading, reports_by_pci_root};
+use cfa4_tasks::gpumem::{PciAddress, PciMemoryReading, node_pci_address_root, reports_by_pci_root};
+use cfa4_tasks::resources::{GpuTelemetry, TelemetrySource};
 
 /// At most this many devices are asked for (a hostile or broken count stays bounded).
 const MAX_DEVICES: u32 = 64;
@@ -21,6 +22,12 @@ pub struct NvmlDevice {
     pub vram_used_bytes: Option<u64>,
     /// CUDA compute capability (major, minor), for example (8, 6).
     pub compute_capability: Option<(u32, u32)>,
+    pub temperature_celsius: Option<i32>,
+    pub power_milliwatts: Option<u64>,
+    /// Share of the last sampling period with a kernel running.
+    pub gpu_busy_percent: Option<u8>,
+    /// Share of the last sampling period the memory controller was reading or writing.
+    pub memory_controller_busy_percent: Option<u8>,
 }
 
 /// Every NVIDIA GPU as the driver reports it now; empty when there is no usable NVML.
@@ -50,6 +57,19 @@ pub fn apply(snap: &mut Snapshot, root: &Path, devices: &[NvmlDevice]) {
         devices.iter().map(|d| PciMemoryReading { pci: d.pci, vram_total_bytes: d.vram_total_bytes, vram_used_bytes: d.vram_used_bytes }).collect();
     for report in reports_by_pci_root(root, &nodes, &readings) {
         snap.apply_gpu_report(&report);
+    }
+    for node in &nodes {
+        let Some(pci) = node_pci_address_root(root, node) else { continue };
+        let Some(d) = devices.iter().find(|d| d.pci == pci) else { continue };
+        snap.current.telemetry.retain(|t| &t.node != node);
+        snap.current.telemetry.push(GpuTelemetry {
+            node: node.clone(),
+            source: TelemetrySource::Nvml,
+            temperature_celsius: d.temperature_celsius,
+            power_milliwatts: d.power_milliwatts,
+            gpu_busy_percent: d.gpu_busy_percent,
+            memory_controller_busy_percent: d.memory_controller_busy_percent,
+        });
     }
 }
 
@@ -95,12 +115,36 @@ mod ffi {
         used: u64,
     }
 
+    /// `nvmlTemperature_v1_t`.
+    #[repr(C)]
+    struct Temperature {
+        version: c_uint,
+        sensor: c_uint,
+        celsius: c_int,
+    }
+
+    /// `nvmlTemperature_v1`: the size of the struct with the version number in the top byte.
+    const TEMPERATURE_V1: u32 = 0x0100_000C;
+    /// `NVML_TEMPERATURE_GPU`.
+    const SENSOR_GPU: c_uint = 0;
+
+    /// `nvmlUtilization_t`.
+    #[repr(C)]
+    struct Utilization {
+        gpu: c_uint,
+        memory: c_uint,
+    }
+
     struct Nvml {
         count: unsafe extern "C" fn(*mut c_uint) -> c_int,
         handle: unsafe extern "C" fn(c_uint, *mut Device) -> c_int,
         pci: unsafe extern "C" fn(Device, *mut PciInfo) -> c_int,
         memory: unsafe extern "C" fn(Device, *mut Memory) -> c_int,
         compute: Option<unsafe extern "C" fn(Device, *mut c_int, *mut c_int) -> c_int>,
+        // sensors: optional, an older driver simply reports them as unknown
+        temperature: Option<unsafe extern "C" fn(Device, *mut Temperature) -> c_int>,
+        power: Option<unsafe extern "C" fn(Device, *mut c_uint) -> c_int>,
+        utilization: Option<unsafe extern "C" fn(Device, *mut Utilization) -> c_int>,
         /// Keeps the functions above mapped.
         _library: libloading::Library,
     }
@@ -117,11 +161,14 @@ mod ffi {
                 let pci = *library.get(b"nvmlDeviceGetPciInfo_v3\0").map_err(|e| e.to_string())?;
                 let memory = *library.get(b"nvmlDeviceGetMemoryInfo\0").map_err(|e| e.to_string())?;
                 let compute = library.get(b"nvmlDeviceGetCudaComputeCapability\0").ok().map(|f| *f);
+                let temperature = library.get(b"nvmlDeviceGetTemperatureV\0").ok().map(|f| *f);
+                let power = library.get(b"nvmlDeviceGetPowerUsage\0").ok().map(|f| *f);
+                let utilization = library.get(b"nvmlDeviceGetUtilizationRates\0").ok().map(|f| *f);
                 let status = init();
                 if status != 0 {
                     return Err(format!("nvmlInit_v2 failed ({status})"));
                 }
-                Ok(Nvml { count, handle, pci, memory, compute, _library: library })
+                Ok(Nvml { count, handle, pci, memory, compute, temperature, power, utilization, _library: library })
             }
         }
 
@@ -157,7 +204,27 @@ mod ffi {
                     (status == 0).then_some(())?;
                     Some((u32::try_from(major).ok()?, u32::try_from(minor).ok()?))
                 });
+                let temperature_celsius = self.temperature.and_then(|f| {
+                    let mut reading = Temperature { version: TEMPERATURE_V1, sensor: SENSOR_GPU, celsius: 0 };
+                    // SAFETY: `reading` has the layout of `nvmlTemperature_v1_t` and says so.
+                    (unsafe { f(device, &mut reading) } == 0).then_some(reading.celsius)
+                });
+                let power_milliwatts = self.power.and_then(|f| {
+                    let mut milliwatts = 0;
+                    // SAFETY: the out-pointer is live.
+                    (unsafe { f(device, &mut milliwatts) } == 0).then_some(u64::from(milliwatts))
+                });
+                let busy = self.utilization.and_then(|f| {
+                    let mut rates = Utilization { gpu: 0, memory: 0 };
+                    // SAFETY: `rates` has the layout of `nvmlUtilization_t`.
+                    (unsafe { f(device, &mut rates) } == 0).then_some((rates.gpu, rates.memory))
+                });
+                let percent = |v: u32| u8::try_from(v).ok().filter(|v| *v <= 100);
                 out.push(NvmlDevice {
+                    temperature_celsius,
+                    power_milliwatts,
+                    gpu_busy_percent: busy.and_then(|(gpu, _)| percent(gpu)),
+                    memory_controller_busy_percent: busy.and_then(|(_, memory)| percent(memory)),
                     pci,
                     vram_total_bytes: known.then_some(memory.total),
                     vram_used_bytes: known.then_some(memory.used),
@@ -216,7 +283,16 @@ mod tests {
 
     fn reading(bus: u8) -> NvmlDevice {
         let pci = PciAddress { domain: 0, bus, device: 0, function: 0 };
-        NvmlDevice { pci, vram_total_bytes: Some(16 * GIB), vram_used_bytes: Some(GIB), compute_capability: Some((8, 6)) }
+        NvmlDevice {
+            pci,
+            vram_total_bytes: Some(16 * GIB),
+            vram_used_bytes: Some(GIB),
+            compute_capability: Some((8, 6)),
+            temperature_celsius: Some(40),
+            power_milliwatts: None,
+            gpu_busy_percent: Some(3),
+            memory_controller_busy_percent: None,
+        }
     }
 
     #[test]
@@ -238,6 +314,8 @@ mod tests {
         let mut filled = snapshot();
         apply(&mut filled, &root, &[reading(7)]);
         assert_eq!(filled.vram_free_bytes("renderD128"), Some(15 * GIB));
+        let t = filled.current.telemetry.first().unwrap();
+        assert_eq!((t.source, t.temperature_celsius, t.power_milliwatts), (TelemetrySource::Nvml, Some(40), None));
         let _ = std::fs::remove_dir_all(&root);
     }
 

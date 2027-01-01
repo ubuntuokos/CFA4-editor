@@ -101,6 +101,15 @@ pub fn route_json() -> Value {
     serde_json::to_value(cfa4_route::report::snapshot()).unwrap_or(Value::Null)
 }
 
+/// GPU run time of each compute kernel. Asking switches the measurement on, so the first reading
+/// is `null`; it stays `null` where the adapter has no timestamp queries (unknown, never zero).
+pub fn gpu_kernels_json() -> Value {
+    cfa4_render::kernel_times::enable();
+    let times: serde_json::Map<String, Value> =
+        cfa4_render::kernel_times::snapshot().into_iter().map(|(name, t)| (name.to_owned(), json!({"runs": t.runs, "totalMs": t.total_ms}))).collect();
+    if times.is_empty() { Value::Null } else { Value::Object(times) }
+}
+
 /// The engine's `perf.stats`.
 pub fn stats(s: &Session) -> Value {
     let running = s.jobs.iter().filter(|j| j.result.lock().map(|r| r.is_none()).unwrap_or(false)).count();
@@ -108,6 +117,7 @@ pub fn stats(s: &Session) -> Value {
         "decode": decode_json(),
         "export": export_json(),
         "route": route_json(),
+        "gpuKernels": gpu_kernels_json(),
         "media": {"openSources": s.media.open_sources()},
         "jobs": {"total": s.jobs.len(), "running": running},
     })

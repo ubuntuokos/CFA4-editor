@@ -111,6 +111,9 @@ pub(crate) struct FxStage {
     source: wgpu::RenderPipeline,
     pool: HashMap<(u32, u32), Vec<Target>>,
     used: HashSet<(u32, u32)>,
+    device: wgpu::Device,
+    /// Kernel timers recorded into an encoder that is not submitted yet.
+    timers: std::sync::Mutex<Vec<crate::timing::KernelTimer>>,
 }
 
 /// One compute pass of a job.
@@ -652,7 +655,16 @@ impl FxStage {
             multiview_mask: None,
             cache: None,
         });
-        Self { px: compute("fx_px"), run: compute("fx_run"), bgl, source, pool: HashMap::new(), used: HashSet::new() }
+        Self {
+            px: compute("fx_px"),
+            run: compute("fx_run"),
+            bgl,
+            source,
+            pool: HashMap::new(),
+            used: HashSet::new(),
+            device: device.clone(),
+            timers: Default::default(),
+        }
     }
 
     /// Start a frame: pooled textures of sizes no layer uses by [`end_frame`](Self::end_frame)
@@ -834,11 +846,25 @@ impl FxStage {
         if job.dispatches.is_empty() {
             return;
         }
-        let mut pass = enc.begin_compute_pass(&wgpu::ComputePassDescriptor { label: Some("fx"), timestamp_writes: None });
-        for d in &job.dispatches {
-            pass.set_pipeline(if d.run { &self.run } else { &self.px });
-            pass.set_bind_group(0, &d.bg, &[]);
-            pass.dispatch_workgroups(d.groups.0, d.groups.1, 1);
+        let timer = crate::timing::KernelTimer::new(&self.device);
+        {
+            let mut pass = enc.begin_compute_pass(&wgpu::ComputePassDescriptor { label: Some("fx"), timestamp_writes: timer.as_ref().map(|t| t.writes()) });
+            for d in &job.dispatches {
+                pass.set_pipeline(if d.run { &self.run } else { &self.px });
+                pass.set_bind_group(0, &d.bg, &[]);
+                pass.dispatch_workgroups(d.groups.0, d.groups.1, 1);
+            }
+        }
+        if let Some(t) = timer {
+            t.resolve(enc);
+            self.timers.lock().unwrap_or_else(std::sync::PoisonError::into_inner).push(t);
+        }
+    }
+
+    /// Call after the encoder [`FxStage::record`] wrote into was submitted.
+    pub(crate) fn submitted(&self, queue: &wgpu::Queue) {
+        for t in self.timers.lock().unwrap_or_else(std::sync::PoisonError::into_inner).drain(..) {
+            t.submitted(queue, "fx");
         }
     }
 }

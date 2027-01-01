@@ -50,6 +50,9 @@ pub struct GpuMemory {
     /// Edge temperature now in whole degrees Celsius (current); `None` when the driver publishes
     /// no hwmon sensor (NVIDIA proprietary, Intel) or the value is implausible.
     pub temperature_celsius: Option<i32>,
+    /// Board power now in milliwatts (current), from `hwmon*/power1_average` or `power1_input`
+    /// (`amdgpu` publishes it); `None` when there is no sensor.
+    pub power_milliwatts: Option<u64>,
     /// Whether a connected display hangs on this GPU. `None` when the driver publishes no
     /// connectors for it (NVIDIA without `nvidia-drm.modeset=1`).
     pub drives_display: Option<bool>,
@@ -187,6 +190,7 @@ pub fn gpu_memory_root(root: &Path, nodes: &[String]) -> (Vec<GpuMemory>, Vec<St
             vram_used_bytes: read_u64(&device_dir.join("mem_info_vram_used")),
             busy_percent: read_u64(&device_dir.join("gpu_busy_percent")).and_then(|v| u8::try_from(v).ok()).filter(|v| *v <= 100),
             temperature_celsius: read_temperature(&device_dir),
+            power_milliwatts: read_power(&device_dir),
             drives_display,
         });
     }
@@ -242,8 +246,8 @@ fn read_text(path: &Path) -> Option<String> {
     Some(text)
 }
 
-/// The first plausible `hwmon*/temp1_input` of a device, in whole degrees Celsius.
-fn read_temperature(device_dir: &Path) -> Option<i32> {
+/// The `hwmon*` directories of a device, in name order and bounded.
+fn hwmon_dirs(device_dir: &Path) -> Option<Vec<PathBuf>> {
     let mut names: Vec<_> = fs::read_dir(device_dir.join("hwmon"))
         .ok()?
         .flatten()
@@ -252,10 +256,23 @@ fn read_temperature(device_dir: &Path) -> Option<i32> {
         .filter(|n| n.starts_with("hwmon"))
         .collect();
     names.sort();
-    names.iter().find_map(|n| {
-        let milli: i64 = read_text(&device_dir.join("hwmon").join(n).join("temp1_input"))?.trim().parse().ok()?;
+    Some(names.into_iter().map(|n| device_dir.join("hwmon").join(n)).collect())
+}
+
+/// The first plausible `hwmon*/temp1_input` of a device, in whole degrees Celsius.
+fn read_temperature(device_dir: &Path) -> Option<i32> {
+    hwmon_dirs(device_dir)?.iter().find_map(|dir| {
+        let milli: i64 = read_text(&dir.join("temp1_input"))?.trim().parse().ok()?;
         let celsius = i32::try_from(milli / 1000).ok()?;
         TEMP_RANGE_C.contains(&celsius).then_some(celsius)
+    })
+}
+
+/// Board power in milliwatts (`hwmon` reports microwatts). More than 10 kW is not a reading.
+fn read_power(device_dir: &Path) -> Option<u64> {
+    hwmon_dirs(device_dir)?.iter().find_map(|dir| {
+        let micro = read_u64(&dir.join("power1_average")).or_else(|| read_u64(&dir.join("power1_input")))?;
+        (micro <= 10_000_000_000).then_some(micro / 1000)
     })
 }
 
@@ -382,6 +399,19 @@ mod tests {
         let t: Vec<_> = mem.iter().map(|m| m.temperature_celsius).collect();
         assert_eq!(t, vec![Some(57), None, None, None]);
         assert_eq!(GpuMemory::default().temperature_celsius, None, "no sensor is unknown, not zero");
+    }
+
+    #[test]
+    fn amd_power_comes_from_hwmon_in_milliwatts() {
+        let sys = FakeSys::new("power").unwrap();
+        sys.gpu("0000:03:00.0", "renderD128", "card0", &[]).unwrap();
+        sys.gpu("0000:04:00.0", "renderD129", "card1", &[]).unwrap();
+        let dir = sys.root.join("sys/devices/pci0000:00/0000:03:00.0/hwmon/hwmon3");
+        fs::create_dir_all(&dir).unwrap();
+        fs::write(dir.join("power1_input"), "31500000\n").unwrap();
+        let inv: Vec<String> = ["renderD128", "renderD129"].iter().map(|n: &&str| (*n).to_string()).collect();
+        let (mem, _) = gpu_memory_root(&sys.root, &inv);
+        assert_eq!(mem.iter().map(|m| m.power_milliwatts).collect::<Vec<_>>(), vec![Some(31_500), None]);
     }
 
     #[test]

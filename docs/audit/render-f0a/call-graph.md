@@ -450,6 +450,7 @@ graph LR
 | `cfa4-engine/perf.rs` | `cfa4-export` | `hw_encode_stats`, `stage_times` |
 | `cfa4-engine/perf.rs` | `cfa4-frame` | `pool` |
 | `cfa4-engine/perf.rs` | `cfa4-media` | `animated` |
+| `cfa4-engine/perf.rs` | `cfa4-render` | `kernel_times` |
 | `cfa4-engine/perf.rs` | `cfa4-route` | `report` |
 | `cfa4-engine/plan.rs` | `cfa4-project` | `Project` |
 | `cfa4-engine/plane_track.rs` | `cfa4-export` | `Progress`, `Report` |
@@ -787,6 +788,7 @@ graph LR
 | `cfa4-gpu/shared.rs` | `cfa4-color` | `ColorInfo` |
 | `cfa4-gpu/shared.rs` | `cfa4-frame` | `Chroma`, `biplanar`, `gpu` |
 | `cfa4-gpu/shared.rs` | `cfa4-time` | `Tick` |
+| `cfa4-gpu/timing.rs` | `cfa4-render` | `kernel_times` |
 | `cfa4-gpu/transition.rs` | `cfa4-project` | `EffectInstance` |
 | `cfa4-gpu/viewport3d.rs` | `cfa4-project` | `scene3d` |
 | `cfa4-gpu/viewport3d.rs` | `cfa4-time` | `Tick` |
@@ -1175,7 +1177,7 @@ graph LR
 
 ## 4. Nyilvános típusok osztályonként
 
-A többi 1012 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
+A többi 1013 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
 
 ### Képkocka, kép, pixel (44)
 

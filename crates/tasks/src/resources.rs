@@ -56,6 +56,30 @@ pub struct GpuCurrent {
     pub busy_percent: Option<u8>,
 }
 
+/// Which driver interface a [`GpuTelemetry`] was read from. Values of different sources are
+/// never merged or compared as one score.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub enum TelemetrySource {
+    /// NVIDIA's management library (`cfa4-platform`).
+    Nvml,
+    /// The `amdgpu` kernel driver's sysfs attributes.
+    Amdgpu,
+}
+
+/// Sensor readings of one GPU for display; the scheduler does not use them. `None` is unknown,
+/// never zero.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct GpuTelemetry {
+    pub node: String,
+    pub source: TelemetrySource,
+    pub temperature_celsius: Option<i32>,
+    pub power_milliwatts: Option<u64>,
+    pub gpu_busy_percent: Option<u8>,
+    pub memory_controller_busy_percent: Option<u8>,
+}
+
 /// What the machine has and what this process may use at most.
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -119,6 +143,9 @@ pub struct Current {
     pub cpu_pressure: Option<Pressure>,
     pub io_pressure: Option<Pressure>,
     pub gpus: Vec<GpuCurrent>,
+    /// Sensor readings of the GPUs that have a source for them (Intel has none yet).
+    #[serde(default)]
+    pub telemetry: Vec<GpuTelemetry>,
 }
 
 impl Current {
@@ -262,6 +289,20 @@ fn sample_from(root: &Path, inventory: &Inventory, nodes: &[String], gpu_memory:
             busy_percent: mem.and_then(|m| m.busy_percent),
         });
     }
+    let telemetry = inventory
+        .gpus()
+        .zip(nodes)
+        .filter(|(device, _)| device.vendor == Vendor::Amd)
+        .filter_map(|(_, node)| gpu_memory.iter().find(|m| &m.node == node))
+        .map(|m| GpuTelemetry {
+            node: m.node.clone(),
+            source: TelemetrySource::Amdgpu,
+            temperature_celsius: m.temperature_celsius,
+            power_milliwatts: m.power_milliwatts,
+            gpu_busy_percent: m.busy_percent,
+            memory_controller_busy_percent: None,
+        })
+        .collect();
     let swap_used = match (mem.swap_total, mem.swap_free) {
         (Some(t), Some(f)) => Some(t.saturating_sub(f)),
         _ => None,
@@ -286,6 +327,7 @@ fn sample_from(root: &Path, inventory: &Inventory, nodes: &[String], gpu_memory:
             cpu_pressure: system::pressure(root, "cpu"),
             io_pressure: system::pressure(root, "io"),
             gpus: gpus_current,
+            telemetry,
         },
         notes,
     }
