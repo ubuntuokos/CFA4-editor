@@ -75,6 +75,9 @@
 //!   (`Project::scores`). No-op step; older builds would drop the scores when saving.
 //! - **v30** (CFA4-SPATIAL-MOTION-INTELLIGENCE-001 SMI-4): zones and lines on a sequence's picture
 //!   (`Sequence::zones`). No-op step; older builds would drop them when saving.
+//! - **v35** (CFA4-UNREAL-CAPABILITY-ADAPTATION-001 D-6): 3D clips (`Project::scene3d.clips`):
+//!   camera and animation pick, length, start and speed per clip. No-op step (every field has a
+//!   default and older projects have no clips); older builds would drop them when saving.
 
 #![cfg_attr(not(test), deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable))]
 
@@ -103,7 +106,7 @@ pub type Migration = fn(Value) -> Result<Value, String>;
 pub const MIGRATIONS: &[Migration] = &[
     v1_to_v2, v2_to_v3, v3_to_v4, v4_to_v5, v5_to_v6, v6_to_v7, v7_to_v8, v8_to_v9, v9_to_v10, v10_to_v11, v11_to_v12, v12_to_v13, v13_to_v14, v14_to_v15,
     v15_to_v16, v16_to_v17, v17_to_v18, v18_to_v19, v19_to_v20, v20_to_v21, v21_to_v22, v22_to_v23, v23_to_v24, v24_to_v25, v25_to_v26, v26_to_v27, v27_to_v28,
-    v28_to_v29, v29_to_v30, v30_to_v31, v31_to_v32, v32_to_v33, v33_to_v34,
+    v28_to_v29, v29_to_v30, v30_to_v31, v31_to_v32, v32_to_v33, v33_to_v34, v34_to_v35,
 ];
 
 /// The schema version this build writes (and the newest it reads).
@@ -572,6 +575,12 @@ fn v33_to_v34(doc: Value) -> Result<Value, String> {
     Ok(doc)
 }
 
+/// v34 → v35: 3D clips (`Scene3d::clips`, CFA4-UNREAL-CAPABILITY-ADAPTATION-001 D-6). Nothing to
+/// convert: older files have none.
+fn v34_to_v35(doc: Value) -> Result<Value, String> {
+    Ok(doc)
+}
+
 fn v21_to_v22(mut doc: Value) -> Result<Value, String> {
     let Some(project) = doc.get_mut("project").and_then(Value::as_object_mut) else {
         return Ok(doc);
@@ -646,7 +655,7 @@ mod tests {
 
     #[test]
     fn schema_version_matches_table() {
-        assert_eq!(SCHEMA_VERSION, 34);
+        assert_eq!(SCHEMA_VERSION, 35);
     }
 
     /// AC-23: a v20 file with caption tracks opens in v21 with every cue's content unchanged and
@@ -673,6 +682,43 @@ mod tests {
         // Existing ids survive a second walk.
         let again = migrate_with(&[v20_to_v21], migrated.clone(), 1).unwrap();
         assert_eq!(again["project"], migrated["project"]);
+    }
+
+    /// D-6 / AC-15: a v34 project with a 3D asset and no clips opens in v35 with the asset unchanged,
+    /// writes no `clips` key, and a project with clips round-trips them; hostile clips are dropped.
+    #[test]
+    fn v22_scene3d_opens_unchanged_and_clips_round_trip() {
+        let mut base = Project::new("p");
+        let asset: cfa4_project::scene3d::Scene3dAsset = serde_json::from_value(serde_json::json!({"id": 5, "name": "tri", "path": "tri.obj",
+            "sha256": "ab", "format": "obj", "importer_version": 1,
+            "summary": {"nodes": 1, "meshes": 1, "triangles": 1, "cameras": 1, "animations": 1, "materials": 0}}))
+        .unwrap();
+        base.scene3d.assets.push(asset);
+        let mut old: Value = serde_json::from_slice(&encode(&base, false)).unwrap();
+        old["schema_version"] = Value::from(34);
+        let loaded = decode(&serde_json::to_vec(&old).unwrap()).unwrap();
+        assert!(loaded.migrated());
+        let mut p = loaded.project;
+        assert_eq!(p.scene3d.assets.len(), 1);
+        assert!(p.scene3d.clips.is_empty());
+        let out: Value = serde_json::from_slice(&encode(&p, false)).unwrap();
+        assert!(out["project"]["scene3d"].get("clips").is_none(), "no clips, no key");
+
+        let clip = |id: u64, asset: u64, cam: u64, speed: i64| cfa4_project::scene3d::Scene3dClip {
+            id,
+            name: "c".into(),
+            asset,
+            camera: Some(cam),
+            animation: Some(0),
+            anim_start: cfa4_time::Tick::ZERO,
+            duration: cfa4_time::Tick(1000),
+            speed_num: speed,
+            speed_den: 1,
+            looped: false,
+        };
+        p.scene3d.clips = vec![clip(10, 5, 0, 1), clip(11, 99, 0, 1), clip(12, 5, 7, 1), clip(13, 5, 0, 0)];
+        let back = decode(&encode(&p, false)).unwrap().project;
+        assert_eq!(back.scene3d.clips.iter().map(|c| c.id).collect::<Vec<_>>(), vec![10], "missing asset, bad camera, bad speed dropped");
     }
 
     /// T01: a v19/v21 project with a 3D asset and no UUID opens, keeps the asset, and gets a stable UUID.

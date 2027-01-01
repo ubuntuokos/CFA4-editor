@@ -539,6 +539,7 @@ graph LR
 | `cfa4-engine/render_sliced.rs` | `cfa4-time` | `FrameRate`, `Tick` |
 | `cfa4-engine/route_cmd.rs` | `cfa4-route` | `Device`, `DeviceId`, `report` |
 | `cfa4-engine/scene3d.rs` | `cfa4-project` | `Project`, `scene3d` |
+| `cfa4-engine/scene3d.rs` | `cfa4-time` | `Tick` |
 | `cfa4-engine/scene3d_core.rs` | `cfa4-project` | `scene3d` |
 | `cfa4-engine/scene3d_core.rs` | `cfa4-time` | `Tick` |
 | `cfa4-engine/scene3d_validate.rs` | `cfa4-project` | `scene3d` |
@@ -1181,7 +1182,7 @@ graph LR
 
 ## 4. Nyilvános típusok osztályonként
 
-A többi 1017 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
+A többi 1018 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
 
 ### Képkocka, kép, pixel (44)
 

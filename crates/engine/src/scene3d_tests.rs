@@ -185,6 +185,118 @@ fn usd_import_needs_the_worker_and_reports_what_it_dropped() {
     let _ = std::fs::remove_dir_all(&d);
 }
 
+const GLTF_CAM_ANIM: &str = r#"{
+ "asset": {"version": "2.0"}, "scene": 0,
+ "nodes": [{"name": "cam", "camera": 0}],
+ "cameras": [{"type": "perspective", "perspective": {"yfov": 0.8, "znear": 0.1, "zfar": 100}},
+             {"type": "perspective", "perspective": {"yfov": 0.5, "znear": 0.1, "zfar": 100}}],
+ "accessors": [{"count": 3, "type": "SCALAR", "componentType": 5126, "min": [0], "max": [2.0]}],
+ "animations": [{"name": "dolly", "channels": [{}], "samplers": [{"input": 0}]},
+                {"name": "pan", "channels": [{}], "samplers": [{"input": 0}]}]
+}"#;
+
+fn session_with_gltf(d: &std::path::Path) -> (Session, u64) {
+    let f = d.join("scene.gltf");
+    std::fs::write(&f, GLTF_CAM_ANIM).unwrap();
+    let mut s = Session::default();
+    let r = s.execute("scene3d.import", json!({"path": f.to_string_lossy()})).unwrap();
+    (s, r["id"].as_u64().unwrap())
+}
+
+const SEC: i64 = cfa4_time::TICKS_PER_SECOND;
+
+#[test]
+fn clip_picks_camera_and_animation_and_undoes() {
+    let d = temp_dir("clip");
+    let (mut s, a) = session_with_gltf(&d);
+    let r = s.execute("scene3d.clipAdd", json!({"asset": a, "duration": 4 * SEC, "camera": 1, "animation": 0})).unwrap();
+    let id = r["id"].as_u64().unwrap();
+    assert_eq!(r["clip"]["camera"], 1);
+    assert_eq!(r["clip"]["speedNum"], 1);
+    // out-of-range picks, bad numbers and unknown assets are errors, not crashes
+    for bad in [
+        json!({"asset": a, "duration": SEC, "camera": 2}),
+        json!({"asset": a, "duration": SEC, "animation": 9}),
+        json!({"asset": a, "duration": 0}),
+        json!({"asset": a, "duration": -5}),
+        json!({"asset": a}),
+        json!({"asset": a, "duration": SEC, "speedDen": 0}),
+        json!({"asset": a, "duration": SEC, "speedNum": 1_000_001}),
+        json!({"asset": 424_242, "duration": SEC}),
+    ] {
+        assert!(s.execute("scene3d.clipAdd", bad.clone()).is_err(), "{bad}");
+    }
+    s.execute("scene3d.clipSet", json!({"id": id, "camera": Value::Null, "name": "wide", "loop": true})).unwrap();
+    let c = &s.execute("scene3d.clipList", json!({})).unwrap()["clips"][0];
+    assert_eq!((c["name"].as_str(), c["camera"].is_null(), c["loop"].as_bool()), (Some("wide"), true, Some(true)));
+    assert!(s.undo().is_some());
+    assert_eq!(s.project.scene3d.clips[0].camera, Some(1), "undo restores the pick");
+    assert!(s.undo().is_some());
+    assert!(s.project.scene3d.clips.is_empty());
+    let _ = std::fs::remove_dir_all(&d);
+}
+
+#[test]
+fn clip_preview_maps_ticks_to_animation_time_without_pixels() {
+    let d = temp_dir("clipview");
+    let (mut s, a) = session_with_gltf(&d);
+    // 2 s animation, clip of 5 s at double speed, starting 0.5 s in
+    let id = s
+        .execute("scene3d.clipAdd", json!({"asset": a, "duration": 5 * SEC, "animation": 0, "animStart": SEC / 2, "speedNum": 2, "speedDen": 1}))
+        .unwrap()["id"]
+        .as_u64()
+        .unwrap();
+    let at = |s: &mut Session, t: i64| s.execute("scene3d.clipPreview", json!({"id": id, "at": t})).unwrap();
+    let r = at(&mut s, 0);
+    assert_eq!((r["rendered"].as_bool(), r["inside"].as_bool(), r["animationTime"].as_i64()), (Some(false), Some(true), Some(SEC / 2)));
+    assert_eq!(r["route"], "A");
+    assert_eq!(at(&mut s, SEC / 4)["animationTime"], SEC, "double speed: 0.25 s of clip = 0.5 s of animation");
+    assert_eq!(at(&mut s, SEC)["animationTime"], 2 * SEC, "held at the last pose when not looping");
+    assert_eq!(at(&mut s, 5 * SEC - 1)["inside"], true);
+    assert_eq!(at(&mut s, 5 * SEC)["inside"], false);
+    assert!(at(&mut s, -1)["animationTime"].is_null());
+    // the same input always gives the same time (determinism)
+    assert_eq!(at(&mut s, 3 * SEC / 7), at(&mut s, 3 * SEC / 7));
+    s.execute("scene3d.clipSet", json!({"id": id, "loop": true})).unwrap();
+    assert_eq!(at(&mut s, SEC)["animationTime"], SEC / 2, "0.5 s + 2 s of travel wraps to 0.5 s of the 2 s animation");
+    assert!(s.execute("scene3d.clipPreview", json!({"id": id})).is_err());
+    assert!(s.execute("scene3d.clipPreview", json!({"id": 7, "at": 0})).is_err());
+    // the file changed: refuse instead of guessing
+    std::fs::write(d.join("scene.gltf"), GLTF_CAM_ANIM.replace("dolly", "other")).unwrap();
+    assert!(s.execute("scene3d.clipPreview", json!({"id": id, "at": 0})).is_err());
+    let _ = std::fs::remove_dir_all(&d);
+}
+
+#[test]
+fn removing_or_relinking_the_asset_takes_its_clips_along() {
+    let d = temp_dir("cliprm");
+    let (mut s, a) = session_with_gltf(&d);
+    s.execute("scene3d.clipAdd", json!({"asset": a, "duration": SEC, "camera": 1, "animation": 1})).unwrap();
+    let other = d.join("other.obj");
+    std::fs::write(&other, OBJ).unwrap();
+    s.execute("scene3d.relink", json!({"id": a, "path": other.to_string_lossy(), "accept": true})).unwrap();
+    let c = &s.project.scene3d.clips[0];
+    assert_eq!((c.camera, c.animation), (None, None), "indices of the old file are dropped");
+    s.execute("scene3d.remove", json!({"id": a})).unwrap();
+    assert!(s.project.scene3d.clips.is_empty() && s.project.scene3d.is_empty());
+    assert!(s.undo().is_some());
+    assert_eq!(s.project.scene3d.clips.len(), 1, "one undo brings back asset and clip");
+    let _ = std::fs::remove_dir_all(&d);
+}
+
+#[test]
+fn clips_survive_save_and_open() {
+    let d = temp_dir("cliprt");
+    let (mut s, a) = session_with_gltf(&d);
+    s.execute("scene3d.clipAdd", json!({"asset": a, "duration": SEC, "camera": 0, "speedNum": 3, "speedDen": 2})).unwrap();
+    let p = d.join("c.fcproj").to_string_lossy().to_string();
+    s.execute("file.saveAs", json!({"path": p})).unwrap();
+    let mut t = Session::default();
+    t.execute("file.open", json!({"path": p})).unwrap();
+    assert_eq!(t.project.scene3d, s.project.scene3d);
+    let _ = std::fs::remove_dir_all(&d);
+}
+
 #[test]
 fn t01_save_reopen_keeps_cameras_and_unknown_fields() {
     let d = temp_dir("g2-rt");

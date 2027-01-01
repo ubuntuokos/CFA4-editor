@@ -1719,6 +1719,7 @@ impl Project {
             .for_each(|i| see(i.0));
         self.objects.values().flatten().for_each(|t| see(t.id.0));
         self.scene3d.assets.iter().for_each(|a| see(a.id));
+        self.scene3d.clips.iter().for_each(|c| see(c.id));
         self.expressions.items.iter().for_each(|e| see(e.id));
         self.camera.cameras.keys().for_each(|id| see(id.0));
         // `lut.import` names LUTs `lut<id>`
