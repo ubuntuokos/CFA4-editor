@@ -365,3 +365,38 @@ def test_dragging_a_gizmo_handle_moves_the_object_once(app: Any) -> None:
     drag((100, 100), (120, 100))  # empty space turns the view
     assert len(moves()) == 2 and view.yaw != 0.0
     view.close()
+
+
+def test_the_3d_view_groups_objects(app: Any) -> None:
+    win = FakeWindow()
+    calls: list[tuple[str, dict[str, Any]]] = []
+    nodes = [
+        {"uuid": "c", "name": "wheel", "parent": "g"},
+        {"uuid": "g", "name": "Group"},
+        {"uuid": "o", "name": "other"},
+    ]
+
+    def execute(command: str, params: Any = None, on_reply: Any = None, on_error: Any = None) -> int:
+        calls.append((command, params))
+        if on_reply:
+            on_reply({"scene": {"nodes": nodes}} if command == "scene3d.snapshot" else {}, None)
+        return 0
+
+    win.engine.execute = execute  # type: ignore[method-assign]
+    win.engine.call = lambda *a, **k: 0  # type: ignore[attr-defined]
+    view = Scene3dViewDialog(win)
+    view.reload()
+    objects = view.objects
+    assert [objects.list.item(i).text() for i in range(3)] == ["Group", "    wheel", "other"]
+
+    objects.list.setCurrentRow(0)  # a group cannot go under itself or its own parts
+    assert [objects.parent_box.itemData(i) for i in range(objects.parent_box.count())] == ["", "o"]
+    objects.list.setCurrentRow(1)
+    assert objects.parent_box.currentData() == "g"
+    objects.parent_box.setCurrentIndex(0)
+    objects.parent_box.activated.emit(0)
+    assert ("scene3d.setNode", {"uuid": "c", "parent": None}) in calls
+
+    objects.asset.setCurrentIndex(objects.asset.findData(""))
+    objects.add_button.click()
+    assert [p for c, p in calls if c == "scene3d.addNode"] == [{"name": "Group"}]
