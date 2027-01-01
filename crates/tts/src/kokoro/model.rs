@@ -212,18 +212,29 @@ impl Generator {
 
     /// `x` `[1, 512, 2F]`, style `[1, 128]`, F0 per half-frame → samples.
     fn fwd(&self, x: &Tensor, s: &Tensor, f0: &[f32], seed: u64) -> R<Vec<f32>> {
-        let dev = x.device();
+        let har = self.harmonics(f0, seed, x.device())?;
+        let y = self.body(x, s, &har)?;
+        Self::finish(&y)
+    }
+
+    /// The harmonic source of the F0 curve as the STFT magnitude and phase `[1, 22, frames]`
+    /// (the part that stays on the CPU when the convolutions run on the GPU).
+    fn harmonics(&self, f0: &[f32], seed: u64, dev: &Device) -> R<Tensor> {
         let source = harmonic_source(f0, &self.l_linear, seed, dev)?;
         let (mag, phase) = super::dsp::stft(&source);
         let frames = mag.len() / super::dsp::BINS;
         let mut har = mag;
         har.extend_from_slice(&phase);
-        let har = Tensor::from_vec(har, (1, 2 * super::dsp::BINS, frames), dev).map_err(err)?;
+        Tensor::from_vec(har, (1, 2 * super::dsp::BINS, frames), dev).map_err(err)
+    }
+
+    /// The convolutional vocoder up to the spectrum `[22, T]` (log magnitude and phase angle).
+    fn body(&self, x: &Tensor, s: &Tensor, har: &Tensor) -> R<Tensor> {
         let mut x = x.clone();
         for i in 0..2 {
             let (Some(nc), Some(nr), Some(up)) = (self.noise_convs.get(i), self.noise_res.get(i), self.ups.get(i)) else { break };
             x = leaky(&x, 0.1)?;
-            let xs = nr.fwd(&nc.fwd(&har)?, s)?;
+            let xs = nr.fwd(&nc.fwd(har)?, s)?;
             x = up.fwd(&x)?;
             if i == 1 {
                 // reflection pad one frame on the left
@@ -244,7 +255,11 @@ impl Generator {
             x = (acc.ok_or_else(|| err("missing resblocks"))? / 3.0).map_err(err)?;
         }
         x = leaky(&x, 0.01)?;
-        let y = self.conv_post.fwd(&x)?.squeeze(0).map_err(err)?; // [22, T]
+        self.conv_post.fwd(&x)?.squeeze(0).map_err(err) // [22, T]
+    }
+
+    /// Spectrum `[22, T]` → samples (inverse STFT).
+    fn finish(y: &Tensor) -> R<Vec<f32>> {
         let bins = super::dsp::BINS;
         let mag: Vec<f32> = y.narrow(0, 0, bins).map_err(err)?.exp().map_err(err)?.flatten_all().map_err(err)?.to_vec1().map_err(err)?;
         let ph: Vec<f32> = y.narrow(0, bins, bins).map_err(err)?.sin().map_err(err)?.flatten_all().map_err(err)?.to_vec1().map_err(err)?;
@@ -325,6 +340,9 @@ impl Decoder {
 
 /// The loaded model.
 pub(crate) struct Model {
+    /// The decoder and vocoder convolutions on the GPU (R3.3), when the router chose one.
+    #[cfg(feature = "kokoro-burn")]
+    gpu: std::sync::Mutex<Option<Box<dyn cfa4_ai_runtime::Session>>>,
     albert: Albert,
     bert_enc: Linear,
     text: TextEncoder,
@@ -336,6 +354,8 @@ pub(crate) struct Model {
 impl Model {
     pub(crate) fn load(w: &Weights) -> R<Model> {
         Ok(Model {
+            #[cfg(feature = "kokoro-burn")]
+            gpu: std::sync::Mutex::new(None),
             albert: Albert::load(w)?,
             bert_enc: Linear::load(w, "bert_encoder")?,
             text: TextEncoder::load(w)?,
@@ -345,12 +365,65 @@ impl Model {
         })
     }
 
+    /// From now on the decoder and vocoder convolutions run on `session`. A failure another
+    /// device could survive drops the session and the CPU path takes over.
+    #[cfg(feature = "kokoro-burn")]
+    pub(crate) fn use_gpu(&self, session: Box<dyn cfa4_ai_runtime::Session>) {
+        *self.gpu.lock().unwrap_or_else(|e| e.into_inner()) = Some(session);
+    }
+
+    #[cfg(feature = "kokoro-burn")]
+    pub(crate) fn gpu_device(&self) -> Option<cfa4_ai_runtime::DeviceInfo> {
+        self.gpu.lock().unwrap_or_else(|e| e.into_inner()).as_ref().map(|s| s.device_info())
+    }
+
+    /// `None`: no GPU session (or it just failed in a way the CPU can take over): decode on the CPU.
+    #[cfg(feature = "kokoro-burn")]
+    fn gpu_decode(&self, asr: &Tensor, f0: &Tensor, n: &Tensor, s: &Tensor, seed: u64) -> Option<R<Vec<f32>>> {
+        use cfa4_ai_runtime::{AiError, Tensor as AiTensor, Tensors};
+        let mut slot = self.gpu.lock().unwrap_or_else(|e| e.into_inner());
+        let session = slot.as_mut()?;
+        let mut run = || -> R<Result<Vec<f32>, AiError>> {
+            let f0_curve: Vec<f32> = f0.flatten_all().map_err(err)?.to_vec1().map_err(err)?;
+            let har = self.dec.vocoder.harmonics(&f0_curve, seed, &self.dev)?;
+            let mut inputs = Tensors::new();
+            for (name, t) in [("asr", asr), ("f0", f0), ("n", n), ("s", s), ("har", &har)] {
+                let data: Vec<f32> = t.flatten_all().map_err(err)?.to_vec1().map_err(err)?;
+                let put = AiTensor::f32(t.dims().to_vec(), data).and_then(|t| inputs.insert(name, t));
+                if let Err(e) = put {
+                    return Ok(Err(e));
+                }
+            }
+            let out = match session.run(&inputs) {
+                Ok(o) => o,
+                Err(e) => return Ok(Err(e)),
+            };
+            let spec = match out.require("spec") {
+                Ok(t) => t,
+                Err(e) => return Ok(Err(e)),
+            };
+            let Some(data) = spec.as_f32() else { return Ok(Err(AiError::Other("spec is not f32".into()))) };
+            let y = Tensor::from_vec(data.to_vec(), spec.shape().to_vec(), &self.dev).map_err(err)?.squeeze(0).map_err(err)?;
+            Ok(Ok(Generator::finish(&y)?))
+        };
+        match run() {
+            Ok(Ok(wave)) => Some(Ok(wave)),
+            Ok(Err(e)) if e.falls_back() => {
+                *slot = None;
+                None
+            }
+            Ok(Err(e)) => Some(Err(err(e))),
+            Err(e) => Some(Err(e)),
+        }
+    }
+
     pub(crate) fn device(&self) -> &Device {
         &self.dev
     }
 
-    /// Phoneme ids (without the boundary tokens; at most 510) and a 256-value style → samples.
-    pub(crate) fn forward(&self, ids: &[u32], style: &Tensor, speed: f64, seed: u64) -> R<Vec<f32>> {
+    /// Phoneme ids (without the boundary tokens; at most 510) and a 256-value style → samples,
+    /// and the frames each token took (the boundary tokens included).
+    pub(crate) fn forward(&self, ids: &[u32], style: &Tensor, speed: f64, seed: u64) -> R<(Vec<f32>, Vec<usize>)> {
         let mut padded = Vec::with_capacity(ids.len() + 2);
         padded.push(0u32);
         padded.extend_from_slice(ids);
@@ -380,6 +453,10 @@ impl Model {
         let (f0, n) = self.pred.f0_n(&en, &s_pro)?;
         let t_en = self.text.fwd(&ids_t)?; // [1, 512, T]
         let asr = t_en.matmul(&aln).map_err(err)?; // [1, 512, F]
-        self.dec.fwd(&asr, &f0, &n, &s_dec, seed)
+        #[cfg(feature = "kokoro-burn")]
+        if let Some(wave) = self.gpu_decode(&asr, &f0, &n, &s_dec, seed) {
+            return Ok((wave?, dur));
+        }
+        Ok((self.dec.fwd(&asr, &f0, &n, &s_dec, seed)?, dur))
     }
 }

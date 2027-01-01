@@ -31,7 +31,7 @@ combines **Rust / Cargo**, **Python**, and **Qt 6**.
 | Rust tooling | Pinned 1.97.1, Cargo workspace, existing xtask gates |
 | Python tooling | Isolated venv, lint/tests, environment diagnostics |
 | Qt 6 | Experimental PySide6 Widgets shell and offscreen CI smoke |
-| Desktop editing GUI | Inherited egui implementation still in source; Qt port not complete |
+| Desktop editing GUI | Qt 6 / PySide6 GUI (`python/cfa4_qt/`); the egui frontend was removed on 2026-12-24 |
 | CI | Linux AMD64: automatic static checks; full Rust/Python/Qt6/FFmpeg validation only on manual dispatch or PR label |
 | Releases | Paused until packaging verification and a successful Linux build |
 
@@ -77,9 +77,8 @@ runtime is used only when a feature needs a newer version. See
 [ADR 0005](docs/adr/ADR-0005-media-backends.md) and [ADR 0002](docs/adr/ADR-0002-gstreamer-backend.md).
 
 PySide6/Qt6 is the Qt GUI's dependency under LGPLv3 (compatible with CFA4's GPL) with its own
-licensing obligations. The .deb and the tarball use Ubuntu's `python3-pyside6.*`; the AppImage and
-the Flatpak carry the pinned PySide6 / Qt 6 libraries unmodified, with their licences and source
-offer (`packaging/linux/stage-pyside6.py`, owner decision 2026-11-09).
+licensing obligations. The .deb and the tarball use Ubuntu's `python3-pyside6.*`. CFA4 is distributed
+only as a `.deb` and a `.tar.gz` (no AppImage, no Flatpak; owner decision 2026-12-29).
 
 ## Project documentation
 

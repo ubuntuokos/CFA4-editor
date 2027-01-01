@@ -23,13 +23,13 @@ from PySide6.QtWidgets import (
     QLineEdit,
     QListWidget,
     QPushButton,
-    QSpinBox,
     QVBoxLayout,
     QWidget,
 )
 
 from .dialogs import confirm_replace
 from .i18n import tr
+from .interaction.spin import CalcSpinBox
 
 INPUT_FILTER = "ADM WAV (*.wav *.w64 *.bwf);;All files (*)"
 
@@ -66,9 +66,9 @@ class AdmSwapDialog(QDialog):
         row.addWidget(self.source, 1)
         row.addWidget(browse)
         form.addRow(tr("ADM file:"), row)
-        self.track_a = QSpinBox()
+        self.track_a = CalcSpinBox()
         self.track_a.setObjectName("admSwap.trackA")
-        self.track_b = QSpinBox()
+        self.track_b = CalcSpinBox()
         self.track_b.setObjectName("admSwap.trackB")
         for sb in (self.track_a, self.track_b):
             sb.setRange(1, 1)

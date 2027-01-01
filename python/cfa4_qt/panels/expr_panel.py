@@ -7,7 +7,7 @@ click inserts a call), save and remove (one undo step each), and **Run on a volu
 ``.vdb`` in, a new ``.vdb`` out, never over the input). It holds no language logic and stores nothing itself.
 
 Approval is not here. The trust of a source is a per-machine decision that ``expr.approve`` (``human_only``,
-R5.12) records, and the GUI's own confirmation path for it (ADR 0017) is not on ``main`` yet, so the panel only
+R5.12) records, and the GUI's own confirmation path for it (ADR 0026) is not on ``main`` yet, so the panel only
 *shows* whether this machine trusts the source. The render-path preview (``expr.run_preview``) waits for the
 N2 preview path; until then **Run on a volume…** is the way to see a result.
 
@@ -38,6 +38,7 @@ from PySide6.QtWidgets import (
 
 from ..i18n import TR, tr
 from ..design import content_panels as CP
+from ..design import scale
 
 ID_ROLE = int(Qt.ItemDataRole.UserRole)
 CHECK_DELAY_MS = 300
@@ -191,11 +192,11 @@ class ExprPanel(QDialog):
         self.diagnostics = QListWidget()
         self.diagnostics.setObjectName("expr.diagnostics")
         self.diagnostics.itemActivated.connect(self._goto_diagnostic)
-        self.diagnostics.setMaximumHeight(70)
+        self.diagnostics.setMaximumHeight(scale.px(70))
         right.addWidget(self.diagnostics)
         self.info = QListWidget()
         self.info.setObjectName("expr.info")
-        self.info.setMaximumHeight(90)
+        self.info.setMaximumHeight(scale.px(90))
         right.addWidget(self.info)
         self.approval = QLabel("")
         self.approval.setObjectName("expr.approval")

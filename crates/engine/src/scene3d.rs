@@ -55,6 +55,7 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
     ]
     .into_iter()
     .chain(crate::scene3d_core::commands())
+    .chain(crate::scene3d_validate::commands())
     .collect()
 }
 
@@ -135,10 +136,15 @@ fn view(a: &Scene3dAsset) -> Value {
 fn import(s: &mut Session, p: &Value) -> Result<Value> {
     const C: &str = "scene3d.import";
     let path = str_p(p, "path").ok_or_else(|| bad(C, "need `path`"))?;
+    let (model, hash) = read(C, path)?;
+    // the same content (file and dependencies) is one asset; place it again with scene nodes
+    let deps: Vec<AssetDependency> = deps_of(&model).into_iter().take(MAX_ENTRIES).collect();
+    if let Some(a) = s.project.scene3d.assets.iter().find(|a| a.sha256 == hash && a.format == format_name(model.format) && a.dependencies == deps) {
+        return Ok(json!({"id": a.id, "meshes": model.meshes.len(), "asset": view(a), "existing": true}));
+    }
     if s.project.scene3d.assets.len() >= MAX_ASSETS {
         return Err(bad(C, format!("a project holds at most {MAX_ASSETS} 3D assets")));
     }
-    let (model, hash) = read(C, path)?;
     let abs = std::path::absolute(path).map(|a| a.to_string_lossy().into_owned()).unwrap_or_else(|_| path.to_string());
     let name = str_p(p, "name")
         .map(str::to_string)
@@ -157,12 +163,13 @@ fn import(s: &mut Session, p: &Value) -> Result<Value> {
             format: format_name(model.format).to_string(),
             importer_version: cfa4_model3d::IMPORTER_VERSION,
             route: Route::A,
-            dependencies: deps_of(&model).into_iter().take(MAX_ENTRIES).collect(),
+            dependencies: deps,
             unsupported: report,
             summary: summary_v,
             active_camera: None,
             active_animation: None,
             overrides: Vec::new(),
+            humanoid: None,
             extra: Default::default(),
         });
         bump_scene(proj);
@@ -218,7 +225,11 @@ fn check(s: &mut Session, p: &Value) -> Result<Value> {
     {
         return Err(bad("scene3d.check", format!("no 3D asset {i}")));
     }
-    Ok(json!({"results": results}))
+    // scene nodes whose asset was removed
+    let scene = &s.project.scene3d;
+    let dangling: Vec<&str> =
+        scene.nodes.iter().filter(|n| n.asset_uuid.as_ref().is_some_and(|u| !scene.assets.iter().any(|a| &a.uuid == u))).map(|n| n.uuid.as_str()).collect();
+    Ok(json!({"results": results, "danglingNodes": dangling}))
 }
 
 fn set_route(s: &mut Session, p: &Value) -> Result<Value> {
@@ -261,6 +272,9 @@ fn relink(s: &mut Session, p: &Value) -> Result<Value> {
                 a.summary = summary(&model);
                 // node numbers of the old file mean nothing in a different one
                 a.overrides.clear();
+                if let Some(h) = &mut a.humanoid {
+                    h.roles.clear();
+                }
                 a.active_camera = None;
                 a.active_animation = None;
                 // indices of the old file mean nothing in a different one

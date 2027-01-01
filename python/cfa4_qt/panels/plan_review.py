@@ -2,7 +2,7 @@
 (PLR-F1), and, since PLR-F2, the user's annotations on a version (select text, add a comment, edit, resolve,
 withdraw, delete; the history with the agent's answers) and Compare Versions (``plan.diff``).
 
-Annotating is the user's: the widgets that write an annotation have no automation id (ADR 0017: not
+Annotating is the user's: the widgets that write an annotation have no automation id (ADR 0026: not
 reachable from ``ui.click``), and the MCP server has no annotation tool. Approval and execution
 authorization come in later phases as ``human_only`` commands; this panel has no button for them, and no
 wire method exists for an agent to call.
@@ -37,6 +37,7 @@ from ..i18n import N_, fmt, tr
 from .plan_review_compare import render_diff
 from .plan_review_notes import SelectionError, range_to_doc, selection_to_range
 from .plan_review_view import Segment, render
+from ..design import scale
 
 STATES = {
     "draft": N_("Draft"),
@@ -162,7 +163,7 @@ class PlanReviewPanel(QWidget):
         main.addWidget(tabs)
         main.setSizes([200, 480, 280])
         layout = QVBoxLayout(self)
-        layout.setContentsMargins(4, 4, 4, 4)
+        layout.setContentsMargins(scale.px(4), scale.px(4), scale.px(4), scale.px(4))
         layout.addWidget(self.status)
         layout.addWidget(main, 1)
         self.plans.currentItemChanged.connect(self._plan_selected)
@@ -197,7 +198,7 @@ class PlanReviewPanel(QWidget):
         self.withdraw_button = QPushButton(tr("Withdraw"), self.notes_tab)
         self.delete_button = QPushButton(tr("Delete"), self.notes_tab)
         layout = QVBoxLayout(self.notes_tab)
-        layout.setContentsMargins(2, 2, 2, 2)
+        layout.setContentsMargins(scale.px(2), scale.px(2), scale.px(2), scale.px(2))
         layout.addWidget(self.note_list, 2)
         layout.addWidget(self.note_hint)
         row = QHBoxLayout()
@@ -237,7 +238,7 @@ class PlanReviewPanel(QWidget):
         self.compare_view.setOpenExternalLinks(False)
         self.compare_view.setDocument(QTextDocument(self.compare_view))
         layout = QVBoxLayout(self.compare_tab)
-        layout.setContentsMargins(2, 2, 2, 2)
+        layout.setContentsMargins(scale.px(2), scale.px(2), scale.px(2), scale.px(2))
         row = QHBoxLayout()
         row.addWidget(self.compare_with, 1)
         row.addWidget(self.compare_button)

@@ -1,7 +1,7 @@
 //! Responsive design and per-character styles of graphic clips (M10.7).
 //!
 //! - **Per-character styles** ([`StyleRun`], [`CharStyle`]): a text layer's runs override font,
-//!   style, size, fill, faux bold / italic, underline, strikethrough, tracking, baseline shift and caps for a
+//!   style, size, fill, both strokes, faux bold / italic, underline, strikethrough, tracking, baseline shift and caps for a
 //!   range of characters. Ranges are in *characters* (not bytes), sorted and non-overlapping;
 //!   [`apply_char_style`] merges a new style into a range and [`adjust_runs`] keeps runs on the
 //!   right characters when the text is edited (typed characters take the style of the character
@@ -49,11 +49,50 @@ pub struct LayerExtra {
     /// transform and opacity apply on top of the layer's own, and its stagger delays the layer.
     #[serde(skip_serializing_if = "is_zero")]
     pub group: u64,
+    /// The layers a line's ends are tied to (CFA4-EXPLAINER-VIDEO-001 EX-1).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub connect: Option<Connector>,
+    /// The pen strokes of an Ink layer (CFA4-DIGITAL-DRAWING-001 D4): plain data, see `graphic_ink`.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub ink: Vec<crate::graphic_ink::InkStroke>,
+}
+
+/// A line's ties: each end may follow a layer of the same graphic.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Connector {
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub from: Option<LineEnd>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub to: Option<LineEnd>,
+}
+
+impl Connector {
+    pub fn any(&self) -> bool {
+        self.from.is_some() || self.to.is_some()
+    }
+}
+
+/// One tied end: the target layer and the edge of its box.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct LineEnd {
+    pub uid: u64,
+    /// Index into [`LINE_SIDE_OPTS`] (0 = the nearest edge).
+    #[serde(skip_serializing_if = "is_zero_side")]
+    pub side: u32,
+}
+
+/// Where on the target's box a line end sits (the middle of that edge).
+pub const LINE_SIDE_OPTS: &[&str] = &["Auto", "Left", "Top", "Right", "Bottom"];
+
+fn is_zero_side(v: &u32) -> bool {
+    *v == 0
 }
 
 impl LayerExtra {
     pub fn is_empty(&self) -> bool {
-        self.uid == 0 && self.runs.is_empty() && self.pin.is_none() && self.item.is_none() && self.group == 0
+        self.uid == 0 && self.runs.is_empty() && self.pin.is_none() && self.item.is_none() && self.group == 0 && self.connect.is_none()
     }
 }
 
@@ -71,6 +110,24 @@ pub struct CharStyle {
     /// Fill colour (sRGB, straight alpha).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub fill: Option<[f32; 4]>,
+    /// Stroke overrides; None inherits the corresponding layer property.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub stroke: Option<bool>,
+    /// First and second stroke colours (sRGB, straight alpha).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub stroke_color: Option<[f32; 4]>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub stroke2_color: Option<[f32; 4]>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub stroke_width: Option<f32>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub stroke_type: Option<u32>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub stroke2: Option<bool>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub stroke2_width: Option<f32>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub stroke2_type: Option<u32>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub faux_bold: Option<bool>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -101,6 +158,14 @@ impl CharStyle {
             font_style: over.font_style.clone().or_else(|| self.font_style.clone()),
             size: over.size.or(self.size),
             fill: over.fill.or(self.fill),
+            stroke: over.stroke.or(self.stroke),
+            stroke_color: over.stroke_color.or(self.stroke_color),
+            stroke2_color: over.stroke2_color.or(self.stroke2_color),
+            stroke_width: over.stroke_width.or(self.stroke_width),
+            stroke_type: over.stroke_type.or(self.stroke_type),
+            stroke2: over.stroke2.or(self.stroke2),
+            stroke2_width: over.stroke2_width.or(self.stroke2_width),
+            stroke2_type: over.stroke2_type.or(self.stroke2_type),
             faux_bold: over.faux_bold.or(self.faux_bold),
             faux_italic: over.faux_italic.or(self.faux_italic),
             underline: over.underline.or(self.underline),
@@ -247,6 +312,12 @@ pub struct PinNode {
 /// New bounds of every layer after pinning (same order as `nodes`). Targets are resolved before
 /// the layers pinned to them; pins in a cycle, or to a missing layer, are ignored.
 pub fn resolve_pins(nodes: &[PinNode], frame: [f64; 4]) -> Vec<[f64; 4]> {
+    resolve_pins_counting(nodes, frame, &mut 0)
+}
+
+/// [`resolve_pins`], adding to `steps` once per layer visited while following pins, so a test
+/// can bound the work without timing it.
+fn resolve_pins_counting(nodes: &[PinNode], frame: [f64; 4], steps: &mut usize) -> Vec<[f64; 4]> {
     let mut out: Vec<Option<[f64; 4]>> = vec![None; nodes.len()];
     // first layer with each uid, as the linear search found it
     let mut by_uid = std::collections::HashMap::with_capacity(nodes.len());
@@ -263,9 +334,12 @@ pub fn resolve_pins(nodes: &[PinNode], frame: [f64; 4]) -> Vec<[f64; 4]> {
         /// Times the chain-depth cutoff returned unpinned bounds; a result computed while this
         /// moved depends on where the walk started, so it is not cached.
         cuts: usize,
+        /// Layers visited while following pins.
+        steps: usize,
     }
     fn solve(i: usize, w: &mut Walk<'_>, out: &mut Vec<Option<[f64; 4]>>) -> [f64; 4] {
         let (nodes, frame) = (w.nodes, w.frame);
+        w.steps = w.steps.saturating_add(1);
         if let Some(b) = out[i] {
             return b;
         }
@@ -310,8 +384,10 @@ pub fn resolve_pins(nodes: &[PinNode], frame: [f64; 4]) -> Vec<[f64; 4]> {
         }
         b
     }
-    let mut w = Walk { nodes, frame, by_uid, visiting: vec![false; nodes.len()], depth: 0, cuts: 0 };
-    (0..nodes.len()).map(|i| solve(i, &mut w, &mut out)).collect()
+    let mut w = Walk { nodes, frame, by_uid, visiting: vec![false; nodes.len()], depth: 0, cuts: 0, steps: 0 };
+    let bounds = (0..nodes.len()).map(|i| solve(i, &mut w, &mut out)).collect();
+    *steps = steps.saturating_add(w.steps);
+    bounds
 }
 
 /// Longest chain of layers pinned to layers that [`resolve_pins`] follows (each link is a level
@@ -630,16 +706,32 @@ mod tests {
 
     #[test]
     fn a_long_pin_chain_resolves_without_deep_recursion() {
-        // layer k is pinned to layer k + 1: a 200k-long acyclic chain from a template
-        let n = 200_000u64;
-        let b = [0.0, 0.0, 10.0, 10.0];
-        let nodes: Vec<PinNode> = (1..=n)
-            .map(|uid| PinNode { uid, pin: (uid < n).then(|| Pin::new(PinTarget::Layer(uid + 1), [true; 4], b, b)), bounds: b, resizable: true })
-            .collect();
-        let t = std::time::Instant::now();
-        let out = std::thread::Builder::new().stack_size(256 << 10).spawn(move || resolve_pins(&nodes, [0.0; 4])).unwrap().join().unwrap();
-        assert_eq!(out.len(), n as usize);
-        assert!(t.elapsed().as_secs() < 10, "{:?}", t.elapsed());
+        // layer k is pinned to layer k + 1: an n-long acyclic chain from a template, resolved on a
+        // small stack, with the number of layers visited counted rather than the time taken
+        let resolve = |n: u64| {
+            let b = [0.0, 0.0, 10.0, 10.0];
+            let nodes: Vec<PinNode> = (1..=n)
+                .map(|uid| PinNode { uid, pin: (uid < n).then(|| Pin::new(PinTarget::Layer(uid + 1), [true; 4], b, b)), bounds: b, resizable: true })
+                .collect();
+            std::thread::Builder::new()
+                .stack_size(256 << 10)
+                .spawn(move || {
+                    let mut steps = 0;
+                    (resolve_pins_counting(&nodes, [0.0; 4], &mut steps), steps)
+                })
+                .unwrap()
+                .join()
+                .unwrap()
+        };
+        // Following the chain from every layer would take about n * n / 2 visits. The depth limit
+        // keeps each layer to about one chain's length, whatever the host's speed. The shorter
+        // chain comes first so that a quadratic walk fails here in seconds instead of stalling.
+        for n in [20_000u64, 200_000] {
+            let (out, steps) = resolve(n);
+            assert_eq!(out.len(), n as usize);
+            let per_layer = 2 * MAX_PIN_CHAIN;
+            assert!(steps <= per_layer * n as usize, "{steps} visits for {n} layers (at most {per_layer} each)");
+        }
     }
 
     #[test]

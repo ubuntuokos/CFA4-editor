@@ -14,10 +14,20 @@ import pytest
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 QtCore = pytest.importorskip("PySide6.QtCore")
 QtWidgets = pytest.importorskip("PySide6.QtWidgets")
+QtGui = pytest.importorskip("PySide6.QtGui")
 
 from cfa4_qt.engine import EngineClient, locate_engine
 from cfa4_qt.panels.live_studio import LiveStudioPreview, rgba_image, status_text
-from cfa4_qt.panels.live_studio_workspace import StudioWorkspace, scenes_of, sources_of
+from cfa4_qt.panels.live_studio_workspace import (
+    SOURCE_TYPES,
+    StudioWorkspace,
+    devices_of,
+    level_percent,
+    scenes_of,
+    source_type_label,
+    sources_of,
+    state_label,
+)
 
 REAL = locate_engine()
 
@@ -124,6 +134,9 @@ class FakeEngine:
         self.scenes: list[dict[str, Any]] = []
         self.current: int | None = None
         self.next_id = 1
+        self.no_host = False
+        self.device_lists: dict[str, list[dict[str, str]]] = {}
+        self.status: dict[int, dict[str, Any]] = {}
         self.engine_event = type("Sig", (), {"connect": lambda self, f: None})()
         self.frames = type("F", (), {"enabled": False})()
 
@@ -146,7 +159,14 @@ class FakeEngine:
         elif command == "live.studio.source.add":
             sid = self.next_id
             self.next_id += 1
-            kind = {"type": params["type"], **{k: v for k, v in params.items() if k in ("path", "color")}}
+            kind = {
+                "type": params["type"],
+                **{
+                    k: v
+                    for k, v in params.items()
+                    if k in ("path", "color", "device", "width", "height", "fps", "sdp", "linkOffsetUs")
+                },
+            }
             src = {
                 "id": sid,
                 "name": params["type"],
@@ -165,10 +185,21 @@ class FakeEngine:
                             src["visible"] = params["visible"]
                         if "name" in params:
                             src["name"] = params["name"]
+                        for key in ("device", "width", "height", "fps", "target", "cursor", "sdp", "linkOffsetUs"):
+                            if key in params:
+                                src["kind"][key] = params[key]
                         src["transform"].update(params.get("transform", {}))
         elif command == "live.studio.source.remove":
             for sc in self.scenes:
                 sc["sources"] = [s for s in sc["sources"] if s["id"] != params["id"]]
+        elif command == "live.studio.device.list":
+            if self.no_host:
+                if on_error is not None:
+                    on_error("the studio host is not running")
+                return 0
+            result = {"kind": params["kind"], "devices": self.device_lists.get(params["kind"], [])}
+        elif command == "live.studio.source.status":
+            result = self.status.get(params["id"], {"id": params["id"], "state": "idle", "message": ""})
         elif command == "live.studio.scenes":
             result = {"current": self.current, "scenes": self.scenes}
         if on_reply is not None:
@@ -247,3 +278,134 @@ def test_workspace_with_the_real_engine(app: Any) -> None:
     finally:
         ws.close()
         engine.stop()
+
+
+# ----- S2: the capture sources in the workspace -----
+
+
+def test_capture_source_replies_are_read_defensively() -> None:
+    assert [s for s in ("camera", "screen", "audioInput", "audioOutput") if s not in SOURCE_TYPES] == []
+    assert devices_of(None) == [] and devices_of({"devices": "x"}) == []
+    reply = {"devices": [{"id": "/dev/v4l/by-id/a", "name": "Cam A"}, {"id": ""}, {"name": "no id"}, 7, {"id": "b"}]}
+    assert devices_of(reply) == [("/dev/v4l/by-id/a", "Cam A"), ("b", "b")]
+    assert level_percent(0.0) == 100 and level_percent(-60.0) == 0 and level_percent(-30.0) == 50
+    assert level_percent(-200.0) == 0 and level_percent(12.0) == 100, "clamped to the bar"
+    for junk in (None, "x", True, float("nan"), float("-inf")):
+        assert level_percent(junk) == 0
+    assert source_type_label("camera") and source_type_label("screen") != "screen"
+    assert state_label("lost") and state_label("unheard-of") == "unheard-of"
+
+
+def test_workspace_adds_and_shows_capture_sources(app: Any) -> None:
+    engine = FakeEngine()
+    engine.device_lists = {
+        "camera": [{"id": "/dev/v4l/by-id/usb-A", "name": "Cam A"}, {"id": "/dev/v4l/by-id/usb-B", "name": "Cam B"}],
+        "audioInput": [{"id": "mic1", "name": "Mic"}],
+    }
+    ws = StudioWorkspace(engine, auto_start=False)  # type: ignore[arg-type]
+    try:
+        ws.show()
+        ws.refresh()
+        ws.add_scene("Studio")
+        assert wait_until(app, lambda: ws.scene_list.count() == 1)
+        for kind in ("camera", "screen", "audioInput", "audioOutput"):
+            action = ws.source_add.menu().findChild(QtGui.QAction, f"live_studio.source.add.{kind}")
+            assert action is not None, kind
+        # camera: the device list comes from the host, the choice and the mode are source fields
+        ws.add_source("camera")
+        assert wait_until(app, lambda: ws.source_list.count() == 1)
+        combo: Any = ws.kind_widgets["device"]
+        assert [combo.itemData(i) for i in range(combo.count())] == ["", "/dev/v4l/by-id/usb-A", "/dev/v4l/by-id/usb-B"]
+        assert combo.currentData() == "", "no camera chosen yet"
+        combo.setCurrentIndex(2)
+        combo.activated.emit(2)
+        assert engine.calls[-1][1]["device"] == "/dev/v4l/by-id/usb-B"
+        ws.kind_widgets["fps"].setValue(30)
+        assert engine.calls[-1][1]["fps"] == 30 and engine.calls[-1][1]["merge"] == "fps"
+        assert ws.kind_widgets["width"].value() == 0 and ws.kind_widgets["width"].specialValueText(), (
+            "0 reads Automatic"
+        )
+        assert ws.camera_button.isVisibleTo(ws) and ws.status_row.isVisibleTo(ws)
+        assert not ws.level_bar.isVisibleTo(ws), "a camera has no level"
+        # the host loses the camera: the poll shows it, in the list and in the form
+        selected = ws.selected_source
+        assert selected is not None
+        engine.status[selected] = {"id": selected, "state": "lost", "message": "gone"}
+        ws.poll_status()
+        assert "gone" in ws.status_label.text()
+        assert state_label("lost") in ws.source_list.item(0).toolTip()
+        # a device that is not on the list any more stays shown under its own id
+        engine.scenes[0]["sources"][0]["kind"]["device"] = "/dev/v4l/by-id/usb-GONE"
+        ws.schedule_refresh()
+        assert wait_until(app, lambda: ws.kind_widgets["device"].currentData() == "/dev/v4l/by-id/usb-GONE")
+        # screen: the portal chooses the picture, the source only says what to offer
+        ws.add_source("screen")
+        assert wait_until(app, lambda: ws.source_list.count() == 2)
+        assert "target" in ws.kind_widgets and "device" not in ws.kind_widgets and not ws.camera_button.isVisibleTo(ws)
+        target: Any = ws.kind_widgets["target"]
+        target.setCurrentIndex(target.findData("window"))
+        target.activated.emit(target.currentIndex())
+        assert engine.calls[-1][1]["target"] == "window"
+        ws.kind_widgets["cursor"].setChecked(True)
+        assert engine.calls[-1][1]["cursor"] is True
+        # sound: the default device is the first entry, and the level bar follows the host's peak
+        ws.add_source("audioInput")
+        assert wait_until(app, lambda: ws.source_list.count() == 3)
+        mic: Any = ws.kind_widgets["device"]
+        assert mic.itemData(0) == "" and mic.findData("mic1") == 1
+        selected = ws.selected_source
+        assert selected is not None
+        engine.status[selected] = {"id": selected, "state": "ok", "message": "", "peakDb": -30.0}
+        ws.poll_status()
+        assert ws.level_bar.isVisibleTo(ws) and ws.level_bar.value() == 50
+        # without a running host there is no list and the status is "idle": nothing breaks
+        engine.no_host = True
+        ws.load_devices("audioInput")
+        assert ws.kind_widgets["device"].count() == 1
+        ws.add_source("audioOutput")
+        assert wait_until(app, lambda: ws.source_list.count() == 4)
+        ws.poll_status()
+        assert state_label("idle") in ws.source_list.item(0).toolTip()
+    finally:
+        ws.close()
+
+
+def test_workspace_adds_an_st2110_source_from_an_sdp_file(app: Any, tmp_path: Any) -> None:
+    engine = FakeEngine()
+    ws = StudioWorkspace(engine, auto_start=False)  # type: ignore[arg-type]
+    try:
+        ws.show()
+        ws.refresh()
+        ws.add_scene("Studio")
+        assert wait_until(app, lambda: ws.scene_list.count() == 1)
+        action = ws.source_add.menu().findChild(QtGui.QAction, "live_studio.source.add.st2110")
+        assert action is not None and action.text() == "ST 2110…", "a file is asked for first"
+        sdp_file = tmp_path / "cam.sdp"
+        sdp_file.write_text("v=0\r\ns=cam\r\n", encoding="utf-8")
+        sdp = ws.read_sdp(str(sdp_file))
+        assert sdp == "v=0\r\ns=cam\r\n", "the text goes to the engine, not the path"
+        ws.add_source("st2110", {"sdp": sdp})
+        assert wait_until(app, lambda: ws.source_list.count() == 1)
+        added = [params for command, params in engine.calls if command == "live.studio.source.add"]
+        assert added[-1] == {"type": "st2110", "sdp": sdp}
+        # the form: the Link Offset Delay (0: the receiver's default) and the file again, but no path row
+        assert "path" not in ws.kind_widgets and "linkOffsetUs" in ws.kind_widgets
+        box: Any = ws.kind_widgets["linkOffsetUs"]
+        assert box.value() == 0 and box.specialValueText()
+        box.setValue(3000)
+        assert engine.calls[-1][1]["linkOffsetUs"] == 3000 and engine.calls[-1][1]["merge"] == "linkOffsetUs"
+        # it has a status like a capture source
+        selected = ws.selected_source
+        assert selected is not None
+        engine.status[selected] = {"id": selected, "state": "waiting", "message": "no complete picture has arrived yet"}
+        ws.poll_status()
+        assert "no complete picture" in ws.status_label.text()
+        # a file that cannot be read adds nothing and says so
+        count = len(engine.calls)
+        assert ws.read_sdp(str(tmp_path / "missing.sdp")) is None
+        big = tmp_path / "big.sdp"
+        big.write_bytes(b"v" * 20000)
+        assert ws.read_sdp(str(big)) is None
+        assert len(engine.calls) == count and ws.hint.isVisibleTo(ws)
+    finally:
+        ws.close()

@@ -631,6 +631,8 @@ fn save_as_template(s: &mut Session, p: &Value) -> Result<Value> {
         }
     };
     let mut proj = (*s.project).clone();
+    // a template is not a project: whatever starts from it gets its own identity
+    proj.project_uuid.clear();
     proj.name = name.clone();
     proj.root.name = name.clone();
     s.services.write_file(&path, &cfa4_format::encode(&proj, false)).map_err(|e| EngineError::Other(format!("{path}: {e}")))?;
@@ -662,12 +664,13 @@ fn new_from_template(s: &mut Session, p: &Value) -> Result<Value> {
     } else {
         templates_dir(s).map(|d| d.join(format!("{}.fcproj", sanitize(t))).to_string_lossy().to_string()).unwrap_or_else(|| t.to_string())
     };
-    let bytes = s.services.read_file(&path).map_err(|e| EngineError::Other(format!("{path}: {e}")))?;
+    let bytes = s.services.read_file_bounded(&path, cfa4_format::MAX_PROJECT_BYTES).map_err(|e| EngineError::Other(format!("{path}: {e}")))?;
     let mut proj = cfa4_format::decode(&bytes).map_err(|e| EngineError::Other(e.to_string()))?.project;
     if s.is_dirty() && !bool_p(p, "force").unwrap_or(false) {
         return Err(EngineError::Other("the project has unsaved changes: save it first, or pass {\"force\": true} to discard them".into()));
     }
     let name = str_p(p, "name").unwrap_or("Untitled").to_string();
+    proj.project_uuid = crate::project_id::new_uuid();
     proj.name = name.clone();
     proj.root.name = name;
     s.project = std::sync::Arc::new(proj);
@@ -783,7 +786,9 @@ pub fn project_subset(p: &Project, keep: &BTreeSet<ItemId>) -> Project {
     prune(&mut out.root, keep);
     out.transcripts.retain(|id, _| keep.contains(id));
     out.narrations.retain(|id, _| keep.contains(id));
+    out.explainers.retain(|e| keep.contains(&e.sequence));
     out.objects.retain(|id, _| keep.contains(id));
+    out.scores.retain(|id, _| keep.contains(id));
     out.search_bins.clear();
     out
 }
@@ -802,6 +807,7 @@ fn export_selection(s: &mut Session, p: &Value) -> Result<Value> {
         return Err(bad("file.exportSelectionProject", "the selection has no items to export"));
     }
     let mut sub = project_subset(&s.project, &keep);
+    sub.project_uuid = crate::project_id::new_uuid();
     let name = std::path::Path::new(&path).file_stem().map(|x| x.to_string_lossy().to_string()).unwrap_or_else(|| sub.name.clone());
     sub.name = name.clone();
     sub.root.name = name;

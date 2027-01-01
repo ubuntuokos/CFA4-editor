@@ -43,6 +43,18 @@ const IMPLEMENTED: &[&str] = &[
     SUB_DOCUMENTS,
     LANG_SYNTAX,
     NAME_ISDCF,
+    KDM_DOCUMENT,
+    KDM_SIGNATURE,
+    KDM_WINDOW,
+    KDM_COMPOSITION,
+    KDM_KEYS,
+    KDM_RECIPIENT,
+    KDM_UNUSED_KEYS,
+    HDR_LIMITS,
+    HDR_PHFR,
+    HDR_SIGNAL,
+    PLAY_DECODE,
+    SLV_CARRIAGE,
     RDD52_PICTURE,
     RDD52_TLM,
     RDD52_SOUND,
@@ -56,6 +68,7 @@ const IMPLEMENTED: &[&str] = &[
     RDD52_MCA,
     RDD52_METADATA_FIELDS,
     RDD52_AREAS,
+    DELIVERY_INTEROP_SUBTITLES,
 ];
 
 /// The native validator. Stateless; one value can validate many packages from many threads.
@@ -199,6 +212,18 @@ impl Run<'_> {
             SUB_DOCUMENTS,
             NAME_ISDCF,
             LANG_SYNTAX,
+            KDM_DOCUMENT,
+            KDM_SIGNATURE,
+            KDM_WINDOW,
+            KDM_COMPOSITION,
+            KDM_KEYS,
+            KDM_RECIPIENT,
+            KDM_UNUSED_KEYS,
+            PLAY_DECODE,
+            SLV_CARRIAGE,
+            HDR_SIGNAL,
+            HDR_LIMITS,
+            HDR_PHFR,
             RDD52_PICTURE,
             RDD52_TLM,
             RDD52_SOUND,
@@ -212,6 +237,7 @@ impl Run<'_> {
             RDD52_MCA,
             RDD52_METADATA_FIELDS,
             RDD52_AREAS,
+            DELIVERY_INTEROP_SUBTITLES,
         ];
         self.control.report("discover", 0, 1);
         let maps = package::asset_maps(&self.root);
@@ -283,6 +309,7 @@ impl Run<'_> {
             return;
         }
         self.signatures(&files, &pkls, &cpls);
+        self.kdms(&cpls);
         if self.control.is_cancelled() {
             return;
         }
@@ -291,6 +318,8 @@ impl Run<'_> {
             return;
         }
         self.audio(&files, &cpls);
+        self.sign_language(&files, &cpls);
+        self.playout(&files, &cpls);
         self.aux_data(&files, &cpls);
         if self.control.is_cancelled() {
             return;
@@ -352,6 +381,26 @@ impl Run<'_> {
 
     /// DCP-07: sound, loudness and immersive audio. Measuring loudness reads every sample and
     /// parsing IAB every frame, so each runs only when the profile asks for it.
+    /// ISDCF-12: `DCP.PLAY.001`, the picture decodes completely.
+    fn playout(&mut self, files: &Files, cpls: &[(String, Composition)]) {
+        if !self.request.profile.contains(PLAY_DECODE) {
+            return;
+        }
+        if let Some(r) = crate::playout::check(cpls, files, self.request.full_playout, self.control) {
+            self.rule(PLAY_DECODE, r);
+        }
+    }
+
+    /// ISDCF-10: `DCP.SLV.001`, the carriage of sign language video.
+    fn sign_language(&mut self, files: &Files, cpls: &[(String, Composition)]) {
+        if !self.request.profile.contains(SLV_CARRIAGE) {
+            return;
+        }
+        if let Some(r) = crate::signlang::check(cpls, files, self.control) {
+            self.rule(SLV_CARRIAGE, r);
+        }
+    }
+
     fn audio(&mut self, files: &Files, cpls: &[(String, Composition)]) {
         let profile = &self.request.profile;
         if ![AUD_PCM, AUD_LOUDNESS, IAB_TRACK, RDD52_SOUND, RDD52_MCA].iter().any(|r| profile.contains(r)) {
@@ -404,11 +453,15 @@ impl Run<'_> {
     /// the track files, and only one with `DCP.J2K.001` reads every frame.
     fn media(&mut self, files: &Files, cpls: &[(String, Composition)]) {
         let profile = &self.request.profile;
-        if ![MXF_TRACK_FILES, J2K_CODESTREAM, PIC_FORMAT, RDD52_PICTURE, RDD52_TLM, RDD52_MIC].iter().any(|r| profile.contains(r)) {
+        if ![MXF_TRACK_FILES, J2K_CODESTREAM, PIC_FORMAT, RDD52_PICTURE, RDD52_TLM, RDD52_MIC, HDR_SIGNAL, HDR_LIMITS, HDR_PHFR]
+            .iter()
+            .any(|r| profile.contains(r))
+        {
             return;
         }
         let rdd52 = (profile.contains(RDD52_PICTURE), profile.contains(RDD52_TLM), profile.contains(RDD52_MIC));
-        let Some(m) = crate::media::check(cpls, files, profile.contains(J2K_CODESTREAM), rdd52, self.control) else { return };
+        let hdr = [profile.contains(HDR_SIGNAL), profile.contains(HDR_LIMITS), profile.contains(HDR_PHFR)];
+        let Some(m) = crate::media::check(cpls, files, profile.contains(J2K_CODESTREAM), rdd52, hdr, self.control) else { return };
         if cpls.is_empty() {
             for r in [MXF_TRACK_FILES, J2K_CODESTREAM, PIC_FORMAT] {
                 self.findings.push(Finding::new(r, Status::Unchecked, "no composition playlist was read"));
@@ -428,6 +481,11 @@ impl Run<'_> {
         if let Some(r) = m.rdd52_mic {
             self.rule(RDD52_MIC, r);
         }
+        for (rule, r) in [HDR_SIGNAL, HDR_LIMITS, HDR_PHFR].into_iter().zip(m.hdr) {
+            if let Some(r) = r {
+                self.rule(rule, r);
+            }
+        }
     }
 
     /// Records a pure rule's result: its findings, and its pass message when it has none.
@@ -435,6 +493,24 @@ impl Run<'_> {
         self.findings.extend(findings);
         self.passed.insert(rule, passed);
         self.done.insert(rule);
+    }
+
+    /// DCP-32: the KDMs of the request against the compositions.
+    fn kdms(&mut self, cpls: &[(String, Composition)]) {
+        let profile = &self.request.profile;
+        if ![KDM_DOCUMENT, KDM_SIGNATURE, KDM_WINDOW, KDM_COMPOSITION, KDM_KEYS, KDM_RECIPIENT, KDM_UNUSED_KEYS].iter().any(|r| profile.contains(r)) {
+            return;
+        }
+        let at = self.request.at.unwrap_or_else(|| chrono::DateTime::from(std::time::SystemTime::now()));
+        let request = self.request;
+        let Some(results) = crate::kdm::check(cpls, &request.kdms, request.recipient_certificate.as_deref(), request.limits.document, at, self.control) else {
+            return;
+        };
+        for (rule, r) in results {
+            if self.request.profile.contains(rule) {
+                self.rule(rule, r);
+            }
+        }
     }
 
     /// DCP-10: the signatures of the CPLs and PKLs and their certificate chains.
@@ -502,6 +578,9 @@ impl Run<'_> {
         }
         if self.request.profile.contains(RDD52_TRACKS) {
             self.rule(RDD52_TRACKS, crate::rdd52::tracks(cpls));
+        }
+        if self.request.profile.contains(DELIVERY_INTEROP_SUBTITLES) {
+            self.rule(DELIVERY_INTEROP_SUBTITLES, crate::delivery::interop_subtitles(cpls));
         }
         if self.request.profile.contains(RDD52_AREAS) {
             self.rule(RDD52_AREAS, crate::rdd52::areas(cpls, files));

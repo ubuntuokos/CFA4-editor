@@ -374,3 +374,122 @@ class RundownBlockMismatch(BacklotError):
 
 class StoryVersionImmutable(BacklotError):
     code = "STORY_VERSION_IMMUTABLE"
+class ResourceNotFound(BacklotError):
+    code = "RESOURCE_NOT_FOUND"
+
+
+class ResourcePersonInUse(BacklotError):
+    code = "RESOURCE_PERSON_IN_USE"
+
+
+class ResourceCalendarInvalid(BacklotError):
+    code = "RESOURCE_CALENDAR_INVALID"
+
+
+class CalendarExceptionInvalid(BacklotError):
+    code = "CALENDAR_EXCEPTION_INVALID"
+
+
+class CalendarNotFound(BacklotError):
+    code = "CALENDAR_NOT_FOUND"
+
+
+class TeamNotFound(BacklotError):
+    code = "TEAM_NOT_FOUND"
+
+
+class TeamMemberNotFound(BacklotError):
+    code = "TEAM_MEMBER_NOT_FOUND"
+
+
+class ResourceRangeTooLarge(BacklotError):
+    code = "RESOURCE_RANGE_TOO_LARGE"
+
+
+class ScheduleNoDates(BacklotError):
+    code = "SCHEDULE_NO_DATES"
+
+
+class ScheduleShiftBlocked(BacklotError):
+    code = "SCHEDULE_SHIFT_BLOCKED"
+
+
+class CalendarNoWorkDay(BacklotError):
+    code = "CALENDAR_NO_WORK_DAY"
+
+
+class CalendarHolidaysUnavailable(BacklotError):
+    code = "CALENDAR_HOLIDAYS_UNAVAILABLE"
+
+
+class CalendarCountryUnknown(BacklotError):
+    code = "CALENDAR_COUNTRY_UNKNOWN"
+
+
+class ScheduleScenarioNotFound(BacklotError):
+    code = "SCHEDULE_SCENARIO_NOT_FOUND"
+
+
+class ScheduleScenarioNotOpen(BacklotError):
+    code = "SCHEDULE_SCENARIO_NOT_OPEN"
+
+
+class ScheduleScenarioStale(BacklotError):
+    code = "SCHEDULE_SCENARIO_STALE"
+
+
+# ---- TimeTracker (16th step, G2-16 section 6)
+class TimeEntryInvalid(BacklotError):
+    code = "TIME_ENTRY_INVALID"
+
+
+class TimeEntryTooShort(BacklotError):
+    code = "TIME_ENTRY_TOO_SHORT"
+
+
+class TimeEntryOverlap(BacklotError):
+    code = "TIME_ENTRY_OVERLAP"  # a warning: the entry is saved only with ``confirm_overlap``
+
+
+class TimeEntryNotFound(BacklotError):
+    code = "TIME_ENTRY_NOT_FOUND"
+
+
+class TimeTaskRetired(BacklotError):
+    code = "TIME_TASK_RETIRED"
+
+
+class TimeTimerRunning(BacklotError):
+    code = "TIME_TIMER_RUNNING"
+
+
+class TimeTimerStale(BacklotError):
+    code = "TIME_TIMER_STALE"
+
+
+class TimeTimerNotFound(BacklotError):
+    code = "TIME_TIMER_NOT_FOUND"
+
+
+class TimeTimesheetLocked(BacklotError):
+    code = "TIME_TIMESHEET_LOCKED"
+
+
+class TimeTimesheetNotFound(BacklotError):
+    code = "TIME_TIMESHEET_NOT_FOUND"
+
+
+class TimeCorrectionInvalid(BacklotError):
+    code = "TIME_CORRECTION_INVALID"
+
+
+class TimeCategoryNotFound(BacklotError):
+    code = "TIME_CATEGORY_NOT_FOUND"
+
+
+class TimeReportRangeTooLarge(BacklotError):
+    code = "TIME_REPORT_RANGE_TOO_LARGE"
+
+
+class TimeExportFailed(BacklotError):
+    code = "TIME_EXPORT_FAILED"

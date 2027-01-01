@@ -4,6 +4,10 @@ row, with a tick for each change, and the layers edited by hand.
 The engine compares (``graphics.credits.diff``) and replaces the pages (``graphics.credits.refresh``,
 one undo step). Nothing changes until the user applies; unticked changes stay as they were, and
 hand edits are kept unless the user says otherwise.
+
+The same window, opened with ``write_back=True``, goes the other way (C22c): the rows that the
+text edited on the pages would change in the credits' table (``graphics.credits.writeBack``), each
+with a tick, and on request into the spreadsheet file too.
 """
 
 from __future__ import annotations
@@ -29,6 +33,7 @@ from PySide6.QtWidgets import (
 
 from ..engine import EngineClient
 from ..i18n import N_, tr
+from ..design import scale
 
 KINDS = {"added": N_("Added"), "removed": N_("Removed"), "changed": N_("Changed")}
 MAX_CELL_TEXT = 200
@@ -63,10 +68,11 @@ def rows_label(pair: Any) -> str:
 class CreditsRefreshDialog(QDialog):
     refreshed = Signal(object)  # the engine's reply
 
-    def __init__(self, engine: EngineClient, parent: QWidget | None = None) -> None:
+    def __init__(self, engine: EngineClient, parent: QWidget | None = None, write_back: bool = False) -> None:
         super().__init__(parent)
-        self.setObjectName("dialog.creditsRefresh")
-        self.setWindowTitle(tr("Refresh Credits from Spreadsheet"))
+        self.write_back = write_back
+        self.setObjectName("dialog.creditsWriteBack" if write_back else "dialog.creditsRefresh")
+        self.setWindowTitle(tr("Write Back Edits to Spreadsheet") if write_back else tr("Refresh Credits from Spreadsheet"))
         self.setModal(False)
         self.engine = engine
         self.clip: int | None = None
@@ -104,6 +110,11 @@ class CreditsRefreshDialog(QDialog):
         self.keep_manual = QCheckBox(tr("Keep my edits on the pages (where their block is unchanged)"), self)
         self.keep_manual.setObjectName("creditsRefresh.keepManual")
         self.keep_manual.setChecked(True)
+        self.to_source = QCheckBox(tr("Also write the spreadsheet file (one that is not CSV gets a new CSV beside it)"), self)
+        self.to_source.setObjectName("creditsRefresh.toSource")
+        self.to_source.setVisible(write_back)
+        if write_back:
+            self.keep_manual.hide()
 
         self.locate = QPushButton(tr("Locate Spreadsheet…"), self)
         self.locate.setObjectName("creditsRefresh.locate")
@@ -131,6 +142,7 @@ class CreditsRefreshDialog(QDialog):
         layout.addLayout(all_row)
         layout.addWidget(self.manual)
         layout.addWidget(self.keep_manual)
+        layout.addWidget(self.to_source)
         layout.addLayout(buttons)
         self.resize(860, 520)
 
@@ -154,7 +166,8 @@ class CreditsRefreshDialog(QDialog):
     def reload(self) -> None:
         self.status.setText(tr("Comparing…"))
         self.apply_button.setEnabled(False)
-        self.engine.execute("graphics.credits.diff", self._params(), on_reply=lambda r, _b: self._show(r), on_error=self._failed)
+        cid = "graphics.credits.writeBack" if self.write_back else "graphics.credits.diff"
+        self.engine.execute(cid, self._params(), on_reply=lambda r, _b: self._show(r), on_error=self._failed)
 
     def _failed(self, message: str) -> None:
         self.reply = None
@@ -179,11 +192,11 @@ class CreditsRefreshDialog(QDialog):
         src = result.get("source") or ""
         name = PurePath(str(src)).name or str(src)
         self.heading.setToolTip(str(src))
-        self.heading.setText(
-            (tr("{n} changes in {file} since the credits were placed. Untick what you do not want.") if changes else tr("The spreadsheet {file} has not changed since the credits were placed."))
-            .replace("{n}", str(len(changes)))
-            .replace("{file}", name)
-        )
+        if self.write_back:
+            heading = tr("Your edits on the pages would change {n} rows of the credits' table. Untick what you do not want.") if changes else tr("None of your edits on the pages can be written back to the credits' table.")
+        else:
+            heading = tr("{n} changes in {file} since the credits were placed. Untick what you do not want.") if changes else tr("The spreadsheet {file} has not changed since the credits were placed.")
+        self.heading.setText(heading.replace("{n}", str(len(changes))).replace("{file}", name))
         self.changes.setRowCount(len(changes))
         for row, c in enumerate(changes):
             box = QCheckBox(self.changes)
@@ -192,7 +205,7 @@ class CreditsRefreshDialog(QDialog):
             box.setProperty("changeId", c.get("id"))
             holder = QWidget(self.changes)
             hl = QHBoxLayout(holder)
-            hl.setContentsMargins(6, 0, 6, 0)
+            hl.setContentsMargins(scale.px(6), 0, scale.px(6), 0)
             hl.addWidget(box)
             self.changes.setCellWidget(row, 0, holder)
             kind = c.get("kind")
@@ -205,7 +218,11 @@ class CreditsRefreshDialog(QDialog):
             item.setToolTip(text)
             self.changes.setItem(row, 3, item)
         self.changes.resizeRowsToContents()
-        if manual:
+        unresolved = result.get("unresolved") or []
+        if self.write_back:
+            names = ", ".join(str(m.get("text") or m.get("layer") or "") for m in unresolved[:5])
+            self.manual.setText(tr("These edited layers stay on the pages only, because their text is not one cell of the sheet: {names}").replace("{names}", names) if unresolved else "")
+        elif manual:
             lost = [m for m in manual if not m.get("survivesAll")]
             text = tr("{n} layers were edited by hand on the pages.").replace("{n}", str(len(manual)))
             if lost:
@@ -217,7 +234,7 @@ class CreditsRefreshDialog(QDialog):
             self.manual.setText("")
             self.keep_manual.hide()
         self.status.setText("")
-        self.apply_button.setEnabled(True)
+        self.apply_button.setEnabled(bool(changes) or not self.write_back)
 
     def accepted_ids(self) -> list[int]:
         ids = []
@@ -247,14 +264,24 @@ class CreditsRefreshDialog(QDialog):
         """Replace the pages with the accepted changes (one undo step)."""
         if self.reply is None:
             return
-        params = {**self._params(), "accept": self.accepted_ids(), "keepManual": self.keep_manual.isChecked()}
+        if self.write_back:
+            params = {**self._params(), "accept": self.accepted_ids(), "toSource": self.to_source.isChecked()}
+        else:
+            params = {**self._params(), "accept": self.accepted_ids(), "keepManual": self.keep_manual.isChecked()}
         self.apply_button.setEnabled(False)
-        self.status.setText(tr("Refreshing…"))
+        self.status.setText(tr("Writing back…") if self.write_back else tr("Refreshing…"))
 
         def done(result: Any, _b: bytes | None) -> None:
             kept = result.get("keptEdits", 0) if isinstance(result, dict) else 0
             n = result.get("accepted", 0) if isinstance(result, dict) else 0
-            self.status.setText(tr("Refreshed: {n} changes applied, {kept} hand edits kept.").replace("{n}", str(n)).replace("{kept}", str(kept)))
+            if self.write_back:
+                file = result.get("file") if isinstance(result, dict) else None
+                text = tr("Written back: {n} rows changed.").replace("{n}", str(n))
+                if file:
+                    text += " " + tr("Saved to {file}.").replace("{file}", PurePath(str(file)).name)
+                self.status.setText(text)
+            else:
+                self.status.setText(tr("Refreshed: {n} changes applied, {kept} hand edits kept.").replace("{n}", str(n)).replace("{kept}", str(kept)))
             self.refreshed.emit(result)
             # the new pages are selected by the engine: compare again so the list shows what is left
             first = ((result or {}).get("clips") or [{}])[0] if isinstance(result, dict) else {}
@@ -265,4 +292,5 @@ class CreditsRefreshDialog(QDialog):
             self.apply_button.setEnabled(True)
             self.status.setText(message)
 
-        self.engine.execute("graphics.credits.refresh", params, on_reply=done, on_error=failed)
+        cid = "graphics.credits.writeBack" if self.write_back else "graphics.credits.refresh"
+        self.engine.execute(cid, params, on_reply=done, on_error=failed)

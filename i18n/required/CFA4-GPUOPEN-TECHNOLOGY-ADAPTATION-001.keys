@@ -1,0 +1,23 @@
+# Required interface strings of CFA4-GPUOPEN-TECHNOLOGY-ADAPTATION-001 §21.9 U1 (capability report).
+# One American-English source string per line. Every key listed here must have an entry in ALL 32 full
+# catalogs (i18n/<code>.tsv). Checked by python/tests/test_i18n_complete.py.
+Compatibility Report…
+Save Compatibility Report
+The report could not be saved: {error}
+Dedicated
+Integrated
+Display connected
+Video memory
+Compute capability
+Support level
+T0: detected only
+T1: a driver starts on this device
+Driver version
+Shader precision
+Hardware encoding
+Backends
+JSON files (*.json)
+GPU type
+needs an NVIDIA GPU on the proprietary driver
+needs another vendor's GPU
+needs a GPU with a VA-API driver

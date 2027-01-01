@@ -22,7 +22,7 @@ the control channel and MCP agents can do the same.
 
 | Command | What it does |
 |---|---|
-| `transcript.generate` | Transcribe media items (`items`, else the Project selection, else the media of the sequence's audio clips). Params: `model` (default `whisper-base`), `language` (`auto` = detect), `diarize`, `maxSpeakers`, `vadFilter` (`off` by default; `energy` or `silero`: only the stretches a speech detector calls voice go to the recogniser, which is faster and stops Whisper inventing text in silence and room noise; the words keep their place in media time, speakers are labelled once on the whole audio, and `silero` needs the speech model of Remove Silence, with an error and no fall back to `energy` when it is missing). One undo step. |
+| `transcript.generate` | Transcribe media items (`items`, else the Project selection, else the media of the sequence's audio clips). Params: `model` (default `whisper-base`), `language` (`auto` = detect), `diarize`, `maxSpeakers`, `vadFilter` (`off` by default; `energy` or `silero`: only the stretches a speech detector calls voice go to the recogniser, which is faster and stops Whisper inventing text in silence and room noise; the words keep their place in media time, speakers are labelled once on the whole audio, and `silero` needs the speech model of Remove Silence, with an error and no fall back to `energy` when it is missing; with `CFA4_SPEECH_WORKER` set the model runs in the speech worker process (AI-MOVE 3b), the same goes for `audio.detectSpeech` with `detector: "silero"`). One undo step. |
 | `transcript.set` | Store a transcript you bring (JSON: `language`, `speakers`, `words` with `text`/`start`/`end`/`speaker`); it is sorted and made well formed. |
 | `transcript.delete` | Remove transcripts. |
 | `transcript.inspect` | The sequence transcript: words (index, text, sequence times, speaker, clip), paragraphs, speakers, the word at the playhead. |
@@ -37,26 +37,27 @@ the control channel and MCP agents can do the same.
 
 ## Speech recognition
 
-Recognition goes through the `Transcriber` trait (`crates/speech`). The built-in recogniser is
-OpenAI's Whisper, run in pure Rust on [candle](https://github.com/huggingface/candle) on the CPU,
-with timestamp decoding, language detection and word times from cross-attention alignment (see the
-`cfa4_speech::whisper` module docs). The alignment makes words contiguous (each word ends where
+Recognition goes through the `Transcriber` trait (`crates/speech`). The editor has no model
+inference of its own (AI-MOVE phase 4, `CFA4-AI-MODULES-ATHELYEZES-001`): the recogniser, OpenAI's
+Whisper with timestamp decoding, language detection and word times from cross-attention
+alignment, runs in the speech worker process built from the CFA4-AI_modules repository
+(`CFA4_SPEECH_WORKER`; client: `crates/ai-workers`, protocol v3 of `cfa4-sdk`). Without the worker
+`transcript.generate` is disabled and says so; `transcript.set` imports a transcript instead.
+The alignment makes words contiguous (each word ends where
 the next starts) and places a start that follows a pause late, so the word bounds are then measured
 against the audio (`cfa4_speech::vad`): a pause of 0.2 s or more inside a word's span ends
 the word and starts the next one after the pause, and silence at the edges is trimmed. That is
 what `transcript.removePauses` and the extract / lift cuts see. Speakers are labelled by
 clustering per-chunk MFCC statistics (`cfa4_speech::diarize`); no model is involved.
 
-Both are **optional features**, off by default and never built for the web:
+Model downloads are an **optional feature**, off by default and never built for the web:
 
-- `whisper` (on `cfa4-speech`, `cfa4-engine`, and the `cfa4` / `cfa4-cli`
-  apps, where it also enables downloads): candle inference.
 - `speech-download` (on the engine): model downloads. The engine has no network code: it starts
   the `cfa4-fetch` program (`apps/cfa4-fetch`, found next to the running program or through
   `CFA4_FETCH`), which confines itself with the `fetch` profile of `cfa4-sandbox` (writes only the
   model directory, connects out only to port 443 or the configured HTTPS proxy, starts no
   programs) and downloads over HTTPS with rustls and the operating system's certificate verifier
-  ([CFA4-SECURITY-001](plans/CFA4-SECURITY-001.md) D5). Build it with `cargo build -p cfa4-fetch`
+  ([CFA4-SECURITY-001](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/CFA4-SECURITY-001.md) D5). Build it with `cargo build -p cfa4-fetch`
   next to `cfa4-cli`; without the kernel protections it refuses to download (plan D4).
 
 Without `whisper`, and with no recogniser installed, `transcript.generate` and Transcribe Sequence
@@ -84,10 +85,9 @@ revision of OpenAI's Hugging Face repositories and checked against its SHA-256:
 ### Testing
 
 Unit and engine tests use a fake `Transcriber` (`FixedTranscriber`), so CI needs no model. The
-end-to-end test `crates/speech/tests/whisper_model.rs` (feature `whisper`) runs only when weights are
-in `target/models/<id>/` (or `$CFA4_MODELS_DIR`) and speech samples (mono 16 kHz f32 with a
-reference `.txt`) are in `target/fixtures/speech/`; it reports the word error rate and otherwise
-prints SKIPPED. Measured on 2026-10-01: `whisper-tiny`, English, 12.2 % WER over 797 words of
+end-to-end test against the real model lives with the worker in CFA4-AI_modules (it moved with the
+inference, AI-MOVE phase 4); the editor's `crates/ai-workers` tests cover the protocol with a fake
+worker. The figure below was measured on the in-process engine before the move. Measured on 2026-10-01: `whisper-tiny`, English, 12.2 % WER over 797 words of
 the local speech samples (LibriSpeech read speech and dialogue clips) (about 9.5 minutes for the run in a release build on an
 Apple-silicon laptop CPU).
 

@@ -34,6 +34,8 @@ from PySide6.QtWidgets import (
 )
 
 from ..i18n import N_, fmt, tr
+from .scene3d_validate import Scene3dValidateDialog
+from .scene3d_view import Scene3dViewDialog
 
 ID_ROLE = int(Qt.ItemDataRole.UserRole)
 TICKS_PER_SECOND = 254_016_000_000
@@ -74,6 +76,8 @@ class Scene3dPanel(QDialog):
         self._status: dict[int, str] = {}
         self._clips: list[dict[str, Any]] = []
         self.export_dialog: Scene3dExportDialog | None = None
+        self.validate_dialog: Scene3dValidateDialog | None = None
+        self.view_dialog: Scene3dViewDialog | None = None
 
         root = QVBoxLayout(self)
         self.hint = QLabel(tr("This project has no 3D assets. Import a glTF, GLB, OBJ or STL file."))
@@ -157,6 +161,12 @@ class Scene3dPanel(QDialog):
         self.check_button = QPushButton(tr("Check Files"))
         self.check_button.setObjectName("scene3d.check")
         self.check_button.clicked.connect(lambda _c=False: self.run_check())
+        self.validate_button = QPushButton(tr("Validate…"))
+        self.validate_button.setObjectName("scene3d.validate")
+        self.validate_button.clicked.connect(lambda _c=False: self.open_validate())
+        self.view_button = QPushButton(tr("3D View…"))
+        self.view_button.setObjectName("scene3d.viewButton")
+        self.view_button.clicked.connect(lambda _c=False: self.open_view())
         self.relink_button = QPushButton(tr("Relink…"))
         self.relink_button.setObjectName("scene3d.relink")
         self.relink_button.clicked.connect(lambda _c=False: self.choose_relink())
@@ -169,7 +179,7 @@ class Scene3dPanel(QDialog):
         close = QPushButton(tr("Close"))
         close.setObjectName("scene3d.close")
         close.clicked.connect(self.close)
-        for b in (self.import_button, self.check_button, self.relink_button, self.export_button, self.remove_button):
+        for b in (self.import_button, self.check_button, self.validate_button, self.view_button, self.relink_button, self.export_button, self.remove_button):
             buttons.addWidget(b)
         buttons.addStretch(1)
         buttons.addWidget(close)
@@ -263,7 +273,7 @@ class Scene3dPanel(QDialog):
 
     def _sync_buttons(self) -> None:
         has = self.current_asset() is not None
-        for b in (self.check_button, self.relink_button, self.export_button, self.remove_button, self.route):
+        for b in (self.check_button, self.validate_button, self.relink_button, self.export_button, self.remove_button, self.route):
             b.setEnabled(has)
         for w in (self.clip_add_button, self.clip_camera, self.clip_animation, self.clip_duration, self.clip_loop):
             w.setEnabled(has)
@@ -368,7 +378,12 @@ class Scene3dPanel(QDialog):
             self.run_import(path)
 
     def run_import(self, path: str) -> None:
-        self._command("scene3d.import", {"path": path}, tr("The 3D asset was imported."))
+        def done(result: Any, _blob: bytes | None) -> None:
+            existing = isinstance(result, dict) and result.get("existing") is True
+            self.status.setText(tr("This file is already in the project.") if existing else tr("The 3D asset was imported."))
+            self.refresh()
+
+        self.engine.execute("scene3d.import", {"path": path}, on_reply=done, on_error=self._failed)
 
     def _route_chosen(self, _index: int = 0) -> None:
         cid = self.current_id()
@@ -383,9 +398,10 @@ class Scene3dPanel(QDialog):
                 if rid is not None:
                     self._status[rid] = str(r.get("status", ""))
             bad = [s for s in self._status.values() if s != "ok"]
-            self.status.setText(
-                tr("All files are as imported.") if not bad else tr("Some files changed or are missing.")
-            )
+            text = tr("All files are as imported.") if not bad else tr("Some files changed or are missing.")
+            if isinstance(result, dict) and result.get("danglingNodes"):
+                text += " " + tr("Some scene objects refer to a removed asset.")
+            self.status.setText(text)
             self._fill(self._assets)
 
         self.engine.execute("scene3d.check", {}, on_reply=got, on_error=self._failed)
@@ -413,6 +429,25 @@ class Scene3dPanel(QDialog):
             self.status.setText(message)
 
         self.engine.execute("scene3d.relink", params, on_reply=ok, on_error=failed)
+
+    def open_view(self) -> None:
+        dlg = self.view_dialog
+        if dlg is None:
+            dlg = self.view_dialog = Scene3dViewDialog(self.win, self)
+        dlg.show()
+        dlg.raise_()
+        dlg.activateWindow()
+        dlg.reload()
+
+    def open_validate(self) -> Scene3dValidateDialog | None:
+        cid = self.current_id()
+        if cid is None:
+            return None
+        dlg = Scene3dValidateDialog(self.engine, cid, self)
+        dlg.show()
+        dlg.run()
+        self.validate_dialog = dlg
+        return dlg
 
     def open_export(self) -> Scene3dExportDialog | None:
         cid = self.current_id()

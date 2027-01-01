@@ -346,6 +346,9 @@ pub fn settings_from_params(s: &Session, p: &Value, cmd: &str) -> Result<(Option
     if let Some(v) = bool_p(p, "burnCaptions") {
         settings.burn_captions = v;
     }
+    if let Some(v) = bool_p(p, "dither") {
+        settings.dither = v;
+    }
     if let Some(v) = bool_p(p, "dashManifest") {
         settings.dash_manifest = v;
     }
@@ -448,8 +451,20 @@ pub fn settings_from_params(s: &Session, p: &Value, cmd: &str) -> Result<(Option
             _ => return Err(bad(cmd, "dvdPulldown: off | soft")),
         };
     }
+    if let Some(v) = p.get("dvdRegionMask") {
+        let m = v.as_u64().filter(|m| *m <= 254).ok_or_else(|| bad(cmd, "dvdRegionMask: an integer 0..254 (bit n-1 set prohibits region n)"))?;
+        settings.dvd_region_mask = m as u8;
+    }
     if let Some(v) = p.get("dvdMenu") {
         settings.dvd_menu = if v.is_null() { None } else { Some(serde_json::from_value(v.clone()).map_err(|e| bad(cmd, format!("dvdMenu: {e}")))?) };
+    }
+    if let Some(v) = p.get("dvdTitles") {
+        let ids: Option<Vec<u64>> = v.as_array().and_then(|a| a.iter().map(Value::as_u64).collect());
+        let ids = ids.ok_or_else(|| bad(cmd, "dvdTitles: an array of sequence ids"))?;
+        if let Some(id) = ids.iter().find(|id| s.project.sequence(ItemId(**id)).is_none()) {
+            return Err(bad(cmd, format!("dvdTitles: no sequence {id}")));
+        }
+        settings.dvd_titles = ids;
     }
     if let Some(v) = bool_p(p, "dvdSubtitles") {
         settings.dvd_subtitles = v;
@@ -460,6 +475,16 @@ pub fn settings_from_params(s: &Session, p: &Value, cmd: &str) -> Result<(Option
             return Err(bad(cmd, "dvdSubtitleLanguage: two lowercase letters (ISO 639-1), for example en"));
         }
         settings.dvd_subtitle_language = v.to_string();
+    }
+    if let Some(v) = bool_p(p, "bdSubtitles") {
+        settings.bd_subtitles = v;
+    }
+    if let Some(v) = str_p(p, "bdSubtitleLanguage") {
+        let v = v.trim();
+        if !v.is_empty() && !(v.len() == 3 && v.bytes().all(|b| b.is_ascii_lowercase())) {
+            return Err(bad(cmd, "bdSubtitleLanguage: three lowercase letters (ISO 639-2), for example eng"));
+        }
+        settings.bd_subtitle_language = v.to_string();
     }
     // Password-encrypted export: the password comes from a file the user names (one line, the
     // trailing newline is dropped), never inline, so it is not in command logs or automation state.
@@ -527,6 +552,11 @@ pub fn settings_from_params(s: &Session, p: &Value, cmd: &str) -> Result<(Option
         let tag = cfa4_export::dcp_subtitle_language(&probe)
             .ok_or_else(|| bad(cmd, "dcpSubtitleLanguage: an RFC 5646 tag such as en-US or hu-HU (empty = the package language)"))?;
         settings.dcp_subtitle_language = tag.to_string();
+    }
+    if let Some(v) = p.get("dcpExtraSubtitleLanguages") {
+        let list: Option<Vec<String>> = v.as_array().and_then(|a| a.iter().map(|t| t.as_str().map(|t| t.trim().to_string())).collect());
+        settings.dcp_extra_subtitle_languages =
+            list.ok_or_else(|| bad(cmd, "dcpExtraSubtitleLanguages: a list of RFC 5646 tags such as [\"en-US\", \"de\"]"))?;
     }
     if let Some(v) = str_p(p, "dcpSubtitleFont") {
         settings.dcp_subtitle_font = v.trim().to_string();
@@ -816,8 +846,15 @@ pub fn spawn_export(s: &mut Session, project: Arc<Project>, seq: ItemId, mut set
         s.stepped.push(crate::SteppedJob { job: id, exporter, provider, progress: prog, result: res });
         return Ok(id);
     }
+    // KDN-15 (c), D-18: the user's command for the finished file (off unless the GUI turned it on)
+    let post = crate::post_export::command_for(s).map(|c| (c, s.project.item(seq).map(|i| i.name.clone()).unwrap_or_default(), settings.path.clone()));
     let run = move || {
         let r = cfa4_export::export(&project, seq, &settings, &provider, &prog).map_err(|e| e.to_string());
+        if r.is_ok()
+            && let Some((c, name, out)) = &post
+        {
+            crate::post_export::run_logged(c, out, name);
+        }
         *offline.lock().unwrap_or_else(|x| x.into_inner()) = provider.offline_used();
         if let Err(e) = &r {
             *prog.error.lock().unwrap_or_else(|x| x.into_inner()) = Some(e.clone());
@@ -889,6 +926,7 @@ pub fn export_media(s: &mut Session, p: &Value) -> Result<Value> {
         }
         out["result"] = v["result"].clone();
         out["offlineMedia"] = offline_media_json(s, id);
+        crate::post_export::report(s);
     }
     Ok(out)
 }
@@ -942,6 +980,10 @@ pub struct QueueItem {
     /// The project items the finished file became (empty until then, or when it was not imported).
     #[serde(skip)]
     pub imported: Vec<u64>,
+    /// The production shot the output belongs to (`shotRef`, set by `export.batchShots` from the
+    /// marker; PS-2).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub shot_ref: Option<String>,
     /// `dcpEngine: "dcpomatic"` (plan CFA4-DCPOMATIC-001 phase 4): DCP-o-matic makes the DCP from
     /// an intermediate master of the sequence ([`crate::dcpomatic_export`]).
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -1021,9 +1063,10 @@ pub(crate) fn job_json(s: &Session, j: &crate::Job) -> Value {
     if s.export_offline.contains_key(&j.id) {
         v["offlineMedia"] = offline_media_json(s, j.id);
     }
-    // the Qt6 job rows: `pausable` shows the pause button, `paused` its state (`render.pause`)
+    // the Qt6 job rows: `pausable` is told for every job (`false` = written in one piece, the client
+    // shows a disabled Pause with the reason, N-4), `paused` is its state (`render.pause`)
+    v["pausable"] = json!(s.export_pausable.contains(&j.id));
     if s.export_pausable.contains(&j.id) {
-        v["pausable"] = json!(true);
         v["paused"] = json!(crate::render_job::state_of(j) == cfa4_tasks::RenderState::Paused);
     }
     v
@@ -1064,6 +1107,7 @@ fn item_json(s: &Session, it: &QueueItem) -> Value {
         "imported": it.imported,
         "dcpEngine": if it.dcpomatic.is_some() { "dcpomatic" } else if it.settings.format == Format::Dcp { "cfa4" } else { "" },
         "dcpomatic": it.dcpomatic,
+        "shotRef": it.shot_ref,
     })
 }
 
@@ -1140,7 +1184,10 @@ fn advance_queue(s: &mut Session, wait: bool) {
                 }
             };
             if let Some(task) = it.task.take() {
-                s.tasks.end(&task, outcome);
+                match (outcome, &it.error) {
+                    (Outcome::Failed, Some(e)) => s.tasks.fail(&task, e),
+                    _ => s.tasks.end(&task, outcome),
+                }
             }
             finished_any = true;
         }
@@ -1155,6 +1202,8 @@ fn advance_queue(s: &mut Session, wait: bool) {
         for id in checked {
             crate::qc::after_export(s, id, wait);
         }
+        // KDN-15 (c): the toasts of post-export commands that finished
+        crate::post_export::report(s);
         // postflight of finished DCP packages (`dcpValidate`, DCP-13)
         for id in dcp_checked {
             crate::dcp_export::after_export(s, id, wait);
@@ -1217,7 +1266,7 @@ fn advance_queue(s: &mut Session, wait: bool) {
                 x.error = Some(e.to_string());
                 x.task = None;
                 if let Some(task) = task {
-                    s.tasks.end(&task, Outcome::Failed);
+                    s.tasks.fail(&task, &e.to_string());
                 }
             }
         }
@@ -1321,6 +1370,7 @@ pub(crate) fn queue_add(s: &mut Session, p: &Value) -> Result<Value> {
         None | Some(Value::Null) => false,
         Some(v) => v.as_bool().ok_or_else(|| bad(cmd, "`import` must be a boolean"))?,
     };
+    let shot_ref = crate::shots::shot_ref_param(p, cmd)?.flatten();
     let mut dcp_preflight = Vec::new();
     for (seq, st) in &items {
         if st.format == Format::Dcp && dcpomatic.is_none() {
@@ -1349,6 +1399,7 @@ pub(crate) fn queue_add(s: &mut Session, p: &Value) -> Result<Value> {
             project: project.clone(),
             task: None,
             waiting_for: Vec::new(),
+            shot_ref: shot_ref.clone(),
             import_when_done,
             imported: Vec::new(),
             dcpomatic: dcpomatic.clone(),
@@ -1639,8 +1690,12 @@ fn preset_json(s: &Session, pr: &ExportPreset, full: bool) -> Value {
         "mpeg2Container": pr.settings.mpeg2_container,
         "dvdPulldown": pr.settings.dvd_pulldown,
         "dvdMenu": pr.settings.dvd_menu,
+        "dvdTitles": pr.settings.dvd_titles,
+        "dvdRegionMask": pr.settings.dvd_region_mask,
         "dvdSubtitles": pr.settings.dvd_subtitles,
         "dvdSubtitleLanguage": pr.settings.dvd_subtitle_language,
+        "bdSubtitles": pr.settings.bd_subtitles,
+        "bdSubtitleLanguage": pr.settings.bd_subtitle_language,
         "dcpResolution": pr.settings.dcp_resolution,
         "dcpAspect": pr.settings.dcp_aspect,
         "dcpStereo": pr.settings.dcp_stereo,
@@ -1892,7 +1947,7 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
         spec(
             "export.queue.add",
             "Send to Export Queue",
-            r#"{…settings params,"path":str|dir?,"sequences":[id]?,"ranges":[range]?,"qc":str|bool?,"dcpValidate":str|bool?,"dcpEngine":"cfa4|dcpomatic"=cfa4,"dcpomatic":{"standard":"smpte|interop"=smpte,"encrypt":bool=false,"audioChannels":u32?,"videoBitRateMbps":u32?}?,"import":bool=false (put the finished file into the Project panel),"start":bool?,"wait":bool?}"#,
+            r#"{…settings params,"path":str|dir?,"sequences":[id]?,"ranges":[range]?,"qc":str|bool?,"dcpValidate":str|bool?,"dcpEngine":"cfa4|dcpomatic"=cfa4,"dcpomatic":{"standard":"smpte|interop"=smpte,"encrypt":bool=false,"audioChannels":u32?,"videoBitRateMbps":u32?}?,"import":bool=false (put the finished file into the Project panel),"shotRef":uuid?,"start":bool?,"wait":bool?}"#,
             has_seq,
             queue_add,
             true,

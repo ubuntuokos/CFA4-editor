@@ -1,0 +1,19 @@
+# Required interface strings of the CFA4-TECH-INTEL-TSNC-001 project (R13, P9b). One American-English source string per line;
+# every key must have an entry in ALL 32 full catalogs (i18n/<code>.tsv). Checked by python/tests/test_i18n_complete.py.
+Blocked: not permitted
+Blocked: worker missing
+Compress
+Compression job {job} started
+GPU features, comma separated
+Manifest file
+Missing GPU features: {features}
+Not valid: {count} problems
+Other
+Scratch directory
+Source files, comma separated
+Store directory
+Supported
+Supported with limitations
+Template manifest
+Texture Compression…
+Valid: {files} files checked

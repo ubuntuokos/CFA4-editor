@@ -35,6 +35,7 @@ from .caption_properties import CaptionProperties
 from .essential_graphics import EssentialGraphicsPanel, SectionHeader
 from .timeline import LABEL_COLORS
 from ..design import content
+from ..design import scale
 
 SEND_DELAY_MS = 30  # scrub values are coalesced this long
 GESTURE_GAP_MS = 600  # values further apart than this are separate undo steps
@@ -88,12 +89,14 @@ class PropRow:
         box = QWidget(parent)
         h = QHBoxLayout(box)
         h.setContentsMargins(0, 0, 0, 0)
-        h.setSpacing(10)
+        h.setSpacing(scale.px(10))
         self.spins: list[HotSpin] = []
         for i, axis in enumerate(("X", "Y") if kind == "point" else ("",)):
             spin = HotSpin(box, lo, hi, decimals, speed, f" {axis}" if axis else suffix)
             spin.setObjectName(f"{name}.{axis.lower()}" if axis else name)
             spin.edited.connect(lambda v, begin, i=i: self._edited(i, v, begin))
+            spin.cancelled.connect(panel.cancel_gesture)
+            spin.setAccessibleName(f"{tr(label)} {axis}".strip())
             self.spins.append(spin)
             h.addWidget(spin)
         h.addStretch(1)
@@ -121,7 +124,7 @@ class PropRow:
         if tip:
             b.setToolTip(tr(tip))
         b.setAutoRaise(True)
-        b.setFixedSize(16, 22)
+        b.setFixedSize(scale.px(16), scale.px(22))
         b.setStyleSheet("QToolButton { border: none; padding: 0; }")
         b.clicked.connect(slot)
         return b
@@ -141,6 +144,9 @@ class PropRow:
         for i, (spin, x) in enumerate(zip(self.spins, values, strict=False)):
             fallback = auto[i] if i < len(auto) and isinstance(auto[i], (int, float)) else 0.0
             spin.set_value(x if isinstance(x, (int, float)) else fallback)
+            default = (self.info or {}).get("default")
+            spin.set_default(default[i] if isinstance(default, list) and i < len(default) else default)
+            spin.set_animated(bool((self.info or {}).get("animated")))
         if self.add is None:
             return
         keys = [k for k in (self.info or {}).get("keyframes") or [] if isinstance(k, dict)]
@@ -186,7 +192,7 @@ class PropRow:
         if self.kind == "point":
             out = [s.value() for s in self.spins]
             out[i] = value
-        self.panel.set_param(clip, self.effect, self.param, out)
+        self.panel.set_param(clip, self.effect, self.param, out, self.spins[i].merge)
 
 
 class PropertiesPanel(QWidget):
@@ -231,12 +237,12 @@ class PropertiesPanel(QWidget):
 
         self.body = QWidget(self)
         self.lay = QVBoxLayout(self.body)
-        self.lay.setContentsMargins(14, 8, 14, 12)
+        self.lay.setContentsMargins(scale.px(14), scale.px(8), scale.px(14), scale.px(12))
         self.lay.setSpacing(0)
         head = QHBoxLayout()
-        head.setSpacing(8)
+        head.setSpacing(scale.px(8))
         self.swatch = QLabel(self.body)
-        self.swatch.setFixedSize(12, 12)
+        self.swatch.setFixedSize(scale.px(12), scale.px(12))
         self.title = QLabel(self.body)
         self.title.setObjectName("properties.name")
         font = self.title.font()
@@ -258,14 +264,14 @@ class PropertiesPanel(QWidget):
             reset.setText("↺")
             reset.setToolTip(tr("Reset Effect"))
             reset.setAutoRaise(True)
-            reset.setFixedSize(20, 20)
+            reset.setFixedSize(scale.px(20), scale.px(20))
             reset.clicked.connect(lambda _c=False, e=reset_effect, a=kind == "audio": self._reset(e, a))
             header.extra = reset
             rows = QWidget(self.body)
             grid = QGridLayout(rows)
             grid.setContentsMargins(0, 0, 0, 0)
-            grid.setHorizontalSpacing(6)
-            grid.setVerticalSpacing(4)
+            grid.setHorizontalSpacing(scale.px(6))
+            grid.setVerticalSpacing(scale.px(4))
             grid.setColumnStretch(1, 1)
             for i, spec in enumerate(specs):
                 row = PropRow(self, grid, i, spec)
@@ -278,22 +284,22 @@ class PropertiesPanel(QWidget):
         self.lay.addSpacing(12)
         self.speed = QPushButton(self.body)
         self.speed.setObjectName("properties.speed")
-        self.speed.setFixedSize(118, 26)
+        self.speed.setFixedSize(scale.px(118), scale.px(26))
         self.speed.clicked.connect(lambda: self.invoke.emit("clip.speedDuration"))
         self.lay.addWidget(self.speed)
         self.lay.addStretch(1)
-        self.scroll = QScrollArea(self)
-        self.scroll.setWidgetResizable(True)
-        self.scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
-        self.scroll.setFrameShape(QFrame.Shape.NoFrame)
-        self.scroll.setWidget(self.body)
-        self.scroll.hide()
+        self.scroll_area = QScrollArea(self)
+        self.scroll_area.setWidgetResizable(True)
+        self.scroll_area.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+        self.scroll_area.setFrameShape(QFrame.Shape.NoFrame)
+        self.scroll_area.setWidget(self.body)
+        self.scroll_area.hide()
         layout = QVBoxLayout(self)
         layout.setContentsMargins(0, 0, 0, 0)
         layout.addWidget(self.empty, 1)
         layout.addWidget(self.graphic, 1)
         layout.addWidget(self.caption, 1)
-        layout.addWidget(self.scroll, 1)
+        layout.addWidget(self.scroll_area, 1)
 
     def attach_settings(self, settings: QSettings) -> None:
         self.settings = settings
@@ -306,7 +312,7 @@ class PropertiesPanel(QWidget):
 
     def resizeEvent(self, e: Any) -> None:
         super().resizeEvent(e)
-        w = max(90, min(LABEL_W, int(self.scroll.viewport().width() * 0.38)))
+        w = max(90, min(LABEL_W, int(self.scroll_area.viewport().width() * 0.38)))
         for label in self._labels:
             label.setFixedWidth(w)
 
@@ -359,7 +365,7 @@ class PropertiesPanel(QWidget):
             self.set_sequence({**(self.sequence or {}), "captionSelection": []})
             return
         self.flush()
-        for w in (self.empty, self.graphic, self.scroll):
+        for w in (self.empty, self.graphic, self.scroll_area):
             w.hide()
         self.caption.set_caption(*found)
         self.caption.show()
@@ -430,7 +436,7 @@ class PropertiesPanel(QWidget):
         self.caption.hide()
         self.empty.setVisible(not has)
         self.graphic.setVisible(has and graphic is not None)
-        self.scroll.setVisible(has and graphic is None)
+        self.scroll_area.setVisible(has and graphic is None)
         if graphic is not None:
             self.graphic.set_state(graphic)
         self.clip = clip if clip is not None and clip.get("clip") is not None else None
@@ -482,15 +488,22 @@ class PropertiesPanel(QWidget):
             return int(monitor.playhead)
         return None
 
-    def set_param(self, clip: dict[str, Any], effect: str, param: str, value: Any) -> None:
+    def set_param(self, clip: dict[str, Any], effect: str, param: str, value: Any, merge: str | bool = True) -> None:
         self.ensure_effect(clip, effect)
         self._pending[(int(clip["clip"]), effect, param, self.playing_at())] = value
+        self._merge = merge
         self._send_timer.start()
 
     def new_gesture(self) -> None:
         """The next value starts its own undo step, however soon it follows the last one."""
         self.flush()
         self._new_gesture = True
+
+    def cancel_gesture(self, key: str) -> None:
+        """Esc during a drag: the unsent values are dropped and the sent ones taken back."""
+        self._send_timer.stop()
+        self._pending.clear()
+        self.command.emit("history.cancelGesture", {"key": key})
 
     def send(self, command: str, params: dict[str, Any]) -> None:
         self.flush()
@@ -501,10 +514,13 @@ class PropertiesPanel(QWidget):
         self._send_timer.stop()
         if not self._pending:
             return
-        begin = self._new_gesture or not self._last_send.isValid() or self._last_send.elapsed() > GESTURE_GAP_MS
+        merge = getattr(self, "_merge", True)
+        idle = not self._last_send.isValid() or self._last_send.elapsed() > GESTURE_GAP_MS
+        # a drag with its own key stays one step however long the pointer rests
+        begin = self._new_gesture or (merge is True and idle)
         self._new_gesture = False
         for (clip, effect, param, at), value in self._pending.items():
-            params = {"clip": clip, "effect": effect, "param": param, "value": value, "merge": True, "begin": begin}
+            params = {"clip": clip, "effect": effect, "param": param, "value": value, "merge": merge, "begin": begin}
             if at is not None:
                 params["time"] = at
             self.command.emit("effects.setParam", params)

@@ -446,6 +446,17 @@ gaps between its blocks at its normal speed (if a page cannot, its speed changes
 warning). The result is exact to the frame. The fitting is stored in the credits document
 (`fit`), so *Refresh Credits from Spreadsheet* keeps it; *Remove Fitting* undoes it.
 
+## Selecting the whole credits
+
+Placed credits are several clips: a page each, with the clips of its background and pictures.
+Right-click a page in the Timeline ▸ **Select Entire Credits** (`graphics.credits.select`) selects
+all of them, so they move, copy and delete together, each as one undo step. A pasted copy is
+credits of its own. An open Credits window then shows the selected credits, and so does opening it
+(*Import Credits Spreadsheet…*) while entire credits are selected: their pages, pictures and
+checks as they were last accepted (hand edits on the timeline are not in it). *Save as Credits
+File…*, *Save as Template…* and the credits tools work on them; choosing a spreadsheet shows that
+instead.
+
 ## Credits files and refreshing (linked credits)
 
 **Credits file (`.cfa4credits`).** *Save as Credits File…* in the Credits window (or
@@ -455,13 +466,24 @@ on any machine, without the spreadsheet. Open it like a spreadsheet (the Credits
 `path` of `graphics.credits.import` / `.preview`). Newer versions are refused; unknown fields
 are ignored.
 
+**Hand edits go with the file.** Saved from placed credits (`clip`, or a selected credits page),
+the file also keeps every layer you edited by hand, by its layer key, with a fingerprint of the
+layer as it was generated. Importing the file – in this project or another, on any machine – puts
+the edits back over the generated pages (only the settings you changed when the layout is the
+same, else the edited layer whole), and *Refresh Credits* keeps them as usual. An edit whose key
+no longer exists, or whose layer is of another kind, is left out (`lostEdits`). A file with hand
+edits is version 2, any other is written as version 1, so an older CFA4 still opens it; a
+CFA4 that reads only version 1 refuses version 2. At most 4096 edits; a damaged edit is an
+error, nothing is placed.
+
 | Field | Meaning |
 |---|---|
-| `format`, `version` | `"cfa4.credits"`, `1` |
+| `format`, `version` | `"cfa4.credits"`, `1` (or `2` with `edits`) |
 | `source` | `path` (absolute), `name` (tried next to the project when the path is gone), `sheet` |
 | `pictureDir` | folder of `{{Pic …}}` pictures |
 | `styling` | the styling (see above) |
 | `table` | the accepted rows of the sheet |
+| `edits` | version 2: `[{key, base, layer}]`, the layers edited by hand (`base`: fingerprint of the layer as generated) |
 
 **Linked pages.** Every placed page keeps the credits document as accepted, its pictures' clips
 and a fingerprint of every layer it made (`GraphicMeta.credits` in the project file). When the
@@ -476,6 +498,19 @@ pages in place with the ticked changes, as one undo step:
 - if the spreadsheet moved, *Locate Spreadsheet…* gives its new place.
 
 Trailing empty rows are not changes; empty rows inside the sheet are (they are gaps).
+
+**Writing edits back.** The other way, only when you ask: **Graphics and Titles ▸ Write Back Edits
+to Spreadsheet…** (or *Write Back Edits…* in the Credits window) takes the text you edited on the
+pages back into the credits' table. It lists, **row by row**, what your edits would change, with a
+tick for each; *Apply* takes the ticked rows into the credits and lays the pages out anew (one undo
+step; your other hand edits are kept). A changed line of a layer is written back when its old text
+is the whole text of exactly one cell of its block (a cell's inline styles stay); a layer whose
+lines were added or removed, or whose text is in several cells or in none, stays an edit on the
+page only, and the window names it. With *Also write the spreadsheet file*, a CSV is written over
+(with its own delimiter), and any other spreadsheet (`.ods`, `.xlsx`, `.tsv`, a Cinecred project)
+is left as it is: the rows go to a new `<name>-cfa4.csv` beside it, which the credits refresh
+from then on. The file is written only if the spreadsheet has not changed since the credits were
+placed (refresh first otherwise), so a refresh after writing back finds nothing to change.
 
 Hand edits are carried over as what you changed: a layer whose text or colour you edited keeps
 your text or colour, but moves to where the new layout puts it, unless you moved it yourself. A
@@ -495,11 +530,32 @@ with `cfa4-qt --credits [FILE]` (a spreadsheet works too; `cfa4-qt FILE` opens a
 well): the full Credits workspace, with the file, or empty when started from the menu; a template is chosen as the template and, with no spreadsheet yet, its
 sample sheet opens.
 
+**The credits app on its own (F10-C23b).** Started without a project (no `.fcproj` and no `--demo`),
+the Credits workspace is a window of its own, *CFA4 Credits*, and the editor stays hidden: no
+project is opened or made. Opening a spreadsheet or a `.cfa4credits` file, *New Spreadsheet from
+Template…*, the template manager, the page picture and the checks, and *Save as Credits File…*
+work as in the editor. The pages are laid out on a scratch sequence (1920×1080, 23.976 fps) of a
+project that is never kept. Instead of *Place at Playhead* there is **Export Video…**: the scratch
+project starts afresh, the credits go on its sequence from the start, and the editor's export
+window opens for it. The editor's credits tools (they work on its timeline) are not shown. Closing
+the window quits CFA4; the scratch project is closed without asking, with its recovery snapshot.
+With a project (`cfa4-qt PROJECT.fcproj --credits …`) the workspace opens in the editor as before.
+
+**To the editor and back (F10-C23c).** In the credits app, **Open in Editor** places the credits
+(with the hand edits a credits file carries) from the start of a new project's sequence and shows
+the editor; the Credits window closes, and the project is yours to save like any new one. In the
+editor, right-click a credits page on the timeline ▸ **Edit in CFA4 Credits…**: the credits, with
+your hand edits, are saved as a `.cfa4credits` file where you choose (it notes the spreadsheet's
+folder as the pictures' folder, so they are found from anywhere), and the credits app opens it in
+a window of its own. Its *Open in Editor* brings them back as a new project, the same document
+with the same edits; the project you came from keeps its pages, and *Refresh Credits* there
+follows the spreadsheet as always.
+
 The entry's name, generic name and comment and the two types' descriptions are translated in every
 finished CFA4 language from the shared catalogs (`i18n/*.tsv`, plain entries, as the Quick Clip
 entry's): the files in `packaging/linux/` hold the English text only, and
 `packaging/linux/l10n_entries.py` adds the `Name[xx]`, `GenericName[xx]`, `Comment[xx]` and
-`<comment xml:lang="xx">` lines when `package.sh` or the from-source Flatpak stages them
+`<comment xml:lang="xx">` lines when `package.sh` stages them
 (`python/tests/test_credits_desktop_l10n.py`).
 
 The credits module is a library inside CFA4: no program, service, network port or settings of
@@ -511,14 +567,14 @@ side by side, each with its own settings, and removing one leaves the other work
 
 The credits project's rows of the shared package-content inventory (L-16) and of the release
 gate run on installed packages (L-18); CFA4-TITLE-CREDITS-001 1.1 §18, C25d. All rows are *base*
-(in the package, L-24); the Flatpak needs no extra permission (files arrive through the portal).
+(in the package, L-24).
 
-| What | .deb / AppImage | tarball | Flatpak | Checked by |
+| What | .deb | tarball | Checked by |
 |---|---|---|---|---|
-| credits menu entry `io.github.ubuntuokos.cfa4.credits.desktop` | `usr/share/applications/` | `share/applications/` (`install.sh` writes the absolute `cfa4-qt`) | `/app/share/applications/` (both manifests) | `scripts/release/verify_cfa4_packages.py` (every format; the tarball's opens the credits types in `cfa4-qt --credits`, is not hidden, and has its icon and its `hu` and `es` names), `desktop-file-validate` in `package.sh` |
-| credits icon `io.github.ubuntuokos.cfa4.credits.svg` (C23a) | `usr/share/icons/hicolor/scalable/apps/` | `share/icons/hicolor/scalable/apps/` | `/app/share/icons/hicolor/scalable/apps/` (both manifests) | `verify_cfa4_packages.py` (every format), `scripts/ci/test_cfa4_xdg.py`, `cargo xtask assets` |
-| MIME types `application/x-cfa4-credits`, `application/x-cfa4-credits-template` (`io.github.ubuntuokos.cfa4.xml`) | `usr/share/mime/packages/` | `share/mime/packages/` | `/app/share/mime/packages/` | the same; `scripts/ci/test_cfa4_xdg.py` |
-| the credits' UI texts and engine notes in the 32 finished catalogs (`i18n/*.tsv`) | `usr/lib/cfa4/python/cfa4_qt/i18n/` | `lib/cfa4/python/cfa4_qt/i18n/` | `/app/lib/cfa4/python/cfa4_qt/i18n/` | `verify_cfa4_packages.py` (all catalogs), `python/tests/test_credits_translations.py` (100 %, C25a) |
+| credits menu entry `io.github.ubuntuokos.cfa4.credits.desktop` | `usr/share/applications/` | `share/applications/` (`install.sh` writes the absolute `cfa4-qt`) | `scripts/release/verify_cfa4_packages.py` (every format; the tarball's opens the credits types in `cfa4-qt --credits`, is not hidden, and has its icon and its `hu` and `es` names), `desktop-file-validate` in `package.sh` |
+| credits icon `io.github.ubuntuokos.cfa4.credits.svg` (C23a) | `usr/share/icons/hicolor/scalable/apps/` | `share/icons/hicolor/scalable/apps/` | `verify_cfa4_packages.py` (every format), `scripts/ci/test_cfa4_xdg.py`, `cargo xtask assets` |
+| MIME types `application/x-cfa4-credits`, `application/x-cfa4-credits-template` (`io.github.ubuntuokos.cfa4.xml`) | `usr/share/mime/packages/` | `share/mime/packages/` | the same; `scripts/ci/test_cfa4_xdg.py` |
+| the credits' UI texts and engine notes in the 32 finished catalogs (`i18n/*.tsv`) | `usr/lib/cfa4/python/cfa4_qt/i18n/` | `lib/cfa4/python/cfa4_qt/i18n/` | `verify_cfa4_packages.py` (all catalogs), `python/tests/test_credits_translations.py` (100 %, C25a) |
 
 Release gate rows (L-18), on each installed format: CFA4 Credits is in the application menu with its
 own icon and starts the empty Credits workspace; a `.cfa4credits` and a `.cfa4credtpl` opened
@@ -574,7 +630,7 @@ sequence (a title, a lower third), prepared as **cues**.
   scene (and **CFA4 Live Audio** in the separate mode). Only CFA4 drives OBS, and only on this
   computer; OBS never drives CFA4.
   Ubuntu's own `obs-studio` package has no Browser Source (the obs-browser plugin): CFA4 says
-  so; use OBS from obsproject.com's PPA or Flatpak, or add a Browser Source by hand with the
+  so; use OBS from obsproject.com's PPA, or add a Browser Source by hand with the
   live page's address.
 
 **Data source** (CFA4-UNREAL-CAPABILITY-ADAPTATION-001 §30.3): a cue made from a template graphic
@@ -589,7 +645,7 @@ The same layout and graphics renderer as the editor draws the program (pictures 
 backgrounds included; videos in credits are left out on air). The live state is the session's:
 nothing is saved in the project or undone. The full live studio (OBS Studio's capabilities in
 CFA4) and the running order (rundown) follow in their own plan,
-[CFA4-LIVE-STUDIO-001](plans/CFA4-LIVE-STUDIO-001.md).
+[CFA4-LIVE-STUDIO-001](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/CFA4-LIVE-STUDIO-001.md).
 
 | Command | Params |
 |---|---|
@@ -613,15 +669,17 @@ CFA4) and the running order (rundown) follow in their own plan,
 
 | Command | Menu | Params |
 |---|---|---|
-| `graphics.credits.import` | Graphics and Titles ▸ Import Credits Spreadsheet… | `path` (.csv/.tsv/.xlsx/.ods/.cfa4credits, or a Cinecred project folder / its `Styling.toml`, with `credits` to pick its spreadsheet) or `csv` (text), `sheet`, `pictureDir`, `styling`, `template` (its styling and fitting; `styling` wins), `time`, `track` (of each page's lowest clip: its background, else the page) → `{clips: [{clip, start, duration, behaviour, pictures, background, backgroundClips, transition}], group, end, sheet, warnings}` (`backgroundClips`: every clip of the background, several for a looped video); one undo step |
-| `graphics.credits.preview` | (query) | as above → `{pages: [{name, style, row, behaviour (scroll/card/crawl/title/opening/chapter/lowerThird), duration, seconds, layers, contentHeight, contentWidth, background, transition: {effect, duration}, blocks: [{style, head, body (the first 40 cells), bodyCount, tails, pictures, row, lastRow, spine, parallel, cardPoint ({y, anchor: middle/below/above} or null; null on a hooked spine), at (0–1: the moment of the page that shows the block), hook (`{back, from, to, dx, dy}` or null)}], spinePoints (a card's spine points, [x, y] frame pixels)}], duration, sheets, sheet, warnings, issues}` |
+| `graphics.credits.import` | Graphics and Titles ▸ Import Credits Spreadsheet… | `path` (.csv/.tsv/.xlsx/.ods/.cfa4credits, or a Cinecred project folder / its `Styling.toml`, with `credits` to pick its spreadsheet) or `csv` (text), `sheet`, `pictureDir`, `styling`, `template` (its styling and fitting; `styling` wins), `time`, `track` (of each page's lowest clip: its background, else the page) → `{clips: [{clip, start, duration, behaviour, pictures, background, backgroundClips, transition}], group, end, sheet, warnings, keptEdits, lostEdits}` (`keptEdits`/`lostEdits`: hand edits of a `.cfa4credits` put back / left out; `backgroundClips`: every clip of the background, several for a looped video); one undo step |
+| `graphics.credits.preview` | (query) | as above, or `clip` (a page of placed credits, without `path` / `csv`) → `{pages: [{name, style, row, behaviour (scroll/card/crawl/title/opening/chapter/lowerThird), duration, seconds, layers, contentHeight, contentWidth, background, transition: {effect, duration}, blocks: [{style, head, body (the first 40 cells), bodyCount, tails, pictures, row, lastRow, spine, parallel, cardPoint ({y, anchor: middle/below/above} or null; null on a hooked spine), at (0–1: the moment of the page that shows the block), hook (`{back, from, to, dx, dy}` or null)}], spinePoints (a card's spine points, [x, y] frame pixels)}], duration, sheets, sheet, warnings, issues}` |
 | `graphics.credits.thumbnail` | (query) | as preview, plus `page`, `at` (0–1, moment in the page), `width`, `guides`, `grid` → `{width, height, page, pages, time, pngBase64}`: the page's background (a picture or video as grey) and text with the roll, crawl or fades applied, pictures outlined, guides drawn (a card's spine points as diamonds) |
 | `graphics.credits.validate` | (query; shown in the Credits window) | as preview, or `clip` for placed credits → `{errors, warnings, infos, issues: [{code, severity, page?, row?, values, message}]}` |
 | `graphics.credits.music` | (query; the Fit window) | `audio`?, `clip`? → `{audio, name, start, duration, soundEnd, bpm, beat, beats, suggestions: [{id: musicLength/soundEnd/lastBar, total}], credits, natural, fit}`; changes nothing |
 | `graphics.credits.fit` | Graphics and Titles ▸ Fit Credits to Music… | `clip`?, `total` / `seconds` / `use` (a suggestion id, default `musicLength`), `audio`?, `cardsOnBeat`, `alignToAudio`, `off` → `{clips, group, end, fit, report: {natural, target, result, scrollPages}, warnings}`; one undo step |
-| `graphics.credits.save` | Credits window: *Save as Credits File…* | `to` (.cfa4credits), and `clip` (placed credits; default the selection) or `from` {import parameters} → `{path, rows}` |
+| `graphics.credits.select` | Timeline: right-click a credits page ▸ Select Entire Credits | `clip`? (a page; default the selection) → `{group, clip (the first page), pages, selection}`: every page with its backgrounds and pictures |
+| `graphics.credits.save` | Credits window: *Save as Credits File…*; timeline: right-click a credits page ▸ Edit in CFA4 Credits… | `to` (.cfa4credits), and `clip` (placed credits, with their hand edits and, unless they name one, the spreadsheet's folder as `pictureDir`; default the selection) or `from` {import parameters} → `{path, rows, edits}` |
 | `graphics.credits.diff` | (query) | `clip`?, `source`? (the spreadsheet's new place) → `{group, clip (a page of the group), source, changes: [{id, kind: added/removed/changed, oldRows, newRows (1-based), before, after}], manual: [{key, page, layer, text, survivesAll}]}` |
 | `graphics.credits.refresh` | Graphics and Titles ▸ Refresh Credits from Spreadsheet… | `clip`?, `source`?, `accept` ("all" / "none" / [ids], default all), `keepManual` (default true), `styling`? → `{clips, group, accepted, changes, keptEdits, lostEdits, warnings}`; one undo step. The pages are new clips: `group` (the first page) names the credits for the next command |
+| `graphics.credits.writeBack` | Graphics and Titles ▸ Write Back Edits to Spreadsheet… | `clip`?, `accept` ("all" / "none" / [ids]; without it only what would change), `toSource` (default false) → without `accept`: `{group, clip, source, changes, written, unresolved}`; with it: `{clips, group, end, accepted, changes, written, unresolved, file, keptEdits, warnings}` (`file`: the CSV written, or null); one undo step (the file write is not undone) |
 | `graphics.credits.styles` | (query) | `styling` → style names, inline style names, column names and a starter styling |
 | `graphics.credits.templates` | (query) | `kind`?, `genre`?, `category`? (`builtin`, `user`, `project`), `query`? → `{templates: [{id, name, description, category, source, license, path, pages, fit, kinds, genres, genreNames, graphics}]}` |
 | `graphics.credits.template.kinds` | (query) | → `{kinds: [{id, name}]}` (the ten content kinds) |

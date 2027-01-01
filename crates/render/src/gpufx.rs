@@ -79,6 +79,16 @@ pub enum FxOp {
         hi: [f32; 3],
         preserve: bool,
     },
+    /// Three-Way Color Corrector: per tonal range an encoded-RGB offset (the wheel) and a level
+    /// shift (`[r, g, b, level]`), the range edges `[shadow lo, shadow hi, highlight lo,
+    /// highlight hi]` on encoded luma, and a saturation factor.
+    ThreeWay {
+        sh: [f32; 4],
+        md: [f32; 4],
+        hi: [f32; 4],
+        range: [f32; 4],
+        sat: f32,
+    },
     LeaveColor {
         amount: f32,
         key_hue: f32,
@@ -387,6 +397,16 @@ pub enum FxOp {
         color: f32,
         seed: u32,
     },
+    /// Halation: highlights brighter than `thr` (linear light, peak channel) scatter into their
+    /// surroundings. The excess over `thr` is blurred by the box passes `rx` / `ry` (outside the
+    /// frame counts as dark); what the blur adds beyond the pixel's own excess is tinted by
+    /// `tint` (linear colour × strength) and added. No clamp, so HDR highlights survive.
+    Halation {
+        thr: f32,
+        tint: [f32; 3],
+        rx: Vec<u32>,
+        ry: Vec<u32>,
+    },
     Mirror {
         cx: f32,
         cy: f32,
@@ -488,6 +508,7 @@ pub const GPU_EFFECTS: &[&str] = &[
     "night_vision",
     "black_white",
     "color_balance",
+    "three_way_color",
     "leave_color",
     "change_to_color",
     "color_pass",
@@ -515,6 +536,7 @@ pub const GPU_EFFECTS: &[&str] = &[
     "stereo_parallax",
     "six_point_pin",
     "film_grain",
+    "halation",
     "low_light",
     "skin_smoothing",
     "halftone",
@@ -551,6 +573,42 @@ pub const GPU_EFFECTS: &[&str] = &[
     "video_limiter",
     "lumetri",
 ];
+
+/// How far the peak channel of a premultiplied pixel reaches above the threshold. `fx.wgsl`
+/// (`halation_excess`) mirrors this.
+fn halation_excess(p: &[f32], thr: f32) -> f32 {
+    let &[r, g, b, a] = p else { return 0.0 };
+    let s = r.max(g).max(b) - thr * a;
+    // NaN and negatives are no light; the cap keeps the running-sum blur finite
+    if s > 0.0 { s.min(1e4) } else { 0.0 }
+}
+
+/// [`FxOp::Halation`].
+fn halation(img: &mut Image, thr: f32, tint: [f32; 3], rx: &[u32], ry: &[u32]) {
+    let peak = tint[0].max(tint[1]).max(tint[2]);
+    if !thr.is_finite() || !tint.iter().all(|v| v.is_finite()) || peak <= 0.0 || (rx.is_empty() && ry.is_empty()) {
+        return;
+    }
+    let mut blurred = img.clone();
+    blurred.px.par_chunks_mut(4).for_each(|p| {
+        let s = halation_excess(p, thr);
+        p.fill(s);
+    });
+    crate::effects::box_blur(&mut blurred, rx, ry, false);
+    img.px.par_chunks_mut(4).zip(blurred.px.par_chunks(4)).for_each(|(p, q)| {
+        let halo = q.first().copied().unwrap_or(0.0) - halation_excess(p, thr);
+        if halo > 0.0 {
+            let cover = (halo * peak).min(1.0);
+            for (v, t) in p.iter_mut().zip(tint) {
+                *v += t * halo;
+            }
+            if let Some(a) = p.get_mut(3) {
+                // the halo also shows around the layer's edge
+                *a += cover * (1.0 - *a).max(0.0);
+            }
+        }
+    });
+}
 
 /// PCG3D (Jarzynski & Olano, "Hash Functions for GPU Rendering", JCGT 2020): three rounds of
 /// 32-bit multiply-xorshift mixing; the first lane is the hash. `fx.wgsl` (`pcg3d`) mirrors it
@@ -1047,6 +1105,13 @@ fn minifies(m: &Affine, w: usize, h: usize) -> bool {
 }
 
 impl FxOp {
+    /// A Three-Way Color Corrector with neutral controls (and any other op: false): it leaves the
+    /// image untouched, HDR values included.
+    pub fn is_identity_three_way(&self) -> bool {
+        matches!(self, FxOp::ThreeWay { sh, md, hi, sat, .. }
+            if [sh, md, hi].iter().all(|w| w.iter().all(|v| *v == 0.0)) && *sat == 1.0)
+    }
+
     /// Evaluate `e` at `cx.t` for a `w`×`h` working image. None for effects without a GPU
     /// implementation (and for disabled effects).
     pub fn eval(e: &EffectInstance, cx: &FxCtx<'_>, w: usize, h: usize) -> Option<FxOp> {
@@ -1083,6 +1148,30 @@ impl FxOp {
                     md: [g("mid_r"), g("mid_g"), g("mid_b")],
                     hi: [g("hi_r"), g("hi_g"), g("hi_b")],
                     preserve: b(e, "preserve"),
+                }
+            }
+            "three_way_color" => {
+                // a wheel: its hue as an RGB direction without the grey component, scaled by Balance
+                let wheel = |hue: &str, bal: &str, lvl: &str| {
+                    let h = f(e, hue, cx).rem_euclid(360.0) / 360.0;
+                    let c = cfa4_color::hsl_to_rgb(h, 1.0, 0.5);
+                    let m = (c[0] + c[1] + c[2]) / 3.0;
+                    let k = f(e, bal, cx).clamp(0.0, 100.0) / 100.0 * 0.5;
+                    [(c[0] - m) * k, (c[1] - m) * k, (c[2] - m) * k, f(e, lvl, cx) / 100.0 * 0.25]
+                };
+                // the edges of a range: the threshold ± half its softness, on 0..1 luma
+                let edges = |thr: &str, soft: &str| {
+                    let (t, s) = (f(e, thr, cx).clamp(0.0, 100.0) / 100.0, f(e, soft, cx).clamp(0.0, 100.0) / 100.0 * 0.5);
+                    ((t - s).clamp(0.0, 1.0), (t + s).clamp(0.0, 1.0))
+                };
+                let (s0, s1) = edges("shadow_threshold", "shadow_softness");
+                let (h0, h1) = edges("hi_threshold", "hi_softness");
+                FxOp::ThreeWay {
+                    sh: wheel("shadow_hue", "shadow_balance", "shadow_level"),
+                    md: wheel("mid_hue", "mid_balance", "mid_level"),
+                    hi: wheel("hi_hue", "hi_balance", "hi_level"),
+                    range: [s0, s1, h0, h1],
+                    sat: f(e, "saturation", cx) / 100.0,
                 }
             }
             "leave_color" => {
@@ -1375,6 +1464,20 @@ impl FxOp {
                     seed: pcg3d(user, frame, 0x6772_6169),
                 }
             }
+            "halation" => {
+                let num = |k: &str, hi: f32, d: f32| {
+                    let v = f(e, k, cx);
+                    if v.is_finite() { v.clamp(0.0, hi) } else { d }
+                };
+                // 100 % is reference white; above it the sRGB curve is extrapolated for HDR
+                let thr = cfa4_color::srgb_to_linear(num("threshold", 400.0, 80.0) / 100.0);
+                let k = num("strength", 500.0, 50.0) / 100.0;
+                let c = color(e, "color", cx);
+                let tint = dec([c[0], c[1], c[2]]).map(|v| if v.is_finite() { v * k } else { 0.0 });
+                let sigma = num("radius", 500.0, 20.0) * cx.px_scale;
+                let (rx, ry) = if tint.iter().any(|v| *v > 0.0) { gaussian_boxes(w, h, sigma, sigma) } else { (Vec::new(), Vec::new()) };
+                FxOp::Halation { thr, tint, rx, ry }
+            }
             "mirror" => {
                 let img = Image { w, h, px: Vec::new() };
                 let c = point(e, "center", cx, &img);
@@ -1573,6 +1676,7 @@ impl FxOp {
             // f32 pixel positions keep sub-pixel precision far beyond any frame size
             FxOp::SixPointPin { edges, inv, .. } => edges.iter().all(|v| v.is_finite() && v.abs() < 1e6) && fin(inv),
             FxOp::ColorBalance { sh, md, hi, .. } => fin(sh) && fin(md) && fin(hi),
+            FxOp::ThreeWay { sh, md, hi, range, sat } => fin(sh) && fin(md) && fin(hi) && fin(range) && sat.is_finite(),
             FxOp::LeaveColor { amount, key_hue, tol, soft } => fin(&[*amount, *key_hue, *tol, *soft]),
             FxOp::ChangeToColor { from_hue, to_hue, tol, soft } => fin(&[*from_hue, *to_hue, *tol, *soft]),
             FxOp::ColorPass { key, sim, .. } => fin(key) && sim.is_finite(),
@@ -1626,6 +1730,7 @@ impl FxOp {
             FxOp::FilmGrain { amount, inv_cell, shadows, midtones, highlights, color, .. } => {
                 fin(&[*amount, *inv_cell, *shadows, *midtones, *highlights, *color])
             }
+            FxOp::Halation { thr, tint, .. } => thr.is_finite() && fin(tint),
             FxOp::VideoLimiter { max, comp, axis, warning_color, .. } => *axis <= 3 && max.is_finite() && comp.is_finite() && fin(warning_color),
             FxOp::Lumetri { gains, exposure, contrast, hl, sh, wh, bl, sat, faded, vib, st, ht, va, vmid, vround, vfeather, aspect, gpu_capable, .. } => {
                 *gpu_capable
@@ -1713,6 +1818,35 @@ impl FxOp {
                         o = o.map(|v| v + d);
                     }
                     dec(o)
+                });
+            }
+            FxOp::ThreeWay { sh, md, hi, range, sat } => {
+                if self.is_identity_three_way() {
+                    return;
+                }
+                let (sh, md, hi, range, sat) = (*sh, *md, *hi, *range, *sat);
+                let ramp = |l: f32, lo: f32, hi: f32| {
+                    let t = ((l - lo) / (hi - lo).max(1e-4)).clamp(0.0, 1.0);
+                    t * t * (3.0 - 2.0 * t)
+                };
+                img.map_rgb(|c, _, _| {
+                    let e = enc(c);
+                    let l = 0.2126 * e[0] + 0.7152 * e[1] + 0.0722 * e[2];
+                    let (mut ws, mut wh) = (1.0 - ramp(l, range[0], range[1]), ramp(l, range[2], range[3]));
+                    // overlapping ranges (shadow edge above the highlight edge) share the pixel: weights sum to 1
+                    let wm = (1.0 - ws - wh).max(0.0);
+                    let total = ws + wm + wh;
+                    ws /= total;
+                    wh /= total;
+                    let wm = wm / total;
+                    let lvl = sh[3] * ws + md[3] * wm + hi[3] * wh;
+                    let mut o = [0.0; 3];
+                    for k in 0..3 {
+                        o[k] = e[k] + sh[k] * ws + md[k] * wm + hi[k] * wh + lvl;
+                    }
+                    let l2 = 0.2126 * o[0] + 0.7152 * o[1] + 0.0722 * o[2];
+                    // decoded without the upper clamp: values above 1 (HDR) keep their headroom
+                    o.map(|v| cfa4_color::srgb_to_linear((l2 + (v - l2) * sat).max(0.0)))
                 });
             }
             FxOp::LeaveColor { amount, key_hue, tol, soft } => {
@@ -2222,6 +2356,7 @@ impl FxOp {
                     dec([e[0] + n[0] * k, e[1] + n[1] * k, e[2] + n[2] * k])
                 });
             }
+            FxOp::Halation { thr, tint, rx, ry } => halation(img, *thr, *tint, rx, ry),
             FxOp::Vignette { amount, midpoint, roundness, feather, target } => {
                 let (amt, mid, round, feather, target) = (*amount, *midpoint, *roundness, *feather, *target);
                 if !amt.is_finite() || !mid.is_finite() || !round.is_finite() || !feather.is_finite() || !target.iter().all(|c| c.is_finite()) {
@@ -2448,6 +2583,7 @@ mod tests {
         let cx = FxCtx {
             t: Tick::ZERO,
             px_scale: 1.0,
+            mask_scale: 1.0,
             seconds: 0.0,
             timecode: "",
             clip_name: "",
@@ -2508,6 +2644,7 @@ mod tests {
         FxCtx {
             t: Tick::ZERO,
             px_scale: 1.0,
+            mask_scale: 1.0,
             seconds: 0.0,
             timecode: "",
             clip_name: "",

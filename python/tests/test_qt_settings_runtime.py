@@ -18,6 +18,7 @@ else:
 
 from cfa4_qt.panels.settings_hardware import QT_ONLY_PAGES, arrange  # noqa: E402
 from cfa4_qt.panels.settings import PreferencesDialog  # noqa: E402
+from cfa4_qt.panels.settings_ai_servers import AI_SERVERS_PAGE  # noqa: E402
 from cfa4_qt.panels.settings_runtime import RUNTIME_PAGE  # noqa: E402
 
 from test_qt_settings_overview import StubEngine, audio, find  # noqa: E402
@@ -47,7 +48,7 @@ def app() -> Any:
 
 def test_the_page_is_added_last_to_the_local_ai_group_and_is_qt_only() -> None:
     groups = {g["id"]: [c["id"] for c in pages] for g, pages in arrange(SCHEMA) if g is not None}
-    assert groups["ai"] == ["mediaAnalysis", RUNTIME_PAGE]
+    assert groups["ai"] == ["mediaAnalysis", AI_SERVERS_PAGE, RUNTIME_PAGE]
     assert RUNTIME_PAGE in QT_ONLY_PAGES
 
 
@@ -116,13 +117,13 @@ def test_an_installed_runtime_needs_the_confirmation_then_starts_and_stops_throu
     d.close()
 
 
-def test_a_failed_start_shows_the_engines_message_and_leaves_the_switch_off(app: Any) -> None:
-    engine = RuntimeEngine({"state": "stopped", "installed": True}, start_error="the AI service did not report ready")
+def test_a_failed_start_shows_a_translated_sentence_for_the_code_and_leaves_the_switch_off(app: Any) -> None:
+    engine = RuntimeEngine({"state": "stopped", "installed": True}, start_error="AI_RUNTIME_START_FAILED: the AI service did not report ready")
     d = PreferencesDialog(None, engine, RUNTIME_PAGE, devices=audio)
     _status, confirm, enable, err = _boxes(d)
     confirm.setChecked(True)
     enable.setChecked(True)
-    assert "did not report ready" in err.text() and err.isVisibleTo(d)
+    assert "did not answer" in err.text() and "did not report ready" not in err.text() and err.isVisibleTo(d)
     assert not enable.isChecked()
     d.close()
 

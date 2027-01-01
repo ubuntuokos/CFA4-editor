@@ -56,6 +56,9 @@ pub struct GeneralPrefs {
     pub show_compatibility_issues: bool,
     pub show_project_bin_in_tab: bool,
     pub show_mask_tracker_preview: bool,
+    /// Qt GUI: a desktop notification when long work ends or a decision waits while CFA4 is not
+    /// the active window.
+    pub desktop_notifications: bool,
     /// Interface mode (CFA4-SETTINGS-PAGES-001 P6): `full` (every workspace and panel) | `simple`
     /// (a workspace with the Project panel, the monitors, the Timeline and Export). The commands
     /// and menus are the same in both; the Qt GUI changes the workspace.
@@ -83,6 +86,7 @@ impl Default for GeneralPrefs {
             show_compatibility_issues: true,
             show_project_bin_in_tab: true,
             show_mask_tracker_preview: true,
+            desktop_notifications: true,
             interface_mode: "full".into(),
             recent_projects: Vec::new(),
         }
@@ -113,6 +117,9 @@ pub struct AppearancePrefs {
     pub light_theme: String,
     /// Theme shortcuts for the header context menu.
     pub favorite_themes: Vec<String>,
+    /// The colour picker's recently used colours, newest first (`#rrggbbaa`, at most
+    /// [`RECENT_COLORS_MAX`]).
+    pub recent_colors: Vec<String>,
     /// "Accessible color contrast": brighter secondary text and borders.
     pub accessible_contrast: bool,
     /// Highlight (accent) colour of selections, focus and primary buttons (`#rrggbb`).
@@ -122,7 +129,7 @@ pub struct AppearancePrefs {
     pub ui_scale: String,
     /// "UI Font Size" of the Qt6 GUI (CFA4-DESIGN-SYSTEM-001 DS6): the base font size in points,
     /// [`UI_FONT_SIZE_MIN`] to [`UI_FONT_SIZE_MAX`]; every other size, spacing and control height of
-    /// the Qt GUI scales with it ([`UI_FONT_SIZE_DEFAULT`] = today's size). The egui editor ignores it.
+    /// the Qt GUI scales with it ([`UI_FONT_SIZE_DEFAULT`] = today's size).
     pub ui_font_size: u32,
     /// "Animate zoom, scrolling and menus" (#2325): off, the Timeline zooms and scrolls in one
     /// step and menus, collapsing sections and tooltips appear without a fade.
@@ -137,6 +144,7 @@ impl Default for AppearancePrefs {
             dark_theme: "darkest".into(),
             light_theme: "light".into(),
             favorite_themes: Vec::new(),
+            recent_colors: Vec::new(),
             accessible_contrast: false,
             highlight_color: DEFAULT_HIGHLIGHT.into(),
             ui_scale: "auto".into(),
@@ -252,11 +260,13 @@ pub struct ColorPrefs {
     pub extended_dynamic_range: bool,
     /// HDR Graphics White (nits): `100` | `203` | `300`.
     pub hdr_graphics_white: String,
+    /// Folder whose LUTs every project offers (C2); empty = none.
+    pub lut_folder: String,
 }
 
 impl Default for ColorPrefs {
     fn default() -> Self {
-        Self { display_color_management: false, extended_dynamic_range: false, hdr_graphics_white: "203".into() }
+        Self { display_color_management: false, extended_dynamic_range: false, hdr_graphics_white: "203".into(), lut_folder: String::new() }
     }
 }
 
@@ -652,7 +662,7 @@ impl Session {
 }
 
 /// Settings ▸ Media & Playback ▸ Media Backends (ADR 0005): which supplementary backends take
-/// files the own engine cannot open. Shown by the Qt Settings window (egui is frozen).
+/// files the own engine cannot open. Shown by the Qt Settings window.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", default)]
 pub struct MediaBackendPrefs {
@@ -789,7 +799,7 @@ impl DiagnosticsPrefs {
 
 /// Whether [`crate::autosave::Preferences::apply_hardware_decoding`] also sets the process's log
 /// level from Logs and Diagnostics. Off unless the host asks for it: `cfa4-cli serve` turns it on
-/// (unless `RUST_LOG` is set, which then wins); the egui app keeps its own filter.
+/// (unless `RUST_LOG` is set, which then wins).
 static LOG_LEVEL_FROM_PREFS: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
 
 /// Let the Logs and Diagnostics setting decide the process's log level (`log::set_max_level`)
@@ -1075,6 +1085,9 @@ pub struct TimelinePrefs {
     pub multichannel_mono_media_tracks: String,
     pub focus_timeline_on_edit: bool,
     pub snap_playhead: bool,
+    /// Click Lock (CFA4-INPUT-ADAPTER-001 G2): holding still on a Timeline drag keeps it going
+    /// after the button is released, until the next click.
+    pub click_lock: bool,
     pub return_to_beginning: bool,
     pub out_of_sync_unlinked: bool,
     pub play_after_rendering: bool,
@@ -1108,6 +1121,7 @@ impl Default for TimelinePrefs {
             multichannel_mono_media_tracks: "useFile".into(),
             focus_timeline_on_edit: false,
             snap_playhead: true,
+            click_lock: false,
             return_to_beginning: true,
             out_of_sync_unlinked: false,
             play_after_rendering: true,
@@ -1499,6 +1513,7 @@ static CATEGORIES: &[Category] = &[
             b("general.showCompatibilityIssues", "Show system compatibility issues at startup", false),
             b("general.showProjectBinInTab", "Show \"Project:\" and \"Bin:\" in Project panel tab", false),
             b("general.showMaskTrackerPreview", "Show Mask Tracker Preview", false),
+            b("general.desktopNotifications", "Desktop notifications for long work and decisions", true),
             f("general.interfaceMode", "Interface", Kind::Choice(INTERFACE_MODES), true),
             Row::Note(
                 "Simple shows the Project panel, the monitors and the Timeline only; every other panel stays in the Window menu, and every menu and command works as in Full.",
@@ -1662,6 +1677,7 @@ static CATEGORIES: &[Category] = &[
                     f("color.hdrGraphicsWhite", "HDR Graphics White (Nits)", Kind::Choice(HDR_WHITE), false),
                 ],
             ),
+            Row::Group("LUT Library", &[f("color.lutFolder", "User LUT folder", Kind::Path, true)]),
             Row::Note("For color management parameters, go to the Settings tab in the Lumetri Color panel."),
         ],
     },
@@ -1981,6 +1997,7 @@ static CATEGORIES: &[Category] = &[
             ),
             b("timeline.focusTimelineOnEdit", "Set focus on the Timeline when performing Insert/Overwrite edits", false),
             b("timeline.snapPlayhead", "Snap playhead in Timeline when Snap is enabled", true),
+            b("timeline.clickLock", "Click Lock: hold the button still to drag without holding it", true),
             b("timeline.returnToBeginning", "At playback end, return to beginning when restarting playback", true),
             b("timeline.outOfSyncUnlinked", "Display out of sync indicators for unlinked clips", false),
             b("timeline.playAfterRendering", "Play after rendering previews", true),
@@ -2057,6 +2074,9 @@ pub fn field(key: &str) -> Option<Field> {
     fields().into_iter().map(|(_, f)| f).find(|f| f.key == key)
 }
 
+/// How many recently used colours `appearance.recentColors` keeps.
+pub const RECENT_COLORS_MAX: usize = 16;
+
 /// Check a value for `key` against the schema (choices, colours). Ranges are clamped later.
 pub fn validate(key: &str, v: &Value) -> std::result::Result<(), String> {
     if key == "timecodeSync.offset" {
@@ -2071,6 +2091,17 @@ pub fn validate(key: &str, v: &Value) -> std::result::Result<(), String> {
                 return Err(format!("unknown or duplicate favorite theme `{id}`"));
             }
             seen.push(id);
+        }
+        return Ok(());
+    }
+    if key == "appearance.recentColors" {
+        let items = v.as_array().ok_or("recent colors must be a list")?;
+        if items.len() > RECENT_COLORS_MAX {
+            return Err(format!("at most {RECENT_COLORS_MAX} recent colors"));
+        }
+        let rgba = |s: &str| s.len() == 9 && s.strip_prefix('#').is_some_and(|h| h.chars().all(|c| c.is_ascii_hexdigit()));
+        if !items.iter().all(|i| i.as_str().is_some_and(rgba)) {
+            return Err("recent colors must be colours like \"#2f6bdfff\"".into());
         }
         return Ok(());
     }
@@ -2131,6 +2162,11 @@ pub fn sanitize(v: &mut Value, defaults: &Value) {
     }
     if let Some(slot) = v.pointer_mut("/appearance/favoriteThemes")
         && validate("appearance.favoriteThemes", slot).is_err()
+    {
+        *slot = json!([]);
+    }
+    if let Some(slot) = v.pointer_mut("/appearance/recentColors")
+        && validate("appearance.recentColors", slot).is_err()
     {
         *slot = json!([]);
     }

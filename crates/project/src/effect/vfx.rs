@@ -32,6 +32,11 @@ pub const GLITCH_INTERVALS: &[&str] = &["Infinite", "Periodic"];
 /// Pixelate cell shapes (`cfa4_render` `vfx::pixelate`, in this order).
 pub const PIXELATE_SHAPES: &[&str] = &["Square", "Hexagon", "Circle", "Diamond", "Triangle", "LED"];
 pub const ECHO_OPERATORS: &[&str] = &["Add", "Maximum", "Minimum", "Screen", "Composite In Back", "Composite In Front", "Blend"];
+/// Particles: how a particle is drawn (`cfa4_render` `vfx::stylize::particles`, in this order).
+pub const PARTICLE_SHAPES: &[&str] = &["Sprite", "Point", "Square", "Star"];
+/// Particles: where around the emitter position a particle is born (VFX-6.1).
+pub const PARTICLE_AREAS: &[&str] = &["Point", "Line", "Circle", "Box"];
+pub const PARTICLE_SOURCES: &[&str] = &["None", "Video 1", "Video 2", "Video 3", "Video 4"];
 pub const SIMPLE_BLEND: &[&str] = &["Normal", "Add", "Screen", "Multiply", "Overlay"];
 
 const LIGHT_TYPES: &[&str] = &["None", "Directional", "Omni", "Spotlight"];
@@ -523,7 +528,7 @@ pub(super) fn defs() -> Vec<EffectDef> {
             vec![
                 grp(ch("result", "Result", &["Smooth Motion", "No Motion"], 0), "Stabilization"),
                 grp(fs("smoothness", "Smoothness", 50.0, (0.0, 1000.0), (0.0, 200.0), "%", 0), "Stabilization"),
-                grp(ch("method", "Method", &["Position", "Position, Scale, Rotation", "Perspective", "Subspace Warp"], 1), "Stabilization"),
+                grp(ch("method", "Method", &["Position", "Position, Scale, Rotation", "Perspective", "Subspace Warp", "3-D Camera"], 1), "Stabilization"),
                 grp(b("preserve_scale", "Preserve Scale", false), "Stabilization"),
                 grp(
                     ch("framing", "Framing", &["Stabilize Only", "Stabilize, Crop", "Stabilize, Crop, Auto-scale", "Stabilize, Synthesize Edges"], 2),
@@ -535,6 +540,7 @@ pub(super) fn defs() -> Vec<EffectDef> {
                 grp(b("detailed", "Detailed Analysis", false), "Advanced"),
                 grp(pct("crop_less", "Crop Less <-> Smooth More", 50.0), "Advanced"),
                 grp(b("rolling_shutter", "Rolling Shutter Repair", false), "Advanced"),
+                grp(fs("fov", "Field of View", 50.0, (10.0, 150.0), (10.0, 150.0), "°", 0), "Advanced"),
             ],
         ),
         // ---- Generate ----
@@ -553,6 +559,8 @@ pub(super) fn defs() -> Vec<EffectDef> {
                 blend_orig(),
             ],
         ),
+        // CFA4-VFX-001 E9: one colour over the layer, its alpha kept.
+        video("fill", "Fill", GENERATE, vec![col("color", "Color", [1.0, 0.0, 0.0, 1.0]), pct("opacity", "Opacity", 100.0)]),
         // CFA4's own (not in Premiere's bin): a seeded particle fountain, computed from the clip time
         // alone so any frame renders the same without simulating the frames before it.
         video(
@@ -561,6 +569,9 @@ pub(super) fn defs() -> Vec<EffectDef> {
             GENERATE,
             vec![
                 pt("emitter", "Emitter Position", f64::NAN, f64::NAN),
+                ch("area", "Emitter Shape", PARTICLE_AREAS, 0),
+                px("area_width", "Emitter Width", 100.0, 5000.0, 1000.0),
+                px("area_height", "Emitter Height", 100.0, 5000.0, 1000.0),
                 fs("rate", "Birth Rate", 40.0, (0.0, 500.0), (0.0, 200.0), "/s", 1),
                 fs("life", "Lifetime (seconds)", 2.0, (0.05, 10.0), (0.05, 5.0), "", 2),
                 ang("direction", "Direction", 0.0),
@@ -568,14 +579,41 @@ pub(super) fn defs() -> Vec<EffectDef> {
                 px("speed", "Velocity", 300.0, 5000.0, 1000.0),
                 pct("speed_random", "Velocity Random", 30.0),
                 fs("gravity", "Gravity", 200.0, (-5000.0, 5000.0), (-1000.0, 1000.0), "", 0),
+                fs("wind", "Wind", 0.0, (-5000.0, 5000.0), (-1000.0, 1000.0), "", 0),
+                fs("drag", "Air Resistance", 0.0, (0.0, 20.0), (0.0, 5.0), "", 2),
+                px("turbulence", "Turbulence", 0.0, 500.0, 100.0),
+                fs("turbulence_speed", "Turbulence Speed", 1.0, (0.0, 100.0), (0.0, 10.0), "", 2),
+                fs("swirl", "Swirl", 0.0, (-3600.0, 3600.0), (-360.0, 360.0), "°", 0),
+                b("floor", "Collide with Floor", false),
+                pct("floor_height", "Floor Position", 90.0),
+                pct("bounce", "Bounciness", 50.0),
+                pct("friction", "Friction", 20.0),
                 px("size", "Particle Size", 6.0, 200.0, 50.0),
+                fs("size_end", "Size at End of Life", 100.0, (0.0, 400.0), (0.0, 200.0), "%", 0),
+                ch("shape", "Shape", PARTICLE_SHAPES, 0),
+                ch("sprite_source", "Sprite Source", PARTICLE_SOURCES, 0),
+                fs("trail", "Trail Length (seconds)", 0.0, (0.0, 2.0), (0.0, 1.0), "", 2),
                 col("color", "Color", [1.0, 0.85, 0.4, 1.0]),
+                b("use_end_color", "Change Color Over Life", false),
+                col("color_end", "End Color", [1.0, 0.85, 0.4, 1.0]),
                 b("fade", "Fade Out", true),
                 b("composite", "Composite on Original", true),
                 seed(),
             ],
         ),
         // ---- Image Control ----
+        video(
+            "minimax",
+            "Minimax",
+            IMAGE_CONTROL,
+            vec![
+                ch("operation", "Operation", &["Minimum", "Maximum", "Minimum then Maximum", "Maximum then Minimum"], 1),
+                px("radius", "Radius", 0.0, 500.0, 50.0),
+                ch("channel", "Channel", &["Color and Alpha", "Color", "Alpha"], 0),
+                ch("direction", "Direction", &["Horizontal and Vertical", "Horizontal", "Vertical"], 0),
+            ],
+        ),
+        video("bilateral_blur", "Bilateral Blur", BLUR, vec![px("radius", "Radius", 0.0, 100.0, 30.0), pct("threshold", "Threshold", 10.0)]),
         video(
             "channel_mix",
             "Channel Mix",
@@ -1019,6 +1057,9 @@ pub(super) fn defs() -> Vec<EffectDef> {
                 seed(),
             ],
         ),
+        // CFA4's own: strokes painted on the clip (CFA4-IMAGE-INTELLIGENCE-001 K2); they are
+        // drawn with the `paint.*` commands, not with parameters.
+        EffectDef { accelerated: false, ..video("paint", "Paint", GENERATE, vec![]) },
         // ---- Time ----
         video("posterize_time", "Posterize Time", TIME, vec![fs("rate", "Frame Rate", 12.0, (0.1, 99.0), (1.0, 60.0), "", 2)]),
         // CFA4's own (not in Premiere's bin): time displacement along one axis of the frame.
@@ -1183,11 +1224,20 @@ pub(super) fn defs() -> Vec<EffectDef> {
             vec![
                 ch("mode", "Mode", &["Shadow", "Reflection"], 0),
                 fs("reference", "Unshadowed Brightness (0 = brightest surface)", 0.0, (0.0, 1000.0), (0.0, 10.0), "", 3),
+                // N-2 (1.12 §31): where the unshadowed level comes from. Automatic is the original
+                // behaviour (a set Unshadowed Brightness, else the frame's brightest surface), so
+                // projects saved before this parameter existed render unchanged.
+                ch("reference_mode", "Unshadowed Level From", &["Automatic", "Fixed Value", "Brightest Surface Per Frame", "Measured From First Frame"], 0),
+                fs("measured_reference", "Stored First-Frame Brightness (0 = measure)", 0.0, (0.0, 1000.0), (0.0, 10.0), "", 3),
                 pct("threshold", "Shadow Threshold", 2.0),
                 pct("density", "Shadow Density", 100.0),
                 col("shadow_color", "Shadow Color", [0.0, 0.0, 0.0, 1.0]),
                 pct("reflectivity", "Reflectivity", 100.0),
                 b("additive", "Add Reflection To Plate", true),
+                // N-2: the CG object's matte cuts the shadow / reflection out where the object is
+                ch("holdout_layer", "Holdout Layer", TRACK_CHOICES, 0),
+                ch("holdout_source", "Holdout From", &["Alpha", "Luminance"], 0),
+                px("holdout_feather", "Holdout Feather", 0.0, 100.0, 50.0),
             ],
         ),
         video(
@@ -1589,8 +1639,11 @@ pub(super) fn apply_badges(v: &mut [EffectDef]) {
                 | "magnify"
                 | "twirl"
                 | "gradient"
+                | "fill"
                 | "channel_mix"
                 | "rounded_crop"
+                | "bilateral_blur"
+                | "minimax"
                 | "logo_cutout"
                 | "luma_key"
                 | "track_matte"
@@ -1613,7 +1666,7 @@ pub(super) fn apply_badges(v: &mut [EffectDef]) {
             Some("Legacy") => !matches!(id, "camera_blur"),
             _ if folder == "Obsolete" => false,
             // CFA4's own CPU-only effects get no badge
-            _ => !matches!(id, "clone" | "stroke" | "temporal_denoise"),
+            _ => !matches!(id, "clone" | "stroke" | "temporal_denoise" | "fill" | "bilateral_blur" | "minimax"),
         };
         e.accelerated = accel;
         e.float32 = a32;

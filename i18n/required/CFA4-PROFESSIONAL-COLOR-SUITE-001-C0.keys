@@ -1,0 +1,10 @@
+# Required interface strings of CFA4-PROFESSIONAL-COLOR-SUITE-001 C0 (LUT metadata and pairing warnings).
+Unknown
+LUT Information
+Input Color Space
+Output Color Space
+LUT Type
+Technical
+Creative
+The LUT expects {lut}, but the clip signal is {signal}.
+Double log conversion: the clip is already decoded from {space}.

@@ -2,8 +2,10 @@
 
 How a person or an agent puts a camera, a screen or window, and sound into a live studio scene
 (CFA4-LIVE-STUDIO-001, phase S2). The engine commands are the interface (`cfa4-cli serve`, the
-control channel, MCP); the Qt6 surface for them is a later step. Developer detail of the host is in
-[`crates/obs/README.md`](../crates/obs/README.md). Plan: [`plans/CFA4-LIVE-STUDIO-001.md`](plans/CFA4-LIVE-STUDIO-001.md).
+control channel, MCP); the Qt6 Live Studio workspace (Graphics and Titles > Live Studio…) adds the same four
+source types, picks the device from the host's list and shows each source's state (and a sound source's level) as
+`live.studio.source.status` reports it, polled once a second while the window is open. Developer detail of the host is in
+[`crates/obs/README.md`](../crates/obs/README.md). Plan: [`plans/CFA4-LIVE-STUDIO-001.md`](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/CFA4-LIVE-STUDIO-001.md).
 
 ## Sources
 
@@ -11,6 +13,7 @@ control channel, MCP); the Qt6 surface for them is a later step. Developer detai
 |---|---|---|---|
 | `camera` | `live.studio.source.add {"type":"camera"}` | `device` (an id from `live.studio.device.list {"kind":"camera"}`), `width`, `height`, `fps` (0: the camera's own) | V4L2 |
 | `screen` | `{"type":"screen"}` | `target` (`monitor`, `window`, `either`), `cursor` | the desktop portal's own dialog |
+| `st2110` | `{"type":"st2110","sdp":"v=0…"}` | `sdp` (the sender's SDP text), `linkOffsetUs` (the receiver's Link Offset Delay, 0: 2 ms) | an ST 2110-20 stream on the network (SDR, progressive, Y′C′BC′R or RGB); the engine receives it and feeds the host; `source.status` gives the packet counters; the Live Studio workspace adds it from an SDP file (Add ▸ ST 2110…) and sets the Link Offset Delay |
 | `audioInput` | `{"type":"audioInput"}` | `device` (`audioInput` list; empty: the default) | PulseAudio / PipeWire-Pulse |
 | `audioOutput` | `{"type":"audioOutput"}` | `device` (`audioOutput` list; empty: the default output) | the monitor of an output device |
 
@@ -52,3 +55,14 @@ the first beep of a level series from one clock (positive: the sound lags). The 
 plays a flash-and-beep clip and feeds it the screen source's brightness and the output-monitor
 source's level; S3's sync offset starts from that number
 ([`development/deferred-physical-tests.md`](development/deferred-physical-tests.md)).
+
+## Mixer strip (S3, engine and host)
+
+Every sound source (`audioInput`, `audioOutput`) has a strip: `volumeDb` (-100 to 20, default 0),
+`muted` (default false) and `syncOffsetMs` (-950 to 20000, default 0; positive delays the sound
+against the picture, start from the number `flash_to_beep_ms` measures). Set them with
+`live.studio.source.add` / `source.set`; the source's JSON carries them as `mix`, and a change is
+one undo step. The host applies a changed strip to the running capture in place (libobs
+`obs_source_set_volume`, `_set_muted`, `_set_sync_offset`), so the sound does not drop out. A muted
+source is still metered (`sourceLevel`). Other sources refuse these fields. The Qt6 faders and the
+filters (noise suppression, gate, compressor, EQ) are later S3 steps.

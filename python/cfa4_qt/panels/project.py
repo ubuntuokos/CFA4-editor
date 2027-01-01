@@ -16,12 +16,14 @@ from __future__ import annotations
 
 import math
 from pathlib import Path
-from typing import Any, ClassVar
+from collections.abc import Callable, Sequence
+from typing import Any, ClassVar, cast
 
 from PySide6.QtCore import (
     QEvent,
     QMimeData,
     QModelIndex,
+    QPersistentModelIndex,
     QPoint,
     QPointF,
     QRect,
@@ -62,7 +64,6 @@ from PySide6.QtWidgets import (
     QPushButton,
     QScrollArea,
     QSlider,
-    QSpinBox,
     QStackedWidget,
     QStyle,
     QStyledItemDelegate,
@@ -78,12 +79,14 @@ from PySide6.QtWidgets import (
 
 from .. import theme
 from ..design import content
+from ..design import scale
 from ..i18n import N_, fmt, tr
 from ..timecode import TICKS_PER_SECOND
 from .media_browser import FILES_MIME, dropped_files
 from .monitor_view import SOURCE_MIME
 from .timeline import ITEM_MIME, LABEL_COLORS
 from .timeline_media import TimelineMedia
+from ..interaction.spin import CalcSpinBox
 
 ITEM_ROLE = Qt.ItemDataRole.UserRole
 BIN_ROLE = Qt.ItemDataRole.UserRole + 1
@@ -95,6 +98,7 @@ BIN_COLOR = QColor(content.BIN_FOLDER)
 OFFLINE = QColor(content.OFFLINE_RED)
 INOUT = QColor(content.IN_OUT_BLUE)
 MIN_ICON, MAX_ICON = 48, 400
+DEFAULT_ICON = 110  # the engine's default: the Freeform canvas is at scale 1
 
 NEW_ITEMS = (
     (N_("Sequence…"), "file.newSequence"),
@@ -309,7 +313,7 @@ class _Drops:
 
     def _ours(self, e: Any) -> bool:
         m = e.mimeData()
-        return m.hasFormat(ITEM_MIME) or m.hasFormat(BIN_MIME)
+        return bool(m.hasFormat(ITEM_MIME) or m.hasFormat(BIN_MIME))
 
     def _target_bin(self, e: Any) -> int | None:
         raise NotImplementedError
@@ -397,7 +401,7 @@ class NewItemButton(QToolButton):
             p.end()
 
 
-def project_row_parts(view: QAbstractItemView, prefix: str, rows: list[tuple[Any, Any, Any, int]]) -> list[tuple[str, QRectF, str]]:
+def project_row_parts(view: QTreeWidget | QListWidget, prefix: str, rows: list[tuple[Any, Any, Any, int]]) -> list[tuple[str, QRectF, str]]:
     """egui's ids for a Project view's rows in view: ``<prefix>.bin.<id>`` (with ``.toggle``, its
     expand arrow, in the List view) and ``<prefix>.item.<id>``. ``rows``: (model item, bin id, item
     id, depth) of each row."""
@@ -446,6 +450,8 @@ def empty_part(view: QAbstractItemView, prefix: str) -> list[tuple[str, QRectF, 
 class ProjectTree(QTreeWidget, _Drops):
     """The List view."""
 
+    part_prefix = "project"  # the bin view sets its own (egui's ids for its rows)
+    column_keys: Sequence[str] = ()  # the shown metadata columns, set by the bin view
     files_dropped = Signal(list)  # paths dragged from the Media Browser or a file manager
     moved = Signal(list, object)  # (item and bin ids, target bin or None for the shown bin)
     empty_double_clicked = Signal()
@@ -483,7 +489,7 @@ class ProjectTree(QTreeWidget, _Drops):
                     out.append((f"{prefix}.list.header.{key}", QRectF(r), key))
         return out
 
-    def mimeData(self, items: list[QTreeWidgetItem]) -> QMimeData:
+    def mimeData(self, items: Sequence[QTreeWidgetItem]) -> QMimeData:
         return drag_mime(
             [i.data(0, ITEM_ROLE) for i in items if i.data(0, ITEM_ROLE) is not None],
             [i.data(0, BIN_ROLE) for i in items if i.data(0, BIN_ROLE) is not None],
@@ -514,6 +520,7 @@ class ProjectTree(QTreeWidget, _Drops):
 class IconList(QListWidget, _Drops):
     """The Icon view: cards in a wrapping grid."""
 
+    part_prefix = "project"  # the bin view sets its own (egui's ids for its rows)
     files_dropped = Signal(list)
     moved = Signal(list, object)
     empty_double_clicked = Signal()
@@ -539,7 +546,7 @@ class IconList(QListWidget, _Drops):
         super().__init__(parent)
         self.setMouseTracking(True)
 
-    def mimeData(self, items: list[QListWidgetItem]) -> QMimeData:
+    def mimeData(self, items: Sequence[QListWidgetItem]) -> QMimeData:
         return drag_mime(
             [i.data(ITEM_ROLE) for i in items if i.data(ITEM_ROLE) is not None],
             [i.data(BIN_ROLE) for i in items if i.data(BIN_ROLE) is not None],
@@ -569,7 +576,7 @@ class IconList(QListWidget, _Drops):
         pos = e.position().toPoint()
         it = self.itemAt(pos)
         row = it.data(ROW_ROLE) if it is not None else None
-        if not isinstance(row, dict) or row.get("item") is None:
+        if it is None or not isinstance(row, dict) or row.get("item") is None:
             self.hovered.emit(None, 0)
             return
         rect = self.visualItemRect(it)
@@ -657,7 +664,7 @@ class CardDelegate(QStyledItemDelegate):
         super().__init__(view)
         self.view = view
 
-    def sizeHint(self, _option: QStyleOptionViewItem, _index: QModelIndex) -> QSize:
+    def sizeHint(self, _option: QStyleOptionViewItem, _index: QModelIndex | QPersistentModelIndex) -> QSize:
         s = self.view.icon_size
         return QSize(s + 20, round(s * 9 / 16) + 34)
 
@@ -665,11 +672,11 @@ class CardDelegate(QStyledItemDelegate):
         s = self.view.icon_size
         return QRectF(r.left() + 10, r.top() + 6, s, s * 9 / 16)
 
-    def updateEditorGeometry(self, editor: QWidget, option: QStyleOptionViewItem, _index: QModelIndex) -> None:
+    def updateEditorGeometry(self, editor: QWidget, option: QStyleOptionViewItem, _index: QModelIndex | QPersistentModelIndex) -> None:
         th = self._thumb_rect(option.rect)
         editor.setGeometry(QRect(int(th.left()), int(th.bottom()) + 2, int(th.width()), 20))
 
-    def paint(self, p: QPainter, option: QStyleOptionViewItem, index: QModelIndex) -> None:
+    def paint(self, p: QPainter, option: QStyleOptionViewItem, index: QModelIndex | QPersistentModelIndex) -> None:
         row = index.data(ROW_ROLE)
         if not isinstance(row, dict):
             return
@@ -725,18 +732,31 @@ class FreeformCanvas(QWidget):
         self._marquee: QRectF | None = None
         self._editor: QLineEdit | None = None
 
+    def zoom(self) -> float:
+        """The footer's Zoom scales the canvas; positions and sizes are kept unscaled."""
+        return min(4.0, max(0.25, self.view.icon_size / DEFAULT_ICON))
+
+    def fit(self) -> None:
+        """Size the canvas to its cards at the current zoom."""
+        z, w, h = self.zoom(), 0.0, 0.0
+        for c in self.cards:
+            w = max(w, (c["x"] + c["size"] + 40) * z)
+            h = max(h, (c["y"] + c["size"] * 9 / 16 + 60) * z)
+        self.setMinimumSize(int(min(100_000, w + self.PAD)), int(min(100_000, h + self.PAD)))
+        self.update()
+
+    def layout_width(self) -> int:
+        """The canvas width the cards wrap at, unscaled (the layout commands get the same one)."""
+        inner = self.view.free_scroll.viewport().width() - 2 * int(self.PAD)
+        return max(100, int(inner / self.zoom()))
+
     # ----- data -----
     def set_data(self, cards: Any, rows: list[dict[str, Any]], opts: Any, selection: set[int]) -> None:
         self.rows = {r["item"]: r for r in rows if isinstance(r.get("item"), int)}
         self.cards = [c for c in cards or [] if self._card_ok(c) and c["item"] in self.rows] if isinstance(cards, list) else []
         self.opts = opts if isinstance(opts, dict) else {}
         self.selected = set(selection)
-        w = h = 0.0
-        for c in self.cards:
-            w = max(w, c["x"] + c["size"] + 40)
-            h = max(h, c["y"] + c["size"] * 9 / 16 + 60)
-        self.setMinimumSize(int(min(100_000, w + self.PAD)), int(min(100_000, h + self.PAD)))
-        self.update()
+        self.fit()
 
     @staticmethod
     def _card_ok(c: Any) -> bool:
@@ -746,7 +766,7 @@ class FreeformCanvas(QWidget):
             v = c.get(k)
             if not isinstance(v, (int, float)) or isinstance(v, bool) or not math.isfinite(v) or abs(v) > 100_000:
                 return False
-        return c["size"] > 0
+        return bool(c["size"] > 0)
 
     def _opt(self, key: str, default: Any) -> Any:
         v = self.opts.get(key)
@@ -776,7 +796,8 @@ class FreeformCanvas(QWidget):
     # ----- geometry -----
     def thumb_rect(self, c: dict[str, Any], off: QPointF | None = None) -> QRectF:
         o = off or QPointF()
-        return QRectF(self.PAD + c["x"] + o.x(), self.PAD + c["y"] + o.y(), c["size"], c["size"] * 9 / 16)
+        z = self.zoom()
+        return QRectF(self.PAD + c["x"] * z + o.x(), self.PAD + c["y"] * z + o.y(), c["size"] * z, c["size"] * z * 9 / 16)
 
     def card_rect(self, c: dict[str, Any], off: QPointF | None = None) -> QRectF:
         th = self.thumb_rect(c, off)
@@ -789,7 +810,7 @@ class FreeformCanvas(QWidget):
     def card_at(self, pos: QPointF) -> dict[str, Any] | None:
         for c in reversed(self._order()):
             if self.card_rect(c, self._off(c)).contains(pos):
-                return c
+                return cast(dict[str, Any], c)
         return None
 
     def _off(self, c: dict[str, Any]) -> QPointF:
@@ -803,7 +824,7 @@ class FreeformCanvas(QWidget):
         pal = self.palette()
         p.fillRect(self.rect(), pal.base())
         if self._opt("snap", False):
-            g = max(4.0, float(self._opt("grid", 20.0)))
+            g = max(4.0, float(self._opt("grid", 20.0))) * self.zoom()
             grid = QColor(pal.mid().color())
             grid.setAlpha(90)
             p.setPen(QPen(grid, 0.5))
@@ -934,15 +955,16 @@ class FreeformCanvas(QWidget):
             items = self.moving(drag)
             lead = next((c for c in self.cards if c["item"] == items[0]), None)
             if lead is not None:
-                width = self.view.free_scroll.viewport().width()
+                z = self.zoom()
+                dx, dy = off.x() / z, off.y() / z  # moved on screen; the cards live unscaled
                 self.view.panel.command.emit(
                     "project.freeform.move",
-                    {"items": items, "x": max(0.0, lead["x"] + off.x()), "y": max(0.0, lead["y"] + off.y()), "width": width},
+                    {"items": items, "x": max(0.0, lead["x"] + dx), "y": max(0.0, lead["y"] + dy), "width": self.layout_width()},
                 )
                 # show it there until the engine's layout comes back
                 for c in self.cards:
                     if c["item"] in items:
-                        c["x"], c["y"] = max(0.0, c["x"] + off.x()), max(0.0, c["y"] + off.y())
+                        c["x"], c["y"] = max(0.0, c["x"] + dx), max(0.0, c["y"] + dy)
         self.update()
 
     def _cancel(self) -> None:
@@ -983,6 +1005,7 @@ class FreeformCanvas(QWidget):
     def _select(self, items: set[int]) -> None:
         self.selected = set(items)
         self.update()
+        self.view.update_footer()
         self.view.panel.command.emit("project.select", {"items": sorted(self.selected)})
 
     def _hits(self, rect: QRectF) -> set[int]:
@@ -1084,7 +1107,7 @@ class PreviewArea(QWidget):
         super().__init__(view)
         self.view = view
         self.row: dict[str, Any] | None = None
-        self.setFixedHeight(92)
+        self.setFixedHeight(scale.px(92))
 
     def paintEvent(self, _e: Any) -> None:
         p = QPainter(self)
@@ -1103,7 +1126,7 @@ class PreviewArea(QWidget):
             scale = min(th.width() / max(1, img.width()), th.height() / max(1, img.height()))
             w, h = img.width() * scale, img.height() * scale
             p.drawImage(QRectF(th.center().x() - w / 2, th.center().y() - h / 2, w, h), img)
-        cells = row.get("cells") if isinstance(row.get("cells"), dict) else {}
+        cells: dict[str, Any] = v if isinstance(v := row.get("cells"), dict) else {}
         video = f", {cells.get('Video Info')}" if row.get("hasVideo") and cells.get("Video Info") else ""
         item_id = row.get("item")
         ext_summary = (
@@ -1155,7 +1178,7 @@ class BinView(QWidget):
         self.setObjectName(f"{prefix}.view")
 
         head = QHBoxLayout()
-        head.setContentsMargins(4, 0, 4, 0)
+        head.setContentsMargins(scale.px(4), 0, scale.px(4), 0)
         self.up = QToolButton(self)
         self.up.setObjectName(f"{prefix}.up")
         self.up.setText("⤴")
@@ -1177,12 +1200,12 @@ class BinView(QWidget):
         head.addWidget(self.menu_button)
 
         search = QHBoxLayout()
-        search.setContentsMargins(4, 0, 4, 0)
+        search.setContentsMargins(scale.px(4), 0, scale.px(4), 0)
         self.filter = QLineEdit(self)
         self.filter.setObjectName(f"{prefix}.search")
         self.filter.setPlaceholderText(tr("Search"))
         self.filter.setClearButtonEnabled(True)
-        self.filter.textChanged.connect(lambda _t: self._search_timer.start())
+        self.filter.textChanged.connect(self._search_soon)
         self._search_timer = QTimer(self)
         self._search_timer.setSingleShot(True)
         self._search_timer.setInterval(150)
@@ -1214,7 +1237,7 @@ class BinView(QWidget):
         self.tree.viewport().setAcceptDrops(True)
         self.tree.setEditTriggers(QAbstractItemView.EditTrigger.EditKeyPressed | QAbstractItemView.EditTrigger.SelectedClicked)
         self.tree.setAlternatingRowColors(True)
-        self.tree.setIconSize(QSize(36, 16))
+        self.tree.setIconSize(QSize(scale.px(36), scale.px(16)))
         self.tree.setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
         self.tree.customContextMenuRequested.connect(lambda pos: self._context_menu(self.tree, pos))
         header = self.tree.header()
@@ -1241,7 +1264,7 @@ class BinView(QWidget):
         self.icons.setMovement(QListWidget.Movement.Static)
         self.icons.setUniformItemSizes(True)
         self.icons.setWrapping(True)
-        self.icons.setSpacing(4)
+        self.icons.setSpacing(scale.px(4))
         self.icons.setSelectionMode(QAbstractItemView.SelectionMode.ExtendedSelection)
         self.icons.setDragEnabled(True)
         self.icons.setDragDropMode(QAbstractItemView.DragDropMode.DragDrop)
@@ -1254,7 +1277,7 @@ class BinView(QWidget):
         self.icons.hovered.connect(self._hovered)
 
         for v in (self.tree, self.icons):
-            v.files_dropped.connect(lambda paths: panel.command.emit("mediaBrowser.import", {"paths": paths}))
+            v.files_dropped.connect(self._files_dropped)
             v.moved.connect(self._moved)
         self.tree.itemDoubleClicked.connect(lambda it, _c: self._open(it.data(0, ITEM_ROLE), it.data(0, BIN_ROLE), it.data(0, ROW_ROLE)))
         self.icons.itemDoubleClicked.connect(lambda it: self._open(it.data(ITEM_ROLE), it.data(BIN_ROLE), it.data(ROW_ROLE)))
@@ -1262,7 +1285,7 @@ class BinView(QWidget):
         self.icons.empty_double_clicked.connect(lambda: self.panel.invoke.emit("file.import"))
         self.tree.itemSelectionChanged.connect(self._selection_changed)
         self.icons.itemSelectionChanged.connect(self._selection_changed)
-        self.tree.itemChanged.connect(lambda it, col: col == 0 and self._renamed(it.data(0, ITEM_ROLE), it.data(0, BIN_ROLE), it.text(0)))
+        self.tree.itemChanged.connect(self._tree_item_changed)
         self.icons.itemChanged.connect(lambda it: self._renamed(it.data(ITEM_ROLE), it.data(BIN_ROLE), it.text()))
 
         self.canvas = FreeformCanvas(self)
@@ -1283,7 +1306,7 @@ class BinView(QWidget):
         self.stack.addWidget(self.free_scroll)
 
         foot = QHBoxLayout()
-        foot.setContentsMargins(4, 0, 4, 0)
+        foot.setContentsMargins(scale.px(4), 0, scale.px(4), 0)
         self.view_buttons: dict[str, QToolButton] = {}
         for key, text, tip in (("list", "☰", N_("List View")), ("icon", "▦", N_("Icon View")), ("freeform", "⧉", N_("Freeform View"))):
             b = QToolButton(self)
@@ -1299,7 +1322,7 @@ class BinView(QWidget):
         self.size_slider.setObjectName(f"{prefix}.iconSize")
         self.size_slider.setRange(MIN_ICON, MAX_ICON)
         self.size_slider.setToolTip(tr("Zoom"))
-        self.size_slider.setMaximumWidth(120)
+        self.size_slider.setMaximumWidth(scale.px(120))
         self.size_slider.valueChanged.connect(self._size_changed)
         self.size_slider.sliderReleased.connect(self._size_released)
         foot.addWidget(self.size_slider)
@@ -1313,6 +1336,7 @@ class BinView(QWidget):
         self.sort_button.menu().aboutToShow.connect(lambda: self._fill_sort_menu(self.sort_button.menu()))
         foot.addWidget(self.sort_button)
         foot.addStretch(1)
+        self.footer_buttons: dict[str, QToolButton] = {}
         for key, text, tip in (
             ("clip.automateToSequence", "⇶", N_("Automate to Sequence")),
             ("find", "🔍", N_("Find")),
@@ -1331,14 +1355,16 @@ class BinView(QWidget):
                 b.setMenu(menu)
                 menu.aboutToShow.connect(lambda m=menu: self._fill_new_item(m))
                 # a clip dropped here makes a sequence that matches it (upstream #2940)
-                b.dropped.connect(lambda items: self.panel.command.emit("file.newSequenceFromClip", {"items": items}))
+                if isinstance(b, NewItemButton):
+                    b.dropped.connect(lambda items: self.panel.command.emit("file.newSequenceFromClip", {"items": items}))
             else:
                 b.clicked.connect(lambda _c=False, k=key: self._footer(k))
             foot.addWidget(b)
+            self.footer_buttons[key] = b
 
         layout = QVBoxLayout(self)
-        layout.setContentsMargins(2, 2, 2, 2)
-        layout.setSpacing(3)
+        layout.setContentsMargins(scale.px(2), scale.px(2), scale.px(2), scale.px(2))
+        layout.setSpacing(scale.px(3))
         layout.addLayout(head)
         layout.addLayout(search)
         self.external_meta = QLabel(self)
@@ -1383,7 +1409,7 @@ class BinView(QWidget):
     def hover_scrub(self) -> bool:
         return bool(self.panel.view.get("hoverScrub"))
 
-    def editing(self, index: QModelIndex) -> bool:
+    def editing(self, index: QModelIndex | QPersistentModelIndex) -> bool:
         return self.icons.state() == QAbstractItemView.State.EditingState and self.icons.currentIndex() == index
 
     def thumbnail(self, row: dict[str, Any], at: int | None, height: int) -> QImage | None:
@@ -1401,14 +1427,32 @@ class BinView(QWidget):
             return [it.data(ITEM_ROLE) for it in self.icons.selectedItems() if it.data(ITEM_ROLE) is not None]
         return [it.data(0, ITEM_ROLE) for it in self.tree.selectedItems() if it.data(0, ITEM_ROLE) is not None]
 
+    def update_footer(self) -> None:
+        """Clear and Automate to Sequence are grey with nothing to act on, as the panel's own
+        menu is (upstream #2106); a selected bin can be cleared but not automated."""
+        picked = bool(self.selected_items())
+        automate = self.footer_buttons.get("clip.automateToSequence")
+        clear = self.footer_buttons.get("project.delete")
+        if automate is not None:
+            automate.setEnabled(picked)
+        if clear is not None:
+            clear.setEnabled(picked or self.selected_bin is not None)
+
     # ----- data -----
+    def _search_soon(self, _text: str) -> None:
+        self._search_timer.start()
+
+    def _tree_item_changed(self, it: QTreeWidgetItem, col: int) -> None:
+        if col == 0:
+            self._renamed(it.data(0, ITEM_ROLE), it.data(0, BIN_ROLE), it.text(0))
+
     def refresh(self) -> None:
         engine = self.panel.engine
         params: dict[str, Any] = {"mode": self.mode, "expanded": sorted(self.expanded), "filter": self.filter.text()}
         if self.bin is not None:
             params["bin"] = self.bin
         if self.mode == "freeform":
-            params["width"] = max(100, self.free_scroll.viewport().width() - 2 * int(FreeformCanvas.PAD))
+            params["width"] = self.canvas.layout_width()
         if engine is None or not getattr(engine, "running", False):
             self._fallback()
             return
@@ -1455,6 +1499,7 @@ class BinView(QWidget):
         finally:
             self._updating = False
         self._update_head(selection)
+        self.update_footer()
         if self.top is not None:
             self.panel._update_tab_names()
 
@@ -1509,7 +1554,9 @@ class BinView(QWidget):
         fallback = bool(self.data.get("fallback"))
         self.stack.setCurrentWidget(self.free_scroll if mode == "freeform" and not fallback else self.icons if mode == "icon" else self.tree)
         self.sort_button.setVisible(mode == "icon")
-        self.size_slider.setVisible(mode != "freeform")
+        # it sizes Icon view's cards, the Freeform canvas and List view's thumbnails: a List
+        # without thumbnails has nothing for it to size
+        self.size_slider.setEnabled(mode != "list" or bool(self.panel.view.get("thumbnails")))
         self.size_slider.blockSignals(True)
         self.size_slider.setValue(self.icon_size)
         self.size_slider.blockSignals(False)
@@ -1540,15 +1587,15 @@ class BinView(QWidget):
                 if isinstance(w, (int, float)) and not isinstance(w, bool):
                     header.resizeSection(i, int(min(800, max(30, w))))
             header.blockSignals(False)
-        sort = self.data.get("sort") if isinstance(self.data.get("sort"), dict) else {}
+        sort: dict[str, Any] = v if isinstance(v := self.data.get("sort"), dict) else {}
         header = tree.header()
         if sort.get("column") in names:
             header.setSortIndicator(names.index(sort["column"]), Qt.SortOrder.DescendingOrder if sort.get("descending") else Qt.SortOrder.AscendingOrder)
         else:
             header.setSortIndicator(-1, Qt.SortOrder.AscendingOrder)
         thumbs = bool(self.panel.view.get("thumbnails")) and not self.data.get("fallback")
-        row_h = int(max(44, self.font_points * 3.6)) if thumbs else 0
-        tree.setIconSize(QSize(int(row_h * 16 / 9), row_h) if thumbs else QSize(36, 16))
+        row_h = self._thumb_row_height() if thumbs else 0
+        tree.setIconSize(QSize(int(row_h * 16 / 9), row_h) if thumbs else QSize(scale.px(36), scale.px(16)))
         parents: list[QTreeWidgetItem] = []
         reselect: list[QTreeWidgetItem] = []
         for row in rows:
@@ -1565,7 +1612,7 @@ class BinView(QWidget):
                 if row.get("bin") == self.selected_bin:
                     reselect.append(it)
             else:
-                cells = row.get("cells") if isinstance(row.get("cells"), dict) else {}
+                cells: dict[str, Any] = v if isinstance(v := row.get("cells"), dict) else {}
                 texts = []
                 for n in names:
                     if n == "Name":
@@ -1648,6 +1695,7 @@ class BinView(QWidget):
             bins = [it.data(0, BIN_ROLE) for it in self.tree.selectedItems() if it.data(0, BIN_ROLE) is not None]
         self.selected_bin = bins[-1] if bins and not items else None
         del view
+        self.update_footer()
         self.update_external_metadata()
         self.panel.command.emit("project.select", {"items": items})
 
@@ -1705,7 +1753,7 @@ class BinView(QWidget):
     def _open(self, item: Any, bin_id: Any, row: Any) -> None:
         if isinstance(bin_id, int):
             mods = QApplication.keyboardModifiers()
-            prefs = self.data.get("open") if isinstance(self.data.get("open"), dict) else {}
+            prefs: dict[str, Any] = v if isinstance(v := self.data.get("open"), dict) else {}
             key = "ctrl" if mods & Qt.KeyboardModifier.ControlModifier else "alt" if mods & Qt.KeyboardModifier.AltModifier else "plain"
             how = HOW.get(str(prefs.get(key) or ""), {"ctrl": "newTab", "alt": "newWindow"}.get(key, "inPlace"))
             self.panel.open_bin(self, bin_id, how)
@@ -1749,10 +1797,10 @@ class BinView(QWidget):
                     self.icons.editItem(it)
                     return True
             return False
-        for it in all_items(self.tree):
-            if (item is not None and it.data(0, ITEM_ROLE) == item) or (bin_id is not None and it.data(0, BIN_ROLE) == bin_id):
-                self.tree.setCurrentItem(it)
-                self.tree.editItem(it, 0)
+        for tree_it in all_items(self.tree):
+            if (item is not None and tree_it.data(0, ITEM_ROLE) == item) or (bin_id is not None and tree_it.data(0, BIN_ROLE) == bin_id):
+                self.tree.setCurrentItem(tree_it)
+                self.tree.editItem(tree_it, 0)
                 return True
         return False
 
@@ -1832,6 +1880,12 @@ class BinView(QWidget):
         else:
             self.panel.set_view({"view": mode})
 
+    def _files_dropped(self, paths: list[str]) -> None:
+        """Files dropped on a view are imported; a project file opens instead."""
+        opens = getattr(self.window(), "open_dropped_project", None)
+        if opens is None or not opens(paths):
+            self.panel.command.emit("mediaBrowser.import", {"paths": paths})
+
     def _size_changed(self, value: int) -> None:
         if self.own_mode is not None:
             self.own_size = value
@@ -1843,10 +1897,18 @@ class BinView(QWidget):
             size = self.icon_size
             self.icons.setGridSize(QSize(size + 24, round(size * 9 / 16) + 38))
             self.icons.doItemsLayout()
+        elif self.mode == "freeform":
+            self.canvas.fit()
         if not self.size_slider.isSliderDown():
             self._size_released()
 
+    def _thumb_row_height(self) -> int:
+        """List view's thumbnail follows the footer's Zoom, never smaller than a plain row."""
+        return int(max(scale.px(22), self.font_points * 2, scale.px(self.icon_size * 0.4)))
+
     def _size_released(self) -> None:
+        if self.mode in ("list", "freeform"):
+            self.refresh()  # the rows' thumbnails, or the width the cards wrap at
         if self.own_mode is None:
             self.panel.set_view({"iconSize": self.size_slider.value()})
 
@@ -1857,8 +1919,9 @@ class BinView(QWidget):
 
     def _column_resized(self, index: int, _old: int, new: int) -> None:
         names = [c.get("name") for c in self.data.get("columns") or [] if isinstance(c, dict)]
-        if 0 <= index < len(names) and isinstance(names[index], str) and not self.data.get("fallback"):
-            self._resized[names[index]] = new
+        name = names[index] if 0 <= index < len(names) else None
+        if isinstance(name, str) and not self.data.get("fallback"):
+            self._resized[name] = new
             self._resize_timer.start()
 
     def _send_resizes(self) -> None:
@@ -1874,7 +1937,7 @@ class BinView(QWidget):
 
     def _fill_sort_menu(self, m: QMenu) -> None:
         m.clear()
-        cur = self.view.get("iconSort") if isinstance(self.view.get("iconSort"), dict) else {}
+        cur: dict[str, Any] = v if isinstance(v := self.view.get("iconSort"), dict) else {}
         for col, label in (("", N_("User Order")), *((c, c) for c in SORT_ICONS)):
             a = m.addAction(tr(label))
             a.setObjectName(f"{self.prefix}.sortIcons.{col or 'userOrder'}")
@@ -2108,11 +2171,11 @@ class FreeformOptionsDialog(QDialog):
             v = opts.get(key)
             return float(v) if isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v) else default
 
-        self.grid = QSpinBox(self)
+        self.grid = CalcSpinBox(self)
         self.grid.setObjectName("project.freeformOptions.grid")
         self.grid.setRange(*self.RANGES["grid"])
         self.grid.setValue(int(min(200, max(4, num("grid", 20)))))
-        self.card = QSpinBox(self)
+        self.card = CalcSpinBox(self)
         self.card.setObjectName("project.freeformOptions.cardSize")
         self.card.setRange(*self.RANGES["cardSize"])
         self.card.setValue(int(min(480, max(48, num("cardSize", 128)))))
@@ -2298,7 +2361,7 @@ class ProjectPanel(QWidget):
         self.tabs.addTab(tr("Project"))
         self.tabs.setTabButton(0, QTabBar.ButtonPosition.RightSide, None)
         self.tabs.setTabButton(0, QTabBar.ButtonPosition.LeftSide, None)
-        self.tabs.currentChanged.connect(lambda i: self.stack.setCurrentIndex(max(0, i)))
+        self.tabs.currentChanged.connect(self._tab_changed)
         self.tabs.tabCloseRequested.connect(self.close_tab)
         self.tabs.hide()
         self.main = BinView(self, "project")
@@ -2414,7 +2477,7 @@ class ProjectPanel(QWidget):
         engine.execute(
             cid,
             params,
-            on_reply=lambda _r, _b: refresh and self.refresh_all(),
+            on_reply=lambda _r, _b: self.refresh_all() if refresh else None,
             on_error=lambda m: self.message.emit(f"{cid}: {m}"),
         )
 
@@ -2586,10 +2649,15 @@ class ProjectPanel(QWidget):
         if "rename" in patch:
             self.set_rename(patch["rename"])
 
+    def _tab_changed(self, i: int) -> None:
+        self.stack.setCurrentIndex(max(0, i))
+
     def close_tab(self, index: int) -> None:
         if index <= 0 or index >= self.stack.count():
             return
         w = self.stack.widget(index)
+        if w is None:  # the index is checked above: a programming error
+            raise RuntimeError(f"close_tab: no bin view at {index}")
         self.stack.removeWidget(w)
         w.deleteLater()
         self.tabs.removeTab(index)
@@ -2661,7 +2729,7 @@ class ProjectPanel(QWidget):
 
     def metadata_display(self) -> None:
         available = [a for a in self.view.get("available") or [] if isinstance(a, str)]
-        shown = [c.get("name") for c in (self.view.get("view") or {}).get("columns") or [] if isinstance(c, dict) and isinstance(c.get("name"), str)]
+        shown = [str(c.get("name")) for c in (self.view.get("view") or {}).get("columns") or [] if isinstance(c, dict) and isinstance(c.get("name"), str)]
         dlg = MetadataDisplayDialog(available or shown, shown, self)
         self._open_dialog(dlg, lambda: self.set_view_cmd("project.columns.set", {"columns": dlg.columns()}))
 
@@ -2753,18 +2821,25 @@ class ProjectPanel(QWidget):
             else:
                 entries.append(a)
 
-        add("stack", N_("Stack"), "project.freeform.stack", {"items": items}, len(items) > 1)
-        add("unstack", N_("Unstack"), "project.freeform.unstack", {"items": items}, view.canvas.stack_of(item) is not None)
-        m.insertActions(first, entries)
+        add("stack", N_("Stack"), "project.freeform.stack", {"items": items, "width": view.canvas.layout_width()}, len(items) > 1)
+        add("unstack", N_("Unstack"), "project.freeform.unstack", {"items": items, "width": view.canvas.layout_width()}, view.canvas.stack_of(item) is not None)
+        if first is None:
+            m.addActions(entries)
+        else:
+            m.insertActions(first, entries)
         size = QMenu(tr("Clip Size"), m)
         size.setObjectName(f"{view.prefix}.cardMenu.clipSize")
-        add("larger", N_("Larger"), "project.freeform.resize", {"items": items, "step": 1}, menu=size)
-        add("smaller", N_("Smaller"), "project.freeform.resize", {"items": items, "step": -1}, menu=size)
+        add("larger", N_("Larger"), "project.freeform.resize", {"items": items, "step": 1, "width": view.canvas.layout_width()}, menu=size)
+        add("smaller", N_("Smaller"), "project.freeform.resize", {"items": items, "step": -1, "width": view.canvas.layout_width()}, menu=size)
         card = (self.view.get("freeform") or {}).get("cardSize") if isinstance(self.view.get("freeform"), dict) else None
         default = card if isinstance(card, (int, float)) and not isinstance(card, bool) else 128
-        add("default", N_("Default"), "project.freeform.resize", {"items": items, "size": default}, menu=size)
-        m.insertMenu(first, size)
-        m.insertSeparator(first)
+        add("default", N_("Default"), "project.freeform.resize", {"items": items, "size": default, "width": view.canvas.layout_width()}, menu=size)
+        if first is None:
+            m.addMenu(size)
+            m.addSeparator()
+        else:
+            m.insertMenu(first, size)
+            m.insertSeparator(first)
         return m
 
     def canvas_menu(self, view: BinView) -> QMenu:
@@ -2780,7 +2855,7 @@ class ProjectPanel(QWidget):
             a.setEnabled(enabled)
             a.triggered.connect(fn)
 
-        add(top, "alignToGrid", N_("Align to Grid"), lambda: self.command.emit("project.freeform.alignToGrid", {"bin": bin_id}))
+        add(top, "alignToGrid", N_("Align to Grid"), lambda: self.command.emit("project.freeform.alignToGrid", {"bin": bin_id, "width": view.canvas.layout_width()}))
         add(top, "resetToGrid", N_("Reset to Grid"), lambda: self.command.emit("project.freeform.reset", {"bin": bin_id}))
         top.addSeparator()
         add(top, "saveArrangement", N_("Save Arrangement…"), lambda: self.save_arrangement(view))
@@ -2797,7 +2872,10 @@ class ProjectPanel(QWidget):
         top.addSeparator()
         add(top, "options", N_("Freeform View Options…"), self.freeform_options)
         top.addSeparator()
-        m.insertActions(first, top.actions())
+        if first is None:
+            m.addActions(top.actions())
+        else:
+            m.insertActions(first, top.actions())
         return m
 
     def save_arrangement(self, view: BinView) -> None:
@@ -2807,12 +2885,13 @@ class ProjectPanel(QWidget):
 
         def ok() -> None:
             if dlg.text():
-                self.command.emit("project.freeform.saveArrangement", {"name": dlg.text(), "bin": dlg.bin})
+                self.command.emit("project.freeform.saveArrangement",
+                                  {"name": dlg.text(), "bin": dlg.bin, "width": view.canvas.layout_width()})
 
         self._open_dialog(dlg, ok)
 
     def freeform_options(self) -> None:
-        opts = self.view.get("freeform") if isinstance(self.view.get("freeform"), dict) else {}
+        opts: dict[str, Any] = v if isinstance(v := self.view.get("freeform"), dict) else {}
         dlg = FreeformOptionsDialog(opts, self)
         self._open_dialog(dlg, lambda: self.set_view_cmd("project.freeform.options", dlg.values()))
 
@@ -2999,7 +3078,7 @@ class ProjectPanel(QWidget):
         if value is None:
             self.close_dialog()
             return
-        openers = {
+        openers: dict[str, Callable[[], None]] = {
             "metadataDisplay": self.metadata_display,
             "savePresetAs": self.save_preset_as,
             "managePresets": self.manage_presets,

@@ -21,7 +21,7 @@ from sqlalchemy import (
     cast,
     func,
 )
-from sqlalchemy.dialects.postgresql import JSONB
+from sqlalchemy.dialects.postgresql import ARRAY, JSONB
 from sqlalchemy.types import UserDefinedType
 
 metadata = MetaData(schema="backlot")
@@ -496,5 +496,182 @@ story_link = Table(
     Column("ref_id", Text, nullable=False),
     Column("ref_sha256", LargeBinary),
     Column("deleted_at", TIMESTAMP(timezone=True)),
+    *_common(),
+)
+
+work_calendar = Table(
+    "work_calendar",
+    metadata,
+    Column("id", Uuid, primary_key=True),
+    Column("code", Text, nullable=False),
+    Column("name", Text, nullable=False),
+    Column("country", CHAR(2)),
+    Column("weekly_minutes", ARRAY(SmallInteger), nullable=False),
+    *_common(),
+)
+
+production_work_calendar = Table(
+    "production_work_calendar",
+    metadata,
+    Column("production_id", Uuid, primary_key=True),
+    Column("calendar_id", Uuid, nullable=False),
+    Column("updated_at", TIMESTAMP(timezone=True), nullable=False),
+    Column("updated_by", Text, nullable=False),
+)
+
+resource = Table(
+    "resource",
+    metadata,
+    Column("id", Uuid, primary_key=True),
+    Column("kind", Text, nullable=False),
+    Column("person_id", Uuid, nullable=False),
+    Column("roles", ARRAY(Text), nullable=False),
+    Column("note", Text),
+    Column("retired_at", TIMESTAMP(timezone=True)),
+    *_common(),
+)
+
+team = Table(
+    "team",
+    metadata,
+    Column("id", Uuid, primary_key=True),
+    Column("code", Text, nullable=False),
+    Column("name", Text, nullable=False),
+    Column("label_key", Text),
+    Column("kind", Text, nullable=False),
+    Column("production_id", Uuid),
+    Column("retired_at", TIMESTAMP(timezone=True)),
+    *_common(),
+)
+
+team_member = Table(
+    "team_member",
+    metadata,
+    Column("team_id", Uuid, primary_key=True),
+    Column("resource_id", Uuid, primary_key=True),
+    Column("valid_from", Date, primary_key=True),
+    Column("valid_until", Date),
+    Column("created_at", TIMESTAMP(timezone=True), nullable=False),
+    Column("created_by", Text, nullable=False),
+)
+
+resource_calendar_period = Table(
+    "resource_calendar_period",
+    metadata,
+    Column("resource_id", Uuid, primary_key=True),
+    Column("valid_from", Date, primary_key=True),
+    Column("valid_until", Date),
+    Column("calendar_id", Uuid, nullable=False),
+    Column("percent", SmallInteger, nullable=False),
+    Column("created_at", TIMESTAMP(timezone=True), nullable=False),
+    Column("created_by", Text, nullable=False),
+)
+
+calendar_exception = Table(
+    "calendar_exception",
+    metadata,
+    Column("id", Uuid, primary_key=True),
+    Column("calendar_id", Uuid),
+    Column("resource_id", Uuid),
+    Column("date_from", Date, nullable=False),
+    Column("date_to", Date, nullable=False),
+    Column("kind", Text, nullable=False),
+    Column("minutes_override", SmallInteger),
+    Column("label", Text),
+    Column("source", Text, nullable=False),
+    *_common(),
+)
+
+schedule_scenario = Table(
+    "schedule_scenario",
+    metadata,
+    Column("id", Uuid, primary_key=True),
+    Column("production_id", Uuid, nullable=False),
+    Column("name", Text, nullable=False),
+    Column("note", Text),
+    Column("state", Text, nullable=False),
+    Column("accepted_at", TIMESTAMP(timezone=True)),
+    *_common(),
+)
+
+schedule_scenario_task = Table(
+    "schedule_scenario_task",
+    metadata,
+    Column("scenario_id", Uuid, primary_key=True),
+    Column("task_id", Uuid, primary_key=True),
+    Column("base_row_version", Integer, nullable=False),
+    Column("start_date", Date),
+    Column("due_date", Date),
+    Column("estimate_minutes", Integer),
+)
+
+schedule_scenario_assignment = Table(
+    "schedule_scenario_assignment",
+    metadata,
+    Column("scenario_id", Uuid, primary_key=True),
+    Column("task_id", Uuid, primary_key=True),
+    Column("person_id", Uuid, primary_key=True),
+    Column("op", Text, nullable=False),
+)
+
+# ---- TimeTracker (migration 0011, G2-16 section 4)
+time_category = Table(
+    "time_category",
+    metadata,
+    Column("id", Uuid, primary_key=True),
+    Column("production_id", Uuid),
+    Column("code", Text, nullable=False),
+    Column("label_key", Text, nullable=False),
+    Column("name", Text),
+    Column("requires_task", Boolean, nullable=False),
+    Column("ordinal", SmallInteger, nullable=False),
+    Column("retired_at", TIMESTAMP(timezone=True)),
+    *_common(),
+)
+
+time_timer = Table(
+    "time_timer",
+    metadata,
+    Column("person_id", Uuid, primary_key=True),
+    Column("production_id", Uuid, nullable=False),
+    Column("task_id", Uuid),
+    Column("category_id", Uuid, nullable=False),
+    Column("note", Text),
+    Column("started_at", TIMESTAMP(timezone=True), nullable=False),
+    Column("created_at", TIMESTAMP(timezone=True), nullable=False),
+)
+
+timesheet = Table(
+    "timesheet",
+    metadata,
+    Column("id", Uuid, primary_key=True),
+    Column("production_id", Uuid, nullable=False),
+    Column("person_id", Uuid, nullable=False),
+    Column("week_start", Date, nullable=False),
+    Column("status_id", Uuid, nullable=False),
+    Column("submitted_at", TIMESTAMP(timezone=True)),
+    Column("decided_at", TIMESTAMP(timezone=True)),
+    *_common(),
+)
+
+time_entry = Table(
+    "time_entry",
+    metadata,
+    Column("id", Uuid, primary_key=True),
+    Column("production_id", Uuid, nullable=False),
+    Column("timesheet_id", Uuid, nullable=False),
+    Column("person_id", Uuid, nullable=False),
+    Column("task_id", Uuid),
+    Column("category_id", Uuid, nullable=False),
+    Column("kind", Text, nullable=False),
+    Column("source", Text, nullable=False),
+    Column("work_date", Date, nullable=False),
+    Column("started_at", TIMESTAMP(timezone=True)),
+    Column("ended_at", TIMESTAMP(timezone=True)),
+    Column("minutes", Integer, nullable=False),
+    Column("note", Text),
+    Column("corrects_entry_id", Uuid),
+    Column("split_group_id", Uuid),
+    Column("retired_at", TIMESTAMP(timezone=True)),
     *_common(),
 )

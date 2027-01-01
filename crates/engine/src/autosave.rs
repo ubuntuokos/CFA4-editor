@@ -169,6 +169,8 @@ pub struct Preferences {
     pub version: u32,
     pub general: settings::GeneralPrefs,
     pub appearance: settings::AppearancePrefs,
+    /// The local AI servers (CFA4-AG-UI-INTEGRATION-001 F5).
+    pub ai_providers: crate::ai_provider::AiProviderPrefs,
     pub audio: AudioPrefs,
     pub audio_hardware: settings::AudioHardwarePrefs,
     pub auto_save: AutoSavePrefs,
@@ -181,6 +183,8 @@ pub struct Preferences {
     pub diagnostics: settings::DiagnosticsPrefs,
     /// Kill switches of the external video sources (CFA4-VIDEO-EXTERNAL-SOURCES-001 §5.4).
     pub external: crate::external_prefs::ExternalPrefs,
+    /// The per-card AI switch (CFA4-ADAPTIVE-CAPABILITY-001 §8).
+    pub hardware: crate::hardware_prefs::HardwarePrefs,
     pub media: MediaPrefs,
     pub media_backends: settings::MediaBackendPrefs,
     pub media_analysis: settings::MediaAnalysisPrefs,
@@ -221,6 +225,7 @@ impl Default for Preferences {
             version: settings::PREFS_VERSION,
             general: Default::default(),
             appearance: Default::default(),
+            ai_providers: Default::default(),
             audio: Default::default(),
             audio_hardware: Default::default(),
             auto_save: Default::default(),
@@ -231,6 +236,7 @@ impl Default for Preferences {
             external_programs: Default::default(),
             diagnostics: Default::default(),
             external: Default::default(),
+            hardware: Default::default(),
             media: Default::default(),
             media_backends: Default::default(),
             media_analysis: Default::default(),
@@ -455,6 +461,8 @@ impl Preferences {
         self.cameras.clamp();
         self.labels.sanitize_labels();
         self.external.clamp();
+        self.ai_providers.clamp();
+        self.hardware.clamp();
         self.appearance.sync_color_theme();
         self.version = settings::PREFS_VERSION;
     }
@@ -493,12 +501,22 @@ impl Preferences {
         if let Some(id) = crate::external_prefs::ExternalPrefs::provider_key(key) {
             return self.external.providers.get(id).map(|s| Value::Bool(s.enabled));
         }
+        if let Some(card) = crate::hardware_prefs::card_of(key) {
+            return self.hardware.ai_gpus.get(card).map(|on| Value::Bool(*on));
+        }
         let v = self.to_value();
         key.split('.').try_fold(&v, |v, k| v.get(k)).cloned()
     }
 
     /// Set one key (type-checked against the schema, values clamped to their ranges).
     pub fn set(&mut self, key: &str, value: Value) -> Result<(), String> {
+        if key == "aiProviders" || key.starts_with("aiProviders.") {
+            return Err(format!("`{key}` is changed with the `ai.provider.*` commands"));
+        }
+        // `hardware.aiGpus.<card>`: the card key holds dots; `null` removes the entry
+        if let Some(card) = crate::hardware_prefs::card_of(key) {
+            return self.hardware.set(card, &value);
+        }
         let mut v = self.to_value();
         let parts: Vec<&str> = key.split('.').filter(|k| !k.is_empty()).collect();
         if parts.is_empty() {
@@ -681,7 +699,8 @@ pub fn scan_candidates(data_dir: &Path, skip: Option<&Path>) -> Vec<RecoveryCand
 
 /// Load a candidate's snapshot.
 pub fn load_candidate(c: &RecoveryCandidate) -> Result<cfa4_format::Loaded, String> {
-    let b = fs::read(c.dir.join(SNAPSHOT)).map_err(|e| format!("{}: {e}", c.dir.display()))?;
+    let b = cfa4_media::reader::read_regular_file_bounded(&c.dir.join(SNAPSHOT), cfa4_format::MAX_PROJECT_BYTES)
+        .map_err(|e| format!("{}: {e}", c.dir.display()))?;
     cfa4_format::decode(&b).map_err(|e| e.to_string())
 }
 

@@ -16,7 +16,6 @@ from typing import Any
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import (
     QDialog,
-    QDoubleSpinBox,
     QFormLayout,
     QHBoxLayout,
     QLabel,
@@ -29,6 +28,8 @@ from PySide6.QtWidgets import (
 from ..engine import EngineClient
 from ..i18n import fmt, tr
 from ..design import content_panels as CP
+from ..design import scale
+from ..interaction.spin import CalcDoubleSpinBox
 
 
 def number(value: Any, default: float) -> float:
@@ -51,7 +52,7 @@ class RemixPropertiesDialog(QDialog):
         seconds = number(state.get("seconds"), 0.0)
         lay = QVBoxLayout(self)
         form = QFormLayout()
-        self.duration = QDoubleSpinBox(self)
+        self.duration = CalcDoubleSpinBox(self)
         self.duration.setObjectName("remixProperties.duration")
         self.duration.setRange(1.0, 36_000.0)
         self.duration.setDecimals(2)
@@ -85,7 +86,7 @@ class RemixPropertiesDialog(QDialog):
         ok.clicked.connect(self.apply)
         row.addWidget(ok)
         lay.addLayout(row)
-        self.setMinimumWidth(320)
+        self.setMinimumWidth(scale.px(320))
 
     def _slider(self, name: str, value: float) -> QSlider:
         s = QSlider(Qt.Orientation.Horizontal, self)

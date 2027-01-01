@@ -41,4 +41,4 @@ The engine runs the dry copy, the one undo step, save/reload and the source-medi
 | `command_batch` `atomic: true` | E1 commands exist; the batch flag is a separate step | later E1 follow-up |
 | `TimelineAdapter` in the engine | done: `cfa4_engine::timeline_adapter::SessionTimelineAdapter` applies an approved item through `plan.prepare` + `plan.commit` (one undo step, revision-bound). What remains: an `ArtifactSource` backed by the recipe store; `compare_versions` (needs the Qt A/B view, refuses with `TIMELINE_COMPARE_NOT_AVAILABLE`) | recipe store, Qt A/B view |
 | two copies of `ApprovalStatus` (here and in `cfa4-recipe`) | `cfa4-recipe` is in an open pull request (R1.5: no building on it) | after the F1 merge: `cfa4-recipe` re-exports this one |
-| persistence of ledger, Tacks and sessions; audit event per transition | needs the `agent`/`story` schema (H-9, ticket #48) | F9 |
+| persistence of ledger, Tacks and sessions; audit event per transition | the one ledger stays `cfa4-approval`; persistence is the approval/Plan Review owner's, no `agent` schema (FINAL-PLAN ch. 20 X-3, X-4; `story` only for continuity tables, H-25) | F9 |

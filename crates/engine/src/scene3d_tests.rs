@@ -367,3 +367,55 @@ fn t04_undo_redo_and_stale_revision() {
     assert!(s.undo().is_some());
     assert!(s.project.scene3d.cameras.is_empty());
 }
+
+#[test]
+fn the_same_content_is_imported_once_and_removed_assets_are_reported() {
+    let d = temp_dir("dedup");
+    let (mut s, id, path) = session_with_asset(&d);
+    let again = s.execute("scene3d.import", json!({"path": path, "name": "other"})).unwrap();
+    assert_eq!((again["id"].as_u64(), again["existing"].as_bool()), (Some(id), Some(true)));
+    assert_eq!(s.project.scene3d.assets.len(), 1);
+
+    // the same file next to different dependencies is another asset
+    let copy = d.join("copy");
+    std::fs::create_dir_all(&copy).unwrap();
+    std::fs::write(copy.join("tri.obj"), OBJ).unwrap();
+    std::fs::write(copy.join("m.mtl"), "newmtl b\n").unwrap();
+    let other = s.execute("scene3d.import", json!({"path": copy.join("tri.obj").to_string_lossy()})).unwrap();
+    assert_ne!(other["id"].as_u64(), Some(id));
+
+    let uuid = s.project.scene3d.assets[0].uuid.clone();
+    let node = s.execute("scene3d.addNode", json!({"assetUuid": uuid})).unwrap()["uuid"].clone();
+    assert_eq!(s.execute("scene3d.check", json!({})).unwrap()["danglingNodes"], json!([]));
+    s.execute("scene3d.remove", json!({"id": id})).unwrap();
+    assert_eq!(s.execute("scene3d.check", json!({})).unwrap()["danglingNodes"], json!([node]));
+    let _ = std::fs::remove_dir_all(&d);
+}
+
+#[test]
+fn nodes_are_grouped_and_a_removed_group_leaves_them_in_place() {
+    let mut s = Session::default();
+    let add = |s: &mut Session, name: &str| s.execute("scene3d.addNode", json!({ "name": name })).expect("add")["uuid"].as_str().expect("uuid").to_string();
+    let group = add(&mut s, "Group");
+    let part = add(&mut s, "Part");
+    let half = std::f64::consts::FRAC_1_SQRT_2;
+    s.execute("scene3d.setNode", json!({"uuid": group, "translation": [1.0, 0.0, 0.0], "rotation": [0.0, half, 0.0, half], "scale": [2.0, 2.0, 2.0]}))
+        .expect("group");
+    s.execute("scene3d.setNode", json!({"uuid": part, "translation": [1.0, 0.0, 0.0], "parent": group})).expect("parent");
+
+    assert!(s.execute("scene3d.setNode", json!({"uuid": group, "parent": part})).is_err(), "cycle");
+    assert!(s.execute("scene3d.setNode", json!({"uuid": group, "parent": group})).is_err(), "self");
+    assert!(s.execute("scene3d.setNode", json!({"uuid": part, "parent": "missing"})).is_err());
+    assert!(s.execute("scene3d.addNode", json!({"parent": "missing"})).is_err());
+
+    s.execute("scene3d.removeNode", json!({ "uuid": group })).expect("remove");
+    let n = s.project.scene3d.node_by_uuid(&part).expect("part");
+    assert_eq!(n.parent, None);
+    // turned a quarter about +Y, the part's +X offset points to -Z
+    for (got, want) in n.transform.translation.iter().zip([1.0, 0.0, -2.0]) {
+        assert!((got - want).abs() < 1e-9, "{:?}", n.transform);
+    }
+    assert_eq!(n.transform.scale, [2.0, 2.0, 2.0]);
+    s.execute("edit.undo", json!({})).expect("undo");
+    assert_eq!(s.project.scene3d.node_by_uuid(&part).expect("part").parent.as_deref(), Some(group.as_str()));
+}

@@ -97,15 +97,15 @@ class TextToSpeechPanel(QWidget):
         self._poll.timeout.connect(self._poll_jobs)
 
         t = theme.current()
-        self.scroll = QScrollArea(self)
-        self.scroll.setWidgetResizable(True)
-        self.scroll.setFrameShape(QFrame.Shape.NoFrame)
-        self.scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
-        body = QWidget(self.scroll)
+        self.scroll_area = QScrollArea(self)
+        self.scroll_area.setWidgetResizable(True)
+        self.scroll_area.setFrameShape(QFrame.Shape.NoFrame)
+        self.scroll_area.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+        body = QWidget(self.scroll_area)
         self.lay = QVBoxLayout(body)
-        self.lay.setContentsMargins(14, 8, 14, 8)
-        self.lay.setSpacing(2)
-        self.scroll.setWidget(body)
+        self.lay.setContentsMargins(scale.px(14), scale.px(8), scale.px(14), scale.px(8))
+        self.lay.setSpacing(scale.px(2))
+        self.scroll_area.setWidget(body)
 
         mode = QHBoxLayout()
         self.mode = QLabel(body)
@@ -139,7 +139,7 @@ class TextToSpeechPanel(QWidget):
             f"QFrame#tts\\.downloadBox {{ background: {t.field_bg}; border: 1px solid {t.field_border}; border-radius: 4px; }}"
         )
         box = QVBoxLayout(self.download_box)
-        box.setContentsMargins(8, 8, 8, 8)
+        box.setContentsMargins(scale.px(8), scale.px(8), scale.px(8), scale.px(8))
         self.download_title = QLabel(self.download_box)
         self.download_title.setWordWrap(True)
         self.download_note = QLabel(self.download_box)
@@ -189,8 +189,8 @@ class TextToSpeechPanel(QWidget):
         self.lay.addWidget(self.advanced)
         self.advanced_body = QWidget(body)
         adv = QVBoxLayout(self.advanced_body)
-        adv.setContentsMargins(0, 4, 0, 0)
-        adv.setSpacing(2)
+        adv.setContentsMargins(0, scale.px(4), 0, 0)
+        adv.setSpacing(scale.px(2))
         adv.addWidget(self._label(tr("Vocal pitch")))
         self.pitch_combo = QComboBox(self.advanced_body)
         self.pitch_combo.setObjectName("tts.pitch")
@@ -205,12 +205,12 @@ class TextToSpeechPanel(QWidget):
         self.pace_slider.setValue(20)
         self.pace_slider.valueChanged.connect(lambda v: self._set_pace(v / 20))
         self.pace_value = QLabel(self.advanced_body)
-        self.pace_value.setFixedWidth(46)
+        self.pace_value.setFixedWidth(scale.px(46))
         pace.addWidget(self.pace_slider, 1)
         pace.addWidget(self.pace_value)
         adv.addLayout(pace)
         ticks = QHBoxLayout()
-        ticks.setContentsMargins(0, 0, 50, 0)
+        ticks.setContentsMargins(0, 0, scale.px(50), 0)
         for text, stretch in (("0.5×", 1), ("1×", 2), ("2×", 0)):
             tick = QLabel(text, self.advanced_body)
             tick.setStyleSheet(f"color: {t.text_faint}; font-size: {scale.font_px(10.5)}px;")
@@ -237,14 +237,14 @@ class TextToSpeechPanel(QWidget):
         self.text = QPlainTextEdit(body)
         self.text.setObjectName("tts.text")
         self.text.setPlaceholderText(tr("Type what you want the voice to say"))
-        self.text.setMinimumHeight(150)
+        self.text.setMinimumHeight(scale.px(150))
         self.text.textChanged.connect(self._text_changed)
         self.lay.addWidget(self.text, 1)
         self.lay.addStretch(1)
 
         foot = QHBoxLayout()
-        foot.setContentsMargins(14, 10, 14, 10)
-        foot.setSpacing(10)
+        foot.setContentsMargins(scale.px(14), scale.px(10), scale.px(14), scale.px(10))
+        foot.setSpacing(scale.px(10))
         self.preview = QPushButton(body)
         self.preview.setObjectName("tts.preview")
         self.preview.clicked.connect(self._preview)
@@ -257,12 +257,16 @@ class TextToSpeechPanel(QWidget):
             f" QPushButton:disabled {{ background: {t.field_bg}; color: {t.text_faint}; }}"
         )
         self.save.clicked.connect(self._save)
+        self.captions = QPushButton(body)
+        self.captions.setObjectName("tts.createCaptions")
+        self.captions.clicked.connect(self._create_captions)
         foot.addWidget(self.preview, 1)
         foot.addWidget(self.save, 1)
+        foot.addWidget(self.captions, 1)
         v = QVBoxLayout(self)
         v.setContentsMargins(0, 0, 0, 0)
         v.setSpacing(0)
-        v.addWidget(self.scroll, 1)
+        v.addWidget(self.scroll_area, 1)
         v.addLayout(foot)
         self._sync()
 
@@ -383,20 +387,21 @@ class TextToSpeechPanel(QWidget):
     def params(self) -> dict[str, Any]:
         return {"text": self.text.toPlainText(), "voice": self.voice, "pitch": self.pitch, "pace": round(self.pace, 2)}
 
-    def start(self, cmd: str, params: dict[str, Any], play: bool) -> None:
-        """Synthesize in the background (or reuse the cache), then run ``cmd``."""
+    def start(self, cmd: str, params: dict[str, Any], play: bool, then: Callable[[], None] | None = None) -> None:
+        """Synthesize in the background (or reuse the cache), then run ``cmd``, or call ``then``."""
         if not self.running or self.pending is not None:
             return
         render = {k: v for k, v in params.items() if k not in ("dir", "time")}
         # the project and sequence it is for: a narration finished after another one was opened is not placed there
-        self.pending = {"cmd": cmd, "params": params, "play": play, "job": None, "context": self.context()}
+        run = then or (lambda: self.run_now(cmd, params, play))
+        self.pending = {"cmd": cmd, "params": params, "play": play, "job": None, "context": self.context(), "run": run}
         self._sync()
 
         def rendered(r: Any, _b: bytes | None) -> None:
             job = r.get("job") if isinstance(r, dict) else None
             if job is None:
                 self.pending = None
-                self.run_now(cmd, params, play)
+                run()
             else:
                 assert self.pending is not None
                 self.pending["job"] = int(job)
@@ -493,7 +498,7 @@ class TextToSpeechPanel(QWidget):
                     elif p.get("context") != self.context():
                         self.status.emit(tr("Text to Speech: another sequence is open now; the narration was not placed"))
                     else:
-                        self.run_now(p["cmd"], p["params"], p["play"])
+                        p["run"]()
             if self.download_job is not None:
                 j = jobs.get(self.download_job)
                 if j is None or j.get("finished"):
@@ -577,6 +582,12 @@ class TextToSpeechPanel(QWidget):
             self.start("tts.edit", {**p, "clip": self.loaded_from[0]}, False)
         else:
             self.start("tts.create", p, False)
+
+    def _create_captions(self) -> None:
+        if self.loaded_from is not None:
+            self.engine.execute(
+                "captions.fromNarration", {"clip": self.loaded_from[0]}, on_error=lambda m: self.status.emit(m)
+            )
 
     def _ask_download(self) -> None:
         self.confirm_download = True
@@ -738,3 +749,6 @@ class TextToSpeechPanel(QWidget):
         self.preview.setEnabled(self.can_say())
         self.save.setText("+  " + (tr("Save") if self.loaded_from is not None else tr("Add to timeline")))
         self.save.setEnabled(self.can_say() and self.has_sequence)
+        self.captions.setText(tr("Create captions"))
+        self.captions.setVisible(self.loaded_from is not None)
+        self.captions.setEnabled(self.pending is None and self.has_sequence)

@@ -128,8 +128,8 @@ def text_lines(text: Any) -> list[dict[str, Any]]:
         for c in ln.get("carets") or []:
             if isinstance(c, list) and len(c) == 2 and isinstance(c[0], int) and not isinstance(c[0], bool):
                 stops.append((max(0, min(c[0], MAX_TEXT * 4)), _num(c[1])))
-        start = ln.get("start") if isinstance(ln.get("start"), int) else 0
-        end = ln.get("end") if isinstance(ln.get("end"), int) else start
+        start = _v if isinstance(_v := ln.get("start"), int) else 0
+        end = _v if isinstance(_v := ln.get("end"), int) else start
         out.append({"start": start, "end": max(start, end), "baseline": _num(ln.get("baseline")), "x": _num(ln.get("x")),
                     "width": _num(ln.get("width")), "ascent": _num(ln.get("ascent")), "descent": _num(ln.get("descent")),
                     "carets": stops})
@@ -167,7 +167,7 @@ def caret_hit(lines: list[dict[str, Any]], x: float, y: float, vertical: bool = 
     if not lines:
         return 0
     ln = min(lines, key=dist)
-    return min(ln["carets"], key=lambda c: abs(c[1] - x))[0] if ln["carets"] else ln["start"]
+    return int(min(ln["carets"], key=lambda c: abs(c[1] - x))[0] if ln["carets"] else ln["start"])
 
 
 def selection_rects(lines: list[dict[str, Any]], a: int, b: int) -> list[tuple[float, float, float, float]]:
@@ -217,13 +217,17 @@ class Layer:
         self.layer = d.get("layer")
         self.to_screen = to_screen
         self.canvas_to_screen = canvas_to_screen
-        lb = d.get("local") if isinstance(d.get("local"), list) and len(d["local"]) == 4 else [0, 0, 0, 0]
+        lb = _v if isinstance(_v := d.get("local"), list) and len(_v) == 4 else [0, 0, 0, 0]
         self.local = [_num(x) for x in lb]
-        self.text = d.get("text") if isinstance(d.get("text"), dict) else None
-        self.shape = d.get("shape") if isinstance(d.get("shape"), dict) else None
+        self.text = _v if isinstance(_v := d.get("text"), dict) else None
+        self.shape = _v if isinstance(_v := d.get("shape"), dict) else None
+        self.uid = d.get("uid")
+        line = (self.shape or {}).get("line")
+        self.line = line if isinstance(line, dict) else None
+        self.boxed = not (d.get("group") or d.get("camera"))
         self.position = _pt(d.get("position"))
         self.anchor = _pt(d.get("anchor"))
-        sc = d.get("scale") if isinstance(d.get("scale"), list) and len(d["scale"]) == 2 else [100, 100]
+        sc = _v if isinstance(_v := d.get("scale"), list) and len(_v) == 2 else [100, 100]
         self.scale = (_num(sc[0], 100.0), _num(sc[1], 100.0))  # width, height in %
 
     def map(self, x: float, y: float) -> QPointF:
@@ -232,6 +236,13 @@ class Layer:
     def quad(self) -> list[QPointF]:
         x0, y0, x1, y1 = self.local
         return [self.map(x0, y0), self.map(x1, y0), self.map(x1, y1), self.map(x0, y1)]
+
+    def line_ends(self) -> list[QPointF]:
+        """A line's two ends on screen (none for any other layer)."""
+        ends = (self.line or {}).get("ends")
+        if not isinstance(ends, list) or len(ends) != 2 or not all(isinstance(e, list) for e in ends):
+            return []
+        return [self.map(_num(e[0]), _num(e[1])) for e in ends]
 
     def screen_scale(self) -> float:
         t = self.to_screen
@@ -263,7 +274,7 @@ class Layer:
         q = self.quad()
         if _len(q[1] - q[0]) < 4 * CORNER_INSET or _len(q[3] - q[0]) < 4 * CORNER_INSET:
             return None
-        size = self.shape.get("size") if isinstance(self.shape.get("size"), list) and len(self.shape["size"]) == 2 else [0, 0]
+        size = _v if isinstance(_v := self.shape.get("size"), list) and len(_v) == 2 else [0, 0]
         r = max(0.0, min(_num(self.shape.get("cornerRadius")), _num(size[0]) / 2, _num(size[1]) / 2))
         return r, self.corner_points(r)
 
@@ -320,14 +331,14 @@ def handle_drag(v: Layer, n: int, start: QPointF, cur: QPointF, keep_ratio: bool
                 rect[1] = rect[3] - h * f
             else:
                 rect[3] = rect[1] + h * f
-        size = v.shape.get("size") if isinstance(v.shape.get("size"), list) and len(v.shape["size"]) == 2 else [0, 0]
+        size = _v if isinstance(_v := v.shape.get("size"), list) and len(_v) == 2 else [0, 0]
 
         def ratio(x: float, y: float) -> float:
             return x / y if y > 0 else 1.0
 
         kx, ky = ratio(rect[2] - rect[0], frm[2] - frm[0]), ratio(rect[3] - rect[1], frm[3] - frm[1])
         ox, oy = rect[0] - frm[0] * kx, rect[1] - frm[1] * ky
-        props = {"size": [_num(size[0]) * kx, _num(size[1]) * ky], "anchor": [v.anchor.x() - ox, v.anchor.y() - oy]}
+        props: dict[str, Any] = {"size": [_num(size[0]) * kx, _num(size[1]) * ky], "anchor": [v.anchor.x() - ox, v.anchor.y() - oy]}
         return box_quad(rect), props
     if v.text is not None and v.paragraph():
         bw, bh = _num(v.text.get("boxWidth")), _num(v.text.get("boxHeight"))
@@ -343,10 +354,10 @@ def handle_drag(v: Layer, n: int, start: QPointF, cur: QPointF, keep_ratio: bool
         anchor = v.anchor_screen()
         axis = _unit(quad[1] - quad[0]) if n in (5, 7) else _unit(quad[3] - quad[0])
         handle = handle_points(quad)[n]
-        frm = _dot(handle - anchor, axis)
+        travel = _dot(handle - anchor, axis)
         centre = (quad[0] + quad[2]) / 2
-        away = math.copysign(1.0, frm) if abs(frm) > 0.5 else (-1.0 if _dot(centre - handle, axis) < 0 else 1.0)
-        reach = abs(frm) + (NEAR_ANCHOR if abs(frm) < NEAR_ANCHOR else 0.0)
+        away = math.copysign(1.0, travel) if abs(travel) > 0.5 else (-1.0 if _dot(centre - handle, axis) < 0 else 1.0)
+        reach = abs(travel) + (NEAR_ANCHOR if abs(travel) < NEAR_ANCHOR else 0.0)
         f = 1.0 + _dot(cur - start, axis) * away / reach
         f = max(f, 0.01) if math.isfinite(f) else 1.0
         return [anchor + (q - anchor) * f for q in quad], {"scale": v.scale[1] * f, "scale_width": v.scale[0] * f}
@@ -451,7 +462,7 @@ class GraphicsTools:
         t = self.data().get("canvasTarget")
         view = self.overlay.frame_to_view()
         m = _matrix(t.get("toFrame")) if isinstance(t, dict) else None
-        if view is None or m is None:
+        if view is None or m is None or not isinstance(t, dict):
             return None
         return t.get("clip"), m * view
 
@@ -824,6 +835,11 @@ class GraphicsTools:
             p.setPen(QPen(accent, 1))
             p.setBrush(Qt.BrushStyle.NoBrush)
             p.drawPolygon(QPolygonF(q))
+            if v.line is not None:  # a line is shaped by its ends, not its box
+                p.setBrush(white)
+                for end in v.line_ends():
+                    p.drawEllipse(end, 4.5, 4.5)
+                continue
             overflow = v.paragraph() and bool((v.text or {}).get("overflow"))
             for n, c in enumerate(q):
                 r = QRectF(c.x() - 3.5, c.y() - 3.5, 7, 7)
@@ -965,6 +981,12 @@ class GraphicsTools:
         # Selection: the selected layers' anchor point, handles, corner circles; then any layer
         sel = self.selected()
         for v in sel:
+            for n, end in enumerate(v.line_ends()):
+                if _len(end - at) <= HANDLE_GRAB:
+                    self.drag = {"kind": "lineEnd", "n": n, "view": v, "start": at, "cur": None}
+                    return True
+        sel = [v for v in sel if v.line is None]  # a line has no anchor or box handles
+        for v in sel:
             if _len(v.anchor_screen() - at) <= HANDLE_GRAB:
                 self.drag = {"kind": "anchor", "view": v, "start": at, "cur": None}
                 return True
@@ -975,15 +997,15 @@ class GraphicsTools:
                     return True
         for v in sel:
             ch = v.corner_handles()
-            for n, c in enumerate(ch[1] if ch is not None else []):
-                if _len(c - at) <= CORNER_GRAB:
+            for n, corner in enumerate(ch[1] if ch is not None else []):
+                if _len(corner - at) <= CORNER_GRAB:
                     self.drag = {"kind": "corner", "n": n, "view": v, "start": at, "cur": None}
                     return True
-        v = next((x for x in self.layers() if x.hit(at)), None)
-        if v is not None:
-            if not any(s.clip == v.clip and s.layer == v.layer for s in sel):
-                self.overlay.send("graphics.selectLayer", {"clip": v.clip, "layers": [v.layer]})
-            self.drag = {"kind": "move", "view": v, "start": at, "cur": None}
+        hit = next((x for x in self.layers() if x.hit(at)), None)
+        if hit is not None:
+            if not any(s.clip == hit.clip and s.layer == hit.layer for s in sel):
+                self.overlay.send("graphics.selectLayer", {"clip": hit.clip, "layers": [hit.layer]})
+            self.drag = {"kind": "move", "view": hit, "start": at, "cur": None}
             return True
         if sel:  # a click beside every layer lets go of them
             self.drag = {"kind": "deselect", "start": at, "cur": None, "clip": sel[0].clip}
@@ -1030,6 +1052,8 @@ class GraphicsTools:
             delta = _linear_inverse(v.canvas_to_screen, d.get("off", cur - d["start"]))
             send("graphics.set", {"clip": v.clip, "layer": v.layer, "shown": True,
                                   "props": {"position": [v.position.x() + delta.x(), v.position.y() + delta.y()]}})
+        elif kind == "lineEnd" and moved and v is not None:
+            self._drop_line_end(v, d["n"], cur)
         elif kind == "move" and v is not None:
             send("graphics.selectLayer", {"clip": v.clip, "layers": [v.layer]})
         elif kind == "handle" and moved and v is not None:
@@ -1071,6 +1095,19 @@ class GraphicsTools:
                 self.new_text(d["start"], cur if moved and self.tool == "type" else None)
         self.overlay.view.update()
         return True
+
+    def _drop_line_end(self, v: Layer, n: int, at: QPointF) -> None:
+        """An end dropped on another layer follows it; dropped elsewhere it stays there."""
+        key = ("from", "to")[n]
+        target = next((x for x in self.layers() if x.clip == v.clip and x.line is None and x.boxed and x.uid and x.hit(at)), None)
+        if target is not None:
+            self.overlay.send("graphics.connect", {"clip": v.clip, "layer": v.layer, key: target.uid})
+            return
+        inverse, ok = v.canvas_to_screen.inverted()
+        if ok:
+            c = inverse.map(at)
+            end = ("start", "end")[n]
+            self.overlay.send("graphics.disconnect", {"clip": v.clip, "layer": v.layer, "end": end, "point": [c.x(), c.y()]})
 
     def _pen_click(self, at: QPointF) -> None:
         target = self.canvas_target()

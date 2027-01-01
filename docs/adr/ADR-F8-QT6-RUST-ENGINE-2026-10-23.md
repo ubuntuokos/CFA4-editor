@@ -1,8 +1,8 @@
 # CFA4 ADR F8 – Qt6 editor / Rust engine boundary
 
 **Date:** 2026-10-23  
-**Status:** ACCEPTED_ARCHITECTURE_FOR_IMPLEMENTATION; QT6_GUI_IN_PROGRESS (see `docs/qt-parity.md`)  
-**Amended:** 2026-10-24 (engine server boundary, egui freeze and deletion rule); 2026-11-08 (phase status, finish plan)  
+**Status:** ACCEPTED; QT6_GUI_DONE (egui removed 2026-12-24; the manual rows 1.9, 1.10 and 5.5 stay open, see `docs/qt-parity.md`)  
+**Amended:** 2026-10-24 (engine server boundary, egui freeze and deletion rule); 2026-11-08 (phase status, finish plan); 2026-12-24 (egui removal)  
 **Release:** HOLD
 
 ## Decision
@@ -92,7 +92,7 @@ Status as of 2026-11-08 (`main`, `docs/qt-parity.md`: 59 of 63 rows ✅, 4 🟡,
    operations against Rust project model, no duplicated truth. DONE
    (parity 3.13, 3.14, 5.6; tested against the real engine).
 5. **Preview, audio, GPU:** correct frame clock, audio/video precision,
-   CPU fallback and physical RTX A1000 behavior. IN PROGRESS: frame clock,
+   CPU fallback and physical GPU behavior (compute: RTX A4000; the RTX A1000 only drives the display, `docs/development/reference-machine.md`). IN PROGRESS: frame clock,
    A/V sync (the picture follows the sound, measured offset under a frame),
    shuttle audio, draft decoding and dropped-frame statistics are done
    (parity 5.1–5.4); frames reach the monitors through shared memory, GPU
@@ -103,20 +103,28 @@ Status as of 2026-11-08 (`main`, `docs/qt-parity.md`: 59 of 63 rows ✅, 4 🟡,
    with ffprobe → re-imported runs automated with the real engine; parity 4.2
    is still 🟡. Earlier egui success does NOT transfer to Qt6.
 7. **Packaging:** correctly package tested Qt6 runtime, licenses,
-   XDG desktop and all four Ubuntu 26.04 AMD64 formats. IN PROGRESS: the
-   .deb and the tar.gz ship the Qt GUI with Ubuntu's PySide6 as a dependency;
-   the AppImage and the Flatpak do not carry it, and the desktop entry still
-   starts egui (parity 1.10). Update 2026-11-12 (owner decision): the AppImage
-   and the Flatpak carry it (decision 2026-11-09), and the AppImage, the Flatpak
-   and the desktop entry of every package now start the Qt GUI. Update
-   2026-11-14 (owner decision, CFA4-QT6-FINISH-001 Q4.3): no package carries or
-   starts egui; `cfa4` is the Qt GUI's launcher, only `cfa4-cli` is compiled.
+   XDG desktop and the Ubuntu 26.04 AMD64 formats `.deb` and `tar.gz`
+   (owner decision 2026-12-29, `VISION.md`). IN PROGRESS: both ship the Qt GUI
+   with Ubuntu's PySide6 as a dependency, and the desktop entry starts it.
+   Update 2026-11-14 (owner decision, CFA4-QT6-FINISH-001 Q4.3): no package
+   carries or starts egui; `cfa4` is the Qt GUI's launcher, only `cfa4-cli`
+   is compiled.
 
 The remaining work (parity 1.9, 1.10, 4.2, 5.5) and the egui removal
-steps are planned in `docs/plans/CFA4-QT6-FINISH-001.md`. That plan does
+steps are planned in [`CFA4-QT6-FINISH-001`](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-QT6-FINISH-001.md). That plan does
 not decide anything recorded here: it lists the open decisions for the owner.
 
 **Result:** Qt6 is the chosen future UI, Rust owns media and project data.
 Do not mark F8 runtime/UI acceptance until phases 2–7 have their own
 recorded tests. The earlier egui/NVENC/NVDEC hardware and GUI evidence
 remains accepted without repetition.
+
+## Amendment 2026-12-24: egui removed
+
+Owner decision (István, 2026-12-24, "töröld az eguit"): the egui editor (`crates/ui-egui`, `apps/cfa4`, `vendor/cfa4-libs/ui`) is removed
+(CFA4-QT6-FINISH-001 Q5). The owner waived the condition that every parity row is ✅: the manual rows
+1.9 (real desktops), 1.10 (built packages on a desktop; AppImage and Flatpak were dropped on 2026-12-29) and 5.5 (GPU measurement on the
+reference machine) stay open and are tracked in `docs/qt-parity.md`; they are Qt 6 checks and do not
+need egui. The comparison table `docs/qt-parity.md` is now an archive. The engine, the old upstream
+project files' openability, the control channel and the automation ids are unchanged. The vendored
+`vendor/cfa4-libs/ui` (egui controls) was removed with it (EGUI-REMOVE, PR #1774).

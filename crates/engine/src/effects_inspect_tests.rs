@@ -2,7 +2,7 @@
 //! shapes `effects.setParam` / `effects.setKeyframe` / `effects.setInterpolation` take back.
 
 use super::*;
-use serde_json::json;
+use serde_json::{Value, json};
 
 fn demo() -> Session {
     let mut s = Session::default();
@@ -75,6 +75,50 @@ fn inspects_definitions_values_and_keyframes() {
     let v = s.execute("effects.inspect", json!({"clip": it.id.0})).unwrap();
     assert_eq!(param(&v, "motion", "scale")["keyframes"][0]["interpolation"], "hold");
     assert_eq!(param(&v, "motion", "scale")["valueAtPlayhead"], json!(50.0));
+}
+
+#[test]
+fn a_value_handle_turns_the_segment_into_a_free_curve() {
+    let mut s = demo();
+    let it = v1_clip(&s);
+    let (t0, t1) = (it.start, it.start + Tick(it.duration.0 / 2));
+    for (t, v) in [(t0, 50.0), (t1, 150.0)] {
+        s.execute("effects.setParam", json!({"clip": it.id.0, "effect": "motion", "param": "scale", "value": v, "keyframe": true, "time": t.0})).unwrap();
+    }
+    s.execute("playhead.set", json!({"time": (t0.0 + t1.0) / 2})).unwrap();
+    let scale = |s: &mut Session| param(&s.execute("effects.inspect", json!({"clip": it.id.0})).unwrap(), "motion", "scale").clone();
+    let before = scale(&mut s);
+    assert_eq!(before["keyframes"].as_array().unwrap().len(), 2);
+    assert_eq!(before["keyframes"][0]["curve"], Value::Null);
+    let media = |i: usize| before["keyframes"][i]["mediaTime"].clone();
+    let straight = before["valueAtPlayhead"].as_f64().unwrap();
+
+    // the handle given its straight place changes the kind, not the values
+    let steps = s.history.undo.len();
+    let third = f64::from(before["keyframes"][0]["outInfluence"].as_f64().unwrap() as f32);
+    s.execute("effects.setKeyframe", json!({"clip": it.id.0, "effect": "motion", "param": "scale", "mediaTime": media(0), "outY": third})).unwrap();
+    let line = scale(&mut s);
+    assert_eq!(line["keyframes"][0]["interpolation"], "curve");
+    assert!((line["valueAtPlayhead"].as_f64().unwrap() - straight).abs() < 0.2, "{line}");
+    assert_eq!(s.history.undo.len(), steps + 1);
+
+    // the arriving handle belongs to the segment before the keyframe, and may overshoot
+    s.execute("effects.setKeyframe", json!({"clip": it.id.0, "effect": "motion", "param": "scale", "mediaTime": media(1), "inY": 1.5})).unwrap();
+    let over = scale(&mut s);
+    assert_eq!(over["keyframes"][0]["curve"][1], json!(1.5));
+    assert!(over["valueAtPlayhead"].as_f64().unwrap() > straight + 5.0, "{over}");
+
+    // no segment after the last keyframe, none before the first
+    for bad in [json!({"mediaTime": media(1), "outY": 0.5}), json!({"mediaTime": media(0), "inY": 0.5})] {
+        let mut p = bad.as_object().unwrap().clone();
+        p.insert("clip".into(), json!(it.id.0));
+        p.insert("effect".into(), json!("motion"));
+        p.insert("param".into(), json!("scale"));
+        assert!(s.execute("effects.setKeyframe", Value::Object(p)).is_err(), "{bad}");
+    }
+    s.execute("edit.undo", json!({})).unwrap();
+    s.execute("edit.undo", json!({})).unwrap();
+    assert_eq!(scale(&mut s)["keyframes"], before["keyframes"], "undo gives the straight segment back");
 }
 
 #[test]
@@ -251,6 +295,7 @@ fn the_crop_rectangle_is_the_part_the_crop_effect_keeps() {
         let cx = FxCtx {
             t: cfa4_time::Tick::ZERO,
             px_scale: 1.0,
+            mask_scale: 1.0,
             seconds: 0.0,
             timecode: "00:00:00:00",
             clip_name: "x",

@@ -8,7 +8,7 @@ use crate::effects::gaussian;
 
 /// Radius of a regular `n`-gon (circumradius 1, rotated by `rot`) in direction `theta`;
 /// `n == 0` is a circle.
-fn poly_radius(n: u32, theta: f32, rot: f32) -> f32 {
+pub(super) fn poly_radius(n: u32, theta: f32, rot: f32) -> f32 {
     if n == 0 {
         return 1.0;
     }
@@ -49,7 +49,42 @@ pub fn bokeh(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
             }
         });
     }
-    let rings = (rr.ceil() as usize).clamp(1, 12);
+    let rings = (rr.ceil() as u32).clamp(1, 12);
+    let kernel = bokeh_kernel(sides, rot, rr, rings);
+    let src = work.clone();
+    let w = work.w;
+    work.px.par_chunks_mut(w * 4).enumerate().for_each(|(y, row)| {
+        for x in 0..w {
+            let mut acc = [0f32; 4];
+            for &(dx, dy, wt) in &kernel {
+                let p = src.get_clamped((x as isize).saturating_add(dx as isize), (y as isize).saturating_add(dy as isize));
+                for k in 0..4 {
+                    acc[k] += p[k] * wt;
+                }
+            }
+            row[x * 4..x * 4 + 4].copy_from_slice(&acc);
+        }
+    });
+    *img = if down > 1.0 { work.transformed(fw, fh, &Affine::scale(fw as f64 / work.w as f64, fh as f64 / work.h as f64)) } else { work };
+}
+
+/// How far (pixels) a Bokeh kernel offset reaches at most: more than any image is wide. A radius
+/// can be far larger (a huge amount on an image too small to halve).
+pub(crate) const KERNEL_REACH: i32 = 1 << 20;
+
+/// Bokeh Blur's iris gather as whole-pixel weights (`dx`, `dy`, weight; sorted by row, then
+/// column; the weights sum to 1): the mean of bilinear taps (`Image::sample_bilinear_clamped`) on
+/// `rings` rings out to radius `rr` around each pixel, the shape a regular `sides`-gon rotated by
+/// `rot` (`sides` 0: a circle).
+///
+/// A pixel's centre is a whole number and a half, so where a tap's four bilinear weights fall
+/// relative to the pixel, and how much each gets, is the same for every pixel; so is clamping at
+/// the image's edge, which moves a weight onto the edge pixel either way. Summing the weights per
+/// offset once gives each pixel about a fifth of the reads: 441 taps at radius 10 read 1764
+/// pixels, the kernel about 330. At most 4 entries a tap (2500 at 12 rings), however large `rr`;
+/// offsets stay within ±[`KERNEL_REACH`], so adding one to a pixel position can't overflow.
+pub(crate) fn bokeh_kernel(sides: u32, rot: f32, rr: f32, rings: u32) -> Vec<(i32, i32, f32)> {
+    let rings = rings.min(12) as usize;
     let mut taps: Vec<(f32, f32)> = vec![(0.0, 0.0)];
     for ring in 1..=rings {
         let rad = rr * ring as f32 / rings as f32;
@@ -61,23 +96,28 @@ pub fn bokeh(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
         }
     }
     let inv = 1.0 / taps.len() as f32;
-    let src = work.clone();
-    let w = work.w;
-    work.px.par_chunks_mut(w * 4).enumerate().for_each(|(y, row)| {
-        for x in 0..w {
-            let mut acc = [0f32; 4];
-            for &(dx, dy) in &taps {
-                let p = src.sample_bilinear_clamped(x as f32 + 0.5 + dx, y as f32 + 0.5 + dy);
-                for k in 0..4 {
-                    acc[k] += p[k];
-                }
-            }
-            for k in 0..4 {
-                row[x * 4 + k] = acc[k] * inv;
-            }
+    let mut cells: Vec<(i32, i32, f32)> = Vec::with_capacity(taps.len() * 4);
+    for (dx, dy) in taps {
+        // a tap off at a non-finite offset reads the pixel itself
+        let (dx, dy) = if dx.is_finite() && dy.is_finite() { (dx, dy) } else { (0.0, 0.0) };
+        let (fx, fy) = (dx.floor(), dy.floor());
+        let (tx, ty) = (dx - fx, dy - fy);
+        // farther than any image is wide reads its edge pixel either way
+        let reach = KERNEL_REACH as f32;
+        let (x0, y0) = (fx.clamp(-reach, reach) as i32, fy.clamp(-reach, reach) as i32);
+        let (x1, y1) = ((x0 + 1).min(KERNEL_REACH), (y0 + 1).min(KERNEL_REACH));
+        cells.extend([(x0, y0, (1.0 - tx) * (1.0 - ty) * inv), (x1, y0, tx * (1.0 - ty) * inv), (x0, y1, (1.0 - tx) * ty * inv), (x1, y1, tx * ty * inv)]);
+    }
+    cells.sort_by_key(|c| (c.1, c.0));
+    let mut kernel: Vec<(i32, i32, f32)> = Vec::with_capacity(cells.len());
+    for (x, y, wt) in cells {
+        match kernel.last_mut() {
+            Some(last) if (last.0, last.1) == (x, y) => last.2 += wt,
+            _ => kernel.push((x, y, wt)),
         }
-    });
-    *img = if down > 1.0 { work.transformed(fw, fh, &Affine::scale(fw as f64 / work.w as f64, fh as f64 / work.h as f64)) } else { work };
+    }
+    kernel.retain(|c| c.2 != 0.0);
+    kernel
 }
 
 /// Blur one channel of an image (0..3) with a Gaussian.
@@ -185,7 +225,7 @@ pub fn background(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
 /// The matte of `track` as an image-sized plane in `.a` (alpha or luminance), feathered by
 /// `feather` pixels. `stretch` maps the plane through the layer-to-output transform, otherwise it
 /// is stretched over the whole picture.
-fn matte_plane(img: &Image, track: &Image, m: &Affine, stretch: bool, luma_src: bool, feather: f32) -> Image {
+pub(super) fn matte_plane(img: &Image, track: &Image, m: &Affine, stretch: bool, luma_src: bool, feather: f32) -> Image {
     let (iw, ih) = (img.w, img.h);
     let mut plane = Image::new(iw, ih);
     plane.px.par_chunks_mut(iw * 4).enumerate().for_each(|(y, row)| {
@@ -357,4 +397,58 @@ pub fn rack_focus(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
 pub fn interlace_flicker(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
     let s = fv(e, "softness", cx) * cx.px_scale.max(0.25);
     gaussian(img, 0.0, s, true);
+}
+
+/// Most samples the bilateral window takes on each side of a pixel; a larger radius is sampled with
+/// a coarser step, so the cost stays bounded.
+const BILATERAL_TAPS: usize = 8;
+
+/// Bilateral Blur (CFA4-VFX-001, E9): a Gaussian-weighted average in which a neighbour counts less
+/// the more its display-encoded colour and alpha differ from the centre's, so edges stay sharp.
+/// Threshold sets how large a difference still blends.
+pub(super) fn bilateral(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
+    let radius = fv(e, "radius", cx) * cx.px_scale;
+    let radius = if radius.is_finite() { radius.clamp(0.0, 400.0).round() as usize } else { 0 };
+    let threshold = fv(e, "threshold", cx);
+    let threshold = if threshold.is_finite() { threshold.clamp(0.0, 100.0) / 100.0 } else { 0.0 };
+    let (w, h) = (img.w, img.h);
+    if radius == 0 || threshold <= 0.0 || w == 0 || h == 0 {
+        return;
+    }
+    let step = radius.div_ceil(BILATERAL_TAPS);
+    let taps = (radius / step) as isize;
+    let spatial: Vec<f32> = (-taps..=taps).map(|i| (-2.0 * (i as f32 * step as f32 / radius as f32).powi(2)).exp()).collect();
+    // encoded straight colour and alpha, computed once: what the difference is measured on
+    let guide: Vec<[f32; 4]> = img
+        .px
+        .par_chunks(4)
+        .map(|p| {
+            let &[r, g, b, a] = p else { return [0.0; 4] };
+            let c = if a > 1e-6 { enc([r / a, g / a, b / a]) } else { [0.0; 3] };
+            [c[0], c[1], c[2], a]
+        })
+        .collect();
+    let src = img.px.clone();
+    let k = -0.5 / (threshold * threshold);
+    img.px.par_chunks_mut(w * 4).enumerate().for_each(|(y, row)| {
+        for (x, p) in row.as_chunks_mut::<4>().0.iter_mut().enumerate() {
+            let Some(centre) = guide.get(y * w + x).copied() else { continue };
+            let (mut sum, mut total) = ([0.0f32; 4], 0.0f32);
+            for (j, wy) in (-taps..=taps).zip(&spatial) {
+                let Some(yy) = y.checked_add_signed(j * step as isize).filter(|v| *v < h) else { continue };
+                for (i, wx) in (-taps..=taps).zip(&spatial) {
+                    let Some(xx) = x.checked_add_signed(i * step as isize).filter(|v| *v < w) else { continue };
+                    let n = yy * w + xx;
+                    let (Some(g), Some(s)) = (guide.get(n), src.get(n * 4..n * 4 + 4)) else { continue };
+                    let d: f32 = g.iter().zip(&centre).map(|(a, b)| (a - b) * (a - b)).sum();
+                    let weight = wx * wy * (d * k).exp();
+                    sum.iter_mut().zip(s).for_each(|(acc, v)| *acc += v * weight);
+                    total += weight;
+                }
+            }
+            if total > 0.0 {
+                *p = sum.map(|v| v / total);
+            }
+        }
+    });
 }

@@ -1,6 +1,6 @@
 use serde_json::json;
 
-use crate::Session;
+use crate::{Services, Session};
 use cfa4_color::{Lut, Lut3d};
 use cfa4_project::{ClipId, ParamValue};
 
@@ -195,6 +195,38 @@ fn interpret_footage_and_sequence_colour_settings() {
     assert!(s.execute("sequence.colorSettings", json!({"workingSpace": "xyz"})).is_err());
 }
 
+/// Camera metadata (Sony NonRealTimeMeta) is offered by `media.colorInfo`, changes nothing by
+/// itself, and accepting it is one Interpret Footage undo step.
+#[test]
+fn camera_log_metadata_is_suggested_and_not_applied() {
+    let mut s = demo();
+    let clip = pick_clip(&mut s);
+    let item = s.active_sequence().unwrap().find_item(clip).unwrap().1.item;
+    let xml = br#"<NonRealTimeMeta><AcquisitionRecord><Group name="CameraUnitMetadata"><Item name="CaptureGammaEquation" value="s-log3-cine"/><Item name="CaptureColorPrimaries" value="s-gamut3-cine"/></Group></AcquisitionRecord></NonRealTimeMeta>"#;
+    let boxed = |kind: &[u8; 4], payload: &[u8]| [&((payload.len() + 8) as u32).to_be_bytes()[..], kind, payload].concat();
+    let hdlr = boxed(b"hdlr", &[&[0u8; 8][..], b"nrtm", &[0u8; 13]].concat());
+    let meta = [&[0u8; 4][..], &hdlr, &boxed(b"xml ", &[&[0u8; 4][..], xml].concat())].concat();
+    let path = tmp("camera-log.mp4");
+    std::fs::write(&path, [boxed(b"ftyp", b"XAVC\0\0\0\0mp42"), boxed(b"meta", &meta)].concat()).unwrap();
+    // nothing to suggest for the demo's own footage
+    assert!(s.execute("media.colorInfo", json!({"item": item.0})).unwrap()["suggestion"].is_null());
+    s.edit("test media", |pr, _| {
+        if let Some(cfa4_project::ItemKind::Media(m)) = pr.item_mut(item).map(|i| &mut i.kind) {
+            m.media = cfa4_project::MediaRef::File { path: path.clone() };
+        }
+        Ok(())
+    })
+    .unwrap();
+    let info = s.execute("media.colorInfo", json!({"item": item.0})).unwrap();
+    assert_eq!(info["suggestion"]["colorSpace"], "slog3-sgamut3cine", "{info}");
+    assert_eq!(info["suggestion"]["source"], "Sony NonRealTimeMeta");
+    assert!(info["override"].is_null() && info["effective"] == info["detected"], "not applied: {info}");
+    s.execute("clip.interpretFootage", json!({"items": [item.0], "colorSpace": info["suggestion"]["colorSpace"]})).unwrap();
+    assert_eq!(s.execute("media.colorInfo", json!({"item": item.0})).unwrap()["effective"], "slog3-sgamut3cine");
+    s.execute("edit.undo", json!({})).unwrap();
+    assert!(s.execute("media.colorInfo", json!({"item": item.0})).unwrap()["override"].is_null());
+}
+
 /// RED Log3G10 / REDWideGamutRGB (REDCINE-X exports, #252): offered in the colour space list,
 /// interpretable, rendered as tone-mapped log, and as a built-in camera conversion LUT.
 #[test]
@@ -380,4 +412,101 @@ fn check_profile_refuses_bad_input() {
     assert!(bad(&mut s, json!({"path": garbage, "profile": "Nope"})));
     assert!(bad(&mut s, json!({"path": garbage, "profile": 3})));
     let _ = std::fs::remove_file(garbage);
+}
+
+/// The warnings of `clip` as (slot, code).
+fn lut_warnings(s: &Session, clip: ClipId) -> Vec<(&'static str, &'static str)> {
+    let q = s.active_sequence().unwrap();
+    let (_, it) = q.find_item(clip).unwrap();
+    cfa4_render::luts::check_clip(&s.project, q, it).iter().map(|w| (w.slot, w.code.id())).collect()
+}
+
+/// An identity LUT file imported with `params` and set as the Input LUT.
+fn input_lut(s: &mut Session, name: &str, mut params: serde_json::Value) -> String {
+    let path = tmp(name);
+    std::fs::write(&path, Lut::from_cube(Lut3d::identity(9)).to_cube()).unwrap();
+    params["path"] = json!(path);
+    s.execute("lumetri.setInputLut", params).unwrap()["lut"].as_str().unwrap().to_string()
+}
+
+#[test]
+fn a_rec709_lut_on_an_hdr_signal_warns_and_leaves_the_picture_alone() {
+    let mut s = demo();
+    let clip = pick_clip(&mut s);
+    input_lut(&mut s, "meta.cube", json!({}));
+    s.execute("sequence.colorSettings", json!({"workingSpace": "rec2100-pq"})).unwrap();
+    // unknown metadata: no claim, no warning
+    assert_eq!(lut_warnings(&s, clip), []);
+    let unknown = s.render_program(0.125).unwrap().px;
+    // the same file again, now with its spaces: the entry is updated, not duplicated
+    input_lut(&mut s, "meta.cube", json!({"inputSpace": "rec709", "outputSpace": "rec709", "kind": "technical"}));
+    assert_eq!(s.project.luts.len(), 1);
+    assert_eq!(lut_warnings(&s, clip), [("input_lut", "space_mismatch")]);
+    assert_eq!(s.render_program(0.125).unwrap().px, unknown, "a warning must not change the picture");
+    let lib = s.execute("lut.list", json!({})).unwrap();
+    assert_eq!((lib["library"][0]["inputSpace"].as_str(), lib["library"][0]["kind"].as_str()), (Some("rec709"), Some("technical")));
+    // no warning while the section that applies the LUT is off, or once the signal fits
+    s.execute("lumetri.setSection", json!({"section": "basic", "on": false})).unwrap();
+    assert_eq!(lut_warnings(&s, clip), []);
+    s.execute("lumetri.setSection", json!({"section": "basic", "on": true})).unwrap();
+    s.execute("sequence.colorSettings", json!({"workingSpace": "rec709"})).unwrap();
+    assert_eq!(lut_warnings(&s, clip), []);
+    // the metadata is an undoable edit
+    s.execute("sequence.colorSettings", json!({"workingSpace": "rec2100-hlg"})).unwrap();
+    assert_eq!(lut_warnings(&s, clip), [("input_lut", "space_mismatch")]);
+    s.execute("edit.undo", json!({})).unwrap();
+    s.execute("edit.undo", json!({})).unwrap();
+    assert!(s.project.luts[0].input_space.is_some(), "the undone edits are the working space changes");
+    assert!(s.execute("lut.import", json!({"path": tmp("meta.cube"), "inputSpace": "nope"})).is_err());
+    assert!(s.execute("lut.import", json!({"path": tmp("meta.cube"), "kind": 3})).is_err());
+}
+
+#[test]
+fn a_log_to_rec709_lut_on_a_clip_already_decoded_from_log_warns() {
+    let mut s = demo();
+    let clip = pick_clip(&mut s);
+    s.execute("lumetri.setInputLut", json!({"lut": "builtin:slog3-sgamut3cine-to-rec709"})).unwrap();
+    // log footage is often tagged as plain Rec. 709: that is how these LUTs are normally used
+    assert_eq!(lut_warnings(&s, clip), []);
+    let item = s.active_sequence().unwrap().find_item(clip).unwrap().1.item;
+    s.execute("clip.interpretFootage", json!({"items": [item.0], "colorSpace": "slog3-sgamut3cine"})).unwrap();
+    assert_eq!(lut_warnings(&s, clip), [("input_lut", "double_log")]);
+    // told that the clip is Rec. 709, the log LUT does not fit it
+    s.execute("clip.interpretFootage", json!({"items": [item.0], "colorSpace": "rec709"})).unwrap();
+    assert_eq!(lut_warnings(&s, clip), [("input_lut", "space_mismatch")]);
+    // a Rec. 709 look on it is fine
+    s.execute("lumetri.setInputLut", json!({"lut": ""})).unwrap();
+    s.execute("lumetri.setLook", json!({"lut": "builtin:cc0-cinematic"})).unwrap();
+    assert_eq!(lut_warnings(&s, clip), []);
+}
+
+/// Records the files a session writes, and has no others.
+#[derive(Default)]
+struct WrittenFiles(std::sync::Mutex<std::collections::BTreeMap<String, Vec<u8>>>);
+
+impl Services for WrittenFiles {
+    fn read_file(&self, path: &str) -> std::io::Result<Vec<u8>> {
+        self.0.lock().unwrap().get(path).cloned().ok_or_else(|| std::io::Error::new(std::io::ErrorKind::NotFound, path.to_string()))
+    }
+    fn write_file(&self, path: &str, data: &[u8]) -> std::io::Result<()> {
+        self.0.lock().unwrap().insert(path.into(), data.to_vec());
+        Ok(())
+    }
+}
+
+#[test]
+fn preset_thumbnails_are_written_through_the_host_and_no_wider_than_the_presets() {
+    let files = std::sync::Arc::new(WrittenFiles::default());
+    let mut s = Session::new(files.clone());
+    s.execute("file.openDemoProject", json!({})).unwrap();
+    // The PNG goes through `Services`, not straight to the disk.
+    let path = "/virtual/lumetri-grid.png";
+    s.execute("lumetri.presetThumbnails", json!({"folder": "Technical", "width": 64, "path": path})).unwrap();
+    assert!(files.read_file(path).unwrap().starts_with(b"\x89PNG"));
+    assert!(!std::path::Path::new(path).exists());
+    // Asking for more columns than there are presets lays them out in one row.
+    let n = cfa4_render::lumetri_presets::presets().len();
+    let r = s.execute("lumetri.presetThumbnails", json!({"width": 16, "columns": 32})).unwrap();
+    assert_eq!(r["columns"].as_u64(), Some(n as u64));
+    assert_eq!(r["width"].as_u64(), Some((n * (16 + 4) + 4) as u64));
 }

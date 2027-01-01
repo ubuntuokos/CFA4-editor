@@ -14,6 +14,7 @@ from PySide6.QtWidgets import QFormLayout, QLabel, QSizePolicy, QVBoxLayout, QWi
 
 from ..design import content
 from ..i18n import N_, tr
+from ..design import scale
 
 # colours of the strip by page type (scroll, card, crawl); neutral, readable on light and dark
 KIND_COLOURS = {
@@ -154,7 +155,7 @@ class PropertiesPanel(QWidget):
         super().__init__(parent)
         self.setObjectName("credits.properties")
         outer = QVBoxLayout(self)
-        outer.setContentsMargins(4, 0, 4, 0)
+        outer.setContentsMargins(scale.px(4), 0, scale.px(4), 0)
         form = QFormLayout()
         outer.addLayout(form)
         self.page_title = QLabel(f"<b>{tr('Page')}</b>", self)

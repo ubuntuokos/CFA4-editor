@@ -76,11 +76,17 @@ use crate::imf_out::{ImfMux, ImfSetup};
 use crate::mpeg_out::{MpegAudio, MpegMux};
 use crate::mxf_out::{MxfMux, MxfSetup};
 use crate::pipeline::Pipeline;
+
+/// The render graph feature flag (CFA4-RENDER-INTEGRATION-PLAN-001 F3-7): `CFA4_RENDER_GRAPH=1`.
+/// Off (unset or anything else) is the old path.
+pub(crate) fn render_graph_flag() -> bool {
+    std::env::var_os("CFA4_RENDER_GRAPH").is_some_and(|v| v == "1")
+}
 use crate::settings::{AudioCodec, BitrateMode};
 use crate::webm_out::{WebmMux, WebmSetup};
 use crate::{
-    AudioEncoder, ColorSignal, EncodedPacket, EncoderFrame, ExportError, ExportSettings, Format, H264Pass, Out, PrepareAhead, Progress, Report, Result, Stage,
-    VideoEncoder, audio_factories, export_chapters, export_range, frame_span, note_stage, timed, video_factories,
+    AudioEncoder, ColorSignal, EncodedPacket, EncoderFactory, EncoderFrame, ExportError, ExportSettings, Format, H264Pass, Out, PrepareAhead, Progress, Report,
+    Result, Stage, VideoEncoder, audio_factories, export_chapters, export_range, frame_span, note_stage, timed, video_factories,
 };
 
 /// Output frames per interleaved group: the video packets of these frames, then the audio up to
@@ -215,6 +221,31 @@ fn export_captions(project: &Project, seq: ItemId, settings: &ExportSettings, ra
     Some(doc)
 }
 
+/// The language versions of a DCP's subtitles (ISDCF-13): for each of
+/// `ExportSettings::dcp_extra_subtitle_languages` the cues of the enabled caption track of `seq`
+/// with that language (RFC 5646, compared without case), apart from the first track, which is the
+/// primary subtitles, timed from the first exported frame. A language no track has is an error.
+fn dcp_language_versions(project: &Project, seq: ItemId, settings: &ExportSettings, range: TimeRange) -> Result<Vec<(String, cfa4_captions::Document)>> {
+    if settings.format != Format::Dcp || !settings.dcp_subtitles {
+        return Ok(Vec::new());
+    }
+    let languages = crate::dcp_extra_subtitle_languages(settings).unwrap_or_default();
+    let Some(q) = project.sequence(seq) else { return Ok(Vec::new()) };
+    let mut out = Vec::with_capacity(languages.len());
+    for language in languages {
+        let track = q.caption_tracks.iter().skip(1).find(|t| t.enabled && t.language.trim().eq_ignore_ascii_case(language)).ok_or_else(|| {
+            ExportError::Unsupported(format!("DCP subtitle language {language}: the sequence has no further enabled caption track with that language"))
+        })?;
+        let mut doc = cfa4_captions::document_from_track(track, range.start);
+        doc.cues.retain_mut(|cue| {
+            cue.end = cue.end.min(range.duration);
+            cue.start < cue.end
+        });
+        out.push((language.to_string(), doc));
+    }
+    Ok(out)
+}
+
 /// The enabled caption tracks of `seq` that have cues inside `range`, timed from the first exported
 /// frame, as the subtitle renditions of an HLS export (`ExportSettings::hls_subtitles`). The text of
 /// CEA-608/708 and Teletext tracks goes over without its styling.
@@ -299,8 +330,12 @@ pub struct Exporter {
     chapters: Vec<cfa4_isobmff::Chapter>,
     /// MXF OP1a closed captions (ANC data) or DCP subtitles, timed from the first exported frame.
     captions: Option<cfa4_captions::Document>,
+    /// The DCP language versions' subtitles ([`dcp_language_versions`]).
+    extra_captions: Vec<(String, cfa4_captions::Document)>,
     /// DVD-Video subtitles ([`ExportSettings::dvd_subtitles`]), coded.
     dvd_subtitles: Vec<crate::dvd_subtitle::SubtitleUnit>,
+    /// Blu-ray subtitles ([`ExportSettings::bd_subtitles`]), the presentation graphics segments.
+    bd_subtitles: Vec<cfa4_bluray::pgs::Segment>,
     /// AS-11 programme parts of an MXF OP1a export from the sequence's segmentation markers
     /// ([`crate::export_as11_parts`]).
     as11_parts: Vec<(i64, i64)>,
@@ -368,12 +403,28 @@ fn rung_max_kbps(settings: &ExportSettings, kbps: u32) -> u32 {
 }
 
 fn make_venc(settings: &ExportSettings, w: u32, h: u32, rate: FrameRate) -> Result<Box<dyn VideoEncoder>> {
-    video_factories()
-        .read()
-        .unwrap_or_else(|e| e.into_inner())
-        .iter()
-        .find_map(|fac| fac(settings.video_format(), w, h, rate, settings))
-        .ok_or_else(|| ExportError::Unsupported(format!("{} encoder not available yet", settings.video_format().label())))?
+    pick_encoder(&video_factories().read().unwrap_or_else(|e| e.into_inner()).clone(), settings.video_format(), w, h, rate, settings)
+}
+
+/// Pick the encoder for an export: the first registered factory that takes it.
+///
+/// A factory answers in one of three ways: it takes the export (`Some(Ok(..))`), it is not its
+/// job (`None`), or it is its job and it failed (`Some(Err(..))`). **A failure must not stop the
+/// walk.** For H.264 the software encoder is the documented fallback ("Hardware encoding: Auto …
+/// otherwise the software encoder"), and for H.265 there is no software encoder at all, so the
+/// next factory may be the only one that can take the export. When no factory takes it, the
+/// first failure is what the user is told — the same message as before.
+fn pick_encoder(factories: &[EncoderFactory], format: Format, w: u32, h: u32, rate: FrameRate, settings: &ExportSettings) -> Result<Box<dyn VideoEncoder>> {
+    let mut first_failure: Option<ExportError> = None;
+    for fac in factories {
+        match fac(format, w, h, rate, settings) {
+            Some(Ok(enc)) => return Ok(enc),
+            Some(Err(e)) if first_failure.is_none() => first_failure = Some(e),
+            Some(Err(_)) => {}
+            None => {}
+        }
+    }
+    Err(first_failure.unwrap_or_else(|| ExportError::Unsupported(format!("{} encoder not available yet", format.label()))))
 }
 
 impl Exporter {
@@ -441,7 +492,11 @@ impl Exporter {
                 }
             }
         }
-        let pipe = Arc::new(Pipeline::new(project.clone(), seq, &settings, hdr_out)?.with_deep_sdr(deep_sdr_output(settings.video_format())));
+        let pipe = Arc::new(
+            Pipeline::new(project.clone(), seq, &settings, hdr_out)?
+                .with_deep_sdr(deep_sdr_output(settings.video_format()))
+                .with_render_graph(render_graph_flag()),
+        );
         let (f0, f1) = frame_span(pipe.rate, range);
         let nframes = (f1 - f0) as u64;
         if !settings.part_of_batch {
@@ -483,11 +538,19 @@ impl Exporter {
             }
         }
         let captions = export_captions(&project, seq, &settings, range);
+        let extra_captions = dcp_language_versions(&project, seq, &settings, range)?;
         let as11_parts = crate::export_as11_parts(&project, seq, &settings, range, pipe.rate);
         // the DVD-Video subtitle units (the cue times are known up front)
         let dvd_subtitles = if settings.dvd_subtitles && settings.format == Format::Mpeg2 {
             let timing = crate::mpeg_out::dvd_picture(pipe.w, pipe.h, pipe.rate, settings.dvd_soft_pulldown())?;
             crate::dvd_subtitle::units(&project, seq, range, timing)?
+        } else {
+            Vec::new()
+        };
+        // the Blu-ray subtitle segments
+        let bd_subtitles = if settings.bd_subtitles && settings.format == Format::Mpeg2 {
+            let (format, rate) = crate::mpeg_out::bd_picture(pipe.w, pipe.h, pipe.rate, settings.field_order != crate::FieldOrder::Progressive)?;
+            crate::bd_subtitle::segments(&project, seq, range, pipe.w, pipe.h, format, rate)?
         } else {
             Vec::new()
         };
@@ -528,7 +591,9 @@ impl Exporter {
             project: project.clone(),
             chapters: export_chapters(&project, seq, &settings, range),
             captions,
+            extra_captions,
             dvd_subtitles,
+            bd_subtitles,
             as11_parts,
             vt: 0,
             at: None,
@@ -758,6 +823,7 @@ impl Exporter {
                 audio: self.audio.is_some(),
                 active: self.pipe.content_size(),
                 subtitles: self.captions.clone(),
+                extra_subtitles: self.extra_captions.clone(),
             })?);
             return Ok(());
         }
@@ -859,6 +925,7 @@ impl Exporter {
             let mux_rate = if bd.is_some() { (u64::from(peak) * 1000 + audio_bps) * 11 / 10 } else { crate::mpeg_out::mux_rate(peak, audio_bps) };
             let mut mpeg = MpegMux::new(&self.settings, self.pipe.rate, audio, mux_rate, dvd, bd, self.venc.mpeg_video())?;
             mpeg.write_subtitles(&self.dvd_subtitles)?;
+            mpeg.write_bd_subtitles(&self.bd_subtitles)?;
             self.mpeg = Some(mpeg);
             return Ok(());
         }
@@ -1203,6 +1270,78 @@ mod tests {
     use super::*;
 
     const MIB: u64 = 1 << 20;
+
+    /// A factory that answers as it is told, so the walk can be exercised without a driver.
+    fn factory(answer: fn(Format, u32, u32, FrameRate, &ExportSettings) -> Option<Result<Box<dyn VideoEncoder>>>) -> EncoderFactory {
+        answer
+    }
+
+    fn never(_: Format, _: u32, _: u32, _: FrameRate, _: &ExportSettings) -> Option<Result<Box<dyn VideoEncoder>>> {
+        None
+    }
+
+    fn fails(_: Format, _: u32, _: u32, _: FrameRate, _: &ExportSettings) -> Option<Result<Box<dyn VideoEncoder>>> {
+        Some(Err(ExportError::Unsupported("the driver said no".into())))
+    }
+
+    fn fails_other(_: Format, _: u32, _: u32, _: FrameRate, _: &ExportSettings) -> Option<Result<Box<dyn VideoEncoder>>> {
+        Some(Err(ExportError::Unsupported("the other driver said no".into())))
+    }
+
+    fn takes(_: Format, _: u32, _: u32, _: FrameRate, _: &ExportSettings) -> Option<Result<Box<dyn VideoEncoder>>> {
+        Some(Ok(Box::new(Dummy)))
+    }
+
+    /// An encoder that writes nothing; the walk only needs something that can be handed back.
+    struct Dummy;
+
+    impl VideoEncoder for Dummy {
+        fn sample_entry(&self) -> SampleEntry {
+            SampleEntry::avc(cfa4_isobmff::AvcConfig::default(), 0, 0)
+        }
+        fn timescale(&self) -> u32 {
+            1
+        }
+        fn encode(&mut self, _frame: &EncoderFrame<'_>) -> Result<Vec<EncodedPacket>> {
+            Ok(Vec::new())
+        }
+        fn flush(&mut self) -> Result<Vec<EncodedPacket>> {
+            Ok(Vec::new())
+        }
+    }
+
+    /// The error of a walk that took no encoder. `Box<dyn VideoEncoder>` is not `Debug`, so this
+    /// is not `expect_err`.
+    fn error_of(r: Result<Box<dyn VideoEncoder>>) -> ExportError {
+        match r {
+            Ok(_) => panic!("the walk took an encoder"),
+            Err(e) => e,
+        }
+    }
+
+    /// A factory that *fails* must not stop the walk: the next factory may be the one that can
+    /// take the export. For H.264 that is CFA4's own encoder, and for H.265 it is a second
+    /// hardware encoder, because there is no software H.265 encoder at all.
+    #[test]
+    fn a_failing_factory_does_not_stop_the_walk() {
+        let s = ExportSettings { format: Format::Hevc, ..Default::default() };
+        // the failing factory is asked first, the one that takes it second
+        let taken = pick_encoder(&[factory(fails), factory(takes)], Format::Hevc, 64, 64, FrameRate::FPS_24, &s);
+        assert!(taken.is_ok(), "the second factory takes it");
+    }
+
+    /// Nothing took the export: the first failure is what the user is told, and a factory that
+    /// merely declined is not a failure.
+    #[test]
+    fn the_first_failure_is_reported_when_nothing_takes_the_export() {
+        let s = ExportSettings { format: Format::Hevc, ..Default::default() };
+        let e = error_of(pick_encoder(&[factory(fails), factory(fails_other)], Format::Hevc, 64, 64, FrameRate::FPS_24, &s));
+        assert!(e.to_string().contains("the driver said no"), "{e}");
+        assert!(!e.to_string().contains("the other driver said no"), "the first failure is the one reported: {e}");
+        // a factory that declined is not a failure: the message is the "not available" one
+        let e = error_of(pick_encoder(&[factory(never), factory(never)], Format::Hevc, 64, 64, FrameRate::FPS_24, &s));
+        assert!(e.to_string().contains("encoder not available yet"), "{e}");
+    }
 
     #[test]
     fn frame_bytes_by_format() {

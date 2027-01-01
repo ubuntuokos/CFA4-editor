@@ -2,7 +2,7 @@
 
 Shows the active step, execution mode (Manual / AI / Hybrid), waiting approvals, and
 manual override plus Kill Switch. Manual editing stays available when the AI runtime is
-stopped. Approval buttons are ``human_only`` and have no automation ids (ADR 0017).
+stopped. Approval buttons are ``human_only`` and have no automation ids (ADR 0026).
 """
 
 from __future__ import annotations
@@ -23,6 +23,7 @@ from PySide6.QtWidgets import (
 
 from ..i18n import N_, fmt, tr
 from .creative_model_card import ModelRecommendCard
+from ..design import scale
 
 MODES = {"MANUAL": N_("Manual"), "AI_ASSISTED": N_("AI"), "HYBRID": N_("Hybrid")}
 MAX_ROWS = 500
@@ -82,7 +83,7 @@ class CreativeProjectsPanel(QWidget):
         self.kill_btn.setObjectName("creativeProjects.killSwitch")
         self.kill_btn.clicked.connect(lambda: self.command.emit("creative.killSwitch", {}))
         self.approve_btn = QPushButton(tr("Approve project"), self)
-        # human_only: no automation id (ADR 0017 §3)
+        # human_only: no automation id (ADR 0026 §3)
         self.approve_btn.clicked.connect(lambda: self.human_command.emit("creative.project.approve", {"confirmed": True, "user": "gui"}))
 
         self.tree = QTreeWidget(self)
@@ -91,6 +92,8 @@ class CreativeProjectsPanel(QWidget):
         self.proposals = QTreeWidget(self)
         self.proposals.setObjectName("creativeProjects.proposals")
         self.proposals.setHeaderLabels([tr("Proposal"), tr("Target"), tr("Summary")])
+        for _t in (self.tree, self.proposals):
+            _t.header().setDefaultSectionSize(scale.px(100))
 
         self.model_card = ModelRecommendCard(engine, self)
 
@@ -103,7 +106,7 @@ class CreativeProjectsPanel(QWidget):
         for btn in (self.pause_btn, self.resume_btn, self.cancel_btn, self.kill_btn, self.approve_btn):
             actions.addWidget(btn)
         root = QVBoxLayout(self)
-        root.setContentsMargins(8, 6, 8, 6)
+        root.setContentsMargins(scale.px(8), scale.px(6), scale.px(8), scale.px(6))
         root.addWidget(self.status)
         root.addLayout(form)
         root.addLayout(actions)

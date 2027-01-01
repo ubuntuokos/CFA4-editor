@@ -18,6 +18,7 @@ pub mod error;
 pub mod hash;
 pub mod ids;
 pub mod project;
+pub mod revision;
 pub mod runtime;
 pub mod skills;
 pub mod snapshot;

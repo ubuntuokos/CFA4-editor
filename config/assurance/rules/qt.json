@@ -1,0 +1,22 @@
+{
+  "schema": "cfa4-assurance-rules-v1",
+  "rules": [
+    {
+      "id": "CAR-QT-001",
+      "version": 1,
+      "title": "csak PySide6 / Qt 6 API (R5.7)",
+      "severity": "HIGH",
+      "required_level": "tested",
+      "source": "helyi klón"
+    },
+    {
+      "id": "CAR-QT-002",
+      "version": 1,
+      "title": "minden interaktív elemnek van automatizálási azonosítója",
+      "severity": "MEDIUM",
+      "required_level": "tested",
+      "source": "kézi áttekintés",
+      "manual": true
+    }
+  ]
+}

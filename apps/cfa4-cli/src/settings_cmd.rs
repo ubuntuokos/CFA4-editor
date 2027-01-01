@@ -105,6 +105,11 @@ pub fn usb_cameras() -> Value {
     serde_json::to_value(cfa4_route::usb::usb_cameras(Path::new("/"))).unwrap_or_else(|e| json!({"devices": [], "notes": [e.to_string()]}))
 }
 
+/// The pen tablets and pen displays (`devices.tablets`, CFA4-DIGITAL-DRAWING-001 D2).
+pub fn tablets() -> Value {
+    serde_json::to_value(cfa4_route::tablets::tablets(Path::new("/"))).unwrap_or_else(|e| json!({"devices": [], "notes": [e.to_string()]}))
+}
+
 /// The machine's memory, swap, zram and cgroup limit (`hardware.memory`, CFA4-SETTINGS-HW-008 N).
 pub fn memory() -> Value {
     serde_json::to_value(cfa4_route::memory::memory(Path::new("/"))).unwrap_or_else(|e| json!({"zram": [], "notes": [e.to_string()]}))
@@ -151,6 +156,28 @@ impl Backend for Listed {
     }
 }
 
+/// Every implemented GPU backend of the catalogue and whether this GPU's vendor and driver allow
+/// it (`reason` says why not). Whether the driver libraries load is the codec probes' answer
+/// ([`crate::gpu_report`]).
+fn backends_of(d: &Device) -> Value {
+    let gpu: Vec<&'static Entry> = catalog::CATALOG.iter().filter(|e| e.maturity == Maturity::Implemented && e.runs_on.contains(&DeviceKind::Gpu)).collect();
+    let mut ids: Vec<&str> = gpu.iter().map(|e| e.backend).collect();
+    ids.sort_unstable();
+    ids.dedup();
+    ids.into_iter()
+        .map(|id| {
+            let mut entries = gpu.iter().filter(|e| e.backend == id);
+            let usable = entries.clone().any(|e| Listed::runs_on(e, d));
+            let reason = (!usable).then(|| match entries.next() {
+                Some(e) if e.vendor_lock == Some(Vendor::Nvidia) => "needs an NVIDIA GPU on the proprietary driver",
+                Some(e) if e.vendor_lock.is_some() => "needs another vendor's GPU",
+                _ => "needs a GPU with a VA-API driver",
+            });
+            json!({ "backend": id, "usable": usable, "reason": reason })
+        })
+        .collect()
+}
+
 /// `table` is the routing table with the reason the user's file was rejected, if it was: that
 /// reason goes to the notes, so the page says why the shipped routes are shown.
 fn hardware_from(inventory: Inventory, rocm: cfa4_route::rocm::Runtime, table: Result<(Table, Option<String>), cfa4_route::Error>) -> Value {
@@ -160,6 +187,11 @@ fn hardware_from(inventory: Inventory, rocm: cfa4_route::rocm::Runtime, table: R
         .filter(|d| d.kind != DeviceKind::Cpu)
         .map(|d| {
             let mut v = json!({ "kind": d.kind, "vendor": d.vendor, "pci_vendor": pci_vendor(d), "name": d.name, "driver": d.driver, "pci_device": d.pci_device, "node": d.id });
+            if d.kind == DeviceKind::Gpu
+                && let Some(obj) = v.as_object_mut()
+            {
+                obj.insert("backends".into(), backends_of(d));
+            }
             // GPU Unlock datasheet (CFA4-SETTINGS-HW-007): NVIDIA GPUs only, by the exact PCI id
             if let (DeviceKind::Gpu, Some(vendor), Some(device)) = (d.kind, pci_vendor(d), d.pci_device)
                 && let Some(verdict) = cfa4_route::gpu_unlock::lookup(vendor, device)

@@ -82,7 +82,7 @@ fn mul(a: &[f64; 16], b: &[f64; 16]) -> [f64; 16] {
 }
 
 /// The world matrix of node `i` (parents multiplied in, bounded by the node count).
-fn world(nodes: &[Node], i: usize) -> [f64; 16] {
+pub(crate) fn world(nodes: &[Node], i: usize) -> [f64; 16] {
     let mut m = nodes.get(i).map(|n| n.matrix).unwrap_or(IDENTITY);
     let mut cur = nodes.get(i).and_then(|n| n.parent);
     let mut steps = 0;

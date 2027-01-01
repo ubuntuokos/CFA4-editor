@@ -78,7 +78,7 @@ let decision = router.choose(&Task::new("video.decode.hevc", Family::CodecDecode
 |---|---|---|---|
 | display | wgpu (Vulkan) | — | — |
 | codec_decode | VA-API (AMD, Intel, nouveau) | NVDEC | FFmpeg 9, GStreamer Vulkan Video |
-| codec_encode | **none: AMD and Intel encode on the CPU** | NVENC | VA-API, FFmpeg 9, GStreamer VA |
+| codec_encode | VA-API H.264 and HEVC Main (AMD, Intel, nouveau; **experimental**, not yet tried on real hardware) | NVENC | FFmpeg 9, GStreamer VA |
 | ai | **none: CPU (candle)** | — (planned: OpenVINO NPU, Burn CUDA) | Burn Vulkan |
 | compute | **none: CPU** | — | wgpu compute |
 

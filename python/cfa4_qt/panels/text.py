@@ -16,7 +16,7 @@ The engine reads it out (``transcript.inspect``, ``transcript.search``, ``captio
 from __future__ import annotations
 
 import html
-from typing import Any
+from typing import Any, cast
 
 from PySide6.QtCore import QEvent, Qt, QTimer, QUrl, Signal
 from PySide6.QtGui import QColor, QFont, QKeyEvent
@@ -24,9 +24,7 @@ from PySide6.QtWidgets import (
     QAbstractItemView,
     QApplication,
     QCheckBox,
-    QColorDialog,
     QComboBox,
-    QDoubleSpinBox,
     QHBoxLayout,
     QHeaderView,
     QLabel,
@@ -43,10 +41,13 @@ from PySide6.QtWidgets import (
 )
 
 from .. import theme
+from ..caption_conflict import CaptionRevisions
 from ..design import scale
+from ..interaction.color import get_color
 from ..i18n import N_, fmt, tr
 from .tab_ids import IdTabBar
 from ..design import content_panels as CP
+from ..interaction.spin import CalcDoubleSpinBox
 
 TABS = (("Transcript", N_("Transcript")), ("Captions", N_("Captions")), ("Graphics", N_("Graphics")))
 ID_ROLE = Qt.ItemDataRole.UserRole
@@ -110,7 +111,7 @@ def _empty_state(parent: QWidget, title: str, note: str, buttons: list[tuple[str
     for i, (name, label) in enumerate(buttons):
         b = QPushButton(tr(label), w)
         b.setObjectName(name)
-        b.setFixedWidth(200)
+        b.setFixedWidth(scale.px(200))
         if i == 0:
             t = theme.current()
             b.setStyleSheet(f"QPushButton {{ background: {t.accent}; color: {CP.WHITE}; border-radius: 13px; padding: 5px; }}")
@@ -141,11 +142,11 @@ class TranscriptTab(QWidget):
         self.source_item: int | None = None
         self.body = QWidget(self)
         bar = QHBoxLayout()
-        bar.setContentsMargins(10, 2, 10, 2)
+        bar.setContentsMargins(scale.px(10), scale.px(2), scale.px(10), scale.px(2))
         self.search = QLineEdit(self.body)
         self.search.setObjectName("text.transcript.search")
         self.search.setPlaceholderText(tr("Search"))
-        self.search.setMaximumWidth(170)
+        self.search.setMaximumWidth(scale.px(170))
         self.search.textChanged.connect(self._search)
         bar.addWidget(self.search)
         self.extract = _tool(self.body, "text.transcript.extract", "✂", N_("Extract selected text"))
@@ -215,14 +216,14 @@ class TranscriptTab(QWidget):
         cur = self.data.get("current")
         self.current = cur if isinstance(cur, int) else None
         if (old.get("words"), old.get("current")) != (self.data.get("words"), self.data.get("current")):
-            self.render()
+            self.render_words()
         self._enable()
 
     def set_current(self, index: Any) -> None:
         cur = index if isinstance(index, int) else None
         if cur != self.current:
             self.current = cur
-            self.render()
+            self.render_words()
 
     def set_source_view(self, on: bool) -> None:
         self.source_view = on
@@ -242,7 +243,7 @@ class TranscriptTab(QWidget):
         for b in (self.insert, self.overwrite):
             b.setEnabled(self.sel is not None and not self.data.get("subclip"))
 
-    def render(self) -> None:
+    def render_words(self) -> None:
         t = theme.current()
         words = self.words
         lo, hi = (min(self.sel), max(self.sel)) if self.sel else (-1, -2)
@@ -290,7 +291,7 @@ class TranscriptTab(QWidget):
                 self.panel.send("markers.markIn", {"target": "source", "time": words[0].get("markIn")})
                 self.panel.send("markers.markOut", {"target": "source", "time": words[-1].get("markOut")})
         self._enable()
-        self.render()
+        self.render_words()
 
     def _range_cmd(self, cmd: str) -> None:
         if self.sel is None:
@@ -303,7 +304,7 @@ class TranscriptTab(QWidget):
     def _search(self, text: str) -> None:
         if not text.strip():
             self.hits = set()
-            self.render()
+            self.render_words()
             return
         engine = self.panel.engine
 
@@ -314,7 +315,7 @@ class TranscriptTab(QWidget):
             for m in (result or {}).get("matches") or []:
                 hits.update(range(int(m.get("from") or 0), int(m.get("to") or 0) + 1))
             self.hits = hits
-            self.render()
+            self.render_words()
 
         if engine is not None and getattr(engine, "running", False):
             params: dict[str, Any] = {"query": text}
@@ -354,11 +355,11 @@ class CaptionsTab(QWidget):
         imp.clicked.connect(lambda: panel.run.emit("captions.import", {}))
         self.body = QWidget(self)
         bar = QHBoxLayout()
-        bar.setContentsMargins(10, 2, 10, 2)
+        bar.setContentsMargins(scale.px(10), scale.px(2), scale.px(10), scale.px(2))
         self.search = QLineEdit(self.body)
         self.search.setObjectName("text.captions.search")
         self.search.setPlaceholderText(tr("Search"))
-        self.search.setMaximumWidth(170)
+        self.search.setMaximumWidth(scale.px(170))
         self.search.textChanged.connect(lambda _t: self._fill())
         bar.addWidget(self.search)
         self.picker = QToolButton(self.body)
@@ -373,13 +374,16 @@ class CaptionsTab(QWidget):
         self.merge = _tool(self.body, "text.captions.merge", "⛓", N_("Merge selected captions"))
         self.delete = _tool(self.body, "text.captions.delete", "🗑", N_("Delete selected captions"))
         self.export = _tool(self.body, "text.captions.export", "⇪", N_("Export captions…"))
+        self.styles = _tool(self.body, "text.captions.styles", "Aa", N_("Caption styles"))
+        self.styles_dialog: Any = None
+        self.styles.clicked.connect(self._open_styles)
         # at the shown playhead: while playing the engine's stays where playback started
         self.add.clicked.connect(lambda: panel.send("captions.add", {"track": self.track().get("id"), "time": panel.playhead()}))
         self.split.clicked.connect(self._split)
         self.merge.clicked.connect(lambda: panel.send("captions.merge", {}))
         self.delete.clicked.connect(lambda: panel.send("captions.delete", {}))
         self.export.clicked.connect(lambda: panel.run.emit("captions.export", {"track": self.track().get("id")}))
-        for b in (self.add, self.split, self.merge, self.delete, self.export):
+        for b in (self.add, self.split, self.merge, self.delete, self.export, self.styles):
             bar.addWidget(b)
         bar.addStretch(1)
         self.table = QTableWidget(0, len(self.COLUMNS), self.body)
@@ -398,30 +402,30 @@ class CaptionsTab(QWidget):
         self.table.itemSelectionChanged.connect(self._selected)
         self.table.cellClicked.connect(self._cell_clicked)
         style = QHBoxLayout()
-        style.setContentsMargins(10, 2, 10, 4)
-        style.setSpacing(6)
+        style.setContentsMargins(scale.px(10), scale.px(2), scale.px(10), scale.px(4))
+        style.setSpacing(scale.px(6))
         self.font_box = QComboBox(self.body)
         self.font_box.setObjectName("text.captions.style.font")
         self.font_box.setMinimumContentsLength(4)
         self.font_box.setSizeAdjustPolicy(QComboBox.SizeAdjustPolicy.AdjustToMinimumContentsLengthWithIcon)
         self.font_box.activated.connect(lambda _i: self._style({"font": self.font_box.currentText()}))
-        self.size = QDoubleSpinBox(self.body)
-        self.size.setObjectName("text.captions.style.size")
-        self.size.setRange(8, 200)
-        self.size.setSingleStep(0.5)
-        self.size.setSuffix(" px")
-        self.size.setKeyboardTracking(False)
-        self.size.valueChanged.connect(lambda v: self._filling or self._style({"size": float(v)}))
+        self.size_box = CalcDoubleSpinBox(self.body)
+        self.size_box.setObjectName("text.captions.style.size")
+        self.size_box.setRange(8, 200)
+        self.size_box.setSingleStep(0.5)
+        self.size_box.setSuffix(" px")
+        self.size_box.setKeyboardTracking(False)
+        self.size_box.valueChanged.connect(self._size_changed)
         self.color = QPushButton(self.body)
         self.color.setObjectName("text.captions.style.color")
-        self.color.setFixedWidth(40)
+        self.color.setFixedWidth(scale.px(40))
         self.color.setToolTip(tr("Text colour"))
         self.color.clicked.connect(self._pick_color)
         self.box = QCheckBox(tr("Box"), self.body)
         self.box.setObjectName("text.captions.style.background")
-        self.box.toggled.connect(lambda on: self._filling or self._style({"background": on}))
+        self.box.toggled.connect(self._background_toggled)
         style.addWidget(self.font_box)
-        style.addWidget(self.size)
+        style.addWidget(self.size_box)
         style.addWidget(self.color)
         style.addWidget(self.box)
         self.align: dict[str, QToolButton] = {}
@@ -429,8 +433,8 @@ class CaptionsTab(QWidget):
         style.addStretch(1)
         # alignment and position on a second row, so the panel stays narrow (egui's strip wraps)
         place = QHBoxLayout()
-        place.setContentsMargins(10, 0, 10, 4)
-        place.setSpacing(6)
+        place.setContentsMargins(scale.px(10), 0, scale.px(10), scale.px(4))
+        place.setSpacing(scale.px(6))
         label = QLabel(tr("Align"), self.body)
         label.setEnabled(False)
         place.addWidget(label)
@@ -453,11 +457,18 @@ class CaptionsTab(QWidget):
         self.note = QLabel(self.body)
         self.note.setObjectName("text.captions.note")
         self.note.setEnabled(False)
+        # what the last import or export could not keep (AC-02): visible until the next one
+        self.report = QLabel(self.body)
+        self.report.setObjectName("text.captions.report")
+        self.report.setWordWrap(True)
+        self.report.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
+        self.report.setVisible(False)
         v = QVBoxLayout(self.body)
         v.setContentsMargins(0, 0, 0, 0)
         v.addLayout(bar)
         v.addWidget(self.table, 1)
         v.addWidget(self.note)
+        v.addWidget(self.report)
         v.addLayout(style)
         v.addLayout(place)
         self.stack = QStackedWidget(self)
@@ -466,6 +477,23 @@ class CaptionsTab(QWidget):
         lay = QVBoxLayout(self)
         lay.setContentsMargins(0, 0, 0, 0)
         lay.addWidget(self.stack)
+
+    def set_report(self, command: str, result: Any) -> None:
+        """Show the warnings of an import or the losses of an export (the engine's own lines, in
+        English: they carry the stable detail), or clear the last report when there are none."""
+        key = "warnings" if command == "captions.import" else "losses"
+        items = [str(x) for x in (result.get(key) if isinstance(result, dict) else None) or [] if isinstance(x, str)]
+        if not items:
+            self.report.clear()
+            self.report.setVisible(False)
+            return
+        head = tr("Import notes") if command == "captions.import" else tr("Export notes")
+        shown = items[:20]
+        lines = [f"{head} ({len(items)}):", *(f"• {x}" for x in shown)]
+        if len(items) > len(shown):
+            lines.append(f"… +{len(items) - len(shown)}")
+        self.report.setText("\n".join(lines))
+        self.report.setVisible(True)
 
     def tracks(self) -> list[dict[str, Any]]:
         return [t for t in self.data.get("tracks") or [] if isinstance(t, dict)]
@@ -484,17 +512,45 @@ class CaptionsTab(QWidget):
 
     def set_data(self, data: Any) -> None:
         self.data = data if isinstance(data, dict) else {}
+        # F3.4: the revisions shown are the base of the next change (AC-16)
+        self.panel.revisions.set_tracks(self.tracks())
         self.stack.setCurrentWidget(self.body if self.tracks() else self.empty)
         self._fill()
+        self._refresh_styles()
 
     def set_fonts(self, fonts: list[str]) -> None:
         self.fonts = fonts
         self._fill_style()
+        if self.styles_dialog is not None:
+            self.styles_dialog.set_fonts(fonts)
+
+    def _open_styles(self) -> None:
+        """The named styles of the track (F3.3): a window of its own, refreshed with the list."""
+        from .caption_styles import CaptionStylesDialog
+
+        if self.styles_dialog is None:
+            self.styles_dialog = CaptionStylesDialog(self.panel.send, lambda: list(self.data.get("selection") or []), self.window())
+            self.styles_dialog.set_fonts(self.fonts)
+        self.styles_dialog.set_track(self.track())
+        self.styles_dialog.show()
+        self.styles_dialog.raise_()
+
+    def _refresh_styles(self) -> None:
+        if self.styles_dialog is not None and self.styles_dialog.isVisible():
+            self.styles_dialog.set_track(self.track())
+
+    def _size_changed(self, v: float) -> None:
+        if not self._filling:
+            self._style({"size": float(v)})
+
+    def _background_toggled(self, on: bool) -> None:
+        if not self._filling:
+            self._style({"background": on})
 
     def _caption_at(self, ph: int) -> dict[str, Any] | None:
         for c in self.track().get("captions") or []:
             if int(c.get("start") or 0) <= ph < int(c.get("end") or 0):
-                return c
+                return cast(dict[str, Any], c)
         return None
 
     def _fill(self) -> None:
@@ -510,6 +566,7 @@ class CaptionsTab(QWidget):
             self.merge.setEnabled(len(sel) > 1)
             self.delete.setEnabled(bool(sel))
             self.export.setEnabled(bool(track.get("captions")))
+            self.styles.setEnabled(bool(track))
             q = self.search.text().lower()
             rows = [
                 (n, c)
@@ -550,7 +607,8 @@ class CaptionsTab(QWidget):
                         if under is not None and c.get("id") == under.get("id"):
                             item.setFont(bold)
                         self.table.setItem(r, col, item)
-                    self.table.item(r, 0).setToolTip(tr("Go to caption"))
+                    if (first := self.table.item(r, 0)) is not None:
+                        first.setToolTip(tr("Go to caption"))
                 self.table.resizeRowsToContents()
                 # selecting rows must not scroll the list: _follow() alone decides that
                 scroll = self.table.verticalScrollBar().value()
@@ -600,8 +658,8 @@ class CaptionsTab(QWidget):
                 self.font_box.clear()
                 self.font_box.addItems(names)
             self.font_box.setCurrentText(font)
-            if not self.size.hasFocus():
-                self.size.setValue(float(st.get("size") or 40))
+            if not self.size_box.hasFocus():
+                self.size_box.setValue(float(st.get("size") or 40))
             color = rgba_color(st.get("color"))
             self.color.setStyleSheet(f"background: {color.name()};")
             self.color.setProperty("cfa4_color", color.name())
@@ -620,7 +678,7 @@ class CaptionsTab(QWidget):
 
     def _pick_color(self) -> None:
         current = QColor(str(self.color.property("cfa4_color") or CP.WHITE))
-        color = QColorDialog.getColor(current, self, tr("Text colour"))
+        color = get_color(current, self, tr("Text colour"))
         if color.isValid():
             self._style({"color": [color.red(), color.green(), color.blue(), 255]})
 
@@ -726,7 +784,7 @@ class GraphicsTab(QWidget):
         self.search = QLineEdit(self)
         self.search.setObjectName("text.graphics.search")
         self.search.setPlaceholderText(tr("Search"))
-        self.search.setMaximumWidth(220)
+        self.search.setMaximumWidth(scale.px(220))
         self.search.textChanged.connect(lambda _t: self._fill())
         self.table = QTableWidget(0, len(self.COLUMNS), self)
         self.table.setObjectName("text.graphics.list")
@@ -734,8 +792,8 @@ class GraphicsTab(QWidget):
         self.table.verticalHeader().setVisible(False)
         self.table.setSelectionBehavior(QAbstractItemView.SelectionBehavior.SelectRows)
         self.table.setAlternatingRowColors(True)
-        self.table.setColumnWidth(0, 96)
-        self.table.setColumnWidth(1, 110)
+        self.table.setColumnWidth(0, scale.px(96))
+        self.table.setColumnWidth(1, scale.px(110))
         self.table.horizontalHeader().setSectionResizeMode(2, QHeaderView.ResizeMode.Stretch)
         self.table.cellClicked.connect(self._clicked)
         self.table.itemChanged.connect(self._edited)
@@ -744,7 +802,7 @@ class GraphicsTab(QWidget):
         self.note.setObjectName("text.graphics.note")
         self.note.setEnabled(False)
         bar = QHBoxLayout()
-        bar.setContentsMargins(10, 2, 10, 2)
+        bar.setContentsMargins(scale.px(10), scale.px(2), scale.px(10), scale.px(2))
         bar.addWidget(self.search)
         bar.addStretch(1)
         v = QVBoxLayout(self)
@@ -822,6 +880,7 @@ class TextPanel(QWidget):
         super().__init__(parent)
         self.setObjectName("panel.Text")
         self.engine = engine
+        self.revisions = CaptionRevisions()  # F3.4: the caption revisions the GUI last showed
         self.sequence: dict[str, Any] | None = None
         self.formats: list[str] = []
         self.speech = False
@@ -847,9 +906,13 @@ class TextPanel(QWidget):
         self.no_sequence.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.no_sequence.setEnabled(False)
         self.stack.addWidget(self.no_sequence)
-        self.tabs.currentChanged.connect(lambda _i: (self._show_tab(), self.refresh()))
+        def tab_changed(_i: int) -> None:
+            self._show_tab()
+            self.refresh()
+
+        self.tabs.currentChanged.connect(tab_changed)
         lay = QVBoxLayout(self)
-        lay.setContentsMargins(6, 4, 6, 0)
+        lay.setContentsMargins(scale.px(6), scale.px(4), scale.px(6), 0)
         tabs = QHBoxLayout()
         tabs.addWidget(self.tabs)
         tabs.addStretch(1)

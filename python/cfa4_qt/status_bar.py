@@ -1,4 +1,4 @@
-"""The status bar as egui's (``crates/ui-egui/src/lib.rs`` ``status_bar`` / ``job_status``): the
+"""The status bar: the
 tool's hint on the left, the running job (export, preview render) on the right with its progress
 bar and a cancel button (``status.job.progress`` / ``status.job.cancel``)."""
 
@@ -11,8 +11,9 @@ from PySide6.QtWidgets import QHBoxLayout, QLabel, QProgressBar, QToolButton, QW
 
 from .i18n import N_, fmt, tr
 from .panels.export import format_eta
+from .design import scale
 
-# egui's ``hint_text`` (the Linux wording: Alt and Ctrl), by the Tools panel's tool ids
+# tool hints (the Linux wording: Alt and Ctrl), by the Tools panel's tool ids
 TOOL_HINTS: dict[str, str] = {
     "selection": N_("Click to select, or click in empty space and drag to marquee select. Use Shift, Alt, and Ctrl for other options."),
     "trackSelectForward": N_("Click to select all clips to the right in all tracks. Shift-click for a single track."),
@@ -30,20 +31,20 @@ TOOL_HINTS: dict[str, str] = {
 
 
 def tool_hint(tool: str) -> str:
-    """The status bar's hint for ``tool`` (none for the drawing and type tools, as egui)."""
+    """The status bar's hint for ``tool`` (none for the drawing and type tools)."""
     hint = TOOL_HINTS.get(tool)
     return tr(hint) if hint else ""
 
 
 def running_job(jobs: Any) -> dict[str, Any] | None:
-    """The newest job that has not finished (egui's ``watch_jobs``)."""
+    """The newest job that has not finished."""
     if not isinstance(jobs, list):
         return None
     return next((j for j in reversed(jobs) if isinstance(j, dict) and j.get("finished") is not True), None)
 
 
 def job_text(job: dict[str, Any]) -> str:
-    """``Exporting… 42% · 0:12 left``; a preview render names itself (egui's verb)."""
+    """``Exporting… 42% · 0:12 left``; a preview render names itself."""
     label = str(job.get("label") or "")
     verb = tr(label) if label.startswith("Rendering") else tr("Exporting")
     try:
@@ -79,8 +80,8 @@ class JobStatus(QWidget):
         self.stop.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         self.stop.clicked.connect(self._cancel)
         row = QHBoxLayout(self)
-        row.setContentsMargins(0, 0, 4, 0)
-        row.setSpacing(8)
+        row.setContentsMargins(0, 0, scale.px(4), 0)
+        row.setSpacing(scale.px(8))
         row.addWidget(self.text)
         row.addWidget(self.bar, 0, Qt.AlignmentFlag.AlignVCenter)
         row.addWidget(self.stop)

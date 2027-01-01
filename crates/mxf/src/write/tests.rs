@@ -48,6 +48,20 @@ fn op1a_config(rate: Rational, coding: PictureCoding) -> WriterConfig {
 }
 
 #[test]
+fn an_edit_rate_above_the_sample_rate_is_rejected_for_every_pattern() {
+    for pattern in [Pattern::Op1a, Pattern::OpAtom] {
+        let mut cfg = WriterConfig::new(pattern, Rational::new(48_001, 1), PackageIds::from_seed("fast", "Fast"));
+        cfg.sound = vec![SoundDesc { sample_rate: 48_000, channels: 1, bits: 16 }];
+        let err = MxfWriter::new(Cursor::new(Vec::new()), cfg).err().unwrap();
+        assert!(err.to_string().contains("above the sound sample rate"), "{err}");
+    }
+    // one sample per edit unit is the finest rate that stays valid
+    let mut cfg = WriterConfig::new(Pattern::OpAtom, Rational::new(48_000, 1), PackageIds::from_seed("fine", "Fine"));
+    cfg.sound = vec![SoundDesc { sample_rate: 48_000, channels: 1, bits: 16 }];
+    assert!(MxfWriter::new(Cursor::new(Vec::new()), cfg).is_ok());
+}
+
+#[test]
 fn op1a_rejects_an_unbounded_pcm_edit_unit_before_padding() {
     let mut cfg = WriterConfig::new(Pattern::Op1a, Rational::new(1, 36_000), PackageIds::from_seed("low-rate", "Low Rate"));
     cfg.picture = Some(PictureDesc::new(PictureCoding::ProRes { profile: 3 }, 64, 36));
@@ -371,6 +385,26 @@ fn j2k_like(i: usize) -> Vec<u8> {
     v.extend(std::iter::repeat_n(i as u8 ^ 0x33, 900 + 11 * i));
     v.extend_from_slice(&[0xFF, 0xD9]);
     v
+}
+
+/// ISDCF-11b: a D-Cinema HDR picture track file carries the ST 2084 transfer characteristic, a
+/// plain one still the DCDM label, and the writer reads both back unchanged.
+#[test]
+fn dcinema_hdr_picture_carries_the_st2084_transfer_characteristic() {
+    let make = |pd: PictureDesc| {
+        let mut ids = PackageIds::from_seed("dcp-pic", "Reel 1");
+        ids.file = Umid::dcinema([0x12; 16]);
+        let mut cfg = WriterConfig::new(Pattern::DCinema, Rational::new(24, 1), ids);
+        cfg.picture = Some(pd);
+        let mut w = MxfWriter::new(Cursor::new(Vec::new()), cfg).unwrap();
+        w.push_picture(&j2k_like(0), FrameInfo::intra()).unwrap();
+        w.finish().unwrap().into_inner()
+    };
+    let transfer = |f: &[u8]| open(f).unwrap().tracks[0].picture.as_ref().unwrap().transfer_characteristic.map(|u| u.0);
+    let hdr = make(PictureDesc::dcinema_hdr(3, 1998, 1080));
+    assert!(open(&hdr).unwrap().warnings.is_empty());
+    assert_eq!(transfer(&hdr), Some(super::labels::TC_ST2084));
+    assert_eq!(transfer(&make(PictureDesc::dcinema(3, 1998, 1080))), Some(super::labels::TC_DCDM));
 }
 
 /// #115: a D-Cinema picture track file (ST 429-4): OP-Atom, frame-wrapped J2K, RGBA descriptor

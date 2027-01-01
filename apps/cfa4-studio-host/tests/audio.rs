@@ -41,7 +41,7 @@ fn source(st: &HostStatus, id: u64) -> Option<cfa4_obs::host::SourceInfo> {
 fn the_software_backend_says_it_cannot_capture_sound() {
     let sup = Supervisor::start(options(BackendChoice::Software)).expect("start");
     sup.wait_ready(Duration::from_secs(20)).expect("ready");
-    sup.set_scene(scene(1, vec![AudioRef { id: 5, kind: AudioKind::Input, device: String::new() }]));
+    sup.set_scene(scene(1, vec![AudioRef { id: 5, kind: AudioKind::Input, device: String::new(), mix: Default::default() }]));
     wait_for("the source's state", Duration::from_secs(10), || source(&sup.status(), 5).is_some());
     let s = source(&sup.status(), 5).expect("source");
     assert_eq!(s.state, SourceState::Error);
@@ -58,7 +58,7 @@ fn a_scene_with_a_bad_device_id_is_refused_and_the_old_one_stays() {
     sup.wait_ready(Duration::from_secs(20)).expect("ready");
     sup.set_scene(scene(1, vec![]));
     wait_for("scene 1", Duration::from_secs(10), || sup.status().scene_revision == Some(1));
-    sup.set_scene(scene(2, vec![AudioRef { id: 5, kind: AudioKind::Input, device: "a\0b".into() }]));
+    sup.set_scene(scene(2, vec![AudioRef { id: 5, kind: AudioKind::Input, device: "a\0b".into(), mix: Default::default() }]));
     wait_for("the error", Duration::from_secs(10), || sup.status().error.is_some());
     assert_eq!(sup.status().scene_revision, Some(1));
     assert!(sup.status().sources.is_empty());
@@ -137,8 +137,8 @@ fn run_capture(opts: HostOptions, module: &std::sync::Mutex<String>) {
     sup.set_scene(scene(
         1,
         vec![
-            AudioRef { id: 10, kind: AudioKind::Output, device: monitor.into() },
-            AudioRef { id: 11, kind: AudioKind::Output, device: "no_such_device.monitor".into() },
+            AudioRef { id: 10, kind: AudioKind::Output, device: monitor.into(), mix: Default::default() },
+            AudioRef { id: 11, kind: AudioKind::Output, device: "no_such_device.monitor".into(), mix: Default::default() },
         ],
     ));
     wait_for("both sources to report", Duration::from_secs(15), || {
@@ -173,7 +173,7 @@ fn run_capture(opts: HostOptions, module: &std::sync::Mutex<String>) {
     wait_for("the device to come back", Duration::from_secs(20), || source(&sup.status(), 10).is_some_and(|s| s.state == SourceState::Ok));
     // the same source in a new scene keeps running (no new `ok` after a restart of the capture is
     // visible, but it must still report levels), and the hidden one is forgotten
-    sup.set_scene(scene(2, vec![AudioRef { id: 10, kind: AudioKind::Output, device: monitor.into() }]));
+    sup.set_scene(scene(2, vec![AudioRef { id: 10, kind: AudioKind::Output, device: monitor.into(), mix: Default::default() }]));
     wait_for("scene 2", Duration::from_secs(10), || sup.status().scene_revision == Some(2) && source(&sup.status(), 11).is_none());
     assert_eq!(source(&sup.status(), 10).map(|s| s.state), Some(SourceState::Ok));
     // an empty scene stops everything, and the host lives on

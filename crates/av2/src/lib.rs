@@ -26,10 +26,15 @@ pub mod obu;
 pub mod palette_dip;
 pub mod palette_tokens;
 pub mod partition;
+pub mod residual;
+pub mod secondary_transform;
 pub mod seq;
 pub mod seq_tools;
+pub mod stx_tables;
 pub mod symbol;
 pub mod tile;
+pub mod tile_group;
+pub mod tile_state;
 pub mod transform_tables;
 pub mod tx_size;
 

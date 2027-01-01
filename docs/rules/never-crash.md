@@ -18,7 +18,8 @@ panic path, and fix a crash before building on top of it.
 3. **No `unsafe`** (`unsafe_code = "forbid"` for the workspace). The exceptions are
    the bindings of non-Rust components allowed by the owner decision of 2026-11-07 (CFA4 section
    above; [ADR 0001](../../docs/adr/0001-platform-ffi.md) addendum), which follow the same containment
-   rules as `crates/platform`, and
+   rules as `crates/platform`, the plugin loader of the confined `cfa4-plugin-host` process
+   (`src/plugin.rs` and `src/lv2.rs` only; owner decision 2026-12-30, ADR 0001 addendum), and
    `crates/platform`, which needs `unsafe` to call the operating system's media APIs (hardware
    video decoding through VA-API and NVDEC; NVENC hardware encoding) and does nothing else. It
    uses `unsafe_code = "deny"` with `#[allow(unsafe_code)]` only on its FFI modules, a
@@ -35,8 +36,9 @@ panic path, and fix a crash before building on top of it.
 6. **Don't cascade.** Lock poisoning is not fatal: `lock().unwrap_or_else(PoisonError::into_inner)`.
    Every thread or job (export, previews, proxies, decoding workers…) runs under `catch_unwind` and
    reports a failure as an error: a dead worker leaves monitors blank or jobs "running" forever.
-7. **Last-resort guard.** The panic hook (`crates/ui-egui/src/crash.rs`) logs every panic, and the UI pass
-   runs under `catch_unwind`, so an escaped panic becomes an error window and the session (and unsaved
+7. **Last-resort guard.** The engine's `cfa4-cli serve` runs every request under `catch_unwind`, and the
+   Qt GUI's crash guard (`python/cfa4_qt/crash.py`) logs an exception that escapes a slot, an event handler
+   or a thread and shows it, so an escaped panic becomes an error window and the session (and unsaved
    project) survives. It is a safety net, not a substitute for rules 1–6. Keep `panic = "unwind"`.
 8. **Prove it.** Every crash fix comes with a small synthetic regression test that panicked before the
    fix. Parsers and decoders get mutation-fuzz tests (truncation, bit flips, corrupt sizes) run under

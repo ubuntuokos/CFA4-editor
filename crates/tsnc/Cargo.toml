@@ -13,4 +13,6 @@ workspace = true
 thiserror = { workspace = true }
 
 [dev-dependencies]
+wgpu = { version = "30", features = ["wgsl", "vulkan", "gles"] }
+pollster = "1.0"
 proptest = { workspace = true }

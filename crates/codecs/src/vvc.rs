@@ -103,7 +103,12 @@ pub fn report() -> cfa4_media::BackendReport {
         license: Some("BSD-3-Clause-Clear".into()),
         location: helper.map(|p| p.display().to_string()),
         problem,
-        restricted: vec![cfa4_media::RestrictedItem { name: "VVdeC decoder".into(), purpose: "H.266/VVC decoding (VVdeC)".into(), available }],
+        restricted: vec![cfa4_media::RestrictedItem {
+            id: "vvdec".into(),
+            name: "VVdeC decoder".into(),
+            purpose: "H.266/VVC decoding (VVdeC)".into(),
+            available,
+        }],
         restricted_package: Some(EXTRAS_PACKAGE.into()),
         ..Default::default()
     }

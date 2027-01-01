@@ -9,8 +9,7 @@ Historical sources and target-specific transitive entries in Cargo.lock may rema
 
 - **Rust 1.97 / Cargo:** existing inherited media engine, codec implementations, project model, rendering, export and `cfa4-cli`.
 - **Python 3.12+:** developer tooling and orchestration. Project CI exercises Python 3.13, and Python 3.14 in a non-blocking job (`python-3-14`, owner decision 2026-11-14); newer Linux distributions can use a supported version.
-- **Qt 6 / PySide6:** the CFA4 editor GUI (`cfa4-qt`, `python/cfa4_qt/`), driving the Rust engine through `cfa4-cli serve` ([docs/qt-gui.md](../qt-gui.md)). All new UI work goes here. What it already does compared with egui: [docs/qt-parity.md](../qt-parity.md).
-- **Existing egui desktop app:** still the complete editor, **frozen** (bug and security fixes only). It is deleted only when the Qt 6 GUI does point by point everything it does and the owner approves.
+- **Qt 6 / PySide6:** the CFA4 editor GUI (`cfa4-qt`, `python/cfa4_qt/`), driving the Rust engine through `cfa4-cli serve` ([docs/qt-gui.md](../qt-gui.md)). All UI work goes here; the point-by-point comparison with the removed egui editor is archived in [docs/qt-parity.md](../qt-parity.md).
 - **FFmpeg (≥ `CFA4_FFMPEG_MIN_VERSION` (`packaging/ffmpeg-version.env`)):** a supplementary media backend next to the own Rust engine, chosen by the automatic task router (`cfa4-ffmpeg` crate, `crates/ffmpeg`, GPL-3 build, [ADR 0005](../adr/ADR-0005-media-backends.md)). CFA4's own build (`scripts/dev/build-ffmpeg.sh`, or prebuilt by `scripts/dev/fetch-ffmpeg.sh`) needs `glslc` (Vulkan shaders) and `git` (the pinned AMD AMF SDK headers) besides the `-dev` packages listed in [`crates/ffmpeg/README.md`](../../crates/ffmpeg/README.md). The pinned FFmpeg/ffprobe CLI (version in `packaging/ffmpeg-version.env`; `scripts/ci/install-ffmpeg.sh`) remains a separate test oracle.
 - **Python-to-Rust integration:** `cfa4-cli` subprocess, JSON command interfaces or documented local control protocol. Do not silently replace the engine with Python implementations.
 
@@ -168,65 +167,21 @@ and package redistribution require an independent release review.
 Installing system packages or passing the HEIF CI oracles does **not**
 constitute distribution approval.
 
-## AppImage local test tooling (Ubuntu 26.04 AMD64 only)
-
-The Linux packaging script intentionally never downloads `appimagetool`.
-For an **explicit local packaging test**, install a previously reviewed and
-version-pinned x86_64 appimagetool binary, verify its expected SHA-256 from an
-independent trusted release source, then pass the approved digest to the
-packaging command. Replace the placeholders below with locally verified values:
-
-~~~bash
-export APPIMAGETOOL=/absolute/path/to/reviewed/appimagetool
-export CFA4_APPIMAGETOOL_SHA256=<approved_64_hex_sha256>
-CFA4_ALLOW_LOCAL_PACKAGING=1 bash packaging/linux/package.sh --formats appimage
-~~~
-
-Without the tool/digest, use `--formats 'deb tar'` for a local test,
-subject to their own prerequisites. Never treat a hash copied from the same
-untrusted download as provenance verification. Packaging remains developer-only
-and **not approved for publication**.
-
 ## Python / Qt license and origin requirements
 
 Existing inherited Rust code is MIT OR Apache-2.0 and retains attribution (`NOTICE`).
 PySide6 / parts of Qt6 have LGPLv3 (or commercial) terms, with modules possibly GPL-only.
 Keep PySide6 dynamically loaded and do not introduce GPL-only Qt modules without an explicit
 distribution/licence compliance review. The .deb and the tarball use Ubuntu's
-`python3-pyside6.*`. The AppImage and the Flatpak, which cannot depend on them, carry PySide6 /
-Qt 6 (owner decision 2026-11-09): `packaging/linux/stage-pyside6.py` takes the wheels pinned in
-`requirements/linux-amd64.txt` from a local wheelhouse (`CFA4_PYSIDE6_WHEELS`; it never
-downloads, and refuses a wheel whose SHA-256 is not pinned), keeps only the modules, plugins and
-Qt libraries the GUI loads, unmodified and replaceable in `lib/cfa4/pyside6`, and writes the
-LGPL texts and the source offer to `share/doc/cfa4/pyside6`. To fill the wheelhouse once, on a
-machine with network access:
+`python3-pyside6.*`. CFA4 is distributed only as a `.deb` and a `.tar.gz`; the AppImage and the Flatpak
+are no longer built or distributed (owner decision 2026-12-29).
 
-```bash
-python3 -m pip download --no-deps --only-binary=:all: --platform manylinux_2_34_x86_64 \
-  --python-version 3.13 --implementation cp -d /path/to/wheels \
-  pyside6-essentials==6.12.1 pyside6-addons==6.12.1 shiboken6==6.12.1
-export CFA4_PYSIDE6_WHEELS=/path/to/wheels
-```
-
-The Flatpak bundle also builds MIT Kerberos (`krb5`) from a tarball pinned in its manifest, and
-`flatpak-builder` runs with `--disable-download`: `flatpak-bundle.sh` takes the tarball from a local
-directory (`CFA4_FLATPAK_SOURCES`), checks its SHA-256 against the manifest and seeds the builder's
-cache with it (`packaging/linux/flatpak-sources.py`). To fill that directory once:
-
-```bash
-bash scripts/release/fetch-flatpak-sources.sh /path/to/flatpak-sources
-export CFA4_FLATPAK_SOURCES=/path/to/flatpak-sources
-```
-
-No package carries or starts the egui editor (owner decisions 2026-11-12 and 2026-11-14,
-[`docs/plans/CFA4-QT6-FINISH-001.md`](../plans/CFA4-QT6-FINISH-001.md) Q4.3). The AppImage starts the
-Qt GUI with the host's `python3` (without it, a message naming `python3`; `--egui` is refused, `CFA4_GUI`
-is not read). The Flatpak (the release bundle and the from-source manifest) starts the Qt GUI too
-(`flatpak run io.github.ubuntuokos.cfa4`), and the application-menu entry of the .deb, the tar.gz and the
-Flatpak starts `cfa4-qt` (owner decision 2026-11-12): files opened with it are handled as egui handles them
+No package carries or starts an egui application (owner decisions 2026-11-12 and 2026-11-14,
+[`docs/plans/CFA4-QT6-FINISH-001.md`](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/CFA4-QT6-FINISH-001.md) Q4.3).
+The application-menu entry of the .deb and the tar.gz starts `cfa4-qt` (owner decision 2026-11-12): files opened with it are handled by the Qt GUI
 (the first `.fcproj` opens, every other file is imported, credits files open in the Credits workspace). The
 `cfa4` command is a copy of the Qt GUI's launcher in every package; only the engine (`cfa4-cli`) is
-compiled. In a checkout the egui editor still runs with `cargo run -p cfa4` until its removal (Q5).
+compiled. In a checkout `cfa4-qt` starts the editor; the egui editor was removed on 2026-12-24 (Q5).
 Read https://www.qt.io/development/open-source-lgpl-obligations .
 
 **Branding:** the inherited upstream brand marks, screenshots, application icons and names have
@@ -250,12 +205,12 @@ version per namespace (`objdump -T`), and the `dlopen` library names that `ldd` 
 installs nothing. A report from any other host is marked as not valid F9 evidence.
 
 Latest measurement (2026-11-08, GitHub-hosted Ubuntu 26.04.1 runner, valid F9 evidence): glibc ≥ 2.43
-(unchanged); see `docs/audit/F2-01-RUNTIME-DEPS-2026-11-08.md` (previous: `F2-01-RUNTIME-DEPS-2026-10-25.md`).
+(unchanged); see `https://github.com/ubuntuokos/CFA4-Plans/blob/main/archive/source-documents/CFA4-AI_modules/docs/audit/F2-01-RUNTIME-DEPS-2026-11-08.md` (previous: `F2-01-RUNTIME-DEPS-2026-10-25.md`).
 
 ## Remaining tasks (intentionally not claimed as implemented)
 
 1. ~~Integrate Rust engine commands with a Qt controller~~ (done: `cfa4-cli serve`, [docs/qt-gui.md](../qt-gui.md)).
-2. Port the actual NLE GUI from egui to Qt6 in incremental, tested modules (in progress: [docs/qt-parity.md](../qt-parity.md)).
+2. ~~Port the actual NLE GUI from egui to Qt6 in incremental, tested modules~~ (done: the Qt 6 GUI is the editor; egui was removed on 2026-12-24; archive: [docs/qt-parity.md](../qt-parity.md)).
 3. ~~Linux-only package identifiers and icon/brand assets~~ (done: `io.github.ubuntuokos.cfa4`, `assets/cfa4`);
    the packaging pipeline exists (`packaging/linux`, `cfa4-release-candidate.yml`), publication is still on hold (see above).
 4. Run full real-hardware import/edit/export checks on Ubuntu target systems.

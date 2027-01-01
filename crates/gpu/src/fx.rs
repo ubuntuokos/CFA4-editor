@@ -52,6 +52,7 @@ const OP_UNSHARP: u32 = 23;
 const OP_ADAPTIVE_SHARPEN: u32 = 73;
 const OP_CROP: u32 = 24;
 const OP_RESAMPLE: u32 = 25;
+const OP_THREE_WAY: u32 = 76;
 const OP_HFLIP: u32 = 26;
 const OP_VFLIP: u32 = 27;
 const OP_MIRROR: u32 = 28;
@@ -94,6 +95,8 @@ const OP_GLITCH_WAVE: u32 = 57;
 const OP_GLITCH_LINE_BLOCK: u32 = 58;
 const OP_GLITCH_NOISE: u32 = 59;
 const OP_GLITCH_STRIPE: u32 = 60;
+const OP_HALATION_SOURCE: u32 = 74;
+const OP_HALATION_APPLY: u32 = 75;
 
 /// Working textures an op with explicit routing ([`Step::slots`]) may use: its input and four more.
 const SLOTS: usize = 5;
@@ -211,6 +214,11 @@ fn steps(op: &FxOp) -> Vec<Step> {
         FxOp::ColorBalance { sh, md, hi, preserve } => {
             out.push(step(OP_COLOR_BALANCE, [*preserve as u32, 0, 0, 0], &[sh[0], sh[1], sh[2], 0.0, md[0], md[1], md[2], 0.0, hi[0], hi[1], hi[2]]))
         }
+        FxOp::ThreeWay { sh, md, hi, range, sat } => out.push(step(
+            OP_THREE_WAY,
+            [op.is_identity_three_way() as u32, 0, 0, 0],
+            &[sh[0], sh[1], sh[2], sh[3], md[0], md[1], md[2], md[3], hi[0], hi[1], hi[2], hi[3], range[0], range[1], range[2], range[3], *sat],
+        )),
         FxOp::LeaveColor { amount, key_hue, tol, soft } => out.push(step(OP_LEAVE_COLOR, [0; 4], &[*amount, *key_hue, *tol, *soft])),
         FxOp::ChangeToColor { from_hue, to_hue, tol, soft } => out.push(step(OP_CHANGE_TO_COLOR, [0; 4], &[*from_hue, *to_hue, *tol, *soft])),
         FxOp::ColorPass { key, sim, reverse } => out.push(step(OP_COLOR_PASS, [*reverse as u32, 0, 0, 0], &[key[0], key[1], key[2], *sim])),
@@ -288,6 +296,19 @@ fn steps(op: &FxOp) -> Vec<Step> {
                     s.unsharp_blur = true;
                 }
                 let mut s = step(OP_LOW_LIGHT_APPLY, [*show as u32, 0, 0, 0], &[*k, *max_gain]);
+                s.combine = true;
+                out.push(s);
+            }
+        }
+        FxOp::Halation { thr, tint, rx, ry } => {
+            if tint.iter().any(|v| *v > 0.0) && !(rx.is_empty() && ry.is_empty()) {
+                out.push(step(OP_HALATION_SOURCE, [0; 4], &[*thr]));
+                boxes(rx, false, false, &mut out);
+                boxes(ry, true, false, &mut out);
+                for s in &mut out {
+                    s.unsharp_blur = true;
+                }
+                let mut s = step(OP_HALATION_APPLY, [0; 4], &[*thr, tint[0], tint[1], tint[2]]);
                 s.combine = true;
                 out.push(s);
             }

@@ -33,25 +33,25 @@ class L18SummaryTests(unittest.TestCase):
     def test_a_matching_package_is_proven_and_the_rest_is_not(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             text = summary.table(self.dist(tmp), True, None)
-        self.assertEqual(cell(text, "SHA-256 of the package", 4), "PROVEN")
+        self.assertEqual(cell(text, "SHA-256 of the package", 2), "PROVEN")
         self.assertEqual(cell(text, "SHA-256 of the package", 1), "NOT PROVEN")
         self.assertEqual(cell(text, "Package built", 1), "NOT PROVEN")
 
     def test_a_wrong_checksum_is_not_proven(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             text = summary.table(self.dist(tmp, tamper=True), True, None)
-        self.assertEqual(cell(text, "SHA-256 of the package", 4), "NOT PROVEN")
+        self.assertEqual(cell(text, "SHA-256 of the package", 2), "NOT PROVEN")
 
     def test_a_failed_audit_proves_nothing(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             text = summary.table(self.dist(tmp), False, None)
-        self.assertEqual(cell(text, "Audit passed", 4), "NOT PROVEN")
+        self.assertEqual(cell(text, "Audit passed", 2), "NOT PROVEN")
 
     def test_an_installed_package_check_is_never_claimed(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             text = summary.table(self.dist(tmp), True, None)
         for label in ("Language switch", "--smoke --screenshot", "No model"):
-            self.assertEqual(cell(text, label, 4), "NOT PROVEN")
+            self.assertEqual(cell(text, label, 2), "NOT PROVEN")
 
 
 if __name__ == "__main__":

@@ -29,7 +29,7 @@ Gazdát csak a tulajdonos jelölhet ki vagy válthat le. Fejlesztő munkamenet n
 4. **Más PR-jához, ágához ne nyúlj** (push, rebase, lezárás, gyűjtő-PR), akkor sem, ha ütközik
    a tieddel. Az ütközést a gazda oldja fel.
    **Egy ág, egy tulajdonos** (tulajdonosi döntés, 2026-11-14/15; terv:
-   [`plans/CFA4-BRANCH-OWNERSHIP-001.md`](plans/CFA4-BRANCH-OWNERSHIP-001.md)). A PR ágára csak a
+   [`plans/CFA4-BRANCH-OWNERSHIP-001.md`](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/CFA4-BRANCH-OWNERSHIP-001.md)). A PR ágára csak a
    tulajdonosa pushol: az a munkamenet, amely a PR leírásának `Munkamenet:` sorában áll. Ezt a sort
    minden PR leírásába írd be: `Munkamenet: https://claude.ai/code/session_…`. Claude Projects-szál
    új beszélgetésben új munkamenettel folytatódhat: a folytató munkamenet az első push előtt a saját
@@ -51,7 +51,7 @@ Gazdát csak a tulajdonos jelölhet ki vagy válthat le. Fejlesztő munkamenet n
    az érintett részen ne dolgozz tovább. A tulajdonos és a gazda együtt dönt; **a döntés
    kötelező**, a munkamenetek nem nyitják újra.
 9. **CodeRabbit (megszűnt)** (tulajdonosi döntés, István, 2026-12-24; terv:
-   [`plans/CFA4-CODERABBIT-001.md`](plans/CFA4-CODERABBIT-001.md) 6. fejezet). A CodeRabbit nem része
+   [`plans/CFA4-CODERABBIT-001.md`](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/CFA4-CODERABBIT-001.md) 6. fejezet). A CodeRabbit nem része
    a fejlesztési folyamatnak: nem kérsz CodeRabbit-ellenőrzést (`@coderabbitai review`), a PR leírásába
    nem kell „CodeRabbit: kell/nem kell” sor, és a gazda nem vár rá. A többi kapu (`cfa4-gate`,
    `cargo-check`, `full-validation-gate`; a CodeQL 2026-12-24 óta csak `main`-en és hetente fut) és az R1.7 változatlan. Kockázatos PR-ra külön
@@ -83,6 +83,7 @@ Gazdát csak a tulajdonos jelölhet ki vagy válthat le. Fejlesztő munkamenet n
     - **Jóváhagyás előtt nincs PR** (tulajdonosi döntés, 2026-12-05; AGENTS.md R1.14a): a terv először csak Markdown-fájlként készül, jóváhagyásra, PR-ban nem szerepelhet. A jóváhagyás után kerül változatlan tartalommal a `CFA4-Plans` tárolóba, a `main` ágára, a gazda beolvasztásával.
     - Ha egy terv mégis repón kívül készült, a munkamenet változatlan tartalommal átviszi
       a `CFA4-Plans` tárolóba, és ettől kezdve az ottani fájl az irányadó.
+    - **Terv csak a `CFA4-Plans` tárolóban lehet** (tulajdonosi döntés, 2026-12-25; AGENTS.md R1.14d): ebben a tárolóban nincs új tervfájl, `docs/plans/` mappa vagy tervmásolat. A fejlesztéshez szükséges tervet a `CFA4-Plans` tárolóból olvasod be, és a `<PROJEKT-ID>.md` fájlra hivatkozol, nem másolod át. Új vagy bővített terv teljes Markdown-dokumentumként készül jóváhagyásra (nem PR-ban), jóváhagyás után csak a `CFA4-Plans` tárolóba kerül. A már meglévő `docs/plans/` másolatok törlése külön tulajdonosi jóváhagyás tárgya (sosem `--delete` szinkron); addig nem módosítod őket.
     - A tervek egymásra és a repó fájljaira repóbeli relatív hivatkozással mutatnak, nem külső
       dokumentumra.
 
@@ -96,6 +97,19 @@ Gazdát csak a tulajdonos jelölhet ki vagy válthat le. Fejlesztő munkamenet n
       jelzi a tulajdonosnak;
     - ha a tulajdonos nem mondja ki az átadást, az új munkamenet nem nyúl a régi ágához: új ágat
       nyit a `main`-ből, vagy megkérdezi a tulajdonost.
+    - **Átadási blokk** (CFA4-DEV-AI-ORCHESTRATION-001 F6, GAP-C4). Az `Átadva:` sor mellé a PR leírásába
+      kerül, hogy az átvevő a PR-ból egyedül folytathassa. A régi tulajdonos írja, az új ellenőrzi. Hat mező,
+      mindegyik kitöltve (a `scripts/dev/handoff_check.py --pr N` ellenőrzi, jelez, nem tilt):
+
+      ```
+      Átadási blokk:
+      - Feladat: <azonosító, terv vagy issue>
+      - Állapot: <mi kész, ág, utolsó commit>
+      - Utolsó kapu: <parancs és eredmény, a szűretlen napló hivatkozása (R6.3)>
+      - Nyitott blokkolók: <lista vagy „nincs”>
+      - SPEC-hivatkozások: <azonosítók vagy „nincs”>
+      - Következő lépés: <egy mondat>
+      ```
 
 13. **Gazda-átvétel** (tulajdonosi döntés, 2026-11-14).
     - Amikor a PR-t „Kész”-nek jelölöd, átadod a gazdának. A gazda az első írása (ághoz igazítás,

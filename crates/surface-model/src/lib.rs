@@ -16,6 +16,8 @@
 pub mod gesture;
 pub mod midi;
 pub mod midi_out;
+pub mod osc;
+pub mod timecode_out;
 
 use serde::{Deserialize, Serialize};
 use std::fmt;

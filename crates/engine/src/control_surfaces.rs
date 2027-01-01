@@ -51,6 +51,18 @@ pub struct DeviceSetting {
     /// Default off (MG0). Omitted from MIDI and HID preferences.
     #[serde(default, skip_serializing_if = "is_false")]
     pub mirror_ergonomic: bool,
+    /// The profile's `feedback.enabled` (F1b-C): `false` keeps this device silent. Default on.
+    pub feedback_enabled: bool,
+    /// The profile's `feedback.minIntervalMs`; `None` = the host default (15 ms), at most 1000.
+    pub feedback_min_interval_ms: Option<u32>,
+    /// The profile's `feedback.echoSuppressMs`; `None` = the host default (100 ms), at most 500.
+    pub feedback_echo_suppress_ms: Option<u32>,
+    /// The profile's `feedback.timecode` (F-TC-A): how this device shows the timecode, as a SysEx template.
+    /// `None` = it cannot show one; the F-TC-B switch has no effect then.
+    pub feedback_timecode: Option<cfa4_surface_model::timecode_out::TimecodeCarrier>,
+    /// F-TC-B: the user's switch for sending the timecode to this device (default off). It does nothing
+    /// while the profile gives no carrier. A setting of the person, not of the profile.
+    pub timecode_feedback: bool,
 }
 
 fn is_false(value: &bool) -> bool {
@@ -80,6 +92,11 @@ impl Default for DeviceSetting {
             shuttle_sound: String::new(),
             gestures: Vec::new(),
             mirror_ergonomic: false,
+            feedback_enabled: true,
+            feedback_min_interval_ms: None,
+            feedback_echo_suppress_ms: None,
+            feedback_timecode: None,
+            timecode_feedback: false,
         }
     }
 }
@@ -147,6 +164,24 @@ struct RawDeviceSetting {
     gestures: Vec<StoredGesture>,
     #[serde(default, skip_serializing_if = "is_false")]
     mirror_ergonomic: bool,
+    #[serde(default = "default_true", skip_serializing_if = "is_true")]
+    feedback_enabled: bool,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    feedback_min_interval_ms: Option<u32>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    feedback_echo_suppress_ms: Option<u32>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    feedback_timecode: Option<cfa4_surface_model::timecode_out::TimecodeCarrier>,
+    #[serde(default, skip_serializing_if = "is_false")]
+    timecode_feedback: bool,
+}
+
+fn default_true() -> bool {
+    true
+}
+
+fn is_true(v: &bool) -> bool {
+    *v
 }
 
 fn default_threshold7() -> u16 {
@@ -177,6 +212,11 @@ impl Default for RawDeviceSetting {
             shuttle_sound: String::new(),
             gestures: Vec::new(),
             mirror_ergonomic: false,
+            feedback_enabled: true,
+            feedback_min_interval_ms: None,
+            feedback_echo_suppress_ms: None,
+            feedback_timecode: None,
+            timecode_feedback: false,
         }
     }
 }
@@ -202,6 +242,11 @@ impl From<RawDeviceSetting> for DeviceSetting {
             shuttle_sound: r.shuttle_sound,
             gestures: r.gestures,
             mirror_ergonomic: r.mirror_ergonomic,
+            feedback_enabled: r.feedback_enabled,
+            feedback_min_interval_ms: r.feedback_min_interval_ms,
+            feedback_echo_suppress_ms: r.feedback_echo_suppress_ms,
+            feedback_timecode: r.feedback_timecode,
+            timecode_feedback: r.timecode_feedback,
         }
     }
 }
@@ -219,6 +264,11 @@ impl From<DeviceSetting> for RawDeviceSetting {
             shuttle_sound: d.shuttle_sound,
             gestures: d.gestures,
             mirror_ergonomic: d.mirror_ergonomic,
+            feedback_enabled: d.feedback_enabled,
+            feedback_min_interval_ms: d.feedback_min_interval_ms,
+            feedback_echo_suppress_ms: d.feedback_echo_suppress_ms,
+            feedback_timecode: d.feedback_timecode,
+            timecode_feedback: d.timecode_feedback,
         }
     }
 }
@@ -311,7 +361,16 @@ pub const SHUTTLE_KDENLIVE: [f64; 7] = [1.0, 2.0, 4.0, 5.0, 8.0, 8.0, 8.0];
 /// GUI targets that follow a control's value instead of running on a press: an Audio Track
 /// Mixer strip's volume or pan (`params.strip`: `A1`, `A2`, … or `Mix`). The action carries the
 /// control's position as `value` in 0..=1.
-pub const VALUE_COMMANDS: &[&str] = &["mixer.stripVolume", "mixer.stripPan"];
+pub const VALUE_COMMANDS: &[&str] = &["mixer.stripVolume", "mixer.stripPan", CAMERA_CONTROL];
+
+/// The camera control value target (`params.control`, optional `params.device`). Its command also
+/// takes a raw `value`, so the control's place travels as `position` (CFA4-PRO-CAMERA-SYSTEM-001 P4).
+pub const CAMERA_CONTROL: &str = "devices.camera.control.set";
+
+/// The parameter a value target's command takes a fader's position (0..=1) in.
+pub(crate) fn position_key(command: &str) -> &'static str {
+    if command == CAMERA_CONTROL { "position" } else { "value" }
+}
 
 /// Encoder steps for the whole 0..=1 range (a 7-bit fader's resolution): one detent moves a
 /// strip as far as one step of a fader does.
@@ -336,6 +395,11 @@ pub struct Triggers {
 }
 
 impl Triggers {
+    /// Forgets what `device` holds down (it was disconnected, its release will not come).
+    pub fn forget(&mut self, device: &str) {
+        self.down.retain(|(d, _)| d != device);
+    }
+
     /// The control `input` presses on `device`, if it is a press.
     pub fn press(&mut self, device: &str, input: &SurfaceInput) -> Option<ControlId> {
         let (control, high) = match input {
@@ -391,11 +455,37 @@ pub struct ControlSurfacePrefs {
     /// stay behind the "Experimental features" switch (HW-CONTROL-SURFACES-001 §3.4, §12.2).
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub adapters: bool,
+    /// Take OSC messages from control apps on this machine (UDP, `127.0.0.1` only; F-OSC, plan 1.1 D-5).
+    /// Off by default: nothing listens until the user switches it on.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub osc: bool,
+    /// The UDP port of the OSC source.
+    #[serde(default = "default_osc_port", skip_serializing_if = "osc_port_is_default")]
+    pub osc_port: u16,
+}
+
+/// The default OSC port (the one many control apps ship with).
+pub const DEFAULT_OSC_PORT: u16 = 9000;
+
+fn default_osc_port() -> u16 {
+    DEFAULT_OSC_PORT
+}
+
+fn osc_port_is_default(v: &u16) -> bool {
+    *v == DEFAULT_OSC_PORT
 }
 
 impl Default for ControlSurfacePrefs {
     fn default() -> Self {
-        Self { enabled: true, devices: Vec::new(), learn_first_ms: default_learn_first_ms(), learn_silence_ms: default_learn_silence_ms(), adapters: false }
+        Self {
+            enabled: true,
+            devices: Vec::new(),
+            learn_first_ms: default_learn_first_ms(),
+            learn_silence_ms: default_learn_silence_ms(),
+            adapters: false,
+            osc: false,
+            osc_port: DEFAULT_OSC_PORT,
+        }
     }
 }
 
@@ -457,7 +547,7 @@ impl ControlSurfacePrefs {
             SurfaceInput::Absolute { .. } if relative => return None,
             SurfaceInput::Absolute { value, bits, .. } => {
                 let max = (1u32 << u32::from(*bits).clamp(1, 16)) - 1;
-                o.insert("value".into(), json!(f64::from(*value).min(f64::from(max)) / f64::from(max)));
+                o.insert(position_key(&b.command).into(), json!(f64::from(*value).min(f64::from(max)) / f64::from(max)));
             }
             SurfaceInput::Relative { delta, .. } => {
                 if *delta == 0 {

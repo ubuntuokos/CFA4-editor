@@ -22,7 +22,9 @@ from typing import Any
 from PySide6.QtWidgets import QCheckBox, QFrame, QLabel, QVBoxLayout, QWidget
 
 from .. import theme
+from ..ai_runtime_errors import error_text
 from ..i18n import N_, tr
+from ..design import scale
 
 RUNTIME_PAGE = "localAiRuntime"
 RUNTIME_TITLE = N_("Inference Runtime")
@@ -36,7 +38,7 @@ def runtime_page(parent: QWidget, label: Callable[..., QLabel], engine: Any = No
     box.setObjectName("settings.runtime")
     col = QVBoxLayout(box)
     col.setContentsMargins(0, 0, 0, 0)
-    col.setSpacing(10)
+    col.setSpacing(scale.px(10))
 
     warn = QFrame(box)
     warn.setFrameShape(QFrame.Shape.StyledPanel)
@@ -92,7 +94,7 @@ def _wire(engine: Any, status: QLabel, confirm: QCheckBox, enable: QCheckBox, er
         enable.setEnabled(running or (state["installed"] and confirm.isChecked()))
 
     def failed(message: Any) -> None:
-        error.setText(str(message))
+        error.setText(error_text(message))
         error.setVisible(True)
         refresh()
 

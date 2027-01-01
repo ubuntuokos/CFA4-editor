@@ -17,12 +17,14 @@ pub mod auro;
 pub mod backend_only;
 pub mod backends;
 pub mod cache;
+pub mod camera_meta;
 pub mod cancel;
 pub mod digits;
 pub mod dpx;
 pub mod encrypted;
 pub mod fallback;
 pub mod generators;
+pub mod layered;
 pub mod oma;
 pub mod pending;
 pub mod reader;
@@ -293,7 +295,7 @@ pub type SharedSource = Arc<dyn MediaSource>;
 
 /// File extensions we recognise at import (the media browser filters on these).
 pub const STILL_EXTENSIONS: &[&str] =
-    &["png", "jpg", "jpeg", "mpo", "gif", "webp", "heic", "heif", "hif", "tif", "tiff", "bmp", "tga", "dpx", "exr", "hdr", "jxl", "dng", "rw2"];
+    &["png", "jpg", "jpeg", "mpo", "gif", "webp", "heic", "heif", "hif", "tif", "tiff", "bmp", "tga", "dpx", "exr", "hdr", "jxl", "dng", "rw2", "psd", "ora"];
 /// Stills that only an optional backend decodes (RW2 through FFmpeg): imported one by one, never
 /// as image-sequence frames, which the built-in raster decoder reads.
 pub const BACKEND_STILL_EXTENSIONS: &[&str] = &["rw2"];
@@ -307,7 +309,10 @@ pub const VIDEO_EXTENSIONS: &[&str] = &[
     "dv", "dif", "obu", "ivf", "vvc", "266", "h266", "rm", "rmvb", "bik", "thp", "moflex", "smk", "roq", "mve", "amv",
 ];
 
-pub use backends::{BackendEntry, BackendReport, RestrictedItem, backend_enabled, backend_reports, register_backend, set_backend_enabled};
+pub use backends::{
+    BASE_PACKAGE, BackendEntry, BackendReport, RestrictedItem, backend_enabled, backend_reports, installed_package_version, register_backend,
+    set_backend_enabled,
+};
 pub use fallback::{
     Fallback, audio_extensions, fallback_order, fallbacks, importable_extensions, open_with_fallback, opened_by_fallback, register_fallback,
     registered_fallbacks, set_fallback_order, video_extensions,
@@ -361,7 +366,7 @@ pub(crate) fn open_bytes_plain(name: &str, bytes: Arc<[u8]>, extra: &[Opener]) -
         return Ok(Arc::new(aea::open(name, Arc::new(reader::MemReader(bytes)))?));
     }
     // APNG, animated GIF and animated WebP play as movies (#402, #87); single-frame files fall through to the stills
-    if let Some(r) = animated::open(name, &bytes) {
+    if let Some(r) = animated::from_bytes(name, bytes.clone()) {
         return Ok(Arc::new(r?));
     }
     if still::sniff(name, &bytes) {

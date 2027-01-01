@@ -8,11 +8,14 @@
 //! [`Kokoro::speak`] takes Kokoro phonemes (from `cfa4-tts-text`), at most
 //! [`MAX_PHONEMES`] per call, and a voice pack.
 
+#[cfg(feature = "kokoro-burn")]
+pub mod burn_dec;
 mod dsp;
 mod layers;
 mod model;
 mod weights;
 
+use std::ops::Range;
 use std::path::Path;
 
 use crate::TtsError;
@@ -27,6 +30,13 @@ pub const MAX_PHONEMES: usize = 510;
 pub struct Kokoro {
     model: model::Model,
     vocab: std::collections::HashMap<char, u32>,
+}
+
+/// One pass of speech.
+pub struct Speech {
+    pub samples: Vec<f32>,
+    /// First sample of each phoneme id, then of the closing boundary token.
+    bounds: Vec<usize>,
 }
 
 /// A loaded voice pack.
@@ -46,6 +56,34 @@ impl Kokoro {
         Ok(Kokoro { model: model::Model::load(&w)?, vocab: cfg.vocab })
     }
 
+    /// Runs the decoder and vocoder convolutions on `session` (a GPU graph loaded through the
+    /// router) from now on; a failure another device could survive switches back to the CPU.
+    #[cfg(feature = "kokoro-burn")]
+    pub fn use_gpu_decoder(&self, session: Box<dyn cfa4_ai_runtime::Session>) {
+        self.model.use_gpu(session);
+    }
+
+    /// Asks the compute router (ADR 0004) for a GPU route for the decoder and, when it names
+    /// `burn-vulkan`, loads the decoder there from `dir`'s checkpoint. Any other answer, or any
+    /// failure, leaves the CPU path in place: this never fails a model load.
+    #[cfg(feature = "kokoro-burn")]
+    pub fn attach_gpu(&self, dir: &Path) {
+        use cfa4_ai_runtime::{ModelRef, Runtime};
+        let Ok(task) = cfa4_route::Task::new(burn_dec::TASK, cfa4_route::Family::Ai) else { return };
+        let Ok(runtime) = burn_dec::BurnVulkanRuntime::new() else { return };
+        let Some((_, device)) = cfa4_ai_runtime::gpu_route(&task, runtime.clone()) else { return };
+        let model = ModelRef { model: "kokoro".into(), graph: "kokoro.decoder".into(), files: vec![dir.join("kokoro-v1_0.pth")], needs_memory_mb: 0 };
+        if let Ok(session) = runtime.load(&model, &device) {
+            self.use_gpu_decoder(session);
+        }
+    }
+
+    /// The device the decoder runs on now, for the UI and `perf.stats` (`None`: the CPU).
+    #[cfg(feature = "kokoro-burn")]
+    pub fn decoder_device(&self) -> Option<cfa4_ai_runtime::DeviceInfo> {
+        self.model.gpu_device()
+    }
+
     /// Phoneme ids of `phonemes`; symbols outside the vocabulary are dropped.
     pub fn ids(&self, phonemes: &str) -> Vec<u32> {
         phonemes.chars().filter_map(|c| self.vocab.get(&c).copied()).collect()
@@ -53,6 +91,11 @@ impl Kokoro {
 
     /// Speak `phonemes` with `voice` at `speed` (0.5–2). Deterministic for a given `seed`.
     pub fn speak(&self, phonemes: &str, voice: &VoicePack, speed: f64, seed: u64) -> Result<Vec<f32>, TtsError> {
+        Ok(self.speak_timed(phonemes, voice, speed, seed)?.samples)
+    }
+
+    /// [`Kokoro::speak`], with where each phoneme starts.
+    pub fn speak_timed(&self, phonemes: &str, voice: &VoicePack, speed: f64, seed: u64) -> Result<Speech, TtsError> {
         if !(0.5..=2.0).contains(&speed) {
             return Err(TtsError::Invalid("speed must be between 0.5 and 2".into()));
         }
@@ -64,11 +107,29 @@ impl Kokoro {
             return Err(TtsError::Invalid(format!("at most {MAX_PHONEMES} phonemes per pass")));
         }
         let style = weights::style_for(&voice.0, ids.len(), self.model.device())?;
-        let out = self.model.forward(&ids, &style, speed, seed)?;
+        let (out, frames) = self.model.forward(&ids, &style, speed, seed)?;
         if out.iter().any(|s| !s.is_finite()) {
             return Err(TtsError::Model("the model produced invalid samples".into()));
         }
-        Ok(out)
+        // frames → samples by proportion, whatever one frame holds
+        let total: usize = frames.iter().sum();
+        let mut at = 0usize;
+        let mut bounds = Vec::with_capacity(frames.len());
+        for n in &frames {
+            bounds.push((at as u128 * out.len() as u128 / total.max(1) as u128) as usize);
+            at += n;
+        }
+        // drop the leading boundary token: entry `i` is where phoneme `i` starts
+        let bounds = bounds.into_iter().skip(1).collect();
+        Ok(Speech { samples: out, bounds })
+    }
+
+    /// The samples in which chars `chars` of `phonemes` are spoken, in a `speech` of it.
+    pub fn span(&self, phonemes: &str, speech: &Speech, chars: Range<usize>) -> Range<usize> {
+        // symbols outside the vocabulary have no token
+        let known = |n: usize| phonemes.chars().take(n).filter(|c| self.vocab.contains_key(c)).count();
+        let at = |i: usize| speech.bounds.get(i).copied().unwrap_or(speech.samples.len());
+        at(known(chars.start))..at(known(chars.end))
     }
 }
 
