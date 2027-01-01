@@ -217,6 +217,28 @@ def verify_ffmpeg(names: set[str], base: str, package: str) -> None:
         raise AuditError(f"{package} contains patent-restricted codecs: {restricted}")
 
 
+# The translation worker and CFA4's MKL-free CTranslate2 (HTE-001 N-2, stage-hte-worker.sh): the .deb carries them in
+# opt/cfa4/ctranslate2, the tarball in lib/cfa4/ctranslate2; no model and no Intel MKL / OpenMP library in either.
+HTE_DEB_DIR = "opt/cfa4/ctranslate2"
+HTE_DIR = "lib/cfa4/ctranslate2"
+HTE_DOCS = ("BUILDINFO", "CTranslate2.LICENSE")
+HTE_FORBIDDEN = re.compile(r"(^|/)(libmkl[^/]*|libiomp5[^/]*|[^/]+\.(safetensors|gguf|onnx|ckpt|pt|pth)|model\.bin)$")
+
+
+def verify_hte(names: set[str], base: str, doc_base: str, package: str) -> None:
+    """The worker program, libctranslate2 and the licence/BUILDINFO files are present; nothing MKL or model-like."""
+    if f"{base}/bin/cfa4-hte-worker" not in names:
+        raise AuditError(f"{package} lacks the translation worker {base}/bin/cfa4-hte-worker")
+    if not any(name.startswith(f"{base}/lib/libctranslate2.so.") for name in names):
+        raise AuditError(f"{package} lacks libctranslate2 in {base}/lib")
+    for doc in HTE_DOCS:
+        if f"{doc_base}/ctranslate2/{doc}" not in names:
+            raise AuditError(f"{package} lacks {doc_base}/ctranslate2/{doc}")
+    bad = sorted(name for name in names if name.startswith((f"{base}/", f"{doc_base}/ctranslate2/")) and HTE_FORBIDDEN.search(name))
+    if bad:
+        raise AuditError(f"{package} carries Intel MKL/OpenMP or model files: {bad}")
+
+
 def verify_dcpomatic(names: set[str], package: str) -> None:
     """D9: the DCP-o-matic tools, libraries, data and licences in DCPOMATIC_DIR, and nothing that
     starts DCP-o-matic outside CFA4 (PATH, menu, icon, man page)."""
@@ -413,6 +435,7 @@ def verify_tarball(path: Path, version: str) -> None:
         if missing:
             raise AuditError(f"tarball missing required entries: {sorted(missing)}")
         verify_ffmpeg(set(files), FFMPEG_DIR, "tarball")
+        verify_hte(set(files), HTE_DIR, "share/doc/cfa4", "tarball")
         verify_docs({name: member.size for name, member in files.items()}, "share/doc/cfa4", "tarball")
         verify_surface_runtime({name: member.size for name, member in files.items()}, "bin", "lib/cfa4/python", "tarball")
         verify_surface_profiles({name: member.size for name, member in files.items()}, "share/cfa4/control-surfaces",
@@ -484,6 +507,7 @@ def verify_deb(path: Path, version: str) -> None:
     names = set(sizes)
     verify_ffmpeg(names, FFMPEG_DEB_DIR, ".deb")
     verify_dcpomatic(names, ".deb")
+    verify_hte(names, HTE_DEB_DIR, "usr/share/doc/cfa4", ".deb")
     verify_docs(sizes, "usr/share/doc/cfa4", ".deb")
     verify_surface_runtime(sizes, "usr/bin", "usr/lib/cfa4/python", ".deb")
     verify_surface_profiles(sizes, "usr/share/cfa4/control-surfaces", ".deb")

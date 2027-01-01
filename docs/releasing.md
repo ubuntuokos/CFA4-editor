@@ -116,6 +116,17 @@ separate package of the Ubuntu model (`docs/licensing.md` §7); it is never part
 default formats. `--without-ffmpeg` exists only for local tarball tests, and
 `scripts/release/verify_cfa4_packages.py` rejects such a package.
 
+**Translation worker (HTE-001 N-2, base package).** Every format carries `cfa4-hte-worker` with CFA4's own
+CTranslate2 build without Intel MKL: `scripts/dev/build-ctranslate2.sh --yes`, then
+`cmake -S workers/hte -B target/hte-worker -DCMAKE_PREFIX_PATH=$PWD/target/ctranslate2` and
+`cmake --build target/hte-worker` (`CFA4_CT2_BUILD` and `CFA4_HTE_WORKER` move them).
+`packaging/linux/stage-hte-worker.sh` refuses a worker or library that needs MKL or Intel OpenMP, or whose
+run-time path is not `$ORIGIN/../lib`; the `.deb` installs `/opt/cfa4/ctranslate2/{bin,lib}` (Depends:
+`libsentencepiece0`, `libopenblas0`, `libgomp1`), the tarball `lib/cfa4/ctranslate2` (its Ubuntu libraries in
+`share/doc/cfa4/ctranslate2/DEPENDS.txt`). Models are never packaged (R4.7);
+`verify_cfa4_packages.py` rejects MKL, OpenMP and model files there. `--without-hte-worker` exists only for local
+tarball tests.
+
 The jobs run on `ubuntu-26.04`, so the binaries need glibc 2.43 or newer (measured with
 `scripts/dev/audit-runtime-deps.sh`, see `https://github.com/ubuntuokos/CFA4-Plans/blob/main/archive/source-documents/CFA4-AI_modules/docs/audit/F2-01-RUNTIME-DEPS-2026-10-25.md`). The deb
 declares `libc6 (>= 2.43)`, so older systems refuse the install. Moving the job to a newer image

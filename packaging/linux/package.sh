@@ -4,7 +4,7 @@
 # Distribution remains blocked by the attribution/branding gate below.
 # Other distributions and architectures are not CFA4 release targets.
 # Usage: packaging/linux/package.sh [--skip-build] [--formats "deb tar restricted live-studio"]
-#        [--without-ffmpeg].
+#        [--without-ffmpeg] [--without-hte-worker].
 # Prerequisites: cargo; for deb the pinned nfpm (nfpm.lock, scripts/release/install-nfpm.sh). Never
 # auto-download tools.
 # FFmpeg (ADR 0005 step 4): CFA4's own FFmpeg build from scripts/dev/build-ffmpeg.sh (VERSION:
@@ -22,6 +22,10 @@
 #   DCPOM_DIR=$CFA4_DCPOMATIC_BUILD DCPOM_RUNTIME_DIR=/usr/lib/cfa4/dcpomatic scripts/dev/build-dcpomatic.sh
 # (CFA4_DCPOMATIC_BUILD, default /opt/cfa4/dcpomatic-build) and staged by stage-dcpomatic.sh, which
 # also writes the exact source next to the packages. The other formats carry no DCP-o-matic.
+# The Hungarian Translation Engine worker (CFA4-HUNGARIAN-TRANSLATION-ENGINE-001 N-2, base package): CFA4's MKL-free
+# CTranslate2 (CFA4_CT2_BUILD, default target/ctranslate2, scripts/dev/build-ctranslate2.sh --yes) and the worker built
+# from workers/hte (CFA4_HTE_WORKER, default target/hte-worker/cfa4-hte-worker), staged by stage-hte-worker.sh into
+# /opt/cfa4/ctranslate2 (.deb) or lib/cfa4/ctranslate2 (tarball). --without-hte-worker is for local tests only.
 set -euo pipefail
 # CFA4 LICENSE/IDENTITY GATE: packaging is developer-only until the CFA4 icons,
 # runtime identity and all third-party attribution have been audited.
@@ -38,11 +42,13 @@ APP_ID=io.github.ubuntuokos.cfa4
 SKIP_BUILD=0
 FORMATS="deb tar"
 WITH_FFMPEG=1
+WITH_HTE=1
 while [ $# -gt 0 ]; do
   case "$1" in
     --skip-build) SKIP_BUILD=1; shift ;;
     --formats) FORMATS="$2"; shift 2 ;;
     --without-ffmpeg) WITH_FFMPEG=0; shift ;;
+    --without-hte-worker) WITH_HTE=0; shift ;;
     -h | --help) sed -n '2,28p' "$0"; exit 0 ;;
     *) echo "unknown argument: $1" >&2; exit 2 ;;
   esac
@@ -60,6 +66,10 @@ for format in "${requested_formats[@]}"; do
   esac
   if [[ "$WITH_FFMPEG" == 0 && "$format" != tar ]]; then
     echo "error: --without-ffmpeg is for local tarball tests only; release formats ship CFA4's FFmpeg (ADR 0005)" >&2
+    exit 2
+  fi
+  if [[ "$WITH_HTE" == 0 && "$format" != tar ]]; then
+    echo "error: --without-hte-worker is for local tarball tests only; release formats ship the translation worker (HTE-001 N-2)" >&2
     exit 2
   fi
 done
@@ -92,6 +102,14 @@ if [[ "$WITH_FFMPEG" == 1 ]]; then
   done
 else
   warn "--without-ffmpeg: a local test tarball without the FFmpeg backend, not a release package"
+fi
+
+CT2_BUILD="${CFA4_CT2_BUILD:-$ROOT/target/ctranslate2}"
+HTE_WORKER="${CFA4_HTE_WORKER:-$ROOT/target/hte-worker/cfa4-hte-worker}"
+if [[ "$WITH_HTE" == 1 ]]; then
+  [ -x "$HTE_WORKER" ] || { echo "error: no cfa4-hte-worker at $HTE_WORKER (scripts/dev/build-ctranslate2.sh --yes; cmake -S workers/hte -B target/hte-worker -DCMAKE_PREFIX_PATH=$CT2_BUILD; CFA4_HTE_WORKER moves it)" >&2; exit 1; }
+else
+  warn "--without-hte-worker: a local test tarball without the translation worker, not a release package"
 fi
 
 DCPOMATIC_BUILD="${CFA4_DCPOMATIC_BUILD:-/opt/cfa4/dcpomatic-build}"
@@ -183,6 +201,14 @@ if [[ "$WITH_FFMPEG" == 1 ]]; then
       --depends-out "$WORK/ffmpeg-depends.txt"
   fi
 fi
+# CFA4's translation worker with its MKL-free CTranslate2 (HTE-001 N-2): in every format, one tree, found by
+# the worker's $ORIGIN/../lib run-time path. The .deb installs it in /opt/cfa4/ctranslate2, the tarball in lib/cfa4/ctranslate2.
+HTE_TREE="$WORK/hte-worker"
+if [[ "$WITH_HTE" == 1 ]]; then
+  bash "$HERE/stage-hte-worker.sh" --ct2 "$CT2_BUILD" --worker "$HTE_WORKER" --dest "$HTE_TREE" --depends-out "$WORK/hte-depends.txt"
+else
+  : >"$WORK/hte-depends.txt"
+fi
 # CFA4's DCP-o-matic, only in the .deb (D9): a tree of its own, like the .deb's FFmpeg.
 DCPOM_DEB="$WORK/deb-dcpomatic"
 if has deb; then
@@ -266,6 +292,19 @@ fi
 if has tar; then
   mkdir -p "$WORK/tar"
   cp -R "$STAGE/usr" "$WORK/tar/$BASENAME"
+  if [[ -d "$HTE_TREE" ]]; then
+    mkdir -p "$WORK/tar/$BASENAME/lib/cfa4"
+    cp -R "$HTE_TREE/opt/cfa4/ctranslate2" "$WORK/tar/$BASENAME/lib/cfa4/ctranslate2"
+    # the tarball audit takes no links: the SONAME link becomes the file itself (the versioned name goes)
+    while IFS= read -r -d '' link; do
+      target="$(readlink -f "$link")"
+      rm -- "$link"
+      mv -- "$target" "$link"
+    done < <(find "$WORK/tar/$BASENAME/lib/cfa4/ctranslate2" -type l -print0)
+    cp -R "$HTE_TREE/usr/share/doc/cfa4/ctranslate2" "$WORK/tar/$BASENAME/share/doc/cfa4/ctranslate2"
+    # the Ubuntu libraries the worker loads are the host's (no bundling)
+    install -Dm644 "$WORK/hte-depends.txt" "$WORK/tar/$BASENAME/share/doc/cfa4/ctranslate2/DEPENDS.txt"
+  fi
   [[ -d "$LIVE_BUNDLE" ]] && cp -R "$LIVE_BUNDLE/usr/." "$WORK/tar/$BASENAME/"
   install -m755 "$HERE/install.sh" "$WORK/tar/$BASENAME/install.sh"
   tar -C "$WORK/tar" -czf "$DIST/$BASENAME.tar.gz" "$BASENAME"
@@ -275,7 +314,7 @@ fi
 # D10 / EX-060 (CFA4-LIVE-STUDIO-001 XII.5): no JPEG XS in any package. Every staged tree is checked
 # before it is packed.
 stage_trees=()
-for tree in "$STAGE" "$FFMPEG_DEB" "$DCPOM_DEB"; do
+for tree in "$STAGE" "$FFMPEG_DEB" "$DCPOM_DEB" "$HTE_TREE"; do
   # the FFmpeg and DCP-o-matic trees do not exist in a --without-ffmpeg test tarball
   [[ -d "$tree" ]] && stage_trees+=(--tree "$tree")
 done
@@ -292,9 +331,9 @@ if has deb; then
   # nfpm.yaml pins arch=amd64; only VERSION is read from the environment. The FFmpeg libraries'
   # Ubuntu packages, with those of the DCP-o-matic tools, replace the @FFMPEG_DEPENDS@ line. Only
   # the pinned nfpm runs (check-nfpm.sh).
-  sort -u "$WORK/ffmpeg-depends.txt" "$WORK/dcpomatic-depends.txt" >"$WORK/deb-depends.txt"
+  sort -u "$WORK/ffmpeg-depends.txt" "$WORK/dcpomatic-depends.txt" "$WORK/hte-depends.txt" >"$WORK/deb-depends.txt"
   bash "$HERE/nfpm-package.sh" "$HERE/nfpm.yaml" "$WORK/deb-depends.txt" "$DIST/$BASENAME.deb" \
-    STAGE="$STAGE" FFMPEG_DEB="$FFMPEG_DEB" DCPOM_DEB="$DCPOM_DEB"
+    STAGE="$STAGE" FFMPEG_DEB="$FFMPEG_DEB" DCPOM_DEB="$DCPOM_DEB" HTE_DEB="$HTE_TREE"
   # the finished package's file list, as users receive it (XII.5)
   python3 -I "$ROOT/scripts/ci/check_no_jpegxs.py" --deb "$DIST/$BASENAME.deb"
 fi

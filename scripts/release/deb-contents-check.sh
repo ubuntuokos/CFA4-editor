@@ -28,7 +28,8 @@ APP_ID=io.github.ubuntuokos.cfa4
 STAGE="$work/root"
 FFMPEG_DEB="$work/deb-ffmpeg"
 DCPOM_DEB="$work/deb-dcpomatic"
-rm -rf "$STAGE" "$FFMPEG_DEB" "$DCPOM_DEB"
+HTE_DEB="$work/deb-hte"
+rm -rf "$STAGE" "$FFMPEG_DEB" "$DCPOM_DEB" "$HTE_DEB"
 
 # stand-in for what needs the release build (bin/cfa4 is the Qt GUI's launcher, staged below)
 install -d "$STAGE/usr/bin"
@@ -73,6 +74,15 @@ for name in dcpomatic libdcp asdcplib openssl; do
 done
 echo "DCP-o-matic BUILDINFO (stand-in)" >"$dcpom/share/doc/BUILDINFO"
 printf 'libxmlsec1t64\n' >>"$work/ffmpeg-depends.txt"
+# stand-in for the translation worker (stage-hte-worker.sh layout, HTE-001 N-2)
+install -d "$HTE_DEB/opt/cfa4/ctranslate2/bin" "$HTE_DEB/opt/cfa4/ctranslate2/lib" "$HTE_DEB/usr/share/doc/cfa4/ctranslate2"
+printf '#!/bin/sh\necho "cfa4-hte-worker (deb-contents-check stand-in)"\n' >"$HTE_DEB/opt/cfa4/ctranslate2/bin/cfa4-hte-worker"
+chmod 755 "$HTE_DEB/opt/cfa4/ctranslate2/bin/cfa4-hte-worker"
+echo stand-in >"$HTE_DEB/opt/cfa4/ctranslate2/lib/libctranslate2.so.4.9.2"
+ln -s libctranslate2.so.4.9.2 "$HTE_DEB/opt/cfa4/ctranslate2/lib/libctranslate2.so.4"
+for doc in BUILDINFO CTranslate2.LICENSE SOURCE-PINS.env; do echo "$doc (stand-in)" >"$HTE_DEB/usr/share/doc/cfa4/ctranslate2/$doc"; done
+printf 'libsentencepiece0\nlibopenblas0\nlibgomp1\n' >"$work/hte-depends.txt"
+cat "$work/hte-depends.txt" >>"$work/ffmpeg-depends.txt"
 
 # the real files, staged as package.sh stages them
 install -Dm755 "$HERE/cfa4-qt" "$STAGE/usr/bin/cfa4-qt"
@@ -127,7 +137,7 @@ deb="$DIST/cfa4-$VERSION-linux-x86_64.deb"
 rm -f "$deb"
 export CFA4_MAINTAINER="${CFA4_MAINTAINER:-CFA4 contributors}"
 bash "$HERE/nfpm-package.sh" "$HERE/nfpm.yaml" "$work/ffmpeg-depends.txt" "$deb" \
-  STAGE="$STAGE" FFMPEG_DEB="$FFMPEG_DEB" DCPOM_DEB="$DCPOM_DEB"
+  STAGE="$STAGE" FFMPEG_DEB="$FFMPEG_DEB" DCPOM_DEB="$DCPOM_DEB" HTE_DEB="$HTE_DEB"
 python3 -I -c '
 import sys
 sys.path.insert(0, sys.argv[3])
