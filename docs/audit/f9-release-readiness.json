@@ -1,7 +1,7 @@
 {
   "schema": "cfa4-release-readiness-v1",
   "as_of": "2026-10-23",
-  "repository": "CFA4-video-editor/CinemaFundArchitecture4",
+  "repository": "ubuntuokos/CFA4-editor",
   "target": "Ubuntu 26.04 AMD64",
   "artifact_formats": [
     "deb",
