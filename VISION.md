@@ -149,7 +149,7 @@ rögzíteni kell a licencét és a forrását, a modellek nem töltődnek le a f
 
 1. **Qt6-felület** az F8 ADR 2–7. lépése szerint: háttérszálak → médiaböngésző és projekt → idővonal
    → előnézet, hang és GPU → export → csomagolás.
-2. **Futás minden grafikus Ubuntu-változaton** (3. pont): Wayland és X11 teszt.
+2. **Futás KDE Plasma alatt** (3. pont): Wayland és X11 teszt.
 3. A meglévő vágóképességek átemelése a Qt6-felületre, Premiere-paritás folytatása.
 4. Új területek fokozatosan: konvertálás → feliratozás → hangszerkesztés → szinkron → publikálás
    → 2D animáció → 3D/VFX. Az élő stúdió (4. pont) a `CFA4-LIVE-STUDIO-001` terv szerint: az S0
