@@ -603,6 +603,11 @@ impl Queue {
     /// The user cancels: a running task goes to `cancelling` (its worker stops and reports
     /// [`Queue::cancelled`]); anything else not finished is cancelled at once.
     pub fn cancel(&mut self, id: &str, expected_version: u64, now: UtcMs) -> Result<State, QueueError> {
+        self.cancel_as(id, expected_version, now, Actor::User, "cancelled by the user")
+    }
+
+    /// [`Queue::cancel`] decided by `by`, with the reason kept in the task's log.
+    pub fn cancel_as(&mut self, id: &str, expected_version: u64, now: UtcMs, by: Actor, reason: &str) -> Result<State, QueueError> {
         let t = self.get_mut(id)?;
         t.check_version(expected_version)?;
         // already stopping: its worker (or the lapsed lease) ends it and releases the resources;
@@ -611,7 +616,7 @@ impl Queue {
             return Ok(State::Cancelling);
         }
         let to = if t.state == State::Running { State::Cancelling } else { State::Cancelled };
-        t.set_state(to, now, Actor::User, "cancelled by the user")?;
+        t.set_state(to, now, by, reason)?;
         Ok(to)
     }
 

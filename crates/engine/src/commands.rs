@@ -2061,6 +2061,7 @@ fn build() -> Vec<CommandSpec> {
         }),
         // CFA4-TASK-CONTROL-CENTER-001 T6: free memory, processor and VRAM, and what CFA4 reserved
         query!("tasks.resources", "Task Resources", "{}", |s, _| Ok(s.tasks.resources())),
+        query!("tasks.gpuMemory", "Task GPU Memory", "{}", |s, _| Ok(s.tasks.gpu_memory())),
         // ACS-5: the user's decision on a task that has not started, e.g. after a missed start
         cmd!("tasks.decide", "Decide on a Task", [], None, r#"{"id":str,"action":"runNow|nextSlot|cancel"}"#, always, |s, p| {
             let id = str_p(p, "id").ok_or_else(|| bad("tasks.decide", "need `id`"))?;
