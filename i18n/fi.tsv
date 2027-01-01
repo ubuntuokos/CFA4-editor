@@ -7725,3 +7725,18 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} poistettu ko
 	needs an NVIDIA GPU on the proprietary driver	vaatii NVIDIA-GPU:n ja valmistajan ajurin
 	needs another vendor's GPU	vaatii toisen valmistajan GPU:n
 	needs a GPU with a VA-API driver	vaatii GPU:n, jolla on VA-API-ajuri
+	Original status	Alkuperäinen tila
+	Today	Tänään
+	Validity	Voimassaolo
+	Work without the network	Työskentele ilman verkkoa
+	New run…	Uusi ajo…
+	Record judgement	Kirjaa arvio
+	Folder with the clones	Kloonien kansio
+	Started	Aloitettu
+	The audit could not run: {reason}	Auditointia ei voitu suorittaa: {reason}
+	Expired	Vanhentunut
+	Judgement	Arvio
+	Evidence file	Todistetiedosto
+	Runs	Ajot
+	Earlier audits	Aiemmat auditoinnit
+	Audit	Auditointi

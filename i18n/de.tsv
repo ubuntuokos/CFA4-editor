@@ -7743,3 +7743,18 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} aus {target}
 	needs an NVIDIA GPU on the proprietary driver	benötigt eine NVIDIA-GPU mit dem proprietären Treiber
 	needs another vendor's GPU	benötigt die GPU eines anderen Herstellers
 	needs a GPU with a VA-API driver	benötigt eine GPU mit VA-API-Treiber
+	Original status	Ursprünglicher Status
+	Today	Heute
+	Validity	Gültigkeit
+	Work without the network	Ohne Netzwerk arbeiten
+	New run…	Neuer Lauf…
+	Record judgement	Urteil festhalten
+	Folder with the clones	Ordner mit den Klonen
+	Started	Gestartet
+	The audit could not run: {reason}	Die Prüfung konnte nicht laufen: {reason}
+	Expired	Abgelaufen
+	Judgement	Urteil
+	Evidence file	Nachweisdatei
+	Runs	Läufe
+	Earlier audits	Frühere Prüfungen
+	Audit	Prüfung

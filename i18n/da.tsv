@@ -7725,3 +7725,18 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} fjernet fra 
 	needs an NVIDIA GPU on the proprietary driver	kræver en NVIDIA-GPU med den proprietære driver
 	needs another vendor's GPU	kræver en GPU fra en anden producent
 	needs a GPU with a VA-API driver	kræver en GPU med en VA-API-driver
+	Original status	Oprindelig status
+	Today	I dag
+	Validity	Gyldighed
+	Work without the network	Arbejd uden netværk
+	New run…	Ny kørsel…
+	Record judgement	Registrér vurdering
+	Folder with the clones	Mappe med klonerne
+	Started	Startet
+	The audit could not run: {reason}	Revisionen kunne ikke køre: {reason}
+	Expired	Udløbet
+	Judgement	Vurdering
+	Evidence file	Bevisfil
+	Runs	Kørsler
+	Earlier audits	Tidligere revisioner
+	Audit	Revision

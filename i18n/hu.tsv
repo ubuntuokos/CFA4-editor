@@ -8079,3 +8079,18 @@ skills.install	Removed the skill {name} from {target}.	A(z) {name} skill eltávo
 	needs an NVIDIA GPU on the proprietary driver	NVIDIA GPU kell a gyártói illesztőprogrammal
 	needs another vendor's GPU	másik gyártó GPU-ja kell
 	needs a GPU with a VA-API driver	VA-API-illesztőprogrammal rendelkező GPU kell
+	Original status	Eredeti állapot
+	Today	Ma
+	Validity	Érvényesség
+	Work without the network	Munka hálózat nélkül
+	New run…	Új futás…
+	Record judgement	Ítélet rögzítése
+	Folder with the clones	Mappa a klónokkal
+	Started	Elindítva
+	The audit could not run: {reason}	Az audit nem futott le: {reason}
+	Expired	Lejárt
+	Judgement	Ítélet
+	Evidence file	Bizonyítékfájl
+	Runs	Futások
+	Earlier audits	Korábbi auditok
+	Audit	Ellenőrzés

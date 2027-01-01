@@ -7726,3 +7726,18 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} pašalintas 
 	needs an NVIDIA GPU on the proprietary driver	reikia NVIDIA GPU su gamintojo tvarkykle
 	needs another vendor's GPU	reikia kito gamintojo GPU
 	needs a GPU with a VA-API driver	reikia GPU su VA-API tvarkykle
+	Original status	Pradinė būsena
+	Today	Šiandien
+	Validity	Galiojimas
+	Work without the network	Dirbti be tinklo
+	New run…	Naujas paleidimas…
+	Record judgement	Įrašyti įvertinimą
+	Folder with the clones	Aplankas su klonais
+	Started	Pradėta
+	The audit could not run: {reason}	Nepavyko atlikti audito: {reason}
+	Expired	Nebegalioja
+	Judgement	Įvertinimas
+	Evidence file	Įrodymo failas
+	Runs	Paleidimai
+	Earlier audits	Ankstesni auditai
+	Audit	Auditas

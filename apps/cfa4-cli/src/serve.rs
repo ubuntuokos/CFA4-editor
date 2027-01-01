@@ -1048,6 +1048,12 @@ pub fn handle(s: &mut Session, id: Value, method: &str, params: Value) -> Option
             Ok(v) => Reply::ok(id, v),
             Err(e) => Reply::err_code(id, e.message, e.code),
         },
+        // the Qt audit window's own user gesture (R5.12); no command, CLI verb or MCP tool maps here
+        #[cfg(feature = "assurance")]
+        cfa4_store::assurance_api::HUMAN_VERDICT => match cfa4_store::assurance_api::handle_human(&params) {
+            Ok(v) => Reply::ok(id, v),
+            Err(e) => Reply::err_code(id, e.message, e.code),
+        },
         #[cfg(feature = "assurance")]
         m if cfa4_store::assurance_api::owns(m) => match cfa4_store::assurance_api::handle(m, &params) {
             Ok(v) => Reply::ok(id, v),

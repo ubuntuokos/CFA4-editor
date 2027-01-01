@@ -7706,3 +7706,18 @@ skills.install	Removed the skill {name} from {target}.	Скіл {name} вида�
 	needs an NVIDIA GPU on the proprietary driver	потрібен GPU NVIDIA з пропрієтарним драйвером
 	needs another vendor's GPU	потрібен GPU іншого виробника
 	needs a GPU with a VA-API driver	потрібен GPU з драйвером VA-API
+	Original status	Початковий стан
+	Today	Сьогодні
+	Validity	Чинність
+	Work without the network	Працювати без мережі
+	New run…	Новий запуск…
+	Record judgement	Записати висновок
+	Folder with the clones	Тека з клонами
+	Started	Запущено
+	The audit could not run: {reason}	Не вдалося виконати аудит: {reason}
+	Expired	Прострочено
+	Judgement	Висновок
+	Evidence file	Файл доказу
+	Runs	Запуски
+	Earlier audits	Попередні аудити
+	Audit	Аудит
