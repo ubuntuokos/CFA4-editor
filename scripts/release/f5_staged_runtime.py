@@ -145,26 +145,34 @@ def make_smart_cut_mkv_fixture(ffmpeg: str, work: Path, env: dict[str, str]) -> 
     return source
 
 
-def make_smart_cut_mkv_h264_fixture(ffmpeg: str, work: Path, env: dict[str, str]) -> Path:
-    """H.264 with closed GOPs of 10 and AC-3 audio in Matroska (R2-08c: the frame-accurate Matroska case)."""
-    source = work / MKV_H264_FIXTURE_NAME
+def make_smart_cut_mkv_h264_fixture(cli: Path, ffmpeg: str, source: Path, work: Path,
+                                    env: dict[str, str]) -> Path:
+    """H.264 with GOPs of 10 and AC-3 audio in Matroska (R2-08c: the frame-accurate Matroska case).
+
+    The packaged CLI encodes `source` with CFA4's own H.264 encoder: the base FFmpeg build has no
+    H.264 encoder (no x264). FFmpeg only copies that picture into Matroska and encodes the sound."""
+    work.mkdir(parents=True, exist_ok=True)
+    encoded = work / "smart-cut-source-h264.mp4"
+    steps = [
+        {"id": "file.import", "params": {"paths": [str(source)]}},
+        {"id": "file.newSequenceFromClip", "params": {"items": [1]}},  # the only import of a new project
+        {"id": "file.exportMedia", "params": {"path": str(encoded), "format": "h264",
+                                              "keyframeDistance": 10, "hardwareEncoding": "off"}},
+    ]
+    script = work / "smart-cut-h264-fixture.jsonl"
+    script.write_text("".join(json.dumps(step) + "\n" for step in steps), encoding="utf-8")
+    results = run_results(invoke([str(cli), "run", str(script), "--data-dir", str(work / "data")],
+                                 env=env, timeout=180))
+    if len(results) != len(steps) or not all(r.get("ok") for r in results):
+        raise AuditError(f"the packaged CLI wrote no Smart Cut H.264 fixture: {results}")
+    target = work / MKV_H264_FIXTURE_NAME
     invoke([
-        ffmpeg, "-v", "error", "-y",
-        "-f", "lavfi", "-i", "testsrc2=size=176x144:rate=25",
-        "-f", "lavfi", "-i", "sine=frequency=440:sample_rate=48000", "-t", "4",
-        "-c:v", "libx264", "-x264-params", "keyint=10:min-keyint=10:scenecut=0:open-gop=0:bframes=2",
-        "-pix_fmt", "yuv420p", "-c:a", "ac3", "-b:a", "192k",
-        "-f", "matroska", str(source),
+        ffmpeg, "-v", "error", "-y", "-i", str(encoded),
+        "-c:v", "copy", "-c:a", "ac3", "-b:a", "192k", "-f", "matroska", str(target),
     ], env=env, timeout=60)
-    if not source.is_file() or source.stat().st_size == 0:
+    if not target.is_file() or target.stat().st_size == 0:
         raise AuditError("ffmpeg wrote no Smart Cut H.264 Matroska fixture")
-    return source
-
-
-def mkv_h264_companion(source: Path) -> Path | None:
-    """The H.264 Matroska twin of the Smart Cut fixture, when `audit` made one."""
-    twin = source.with_name(MKV_H264_FIXTURE_NAME)
-    return twin if twin.is_file() else None
+    return target
 
 
 def smart_cut_mkv_frame_accurate_smoke(cli: Path, source: Path, work: Path, env: dict[str, str]) -> dict:
@@ -314,8 +322,7 @@ def smart_cut_smoke(cli: Path, source: Path, work: Path, env: dict[str, str]) ->
     mkv = mkv_companion(source)
     if mkv is not None:
         result["matroska"] = smart_cut_mkv_smoke(cli, mkv, work / "mkv", env)
-    h264 = mkv_h264_companion(source)
-    if h264 is not None:
+        h264 = make_smart_cut_mkv_h264_fixture(cli, fixture_ffmpeg(), source, work / "mkv-fa-source", env)
         result["matroska_frame_accurate"] = smart_cut_mkv_frame_accurate_smoke(cli, h264, work / "mkv-fa", env)
     return result
 
@@ -689,7 +696,6 @@ def audit(dist: Path, version: str) -> dict:
         ffmpeg = fixture_ffmpeg()
         fixture = make_smart_cut_fixture(ffmpeg, root, env)
         make_smart_cut_mkv_fixture(ffmpeg, root, env)
-        make_smart_cut_mkv_h264_fixture(ffmpeg, root, env)
         qc_fixture = make_qc_fixture(ffmpeg, root, env)
         result = {
             "schema": "CFA4_F5_STAGING_V1",
