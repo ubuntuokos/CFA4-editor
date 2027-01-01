@@ -1295,9 +1295,12 @@ pub fn run(mut s: Session) {
     s.tasks.set_sampler(std::sync::Arc::new(cfa4_platform::nvml::sample));
     let rx = spawn_reader(s.explainer_cancel.clone());
     // open the GPU compositor's device now, so the monitor's first frame does not wait for it
-    let _ = std::thread::Builder::new().name("cfa4-display-gpu".into()).spawn(|| {
-        display_renderer();
-    });
+    let gpu_warmup = std::thread::Builder::new()
+        .name("cfa4-display-gpu".into())
+        .spawn(|| {
+            display_renderer();
+        })
+        .ok();
     let stdout = std::io::stdout();
     let mut out = stdout.lock();
     let mut jobs = false;
@@ -1388,6 +1391,29 @@ pub fn run(mut s: Session) {
     crate::serve_shm::cleanup();
     crate::serve_keyimg::cleanup();
     crate::serve_live::stop();
+    // returning from `main` runs the GPU driver's exit handlers: a device still opening on the
+    // warm-up thread then crashes the process (SIGSEGV or a double free inside the Vulkan driver)
+    if let Some(h) = gpu_warmup {
+        join_within(h, GPU_WARMUP_WAIT);
+    }
+}
+
+/// Longest the end of the session waits for the GPU device that is still opening, so a driver that
+/// hangs cannot keep the process alive for ever.
+const GPU_WARMUP_WAIT: Duration = Duration::from_secs(20);
+
+/// Joins `h` if it ends within `limit`; a thread still running then is left behind.
+fn join_within(h: std::thread::JoinHandle<()>, limit: Duration) {
+    let start = std::time::Instant::now();
+    while !h.is_finished() {
+        if start.elapsed() >= limit {
+            log::error!("the GPU compositor is still starting after {} s; ending the session without it", limit.as_secs());
+            return;
+        }
+        std::thread::sleep(Duration::from_millis(5));
+    }
+    // a panic was already contained in `display_renderer`
+    let _ = h.join();
 }
 
 #[cfg(test)]
@@ -1403,6 +1429,28 @@ mod tests {
         let alpha = frame_bytes(&img, &json!({"alpha": true}));
         assert_eq!((alpha[3], alpha[7]), (128, 0));
         assert_eq!(alpha[..3], opaque[..3]);
+    }
+
+    #[test]
+    fn the_session_end_waits_for_the_warm_up_thread_but_not_for_ever() {
+        let done = Arc::new(AtomicBool::new(false));
+        let flag = done.clone();
+        join_within(
+            std::thread::spawn(move || {
+                std::thread::sleep(Duration::from_millis(100));
+                flag.store(true, Ordering::SeqCst);
+            }),
+            Duration::from_secs(10),
+        );
+        assert!(done.load(Ordering::SeqCst));
+        let (tx, rx) = mpsc::channel::<()>();
+        join_within(
+            std::thread::spawn(move || {
+                let _ = rx.recv();
+            }),
+            Duration::from_millis(20),
+        );
+        drop(tx); // the hung thread was left behind; let it end now
     }
 
     #[test]
