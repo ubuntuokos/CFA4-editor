@@ -14,8 +14,7 @@ CFA4 from an agent. Part 2 covers developing CFA4 as an agent.
 | Headless | `cfa4-cli mcp --demo` or `--project p.fcproj` (neither = empty project) | an in-process engine session, no window |
 | Bridge | `cfa4-cli mcp --bridge 127.0.0.1:9876` | the running desktop app started with `cfa4 --control 9876` |
 
-Headless mode also takes `--data-dir DIR` (user presets). Both modes take `--budget BYTES` (output
-budget, below). Any other option is rejected (exit 2):
+Headless mode also takes `--data-dir DIR` (user presets). Any other option is rejected (exit 2):
 there are no folder-confinement flags such as `--automation-read-root`, so the server can read
 and write wherever the user can.
 
@@ -81,7 +80,6 @@ claude mcp add cfa4 -- cfa4-cli mcp
 | `sequence_inspect` | both | the active sequence: tracks, clips (`start` / `end` and `sourceIn` / `sourceOut` in ticks, frames, `speed`, `reverse`: the clip plays its `sourceIn` to `sourceOut` stretch backward, `gainDb`, `audioStream`: the source audio stream an audio clip plays, `frameHold`: the held media time or null, `volume`: an audio clip's Volume level, keyframes (`mediaTime`, `time`, `db`) and sampled `curve`, `nested`, `multicam` `{enabled, angle}` and the `cameras` of an enabled multi-camera clip), effects, transitions, markers (name and `comment`), playhead, selection, the selected `editPoints`, the `throughEdits` and the timeline `toggles` (`snapping`, `linkedSelection`, `nest`, `showThroughEdits`) the `openSequences` (`{id, name}` in tab order) the Mix fader `masterVolumeDb` each audio track's automation `lanes` (`key`, `label`, `min` / `max`, `hold`, `keys` as `[time, value, hold]`), the `captionTracks` (`label`, `name`, `format`, `enabled`, `locked`, `captions` with `start` / `end` and plain `text`) and the `captionSelection` |
 | `media_import` | both | import files by absolute path (`paths`, an array; optional `bin`, `image_sequence`) |
 | `render_frame` | both | PNG of the program frame at `seconds` (headless renders; bridge screenshots the Program monitor). Read-only: the playhead and selection are left as they were |
-| `ctx_get` | both, only with `--budget` | read back a cut result page by page `{ref, offset, limit}` → `{content, offset, end, total_bytes, next_offset}` |
 | `ui_inspect` | bridge | UI state: tool, workspace, panels, zoom, playback, fps |
 | `ui_elements` | bridge | on-screen interactive elements with id, label and rect (`prefix` filter) |
 | `ui_click` | bridge | click by `id` or `x`,`y`; `button`, `count`, `modifiers` |

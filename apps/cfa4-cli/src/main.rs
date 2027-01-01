@@ -227,8 +227,6 @@ SUBCOMMANDS
   codecs --markdown             the codec capability catalog as the table in docs/codec-parity.md
   media-backends                engine + FFmpeg / GStreamer backends, status, restricted codecs
   mcp                           MCP server on stdio (headless, or --bridge to the live app);
-                                --budget BYTES cuts a tool result larger than BYTES (1024 to
-                                67108864) to a summary with a ctx:// reference (docs/agents.md)
   agent-host [--project FILE|--demo]
                                 the confined AgentHost of the AI jobs (CFA4-AI-JOBS-001 WP8):
                                 loads the project read-only, applies the AgentHost sandbox
@@ -1188,7 +1186,7 @@ async fn cli() {
             }
         }
         "mcp" => {
-            if let Some(opt) = a.unknown_opt(&["--bridge", "--project", "--demo", "--data-dir", "--budget"]) {
+            if let Some(opt) = a.unknown_opt(&["--bridge", "--project", "--demo", "--data-dir"]) {
                 usage(format!("unknown mcp option `{opt}`"));
             }
             let server = match a.opt("--bridge") {
@@ -1197,14 +1195,6 @@ async fn cli() {
                     Backend::Local(s) => cfa4_automation::Cfa4Mcp::headless(*s),
                     Backend::Bridge(_) => usage("mcp: use --bridge ADDR to drive a running app"),
                 },
-            };
-            let server = match a.opt("--budget") {
-                None if a.flag("--budget") => usage("--budget needs a size in bytes"),
-                None => server,
-                Some(b) => {
-                    let bytes: usize = b.parse().unwrap_or_else(|_| usage(format!("--budget: `{b}` is not a size in bytes")));
-                    server.with_budget(bytes).unwrap_or_else(|e| usage(format!("--budget: {e}")))
-                }
             };
             if let Err(e) = server.serve_stdio().await {
                 fail(format!("mcp: {e}"));
