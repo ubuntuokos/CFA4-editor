@@ -98,3 +98,13 @@ Run them from the project environment: `.venv/bin/python -m pytest -q python/tes
 
 The tar and `.deb` packages copy `python/cfa4_qt` as a whole, so `design/` ships without a file list. The
 Linux x86_64 packages are the only target (R5.1).
+
+## Workspace layouts (DS8b)
+
+Besides egui's built-in layouts, Window ▸ Workspaces lists two of CFA4's own (D-DS17, CFA4-DESIGN-SYSTEM-001 §11.12),
+made from the same dock system (`WORKSPACE_LAYOUTS` in `main_window.py`, names in `window_menu.PRESET_WORKSPACES`):
+**Viewer Focus** (the Program monitor gets the room: the bins left, Effect Controls and Properties right, no Source monitor) and
+**Bin and Monitors** (the project bin and the Source monitor side by side left of the Program monitor). They have no
+shortcut (Alt+Shift+7 and 8 belong to the engine's Learning and Review presets); each is a command `window.workspace.<name>` like the
+other built-in layouts. Only the arrangement changes: saved workspaces are untouched, Reset and Restore Original work as for
+the others, and no function is added.

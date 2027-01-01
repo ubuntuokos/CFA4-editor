@@ -46,6 +46,8 @@
 	Align to Video Frame	Căn theo khung hình video
 	Align to Video Frame as Group	Căn theo khung hình video theo nhóm
 	All Panels	Mọi bảng
+	Viewer Focus	Tập trung khung xem
+	Bin and Monitors	Thư mục và màn hình
 	Amplitude and Compression	Biên độ và nén
 	An engine without `serve` was built from a branch without the Qt GUI: switch to the Qt GUI branch and build again, or pass --engine PATH.	Engine không có `serve` được dựng từ một nhánh không có Qt GUI: hãy chuyển sang nhánh Qt GUI và dựng lại, hoặc truyền --engine PATH.
 	Anchor Point	Điểm neo

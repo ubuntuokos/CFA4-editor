@@ -50,6 +50,8 @@
 	Align to Video Frame	ვიდეოკადრზე სწორება
 	Align to Video Frame as Group	ვიდეოკადრზე სწორება ჯგუფად
 	All Panels	ყველა პანელი
+	Viewer Focus	ფოკუსი გადახედვაზე
+	Bin and Monitors	საქაღალდე და მონიტორები
 	All files	ყველა ფაილი
 	Amplitude and Compression	ამპლიტუდა და შეკუმშვა
 	An engine without `serve` was built from a branch without the Qt GUI: switch to the Qt GUI branch and build again, or pass --engine PATH.	`serve`-ის გარეშე ძრავა აწყობილია Qt GUI-ს არმქონე შტოდან: გადადით Qt GUI-ს შტოზე და ააწყვეთ ხელახლა, ან მიუთითეთ --engine PATH.

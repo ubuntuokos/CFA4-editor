@@ -6290,12 +6290,20 @@ def test_workspaces_save_switch_and_reset(app, fake_engine: Path, tmp_path: Path
         builtin["window.workspace.AllPanels"].trigger()
         everything = {"Source", "Lumetri Color", "Essential Graphics", "Essential Sound", "Text to Speech", "Properties", "Audio Track Mixer", "Project", "Libraries", "Text"}
         assert wait_until(app, lambda: all(not win.docks[n].isHidden() for n in everything), 2_000)
+        # DS8b: CFA4's own layouts (no shortcut): the bins and the controls around the Program monitor, or the bin and the Source monitor side by side
+        builtin["window.workspace.ViewerFocus"].trigger()
+        assert ws.current == "Viewer Focus"
+        assert wait_until(app, lambda: not win.docks["Effect Controls"].isHidden() and win.docks["Source"].isHidden(), 2_000)
+        assert win.dockWidgetArea(win.docks["Effect Controls"]) == QtCore.Qt.DockWidgetArea.RightDockWidgetArea
+        builtin["window.workspace.BinandMonitors"].trigger()
+        assert wait_until(app, lambda: not win.docks["Source"].isHidden() and not win.docks["Project"].isHidden() and win.docks["Effect Controls"].isHidden(), 2_000)
+        assert win.dockWidgetArea(win.docks["Source"]) == QtCore.Qt.DockWidgetArea.LeftDockWidgetArea
         # Edit Workspaces…: rename an own workspace, put a built-in one back, delete an own one
         from cfa4_qt.window_menu import EditWorkspacesDialog
 
         dlg = EditWorkspacesDialog(ws, win)
         names = [dlg.list.item(i).data(QtCore.Qt.ItemDataRole.UserRole) for i in range(dlg.list.count())]
-        assert names[:7] == ["Editing", "Assembly", "Color", "Effects", "Audio", "Captions and Graphics", "All Panels"] and names[7:] == ["Vágás"]
+        assert names[:9] == ["Editing", "Assembly", "Color", "Effects", "Audio", "Captions and Graphics", "All Panels", "Viewer Focus", "Bin and Monitors"] and names[9:] == ["Vágás"]
         dlg.list.setCurrentRow(names.index("Color"))
         assert not dlg.name.isEnabled() and not dlg.delete_button.isEnabled(), "a built-in workspace stays"
         dlg.list.setCurrentRow(names.index("Audio"))

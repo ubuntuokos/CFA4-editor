@@ -45,6 +45,8 @@
 	Align to Video Frame	與影片影格對齊
 	Align to Video Frame as Group	作為組與影片影格對齊
 	All Panels	所有面板
+	Viewer Focus	預覽優先
+	Bin and Monitors	素材匣與監視器
 	Amplitude and Compression	振幅與壓縮
 	An engine without `serve` was built from a branch without the Qt GUI: switch to the Qt GUI branch and build again, or pass --engine PATH.	沒有 `serve` 的引擎是從不含 Qt GUI 的分支建置的：請切換到 Qt GUI 分支並重新建置，或傳入 --engine PATH。
 	Anchor Point	錨點

@@ -48,6 +48,8 @@
 	Align to Video Frame	Video Karesine Hizala
 	Align to Video Frame as Group	Grup Olarak Video Karesine Hizala
 	All Panels	Tüm Paneller
+	Viewer Focus	Önizleme Odaklı
+	Bin and Monitors	Klasör ve Monitörler
 	Amplitude and Compression	Genlik ve Sıkıştırma
 	An engine without `serve` was built from a branch without the Qt GUI: switch to the Qt GUI branch and build again, or pass --engine PATH.	`serve` içermeyen bir motor, Qt arayüzü olmayan bir daldan derlenmiş: Qt arayüzü dalına geçip yeniden derleyin veya --engine PATH verin.
 	Anchor Point	Bağlantı Noktası

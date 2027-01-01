@@ -47,6 +47,8 @@
 	Align to Video Frame	Zarovnat k obrazu videa
 	Align to Video Frame as Group	Zarovnat k obrazu videa jako skupinu
 	All Panels	Všechny panely
+	Viewer Focus	Důraz na náhled
+	Bin and Monitors	Složka a monitory
 	All files	Všechny soubory
 	Amplitude and Compression	Amplituda a komprese
 	An engine without `serve` was built from a branch without the Qt GUI: switch to the Qt GUI branch and build again, or pass --engine PATH.	Engine bez `serve` byl sestaven z větve bez Qt GUI: přepněte na větev s Qt GUI a sestavte znovu, nebo zadejte --engine PATH.
