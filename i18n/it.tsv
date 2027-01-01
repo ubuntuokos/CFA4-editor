@@ -7691,4 +7691,6 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} rimossa da {
 	Lock this curve against dragging	Blocca la curva contro il trascinamento
 	Hide this curve	Nascondi questa curva
 	Show the other open curves here	Mostra qui le altre curve aperte
+	DVD regions	Regioni del DVD
+	Tick the regions the disc may play in; all ticked plays everywhere	Seleziona le regioni in cui il disco può essere riprodotto; tutte selezionate significa ovunque
 	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	Ogni fotogramma di ogni file immagine non cifrato si decodifica per intero, alla dimensione del descrittore immagine e con tre componenti da 12 bit (verifica di riproduzione, ISDCF-12)

@@ -7714,6 +7714,7 @@ gesture.error	{key} is required	{key} megadása kötelező
 	H.266/VVC decoding (VVdeC)	H.266/VVC dekódolás (VVdeC)
 	H.266/VVC decoding (separate process)	H.266/VVC dekódolás (külön folyamat)
 	The installed restricted codecs package ({extras}) does not match CFA4 ({base}). Update both together: {command}	A telepített korlátozott kodekcsomag ({extras}) nem egyezik a CFA4-gyel ({base}). Frissítse mindkettőt együtt: {command}
+	Sliced Render	Szeletelt renderelés
 	Narration script	Narrációs szöveg
 	Plan delivery	Előadás megtervezése
 	Phrase	Mondatrész
@@ -8047,4 +8048,6 @@ skills.install	Removed the skill {name} from {target}.	A(z) {name} skill eltávo
 	Lock this curve against dragging	Görbe zárolása húzás ellen
 	Hide this curve	Görbe elrejtése
 	Show the other open curves here	A többi megnyitott görbe megjelenítése itt
+	DVD regions	DVD-régiók
+	Tick the regions the disc may play in; all ticked plays everywhere	Jelölje be azokat a régiókat, ahol a lemez lejátszható; mind bejelölve mindenhol lejátszható
 	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	Minden titkosítatlan képfájl minden képkockája hiánytalanul dekódolható, a képleíró méretére és három 12 bites komponenssel (lejátszás-ellenőrzés, ISDCF-12)

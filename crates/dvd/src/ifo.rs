@@ -439,6 +439,7 @@ pub(crate) fn build_vmg_titles(spec: &TitleSetSpec, titles: &[(usize, &[u8])], m
     put32(&mut mat, 0x0C, 2 * n + menu_sectors - 1);
     put32(&mut mat, 0x1C, n - 1);
     put16(&mut mat, 0x20, 0x0010);
+    mat[0x23] = spec.region_mask; // vmg_category bits 16-23: the prohibited regions
     put16(&mut mat, 0x26, 1);
     put16(&mut mat, 0x28, 1);
     mat[0x2A] = 1;
@@ -533,10 +534,26 @@ mod tests {
         };
         // three cells; the second one continues the clock, the third one jumps
         let vobus = [vobu(0, 100, 90_000, 135_000), vobu(100, 200, 135_000, 180_000), vobu(200, 300, 900_000, 945_000)];
-        let spec = TitleSetSpec { timing: Timing::Ntsc, widescreen: false, width: 720, audio: Vec::new(), subtitles: Vec::new(), chapters: vec![0] };
+        let spec =
+            TitleSetSpec { timing: Timing::Ntsc, widescreen: false, width: 720, audio: Vec::new(), subtitles: Vec::new(), chapters: vec![0], region_mask: 0 };
         let p = pgc(&spec, &vobus, &[0..1, 1..2, 2..3], 1, None);
         let cp = usize::from(u16::from_be_bytes([p[0xE8], p[0xE9]]));
         let category: Vec<u8> = (0..3).map(|c| p[cp + 24 * c]).collect();
         assert_eq!(category, [0x00, 0x00, 0x02]);
+    }
+    #[test]
+    fn the_region_mask_is_the_second_byte_of_the_vmg_category() {
+        let mut spec =
+            TitleSetSpec { timing: Timing::Ntsc, widescreen: false, width: 720, audio: Vec::new(), subtitles: Vec::new(), chapters: vec![0], region_mask: 0 };
+        let plain = build_vmg(&spec, 1, &[0u8; 2048], None);
+        assert_eq!(&plain[0x22..0x26], &[0, 0, 0, 0], "no region prohibited: the bytes stay what they were");
+        // regions 1 and 3 prohibited: bits 0 and 2
+        spec.region_mask = 0b0000_0101;
+        let masked = build_vmg(&spec, 1, &[0u8; 2048], None);
+        assert_eq!(&masked[0x22..0x26], &[0, 0b0000_0101, 0, 0]);
+        // nothing else of the file changes
+        let mut same = masked.clone();
+        same[0x23] = 0;
+        assert_eq!(same, plain);
     }
 }

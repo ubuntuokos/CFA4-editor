@@ -7445,6 +7445,7 @@
 	H.266/VVC decoding (VVdeC)	Decodificación H.266/VVC (VVdeC)
 	H.266/VVC decoding (separate process)	Decodificación H.266/VVC (proceso independiente)
 	The installed restricted codecs package ({extras}) does not match CFA4 ({base}). Update both together: {command}	El paquete de códecs restringidos instalado ({extras}) no coincide con CFA4 ({base}). Actualice ambos a la vez: {command}
+	Sliced Render	Renderizado por segmentos
 	Narration script	Guion de narración
 	Plan delivery	Planificar la locución
 	Phrase	Frase
@@ -7718,4 +7719,6 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} eliminado de
 	Lock this curve against dragging	Bloquear esta curva contra el arrastre
 	Hide this curve	Ocultar esta curva
 	Show the other open curves here	Mostrar aquí las otras curvas abiertas
+	DVD regions	Regiones del DVD
+	Tick the regions the disc may play in; all ticked plays everywhere	Marque las regiones en las que se puede reproducir el disco; todas marcadas significa en todas partes
 	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	Cada fotograma de cada archivo de imagen sin cifrar se decodifica por completo, con el tamaño del descriptor de imagen y tres componentes de 12 bits (comprobación de reproducción, ISDCF-12)
