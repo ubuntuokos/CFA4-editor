@@ -7712,3 +7712,23 @@ skills.install	Removed the skill {name} from {target}.	スキル {name} を {tar
 	Turbulence	乱流
 	Turbulence Speed	乱流の速度
 	Swirl	渦
+	Compatibility Report…	互換性レポート…
+	Save Compatibility Report	互換性レポートを保存
+	The report could not be saved: {error}	レポートを保存できませんでした: {error}
+	Dedicated	ディスクリート
+	Integrated	内蔵
+	Display connected	ディスプレイ接続
+	Video memory	ビデオメモリ
+	Compute capability	計算能力
+	Support level	サポートレベル
+	T0: detected only	T0: 検出のみ
+	T1: a driver starts on this device	T1: このデバイスでドライバーが起動する
+	Driver version	ドライバーのバージョン
+	Shader precision	シェーダー精度
+	Hardware encoding	ハードウェアエンコード
+	Backends	バックエンド
+	JSON files (*.json)	JSON ファイル (*.json)
+	GPU type	GPU の種類
+	needs an NVIDIA GPU on the proprietary driver	プロプライエタリドライバーを使う NVIDIA GPU が必要
+	needs another vendor's GPU	別のベンダーの GPU が必要
+	needs a GPU with a VA-API driver	VA-API ドライバーを持つ GPU が必要

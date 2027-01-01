@@ -7686,3 +7686,23 @@ skills.install	Removed the skill {name} from {target}.	Скіл {name} вида�
 	Turbulence	Турбулентність
 	Turbulence Speed	Швидкість турбулентності
 	Swirl	Вир
+	Compatibility Report…	Звіт про сумісність…
+	Save Compatibility Report	Зберегти звіт про сумісність
+	The report could not be saved: {error}	Не вдалося зберегти звіт: {error}
+	Dedicated	Дискретна
+	Integrated	Вбудована
+	Display connected	Дисплей підключено
+	Video memory	Відеопам’ять
+	Compute capability	Обчислювальні можливості
+	Support level	Рівень підтримки
+	T0: detected only	T0: лише виявлено
+	T1: a driver starts on this device	T1: на цьому пристрої запускається драйвер
+	Driver version	Версія драйвера
+	Shader precision	Точність шейдерів
+	Hardware encoding	Апаратне кодування
+	Backends	Бекенди
+	JSON files (*.json)	Файли JSON (*.json)
+	GPU type	Тип GPU
+	needs an NVIDIA GPU on the proprietary driver	потрібен GPU NVIDIA з пропрієтарним драйвером
+	needs another vendor's GPU	потрібен GPU іншого виробника
+	needs a GPU with a VA-API driver	потрібен GPU з драйвером VA-API

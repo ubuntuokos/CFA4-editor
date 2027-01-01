@@ -7705,3 +7705,23 @@ skills.install	Removed the skill {name} from {target}.	Το skill {name} αφα�
 	Turbulence	Αναταράξεις
 	Turbulence Speed	Ταχύτητα αναταράξεων
 	Swirl	Δίνη
+	Compatibility Report…	Αναφορά συμβατότητας…
+	Save Compatibility Report	Αποθήκευση αναφοράς συμβατότητας
+	The report could not be saved: {error}	Η αναφορά δεν ήταν δυνατό να αποθηκευτεί: {error}
+	Dedicated	Αποκλειστική
+	Integrated	Ενσωματωμένη
+	Display connected	Συνδεδεμένη οθόνη
+	Video memory	Μνήμη βίντεο
+	Compute capability	Υπολογιστική δυνατότητα
+	Support level	Επίπεδο υποστήριξης
+	T0: detected only	T0: μόνο εντοπίστηκε
+	T1: a driver starts on this device	T1: ένας οδηγός ξεκινά σε αυτήν τη συσκευή
+	Driver version	Έκδοση οδηγού
+	Shader precision	Ακρίβεια shader
+	Hardware encoding	Κωδικοποίηση υλικού
+	Backends	Συστήματα υποστήριξης
+	JSON files (*.json)	Αρχεία JSON (*.json)
+	GPU type	Τύπος GPU
+	needs an NVIDIA GPU on the proprietary driver	απαιτεί GPU NVIDIA με τον ιδιόκτητο οδηγό
+	needs another vendor's GPU	απαιτεί GPU άλλου κατασκευαστή
+	needs a GPU with a VA-API driver	απαιτεί GPU με οδηγό VA-API

@@ -7731,3 +7731,23 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} eliminado de
 	Turbulence	Turbulencia
 	Turbulence Speed	Velocidad de turbulencia
 	Swirl	Remolino
+	Compatibility Report…	Informe de compatibilidad…
+	Save Compatibility Report	Guardar informe de compatibilidad
+	The report could not be saved: {error}	No se pudo guardar el informe: {error}
+	Dedicated	Dedicada
+	Integrated	Integrada
+	Display connected	Pantalla conectada
+	Video memory	Memoria de vídeo
+	Compute capability	Capacidad de cálculo
+	Support level	Nivel de compatibilidad
+	T0: detected only	T0: solo detectado
+	T1: a driver starts on this device	T1: un controlador se inicia en este dispositivo
+	Driver version	Versión del controlador
+	Shader precision	Precisión de sombreadores
+	Hardware encoding	Codificación por hardware
+	Backends	Motores
+	JSON files (*.json)	Archivos JSON (*.json)
+	GPU type	Tipo de GPU
+	needs an NVIDIA GPU on the proprietary driver	necesita una GPU NVIDIA con el controlador propietario
+	needs another vendor's GPU	necesita una GPU de otro fabricante
+	needs a GPU with a VA-API driver	necesita una GPU con controlador VA-API

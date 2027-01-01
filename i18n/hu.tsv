@@ -8059,3 +8059,23 @@ skills.install	Removed the skill {name} from {target}.	A(z) {name} skill eltávo
 	Turbulence	Turbulencia
 	Turbulence Speed	Turbulencia sebessége
 	Swirl	Örvény
+	Compatibility Report…	Kompatibilitási jelentés…
+	Save Compatibility Report	Kompatibilitási jelentés mentése
+	The report could not be saved: {error}	A jelentés nem menthető: {error}
+	Dedicated	Dedikált
+	Integrated	Integrált
+	Display connected	Kijelző csatlakoztatva
+	Video memory	Videomemória
+	Compute capability	Számítási képesség
+	Support level	Támogatási szint
+	T0: detected only	T0: csak felismerve
+	T1: a driver starts on this device	T1: egy illesztőprogram elindul ezen az eszközön
+	Driver version	Illesztőprogram verziója
+	Shader precision	Shader-pontosság
+	Hardware encoding	Hardveres kódolás
+	Backends	Háttérrendszerek
+	JSON files (*.json)	JSON-fájlok (*.json)
+	GPU type	GPU típusa
+	needs an NVIDIA GPU on the proprietary driver	NVIDIA GPU kell a gyártói illesztőprogrammal
+	needs another vendor's GPU	másik gyártó GPU-ja kell
+	needs a GPU with a VA-API driver	VA-API-illesztőprogrammal rendelkező GPU kell

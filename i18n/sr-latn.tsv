@@ -7705,3 +7705,23 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} uklonjen iz 
 	Turbulence	Turbulencija
 	Turbulence Speed	Brzina turbulencije
 	Swirl	Vrtlog
+	Compatibility Report…	Izveštaj o kompatibilnosti…
+	Save Compatibility Report	Sačuvaj izveštaj o kompatibilnosti
+	The report could not be saved: {error}	Izveštaj nije mogao da se sačuva: {error}
+	Dedicated	Namenska
+	Integrated	Integrisana
+	Display connected	Ekran povezan
+	Video memory	Video memorija
+	Compute capability	Računska sposobnost
+	Support level	Nivo podrške
+	T0: detected only	T0: samo otkriveno
+	T1: a driver starts on this device	T1: upravljački program se pokreće na ovom uređaju
+	Driver version	Verzija upravljačkog programa
+	Shader precision	Preciznost šejdera
+	Hardware encoding	Hardversko kodiranje
+	Backends	Pozadinski sistemi
+	JSON files (*.json)	JSON datoteke (*.json)
+	GPU type	Vrsta GPU-a
+	needs an NVIDIA GPU on the proprietary driver	potreban je NVIDIA GPU sa vlasničkim upravljačkim programom
+	needs another vendor's GPU	potreban je GPU drugog proizvođača
+	needs a GPU with a VA-API driver	potreban je GPU sa VA-API upravljačkim programom

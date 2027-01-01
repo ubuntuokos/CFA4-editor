@@ -41,6 +41,7 @@ mod engine_log;
 mod ff_args;
 mod ff_cmd;
 mod gpu_multi;
+mod gpu_report;
 mod gpu_transfer;
 mod media_ops;
 mod mi_bench;
