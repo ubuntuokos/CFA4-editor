@@ -7693,3 +7693,10 @@ skills.install	Removed the skill {name} from {target}.	已从 {target} 删除技
 	DVD regions	DVD区域
 	Tick the regions the disc may play in; all ticked plays everywhere	勾选光盘可以播放的区域；全部勾选表示任何地区都可播放
 	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	每个未加密图像文件的每一帧都能完整解码,尺寸与图像描述符一致,且为三个12位分量(放映检查,ISDCF-12)
+	Emitter Shape	发射器形状
+	Emitter Width	发射器宽度
+	Emitter Height	发射器高度
+	Point	点
+	Turbulence	湍流
+	Turbulence Speed	湍流速度
+	Swirl	旋涡
