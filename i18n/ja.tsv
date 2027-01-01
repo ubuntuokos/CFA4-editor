@@ -7703,3 +7703,10 @@ skills.install	Removed the skill {name} from {target}.	スキル {name} を {tar
 	DVD regions	DVDリージョン
 	Tick the regions the disc may play in; all ticked plays everywhere	ディスクを再生できるリージョンにチェックを付けてください。すべてチェックすると、どこでも再生できます
 	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	暗号化されていない各ピクチャーファイルのすべてのフレームが、ピクチャー記述子のサイズと12ビット3成分で完全にデコードできる(再生チェック、ISDCF-12)
+	Placement of the graphics cards	グラフィックカードの配置
+	NUMA node: {value}	NUMA ノード: {value}
+	PCIe link: {now} (at most {max})	PCIe リンク: {now}（最大 {max}）
+	NVLink: active	NVLink: 有効
+	NVLink: not active	NVLink: 無効
+	NVLink: unknown	NVLink: 不明
+	An idle card may run its link below the maximum.	アイドル状態のカードは、リンクを最大値より低く動作させることがあります。

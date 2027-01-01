@@ -7694,3 +7694,10 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} verwijderd u
 	DVD regions	Dvd-regio's
 	Tick the regions the disc may play in; all ticked plays everywhere	Vink de regio's aan waarin de schijf mag worden afgespeeld; alles aangevinkt betekent overal
 	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	Elk beeld van elk niet-versleuteld beeldbestand wordt volledig gedecodeerd, op de grootte van de beelddescriptor en met drie 12-bitscomponenten (afspeelcontrole, ISDCF-12)
+	Placement of the graphics cards	Plaatsing van de grafische kaarten
+	NUMA node: {value}	NUMA-node: {value}
+	PCIe link: {now} (at most {max})	PCIe-verbinding: {now} (maximaal {max})
+	NVLink: active	NVLink: actief
+	NVLink: not active	NVLink: niet actief
+	NVLink: unknown	NVLink: onbekend
+	An idle card may run its link below the maximum.	Een inactieve kaart kan haar verbinding onder het maximum laten werken.

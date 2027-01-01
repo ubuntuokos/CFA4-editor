@@ -8051,3 +8051,10 @@ skills.install	Removed the skill {name} from {target}.	A(z) {name} skill eltávo
 	DVD regions	DVD-régiók
 	Tick the regions the disc may play in; all ticked plays everywhere	Jelölje be azokat a régiókat, ahol a lemez lejátszható; mind bejelölve mindenhol lejátszható
 	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	Minden titkosítatlan képfájl minden képkockája hiánytalanul dekódolható, a képleíró méretére és három 12 bites komponenssel (lejátszás-ellenőrzés, ISDCF-12)
+	Placement of the graphics cards	A grafikus kártyák elhelyezkedése
+	NUMA node: {value}	NUMA-csomópont: {value}
+	PCIe link: {now} (at most {max})	PCIe-kapcsolat: {now} (legfeljebb {max})
+	NVLink: active	NVLink: aktív
+	NVLink: not active	NVLink: nem aktív
+	NVLink: unknown	NVLink: ismeretlen
+	An idle card may run its link below the maximum.	Tétlen kártyán a kapcsolat a maximum alatt futhat.

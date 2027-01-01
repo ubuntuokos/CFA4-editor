@@ -7696,3 +7696,10 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} uklonjen iz 
 	DVD regions	DVD regije
 	Tick the regions the disc may play in; all ticked plays everywhere	Označite regije u kojima se disk smije reproducirati; sve označeno znači posvuda
 	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	Svaki okvir svake nešifrirane slikovne datoteke dekodira se u cijelosti, na veličinu opisnika slike i s tri 12-bitne komponente (provjera reprodukcije, ISDCF-12)
+	Placement of the graphics cards	Smještaj grafičkih kartica
+	NUMA node: {value}	NUMA čvor: {value}
+	PCIe link: {now} (at most {max})	PCIe veza: {now} (najviše {max})
+	NVLink: active	NVLink: aktivan
+	NVLink: not active	NVLink: nije aktivan
+	NVLink: unknown	NVLink: nepoznato
+	An idle card may run its link below the maximum.	Neaktivna kartica može koristiti vezu ispod maksimuma.

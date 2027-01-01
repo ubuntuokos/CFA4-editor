@@ -7697,3 +7697,10 @@ skills.install	Removed the skill {name} from {target}.	სქილი {name} �
 	DVD regions	DVD-ს რეგიონები
 	Tick the regions the disc may play in; all ticked plays everywhere	მონიშნეთ რეგიონები, სადაც დისკის დაკვრა შეიძლება; ყველა მონიშნული ნიშნავს ყველგან
 	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	დაუშიფრავი სურათის ფაილის ყოველი კადრი სრულად დეკოდირდება სურათის აღწერის ზომით და სამი 12-ბიტიანი კომპონენტით (დაკვრის შემოწმება, ISDCF-12)
+	Placement of the graphics cards	გრაფიკული ბარათების განლაგება
+	NUMA node: {value}	NUMA კვანძი: {value}
+	PCIe link: {now} (at most {max})	PCIe კავშირი: {now} (მაქსიმუმ {max})
+	NVLink: active	NVLink: აქტიური
+	NVLink: not active	NVLink: არააქტიური
+	NVLink: unknown	NVLink: უცნობი
+	An idle card may run its link below the maximum.	უქმად მყოფმა ბარათმა შეიძლება კავშირი მაქსიმუმზე დაბლა ამუშაოს.

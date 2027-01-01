@@ -7696,3 +7696,10 @@ skills.install	Removed the skill {name} from {target}.	{name} скиллі {targ
 	DVD regions	DVD аймақтары
 	Tick the regions the disc may play in; all ticked plays everywhere	Диск ойнатылатын аймақтарды белгілеңіз; барлығы белгіленсе, барлық жерде ойнатылады
 	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	Шифрланбаған әр кескін файлының әр кадры кескін дескрипторының өлшемімен және үш 12 биттік құраушымен толық декодталады (ойнатуды тексеру, ISDCF-12)
+	Placement of the graphics cards	Графикалық карталардың орналасуы
+	NUMA node: {value}	NUMA түйіні: {value}
+	PCIe link: {now} (at most {max})	PCIe байланысы: {now} (ең көбі {max})
+	NVLink: active	NVLink: белсенді
+	NVLink: not active	NVLink: белсенді емес
+	NVLink: unknown	NVLink: белгісіз
+	An idle card may run its link below the maximum.	Бос тұрған карта байланысын максимумнан төмен жұмыс істетуі мүмкін.

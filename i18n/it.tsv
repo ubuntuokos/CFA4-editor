@@ -7694,3 +7694,10 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} rimossa da {
 	DVD regions	Regioni del DVD
 	Tick the regions the disc may play in; all ticked plays everywhere	Seleziona le regioni in cui il disco può essere riprodotto; tutte selezionate significa ovunque
 	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	Ogni fotogramma di ogni file immagine non cifrato si decodifica per intero, alla dimensione del descrittore immagine e con tre componenti da 12 bit (verifica di riproduzione, ISDCF-12)
+	Placement of the graphics cards	Posizione delle schede grafiche
+	NUMA node: {value}	Nodo NUMA: {value}
+	PCIe link: {now} (at most {max})	Collegamento PCIe: {now} (al massimo {max})
+	NVLink: active	NVLink: attivo
+	NVLink: not active	NVLink: non attivo
+	NVLink: unknown	NVLink: sconosciuto
+	An idle card may run its link below the maximum.	Una scheda inattiva può usare il collegamento sotto il massimo.

@@ -7696,3 +7696,10 @@ skills.install	Removed the skill {name} from {target}.	Το skill {name} αφα�
 	DVD regions	Περιοχές DVD
 	Tick the regions the disc may play in; all ticked plays everywhere	Επιλέξτε τις περιοχές όπου επιτρέπεται η αναπαραγωγή του δίσκου· όλες επιλεγμένες σημαίνει παντού
 	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	Κάθε καρέ κάθε μη κρυπτογραφημένου αρχείου εικόνας αποκωδικοποιείται πλήρως, στο μέγεθος του περιγραφέα εικόνας και με τρεις συνιστώσες 12 bit (έλεγχος αναπαραγωγής, ISDCF-12)
+	Placement of the graphics cards	Τοποθέτηση των καρτών γραφικών
+	NUMA node: {value}	Κόμβος NUMA: {value}
+	PCIe link: {now} (at most {max})	Σύνδεση PCIe: {now} (το πολύ {max})
+	NVLink: active	NVLink: ενεργό
+	NVLink: not active	NVLink: ανενεργό
+	NVLink: unknown	NVLink: άγνωστο
+	An idle card may run its link below the maximum.	Μια αδρανής κάρτα μπορεί να λειτουργεί τη σύνδεσή της κάτω από το μέγιστο.
