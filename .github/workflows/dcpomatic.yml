@@ -8,7 +8,7 @@ name: CFA4 DCP-o-matic (pinned build, real DCP)
 # (crates/engine/src/dcpomatic_real_tests.rs, phase 3).
 # Then the package test (phase DCPOM-5): the same chain built for the .deb's private folder against
 # CFA4's FFmpeg (in /opt/cfa4/dcpomatic-build, with its own cache, which
-# cfa4-four-formats-hosted.yml shares), installed in /usr/lib/cfa4/dcpomatic as the
+# cfa4-packages-hosted.yml shares), installed in /usr/lib/cfa4/dcpomatic as the
 # .deb carries it, and the same tests run against it (packaging/linux/test-dcpomatic-install.sh):
 # nothing on PATH, no menu entry, DCPs from CFA4.
 #

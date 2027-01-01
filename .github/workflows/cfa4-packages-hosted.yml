@@ -1,8 +1,8 @@
 name: CFA4 package build (.deb, tar.gz) on a hosted Ubuntu 26.04 runner (no publication)
 
-# F9 gate `real_four_format_build` (docs/audit/F9-RELEASE-DECISION-2026-10-23.md): build the
+# F9 gate `real_package_build` (docs/audit/F9-RELEASE-DECISION-2026-10-23.md): build the
 # .deb and tar.gz packages from a commit of `main` in the cloud (no AppImage, no Flatpak: owner
-# decision 2026-12-29; the file and job names keep "four-formats" so the required history stays).
+# decision 2026-12-29; the job name keeps "four-formats" so the required check history stays).
 #
 # Owner decision (2026-11-08): development runs in the cloud, not on the owner's machine. Unlike
 # cfa4-release-candidate.yml (the trusted self-hosted runner, which never provisions anything),
@@ -23,7 +23,7 @@ on:
   # Changes to this workflow are proven by running it.
   pull_request:
     paths:
-      - '.github/workflows/cfa4-four-formats-hosted.yml'
+      - '.github/workflows/cfa4-packages-hosted.yml'
       - 'scripts/dev/fetch-ffmpeg.sh'
       - 'packaging/ffmpeg-version.env'
       - 'scripts/release/install-nfpm.sh'
@@ -35,7 +35,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: cfa4-four-formats-hosted-${{ github.ref }}
+  group: cfa4-packages-hosted-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -114,7 +114,7 @@ jobs:
         id: build
         env:
           CFA4_ALLOW_LOCAL_PACKAGING: '1'
-        run: bash scripts/release/build-cfa4-four-formats.sh
+        run: bash scripts/release/build-cfa4-packages.sh
       - name: Stage package payloads and audit runtime (no host-wide installation)
         run: |
           python3 scripts/release/f5_staged_runtime.py \

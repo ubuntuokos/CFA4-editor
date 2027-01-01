@@ -19,7 +19,7 @@ REQUIRED = frozenset({
     "xdg_metadata_source",
     "native_media_prior_physical_h264_hevc",
     "qt6_architecture_source",
-    "real_four_format_build",
+    "real_package_build",
     "clean_vm_install_uninstall",
     "desktop_kde_gnome_cinnamon_runtime",
     "runtime_abi_dependencies",

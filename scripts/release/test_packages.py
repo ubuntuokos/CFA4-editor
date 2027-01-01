@@ -55,7 +55,7 @@ def dcpomatic_entries() -> dict[str, int]:
 
 class FourFormatArtifactTests(unittest.TestCase):
     def setUp(self):
-        self.tmp = tempfile.TemporaryDirectory(prefix="cfa4-four-formats-")
+        self.tmp = tempfile.TemporaryDirectory(prefix="cfa4-packages-")
         self.addCleanup(self.tmp.cleanup)
         self.dist = Path(self.tmp.name)
         self.names = audit.expected_names(VERSION)
