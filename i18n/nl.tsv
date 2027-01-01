@@ -7691,3 +7691,8 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} verwijderd u
 	Lock this curve against dragging	Deze curve vergrendelen tegen slepen
 	Hide this curve	Deze curve verbergen
 	Show the other open curves here	De andere open curven hier tonen
+	Brush	Penseel
+	Pencil	Potlood
+	Soft wet brush	Zacht nat penseel
+	Load Brush File…	Penseelbestand laden…
+	This file is not a brush that can be read.	Dit bestand is geen leesbaar penseel.

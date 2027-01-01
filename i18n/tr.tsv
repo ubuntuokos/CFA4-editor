@@ -7692,3 +7692,8 @@ skills.install	Removed the skill {name} from {target}.	{name} skill {target} kon
 	Lock this curve against dragging	Bu eğriyi sürüklemeye karşı kilitle
 	Hide this curve	Bu eğriyi gizle
 	Show the other open curves here	Açık diğer eğrileri burada göster
+	Brush	Fırça
+	Pencil	Kurşun kalem
+	Soft wet brush	Yumuşak ıslak fırça
+	Load Brush File…	Fırça Dosyası Yükle…
+	This file is not a brush that can be read.	Bu dosya okunabilir bir fırça değil.

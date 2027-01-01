@@ -7693,3 +7693,8 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} poistettu ko
 	Lock this curve against dragging	Lukitse käyrä vetämistä vastaan
 	Hide this curve	Piilota tämä käyrä
 	Show the other open curves here	Näytä muut avoimet käyrät tässä
+	Brush	Sivellin
+	Pencil	Lyijykynä
+	Soft wet brush	Pehmeä märkä sivellin
+	Load Brush File…	Lataa sivellintiedosto…
+	This file is not a brush that can be read.	Tämä tiedosto ei ole luettavissa oleva sivellin.

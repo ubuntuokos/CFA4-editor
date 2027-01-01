@@ -31,12 +31,12 @@ fn clone_from(anchor: [f32; 2], source: [f32; 2]) -> CloneSource {
 }
 
 fn stroke(tool: PaintTool, at: (f32, f32), clone: Option<CloneSource>) -> PaintStroke {
-    PaintStroke { id: 1, tool, brush: brush(8.0), points: vec![point(at.0, at.1)], range: None, clone, enabled: true, symmetry: None }
+    PaintStroke { id: 1, tool, brush: brush(8.0), points: vec![point(at.0, at.1)], range: None, clone, enabled: true, symmetry: None, raster: None }
 }
 
 fn effect(strokes: Vec<PaintStroke>) -> EffectInstance {
     let mut e = cfa4_project::find_effect("paint").map(|d| d.instance()).expect("paint is registered");
-    e.paint = Some(Arc::new(PaintData { version: PAINT_VERSION, next_id: 2, strokes: strokes.into_iter().map(Arc::new).collect() }));
+    e.paint = Some(Arc::new(PaintData { version: PAINT_VERSION, next_id: 2, presets: Vec::new(), strokes: strokes.into_iter().map(Arc::new).collect() }));
     e
 }
 

@@ -7712,3 +7712,8 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} aus {target}
 	Lock this curve against dragging	Kurve gegen Ziehen sperren
 	Hide this curve	Diese Kurve ausblenden
 	Show the other open curves here	Die anderen offenen Kurven hier zeigen
+	Brush	Pinsel
+	Pencil	Bleistift
+	Soft wet brush	Weicher Nasspinsel
+	Load Brush File…	Pinseldatei laden …
+	This file is not a brush that can be read.	Diese Datei ist kein lesbarer Pinsel.

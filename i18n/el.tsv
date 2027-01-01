@@ -7693,3 +7693,8 @@ skills.install	Removed the skill {name} from {target}.	Το skill {name} αφα�
 	Lock this curve against dragging	Κλείδωμα της καμπύλης από σύρσιμο
 	Hide this curve	Απόκρυψη αυτής της καμπύλης
 	Show the other open curves here	Εμφάνιση των άλλων ανοιχτών καμπυλών εδώ
+	Brush	Πινέλο
+	Pencil	Μολύβι
+	Soft wet brush	Μαλακό υγρό πινέλο
+	Load Brush File…	Φόρτωση αρχείου πινέλου…
+	This file is not a brush that can be read.	Αυτό το αρχείο δεν είναι πινέλο που μπορεί να διαβαστεί.

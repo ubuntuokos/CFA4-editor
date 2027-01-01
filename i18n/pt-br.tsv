@@ -7701,3 +7701,8 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} removida de 
 	Lock this curve against dragging	Bloquear esta curva contra arrasto
 	Hide this curve	Ocultar esta curva
 	Show the other open curves here	Mostrar aqui as outras curvas abertas
+	Brush	Pincel
+	Pencil	Lápis
+	Soft wet brush	Pincel úmido suave
+	Load Brush File…	Carregar arquivo de pincel…
+	This file is not a brush that can be read.	Este arquivo não é um pincel legível.

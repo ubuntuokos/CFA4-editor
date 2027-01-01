@@ -4,6 +4,7 @@ stroke sends, the pen, and the Effect Controls' stroke list. The engine is a rec
 from __future__ import annotations
 
 import os
+from pathlib import Path
 from typing import Any
 
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
@@ -266,3 +267,37 @@ def test_the_symmetry_copies_match_the_renderer() -> None:
     turned = symmetry_copies("radial", 4, center)[1].map(QtCore.QPointF(42, 16))
     assert (turned.x(), turned.y()) == pytest.approx((32.0, 26.0))  # clockwise on screen
     assert len(symmetry_copies("radial", 4, center)) == 4 and len(symmetry_copies("none", 4, center)) == 1
+
+
+def test_a_brush_stroke_sends_its_brush_and_colour() -> None:
+    settings = BrushSettings(tool="brush", brush="pencil", color=(1.0, 0.0, 0.0))
+    params = stroke_params(settings, 7, 1, [[1.0, 2.0, 1.0, 0]], None, None)
+    assert (params["tool"], params["brush"], params["color"]) == ("brush", "pencil", [1.0, 0.0, 0.0])
+    assert "myb" not in params and "source" not in params
+    settings.brush, settings.myb = "file", "{}"
+    params = stroke_params(settings, 7, 1, [[1.0, 2.0, 1.0, 0]], None, None)
+    assert params["myb"] == "{}" and "brush" not in params
+
+
+def test_a_brush_file_is_loaded_with_its_settings(app: QtWidgets.QApplication, tmp_path: Path) -> None:
+    good = tmp_path / "Soft ink.myb"
+    good.write_text('{"version":3,"settings":{"radius_logarithmic":{"base_value":2.0},'
+                    '"hardness":{"base_value":0.25},"dabs_per_actual_radius":{"base_value":2.0}}}', encoding="utf-8")
+    parent = QtWidgets.QWidget()
+    w = PaintControls(parent, 7, 1, "effectControls.1", lambda: None, lambda _c, _p: None)
+    assert w.load_brush(str(good))
+    s = w.settings
+    assert (s.tool, s.brush, s.myb_name) == ("brush", "file", "Soft ink")
+    assert (round(s.size), s.hardness, s.spacing) == (15, 0.25, 0.25)
+    assert w.brush_kind.currentText() == "Soft ink"
+    for bad in (b"[", b"{}", b'{"settings": 3}', b" " * 70_000, b"\xff"):
+        path = tmp_path / "bad.myb"
+        path.write_bytes(bad)
+        assert not w.load_brush(str(path))
+    assert not w.load_brush(str(tmp_path / "missing.myb"))
+    assert w.settings.myb_name == "Soft ink"
+    # a built-in brush brings its own settings back
+    w.brush_kind.setCurrentIndex(w.brush_kind.findData("pen"))
+    assert (s.brush, s.size, s.hardness) == ("pen", 10.0, 0.95)
+    w.set_color(QtGui.QColor(0, 255, 0))
+    assert s.color == (0.0, 1.0, 0.0) and w.color.text() == "#00ff00"

@@ -7691,3 +7691,8 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} odstraněn z
 	Lock this curve against dragging	Zamknout křivku proti přetažení
 	Hide this curve	Skrýt tuto křivku
 	Show the other open curves here	Zobrazit zde ostatní otevřené křivky
+	Brush	Štětec
+	Pencil	Tužka
+	Soft wet brush	Měkký mokrý štětec
+	Load Brush File…	Načíst soubor štětce…
+	This file is not a brush that can be read.	Tento soubor není čitelný štětec.

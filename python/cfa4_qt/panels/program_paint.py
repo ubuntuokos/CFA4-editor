@@ -12,6 +12,7 @@ transparent copy of the source shows under it, so textures can be lined up.
 
 from __future__ import annotations
 
+import json
 import math
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any
@@ -40,11 +41,50 @@ MAX_POINTS = 20_000
 MAX_TAPER = 100_000.0
 MAX_COPIES = 32
 SYMMETRIES = ("none", "horizontal", "vertical", "radial")
+# the engine's built-in brushes (crates/brush/src/presets.rs) with the settings each starts from
+BRUSHES: dict[str, dict[str, float]] = {
+    "pen": {"size": 10.0, "hardness": 0.95, "spacing": 0.1},
+    "pencil": {"size": 6.0, "hardness": 0.45, "spacing": 0.17},
+    "airbrush": {"size": 40.0, "hardness": 0.05, "spacing": 0.13},
+    "wet": {"size": 30.0, "hardness": 0.25, "spacing": 0.17},
+}
+MAX_MYB_BYTES = 64 * 1024  # the engine's limit (crates/brush/src/lib.rs)
+
+
+def load_myb(path: str) -> tuple[str, dict[str, float]]:
+    """The text of a ``.myb`` brush file and the settings it starts from. Raises ``ValueError``
+    for a file that is not one; the engine checks it again."""
+    with open(path, "rb") as f:
+        raw = f.read(MAX_MYB_BYTES + 1)
+    if len(raw) > MAX_MYB_BYTES:
+        raise ValueError("too large")
+    text = raw.decode("utf-8")
+    try:
+        settings = json.loads(text)["settings"]
+
+        def base(name: str, default: float) -> float:
+            value = float(settings[name]["base_value"]) if name in settings else default
+            if not math.isfinite(value):
+                raise ValueError(name)
+            return value
+
+        start = {
+            "size": min(max(2.0 * math.exp(min(base("radius_logarithmic", 2.0), 20.0)), 1.0), MAX_SIZE),
+            "hardness": min(max(base("hardness", 0.8), 0.0), 1.0),
+            "spacing": min(max(0.5 / max(base("dabs_per_actual_radius", 2.0), 0.05), 0.01), 10.0),
+        }
+    except (KeyError, TypeError, RecursionError) as error:
+        raise ValueError(str(error)) from error
+    return text, start
 
 
 @dataclass
 class BrushSettings:
-    tool: str = "clone"  # "clone" | "erase"
+    tool: str = "clone"  # "clone" | "erase" | "brush"
+    brush: str = "pen"  # one of BRUSHES, or "file"
+    myb: str = ""  # the loaded .myb text, for "file"
+    myb_name: str = ""
+    color: tuple[float, float, float] = (0.0, 0.0, 0.0)  # sRGB
     size: float = 40.0  # source pixels
     hardness: float = 0.5
     opacity: float = 1.0
@@ -117,6 +157,12 @@ def stroke_params(brush: BrushSettings, clip: int, effect: int, points: list[lis
         out.update(symmetry=brush.symmetry, center=[center.x(), center.y()])
         if brush.symmetry == "radial":
             out["copies"] = brush.copies
+    if tool == "brush":
+        out["color"] = list(brush.color)
+        if brush.brush == "file" and brush.myb:
+            out["myb"] = brush.myb
+        else:
+            out["brush"] = brush.brush if brush.brush in BRUSHES else "pen"
     if tool == "clone" and source is not None:
         out["source"] = [source.x(), source.y()]
         if anchor is not None:
@@ -393,7 +439,7 @@ class PaintTool:
         path = QPainterPath(QPointF(pts[0].x, pts[0].y))
         for s in pts[1:]:
             path.lineTo(s.x, s.y)
-        dim = QColor(accent)
+        dim = QColor.fromRgbF(*self.settings.color) if self._stroke_tool == "brush" else QColor(accent)
         dim.setAlphaF(0.45)
         pen = QPen(dim, max(1.0, 2 * r))
         pen.setCapStyle(Qt.PenCapStyle.RoundCap)

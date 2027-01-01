@@ -962,6 +962,8 @@ graph LR
 | `cfa4-render/multicam.rs` | `cfa4-time` | `Tick` |
 | `cfa4-render/offline.rs` | `cfa4-geom` | `Vec2` |
 | `cfa4-render/paint.rs` | `cfa4-project` | `EffectInstance`, `paint` |
+| `cfa4-render/paint/raster.rs` | `cfa4-project` | `paint` |
+| `cfa4-render/paint/raster.rs` | `cfa4-time` | `TICKS_PER_SECOND` |
 | `cfa4-render/plan.rs` | `cfa4-color` | `InputTransform` |
 | `cfa4-render/plan.rs` | `cfa4-frame` | `VideoFrame` |
 | `cfa4-render/plan.rs` | `cfa4-geom` | `Affine` |
@@ -1173,7 +1175,7 @@ graph LR
 
 A többi 1012 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
 
-### Képkocka, kép, pixel (44)
+### Képkocka, kép, pixel (45)
 
 | Crate | Modul | Fajta | Típus |
 |---|---|---|---|
@@ -1211,6 +1213,7 @@ A többi 1012 nyilvános típus („other” osztály) csak a `call-graph.json`-
 | `cfa4-media` | `sequence.rs` | struct | `ImageSequenceSource` |
 | `cfa4-media` | `still.rs` | struct | `Raster` |
 | `cfa4-metrics` | `psnr.rs` | struct | `PlaneDiff` |
+| `cfa4-project` | `paint.rs` | struct | `Raster` |
 | `cfa4-qc` | `patterns.rs` | type | `Planes` |
 | `cfa4-qc` | `target.rs` | struct | `PixelFormat` |
 | `cfa4-render` | `graphic_clip.rs` | struct | `LayerRaster` |

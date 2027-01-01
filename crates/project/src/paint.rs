@@ -26,6 +26,8 @@ pub const MAX_TAPER: f32 = 100_000.0;
 pub const PRESSURE_CURVE: (f32, f32) = (0.1, 10.0);
 /// Range of the copies of a radial symmetry.
 pub const RADIAL_COPIES: (u32, u32) = (2, 32);
+/// Most different brush presets on one Paint effect.
+pub const MAX_PRESETS: usize = 64;
 
 /// The strokes of one Paint effect, in drawing order.
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
@@ -33,6 +35,10 @@ pub struct PaintData {
     pub version: u32,
     /// The id the next stroke gets.
     pub next_id: u64,
+    /// The `.myb` presets the raster strokes use, kept in the project so it renders the same
+    /// without the file they came from. Append-only while strokes exist.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub presets: Vec<std::sync::Arc<String>>,
     /// Each stroke is shared, so an edit copies the list and not the points.
     pub strokes: Vec<std::sync::Arc<PaintStroke>>,
 }
@@ -54,6 +60,17 @@ pub struct PaintStroke {
     /// Mirrored or rotated copies of the stroke, drawn with it.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub symmetry: Option<Symmetry>,
+    /// What a brush stroke paints with.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub raster: Option<Raster>,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
+pub struct Raster {
+    /// Index into [`PaintData::presets`].
+    pub preset: u32,
+    /// sRGB, each `0..=1`.
+    pub color: [f32; 3],
 }
 
 /// The copies a symmetric stroke draws, around `center` (source pixels).
@@ -81,6 +98,8 @@ pub enum PaintTool {
     Clone,
     /// Bring back the effect's input where earlier strokes painted over it.
     Erase,
+    /// Paint a colour with a raster brush ([`Raster`]).
+    Brush,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]

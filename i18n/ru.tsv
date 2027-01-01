@@ -7674,3 +7674,8 @@ skills.install	Removed the skill {name} from {target}.	Скилл {name} уда�
 	Lock this curve against dragging	Запретить перетаскивание кривой
 	Hide this curve	Скрыть эту кривую
 	Show the other open curves here	Показать здесь другие открытые кривые
+	Brush	Кисть
+	Pencil	Карандаш
+	Soft wet brush	Мягкая мокрая кисть
+	Load Brush File…	Загрузить файл кисти…
+	This file is not a brush that can be read.	Этот файл не является читаемой кистью.

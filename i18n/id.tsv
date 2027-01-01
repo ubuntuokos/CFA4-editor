@@ -7699,3 +7699,8 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} dihapus dari
 	Lock this curve against dragging	Kunci kurva ini dari seretan
 	Hide this curve	Sembunyikan kurva ini
 	Show the other open curves here	Tampilkan kurva lain yang terbuka di sini
+	Brush	Kuas
+	Pencil	Pensil
+	Soft wet brush	Kuas basah lembut
+	Load Brush File…	Muat Berkas Kuas…
+	This file is not a brush that can be read.	Berkas ini bukan kuas yang dapat dibaca.

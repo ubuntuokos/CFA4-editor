@@ -7691,3 +7691,8 @@ skills.install	Removed the skill {name} from {target}.	Usunięto skill {name} z 
 	Lock this curve against dragging	Zablokuj krzywą przed przeciąganiem
 	Hide this curve	Ukryj tę krzywą
 	Show the other open curves here	Pokaż tutaj pozostałe otwarte krzywe
+	Brush	Pędzel
+	Pencil	Ołówek
+	Soft wet brush	Miękki mokry pędzel
+	Load Brush File…	Wczytaj plik pędzla…
+	This file is not a brush that can be read.	Ten plik nie jest pędzlem, który można odczytać.

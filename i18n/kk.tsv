@@ -7693,3 +7693,8 @@ skills.install	Removed the skill {name} from {target}.	{name} скиллі {targ
 	Lock this curve against dragging	Қисықты сүйреуден құлыптау
 	Hide this curve	Бұл қисықты жасыру
 	Show the other open curves here	Басқа ашық қисықтарды осында көрсету
+	Brush	Қылқалам
+	Pencil	Қарындаш
+	Soft wet brush	Жұмсақ ылғал қылқалам
+	Load Brush File…	Қылқалам файлын жүктеу…
+	This file is not a brush that can be read.	Бұл файл оқылатын қылқалам емес.

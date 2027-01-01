@@ -72,7 +72,7 @@ fn bad_input_is_refused_and_changes_nothing() {
         json!({"clip": clip, "points": [[1, 1]], "source": [0, 0], "scale": 0}),
         json!({"clip": clip, "points": [[1, 1]], "source": [0, 0], "frameOffset": 1, "sourceTime": 5}),
         json!({"clip": clip, "points": [[1, 1]], "source": [0, 0], "range": {"start": 5, "end": 5}}),
-        json!({"clip": clip, "points": [[1, 1]], "source": [0, 0], "tool": "brush"}),
+        json!({"clip": clip, "points": [[1, 1]], "source": [0, 0], "tool": "smudge"}),
         json!({"clip": clip, "points": [[1, 1]], "source": [0, 0], "effect": 0}),
         json!({"clip": 987_654_321, "points": [[1, 1]], "source": [0, 0]}),
     ] {
@@ -139,4 +139,47 @@ fn smoothing_taper_and_symmetry_are_stored_changed_and_refused_when_wrong() {
         assert!(s.execute("paint.addStroke", p.clone()).is_err(), "{p}");
     }
     assert_eq!(strokes(&mut s, clip).len(), 1);
+}
+
+#[test]
+fn brush_strokes_keep_their_preset_and_colour_in_the_project() {
+    let (mut s, clip) = demo();
+    s.execute("paint.addStroke", json!({"clip": clip, "tool": "brush", "points": [[10, 10], [40, 10]], "color": [1, 0, 0]})).unwrap();
+    s.execute("paint.addStroke", json!({"clip": clip, "tool": "brush", "brush": "pen", "points": [[1, 1]]})).unwrap();
+    let myb =
+        r#"{"version":3,"settings":{"radius_logarithmic":{"base_value":2.0},"hardness":{"base_value":0.25},"dabs_per_actual_radius":{"base_value":2.0}}}"#;
+    s.execute("paint.addStroke", json!({"clip": clip, "tool": "brush", "myb": myb, "points": [[1, 1]]})).unwrap();
+    let l = strokes(&mut s, clip);
+    assert_eq!((l[0]["tool"].clone(), l[0]["color"].clone(), l[1]["color"].clone()), (json!("brush"), json!([1.0, 0.0, 0.0]), json!([0.0, 0.0, 0.0])));
+    // an imported brush starts from its own settings
+    assert_eq!((l[2]["brush"]["hardness"].clone(), l[2]["brush"]["spacing"].clone()), (json!(0.25), json!(0.25)));
+    s.execute("paint.setStroke", json!({"clip": clip, "id": 1, "color": [0, 1, 0]})).unwrap();
+
+    let back = cfa4_project::Project::from_json(&s.project.to_json()).unwrap();
+    let data = back
+        .items
+        .values()
+        .filter_map(|i| i.as_sequence())
+        .flat_map(|q| &q.video_tracks)
+        .flat_map(|t| &t.items)
+        .flat_map(|it| &it.effects)
+        .find_map(|e| e.paint.as_deref())
+        .unwrap();
+    // the two pen strokes share one preset
+    assert_eq!(data.presets.len(), 2);
+    assert_eq!(data.strokes[0].raster.map(|r| (r.preset, r.color)), Some((0, [0.0, 1.0, 0.0])));
+    assert_eq!(data.strokes[2].raster.map(|r| r.preset), Some(1));
+
+    for bad in [
+        json!({"clip": clip, "tool": "brush", "brush": "crayon", "points": [[1, 1]]}),
+        json!({"clip": clip, "tool": "brush", "myb": "[", "points": [[1, 1]]}),
+        json!({"clip": clip, "tool": "brush", "myb": myb, "brush": "pen", "points": [[1, 1]]}),
+        json!({"clip": clip, "tool": "brush", "color": [2, 0, 0], "points": [[1, 1]]}),
+        json!({"clip": clip, "tool": "brush", "color": "red", "points": [[1, 1]]}),
+    ] {
+        assert!(s.execute("paint.addStroke", bad).is_err());
+    }
+    assert_eq!(strokes(&mut s, clip).len(), 3);
+    s.execute("paint.addStroke", json!({"clip": clip, "tool": "erase", "points": [[1, 1]]})).unwrap();
+    assert!(s.execute("paint.setStroke", json!({"clip": clip, "id": 4, "color": [0, 0, 0]})).is_err());
 }

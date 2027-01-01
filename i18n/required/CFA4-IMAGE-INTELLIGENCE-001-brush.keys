@@ -1,4 +1,4 @@
-# Required interface strings of CFA4-IMAGE-INTELLIGENCE-001 K2.3 (smoothing, taper, pressure curve, symmetry).
+# Required interface strings of CFA4-IMAGE-INTELLIGENCE-001 K2.3 (smoothing, taper, pressure curve, symmetry; raster brushes).
 # Every key here has an entry in ALL 32 full catalogs.
 Mirror left to right
 Mirror top to bottom
@@ -12,3 +12,8 @@ Symmetry centre X (%)
 Symmetry centre Y (%)
 Taper in (px)
 Taper out (px)
+Brush
+Pencil
+Soft wet brush
+Load Brush File…
+This file is not a brush that can be read.

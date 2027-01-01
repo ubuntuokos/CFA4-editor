@@ -2032,6 +2032,13 @@
   },
   {
    "class": "frame",
+   "crate": "cfa4-project",
+   "kind": "struct",
+   "module": "paint.rs",
+   "name": "Raster"
+  },
+  {
+   "class": "frame",
    "crate": "cfa4-qc",
    "kind": "type",
    "module": "patterns.rs",
@@ -19325,6 +19332,16 @@
    "from": "cfa4-render/paint.rs",
    "item": "paint",
    "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-render/paint/raster.rs",
+   "item": "paint",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-render/paint/raster.rs",
+   "item": "TICKS_PER_SECOND",
+   "to": "cfa4-time"
   },
   {
    "from": "cfa4-render/plan.rs",

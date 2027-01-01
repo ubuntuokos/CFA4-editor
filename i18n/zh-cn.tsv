@@ -7689,3 +7689,8 @@ skills.install	Removed the skill {name} from {target}.	已从 {target} 删除技
 	Lock this curve against dragging	锁定此曲线以防拖动
 	Hide this curve	隐藏此曲线
 	Show the other open curves here	在此显示其他已打开的曲线
+	Brush	画笔
+	Pencil	铅笔
+	Soft wet brush	柔和湿画笔
+	Load Brush File…	加载画笔文件…
+	This file is not a brush that can be read.	此文件不是可读取的画笔。

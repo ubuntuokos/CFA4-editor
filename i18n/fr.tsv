@@ -7696,3 +7696,8 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} supprimé de
 	Lock this curve against dragging	Verrouiller cette courbe contre le glissement
 	Hide this curve	Masquer cette courbe
 	Show the other open curves here	Afficher ici les autres courbes ouvertes
+	Brush	Pinceau
+	Pencil	Crayon
+	Soft wet brush	Pinceau humide doux
+	Load Brush File…	Charger un fichier de pinceau…
+	This file is not a brush that can be read.	Ce fichier n’est pas un pinceau lisible.

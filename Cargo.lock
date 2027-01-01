@@ -2058,6 +2058,7 @@ dependencies = [
  "cfa4-audit",
  "cfa4-auro",
  "cfa4-av1",
+ "cfa4-brush",
  "cfa4-camera-core",
  "cfa4-captions",
  "cfa4-cfx",
@@ -3304,6 +3305,7 @@ version = "0.10.0"
 dependencies = [
  "blake3",
  "cfa4-audio-dsp",
+ "cfa4-brush",
  "cfa4-captions",
  "cfa4-color",
  "cfa4-face",

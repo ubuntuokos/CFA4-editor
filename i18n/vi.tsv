@@ -7691,3 +7691,8 @@ skills.install	Removed the skill {name} from {target}.	Đã gỡ skill {name} kh
 	Lock this curve against dragging	Khóa đường cong này, không cho kéo
 	Hide this curve	Ẩn đường cong này
 	Show the other open curves here	Hiện các đường cong đang mở khác tại đây
+	Brush	Cọ vẽ
+	Pencil	Bút chì
+	Soft wet brush	Cọ ướt mềm
+	Load Brush File…	Tải tệp cọ…
+	This file is not a brush that can be read.	Tệp này không phải là cọ vẽ đọc được.

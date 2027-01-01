@@ -7691,3 +7691,8 @@ skills.install	Removed the skill {name} from {target}.	Скилл {name} укл�
 	Lock this curve against dragging	Закључај криву од превлачења
 	Hide this curve	Сакриј ову криву
 	Show the other open curves here	Овде прикажи остале отворене криве
+	Brush	Четкица
+	Pencil	Оловка
+	Soft wet brush	Мека мокра четкица
+	Load Brush File…	Учитај датотеку четкице…
+	This file is not a brush that can be read.	Ова датотека није читљива четкица.

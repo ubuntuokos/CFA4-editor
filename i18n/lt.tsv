@@ -7694,3 +7694,8 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} pašalintas 
 	Lock this curve against dragging	Užrakinti kreivę nuo tempimo
 	Hide this curve	Slėpti šią kreivę
 	Show the other open curves here	Čia rodyti kitas atvertas kreives
+	Brush	Teptukas
+	Pencil	Pieštukas
+	Soft wet brush	Minkštas šlapias teptukas
+	Load Brush File…	Įkelti teptuko failą…
+	This file is not a brush that can be read.	Šis failas nėra perskaitomas teptukas.

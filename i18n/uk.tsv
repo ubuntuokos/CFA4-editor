@@ -7674,3 +7674,8 @@ skills.install	Removed the skill {name} from {target}.	Скіл {name} вида�
 	Lock this curve against dragging	Заборонити перетягування кривої
 	Hide this curve	Сховати цю криву
 	Show the other open curves here	Показати тут інші відкриті криві
+	Brush	Пензель
+	Pencil	Олівець
+	Soft wet brush	М’який вологий пензель
+	Load Brush File…	Завантажити файл пензля…
+	This file is not a brush that can be read.	Цей файл не є читабельним пензлем.

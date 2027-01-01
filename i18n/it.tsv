@@ -7691,3 +7691,8 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} rimossa da {
 	Lock this curve against dragging	Blocca la curva contro il trascinamento
 	Hide this curve	Nascondi questa curva
 	Show the other open curves here	Mostra qui le altre curve aperte
+	Brush	Pennello
+	Pencil	Matita
+	Soft wet brush	Pennello bagnato morbido
+	Load Brush File…	Carica file pennello…
+	This file is not a brush that can be read.	Questo file non è un pennello leggibile.

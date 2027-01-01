@@ -7693,3 +7693,8 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} uklonjen iz 
 	Lock this curve against dragging	Zaključaj krivulju od povlačenja
 	Hide this curve	Sakrij ovu krivulju
 	Show the other open curves here	Ovdje prikaži ostale otvorene krivulje
+	Brush	Kist
+	Pencil	Olovka
+	Soft wet brush	Meki mokri kist
+	Load Brush File…	Učitaj datoteku kista…
+	This file is not a brush that can be read.	Ova datoteka nije čitljiv kist.

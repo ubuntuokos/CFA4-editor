@@ -9,14 +9,18 @@ Automation: ``effectControls.<i>.paint.<toggle|tool|size|…|strokes|delete|clea
 
 from __future__ import annotations
 
+import os
 from collections.abc import Callable
 from typing import Any
 
 from PySide6.QtCore import Qt
+from PySide6.QtGui import QColor
 from PySide6.QtWidgets import (
     QCheckBox,
+    QColorDialog,
     QComboBox,
     QDoubleSpinBox,
+    QFileDialog,
     QFormLayout,
     QHBoxLayout,
     QLabel,
@@ -29,7 +33,15 @@ from PySide6.QtWidgets import (
 
 from ..design import scale
 from ..i18n import N_, fmt, tr
-from .program_paint import MAX_COPIES, MAX_SIZE, MAX_TAPER, SYMMETRIES, BrushSettings
+from .program_paint import (
+    BRUSHES,
+    MAX_COPIES,
+    MAX_SIZE,
+    MAX_TAPER,
+    SYMMETRIES,
+    BrushSettings,
+    load_myb,
+)
 from ..interaction.spin import CalcDoubleSpinBox, CalcSpinBox
 
 # (settings field, label, lowest, highest, step, decimals)
@@ -57,7 +69,9 @@ FLAGS: tuple[tuple[str, str], ...] = (
     ("pressure_opacity", N_("Opacity follows pressure")),
     ("this_frame", N_("Paint this frame only")),
 )
-TOOL_NAMES = {"clone": N_("Clone"), "erase": N_("Erase")}
+TOOL_NAMES = {"clone": N_("Clone"), "erase": N_("Erase"), "brush": N_("Brush")}
+BRUSH_NAMES = {"pen": N_("Pen"), "pencil": N_("Pencil"), "airbrush": N_("Airbrush"),
+               "wet": N_("Soft wet brush")}
 SYMMETRY_NAMES = {"none": N_("None"), "horizontal": N_("Mirror left to right"),
                   "vertical": N_("Mirror top to bottom"), "radial": N_("Radial")}
 
@@ -98,6 +112,24 @@ class PaintControls(QWidget):
         self.tool.setCurrentIndex(max(0, self.tool.findData(self.settings.tool)))
         self.tool.currentIndexChanged.connect(lambda _i: self._set("tool", str(self.tool.currentData())))
         form.addRow(tr("Tool"), self.tool)
+        self.brush_kind = QComboBox(self)
+        self.brush_kind.setObjectName(f"{name}.paint.brush")
+        for key in BRUSHES:
+            self.brush_kind.addItem(tr(BRUSH_NAMES[key]), key)
+        if self.settings.myb:
+            self.brush_kind.addItem(self.settings.myb_name, "file")
+        self.brush_kind.setCurrentIndex(max(0, self.brush_kind.findData(self.settings.brush)))
+        self.brush_kind.currentIndexChanged.connect(lambda _i: self._choose_brush(str(self.brush_kind.currentData())))
+        form.addRow(tr("Brush"), self.brush_kind)
+        self.load = QPushButton(tr("Load Brush File…"), self)
+        self.load.setObjectName(f"{name}.paint.load_brush")
+        self.load.clicked.connect(self._ask_brush_file)
+        form.addRow(self.load)
+        self.color = QPushButton(self)
+        self.color.setObjectName(f"{name}.paint.color")
+        self.color.clicked.connect(self._ask_color)
+        form.addRow(tr("Color"), self.color)
+        self._show_color()
         self.numbers: dict[str, QDoubleSpinBox] = {}
         for field, label, lo, hi, step, decimals in NUMBERS:
             box = CalcDoubleSpinBox(self)
@@ -176,6 +208,59 @@ class PaintControls(QWidget):
         overlay = self.overlay()
         if overlay is not None:
             overlay.view.update()
+
+    def _choose_brush(self, key: str) -> None:
+        """Take the brush and the settings it starts from."""
+        self._set("brush", key)
+        self._show_brush_settings(BRUSHES.get(key))
+
+    def _show_brush_settings(self, start: dict[str, float] | None) -> None:
+        for field, value in (start or {}).items():
+            self.numbers[field].setValue(value)
+
+    def _ask_brush_file(self) -> None:
+        path, _ = QFileDialog.getOpenFileName(self, tr("Load Brush File…"), "", "MyPaint (*.myb)")
+        if path:
+            self.load_brush(path)
+
+    def load_brush(self, path: str) -> bool:
+        """Paint with the brush of a ``.myb`` file; False (and a message) when it cannot be read."""
+        try:
+            text, start = load_myb(path)
+        except (OSError, ValueError):
+            self.source.setText(tr("This file is not a brush that can be read."))
+            return False
+        name = os.path.splitext(os.path.basename(path))[0]
+        self._set("myb", text)
+        self._set("myb_name", name)
+        self.brush_kind.blockSignals(True)
+        at = self.brush_kind.findData("file")
+        if at < 0:
+            self.brush_kind.addItem(name, "file")
+            at = self.brush_kind.count() - 1
+        else:
+            self.brush_kind.setItemText(at, name)
+        self.brush_kind.setCurrentIndex(at)
+        self.brush_kind.blockSignals(False)
+        self._set("brush", "file")
+        self._show_brush_settings(start)
+        self.tool.setCurrentIndex(self.tool.findData("brush"))
+        return True
+
+    def _ask_color(self) -> None:
+        color = QColorDialog.getColor(QColor.fromRgbF(*self.settings.color), self, tr("Color"))
+        if color.isValid():
+            self.set_color(color)
+
+    def set_color(self, color: QColor) -> None:
+        self._set("color", (color.redF(), color.greenF(), color.blueF()))
+        self._show_color()
+
+    def _show_color(self) -> None:
+        color = QColor.fromRgbF(*self.settings.color)
+        text = QColor(Qt.GlobalColor.black if color.lightnessF() > 0.5 else Qt.GlobalColor.white)
+        self.color.setText(color.name())
+        self.color.setStyleSheet(f"background-color: {color.name()}; color: {text.name()}")
 
     def _arm(self, on: bool) -> None:
         overlay = self.overlay()

@@ -10,12 +10,17 @@
 #![deny(clippy::unwrap_used, clippy::expect_used, clippy::panic)]
 
 mod canvas;
+mod presets;
 
 use std::panic::{AssertUnwindSafe, catch_unwind};
 
 use hokusai_core::{BrushSetting, BrushState, SettingValue, StrokeError};
 
 pub use canvas::{Canvas, TILE_SIZE, Tile};
+pub use presets::{PRESETS, preset};
+
+/// Range of the dab radius a caller may set, canvas pixels.
+pub const RADIUS: (f32, f32) = (0.2, 1000.0);
 
 /// Largest `.myb` file read. The largest mypaint-brushes preset is about 26 KB.
 pub const MAX_PRESET_BYTES: usize = 64 * 1024;
@@ -46,6 +51,16 @@ pub enum BrushError {
 #[derive(Debug, Clone)]
 pub struct Brush(hokusai_core::Brush);
 
+/// What a preset says about the settings the caller may override.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct Defaults {
+    /// Dab diameter, canvas pixels.
+    pub size: f32,
+    pub hardness: f32,
+    /// Distance between dabs as a fraction of the size.
+    pub spacing: f32,
+}
+
 impl Brush {
     /// Read a MyPaint `.myb` (JSON) preset.
     pub fn from_myb(bytes: &[u8]) -> Result<Self, BrushError> {
@@ -60,6 +75,48 @@ impl Brush {
             .iter()
             .all(|s| fits(s.base_value) && s.inputs.iter().all(|m| m.points.len() <= MAX_CURVE_POINTS && m.points.iter().all(|&(x, y)| fits(x) && fits(y))));
         if ok { Ok(Self(brush)) } else { Err(BrushError::SettingRange) }
+    }
+
+    pub fn defaults(&self) -> Defaults {
+        let base = |s| self.0.get(s).base_value;
+        let radius = base(BrushSetting::Radius).exp().clamp(RADIUS.0, RADIUS.1);
+        let dabs = base(BrushSetting::DabsPerActualRadius).max(0.05);
+        Defaults { size: 2.0 * radius, hardness: base(BrushSetting::Hardness).clamp(0.0, 1.0), spacing: (0.5 / dabs).clamp(0.01, 10.0) }
+    }
+
+    /// Dab radius in canvas pixels. The preset's own input curves stay.
+    pub fn set_radius(&mut self, radius: f32) {
+        let radius = if radius.is_finite() { radius.clamp(RADIUS.0, RADIUS.1) } else { RADIUS.0 };
+        self.set_base(BrushSetting::Radius, radius.ln());
+    }
+
+    pub fn set_hardness(&mut self, hardness: f32) {
+        if hardness.is_finite() {
+            self.set_base(BrushSetting::Hardness, hardness.clamp(0.0, 1.0));
+        }
+    }
+
+    /// Distance between dabs as a fraction of the diameter.
+    pub fn set_spacing(&mut self, spacing: f32) {
+        if spacing.is_finite() {
+            self.set_base(BrushSetting::DabsPerActualRadius, 0.5 / spacing.clamp(0.01, 10.0));
+            self.set_base(BrushSetting::DabsPerBasicRadius, 0.0);
+        }
+    }
+
+    /// The preset's dab opacity.
+    pub fn opacity(&self) -> f32 {
+        self.0.get(BrushSetting::Opaque).base_value
+    }
+
+    pub fn set_opacity(&mut self, opacity: f32) {
+        if opacity.is_finite() {
+            self.set_base(BrushSetting::Opaque, opacity.clamp(0.0, 2.0));
+        }
+    }
+
+    fn set_base(&mut self, setting: BrushSetting, v: f32) {
+        self.0.get_mut(setting).base_value = v;
     }
 
     /// Paint colour as hue, saturation and value, each `0.0..=1.0`.
@@ -98,6 +155,12 @@ pub struct Stroke {
 impl Stroke {
     pub fn new(brush: Brush, width: u32, height: u32) -> Result<Self, BrushError> {
         Ok(Self { brush, state: BrushState::default(), canvas: Canvas::new(width, height)?, failed: false })
+    }
+
+    /// Change the dab radius and opacity from here on.
+    pub fn set_dab(&mut self, radius: f32, opacity: f32) {
+        self.brush.set_radius(radius);
+        self.brush.set_opacity(opacity);
     }
 
     /// Paint up to `p`. After an error the stroke is unusable.

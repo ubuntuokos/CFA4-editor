@@ -7685,3 +7685,8 @@ skills.install	Removed the skill {name} from {target}.	스킬 {name}을(를) {ta
 	Lock this curve against dragging	이 곡선을 끌지 못하게 잠금
 	Hide this curve	이 곡선 숨기기
 	Show the other open curves here	열린 다른 곡선을 여기에 표시
+	Brush	브러시
+	Pencil	연필
+	Soft wet brush	부드러운 수채 브러시
+	Load Brush File…	브러시 파일 불러오기…
+	This file is not a brush that can be read.	이 파일은 읽을 수 있는 브러시가 아닙니다.

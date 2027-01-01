@@ -7693,3 +7693,8 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} borttagen fr
 	Lock this curve against dragging	Lås kurvan mot dragning
 	Hide this curve	Dölj denna kurva
 	Show the other open curves here	Visa de andra öppna kurvorna här
+	Brush	Pensel
+	Pencil	Blyertspenna
+	Soft wet brush	Mjuk våt pensel
+	Load Brush File…	Läs in penselfil…
+	This file is not a brush that can be read.	Den här filen är inte en läsbar pensel.

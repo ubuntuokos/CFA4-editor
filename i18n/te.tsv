@@ -7637,3 +7637,8 @@ skills.install	Removed the skill {name} from {target}.	స్కిల్ {name}
 	Lock this curve against dragging	లాగకుండా ఈ వక్రరేఖను లాక్ చేయి
 	Hide this curve	ఈ వక్రరేఖను దాచు
 	Show the other open curves here	తెరిచిన ఇతర వక్రరేఖలను ఇక్కడ చూపు
+	Brush	బ్రష్
+	Pencil	పెన్సిల్
+	Soft wet brush	మృదువైన తడి బ్రష్
+	Load Brush File…	బ్రష్ ఫైల్ లోడ్ చేయి…
+	This file is not a brush that can be read.	ఈ ఫైల్ చదవగలిగే బ్రష్ కాదు.

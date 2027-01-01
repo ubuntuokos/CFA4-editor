@@ -103,7 +103,7 @@ pub type Migration = fn(Value) -> Result<Value, String>;
 pub const MIGRATIONS: &[Migration] = &[
     v1_to_v2, v2_to_v3, v3_to_v4, v4_to_v5, v5_to_v6, v6_to_v7, v7_to_v8, v8_to_v9, v9_to_v10, v10_to_v11, v11_to_v12, v12_to_v13, v13_to_v14, v14_to_v15,
     v15_to_v16, v16_to_v17, v17_to_v18, v18_to_v19, v19_to_v20, v20_to_v21, v21_to_v22, v22_to_v23, v23_to_v24, v24_to_v25, v25_to_v26, v26_to_v27, v27_to_v28,
-    v28_to_v29, v29_to_v30, v30_to_v31, v31_to_v32, v32_to_v33, v33_to_v34,
+    v28_to_v29, v29_to_v30, v30_to_v31, v31_to_v32, v32_to_v33, v33_to_v34, v34_to_v35,
 ];
 
 /// The schema version this build writes (and the newest it reads).
@@ -572,6 +572,13 @@ fn v33_to_v34(doc: Value) -> Result<Value, String> {
     Ok(doc)
 }
 
+/// v34 → v35: raster brush strokes of the Paint effect (CFA4-IMAGE-INTELLIGENCE-001 K2.3).
+/// Nothing to convert: older files have none. The number goes up so that an older build refuses
+/// the file instead of dropping them.
+fn v34_to_v35(doc: Value) -> Result<Value, String> {
+    Ok(doc)
+}
+
 fn v21_to_v22(mut doc: Value) -> Result<Value, String> {
     let Some(project) = doc.get_mut("project").and_then(Value::as_object_mut) else {
         return Ok(doc);
@@ -646,7 +653,7 @@ mod tests {
 
     #[test]
     fn schema_version_matches_table() {
-        assert_eq!(SCHEMA_VERSION, 34);
+        assert_eq!(SCHEMA_VERSION, 35);
     }
 
     /// AC-23: a v20 file with caption tracks opens in v21 with every cue's content unchanged and

@@ -118,6 +118,13 @@ bottom) or radial copies of every stroke around the chosen centre; a clone copy 
 stroke shows, mirrored or turned. Where copies overlap, a brush that is not fully opaque builds up. These are stored with
 each stroke (project schema 33).
 
+The **Brush** tool paints a colour with a raster brush: **Pen**, **Pencil**, **Airbrush** or **Soft
+wet brush**, or a MyPaint `.myb` file (**Load Brush File…**, at most 64 KiB). Choosing a brush sets
+its size, hardness and spacing, which can then be changed; flow scales the brush's own dab opacity
+and opacity is the ceiling of the stroke. The brush's `.myb` text is stored in the project, so the
+file is not needed again (project schema 35). Brush strokes do not mix with the picture under them
+(a brush with smudge settings smears only its own stroke). The **Erase** tool is their eraser.
+
 
 ## Keyframe graphs and curves
 

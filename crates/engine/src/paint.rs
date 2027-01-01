@@ -8,8 +8,8 @@
 use std::sync::Arc;
 
 use cfa4_project::paint::{
-    CLONE_SCALE, CloneSource, CloneTime, MAX_COORD, MAX_DIAMETER, MAX_POINTS_PER_STROKE, MAX_STROKES, MAX_TAPER, PAINT_VERSION, PRESSURE_CURVE, PaintBrush,
-    PaintData, PaintPoint, PaintRange, PaintStroke, PaintTool, RADIAL_COPIES, Symmetry, SymmetryMode,
+    CLONE_SCALE, CloneSource, CloneTime, MAX_COORD, MAX_DIAMETER, MAX_POINTS_PER_STROKE, MAX_PRESETS, MAX_STROKES, MAX_TAPER, PAINT_VERSION, PRESSURE_CURVE,
+    PaintBrush, PaintData, PaintPoint, PaintRange, PaintStroke, PaintTool, RADIAL_COPIES, Raster, Symmetry, SymmetryMode,
 };
 use cfa4_project::{ClipId, EffectInstance, TrackItem, TrackKind};
 use cfa4_time::Tick;
@@ -31,14 +31,14 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
         spec(
             "paint.addStroke",
             "Add Paint Stroke",
-            r#"{"clip":id?,"effect":index|"paint"?,"tool":"clone"|"erase"?,"points":[[x,y,pressure?,ticks?]],"source":[x,y] (clone),"anchor":[x,y]?,"size":px?,"hardness":0..1?,"opacity":0..1?,"flow":0..1?,"spacing":0.01..10?,"pressureSize":bool?,"pressureOpacity":bool?,"pressureCurve":0.1..10?,"smoothing":0..1?,"taperIn":px?,"taperOut":px?,"symmetry":"none"|"horizontal"|"vertical"|"radial"?,"center":[x,y] (symmetry),"copies":2..32 (radial)?,"scale":n?,"rotation":deg?,"mirror":bool?,"frameOffset":n?,"sourceTime":ticks?,"includeStrokes":bool?,"range":"clip"|"frame"|{"start":ticks,"end":ticks}?}"#,
+            r#"{"clip":id?,"effect":index|"paint"?,"tool":"clone"|"erase"|"brush"?,"brush":"pen"|"pencil"|"airbrush"|"wet"?,"myb":string?,"color":[r,g,b]? (brush),"points":[[x,y,pressure?,ticks?]],"source":[x,y] (clone),"anchor":[x,y]?,"size":px?,"hardness":0..1?,"opacity":0..1?,"flow":0..1?,"spacing":0.01..10?,"pressureSize":bool?,"pressureOpacity":bool?,"pressureCurve":0.1..10?,"smoothing":0..1?,"taperIn":px?,"taperOut":px?,"symmetry":"none"|"horizontal"|"vertical"|"radial"?,"center":[x,y] (symmetry),"copies":2..32 (radial)?,"scale":n?,"rotation":deg?,"mirror":bool?,"frameOffset":n?,"sourceTime":ticks?,"includeStrokes":bool?,"range":"clip"|"frame"|{"start":ticks,"end":ticks}?}"#,
             add,
         ),
         spec("paint.removeStroke", "Remove Paint Stroke", r#"{"clip":id?,"effect":index|"paint"?,"id":n}"#, remove),
         spec(
             "paint.setStroke",
             "Change Paint Stroke",
-            r#"{"clip":id?,"effect":index|"paint"?,"id":n,"enabled":bool?,"size":px?,"hardness":0..1?,"opacity":0..1?,"flow":0..1?,"spacing":0.01..10?,"pressureSize":bool?,"pressureOpacity":bool?,"pressureCurve":0.1..10?,"smoothing":0..1?,"taperIn":px?,"taperOut":px?,"symmetry":"none"|"horizontal"|"vertical"|"radial"?,"center":[x,y] (symmetry),"copies":2..32 (radial)?,"range":"clip"|"frame"|{"start":ticks,"end":ticks}?}"#,
+            r#"{"clip":id?,"effect":index|"paint"?,"id":n,"enabled":bool?,"color":[r,g,b]? (brush),"size":px?,"hardness":0..1?,"opacity":0..1?,"flow":0..1?,"spacing":0.01..10?,"pressureSize":bool?,"pressureOpacity":bool?,"pressureCurve":0.1..10?,"smoothing":0..1?,"taperIn":px?,"taperOut":px?,"symmetry":"none"|"horizontal"|"vertical"|"radial"?,"center":[x,y] (symmetry),"copies":2..32 (radial)?,"range":"clip"|"frame"|{"start":ticks,"end":ticks}?}"#,
             set,
         ),
         spec("paint.clear", "Clear Paint Strokes", r#"{"clip":id?,"effect":index|"paint"?}"#, clear),
@@ -228,6 +228,35 @@ fn points_of(p: &Value, cmd: &str) -> Result<Vec<PaintPoint>> {
     a.iter().enumerate().map(|(i, v)| point(v).ok_or_else(|| bad(cmd, format!("bad point {i}: [x, y, pressure?, ticks?]")))).collect()
 }
 
+fn color_of(p: &Value, or: [f32; 3], cmd: &str) -> Result<[f32; 3]> {
+    let Some(v) = p.get("color") else { return Ok(or) };
+    let part = |v: &Value| v.as_f64().filter(|v| (0.0..=1.0).contains(v)).map(|v| v as f32);
+    v.as_array()
+        .filter(|a| a.len() == 3)
+        .and_then(|a| Some([part(a.first()?)?, part(a.get(1)?)?, part(a.get(2)?)?]))
+        .ok_or_else(|| bad(cmd, "`color` must be [r, g, b], each in 0..=1"))
+}
+
+/// The preset text of a brush stroke, checked, and the settings it starts from: a built-in brush
+/// by name (`brush`, default the pen) or the contents of a `.myb` file (`myb`).
+fn preset_of(p: &Value, cmd: &str) -> Result<(String, PaintBrush)> {
+    let text = match (p.get("brush"), p.get("myb")) {
+        (Some(_), Some(_)) => return Err(bad(cmd, "give `brush` or `myb`, not both")),
+        (_, Some(v)) => v.as_str().ok_or_else(|| bad(cmd, "`myb` must be the text of a .myb file"))?,
+        (v, None) => {
+            let id = match v {
+                None => "pen",
+                Some(v) => v.as_str().unwrap_or_default(),
+            };
+            cfa4_brush::preset(id).ok_or_else(|| bad(cmd, "`brush` must be \"pen\", \"pencil\", \"airbrush\" or \"wet\""))?
+        }
+    };
+    let preset = cfa4_brush::Brush::from_myb(text.as_bytes()).map_err(|e| bad(cmd, e.to_string()))?;
+    let d = preset.defaults();
+    let brush = PaintBrush { size: d.size.min(MAX_DIAMETER), hardness: d.hardness, spacing: d.spacing, ..PaintBrush::default() };
+    Ok((text.to_owned(), brush))
+}
+
 fn range_of(p: &Value, now: PaintRange, or: Option<PaintRange>, cmd: &str) -> Result<Option<PaintRange>> {
     match p.get("range") {
         None => Ok(or),
@@ -275,15 +304,23 @@ fn add(s: &mut Session, p: &Value) -> Result<Value> {
     let tool = match p.get("tool").map(|_| str_p(p, "tool")) {
         None | Some(Some("clone")) => PaintTool::Clone,
         Some(Some("erase")) => PaintTool::Erase,
-        _ => return Err(bad(CMD, "`tool` must be \"clone\" or \"erase\"")),
+        Some(Some("brush")) => PaintTool::Brush,
+        _ => return Err(bad(CMD, "`tool` must be \"clone\", \"erase\" or \"brush\"")),
     };
     let points = points_of(p, CMD)?;
     let first = *points.first().ok_or_else(|| bad(CMD, "`points` is empty"))?;
     let clone = match tool {
         PaintTool::Clone => Some(clone_of(p, first, CMD)?),
-        PaintTool::Erase => None,
+        PaintTool::Erase | PaintTool::Brush => None,
     };
-    let brush = brush_of(p, PaintBrush::default(), CMD)?;
+    let (preset, start) = match tool {
+        PaintTool::Brush => {
+            let (text, start) = preset_of(p, CMD)?;
+            (Some((text, color_of(p, [0.0; 3], CMD)?)), start)
+        }
+        _ => (None, PaintBrush::default()),
+    };
+    let brush = brush_of(p, start, CMD)?;
     let symmetry = symmetry_of(p, None, CMD)?;
     let (index, id) = edit_clip(s, p, CMD, "Add Paint Stroke", |it, now| {
         let range = range_of(p, now, None, CMD)?;
@@ -296,13 +333,28 @@ fn add(s: &mut Session, p: &Value) -> Result<Value> {
             }
         };
         let e = it.effects.get_mut(index).ok_or_else(|| bad(CMD, "no such effect"))?;
-        let data = Arc::make_mut(e.paint.get_or_insert_with(|| Arc::new(PaintData { version: PAINT_VERSION, next_id: 1, strokes: Vec::new() })));
+        let data =
+            Arc::make_mut(e.paint.get_or_insert_with(|| Arc::new(PaintData { version: PAINT_VERSION, next_id: 1, presets: Vec::new(), strokes: Vec::new() })));
         if data.strokes.len() >= MAX_STROKES {
             return Err(bad(CMD, format!("a Paint effect has at most {MAX_STROKES} strokes")));
         }
+        let raster = match preset {
+            None => None,
+            Some((text, color)) => {
+                let i = match data.presets.iter().position(|t| **t == text) {
+                    Some(i) => i,
+                    None if data.presets.len() < MAX_PRESETS => {
+                        data.presets.push(Arc::new(text));
+                        data.presets.len() - 1
+                    }
+                    None => return Err(bad(CMD, format!("a Paint effect has at most {MAX_PRESETS} different brushes"))),
+                };
+                Some(Raster { preset: u32::try_from(i).map_err(|_| bad(CMD, "too many brushes"))?, color })
+            }
+        };
         let id = data.next_id.max(1);
         data.next_id = id.saturating_add(1);
-        data.strokes.push(Arc::new(PaintStroke { id, tool, brush, points, range, clone, enabled: true, symmetry }));
+        data.strokes.push(Arc::new(PaintStroke { id, tool, brush, points, range, clone, enabled: true, symmetry, raster }));
         Ok((index, id))
     })?;
     Ok(json!({"effect": index, "id": id}))
@@ -331,7 +383,13 @@ fn set(s: &mut Session, p: &Value) -> Result<Value> {
         let range = range_of(p, now, stroke.range, CMD)?;
         let enabled = flag(p, "enabled", stroke.enabled, CMD)?;
         let symmetry = symmetry_of(p, stroke.symmetry, CMD)?;
+        let raster = match (stroke.raster, p.get("color")) {
+            (None, Some(_)) => return Err(bad(CMD, "`color` is for brush strokes")),
+            (Some(r), _) => Some(Raster { color: color_of(p, r.color, CMD)?, ..r }),
+            (None, None) => None,
+        };
         let stroke = Arc::make_mut(stroke);
+        stroke.raster = raster;
         (stroke.brush, stroke.range, stroke.enabled, stroke.symmetry) = (brush, range, enabled, symmetry);
         Ok(json!({"id": stroke.id}))
     })
@@ -342,6 +400,7 @@ fn clear(s: &mut Session, p: &Value) -> Result<Value> {
     edit_strokes(s, p, CMD, "Clear Paint Strokes", |data, _| {
         let n = data.strokes.len();
         data.strokes.clear();
+        data.presets.clear();
         Ok(json!({"removed": n}))
     })
 }
@@ -356,7 +415,7 @@ fn list(s: &mut Session, p: &Value) -> Result<Value> {
     let strokes: Vec<Value> = data
         .into_iter()
         .flat_map(|d| &d.strokes)
-        .map(|s| json!({"id": s.id, "tool": s.tool, "enabled": s.enabled, "points": s.points.len(), "brush": s.brush, "range": s.range, "clone": s.clone, "symmetry": s.symmetry}))
+        .map(|s| json!({"id": s.id, "tool": s.tool, "enabled": s.enabled, "points": s.points.len(), "brush": s.brush, "range": s.range, "clone": s.clone, "symmetry": s.symmetry, "color": s.raster.map(|r| r.color)}))
         .collect();
     Ok(json!({"clip": clip.0, "effect": index, "strokes": strokes}))
 }

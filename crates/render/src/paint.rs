@@ -1,4 +1,5 @@
-//! The Paint effect (CFA4-IMAGE-INTELLIGENCE-001 K2): clone and erase strokes, drawn on the CPU.
+//! The Paint effect (CFA4-IMAGE-INTELLIGENCE-001 K2): clone, erase and brush strokes, drawn on the
+//! CPU. Brush strokes are in [`raster`].
 //! The reference for preview and export alike.
 //!
 //! The dabs of a stroke accumulate (`flow`) into one coverage map whose ceiling is the stroke's
@@ -17,6 +18,8 @@ use rayon::prelude::*;
 
 use crate::Image;
 use crate::effects::FxCtx;
+
+mod raster;
 
 /// Dab pixels one effect may visit in one frame (about 500 full 4K frames).
 const WORK_LIMIT: u64 = 1 << 32;
@@ -42,6 +45,17 @@ pub fn apply(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
             continue;
         }
         let path = path(s, scale);
+        if s.tool == PaintTool::Brush {
+            let copies = copies(s.symmetry, scale);
+            for (n, copy) in copies.iter().enumerate() {
+                let Some(patch) = raster::patch(data, s, &path, copy, n, scale, img.w, img.h, &mut work) else { continue };
+                if input.is_none() {
+                    input = Some(img.clone());
+                }
+                patch.composite(img);
+            }
+            continue;
+        }
         // a later copy of a symmetric stroke must not read the earlier copies
         let copies = copies(s.symmetry, scale);
         let before = (copies.len() > 1 && s.clone.is_some_and(|c| c.include_strokes)).then(|| img.clone());
@@ -79,7 +93,7 @@ pub fn apply(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
                         paste(img, &cov, &patch);
                     }
                 }
-                (PaintTool::Clone, None) => {}
+                (PaintTool::Clone, None) | (PaintTool::Brush, _) => {}
             }
         }
     }
@@ -429,3 +443,7 @@ fn blend(img: &mut Image, cov: &Coverage, src: impl Fn(usize, usize) -> Option<[
 #[cfg(test)]
 #[path = "paint_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "paint_raster_tests.rs"]
+mod raster_tests;

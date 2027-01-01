@@ -7700,3 +7700,8 @@ skills.install	Removed the skill {name} from {target}.	スキル {name} を {tar
 	Lock this curve against dragging	このカーブをドラッグできないようにロック
 	Hide this curve	このカーブを隠す
 	Show the other open curves here	開いている他のカーブをここに表示
+	Brush	ブラシ
+	Pencil	鉛筆
+	Soft wet brush	ソフトな水彩ブラシ
+	Load Brush File…	ブラシファイルを読み込む…
+	This file is not a brush that can be read.	このファイルは読み込めるブラシではありません。

@@ -7693,3 +7693,8 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} eemaldati as
 	Lock this curve against dragging	Lukusta see kõver lohistamise vastu
 	Hide this curve	Peida see kõver
 	Show the other open curves here	Näita siin teisi avatud kõveraid
+	Brush	Pintsel
+	Pencil	Pliiats
+	Soft wet brush	Pehme märg pintsel
+	Load Brush File…	Laadi pintslifail…
+	This file is not a brush that can be read.	See fail ei ole loetav pintsel.
