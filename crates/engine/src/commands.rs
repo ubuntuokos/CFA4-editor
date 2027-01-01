@@ -1995,6 +1995,8 @@ fn build() -> Vec<CommandSpec> {
                 .collect();
             supplementary.sort_by_key(|(place, _)| *place);
             list.extend(supplementary.into_iter().map(|(_, v)| v));
+            // what the Adapter Registry says about each (CFA4-ADAPTER-REGISTRY-001 §5.1)
+            crate::media_route::annotate(&mut list);
             let route = cfa4_route::report::snapshot().chains.into_iter().find(|c| c.task.as_str() == crate::media_route::FALLBACK_TASK);
             Ok(json!({"backends": list, "route": route, "importable": cfa4_media::importable_extensions()}))
         }),
