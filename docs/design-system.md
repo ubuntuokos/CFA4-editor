@@ -68,12 +68,24 @@ the setting existed; tests compare the style sheets of the parity themes at 13 p
 Two sizes are deliberately not tied to the interface size because they are the user's own stored settings: the media
 browser's thumbnail size and the Project panel's grid thumbnail size.
 
+### Content colours are theme-independent (DS7(b), D-DS11)
+
+The warning, error and label colours (`design/content.py`, `design/content_panels.py`) are named constants that do not
+change with the theme; only the surface colours of `Tokens` do. Each warning and error colour is held to 3:1 on the
+`panel_bg` of the four themes by `test_design_content_contrast.py`. The known weak pairs (Premiere-parity values, D-DS2,
+D-DS3) are listed there by name: Dark has `QC_FAIL` and `EXPORT_ERROR_RED`; Light has `MARK_WARN`, `SWITCH_WARN`,
+`OFFLINE_RED`, `KEY_WARN`, `EVENT_WARNING`, `QC_WARN` and the salmon/soft-red error labels (`ERROR_SALMON`,
+`ERROR_SOFT_RED`, `ERROR_RED_CLIP`, `ERROR_RED_PROFILE`, `ERROR_TEMPLATE`) and the two amber warnings. A new weak pair
+fails the test; the lists only shrink. A warning is never shown by its colour alone: an icon or text goes with it. In
+the CFA4 theme the bronze accent and the amber warnings are close in hue and lightness, so this matters most there.
+
 ## 6. Tests and gates
 
 | What | Where |
 |---|---|
 | Tokens exist, are primitives, parity themes unchanged | `python/tests/test_design_tokens.py` |
 | Contrast, accessible layer, labels in `es`/`hu` | `python/tests/test_design_contrast.py` |
+| Contrast of the content (warning, error) colours | `python/tests/test_design_content_contrast.py` |
 | Interface-size multiplier and range | `python/tests/test_design_scale.py` |
 | Migrated panels have no literal colours | `python/tests/test_design_ds3e.py`, `test_design_ds3f.py` |
 | Guard script and its own tests | `scripts/ci/check_design_tokens.py`, `scripts/ci/test_check_design_tokens.py` |
@@ -84,5 +96,5 @@ Run them from the project environment: `.venv/bin/python -m pytest -q python/tes
 
 ## 7. Packaging
 
-The tar/`.deb` package and the Flatpak copy `python/cfa4_qt` as a whole, so `design/` ships without a file list. The
+The tar and `.deb` packages copy `python/cfa4_qt` as a whole, so `design/` ships without a file list. The
 Linux x86_64 packages are the only target (R5.1).
