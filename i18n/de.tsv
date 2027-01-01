@@ -7714,4 +7714,6 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} aus {target}
 	Show the other open curves here	Die anderen offenen Kurven hier zeigen
 	Link offset (µs)	Link-Offset (µs)
 	The file could not be read.	Die Datei konnte nicht gelesen werden.
+	DVD regions	DVD-Regionen
+	Tick the regions the disc may play in; all ticked plays everywhere	Haken Sie die Regionen an, in denen die Disc abgespielt werden darf; alle angehakt heißt überall
 	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	Jedes Bild jeder unverschlüsselten Bild-Track-Datei lässt sich vollständig dekodieren, in der Größe des Bilddeskriptors und mit drei 12-Bit-Komponenten (Abspielprüfung, ISDCF-12)

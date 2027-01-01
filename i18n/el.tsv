@@ -7695,4 +7695,6 @@ skills.install	Removed the skill {name} from {target}.	Το skill {name} αφα�
 	Show the other open curves here	Εμφάνιση των άλλων ανοιχτών καμπυλών εδώ
 	Link offset (µs)	Μετατόπιση συνδέσμου (µs)
 	The file could not be read.	Δεν ήταν δυνατή η ανάγνωση του αρχείου.
+	DVD regions	Περιοχές DVD
+	Tick the regions the disc may play in; all ticked plays everywhere	Επιλέξτε τις περιοχές όπου επιτρέπεται η αναπαραγωγή του δίσκου· όλες επιλεγμένες σημαίνει παντού
 	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	Κάθε καρέ κάθε μη κρυπτογραφημένου αρχείου εικόνας αποκωδικοποιείται πλήρως, στο μέγεθος του περιγραφέα εικόνας και με τρεις συνιστώσες 12 bit (έλεγχος αναπαραγωγής, ISDCF-12)

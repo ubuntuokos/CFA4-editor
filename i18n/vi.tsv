@@ -7693,4 +7693,6 @@ skills.install	Removed the skill {name} from {target}.	Đã gỡ skill {name} kh
 	Show the other open curves here	Hiện các đường cong đang mở khác tại đây
 	Link offset (µs)	Độ lệch liên kết (µs)
 	The file could not be read.	Không thể đọc tệp.
+	DVD regions	Vùng DVD
+	Tick the regions the disc may play in; all ticked plays everywhere	Đánh dấu các vùng mà đĩa được phép phát; đánh dấu tất cả nghĩa là phát ở mọi nơi
 	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	Mọi khung hình của mọi tệp hình ảnh không mã hóa đều giải mã được trọn vẹn, theo kích thước bộ mô tả hình ảnh và ba thành phần 12 bit (kiểm tra phát lại, ISDCF-12)

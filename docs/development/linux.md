@@ -9,8 +9,7 @@ Historical sources and target-specific transitive entries in Cargo.lock may rema
 
 - **Rust 1.97 / Cargo:** existing inherited media engine, codec implementations, project model, rendering, export and `cfa4-cli`.
 - **Python 3.12+:** developer tooling and orchestration. Project CI exercises Python 3.13, and Python 3.14 in a non-blocking job (`python-3-14`, owner decision 2026-11-14); newer Linux distributions can use a supported version.
-- **Qt 6 / PySide6:** the CFA4 editor GUI (`cfa4-qt`, `python/cfa4_qt/`), driving the Rust engine through `cfa4-cli serve` ([docs/qt-gui.md](../qt-gui.md)). All new UI work goes here. What it already does compared with egui: [docs/qt-parity.md](../qt-parity.md).
-- **Existing egui desktop app:** still the complete editor, **frozen** (bug and security fixes only). It is deleted only when the Qt 6 GUI does point by point everything it does and the owner approves.
+- **Qt 6 / PySide6:** the CFA4 editor GUI (`cfa4-qt`, `python/cfa4_qt/`), driving the Rust engine through `cfa4-cli serve` ([docs/qt-gui.md](../qt-gui.md)). All UI work goes here; the point-by-point comparison with the removed egui editor is archived in [docs/qt-parity.md](../qt-parity.md).
 - **FFmpeg (≥ `CFA4_FFMPEG_MIN_VERSION` (`packaging/ffmpeg-version.env`)):** a supplementary media backend next to the own Rust engine, chosen by the automatic task router (`cfa4-ffmpeg` crate, `crates/ffmpeg`, GPL-3 build, [ADR 0005](../adr/ADR-0005-media-backends.md)). CFA4's own build (`scripts/dev/build-ffmpeg.sh`, or prebuilt by `scripts/dev/fetch-ffmpeg.sh`) needs `glslc` (Vulkan shaders) and `git` (the pinned AMD AMF SDK headers) besides the `-dev` packages listed in [`crates/ffmpeg/README.md`](../../crates/ffmpeg/README.md). The pinned FFmpeg/ffprobe CLI (version in `packaging/ffmpeg-version.env`; `scripts/ci/install-ffmpeg.sh`) remains a separate test oracle.
 - **Python-to-Rust integration:** `cfa4-cli` subprocess, JSON command interfaces or documented local control protocol. Do not silently replace the engine with Python implementations.
 
@@ -177,12 +176,12 @@ distribution/licence compliance review. The .deb and the tarball use Ubuntu's
 `python3-pyside6.*`. CFA4 is distributed only as a `.deb` and a `.tar.gz`; the AppImage and the Flatpak
 are no longer built or distributed (owner decision 2026-12-29).
 
-No package carries or starts the egui editor (owner decisions 2026-11-12 and 2026-11-14,
+No package carries or starts an egui application (owner decisions 2026-11-12 and 2026-11-14,
 [`docs/plans/CFA4-QT6-FINISH-001.md`](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/CFA4-QT6-FINISH-001.md) Q4.3).
-The application-menu entry of the .deb and the tar.gz starts `cfa4-qt` (owner decision 2026-11-12): files opened with it are handled as egui handles them
+The application-menu entry of the .deb and the tar.gz starts `cfa4-qt` (owner decision 2026-11-12): files opened with it are handled by the Qt GUI
 (the first `.fcproj` opens, every other file is imported, credits files open in the Credits workspace). The
 `cfa4` command is a copy of the Qt GUI's launcher in every package; only the engine (`cfa4-cli`) is
-compiled. In a checkout the egui editor still runs with `cargo run -p cfa4` until its removal (Q5).
+compiled. In a checkout `cfa4-qt` starts the editor; the egui editor was removed on 2026-12-24 (Q5).
 Read https://www.qt.io/development/open-source-lgpl-obligations .
 
 **Branding:** the inherited upstream brand marks, screenshots, application icons and names have
@@ -211,7 +210,7 @@ Latest measurement (2026-11-08, GitHub-hosted Ubuntu 26.04.1 runner, valid F9 ev
 ## Remaining tasks (intentionally not claimed as implemented)
 
 1. ~~Integrate Rust engine commands with a Qt controller~~ (done: `cfa4-cli serve`, [docs/qt-gui.md](../qt-gui.md)).
-2. Port the actual NLE GUI from egui to Qt6 in incremental, tested modules (in progress: [docs/qt-parity.md](../qt-parity.md)).
+2. ~~Port the actual NLE GUI from egui to Qt6 in incremental, tested modules~~ (done: the Qt 6 GUI is the editor; egui was removed on 2026-12-24; archive: [docs/qt-parity.md](../qt-parity.md)).
 3. ~~Linux-only package identifiers and icon/brand assets~~ (done: `io.github.ubuntuokos.cfa4`, `assets/cfa4`);
    the packaging pipeline exists (`packaging/linux`, `cfa4-release-candidate.yml`), publication is still on hold (see above).
 4. Run full real-hardware import/edit/export checks on Ubuntu target systems.

@@ -7416,6 +7416,7 @@
 	H.266/VVC decoding (VVdeC)	H.266/VVC 解码 (VVdeC)
 	H.266/VVC decoding (separate process)	H.266/VVC 解码 (独立进程)
 	The installed restricted codecs package ({extras}) does not match CFA4 ({base}). Update both together: {command}	已安装的受限编解码器包 ({extras}) 与 CFA4 ({base}) 不匹配。请同时更新两者: {command}
+	Sliced Render	分段渲染
 	Narration script	旁白稿
 	Plan delivery	规划朗读
 	Phrase	短语
@@ -7691,4 +7692,6 @@ skills.install	Removed the skill {name} from {target}.	已从 {target} 删除技
 	Show the other open curves here	在此显示其他已打开的曲线
 	Link offset (µs)	链路偏移 (µs)
 	The file could not be read.	无法读取该文件。
+	DVD regions	DVD区域
+	Tick the regions the disc may play in; all ticked plays everywhere	勾选光盘可以播放的区域；全部勾选表示任何地区都可播放
 	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	每个未加密图像文件的每一帧都能完整解码,尺寸与图像描述符一致,且为三个12位分量(放映检查,ISDCF-12)

@@ -10253,6 +10253,11 @@
   },
   {
    "from": "cfa4-cli/main.rs",
+   "item": "render_sliced",
+   "to": "cfa4-engine"
+  },
+  {
+   "from": "cfa4-cli/main.rs",
    "item": "security",
    "to": "cfa4-engine"
   },
@@ -15240,6 +15245,26 @@
    "from": "cfa4-engine/render_job.rs",
    "item": "Report",
    "to": "cfa4-export"
+  },
+  {
+   "from": "cfa4-engine/render_sliced.rs",
+   "item": "ExportSettings",
+   "to": "cfa4-export"
+  },
+  {
+   "from": "cfa4-engine/render_sliced.rs",
+   "item": "export_range",
+   "to": "cfa4-export"
+  },
+  {
+   "from": "cfa4-engine/render_sliced.rs",
+   "item": "FrameRate",
+   "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-engine/render_sliced.rs",
+   "item": "Tick",
+   "to": "cfa4-time"
   },
   {
    "from": "cfa4-engine/route_cmd.rs",
