@@ -15,11 +15,26 @@ name: CFA4 package build (.deb, tar.gz) on a hosted Ubuntu 26.04 runner (no publ
 #   - the pinned DCP-o-matic 2.18.51 the .deb carries, built from its pinned commits by
 #     scripts/dev/build-dcpomatic.sh (cached; the cache is shared with dcpomatic.yml).
 #
-# RELEASE HOLD: no package leaves the runner. The job publishes only the SHA256SUMS and the F5
-# staged runtime report in the job summary; nothing is uploaded, released or signed.
+# RELEASE HOLD: run by itself (dispatch or pull request), no package leaves the runner. The job
+# publishes only the SHA256SUMS and the F5 staged runtime report in the job summary; nothing is
+# uploaded, released or signed.
+#
+# cfa4-release.yml (plan CFA4-TERJESZTES-001 D8) calls it with `upload-packages: true`: then the
+# packages, their SHA256SUMS.txt and the DCP-o-matic source become artifacts of that run. The build
+# gets no secret either way.
 
 on:
   workflow_dispatch:
+  workflow_call:
+    inputs:
+      version:
+        description: 'Version for this run only (empty: the one in Cargo.toml)'
+        type: string
+        default: ''
+      upload-packages:
+        description: 'Keep the packages as artifacts of the run'
+        type: boolean
+        default: false
   # Changes to this workflow are proven by running it.
   pull_request:
     paths:
@@ -76,6 +91,11 @@ jobs:
           rustup show
           rustc --version
           cargo --version
+      - name: Version of this run
+        if: ${{ inputs.version != '' }}
+        env:
+          VERSION_INPUT: ${{ inputs.version }}
+        run: cargo xtask version set "$VERSION_INPUT"
       - name: Install CFA4 FFmpeg (prebuilt, SHA-256 pinned; GPL-3 base build)
         run: bash scripts/dev/fetch-ffmpeg.sh
       - name: Folder of the DCP-o-matic package build
@@ -120,10 +140,30 @@ jobs:
           python3 scripts/release/f5_staged_runtime.py \
             --dist dist/release \
             --report target/audit/f5-package-runtime.json
-      - name: Record evidence in the job summary (packages stay on the runner)
+      - name: SHA256SUMS.txt with the source commit (plan CFA4-TERJESZTES-001 D10)
+        if: ${{ inputs.upload-packages }}
+        run: |
+          # sha256sum -c skips the comment line
+          { echo "# Forrás: ${GITHUB_REPOSITORY}@${GITHUB_SHA}"; cat dist/release/SHA256SUMS; } \
+            > dist/release/SHA256SUMS.txt
+          (cd dist/release && sha256sum -c SHA256SUMS.txt)
+      - name: Keep the packages as a run artifact (only when called by cfa4-release.yml)
+        if: ${{ inputs.upload-packages }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: cfa4-release-packages
+          path: |
+            dist/release/*.deb
+            dist/release/*.tar.gz
+            dist/release/SHA256SUMS.txt
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 3
+      - name: Record evidence in the job summary
         if: always()
         env:
           AUDIT_OK: ${{ steps.build.outcome == 'success' }}
+          UPLOAD: ${{ inputs.upload-packages }}
         run: |
           {
             echo "## CFA4 package build (.deb, tar.gz)"
@@ -157,5 +197,9 @@ jobs:
             python3 -I scripts/release/l18_summary.py --dist dist/release \
               --audit-ok "$AUDIT_OK" --f5-report target/audit/f5-package-runtime.json || true
             echo
-            echo "RELEASE HOLD: no package was uploaded or published."
+            if [[ "$UPLOAD" == "true" ]]; then
+              echo "RELEASE HOLD: the packages are artifacts of this run; nothing was published."
+            else
+              echo "RELEASE HOLD: no package was uploaded or published."
+            fi
           } >> "$GITHUB_STEP_SUMMARY"

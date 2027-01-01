@@ -1,8 +1,14 @@
 # Releasing CFA4
 
-Every push to the `release` branch runs `.github/workflows/release.yml`. The workflow builds
-Linux packages for Ubuntu 26.04 (deb and tarball only; no AppImage, no Flatpak, no RPM), and creates or updates a **draft**
-GitHub Release named `CFA4 v<version>`. Nobody sees a draft until a maintainer publishes it.
+`.github/workflows/cfa4-release.yml` builds the Linux packages for Ubuntu 26.04 (deb and tarball
+only; no AppImage, no Flatpak, no RPM) from `main` and creates or updates a **draft** GitHub Release
+named `CFA4 v<version>` in
+[`ubuntuokos/CinemaFundArchitecture4`](https://github.com/ubuntuokos/CinemaFundArchitecture4/releases),
+where the packages are released. It runs only by hand. Nobody sees a draft until a maintainer
+publishes it.
+
+**Release hold (F9).** No release is published while the hold stands: the first real release needs
+the owner's separate approval (plan CFA4-TERJESZTES-001, K4).
 
 User-facing names say **CFA4**. Files, binaries and ids stay lowercase
 (`cfa4-<version>-<platform>-<arch>.<ext>`, `io.github.ubuntuokos.cfa4`).
@@ -19,26 +25,29 @@ User-facing names say **CFA4**. Files, binaries and ids stay lowercase
 
    Commit the change (`Cargo.toml` + `Cargo.lock`) through the normal review flow, as a
    `Release: CFA4 v0.3.0` commit whose message says what changed for users.
-2. **Merge `main` into `release`** (or fast-forward it) and push. The workflow starts by itself.
-3. **Wait for the draft.** When every job is done, the
-   Releases page has a draft `CFA4 v0.3.0`, targeting the pushed commit, with every artifact
-   and `SHA256SUMS.txt`. The notes are generated from the merged pull requests.
+2. **Run the workflow:** *Actions › CFA4 release › Run workflow*, branch `main`, `version`
+   `0.3.0` (no `v`). Any other branch is refused.
+3. **Approve the `publish` job** (the `release` environment) and wait for it. The
+   `CinemaFundArchitecture4` Releases page then has a draft `CFA4 v0.3.0` with every package,
+   `SHA256SUMS.txt` and the DCP-o-matic source; the editor gets the tag `v0.3.0` on the built commit.
 4. **Check it.** Download a package or two and read the job summaries. The pinned DCP-o-matic of the `.deb`
    is the one meant to ship: `packaging/linux/dcpomatic-version.sh` prints it (2.18.51), the installed
    `/usr/lib/cfa4/dcpomatic/dcpomatic2_cli --version` answers the same, and its source archive
-   `cfa4-<v>-dcpomatic-<dcp version>-source.tar.gz` lies next to the packages (GPL).
-5. **Publish** the draft in the GitHub UI. Publishing creates the `v0.3.0` tag. A version with a
-   pre-release suffix (`-rc.1`) is marked as a pre-release.
+   `cfa4-<v>-dcpomatic-<dcp version>-source.tar.gz` lies next to the packages (GPL). Add the FFmpeg
+   source named in `share/doc/ffmpeg/BUILDINFO` (below).
+5. **Publish** the draft in the GitHub UI. Publishing creates the `v0.3.0` tag of the release
+   repository (on its `main`). A version with a pre-release suffix (`-rc.1`) is marked as a
+   pre-release.
 
-Pushing to `release` again before you publish rebuilds the same draft and replaces its assets.
-Once the draft is published, the workflow refuses to touch that version again: bump it first.
+Running the workflow again before you publish rebuilds the same draft and replaces its assets.
+Once the draft is published, the workflow refuses to touch that version again: bump it first. It
+also refuses when the editor's `v<version>` tag already points at another commit: delete that tag or
+bump the version.
 
-**Test runs:** *Actions › Release › Run workflow* runs the whole pipeline by hand. The optional
-`version` input (such as `0.3.0-rc.1`) overrides `Cargo.toml` for that run only; each build job
-applies it with `cargo xtask version set` before building. The draft-release job runs in the
-`release` environment, which only the `release` branch can use, so pick that branch for a full
-run. Run from any other branch, it is a dry run: the build jobs (Linux) build and upload
-their artifacts to the run, and the draft-release job is skipped.
+**Dry run:** without the `CFA4_RELEASE_TOKEN` secret the build runs, keeps the packages and
+`SHA256SUMS.txt` as the run artifact `cfa4-release-packages` (3 days), and the `publish` job skips
+every publishing step. The editor repository is public, so signed-in GitHub users can download that
+artifact. A `version` that differs from `Cargo.toml` is applied for a dry run only.
 
 ## What gets built
 
@@ -48,12 +57,9 @@ their artifacts to the run, and the draft-release job is skipped.
 
 `cfa4 --version` and `cfa4-cli --version` print the version from `Cargo.toml`.
 
-**Fonts.** Every build job checks out the external font directory at a
-pinned commit (the `ref:` of its extra-fonts checkout step, marked `# bump deliberately`) and builds
-with `CFA4_FONTS_DIR` and `CFA4_FONTS_REQUIRED=1`, so releases embed its Japanese fonts and fail
-rather than ship without them. The packages
-carry each embedded font's licence (`copy_font_licences` in `packaging/env.sh`). Bump the pins
-deliberately, in every job at once.
+**Fonts.** A build with `CFA4_FONTS_DIR` embeds the external Japanese fonts, and the packages then
+carry each font's licence (`copy_font_licences` in `packaging/env.sh`). The hosted build of the
+release workflow does not set it, so its packages carry no external fonts.
 
 ### Linux
 
@@ -135,13 +141,14 @@ into the release notes; it can only widen between releases (N, then S, then T).
 
 ## The draft release
 
-The last job waits for every build, downloads their artifacts, writes `SHA256SUMS.txt` and creates
-the draft `CFA4 v<version>` with notes generated from the merged pull requests. If the draft
-already exists, it replaces its assets and keeps it a draft. If that version is already published,
-the job fails and asks for a version bump (`cargo xtask version set`).
+The `publish` job waits for the build, checks the downloaded files against `SHA256SUMS.txt` and
+creates the draft in `CinemaFundArchitecture4`, tagged on that repository's `main`. The first line
+of the notes and of `SHA256SUMS.txt` names the source: `Forrás: ubuntuokos/CFA4-editor@<full SHA>`.
 
 ## Secrets
 
-The draft-release job runs in the `release` environment, which only the `release` branch can
-use. The build jobs get no secrets. No signing secrets are used: the macOS and Windows signing
-jobs went with those platforms.
+Only the `publish` job runs in the `release` environment (required reviewer: the owner). It needs
+the environment secret `CFA4_RELEASE_TOKEN`: a fine-grained token (or GitHub App) for
+`CinemaFundArchitecture4` only, with `Contents: read and write` and nothing else. Create the
+environment with its reviewer before adding the token: GitHub creates a missing environment without
+any protection. The build jobs get no secrets. No signing secrets are used.
