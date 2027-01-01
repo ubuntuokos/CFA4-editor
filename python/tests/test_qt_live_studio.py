@@ -161,7 +161,11 @@ class FakeEngine:
             self.next_id += 1
             kind = {
                 "type": params["type"],
-                **{k: v for k, v in params.items() if k in ("path", "color", "device", "width", "height", "fps")},
+                **{
+                    k: v
+                    for k, v in params.items()
+                    if k in ("path", "color", "device", "width", "height", "fps", "sdp", "linkOffsetUs")
+                },
             }
             src = {
                 "id": sid,
@@ -181,7 +185,7 @@ class FakeEngine:
                             src["visible"] = params["visible"]
                         if "name" in params:
                             src["name"] = params["name"]
-                        for key in ("device", "width", "height", "fps", "target", "cursor"):
+                        for key in ("device", "width", "height", "fps", "target", "cursor", "sdp", "linkOffsetUs"):
                             if key in params:
                                 src["kind"][key] = params[key]
                         src["transform"].update(params.get("transform", {}))
@@ -362,5 +366,46 @@ def test_workspace_adds_and_shows_capture_sources(app: Any) -> None:
         assert wait_until(app, lambda: ws.source_list.count() == 4)
         ws.poll_status()
         assert state_label("idle") in ws.source_list.item(0).toolTip()
+    finally:
+        ws.close()
+
+
+def test_workspace_adds_an_st2110_source_from_an_sdp_file(app: Any, tmp_path: Any) -> None:
+    engine = FakeEngine()
+    ws = StudioWorkspace(engine, auto_start=False)  # type: ignore[arg-type]
+    try:
+        ws.show()
+        ws.refresh()
+        ws.add_scene("Studio")
+        assert wait_until(app, lambda: ws.scene_list.count() == 1)
+        action = ws.source_add.menu().findChild(QtGui.QAction, "live_studio.source.add.st2110")
+        assert action is not None and action.text() == "ST 2110…", "a file is asked for first"
+        sdp_file = tmp_path / "cam.sdp"
+        sdp_file.write_text("v=0\r\ns=cam\r\n", encoding="utf-8")
+        sdp = ws.read_sdp(str(sdp_file))
+        assert sdp == "v=0\r\ns=cam\r\n", "the text goes to the engine, not the path"
+        ws.add_source("st2110", {"sdp": sdp})
+        assert wait_until(app, lambda: ws.source_list.count() == 1)
+        added = [params for command, params in engine.calls if command == "live.studio.source.add"]
+        assert added[-1] == {"type": "st2110", "sdp": sdp}
+        # the form: the Link Offset Delay (0: the receiver's default) and the file again, but no path row
+        assert "path" not in ws.kind_widgets and "linkOffsetUs" in ws.kind_widgets
+        box: Any = ws.kind_widgets["linkOffsetUs"]
+        assert box.value() == 0 and box.specialValueText()
+        box.setValue(3000)
+        assert engine.calls[-1][1]["linkOffsetUs"] == 3000 and engine.calls[-1][1]["merge"] == "linkOffsetUs"
+        # it has a status like a capture source
+        selected = ws.selected_source
+        assert selected is not None
+        engine.status[selected] = {"id": selected, "state": "waiting", "message": "no complete picture has arrived yet"}
+        ws.poll_status()
+        assert "no complete picture" in ws.status_label.text()
+        # a file that cannot be read adds nothing and says so
+        count = len(engine.calls)
+        assert ws.read_sdp(str(tmp_path / "missing.sdp")) is None
+        big = tmp_path / "big.sdp"
+        big.write_bytes(b"v" * 20000)
+        assert ws.read_sdp(str(big)) is None
+        assert len(engine.calls) == count and ws.hint.isVisibleTo(ws)
     finally:
         ws.close()

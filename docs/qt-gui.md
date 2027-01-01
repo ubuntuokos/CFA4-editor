@@ -19,12 +19,12 @@ python3 -m venv .venv
 .venv/bin/python -m pip install -e '.[qt]'      # PySide6 + cfa4-qt, inside .venv only
 .venv/bin/cfa4-qt --demo --lang hu              # demo project, Hungarian UI
 .venv/bin/cfa4-qt project.fcproj                # open a project
-.venv/bin/cfa4-qt a.mp4 b.wav                  # import media (as egui; with a .fcproj: into it)
+.venv/bin/cfa4-qt a.mp4 b.wav                  # import media (with a .fcproj: into it)
 ```
 
 `source .venv/bin/activate` lets you type `cfa4-qt` without the path in that terminal.
 
-**Taskbar name and logo.** KDE and GNOME take a window's name and icon from the installed
+**Taskbar name and logo.** KDE takes a window's name and icon from the installed
 `.desktop` file of its app id (`io.github.ubuntuokos.cfa4`). Packages install it; a checkout
 run has none, so the panel shows "python3". Install a user-level entry once (it is never done
 without asking, and an installed package's entry is never overridden):
@@ -85,11 +85,11 @@ reference machine; it becomes the default only after that measurement (qt-parity
 
 **Look at the result.** For UI work, check what you changed: `cfa4-qt --smoke --screenshot out.png` (or
 `ui_screenshot` over the control channel, [agents.md](agents.md) §3), and compare with `plan/premiere/screenshots/`
-(maintainer-local). The egui app's control server needs `CFA4_CONTROL_TOKEN` ([control-protocol.md](control-protocol.md)).
+(maintainer-local).
 
-**Agents.** `cfa4-qt --control 9876` serves egui's control channel ([control-protocol.md](control-protocol.md)),
+**Agents.** `cfa4-qt --control 9876` serves the JSON-lines control channel ([control-protocol.md](control-protocol.md)),
 and `cfa4-cli mcp --bridge 127.0.0.1:9876` (the `cfa4` server in `.mcp.json`) drives the Qt window over
-MCP as it drives egui's: commands, the document, the `ui_*` tools, `ui_screenshot`, `render_preview`
+MCP: commands, the document, the `ui_*` tools, `ui_screenshot`, `render_preview`
 (the Program monitor) and long exports (`test_real_engine_mcp_bridge_drives_the_qt_window`).
 
 ## Monitor assist views
@@ -110,6 +110,36 @@ sent with the points and its eraser end erases. **Esc** drops the stroke being d
 painting. A clone from another frame (source frame offset) has no source preview. The settings, the
 stroke list (enable, delete, clear) are in Effect Controls; the strokes live in the project and are
 edited with the `paint.*` commands.
+
+**Smoothing** evens out the path, **Taper in/out** grows the size from nothing at the start and
+shrinks it at the end, and **Pressure curve** is the exponent on the pen pressure (below 1 reacts to a
+light touch). **Shift+drag** draws a straight line. **Symmetry** draws mirrored (left to right, top to
+bottom) or radial copies of every stroke around the chosen centre; a clone copy shows what the drawn
+stroke shows, mirrored or turned. Where copies overlap, a brush that is not fully opaque builds up. These are stored with
+each stroke (project schema 33).
+
+
+## Keyframe graphs and curves
+
+View settings below are not saved in the project.
+
+| In Effect Controls (lane and graphs) | |
+|---|---|
+| Ctrl+wheel | zoom the time axis around the pointer |
+| Shift+wheel, horizontal wheel, middle drag | pan along time |
+| Alt+wheel over a graph | zoom its value axis |
+| Home, or right-click on empty space | Zoom to Fit |
+| PageUp / PageDown | select the previous / next keyframe |
+| Left / Right (Ctrl: 10) | move the selected keyframes by a frame |
+| Up / Down (Shift: a tenth, Ctrl: ten times) | change the selected values on open graphs by 1 % of the shown range |
+
+Each open graph has **Lock** (no dragging or nudging), **Hide** (its curve is not drawn) and
+**Overlay** (the other open curves are drawn dashed, each scaled to its own range). Dragging a
+Bezier handle sideways sets the influence; dragging it up or down makes the segment a free curve
+(`effects.setKeyframe` `outY` / `inY`, in units of the segment: 0 = start value, 1 = end value).
+
+In the Lumetri curve editors: PageUp / PageDown choose a point, the arrows move it (Shift: finely),
+Insert adds a point after it, Delete removes it.
 
 ## Architecture
 
@@ -166,7 +196,7 @@ line longer than 4 MiB is skipped with an error reply.
 | `engine.execute` | `{command, params}` | the command's result (any engine command id). A `human_only` command is refused (`HUMAN_ONLY_REFUSED`) |
 | `engine.executeHuman` | `{command, params}` | the Qt GUI's own user-gesture path for a `human_only` command (ADR 0026); the control channel, MCP and CLI do not use this method |
 | `engine.commands` | – | the registry (`command.list`: id, label, menu, shortcut(s), params, enabled) |
-| `frame.render` | `{target?: "program" \| "source", item?, time \| seconds \| frame, scale?, maxWidth?, maxHeight?, alpha?, draft?, gpu?, shm?}` | `{w, h, fullW, fullH, pixelAspect, format: "rgba8", time, target, draft, offline, renderer \| item, shm? \| shmError?}` + `w·h·4` bytes (with `shm: "<ring>"` (1–16 letters, digits, `-`; one ring per monitor) the bytes are not sent: they are written into the next of the ring's 4 slots of a private (0600) file in `$XDG_RUNTIME_DIR` (else `/dev/shm`), named `cfa4-frames-…`, and `shm` is `{path, offset, len, slots, slotSize}`; the client maps the file read-only once, removes it from the directory, and reads each frame in place (the Qt monitors show it without a copy); a frame that cannot go there comes as bytes with `shmError`; the engine removes its ring files when it ends) (sRGB over black; with `alpha: true` the fourth byte is the frame's alpha, for the Alpha display mode); `fullW × fullH` is the frame's own size, `pixelAspect` its pixel aspect ratio (the monitors draw it at its display aspect); `draft: true` decodes for reduced-resolution playback (Settings ▸ Playback ▸ Draft decoding; the engine never hands a draft picture to a request without it); a Program frame (without `alpha`) is composited on the GPU with the compositor egui's monitors use (cfa4-gpu, transitions included) and read back, when the machine has a hardware adapter, otherwise by the CPU renderer: `renderer` says which (`"gpu"` / `"cpu"`); `gpu: false` asks for the CPU renderer, `gpu: true` also takes a software rasteriser (lavapipe, llvmpipe; slower than the CPU renderer, so not used by default) |
+| `frame.render` | `{target?: "program" \| "source", item?, time \| seconds \| frame, scale?, maxWidth?, maxHeight?, alpha?, draft?, gpu?, shm?}` | `{w, h, fullW, fullH, pixelAspect, format: "rgba8", time, target, draft, offline, renderer \| item, shm? \| shmError?}` + `w·h·4` bytes (with `shm: "<ring>"` (1–16 letters, digits, `-`; one ring per monitor) the bytes are not sent: they are written into the next of the ring's 4 slots of a private (0600) file in `$XDG_RUNTIME_DIR` (else `/dev/shm`), named `cfa4-frames-…`, and `shm` is `{path, offset, len, slots, slotSize}`; the client maps the file read-only once, removes it from the directory, and reads each frame in place (the Qt monitors show it without a copy); a frame that cannot go there comes as bytes with `shmError`; the engine removes its ring files when it ends) (sRGB over black; with `alpha: true` the fourth byte is the frame's alpha, for the Alpha display mode); `fullW × fullH` is the frame's own size, `pixelAspect` its pixel aspect ratio (the monitors draw it at its display aspect); `draft: true` decodes for reduced-resolution playback (Settings ▸ Playback ▸ Draft decoding; the engine never hands a draft picture to a request without it); a Program frame (without `alpha`) is composited on the GPU with the GPU compositor (cfa4-gpu, transitions included) and read back, when the machine has a hardware adapter, otherwise by the CPU renderer: `renderer` says which (`"gpu"` / `"cpu"`); `gpu: false` asks for the CPU renderer, `gpu: true` also takes a software rasteriser (lavapipe, llvmpipe; slower than the CPU renderer, so not used by default) |
 | `audio.render` | `{target?, item?, start (samples) \| time \| seconds, frames, sampleRate? (source only), meter?, speed?, monitor?}` | `{sampleRate, channels, frames, start, format: "f32le", target, meter?, mixRate?, monitor?}` + interleaved samples; with `speed` (0.5–4, J / L shuttling; other speeds are refused, they are silent) the timeline is mixed at `mixRate` = `sampleRate / speed`, `start` counts frames at `mixRate` and the samples play at `sampleRate`, so consecutive blocks run `speed` times as fast, pitch-corrected when Preferences ▸ Audio ▸ Maintain pitch while shuttling is on (no `meter`); with `meter: true`, `meter` is `{block, peaks, loudness, reset}`: per `block` samples (1/100 s) the sample peak of each channel (linear) and `[M, S, I LUFS, TP dBTP]` so far (`null` below −70); loudness keeps integrating over consecutive requests of the same target and starts over (`reset: true`) on a jump; for the Program `meter.strips` is `[{id, peaks}]`, each mixer strip's peak over the block (linear, post-fader, per channel; the Mix is id 2⁶⁴−1). The Program is mixed through the live mixer state, so a fader held in the Audio Track Mixer is heard. The Audio Meters and the Audio Track Mixer show these With `monitor: {mode: "binaural", hrtf?, room?, lfe_db?}` (headphones, `docs/plans/CFA4-BINAURAL-MONITOR-001.md` §3.3) the Mix (Program) or the clip's channels (Source) play as virtual loudspeakers in their own layout (1, 2, 6, 8, 10 or 12 channels; others are folded to stereo first) through an HRTF set: `hrtf` is `"builtin"` (SADIE II KU100, the default) or a `.maudhrtf` file, `room` 0–1 (0.35) is the headphone room (0 dry, up to 0.5 small, above large), `lfe_db` −30–0 (−10); the reply's `monitor` is `{mode: "binaural", hrtf, set, room, lfe_db, layout}`, or `{mode: "speakers", hrtf, pending: "binaural"}` while the set is being made (the first request starts it on its own thread; the stereo fold plays meanwhile) and `{mode: "speakers", hrtf, error}` when it cannot be. `meter` then measures the ears. A Source clip with Dolby TrueHD Atmos (Matroska) or IAB (MXF: DCP, IMF) plays its objects from their own places instead of its rendered channels (`monitor` adds `objects` and `format`: `"Dolby TrueHD Atmos"` or `"IAB"`; an IAB clip's Beds come as the 12 feeds of 7.1.4; when its objects do not decode, or the asked `sampleRate` is not the stream's, its channels play). Shuttling (`speed`) stays stereo |
 | `scopes.image` | `{kind, time?, waveformType?, paradeType?, colorSpace?, brightness?, scale?, clamp?, rows?}` | `{kind, w, h, format: "rgba8premultiplied", lo, hi, nits, colorSpace, parades, nitsTicks?, extent?, skinToneDeg?, targets?, hls?}` + `w·h·4` bytes: one Lumetri scope's trace image of the active sequence's frame; the GUI draws the graticule |
 | `mediaBrowser.inspect` | `{path?, probe?}` | `{dir, canBack, canForward, canUp, selection, favorite, fileTypes, view, columns, importAsImageSequence, hoverScrub, thumbnailSize, recent, createFolderForImportedProjects, allowDuplicateMedia, ingest, fileTypeChoices, extensions, allColumns, entries: [{name, path, isDir, kind, numbered, inProject, cells}], pending, error?}`: the Media Browser; `cells` are the list columns' texts, probing at most `probe` (8) new files per call (`pending` are left) |
@@ -175,13 +205,13 @@ line longer than 4 MiB is skipped with an error reply.
 | `text.inspect` | `{time?}` | `{sequence, graphics: [{clip, layer, start, timecode, track, name, text, at}], graphicSelection: {clips, layers}, captionFormats, speech}`: the Text panel's Graphics tab (every text layer of the sequence, by start, track, layer; `at` is the time its text is read and set at), the caption formats and whether speech-to-text is available |
 | `graphics.inspect` | `{time?}` | `{clip, name, labelColor, layers: [{layer, effectIndex, kind, name, enabled}], layer, kind, effectIndex, params: {id: {value, animatable, animated}}, pin, time: {intro, outro}, roll, rollModes, shapes, fillKinds, strokes, template}`: Essential Graphics ▸ Edit for the selected graphic clip (`clip: null` without one); the selected layer's properties at the playhead as `graphics.set` takes them (colours `#rrggbb`, points `[x, y]`, choices as indices), durations in sequence frames |
 | `tts.previewAudio` | `{sampleRate?, channels?}` | `{seconds, sampleRate, channels, frames}` + little-endian f32 frames: the last `tts.preview` (Text to Speech ▸ Preview, Hear this voice) resampled for the output device, every channel the same |
-| `lumetri.presetThumbnail` | `{name, width?}` | `{width, height}` + RGBA8 pixels: a Lumetri preset's thumbnail (the preview picture graded by the preset, 16:9; egui's Effects panel rows and grid) |
+| `lumetri.presetThumbnail` | `{name, width?}` | `{width, height}` + RGBA8 pixels: a Lumetri preset's thumbnail (the preview picture graded by the preset, 16:9; the Effects panel rows and grid) |
 | `multicam.frame` | `{time?, maxWidth?, maxHeight?, scale?, playing?}` | `multicam.grid`'s layout and cells, `sourceTime`, `recording`, `audioFollowsVideo`, `w`, `h` + RGBA8: the Multi-Camera view's grid page at `time`, each angle at its cell's size (no picture and `clip: null` without a multi-camera clip there) |
 | `multicam.angleFrame` | `{sequence, angle, time?, maxWidth?}` | `{sequence, angle, video, w, h}` + RGBA8: one angle of a multi-camera source at its own `time` (Edit Cameras thumbnails; `video: false` and no picture for an audio angle) |
 | `multicam.selection` | `{}` | `{items: [{id, name}], selected}`: the clips Merge Clips / Create Multi-Camera Source Sequence would use, and how many Timeline clips are selected |
 | `clipMixer.inspect` | `{time?}` | `{time, recording, strips: [{track, ref, name, muted, solo, channels, mode, clip: {id, name, volumeDb, pan} \| null}]}`: the Audio Clip Mixer's strips |
 | `time.readout` | `{rows: [{source: program\|source, mode: current\|media\|duration\|inOut\|remaining, display?}], time?, sourceTime?}` | `{rows: [{value, mode, source, name}]}`: the Timecode panel's rows (`time`/`sourceTime` stand in for the playheads while playing) |
-| `project.panel` | `{bin?, mode?: list\|icon\|freeform, expanded?: [bin], filter?, width?}` | `{bin, root, parent, project, path, mode, columns, sort, iconSort, total, selection, rows, truncated, preview, open, cards, freeform}`: one Project panel view of a bin, as egui's Project panel reads it: List rows (sub-bins first, twirled open when in `expanded`, the Metadata Display columns' `cells`) or Icon cards (Sort Icons order), each item with its type icon, label colour, duration, In/Out, poster frame and offline / proxy badges; `preview` is the first selected item for the Preview Area, `open` how a double-click opens a bin; in Freeform, `cards` are the bin's clip cards laid out for `width` (`project.freeform.layout`, kept to the search's matches) and `freeform` the Freeform View Options |
+| `project.panel` | `{bin?, mode?: list\|icon\|freeform, expanded?: [bin], filter?, width?}` | `{bin, root, parent, project, path, mode, columns, sort, iconSort, total, selection, rows, truncated, preview, open, cards, freeform}`: one Project panel view of a bin: List rows (sub-bins first, twirled open when in `expanded`, the Metadata Display columns' `cells`) or Icon cards (Sort Icons order), each item with its type icon, label colour, duration, In/Out, poster frame and offline / proxy badges; `preview` is the first selected item for the Preview Area, `open` how a double-click opens a bin; in Freeform, `cards` are the bin's clip cards laid out for `width` (`project.freeform.layout`, kept to the search's matches) and `freeform` the Freeform View Options |
 | `time.parse` | `{text, target?, time?}` | `{time, frame}`: a timecode typed into a monitor, read as Premiere does (`01:02:03:04`, `1.2.3.4`, bare digits as right-aligned `HHMMSSFF`, `+15` / `-1.00` relative to the monitor's frame: `time`, the shown one, else the engine's playhead) at the sequence's or the Source clip's rate (drop-frame when the sequence counts it, as the GUI shows it) |
 | `media.peaks` | `{item, start, end (media ticks), buckets ≤ 20000, stream?, perChannel?}` | `{item, buckets, start, end, hasAudio, channels, perChannel}` + `buckets` (min, max) pairs, f32le, the extremes over all channels of audio stream `stream` (default 0; a clip's `audioStream` in `sequence.inspect`) (≤ 600 s per call); with `perChannel: true` one such series per channel of the stream, channel after channel (`channels` × `buckets` × 2 values, at most 10 channels, the stream's own order, e.g. L R C LFE Ls Rs; Timeline Display Settings ▸ Per Channel, SC-3) |
 | `timecodeSync.transport` | `{playing, time \| seconds \| frame, speed?}` | `{active}`: the player's transport, sent whenever it starts, stops, seeks or changes speed; LTC and MIDI Timecode output follow it and chase compares it with the external clock (`active`: a sync device is open) |
@@ -266,8 +296,7 @@ start with a saved layout and reset; it passes on all four versions, so `PySide6
 
 ## Code map
 
-Decision record: `docs/adr/ADR-F8-QT6-RUST-ENGINE-2026-10-23.md`; what is left and how egui is
-removed: `docs/plans/CFA4-QT6-FINISH-001.md`.
+Decision record: `docs/adr/ADR-F8-QT6-RUST-ENGINE-2026-10-23.md`; parity status: [`qt-parity.md`](qt-parity.md).
 
 | File | Role |
 |---|---|
@@ -277,7 +306,7 @@ removed: `docs/plans/CFA4-QT6-FINISH-001.md`.
 | `python/cfa4_qt/commands.py` | registry → menus, actions, shortcuts; parameter specs |
 | `python/cfa4_qt/main_window.py` | docks, refresh cycle, command routing, close/recovery prompts |
 | `python/cfa4_qt/window_menu.py`, `dock_commands.py`, `dock_gutters.py` | Window menu, `window.*` docking commands, dividers between panels |
-| `python/cfa4_qt/control.py` | egui's JSON-lines control channel (`--control`), automation ids |
+| `python/cfa4_qt/control.py` | the JSON-lines control channel (`--control`), automation ids |
 | `python/cfa4_qt/crash.py` | never-crash guard for the Python side (log + error window) |
 | `python/cfa4_qt/audio_backend.py`, `media_backends.py` | audio output (QAudioSink), media backend listing |
 | `python/cfa4_qt/theme.py`, `branding.py`, `desktop_entry.py` | the theme (Qt palette and style sheet from the tokens), CFA4 logo, user desktop entry |
@@ -287,7 +316,7 @@ removed: `docs/plans/CFA4-QT6-FINISH-001.md`.
 | `python/cfa4_qt/panels/` | one module per panel or dialog (Project, Media Browser, Timeline, monitors, Effect Controls, mixers, Lumetri, Essential Graphics / Sound, Text, Export, Credits ([credits.md](credits.md)), Preferences, …) |
 | `python/cfa4_qt/panels/live_studio.py`, `live_studio_workspace.py` | Live Studio (CFA4-LIVE-STUDIO-001): the program preview of `cfa4-studio-host` (S0) and the Live Studio workspace (S1c): scene and source lists, properties and the preview in one window, opened by Graphics and Titles ▸ Live Studio… (`live.studio.window`); every edit is a `live.studio.scene.*` / `live.studio.source.*` command |
 | `python/cfa4_qt/quick_clip/` | Quick Clip (CREATIVE-001 0.4 F1, F2 captions and framing, F4 Fit-to-Clip): `model.py` reads `quickClip.state` and works out the timeline, split-screen and Fit-to-Clip requests without Qt, `window.py` is the quick-mode window (`quickClip.*` automation ids; the Audio step adds a narration and fits it to the clip, a shorter text only on Apply), `face_model_dialog.py` asks for the face model's licence before its download (`faceModel.*` ids) |
-| `python/cfa4_qt/i18n.py`, top-level `i18n/*.tsv` | translations: one catalog per language shared with egui (full Hungarian; the Qt-only strings in a "Qt GUI" section of the other ten) |
+| `python/cfa4_qt/i18n.py`, top-level `i18n/*.tsv` | translations: one catalog per language (full Hungarian; the Qt-only strings in a "Qt GUI" section of the other ten) |
 | `python/tests/test_qt_gui.py` | framing, registry, i18n, window against a fake and the real engine |
 | `python/tests/test_qt_translations.py` | every finished language covers the Qt strings, placeholders kept |
 
@@ -305,14 +334,14 @@ are not sent until touched, so a preset's own choices are never silently replace
 is always sent when set (the fields show the preset's size; 0 × 0 is the preset's or the
 sequence's). `test_real_engine_export_through_the_dialog_and_reimport` exports through the
 window, checks the file with ffprobe (H.264 + AAC, the asked size) and imports it back.
-As in egui, the queue is headed "Queue (n)" with a hint while it is empty, Captions says when the
+The queue is headed "Queue (n)" with a hint while it is empty, Captions says when the
 sequence has no caption track (the window follows a track added while it is open), and with no
 sequence open a placeholder ("Open a sequence to export") stands in place of the settings while the
 queue stays (`test_real_engine_export_empty_states_as_egui`).
-The window's controls carry egui's automation ids (`export.video.*`, `export.audio.*`,
-`export.range.start`, `export.button`, `export.sendToQueue`, …), checked against
-`crates/ui-egui/src/panels/export_mode.rs` by `test_export_widgets_carry_eguis_automation_ids`.
-Target Bitrate and Maximum Bitrate are in Mbps as in egui and show the preset's values; an
+The window's controls carry the automation ids (`export.video.*`, `export.audio.*`,
+`export.range.start`, `export.button`, `export.sendToQueue`, …), checked by
+`test_export_widgets_carry_eguis_automation_ids` in `python/tests/test_qt_gui.py`.
+Target Bitrate and Maximum Bitrate are in Mbps and show the preset's values; an
 adaptive (Match Source) preset shows "Adaptive (n bits per pixel)" with Set, which sends a fixed
 `bitrateKbps`. Key Frame Distance (H.264 / H.265 / AV1) is off or a distance in frames
 (`settings.keyframeDistance`); MPEG-2 keeps its own GOP length field (`export.mpeg2Gop`).

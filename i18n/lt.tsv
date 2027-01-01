@@ -7097,6 +7097,21 @@ export.summary	Low	žema
 	Manual setup. CFA4 runs none of these commands.	Rankinis nustatymas. CFA4 nevykdo nė vienos iš šių komandų.
 	Install preview (not run)	Diegimo peržiūra (nevykdoma)
 	Undo preview (not run)	Atšaukimo peržiūra (nevykdoma)
+	Ticked attributes are removed.	Pažymėti atributai pašalinami.
+	Three-Way Color Corrector	Trijų krypčių spalvų korektorius
+	Tonal Range	Tonų diapazonas
+	Shadow Hue	Šešėliai: Atspalvis
+	Shadow Balance	Šešėliai: Balansas
+	Shadow Level	Šešėliai: Lygis
+	Shadow Softness	Šešėliai: Švelnumas
+	Midtone Hue	Vidutiniai tonai: Atspalvis
+	Midtone Balance	Vidutiniai tonai: Balansas
+	Midtone Level	Vidutiniai tonai: Lygis
+	Highlight Hue	Šviesiosios sritys: Atspalvis
+	Highlight Balance	Šviesiosios sritys: Balansas
+	Highlight Level	Šviesiosios sritys: Lygis
+	Highlight Softness	Šviesiosios sritys: Švelnumas
+	Maintain Audio Pitch	Išlaikyti garso aukštį
 	Humanoid profile	Humanoido profilis
 	Profile:	Profilis:
 	Technical animation check, not a medical or biomechanical assessment.	Techninis animacijos patikrinimas, o ne medicininis ar biomechaninis įvertinimas.
@@ -7289,6 +7304,12 @@ export.summary	Low	žema
 	Render Audio…	Atvaizduoti garsą…
 	Export PDF…	Eksportuoti PDF…
 	Instrument files	Instrumentų failai
+	Find Plugins	Ieškoti įskiepių
+	Load Preset…	Įkelti ruošinį…
+	Looking for plugins…	Ieškoma įskiepių…
+	No instrument plugin found.	Instrumentų įskiepių nerasta.
+	Choose a plugin…	Pasirinkite įskiepį…
+	Preset files	Ruošinių failai
 	PDF saved: {path}	PDF įrašytas: {path}
 	Could not write the PDF file.	Nepavyko įrašyti PDF failo.
 	Time (s)	Laikas (s)
@@ -7606,3 +7627,129 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} pašalintas 
 	The server asks for a key, which is not supported yet.	Serveris prašo rakto, o tai dar nepalaikoma.
 	The server does not answer.	Serveris neatsako.
 	{model} (runs in a cloud)	{model} (veikia debesyje)
+	Smoothing	Glotninimas
+	Taper in (px)	Smailėjimas pradžioje (px)
+	Taper out (px)	Smailėjimas pabaigoje (px)
+	Pressure curve	Spaudimo kreivė
+	Symmetry centre X (%)	Simetrijos centras X (%)
+	Symmetry centre Y (%)	Simetrijos centras Y (%)
+	Mirror left to right	Atspindėti iš kairės į dešinę
+	Mirror top to bottom	Atspindėti iš viršaus į apačią
+	Symmetry	Simetrija
+	Radial copies	Spindulinės kopijos
+	Shift+drag draws a straight line.	Shift+vilkimas nubrėžia tiesią liniją.
+	3D View…	3D rodinys…
+	3D View	3D rodinys
+	Project camera	Projekto kamera
+	Time (s):	Laikas (s):
+	Drag to rotate, scroll to zoom.	Vilkite, kad pasuktumėte, slinkite, kad priartintumėte.
+	No geometry to draw	Nėra piešiamos geometrijos
+	Shown without animation	Rodoma be animacijos
+	The active animation is missing	Trūksta aktyvios animacijos
+	Too large for the preview	Per didelis peržiūrai
+# CFA4-VFX-001 E5c: particle sprite and trail (machine translation, not reviewed by a native speaker)
+	Sprite Source	Spraito šaltinis
+	Trail Length (seconds)	Pėdsako ilgis (sekundėmis)
+# CFA4-BUI-ADAPTATION-001 C1: colour picker (machine translation, not reviewed by a native speaker)
+	Hue and saturation	Atspalvis ir sotis
+	Before	Prieš
+	After	Po
+	The values are display (encoded) values.	Reikšmės yra rodymo (užkoduotos) reikšmės.
+	Hex value	Šešioliktainė reikšmė
+	Recent colors	Naujausios spalvos
+	This file is already in the project.	Šis failas jau yra projekte.
+	Some scene objects refer to a removed asset.	Kai kurie scenos objektai nurodo į pašalintą išteklių.
+	Write Back Edits to Spreadsheet	Įrašyti pakeitimus atgal į skaičiuoklę
+	Write Back Edits to Spreadsheet…	Įrašyti pakeitimus atgal į skaičiuoklę…
+	Write Back Edits…	Įrašyti pakeitimus atgal…
+	Put the text you edited on the pages back into the credits' table, row by row	Puslapiuose pakeistą tekstą eilutė po eilutės grąžina į titrų lentelę
+	Also write the spreadsheet file (one that is not CSV gets a new CSV beside it)	Įrašyti ir į skaičiuoklės failą (ne CSV failui šalia sukuriamas naujas CSV)
+	Your edits on the pages would change {n} rows of the credits' table. Untick what you do not want.	Jūsų pakeitimai puslapiuose pakeistų {n} titrų lentelės eilutes. Nuimkite žymę nuo to, ko nenorite.
+	None of your edits on the pages can be written back to the credits' table.	Nė vieno jūsų pakeitimo puslapiuose negalima įrašyti atgal į titrų lentelę.
+	These edited layers stay on the pages only, because their text is not one cell of the sheet: {names}	Šie pakeisti sluoksniai lieka tik puslapiuose, nes jų tekstas nėra vienas lentelės langelis: {names}
+	Writing back…	Įrašoma atgal…
+	Written back: {n} rows changed.	Įrašyta atgal: pakeista eilučių: {n}.
+	Saved to {file}.	Įrašyta į {file}.
+	Export Video…	Eksportuoti vaizdo įrašą…
+	Make a video of the credits with the editor's export settings; no project is kept	Sukuria titrų vaizdo įrašą su redaktoriaus eksporto nustatymais; projektas nesaugomas
+	Preparing the export…	Ruošiamas eksportas…
+	Gradient Stops	Perėjimo taškai
+	Gradient stops	Perėjimo taškai
+	Stop position	Taško padėtis
+	Stop color	Taško spalva
+	Add stop	Pridėti tašką
+	Remove stop	Pašalinti tašką
+# CFA4-VFX-001 E9: Bilateral Blur effect (machine translation, not reviewed by a native speaker)
+	Bilateral Blur	Dvišalis suliejimas
+# CFA4-VFX-001 E6b: parenting and null object (machine translation, not reviewed by a native speaker)
+	Parent to Top Clip	Viršutinį klipą padaryti pirminiu
+	Clear Parent	Pašalinti pirminį
+	Null Object	Tuščias objektas
+	Set Parent	Nustatyti pirminį
+	New Null Object	Naujas tuščias objektas
+	Open in Editor	Atverti redaktoriuje
+	Place the credits in a new project in the CFA4 editor, with your edits	Titrus su jūsų pakeitimais įdeda į naują projektą CFA4 redaktoriuje
+	Opening in the editor…	Atveriama redaktoriuje…
+	Edit in CFA4 Credits…	Redaguoti CFA4 Titruose…
+	Opened in CFA4 Credits: {file}	Atverta CFA4 Titruose: {file}
+	CFA4 Credits could not be started.	Nepavyko paleisti CFA4 Titrų.
+	Zoom to Fit	Sutalpinti rodinyje
+	Lock this curve against dragging	Užrakinti kreivę nuo tempimo
+	Hide this curve	Slėpti šią kreivę
+	Show the other open curves here	Čia rodyti kitas atvertas kreives
+	DVD regions	DVD regionai
+	Tick the regions the disc may play in; all ticked plays everywhere	Pažymėkite regionus, kuriuose diską galima leisti; visi pažymėti reiškia visur
+	Link offset (µs)	Ryšio poslinkis (µs)
+	The file could not be read.	Nepavyko nuskaityti failo.
+	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	Kiekvienas neužšifruoto vaizdo failo kadras visiškai dekoduojamas į vaizdo deskriptoriaus dydį ir tris 12 bitų komponentus (atkūrimo patikra, ISDCF-12)
+	Emitter Shape	Emiterio forma
+	Emitter Width	Emiterio plotis
+	Emitter Height	Emiterio aukštis
+	Point	Taškas
+	Turbulence	Turbulencija
+	Turbulence Speed	Turbulencijos greitis
+	Swirl	Sūkurys
+	Compatibility Report…	Suderinamumo ataskaita…
+	Save Compatibility Report	Įrašyti suderinamumo ataskaitą
+	The report could not be saved: {error}	Ataskaitos įrašyti nepavyko: {error}
+	Dedicated	Atskira
+	Integrated	Integruota
+	Display connected	Prijungtas ekranas
+	Video memory	Vaizdo atmintis
+	Compute capability	Skaičiavimo galimybės
+	Support level	Palaikymo lygis
+	T0: detected only	T0: tik aptikta
+	T1: a driver starts on this device	T1: šiame įrenginyje paleidžiama tvarkyklė
+	Driver version	Tvarkyklės versija
+	Shader precision	Šešėliuoklių tikslumas
+	Hardware encoding	Aparatinis kodavimas
+	Backends	Posistemės
+	JSON files (*.json)	JSON failai (*.json)
+	GPU type	GPU tipas
+	needs an NVIDIA GPU on the proprietary driver	reikia NVIDIA GPU su gamintojo tvarkykle
+	needs another vendor's GPU	reikia kito gamintojo GPU
+	needs a GPU with a VA-API driver	reikia GPU su VA-API tvarkykle
+	Original status	Pradinė būsena
+	Today	Šiandien
+	Validity	Galiojimas
+	Work without the network	Dirbti be tinklo
+	New run…	Naujas paleidimas…
+	Record judgement	Įrašyti įvertinimą
+	Folder with the clones	Aplankas su klonais
+	Started	Pradėta
+	The audit could not run: {reason}	Nepavyko atlikti audito: {reason}
+	Expired	Nebegalioja
+	Judgement	Įvertinimas
+	Evidence file	Įrodymo failas
+	Runs	Paleidimai
+	Earlier audits	Ankstesni auditai
+	Audit	Auditas
+	Workflows	Darbų eigos
+	Workflow	Darbų eiga
+	Current step	Dabartinis žingsnis
+	Attempt	Bandymas
+	Depends on	Priklauso nuo
+	Resources	Ištekliai
+	Checkpoint	Kontrolinis taškas
+	No workflows in this project.	Šiame projekte nėra darbų eigų.
+	Read only: running workflows cannot be changed from here yet.	Tik skaitymui: vykdomų darbų eigų iš čia dar negalima keisti.

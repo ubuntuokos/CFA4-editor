@@ -86,8 +86,7 @@ fn visible_layers(it: &TrackItem, t: Tick, canvas: (u32, u32), frame: (f64, f64)
         .into_iter()
         .enumerate()
         .filter_map(|(n, (ei, spec))| {
-            if !spec.enabled || spec.transform.opacity <= 0.0 || matches!(spec.content, LayerContent::Group(_) | LayerContent::Camera(_) | LayerContent::Ink(_))
-            {
+            if !spec.enabled || spec.transform.opacity <= 0.0 || matches!(spec.content, LayerContent::Group(_) | LayerContent::Camera(_)) {
                 return None;
             }
             if matches!(&spec.content, LayerContent::Text(tp) if tp.text.trim().is_empty()) {

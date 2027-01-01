@@ -1,8 +1,9 @@
 //! The credits document (`.cfa4credits`): everything needed to rebuild a credits sequence on any
 //! machine, and to refresh it from its spreadsheet.
 //!
-//! Versioned JSON (`format: "cfa4.credits"`, `version: 1`; newer versions are refused, unknown
-//! fields are ignored):
+//! Versioned JSON (`format: "cfa4.credits"`, `version` 1 or 2; newer versions are refused, unknown
+//! fields are ignored). A document with hand edits is written as version 2, any other as version 1,
+//! so a CFA4 that reads only version 1 still opens it:
 //!
 //! | Field | Meaning |
 //! |---|---|
@@ -11,6 +12,7 @@
 //! | `styling` | the [`Styling`], embedded |
 //! | `table` | the accepted rows of the sheet, embedded: the credits rebuild without the spreadsheet |
 //! | `fit` | optional: fitted to a length (`total`, `cardBeat`, `music`), see [`crate::fit`] |
+//! | `edits` | version 2: layers edited by hand, see [`ManualEdit`] |
 //!
 //! The table is the source of truth for the credits as accepted; [`crate::diff`] compares it with
 //! the spreadsheet as it is now.
@@ -20,7 +22,11 @@ use serde::{Deserialize, Serialize};
 use crate::{Credits, CreditsError, Styling, read_sheet};
 
 pub const FORMAT: &str = "cfa4.credits";
-pub const VERSION: u32 = 1;
+pub const VERSION: u32 = 2;
+/// The version of a document without hand edits.
+pub const VERSION_PLAIN: u32 = 1;
+/// Most hand edits a document keeps.
+pub const MAX_EDITS: usize = 4096;
 pub const EXTENSION: &str = "cfa4credits";
 /// Largest document accepted.
 pub const MAX_DOC_BYTES: usize = 32 << 20;
@@ -33,6 +39,20 @@ pub struct SourceRef {
     pub name: String,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub sheet: Option<String>,
+}
+
+/// A layer of a placed page edited by hand: put back over the generated layer of the same key
+/// when the document is placed again (only the settings changed from `base`).
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ManualEdit {
+    /// The layer's key: which cell(s) of the table it was made from.
+    pub key: String,
+    /// [`layer_fingerprint`] of the layer as it was generated; 0 when unknown.
+    #[serde(default)]
+    pub base: u64,
+    /// The layer as the user left it.
+    pub layer: cfa4_project::EffectInstance,
 }
 
 /// A credits document.
@@ -55,6 +75,9 @@ pub struct CreditsDoc {
     /// resolution. 1 (left out) for CFA4's own sheets.
     #[serde(skip_serializing_if = "is_one")]
     pub pixel_scale: f64,
+    /// Layers edited by hand (version 2).
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub edits: Vec<ManualEdit>,
 }
 
 fn is_one(v: &f64) -> bool {
@@ -72,6 +95,7 @@ impl Default for CreditsDoc {
             table: Vec::new(),
             fit: None,
             pixel_scale: 1.0,
+            edits: Vec::new(),
         }
     }
 }
@@ -92,7 +116,7 @@ impl CreditsDoc {
     /// empty cells at the ends of rows are left out. An error if even that is larger than the
     /// reader accepts, so a saved file always opens again.
     pub fn to_file_text(&self) -> Result<String, CreditsError> {
-        let mut d = self.clone();
+        let mut d = self.written();
         for r in &mut d.table {
             while r.last().is_some_and(|c| c.is_empty()) {
                 r.pop();
@@ -108,7 +132,15 @@ impl CreditsDoc {
 
     /// Compact JSON, as stored with the clips in a project.
     pub fn to_compact(&self) -> String {
-        serde_json::to_string(self).unwrap_or_default()
+        serde_json::to_string(&self.written()).unwrap_or_default()
+    }
+
+    /// The document as written: version 1 when it has no hand edits.
+    fn written(&self) -> CreditsDoc {
+        let mut d = self.clone();
+        d.format = FORMAT.into();
+        d.version = if d.edits.is_empty() { VERSION_PLAIN } else { VERSION };
+        d
     }
 
     pub fn from_bytes(bytes: &[u8]) -> Result<CreditsDoc, CreditsError> {
@@ -125,6 +157,9 @@ impl CreditsDoc {
         let limits = crate::table::Limits::default();
         if d.table.len() > limits.max_rows || d.table.iter().any(|r| r.len() > limits.max_cols) {
             return Err(CreditsError::TooLarge("the credits document's table exceeds the row or column limit".into()));
+        }
+        if d.edits.len() > MAX_EDITS {
+            return Err(CreditsError::TooLarge(format!("the credits document has more than {MAX_EDITS} hand edits")));
         }
         Ok(d)
     }

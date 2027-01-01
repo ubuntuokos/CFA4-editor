@@ -1365,3 +1365,18 @@ fn cfa4_theme_is_a_dark_choice_and_the_old_values_keep_working() {
     assert_eq!((a.appearance_mode.as_str(), a.dark_theme.as_str(), a.shown_theme(None)), ("dark", "cfa4", "cfa4"));
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+#[test]
+fn recent_colors_validate_and_persist() {
+    let dir = tmp_dir("recent-colors");
+    let path = dir.join("preferences.json");
+    let mut s = Session { prefs_path: Some(path.clone()), ..Session::default() };
+    set(&mut s, "appearance.recentColors", json!(["#112233ff", "#AABBCC80"]));
+    assert_eq!(Preferences::load(&path).appearance.recent_colors, vec!["#112233ff", "#AABBCC80"]);
+    let too_many: Vec<String> = (0..=settings::RECENT_COLORS_MAX).map(|i| format!("#0000{i:02x}ff")).collect();
+    for value in [json!(["#123456"]), json!(["red"]), json!("#112233ff"), json!([1]), json!(too_many)] {
+        assert!(s.execute("prefs.set", json!({"key": "appearance.recentColors", "value": value})).is_err());
+    }
+    assert_eq!(s.prefs.appearance.recent_colors.len(), 2);
+    let _ = std::fs::remove_dir_all(&dir);
+}

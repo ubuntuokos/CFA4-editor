@@ -6,3 +6,4 @@ An HDR picture track file and its composition signal HDR the same way (DCI HDR A
 An HDR picture keeps the edit rates, size and codestream sizes of the DCI HDR Addendum 1.2.2 (tables 2, 3 and 5)
 A P-HFR picture track file (ISDCF 2012) is recognised and its rates are checked; it is not written
 Sign language video is on channel 15 with the SLVS label, a valid block header and the Sign Language Video metadata of the composition (RDD 52 section 10.3.3 and Annex A, ISDCF Doc 13)
+Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)

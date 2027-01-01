@@ -22,6 +22,7 @@ fn spec(chapters: Vec<u64>) -> TitleSetSpec {
         audio: vec![Audio { kind: AudioKind::Ac3, channels: 2, language: Some(*b"en"), lpcm_bits: 0, lpcm_rate: 0 }],
         subtitles: Vec::new(),
         chapters,
+        region_mask: 0,
     }
 }
 
@@ -590,6 +591,10 @@ fn a_disc_refuses_what_it_cannot_hold() {
     assert!(author_disc(&mut files, &[t(spec(vec![])), t(spec(vec![]))], Some(&menu_spec(pic, button))).is_err());
     // more VOBs than titles
     assert!(author_disc(&mut files, &[t(spec(vec![]))], None).is_err());
+    // a disc that prohibits all eight regions plays nowhere
+    let mut nowhere = spec(vec![]);
+    nowhere.region_mask = 0xFF;
+    assert!(author_disc(&mut files, &[t(nowhere), t(spec(vec![]))], None).is_err());
     if std::env::var_os("CFA4_DVD_KEEP").is_none() {
         let _ = std::fs::remove_dir_all(&d);
     }

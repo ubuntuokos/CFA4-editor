@@ -299,7 +299,17 @@ Appearance › Fill Type › Linear Gradient paints the shape or the text with a
 Start to Gradient End. Stops are blended in linear light. The angle is degrees clockwise on
 screen; 0° runs left to right across the layer's own bounds, and the ramp turns with the layer.
 `graphics.set` accepts `fill_kind` (`solid` or `linear gradient`), `gradient_start`,
-`gradient_end` and `gradient_angle`. A per-character fill colour still paints those characters
+`gradient_end` and `gradient_angle`.
+
+A ramp can also have 2 to 32 colour stops (`gradient_stops`, project schema 34): a list of
+`[position, r, g, b, a]` with every number in 0–1, returned sorted by position. When it is empty
+the ramp is the two colours above (which can be keyframed; stops cannot). A list with any bad
+stop, one stop or more than 32 is refused as a whole. In Essential Graphics ▸ Appearance the
+ramp is a bar: click it to add a stop, drag a handle to move it (Esc takes the drag back),
+double-click or Enter for its colour, Delete to remove it, arrows to move it by 1 % (Shift:
+0.1 %), Page Up/Down to select another stop.
+
+A per-character fill colour still paints those characters
 as a solid; the rest of the text keeps the ramp. A singular layer transform falls back to the
 solid fill colour.
 

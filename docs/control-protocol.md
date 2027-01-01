@@ -359,6 +359,18 @@ checked, and a wrong one is an error reply.
 
 Only in a `cfa4-cli` built with `--features assurance` (CFA4-AUDIT-PROJECT-001, a developer tool that is not in the
 user packages). `assurance.rules` → `{rulesetSha256, rules}`; `assurance.runs` → `{runs}`; `assurance.report {runId}` →
-the canonical JSON report with its SHA-256; `assurance.legacyImport {path}` → `{records, added}`. The same methods:
-`cfa4-cli assurance rules|runs|report <runId>|legacy-import <inventory.json>`. They need the CFA4 PostgreSQL cluster.
+`{report, expired}`: the canonical JSON report with its SHA-256 and the results whose `PASS` has expired since (24 h for vulnerabilities); `assurance.legacyImport {path}` → `{records, added}`. The same methods:
+`cfa4-cli assurance rules|runs|report <runId>|legacy-import <inventory.json>`. The audit window (`python -m cfa4_qt.assurance`) also uses `assurance.findings` → `{findings}`, `assurance.legacy` → `{records}`, `assurance.evidence {sha256}` → `{text, truncated}`, and `assurance.recordVerdict {runId, ruleId, scope, status, note, evidencePath}`: a person's judgement of a manual rule, offered by `serve` for the window's own gesture only (R5.12; no CLI verb, engine command or MCP tool). `assurance.report` lists these as `verdicts`. They need the CFA4 PostgreSQL cluster.
 No method records a person's verdict (R5.12).
+
+`cfa4-cli assurance run --root <folder of the clones>` (not a `serve` method) is the repository audit of the
+repositories in `config/assurance/repos.json`: it reads `HEAD` of each local clone and GitHub with `GET` only, and
+writes the report (`--out`), the evidence files and, with `--save`, the database rows. A private repository needs
+`--broker-socket`: a fine-grained read-only token (Metadata, Contents, Pull requests, Issues, Actions, Code scanning
+alerts) stored in `cfa4-secret-broker` as `assurance/github-token`, with the broker allowing this binary as a
+helper. Without it the calls are anonymous; `--offline` makes none. `--sarif <repo>=<file>` replaces the code
+scanning alerts.
+`--profile arch` selects the architecture, module, interface, database and Qt rules instead of the repository rules, `--profile ai-gpu` the media, AI, model, GPU and
+performance rules (nothing is run on a device, so no runtime capability passes), `--profile security` the security and
+licence rules (the vulnerability alerts need the "Dependabot alerts" read permission), `--profile release` the testing, packaging and
+release rules with the security and licence rules they depend on (no result authorises a release).

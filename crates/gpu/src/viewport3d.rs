@@ -9,6 +9,8 @@ use cfa4_project::scene3d::{Camera, EvaluatedScene, Light, Scene3d};
 
 /// Off-screen wgpu 30 viewport.
 pub struct Viewport3d {
+    /// The camera of the last drawn frame.
+    camera: Option<Camera>,
     device: wgpu::Device,
     queue: wgpu::Queue,
     pipeline: wgpu::RenderPipeline,
@@ -88,8 +90,9 @@ impl Viewport3d {
             multiview_mask: None,
             cache: None,
         });
-        let mesh = MeshGpu::upload(&device, &queue, &merge(&cube_geometry()?.meshes)?.ok_or("empty cube")?)?;
+        let mesh = MeshGpu::upload(&device, &queue, &merge(&cube_geometry()?.meshes.iter().collect::<Vec<_>>())?.ok_or("empty cube")?)?;
         Ok(Self {
+            camera: None,
             device,
             queue,
             pipeline,
@@ -103,20 +106,46 @@ impl Viewport3d {
 
     /// Draw `meshes` (world coordinates) from the first camera of `scene` into packed RGBA8.
     /// Without a camera the view is framed around the meshes.
-    pub fn draw(&mut self, scene: &EvaluatedScene, meshes: &[MeshGeometry], width: u32, height: u32) -> Result<Vec<u8>, String> {
+    /// With `orbit` the view circles the meshes instead of using the scene's camera. The
+    /// `selected` meshes are drawn too, in the highlight colour.
+    pub fn draw(
+        &mut self,
+        scene: &EvaluatedScene,
+        meshes: &[MeshGeometry],
+        selected: &[MeshGeometry],
+        orbit: Option<Orbit>,
+        width: u32,
+        height: u32,
+    ) -> Result<Vec<u8>, String> {
         let width = width.clamp(16, 1920);
         let height = height.clamp(16, 1080);
-        let merged = merge(meshes)?;
-        let camera = scene.cameras.first().cloned().unwrap_or_else(|| framing(merged.as_ref()));
+        let all: Vec<&MeshGeometry> = meshes.iter().chain(selected).collect();
+        // the index where the selected triangles start
+        let split = meshes.iter().filter(|m| m.indices.len() >= 3).fold(0u64, |n, m| n.saturating_add(m.indices.len() as u64));
+        let merged = merge(&all)?;
+        let camera = match (orbit, scene.cameras.first()) {
+            (None, Some(camera)) => camera.clone(),
+            (orbit, _) => framing(merged.as_ref(), orbit.unwrap_or_default()),
+        };
         let light = scene.lights.first();
+        self.camera = Some(camera.clone());
         let uploaded = match merged {
             Some(mesh) => Some(MeshGpu::upload(&self.device, &self.queue, &mesh)?),
             None => None,
         };
-        self.draw_camera(uploaded.as_ref().unwrap_or(&self.mesh), &camera, light, width, height)
+        let drawn = uploaded.as_ref().unwrap_or(&self.mesh);
+        let split = if uploaded.is_some() { u32::try_from(split).unwrap_or(u32::MAX).min(drawn.index_count) } else { drawn.index_count };
+        self.draw_camera(drawn, split, &camera, light, width, height)
     }
 
-    fn draw_camera(&self, mesh: &MeshGpu, camera: &Camera, light: Option<&Light>, width: u32, height: u32) -> Result<Vec<u8>, String> {
+    /// Where a move gizmo at `origin` shows in the last drawn frame of this size. `axes` are the
+    /// world directions of one unit of the three coordinates that dragging changes. `None` before
+    /// the first frame or when the origin is behind the camera.
+    pub fn gizmo(&self, origin: [f64; 3], axes: [[f64; 3]; 3], width: u32, height: u32) -> Option<Gizmo> {
+        gizmo_in(self.camera.as_ref()?, origin, axes, width.clamp(16, 1920), height.clamp(16, 1080))
+    }
+
+    fn draw_camera(&self, mesh: &MeshGpu, split: u32, camera: &Camera, light: Option<&Light>, width: u32, height: u32) -> Result<Vec<u8>, String> {
         let color = self.device.create_texture(&wgpu::TextureDescriptor {
             label: Some("viewport3d-color"),
             size: wgpu::Extent3d { width, height, depth_or_array_layers: 1 },
@@ -175,7 +204,9 @@ impl Viewport3d {
             pass.set_bind_group(0, &bind, &[]);
             pass.set_vertex_buffer(0, mesh.vertices.slice(..));
             pass.set_index_buffer(mesh.indices.slice(..), wgpu::IndexFormat::Uint32);
-            pass.draw_indexed(0..mesh.index_count, 0, 0..1);
+            // instance 1 marks the selection for the shader
+            pass.draw_indexed(0..split, 0, 0..1);
+            pass.draw_indexed(split..mesh.index_count, 0, 1..2);
         }
         let row = width.saturating_mul(4).div_ceil(256).saturating_mul(256);
         let buf_size = u64::from(row).saturating_mul(u64::from(height));
@@ -255,11 +286,37 @@ impl MeshGpu {
     }
 }
 
+/// A free view around the meshes: angles in radians, `zoom` > 1 comes closer.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct Orbit {
+    pub yaw: f64,
+    pub pitch: f64,
+    pub zoom: f64,
+}
+
+impl Default for Orbit {
+    fn default() -> Self {
+        Orbit { yaw: 0.0, pitch: 0.0, zoom: 1.0 }
+    }
+}
+
+impl Orbit {
+    /// Finite and in range, whatever the input was.
+    fn bounded(self) -> Self {
+        let finite = |v: f64, or: f64| if v.is_finite() { v } else { or };
+        Orbit {
+            yaw: finite(self.yaw, 0.0) % std::f64::consts::TAU,
+            pitch: finite(self.pitch, 0.0).clamp(-1.5, 1.5),
+            zoom: finite(self.zoom, 1.0).clamp(0.1, 20.0),
+        }
+    }
+}
+
 /// Most vertices one preview frame draws.
 const MAX_VERTICES: usize = 4_000_000;
 
 /// All meshes as one; `None` when there is no triangle.
-fn merge(meshes: &[MeshGeometry]) -> Result<Option<MeshGeometry>, String> {
+fn merge(meshes: &[&MeshGeometry]) -> Result<Option<MeshGeometry>, String> {
     let mut out = MeshGeometry::default();
     for m in meshes.iter().filter(|m| m.indices.len() >= 3) {
         if out.positions.len().saturating_add(m.positions.len()) > MAX_VERTICES || out.indices.len().saturating_add(m.indices.len()) > MAX_VERTICES * 6 {
@@ -272,8 +329,10 @@ fn merge(meshes: &[MeshGeometry]) -> Result<Option<MeshGeometry>, String> {
     Ok((!out.indices.is_empty()).then_some(out))
 }
 
-/// A camera on +Z that sees the bounds of `mesh` (the origin when there is none).
-fn framing(mesh: Option<&MeshGeometry>) -> Camera {
+/// A camera that sees the bounds of `mesh` (the origin when there is none) from `orbit`; the
+/// default orbit looks from +Z.
+fn framing(mesh: Option<&MeshGeometry>, orbit: Orbit) -> Camera {
+    let orbit = orbit.bounded();
     let mut camera = Camera::new(0, "default".into(), "Camera".into());
     let (mut lo, mut hi) = ([f32::MAX; 3], [f32::MIN; 3]);
     for p in mesh.iter().flat_map(|m| &m.positions).filter(|p| p.iter().all(|x| x.is_finite())) {
@@ -287,8 +346,13 @@ fn framing(mesh: Option<&MeshGeometry>) -> Camera {
     }
     let center = [0, 1, 2].map(|i| f64::from(lo[i]) * 0.5 + f64::from(hi[i]) * 0.5);
     let radius = [0, 1, 2].map(|i| f64::from(hi[i]) - f64::from(lo[i])).iter().map(|x| x * x).sum::<f64>().sqrt().max(0.01) * 0.5;
-    let distance = radius / (camera.vfov_rad() * 0.5).sin().max(0.05) * 1.1;
-    camera.transform.translation = [center[0], center[1], center[2] + distance];
+    let distance = radius / (camera.vfov_rad() * 0.5).sin().max(0.05) * 1.1 / orbit.zoom;
+    let (sy, cy) = orbit.yaw.sin_cos();
+    let (sp, cp) = orbit.pitch.sin_cos();
+    camera.transform.translation = [center[0] + distance * cp * sy, center[1] + distance * sp, center[2] + distance * cp * cy];
+    // yaw about +Y, then pitch about the camera's own X
+    let (hy, hp) = (orbit.yaw * 0.5, -orbit.pitch * 0.5);
+    camera.transform.rotation = [hy.cos() * hp.sin(), hy.sin() * hp.cos(), -hy.sin() * hp.sin(), hy.cos() * hp.cos()];
     camera.near = (distance - radius * 2.0).max(distance * 0.001);
     camera.far = distance + radius * 4.0;
     camera
@@ -337,7 +401,39 @@ fn cube_glb() -> Vec<u8> {
     out
 }
 
-fn uniforms(camera: &Camera, light: Option<&Light>, width: u32, height: u32) -> Vec<u8> {
+/// A move gizmo in frame pixels.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct Gizmo {
+    pub origin: [f32; 2],
+    /// The point `step` units along each axis; `None` when it is behind the camera.
+    pub tips: [Option<[f32; 2]>; 3],
+    pub step: f64,
+}
+
+fn gizmo_in(camera: &Camera, origin: [f64; 3], axes: [[f64; 3]; 3], width: u32, height: u32) -> Option<Gizmo> {
+    let mvp = view_projection(camera, width, height);
+    let screen = |p: [f64; 3]| {
+        let [x, y, z] = p.map(|v| v as f32);
+        let clip = |row: usize| [x, y, z, 1.0].iter().enumerate().map(|(k, v)| mvp.get(k * 4 + row).copied().unwrap_or(0.0) * v).sum::<f32>();
+        let w = clip(3);
+        let at = [(clip(0) / w * 0.5 + 0.5) * width as f32, (0.5 - clip(1) / w * 0.5) * height as f32];
+        (w > 1e-6 && at.iter().all(|v| v.is_finite())).then_some(at)
+    };
+    let eye = camera.transform.translation;
+    let distance = origin.iter().zip(eye).map(|(a, b)| (a - b) * (a - b)).sum::<f64>().sqrt();
+    // a tenth of the distance: long enough on screen, short enough to stay nearly linear
+    let step = (distance * 0.1).max(1e-3);
+    let tips = axes.map(|axis| {
+        let mut tip = origin;
+        for (t, d) in tip.iter_mut().zip(axis) {
+            *t += d * step;
+        }
+        screen(tip)
+    });
+    Some(Gizmo { origin: screen(origin)?, tips, step })
+}
+
+fn view_projection(camera: &Camera, width: u32, height: u32) -> [f32; 16] {
     let aspect = if height == 0 { camera.aspect as f32 } else { width as f32 / height as f32 };
     let proj = match camera.kind {
         cfa4_project::scene3d::CameraKind::Perspective => perspective(camera.vfov_rad() as f32, aspect, camera.near as f32, camera.far as f32),
@@ -347,7 +443,11 @@ fn uniforms(camera: &Camera, light: Option<&Light>, width: u32, height: u32) -> 
     let fwd = Scene3d::camera_forward(camera);
     let target = [eye[0] + fwd[0] as f32, eye[1] + fwd[1] as f32, eye[2] + fwd[2] as f32];
     let view = look_at(eye, target, [0.0, 1.0, 0.0]);
-    let mvp = mul4(&proj, &view);
+    mul4(&proj, &view)
+}
+
+fn uniforms(camera: &Camera, light: Option<&Light>, width: u32, height: u32) -> Vec<u8> {
+    let mvp = view_projection(camera, width, height);
     let (lx, ly, lz, intensity) = match light {
         Some(l) => (l.transform.translation[0] as f32, l.transform.translation[1] as f32, l.transform.translation[2] as f32, l.intensity as f32),
         None => (0.35, 0.8, 0.45, 1.0),
@@ -413,18 +513,20 @@ fn normalize(v: [f32; 3]) -> [f32; 3] {
 const SHADER: &str = r#"
 struct Ubo { mvp: mat4x4<f32>, light: vec4<f32> }
 @group(0) @binding(0) var<uniform> u: Ubo;
-struct VsOut { @builtin(position) pos: vec4<f32>, @location(0) p: vec3<f32> }
-@vertex fn vs(@location(0) p: vec3<f32>) -> VsOut {
+struct VsOut { @builtin(position) pos: vec4<f32>, @location(0) p: vec3<f32>, @location(1) @interpolate(flat) selected: u32 }
+@vertex fn vs(@location(0) p: vec3<f32>, @builtin(instance_index) instance: u32) -> VsOut {
     var o: VsOut;
     o.pos = u.mvp * vec4<f32>(p, 1.0);
     o.p = p;
+    o.selected = instance;
     return o;
 }
 @fragment fn fs(i: VsOut) -> @location(0) vec4<f32> {
     // flat face normal from the screen derivatives; the sign does not matter
     let n = normalize(cross(dpdx(i.p), dpdy(i.p)));
     let ndl = max(abs(dot(n, normalize(u.light.xyz))), 0.15);
-    return vec4<f32>(vec3<f32>(0.85, 0.55, 0.25) * ndl, 1.0);
+    let base = select(vec3<f32>(0.85, 0.55, 0.25), vec3<f32>(0.3, 0.65, 1.0), i.selected == 1u);
+    return vec4<f32>(base * ndl, 1.0);
 }
 "#;
 
@@ -452,15 +554,39 @@ mod tests {
         cam.transform.translation = [0.0, 0.0, 2.2];
         scene.cameras.push(cam);
         let ev = scene.evaluate(Tick::ZERO);
-        let px = gpu.draw(&ev, &[], 64, 64).expect("draw");
+        let px = gpu.draw(&ev, &[], &[], None, 64, 64).expect("draw");
         let lit = px.chunks_exact(4).filter(|p| p[0] > 40).count();
         assert!(lit > 10, "expected a visible preview, lit={lit}");
 
         // a triangle far from the origin and no camera: the view is framed around it
         let tri = MeshGeometry { positions: vec![[99.0, 99.0, 0.0], [101.0, 99.0, 0.0], [100.0, 101.0, 0.0]], indices: vec![0, 1, 2] };
         let empty = Scene3d::default().evaluate(Tick::ZERO);
-        let px = gpu.draw(&empty, &[tri], 64, 64).expect("draw");
+        let px = gpu.draw(&empty, std::slice::from_ref(&tri), &[], None, 64, 64).expect("draw");
         let center = px.get((32 * 64 + 32) * 4).copied().unwrap_or(0);
         assert!(center > 25, "expected the framed triangle in the middle, {center}");
+
+        // the free view turned a little still sees it, also with a project camera in the scene
+        let orbit = Orbit { yaw: 0.6, pitch: 0.4, zoom: 1.0 };
+        let px = gpu.draw(&ev, std::slice::from_ref(&tri), &[], Some(orbit), 64, 64).expect("draw");
+        let center = px.get((32 * 64 + 32) * 4).copied().unwrap_or(0);
+        assert!(center > 25, "expected the orbited triangle in the middle, {center}");
+
+        // a selected mesh is drawn bluer than red
+        let px = gpu.draw(&empty, &[], &[tri], None, 64, 64).expect("draw");
+        let i = (32 * 64 + 32) * 4;
+        assert!(px.get(i + 2) > px.get(i), "expected the highlight colour");
+    }
+
+    #[test]
+    fn the_gizmo_projects_the_axes_of_the_framing_camera() {
+        let camera = framing(None, Orbit::default());
+        let axes = [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]];
+        let g = gizmo_in(&camera, [0.0; 3], axes, 200, 100).expect("visible");
+        assert!((g.origin[0] - 100.0).abs() < 0.5 && (g.origin[1] - 50.0).abs() < 0.5, "{g:?}");
+        let [x, y, z] = g.tips.map(|t| t.expect("tip"));
+        assert!(x[0] > 101.0 && (x[1] - 50.0).abs() < 0.5, "X points right: {x:?}");
+        assert!(y[1] < 49.0 && (y[0] - 100.0).abs() < 0.5, "Y points up: {y:?}");
+        assert!((z[0] - 100.0).abs() < 0.5 && (z[1] - 50.0).abs() < 0.5, "Z points at the camera: {z:?}");
+        assert_eq!(gizmo_in(&camera, [0.0, 0.0, 1e6], axes, 200, 100), None, "behind the camera");
     }
 }

@@ -7096,6 +7096,21 @@ export.summary	Low	matala
 	Manual setup. CFA4 runs none of these commands.	Manuaalinen asennus. CFA4 ei suorita mitään näistä komennoista.
 	Install preview (not run)	Asennuksen esikatselu (ei suoriteta)
 	Undo preview (not run)	Peruutuksen esikatselu (ei suoriteta)
+	Ticked attributes are removed.	Valitut määritteet poistetaan.
+	Three-Way Color Corrector	Kolmitievärikorjain
+	Tonal Range	Sävyalue
+	Shadow Hue	Varjot: Sävy
+	Shadow Balance	Varjot: Tasapaino
+	Shadow Level	Varjot: Taso
+	Shadow Softness	Varjot: Pehmeys
+	Midtone Hue	Keskisävyt: Sävy
+	Midtone Balance	Keskisävyt: Tasapaino
+	Midtone Level	Keskisävyt: Taso
+	Highlight Hue	Kohokohdat: Sävy
+	Highlight Balance	Kohokohdat: Tasapaino
+	Highlight Level	Kohokohdat: Taso
+	Highlight Softness	Kohokohdat: Pehmeys
+	Maintain Audio Pitch	Säilytä äänenkorkeus
 	Humanoid profile	Humanoidiprofiili
 	Profile:	Profiili:
 	Technical animation check, not a medical or biomechanical assessment.	Animaation tekninen tarkistus, ei lääketieteellinen tai biomekaaninen arvio.
@@ -7288,6 +7303,12 @@ export.summary	Low	matala
 	Render Audio…	Renderöi ääni…
 	Export PDF…	Vie PDF…
 	Instrument files	Soitintiedostot
+	Find Plugins	Etsi liitännäiset
+	Load Preset…	Lataa esiasetus…
+	Looking for plugins…	Etsitään liitännäisiä…
+	No instrument plugin found.	Instrumenttiliitännäisiä ei löytynyt.
+	Choose a plugin…	Valitse liitännäinen…
+	Preset files	Esiasetustiedostot
 	PDF saved: {path}	PDF tallennettu: {path}
 	Could not write the PDF file.	PDF-tiedostoa ei voitu kirjoittaa.
 	Time (s)	Aika (s)
@@ -7605,3 +7626,129 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} poistettu ko
 	The server asks for a key, which is not supported yet.	Palvelin pyytää avainta, mitä ei vielä tueta.
 	The server does not answer.	Palvelin ei vastaa.
 	{model} (runs in a cloud)	{model} (toimii pilvessä)
+	Smoothing	Tasoitus
+	Taper in (px)	Kavennus alussa (px)
+	Taper out (px)	Kavennus lopussa (px)
+	Pressure curve	Painekäyrä
+	Symmetry centre X (%)	Symmetrian keskipiste X (%)
+	Symmetry centre Y (%)	Symmetrian keskipiste Y (%)
+	Mirror left to right	Peilaa vasemmalta oikealle
+	Mirror top to bottom	Peilaa ylhäältä alas
+	Symmetry	Symmetria
+	Radial copies	Säteittäiset kopiot
+	Shift+drag draws a straight line.	Shift+veto piirtää suoran viivan.
+	3D View…	3D-näkymä…
+	3D View	3D-näkymä
+	Project camera	Projektin kamera
+	Time (s):	Aika (s):
+	Drag to rotate, scroll to zoom.	Kierrä vetämällä, zoomaa vierittämällä.
+	No geometry to draw	Ei piirrettävää geometriaa
+	Shown without animation	Näytetään ilman animaatiota
+	The active animation is missing	Aktiivinen animaatio puuttuu
+	Too large for the preview	Liian suuri esikatseluun
+# CFA4-VFX-001 E5c: particle sprite and trail (machine translation, not reviewed by a native speaker)
+	Sprite Source	Spriten lähde
+	Trail Length (seconds)	Jäljen pituus (sekunteina)
+# CFA4-BUI-ADAPTATION-001 C1: colour picker (machine translation, not reviewed by a native speaker)
+	Hue and saturation	Sävy ja kylläisyys
+	Before	Ennen
+	After	Jälkeen
+	The values are display (encoded) values.	Arvot ovat näyttöarvoja (koodattuja).
+	Hex value	Heksa-arvo
+	Recent colors	Viimeisimmät värit
+	This file is already in the project.	Tiedosto on jo projektissa.
+	Some scene objects refer to a removed asset.	Jotkin näkymän objektit viittaavat poistettuun resurssiin.
+	Write Back Edits to Spreadsheet	Kirjoita muutokset takaisin taulukkoon
+	Write Back Edits to Spreadsheet…	Kirjoita muutokset takaisin taulukkoon…
+	Write Back Edits…	Kirjoita muutokset takaisin…
+	Put the text you edited on the pages back into the credits' table, row by row	Vie sivuilla muokatun tekstin takaisin lopputekstien taulukkoon rivi riviltä
+	Also write the spreadsheet file (one that is not CSV gets a new CSV beside it)	Kirjoita myös taulukkotiedostoon (muu kuin CSV saa viereensä uuden CSV:n)
+	Your edits on the pages would change {n} rows of the credits' table. Untick what you do not want.	Muutoksesi sivuilla muuttaisivat {n} riviä lopputekstien taulukossa. Poista valinta siitä, mitä et halua.
+	None of your edits on the pages can be written back to the credits' table.	Mitään sivuilla tekemistäsi muutoksista ei voi kirjoittaa takaisin lopputekstien taulukkoon.
+	These edited layers stay on the pages only, because their text is not one cell of the sheet: {names}	Nämä muokatut tasot jäävät vain sivuille, koska niiden teksti ei ole taulukon yksi solu: {names}
+	Writing back…	Kirjoitetaan takaisin…
+	Written back: {n} rows changed.	Kirjoitettu takaisin: {n} riviä muuttui.
+	Saved to {file}.	Tallennettu: {file}.
+	Export Video…	Vie video…
+	Make a video of the credits with the editor's export settings; no project is kept	Tekee lopputeksteistä videon editorin vientiasetuksilla; projektia ei säilytetä
+	Preparing the export…	Valmistellaan vientiä…
+	Gradient Stops	Liukuvärin väripisteet
+	Gradient stops	Liukuvärin väripisteet
+	Stop position	Väripisteen sijainti
+	Stop color	Väripisteen väri
+	Add stop	Lisää väripiste
+	Remove stop	Poista väripiste
+# CFA4-VFX-001 E9: Bilateral Blur effect (machine translation, not reviewed by a native speaker)
+	Bilateral Blur	Bilateraalinen sumennus
+# CFA4-VFX-001 E6b: parenting and null object (machine translation, not reviewed by a native speaker)
+	Parent to Top Clip	Aseta ylin leike ylätasoksi
+	Clear Parent	Poista ylätaso
+	Null Object	Tyhjä objekti
+	Set Parent	Aseta ylätaso
+	New Null Object	Uusi tyhjä objekti
+	Open in Editor	Avaa editorissa
+	Place the credits in a new project in the CFA4 editor, with your edits	Sijoittaa lopputekstit muutoksineen uuteen projektiin CFA4-editorissa
+	Opening in the editor…	Avataan editorissa…
+	Edit in CFA4 Credits…	Muokkaa sovelluksessa CFA4 Tekijätiedot…
+	Opened in CFA4 Credits: {file}	Avattu sovelluksessa CFA4 Tekijätiedot: {file}
+	CFA4 Credits could not be started.	CFA4 Tekijätietoja ei voitu käynnistää.
+	Zoom to Fit	Sovita näkymään
+	Lock this curve against dragging	Lukitse käyrä vetämistä vastaan
+	Hide this curve	Piilota tämä käyrä
+	Show the other open curves here	Näytä muut avoimet käyrät tässä
+	DVD regions	DVD-alueet
+	Tick the regions the disc may play in; all ticked plays everywhere	Valitse alueet, joilla levyä saa toistaa; kaikki valittuina toistuu kaikkialla
+	Link offset (µs)	Linkin siirtymä (µs)
+	The file could not be read.	Tiedostoa ei voitu lukea.
+	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	Jokainen salaamattoman kuvatiedoston ruutu dekoodautuu kokonaan kuvakuvaajan kokoon ja kolmeen 12-bittiseen komponenttiin (toistotarkistus, ISDCF-12)
+	Emitter Shape	Emitterin muoto
+	Emitter Width	Emitterin leveys
+	Emitter Height	Emitterin korkeus
+	Point	Piste
+	Turbulence	Turbulenssi
+	Turbulence Speed	Turbulenssin nopeus
+	Swirl	Pyörre
+	Compatibility Report…	Yhteensopivuusraportti…
+	Save Compatibility Report	Tallenna yhteensopivuusraportti
+	The report could not be saved: {error}	Raporttia ei voitu tallentaa: {error}
+	Dedicated	Erillinen
+	Integrated	Integroitu
+	Display connected	Näyttö kytketty
+	Video memory	Näyttömuisti
+	Compute capability	Laskentakyky
+	Support level	Tukitaso
+	T0: detected only	T0: vain tunnistettu
+	T1: a driver starts on this device	T1: ajuri käynnistyy tällä laitteella
+	Driver version	Ajurin versio
+	Shader precision	Varjostimen tarkkuus
+	Hardware encoding	Laitteistokoodaus
+	Backends	Taustajärjestelmät
+	JSON files (*.json)	JSON-tiedostot (*.json)
+	GPU type	GPU:n tyyppi
+	needs an NVIDIA GPU on the proprietary driver	vaatii NVIDIA-GPU:n ja valmistajan ajurin
+	needs another vendor's GPU	vaatii toisen valmistajan GPU:n
+	needs a GPU with a VA-API driver	vaatii GPU:n, jolla on VA-API-ajuri
+	Original status	Alkuperäinen tila
+	Today	Tänään
+	Validity	Voimassaolo
+	Work without the network	Työskentele ilman verkkoa
+	New run…	Uusi ajo…
+	Record judgement	Kirjaa arvio
+	Folder with the clones	Kloonien kansio
+	Started	Aloitettu
+	The audit could not run: {reason}	Auditointia ei voitu suorittaa: {reason}
+	Expired	Vanhentunut
+	Judgement	Arvio
+	Evidence file	Todistetiedosto
+	Runs	Ajot
+	Earlier audits	Aiemmat auditoinnit
+	Audit	Auditointi
+	Workflows	Työnkulut
+	Workflow	Työnkulku
+	Current step	Nykyinen vaihe
+	Attempt	Yritys
+	Depends on	Riippuu
+	Resources	Resurssit
+	Checkpoint	Tarkistuspiste
+	No workflows in this project.	Tässä projektissa ei ole työnkulkuja.
+	Read only: running workflows cannot be changed from here yet.	Vain luku: käynnissä olevia työnkulkuja ei voi vielä muuttaa täältä.

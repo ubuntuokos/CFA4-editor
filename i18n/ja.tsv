@@ -7103,6 +7103,21 @@
 	Manual setup. CFA4 runs none of these commands.	手動設定です。CFA4 はこれらのコマンドを一切実行しません。
 	Install preview (not run)	インストールのプレビュー（実行されません）
 	Undo preview (not run)	元に戻す手順のプレビュー（実行されません）
+	Ticked attributes are removed.	チェックした属性は削除されます。
+	Three-Way Color Corrector	3ウェイカラー補正
+	Tonal Range	階調範囲
+	Shadow Hue	シャドウ：色相
+	Shadow Balance	シャドウ：バランス
+	Shadow Level	シャドウ：レベル
+	Shadow Softness	シャドウ：柔らかさ
+	Midtone Hue	中間調：色相
+	Midtone Balance	中間調：バランス
+	Midtone Level	中間調：レベル
+	Highlight Hue	ハイライト：色相
+	Highlight Balance	ハイライト：バランス
+	Highlight Level	ハイライト：レベル
+	Highlight Softness	ハイライト：柔らかさ
+	Maintain Audio Pitch	オーディオのピッチを維持
 	Humanoid profile	ヒューマノイド プロファイル
 	Profile:	プロファイル:
 	Technical animation check, not a medical or biomechanical assessment.	アニメーションの技術的な検査であり、医学的・生体力学的な評価ではありません。
@@ -7295,6 +7310,12 @@
 	Render Audio…	オーディオを書き出し…
 	Export PDF…	PDF を書き出し…
 	Instrument files	音源ファイル
+	Find Plugins	プラグインを検索
+	Load Preset…	プリセットを読み込む…
+	Looking for plugins…	プラグインを検索中…
+	No instrument plugin found.	楽器プラグインが見つかりません。
+	Choose a plugin…	プラグインを選択…
+	Preset files	プリセットファイル
 	PDF saved: {path}	PDF を保存しました: {path}
 	Could not write the PDF file.	PDF ファイルを書き込めませんでした。
 	Time (s)	時間（秒）
@@ -7612,3 +7633,129 @@ skills.install	Removed the skill {name} from {target}.	スキル {name} を {tar
 	The server asks for a key, which is not supported yet.	サーバーがキーを要求していますが、まだ対応していません。
 	The server does not answer.	サーバーが応答しません。
 	{model} (runs in a cloud)	{model}（クラウドで実行）
+	Smoothing	スムージング
+	Taper in (px)	入り抜き：始点（px）
+	Taper out (px)	入り抜き：終点（px）
+	Pressure curve	筆圧カーブ
+	Symmetry centre X (%)	対称の中心 X（%）
+	Symmetry centre Y (%)	対称の中心 Y（%）
+	Mirror left to right	左右反転
+	Mirror top to bottom	上下反転
+	Symmetry	対称
+	Radial copies	放射状コピー
+	Shift+drag draws a straight line.	Shift+ドラッグで直線を描きます。
+	3D View…	3D ビュー…
+	3D View	3D ビュー
+	Project camera	プロジェクトのカメラ
+	Time (s):	時間（秒）：
+	Drag to rotate, scroll to zoom.	ドラッグで回転、スクロールでズーム。
+	No geometry to draw	描画するジオメトリがありません
+	Shown without animation	アニメーションなしで表示
+	The active animation is missing	有効なアニメーションがありません
+	Too large for the preview	プレビューには大きすぎます
+# CFA4-VFX-001 E5c: particle sprite and trail (machine translation, not reviewed by a native speaker)
+	Sprite Source	スプライトのソース
+	Trail Length (seconds)	軌跡の長さ（秒）
+# CFA4-BUI-ADAPTATION-001 C1: colour picker (machine translation, not reviewed by a native speaker)
+	Hue and saturation	色相と彩度
+	Before	変更前
+	After	変更後
+	The values are display (encoded) values.	値は表示用（エンコード済み）の値です。
+	Hex value	16進値
+	Recent colors	最近使った色
+	This file is already in the project.	このファイルはすでにプロジェクトにあります。
+	Some scene objects refer to a removed asset.	削除されたアセットを参照しているシーンオブジェクトがあります。
+	Write Back Edits to Spreadsheet	編集内容をスプレッドシートに書き戻す
+	Write Back Edits to Spreadsheet…	編集内容をスプレッドシートに書き戻す…
+	Write Back Edits…	編集内容を書き戻す…
+	Put the text you edited on the pages back into the credits' table, row by row	ページで編集したテキストを、クレジットの表に行ごとに書き戻します
+	Also write the spreadsheet file (one that is not CSV gets a new CSV beside it)	スプレッドシートのファイルにも書き込む(CSV 以外のファイルには横に新しい CSV を作成)
+	Your edits on the pages would change {n} rows of the credits' table. Untick what you do not want.	ページでの編集により、クレジットの表の {n} 行が変わります。不要なものはチェックを外してください。
+	None of your edits on the pages can be written back to the credits' table.	ページでの編集のうち、クレジットの表に書き戻せるものはありません。
+	These edited layers stay on the pages only, because their text is not one cell of the sheet: {names}	これらの編集したレイヤーはページ上だけに残ります。テキストが表の 1 つのセルではないためです: {names}
+	Writing back…	書き戻し中…
+	Written back: {n} rows changed.	書き戻しました: {n} 行が変更されました。
+	Saved to {file}.	{file} に保存しました。
+	Export Video…	ビデオを書き出し…
+	Make a video of the credits with the editor's export settings; no project is kept	エディターの書き出し設定でクレジットのビデオを作成します。プロジェクトは残りません
+	Preparing the export…	書き出しを準備中…
+	Gradient Stops	グラデーションの分岐点
+	Gradient stops	グラデーションの分岐点
+	Stop position	分岐点の位置
+	Stop color	分岐点のカラー
+	Add stop	分岐点を追加
+	Remove stop	分岐点を削除
+# CFA4-VFX-001 E9: Bilateral Blur effect (machine translation, not reviewed by a native speaker)
+	Bilateral Blur	バイラテラルブラー
+# CFA4-VFX-001 E6b: parenting and null object (machine translation, not reviewed by a native speaker)
+	Parent to Top Clip	一番上のクリップを親にする
+	Clear Parent	親を解除
+	Null Object	ヌルオブジェクト
+	Set Parent	親を設定
+	New Null Object	新規ヌルオブジェクト
+	Open in Editor	エディターで開く
+	Place the credits in a new project in the CFA4 editor, with your edits	編集内容を含めて、クレジットを CFA4 エディターの新しいプロジェクトに配置します
+	Opening in the editor…	エディターで開いています…
+	Edit in CFA4 Credits…	CFA4 クレジットで編集…
+	Opened in CFA4 Credits: {file}	CFA4 クレジットで開きました: {file}
+	CFA4 Credits could not be started.	CFA4 クレジットを起動できませんでした。
+	Zoom to Fit	全体を表示
+	Lock this curve against dragging	このカーブをドラッグできないようにロック
+	Hide this curve	このカーブを隠す
+	Show the other open curves here	開いている他のカーブをここに表示
+	DVD regions	DVDリージョン
+	Tick the regions the disc may play in; all ticked plays everywhere	ディスクを再生できるリージョンにチェックを付けてください。すべてチェックすると、どこでも再生できます
+	Link offset (µs)	リンクオフセット (µs)
+	The file could not be read.	ファイルを読み込めませんでした。
+	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	暗号化されていない各ピクチャーファイルのすべてのフレームが、ピクチャー記述子のサイズと12ビット3成分で完全にデコードできる(再生チェック、ISDCF-12)
+	Emitter Shape	エミッターの形状
+	Emitter Width	エミッターの幅
+	Emitter Height	エミッターの高さ
+	Point	点
+	Turbulence	乱流
+	Turbulence Speed	乱流の速度
+	Swirl	渦
+	Compatibility Report…	互換性レポート…
+	Save Compatibility Report	互換性レポートを保存
+	The report could not be saved: {error}	レポートを保存できませんでした: {error}
+	Dedicated	ディスクリート
+	Integrated	内蔵
+	Display connected	ディスプレイ接続
+	Video memory	ビデオメモリ
+	Compute capability	計算能力
+	Support level	サポートレベル
+	T0: detected only	T0: 検出のみ
+	T1: a driver starts on this device	T1: このデバイスでドライバーが起動する
+	Driver version	ドライバーのバージョン
+	Shader precision	シェーダー精度
+	Hardware encoding	ハードウェアエンコード
+	Backends	バックエンド
+	JSON files (*.json)	JSON ファイル (*.json)
+	GPU type	GPU の種類
+	needs an NVIDIA GPU on the proprietary driver	プロプライエタリドライバーを使う NVIDIA GPU が必要
+	needs another vendor's GPU	別のベンダーの GPU が必要
+	needs a GPU with a VA-API driver	VA-API ドライバーを持つ GPU が必要
+	Original status	元のステータス
+	Today	今日の扱い
+	Validity	有効性
+	Work without the network	ネットワークなしで作業
+	New run…	新しい実行…
+	Record judgement	判定を記録
+	Folder with the clones	クローンのあるフォルダー
+	Started	開始日時
+	The audit could not run: {reason}	監査を実行できませんでした: {reason}
+	Expired	期限切れ
+	Judgement	判定
+	Evidence file	証拠ファイル
+	Runs	実行履歴
+	Earlier audits	過去の監査
+	Audit	監査
+	Workflows	ワークフロー一覧
+	Workflow	ワークフロー
+	Current step	現在のステップ
+	Attempt	試行
+	Depends on	依存先
+	Resources	リソース
+	Checkpoint	チェックポイント
+	No workflows in this project.	このプロジェクトにはワークフローがありません。
+	Read only: running workflows cannot be changed from here yet.	読み取り専用：実行中のワークフローはまだここから変更できません。

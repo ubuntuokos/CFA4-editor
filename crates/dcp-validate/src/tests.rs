@@ -1738,3 +1738,45 @@ fn the_sign_language_rule_arrived_with_profile_versions_7_8_and_9() {
     }
     assert_eq!(rules::find(SLV_CARRIAGE).map(|r| r.task), Some("ISDCF-10"));
 }
+
+#[test]
+fn the_playout_check_decodes_the_picture() {
+    // a good frame decodes
+    let r = edited("play-good", Edit { picture: Some(good_track_file()), ..Edit::default() }, "delivery-preflight");
+    assert_eq!(statuses(&r, PLAY_DECODE), [Status::Pass], "{:?}", outcome(&r));
+    // a frame whose main header is damaged after the size segment: readable as a track file, but it does not decode
+    let mut cut = frame_2k();
+    let n = cut.len();
+    for b in cut[n / 2..n - 2].iter_mut() {
+        *b = 0xFF;
+    }
+    let r = edited("play-cut", Edit { picture: Some(track_file(3, &[cut], 24, (1998, 1080))), ..Edit::default() }, "delivery-preflight");
+    let m = messages(&r, PLAY_DECODE, Status::Fail);
+    assert!(m.len() == 1 && m[0].contains("frame 0") && m[0].contains("does not decode"), "{m:?}");
+    // a descriptor that says another size than the codestream
+    let r = edited("play-size", Edit { picture: Some(track_file(3, &[frame_2k()], 24, (1920, 1080))), ..Edit::default() }, "delivery-preflight");
+    let m = messages(&r, PLAY_DECODE, Status::Fail);
+    assert!(m.iter().any(|m| m.contains("decodes to 1998 × 1080, the picture descriptor says 1920 × 1080")), "{m:?}");
+}
+
+#[test]
+fn the_playout_check_samples_or_reads_every_frame() {
+    assert_eq!(crate::playout::frames_to_decode(100, true).len(), 100);
+    assert_eq!(crate::playout::frames_to_decode(100, false), [0, 24, 48, 72, 96, 99]);
+    assert_eq!(crate::playout::frames_to_decode(1, false), [0]);
+    assert!(crate::playout::frames_to_decode(0, false).is_empty());
+    let ok = [(12, 1998, 1080); 3];
+    assert!(crate::playout::image_problems(1998, 1080, &ok, (1998, 1080)).is_empty());
+    let p = crate::playout::image_problems(1998, 1080, &[(12, 1998, 1080), (10, 999, 1080)], (1998, 1080));
+    assert!(p.iter().any(|m| m.contains("2 components")) && p.iter().any(|m| m.contains("component 2 has 10 bits")), "{p:?}");
+}
+
+#[test]
+fn the_playout_rule_arrived_with_profile_versions_8_9_and_10() {
+    for (id, v) in [("smpte-cinema", 8), ("delivery-preflight", 9), ("rdd52-bv21", 10)] {
+        let (now, before) = (Profile::builtin_version(id, v).unwrap(), Profile::builtin_version(id, v - 1).unwrap());
+        assert!(now.contains(PLAY_DECODE) && !before.contains(PLAY_DECODE), "{id}");
+        assert!(now.rules.iter().any(|r| r.rule == PLAY_DECODE && !r.required), "{id} is optional");
+    }
+    assert_eq!(rules::find(PLAY_DECODE).map(|r| r.task), Some("ISDCF-12"));
+}

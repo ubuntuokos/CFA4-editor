@@ -31,6 +31,8 @@ macro_rules! out {
 }
 
 mod args;
+#[cfg(feature = "assurance")]
+mod assurance_cmd;
 mod binaural;
 mod camera_host;
 mod codecs_cmd;
@@ -39,6 +41,7 @@ mod engine_log;
 mod ff_args;
 mod ff_cmd;
 mod gpu_multi;
+mod gpu_report;
 mod gpu_transfer;
 mod media_ops;
 mod mi_bench;
@@ -321,6 +324,10 @@ impl Backend {
             }
             return Backend::Bridge(BridgeClient::new(addr).unwrap_or_else(|e| usage(e)));
         }
+        // `render.sliced` starts this same program as its slice worker (`render-worker`)
+        if let Ok(exe) = std::env::current_exe() {
+            cfa4_engine::render_sliced::set_worker_program(exe);
+        }
         let mut s = Session::default();
         s.camera_host = Some(std::sync::Arc::new(camera_host::V4l2Cameras));
         // user export presets (and other per-user libraries) from the data directory
@@ -599,10 +606,18 @@ async fn surfaces(a: &Args) {
     }
 }
 
-/// `cfa4-cli assurance rules | runs | report <runId> | legacy-import <inventory.json>`
+/// `cfa4-cli assurance run | rules | runs | report <runId> | legacy-import <inventory.json>`
 /// (CFA4-AUDIT-PROJECT-001): the same `assurance.*` methods `serve` offers.
 #[cfg(feature = "assurance")]
 fn assurance(a: &Args) {
+    if a.pos(1) == Some("run") {
+        match assurance_cmd::run(a) {
+            Ok(v) => print(a, &v),
+            Err(assurance_cmd::Refusal::Usage(e)) => usage(e),
+            Err(assurance_cmd::Refusal::Failed(e)) => fail(format!("assurance run: {e}")),
+        }
+        return;
+    }
     if let Some(opt) = a.unknown_opt(&["--compact"]) {
         usage(format!("unknown assurance option `{opt}`"));
     }
@@ -612,7 +627,7 @@ fn assurance(a: &Args) {
         Some("runs") => ("assurance.runs", json!({})),
         Some("report") => ("assurance.report", json!({ "runId": need("runId") })),
         Some("legacy-import") => ("assurance.legacyImport", json!({ "path": need("inventory.json") })),
-        _ => usage("assurance rules | runs | report <runId> | legacy-import <inventory.json>"),
+        _ => usage("assurance run | rules | runs | report <runId> | legacy-import <inventory.json>"),
     };
     match cfa4_store::assurance_api::handle(method, &params) {
         Ok(v) => print(a, &v),
@@ -1119,6 +1134,11 @@ async fn cli() {
                     Ok(history) => s.tasks.set_history(std::sync::Arc::new(history)),
                     Err(e) => diag(format_args!("cfa4-cli serve: the task history is off ({e}); tasks run as before")),
                 }
+                // the durable WorkPlan runs (`workflow.*`, CFA4-DONOR-UPSTASH-WORKFLOW-001)
+                match cfa4_store::StoreConfig::load().and_then(|c| cfa4_store::workflow::StoreWorkflows::start(c, std::time::Duration::from_secs(5))) {
+                    Ok(workflows) => s.tasks.set_workflows(std::sync::Arc::new(Workflows(workflows))),
+                    Err(e) => diag(format_args!("cfa4-cli serve: the workflow view is off ({e}); tasks run as before")),
+                }
                 // the media index (CFA4-MEDIA-INTELLIGENCE-001 F1): search and status; without it the `mi.*` commands say so
                 match cfa4_store::StoreConfig::load().and_then(|c| cfa4_store::mi_engine::StoreIndex::start(c, std::time::Duration::from_secs(5))) {
                     Ok(index) => s.set_media_index(std::sync::Arc::new(index)),
@@ -1276,6 +1296,19 @@ fn set_custom_bounds(p: &mut Value, start: Option<&str>, end: Option<&str>) {
     }
     if let Some(s1) = end {
         p["endSeconds"] = parse_value(s1);
+    }
+}
+
+/// The engine's view of the stored WorkPlan runs.
+struct Workflows(cfa4_store::workflow::StoreWorkflows);
+
+impl cfa4_engine::workflow::WorkflowReader for Workflows {
+    fn runs(&self, project: &str, limit: usize) -> Result<serde_json::Value, String> {
+        self.0.runs(project, limit)
+    }
+
+    fn run(&self, project: &str, run_id: &str) -> Result<serde_json::Value, String> {
+        self.0.run(project, run_id)
     }
 }
 

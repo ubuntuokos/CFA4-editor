@@ -15,7 +15,18 @@
       "title": "sémák a DATA-PG sématérkép szerint",
       "severity": "MEDIUM",
       "required_level": "tested",
-      "source": "új: migrációk"
+      "source": "új: migrációk",
+      "depends_on": [
+        "CAR-DB-001"
+      ]
+    },
+    {
+      "id": "CAR-DB-003",
+      "version": 1,
+      "title": "fejlesztői eszközben sincs második adatbázismotor",
+      "severity": "MEDIUM",
+      "required_level": "tested",
+      "source": "helyi klón"
     }
   ]
 }

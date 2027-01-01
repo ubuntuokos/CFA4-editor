@@ -7096,6 +7096,21 @@ export.summary	Low	låg
 	Manual setup. CFA4 runs none of these commands.	Manuell inställning. CFA4 kör inget av dessa kommandon.
 	Install preview (not run)	Förhandsvisning av installation (körs inte)
 	Undo preview (not run)	Förhandsvisning av ångra (körs inte)
+	Ticked attributes are removed.	Markerade attribut tas bort.
+	Three-Way Color Corrector	Trevägs färgkorrigering
+	Tonal Range	Tonområde
+	Shadow Hue	Skuggor: Nyans
+	Shadow Balance	Skuggor: Balans
+	Shadow Level	Skuggor: Nivå
+	Shadow Softness	Skuggor: Mjukhet
+	Midtone Hue	Mellantoner: Nyans
+	Midtone Balance	Mellantoner: Balans
+	Midtone Level	Mellantoner: Nivå
+	Highlight Hue	Högdagrar: Nyans
+	Highlight Balance	Högdagrar: Balans
+	Highlight Level	Högdagrar: Nivå
+	Highlight Softness	Högdagrar: Mjukhet
+	Maintain Audio Pitch	Behåll ljudets tonhöjd
 	Humanoid profile	Humanoid profil
 	Profile:	Profil:
 	Technical animation check, not a medical or biomechanical assessment.	Teknisk kontroll av animationen, inte en medicinsk eller biomekanisk bedömning.
@@ -7288,6 +7303,12 @@ export.summary	Low	låg
 	Render Audio…	Rendera ljud…
 	Export PDF…	Exportera PDF…
 	Instrument files	Instrumentfiler
+	Find Plugins	Sök insticksmoduler
+	Load Preset…	Läs in förinställning…
+	Looking for plugins…	Söker insticksmoduler…
+	No instrument plugin found.	Ingen instrumentinsticksmodul hittades.
+	Choose a plugin…	Välj en insticksmodul…
+	Preset files	Förinställningsfiler
 	PDF saved: {path}	PDF sparad: {path}
 	Could not write the PDF file.	PDF-filen kunde inte skrivas.
 	Time (s)	Tid (s)
@@ -7605,3 +7626,129 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} borttagen fr
 	The server asks for a key, which is not supported yet.	Servern begär en nyckel, vilket inte stöds ännu.
 	The server does not answer.	Servern svarar inte.
 	{model} (runs in a cloud)	{model} (körs i ett moln)
+	Smoothing	Utjämning
+	Taper in (px)	Avsmalning i början (px)
+	Taper out (px)	Avsmalning i slutet (px)
+	Pressure curve	Tryckkurva
+	Symmetry centre X (%)	Symmetricentrum X (%)
+	Symmetry centre Y (%)	Symmetricentrum Y (%)
+	Mirror left to right	Spegla vänster till höger
+	Mirror top to bottom	Spegla uppifrån och ned
+	Symmetry	Symmetri
+	Radial copies	Radiella kopior
+	Shift+drag draws a straight line.	Skift+dra ritar en rak linje.
+	3D View…	3D-vy…
+	3D View	3D-vy
+	Project camera	Projektkamera
+	Time (s):	Tid (s):
+	Drag to rotate, scroll to zoom.	Dra för att rotera, rulla för att zooma.
+	No geometry to draw	Ingen geometri att rita
+	Shown without animation	Visas utan animering
+	The active animation is missing	Den aktiva animeringen saknas
+	Too large for the preview	För stort för förhandsvisningen
+# CFA4-VFX-001 E5c: particle sprite and trail (machine translation, not reviewed by a native speaker)
+	Sprite Source	Spritekälla
+	Trail Length (seconds)	Spårlängd (sekunder)
+# CFA4-BUI-ADAPTATION-001 C1: colour picker (machine translation, not reviewed by a native speaker)
+	Hue and saturation	Nyans och mättnad
+	Before	Före
+	After	Efter
+	The values are display (encoded) values.	Värdena är visningsvärden (kodade).
+	Hex value	Hexvärde
+	Recent colors	Senaste färgerna
+	This file is already in the project.	Filen finns redan i projektet.
+	Some scene objects refer to a removed asset.	Vissa scenobjekt hänvisar till en borttagen resurs.
+	Write Back Edits to Spreadsheet	Skriv tillbaka ändringar till kalkylbladet
+	Write Back Edits to Spreadsheet…	Skriv tillbaka ändringar till kalkylbladet…
+	Write Back Edits…	Skriv tillbaka ändringar…
+	Put the text you edited on the pages back into the credits' table, row by row	För tillbaka texten du ändrat på sidorna till eftertextens tabell, rad för rad
+	Also write the spreadsheet file (one that is not CSV gets a new CSV beside it)	Skriv även kalkylbladsfilen (en fil som inte är CSV får en ny CSV bredvid sig)
+	Your edits on the pages would change {n} rows of the credits' table. Untick what you do not want.	Dina ändringar på sidorna skulle ändra {n} rader i eftertextens tabell. Avmarkera det du inte vill ha.
+	None of your edits on the pages can be written back to the credits' table.	Ingen av dina ändringar på sidorna kan skrivas tillbaka till eftertextens tabell.
+	These edited layers stay on the pages only, because their text is not one cell of the sheet: {names}	Dessa ändrade lager stannar bara på sidorna, eftersom deras text inte är en enda cell i bladet: {names}
+	Writing back…	Skriver tillbaka…
+	Written back: {n} rows changed.	Tillbakaskrivet: {n} rader ändrade.
+	Saved to {file}.	Sparat i {file}.
+	Export Video…	Exportera video…
+	Make a video of the credits with the editor's export settings; no project is kept	Gör en video av eftertexterna med redigerarens exportinställningar; inget projekt sparas
+	Preparing the export…	Förbereder exporten…
+	Gradient Stops	Toningsstopp
+	Gradient stops	Toningsstopp
+	Stop position	Stoppets position
+	Stop color	Stoppets färg
+	Add stop	Lägg till stopp
+	Remove stop	Ta bort stopp
+# CFA4-VFX-001 E9: Bilateral Blur effect (machine translation, not reviewed by a native speaker)
+	Bilateral Blur	Bilateral oskärpa
+# CFA4-VFX-001 E6b: parenting and null object (machine translation, not reviewed by a native speaker)
+	Parent to Top Clip	Gör översta klippet överordnat
+	Clear Parent	Ta bort överordnad
+	Null Object	Tomt objekt
+	Set Parent	Ange överordnad
+	New Null Object	Nytt tomt objekt
+	Open in Editor	Öppna i redigeraren
+	Place the credits in a new project in the CFA4 editor, with your edits	Lägger eftertexterna med dina ändringar i ett nytt projekt i CFA4-redigeraren
+	Opening in the editor…	Öppnar i redigeraren…
+	Edit in CFA4 Credits…	Redigera i CFA4 Eftertexter…
+	Opened in CFA4 Credits: {file}	Öppnat i CFA4 Eftertexter: {file}
+	CFA4 Credits could not be started.	CFA4 Eftertexter kunde inte startas.
+	Zoom to Fit	Anpassa till vyn
+	Lock this curve against dragging	Lås kurvan mot dragning
+	Hide this curve	Dölj denna kurva
+	Show the other open curves here	Visa de andra öppna kurvorna här
+	DVD regions	DVD-regioner
+	Tick the regions the disc may play in; all ticked plays everywhere	Kryssa i de regioner där skivan får spelas upp; alla ikryssade betyder överallt
+	Link offset (µs)	Länkoffset (µs)
+	The file could not be read.	Filen kunde inte läsas.
+	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	Varje bildruta i varje okrypterad bildfil avkodas helt, till bilddeskriptorns storlek och tre 12-bitarskomponenter (uppspelningskontroll, ISDCF-12)
+	Emitter Shape	Emitterform
+	Emitter Width	Emitterbredd
+	Emitter Height	Emitterhöjd
+	Point	Punkt
+	Turbulence	Turbulens
+	Turbulence Speed	Turbulenshastighet
+	Swirl	Virvel
+	Compatibility Report…	Kompatibilitetsrapport…
+	Save Compatibility Report	Spara kompatibilitetsrapport
+	The report could not be saved: {error}	Rapporten kunde inte sparas: {error}
+	Dedicated	Dedikerat
+	Integrated	Integrerat
+	Display connected	Skärm ansluten
+	Video memory	Grafikminne
+	Compute capability	Beräkningsförmåga
+	Support level	Stödnivå
+	T0: detected only	T0: endast upptäckt
+	T1: a driver starts on this device	T1: en drivrutin startar på enheten
+	Driver version	Drivrutinsversion
+	Shader precision	Shaderprecision
+	Hardware encoding	Hårdvarukodning
+	Backends	Bakgrundssystem
+	JSON files (*.json)	JSON-filer (*.json)
+	GPU type	GPU-typ
+	needs an NVIDIA GPU on the proprietary driver	kräver en NVIDIA-GPU med den proprietära drivrutinen
+	needs another vendor's GPU	kräver en GPU från en annan tillverkare
+	needs a GPU with a VA-API driver	kräver en GPU med VA-API-drivrutin
+	Original status	Ursprunglig status
+	Today	I dag
+	Validity	Giltighet
+	Work without the network	Arbeta utan nätverk
+	New run…	Ny körning…
+	Record judgement	Registrera bedömning
+	Folder with the clones	Mapp med klonerna
+	Started	Startad
+	The audit could not run: {reason}	Granskningen kunde inte köras: {reason}
+	Expired	Utgången
+	Judgement	Bedömning
+	Evidence file	Beviset (fil)
+	Runs	Körningar
+	Earlier audits	Tidigare granskningar
+	Audit	Granskning
+	Workflows	Arbetsflöden
+	Workflow	Arbetsflöde
+	Current step	Aktuellt steg
+	Attempt	Försök
+	Depends on	Beror på
+	Resources	Resurser
+	Checkpoint	Kontrollpunkt
+	No workflows in this project.	Inga arbetsflöden i det här projektet.
+	Read only: running workflows cannot be changed from here yet.	Skrivskyddat: pågående arbetsflöden kan ännu inte ändras härifrån.

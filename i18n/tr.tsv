@@ -7095,6 +7095,21 @@ export.summary	Low	düşük
 	Manual setup. CFA4 runs none of these commands.	Elle kurulum. CFA4 bu komutların hiçbirini çalıştırmaz.
 	Install preview (not run)	Kurulum önizlemesi (çalıştırılmaz)
 	Undo preview (not run)	Geri alma önizlemesi (çalıştırılmaz)
+	Ticked attributes are removed.	İşaretli öznitelikler kaldırılır.
+	Three-Way Color Corrector	Üç Yönlü Renk Düzeltici
+	Tonal Range	Ton Aralığı
+	Shadow Hue	Gölgeler: Renk Tonu
+	Shadow Balance	Gölgeler: Denge
+	Shadow Level	Gölgeler: Seviye
+	Shadow Softness	Gölgeler: Yumuşaklık
+	Midtone Hue	Orta tonlar: Renk Tonu
+	Midtone Balance	Orta tonlar: Denge
+	Midtone Level	Orta tonlar: Seviye
+	Highlight Hue	Parlak Tonlar: Renk Tonu
+	Highlight Balance	Parlak Tonlar: Denge
+	Highlight Level	Parlak Tonlar: Seviye
+	Highlight Softness	Parlak Tonlar: Yumuşaklık
+	Maintain Audio Pitch	Ses Perdesini Koru
 	Humanoid profile	İnsansı profili
 	Profile:	Profil:
 	Technical animation check, not a medical or biomechanical assessment.	Teknik bir animasyon denetimidir; tıbbi veya biyomekanik bir değerlendirme değildir.
@@ -7287,6 +7302,12 @@ export.summary	Low	düşük
 	Render Audio…	Sesi işle…
 	Export PDF…	PDF dışa aktar…
 	Instrument files	Çalgı dosyaları
+	Find Plugins	Eklentileri bul
+	Load Preset…	Ön ayar yükle…
+	Looking for plugins…	Eklentiler aranıyor…
+	No instrument plugin found.	Enstrüman eklentisi bulunamadı.
+	Choose a plugin…	Bir eklenti seçin…
+	Preset files	Ön ayar dosyaları
 	PDF saved: {path}	PDF kaydedildi: {path}
 	Could not write the PDF file.	PDF dosyası yazılamadı.
 	Time (s)	Süre (sn)
@@ -7604,3 +7625,129 @@ skills.install	Removed the skill {name} from {target}.	{name} skill {target} kon
 	The server asks for a key, which is not supported yet.	Sunucu bir anahtar istiyor; bu henüz desteklenmiyor.
 	The server does not answer.	Sunucu yanıt vermiyor.
 	{model} (runs in a cloud)	{model} (bulutta çalışıyor)
+	Smoothing	Yumuşatma
+	Taper in (px)	Başta inceltme (px)
+	Taper out (px)	Sonda inceltme (px)
+	Pressure curve	Basınç eğrisi
+	Symmetry centre X (%)	Simetri merkezi X (%)
+	Symmetry centre Y (%)	Simetri merkezi Y (%)
+	Mirror left to right	Soldan sağa yansıt
+	Mirror top to bottom	Yukarıdan aşağıya yansıt
+	Symmetry	Simetri
+	Radial copies	Dairesel kopyalar
+	Shift+drag draws a straight line.	Shift+sürükleme düz bir çizgi çizer.
+	3D View…	3B Görünüm…
+	3D View	3B Görünüm
+	Project camera	Proje kamerası
+	Time (s):	Süre (sn):
+	Drag to rotate, scroll to zoom.	Döndürmek için sürükleyin, yakınlaştırmak için kaydırın.
+	No geometry to draw	Çizilecek geometri yok
+	Shown without animation	Animasyonsuz gösteriliyor
+	The active animation is missing	Etkin animasyon eksik
+	Too large for the preview	Önizleme için çok büyük
+# CFA4-VFX-001 E5c: particle sprite and trail (machine translation, not reviewed by a native speaker)
+	Sprite Source	Sprite kaynağı
+	Trail Length (seconds)	İz uzunluğu (saniye)
+# CFA4-BUI-ADAPTATION-001 C1: colour picker (machine translation, not reviewed by a native speaker)
+	Hue and saturation	Renk tonu ve doygunluk
+	Before	Önce
+	After	Sonra
+	The values are display (encoded) values.	Değerler görüntüleme (kodlanmış) değerleridir.
+	Hex value	Onaltılık değer
+	Recent colors	Son kullanılan renkler
+	This file is already in the project.	Bu dosya zaten projede.
+	Some scene objects refer to a removed asset.	Bazı sahne nesneleri kaldırılmış bir varlığa başvuruyor.
+	Write Back Edits to Spreadsheet	Düzenlemeleri tabloya geri yaz
+	Write Back Edits to Spreadsheet…	Düzenlemeleri tabloya geri yaz…
+	Write Back Edits…	Düzenlemeleri geri yaz…
+	Put the text you edited on the pages back into the credits' table, row by row	Sayfalarda düzenlediğiniz metni jenerik tablosuna satır satır geri koyar
+	Also write the spreadsheet file (one that is not CSV gets a new CSV beside it)	Tablo dosyasına da yaz (CSV olmayan dosyanın yanına yeni bir CSV gelir)
+	Your edits on the pages would change {n} rows of the credits' table. Untick what you do not want.	Sayfalardaki düzenlemeleriniz jenerik tablosunun {n} satırını değiştirir. İstemediklerinizin işaretini kaldırın.
+	None of your edits on the pages can be written back to the credits' table.	Sayfalardaki düzenlemelerinizin hiçbiri jenerik tablosuna geri yazılamıyor.
+	These edited layers stay on the pages only, because their text is not one cell of the sheet: {names}	Bu düzenlenmiş katmanlar yalnızca sayfalarda kalır, çünkü metinleri tablonun tek bir hücresi değil: {names}
+	Writing back…	Geri yazılıyor…
+	Written back: {n} rows changed.	Geri yazıldı: {n} satır değişti.
+	Saved to {file}.	{file} dosyasına kaydedildi.
+	Export Video…	Videoyu dışa aktar…
+	Make a video of the credits with the editor's export settings; no project is kept	Düzenleyicinin dışa aktarma ayarlarıyla jeneriğin videosunu yapar; proje saklanmaz
+	Preparing the export…	Dışa aktarma hazırlanıyor…
+	Gradient Stops	Gradyan durakları
+	Gradient stops	Gradyan durakları
+	Stop position	Durak konumu
+	Stop color	Durak rengi
+	Add stop	Durak ekle
+	Remove stop	Durağı kaldır
+# CFA4-VFX-001 E9: Bilateral Blur effect (machine translation, not reviewed by a native speaker)
+	Bilateral Blur	İki yönlü bulanıklık
+# CFA4-VFX-001 E6b: parenting and null object (machine translation, not reviewed by a native speaker)
+	Parent to Top Clip	Üstteki klibi üst öğe yap
+	Clear Parent	Üst öğeyi kaldır
+	Null Object	Boş nesne
+	Set Parent	Üst öğeyi ayarla
+	New Null Object	Yeni boş nesne
+	Open in Editor	Düzenleyicide aç
+	Place the credits in a new project in the CFA4 editor, with your edits	Jeneriği düzenlemelerinizle birlikte CFA4 düzenleyicisinde yeni bir projeye yerleştirir
+	Opening in the editor…	Düzenleyicide açılıyor…
+	Edit in CFA4 Credits…	CFA4 Jenerik'te düzenle…
+	Opened in CFA4 Credits: {file}	CFA4 Jenerik'te açıldı: {file}
+	CFA4 Credits could not be started.	CFA4 Jenerik başlatılamadı.
+	Zoom to Fit	Görünüme sığdır
+	Lock this curve against dragging	Bu eğriyi sürüklemeye karşı kilitle
+	Hide this curve	Bu eğriyi gizle
+	Show the other open curves here	Açık diğer eğrileri burada göster
+	DVD regions	DVD bölgeleri
+	Tick the regions the disc may play in; all ticked plays everywhere	Diskin oynatılabileceği bölgeleri işaretleyin; hepsi işaretliyse her yerde oynatılır
+	Link offset (µs)	Bağlantı kayması (µs)
+	The file could not be read.	Dosya okunamadı.
+	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	Şifrelenmemiş her görüntü dosyasının her kare, görüntü tanımlayıcısının boyutunda ve üç 12 bitlik bileşenle tamamen çözülür (oynatma denetimi, ISDCF-12)
+	Emitter Shape	Yayıcı şekli
+	Emitter Width	Yayıcı genişliği
+	Emitter Height	Yayıcı yüksekliği
+	Point	Nokta
+	Turbulence	Türbülans
+	Turbulence Speed	Türbülans hızı
+	Swirl	Girdap
+	Compatibility Report…	Uyumluluk Raporu…
+	Save Compatibility Report	Uyumluluk Raporunu Kaydet
+	The report could not be saved: {error}	Rapor kaydedilemedi: {error}
+	Dedicated	Harici
+	Integrated	Tümleşik
+	Display connected	Ekran bağlı
+	Video memory	Video belleği
+	Compute capability	Hesaplama yeteneği
+	Support level	Destek düzeyi
+	T0: detected only	T0: yalnızca algılandı
+	T1: a driver starts on this device	T1: bu aygıtta bir sürücü başlıyor
+	Driver version	Sürücü sürümü
+	Shader precision	Gölgelendirici hassasiyeti
+	Hardware encoding	Donanımsal kodlama
+	Backends	Arka uçlar
+	JSON files (*.json)	JSON dosyaları (*.json)
+	GPU type	GPU türü
+	needs an NVIDIA GPU on the proprietary driver	tescilli sürücüyle bir NVIDIA GPU gerekir
+	needs another vendor's GPU	başka bir üreticinin GPU'su gerekir
+	needs a GPU with a VA-API driver	VA-API sürücülü bir GPU gerekir
+	Original status	Özgün durum
+	Today	Bugün
+	Validity	Geçerlilik
+	Work without the network	Ağ olmadan çalış
+	New run…	Yeni çalıştırma…
+	Record judgement	Kararı kaydet
+	Folder with the clones	Klonların bulunduğu klasör
+	Started	Başlatıldı
+	The audit could not run: {reason}	Denetim çalıştırılamadı: {reason}
+	Expired	Süresi doldu
+	Judgement	Karar
+	Evidence file	Kanıt dosyası
+	Runs	Çalıştırmalar
+	Earlier audits	Önceki denetimler
+	Audit	Denetim
+	Workflows	İş akışları
+	Workflow	İş akışı
+	Current step	Geçerli adım
+	Attempt	Deneme
+	Depends on	Bağlı olduğu
+	Resources	Kaynaklar
+	Checkpoint	Denetim noktası
+	No workflows in this project.	Bu projede iş akışı yok.
+	Read only: running workflows cannot be changed from here yet.	Salt okunur: çalışan iş akışları henüz buradan değiştirilemez.

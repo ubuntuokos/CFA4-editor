@@ -69,7 +69,7 @@ fn points(v: &[Vec2]) -> Value {
 fn clip_to_frame(s: &Session, it: &TrackItem, mt: Tick, frame: (u32, u32)) -> Option<(Affine, (u32, u32))> {
     let seq = s.active_sequence()?;
     let size = cfa4_render::source_size(&s.project, it.item).unwrap_or(frame);
-    let m = cfa4_render::motion_matrix(seq, it, size, cfa4_render::source_par(&s.project, it.item), mt);
+    let m = cfa4_render::placement_matrix(&s.project, seq, it, size, cfa4_render::source_par(&s.project, it.item), s.playhead(), mt);
     m.inverse().map(|_| (m, size))
 }
 
@@ -158,7 +158,7 @@ fn graphics(s: &Session) -> Value {
         let Some(it) = tr.item_at(t).filter(|it| it.enabled) else { continue };
         let Some(size) = graphic_size(s, it) else { continue };
         let mt = it.effect_time_at(t);
-        let base = cfa4_render::motion_matrix(seq, it, size, None, mt);
+        let base = cfa4_render::placement_matrix(&s.project, seq, it, size, None, t, mt);
         let Some(canvas) = matrix(&base) else { continue };
         let idx = layer_indices(&it.effects);
         // the renderer's layers (responsive timing, pins, roll / crawl), so a box is where the
@@ -267,7 +267,7 @@ fn graphics(s: &Session) -> Value {
     }
     let selected = s.state.selection.iter().find_map(|c| seq.find_item(*c).map(|(_, it)| it).filter(|it| graphic_size(s, it).is_some()));
     let target = selected.filter(|it| it.range().contains(t)).and_then(|it| {
-        let m = cfa4_render::motion_matrix(seq, it, graphic_size(s, it)?, None, it.effect_time_at(t));
+        let m = cfa4_render::placement_matrix(&s.project, seq, it, graphic_size(s, it)?, None, t, it.effect_time_at(t));
         Some(json!({"clip": it.id.0, "toFrame": matrix(&m).filter(|_| m.inverse().is_some())?}))
     });
     json!({

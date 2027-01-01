@@ -7039,6 +7039,22 @@ export.summary	Low	తక్కువ
 	Manual setup. CFA4 runs none of these commands.	మాన్యువల్ సెటప్. CFA4 ఈ ఆదేశాలలో ఏదీ అమలు చేయదు.
 	Install preview (not run)	ఇన్‌స్టాలేషన్ ప్రివ్యూ (అమలు చేయబడదు)
 	Undo preview (not run)	రద్దు ప్రివ్యూ (అమలు చేయబడదు)
+	Ticked attributes are removed.	టిక్ చేసిన లక్షణాలు తీసివేయబడతాయి.
+	Three-Way Color Corrector	మూడు-మార్గాల రంగు సవరణ
+	Tonal Range	టోనల్ పరిధి
+	Shadow Hue	నీడలు: హ్యూ
+	Shadow Balance	నీడలు: బ్యాలెన్స్
+	Shadow Level	నీడలు: స్థాయి
+	Shadow Softness	నీడలు: మెత్తదనం
+	Shadow Threshold	నీడలు: థ్రెషోల్డ్
+	Midtone Hue	మిడ్‌టోన్స్: హ్యూ
+	Midtone Balance	మిడ్‌టోన్స్: బ్యాలెన్స్
+	Midtone Level	మిడ్‌టోన్స్: స్థాయి
+	Highlight Hue	హైలైట్స్: హ్యూ
+	Highlight Balance	హైలైట్స్: బ్యాలెన్స్
+	Highlight Level	హైలైట్స్: స్థాయి
+	Highlight Softness	హైలైట్స్: మెత్తదనం
+	Maintain Audio Pitch	ఆడియో పిచ్‌ను నిలిపి ఉంచు
 	Humanoid profile	మానవాకృతి ప్రొఫైల్
 	Profile:	ప్రొఫైల్:
 	Technical animation check, not a medical or biomechanical assessment.	ఇది యానిమేషన్ సాంకేతిక తనిఖీ మాత్రమే, వైద్య లేదా జీవయాంత్రిక మూల్యాంకనం కాదు.
@@ -7231,6 +7247,12 @@ export.summary	Low	తక్కువ
 	Render Audio…	ఆడియో రెండర్ చేయి…
 	Export PDF…	PDF ఎగుమతి చేయి…
 	Instrument files	వాద్య ఫైళ్లు
+	Find Plugins	ప్లగిన్‌లను కనుగొను
+	Load Preset…	ప్రీసెట్ లోడ్ చేయి…
+	Looking for plugins…	ప్లగిన్‌ల కోసం వెతుకుతోంది…
+	No instrument plugin found.	వాయిద్య ప్లగిన్ ఏదీ కనబడలేదు.
+	Choose a plugin…	ప్లగిన్‌ను ఎంచుకోండి…
+	Preset files	ప్రీసెట్ ఫైల్‌లు
 	PDF saved: {path}	PDF సేవ్ అయింది: {path}
 	Could not write the PDF file.	PDF ఫైల్‌ను వ్రాయలేకపోయాం.
 	Time (s)	సమయం (సె)
@@ -7548,3 +7570,129 @@ skills.install	Removed the skill {name} from {target}.	స్కిల్ {name}
 	The server asks for a key, which is not supported yet.	సర్వర్ కీ అడుగుతోంది, దానికి ఇంకా మద్దతు లేదు.
 	The server does not answer.	సర్వర్ స్పందించడం లేదు.
 	{model} (runs in a cloud)	{model} (క్లౌడ్‌లో నడుస్తుంది)
+	Smoothing	నునుపు చేయడం
+	Taper in (px)	ప్రారంభంలో సన్నబడటం (px)
+	Taper out (px)	చివర సన్నబడటం (px)
+	Pressure curve	ఒత్తిడి వక్రరేఖ
+	Symmetry centre X (%)	సౌష్ఠవ కేంద్రం X (%)
+	Symmetry centre Y (%)	సౌష్ఠవ కేంద్రం Y (%)
+	Mirror left to right	ఎడమ నుండి కుడికి ప్రతిబింబం
+	Mirror top to bottom	పై నుండి కిందికి ప్రతిబింబం
+	Symmetry	సౌష్ఠవం
+	Radial copies	వృత్తాకార ప్రతులు
+	Shift+drag draws a straight line.	Shift+లాగడం సరళ రేఖను గీస్తుంది.
+	3D View…	3D వీక్షణ…
+	3D View	3D వీక్షణ
+	Project camera	ప్రాజెక్ట్ కెమెరా
+	Time (s):	సమయం (సె):
+	Drag to rotate, scroll to zoom.	తిప్పడానికి లాగండి, జూమ్ చేయడానికి స్క్రోల్ చేయండి.
+	No geometry to draw	గీయడానికి జ్యామితి లేదు
+	Shown without animation	యానిమేషన్ లేకుండా చూపబడింది
+	The active animation is missing	క్రియాశీల యానిమేషన్ కనిపించడం లేదు
+	Too large for the preview	ప్రివ్యూకు చాలా పెద్దది
+# CFA4-VFX-001 E5c: particle sprite and trail (machine translation, not reviewed by a native speaker)
+	Sprite Source	స్ప్రైట్ మూలం
+	Trail Length (seconds)	జాడ పొడవు (సెకన్లు)
+# CFA4-BUI-ADAPTATION-001 C1: colour picker (machine translation, not reviewed by a native speaker)
+	Hue and saturation	వర్ణం మరియు సంతృప్తత
+	Before	ముందు
+	After	తర్వాత
+	The values are display (encoded) values.	విలువలు ప్రదర్శన (ఎన్‌కోడ్ చేసిన) విలువలు.
+	Hex value	హెక్స్ విలువ
+	Recent colors	ఇటీవలి రంగులు
+	This file is already in the project.	ఈ ఫైల్ ఇప్పటికే ప్రాజెక్ట్‌లో ఉంది.
+	Some scene objects refer to a removed asset.	కొన్ని సన్నివేశ వస్తువులు తొలగించిన ఆస్తిని సూచిస్తున్నాయి.
+	Write Back Edits to Spreadsheet	సవరణలను స్ప్రెడ్‌షీట్‌లోకి తిరిగి రాయి
+	Write Back Edits to Spreadsheet…	సవరణలను స్ప్రెడ్‌షీట్‌లోకి తిరిగి రాయి…
+	Write Back Edits…	సవరణలను తిరిగి రాయి…
+	Put the text you edited on the pages back into the credits' table, row by row	పేజీలలో మీరు సవరించిన పాఠ్యాన్ని క్రెడిట్స్ పట్టికలోకి వరుస వారీగా తిరిగి చేరుస్తుంది
+	Also write the spreadsheet file (one that is not CSV gets a new CSV beside it)	స్ప్రెడ్‌షీట్ ఫైల్‌లోనూ రాయి (CSV కాని ఫైల్ పక్కన కొత్త CSV వస్తుంది)
+	Your edits on the pages would change {n} rows of the credits' table. Untick what you do not want.	పేజీలలో మీ సవరణలు క్రెడిట్స్ పట్టికలోని {n} వరుసలను మారుస్తాయి. మీకు వద్దనిదాని ఎంపికను తీసివేయండి.
+	None of your edits on the pages can be written back to the credits' table.	పేజీలలోని మీ సవరణలలో ఏదీ క్రెడిట్స్ పట్టికలోకి తిరిగి రాయలేము.
+	These edited layers stay on the pages only, because their text is not one cell of the sheet: {names}	ఈ సవరించిన లేయర్‌లు పేజీలలో మాత్రమే ఉంటాయి, ఎందుకంటే వాటి పాఠ్యం షీట్‌లోని ఒకే గడి కాదు: {names}
+	Writing back…	తిరిగి రాస్తోంది…
+	Written back: {n} rows changed.	తిరిగి రాయబడింది: {n} వరుసలు మారాయి.
+	Saved to {file}.	{file}లో సేవ్ చేయబడింది.
+	Export Video…	వీడియోను ఎగుమతి చేయి…
+	Make a video of the credits with the editor's export settings; no project is kept	ఎడిటర్ ఎగుమతి అమరికలతో క్రెడిట్స్ వీడియోను తయారు చేస్తుంది; ఏ ప్రాజెక్ట్ ఉంచబడదు
+	Preparing the export…	ఎగుమతిని సిద్ధం చేస్తోంది…
+	Gradient Stops	గ్రేడియంట్ స్టాప్‌లు
+	Gradient stops	గ్రేడియంట్ స్టాప్‌లు
+	Stop position	స్టాప్ స్థానం
+	Stop color	స్టాప్ రంగు
+	Add stop	స్టాప్‌ను జోడించు
+	Remove stop	స్టాప్‌ను తీసివేయి
+# CFA4-VFX-001 E9: Bilateral Blur effect (machine translation, not reviewed by a native speaker)
+	Bilateral Blur	ద్విపార్శ్వ బ్లర్
+# CFA4-VFX-001 E6b: parenting and null object (machine translation, not reviewed by a native speaker)
+	Parent to Top Clip	పై క్లిప్‌ను పేరెంట్‌గా చేయి
+	Clear Parent	పేరెంట్‌ను తొలగించు
+	Null Object	ఖాళీ వస్తువు
+	Set Parent	పేరెంట్‌ను సెట్ చేయి
+	New Null Object	కొత్త ఖాళీ వస్తువు
+	Open in Editor	ఎడిటర్‌లో తెరువు
+	Place the credits in a new project in the CFA4 editor, with your edits	మీ సవరణలతో క్రెడిట్స్‌ను CFA4 ఎడిటర్‌లోని కొత్త ప్రాజెక్ట్‌లో ఉంచుతుంది
+	Opening in the editor…	ఎడిటర్‌లో తెరుస్తోంది…
+	Edit in CFA4 Credits…	CFA4 క్రెడిట్స్‌లో సవరించు…
+	Opened in CFA4 Credits: {file}	CFA4 క్రెడిట్స్‌లో తెరవబడింది: {file}
+	CFA4 Credits could not be started.	CFA4 క్రెడిట్స్‌ను ప్రారంభించలేకపోయాము.
+	Zoom to Fit	వీక్షణకు సరిపోల్చు
+	Lock this curve against dragging	లాగకుండా ఈ వక్రరేఖను లాక్ చేయి
+	Hide this curve	ఈ వక్రరేఖను దాచు
+	Show the other open curves here	తెరిచిన ఇతర వక్రరేఖలను ఇక్కడ చూపు
+	DVD regions	DVD ప్రాంతాలు
+	Tick the regions the disc may play in; all ticked plays everywhere	డిస్క్ ప్లే కావలసిన ప్రాంతాలను టిక్ చేయండి; అన్నీ టిక్ చేస్తే ప్రతిచోటా ప్లే అవుతుంది
+	Link offset (µs)	లింక్ ఆఫ్‌సెట్ (µs)
+	The file could not be read.	ఫైల్‌ను చదవడం సాధ్యం కాలేదు.
+	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	గుప్తీకరించని ప్రతి చిత్ర ఫైల్‌లోని ప్రతి ఫ్రేమ్ చిత్ర డిస్క్రిప్టర్ పరిమాణానికి మరియు మూడు 12-బిట్ భాగాలతో పూర్తిగా డీకోడ్ అవుతుంది (ప్లేబ్యాక్ తనిఖీ, ISDCF-12)
+	Emitter Shape	ఎమిటర్ ఆకారం
+	Emitter Width	ఎమిటర్ వెడల్పు
+	Emitter Height	ఎమిటర్ ఎత్తు
+	Point	బిందువు
+	Turbulence	అల్లకల్లోలం
+	Turbulence Speed	అల్లకల్లోల వేగం
+	Swirl	సుడి
+	Compatibility Report…	అనుకూలత నివేదిక…
+	Save Compatibility Report	అనుకూలత నివేదికను సేవ్ చేయి
+	The report could not be saved: {error}	నివేదికను సేవ్ చేయలేకపోయాం: {error}
+	Dedicated	ప్రత్యేక
+	Integrated	ఇంటిగ్రేటెడ్
+	Display connected	డిస్‌ప్లే కనెక్ట్ అయింది
+	Video memory	వీడియో మెమరీ
+	Compute capability	కంప్యూట్ సామర్థ్యం
+	Support level	మద్దతు స్థాయి
+	T0: detected only	T0: గుర్తించబడింది మాత్రమే
+	T1: a driver starts on this device	T1: ఈ పరికరంలో డ్రైవర్ ప్రారంభమవుతుంది
+	Driver version	డ్రైవర్ వెర్షన్
+	Shader precision	షేడర్ ఖచ్చితత్వం
+	Hardware encoding	హార్డ్‌వేర్ ఎన్‌కోడింగ్
+	Backends	బ్యాకెండ్‌లు
+	JSON files (*.json)	JSON ఫైళ్లు (*.json)
+	GPU type	GPU రకం
+	needs an NVIDIA GPU on the proprietary driver	ప్రొప్రైటరీ డ్రైవర్‌తో NVIDIA GPU అవసరం
+	needs another vendor's GPU	మరో తయారీదారు GPU అవసరం
+	needs a GPU with a VA-API driver	VA-API డ్రైవర్ ఉన్న GPU అవసరం
+	Original status	అసలు స్థితి
+	Today	నేడు
+	Validity	చెల్లుబాటు
+	Work without the network	నెట్‌వర్క్ లేకుండా పని చేయండి
+	New run…	కొత్త రన్…
+	Record judgement	తీర్పును నమోదు చేయండి
+	Folder with the clones	క్లోన్‌లు ఉన్న ఫోల్డర్
+	Started	ప్రారంభించినది
+	The audit could not run: {reason}	ఆడిట్ నడవలేదు: {reason}
+	Expired	గడువు ముగిసింది
+	Judgement	తీర్పు
+	Evidence file	ఆధార ఫైల్
+	Runs	రన్‌లు
+	Earlier audits	మునుపటి ఆడిట్‌లు
+	Audit	ఆడిట్
+	Workflows	పని విధానాలు
+	Workflow	పని విధానం
+	Current step	ప్రస్తుత దశ
+	Attempt	ప్రయత్నం
+	Depends on	దీనిపై ఆధారపడింది
+	Resources	వనరులు
+	Checkpoint	తనిఖీ కేంద్రం
+	No workflows in this project.	ఈ ప్రాజెక్ట్‌లో పని విధానాలు లేవు.
+	Read only: running workflows cannot be changed from here yet.	చదవడానికి మాత్రమే: నడుస్తున్న పని విధానాలను ఇక్కడి నుండి ఇంకా మార్చలేరు.

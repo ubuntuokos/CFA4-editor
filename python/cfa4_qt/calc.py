@@ -1,4 +1,4 @@
-"""Calculations typed into number fields, as egui's ``crates/ui-egui/src/calc.rs`` (#817):
+"""Calculations typed into number fields (#817):
 ``100*2``, ``1920/3``, ``(50+10)*1.5``, and, applied to the field's current value, ``*2`` or
 ``/3``. Reads ``+ - * /`` (also ``×`` and ``÷``), brackets, decimals and signs; a unit (letters,
 ``%``, ``°``) and spaces are ignored. Anything else gives ``None``, never an exception: the text

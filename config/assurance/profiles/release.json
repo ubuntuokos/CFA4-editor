@@ -1,0 +1,12 @@
+{
+  "schema": "cfa4-assurance-profile-v1",
+  "id": "release",
+  "title": "Teszt, csomag és kiadás audit",
+  "groups": [
+    "TEST",
+    "PKG",
+    "REL",
+    "SEC",
+    "LIC"
+  ]
+}

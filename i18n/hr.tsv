@@ -7096,6 +7096,21 @@ export.summary	Low	niska
 	Manual setup. CFA4 runs none of these commands.	Ručno postavljanje. CFA4 ne pokreće nijednu od ovih naredbi.
 	Install preview (not run)	Pregled instalacije (ne izvršava se)
 	Undo preview (not run)	Pregled poništavanja (ne izvršava se)
+	Ticked attributes are removed.	Označeni atributi se uklanjaju.
+	Three-Way Color Corrector	Trosmjerni korektor boja
+	Tonal Range	Tonski raspon
+	Shadow Hue	Sjene: Nijansa
+	Shadow Balance	Sjene: Ravnoteža
+	Shadow Level	Sjene: Razina
+	Shadow Softness	Sjene: Mekoća
+	Midtone Hue	Srednji tonovi: Nijansa
+	Midtone Balance	Srednji tonovi: Ravnoteža
+	Midtone Level	Srednji tonovi: Razina
+	Highlight Hue	Svijetli dijelovi: Nijansa
+	Highlight Balance	Svijetli dijelovi: Ravnoteža
+	Highlight Level	Svijetli dijelovi: Razina
+	Highlight Softness	Svijetli dijelovi: Mekoća
+	Maintain Audio Pitch	Zadrži visinu tona
 	Humanoid profile	Humanoidni profil
 	Profile:	Profil:
 	Technical animation check, not a medical or biomechanical assessment.	Tehnička provjera animacije, a ne medicinska ili biomehanička procjena.
@@ -7288,6 +7303,12 @@ export.summary	Low	niska
 	Render Audio…	Renderiraj zvuk…
 	Export PDF…	Izvezi PDF…
 	Instrument files	Datoteke glazbala
+	Find Plugins	Pronađi dodatke
+	Load Preset…	Učitaj predložak…
+	Looking for plugins…	Traženje dodataka…
+	No instrument plugin found.	Nije pronađen nijedan dodatak instrumenta.
+	Choose a plugin…	Odaberite dodatak…
+	Preset files	Datoteke predložaka
 	PDF saved: {path}	PDF spremljen: {path}
 	Could not write the PDF file.	PDF datoteku nije moguće zapisati.
 	Time (s)	Vrijeme (s)
@@ -7605,3 +7626,129 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} uklonjen iz 
 	The server asks for a key, which is not supported yet.	Poslužitelj traži ključ, što još nije podržano.
 	The server does not answer.	Poslužitelj ne odgovara.
 	{model} (runs in a cloud)	{model} (radi u oblaku)
+	Smoothing	Zaglađivanje
+	Taper in (px)	Sužavanje na početku (px)
+	Taper out (px)	Sužavanje na kraju (px)
+	Pressure curve	Krivulja pritiska
+	Symmetry centre X (%)	Središte simetrije X (%)
+	Symmetry centre Y (%)	Središte simetrije Y (%)
+	Mirror left to right	Zrcali slijeva nadesno
+	Mirror top to bottom	Zrcali odozgo prema dolje
+	Symmetry	Simetrija
+	Radial copies	Radijalne kopije
+	Shift+drag draws a straight line.	Shift+povlačenje crta ravnu crtu.
+	3D View…	3D prikaz…
+	3D View	3D prikaz
+	Project camera	Kamera projekta
+	Time (s):	Vrijeme (s):
+	Drag to rotate, scroll to zoom.	Povucite za rotiranje, pomičite kotačić za zumiranje.
+	No geometry to draw	Nema geometrije za crtanje
+	Shown without animation	Prikazano bez animacije
+	The active animation is missing	Aktivna animacija nedostaje
+	Too large for the preview	Preveliko za pretpregled
+# CFA4-VFX-001 E5c: particle sprite and trail (machine translation, not reviewed by a native speaker)
+	Sprite Source	Izvor spritea
+	Trail Length (seconds)	Duljina traga (sekunde)
+# CFA4-BUI-ADAPTATION-001 C1: colour picker (machine translation, not reviewed by a native speaker)
+	Hue and saturation	Nijansa i zasićenost
+	Before	Prije
+	After	Poslije
+	The values are display (encoded) values.	Vrijednosti su prikazne (kodirane).
+	Hex value	Heksadecimalna vrijednost
+	Recent colors	Nedavne boje
+	This file is already in the project.	Ta je datoteka već u projektu.
+	Some scene objects refer to a removed asset.	Neki objekti scene upućuju na uklonjeni resurs.
+	Write Back Edits to Spreadsheet	Vrati izmjene u tablicu
+	Write Back Edits to Spreadsheet…	Vrati izmjene u tablicu…
+	Write Back Edits…	Vrati izmjene…
+	Put the text you edited on the pages back into the credits' table, row by row	Vraća tekst uređen na stranicama u tablicu odjavne špice, red po red
+	Also write the spreadsheet file (one that is not CSV gets a new CSV beside it)	Zapiši i u datoteku tablice (datoteka koja nije CSV dobiva novi CSV pokraj sebe)
+	Your edits on the pages would change {n} rows of the credits' table. Untick what you do not want.	Vaše izmjene na stranicama promijenile bi {n} redaka tablice odjavne špice. Odznačite ono što ne želite.
+	None of your edits on the pages can be written back to the credits' table.	Nijedna vaša izmjena na stranicama ne može se vratiti u tablicu odjavne špice.
+	These edited layers stay on the pages only, because their text is not one cell of the sheet: {names}	Ovi uređeni slojevi ostaju samo na stranicama jer njihov tekst nije jedna ćelija tablice: {names}
+	Writing back…	Vraćanje…
+	Written back: {n} rows changed.	Vraćeno: promijenjeno redaka: {n}.
+	Saved to {file}.	Spremljeno u {file}.
+	Export Video…	Izvezi video…
+	Make a video of the credits with the editor's export settings; no project is kept	Izrađuje video odjavne špice s postavkama izvoza uređivača; projekt se ne čuva
+	Preparing the export…	Priprema izvoza…
+	Gradient Stops	Točke prijelaza
+	Gradient stops	Točke prijelaza
+	Stop position	Položaj točke
+	Stop color	Boja točke
+	Add stop	Dodaj točku
+	Remove stop	Ukloni točku
+# CFA4-VFX-001 E9: Bilateral Blur effect (machine translation, not reviewed by a native speaker)
+	Bilateral Blur	Bilateralno zamućenje
+# CFA4-VFX-001 E6b: parenting and null object (machine translation, not reviewed by a native speaker)
+	Parent to Top Clip	Gornji isječak kao nadređeni
+	Clear Parent	Ukloni nadređeni
+	Null Object	Prazan objekt
+	Set Parent	Postavi nadređeni
+	New Null Object	Novi prazan objekt
+	Open in Editor	Otvori u uređivaču
+	Place the credits in a new project in the CFA4 editor, with your edits	Smješta odjavnu špicu u novi projekt u uređivaču CFA4, s vašim izmjenama
+	Opening in the editor…	Otvaranje u uređivaču…
+	Edit in CFA4 Credits…	Uredi u CFA4 Odjavna špica…
+	Opened in CFA4 Credits: {file}	Otvoreno u CFA4 Odjavna špica: {file}
+	CFA4 Credits could not be started.	CFA4 Odjavna špica nije se mogla pokrenuti.
+	Zoom to Fit	Prilagodi prikazu
+	Lock this curve against dragging	Zaključaj krivulju od povlačenja
+	Hide this curve	Sakrij ovu krivulju
+	Show the other open curves here	Ovdje prikaži ostale otvorene krivulje
+	DVD regions	DVD regije
+	Tick the regions the disc may play in; all ticked plays everywhere	Označite regije u kojima se disk smije reproducirati; sve označeno znači posvuda
+	Link offset (µs)	Pomak veze (µs)
+	The file could not be read.	Datoteku nije moguće pročitati.
+	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	Svaki okvir svake nešifrirane slikovne datoteke dekodira se u cijelosti, na veličinu opisnika slike i s tri 12-bitne komponente (provjera reprodukcije, ISDCF-12)
+	Emitter Shape	Oblik emitera
+	Emitter Width	Širina emitera
+	Emitter Height	Visina emitera
+	Point	Točka
+	Turbulence	Turbulencija
+	Turbulence Speed	Brzina turbulencije
+	Swirl	Vrtlog
+	Compatibility Report…	Izvješće o kompatibilnosti…
+	Save Compatibility Report	Spremi izvješće o kompatibilnosti
+	The report could not be saved: {error}	Izvješće nije moguće spremiti: {error}
+	Dedicated	Namjenska
+	Integrated	Integrirana
+	Display connected	Zaslon priključen
+	Video memory	Video memorija
+	Compute capability	Računska sposobnost
+	Support level	Razina podrške
+	T0: detected only	T0: samo otkriveno
+	T1: a driver starts on this device	T1: upravljački program pokreće se na ovom uređaju
+	Driver version	Verzija upravljačkog programa
+	Shader precision	Preciznost shadera
+	Hardware encoding	Hardversko kodiranje
+	Backends	Pozadinski sustavi
+	JSON files (*.json)	JSON datoteke (*.json)
+	GPU type	Vrsta GPU-a
+	needs an NVIDIA GPU on the proprietary driver	potreban je NVIDIA GPU s vlasničkim upravljačkim programom
+	needs another vendor's GPU	potreban je GPU drugog proizvođača
+	needs a GPU with a VA-API driver	potreban je GPU s VA-API upravljačkim programom
+	Original status	Izvorni status
+	Today	Danas
+	Validity	Valjanost
+	Work without the network	Rad bez mreže
+	New run…	Novo pokretanje…
+	Record judgement	Zabilježi ocjenu
+	Folder with the clones	Mapa s klonovima
+	Started	Pokrenuto
+	The audit could not run: {reason}	Revizija se nije mogla pokrenuti: {reason}
+	Expired	Isteklo
+	Judgement	Ocjena
+	Evidence file	Datoteka dokaza
+	Runs	Pokretanja
+	Earlier audits	Ranije revizije
+	Audit	Revizija
+	Workflows	Tijekovi rada
+	Workflow	Tijek rada
+	Current step	Trenutačni korak
+	Attempt	Pokušaj
+	Depends on	Ovisi o
+	Resources	Resursi
+	Checkpoint	Kontrolna točka
+	No workflows in this project.	U ovom projektu nema tijekova rada.
+	Read only: running workflows cannot be changed from here yet.	Samo za čitanje: pokrenuti tijekovi rada odavde se još ne mogu mijenjati.

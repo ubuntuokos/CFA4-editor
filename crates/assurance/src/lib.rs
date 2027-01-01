@@ -9,13 +9,19 @@
     deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::todo, clippy::unimplemented, clippy::unreachable, clippy::indexing_slicing)
 )]
 
+pub mod ci_import;
+pub mod collect;
 mod error;
 pub mod evidence;
+pub mod github;
 pub mod legacy;
 pub mod redact;
+pub mod repo;
+pub mod repo_audit;
 pub mod report;
 pub mod rule;
 pub mod run;
+pub mod sarif;
 pub mod status;
 
 pub use error::AssuranceError;

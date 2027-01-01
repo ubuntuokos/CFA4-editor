@@ -1,0 +1,9 @@
+{
+  "schema": "cfa4-assurance-profile-v1",
+  "id": "repo",
+  "title": "Tároló-audit",
+  "groups": [
+    "REPO",
+    "DOC"
+  ]
+}

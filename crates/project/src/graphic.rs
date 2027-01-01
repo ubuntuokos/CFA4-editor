@@ -98,6 +98,7 @@ fn appearance() -> Vec<ParamDef> {
         chc("fill_kind", "Fill Type", FILL_KIND_OPTS, 0, A),
         co("gradient_start", "Gradient Start", [1.0, 1.0, 1.0, 1.0], A),
         co("gradient_end", "Gradient End", [0.15, 0.15, 0.15, 1.0], A),
+        p("gradient_stops", "Gradient Stops", ParamKind::Gradient, ParamValue::Gradient(Vec::new()), false, A),
         p("gradient_angle", "Gradient Angle", ParamKind::Angle, ParamValue::Float(0.0), true, A),
         bo("stroke", "Stroke", false, A),
         co("stroke_color", "Stroke Color", [0.0, 0.0, 0.0, 1.0], A),
@@ -327,6 +328,24 @@ pub struct LinearGradient {
     pub start: [f32; 4],
     pub end: [f32; 4],
     pub angle: f32,
+    /// Two to [`GRADIENT_STOPS_MAX`] colour stops `[position, r, g, b, a]` sorted by position;
+    /// empty: the ramp from `start` to `end`.
+    pub stops: Vec<[f32; 5]>,
+}
+
+/// The most colour stops a gradient holds.
+pub const GRADIENT_STOPS_MAX: usize = 32;
+
+/// `stops` made safe to draw: finite, inside 0..1, sorted by position, at most
+/// [`GRADIENT_STOPS_MAX`]; fewer than two usable stops give none (a damaged or hand-edited file).
+pub fn usable_stops(stops: &[[f32; 5]]) -> Vec<[f32; 5]> {
+    let mut out: Vec<[f32; 5]> =
+        stops.iter().filter(|s| s.iter().all(|v| v.is_finite())).take(GRADIENT_STOPS_MAX).map(|s| s.map(|v| v.clamp(0.0, 1.0))).collect();
+    out.sort_by(|a, b| a[0].total_cmp(&b[0]));
+    if out.len() < 2 {
+        out.clear();
+    }
+    out
 }
 
 /// Fill / strokes / background / shadow of a layer (colours are sRGB-encoded straight RGBA).
@@ -336,12 +355,46 @@ pub struct Appearance {
     /// Set when Fill Type is Linear Gradient. Replaces the solid fill. A text run with its own
     /// fill colour stays solid; the other characters keep the ramp.
     pub gradient: Option<LinearGradient>,
-    /// (colour, width px, type: 0 outer, 1 centre, 2 inner), outermost last.
-    pub strokes: Vec<([f32; 4], f32, u32)>,
+    /// Enabled strokes, outermost last.
+    pub strokes: Vec<Stroke>,
     /// (colour with opacity in alpha, padding px, corner radius px).
     pub background: Option<([f32; 4], f32, f32)>,
     pub shadow: Option<Shadow>,
     pub glow: Option<Glow>,
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct Stroke {
+    pub style: StrokeStyle,
+    /// Resolved styles in the same order as `TextProps::runs`.
+    pub runs: Vec<StrokeStyle>,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct StrokeStyle {
+    pub enabled: bool,
+    pub color: [f32; 4],
+    /// Width in layer pixels.
+    pub width: f32,
+    /// 0 outer, 1 centre, 2 inner.
+    pub kind: u32,
+}
+
+impl StrokeStyle {
+    pub fn active(&self) -> bool {
+        self.enabled && self.width.is_finite() && self.width > 0.0
+    }
+
+    fn with_char_style(self, c: &crate::graphic_design::CharStyle, second: bool) -> Self {
+        let (enabled, color, width, kind) =
+            if second { (c.stroke2, c.stroke2_color, c.stroke2_width, c.stroke2_type) } else { (c.stroke, c.stroke_color, c.stroke_width, c.stroke_type) };
+        Self {
+            enabled: enabled.unwrap_or(self.enabled),
+            color: color.unwrap_or(self.color),
+            width: width.filter(|v| v.is_finite()).map_or(self.width, |v| v.clamp(0.0, 1000.0)),
+            kind: kind.filter(|v| *v <= 2).unwrap_or(self.kind),
+        }
+    }
 }
 
 /// A soft light around the layer's ink (F10-C18).
@@ -730,8 +783,13 @@ fn eval(e: &EffectInstance, t: Tick, frame: (u32, u32), animate: bool) -> Option
     };
     let mut strokes = Vec::new();
     for (on, c, w, k) in [("stroke", "stroke_color", "stroke_width", "stroke_type"), ("stroke2", "stroke2_color", "stroke2_width", "stroke2_type")] {
-        if bb(e, on, t) && ff(e, w, t) > 0.0 {
-            strokes.push((cc(e, c, t), ff(e, w, t), ch(e, k, t)));
+        let style = StrokeStyle { enabled: bb(e, on, t), color: cc(e, c, t), width: ff(e, w, t).clamp(0.0, 1000.0), kind: ch(e, k, t) };
+        let runs: Vec<_> = match &content {
+            LayerContent::Text(text) => text.runs.iter().map(|(_, s)| style.with_char_style(s, on == "stroke2")).collect(),
+            _ => Vec::new(),
+        };
+        if style.active() || runs.iter().any(StrokeStyle::active) {
+            strokes.push(Stroke { style, runs });
         }
     }
     let background = bb(e, "background", t).then(|| {
@@ -770,6 +828,7 @@ fn eval(e: &EffectInstance, t: Tick, frame: (u32, u32), animate: bool) -> Option
                 start: cc(e, "gradient_start", t),
                 end: cc(e, "gradient_end", t),
                 angle: ff(e, "gradient_angle", t),
+                stops: usable_stops(val(e, "gradient_stops", t).as_gradient().unwrap_or(&[])),
             }),
             strokes,
             background,

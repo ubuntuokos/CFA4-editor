@@ -41,7 +41,15 @@ FFMPEG_REQUIRED = ("lib/libavcodec.so.", "lib/libavformat.so.", "lib/libavutil.s
 FFMPEG_DOCS = ("share/doc/ffmpeg/BUILDINFO", "share/doc/ffmpeg/COPYING.GPLv3", "share/doc/ffmpeg/LICENSE.md",
                "share/doc/ffmpeg/AMF-LICENSE.txt")
 # Patent-restricted libraries belong only in cfa4-restricted-extras (docs/licensing.md §7).
-RESTRICTED = re.compile(r"(^|/)libx26[45]\.so")
+# VVC-07a (CFA4-VVC-PLAN-001 v1.3 §14.1): the H.266/VVC decoder and encoder components too (ADR 0013).
+RESTRICTED = re.compile(r"(^|/)libx26[45]\.so|(^|/)libvv(dec|enc)\.so|(^|/)cfa4-vvc-decode$|(^|/)opt/cfa4/vvc(/|$)")
+# What the cfa4-restricted-extras .deb must carry for VVC (stage-vvc.sh, stage-ffmpeg.sh, nfpm-restricted.yaml).
+VVC_EXTRAS_FILES = (
+    "opt/cfa4/vvc/bin/cfa4-vvc-decode",
+    "usr/share/doc/cfa4-restricted-extras/vvdec/LICENSE.txt",
+)
+VVC_EXTRAS_LIB = "opt/cfa4/vvc/lib/libvvdec.so."
+VVC_EXTRAS_ENCODER_LIB = f"opt/cfa4/ffmpeg-{FFMPEG_VERSION}-restricted/lib/libvvenc.so."
 # No package carries its own PySide6 / Qt 6 (owner decision 2026-12-29): the Ubuntu archive provides it.
 PYSIDE6_DIR = "usr/lib/cfa4/pyside6"
 # CFA4's own DCP-o-matic (plan CFA4-DCPOMATIC-001 D9, packaging/linux/stage-dcpomatic.sh): only in the
@@ -535,6 +543,16 @@ def check_restricted_sbom(text: str, actual: dict[str, str]) -> None:
         raise AuditError(f"cfa4-restricted-extras SBOM SHA-256 differs from the packaged file: {wrong[:5]}")
 
 
+def verify_vvc_extras(names: set[str], sizes: dict[str, int]) -> None:
+    """VVC-07a positive check: the extras .deb carries the VVdeC helper, its library and licence, and libvvenc."""
+    missing = [entry for entry in VVC_EXTRAS_FILES if sizes.get(entry, 0) <= 0]
+    for prefix in (VVC_EXTRAS_LIB, VVC_EXTRAS_ENCODER_LIB):
+        if not any(name.startswith(prefix) for name in names):
+            missing.append(f"{prefix}*")
+    if missing:
+        raise AuditError(f"restricted .deb lacks the H.266/VVC files: {missing}")
+
+
 def verify_restricted_deb(path: Path, version: str) -> None:
     """The separate cfa4-restricted-extras .deb (built on request): its FFmpeg is the restricted build
     and its SBOM covers it (SECURITY-001 C6)."""
@@ -563,6 +581,7 @@ def verify_restricted_deb(path: Path, version: str) -> None:
             raise AuditError(f"restricted .deb lacks FFmpeg {FFMPEG_VERSION} {prefix}* in {restricted_dir}")
     if sizes.get(RESTRICTED_SBOM, 0) <= 0:
         raise AuditError(f"restricted .deb lacks its SBOM ./{RESTRICTED_SBOM}")
+    verify_vvc_extras(names, sizes)
     # one pass over the package contents: the SBOM and the SHA-256 of every regular file under /opt/cfa4
     text = ""
     actual: dict[str, str] = {}

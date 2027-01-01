@@ -60,6 +60,7 @@ pub const RDD52_TIMED_TEXT: &str = "DCP.RDD52.010";
 pub const RDD52_MCA: &str = "DCP.RDD52.011";
 pub const DELIVERY_INTEROP_SUBTITLES: &str = "DCP.DELIV.001";
 pub const RDD52_METADATA_FIELDS: &str = "DCP.RDD52.012";
+pub const PLAY_DECODE: &str = "DCP.PLAY.001";
 pub const SLV_CARRIAGE: &str = "DCP.SLV.001";
 pub const HDR_SIGNAL: &str = "DCP.HDR.001";
 pub const HDR_LIMITS: &str = "DCP.HDR.002";
@@ -137,6 +138,11 @@ pub const RULES: &[Rule] = &[
         RDD52_METADATA_FIELDS,
         "The CompositionMetadataAsset names the DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 and gives a valid MainSoundConfiguration (RDD 52 section 8.6, ST 429-16)",
         "ISDCF-04",
+    ),
+    r(
+        PLAY_DECODE,
+        "Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)",
+        "ISDCF-12",
     ),
     r(
         SLV_CARRIAGE,

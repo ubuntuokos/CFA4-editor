@@ -7081,6 +7081,8 @@
 	MCA / MGA Labels	MCA / MGA Etiquetas
 	MCA / MGA Labels…	MCA / MGA Etiquetas…
 	Labels:	Etiquetas:
+	Post-Export Command	Comando posterior a la exportación
+	Set Post-Export Command	Establecer el comando posterior a la exportación
 	HEVC 1080p Full HD	HEVC 1080p Full HD
 	HEVC 2160p 4K Ultra HD	HEVC 2160p 4K Ultra HD
 	AV1 1080p Full HD	AV1 1080p Full HD
@@ -7096,8 +7098,6 @@
 	H.265 (HEVC) 1920×1080 in MP4 for Apple devices, VBR 1 pass, 10 Mbps target, AAC 320 kbps	H.265 (HEVC) 1920×1080 en MP4 para dispositivos Apple, VBR de 1 pasada, objetivo de 10 Mbps, AAC 320 kbps
 	H.265 (HEVC) at the sequence's frame size and rate, constant quality (CRF 18), AAC 320 kbps	H.265 (HEVC) con el tamaño y la velocidad de fotogramas de la secuencia, calidad constante (CRF 18), AAC 320 kbps
 	AV1 at the sequence's frame size and rate, constant quality (CRF 24), AAC 320 kbps	AV1 con el tamaño y la velocidad de fotogramas de la secuencia, calidad constante (CRF 24), AAC 320 kbps
-	Post-Export Command	Comando posterior a la exportación
-	Set Post-Export Command	Establecer el comando posterior a la exportación
 	ST 2046-1 Safe Areas	ST 2046-1 Áreas seguras
 	Safe Area Preset:	Ajuste preestablecido de área segura:
 	3-D Camera	Cámara 3D
@@ -7121,6 +7121,21 @@
 	Manual setup. CFA4 runs none of these commands.	Configuración manual. CFA4 no ejecuta ninguno de estos comandos.
 	Install preview (not run)	Vista previa de la instalación (no se ejecuta)
 	Undo preview (not run)	Vista previa de la reversión (no se ejecuta)
+	Ticked attributes are removed.	Los atributos marcados se eliminan.
+	Three-Way Color Corrector	Corrector de color de tres vías
+	Tonal Range	Rango tonal
+	Shadow Hue	Sombras: Tono
+	Shadow Balance	Sombras: Balance
+	Shadow Level	Sombras: Nivel
+	Shadow Softness	Sombras: Suavidad
+	Midtone Hue	Medios tonos: Tono
+	Midtone Balance	Medios tonos: Balance
+	Midtone Level	Medios tonos: Nivel
+	Highlight Hue	Iluminaciones: Tono
+	Highlight Balance	Iluminaciones: Balance
+	Highlight Level	Iluminaciones: Nivel
+	Highlight Softness	Iluminaciones: Suavidad
+	Maintain Audio Pitch	Mantener el tono del audio
 	Humanoid profile	Perfil humanoide
 	Profile:	Perfil:
 	Technical animation check, not a medical or biomechanical assessment.	Comprobación técnica de la animación, no una evaluación médica ni biomecánica.
@@ -7313,6 +7328,12 @@
 	Render Audio…	Renderizar audio…
 	Export PDF…	Exportar a PDF…
 	Instrument files	Archivos de instrumento
+	Find Plugins	Buscar complementos
+	Load Preset…	Cargar preajuste…
+	Looking for plugins…	Buscando complementos…
+	No instrument plugin found.	No se encontró ningún complemento de instrumento.
+	Choose a plugin…	Elegir un complemento…
+	Preset files	Archivos de preajuste
 	PDF saved: {path}	PDF guardado: {path}
 	Could not write the PDF file.	No se pudo escribir el archivo PDF.
 	Time (s)	Tiempo (s)
@@ -7427,6 +7448,7 @@
 	H.266/VVC decoding (VVdeC)	Decodificación H.266/VVC (VVdeC)
 	H.266/VVC decoding (separate process)	Decodificación H.266/VVC (proceso independiente)
 	The installed restricted codecs package ({extras}) does not match CFA4 ({base}). Update both together: {command}	El paquete de códecs restringidos instalado ({extras}) no coincide con CFA4 ({base}). Actualice ambos a la vez: {command}
+	Sliced Render	Renderizado por segmentos
 	Narration script	Guion de narración
 	Plan delivery	Planificar la locución
 	Phrase	Frase
@@ -7630,3 +7652,129 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} eliminado de
 	The server asks for a key, which is not supported yet.	El servidor pide una clave, algo que aún no se admite.
 	The server does not answer.	El servidor no responde.
 	{model} (runs in a cloud)	{model} (se ejecuta en la nube)
+	Smoothing	Suavizado
+	Taper in (px)	Afinado de entrada (px)
+	Taper out (px)	Afinado de salida (px)
+	Pressure curve	Curva de presión
+	Symmetry centre X (%)	Centro de simetría X (%)
+	Symmetry centre Y (%)	Centro de simetría Y (%)
+	Mirror left to right	Reflejar de izquierda a derecha
+	Mirror top to bottom	Reflejar de arriba abajo
+	Symmetry	Simetría
+	Radial copies	Copias radiales
+	Shift+drag draws a straight line.	Mayús+arrastrar dibuja una línea recta.
+	3D View…	Vista 3D…
+	3D View	Vista 3D
+	Project camera	Cámara del proyecto
+	Time (s):	Tiempo (s):
+	Drag to rotate, scroll to zoom.	Arrastre para girar, use la rueda para ampliar.
+	No geometry to draw	No hay geometría que dibujar
+	Shown without animation	Se muestra sin animación
+	The active animation is missing	Falta la animación activa
+	Too large for the preview	Demasiado grande para la vista previa
+# CFA4-VFX-001 E5c: particle sprite and trail (machine translation, not reviewed by a native speaker)
+	Sprite Source	Fuente del sprite
+	Trail Length (seconds)	Longitud de la estela (segundos)
+# CFA4-BUI-ADAPTATION-001 C1: colour picker (machine translation, not reviewed by a native speaker)
+	Hue and saturation	Tono y saturación
+	Before	Antes
+	After	Después
+	The values are display (encoded) values.	Los valores son de visualización (codificados).
+	Hex value	Valor hexadecimal
+	Recent colors	Colores recientes
+	This file is already in the project.	Este archivo ya está en el proyecto.
+	Some scene objects refer to a removed asset.	Algunos objetos de la escena remiten a un recurso eliminado.
+	Write Back Edits to Spreadsheet	Devolver los cambios a la hoja de cálculo
+	Write Back Edits to Spreadsheet…	Devolver los cambios a la hoja de cálculo…
+	Write Back Edits…	Devolver los cambios…
+	Put the text you edited on the pages back into the credits' table, row by row	Lleva el texto que editaste en las páginas a la tabla de los créditos, fila por fila
+	Also write the spreadsheet file (one that is not CSV gets a new CSV beside it)	Escribir también el archivo de la hoja (si no es CSV, se crea un CSV nuevo a su lado)
+	Your edits on the pages would change {n} rows of the credits' table. Untick what you do not want.	Tus cambios en las páginas modificarían {n} filas de la tabla de los créditos. Desmarca lo que no quieras.
+	None of your edits on the pages can be written back to the credits' table.	Ninguno de tus cambios en las páginas puede devolverse a la tabla de los créditos.
+	These edited layers stay on the pages only, because their text is not one cell of the sheet: {names}	Estas capas editadas se quedan solo en las páginas, porque su texto no es una sola celda de la hoja: {names}
+	Writing back…	Devolviendo…
+	Written back: {n} rows changed.	Devuelto: {n} filas cambiadas.
+	Saved to {file}.	Guardado en {file}.
+	Export Video…	Exportar vídeo…
+	Make a video of the credits with the editor's export settings; no project is kept	Crea un vídeo de los créditos con los ajustes de exportación del editor; no se guarda ningún proyecto
+	Preparing the export…	Preparando la exportación…
+	Gradient Stops	Paradas del degradado
+	Gradient stops	Paradas del degradado
+	Stop position	Posición de la parada
+	Stop color	Color de la parada
+	Add stop	Añadir parada
+	Remove stop	Quitar parada
+# CFA4-VFX-001 E9: Bilateral Blur effect (machine translation, not reviewed by a native speaker)
+	Bilateral Blur	Desenfoque bilateral
+# CFA4-VFX-001 E6b: parenting and null object (machine translation, not reviewed by a native speaker)
+	Parent to Top Clip	Vincular al clip superior
+	Clear Parent	Quitar el principal
+	Null Object	Objeto nulo
+	Set Parent	Definir principal
+	New Null Object	Nuevo objeto nulo
+	Open in Editor	Abrir en el editor
+	Place the credits in a new project in the CFA4 editor, with your edits	Coloca los créditos en un proyecto nuevo del editor de CFA4, con tus cambios
+	Opening in the editor…	Abriendo en el editor…
+	Edit in CFA4 Credits…	Editar en CFA4 Créditos…
+	Opened in CFA4 Credits: {file}	Abierto en CFA4 Créditos: {file}
+	CFA4 Credits could not be started.	No se pudo iniciar CFA4 Créditos.
+	Zoom to Fit	Ajustar a la vista
+	Lock this curve against dragging	Bloquear esta curva contra el arrastre
+	Hide this curve	Ocultar esta curva
+	Show the other open curves here	Mostrar aquí las otras curvas abiertas
+	DVD regions	Regiones del DVD
+	Tick the regions the disc may play in; all ticked plays everywhere	Marque las regiones en las que se puede reproducir el disco; todas marcadas significa en todas partes
+	Link offset (µs)	Desfase del enlace (µs)
+	The file could not be read.	No se pudo leer el archivo.
+	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	Cada fotograma de cada archivo de imagen sin cifrar se decodifica por completo, con el tamaño del descriptor de imagen y tres componentes de 12 bits (comprobación de reproducción, ISDCF-12)
+	Emitter Shape	Forma del emisor
+	Emitter Width	Ancho del emisor
+	Emitter Height	Alto del emisor
+	Point	Punto
+	Turbulence	Turbulencia
+	Turbulence Speed	Velocidad de turbulencia
+	Swirl	Remolino
+	Compatibility Report…	Informe de compatibilidad…
+	Save Compatibility Report	Guardar informe de compatibilidad
+	The report could not be saved: {error}	No se pudo guardar el informe: {error}
+	Dedicated	Dedicada
+	Integrated	Integrada
+	Display connected	Pantalla conectada
+	Video memory	Memoria de vídeo
+	Compute capability	Capacidad de cálculo
+	Support level	Nivel de compatibilidad
+	T0: detected only	T0: solo detectado
+	T1: a driver starts on this device	T1: un controlador se inicia en este dispositivo
+	Driver version	Versión del controlador
+	Shader precision	Precisión de sombreadores
+	Hardware encoding	Codificación por hardware
+	Backends	Motores
+	JSON files (*.json)	Archivos JSON (*.json)
+	GPU type	Tipo de GPU
+	needs an NVIDIA GPU on the proprietary driver	necesita una GPU NVIDIA con el controlador propietario
+	needs another vendor's GPU	necesita una GPU de otro fabricante
+	needs a GPU with a VA-API driver	necesita una GPU con controlador VA-API
+	Original status	Estado original
+	Today	Hoy
+	Validity	Validez
+	Work without the network	Trabajar sin red
+	New run…	Nueva ejecución…
+	Record judgement	Registrar dictamen
+	Folder with the clones	Carpeta con los clones
+	Started	Iniciado
+	The audit could not run: {reason}	No se pudo ejecutar la auditoría: {reason}
+	Expired	Caducado
+	Judgement	Dictamen
+	Evidence file	Archivo de prueba
+	Runs	Ejecuciones
+	Earlier audits	Auditorías anteriores
+	Audit	Auditoría
+	Workflows	Flujos de trabajo
+	Workflow	Flujo de trabajo
+	Current step	Paso actual
+	Attempt	Intento
+	Depends on	Depende de
+	Resources	Recursos
+	Checkpoint	Punto de control
+	No workflows in this project.	No hay flujos de trabajo en este proyecto.
+	Read only: running workflows cannot be changed from here yet.	Solo lectura: los flujos de trabajo en curso aún no se pueden modificar desde aquí.
