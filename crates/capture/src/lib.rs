@@ -412,6 +412,11 @@ pub enum DeviceEvent {
     SignalLost(DeviceId),
     SignalRestored(DeviceId),
     FormatChanged(DeviceId, VideoMode),
+    /// The provider lost this many frames (F1b.8); also counted in `CaptureStats.dropped`.
+    FramesDropped(DeviceId, u64),
+    /// Another process took the device (Desktop Video Setup or another application); the input
+    /// is gone and nothing is taken over by force.
+    Busy(DeviceId),
 }
 
 /// A source of devices: DeckLink, ST 2110, mock, replay.

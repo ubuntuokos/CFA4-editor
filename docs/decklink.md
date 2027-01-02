@@ -83,3 +83,13 @@ Minden hardveres mérés eredménye a `docs/development/reference-machine.md` m�
 | --- | --- | --- |
 | 1 | A kártya megvásárlása és beszerelése (D8), a PCIe-hely kiválasztása | tulajdonos |
 | 2 | Jelgenerátor és referencia-szinkronjel beszerzése vagy kölcsönzése | tulajdonos |
+
+## 3. A DeckLink-réteg fordítása és tesztelése (F1b.1–F1b.3, F1b.8)
+
+| Mit | Hogyan |
+| --- | --- |
+| Alapértelmezett build | `cargo build -p cfa4-io-host`: SDK-fejléc nélkül is fordul; a DeckLink-szolgáltató `NotInstalled` (telepítési útmutatóval), az eszközlista üres. Ez kerül a CI-be |
+| Tesztek (CI és helyben) | `cargo test -p cfa4-decklink -p cfa4-io -p cfa4-io-host -p cfa4-capture`: a C++ shim a forgatókönyv-vezérelt `fake` háttérrel fut (nincs SDK, nincs hardver), a felügyelő shell-szkript hosttal és a valódi `cfa4-io-host` bináris ellen is próbálva |
+| Valódi SDK | `CFA4_DECKLINK_SDK_DIR=/út/az/SDK-hoz cargo build -p cfa4-io-host --features decklink` (a könyvtár, amelyben a `DeckLinkAPI.h` van, vagy ennek `include` / `Linux/include` alkönyvtára; a fejlécek nem kerülnek a repóba, 1.2) |
+| Mit nem fordít a CI | `crates/decklink/shim/sdk_backend.cpp`: SDK nélkül nem fordítható. **Az F1b.4 előtt a referenciagépen le kell fordítani és ki kell próbálni** (1.5, 1. sor); amíg ez nem történt meg, nincs bizonyíték arra, hogy az SDK-ághoz tartozó kód fordul |
+| Még nincs | eszközfelderítés és hot-plug (`IDeckLinkDiscovery`), módtámogatás, a bemenet gyűrűhöz kötése, és az `ioHost` sandbox-profil alkalmazása a hostban (F1b.4–F1b.7, F1b.9; kártyához kötött) |
