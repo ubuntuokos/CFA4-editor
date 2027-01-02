@@ -66,9 +66,9 @@
       "evidence": "https://github.com/CFA4-video-editor/CinemaFundArchitecture4/pull/27"
     },
     {
-      "id": "desktop_kde_gnome_cinnamon_runtime",
+      "id": "desktop_kde_runtime",
       "status": "OPEN",
-      "reason": "Source tests only; no installed KDE/GNOME/Cinnamon format-by-format runtime",
+      "reason": "Source tests only; no installed KDE format-by-format runtime",
       "evidence": "https://github.com/CFA4-video-editor/CinemaFundArchitecture4/pull/28"
     },
     {

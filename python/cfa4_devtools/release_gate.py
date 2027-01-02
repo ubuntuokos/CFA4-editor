@@ -21,7 +21,7 @@ REQUIRED = frozenset({
     "qt6_architecture_source",
     "real_four_format_build",
     "clean_vm_install_uninstall",
-    "desktop_kde_gnome_cinnamon_runtime",
+    "desktop_kde_runtime",
     "runtime_abi_dependencies",
     "native_av1_nvdec_heif_icc_hdr",
     "av_content_sync_precision",
