@@ -19,6 +19,21 @@ ne kérdezze meg újra a tulajdonostól. Ha a gép változik, ezt a fájlt kell 
 | Qt | 6.10.2 |
 | Rendszermag | 7.0.0-43-generic (64 bit) |
 
+## Tesztmodellek helye (tulajdonosi döntés, 2027-01-02)
+
+A tulajdonos gépén az `/opt/AI-modells/CFA4/<modell-azonosító>/` mappába (az írásmód `AI-modells`, a mappa
+megvan) **csak a futtatott teszthez tartozó MI-modell** tölthető: a fejlesztői szál saját tervének tesztjéhez
+szükséges modell (pl. `CFA4-KATOPSIS-ADAPTATION-001` 11. fejezet).
+
+- Más modell, gyorsítótár, mérési vagy munkafájl nem kerül a mappába.
+- Teszthez tartozó modell máshova (home-mappa, `/tmp`, repó, `~/.cache`) nem kerülhet: közvetlenül ide kell tölteni.
+- Letöltés előtt meg kell nézni, megvan-e már a modell az `/opt/AI-modells` alatt. A `CFA4` mappán kívüli
+  tartalom a tulajdonosé: csak olvasható, nem mozgatható, nem törölhető.
+- A modellt olvasó tesztek erre a mappára mutatnak (pl. `CFA4_YUNET_MODEL=/opt/AI-modells/CFA4/<modell-azonosító>/<fájl>`).
+- A tesztalkalmazást `bash scripts/dev/run-test-app.sh` indítja: `CFA4_MODELS_DIR=/opt/AI-modells/CFA4`, és a
+  program a saját modellletöltéseit is ide teszi. Más indításnál ezt a változót be kell állítani.
+- A licencre és a letöltés jóváhagyására vonatkozó szabály (R4.7) változatlan. A GitHub runnerein futó CI-t ez nem érinti.
+
 ## Mérési következmények
 
 - **Minimumgép-mérés:** a gép sokszorosa a minimális kliensgépnek, ezért minimumra vonatkozó
