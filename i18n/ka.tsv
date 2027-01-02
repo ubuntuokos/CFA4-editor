@@ -6302,6 +6302,13 @@ export.summary	Low	დაბალი
 	Import pack…	პაკეტის იმპორტი…
 	Open a recipe folder first; the pack is unpacked into it.	ჯერ გახსენით რეცეპტების საქაღალდე; პაკეტი მასში გაიშლება.
 	{n} files unpacked into {dest}.	{n} ფაილი გაიშალა საქაღალდეში {dest}.
+	Save to library	ბიბლიოთეკაში შენახვა
+	Saves the text as <id>.json in the open recipe folder, after the same checks as an import. It enters the library as a draft.	ტექსტს ინახავს როგორც <id>.json გახსნილ რეცეპტების საქაღალდეში იმპორტის იგივე შემოწმებების შემდეგ. ბიბლიოთეკაში შედის შავად.
+	Open a recipe folder first; the recipe is saved into it.	ჯერ გახსენით რეცეპტების საქაღალდე; რეცეპტი მასში შეინახება.
+	{file} saved to the library as a draft; it needs approval like any import.	{file} შეინახა ბიბლიოთეკაში შავად; საჭიროა დამტკიცება, ისევე როგორც ყველა იმპორტს.
+	Nothing was saved: the file in the library stays as it was.	არაფერი შენახულა: ბიბლიოთეკის ფაილი უცვლელი დარჩა.
+	Overwrite recipe	რეცეპტის გადაწერა
+	A recipe file with this id is already in the library. Overwrite it with this text?	ბიბლიოთეკაში ამ id-ით რეცეპტის ფაილი უკვე არის. გადაიწეროს ამ ტექსტით?
 	Background Replace	ფონის ჩანაცვლება
 	Replacement Layer	შემცვლელი ფენა
 	ADM file:	ADM ფაილი:

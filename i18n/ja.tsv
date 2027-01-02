@@ -6333,6 +6333,13 @@
 	Import pack…	パックをインポート…
 	Open a recipe folder first; the pack is unpacked into it.	先にレシピフォルダーを開いてください。パックはその中に展開されます。
 	{n} files unpacked into {dest}.	{n} 個のファイルを {dest} に展開しました。
+	Save to library	ライブラリに保存
+	Saves the text as <id>.json in the open recipe folder, after the same checks as an import. It enters the library as a draft.	インポートと同じ検査のあと、テキストを <id>.json として開いているレシピフォルダーに保存します。下書きとしてライブラリに入ります。
+	Open a recipe folder first; the recipe is saved into it.	先にレシピフォルダーを開いてください。レシピはその中に保存されます。
+	{file} saved to the library as a draft; it needs approval like any import.	{file} を下書きとしてライブラリに保存しました。他のインポートと同様に承認が必要です。
+	Nothing was saved: the file in the library stays as it was.	何も保存されませんでした。ライブラリのファイルは変更されていません。
+	Overwrite recipe	レシピを上書き
+	A recipe file with this id is already in the library. Overwrite it with this text?	この ID のレシピファイルはすでにライブラリにあります。このテキストで上書きしますか?
 	Background Replace	背景の置き換え
 	Replacement Layer	置き換えレイヤー
 	ADM file:	ADMファイル:

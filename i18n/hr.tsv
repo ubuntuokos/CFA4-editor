@@ -6301,6 +6301,13 @@ export.summary	Low	niska
 	Import pack…	Uvezi paket…
 	Open a recipe folder first; the pack is unpacked into it.	Prvo otvorite mapu s receptima; paket se raspakira u nju.
 	{n} files unpacked into {dest}.	{n} datoteka raspakirano u {dest}.
+	Save to library	Spremi u biblioteku
+	Saves the text as <id>.json in the open recipe folder, after the same checks as an import. It enters the library as a draft.	Sprema tekst kao <id>.json u otvorenu mapu recepata nakon istih provjera kao pri uvozu. U biblioteku ulazi kao skica.
+	Open a recipe folder first; the recipe is saved into it.	Prvo otvorite mapu recepata; recept se sprema u nju.
+	{file} saved to the library as a draft; it needs approval like any import.	{file} je spremljen u biblioteku kao skica; treba odobrenje kao svaki uvoz.
+	Nothing was saved: the file in the library stays as it was.	Ništa nije spremljeno: datoteka u biblioteci ostaje nepromijenjena.
+	Overwrite recipe	Prepiši recept
+	A recipe file with this id is already in the library. Overwrite it with this text?	U biblioteci već postoji datoteka recepta s ovim ID-om. Prepisati je ovim tekstom?
 	Background Replace	Zamjena pozadine
 	Replacement Layer	Zamjenski sloj
 	ADM file:	ADM datoteka:

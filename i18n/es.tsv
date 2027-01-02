@@ -6331,6 +6331,13 @@
 	Import pack…	Importar paquete…
 	Open a recipe folder first; the pack is unpacked into it.	Abre primero una carpeta de recetas; el paquete se descomprime en ella.
 	{n} files unpacked into {dest}.	{n} archivos descomprimidos en {dest}.
+	Save to library	Guardar en la biblioteca
+	Saves the text as <id>.json in the open recipe folder, after the same checks as an import. It enters the library as a draft.	Guarda el texto como <id>.json en la carpeta de recetas abierta, tras las mismas comprobaciones que una importación. Entra en la biblioteca como borrador.
+	Open a recipe folder first; the recipe is saved into it.	Abra primero una carpeta de recetas; la receta se guarda en ella.
+	{file} saved to the library as a draft; it needs approval like any import.	{file} se guardó en la biblioteca como borrador; necesita aprobación como cualquier importación.
+	Nothing was saved: the file in the library stays as it was.	No se guardó nada: el archivo de la biblioteca queda como estaba.
+	Overwrite recipe	Sobrescribir receta
+	A recipe file with this id is already in the library. Overwrite it with this text?	Ya hay un archivo de receta con este id en la biblioteca. ¿Sobrescribirlo con este texto?
 	Background Replace	Reemplazo de fondo
 	Replacement Layer	Capa de reemplazo
 	ADM file:	Archivo ADM:
