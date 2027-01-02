@@ -677,6 +677,11 @@ impl GpuCompositor {
             code_levels,
             alpha: up.alpha_scale,
             chroma: up.chroma,
+            grid: match &f.data {
+                PixelData::Yuv8 { chroma, .. } | PixelData::Yuv16 { chroma, .. } => Some(f.chroma_grid(*chroma)),
+                PixelData::Gpu(g) => Some(f.chroma_grid(g.chroma)),
+                _ => None,
+            },
             size: (f.width, f.height),
             color: f.color,
             input: None,
@@ -759,7 +764,11 @@ impl GpuCompositor {
         ];
         let mut u = [0.0; UNIFORM_FLOATS];
         u[..28].copy_from_slice(&base);
-        u[28..].copy_from_slice(&q);
+        u[28..52].copy_from_slice(&q);
+        if let Some(g) = src.grid {
+            let rows = if g.nearest_y { 2 } else { u8::from(g.sub_y) };
+            u[52..].copy_from_slice(&[u8::from(g.sub_x), rows, g.off2_x, g.off2_y].map(f32::from));
+        }
         u
     }
 
@@ -856,6 +865,7 @@ impl GpuCompositor {
                 code_levels: 1.0,
                 alpha: 0.0,
                 chroma: (1, 1),
+                grid: None,
                 size: (l.frame.width, l.frame.height),
                 color: l.frame.color,
                 input: None,
@@ -892,8 +902,17 @@ impl GpuCompositor {
             // what the layer draws: the effect result (linear premultiplied RGBA) or the frame
             let (u, tex) = match &job {
                 Some(j) => {
-                    let s =
-                        SrcInfo { kind: 1, code_scale: 1.0, code_levels: 1.0, alpha: 0.0, chroma: l.size(), size: l.size(), color: l.frame.color, input: None };
+                    let s = SrcInfo {
+                        kind: 1,
+                        code_scale: 1.0,
+                        code_levels: 1.0,
+                        alpha: 0.0,
+                        chroma: l.size(),
+                        grid: None,
+                        size: l.size(),
+                        color: l.frame.color,
+                        input: None,
+                    };
                     (Self::uniforms(&s, &l.matrix, l.opacity, l.blend, (w, h)), [j.result.clone(), self.dummy.clone(), self.dummy.clone(), self.dummy.clone()])
                 }
                 None => {
@@ -1240,14 +1259,16 @@ struct SrcInfo {
     /// Alpha texture sample → alpha (0: the frame has no alpha plane).
     alpha: f32,
     chroma: (u32, u32),
+    /// Where the chroma samples sit (Y'CbCr sources).
+    grid: Option<cfa4_frame::chroma::ChromaGrid>,
     size: (u32, u32),
     color: cfa4_color::ColorInfo,
     /// Colour management beyond the default decode (a Y'CbCr layer's [`PlanLayer::input`]).
     input: Option<cfa4_color::GpuInputParams>,
 }
 
-/// Floats in a layer's uniform block (`U` in `composite.wgsl`: 13 vec4).
-const UNIFORM_FLOATS: usize = 52;
+/// Floats in a layer's uniform block (`U` in `composite.wgsl`: 14 vec4).
+const UNIFORM_FLOATS: usize = 56;
 
 /// Poll a future once: wgpu's native error scopes resolve immediately. `None` if it is still
 /// pending (then the caller assumes the worst).
