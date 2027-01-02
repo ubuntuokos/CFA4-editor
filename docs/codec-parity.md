@@ -69,7 +69,7 @@ fidelity and the remaining work.
 | Cinepak | video | `crates/cinepak` | ported | yes | no |
 | Bink video (Bink 1, with alpha) and Bink audio (RDFT, DCT) | video | `crates/bink` | ported | yes: in Bink (.bik) | no |
 | Nintendo THP | video | `crates/thp` | ported | yes: in .thp files, JPEG pictures, with the ADPCM sound | no |
-| Nintendo HVQM4 | video | `crates/hvqm4` | ported | yes: in .h4m files (versions 1.3 / 1.5, I / P / B pictures, 4:2:0 / 4:2:2 / 4:4:4), with the first stereo IMA ADPCM track | no |
+| Nintendo HVQM4 | video | `crates/hvqm4` | ported | yes: in .h4m files, I, P and B pictures, with the ADPCM sound | no |
 | Nintendo MobiClip | video | `crates/mobiclip` | ported | yes: in .moflex files, with the FastAudio, IMA ADPCM or PCM sound | no |
 | MagicYUV | video | `crates/magicyuv` | ported | yes | no |
 | AMV video and IMA ADPCM audio | video | `crates/amv` | ported | yes: in .amv files | no |
