@@ -20,6 +20,18 @@ ne kérdezze meg újra a tulajdonostól. Ha a gép változik, ezt a fájlt kell 
 | Rendszermag | 7.0.0-43-generic (64 bit) |
 | AI-modellek mappája (fejlesztés, teszt) | `/opt/AI-modells/CFA4`; modell máshova nem tölthető le (`AGENTS.md` R4.8; tulajdonosi döntés, 2027-01-02) |
 
+## Tesztmodellek helye (tulajdonosi döntés, 2027-01-02)
+
+A tulajdonos gépén a tesztekhez, mérésekhez és próbákhoz a fejlesztői szálak **minden MI-modellt** az
+`/opt/AI-modells/CFA4/<modell-azonosító>/` mappába töltenek (az írásmód `AI-modells`).
+
+- Máshova (home-mappa, `/tmp`, repó, `~/.cache`, Hugging Face- vagy Ollama-gyorsítótár) modell nem kerülhet.
+  Az eszközök gyorsítótárát is ide kell állítani (pl. `HF_HOME=/opt/AI-modells/CFA4/.hf`, `TORCH_HOME=/opt/AI-modells/CFA4/.torch`).
+- Letöltés előtt meg kell nézni, megvan-e már a modell az `/opt/AI-modells` alatt. A `CFA4` mappán kívüli
+  tartalom a tulajdonosé: csak olvasható, nem mozgatható, nem törölhető.
+- A modellt olvasó tesztek erre a mappára mutatnak (pl. `CFA4_YUNET_MODEL=/opt/AI-modells/CFA4/<modell-azonosító>/<fájl>`).
+- A licencre és a letöltés jóváhagyására vonatkozó szabály (R4.7) változatlan. A GitHub runnerein futó CI-t ez nem érinti.
+
 ## Mérési következmények
 
 - **Minimumgép-mérés:** a gép sokszorosa a minimális kliensgépnek, ezért minimumra vonatkozó
