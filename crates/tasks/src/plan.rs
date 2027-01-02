@@ -92,6 +92,54 @@ pub struct ExecutionPath {
     pub validated_profile: Option<RamProfile>,
 }
 
+/// What the user is told before a task starts (ACS 4.1; SDK host report version 4 `outlook`).
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub enum Outlook {
+    Normal,
+    /// Above the user's slower threshold.
+    Slower,
+    /// Above the user's very-long threshold: offered, never refused.
+    VeryLong,
+    /// No validated path fits this machine now; the reasons are in the assessments.
+    NotExecutableNow,
+}
+
+impl Outlook {
+    /// The category of a task that is `available` (or not) and is estimated at `estimate`. `None`
+    /// when it is available but its time is unknown: the user then sees no category rather than a
+    /// guessed one. Thresholds set the wrong way round still order the categories: `VeryLong` wins.
+    pub fn of(available: bool, estimate: Option<Estimate>, settings: &OutlookSettings) -> Option<Outlook> {
+        if !available {
+            return Some(Outlook::NotExecutableNow);
+        }
+        let max_s = estimate?.max_s;
+        Some(if max_s > settings.very_long_after_s {
+            Outlook::VeryLong
+        } else if max_s > settings.slower_after_s {
+            Outlook::Slower
+        } else {
+            Outlook::Normal
+        })
+    }
+}
+
+/// The user's thresholds for [`Outlook`], applied to the estimate's upper end.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase", default)]
+pub struct OutlookSettings {
+    /// Above this many seconds the task is `Slower` (default 10 minutes).
+    pub slower_after_s: u64,
+    /// Above this many seconds the task is `VeryLong` (default 4 hours).
+    pub very_long_after_s: u64,
+}
+
+impl Default for OutlookSettings {
+    fn default() -> Self {
+        OutlookSettings { slower_after_s: 10 * 60, very_long_after_s: 4 * 60 * 60 }
+    }
+}
+
 /// What is to be run.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -179,6 +227,25 @@ impl Plan {
     /// Whether the task is available on this machine (now or after waiting or approval).
     pub fn available(&self) -> bool {
         matches!(self.decision, Decision::Run { .. } | Decision::Wait { .. } | Decision::NeedsApproval { .. })
+    }
+
+    /// The path the decision names, if any.
+    pub fn path(&self) -> Option<&str> {
+        match &self.decision {
+            Decision::Run { path, .. } | Decision::Wait { path, .. } | Decision::NeedsApproval { path, .. } => Some(path),
+            Decision::Unavailable | Decision::InvalidPaths { .. } => None,
+        }
+    }
+
+    /// The estimate of the path the decision names.
+    pub fn estimate(&self) -> Option<Estimate> {
+        let path = self.path()?;
+        self.assessments.iter().find(|a| a.path == path).and_then(|a| a.estimate)
+    }
+
+    /// What the user is told before starting ([`Outlook::of`]).
+    pub fn outlook(&self, settings: &OutlookSettings) -> Option<Outlook> {
+        Outlook::of(self.available(), self.estimate(), settings)
     }
 }
 
@@ -491,5 +558,33 @@ mod tests {
         assert_eq!(provider.vendor(), Some(Vendor::Nvidia));
         let metric: Metric = serde_json::from_str(r#""psnr_db""#).unwrap();
         assert_eq!(metric, Metric::PsnrDb);
+    }
+
+    #[test]
+    fn the_outlook_follows_the_decision_and_the_estimate() {
+        let settings = OutlookSettings::default();
+        let (snap, m) = setup(0);
+        // 1000 units at 10/s on the machine's own profile: 80–150 s
+        let fast = plan(&job(), &[path("fp16", Provider::Cuda, Some(10), None)], &m, &snap, &Monitor::default());
+        assert_eq!(fast.outlook(&settings), Some(Outlook::Normal));
+        let mut slow = path("fp16", Provider::Cuda, Some(10), None);
+        slow.units_per_second = Some(0.1); // 8000–15000 s
+        let p = plan(&job(), std::slice::from_ref(&slow), &m, &snap, &Monitor::default());
+        assert_eq!(p.outlook(&settings), Some(Outlook::VeryLong), "offered, never refused");
+        assert!(p.available());
+        slow.units_per_second = Some(2.0); // 400–750 s
+        let p = plan(&job(), std::slice::from_ref(&slow), &m, &snap, &Monitor::default());
+        assert_eq!(p.outlook(&settings), Some(Outlook::Slower));
+        // thresholds set the wrong way round: very long still wins
+        let odd = OutlookSettings { slower_after_s: 10_000, very_long_after_s: 100 };
+        assert_eq!(p.outlook(&odd), Some(Outlook::VeryLong));
+        // unknown time: no category rather than a guessed one
+        let unknown = plan(&Job { work_units: None, ..job() }, std::slice::from_ref(&slow), &m, &snap, &Monitor::default());
+        assert_eq!(unknown.outlook(&settings), None);
+        // nothing fits: not executable now, whatever the estimate
+        let none = plan(&job(), &[path("big", Provider::Cuda, Some(20), None)], &m, &snap, &Monitor::default());
+        assert_eq!(none.outlook(&settings), Some(Outlook::NotExecutableNow));
+        let invalid = plan(&job(), &[], &m, &snap, &Monitor::default());
+        assert_eq!(invalid.outlook(&settings), Some(Outlook::NotExecutableNow));
     }
 }

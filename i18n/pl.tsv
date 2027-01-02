@@ -2614,6 +2614,9 @@
 	Left - Right	Lewy - prawy
 	Lens Blur	Rozmycie obiektywu
 	Lens Distortion	Zniekształcenie obiektywu
+	Lens Calibration	Kalibracja obiektywu
+	Import calibration…	Importuj kalibrację…
+	Import Lens Calibration	Importuj kalibrację obiektywu
 	Lens Type	Typ obiektywu
 	Lifted blacks, softer contrast, muted colour	Podniesione czernie, łagodniejszy kontrast, stonowane kolory
 	Light 1	Światło 1
@@ -5595,7 +5598,7 @@ export.summary	Low	niska
 	Product	Produkt
 	Protocol	Protokół
 	Reading the USB devices failed: {error}	Odczyt urządzeń USB nie powiódł się: {error}
-	The system has not mounted it as files; on GNOME-based desktops opening the file manager mounts it.	System nie zamontował go jako plików; w środowiskach opartych na GNOME otwarcie menedżera plików je montuje.
+	The system has not mounted it as files; opening the file manager mounts it.	System nie zamontował go jako plików; otwarcie menedżera plików je montuje.
 	USB camera / phone (PTP/MTP)	Aparat / telefon USB (PTP/MTP)
 	USB device {id}	Urządzenie USB {id}
 	USB ids	Identyfikatory USB
@@ -7784,3 +7787,43 @@ skills.install	Removed the skill {name} from {target}.	Usunięto skill {name} z 
 	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	Baza danych CFA4 jest niedostępna, więc niczego nie można dopuścić i nic nie jest wysyłane.
 	The server asks for a key. Store it in the secret store.	Serwer wymaga klucza. Zapisz go w magazynie sekretów.
 	Use http:// for a server on this computer, or https:// for a provider on the internet.	Dla serwera na tym komputerze użyj http://, a dla dostawcy w internecie https://.
+	Normal duration	Zwykły czas trwania
+	Slower than usual	Wolniej niż zwykle
+	Very long (still possible)	Bardzo długo (nadal możliwe)
+	Cannot run now	Nie można teraz uruchomić
+	Call a task slower above	Zadanie uznawaj za wolniejsze powyżej
+	Call a task very long above	Zadanie uznawaj za bardzo długie powyżej
+	Placement of the graphics cards	Rozmieszczenie kart graficznych
+	NUMA node: {value}	Węzeł NUMA: {value}
+	PCIe link: {now} (at most {max})	Łącze PCIe: {now} (maksymalnie {max})
+	NVLink: active	NVLink: aktywny
+	NVLink: not active	NVLink: nieaktywny
+	NVLink: unknown	NVLink: nieznany
+	An idle card may run its link below the maximum.	Bezczynna karta może używać łącza poniżej maksimum.
+	Sound Design	Projektowanie dźwięku
+	Footstep	Krok
+	Impact	Uderzenie
+	Cloth rustle	Szelest tkaniny
+	Wind	Wiatr
+	Rain	Deszcz
+	Water	Woda
+	Engine	Silnik
+	Mechanical hum	Buczenie maszyny
+	Pitch (Hz)	Wysokość (Hz)
+	Water flow	Przepływ wody
+	Start RPM	Obroty początkowe
+	End RPM	Obroty końcowe
+	Cylinders	Cylindry
+	Engine load	Obciążenie silnika
+	Mains frequency (Hz)	Częstotliwość sieci (Hz)
+	Fan speed (Hz)	Prędkość wentylatora (Hz)
+	Seed	Ziarno losowości
+	To the end	Do końca
+	The sound is louder than full scale: lower the gain.	Dźwięk przekracza pełną skalę: zmniejsz wzmocnienie.
+	Sync offset (ms)	Przesunięcie synchronizacji (ms)
+	This scene has no audio input or output source.	Ta scena nie ma źródła wejścia ani wyjścia dźwięku.
+	Place	Umieść
+	Save as prefab	Zapisz jako prefab
+	Save 3D Prefab	Zapisz prefab 3D
+	Place 3D Prefab	Umieść prefab 3D
+	Remove 3D Prefab	Usuń prefab 3D

@@ -2777,6 +2777,9 @@
 	Left - Right	Vasen - oikea
 	Lens Blur	Objektiivisumennus
 	Lens Distortion	Objektiivin vääristymä
+	Lens Calibration	Objektiivin kalibrointi
+	Import calibration…	Tuo kalibrointi…
+	Import Lens Calibration	Tuo objektiivin kalibrointi
 	Lens Flare	Linssiheijastus
 	Lens Type	Objektiivin tyyppi
 	Level 1	Taso 1
@@ -5597,7 +5600,7 @@ export.summary	Low	matala
 	Product	Tuote
 	Protocol	Protokolla
 	Reading the USB devices failed: {error}	USB-laitteiden lukeminen epäonnistui: {error}
-	The system has not mounted it as files; on GNOME-based desktops opening the file manager mounts it.	Järjestelmä ei ole liittänyt sitä tiedostoina; GNOME-pohjaisilla työpöydillä tiedostonhallinnan avaaminen liittää sen.
+	The system has not mounted it as files; opening the file manager mounts it.	Järjestelmä ei ole liittänyt sitä tiedostoina; tiedostonhallinnan avaaminen liittää sen.
 	USB camera / phone (PTP/MTP)	USB-kamera / puhelin (PTP/MTP)
 	USB device {id}	USB-laite {id}
 	USB ids	USB-tunnisteet
@@ -7786,3 +7789,43 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} poistettu ko
 	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	CFA4-tietokanta ei ole käytettävissä, joten mitään ei voi sallia eikä mitään lähetetä.
 	The server asks for a key. Store it in the secret store.	Palvelin pyytää avainta. Tallenna se salaisuuksien säilöön.
 	Use http:// for a server on this computer, or https:// for a provider on the internet.	Käytä tämän tietokoneen palvelimelle http:// ja internetin palveluntarjoajalle https://.
+	Normal duration	Normaali kesto
+	Slower than usual	Tavallista hitaampi
+	Very long (still possible)	Erittäin pitkä (silti mahdollinen)
+	Cannot run now	Ei voida suorittaa nyt
+	Call a task slower above	Tehtävä on tavallista hitaampi yli
+	Call a task very long above	Tehtävä on erittäin pitkä yli
+	Placement of the graphics cards	Näytönohjainten sijoitus
+	NUMA node: {value}	NUMA-solmu: {value}
+	PCIe link: {now} (at most {max})	PCIe-yhteys: {now} (enintään {max})
+	NVLink: active	NVLink: aktiivinen
+	NVLink: not active	NVLink: ei aktiivinen
+	NVLink: unknown	NVLink: tuntematon
+	An idle card may run its link below the maximum.	Joutilas kortti voi käyttää yhteyttään enimmäisnopeutta hitaammin.
+	Sound Design	Äänisuunnittelu
+	Footstep	Askel
+	Impact	Isku
+	Cloth rustle	Kankaan kahina
+	Wind	Tuuli
+	Rain	Sade
+	Water	Vesi
+	Engine	Moottori
+	Mechanical hum	Koneen hurina
+	Pitch (Hz)	Sävelkorkeus (Hz)
+	Water flow	Veden virtaus
+	Start RPM	Alkukierrokset
+	End RPM	Loppukierrokset
+	Cylinders	Sylinterit
+	Engine load	Moottorin kuorma
+	Mains frequency (Hz)	Verkkotaajuus (Hz)
+	Fan speed (Hz)	Tuulettimen nopeus (Hz)
+	Seed	Satunnaissiemen
+	To the end	Loppuun asti
+	The sound is louder than full scale: lower the gain.	Ääni ylittää täyden asteikon: pienennä vahvistusta.
+	Sync offset (ms)	Synkronointisiirtymä (ms)
+	This scene has no audio input or output source.	Tässä näkymässä ei ole äänitulon tai äänilähdön lähdettä.
+	Place	Sijoita
+	Save as prefab	Tallenna prefabiksi
+	Save 3D Prefab	Tallenna 3D-prefab
+	Place 3D Prefab	Sijoita 3D-prefab
+	Remove 3D Prefab	Poista 3D-prefab

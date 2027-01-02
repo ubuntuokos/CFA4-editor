@@ -1964,6 +1964,9 @@
 	Length	Lunghezza
 	Lens Blur	Sfocatura obiettivo
 	Lens Distortion	Distorsione obiettivo
+	Lens Calibration	Calibrazione dell’obiettivo
+	Import calibration…	Importa calibrazione…
+	Import Lens Calibration	Importa calibrazione dell’obiettivo
 	Lens Flare	Riflesso obiettivo
 	Lens Type	Tipo di obiettivo
 	Level 1	Livello 1
@@ -5595,7 +5598,7 @@
 	Product	Prodotto
 	Protocol	Protocollo
 	Reading the USB devices failed: {error}	Lettura dei dispositivi USB non riuscita: {error}
-	The system has not mounted it as files; on GNOME-based desktops opening the file manager mounts it.	Il sistema non lo ha montato come file; sui desktop basati su GNOME, aprire il file manager lo monta.
+	The system has not mounted it as files; opening the file manager mounts it.	Il sistema non lo ha montato come file; aprire il file manager lo monta.
 	USB camera / phone (PTP/MTP)	Fotocamera / telefono USB (PTP/MTP)
 	USB device {id}	Dispositivo USB {id}
 	USB ids	ID USB
@@ -7784,3 +7787,43 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} rimossa da {
 	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	Il database di CFA4 non è disponibile, quindi non si può consentire nulla e nulla viene inviato.
 	The server asks for a key. Store it in the secret store.	Il server richiede una chiave. Salvala nell'archivio dei segreti.
 	Use http:// for a server on this computer, or https:// for a provider on the internet.	Usa http:// per un server su questo computer o https:// per un fornitore su internet.
+	Normal duration	Durata normale
+	Slower than usual	Più lento del solito
+	Very long (still possible)	Molto lungo (comunque possibile)
+	Cannot run now	Non eseguibile ora
+	Call a task slower above	Considera lenta un’attività oltre
+	Call a task very long above	Considera molto lunga un’attività oltre
+	Placement of the graphics cards	Posizione delle schede grafiche
+	NUMA node: {value}	Nodo NUMA: {value}
+	PCIe link: {now} (at most {max})	Collegamento PCIe: {now} (al massimo {max})
+	NVLink: active	NVLink: attivo
+	NVLink: not active	NVLink: non attivo
+	NVLink: unknown	NVLink: sconosciuto
+	An idle card may run its link below the maximum.	Una scheda inattiva può usare il collegamento sotto il massimo.
+	Sound Design	Progettazione sonora
+	Footstep	Passo
+	Impact	Impatto
+	Cloth rustle	Fruscio di tessuto
+	Wind	Vento
+	Rain	Pioggia
+	Water	Acqua
+	Engine	Motore
+	Mechanical hum	Ronzio meccanico
+	Pitch (Hz)	Altezza (Hz)
+	Water flow	Flusso d’acqua
+	Start RPM	Giri iniziali
+	End RPM	Giri finali
+	Cylinders	Cilindri
+	Engine load	Carico del motore
+	Mains frequency (Hz)	Frequenza di rete (Hz)
+	Fan speed (Hz)	Velocità ventola (Hz)
+	Seed	Seme casuale
+	To the end	Fino alla fine
+	The sound is louder than full scale: lower the gain.	Il suono supera il fondo scala: abbassa il guadagno.
+	Sync offset (ms)	Scostamento di sincronizzazione (ms)
+	This scene has no audio input or output source.	Questa scena non ha sorgenti di ingresso o uscita audio.
+	Place	Posiziona
+	Save as prefab	Salva come prefab
+	Save 3D Prefab	Salva prefab 3D
+	Place 3D Prefab	Posiziona prefab 3D
+	Remove 3D Prefab	Rimuovi prefab 3D

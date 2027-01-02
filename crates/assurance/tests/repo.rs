@@ -65,7 +65,8 @@ fn a_local_clone_is_checked_and_github_refusals_block() {
         ],
         asked: RefCell::default(),
     };
-    let sources = Sources { clones: BTreeMap::from([("CFA4-editor".to_owned(), clone.path().to_path_buf())]), github: Some(&fake), sarif: BTreeMap::new() };
+    let sources =
+        Sources { clones: BTreeMap::from([("CFA4-editor".to_owned(), clone.path().to_path_buf())]), github: Some(&fake), sarif: BTreeMap::new(), since: None };
     let (done, _evidence) = audit("CFA4-editor", &sources);
     for failing in ["CAR-REPO-002", "CAR-REPO-003", "CAR-REPO-004", "CAR-REPO-008", "CAR-DOC-001"] {
         assert_eq!(status(&done, failing), Status::Fail, "{failing}");
@@ -80,7 +81,7 @@ fn a_local_clone_is_checked_and_github_refusals_block() {
 fn of_the_private_repository_only_the_visibility_is_read() {
     let fake =
         Fake { answers: vec![("/repos/ubuntuokos/CFA4-private", 200, r#"{"private":false,"description":"secretwords"}"#.into())], asked: RefCell::default() };
-    let sources = Sources { clones: BTreeMap::from([("CFA4-private".to_owned(), ".".into())]), github: Some(&fake), sarif: BTreeMap::new() };
+    let sources = Sources { clones: BTreeMap::from([("CFA4-private".to_owned(), ".".into())]), github: Some(&fake), sarif: BTreeMap::new(), since: None };
     let (done, evidence) = audit("CFA4-private", &sources);
     assert_eq!(status(&done, "CAR-REPO-010"), Status::Fail);
     assert_eq!(fake.asked.borrow().as_slice(), ["/repos/ubuntuokos/CFA4-private"]);
@@ -123,7 +124,7 @@ fn architecture_rules_read_the_clone_and_a_block_stays_in_its_repository() {
     git(clean.path(), &["init", "-q"]);
     git(clean.path(), &["commit", "-qm", "x", "--allow-empty"]);
     let clones = BTreeMap::from([("CFA4-editor".to_owned(), clone.path().to_path_buf()), ("CFA4-sdk".to_owned(), clean.path().to_path_buf())]);
-    let sources = Sources { clones, github: None, sarif: BTreeMap::new() };
+    let sources = Sources { clones, github: None, sarif: BTreeMap::new(), since: None };
     let names = ["CFA4-editor".to_owned(), "CFA4-sdk".to_owned()];
     let done = run(&RuleSet::builtin().unwrap(), meta, &names, &sources, Recorder { store: &store, now: "2026-12-30T00:00:00Z" }).unwrap();
     let of = |rule: &str, scope: &str| done.results.iter().find(|r| r.rule_id == rule && r.scope == scope).unwrap().outcome.clone();
@@ -156,7 +157,7 @@ fn ai_components_never_pass_and_excluded_packages_fail() {
     let store = EvidenceStore::new(dir.path());
     let meta = RunMeta { run_id: "r".into(), profile: "ai-gpu".into(), actor: "t".into(), started_at: "2026-12-30T00:00:00Z".into(), commits: BTreeMap::new() };
     let clones = BTreeMap::from([("CFA4-editor".to_owned(), clone.path().to_path_buf())]);
-    let sources = Sources { clones, github: None, sarif: BTreeMap::new() };
+    let sources = Sources { clones, github: None, sarif: BTreeMap::new(), since: None };
     let done = run(&RuleSet::builtin().unwrap(), meta, &["CFA4-editor".to_owned()], &sources, Recorder { store: &store, now: "2026-12-30T00:00:00Z" }).unwrap();
     let of = |rule: &str, scope: &str| done.results.iter().find(|r| r.rule_id == rule && r.scope == scope).unwrap().outcome.clone();
     assert_eq!(of("CAR-AI-001", "Vulkan").status(), Status::NotTested);
@@ -186,7 +187,7 @@ fn a_secret_is_located_without_its_value_and_an_old_pass_expires() {
     let meta =
         RunMeta { run_id: "r".into(), profile: "security".into(), actor: "t".into(), started_at: "2026-12-30T00:00:00Z".into(), commits: BTreeMap::new() };
     let clones = BTreeMap::from([("CFA4-editor".to_owned(), clone.path().to_path_buf())]);
-    let sources = Sources { clones, github: None, sarif: BTreeMap::new() };
+    let sources = Sources { clones, github: None, sarif: BTreeMap::new(), since: None };
     let rules = RuleSet::builtin().unwrap();
     let done = run(&rules, meta, &["CFA4-editor".to_owned()], &sources, Recorder { store: &store, now: "2026-12-30T00:00:00Z" }).unwrap();
     let of = |rule: &str| done.results.iter().find(|r| r.rule_id == rule).unwrap().outcome.clone();
@@ -229,7 +230,7 @@ fn the_release_gate_holds_and_no_release_result_is_a_pass() {
     let meta =
         RunMeta { run_id: "r".into(), profile: "release".into(), actor: "t".into(), started_at: "2026-12-30T00:00:00Z".into(), commits: BTreeMap::new() };
     let clones = BTreeMap::from([("CFA4-editor".to_owned(), clone.path().to_path_buf())]);
-    let sources = Sources { clones, github: Some(&fake), sarif: BTreeMap::new() };
+    let sources = Sources { clones, github: Some(&fake), sarif: BTreeMap::new(), since: None };
     let done = run(&RuleSet::builtin().unwrap(), meta, &["CFA4-editor".to_owned()], &sources, Recorder { store: &store, now: "2026-12-30T00:00:00Z" }).unwrap();
     let of = |rule: &str| done.results.iter().find(|r| r.rule_id == rule).unwrap().outcome.clone();
     let cfa4_assurance::Outcome::Blocked { detail, .. } = of("CAR-REL-001") else { panic!("{:?}", of("CAR-REL-001")) };
@@ -238,4 +239,71 @@ fn the_release_gate_holds_and_no_release_result_is_a_pass() {
     assert_eq!(of("CAR-REL-002").status(), Status::Fail);
     assert_eq!(of("CAR-PKG-001").status(), Status::Fail);
     assert_eq!(done.release_readiness(), "HOLD");
+}
+
+#[test]
+fn a_changed_file_checks_only_the_rules_that_depend_on_it() {
+    let clone = tempfile::tempdir().unwrap();
+    git(clone.path(), &["init", "-q"]);
+    std::fs::create_dir_all(clone.path().join(".github/workflows")).unwrap();
+    std::fs::write(clone.path().join(".github/workflows/a.yml"), "steps:\n  - uses: actions/checkout@v4\n").unwrap();
+    std::fs::write(clone.path().join("notes.md"), "one\n").unwrap();
+    let commit = || {
+        git(clone.path(), &["add", "-A"]);
+        git(clone.path(), &["commit", "-qm", "x"]);
+    };
+    commit();
+    let dir = tempfile::tempdir().unwrap();
+    let store = EvidenceStore::new(dir.path());
+    let rules = RuleSet::builtin().unwrap();
+    let audit = |id: &str, since: Option<Run>| {
+        let meta =
+            RunMeta { run_id: id.into(), profile: "repo".into(), actor: "t".into(), started_at: "2026-12-30T00:00:00Z".into(), commits: BTreeMap::new() };
+        let clones = BTreeMap::from([("CFA4-editor".to_owned(), clone.path().to_path_buf())]);
+        let sources = Sources { clones, github: None, sarif: BTreeMap::new(), since };
+        run(&rules, meta, &["CFA4-editor".to_owned()], &sources, Recorder { store: &store, now: "2026-12-30T00:00:00Z" }).unwrap()
+    };
+    let origin = |done: &Run, rule: &str| done.results.iter().find(|r| r.rule_id == rule).unwrap().reused_from.clone();
+    let first = audit("first", None);
+    std::fs::write(clone.path().join("notes.md"), "two\n").unwrap();
+    commit();
+    let second = audit("second", Some(first.clone()));
+    // the workflows did not change; the documents did
+    assert_eq!(origin(&second, "CAR-REPO-002").as_deref(), Some("first"));
+    assert_eq!(status(&second, "CAR-REPO-002"), Status::Fail);
+    assert_eq!(origin(&second, "CAR-DOC-001"), None);
+    // what asks GitHub is never taken over
+    assert_eq!(origin(&second, "CAR-REPO-003"), None);
+    // a third run still names the run that computed it
+    assert_eq!(origin(&audit("third", Some(second.clone())), "CAR-REPO-002").as_deref(), Some("first"));
+
+    // without its evidence the result is computed again
+    for entry in std::fs::read_dir(dir.path()).unwrap() {
+        std::fs::remove_file(entry.unwrap().path()).unwrap();
+    }
+    assert_eq!(origin(&audit("fourth", Some(second)), "CAR-REPO-002"), None);
+
+    // the kept report reads back, and its Markdown is the same bytes every time
+    let reports = tempfile::tempdir().unwrap();
+    cfa4_assurance::schedule::keep(reports.path(), &first).unwrap();
+    let back = cfa4_assurance::schedule::load(&cfa4_assurance::schedule::latest(reports.path(), "repo")).unwrap();
+    assert_eq!(back, first);
+    let value = report::report(&first).unwrap();
+    let markdown = cfa4_assurance::report_md::markdown(&value).unwrap();
+    assert_eq!(markdown, cfa4_assurance::report_md::markdown(&report::report(&back).unwrap()).unwrap());
+    let mut changed = value;
+    changed["status"] = "PASS".into();
+    assert!(cfa4_assurance::report_md::markdown(&changed).is_err());
+}
+
+#[test]
+fn text_from_a_repository_cannot_become_markup() {
+    use cfa4_assurance::{Outcome, Reason, RunBuilder};
+    let rules = RuleSet::builtin().unwrap();
+    let meta = RunMeta { run_id: "r".into(), profile: "repo".into(), actor: "t".into(), started_at: "2026-12-30T00:00:00Z".into(), commits: BTreeMap::new() };
+    let mut builder = RunBuilder::new(&rules, meta, ["CAR-REPO-002".to_owned()]).unwrap();
+    let detail = "![x](file:///etc/passwd) <img src=y>\n| a |".to_owned();
+    builder.add("CAR-REPO-002", "CFA4-editor", Outcome::NotTested { reason: Reason::NotRun, detail }, None).unwrap();
+    let markdown = cfa4_assurance::report_md::markdown(&report::report(&builder.finish().unwrap()).unwrap()).unwrap();
+    assert!(markdown.contains(r"\!\[x\]") && markdown.contains(r"\<img") && !markdown.contains(" <img"), "{markdown}");
 }

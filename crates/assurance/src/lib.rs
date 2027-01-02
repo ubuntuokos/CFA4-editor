@@ -13,15 +13,18 @@ pub mod ci_import;
 pub mod collect;
 mod error;
 pub mod evidence;
+pub mod fingerprint;
 pub mod github;
 pub mod legacy;
 pub mod redact;
 pub mod repo;
 pub mod repo_audit;
 pub mod report;
+pub mod report_md;
 pub mod rule;
 pub mod run;
 pub mod sarif;
+pub mod schedule;
 pub mod status;
 
 pub use error::AssuranceError;

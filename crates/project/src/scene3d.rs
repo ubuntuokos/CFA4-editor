@@ -481,6 +481,20 @@ fn default_true() -> bool {
     true
 }
 
+/// A saved group of nodes that can be placed again (3D-01 prefab). The first node is the root;
+/// the uuids only link the nodes to each other, and placing gives new ones.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct Prefab {
+    pub uuid: String,
+    pub name: String,
+    #[serde(default)]
+    pub nodes: Vec<SceneNode>,
+    #[serde(default, flatten, skip_serializing_if = "Map::is_empty")]
+    pub extra: Map<String, Value>,
+}
+
+pub const MAX_PREFABS: usize = 256;
+
 /// Linear or step (hold) interpolation. Spline is a later gate.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
@@ -578,6 +592,8 @@ pub struct Scene3d {
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub nodes: Vec<SceneNode>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub prefabs: Vec<Prefab>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub tracks: Vec<AnimationTrack>,
     #[serde(default, skip_serializing_if = "viewport_is_default")]
     pub viewport: ViewportState,
@@ -601,6 +617,7 @@ impl Scene3d {
             && self.cameras.is_empty()
             && self.lights.is_empty()
             && self.nodes.is_empty()
+            && self.prefabs.is_empty()
             && self.tracks.is_empty()
             && viewport_is_default(&self.viewport)
             && self.extra.is_empty()
@@ -700,17 +717,14 @@ impl Scene3d {
             }
             l.validate().is_ok() && l.transform.normalized_rotation().is_some()
         });
-        dropped += sanitize_list(&mut self.nodes, MAX_SCENE_ITEMS, |n| {
-            if n.uuid.is_empty() {
-                n.uuid = Scene3d::stable_uuid("node", n.id);
-            }
-            if n.name.len() > MAX_TEXT {
-                return false;
-            }
-            if let Some(q) = n.transform.normalized_rotation() {
-                n.transform.rotation = q;
-            }
-            n.transform.is_finite() && n.transform.normalized_rotation().is_some()
+        dropped += sanitize_list(&mut self.nodes, MAX_SCENE_ITEMS, sanitize_node);
+        // all prefabs together hold at most as many nodes as a scene
+        let mut room = MAX_SCENE_ITEMS;
+        dropped += sanitize_list(&mut self.prefabs, MAX_PREFABS, |p| {
+            p.nodes.truncate(room);
+            p.nodes.retain_mut(sanitize_node);
+            room -= p.nodes.len();
+            !p.nodes.is_empty() && !p.uuid.is_empty() && p.uuid.len() <= 64 && p.name.len() <= MAX_TEXT
         });
         if self.tracks.len() > MAX_TRACKS {
             dropped += self.tracks.len() - MAX_TRACKS;
@@ -764,6 +778,19 @@ impl Scene3d {
         let q = camera.transform.normalized_rotation().unwrap_or(identity_quat());
         rotate_vec(q, [0.0, 0.0, -1.0])
     }
+}
+
+fn sanitize_node(n: &mut SceneNode) -> bool {
+    if n.uuid.is_empty() {
+        n.uuid = Scene3d::stable_uuid("node", n.id);
+    }
+    if n.name.len() > MAX_TEXT {
+        return false;
+    }
+    if let Some(q) = n.transform.normalized_rotation() {
+        n.transform.rotation = q;
+    }
+    n.transform.is_finite() && n.transform.normalized_rotation().is_some()
 }
 
 fn sanitize_list<T>(list: &mut Vec<T>, max: usize, mut keep: impl FnMut(&mut T) -> bool) -> usize {
@@ -918,6 +945,7 @@ pub fn delta_maps(before: &Scene3d, after: &Scene3d) -> BTreeMap<String, Value> 
     out.insert("cameras".into(), serde_json::to_value(&after.cameras).unwrap_or(Value::Null));
     out.insert("lights".into(), serde_json::to_value(&after.lights).unwrap_or(Value::Null));
     out.insert("nodes".into(), serde_json::to_value(&after.nodes).unwrap_or(Value::Null));
+    out.insert("prefabs".into(), serde_json::to_value(&after.prefabs).unwrap_or(Value::Null));
     out.insert("tracks".into(), serde_json::to_value(&after.tracks).unwrap_or(Value::Null));
     out.insert("viewport".into(), serde_json::to_value(&after.viewport).unwrap_or(Value::Null));
     let _ = before;

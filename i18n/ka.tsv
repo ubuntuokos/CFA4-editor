@@ -2752,6 +2752,9 @@
 	Length	სიგრძე
 	Lens Blur	ობიექტივის გაბუნდოვნება
 	Lens Distortion	ობიექტივის დამახინჯება
+	Lens Calibration	ლინზის კალიბრაცია
+	Import calibration…	კალიბრაციის იმპორტი…
+	Import Lens Calibration	ლინზის კალიბრაციის იმპორტი
 	Lens Flare	ობიექტივის ანათება
 	Lens Type	ობიექტივის ტიპი
 	Level 1	დონე 1
@@ -5598,7 +5601,7 @@ export.summary	Low	დაბალი
 	Product	პროდუქტი
 	Protocol	პროტოკოლი
 	Reading the USB devices failed: {error}	USB მოწყობილობების წაკითხვა ვერ მოხერხდა: {error}
-	The system has not mounted it as files; on GNOME-based desktops opening the file manager mounts it.	სისტემას ის ფაილებად არ მიუმაგრებია; GNOME-ზე დაფუძნებულ სამუშაო მაგიდებზე მას ფაილების მმართველის გახსნა მიამაგრებს.
+	The system has not mounted it as files; opening the file manager mounts it.	სისტემას ის ფაილებად არ მიუმაგრებია; მას ფაილების მმართველის გახსნა მიამაგრებს.
 	USB camera / phone (PTP/MTP)	USB კამერა / ტელეფონი (PTP/MTP)
 	USB device {id}	USB მოწყობილობა {id}
 	USB ids	USB იდენტიფიკატორები
@@ -7787,3 +7790,43 @@ skills.install	Removed the skill {name} from {target}.	სქილი {name} �
 	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	CFA4-ის მონაცემთა ბაზა მიუწვდომელია, ამიტომ ვერაფერი დაიშვება და არაფერი იგზავნება.
 	The server asks for a key. Store it in the secret store.	სერვერი გასაღებს ითხოვს. შეინახეთ ის საიდუმლოებების საცავში.
 	Use http:// for a server on this computer, or https:// for a provider on the internet.	ამ კომპიუტერის სერვერისთვის გამოიყენეთ http://, ინტერნეტის მომწოდებლისთვის კი https://.
+	Normal duration	ჩვეულებრივი ხანგრძლივობა
+	Slower than usual	ჩვეულებრივზე ნელი
+	Very long (still possible)	ძალიან ხანგრძლივი (მაინც შესაძლებელია)
+	Cannot run now	ახლა ვერ გაეშვება
+	Call a task slower above	დავალება ნელად ითვლება ამაზე მეტისას
+	Call a task very long above	დავალება ძალიან ხანგრძლივად ითვლება ამაზე მეტისას
+	Placement of the graphics cards	გრაფიკული ბარათების განლაგება
+	NUMA node: {value}	NUMA კვანძი: {value}
+	PCIe link: {now} (at most {max})	PCIe კავშირი: {now} (მაქსიმუმ {max})
+	NVLink: active	NVLink: აქტიური
+	NVLink: not active	NVLink: არააქტიური
+	NVLink: unknown	NVLink: უცნობი
+	An idle card may run its link below the maximum.	უქმად მყოფმა ბარათმა შეიძლება კავშირი მაქსიმუმზე დაბლა ამუშაოს.
+	Sound Design	ხმის დიზაინი
+	Footstep	ნაბიჯი
+	Impact	დარტყმა
+	Cloth rustle	ქსოვილის შრიალი
+	Wind	ქარი
+	Rain	წვიმა
+	Water	წყალი
+	Engine	ძრავა
+	Mechanical hum	მექანიკური გუგუნი
+	Pitch (Hz)	ბგერის სიმაღლე (Hz)
+	Water flow	წყლის დინება
+	Start RPM	საწყისი ბრუნები
+	End RPM	საბოლოო ბრუნები
+	Cylinders	ცილინდრები
+	Engine load	ძრავის დატვირთვა
+	Mains frequency (Hz)	ქსელის სიხშირე (Hz)
+	Fan speed (Hz)	ვენტილატორის სიჩქარე (Hz)
+	Seed	შემთხვევითობის მარცვალი
+	To the end	ბოლომდე
+	The sound is louder than full scale: lower the gain.	ხმა სრულ შკალაზე ხმამაღალია: შეამცირეთ გაძლიერება.
+	Sync offset (ms)	სინქრონიზაციის წანაცვლება (ms)
+	This scene has no audio input or output source.	ამ სცენას არ აქვს აუდიოშესავლის ან აუდიოგამოსავლის წყარო.
+	Place	განთავსება
+	Save as prefab	შაბლონად შენახვა
+	Save 3D Prefab	3D შაბლონის შენახვა
+	Place 3D Prefab	3D შაბლონის განთავსება
+	Remove 3D Prefab	3D შაბლონის წაშლა

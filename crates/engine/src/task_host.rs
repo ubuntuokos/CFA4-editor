@@ -28,6 +28,7 @@ use cfa4_tasks::{
     Manager, MissedStart, Monitor, NewTask, Note, Priority, Queue, QueueBackend, QueueConfig, QueueEvent, Snapshot, StartMode, State, Task, TaskHistory,
     TaskJournal,
 };
+use cfa4_tasks::{Outlook, OutlookSettings};
 
 /// Reads the machine's resources (tests install a fixed one).
 pub type Sampler = Arc<dyn Fn() -> Snapshot + Send + Sync>;
@@ -71,6 +72,9 @@ pub struct TaskHost {
     labels: std::collections::HashMap<String, String>,
     /// Why a failed task failed.
     errors: std::collections::HashMap<String, String>,
+    /// The cards that hold a reservation, by render node: how to recognise each one, and in how
+    /// many complete inventories in a row it was missing.
+    watched_gpus: std::collections::HashMap<String, WatchedGpu>,
     /// The ended tasks of earlier sessions (`tasks.history`), injected by the application.
     history: Option<Arc<dyn TaskHistory>>,
     /// The durable WorkPlan runs (`workflow.*`), injected by the application.
@@ -89,6 +93,24 @@ pub struct Preview {
     pub reasons: Vec<String>,
     /// Tasks that would go before it.
     pub ahead: usize,
+    /// The time category (`Outlook::of`); `None` while the time is unknown.
+    pub outlook: Option<Outlook>,
+}
+
+struct WatchedGpu {
+    /// PCI address; `None` when it could not be read (then the render node identifies the card).
+    pci: Option<String>,
+    missing: u32,
+}
+
+/// Why a task on a card that is gone is cancelled.
+pub const GPU_GONE: &str = "the GPU is not available";
+/// A card has vanished once this many complete inventories in a row do not list it.
+const GONE_AFTER: u32 = 2;
+
+/// The reason CFA4 itself asked a task to stop, if it did.
+fn cancel_reason(t: &Task) -> Option<&str> {
+    t.log.iter().rev().find(|l| l.to == State::Cancelling && l.by == cfa4_tasks::Actor::Scheduler).map(|l| l.reason.as_str())
 }
 
 /// Longest label kept (labels come from file and sequence names).
@@ -157,6 +179,7 @@ impl TaskHost {
             next: 0,
             labels: std::collections::HashMap::new(),
             errors: std::collections::HashMap::new(),
+            watched_gpus: std::collections::HashMap::new(),
             history: None,
             workflows: None,
             journal: None,
@@ -235,6 +258,52 @@ impl TaskHost {
         self.monitor.observe(&self.snap);
         self.manager.observe_sample();
         self.sampled = Some(web_time::Instant::now());
+        self.watch_gpus();
+    }
+
+    /// Ask the running tasks of a vanished card to stop. A card the user turned off is still in
+    /// the inventory, and an inventory that was not fully read cancels nothing. The reservation is
+    /// released when the task's work ends, as for any cancel; nothing is moved or restarted.
+    fn watch_gpus(&mut self) {
+        let complete = cfa4_tasks::gpu_inventory_complete(&self.snap);
+        let nodes = self.manager.reserved_gpu_nodes();
+        self.watched_gpus.retain(|node, _| nodes.contains(node));
+        let mut gone = Vec::new();
+        for node in nodes {
+            let listed = self.snap.nominal.gpus.iter().find(|g| g.node == node);
+            let watched = self.watched_gpus.entry(node.clone()).or_insert_with(|| WatchedGpu { pci: listed.and_then(|g| g.pci.clone()), missing: 0 });
+            let present = match &watched.pci {
+                Some(pci) => self.snap.nominal.gpus.iter().any(|g| g.pci.as_ref() == Some(pci)),
+                None => listed.is_some(),
+            };
+            watched.missing = if present || !complete { 0 } else { watched.missing.saturating_add(1) };
+            if watched.missing >= GONE_AFTER {
+                gone.extend(self.manager.vram_grants(&node).map(|(id, ..)| id));
+            }
+        }
+        if gone.is_empty() {
+            return;
+        }
+        let now = now_ms();
+        for t in self.all() {
+            if t.state == State::Running
+                && t.reservation.is_some_and(|r| gone.contains(&r))
+                && let Err(e) = self.queue.cancel_as(&t.id, t.version, now, cfa4_tasks::Actor::Scheduler, GPU_GONE)
+            {
+                log::warn!("task {}: could not be cancelled after its GPU vanished: {e:?}", t.id);
+            }
+        }
+        self.sync_journal();
+    }
+
+    /// Each card's memory and reservations (`tasks.gpuMemory`, CFA4-VRAMSHARE-001 WP-05). It only
+    /// reads; a number nobody can read is `null`.
+    pub fn gpu_memory(&mut self) -> serde_json::Value {
+        self.refresh(false);
+        serde_json::to_value(cfa4_tasks::ledger(&self.manager, &self.snap, &self.monitor)).unwrap_or_else(|e| {
+            log::warn!("GPU memory ledger could not be written: {e}");
+            serde_json::Value::Null
+        })
     }
 
     /// Submit `id` to start at `at` (UTC ms) with nothing to reserve: a trigger for work that
@@ -345,7 +414,7 @@ impl TaskHost {
 
     /// Would a media task asking for `ram_bytes` and `cpu_milli` start now? Nothing is submitted or
     /// reserved: this is the notice before the user starts it (`tasks.check`).
-    pub fn preview(&mut self, class: Class, ram_bytes: u64, cpu_milli: u64) -> Preview {
+    pub fn preview(&mut self, class: Class, ram_bytes: u64, cpu_milli: u64, settings: &OutlookSettings) -> Preview {
         self.refresh(false);
         let request = self.fit(class, ram_bytes, cpu_milli);
         // a new task has normal priority: a lowered one of its class does not go before it
@@ -357,19 +426,23 @@ impl TaskHost {
                 matches!(t.state, State::Queued | State::Waiting) && (rank < class_rank(class) || (rank == class_rank(class) && t.priority >= Priority::Normal))
             })
             .count();
+        // no media task has a time estimate: only "not executable" can be said about one
+        let outlook = |available| Outlook::of(available, None, settings);
         let queued = |ahead: usize| if ahead == 1 { "1 task is ahead in the queue".to_owned() } else { format!("{ahead} tasks are ahead in the queue") };
         match self.manager.check(&request, &self.snap, &self.monitor) {
-            Ok(_) if ahead == 0 => Preview { verdict: "start", reasons: Vec::new(), ahead },
-            Ok(_) => Preview { verdict: "wait", reasons: vec![queued(ahead)], ahead },
+            Ok(_) if ahead == 0 => Preview { verdict: "start", reasons: Vec::new(), ahead, outlook: outlook(true) },
+            Ok(_) => Preview { verdict: "wait", reasons: vec![queued(ahead)], ahead, outlook: outlook(true) },
             Err(Denied::Wait { reasons }) => {
                 let mut reasons: Vec<String> = reasons.iter().map(describe).collect();
                 if ahead > 0 {
                     reasons.push(queued(ahead));
                 }
-                Preview { verdict: "wait", reasons, ahead }
+                Preview { verdict: "wait", reasons, ahead, outlook: outlook(true) }
             }
-            Err(Denied::NeverFits { resource, .. }) => Preview { verdict: "never", reasons: vec![format!("not enough {resource:?} on this machine")], ahead },
-            Err(Denied::IdsExhausted) => Preview { verdict: "never", reasons: vec!["no reservation can be granted".into()], ahead },
+            Err(Denied::NeverFits { resource, .. }) => {
+                Preview { verdict: "never", reasons: vec![format!("not enough {resource:?} on this machine")], ahead, outlook: outlook(false) }
+            }
+            Err(Denied::IdsExhausted) => Preview { verdict: "never", reasons: vec!["no reservation can be granted".into()], ahead, outlook: outlook(false) },
         }
     }
 
@@ -550,6 +623,7 @@ impl TaskHost {
                         "startAt": t.start.at(),
                         "timeZone": t.time_zone,
                         "ifMissed": t.missed,
+                        "cancelReason": cancel_reason(t),
                         "needsDecision": needs_decision(t),
                         "decisions": if needs_decision(t) { serde_json::json!(["runNow", "nextSlot", "cancel"]) } else { serde_json::json!([]) },
                     })
@@ -652,20 +726,20 @@ mod tests {
     #[test]
     fn preview_tells_before_a_task_starts_and_reserves_nothing() {
         let mut h = host_with(Some(14 * GIB));
-        let p = h.preview(Class::FinalRender, 10 * GIB, 4000);
+        let p = h.preview(Class::FinalRender, 10 * GIB, 4000, &OutlookSettings::default());
         assert_eq!((p.verdict, p.ahead, h.held()), ("start", 0, 0), "{p:?}");
         h.set_label("export-1", "Export: Main");
         assert_eq!(h.admit("export-1", |h| h.fit(Class::FinalRender, 10 * GIB, 4000)), Admission::Start);
-        let p = h.preview(Class::FinalRender, 10 * GIB, 4000);
+        let p = h.preview(Class::FinalRender, 10 * GIB, 4000, &OutlookSettings::default());
         assert_eq!(p.verdict, "wait");
         assert!(p.reasons.iter().any(|r| r.contains("memory")), "{p:?}");
         // a second one waits too: a third would be behind it
         assert!(matches!(h.admit("export-2", |h| h.fit(Class::FinalRender, 10 * GIB, 4000)), Admission::Wait(_)));
-        let p = h.preview(Class::Background, GIB, 1000);
+        let p = h.preview(Class::Background, GIB, 1000, &OutlookSettings::default());
         assert_eq!((p.verdict, p.ahead), ("wait", 1), "{p:?}");
         assert!(p.reasons.iter().any(|r| r.contains("ahead")), "{p:?}");
         // speculative work goes after background work, an interactive task before it
-        assert_eq!(h.preview(Class::Interactive, GIB, 1000).ahead, 0);
+        assert_eq!(h.preview(Class::Interactive, GIB, 1000, &OutlookSettings::default()).ahead, 0);
         assert_eq!(h.held(), 1, "preview reserves nothing");
         let json = h.to_json();
         let first = json.as_array().and_then(|a| a.first()).cloned().unwrap_or_default();
@@ -721,10 +795,10 @@ mod tests {
         let big = |h: &mut TaskHost| h.fit(Class::Background, 10 * GIB, 1000);
         assert_eq!(h.admit("job-1", big), Admission::Start);
         assert!(matches!(h.admit("job-2", big), Admission::Wait(_)));
-        assert_eq!(h.preview(Class::Background, GIB, 1000).ahead, 1);
+        assert_eq!(h.preview(Class::Background, GIB, 1000, &OutlookSettings::default()).ahead, 1);
         let version = h.task("job-2").map_or(0, |t| t.version);
         h.set_priority("job-2", version, "low").expect("lowered");
-        assert_eq!(h.preview(Class::Background, GIB, 1000).ahead, 0);
+        assert_eq!(h.preview(Class::Background, GIB, 1000, &OutlookSettings::default()).ahead, 0);
     }
 
     #[test]
@@ -833,5 +907,92 @@ mod tests {
         assert_eq!(h.admit("export-1", small), Admission::Start);
         h.end("export-1", Outcome::Succeeded);
         assert_eq!(h.state("export-1"), Some(State::Succeeded));
+    }
+
+    /// A host whose machine the test changes: one 16 GiB compute card, with a running task that
+    /// holds 4 GiB of it.
+    fn gpu_host() -> (TaskHost, Arc<std::sync::Mutex<Snapshot>>) {
+        use cfa4_tasks::manager::GpuRequest;
+        use cfa4_tasks::resources::{Current, GpuCurrent, GpuNominal, Nominal};
+        let machine = Arc::new(std::sync::Mutex::new(Snapshot {
+            nominal: Nominal {
+                ram_physical_bytes: Some(64 * GIB),
+                cpus_online: Some(8),
+                gpus: vec![GpuNominal {
+                    node: "renderD129".into(),
+                    vendor: cfa4_route::Vendor::Nvidia,
+                    driver: "nvidia".into(),
+                    vram_total_bytes: Some(16 * GIB),
+                    drives_display: Some(false),
+                    pci: Some("0000:03:00.0".into()),
+                    pci_id: Some("10de:24b0".into()),
+                }],
+                ..Nominal::default()
+            },
+            current: Current {
+                ram_available_bytes: Some(60 * GIB),
+                gpus: vec![GpuCurrent { node: "renderD129".into(), vram_used_bytes: Some(0), busy_percent: None }],
+                ..Current::default()
+            },
+            notes: vec![],
+        }));
+        let source = machine.clone();
+        let mut h = TaskHost::new(Arc::new(move || source.lock().unwrap().clone()));
+        let request = Request { class: Class::Background, ram_bytes: 0, cpu_milli: 0, gpu: Some(GpuRequest { vram_bytes: 4 * GIB, node: None, vendor: None }) };
+        assert_eq!(h.admit("ai-1", |_| request), Admission::Start);
+        (h, machine)
+    }
+
+    fn sample_again(h: &mut TaskHost) {
+        h.resample();
+        h.tick();
+    }
+
+    #[test]
+    fn a_task_on_a_vanished_gpu_is_asked_to_stop() {
+        let (mut h, machine) = gpu_host();
+        let ledger = h.gpu_memory();
+        assert_eq!(ledger["gpus"][0]["reservedBytes"], 4 * GIB);
+        let gone = machine.lock().unwrap().nominal.gpus.pop().unwrap();
+        sample_again(&mut h);
+        assert_eq!(h.state("ai-1"), Some(State::Running), "one inventory is not enough");
+        sample_again(&mut h);
+        assert_eq!(h.state("ai-1"), Some(State::Cancelling));
+        assert_eq!(h.to_json()[0]["cancelReason"], GPU_GONE);
+        assert_eq!(h.held(), 1, "held until the work ends");
+        h.end("ai-1", Outcome::Cancelled);
+        assert_eq!((h.state("ai-1"), h.held()), (Some(State::Cancelled), 0));
+        drop(gone);
+    }
+
+    #[test]
+    fn a_turned_off_card_or_a_failed_reading_cancels_nothing() {
+        let (mut h, machine) = gpu_host();
+        h.set_ai_gpus(&[("0000:03:00.0/10de:24b0".to_owned(), false)].into_iter().collect());
+        for _ in 0..3 {
+            sample_again(&mut h);
+        }
+        assert_eq!(h.state("ai-1"), Some(State::Running), "turned off is not vanished");
+
+        let card = machine.lock().unwrap().nominal.gpus.clone();
+        {
+            let mut m = machine.lock().unwrap();
+            m.nominal.gpus.clear();
+            m.notes = vec!["/sys/class/drm: input/output error".into()];
+        }
+        for _ in 0..3 {
+            sample_again(&mut h);
+        }
+        assert_eq!(h.state("ai-1"), Some(State::Running), "no data is not a vanished card");
+
+        // missing, back, missing: never twice in a row
+        for gpus in [Vec::new(), card, Vec::new()] {
+            let mut m = machine.lock().unwrap();
+            m.nominal.gpus = gpus;
+            m.notes.clear();
+            drop(m);
+            sample_again(&mut h);
+        }
+        assert_eq!(h.state("ai-1"), Some(State::Running));
     }
 }

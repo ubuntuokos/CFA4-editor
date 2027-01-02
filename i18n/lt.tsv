@@ -2963,6 +2963,9 @@
 	Length	Ilgis
 	Lens Blur	Objektyvo suliejimas
 	Lens Distortion	Objektyvo iškraipymas
+	Lens Calibration	Objektyvo kalibravimas
+	Import calibration…	Importuoti kalibravimą…
+	Import Lens Calibration	Importuoti objektyvo kalibravimą
 	Lens Flare	Objektyvo blyksnis
 	Lens Type	Objektyvo tipas
 	Level 1	1 lygis
@@ -5598,7 +5601,7 @@ export.summary	Low	žema
 	Product	Produktas
 	Protocol	Protokolas
 	Reading the USB devices failed: {error}	Nepavyko nuskaityti USB įrenginių: {error}
-	The system has not mounted it as files; on GNOME-based desktops opening the file manager mounts it.	Sistema jo neprijungė kaip failų; GNOME pagrįstose darbalaukio aplinkose jį prijungia failų tvarkytuvės atvėrimas.
+	The system has not mounted it as files; opening the file manager mounts it.	Sistema jo neprijungė kaip failų; jį prijungia failų tvarkytuvės atvėrimas.
 	USB camera / phone (PTP/MTP)	USB fotoaparatas / telefonas (PTP/MTP)
 	USB device {id}	USB įrenginys {id}
 	USB ids	USB identifikatoriai
@@ -7787,3 +7790,43 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} pašalintas 
 	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	CFA4 duomenų bazė nepasiekiama, todėl nieko negalima leisti ir niekas nesiunčiama.
 	The server asks for a key. Store it in the secret store.	Serveris prašo rakto. Išsaugokite jį paslapčių saugykloje.
 	Use http:// for a server on this computer, or https:// for a provider on the internet.	Serveriui šiame kompiuteryje naudokite http://, o tiekėjui internete – https://.
+	Normal duration	Įprasta trukmė
+	Slower than usual	Lėčiau nei įprasta
+	Very long (still possible)	Labai ilgai (vis tiek įmanoma)
+	Cannot run now	Dabar paleisti negalima
+	Call a task slower above	Užduotis laikoma lėtesne virš
+	Call a task very long above	Užduotis laikoma labai ilga virš
+	Placement of the graphics cards	Vaizdo plokščių išdėstymas
+	NUMA node: {value}	NUMA mazgas: {value}
+	PCIe link: {now} (at most {max})	PCIe jungtis: {now} (daugiausia {max})
+	NVLink: active	NVLink: aktyvus
+	NVLink: not active	NVLink: neaktyvus
+	NVLink: unknown	NVLink: nežinoma
+	An idle card may run its link below the maximum.	Neapkrauta plokštė gali naudoti jungtį lėčiau nei didžiausiu greičiu.
+	Sound Design	Garso dizainas
+	Footstep	Žingsnis
+	Impact	Smūgis
+	Cloth rustle	Audinio šiugždesys
+	Wind	Vėjas
+	Rain	Lietus
+	Water	Vanduo
+	Engine	Variklis
+	Mechanical hum	Mechaninis ūžesys
+	Pitch (Hz)	Tono aukštis (Hz)
+	Water flow	Vandens srautas
+	Start RPM	Pradinės apsukos
+	End RPM	Galinės apsukos
+	Cylinders	Cilindrai
+	Engine load	Variklio apkrova
+	Mains frequency (Hz)	Tinklo dažnis (Hz)
+	Fan speed (Hz)	Ventiliatoriaus greitis (Hz)
+	Seed	Atsitiktinumo sėkla
+	To the end	Iki pabaigos
+	The sound is louder than full scale: lower the gain.	Garsas viršija pilną skalę: sumažinkite stiprinimą.
+	Sync offset (ms)	Sinchronizacijos poslinkis (ms)
+	This scene has no audio input or output source.	Šioje scenoje nėra garso įvesties ar išvesties šaltinio.
+	Place	Įdėti
+	Save as prefab	Įrašyti kaip šabloną
+	Save 3D Prefab	Įrašyti 3D šabloną
+	Place 3D Prefab	Įdėti 3D šabloną
+	Remove 3D Prefab	Pašalinti 3D šabloną

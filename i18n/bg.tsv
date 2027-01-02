@@ -2712,6 +2712,9 @@
 	Left - Right	Ляво - дясно
 	Lens Blur	Размазване на обектива
 	Lens Distortion	Изкривяване на обектива
+	Lens Calibration	Калибриране на обектива
+	Import calibration…	Импортиране на калибриране…
+	Import Lens Calibration	Импортиране на калибриране на обектива
 	Lens Flare	Отблясък на обектива
 	Lens Type	Тип обектив
 	Lifted blacks, softer contrast, muted colour	Повдигнати черни, по-мек контраст, приглушени цветове
@@ -5598,7 +5601,7 @@ export.summary	Low	ниско
 	Product	Продукт
 	Protocol	Протокол
 	Reading the USB devices failed: {error}	Четенето на USB устройствата не бе успешно: {error}
-	The system has not mounted it as files; on GNOME-based desktops opening the file manager mounts it.	Системата не го е монтирала като файлове; в средите, базирани на GNOME, отварянето на файловия мениджър го монтира.
+	The system has not mounted it as files; opening the file manager mounts it.	Системата не го е монтирала като файлове; отварянето на файловия мениджър го монтира.
 	USB camera / phone (PTP/MTP)	USB камера / телефон (PTP/MTP)
 	USB device {id}	USB устройство {id}
 	USB ids	USB идентификатори
@@ -7787,3 +7790,43 @@ skills.install	Removed the skill {name} from {target}.	Скилът {name} е п
 	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	Базата данни на CFA4 не е достъпна, затова нищо не може да бъде разрешено и нищо не се изпраща.
 	The server asks for a key. Store it in the secret store.	Сървърът иска ключ. Запазете го в хранилището за тайни.
 	Use http:// for a server on this computer, or https:// for a provider on the internet.	Използвайте http:// за сървър на този компютър или https:// за доставчик в интернет.
+	Normal duration	Обичайна продължителност
+	Slower than usual	По-бавно от обичайното
+	Very long (still possible)	Много дълго (все пак възможно)
+	Cannot run now	Не може да се изпълни сега
+	Call a task slower above	Задачата е по-бавна над
+	Call a task very long above	Задачата е много дълга над
+	Placement of the graphics cards	Разположение на графичните карти
+	NUMA node: {value}	NUMA възел: {value}
+	PCIe link: {now} (at most {max})	PCIe връзка: {now} (най-много {max})
+	NVLink: active	NVLink: активна
+	NVLink: not active	NVLink: неактивна
+	NVLink: unknown	NVLink: неизвестно
+	An idle card may run its link below the maximum.	Неактивна карта може да работи с връзка под максималната.
+	Sound Design	Звуков дизайн
+	Footstep	Стъпка
+	Impact	Удар
+	Cloth rustle	Шумолене на плат
+	Wind	Вятър
+	Rain	Дъжд
+	Water	Вода
+	Engine	Двигател
+	Mechanical hum	Машинно бучене
+	Pitch (Hz)	Височина (Hz)
+	Water flow	Поток на водата
+	Start RPM	Начални обороти
+	End RPM	Крайни обороти
+	Cylinders	Цилиндри
+	Engine load	Натоварване на двигателя
+	Mains frequency (Hz)	Честота на мрежата (Hz)
+	Fan speed (Hz)	Скорост на вентилатора (Hz)
+	Seed	Случайно зърно
+	To the end	До края
+	The sound is louder than full scale: lower the gain.	Звукът е по-силен от пълната скала: намалете усилването.
+	Sync offset (ms)	Отместване на синхронизацията (ms)
+	This scene has no audio input or output source.	Тази сцена няма източник на аудиовход или аудиоизход.
+	Place	Постави
+	Save as prefab	Запази като шаблон
+	Save 3D Prefab	Запазване на 3D шаблон
+	Place 3D Prefab	Поставяне на 3D шаблон
+	Remove 3D Prefab	Премахване на 3D шаблон

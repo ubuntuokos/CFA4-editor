@@ -2670,6 +2670,9 @@
 	Left to Right	Soldan Sağa
 	Lens Blur	Mercek Bulanıklığı
 	Lens Distortion	Mercek Bozulması
+	Lens Calibration	Lens kalibrasyonu
+	Import calibration…	Kalibrasyonu içe aktar…
+	Import Lens Calibration	Lens kalibrasyonunu içe aktar
 	Lens Type	Mercek Türü
 	Lifted blacks, softer contrast, muted colour	Kaldırılmış siyahlar, daha yumuşak kontrast, bastırılmış renk
 	Light 1	Işık 1
@@ -5596,7 +5599,7 @@ export.summary	Low	düşük
 	Product	Ürün
 	Protocol	Protokol
 	Reading the USB devices failed: {error}	USB aygıtları okunamadı: {error}
-	The system has not mounted it as files; on GNOME-based desktops opening the file manager mounts it.	Sistem bunu dosya olarak bağlamadı; GNOME tabanlı masaüstlerinde dosya yöneticisini açmak bağlar.
+	The system has not mounted it as files; opening the file manager mounts it.	Sistem bunu dosya olarak bağlamadı; dosya yöneticisini açmak bağlar.
 	USB camera / phone (PTP/MTP)	USB kamera / telefon (PTP/MTP)
 	USB device {id}	USB aygıtı {id}
 	USB ids	USB kimlikleri
@@ -7785,3 +7788,43 @@ skills.install	Removed the skill {name} from {target}.	{name} skill {target} kon
 	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	CFA4 veritabanı kullanılamıyor, bu yüzden hiçbir şeye izin verilemez ve hiçbir şey gönderilmez.
 	The server asks for a key. Store it in the secret store.	Sunucu anahtar istiyor. Onu gizli bilgi deposunda saklayın.
 	Use http:// for a server on this computer, or https:// for a provider on the internet.	Bu bilgisayardaki sunucu için http://, internetteki sağlayıcı için https:// kullanın.
+	Normal duration	Normal süre
+	Slower than usual	Normalden yavaş
+	Very long (still possible)	Çok uzun (yine de mümkün)
+	Cannot run now	Şu anda çalıştırılamaz
+	Call a task slower above	Görevi şunun üzerinde yavaş say
+	Call a task very long above	Görevi şunun üzerinde çok uzun say
+	Placement of the graphics cards	Grafik kartlarının yerleşimi
+	NUMA node: {value}	NUMA düğümü: {value}
+	PCIe link: {now} (at most {max})	PCIe bağlantısı: {now} (en fazla {max})
+	NVLink: active	NVLink: etkin
+	NVLink: not active	NVLink: etkin değil
+	NVLink: unknown	NVLink: bilinmiyor
+	An idle card may run its link below the maximum.	Boştaki bir kart bağlantısını en yüksek hızın altında çalıştırabilir.
+	Sound Design	Ses tasarımı
+	Footstep	Ayak sesi
+	Impact	Darbe
+	Cloth rustle	Kumaş hışırtısı
+	Wind	Rüzgâr
+	Rain	Yağmur
+	Water	Su
+	Engine	Motor
+	Mechanical hum	Makine uğultusu
+	Pitch (Hz)	Perde (Hz)
+	Water flow	Su akışı
+	Start RPM	Başlangıç devri
+	End RPM	Bitiş devri
+	Cylinders	Silindirler
+	Engine load	Motor yükü
+	Mains frequency (Hz)	Şebeke frekansı (Hz)
+	Fan speed (Hz)	Fan hızı (Hz)
+	Seed	Rastgelelik tohumu
+	To the end	Sonuna kadar
+	The sound is louder than full scale: lower the gain.	Ses tam ölçekten yüksek: kazancı azaltın.
+	Sync offset (ms)	Eşitleme kayması (ms)
+	This scene has no audio input or output source.	Bu sahnede ses girişi veya ses çıkışı kaynağı yok.
+	Place	Yerleştir
+	Save as prefab	Prefab olarak kaydet
+	Save 3D Prefab	3B prefab kaydet
+	Place 3D Prefab	3B prefab yerleştir
+	Remove 3D Prefab	3B prefab kaldır

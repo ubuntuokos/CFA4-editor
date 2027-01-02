@@ -1981,6 +1981,9 @@
 	Length	長さ
 	Lens Blur	レンズぼかし
 	Lens Distortion	レンズゆがみ
+	Lens Calibration	レンズキャリブレーション
+	Import calibration…	キャリブレーションを読み込む…
+	Import Lens Calibration	レンズキャリブレーションを読み込む
 	Lens Flare	レンズフレア
 	Lens Type	レンズの種類
 	Level 1	レベル 1
@@ -5629,7 +5632,7 @@
 	Product	製品
 	Protocol	プロトコル
 	Reading the USB devices failed: {error}	USB デバイスの読み取りに失敗しました: {error}
-	The system has not mounted it as files; on GNOME-based desktops opening the file manager mounts it.	システムはこれをファイルとしてマウントしていません。GNOME ベースのデスクトップでは、ファイルマネージャーを開くとマウントされます。
+	The system has not mounted it as files; opening the file manager mounts it.	システムはこれをファイルとしてマウントしていません。ファイルマネージャーを開くとマウントされます。
 	USB camera / phone (PTP/MTP)	USB カメラ / 電話 (PTP/MTP)
 	USB device {id}	USB デバイス {id}
 	USB ids	USB ID
@@ -7802,3 +7805,43 @@ skills.install	Removed the skill {name} from {target}.	スキル {name} を {tar
 	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	CFA4 データベースを利用できないため、何も許可できず、何も送信されません。
 	The server asks for a key. Store it in the secret store.	サーバーがキーを要求しています。シークレットストアに保存してください。
 	Use http:// for a server on this computer, or https:// for a provider on the internet.	このコンピューター上のサーバーには http://、インターネット上のプロバイダーには https:// を使ってください。
+	Normal duration	通常の所要時間
+	Slower than usual	通常より時間がかかる
+	Very long (still possible)	非常に長い（実行は可能）
+	Cannot run now	現在は実行できません
+	Call a task slower above	これを超えると「時間がかかる」タスク
+	Call a task very long above	これを超えると「非常に長い」タスク
+	Placement of the graphics cards	グラフィックカードの配置
+	NUMA node: {value}	NUMA ノード: {value}
+	PCIe link: {now} (at most {max})	PCIe リンク: {now}（最大 {max}）
+	NVLink: active	NVLink: 有効
+	NVLink: not active	NVLink: 無効
+	NVLink: unknown	NVLink: 不明
+	An idle card may run its link below the maximum.	アイドル状態のカードは、リンクを最大値より低く動作させることがあります。
+	Sound Design	サウンドデザイン
+	Footstep	足音
+	Impact	衝撃音
+	Cloth rustle	衣擦れ
+	Wind	風
+	Rain	雨
+	Water	水
+	Engine	エンジン
+	Mechanical hum	機械のうなり
+	Pitch (Hz)	ピッチ (Hz)
+	Water flow	水の流れ
+	Start RPM	開始回転数
+	End RPM	終了回転数
+	Cylinders	気筒数
+	Engine load	エンジン負荷
+	Mains frequency (Hz)	電源周波数 (Hz)
+	Fan speed (Hz)	ファン速度 (Hz)
+	Seed	乱数シード
+	To the end	最後まで
+	The sound is louder than full scale: lower the gain.	音がフルスケールを超えています。ゲインを下げてください。
+	Sync offset (ms)	同期オフセット (ms)
+	This scene has no audio input or output source.	このシーンには音声入力または音声出力のソースがありません。
+	Place	配置
+	Save as prefab	プレハブとして保存
+	Save 3D Prefab	3Dプレハブを保存
+	Place 3D Prefab	3Dプレハブを配置
+	Remove 3D Prefab	3Dプレハブを削除

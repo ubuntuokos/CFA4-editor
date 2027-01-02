@@ -113,6 +113,7 @@ mod layered_import;
 #[cfg(test)]
 mod layered_import_tests;
 pub mod legibility;
+mod lens_calibration;
 pub mod live;
 mod live_data;
 pub mod ltc_read;
@@ -175,6 +176,7 @@ pub mod render_sliced;
 mod route_cmd;
 pub mod scene3d;
 pub mod scene3d_core;
+mod scene3d_prefab;
 mod scene3d_registry;
 mod scene3d_validate;
 pub mod scene_detect;
@@ -201,6 +203,7 @@ mod smart_cut_mpeg;
 mod smart_cut_ranges;
 mod smart_render;
 pub mod social;
+pub mod sound_design;
 pub mod source_monitor;
 pub mod spatial;
 pub mod spatial_analysis;
@@ -2154,6 +2157,8 @@ mod keyframe_nav_tests;
 #[cfg(test)]
 mod legibility_tests;
 #[cfg(test)]
+mod lens_calibration_tests;
+#[cfg(test)]
 mod linked_speed_tests;
 #[cfg(test)]
 mod linked_trim_tests;
@@ -2238,6 +2243,8 @@ mod quick_clip_dub_tests;
 #[cfg(test)]
 mod quick_clip_fit_tests;
 #[cfg(test)]
+mod quick_clip_identity_tests;
+#[cfg(test)]
 mod quick_clip_reframe_tests;
 #[cfg(test)]
 mod quick_clip_reveal_tests;
@@ -2311,6 +2318,8 @@ mod smart_cut_tests;
 mod smart_render_tests;
 #[cfg(test)]
 mod social_tests;
+#[cfg(test)]
+mod sound_design_tests;
 #[cfg(test)]
 mod spatial_analysis_tests;
 #[cfg(test)]

@@ -45,6 +45,7 @@ from ..human_only import HUMAN_ONLY_PROPERTY
 from ..i18n import N_, fmt, tr
 from .settings_gpu_unlock import accelerator_line
 from .settings_peer_sharing import peer_sharing_section
+from .settings_topology import topology_section
 from .device_page import CAPABILITIES, DETAILS, DIAGNOSTICS, DRIVERS, DeviceEntry, DevicePage, rows_widget
 from .settings_cameras import CAMERAS_PAGE, CAMERAS_TITLE
 from .settings_surfaces import SURFACES_PAGE, SURFACES_TITLE
@@ -477,6 +478,9 @@ class HardwarePages:
         sharing = peer_sharing_section(box, hw.peer_sharing)  # CFA4-VRAMSHARE-001 WP-07a
         if sharing is not None:
             col.addWidget(sharing)
+        topology = topology_section(box, hw.topology)  # GPU plan U4
+        if topology is not None:
+            col.addWidget(topology)
         return box
 
     def _accelerator_tab(self, key: str, dev: DeviceEntry, parent: QWidget, hw: Hardware) -> QWidget:

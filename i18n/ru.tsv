@@ -1984,6 +1984,9 @@
 	Length	Длина
 	Lens Blur	Размытие объектива
 	Lens Distortion	Дисторсия объектива
+	Lens Calibration	Калибровка объектива
+	Import calibration…	Импортировать калибровку…
+	Import Lens Calibration	Импорт калибровки объектива
 	Lens Flare	Блик объектива
 	Lens Type	Тип объектива
 	Level 1	Уровень 1
@@ -5573,7 +5576,7 @@
 	Product	Продукт
 	Protocol	Протокол
 	Reading the USB devices failed: {error}	Не удалось прочитать USB-устройства: {error}
-	The system has not mounted it as files; on GNOME-based desktops opening the file manager mounts it.	Система не подключила его как файлы; в средах на основе GNOME его подключает открытие файлового менеджера.
+	The system has not mounted it as files; opening the file manager mounts it.	Система не подключила его как файлы; его подключает открытие файлового менеджера.
 	USB camera / phone (PTP/MTP)	USB-камера / телефон (PTP/MTP)
 	USB device {id}	USB-устройство {id}
 	USB ids	Идентификаторы USB
@@ -7767,3 +7770,43 @@ skills.install	Removed the skill {name} from {target}.	Скилл {name} уда�
 	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	База данных CFA4 недоступна, поэтому ничего нельзя разрешить и ничего не отправляется.
 	The server asks for a key. Store it in the secret store.	Сервер запрашивает ключ. Сохраните его в хранилище секретов.
 	Use http:// for a server on this computer, or https:// for a provider on the internet.	Для сервера на этом компьютере используйте http://, а для поставщика в интернете — https://.
+	Normal duration	Обычная длительность
+	Slower than usual	Медленнее обычного
+	Very long (still possible)	Очень долго (всё же возможно)
+	Cannot run now	Сейчас выполнить нельзя
+	Call a task slower above	Считать задачу медленной свыше
+	Call a task very long above	Считать задачу очень долгой свыше
+	Placement of the graphics cards	Размещение видеокарт
+	NUMA node: {value}	Узел NUMA: {value}
+	PCIe link: {now} (at most {max})	Соединение PCIe: {now} (не более {max})
+	NVLink: active	NVLink: активен
+	NVLink: not active	NVLink: не активен
+	NVLink: unknown	NVLink: неизвестно
+	An idle card may run its link below the maximum.	Простаивающая карта может снижать скорость соединения ниже максимальной.
+	Sound Design	Саунд-дизайн
+	Footstep	Шаг
+	Impact	Удар
+	Cloth rustle	Шорох ткани
+	Wind	Ветер
+	Rain	Дождь
+	Water	Вода
+	Engine	Двигатель
+	Mechanical hum	Гул механизма
+	Pitch (Hz)	Высота тона (Гц)
+	Water flow	Поток воды
+	Start RPM	Начальные обороты
+	End RPM	Конечные обороты
+	Cylinders	Цилиндры
+	Engine load	Нагрузка двигателя
+	Mains frequency (Hz)	Частота сети (Гц)
+	Fan speed (Hz)	Скорость вентилятора (Гц)
+	Seed	Случайное зерно
+	To the end	До конца
+	The sound is louder than full scale: lower the gain.	Звук громче полной шкалы: уменьшите усиление.
+	Sync offset (ms)	Смещение синхронизации (мс)
+	This scene has no audio input or output source.	В этой сцене нет источника аудиовхода или аудиовыхода.
+	Place	Разместить
+	Save as prefab	Сохранить как префаб
+	Save 3D Prefab	Сохранить 3D-префаб
+	Place 3D Prefab	Разместить 3D-префаб
+	Remove 3D Prefab	Удалить 3D-префаб

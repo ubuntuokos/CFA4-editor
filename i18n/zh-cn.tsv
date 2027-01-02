@@ -1958,6 +1958,9 @@
 	Length	长度
 	Lens Blur	镜头模糊
 	Lens Distortion	镜头畸变
+	Lens Calibration	镜头校准
+	Import calibration…	导入校准…
+	Import Lens Calibration	导入镜头校准
 	Lens Flare	镜头光晕
 	Lens Type	镜头类型
 	Level 1	级别 1
@@ -5601,7 +5604,7 @@
 	Product	产品
 	Protocol	协议
 	Reading the USB devices failed: {error}	读取 USB 设备失败：{error}
-	The system has not mounted it as files; on GNOME-based desktops opening the file manager mounts it.	系统尚未将其挂载为文件；在基于 GNOME 的桌面上，打开文件管理器即可挂载。
+	The system has not mounted it as files; opening the file manager mounts it.	系统尚未将其挂载为文件；打开文件管理器即可挂载。
 	USB camera / phone (PTP/MTP)	USB 相机 / 手机 (PTP/MTP)
 	USB device {id}	USB 设备 {id}
 	USB ids	USB ID
@@ -7783,3 +7786,43 @@ skills.install	Removed the skill {name} from {target}.	已从 {target} 删除技
 	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	CFA4 数据库不可用，因此无法授权，也不会发送任何内容。
 	The server asks for a key. Store it in the secret store.	服务器要求密钥。请将其保存到密钥库。
 	Use http:// for a server on this computer, or https:// for a provider on the internet.	本机上的服务器请使用 http://，互联网上的提供商请使用 https://。
+	Normal duration	正常耗时
+	Slower than usual	比平时慢
+	Very long (still possible)	耗时很长（仍可执行）
+	Cannot run now	当前无法执行
+	Call a task slower above	超过此时长视为较慢任务
+	Call a task very long above	超过此时长视为超长任务
+	Placement of the graphics cards	显卡的位置
+	NUMA node: {value}	NUMA 节点：{value}
+	PCIe link: {now} (at most {max})	PCIe 链路：{now}（最高 {max}）
+	NVLink: active	NVLink：活动
+	NVLink: not active	NVLink：未活动
+	NVLink: unknown	NVLink：未知
+	An idle card may run its link below the maximum.	空闲的显卡可能以低于最高值的速度运行链路。
+	Sound Design	声音设计
+	Footstep	脚步声
+	Impact	撞击声
+	Cloth rustle	衣物摩擦声
+	Wind	风
+	Rain	雨
+	Water	水
+	Engine	发动机
+	Mechanical hum	机械嗡鸣
+	Pitch (Hz)	音高 (Hz)
+	Water flow	水流
+	Start RPM	起始转速
+	End RPM	结束转速
+	Cylinders	气缸数
+	Engine load	发动机负载
+	Mains frequency (Hz)	电源频率 (Hz)
+	Fan speed (Hz)	风扇转速 (Hz)
+	Seed	随机种子
+	To the end	到结尾
+	The sound is louder than full scale: lower the gain.	声音超过满刻度：请降低增益。
+	Sync offset (ms)	同步偏移（ms）
+	This scene has no audio input or output source.	此场景没有音频输入或输出源。
+	Place	放置
+	Save as prefab	保存为预制件
+	Save 3D Prefab	保存 3D 预制件
+	Place 3D Prefab	放置 3D 预制件
+	Remove 3D Prefab	移除 3D 预制件

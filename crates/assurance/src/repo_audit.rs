@@ -11,7 +11,7 @@ use crate::collect::{
     security, testing,
 };
 use crate::github::Transport;
-use crate::{AssuranceError, Outcome, Reason, RuleSet, Run, RunBuilder, RunMeta, ci_import, repo, sarif};
+use crate::{AssuranceError, Outcome, Reason, RuleSet, Run, RunBuilder, RunMeta, ci_import, fingerprint, repo, sarif};
 
 /// The profile of the repository audit; `arch` selects the architecture and module groups.
 pub const PROFILE: &str = "repo";
@@ -75,6 +75,8 @@ pub struct Sources<'a> {
     pub github: Option<&'a dyn Transport>,
     /// Repository name to the text of SARIF files of its `HEAD`.
     pub sarif: BTreeMap<String, Vec<String>>,
+    /// An earlier run whose results are taken over where nothing they depend on changed.
+    pub since: Option<Run>,
 }
 
 /// Every rule of the profile gets one result per repository named in `names`.
@@ -107,8 +109,20 @@ pub fn run(rules: &RuleSet, mut meta: RunMeta, names: &[String], sources: &Sourc
     for repo_config in chosen {
         for id in selected.iter().filter(|id| *id != COMPONENTS) {
             let context = Context { owner: &config.owner, config: repo_config, clone: clones.get(&repo_config.name), sdk: sdk.as_ref(), plans: plans.as_ref() };
+            let rule = rules.get(id)?;
+            let others: &[Option<&repo::Clone>] = match id.as_str() {
+                "CAR-API-002" => &[sdk.as_ref()],
+                "CAR-DB-002" => &[plans.as_ref()],
+                _ => &[],
+            };
+            let fingerprint = fingerprint::of(rule, &repo_config.name, context.clone, others);
+            if let Some(since) = &sources.since
+                && let Some(earlier) = fingerprint::reusable(&since.results, rule, &repo_config.name, fingerprint.as_deref(), rec.store)
+            {
+                builder.reuse(earlier, &since.meta.run_id)?;
+                continue;
+            }
             let outcome = check(id, &context, sources, rec)?;
-            let fingerprint = None;
             builder.add(id, &repo_config.name, outcome, fingerprint)?;
         }
     }

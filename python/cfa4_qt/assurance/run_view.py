@@ -22,6 +22,7 @@ from PySide6.QtWidgets import (
 from ..i18n import N_, fmt, tr
 from . import model, table
 from .evidence_view import EvidenceView
+from .pdf import write_pdf
 from .verdict_dialog import VerdictDialog
 
 
@@ -48,6 +49,10 @@ class RunView(QWidget):
         self.start = QPushButton(tr("New run…"))
         self.start.setObjectName("assurance.newRun")
         self.start.clicked.connect(self._ask_folder)
+        self.export = QPushButton(tr("Export"))
+        self.export.setObjectName("assurance.export")
+        self.export.setEnabled(False)
+        self.export.clicked.connect(self._ask_export)
         self.judge = QPushButton(tr("Record judgement"))
         self.judge.setEnabled(False)
         self.judge.clicked.connect(self._judge)
@@ -60,6 +65,7 @@ class RunView(QWidget):
         for widget in (QLabel(tr("Profile")), self.profile, self.offline, self.start):
             bar.addWidget(widget)
         bar.addStretch(1)
+        bar.addWidget(self.export)
         bar.addWidget(self.judge)
 
         self.runs = table.make("assurance.runs", [N_("Started"), N_("Profile"), N_("Status")])
@@ -113,6 +119,7 @@ class RunView(QWidget):
 
     def show_report(self, answer: Any) -> None:
         self.rows = model.results(answer)
+        self.export.setEnabled(bool(self.rows))
         self.summary.setText(model.summary(answer))
         table.fill(
             self.results,
@@ -145,6 +152,30 @@ class RunView(QWidget):
             return
         if VerdictDialog(self.engine, self.run_id, result, self).exec():
             self._run_chosen()
+
+    def _ask_export(self) -> None:
+        path, _filter = QFileDialog.getSaveFileName(self, tr("Export"), "", "PDF (*.pdf);;Markdown (*.md)")
+        if path:
+            self.export_report(Path(path))
+
+    def export_report(self, target: Path) -> None:
+        """The chosen run as Markdown, or as PDF when the name ends in ``.pdf``."""
+
+        def write(answer: Any) -> None:
+            text = model.text(answer, "markdown")
+            try:
+                if not text:
+                    raise OSError("the engine sent no report")
+                if target.suffix.lower() == ".pdf":
+                    write_pdf(text, target)
+                else:
+                    target.write_text(text, encoding="utf-8")
+            except OSError as exc:
+                self.failed.emit(str(exc))
+
+        self.engine.call(
+            "assurance.report", {"runId": self.run_id, "markdown": True}, on_reply=lambda r, _b: write(r), on_error=self.failed.emit
+        )
 
     def _ask_folder(self) -> None:
         root = QFileDialog.getExistingDirectory(self, tr("Folder with the clones"))

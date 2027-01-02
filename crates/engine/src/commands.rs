@@ -2077,6 +2077,7 @@ fn build() -> Vec<CommandSpec> {
         }),
         // CFA4-TASK-CONTROL-CENTER-001 T6: free memory, processor and VRAM, and what CFA4 reserved
         query!("tasks.resources", "Task Resources", "{}", |s, _| Ok(s.tasks.resources())),
+        query!("tasks.gpuMemory", "Task GPU Memory", "{}", |s, _| Ok(s.tasks.gpu_memory())),
         // ACS-5: the user's decision on a task that has not started, e.g. after a missed start
         cmd!("tasks.decide", "Decide on a Task", [], None, r#"{"id":str,"action":"runNow|nextSlot|cancel"}"#, always, |s, p| {
             let id = str_p(p, "id").ok_or_else(|| bad("tasks.decide", "need `id`"))?;
@@ -2158,8 +2159,9 @@ fn build() -> Vec<CommandSpec> {
                     "finalRender" => Class::FinalRender,
                     other => return Err(bad("tasks.check", format!("unknown class `{other}`"))),
                 };
-                let v = s.tasks.preview(class, u64_p(p, "ramBytes").unwrap_or(0), u64_p(p, "cpuMilli").unwrap_or(0));
-                Ok(serde_json::json!({"verdict": v.verdict, "reasons": v.reasons, "ahead": v.ahead}))
+                let settings = s.prefs.general.outlook_settings();
+                let v = s.tasks.preview(class, u64_p(p, "ramBytes").unwrap_or(0), u64_p(p, "cpuMilli").unwrap_or(0), &settings);
+                Ok(serde_json::json!({"verdict": v.verdict, "reasons": v.reasons, "ahead": v.ahead, "outlook": v.outlook}))
             }
         ),
         // MI-F1: the Media Intelligence index (CFA4-MEDIA-INTELLIGENCE-001); behind `cfa4_mi::MediaIndex`
@@ -4383,6 +4385,7 @@ fn build() -> Vec<CommandSpec> {
     v.extend(crate::particle_emitter::commands());
     v.extend(crate::styles::commands());
     v.extend(crate::sfx::commands());
+    v.extend(crate::sound_design::commands());
     v.extend(crate::humanize::commands());
     v.extend(crate::gate::commands());
     v.extend(crate::project_manager::commands());
@@ -4404,6 +4407,7 @@ fn build() -> Vec<CommandSpec> {
     v.extend(crate::recon::commands());
     v.extend(crate::eyedropper::commands());
     v.extend(crate::background_fx::commands());
+    v.extend(crate::lens_calibration::commands());
     v.extend(crate::fx_editor::commands());
     v.extend(crate::presets::commands());
     v.extend(crate::sequence_profiles::commands());

@@ -162,6 +162,42 @@ fn clamp01(v: f32) -> f32 {
     finite_or(v, 0.5).clamp(0.0, 1.0)
 }
 
+/// One adjustable parameter of a generator: the range its renderer accepts and its default.
+#[derive(Debug, Clone, Copy, PartialEq, Serialize)]
+pub struct ParamSpec {
+    pub name: &'static str,
+    pub min: f32,
+    pub max: f32,
+    pub default: f32,
+    /// A whole number (the cylinder count).
+    pub integer: bool,
+}
+
+const fn param(name: &'static str, min: f32, max: f32, default: f32) -> ParamSpec {
+    ParamSpec { name, min, max, default, integer: false }
+}
+
+/// Every generator (its serde `kind` tag) with its parameters, for commands and the user interface.
+/// The ranges are the ones the renderers below clamp to.
+pub const GENERATORS: &[(&str, &[ParamSpec])] = &[
+    ("impact", &[param("pitch_hz", 40.0, 800.0, 140.0), param("brightness", 0.0, 1.0, 0.55)]),
+    ("footstep", &[param("hardness", 0.0, 1.0, 0.6)]),
+    ("cloth_rustle", &[param("density", 0.0, 1.0, 0.5)]),
+    ("wind", &[param("intensity", 0.0, 1.0, 0.55)]),
+    ("rain", &[param("density", 0.0, 1.0, 0.5)]),
+    ("water", &[param("flow", 0.0, 1.0, 0.5)]),
+    (
+        "engine_rpm",
+        &[
+            param("rpm_start", 200.0, 8_000.0, 900.0),
+            param("rpm_end", 200.0, 8_000.0, 2_400.0),
+            ParamSpec { name: "cylinders", min: 1.0, max: 12.0, default: 4.0, integer: true },
+            param("load", 0.0, 1.0, 0.5),
+        ],
+    ),
+    ("mechanical_hum", &[param("mains_hz", 40.0, 70.0, 50.0), param("fan_hz", 4.0, 80.0, 18.0)]),
+];
+
 /// Render `kind` into a mono buffer of `frames` samples.
 pub fn render_mono(kind: &ProceduralKind, sample_rate: u32, frames: usize, seed: u64) -> Result<Vec<f32>, DesignError> {
     check_rate(sample_rate)?;
@@ -348,6 +384,23 @@ mod tests {
             ProceduralKind::EngineRpm(EngineParams::default()),
             ProceduralKind::MechanicalHum(HumParams::default()),
         ]
+    }
+
+    #[test]
+    fn the_parameter_table_builds_every_generator_with_its_defaults() {
+        let built: Vec<ProceduralKind> = GENERATORS
+            .iter()
+            .map(|(kind, params)| {
+                let mut v = serde_json::Map::new();
+                v.insert("kind".into(), (*kind).into());
+                for p in *params {
+                    let d = if p.integer { serde_json::Value::from(p.default as u64) } else { serde_json::Value::from(p.default) };
+                    v.insert(p.name.into(), d);
+                }
+                serde_json::from_value(serde_json::Value::Object(v)).unwrap()
+            })
+            .collect();
+        assert_eq!(built, kinds());
     }
 
     #[test]

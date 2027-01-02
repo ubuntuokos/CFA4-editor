@@ -2946,6 +2946,9 @@
 	Length	Pikkus
 	Lens Blur	Objektiivi hägu
 	Lens Distortion	Objektiivi moonutus
+	Lens Calibration	Objektiivi kalibreerimine
+	Import calibration…	Impordi kalibreering…
+	Import Lens Calibration	Impordi objektiivi kalibreering
 	Lens Flare	Objektiivi läige
 	Lens Type	Objektiivi tüüp
 	Level 1	Tase 1
@@ -5597,7 +5600,7 @@ export.summary	Low	madal
 	Product	Toode
 	Protocol	Protokoll
 	Reading the USB devices failed: {error}	USB-seadmete lugemine nurjus: {error}
-	The system has not mounted it as files; on GNOME-based desktops opening the file manager mounts it.	Süsteem pole seda failidena haakinud; GNOME-põhistel töölaudadel haagib selle failihalduri avamine.
+	The system has not mounted it as files; opening the file manager mounts it.	Süsteem pole seda failidena haakinud; selle haagib failihalduri avamine.
 	USB camera / phone (PTP/MTP)	USB-kaamera / telefon (PTP/MTP)
 	USB device {id}	USB-seade {id}
 	USB ids	USB-tunnused
@@ -7786,3 +7789,43 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} eemaldati as
 	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	CFA4 andmebaas pole saadaval, seega ei saa midagi lubada ja midagi ei saadeta.
 	The server asks for a key. Store it in the secret store.	Server küsib võtit. Salvesta see saladuste hoidlasse.
 	Use http:// for a server on this computer, or https:// for a provider on the internet.	Kasuta selle arvuti serveri jaoks http:// ja internetis oleva teenusepakkuja jaoks https://.
+	Normal duration	Tavaline kestus
+	Slower than usual	Tavapärasest aeglasem
+	Very long (still possible)	Väga pikk (siiski võimalik)
+	Cannot run now	Praegu ei saa käivitada
+	Call a task slower above	Nimeta ülesanne aeglasemaks üle
+	Call a task very long above	Nimeta ülesanne väga pikaks üle
+	Placement of the graphics cards	Graafikakaartide paigutus
+	NUMA node: {value}	NUMA sõlm: {value}
+	PCIe link: {now} (at most {max})	PCIe ühendus: {now} (kuni {max})
+	NVLink: active	NVLink: aktiivne
+	NVLink: not active	NVLink: pole aktiivne
+	NVLink: unknown	NVLink: teadmata
+	An idle card may run its link below the maximum.	Jõudeolev kaart võib hoida ühendust alla maksimumi.
+	Sound Design	Helikujundus
+	Footstep	Samm
+	Impact	Löök
+	Cloth rustle	Riide sahin
+	Wind	Tuul
+	Rain	Vihm
+	Water	Vesi
+	Engine	Mootor
+	Mechanical hum	Masina undamine
+	Pitch (Hz)	Helikõrgus (Hz)
+	Water flow	Veevool
+	Start RPM	Algpöörded
+	End RPM	Lõpppöörded
+	Cylinders	Silindrid
+	Engine load	Mootori koormus
+	Mains frequency (Hz)	Võrgusagedus (Hz)
+	Fan speed (Hz)	Ventilaatori kiirus (Hz)
+	Seed	Juhuseeme
+	To the end	Lõpuni
+	The sound is louder than full scale: lower the gain.	Heli on täisskaalast valjem: vähendage võimendust.
+	Sync offset (ms)	Sünkroonimisnihe (ms)
+	This scene has no audio input or output source.	Selles stseenis pole helisisendi ega heliväljundi allikat.
+	Place	Paiguta
+	Save as prefab	Salvesta prefabina
+	Save 3D Prefab	Salvesta 3D-prefab
+	Place 3D Prefab	Paiguta 3D-prefab
+	Remove 3D Prefab	Eemalda 3D-prefab

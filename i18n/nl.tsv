@@ -2669,6 +2669,9 @@
 	Left - Right	Links - rechts
 	Lens Blur	Lensvervaging
 	Lens Distortion	Lensvervorming
+	Lens Calibration	Lenskalibratie
+	Import calibration…	Kalibratie importeren…
+	Import Lens Calibration	Lenskalibratie importeren
 	Lens Type	Lenstype
 	Level 1	Niveau 1
 	Level 2	Niveau 2
@@ -5595,7 +5598,7 @@ export.summary	Low	laag
 	Product	Product
 	Protocol	Protocol
 	Reading the USB devices failed: {error}	Lezen van de USB-apparaten mislukt: {error}
-	The system has not mounted it as files; on GNOME-based desktops opening the file manager mounts it.	Het systeem heeft het niet als bestanden aangekoppeld; op GNOME-gebaseerde desktops koppelt het openen van de bestandsbeheerder het aan.
+	The system has not mounted it as files; opening the file manager mounts it.	Het systeem heeft het niet als bestanden aangekoppeld; het openen van de bestandsbeheerder koppelt het aan.
 	USB camera / phone (PTP/MTP)	USB-camera / telefoon (PTP/MTP)
 	USB device {id}	USB-apparaat {id}
 	USB ids	USB-id's
@@ -7784,3 +7787,43 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} verwijderd u
 	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	De CFA4-database is niet beschikbaar, dus er kan niets worden toegestaan en er wordt niets verzonden.
 	The server asks for a key. Store it in the secret store.	De server vraagt om een sleutel. Bewaar die in de geheimenopslag.
 	Use http:// for a server on this computer, or https:// for a provider on the internet.	Gebruik http:// voor een server op deze computer, of https:// voor een aanbieder op internet.
+	Normal duration	Normale duur
+	Slower than usual	Trager dan gewoonlijk
+	Very long (still possible)	Zeer lang (toch mogelijk)
+	Cannot run now	Kan nu niet worden uitgevoerd
+	Call a task slower above	Noem een taak trager boven
+	Call a task very long above	Noem een taak zeer lang boven
+	Placement of the graphics cards	Plaatsing van de grafische kaarten
+	NUMA node: {value}	NUMA-node: {value}
+	PCIe link: {now} (at most {max})	PCIe-verbinding: {now} (maximaal {max})
+	NVLink: active	NVLink: actief
+	NVLink: not active	NVLink: niet actief
+	NVLink: unknown	NVLink: onbekend
+	An idle card may run its link below the maximum.	Een inactieve kaart kan haar verbinding onder het maximum laten werken.
+	Sound Design	Geluidsontwerp
+	Footstep	Voetstap
+	Impact	Klap
+	Cloth rustle	Stofgeritsel
+	Wind	Windgeluid
+	Rain	Regen
+	Water	Watergeluid
+	Engine	Motor
+	Mechanical hum	Machinegezoem
+	Pitch (Hz)	Toonhoogte (Hz)
+	Water flow	Waterstroom
+	Start RPM	Begintoerental
+	End RPM	Eindtoerental
+	Cylinders	Cilinders
+	Engine load	Motorbelasting
+	Mains frequency (Hz)	Netfrequentie (Hz)
+	Fan speed (Hz)	Ventilatorsnelheid (Hz)
+	Seed	Willekeurzaad
+	To the end	Tot het einde
+	The sound is louder than full scale: lower the gain.	Het geluid is luider dan de volle schaal: verlaag de versterking.
+	Sync offset (ms)	Synchronisatieverschuiving (ms)
+	This scene has no audio input or output source.	Deze scène heeft geen bron voor audio-invoer of -uitvoer.
+	Place	Plaatsen
+	Save as prefab	Opslaan als prefab
+	Save 3D Prefab	3D-prefab opslaan
+	Place 3D Prefab	3D-prefab plaatsen
+	Remove 3D Prefab	3D-prefab verwijderen

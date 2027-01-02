@@ -1992,6 +1992,9 @@
 	Length	Longitud
 	Lens Blur	Desenfoque de lente
 	Lens Distortion	Distorsión de lente
+	Lens Calibration	Calibración de la lente
+	Import calibration…	Importar calibración…
+	Import Lens Calibration	Importar calibración de la lente
 	Lens Flare	Destello de lente
 	Lens Type	Tipo de lente
 	Level 1	Nivel 1
@@ -5627,7 +5630,7 @@
 	Product	Producto
 	Protocol	Protocolo
 	Reading the USB devices failed: {error}	No se pudieron leer los dispositivos USB: {error}
-	The system has not mounted it as files; on GNOME-based desktops opening the file manager mounts it.	El sistema no lo ha montado como archivos; en escritorios basados en GNOME, abrir el gestor de archivos lo monta.
+	The system has not mounted it as files; opening the file manager mounts it.	El sistema no lo ha montado como archivos; abrir el gestor de archivos lo monta.
 	USB camera / phone (PTP/MTP)	Cámara / teléfono USB (PTP/MTP)
 	USB device {id}	Dispositivo USB {id}
 	USB ids	Identificadores USB
@@ -7821,3 +7824,62 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} eliminado de
 	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	La base de datos de CFA4 no está disponible, por lo que no se puede permitir nada y no se envía nada.
 	The server asks for a key. Store it in the secret store.	El servidor pide una clave. Guárdala en el almacén de secretos.
 	Use http:// for a server on this computer, or https:// for a provider on the internet.	Usa http:// para un servidor de este equipo o https:// para un proveedor de internet.
+	Normal duration	Duración normal
+	Slower than usual	Más lento de lo habitual
+	Very long (still possible)	Muy largo (aún posible)
+	Cannot run now	No se puede ejecutar ahora
+	Call a task slower above	Considerar lenta una tarea por encima de
+	Call a task very long above	Considerar muy larga una tarea por encima de
+	Placement of the graphics cards	Ubicación de las tarjetas gráficas
+	NUMA node: {value}	Nodo NUMA: {value}
+	PCIe link: {now} (at most {max})	Enlace PCIe: {now} (como máximo {max})
+	NVLink: active	NVLink: activo
+	NVLink: not active	NVLink: no activo
+	NVLink: unknown	NVLink: desconocido
+	An idle card may run its link below the maximum.	Una tarjeta inactiva puede usar su enlace por debajo del máximo.
+# Settings > Security: process labels and missing-protection texts of `security.status` (CFA4-SECURITY-001 1.4, B1, N4)
+	Qt GUI	Interfaz Qt
+	Engine	Motor
+	Media host (FFmpeg, GStreamer)	Proceso de medios (FFmpeg, GStreamer)
+	Live studio host	Proceso del estudio en vivo
+	Capture and playout host	Proceso de captura y reproducción
+	Browser source	Fuente de navegador
+	Downloader	Descargador
+	Plug-in host	Proceso de complementos
+	Model converter	Conversor de modelos
+	Account sign-in	Inicio de sesión de la cuenta
+	Media operations (ffmpeg-skill adapter)	Operaciones multimedia (adaptador de ffmpeg-skill)
+	Agent host (AI job tools)	Proceso de agentes (herramientas de la tarea de IA)
+	AI provider host	Proceso del proveedor de IA
+	Model scanner	Analizador de modelos
+	AI worker	Trabajador de IA
+	AppArmor (Chromium sandbox profile)	AppArmor (perfil de la caja de arena de Chromium)
+	Landlock ABI 3 (file truncation rules)	Landlock ABI 3 (reglas de truncamiento de archivos)
+	Landlock ABI 4 (network port rules)	Landlock ABI 4 (reglas de puertos de red)
+	seccomp filter	Filtro seccomp
+	Sound Design	Diseño de sonido
+	Footstep	Paso
+	Impact	Impacto
+	Cloth rustle	Roce de tela
+	Wind	Viento
+	Rain	Lluvia
+	Water	Agua
+	Mechanical hum	Zumbido mecánico
+	Pitch (Hz)	Tono (Hz)
+	Water flow	Caudal de agua
+	Start RPM	RPM iniciales
+	End RPM	RPM finales
+	Cylinders	Cilindros
+	Engine load	Carga del motor
+	Mains frequency (Hz)	Frecuencia de red (Hz)
+	Fan speed (Hz)	Velocidad del ventilador (Hz)
+	Seed	Semilla
+	To the end	Hasta el final
+	The sound is louder than full scale: lower the gain.	El sonido supera la escala completa: baje la ganancia.
+	Sync offset (ms)	Desfase de sincronización (ms)
+	This scene has no audio input or output source.	Esta escena no tiene ninguna fuente de entrada o salida de audio.
+	Place	Colocar
+	Save as prefab	Guardar como prefab
+	Save 3D Prefab	Guardar prefab 3D
+	Place 3D Prefab	Colocar prefab 3D
+	Remove 3D Prefab	Quitar prefab 3D

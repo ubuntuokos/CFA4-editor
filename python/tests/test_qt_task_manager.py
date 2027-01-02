@@ -362,3 +362,38 @@ def test_ai_jobs_waiting_for_approval_are_shown_without_an_action(app: Any) -> N
     assert group.isHidden()
     for bad in (None, 3, {"jobs": "no"}, {"jobs": [None, {"id": 4}, {"id": "x", "pendingApprovals": ["1", True]}]}):
         assert tm.ai_job_rows(bad) == []
+
+
+@pytest.mark.parametrize(
+    ("outlook", "shown"),
+    [
+        ("normal", "Normal duration"),
+        ("slower", "Slower than usual"),
+        ("veryLong", "Very long (still possible)"),
+        ("notExecutableNow", "Cannot run now: not enough Ram on this machine"),
+        (None, ""),  # the estimate is unknown: no category
+    ],
+)
+def test_a_waiting_task_shows_its_time_category(app: Any, outlook: str | None, shown: str) -> None:
+    engine = FakeEngine()
+    panel = tm.TaskManagerPanel(engine)
+    panel.show()
+    waiting = {"id": "t1", "label": "Analysis", "state": "waiting", "class": "background", "ramBytes": GIB, "cpuMilli": 1000, "waitingFor": ["memory"]}
+    running = {**waiting, "id": "t2", "state": "running"}
+    panel.set_source("queue", tm.task_rows([waiting, {**waiting, "id": "t3"}, running]))
+    panel.refresh()
+    asked = [e for e in engine.pending if e[0] == "tasks.check"]
+    assert len(asked) == 1, "one question per different request, none for a running task"
+    reasons = ["not enough Ram on this machine"] if outlook == "notExecutableNow" else []
+    engine.take("tasks.check")[0]({"verdict": "wait", "reasons": reasons, "ahead": 0, "outlook": outlook}, None)
+    queue = panel.groups["queue"]
+    expected = f"{shown} · memory" if shown else "memory"
+    assert (child(queue, 0).text(2), child(queue, 1).text(2), child(queue, 2).text(2)) == (expected, expected, "memory")
+    panel.close()
+
+
+BROKEN_CHECKS: list[Any] = [None, [], {}, {"outlook": 3}, {"outlook": "soon"}]
+
+
+def test_a_broken_check_reply_shows_no_category(app: Any) -> None:
+    assert [tm.outlook_note(r) for r in BROKEN_CHECKS] == [""] * len(BROKEN_CHECKS)

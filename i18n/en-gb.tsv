@@ -281,3 +281,13 @@
 	Stop color	Stop colour
 	Search parameters	Search parameters
 	Favorite parameters	Favourite parameters
+	Normal duration	Normal duration
+	Slower than usual	Slower than usual
+	Very long (still possible)	Very long (still possible)
+	Cannot run now	Cannot run now
+	Call a task slower above	Call a task slower above
+	Call a task very long above	Call a task very long above
+# KDN-64: from the Kdenlive translations (GPL-3.0-only OR LicenseRef-KDE-Accepted-GPL)
+	Don't ask again	Do not ask again
+	Sync offset (ms)	Sync offset (ms)
+	This scene has no audio input or output source.	This scene has no audio input or output source.

@@ -373,6 +373,7 @@ graph LR
 | `cfa4-engine/legibility.rs` | `cfa4-project` | `ItemKind`, `graphic`, `validate_frame_size` |
 | `cfa4-engine/legibility.rs` | `cfa4-render` | `RenderOptions`, `graphic_clip`, `output_size`, `render_sequence` |
 | `cfa4-engine/legibility.rs` | `cfa4-time` | `Tick` |
+| `cfa4-engine/lens_calibration.rs` | `cfa4-render` | `vfx` |
 | `cfa4-engine/lib.rs` | `cfa4-color` | `Lut` |
 | `cfa4-engine/lib.rs` | `cfa4-export` | `Exporter`, `Progress`, `Report`, `Step` |
 | `cfa4-engine/lib.rs` | `cfa4-media` | `MediaError`, `MediaKind`, `SharedReader`, `SharedSource`, `reader`, `sequence` |
@@ -547,6 +548,7 @@ graph LR
 | `cfa4-engine/scene3d.rs` | `cfa4-project` | `Project`, `scene3d` |
 | `cfa4-engine/scene3d_core.rs` | `cfa4-project` | `scene3d` |
 | `cfa4-engine/scene3d_core.rs` | `cfa4-time` | `Tick` |
+| `cfa4-engine/scene3d_prefab.rs` | `cfa4-project` | `scene3d` |
 | `cfa4-engine/scene3d_registry.rs` | `cfa4-project` | `scene3d` |
 | `cfa4-engine/scene3d_validate.rs` | `cfa4-project` | `scene3d` |
 | `cfa4-engine/scene_detect.rs` | `cfa4-export` | `Report` |
@@ -610,6 +612,7 @@ graph LR
 | `cfa4-engine/social.rs` | `cfa4-geom` | `Vec2` |
 | `cfa4-engine/social.rs` | `cfa4-project` | `ClipId`, `Project`, `find_effect`, `par_ratio`, `sane_par` |
 | `cfa4-engine/social.rs` | `cfa4-render` | `source_par`, `source_size` |
+| `cfa4-engine/sound_design.rs` | `cfa4-time` | `Tick` |
 | `cfa4-engine/source_monitor.rs` | `cfa4-project` | `ClipId`, `ItemKind` |
 | `cfa4-engine/source_monitor.rs` | `cfa4-time` | `FrameRate` |
 | `cfa4-engine/spatial.rs` | `cfa4-project` | `object` |
@@ -1189,7 +1192,7 @@ graph LR
 
 ## 4. Nyilvános típusok osztályonként
 
-A többi 1028 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
+A többi 1030 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
 
 ### Képkocka, kép, pixel (44)
 

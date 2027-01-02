@@ -2655,6 +2655,9 @@
 	Left - Right	Αριστερό - Δεξί
 	Lens Blur	Θόλωση φακού
 	Lens Distortion	Παραμόρφωση φακού
+	Lens Calibration	Βαθμονόμηση φακού
+	Import calibration…	Εισαγωγή βαθμονόμησης…
+	Import Lens Calibration	Εισαγωγή βαθμονόμησης φακού
 	Lens Type	Τύπος φακού
 	Level 1	Επίπεδο 1
 	Level 2	Επίπεδο 2
@@ -5597,7 +5600,7 @@ export.summary	Low	χαμηλή
 	Product	Προϊόν
 	Protocol	Πρωτόκολλο
 	Reading the USB devices failed: {error}	Η ανάγνωση των συσκευών USB απέτυχε: {error}
-	The system has not mounted it as files; on GNOME-based desktops opening the file manager mounts it.	Το σύστημα δεν το προσάρτησε ως αρχεία· στα περιβάλλοντα που βασίζονται στο GNOME, το άνοιγμα της διαχείρισης αρχείων το προσαρτά.
+	The system has not mounted it as files; opening the file manager mounts it.	Το σύστημα δεν το προσάρτησε ως αρχεία· το άνοιγμα της διαχείρισης αρχείων το προσαρτά.
 	USB camera / phone (PTP/MTP)	Κάμερα / τηλέφωνο USB (PTP/MTP)
 	USB device {id}	Συσκευή USB {id}
 	USB ids	Αναγνωριστικά USB
@@ -7786,3 +7789,43 @@ skills.install	Removed the skill {name} from {target}.	Το skill {name} αφα�
 	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	Η βάση δεδομένων του CFA4 δεν είναι διαθέσιμη, επομένως τίποτα δεν μπορεί να επιτραπεί και τίποτα δεν αποστέλλεται.
 	The server asks for a key. Store it in the secret store.	Ο διακομιστής ζητά κλειδί. Αποθηκεύστε το στον χώρο απορρήτων.
 	Use http:// for a server on this computer, or https:// for a provider on the internet.	Χρησιμοποιήστε http:// για διακομιστή σε αυτόν τον υπολογιστή ή https:// για πάροχο στο διαδίκτυο.
+	Normal duration	Κανονική διάρκεια
+	Slower than usual	Πιο αργό από το συνηθισμένο
+	Very long (still possible)	Πολύ μεγάλη διάρκεια (παραμένει εφικτό)
+	Cannot run now	Δεν μπορεί να εκτελεστεί τώρα
+	Call a task slower above	Μια εργασία θεωρείται πιο αργή πάνω από
+	Call a task very long above	Μια εργασία θεωρείται πολύ μεγάλη πάνω από
+	Placement of the graphics cards	Τοποθέτηση των καρτών γραφικών
+	NUMA node: {value}	Κόμβος NUMA: {value}
+	PCIe link: {now} (at most {max})	Σύνδεση PCIe: {now} (το πολύ {max})
+	NVLink: active	NVLink: ενεργό
+	NVLink: not active	NVLink: ανενεργό
+	NVLink: unknown	NVLink: άγνωστο
+	An idle card may run its link below the maximum.	Μια αδρανής κάρτα μπορεί να λειτουργεί τη σύνδεσή της κάτω από το μέγιστο.
+	Sound Design	Σχεδίαση ήχου
+	Footstep	Βήμα
+	Impact	Πρόσκρουση
+	Cloth rustle	Θρόισμα υφάσματος
+	Wind	Άνεμος
+	Rain	Βροχή
+	Water	Νερό
+	Engine	Κινητήρας
+	Mechanical hum	Βόμβος μηχανής
+	Pitch (Hz)	Τονικό ύψος (Hz)
+	Water flow	Ροή νερού
+	Start RPM	Στροφές αρχής
+	End RPM	Στροφές τέλους
+	Cylinders	Κύλινδροι
+	Engine load	Φορτίο κινητήρα
+	Mains frequency (Hz)	Συχνότητα δικτύου (Hz)
+	Fan speed (Hz)	Ταχύτητα ανεμιστήρα (Hz)
+	Seed	Σπόρος τυχαιότητας
+	To the end	Έως το τέλος
+	The sound is louder than full scale: lower the gain.	Ο ήχος ξεπερνά την πλήρη κλίμακα: μειώστε την ενίσχυση.
+	Sync offset (ms)	Μετατόπιση συγχρονισμού (ms)
+	This scene has no audio input or output source.	Αυτή η σκηνή δεν έχει πηγή εισόδου ή εξόδου ήχου.
+	Place	Τοποθέτηση
+	Save as prefab	Αποθήκευση ως prefab
+	Save 3D Prefab	Αποθήκευση 3D prefab
+	Place 3D Prefab	Τοποθέτηση 3D prefab
+	Remove 3D Prefab	Αφαίρεση 3D prefab

@@ -2799,6 +2799,9 @@
 	Left - Right	Venstre - højre
 	Lens Blur	Objektivsløring
 	Lens Distortion	Objektivforvrængning
+	Lens Calibration	Objektivkalibrering
+	Import calibration…	Importér kalibrering…
+	Import Lens Calibration	Importér objektivkalibrering
 	Lens Flare	Linseskær
 	Lens Type	Objektivtype
 	Level 1	Niveau 1
@@ -5597,7 +5600,7 @@ export.summary	Low	lav
 	Product	Produkt
 	Protocol	Protokol
 	Reading the USB devices failed: {error}	Læsning af USB-enhederne mislykkedes: {error}
-	The system has not mounted it as files; on GNOME-based desktops opening the file manager mounts it.	Systemet har ikke monteret den som filer; på GNOME-baserede skriveborde monteres den, når filhåndteringen åbnes.
+	The system has not mounted it as files; opening the file manager mounts it.	Systemet har ikke monteret den som filer; den monteres, når filhåndteringen åbnes.
 	USB camera / phone (PTP/MTP)	USB-kamera / telefon (PTP/MTP)
 	USB device {id}	USB-enhed {id}
 	USB ids	USB-id'er
@@ -7786,3 +7789,43 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} fjernet fra 
 	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	CFA4-databasen er ikke tilgængelig, så intet kan tillades, og intet sendes.
 	The server asks for a key. Store it in the secret store.	Serveren beder om en nøgle. Gem den i hemmelighedslageret.
 	Use http:// for a server on this computer, or https:// for a provider on the internet.	Brug http:// til en server på denne computer og https:// til en udbyder på internettet.
+	Normal duration	Normal varighed
+	Slower than usual	Langsommere end normalt
+	Very long (still possible)	Meget lang (stadig mulig)
+	Cannot run now	Kan ikke køre nu
+	Call a task slower above	Kald en opgave langsommere over
+	Call a task very long above	Kald en opgave meget lang over
+	Placement of the graphics cards	Grafikkortenes placering
+	NUMA node: {value}	NUMA-node: {value}
+	PCIe link: {now} (at most {max})	PCIe-forbindelse: {now} (højst {max})
+	NVLink: active	NVLink: aktiv
+	NVLink: not active	NVLink: ikke aktiv
+	NVLink: unknown	NVLink: ukendt
+	An idle card may run its link below the maximum.	Et inaktivt kort kan køre sin forbindelse under maksimum.
+	Sound Design	Lyddesign
+	Footstep	Fodtrin
+	Impact	Anslag
+	Cloth rustle	Stofraslen
+	Wind	Vind
+	Rain	Regn
+	Water	Vand
+	Engine	Motor
+	Mechanical hum	Maskinbrummen
+	Pitch (Hz)	Tonehøjde (Hz)
+	Water flow	Vandstrøm
+	Start RPM	Startomdrejninger
+	End RPM	Slutomdrejninger
+	Cylinders	Cylindre
+	Engine load	Motorbelastning
+	Mains frequency (Hz)	Netfrekvens (Hz)
+	Fan speed (Hz)	Blæserhastighed (Hz)
+	Seed	Tilfældighedsfrø
+	To the end	Til slutningen
+	The sound is louder than full scale: lower the gain.	Lyden er kraftigere end fuld skala: sænk forstærkningen.
+	Sync offset (ms)	Synkroniseringsforskydning (ms)
+	This scene has no audio input or output source.	Denne scene har ingen lydindgangs- eller lydudgangskilde.
+	Place	Placer
+	Save as prefab	Gem som prefab
+	Save 3D Prefab	Gem 3D-prefab
+	Place 3D Prefab	Placer 3D-prefab
+	Remove 3D Prefab	Fjern 3D-prefab

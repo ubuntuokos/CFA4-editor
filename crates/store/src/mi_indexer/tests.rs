@@ -260,3 +260,102 @@ async fn a_cancelled_run_does_not_activate_the_generation() {
     assert_eq!(out, IndexOutcome::Cancelled);
     assert_eq!(store.mi().active_generation(&uuid(1)).await.expect("none"), None);
 }
+
+struct Says {
+    runs: AtomicUsize,
+    result: fn() -> Result<cfa4_mi::Recognised, MiError>,
+}
+
+impl cfa4_mi::SpeechRecognizer for Says {
+    fn recognise(&self, _path: &str, _cancel: &AtomicBool) -> Result<cfa4_mi::Recognised, MiError> {
+        self.runs.fetch_add(1, Ordering::SeqCst);
+        (self.result)()
+    }
+}
+
+fn hello() -> Result<cfa4_mi::Recognised, MiError> {
+    let second = 254_016_000_000;
+    let word = |text: &str, from: i64, to: i64| cfa4_mi::asr::AsrWord {
+        text: text.into(),
+        start: Tick(from * second),
+        end: Tick(to * second),
+        speaker: None,
+        language: None,
+    };
+    Ok(cfa4_mi::Recognised { language: "hu".into(), words: vec![word("jó", 0, 1), word("napot", 1, 2)] })
+}
+
+#[tokio::test]
+async fn the_transcript_stage_stores_the_lines_and_a_rerun_does_not_duplicate_them() {
+    let Some((_db, store)) = setup().await else { return };
+    store.mi().register_asset(&uuid(1), None, Some("/m/a.mov"), None).await.expect("asset");
+    let second = 254_016_000_000;
+    let detector = Arc::new(Cuts { runs: AtomicUsize::new(0), cuts: vec![] });
+    let says = Arc::new(Says { runs: AtomicUsize::new(0), result: hello });
+    let indexer = Indexer::new(store.clone(), Files::new(7), Probe::new(5 * second)).with_shot_detector(detector).with_speech_recogniser(says.clone());
+    let job = job_for(&store, &uuid(1)).await;
+    let out = indexer.run(&job, no_cancel()).await.expect("run");
+    assert_eq!(
+        out,
+        IndexOutcome::Indexed {
+            finished: vec![IndexStage::Hash, IndexStage::Metadata, IndexStage::Shots, IndexStage::Transcript],
+            next: None,
+            coverage: Coverage { shots: true, transcript: true }
+        }
+    );
+    let hits = crate::mi_text::MiText::new(store.clone()).search("napot", 10, None).await.expect("search");
+    assert_eq!(hits.len(), 1, "the lines are searchable once the generation is active");
+    // the checkpoint stops a second recognition; a stage run again without it would replace, not add
+    indexer.run(&job, no_cancel()).await.expect("again");
+    assert_eq!(says.runs.load(Ordering::SeqCst), 1);
+    let text = crate::mi_text::MiText::new(store.clone());
+    assert_eq!(text.search("napot", 10, None).await.expect("search").len(), 1);
+}
+
+#[tokio::test]
+async fn an_uninstalled_recogniser_leaves_the_index_without_a_transcript_and_does_not_fail() {
+    let Some((_db, store)) = setup().await else { return };
+    store.mi().register_asset(&uuid(1), None, Some("/m/a.mov"), None).await.expect("asset");
+    let second = 254_016_000_000;
+    let detector = Arc::new(Cuts { runs: AtomicUsize::new(0), cuts: vec![] });
+    let says = Arc::new(Says { runs: AtomicUsize::new(0), result: || Err(MiError::Unavailable("no worker".into())) });
+    let indexer = Indexer::new(store.clone(), Files::new(7), Probe::new(5 * second)).with_shot_detector(detector).with_speech_recogniser(says);
+    let job = job_for(&store, &uuid(1)).await;
+    let out = indexer.run(&job, no_cancel()).await.expect("run");
+    assert_eq!(
+        out,
+        IndexOutcome::Indexed {
+            finished: vec![IndexStage::Hash, IndexStage::Metadata, IndexStage::Shots],
+            next: Some(IndexStage::Transcript),
+            coverage: Coverage { shots: true, transcript: false }
+        }
+    );
+    assert_eq!(store.mi().active_generation(&uuid(1)).await.expect("active"), Some(job.generation), "still searchable");
+}
+
+#[tokio::test]
+async fn clearing_recognised_lines_keeps_imported_subtitles_and_refuses_an_active_generation() {
+    let Some((_db, store)) = setup().await else { return };
+    store.mi().register_asset(&uuid(1), None, Some("/m/a.mov"), None).await.expect("asset");
+    let job = job_for(&store, &uuid(1)).await;
+    let text = crate::mi_text::MiText::new(store.clone());
+    let anchor = |a: i64, b: i64| cfa4_mi::TimeAnchor::new(Tick(a), Tick(b)).expect("anchor");
+    let line = |a: i64, b: i64, t: &str, p| crate::mi_text::TranscriptLine {
+        anchor: anchor(a, b),
+        text: t.into(),
+        lang: Some("hu".into()),
+        speaker: None,
+        provenance: p,
+    };
+    text.put_transcript(
+        &uuid(1),
+        job.generation,
+        &[line(0, 10, "gép", cfa4_mi::Provenance::AiGenerated), line(10, 20, "felirat", cfa4_mi::Provenance::SourceDerived)],
+    )
+    .await
+    .expect("put");
+    assert_eq!(text.clear_recognised(&uuid(1), job.generation).await.expect("clear"), 1);
+    store.mi().activate_generation(&uuid(1), job.generation).await.expect("activate");
+    assert_eq!(text.search("felirat", 10, None).await.expect("search").len(), 1);
+    assert!(text.clear_recognised(&uuid(1), job.generation).await.is_err(), "an active generation is never written");
+}

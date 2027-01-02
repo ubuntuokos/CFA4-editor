@@ -121,3 +121,20 @@ def test_the_window_fills_its_views(qapp: Any) -> None:
     assert "proof" in view.evidence.toPlainText()
     assert window.findings.table.rowCount() == 1
     assert window.history.table.rowCount() == 1
+
+
+def test_the_chosen_run_is_exported_as_markdown_and_pdf(qapp: Any, tmp_path: Path) -> None:
+    from cfa4_qt.assurance.run_view import RunView
+
+    markdown = "# CFA4 audit\n\n| a | b |\n|---|---|\n| 1 | <img src=x> |\n"
+    engine = Engine({"assurance.report": {**ANSWER, "markdown": markdown}})
+    view = RunView(engine)
+    errors: list[str] = []
+    view.failed.connect(errors.append)
+    view.export_report(tmp_path / "r.md")
+    view.export_report(tmp_path / "r.pdf")
+    assert (tmp_path / "r.md").read_text(encoding="utf-8") == markdown
+    assert (tmp_path / "r.pdf").read_bytes().startswith(b"%PDF")
+    assert not errors
+    view.export_report(tmp_path / "missing" / "r.pdf")
+    assert errors

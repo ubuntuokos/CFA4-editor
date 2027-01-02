@@ -40,6 +40,12 @@ Layer start, duration and fades are `cfa4_time::Tick`.
 
 The existing `sfx.json` schema and `Library` search stay unchanged.
 
+## Commands and panel
+
+The engine offers `soundDesign.generators`, `soundDesign.preview` and `soundDesign.create` (`crates/engine/src/sound_design.rs`);
+the Qt GUI shows them in Window ▸ Sound Design. `soundDesign.create` writes a new float WAV, places it as one undo step and
+records the scene and the SHA-256 on the project item.
+
 ## Open items (registered, not forgotten)
 
 - **SFX panel** in the Qt GUI: done (Window ▸ Sound Effects: open a folder, search, licence and credit, Place at playhead). Tag filter: done. Preview (listen before placing): done, see the Listen button (Qt Multimedia on the default output).

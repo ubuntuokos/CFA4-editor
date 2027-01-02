@@ -2974,6 +2974,9 @@
 	Length	Ұзындық
 	Lens Blur	Объектив бұлыңғырлауы
 	Lens Distortion	Объектив бұрмалануы
+	Lens Calibration	Объектив калибрлеуі
+	Import calibration…	Калибрлеуді импорттау…
+	Import Lens Calibration	Объектив калибрлеуін импорттау
 	Lens Flare	Объектив жарқылы
 	Lens Type	Объектив түрі
 	Level 1	1-деңгей
@@ -5597,7 +5600,7 @@ export.summary	Low	төмен
 	Product	Өнім
 	Protocol	Хаттама
 	Reading the USB devices failed: {error}	USB құрылғыларын оқу сәтсіз аяқталды: {error}
-	The system has not mounted it as files; on GNOME-based desktops opening the file manager mounts it.	Жүйе оны файлдар ретінде тіркемеген; GNOME негізіндегі жұмыс үстелдерінде файл менеджерін ашу оны тіркейді.
+	The system has not mounted it as files; opening the file manager mounts it.	Жүйе оны файлдар ретінде тіркемеген; файл менеджерін ашу оны тіркейді.
 	USB camera / phone (PTP/MTP)	USB камера / телефон (PTP/MTP)
 	USB device {id}	USB құрылғысы {id}
 	USB ids	USB идентификаторлары
@@ -7786,3 +7789,43 @@ skills.install	Removed the skill {name} from {target}.	{name} скиллі {targ
 	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	CFA4 дерекқоры қолжетімсіз, сондықтан ештеңеге рұқсат берілмейді және ештеңе жіберілмейді.
 	The server asks for a key. Store it in the secret store.	Сервер кілт сұрайды. Оны құпиялар қоймасында сақтаңыз.
 	Use http:// for a server on this computer, or https:// for a provider on the internet.	Осы компьютердегі сервер үшін http://, интернеттегі провайдер үшін https:// пайдаланыңыз.
+	Normal duration	Қалыпты ұзақтық
+	Slower than usual	Әдеттегіден баяу
+	Very long (still possible)	Өте ұзақ (әлі де мүмкін)
+	Cannot run now	Қазір іске қосу мүмкін емес
+	Call a task slower above	Тапсырма баяу саналатын шек
+	Call a task very long above	Тапсырма өте ұзақ саналатын шек
+	Placement of the graphics cards	Графикалық карталардың орналасуы
+	NUMA node: {value}	NUMA түйіні: {value}
+	PCIe link: {now} (at most {max})	PCIe байланысы: {now} (ең көбі {max})
+	NVLink: active	NVLink: белсенді
+	NVLink: not active	NVLink: белсенді емес
+	NVLink: unknown	NVLink: белгісіз
+	An idle card may run its link below the maximum.	Бос тұрған карта байланысын максимумнан төмен жұмыс істетуі мүмкін.
+	Sound Design	Дыбыс дизайны
+	Footstep	Қадам
+	Impact	Соққы
+	Cloth rustle	Мата сыбдыры
+	Wind	Жел
+	Rain	Жаңбыр
+	Water	Су
+	Engine	Қозғалтқыш
+	Mechanical hum	Механизм гүрілі
+	Pitch (Hz)	Дыбыс биіктігі (Hz)
+	Water flow	Су ағыны
+	Start RPM	Бастапқы айналым
+	End RPM	Соңғы айналым
+	Cylinders	Цилиндрлер
+	Engine load	Қозғалтқыш жүктемесі
+	Mains frequency (Hz)	Желі жиілігі (Hz)
+	Fan speed (Hz)	Желдеткіш жылдамдығы (Hz)
+	Seed	Кездейсоқтық дәні
+	To the end	Соңына дейін
+	The sound is louder than full scale: lower the gain.	Дыбыс толық шкаладан қатты: күшейтуді азайтыңыз.
+	Sync offset (ms)	Синхрондау ығысуы (ms)
+	This scene has no audio input or output source.	Бұл көріністе аудио кірісі немесе шығысы көзі жоқ.
+	Place	Орналастыру
+	Save as prefab	Үлгі ретінде сақтау
+	Save 3D Prefab	3D үлгісін сақтау
+	Place 3D Prefab	3D үлгісін орналастыру
+	Remove 3D Prefab	3D үлгісін жою

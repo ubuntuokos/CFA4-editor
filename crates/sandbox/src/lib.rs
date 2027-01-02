@@ -182,6 +182,8 @@ pub fn status(ctx: &Context) -> Value {
                 "devices": p.devices,
                 "gpu": p.gpu,
                 "canStart": gaps.is_empty(),
+                // plan IV.4: the profile exists, but does the process apply it yet?
+                "applied": kind.applied_in_code(),
                 "missing": gaps,
             })
         })
@@ -199,6 +201,9 @@ pub fn status(ctx: &Context) -> Value {
             "noNewPrivs": support.self_no_new_privs,
         },
         // D4: a process running without its protections is unsupported; bug reports record this.
+        // IV.4: kinds whose profile exists (and is testable) but no code applies it yet: a process of
+        // such a kind runs "without protection, unsupported" (D4) until phase B3/B6/B7 applies it.
+        "profileNotApplied": ProcessKind::ALL.iter().filter(|k| !k.applied_in_code()).map(|k| k.id()).collect::<Vec<_>>(),
         "unsupported": me.as_ref().is_some_and(|s| s.mode == Mode::Unprotected && !missing(&Profile::for_process(s.kind, ctx), &support).is_empty()),
     })
 }

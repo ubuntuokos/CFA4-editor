@@ -2621,6 +2621,9 @@
 	Left - Right	Levý - pravý
 	Lens Blur	Rozostření objektivu
 	Lens Distortion	Zkreslení objektivu
+	Lens Calibration	Kalibrace objektivu
+	Import calibration…	Importovat kalibraci…
+	Import Lens Calibration	Import kalibrace objektivu
 	Lens Type	Typ objektivu
 	Lifted blacks, softer contrast, muted colour	Zvednutá černá, měkčí kontrast, tlumené barvy
 	Light 1	Světlo 1
@@ -5595,7 +5598,7 @@ export.summary	Low	nízká
 	Product	Produkt
 	Protocol	Protokol
 	Reading the USB devices failed: {error}	Čtení zařízení USB selhalo: {error}
-	The system has not mounted it as files; on GNOME-based desktops opening the file manager mounts it.	Systém jej nepřipojil jako soubory; v prostředích založených na GNOME jej připojí otevření správce souborů.
+	The system has not mounted it as files; opening the file manager mounts it.	Systém jej nepřipojil jako soubory; připojí jej otevření správce souborů.
 	USB camera / phone (PTP/MTP)	USB fotoaparát / telefon (PTP/MTP)
 	USB device {id}	Zařízení USB {id}
 	USB ids	Identifikátory USB
@@ -7784,3 +7787,43 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} odstraněn z
 	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	Databáze CFA4 není dostupná, takže nelze nic povolit a nic se neodesílá.
 	The server asks for a key. Store it in the secret store.	Server vyžaduje klíč. Uložte ho do úložiště tajemství.
 	Use http:// for a server on this computer, or https:// for a provider on the internet.	Pro server na tomto počítači použijte http://, pro poskytovatele na internetu https://.
+	Normal duration	Běžná doba trvání
+	Slower than usual	Pomalejší než obvykle
+	Very long (still possible)	Velmi dlouhé (stále možné)
+	Cannot run now	Nyní nelze spustit
+	Call a task slower above	Úlohu označit jako pomalejší nad
+	Call a task very long above	Úlohu označit jako velmi dlouhou nad
+	Placement of the graphics cards	Umístění grafických karet
+	NUMA node: {value}	Uzel NUMA: {value}
+	PCIe link: {now} (at most {max})	Linka PCIe: {now} (nejvýše {max})
+	NVLink: active	NVLink: aktivní
+	NVLink: not active	NVLink: neaktivní
+	NVLink: unknown	NVLink: neznámé
+	An idle card may run its link below the maximum.	Nečinná karta může mít linku pomalejší než maximum.
+	Sound Design	Zvukový design
+	Footstep	Krok
+	Impact	Náraz
+	Cloth rustle	Šustění látky
+	Wind	Vítr
+	Rain	Déšť
+	Water	Voda
+	Engine	Motor
+	Mechanical hum	Hučení stroje
+	Pitch (Hz)	Výška (Hz)
+	Water flow	Proud vody
+	Start RPM	Počáteční otáčky
+	End RPM	Koncové otáčky
+	Cylinders	Válce
+	Engine load	Zatížení motoru
+	Mains frequency (Hz)	Síťová frekvence (Hz)
+	Fan speed (Hz)	Otáčky ventilátoru (Hz)
+	Seed	Náhodné semínko
+	To the end	Až do konce
+	The sound is louder than full scale: lower the gain.	Zvuk je hlasitější než plný rozsah: snižte zesílení.
+	Sync offset (ms)	Posun synchronizace (ms)
+	This scene has no audio input or output source.	Tato scéna nemá žádný zdroj zvukového vstupu ani výstupu.
+	Place	Umístit
+	Save as prefab	Uložit jako prefab
+	Save 3D Prefab	Uložit 3D prefab
+	Place 3D Prefab	Umístit 3D prefab
+	Remove 3D Prefab	Odebrat 3D prefab

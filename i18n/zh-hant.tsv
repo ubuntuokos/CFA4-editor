@@ -2667,6 +2667,9 @@
 	Length	長度
 	Lens Blur	鏡頭模糊
 	Lens Distortion	鏡頭畸變
+	Lens Calibration	鏡頭校正
+	Import calibration…	匯入校正…
+	Import Lens Calibration	匯入鏡頭校正
 	Lens Flare	鏡頭光暈
 	Lens Type	鏡頭類型
 	Level 1	級別 1
@@ -5619,7 +5622,7 @@ export.summary	Low	低
 	Product	產品
 	Protocol	協定
 	Reading the USB devices failed: {error}	讀取 USB 裝置失敗：{error}
-	The system has not mounted it as files; on GNOME-based desktops opening the file manager mounts it.	系統尚未將其掛載為檔案；在基於 GNOME 的桌面上，開啟檔案管理員即可掛載。
+	The system has not mounted it as files; opening the file manager mounts it.	系統尚未將其掛載為檔案；開啟檔案管理員即可掛載。
 	USB camera / phone (PTP/MTP)	USB 相機 / 手機 (PTP/MTP)
 	USB device {id}	USB 裝置 {id}
 	USB ids	USB ID
@@ -7783,3 +7786,43 @@ skills.install	Removed the skill {name} from {target}.	已從 {target} 移除技
 	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	CFA4 資料庫無法使用，因此無法授權，也不會傳送任何內容。
 	The server asks for a key. Store it in the secret store.	伺服器要求金鑰。請將它儲存到密鑰庫。
 	Use http:// for a server on this computer, or https:// for a provider on the internet.	本機上的伺服器請使用 http://，網際網路上的供應商請使用 https://。
+	Normal duration	正常耗時
+	Slower than usual	比平常慢
+	Very long (still possible)	耗時很長（仍可執行）
+	Cannot run now	目前無法執行
+	Call a task slower above	超過此時間視為較慢工作
+	Call a task very long above	超過此時間視為極長工作
+	Placement of the graphics cards	顯示卡的位置
+	NUMA node: {value}	NUMA 節點：{value}
+	PCIe link: {now} (at most {max})	PCIe 連結：{now}（最高 {max}）
+	NVLink: active	NVLink：作用中
+	NVLink: not active	NVLink：未作用
+	NVLink: unknown	NVLink：未知
+	An idle card may run its link below the maximum.	閒置的顯示卡可能以低於最高值的速度運作連結。
+	Sound Design	聲音設計
+	Footstep	腳步聲
+	Impact	撞擊聲
+	Cloth rustle	衣物摩擦聲
+	Wind	風
+	Rain	雨
+	Water	水
+	Engine	引擎
+	Mechanical hum	機械嗡鳴
+	Pitch (Hz)	音高 (Hz)
+	Water flow	水流
+	Start RPM	起始轉速
+	End RPM	結束轉速
+	Cylinders	汽缸數
+	Engine load	引擎負載
+	Mains frequency (Hz)	電源頻率 (Hz)
+	Fan speed (Hz)	風扇轉速 (Hz)
+	Seed	隨機種子
+	To the end	到結尾
+	The sound is louder than full scale: lower the gain.	聲音超過滿刻度：請降低增益。
+	Sync offset (ms)	同步偏移（ms）
+	This scene has no audio input or output source.	此場景沒有音訊輸入或輸出來源。
+	Place	放置
+	Save as prefab	儲存為預製件
+	Save 3D Prefab	儲存 3D 預製件
+	Place 3D Prefab	放置 3D 預製件
+	Remove 3D Prefab	移除 3D 預製件

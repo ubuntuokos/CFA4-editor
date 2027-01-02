@@ -28,6 +28,8 @@ cfa4-captions = { workspace = true }
 cfa4-media = { workspace = true }
 cfa4-frame = { workspace = true }
 cfa4-render = { workspace = true }
+cfa4-speech = { workspace = true }
+cfa4-ai-workers = { workspace = true }
 cfa4-texture-orch = { workspace = true }
 chrono = { workspace = true }
 serde = { workspace = true }
@@ -38,5 +40,6 @@ deadpool-postgres = "0.15.0"
 tokio = { version = "1.54.1", features = ["rt", "macros", "time", "sync"] }
 
 [dev-dependencies]
+cfa4-project = { workspace = true }
 cfa4-time = { workspace = true }
 cfa4-route = { workspace = true }

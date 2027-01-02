@@ -16,6 +16,8 @@
 //! - [`receiver`]: the receiving side of a -20 stream without sockets: two legs (ST 2022-7), in-order
 //!   delivery, the Link Offset Delay and the counters (T3).
 //!
+//! - [`rtcp`]: RTCP Sender Reports and the media-clock estimate for `mediaclk:sender` streams (T3, V-07).
+//!
 //! - [`net`]: UDP receiving (one socket and thread per leg, multicast join, big receive buffer) around
 //!   a [`receiver::Receiver`] (T3).
 //!
@@ -30,6 +32,7 @@ pub mod net;
 pub mod pack;
 pub mod receiver;
 pub mod rgba;
+pub mod rtcp;
 pub mod rtp;
 pub mod sdp;
 pub mod validate;

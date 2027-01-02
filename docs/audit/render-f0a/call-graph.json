@@ -7703,6 +7703,13 @@
   {
    "class": "other",
    "crate": "cfa4-project",
+   "kind": "struct",
+   "module": "scene3d.rs",
+   "name": "Prefab"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
    "kind": "enum",
    "module": "scene3d.rs",
    "name": "Route"
@@ -8903,6 +8910,13 @@
    "kind": "struct",
    "module": "vfx/glitch.rs",
    "name": "Vhs"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-render",
+   "kind": "struct",
+   "module": "vfx/lens_calibration.rs",
+   "name": "Calibration"
   },
   {
    "class": "other",
@@ -13624,6 +13638,11 @@
    "to": "cfa4-time"
   },
   {
+   "from": "cfa4-engine/lens_calibration.rs",
+   "item": "vfx",
+   "to": "cfa4-render"
+  },
+  {
    "from": "cfa4-engine/lib.rs",
    "item": "Lut",
    "to": "cfa4-color"
@@ -15489,6 +15508,11 @@
    "to": "cfa4-time"
   },
   {
+   "from": "cfa4-engine/scene3d_prefab.rs",
+   "item": "scene3d",
+   "to": "cfa4-project"
+  },
+  {
    "from": "cfa4-engine/scene3d_registry.rs",
    "item": "scene3d",
    "to": "cfa4-project"
@@ -16167,6 +16191,11 @@
    "from": "cfa4-engine/social.rs",
    "item": "source_size",
    "to": "cfa4-render"
+  },
+  {
+   "from": "cfa4-engine/sound_design.rs",
+   "item": "Tick",
+   "to": "cfa4-time"
   },
   {
    "from": "cfa4-engine/source_monitor.rs",

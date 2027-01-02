@@ -2695,6 +2695,9 @@
 	Left to Right	Слева надесно
 	Lens Blur	Замућење сочива
 	Lens Distortion	Изобличење сочива
+	Lens Calibration	Калибрација објектива
+	Import calibration…	Увези калибрацију…
+	Import Lens Calibration	Увоз калибрације објектива
 	Lens Type	Врста сочива
 	Level 1	Ниво 1
 	Level 2	Ниво 2
@@ -5595,7 +5598,7 @@ export.summary	Low	низак
 	Product	Производ
 	Protocol	Протокол
 	Reading the USB devices failed: {error}	Читање USB уређаја није успело: {error}
-	The system has not mounted it as files; on GNOME-based desktops opening the file manager mounts it.	Систем га није монтирао као датотеке; на окружењима заснованим на GNOME-у монтира га отварање менаџера датотека.
+	The system has not mounted it as files; opening the file manager mounts it.	Систем га није монтирао као датотеке; монтира га отварање менаџера датотека.
 	USB camera / phone (PTP/MTP)	USB камера / телефон (PTP/MTP)
 	USB device {id}	USB уређај {id}
 	USB ids	USB идентификатори
@@ -7784,3 +7787,43 @@ skills.install	Removed the skill {name} from {target}.	Скилл {name} укл�
 	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	CFA4 база података није доступна, па ништа не може да се дозволи и ништа се не шаље.
 	The server asks for a key. Store it in the secret store.	Сервер тражи кључ. Сачувајте га у складишту тајни.
 	Use http:// for a server on this computer, or https:// for a provider on the internet.	За сервер на овом рачунару користите http://, а за добављача на интернету https://.
+	Normal duration	Уобичајено трајање
+	Slower than usual	Спорије него обично
+	Very long (still possible)	Веома дуго (ипак могуће)
+	Cannot run now	Тренутно не може да се покрене
+	Call a task slower above	Задатак је спорији изнад
+	Call a task very long above	Задатак је веома дуг изнад
+	Placement of the graphics cards	Смештај графичких картица
+	NUMA node: {value}	NUMA чвор: {value}
+	PCIe link: {now} (at most {max})	PCIe веза: {now} (највише {max})
+	NVLink: active	NVLink: активан
+	NVLink: not active	NVLink: није активан
+	NVLink: unknown	NVLink: непознато
+	An idle card may run its link below the maximum.	Неактивна картица може да користи везу испод максимума.
+	Sound Design	Дизајн звука
+	Footstep	Корак
+	Impact	Удар
+	Cloth rustle	Шуштање тканине
+	Wind	Ветар
+	Rain	Киша
+	Water	Вода
+	Engine	Мотор
+	Mechanical hum	Брујање машине
+	Pitch (Hz)	Висина тона (Hz)
+	Water flow	Ток воде
+	Start RPM	Почетни обртаји
+	End RPM	Крајњи обртаји
+	Cylinders	Цилиндри
+	Engine load	Оптерећење мотора
+	Mains frequency (Hz)	Мрежна фреквенција (Hz)
+	Fan speed (Hz)	Брзина вентилатора (Hz)
+	Seed	Семе случајности
+	To the end	До краја
+	The sound is louder than full scale: lower the gain.	Звук је гласнији од пуне скале: смањите појачање.
+	Sync offset (ms)	Померај синхронизације (ms)
+	This scene has no audio input or output source.	Ова сцена нема извор аудио улаза ни излаза.
+	Place	Постави
+	Save as prefab	Сачувај као префаб
+	Save 3D Prefab	Сачувај 3D префаб
+	Place 3D Prefab	Постави 3D префаб
+	Remove 3D Prefab	Уклони 3D префаб

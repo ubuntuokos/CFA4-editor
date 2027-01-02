@@ -3,7 +3,7 @@
 //! that records a human judgement is apart (`handle_human`): only `serve` offers it, for the Qt
 //! GUI's own `human_only` path (R5.12).
 
-use cfa4_assurance::{EvidenceLevel, EvidenceStore, RuleSet, Run, Status, legacy, report};
+use cfa4_assurance::{EvidenceLevel, EvidenceStore, RuleSet, Run, Status, legacy, report, report_md};
 use serde_json::{Value, json};
 
 use crate::assurance::NewVerdict;
@@ -140,6 +140,7 @@ pub fn handle(method: &str, p: &Value) -> Result<Value, AssuranceApiError> {
             Ok(json!({ "truncated": shown.len() < content.len(), "text": shown }))
         }
         "assurance.report" => {
+            let want_markdown = p.get("markdown").and_then(Value::as_bool).unwrap_or(false);
             let id = text(p, "runId")?.to_owned();
             let rules = RuleSet::builtin().map_err(|e| error("ASSURANCE_BAD_RULE", e))?;
             run(|store| async move {
@@ -148,7 +149,11 @@ pub fn handle(method: &str, p: &Value) -> Result<Value, AssuranceApiError> {
                 let expired = report::expired(&stored, &rules, chrono::DateTime::from(std::time::SystemTime::now()));
                 // A database that has not had the judgement table yet has no judgements.
                 let verdicts = store.assurance().verdicts(&id).await.unwrap_or_default();
-                Ok(json!({ "report": stored, "expired": expired, "verdicts": verdicts }))
+                let markdown = match want_markdown {
+                    true => Some(report_md::markdown(&stored).map_err(|e| error("ASSURANCE_BAD_REPORT", e))?),
+                    false => None,
+                };
+                Ok(json!({ "report": stored, "expired": expired, "verdicts": verdicts, "markdown": markdown }))
             })
         }
         "assurance.legacyImport" => {

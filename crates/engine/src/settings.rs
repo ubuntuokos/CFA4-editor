@@ -59,6 +59,11 @@ pub struct GeneralPrefs {
     /// Qt GUI: a desktop notification when long work ends or a decision waits while CFA4 is not
     /// the active window.
     pub desktop_notifications: bool,
+    /// Task Manager: above this estimated time a task is called slower
+    /// (CFA4-TASK-CONTROL-CENTER-001 T6).
+    pub task_slower_after_minutes: u32,
+    /// Task Manager: above this estimated time a task is called very long (still offered).
+    pub task_very_long_after_minutes: u32,
     /// Interface mode (CFA4-SETTINGS-PAGES-001 P6): `full` (every workspace and panel) | `simple`
     /// (a workspace with the Project panel, the monitors, the Timeline and Export). The commands
     /// and menus are the same in both; the Qt GUI changes the workspace.
@@ -87,8 +92,20 @@ impl Default for GeneralPrefs {
             show_project_bin_in_tab: true,
             show_mask_tracker_preview: true,
             desktop_notifications: true,
+            task_slower_after_minutes: 10,
+            task_very_long_after_minutes: 240,
             interface_mode: "full".into(),
             recent_projects: Vec::new(),
+        }
+    }
+}
+
+impl GeneralPrefs {
+    /// The thresholds of the Task Manager's time categories, in seconds.
+    pub fn outlook_settings(&self) -> cfa4_tasks::OutlookSettings {
+        cfa4_tasks::OutlookSettings {
+            slower_after_s: u64::from(self.task_slower_after_minutes) * 60,
+            very_long_after_s: u64::from(self.task_very_long_after_minutes) * 60,
         }
     }
 }
@@ -1515,6 +1532,9 @@ static CATEGORIES: &[Category] = &[
             b("general.showProjectBinInTab", "Show \"Project:\" and \"Bin:\" in Project panel tab", false),
             b("general.showMaskTrackerPreview", "Show Mask Tracker Preview", false),
             b("general.desktopNotifications", "Desktop notifications for long work and decisions", true),
+            // no engine task has a time estimate yet, so the thresholds are only remembered
+            f("general.taskSlowerAfterMinutes", "Call a task slower above", int(1.0, 10_080.0, "minute(s)"), false),
+            f("general.taskVeryLongAfterMinutes", "Call a task very long above", int(1.0, 10_080.0, "minute(s)"), false),
             f("general.interfaceMode", "Interface", Kind::Choice(INTERFACE_MODES), true),
             Row::Note(
                 "Simple shows the Project panel, the monitors and the Timeline only; every other panel stays in the Window menu, and every menu and command works as in Full.",

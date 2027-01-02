@@ -58,6 +58,8 @@ cfa4-ogg = { path = "../crates/ogg" }
 cfa4-st2110 = { path = "../crates/st2110" }
 cfa4-tta = { path = "../crates/tta" }
 cfa4-qcelp = { path = "../crates/qcelp" }
+cfa4-crypt = { path = "../crates/crypt" }
+cfa4-hdrvivid = { path = "../crates/hdrvivid" }
 cfa4-dsd = { path = "../crates/dsd" }
 cfa4-twinvq = { path = "../crates/twinvq" }
 cfa4-qdm2 = { path = "../crates/qdm2" }
@@ -970,3 +972,17 @@ bench = false
 # As in the root workspace: the vendored brush core with the per-event work limits.
 [patch.crates-io]
 hokusai-core = { path = "../vendor/hokusai-core" }
+
+[[bin]]
+name = "crypt"
+path = "fuzz_targets/crypt.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "hdrvivid"
+path = "fuzz_targets/hdrvivid.rs"
+test = false
+doc = false
+bench = false

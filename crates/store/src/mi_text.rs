@@ -140,6 +140,34 @@ impl MiText {
         Ok(rows.len())
     }
 
+    /// Remove the machine-recognised lines (`AI_GENERATED`) a **building** generation holds, so a
+    /// stage that runs again (a lost lease, a retry) writes its lines once, not twice. Imported
+    /// subtitles stay. Returns the lines removed.
+    pub async fn clear_recognised(&self, asset_id: &str, generation: u64) -> Result<usize, StoreError> {
+        check_uuid("asset id", asset_id)?;
+        let generation = i64::try_from(generation).map_err(|_| query_err("generation is too large"))?;
+        let mut client = self.store.client().await?;
+        let tx = client.transaction().await.map_err(StoreError::postgres)?;
+        let state = tx
+            .query_opt("SELECT state FROM mi.index_generation WHERE asset_id = $1::text::uuid AND generation = $2 FOR SHARE", &[&asset_id, &generation])
+            .await
+            .map_err(StoreError::postgres)?;
+        let Some(state) = state else { return Err(query_err("unknown generation")) };
+        let state: String = state.try_get(0).map_err(StoreError::postgres)?;
+        if state != "building" {
+            return Err(query_err(format!("generation is {state}: only a building generation is written")));
+        }
+        let removed = tx
+            .execute(
+                "DELETE FROM mi.segment WHERE asset_id = $1::text::uuid AND generation = $2 AND kind = 'speech' AND provenance = 'AI_GENERATED'",
+                &[&asset_id, &generation],
+            )
+            .await
+            .map_err(StoreError::postgres)?;
+        tx.commit().await.map_err(StoreError::postgres)?;
+        Ok(usize::try_from(removed).unwrap_or(usize::MAX))
+    }
+
     /// Lines of the active generations that contain every word of `text`, ordered by path, then
     /// time. `path` narrows the search to one media file.
     pub async fn search(&self, text: &str, limit: usize, path: Option<&str>) -> Result<Vec<TextHit>, StoreError> {

@@ -2973,6 +2973,9 @@
 	Length	Duljina
 	Lens Blur	Zamućenje objektiva
 	Lens Distortion	Izobličenje objektiva
+	Lens Calibration	Kalibracija objektiva
+	Import calibration…	Uvezi kalibraciju…
+	Import Lens Calibration	Uvoz kalibracije objektiva
 	Lens Flare	Odbljesak objektiva
 	Lens Type	Vrsta objektiva
 	Level 1	Razina 1
@@ -5597,7 +5600,7 @@ export.summary	Low	niska
 	Product	Proizvod
 	Protocol	Protokol
 	Reading the USB devices failed: {error}	Čitanje USB uređaja nije uspjelo: {error}
-	The system has not mounted it as files; on GNOME-based desktops opening the file manager mounts it.	Sustav ga nije montirao kao datoteke; na radnim okruženjima temeljenima na GNOME-u montira ga otvaranje upravitelja datoteka.
+	The system has not mounted it as files; opening the file manager mounts it.	Sustav ga nije montirao kao datoteke; montira ga otvaranje upravitelja datoteka.
 	USB camera / phone (PTP/MTP)	USB kamera / telefon (PTP/MTP)
 	USB device {id}	USB uređaj {id}
 	USB ids	USB identifikatori
@@ -7786,3 +7789,43 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} uklonjen iz 
 	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	Baza podataka CFA4 nije dostupna pa se ništa ne može dopustiti i ništa se ne šalje.
 	The server asks for a key. Store it in the secret store.	Poslužitelj traži ključ. Spremite ga u spremište tajni.
 	Use http:// for a server on this computer, or https:// for a provider on the internet.	Za poslužitelj na ovom računalu koristite http://, a za pružatelja na internetu https://.
+	Normal duration	Uobičajeno trajanje
+	Slower than usual	Sporije od uobičajenog
+	Very long (still possible)	Vrlo dugo (ipak moguće)
+	Cannot run now	Trenutačno se ne može pokrenuti
+	Call a task slower above	Zadatak je sporiji iznad
+	Call a task very long above	Zadatak je vrlo dug iznad
+	Placement of the graphics cards	Smještaj grafičkih kartica
+	NUMA node: {value}	NUMA čvor: {value}
+	PCIe link: {now} (at most {max})	PCIe veza: {now} (najviše {max})
+	NVLink: active	NVLink: aktivan
+	NVLink: not active	NVLink: nije aktivan
+	NVLink: unknown	NVLink: nepoznato
+	An idle card may run its link below the maximum.	Neaktivna kartica može koristiti vezu ispod maksimuma.
+	Sound Design	Oblikovanje zvuka
+	Footstep	Korak
+	Impact	Udarac
+	Cloth rustle	Šuštanje tkanine
+	Wind	Vjetar
+	Rain	Kiša
+	Water	Voda
+	Engine	Motor
+	Mechanical hum	Brujanje stroja
+	Pitch (Hz)	Visina tona (Hz)
+	Water flow	Tok vode
+	Start RPM	Početni okretaji
+	End RPM	Završni okretaji
+	Cylinders	Cilindri
+	Engine load	Opterećenje motora
+	Mains frequency (Hz)	Mrežna frekvencija (Hz)
+	Fan speed (Hz)	Brzina ventilatora (Hz)
+	Seed	Sjeme slučajnosti
+	To the end	Do kraja
+	The sound is louder than full scale: lower the gain.	Zvuk je glasniji od pune skale: smanjite pojačanje.
+	Sync offset (ms)	Pomak sinkronizacije (ms)
+	This scene has no audio input or output source.	Ova scena nema izvor audioulaza ni audioizlaza.
+	Place	Postavi
+	Save as prefab	Spremi kao prefab
+	Save 3D Prefab	Spremi 3D prefab
+	Place 3D Prefab	Postavi 3D prefab
+	Remove 3D Prefab	Ukloni 3D prefab

@@ -21,6 +21,8 @@ pub struct NvmlDevice {
     pub vram_used_bytes: Option<u64>,
     /// CUDA compute capability (major, minor), for example (8, 6).
     pub compute_capability: Option<(u32, u32)>,
+    /// Whether any NVLink of the card is active; `None` when NVML does not say.
+    pub nvlink: Option<bool>,
 }
 
 /// Every NVIDIA GPU as the driver reports it now; empty when there is no usable NVML.
@@ -95,12 +97,18 @@ mod ffi {
         used: u64,
     }
 
+    /// `NVML_NVLINK_MAX_LINKS`.
+    const NVLINK_MAX_LINKS: c_uint = 18;
+    /// `NVML_FEATURE_ENABLED`.
+    const FEATURE_ENABLED: c_uint = 1;
+
     struct Nvml {
         count: unsafe extern "C" fn(*mut c_uint) -> c_int,
         handle: unsafe extern "C" fn(c_uint, *mut Device) -> c_int,
         pci: unsafe extern "C" fn(Device, *mut PciInfo) -> c_int,
         memory: unsafe extern "C" fn(Device, *mut Memory) -> c_int,
         compute: Option<unsafe extern "C" fn(Device, *mut c_int, *mut c_int) -> c_int>,
+        nvlink: Option<unsafe extern "C" fn(Device, c_uint, *mut c_uint) -> c_int>,
         /// Keeps the functions above mapped.
         _library: libloading::Library,
     }
@@ -117,11 +125,12 @@ mod ffi {
                 let pci = *library.get(b"nvmlDeviceGetPciInfo_v3\0").map_err(|e| e.to_string())?;
                 let memory = *library.get(b"nvmlDeviceGetMemoryInfo\0").map_err(|e| e.to_string())?;
                 let compute = library.get(b"nvmlDeviceGetCudaComputeCapability\0").ok().map(|f| *f);
+                let nvlink = library.get(b"nvmlDeviceGetNvLinkState\0").ok().map(|f| *f);
                 let status = init();
                 if status != 0 {
                     return Err(format!("nvmlInit_v2 failed ({status})"));
                 }
-                Ok(Nvml { count, handle, pci, memory, compute, _library: library })
+                Ok(Nvml { count, handle, pci, memory, compute, nvlink, _library: library })
             }
         }
 
@@ -157,7 +166,19 @@ mod ffi {
                     (status == 0).then_some(())?;
                     Some((u32::try_from(major).ok()?, u32::try_from(minor).ok()?))
                 });
+                let nvlink = self.nvlink.and_then(|f| {
+                    let mut active = None;
+                    for link in 0..NVLINK_MAX_LINKS {
+                        let mut state = 0;
+                        // SAFETY: the out-pointer is live; a link the card does not have is an error code.
+                        if unsafe { f(device, link, &mut state) } == 0 {
+                            active = Some(active.unwrap_or(false) || state == FEATURE_ENABLED);
+                        }
+                    }
+                    active
+                });
                 out.push(NvmlDevice {
+                    nvlink,
                     pci,
                     vram_total_bytes: known.then_some(memory.total),
                     vram_used_bytes: known.then_some(memory.used),
@@ -216,7 +237,7 @@ mod tests {
 
     fn reading(bus: u8) -> NvmlDevice {
         let pci = PciAddress { domain: 0, bus, device: 0, function: 0 };
-        NvmlDevice { pci, vram_total_bytes: Some(16 * GIB), vram_used_bytes: Some(GIB), compute_capability: Some((8, 6)) }
+        NvmlDevice { pci, vram_total_bytes: Some(16 * GIB), vram_used_bytes: Some(GIB), compute_capability: Some((8, 6)), nvlink: None }
     }
 
     #[test]
