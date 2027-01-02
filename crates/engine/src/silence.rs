@@ -612,7 +612,7 @@ fn vad_model(_: &mut Session, _: &Value) -> Result<Value> {
 /// `speech.downloadVadModel {licenseAccepted: true}`: download the Silero VAD model into the store
 /// (confined `cfa4-fetch`, pinned URL and SHA-256). Refused unless the caller says the user has
 /// seen the licence and accepted it; the host keeps the one-time acceptance.
-fn download_vad_model(_: &mut Session, p: &Value) -> Result<Value> {
+fn download_vad_model(s: &mut Session, p: &Value) -> Result<Value> {
     if bool_p(p, "licenseAccepted") != Some(true) {
         return Err(bad(
             "speech.downloadVadModel",
@@ -620,7 +620,7 @@ fn download_vad_model(_: &mut Session, p: &Value) -> Result<Value> {
         ));
     }
     let m = &cfa4_speech::vad::silero::MODEL;
-    let dir = crate::transcript::models_dir().ok_or_else(|| EngineError::Other("no data directory for speech models".into()))?;
+    let dir = s.model_download_dir()?;
     #[cfg(feature = "speech-download")]
     {
         let files = m.files.iter().map(|f| (f.name.to_string(), f.url.to_string(), f.sha256.to_string(), f.size));

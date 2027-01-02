@@ -102,7 +102,7 @@ pub fn sidecar_text() -> String {
 
 /// `face.downloadModel {licenseAccepted: true}`: download YuNet into the model store and start
 /// following faces. Refused unless the caller says the user has seen the licence and accepted it.
-fn download_model(_: &mut Session, p: &Value) -> Result<Value> {
+fn download_model(s: &mut Session, p: &Value) -> Result<Value> {
     const CMD: &str = "face.downloadModel";
     if bool_p(p, "licenseAccepted") != Some(true) {
         return Err(bad(
@@ -110,7 +110,7 @@ fn download_model(_: &mut Session, p: &Value) -> Result<Value> {
             "the model's licence must be shown and accepted first: pass `licenseAccepted: true` after the user accepted it (see `face.model`)",
         ));
     }
-    let dir = crate::transcript::models_dir().ok_or_else(|| EngineError::Other("no data directory for models".into()))?;
+    let dir = s.model_download_dir()?;
     let target = cfa4_face::model_dir(&dir);
     #[cfg(feature = "speech-download")]
     {

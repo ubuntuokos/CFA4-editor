@@ -599,7 +599,7 @@ fn download_voices(s: &mut Session, p: &Value) -> Result<Value> {
             "the model's licence must be shown and accepted first: pass `licenseAccepted: true` after the user accepted it (see `tts.voices`)",
         ));
     }
-    let dir = crate::transcript::models_dir().ok_or_else(|| bad(cmd, "no data directory for voice models"))?;
+    let dir = s.model_download_dir()?;
     if tts::catalog::installed(&dir) {
         return Ok(json!({"job": null, "installed": true}));
     }

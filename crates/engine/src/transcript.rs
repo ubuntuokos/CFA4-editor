@@ -29,9 +29,13 @@ fn spec(id: &'static str, label: &'static str, menu: &'static [&'static str], pa
     CommandSpec { id, label, menu, shortcut: None, params, enabled, run, journal }
 }
 
-/// Where downloaded speech models live (`<data dir>/models`).
+/// Where downloaded speech models live: `<data dir>/models`, or `speech/` under
+/// `CFA4_MODELS_ROOT` when that is set ([`crate::models_root`]).
 pub fn models_dir() -> Option<std::path::PathBuf> {
-    crate::autosave::default_data_dir().map(|d| d.join("models"))
+    match crate::models_root::from_env() {
+        Some(root) => crate::models_root::speech_dir(&root),
+        None => crate::autosave::default_data_dir().map(|d| d.join("models")),
+    }
 }
 
 /// Whether speech-to-text can run: the speech worker (AI-MOVE phase 4: the editor has no model
@@ -491,7 +495,7 @@ fn models(_: &mut Session, _: &Value) -> Result<Value> {
 /// the size, source and licence (`transcript.models`) and ask before running this; the command
 /// refuses without `licenseAccepted: true`, so no model is fetched without the user's yes (G19,
 /// VISION §5), as `speech.downloadVadModel`.
-fn download_model(_: &mut Session, p: &Value) -> Result<Value> {
+fn download_model(s: &mut Session, p: &Value) -> Result<Value> {
     if bool_p(p, "licenseAccepted") != Some(true) {
         return Err(EngineError::Other(
             "the model's licence must be shown and accepted first: pass `licenseAccepted: true` after the user accepted it (see `transcript.models`)".into(),
@@ -499,7 +503,7 @@ fn download_model(_: &mut Session, p: &Value) -> Result<Value> {
     }
     let id = str_p(p, "model").unwrap_or(cfa4_speech::models::DEFAULT_MODEL);
     let m = cfa4_speech::models::find(id).ok_or_else(|| speech_err(SpeechError::UnknownModel(id.into())))?;
-    let dir = models_dir().ok_or_else(|| EngineError::Other("no data directory for speech models".into()))?;
+    let dir = s.model_download_dir()?;
     #[cfg(feature = "speech-download")]
     {
         let files = m.files.iter().map(|f| (f.name.to_string(), f.url.to_string(), f.sha256.to_string(), f.size));

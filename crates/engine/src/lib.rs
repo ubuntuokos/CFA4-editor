@@ -126,6 +126,7 @@ pub mod media_route;
 pub mod media_watch;
 pub mod memory;
 pub mod mixer;
+pub mod models_root;
 pub mod multicam;
 pub mod multicam_auto;
 pub mod narration;
@@ -829,6 +830,8 @@ pub struct Session {
     pub tts_preview: Option<Arc<cfa4_tts::Audio>>,
     /// Synthesized narrations (`tts.render` fills it from a background job).
     pub tts_cache: narration::SynthCache,
+    /// The one folder a developer or test run keeps every model in ([`models_root`]).
+    pub models_root: Option<std::path::PathBuf>,
     /// Set to stop a running `explainer.build` / `explainer.update` between two scenes. A host that
     /// reads requests on another thread sets it on `explainer.cancel`; that command clears it.
     pub explainer_cancel: Arc<std::sync::atomic::AtomicBool>,
@@ -1016,6 +1019,7 @@ impl Session {
             timecode_sync: Default::default(),
             tts_preview: None,
             tts_cache: Default::default(),
+            models_root: None,
             explainer_cancel: Default::default(),
             recipes: Default::default(),
             styles: Vec::new(),

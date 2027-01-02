@@ -332,6 +332,8 @@ impl Backend {
             cfa4_engine::render_sliced::set_worker_program(exe);
         }
         let mut s = Session::default();
+        // a developer or test run keeps every model in one folder (`CFA4_MODELS_ROOT`)
+        s.models_root = cfa4_engine::models_root::from_env();
         s.camera_host = Some(std::sync::Arc::new(camera_host::V4l2Cameras));
         // `memory.*`: connects on the first call only
         s.set_project_memory(std::sync::Arc::new(memory_host::StoreMemory));
