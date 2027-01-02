@@ -2177,6 +2177,12 @@ fn build() -> Vec<CommandSpec> {
             run: crate::media_index::index_media,
             journal: false,
         },
+        query!(
+            "mi.map",
+            "Media Context Map",
+            r#"{"scope":"project|sequence|clip|scene"=project,"target":id|str?,"from":int?,"to":int?,"provenance":str?,"relation":str?,"offset":u64=0,"limit":u64=200}"#,
+            crate::media_map::map
+        ),
         query!("mi.search", "Search Media", r#"{"text":str,"limit":u64=20,"path":str?}"#, crate::media_index::search),
         query!("perf.stats", "Performance Statistics", "{}", |s, _| Ok(crate::perf::stats(s))),
         query!("external.status", "External Sources Status", "{}", |s, _| Ok(crate::external_prefs::status(s))),

@@ -7252,6 +7252,7 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Dither 8-bit output	Dithering a 8 bites kimeneten
 	Reduces banding in smooth gradients; no effect on 10-bit and HDR output	Csökkenti a sávosodást a sima átmenetekben; a 10 bites és HDR kimenetre nem hat
 	Media Index Status	A médiaindex állapota
+	Media Context Map	Média-kontextustérkép
 	Index Media	Média indexelése
 	Search Media	Média keresése
 	Monitor Assist	Monitorsegédek
