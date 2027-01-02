@@ -47,6 +47,7 @@ mod gpu_transfer;
 mod media_ops;
 mod memory_host;
 mod mi_bench;
+mod plan_backend;
 mod probe;
 mod qc;
 mod render_worker;
@@ -332,6 +333,7 @@ impl Backend {
             cfa4_engine::render_sliced::set_worker_program(exe);
         }
         let mut s = Session::default();
+        crate::plan_backend::install_recorder(&mut s);
         s.camera_host = Some(std::sync::Arc::new(camera_host::V4l2Cameras));
         // `memory.*`: connects on the first call only
         s.set_project_memory(std::sync::Arc::new(memory_host::StoreMemory));
