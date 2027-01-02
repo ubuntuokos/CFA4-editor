@@ -7851,3 +7851,8 @@ skills.install	Removed the skill {name} from {target}.	Usunięto skill {name} z 
 	A player set to a lower level does not play the DVD titles	Odtwarzacz ustawiony na niższy poziom nie odtworzy tytułów DVD
 	Parental country	Kraj kontroli rodzicielskiej
 	Two-letter country code of the parental table (for example US); empty: none	Dwuliterowy kod kraju tabeli (na przykład US); puste: brak
+	VFX Graph	Graf VFX
+	Nodes	Węzły
+	Connections	Połączenia
+	No VFX graphs in this project.	W tym projekcie nie ma grafów VFX.
+	Select a graph to see it.	Wybierz graf, aby go zobaczyć.

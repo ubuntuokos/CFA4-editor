@@ -7850,3 +7850,8 @@ skills.install	Removed the skill {name} from {target}.	已從 {target} 移除技
 	A player set to a lower level does not play the DVD titles	設定為較低級別的播放器不會播放DVD標題
 	Parental country	家長控制國家
 	Two-letter country code of the parental table (for example US); empty: none	表的兩位國家代碼（例如 US）；留空：無
+	VFX Graph	VFX 節點圖
+	Nodes	節點數
+	Connections	連線數
+	No VFX graphs in this project.	此專案中沒有 VFX 節點圖。
+	Select a graph to see it.	選擇一個節點圖以檢視。

@@ -5911,7 +5911,7 @@ def test_window_menu_lists_every_egui_panel_with_its_shortcut(app, fake_engine: 
             "window.surfaceAssignments",
             "window.mouseGestures",
         ]
-        have = {"Project", "Effects", "History", "Source", "Effect Controls", "Program", "Timeline", "Properties", "Events", "Tools", "Audio Meters", "Info", "Markers", "Metadata", "Project Notes", "Timecode", "Progress", "Audio Track Mixer", "Audio Clip Mixer", "Reference Monitor", "Lumetri Scopes", "Lumetri Color", "Media Browser", "Text", "Essential Sound", "Essential Graphics", "Text to Speech", "Libraries", "Task Manager", "Workflows", "Plan Review", "Creative Projects", "Intelligent Canvas", "Creative Skill Library", "Recipes", "Sound Effects", "Sound Design", "Spectrogram", "Production Board", "Object View", "Review Notes", "Music Score", "Humanizer", "Spatial Analysis", "3D Reconstruction"}
+        have = {"Project", "Effects", "History", "Source", "Effect Controls", "Program", "Timeline", "Properties", "Events", "Tools", "Audio Meters", "Info", "Markers", "Metadata", "Project Notes", "Timecode", "Progress", "Audio Track Mixer", "Audio Clip Mixer", "Reference Monitor", "Lumetri Scopes", "Lumetri Color", "Media Browser", "Text", "Essential Sound", "Essential Graphics", "Text to Speech", "Libraries", "Task Manager", "Workflows", "VFX Graph", "Plan Review", "Creative Projects", "Intelligent Canvas", "Creative Skill Library", "Recipes", "Sound Effects", "Sound Design", "Spectrogram", "Production Board", "Object View", "Review Notes", "Music Score", "Humanizer", "Spatial Analysis", "3D Reconstruction"}
         for a, p in zip(panels, PANELS, strict=True):
             assert a.isEnabled() == (p.title in have), p.title
             if p.shortcut and a.isEnabled():
@@ -8306,7 +8306,7 @@ def test_control_channel_sets_panel_state_as_egui(app, fake_engine: Path, tmp_pa
             assert ui() == before, f"{params} changed something"
 
         first = ui()
-        assert set(first) == {"mode", "panels", "projectPanel", "mediaBrowser", "tts", "gfxTemplates", "keyframeSelection", "gfxEdit", "export"}
+        assert set(first) == {"mode", "panels", "projectPanel", "mediaBrowser", "tts", "vfxGraph", "gfxTemplates", "keyframeSelection", "gfxEdit", "export"}
         assert first["gfxTemplates"]["export"] is None and first["gfxTemplates"]["replace"] is None
         # the Text to Speech draft, egui's TtsDraft: merged in, read back, a bad value refused
         assert set(first["tts"]) == {"text", "language", "voice", "pitch", "pace", "advancedOpen", "loadedFrom", "pending", "confirmDownload", "downloadJob"}

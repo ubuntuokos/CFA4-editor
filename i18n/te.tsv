@@ -7797,3 +7797,8 @@ skills.install	Removed the skill {name} from {target}.	స్కిల్ {name}
 	A player set to a lower level does not play the DVD titles	తక్కువ స్థాయికి సెట్ చేసిన ప్లేయర్ DVD శీర్షికలను ప్లే చేయదు
 	Parental country	తల్లిదండ్రుల నియంత్రణ దేశం
 	Two-letter country code of the parental table (for example US); empty: none	పట్టిక యొక్క రెండు అక్షరాల దేశ కోడ్ (ఉదా. US); ఖాళీ: ఏదీ లేదు
+	VFX Graph	VFX గ్రాఫ్
+	Nodes	నోడ్‌లు
+	Connections	కనెక్షన్‌లు
+	No VFX graphs in this project.	ఈ ప్రాజెక్ట్‌లో VFX గ్రాఫ్‌లు లేవు.
+	Select a graph to see it.	చూడటానికి ఒక గ్రాఫ్‌ను ఎంచుకోండి.

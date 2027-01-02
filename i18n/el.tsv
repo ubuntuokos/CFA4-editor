@@ -7853,3 +7853,8 @@ skills.install	Removed the skill {name} from {target}.	Το skill {name} αφα�
 	A player set to a lower level does not play the DVD titles	Μια συσκευή ρυθμισμένη σε χαμηλότερο επίπεδο δεν αναπαράγει τους τίτλους του DVD
 	Parental country	Χώρα γονικού ελέγχου
 	Two-letter country code of the parental table (for example US); empty: none	Διγράμματος κωδικός χώρας του πίνακα (π.χ. US)· κενό: καμία
+	VFX Graph	Γράφημα VFX
+	Nodes	Κόμβοι
+	Connections	Συνδέσεις
+	No VFX graphs in this project.	Δεν υπάρχουν γραφήματα VFX σε αυτό το έργο.
+	Select a graph to see it.	Επιλέξτε ένα γράφημα για να το δείτε.

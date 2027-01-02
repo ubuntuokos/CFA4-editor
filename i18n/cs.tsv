@@ -7851,3 +7851,8 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} odstraněn z
 	A player set to a lower level does not play the DVD titles	Přehrávač nastavený na nižší úroveň DVD tituly nepřehraje
 	Parental country	Země rodičovské kontroly
 	Two-letter country code of the parental table (for example US); empty: none	Dvoupísmenný kód země pro tabulku (například US); prázdné: žádná
+	VFX Graph	Graf VFX
+	Nodes	Uzly
+	Connections	Spojení
+	No VFX graphs in this project.	V tomto projektu nejsou žádné grafy VFX.
+	Select a graph to see it.	Vyberte graf, který chcete zobrazit.

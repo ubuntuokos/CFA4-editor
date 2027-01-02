@@ -7853,3 +7853,8 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} poistettu ko
 	A player set to a lower level does not play the DVD titles	Alemmalle tasolle asetettu soitin ei toista DVD:n nimikkeitä
 	Parental country	Lapsilukon maa
 	Two-letter country code of the parental table (for example US); empty: none	Taulukon kaksikirjaiminen maakoodi (esim. US); tyhjä: ei mitään
+	VFX Graph	VFX-graafi
+	Nodes	Solmut
+	Connections	Yhteydet
+	No VFX graphs in this project.	Tässä projektissa ei ole VFX-graafeja.
+	Select a graph to see it.	Valitse graafi nähdäksesi sen.

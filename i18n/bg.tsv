@@ -7854,3 +7854,8 @@ skills.install	Removed the skill {name} from {target}.	Скилът {name} е п
 	A player set to a lower level does not play the DVD titles	Плейър с по-ниско ниво не възпроизвежда заглавията на DVD
 	Parental country	Държава за родителския контрол
 	Two-letter country code of the parental table (for example US); empty: none	Двубуквен код на държавата за таблицата (например US); празно: няма
+	VFX Graph	VFX граф
+	Nodes	Възли
+	Connections	Връзки
+	No VFX graphs in this project.	В този проект няма VFX графи.
+	Select a graph to see it.	Изберете граф, за да го видите.

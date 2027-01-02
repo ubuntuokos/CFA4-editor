@@ -7853,3 +7853,8 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} fjernet fra 
 	A player set to a lower level does not play the DVD titles	En afspiller indstillet til et lavere niveau afspiller ikke dvd-titlerne
 	Parental country	Land for forældrekontrol
 	Two-letter country code of the parental table (for example US); empty: none	Landekode på to bogstaver til tabellen (f.eks. US); tom: ingen
+	VFX Graph	VFX-graf
+	Nodes	Noder
+	Connections	Forbindelser
+	No VFX graphs in this project.	Der er ingen VFX-grafer i dette projekt.
+	Select a graph to see it.	Vælg en graf for at se den.

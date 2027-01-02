@@ -7870,3 +7870,8 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} aus {target}
 	A player set to a lower level does not play the DVD titles	Ein auf eine niedrigere Stufe eingestellter Player spielt die DVD-Titel nicht ab
 	Parental country	Land der Jugendschutztabelle
 	Two-letter country code of the parental table (for example US); empty: none	Zweibuchstabiger Ländercode der Tabelle (zum Beispiel US); leer: keiner
+	VFX Graph	VFX-Graph
+	Nodes	Knoten
+	Connections	Verbindungen
+	No VFX graphs in this project.	In diesem Projekt gibt es keine VFX-Graphen.
+	Select a graph to see it.	Wählen Sie einen Graphen aus, um ihn anzuzeigen.

@@ -7853,3 +7853,8 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} uklonjen iz 
 	A player set to a lower level does not play the DVD titles	Plejer podešen na niži nivo ne reprodukuje naslove DVD-a
 	Parental country	Zemlja roditeljske kontrole
 	Two-letter country code of the parental table (for example US); empty: none	Dvoslovni kod zemlje za tabelu (npr. US); prazno: nema
+	VFX Graph	VFX graf
+	Nodes	Čvorovi
+	Connections	Veze
+	No VFX graphs in this project.	U ovom projektu nema VFX grafova.
+	Select a graph to see it.	Izaberite graf da biste ga videli.

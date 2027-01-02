@@ -7854,3 +7854,8 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} odstranjen i
 	A player set to a lower level does not play the DVD titles	Predvajalnik, nastavljen na nižji nivo, naslovov DVD ne predvaja
 	Parental country	Država starševskega nadzora
 	Two-letter country code of the parental table (for example US); empty: none	Dvočrkovna koda države za tabelo (npr. US); prazno: brez
+	VFX Graph	Graf VFX
+	Nodes	Vozlišča
+	Connections	Povezave
+	No VFX graphs in this project.	V tem projektu ni grafov VFX.
+	Select a graph to see it.	Za ogled izberite graf.

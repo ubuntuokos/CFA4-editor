@@ -7851,3 +7851,8 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} verwijderd u
 	A player set to a lower level does not play the DVD titles	Een speler die op een lager niveau staat, speelt de dvd-titels niet af
 	Parental country	Land van het kinderslot
 	Two-letter country code of the parental table (for example US); empty: none	Tweeletterige landcode van de tabel (bijvoorbeeld US); leeg: geen
+	VFX Graph	VFX-graaf
+	Nodes	Knooppunten
+	Connections	Verbindingen
+	No VFX graphs in this project.	Er zijn geen VFX-grafen in dit project.
+	Select a graph to see it.	Selecteer een graaf om die te bekijken.

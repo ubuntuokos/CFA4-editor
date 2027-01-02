@@ -850,7 +850,7 @@ class ControlServer(QObject):
             self.set_gfx_templates(p["gfxTemplates"])
         if "panels" in p:
             self.set_panels(p["panels"])
-        for key, panel in (("projectPanel", win.project_panel), ("mediaBrowser", win.media_browser), ("tts", win.tts)):
+        for key, panel in (("projectPanel", win.project_panel), ("mediaBrowser", win.media_browser), ("tts", win.tts), ("vfxGraph", win.vfx_graph)):
             if key not in p:
                 continue
             if not isinstance(p[key], dict):
@@ -911,6 +911,7 @@ class ControlServer(QObject):
             "projectPanel": win.project_panel.ui_state(),
             "mediaBrowser": win.media_browser.ui_state(),
             "tts": win.tts.ui_state(),
+            "vfxGraph": win.vfx_graph.ui_state(),
             "gfxTemplates": self.gfx_templates_state(),
             "keyframeSelection": keys,
             "gfxEdit": win.monitor.overlay.graphics.edit_state(),

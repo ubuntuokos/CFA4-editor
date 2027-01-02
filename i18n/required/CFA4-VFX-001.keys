@@ -1,0 +1,7 @@
+# Required interface strings of the VFX Graph panel (CFA4-VFX-001, E3a).
+# One American-English source string per line; every key is translated in all 32 full catalogs.
+VFX Graph
+Nodes
+Connections
+No VFX graphs in this project.
+Select a graph to see it.
