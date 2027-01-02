@@ -265,7 +265,13 @@ fn zones_and_the_overlay_leave_the_export_bit_identical() {
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(&dir).unwrap();
         s.execute("file.exportMedia", json!({"path": dir.join("f.png"), "format": "png", "wait": true})).unwrap();
-        let mut files: Vec<_> = std::fs::read_dir(&dir).unwrap().map(|e| e.unwrap()).map(|e| (e.file_name(), std::fs::read(e.path()).unwrap())).collect();
+        let mut files: Vec<_> = std::fs::read_dir(&dir)
+            .unwrap()
+            .map(|e| e.unwrap())
+            // the receipt has the run's times in it
+            .filter(|e| !e.file_name().to_string_lossy().ends_with(cfa4_export::receipt::SUFFIX))
+            .map(|e| (e.file_name(), std::fs::read(e.path()).unwrap()))
+            .collect();
         files.sort();
         let _ = std::fs::remove_dir_all(&dir);
         files

@@ -410,6 +410,10 @@ impl<A: EncAccel> H264Encoder<A> {
 }
 
 impl<A: EncAccel> VideoEncoder for H264Encoder<A> {
+    fn backend(&self) -> &'static str {
+        "vaapi"
+    }
+
     fn sample_entry(&self) -> SampleEntry {
         let (w, h) = (u16::try_from(self.cfg.width).unwrap_or(u16::MAX), u16::try_from(self.cfg.height).unwrap_or(u16::MAX));
         // the first byte of a NAL unit is its header; the record holds the units as they are

@@ -324,8 +324,81 @@ fn num(v: &Value) -> f64 {
 
 fn files_in(dir: &Path) -> Vec<String> {
     let mut v: Vec<String> = std::fs::read_dir(dir).unwrap().flatten().map(|e| e.file_name().to_string_lossy().to_string()).collect();
+    // the receipt next to each output (AC-28) has its own test
+    v.retain(|n| !n.ends_with(cfa4_export::receipt::SUFFIX));
     v.sort();
     v
+}
+
+/// AC-28 (CFA4-RENDER-INTEGRATION-PLAN-001 16.10): every export leaves a receipt next to the
+/// output, done or not; its hash is the output's, and two exports differ only in job and times.
+#[test]
+fn an_export_writes_a_receipt_done_or_failed() {
+    use cfa4_export::receipt::{self, Outcome};
+    let mut s = demo();
+    let dir = Scratch::new("receipt");
+    let wav = |s: &mut Session, path: &str| {
+        s.execute(
+            "file.exportMedia",
+            json!({"preset": "Waveform Audio 48 kHz 16-bit", "path": path, "range": "custom", "startSeconds": 0, "endSeconds": 0.1, "wait": true}),
+        )
+    };
+    let path = dir.path("a.wav");
+    wav(&mut s, &path).unwrap();
+    let first = receipt::read(Path::new(&receipt::path_for(&path))).unwrap();
+    assert_eq!(first.outcome, Outcome::Done);
+    assert_eq!(first.preset.as_deref(), Some("Waveform Audio 48 kHz 16-bit"));
+    assert_eq!(first.outputs.len(), 1);
+    assert_eq!(first.outputs[0].file, "a.wav");
+    assert_eq!(first.outputs[0].sha256, receipt::sha256_hex(&std::fs::read(&path).unwrap()));
+    assert!(!serde_json::to_string(&first).unwrap().contains(&dir.path("")), "no folder names: {first:?}");
+    wav(&mut s, &path).unwrap();
+    let mut second = receipt::read(Path::new(&receipt::path_for(&path))).unwrap();
+    assert_ne!(second.job, first.job);
+    second.job = first.job;
+    second.started.clone_from(&first.started);
+    second.finished.clone_from(&first.finished);
+    assert_eq!(second, first);
+
+    // a failure: a file is where the output's folder should be
+    std::fs::write(dir.path("blocker"), b"x").unwrap();
+    std::fs::create_dir(dir.path("ok")).unwrap();
+    let blocked = dir.path("blocker/b.wav");
+    assert!(wav(&mut s, &blocked).is_err());
+    // (the receipt cannot be written there either: a warning, not a crash)
+    assert!(!Path::new(&receipt::path_for(&blocked)).exists());
+    // a failure whose folder is writable leaves a `failed` receipt
+    // (a folder is where the first picture of the sequence goes)
+    let taken = dir.path("ok/f.png");
+    std::fs::create_dir(dir.path("ok/f000.png")).unwrap();
+    let r = s.execute("file.exportMedia", json!({"format": "png", "path": taken, "range": "custom", "startSeconds": 0, "endSeconds": 0.1, "wait": true}));
+    assert!(r.is_err(), "{r:?}");
+    let failed = receipt::read(Path::new(&receipt::path_for(&taken))).unwrap();
+    assert_eq!(failed.outcome, Outcome::Failed);
+    assert!(failed.outputs.is_empty());
+    assert!(failed.error.is_some_and(|e| !e.contains(&dir.path(""))));
+
+    // and a cancelled one says so
+    let long = dir.path("long.mov");
+    let id = s.execute("export.queue.add", json!({"preset": "Apple ProRes 422 HQ", "path": long, "range": "entire", "start": true})).unwrap()["added"][0]
+        .as_u64()
+        .unwrap();
+    s.execute("export.queue.cancel", json!({"id": id, "wait": true})).unwrap();
+    assert_eq!(receipt::read(Path::new(&receipt::path_for(&long))).unwrap().outcome, Outcome::Cancelled);
+
+    // an unwritable receipt does not fail the export
+    let c = dir.path("c.wav");
+    std::fs::create_dir(receipt::path_for(&c)).unwrap();
+    wav(&mut s, &c).unwrap();
+
+    // and it can be switched off
+    let off = dir.path("d.wav");
+    s.execute(
+        "file.exportMedia",
+        json!({"format": "wav", "path": off, "noReceipt": true, "range": "custom", "startSeconds": 0, "endSeconds": 0.1, "wait": true}),
+    )
+    .unwrap();
+    assert!(!Path::new(&receipt::path_for(&off)).exists());
 }
 
 /// CFA4-PROCODEC-002 WP0: `export.formats` lists every format with whether it can be exported here

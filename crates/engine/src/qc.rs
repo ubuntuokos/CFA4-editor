@@ -341,6 +341,7 @@ pub fn poll(s: &mut Session) {
                     it.qc.status = o.verdict.into();
                     it.qc.report = Some(o.report_path.clone());
                 }
+                crate::export_receipt::add_qc(&pj.media, &o.report_path);
                 if let Err(e) = update_index(s, pj.index.as_deref(), &pj.media, &o) {
                     s.error_toast("qc.run", format!("QC index: {e}"));
                 }
@@ -566,6 +567,7 @@ fn review_save(s: &mut Session, p: &Value) -> Result<Value> {
         profile_version: r.profile.version,
         finished_unix_ms: now_ms(),
     };
+    crate::export_receipt::add_qc(&media, &rpath);
     if let Err(e) = update_index(s, index_path(s).as_deref(), &media, &o) {
         s.error_toast(cmd, format!("QC index: {e}"));
     }

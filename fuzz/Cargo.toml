@@ -25,6 +25,7 @@ cfa4-av1 = { path = "../crates/av1" }
 cfa4-brush = { path = "../crates/brush" }
 cfa4-avi = { path = "../crates/avi" }
 cfa4-captions = { path = "../crates/captions" }
+cfa4-export = { path = "../crates/export" }
 cfa4-cfb = { path = "../crates/cfb" }
 cfa4-cinema-pkg = { path = "../crates/cinema-pkg" }
 cfa4-cineform = { path = "../crates/cineform" }
@@ -151,6 +152,13 @@ doc = false
 [[bin]]
 name = "isobmff"
 path = "fuzz_targets/isobmff.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "export_receipt"
+path = "fuzz_targets/export_receipt.rs"
 test = false
 doc = false
 bench = false

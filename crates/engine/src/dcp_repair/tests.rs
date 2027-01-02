@@ -123,7 +123,7 @@ fn reexport_keeps_the_old_package_and_writes_a_new_validated_one() {
     assert_eq!(plan["plan"], true);
     assert_eq!(plan["newPackage"], json!(dir.join("Pkg_r2").to_string_lossy()));
     assert!(!dir.join("Pkg_r2").exists() && !std::path::Path::new(plan["snapshot"].as_str().unwrap()).exists());
-    assert_eq!(std::fs::read_dir(&dir).unwrap().count(), 1, "the plan wrote nothing");
+    assert_eq!(entries_but_receipts(&dir).len(), 1, "the plan wrote nothing");
     params["dest"] = plan["snapshot"].clone();
     let r = out(s.execute("dcp.repair.reexport", params.clone()).unwrap());
     assert_eq!(r["snapshot"], plan["snapshot"]);
@@ -161,6 +161,11 @@ fn reexport_keeps_the_old_package_and_writes_a_new_validated_one() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
+/// What is in `dir`, without the export receipts written next to each output (AC-28).
+fn entries_but_receipts(dir: &std::path::Path) -> Vec<std::fs::DirEntry> {
+    std::fs::read_dir(dir).unwrap().flatten().filter(|e| !e.file_name().to_string_lossy().ends_with(cfa4_export::receipt::SUFFIX)).collect()
+}
+
 #[test]
 fn reexport_without_a_project_or_package_says_why_and_writes_nothing() {
     let dir = scratch("reexport-refuse");
@@ -172,7 +177,7 @@ fn reexport_without_a_project_or_package_says_why_and_writes_nothing() {
     let e = s.execute("dcp.repair.reexport", json!({"root": dir.join("nope").to_string_lossy()})).unwrap_err().to_string();
     assert!(e.contains("not a folder"), "{e}");
     assert!(s.execute("dcp.repair.reexport", json!({})).is_err());
-    let entries: Vec<_> = std::fs::read_dir(&dir).unwrap().flatten().collect();
+    let entries = entries_but_receipts(&dir);
     assert_eq!(entries.len(), 1, "only the original package: {entries:?}");
     let _ = std::fs::remove_dir_all(&dir);
 }

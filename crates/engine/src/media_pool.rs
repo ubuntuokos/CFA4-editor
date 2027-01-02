@@ -543,6 +543,12 @@ impl PoolProvider {
         self
     }
 
+    /// The items asked for since [`PoolProvider::recording`] (empty when not recording).
+    pub(crate) fn items_used(&self) -> Vec<ItemId> {
+        let Some(used) = &self.used else { return Vec::new() };
+        used.lock().unwrap_or_else(|e| e.into_inner()).iter().copied().collect()
+    }
+
     /// The offline items among those asked for since [`PoolProvider::recording`], once each, in
     /// item order (subclips count as their media). Empty when not recording.
     pub fn offline_used(&self) -> Vec<OfflineMedia> {

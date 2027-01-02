@@ -346,6 +346,9 @@ pub fn settings_from_params(s: &Session, p: &Value, cmd: &str) -> Result<(Option
     if let Some(v) = bool_p(p, "burnCaptions") {
         settings.burn_captions = v;
     }
+    if let Some(v) = bool_p(p, "noReceipt") {
+        settings.no_receipt = v;
+    }
     if let Some(v) = bool_p(p, "dither") {
         settings.dither = v;
     }
@@ -816,7 +819,7 @@ fn write_sidecar(s: &Session, project: &Project, seq: ItemId, settings: &ExportS
 }
 
 /// Run an export of `seq` in `project` as a background job (or now, with `wait`); returns the job id.
-pub fn spawn_export(s: &mut Session, project: Arc<Project>, seq: ItemId, mut settings: ExportSettings, label: String, wait: bool) -> Result<u64> {
+pub fn spawn_export(s: &mut Session, project: Arc<Project>, seq: ItemId, mut settings: ExportSettings, preset: &str, label: String, wait: bool) -> Result<u64> {
     let format = settings.format;
     if !cfa4_export::available(format) {
         return Err(EngineError::Other(format!("{} export is not available (no encoder registered)", format.label())));
@@ -828,12 +831,13 @@ pub fn spawn_export(s: &mut Session, project: Arc<Project>, seq: ItemId, mut set
     if let Some(dir) = Path::new(&settings.path).parent().filter(|d| !d.as_os_str().is_empty() && !s.services.export_in_memory()) {
         let _ = std::fs::create_dir_all(dir);
     }
-    write_sidecar(s, &project, seq, &settings)?;
+    let sidecar = write_sidecar(s, &project, seq, &settings)?;
     let id = s.jobs.iter().map(|j| j.id).max().unwrap_or(0) + 1;
     let job = crate::Job { id, label, progress: Default::default(), result: Default::default() };
     // Export always renders full-resolution media, whatever the proxy toggle says.
     let provider = s.media.full_res_provider(project.clone(), s.services.clone()).recording();
     let (prog, res) = (job.progress.clone(), job.result.clone());
+    let receipt = crate::export_receipt::Pending::new(s, &project, seq, &settings, preset, id, sidecar);
     let offline = s.export_offline.entry(id).or_default().clone();
     if cfa4_export::stepped(format) {
         s.export_pausable.insert(id);
@@ -850,12 +854,15 @@ pub fn spawn_export(s: &mut Session, project: Arc<Project>, seq: ItemId, mut set
     let post = crate::post_export::command_for(s).map(|c| (c, s.project.item(seq).map(|i| i.name.clone()).unwrap_or_default(), settings.path.clone()));
     let run = move || {
         let r = cfa4_export::export(&project, seq, &settings, &provider, &prog).map_err(|e| e.to_string());
+        *offline.lock().unwrap_or_else(|x| x.into_inner()) = provider.offline_used();
+        if let Some(receipt) = receipt {
+            receipt.finish(&project, &provider, &settings, &prog, &r);
+        }
         if r.is_ok()
             && let Some((c, name, out)) = &post
         {
             crate::post_export::run_logged(c, out, name);
         }
-        *offline.lock().unwrap_or_else(|x| x.into_inner()) = provider.offline_used();
         if let Err(e) = &r {
             *prog.error.lock().unwrap_or_else(|x| x.into_inner()) = Some(e.clone());
             prog.finished.store(true, Ordering::Relaxed);
@@ -908,7 +915,8 @@ pub fn export_media(s: &mut Session, p: &Value) -> Result<Value> {
     settings.path = output_path(s, p, seq, &settings, None);
     let wait = bool_p(p, "wait").unwrap_or(false);
     let path = settings.path.clone();
-    let id = spawn_export(s, project, seq, settings, format!("Export {}", file_name(&path)), wait)?;
+    let preset_name = preset.as_ref().map_or("", |p| p.name.as_str());
+    let id = spawn_export(s, project, seq, settings, preset_name, format!("Export {}", file_name(&path)), wait)?;
     let mut out = json!({"job": id, "path": path, "warnings": warnings});
     if let Some(pr) = preset {
         out["preset"] = json!(pr.name);
@@ -1250,7 +1258,7 @@ fn advance_queue(s: &mut Session, wait: bool) {
         let label = format!("Queue: {} → {}", it.sequence_name, file_name(&it.settings.path));
         let spawned = match it.dcpomatic.clone() {
             Some(o) => crate::dcpomatic_export::spawn(s, it.project.clone(), it.sequence, it.settings.clone(), o, label, wait),
-            None => spawn_export(s, it.project.clone(), it.sequence, it.settings.clone(), label, wait),
+            None => spawn_export(s, it.project.clone(), it.sequence, it.settings.clone(), &it.preset, label, wait),
         };
         match spawned {
             Ok(job) => {
@@ -1617,8 +1625,8 @@ fn quick(s: &mut Session, p: &Value) -> Result<Value> {
     settings.path = output_path(s, &q, seq, &settings, None);
     let wait = bool_p(p, "wait").unwrap_or(false);
     let path = settings.path.clone();
-    let id = spawn_export(s, project, seq, settings, format!("Quick Export {}", file_name(&path)), wait)?;
     let used = preset.map(|x| x.name).unwrap_or(name);
+    let id = spawn_export(s, project, seq, settings, &used, format!("Quick Export {}", file_name(&path)), wait)?;
     s.export_queue.quick_preset = Some(used.clone());
     Ok(json!({"job": id, "path": path, "preset": used, "warnings": warnings}))
 }

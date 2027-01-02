@@ -260,6 +260,10 @@ struct Pending {
 }
 
 impl VideoEncoder for VvcExport {
+    fn backend(&self) -> &'static str {
+        "ffmpeg-libvvenc"
+    }
+
     fn sample_entry(&self) -> SampleEntry {
         let mut e = SampleEntry::vvc(self.vvcc.clone(), self.w as u16, self.h as u16);
         self.signal.apply_to(&mut e, false);
