@@ -950,6 +950,27 @@ mod tests {
         assert_eq!((ro("command_list"), ro("command_run")), (Some(json!(true)), Some(json!(false))));
     }
 
+    /// CFA4-AGENTIC-INTELLIGENCE-001 6.4 and 10.1/6: an agent reaches neither the stored plans nor
+    /// the audit log, neither as a tool nor as a command. Whoever adds such a read has to limit it to
+    /// the open project first, and then change this test.
+    #[tokio::test(flavor = "multi_thread")]
+    async fn an_agent_has_no_plan_or_audit_read() {
+        let mut c = Client::start(demo());
+        c.init().await;
+        let tools = c.ask(json!({"jsonrpc":"2.0","id":1,"method":"tools/list"})).await["result"]["tools"].as_array().cloned().unwrap();
+        let names: Vec<&str> = tools.iter().filter_map(|t| t["name"].as_str()).collect();
+        assert!(names.contains(&"command_run"), "{names:?}");
+        let tool_reads: Vec<&&str> = names.iter().filter(|n| n.starts_with("audit") || matches!(**n, "plan_list" | "plan_get")).collect();
+        assert!(tool_reads.is_empty(), "{tool_reads:?}");
+        let commands: Vec<&str> =
+            cfa4_engine::command_specs().iter().map(|s| s.id).filter(|id| id.starts_with("audit.") || matches!(*id, "plan.list" | "plan.get")).collect();
+        assert!(commands.is_empty(), "{commands:?}");
+        for (id, command) in [(2, "plan.list"), (3, "plan.get"), (4, "audit.list")] {
+            let r = c.call(id, "command_run", json!({"id": command})).await;
+            assert_eq!(r["result"]["isError"], true, "{command}: {r}");
+        }
+    }
+
     /// Strict arguments, malformed JSON, batch, doc_inspect and render_preview over the raw line
     /// protocol.
     #[tokio::test(flavor = "multi_thread")]
