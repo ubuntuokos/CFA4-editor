@@ -299,6 +299,7 @@ impl MiStore {
 mod catalog;
 mod changes;
 mod embedding;
+mod map;
 pub use changes::Reconciled;
 pub use embedding::{EmbeddingHit, EmbeddingModel, Metric, Modality, Storage};
 

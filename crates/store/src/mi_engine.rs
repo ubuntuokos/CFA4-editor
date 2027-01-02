@@ -21,7 +21,7 @@ use std::sync::Arc;
 use std::sync::atomic::AtomicBool;
 
 use cfa4_mi::stages::FsSource;
-use cfa4_mi::{AssetStatus, IndexPriority, IndexState, MediaIndex, MiError, SearchHit, TextQuery};
+use cfa4_mi::{AssetStatus, IndexPriority, IndexState, MapAssets, MediaIndex, MiError, SearchHit, TextQuery, check_map_paths};
 use cfa4_tasks::index::IndexJob;
 
 use crate::mi_indexer::Indexer;
@@ -46,6 +46,7 @@ enum Request {
     Status(Option<String>, Reply<Vec<AssetStatus>>),
     Search(TextQuery, Reply<Vec<SearchHit>>),
     Register(String, bool, Reply<AssetStatus>),
+    Segments(Vec<String>, Reply<MapAssets>),
 }
 
 pub struct StoreIndex {
@@ -116,6 +117,11 @@ impl MediaIndex for StoreIndex {
         query.words()?; // the same checks as the in-memory index
         self.call(|r| Request::Search(query.clone(), r))
     }
+
+    fn segments(&self, paths: &[String]) -> Result<MapAssets, MiError> {
+        check_map_paths(paths)?;
+        self.call(|r| Request::Segments(paths.to_vec(), r))
+    }
 }
 
 fn check_path(path: &str) -> Result<(), MiError> {
@@ -174,6 +180,9 @@ fn run(config: StoreConfig, rx: Receiver<Request>, jobs: SyncSender<IndexJob>, r
             }
             Request::Register(path, on_demand, reply) => {
                 let _ = reply.send(rt.block_on(register(&store, &jobs, &path, on_demand)));
+            }
+            Request::Segments(paths, reply) => {
+                let _ = reply.send(rt.block_on(store.mi().map_assets(&paths)));
             }
         }
     }

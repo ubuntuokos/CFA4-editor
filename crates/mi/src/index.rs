@@ -11,6 +11,7 @@ use std::sync::{Mutex, PoisonError};
 
 use serde::{Deserialize, Serialize};
 
+use crate::map::{MAX_MAP_PATHS, MAX_MAP_SEGMENTS, MapAsset, MapAssets, MapSegment, SegmentKind, cut_text};
 use crate::{IndexState, MiError, Provenance, TimeAnchor};
 
 /// A path longer than this is refused.
@@ -94,6 +95,17 @@ pub trait MediaIndex: Send + Sync {
     fn status(&self, path: Option<&str>) -> Result<Vec<AssetStatus>, MiError>;
     /// Segments whose text contains every word of the query, in path and time order.
     fn search(&self, query: &TextQuery) -> Result<Vec<SearchHit>, MiError>;
+    /// The segments of the active generation of each of `paths` (at most [`MAX_MAP_PATHS`]), for
+    /// the map command.
+    fn segments(&self, paths: &[String]) -> Result<MapAssets, MiError>;
+}
+
+/// The checks of a [`MediaIndex::segments`] request.
+pub fn check_map_paths(paths: &[String]) -> Result<(), MiError> {
+    if paths.len() > MAX_MAP_PATHS {
+        return Err(MiError::InvalidRequest(format!("at most {MAX_MAP_PATHS} paths are asked for at once")));
+    }
+    paths.iter().try_for_each(|p| check_path(p))
 }
 
 fn check_path(path: &str) -> Result<(), MiError> {
@@ -124,6 +136,8 @@ struct MemoryAsset {
     id: String,
     state: IndexState,
     lines: Vec<(TimeAnchor, String, Provenance)>,
+    segments: Vec<(SegmentKind, TimeAnchor, Provenance)>,
+    missing: bool,
 }
 
 /// An index in memory for tests and for hosts without a database. Its "indexing" is a state
@@ -136,6 +150,30 @@ pub struct MemoryIndex {
 impl MemoryIndex {
     pub fn new() -> Self {
         Self::default()
+    }
+
+    /// Add a segment without text (what the shot or scene stage does) to a requested file.
+    pub fn add_segment(&self, path: &str, kind: SegmentKind, anchor: TimeAnchor, provenance: Provenance) -> Result<(), MiError> {
+        check_path(path)?;
+        let mut assets = self.assets.lock().unwrap_or_else(PoisonError::into_inner);
+        let asset = assets.get_mut(path).ok_or_else(|| MiError::InvalidRequest("the file was not requested for indexing".into()))?;
+        asset.segments.push((kind, anchor, provenance));
+        asset.state = IndexState::Indexed;
+        Ok(())
+    }
+
+    /// Say that the last re-scan did not find the file.
+    pub fn set_missing(&self, path: &str, missing: bool) -> Result<(), MiError> {
+        check_path(path)?;
+        let mut assets = self.assets.lock().unwrap_or_else(PoisonError::into_inner);
+        let asset = assets.get_mut(path).ok_or_else(|| MiError::InvalidRequest("the file was not requested for indexing".into()))?;
+        asset.missing = missing;
+        Ok(())
+    }
+
+    /// Forget a file (what a content change does to the old asset: it loses its path).
+    pub fn forget(&self, path: &str) {
+        self.assets.lock().unwrap_or_else(PoisonError::into_inner).remove(path);
     }
 
     /// Add a transcript line to a registered file and mark it indexed (what the transcript stage
@@ -162,7 +200,13 @@ impl MediaIndex for MemoryIndex {
         check_path(path)?;
         let mut assets = self.assets.lock().unwrap_or_else(PoisonError::into_inner);
         let next = assets.len();
-        let asset = assets.entry(path.to_owned()).or_insert_with(|| MemoryAsset { id: format!("mem-{next}"), state: IndexState::Pending, lines: Vec::new() });
+        let asset = assets.entry(path.to_owned()).or_insert_with(|| MemoryAsset {
+            id: format!("mem-{next}"),
+            state: IndexState::Pending,
+            lines: Vec::new(),
+            segments: Vec::new(),
+            missing: false,
+        });
         Ok(status_of(path, asset))
     }
 
@@ -195,6 +239,45 @@ impl MediaIndex for MemoryIndex {
         hits.sort_by_key(|h| (h.path.clone(), h.anchor.start().0));
         hits.truncate(query.limit);
         Ok(hits)
+    }
+
+    fn segments(&self, paths: &[String]) -> Result<MapAssets, MiError> {
+        check_map_paths(paths)?;
+        let assets = self.assets.lock().unwrap_or_else(PoisonError::into_inner);
+        let wanted: std::collections::BTreeSet<&String> = paths.iter().collect();
+        let mut out = MapAssets::default();
+        let mut room = MAX_MAP_SEGMENTS;
+        for path in wanted {
+            let Some(asset) = assets.get(path) else { continue };
+            let lines = asset
+                .lines
+                .iter()
+                .enumerate()
+                .map(|(i, (anchor, text, provenance))| (format!("{}-line-{i}", asset.id), SegmentKind::Speech, *anchor, *provenance, Some(cut_text(text))));
+            let others =
+                asset.segments.iter().enumerate().map(|(i, (kind, anchor, provenance))| (format!("{}-seg-{i}", asset.id), *kind, *anchor, *provenance, None));
+            let mut segments: Vec<MapSegment> = lines
+                .chain(others)
+                .map(|(id, kind, anchor, provenance, text)| MapSegment {
+                    id,
+                    kind,
+                    anchor,
+                    provenance,
+                    text,
+                    lang: None,
+                    speaker_name: None,
+                    evidence: Vec::new(),
+                })
+                .collect();
+            segments.sort_by(|a, b| (a.anchor.start().0, a.anchor.end().0, &a.id).cmp(&(b.anchor.start().0, b.anchor.end().0, &b.id)));
+            if segments.len() > room {
+                segments.truncate(room);
+                out.truncated = true;
+            }
+            room -= segments.len();
+            out.assets.push(MapAsset { asset_id: asset.id.clone(), path: path.clone(), state: asset.state, missing: asset.missing, segments });
+        }
+        Ok(out)
     }
 }
 

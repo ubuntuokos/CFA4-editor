@@ -119,6 +119,7 @@ pub mod marker_exports;
 pub mod masks;
 pub mod media_browser;
 pub mod media_index;
+mod media_map;
 pub mod media_pool;
 pub mod media_route;
 pub mod media_watch;
