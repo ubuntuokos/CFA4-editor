@@ -82,7 +82,9 @@ The live studio (crates/obs, apps/cfa4-studio-host) runs libobs, the core of OBS
 the GNU General Public License, version 2 or later (some files ISC, MIT, BSD or LGPL-2.1-or-later).
 CFA4 builds the unmodified 33.0.1 release (scripts/dev/build-libobs-33.0.1.sh; the only change is
 build glue: scripts/dev/libobs-modules.cmake replaces plugins/CMakeLists.txt to build just the capture
-modules linux-v4l2, linux-pipewire and linux-pulseaudio, all GPL-2.0-or-later, libv4l2 LGPL); packages that ship
+modules linux-v4l2, linux-pipewire and linux-pulseaudio and the filter module obs-filters, all
+GPL-2.0-or-later, libv4l2 LGPL; obs-filters includes RNNoise from the release's own copy, BSD-3-Clause,
+Copyright (c) 2017 Mozilla and the Xiph.Org Foundation and contributors, see the file headers); packages that ship
 it include its COPYING, BUILDINFO (source URL and SHA-256) and SHA256SUMS in share/doc/libobs. The
 C declarations in crates/obs/src/libobs/ffi.rs are transcribed from its headers. CFA4 is not made,
 sponsored or endorsed by the OBS Project and uses none of its trademarks or logos.

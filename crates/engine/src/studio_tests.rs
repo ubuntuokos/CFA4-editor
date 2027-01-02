@@ -116,8 +116,14 @@ fn audio_sources_are_edited_and_listed_apart_from_the_layers() {
     assert_eq!(
         program_audio(&s.project.studio),
         vec![
-            ProgramAudio { source: mic, direction: AudioDirection::Input, device: "alsa_input.usb-Mic.analog-stereo".into(), mix: Default::default() },
-            ProgramAudio { source: desk, direction: AudioDirection::Output, device: String::new(), mix: Default::default() },
+            ProgramAudio {
+                source: mic,
+                direction: AudioDirection::Input,
+                device: "alsa_input.usb-Mic.analog-stereo".into(),
+                mix: Default::default(),
+                filters: Vec::new()
+            },
+            ProgramAudio { source: desk, direction: AudioDirection::Output, device: String::new(), mix: Default::default(), filters: Vec::new() },
         ]
     );
     // the device changes (undoable); a hidden source is off; the type cannot change
@@ -125,7 +131,7 @@ fn audio_sources_are_edited_and_listed_apart_from_the_layers() {
     ok(&mut s, "live.studio.source.set", json!({"id": desk, "visible": false}));
     assert_eq!(
         program_audio(&s.project.studio),
-        vec![ProgramAudio { source: mic, direction: AudioDirection::Input, device: String::new(), mix: Default::default() }]
+        vec![ProgramAudio { source: mic, direction: AudioDirection::Input, device: String::new(), mix: Default::default(), filters: Vec::new() }]
     );
     for p in [
         json!({"id": mic, "device": 5}),
@@ -427,4 +433,39 @@ a=ts-refclk:ptp=IEEE1588-2008:00-00-00-FF-FE-00-00-01:127\r\na=mediaclk:direct=0
     ok(&mut s, "live.studio.source.set", json!({"id": id, "linkOffsetUs": 500}));
     s.undo().expect("undo");
     assert!(matches!(&s.project.studio.scenes[0].sources[0].kind, SourceKind::St2110 { link_offset_us: 0, .. }));
+}
+
+#[test]
+fn a_sound_source_has_a_filter_chain_that_is_checked_and_undone() {
+    use super::program_audio;
+    let mut s = Session::default();
+    s.execute("live.studio.scene.add", json!({})).expect("scene");
+    let mic = s.execute("live.studio.source.add", json!({"type": "audioInput", "filterPreset": "voice"})).expect("mic")["source"].clone();
+    let id = mic["id"].as_u64().expect("id");
+    let types: Vec<&str> = mic["filters"].as_array().expect("filters").iter().filter_map(|f| f["type"].as_str()).collect();
+    assert_eq!(types, ["noiseSuppression", "noiseGate", "compressor", "limiter"]);
+
+    let chain = json!([{"type": "gain", "params": {"gainDb": -6}}, {"type": "equalizer", "enabled": false}]);
+    let out = s.execute("live.studio.source.set", json!({"id": id, "filters": chain})).expect("set")["source"].clone();
+    assert_eq!(out["filters"], json!([{"type": "gain", "enabled": true, "params": {"gainDb": -6.0}}, {"type": "equalizer", "enabled": false}]));
+    let audio = program_audio(&s.project.studio);
+    assert_eq!(audio[0].filters.len(), 2);
+
+    for bad in [
+        json!([{"type": "reverb"}]),
+        json!([{"type": "gain", "params": {"gainDb": 31}}]),
+        json!([{"type": "gain", "params": {"ratio": 2}}]),
+        json!([{"type": "gain", "wet": 1}]),
+        json!("gain"),
+        json!(vec![json!({"type": "gain"}); 9]),
+    ] {
+        assert!(s.execute("live.studio.source.set", json!({"id": id, "filters": bad})).is_err(), "{bad}");
+    }
+    assert!(s.execute("live.studio.source.set", json!({"id": id, "filters": [], "filterPreset": "voice"})).is_err());
+    let colour = s.execute("live.studio.source.add", json!({"type": "color"})).expect("colour")["source"]["id"].as_u64().expect("id");
+    assert!(s.execute("live.studio.source.set", json!({"id": colour, "filters": []})).is_err(), "a picture has no sound");
+
+    s.execute("edit.undo", json!({})).expect("undo the colour");
+    s.execute("edit.undo", json!({})).expect("undo the chain");
+    assert_eq!(program_audio(&s.project.studio)[0].filters.len(), 4);
 }

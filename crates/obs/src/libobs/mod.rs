@@ -113,6 +113,8 @@ struct AudioEntry {
     state: SourceState,
     message: String,
     last_level: Instant,
+    /// Why part of the filter chain is not applied; empty: all of it is.
+    filter_error: String,
 }
 
 /// A camera layer of the shown scene and how it is doing.
@@ -422,6 +424,16 @@ impl StudioBackend for LibObsBackend {
         for mut entry in old {
             if let Some(spec) = audio.iter().find(|a| a.same_capture(&entry.spec)) {
                 // the same capture keeps running; a changed mixer strip is applied in place
+                if spec.filters != entry.spec.filters {
+                    if let Some(c) = &mut entry.capture {
+                        entry.filter_error = self.api.set_audio_filters(c, &spec.filters).err().map(|e| e.to_string()).unwrap_or_default();
+                        if entry.state == SourceState::Ok {
+                            entry.message.clone_from(&entry.filter_error);
+                            events.push(SourceEvent::Status { id: spec.id, state: entry.state, message: entry.message.clone() });
+                        }
+                    }
+                    entry.spec.filters.clone_from(&spec.filters);
+                }
                 if spec.mix != entry.spec.mix {
                     if let Some(c) = &entry.capture {
                         self.api.set_audio_mix(c, spec.mix);
@@ -451,8 +463,16 @@ impl StudioBackend for LibObsBackend {
                     }
                 },
             };
+            let mut capture = capture;
+            let filter_error = match &mut capture {
+                Some(c) => self.api.set_audio_filters(c, &spec.filters).err().map(|e| e.to_string()).unwrap_or_default(),
+                None => String::new(),
+            };
+            if state == SourceState::Ok {
+                message.clone_from(&filter_error);
+            }
             events.push(SourceEvent::Status { id: spec.id, state, message: message.clone() });
-            self.audio.push(AudioEntry { spec: spec.clone(), capture, state, message, last_level: Instant::now() });
+            self.audio.push(AudioEntry { spec: spec.clone(), capture, state, message, last_level: Instant::now(), filter_error });
         }
         events
     }
@@ -503,10 +523,12 @@ impl StudioBackend for LibObsBackend {
             }
             let specs: Vec<AudioRef> = self.audio.iter().filter(|e| e.capture.is_some()).map(|e| e.spec.clone()).collect();
             for spec in specs {
-                let (state, message) = self.audio_presence(&spec);
-                if let Some(e) = self.audio.iter_mut().find(|e| e.spec.same_capture(&spec))
-                    && (e.state, &e.message) != (state, &message)
-                {
+                let (state, mut message) = self.audio_presence(&spec);
+                let Some(e) = self.audio.iter_mut().find(|e| e.spec.same_capture(&spec)) else { continue };
+                if state == SourceState::Ok {
+                    message.clone_from(&e.filter_error);
+                }
+                if (e.state, &e.message) != (state, &message) {
                     (e.state, e.message) = (state, message.clone());
                     events.push(SourceEvent::Status { id: spec.id, state, message });
                 }

@@ -14,7 +14,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 STAGE = HERE / "stage-libobs.sh"
-MODULES = ("linux-pipewire", "linux-pulseaudio", "linux-v4l2")
+MODULES = ("linux-pipewire", "linux-pulseaudio", "linux-v4l2", "obs-filters")
 
 
 @unittest.skipUnless(shutil.which("cc") and shutil.which("readelf") and shutil.which("dpkg-query"), "needs cc, readelf and dpkg-query")

@@ -307,6 +307,12 @@ pub type FnDataSetString = unsafe extern "C" fn(data: *mut obs_data_t, name: *co
 pub type FnDataSetInt = unsafe extern "C" fn(data: *mut obs_data_t, name: *const c_char, val: i64);
 /// `obs_source_update` (obs-source.h): applies new settings to a running source.
 pub type FnSourceUpdate = unsafe extern "C" fn(source: *mut obs_source_t, settings: *mut obs_data_t);
+/// `obs_source_filter_add` / `obs_source_filter_remove` (obs.h).
+pub type FnSourceFilter = unsafe extern "C" fn(source: *mut obs_source_t, filter: *mut obs_source_t);
+/// `obs_get_source_output_flags`: 0 for a type that is not registered.
+pub type FnGetSourceOutputFlags = unsafe extern "C" fn(id: *const c_char) -> u32;
+/// `obs_data_set_double`.
+pub type FnDataSetDouble = unsafe extern "C" fn(data: *mut obs_data_t, name: *const c_char, val: f64);
 pub type FnDataSetBool = unsafe extern "C" fn(data: *mut obs_data_t, name: *const c_char, val: bool);
 pub type FnDataGetString = unsafe extern "C" fn(data: *mut obs_data_t, name: *const c_char) -> *const c_char;
 /// `obs_source_get_settings` (a reference we release) and `obs_source_get_width`.

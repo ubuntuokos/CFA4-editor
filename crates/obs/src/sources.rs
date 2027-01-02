@@ -39,6 +39,122 @@ pub struct AudioRef {
     /// The mixer strip (S3); a change of it never restarts the capture.
     #[serde(default, skip_serializing_if = "AudioMix::is_default")]
     pub mix: AudioMix,
+    /// The filter chain, in the order it is applied (S3).
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub filters: Vec<AudioFilter>,
+}
+
+/// Most filters one sound source can carry (the project's limit).
+pub const MAX_FILTERS: usize = 8;
+
+/// The sound filters (`obs-filters`, S3).
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub enum FilterKind {
+    NoiseSuppression,
+    NoiseGate,
+    Compressor,
+    Limiter,
+    Expander,
+    Gain,
+    Equalizer,
+}
+
+/// One number of a filter: the project's name, the libobs settings key, whether libobs reads it as
+/// a whole number, the default and the limits.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct FilterKey {
+    pub name: &'static str,
+    pub key: &'static core::ffi::CStr,
+    pub int: bool,
+    pub default: f64,
+    pub min: f64,
+    pub max: f64,
+}
+
+const fn float(name: &'static str, key: &'static core::ffi::CStr, default: f64, min: f64, max: f64) -> FilterKey {
+    FilterKey { name, key, int: false, default, min, max }
+}
+
+const fn whole(name: &'static str, key: &'static core::ffi::CStr, default: f64, min: f64, max: f64) -> FilterKey {
+    FilterKey { name, key, int: true, default, min, max }
+}
+
+impl FilterKind {
+    /// The libobs source type id (the newest version of the noise suppression filter).
+    pub fn obs_id(self) -> &'static core::ffi::CStr {
+        match self {
+            Self::NoiseSuppression => c"noise_suppress_filter_v2",
+            Self::NoiseGate => c"noise_gate_filter",
+            Self::Compressor => c"compressor_filter",
+            Self::Limiter => c"limiter_filter",
+            Self::Expander => c"expander_filter",
+            Self::Gain => c"gain_filter",
+            Self::Equalizer => c"basic_eq_filter",
+        }
+    }
+
+    pub fn keys(self) -> &'static [FilterKey] {
+        match self {
+            Self::NoiseSuppression => const { &[] },
+            Self::NoiseGate => {
+                const {
+                    &[
+                        float("openDb", c"open_threshold", -26.0, -96.0, 0.0),
+                        float("closeDb", c"close_threshold", -32.0, -96.0, 0.0),
+                        whole("attackMs", c"attack_time", 25.0, 0.0, 10_000.0),
+                        whole("holdMs", c"hold_time", 200.0, 0.0, 10_000.0),
+                        whole("releaseMs", c"release_time", 150.0, 0.0, 10_000.0),
+                    ]
+                }
+            }
+            Self::Compressor => {
+                const {
+                    &[
+                        float("ratio", c"ratio", 10.0, 1.0, 32.0),
+                        float("thresholdDb", c"threshold", -18.0, -60.0, 0.0),
+                        whole("attackMs", c"attack_time", 6.0, 1.0, 500.0),
+                        whole("releaseMs", c"release_time", 60.0, 1.0, 1000.0),
+                        float("outputGainDb", c"output_gain", 0.0, -32.0, 32.0),
+                    ]
+                }
+            }
+            Self::Limiter => const { &[float("thresholdDb", c"threshold", -6.0, -60.0, 0.0), whole("releaseMs", c"release_time", 60.0, 1.0, 1000.0)] },
+            Self::Expander => {
+                const {
+                    &[
+                        float("ratio", c"ratio", 2.0, 1.0, 20.0),
+                        float("thresholdDb", c"threshold", -40.0, -60.0, 0.0),
+                        whole("attackMs", c"attack_time", 10.0, 1.0, 100.0),
+                        whole("releaseMs", c"release_time", 50.0, 1.0, 1000.0),
+                        float("outputGainDb", c"output_gain", 0.0, -32.0, 32.0),
+                    ]
+                }
+            }
+            Self::Gain => const { &[float("gainDb", c"db", 0.0, -30.0, 30.0)] },
+            Self::Equalizer => {
+                const { &[float("lowDb", c"low", 0.0, -20.0, 20.0), float("midDb", c"mid", 0.0, -20.0, 20.0), float("highDb", c"high", 0.0, -20.0, 20.0)] }
+            }
+        }
+    }
+}
+
+/// One filter of the chain, as the host applies it.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct AudioFilter {
+    pub kind: FilterKind,
+    /// Numbers by the project's names; a missing one is the default.
+    #[serde(default)]
+    pub params: Vec<(String, f64)>,
+}
+
+impl AudioFilter {
+    /// The number of `key`, inside its limits (the host reads it from another process).
+    pub fn value(&self, key: &FilterKey) -> f64 {
+        let given = self.params.iter().find(|(n, _)| n == key.name).map(|(_, v)| *v);
+        given.filter(|v| v.is_finite()).map_or(key.default, |v| v.clamp(key.min, key.max))
+    }
 }
 
 /// Volume, mute and sync offset of a sound source (S3).
@@ -96,8 +212,11 @@ impl AudioRef {
         self.id == other.id && self.kind == other.kind && self.device == other.device
     }
 
-    /// Checks the entry: a device id of a sane size and without NUL (it becomes a C string).
+    /// Checks the entry: a sane number of filters, a device id of a sane size and without NUL (it becomes a C string).
     pub fn check(&self) -> Result<()> {
+        if self.filters.len() > MAX_FILTERS {
+            return Err(StudioError::Invalid(format!("sound source {}: too many filters", self.id)));
+        }
         if self.device.len() > MAX_DEVICE_BYTES || self.device.contains('\0') {
             return Err(StudioError::Invalid(format!("sound source {}: the device id is too long or not an id", self.id)));
         }
@@ -313,7 +432,7 @@ mod tests {
 
     #[test]
     fn audio_refs_are_checked() {
-        let ok = AudioRef { id: 1, kind: AudioKind::Input, device: "alsa_input.x".into(), mix: Default::default() };
+        let ok = AudioRef { id: 1, kind: AudioKind::Input, device: "alsa_input.x".into(), mix: Default::default(), filters: Vec::new() };
         assert!(ok.check().is_ok());
         assert!(AudioRef { device: String::new(), ..ok.clone() }.check().is_ok(), "the default device");
         assert!(AudioRef { device: "a\0b".into(), ..ok.clone() }.check().is_err());
@@ -322,11 +441,11 @@ mod tests {
 
     #[test]
     fn the_wire_forms_are_stable() {
-        let a = AudioRef { id: 7, kind: AudioKind::Output, device: String::new(), mix: Default::default() };
+        let a = AudioRef { id: 7, kind: AudioKind::Output, device: String::new(), mix: Default::default(), filters: Vec::new() };
         assert_eq!(serde_json::to_string(&a).expect("json"), r#"{"id":7,"kind":"output","device":""}"#);
         assert_eq!(
             serde_json::from_str::<AudioRef>(r#"{"id":7,"kind":"input"}"#).ok(),
-            Some(AudioRef { id: 7, kind: AudioKind::Input, device: String::new(), mix: Default::default() })
+            Some(AudioRef { id: 7, kind: AudioKind::Input, device: String::new(), mix: Default::default(), filters: Vec::new() })
         );
         assert_eq!(serde_json::to_string(&SourceState::Lost).expect("json"), r#""lost""#);
         assert!(DeviceKind::parse("audioInput").is_ok() && DeviceKind::parse("camera").is_ok() && DeviceKind::parse("screen").is_err());
@@ -407,7 +526,7 @@ mod tests {
     /// strip is clamped, and a changed strip is still the same capture.
     #[test]
     fn the_mixer_strip_is_clamped_and_does_not_change_the_capture() {
-        let a = AudioRef { id: 1, kind: AudioKind::Input, device: String::new(), mix: AudioMix::default() };
+        let a = AudioRef { id: 1, kind: AudioKind::Input, device: String::new(), mix: AudioMix::default(), filters: Vec::new() };
         assert_eq!(serde_json::to_string(&a).expect("json"), r#"{"id":1,"kind":"input","device":""}"#);
         let b = AudioRef { mix: AudioMix { volume_db: -6.0, muted: true, sync_offset_ms: 40 }, ..a.clone() };
         let line = serde_json::to_string(&b).expect("json");

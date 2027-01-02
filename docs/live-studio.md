@@ -56,6 +56,28 @@ plays a flash-and-beep clip and feeds it the screen source's brightness and the 
 source's level; S3's sync offset starts from that number
 ([`development/deferred-physical-tests.md`](development/deferred-physical-tests.md)).
 
+## Sound filters (S3, engine and host)
+
+A sound source has a filter chain (`live.studio.source.set` with `filters`, or `filterPreset:
+"voice"`: noise suppression, noise gate, compressor, limiter). The filters run in libobs's
+`obs-filters` module, in this order, before the meter and the fader:
+
+| `type` | `params` (default, limits) |
+|---|---|
+| `noiseSuppression` | none (RNNoise) |
+| `noiseGate` | `openDb` (-26, -96..0), `closeDb` (-32, -96..0), `attackMs` (25), `holdMs` (200), `releaseMs` (150; 0..10000 each) |
+| `compressor` | `ratio` (10, 1..32), `thresholdDb` (-18, -60..0), `attackMs` (6, 1..500), `releaseMs` (60, 1..1000), `outputGainDb` (0, -32..32) |
+| `limiter` | `thresholdDb` (-6, -60..0), `releaseMs` (60, 1..1000) |
+| `expander` | `ratio` (2, 1..20), `thresholdDb` (-40, -60..0), `attackMs` (10, 1..100), `releaseMs` (50, 1..1000), `outputGainDb` (0, -32..32) |
+| `gain` | `gainDb` (0, -30..30) |
+| `equalizer` | `lowDb`, `midDb`, `highDb` (0, -20..20); the bands overlap |
+
+A switched-off filter (`enabled: false`) stays in the project and is not applied. A change of
+numbers only is applied to the running filters; a change of the chain builds it again. If libobs
+has no `obs-filters` module, the source keeps running without filters and says so in its state.
+The chain is measured with a real libobs and a null sink in
+`apps/cfa4-studio-host/tests/audio.rs` (`libobs_filters_change_the_measured_sound`).
+
 ## Mixer strip (S3, engine and host)
 
 Every sound source (`audioInput`, `audioOutput`) has a strip: `volumeDb` (-100 to 20, default 0),

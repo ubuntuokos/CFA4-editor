@@ -19,6 +19,8 @@
 //! version; left out`). The rest of the scene, the studio and the project open as usual
 //! (READY-V2.6). Saving the project then writes the scene without it.
 
+use std::collections::BTreeMap;
+
 use serde::{Deserialize, Serialize};
 
 /// Most scenes in a project.
@@ -98,6 +100,149 @@ pub struct StudioSource {
     /// The mixer settings of a sound source (S3); the default for every other source.
     #[serde(default, skip_serializing_if = "AudioMix::is_default")]
     pub mix: AudioMix,
+    /// The filter chain of a sound source (S3), applied in this order; empty for every other source.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub filters: Vec<AudioFilter>,
+}
+
+/// Most filters one sound source can carry.
+pub const MAX_FILTERS: usize = 8;
+
+/// The sound filters of the studio (S3); libobs's `obs-filters` runs them.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub enum AudioFilterKind {
+    /// RNNoise.
+    NoiseSuppression,
+    NoiseGate,
+    Compressor,
+    Limiter,
+    Expander,
+    Gain,
+    /// Three bands.
+    Equalizer,
+}
+
+/// One number of a filter: its name, default and limits.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct FilterParam {
+    pub name: &'static str,
+    pub default: f64,
+    pub min: f64,
+    pub max: f64,
+}
+
+const fn param(name: &'static str, default: f64, min: f64, max: f64) -> FilterParam {
+    FilterParam { name, default, min, max }
+}
+
+impl AudioFilterKind {
+    pub const ALL: [AudioFilterKind; 7] =
+        [Self::NoiseSuppression, Self::NoiseGate, Self::Compressor, Self::Limiter, Self::Expander, Self::Gain, Self::Equalizer];
+
+    /// The name in the project file and in commands.
+    pub fn name(self) -> &'static str {
+        match self {
+            Self::NoiseSuppression => "noiseSuppression",
+            Self::NoiseGate => "noiseGate",
+            Self::Compressor => "compressor",
+            Self::Limiter => "limiter",
+            Self::Expander => "expander",
+            Self::Gain => "gain",
+            Self::Equalizer => "equalizer",
+        }
+    }
+
+    pub fn from_name(name: &str) -> Option<Self> {
+        Self::ALL.into_iter().find(|k| k.name() == name)
+    }
+
+    /// The filter's numbers (OBS's own defaults and limits).
+    pub fn params(self) -> &'static [FilterParam] {
+        match self {
+            Self::NoiseSuppression => const { &[] },
+            Self::NoiseGate => {
+                const {
+                    &[
+                        param("openDb", -26.0, -96.0, 0.0),
+                        param("closeDb", -32.0, -96.0, 0.0),
+                        param("attackMs", 25.0, 0.0, 10_000.0),
+                        param("holdMs", 200.0, 0.0, 10_000.0),
+                        param("releaseMs", 150.0, 0.0, 10_000.0),
+                    ]
+                }
+            }
+            Self::Compressor => {
+                const {
+                    &[
+                        param("ratio", 10.0, 1.0, 32.0),
+                        param("thresholdDb", -18.0, -60.0, 0.0),
+                        param("attackMs", 6.0, 1.0, 500.0),
+                        param("releaseMs", 60.0, 1.0, 1000.0),
+                        param("outputGainDb", 0.0, -32.0, 32.0),
+                    ]
+                }
+            }
+            Self::Limiter => const { &[param("thresholdDb", -6.0, -60.0, 0.0), param("releaseMs", 60.0, 1.0, 1000.0)] },
+            Self::Expander => {
+                const {
+                    &[
+                        param("ratio", 2.0, 1.0, 20.0),
+                        param("thresholdDb", -40.0, -60.0, 0.0),
+                        param("attackMs", 10.0, 1.0, 100.0),
+                        param("releaseMs", 50.0, 1.0, 1000.0),
+                        param("outputGainDb", 0.0, -32.0, 32.0),
+                    ]
+                }
+            }
+            Self::Gain => const { &[param("gainDb", 0.0, -30.0, 30.0)] },
+            Self::Equalizer => const { &[param("lowDb", 0.0, -20.0, 20.0), param("midDb", 0.0, -20.0, 20.0), param("highDb", 0.0, -20.0, 20.0)] },
+        }
+    }
+}
+
+/// One filter of a sound source's chain.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct AudioFilter {
+    #[serde(rename = "type")]
+    pub kind: AudioFilterKind,
+    /// A switched-off filter stays in the chain but is not applied.
+    #[serde(default = "yes")]
+    pub enabled: bool,
+    /// The numbers that differ from the default.
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub params: BTreeMap<String, f64>,
+}
+
+impl AudioFilter {
+    pub fn new(kind: AudioFilterKind) -> Self {
+        AudioFilter { kind, enabled: true, params: BTreeMap::new() }
+    }
+
+    /// The number `name` as it is applied.
+    pub fn value(&self, p: &FilterParam) -> f64 {
+        self.params.get(p.name).copied().filter(|v| v.is_finite()).map_or(p.default, |v| v.clamp(p.min, p.max))
+    }
+
+    /// The built-in voice chain: noise suppression, gate, compressor, limiter.
+    pub fn voice_chain() -> Vec<AudioFilter> {
+        let mut compressor = Self::new(AudioFilterKind::Compressor);
+        compressor.params.insert("ratio".into(), 4.0);
+        let mut limiter = Self::new(AudioFilterKind::Limiter);
+        limiter.params.insert("thresholdDb".into(), -3.0);
+        vec![Self::new(AudioFilterKind::NoiseSuppression), Self::new(AudioFilterKind::NoiseGate), compressor, limiter]
+    }
+
+    fn repair(&mut self) {
+        let params = self.kind.params();
+        self.params.retain(|name, v| v.is_finite() && params.iter().any(|p| p.name == name));
+        for p in params {
+            if let Some(v) = self.params.get_mut(p.name) {
+                *v = v.clamp(p.min, p.max);
+            }
+        }
+    }
 }
 
 /// The mixer strip of a sound source (S3): volume, mute and sync offset.
@@ -385,6 +530,8 @@ impl StudioSource {
         clip_chars(&mut self.name, MAX_NAME_CHARS);
         self.transform = self.transform.checked()?;
         self.mix = self.mix.repaired();
+        self.filters.truncate(MAX_FILTERS);
+        self.filters.iter_mut().for_each(AudioFilter::repair);
         match &mut self.kind {
             SourceKind::Color { width, height, .. } => {
                 *width = (*width).clamp(1, MAX_SOURCE_SIDE);
@@ -517,6 +664,7 @@ mod tests {
             transform: SourceTransform::default(),
             visible: true,
             mix: AudioMix::default(),
+            filters: Vec::new(),
         }
     }
 
@@ -731,6 +879,27 @@ mod tests {
 
     /// S3: the mixer strip is written only when it is not the default, reads back, and a hostile
     /// value is made usable.
+    #[test]
+    fn a_filter_chain_is_repaired() {
+        let mut gain = AudioFilter::new(AudioFilterKind::Gain);
+        gain.params.insert("gainDb".into(), 1e9);
+        gain.params.insert("nonsense".into(), 1.0);
+        let src = StudioSource {
+            id: 1,
+            name: "Mic".into(),
+            kind: SourceKind::AudioInput { device: String::new() },
+            transform: SourceTransform::default(),
+            visible: true,
+            mix: AudioMix::default(),
+            filters: vec![gain; MAX_FILTERS + 3],
+        };
+        let out = src.repaired().expect("usable");
+        assert_eq!(out.filters.len(), MAX_FILTERS);
+        assert_eq!(out.filters[0].params.iter().collect::<Vec<_>>(), [(&"gainDb".to_string(), &30.0)]);
+        let json = serde_json::to_string(&out).expect("json");
+        assert_eq!(serde_json::from_str::<StudioSource>(&json).expect("read"), out);
+    }
+
     #[test]
     fn the_mixer_strip_is_kept_and_repaired() {
         let mic = StudioSource { kind: SourceKind::AudioInput { device: String::new() }, ..color(1) };
