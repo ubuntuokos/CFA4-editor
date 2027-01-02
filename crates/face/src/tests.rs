@@ -96,13 +96,18 @@ fn a_missing_or_modified_model_is_not_installed() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
-/// End to end with the real model, when `CFA4_YUNET_MODEL` names the downloaded
-/// `yunet_n_dynamic.onnx` (the model is never committed; without it the test says so and passes).
+/// End to end with the real model: `CFA4_YUNET_MODEL` names the downloaded `yunet_n_dynamic.onnx`, else it
+/// is `$CFA4_MODELS_DIR/yunet/` (default `/opt/AI-modells/CFA4`, the shared test-model folder). The model is
+/// never committed; without it the test says so and passes.
 #[cfg(feature = "yunet")]
 #[test]
 fn the_model_runs_and_finds_no_face_in_a_flat_picture() {
-    let Some(path) = std::env::var_os("CFA4_YUNET_MODEL") else {
-        eprintln!("skipped: set CFA4_YUNET_MODEL to the downloaded yunet_n_dynamic.onnx");
+    let shared = std::env::var_os("CFA4_MODELS_DIR").map_or_else(|| std::path::PathBuf::from("/opt/AI-modells/CFA4"), std::path::PathBuf::from);
+    let Some(path) = std::env::var_os("CFA4_YUNET_MODEL")
+        .map(std::path::PathBuf::from)
+        .or_else(|| MODEL.files.first().map(|f| model_dir(&shared).join(f.name)).filter(|p| p.is_file()))
+    else {
+        eprintln!("skipped: no YuNet model in {} (or set CFA4_YUNET_MODEL)", shared.display());
         return;
     };
     let net = YuNet::from_file(std::path::Path::new(&path)).expect("the model loads");
