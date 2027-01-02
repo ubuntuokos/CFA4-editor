@@ -97,6 +97,19 @@ pub struct Preview {
     pub outlook: Option<Outlook>,
 }
 
+/// One GPU as the AI runtime's card list needs it (`ai_gpu`).
+#[derive(Clone, Debug)]
+pub(crate) struct AiCard {
+    pub node: String,
+    pub pci: Option<String>,
+    pub vram_total_bytes: Option<u64>,
+    /// The user turned it on for AI.
+    pub switched_on: bool,
+    pub amd: bool,
+    /// It is in the central budget.
+    pub budgeted: bool,
+}
+
 struct WatchedGpu {
     /// PCI address; `None` when it could not be read (then the render node identifies the card).
     pci: Option<String>,
@@ -304,6 +317,33 @@ impl TaskHost {
             log::warn!("GPU memory ledger could not be written: {e}");
             serde_json::Value::Null
         })
+    }
+
+    /// Every GPU of the machine, and whether the inventory was fully read.
+    pub(crate) fn ai_cards(&mut self) -> (bool, Vec<AiCard>) {
+        self.refresh(false);
+        let budget = self.manager.budget();
+        let cards = self
+            .snap
+            .nominal
+            .gpus
+            .iter()
+            .map(|g| AiCard {
+                node: g.node.clone(),
+                pci: g.pci.clone(),
+                vram_total_bytes: g.vram_total_bytes,
+                switched_on: g.ai_key().and_then(|k| self.settings.ai_gpus.get(&k).copied()) == Some(true),
+                amd: g.vendor == cfa4_route::Vendor::Amd,
+                budgeted: budget.gpu(&g.node).is_some(),
+            })
+            .collect();
+        (cfa4_tasks::gpu_inventory_complete(&self.snap), cards)
+    }
+
+    /// The VRAM ledger, read now.
+    pub(crate) fn gpu_ledger(&mut self) -> cfa4_tasks::Ledger {
+        self.refresh(true);
+        cfa4_tasks::ledger(&self.manager, &self.snap, &self.monitor)
     }
 
     /// Submit `id` to start at `at` (UTC ms) with nothing to reserve: a trigger for work that

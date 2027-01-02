@@ -90,6 +90,9 @@ def _wire(engine: Any, status: QLabel, confirm: QCheckBox, enable: QCheckBox, er
         state["installed"] = bool(data.get("installed")) or kind == "running"
         running = kind == "running"
         status.setText(tr("Status: running.") if running else tr("Status: installed and off.") if state["installed"] else tr("Status: not installed. The runtime is off."))
+        notice = data.get("gpuNotice")
+        if running and isinstance(notice, str):
+            status.setText(f"{status.text()} {tr(notice)}")
         for box_, on in ((enable, running),):
             box_.blockSignals(True)
             box_.setChecked(on)

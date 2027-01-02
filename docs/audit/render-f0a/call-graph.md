@@ -150,7 +150,7 @@ graph LR
 | `cfa4-cli/serve.rs` | `cfa4-audio-dsp` | `LoudnessMeter`, `channels` |
 | `cfa4-cli/serve.rs` | `cfa4-engine` | `DisplayRenderer`, `Event`, `Lut`, `clip_ops`, `hardware_prefs`, `mixer`, `voiceover` |
 | `cfa4-cli/serve.rs` | `cfa4-frame` | `AudioBuffer` |
-| `cfa4-cli/serve.rs` | `cfa4-gpu` | `ExportRenderer` |
+| `cfa4-cli/serve.rs` | `cfa4-gpu` | `ExportRenderer`, `transfer` |
 | `cfa4-cli/serve.rs` | `cfa4-media` | `cancel`, `wav` |
 | `cfa4-cli/serve.rs` | `cfa4-project` | `ItemId`, `ItemKind`, `Project`, `par_ratio` |
 | `cfa4-cli/serve.rs` | `cfa4-render` | `Image`, `RenderOptions`, `SourceProvider`, `assist`, `audio`, `mixer`, `render_item` |
@@ -205,6 +205,7 @@ graph LR
 | `cfa4-engine/aaf_omf.rs` | `cfa4-project` | `BinId`, `ClipId` |
 | `cfa4-engine/aaf_omf.rs` | `cfa4-time` | `Tick` |
 | `cfa4-engine/adm_swap.rs` | `cfa4-media` | `adm` |
+| `cfa4-engine/ai_runtime.rs` | `cfa4-route` | `Vendor` |
 | `cfa4-engine/as02_import.rs` | `cfa4-project` | `BinId` |
 | `cfa4-engine/as02_import.rs` | `cfa4-time` | `Tick` |
 | `cfa4-engine/atrac_convert.rs` | `cfa4-export` | `Progress`, `Report`, `write_wav` |
@@ -1200,7 +1201,7 @@ graph LR
 
 ## 4. Nyilvános típusok osztályonként
 
-A többi 1034 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
+A többi 1037 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
 
 ### Képkocka, kép, pixel (44)
 

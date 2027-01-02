@@ -8281,3 +8281,4 @@ skills.install	Removed the skill {name} from {target}.	A(z) {name} skill eltávo
 	A player set to a lower level does not play the DVD titles	Az alacsonyabb szintre állított lejátszó nem játssza le a DVD címeit
 	Parental country	Szülői tábla országa
 	Two-letter country code of the parental table (for example US); empty: none	A szülői tábla kétbetűs országkódja (például US); üres: nincs
+	an AMD card is turned off or too small and cannot be hidden from the runtime: the AI runs on the processor	egy AMD-kártya ki van kapcsolva vagy túl kicsi, és nem rejthető el a futtató elől: az MI a processzoron fut
