@@ -289,6 +289,7 @@ const NOT_CODECS: &[&str] = &[
     "texture-orch",
     "pack",
     "lineart",
+    "lottie",
     "crypt",
     "ai-workers",
     "ai-runtime",
