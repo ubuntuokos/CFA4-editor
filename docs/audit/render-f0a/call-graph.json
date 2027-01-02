@@ -3315,6 +3315,27 @@
    "class": "other",
    "crate": "cfa4-engine",
    "kind": "struct",
+   "module": "ai_gpu.rs",
+   "name": "AiGpu"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "ai_gpu.rs",
+   "name": "Allowed"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "type",
+   "module": "ai_gpu.rs",
+   "name": "VulkanPci"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
    "module": "ai_jobs_approval.rs",
    "name": "LedgerApprovalPort"
   },
@@ -10712,6 +10733,11 @@
   },
   {
    "from": "cfa4-cli/serve.rs",
+   "item": "transfer",
+   "to": "cfa4-gpu"
+  },
+  {
+   "from": "cfa4-cli/serve.rs",
    "item": "cancel",
    "to": "cfa4-media"
   },
@@ -11294,6 +11320,11 @@
    "from": "cfa4-engine/adm_swap.rs",
    "item": "adm",
    "to": "cfa4-media"
+  },
+  {
+   "from": "cfa4-engine/ai_runtime.rs",
+   "item": "Vendor",
+   "to": "cfa4-route"
   },
   {
    "from": "cfa4-engine/as02_import.rs",

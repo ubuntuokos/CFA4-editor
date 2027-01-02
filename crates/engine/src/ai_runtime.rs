@@ -19,8 +19,10 @@ use std::{
 
 use serde_json::{Value, json};
 
+use crate::ai_gpu::{self, Allowed};
 use crate::ai_runtime_infer::{cancel, close_all, infer, poll};
 use crate::commands::{CommandSpec, always, bool_p};
+use crate::task_host::Outcome;
 use crate::{EngineError, Result, Session};
 
 /// Pinned upstream revision handed to the service (`packaging/magnitude-version.env` there).
@@ -138,7 +140,45 @@ fn reap(r: &mut Running) {
     let _ = r.child.wait();
 }
 
-fn status(_: &mut Session, _: &Value) -> Result<Value> {
+/// Whether the service process runs.
+pub(crate) fn service_alive() -> bool {
+    RUNNING.lock().unwrap_or_else(PoisonError::into_inner).as_mut().is_some_and(|r| matches!(r.child.try_wait(), Ok(None)))
+}
+
+/// Stops the service and then gives its cards back; `false` when none ran.
+pub(crate) fn stop_service(s: &mut Session) -> bool {
+    close_all(s);
+    let taken = RUNNING.lock().unwrap_or_else(PoisonError::into_inner).take();
+    let ran = taken.is_some();
+    if let Some(mut r) = taken {
+        reap(&mut r);
+    }
+    ai_gpu::stopped(s, Outcome::Cancelled);
+    ran
+}
+
+/// The size of the registered model's file.
+pub(crate) fn model_file_bytes(id: &str) -> Result<u64> {
+    let models = call_service("GET", "/v1/models", None, HTTP_TIMEOUT)?;
+    models
+        .as_array()
+        .and_then(|all| all.iter().find(|m| m["manifest"]["id"] == id))
+        .and_then(|m| m["manifest"]["file_size_bytes"].as_u64())
+        .ok_or_else(|| coded("INVALID_REQUEST", "unknown model id"))
+}
+
+fn status(s: &mut Session, p: &Value) -> Result<Value> {
+    ai_gpu::check(s);
+    let mut reply = service_status(s, p)?;
+    if reply["state"] == "running"
+        && let Some(notice) = s.ai_gpu.notice()
+    {
+        reply["gpuNotice"] = json!(notice);
+    }
+    Ok(reply)
+}
+
+fn service_status(_: &mut Session, _: &Value) -> Result<Value> {
     let mut g = RUNNING.lock().unwrap_or_else(PoisonError::into_inner);
     if let Some(r) = g.as_mut() {
         if matches!(r.child.try_wait(), Ok(Some(_))) {
@@ -159,7 +199,7 @@ fn status(_: &mut Session, _: &Value) -> Result<Value> {
     Ok(json!({"state": if paths().is_some() { "stopped" } else { "notInstalled" }, "installed": paths().is_some()}))
 }
 
-fn start(_: &mut Session, p: &Value) -> Result<Value> {
+fn start(s: &mut Session, p: &Value) -> Result<Value> {
     if bool_p(p, "confirmExpert") != Some(true) {
         return Err(coded("EXPERT_CONFIRM", "the expert-use warning must be shown and accepted first: pass `confirmExpert: true` after the user accepted it"));
     }
@@ -170,10 +210,24 @@ fn start(_: &mut Session, p: &Value) -> Result<Value> {
         )
     })?;
     let data_dir = crate::autosave::default_data_dir().map(|d| d.join("ai-runtime")).ok_or_else(|| other("no data directory for the runtime"))?;
-    launch(&paths, &data_dir)
+    start_with(s, &paths, &data_dir)
 }
 
-fn launch(paths: &Paths, data_dir: &std::path::Path) -> Result<Value> {
+fn start_with(s: &mut Session, paths: &Paths, data_dir: &std::path::Path) -> Result<Value> {
+    ai_gpu::check(s);
+    if service_alive() {
+        return launch(paths, data_dir, &Allowed::default(), "");
+    }
+    let (allowed, vulkan) = ai_gpu::allowed_now(s);
+    let mut reply = launch(paths, data_dir, &allowed, &vulkan)?;
+    if let Some(notice) = allowed.notice {
+        reply["gpuNotice"] = json!(notice);
+    }
+    ai_gpu::started(s, allowed);
+    Ok(reply)
+}
+
+fn launch(paths: &Paths, data_dir: &std::path::Path, allowed: &Allowed, vulkan: &str) -> Result<Value> {
     let mut g = RUNNING.lock().unwrap_or_else(PoisonError::into_inner);
     if let Some(r) = g.as_mut()
         && matches!(r.child.try_wait(), Ok(None))
@@ -191,6 +245,11 @@ fn launch(paths: &Paths, data_dir: &std::path::Path) -> Result<Value> {
         .arg(data_dir)
         .arg("--revision")
         .arg(UPSTREAM_REVISION)
+        // always given: an empty list means no GPU, never every GPU
+        .arg("--allowed-gpus")
+        .arg(allowed.pci_list())
+        .arg("--vulkan-devices")
+        .arg(vulkan)
         .stdin(Stdio::piped())
         .stdout(Stdio::piped())
         .stderr(Stdio::null())
@@ -226,15 +285,7 @@ fn launch(paths: &Paths, data_dir: &std::path::Path) -> Result<Value> {
 }
 
 fn stop(s: &mut Session, _: &Value) -> Result<Value> {
-    close_all(s);
-    let taken = RUNNING.lock().unwrap_or_else(PoisonError::into_inner).take();
-    match taken {
-        Some(mut r) => {
-            reap(&mut r);
-            Ok(json!({"state": "stopped"}))
-        }
-        None => Ok(json!({"state": "stopped", "wasRunning": false})),
-    }
+    Ok(if stop_service(s) { json!({"state": "stopped"}) } else { json!({"state": "stopped", "wasRunning": false}) })
 }
 
 fn models(_: &mut Session, _: &Value) -> Result<Value> {
@@ -257,16 +308,43 @@ fn model_id_param(p: &Value) -> Result<Value> {
     Ok(json!({"model_id": id}))
 }
 
-fn load(_: &mut Session, p: &Value) -> Result<Value> {
+fn load(s: &mut Session, p: &Value) -> Result<Value> {
     let mut body = model_id_param(p)?;
     if let Some(d) = p.get("device").and_then(Value::as_str) {
         body["device"] = json!(d);
     }
-    call_service("POST", "/v1/models/load", Some(&body), Duration::from_secs(120))
+    let model = body["model_id"].as_str().unwrap_or_default().to_owned();
+    ai_gpu::check(s);
+    // the cards are reserved before the weights reach them
+    if service_alive()
+        && let Some(reasons) = ai_gpu::reserve(s, &model)?
+    {
+        return Ok(json!({"state": "waiting", "waitReasons": reasons}));
+    }
+    match call_service("POST", "/v1/models/load", Some(&body), Duration::from_secs(120)) {
+        Ok(reply) => {
+            ai_gpu::loaded(s, &model);
+            Ok(reply)
+        }
+        Err(e) => {
+            // no answer means the service may still be loading: it is stopped before the release
+            let text = e.to_string();
+            if ai_gpu::holds_cards(s) && (text.starts_with("AI_RUNTIME_UNREACHABLE") || text.starts_with("AI_RUNTIME_UNREADABLE")) {
+                stop_service(s);
+            } else {
+                ai_gpu::load_failed(s);
+            }
+            Err(e)
+        }
+    }
 }
 
-fn unload(_: &mut Session, p: &Value) -> Result<Value> {
-    call_service("POST", "/v1/models/unload", Some(&model_id_param(p)?), HTTP_TIMEOUT)
+fn unload(s: &mut Session, p: &Value) -> Result<Value> {
+    let body = model_id_param(p)?;
+    ai_gpu::check(s);
+    let reply = call_service("POST", "/v1/models/unload", Some(&body), HTTP_TIMEOUT)?;
+    ai_gpu::unloaded(s, body["model_id"].as_str().unwrap_or_default());
+    Ok(reply)
 }
 
 /// `human_only` (R5.12, ADR 0026): accepting a model's licence is a human decision, so only the
@@ -376,9 +454,9 @@ sys.stdin.read()
         std::fs::write(&inst, "{}").unwrap();
         let mut s = session();
         let p = Paths { service: launcher, installation: inst };
-        let started = launch(&p, &dir.join("data")).unwrap();
+        let started = launch(&p, &dir.join("data"), &Allowed::default(), "").unwrap();
         assert_eq!(started["state"], "running");
-        assert_eq!(launch(&p, &dir.join("data")).unwrap()["alreadyRunning"], true);
+        assert_eq!(launch(&p, &dir.join("data"), &Allowed::default(), "").unwrap()["alreadyRunning"], true);
         let st = status(&mut s, &json!({})).unwrap();
         assert_eq!(st["state"], "running", "{st}");
         assert_eq!(st["service"]["state"], "Ready");
@@ -455,5 +533,160 @@ sys.stdin.read()
         assert!(matches!(err, EngineError::HumanOnlyRefused(_)), "{err}");
         assert!(crate::commands::is_human_only("aiRuntime.acceptLicense"));
         assert!(!crate::commands::is_human_only("aiRuntime.load"));
+    }
+
+    const FAKE_MODELS: &str = r#"import json, os, socket, sys
+s = socket.socket(); s.bind(('127.0.0.1', 0)); s.listen(4)
+print('CFA4_AI_SERVICE_READY {"port": %d}' % s.getsockname()[1], flush=True)
+import threading
+def serve():
+    while True:
+        c, _ = s.accept()
+        req = c.recv(65536).decode()
+        path = req.split(' ')[1]
+        code, b = '200 OK', b'{}'
+        if path == '/v1/models':
+            b = json.dumps([{'manifest': {'id': i, 'file_size_bytes': n}} for i, n in (('m', 1000), ('big', 20000000000), ('broken', 1000))]).encode()
+        elif path == '/v1/status':
+            b = json.dumps({'argv': sys.argv[1:]}).encode()
+        elif path == '/v1/models/load' and 'broken' in req:
+            code, b = '400 Bad Request', b'{"error":{"kind":"engine_crashed","message":"no"}}'
+        c.sendall(('HTTP/1.1 %s\r\nContent-Length: %d\r\n\r\n' % (code, len(b))).encode() + b); c.close()
+threading.Thread(target=serve, daemon=True).start()
+sys.stdin.read()
+"#;
+
+    type Machine = std::sync::Arc<Mutex<cfa4_tasks::Snapshot>>;
+
+    /// Two 16 GB compute cards and an 8 GB one.
+    fn machine() -> (Session, Machine) {
+        use cfa4_tasks::resources::{Current, GpuCurrent, GpuNominal, Nominal};
+        let gpu = |n: u32, gb: u64| GpuNominal {
+            node: format!("renderD{}", 128 + n),
+            vendor: cfa4_route::Vendor::Nvidia,
+            driver: "nvidia".into(),
+            vram_total_bytes: Some(gb * 1_000_000_000),
+            drives_display: Some(false),
+            pci: Some(format!("0000:0{n}:00.0")),
+            pci_id: Some("10de:24b0".into()),
+        };
+        let used = |n: u32| GpuCurrent { node: format!("renderD{}", 128 + n), vram_used_bytes: Some(0), busy_percent: None };
+        let machine: Machine = std::sync::Arc::new(Mutex::new(cfa4_tasks::Snapshot {
+            nominal: Nominal { ram_physical_bytes: Some(64 << 30), cpus_online: Some(8), gpus: vec![gpu(1, 16), gpu(2, 16), gpu(3, 8)], ..Nominal::default() },
+            current: Current { ram_available_bytes: Some(60 << 30), gpus: vec![used(1), used(2), used(3)], ..Current::default() },
+            notes: vec![],
+        }));
+        let mut s = session();
+        let source = machine.clone();
+        s.tasks.set_sampler(std::sync::Arc::new(move || source.lock().unwrap().clone()));
+        s.ai_gpu.set_vulkan_pci(std::sync::Arc::new(|| vec![Some("0000:02:00.0".into()), Some("0000:01:00.0".into())]));
+        (s, machine)
+    }
+
+    fn fake_models_service(name: &str) -> (std::path::PathBuf, Paths) {
+        use std::os::unix::fs::PermissionsExt;
+        let dir = std::env::temp_dir().join(format!("cfa4-ai-gpu-{}-{name}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let script = dir.join("fake.py");
+        std::fs::write(&script, FAKE_MODELS).unwrap();
+        let launcher = dir.join("cfa4-ai-service");
+        std::fs::write(&launcher, format!("#!/bin/sh\nexec python3 {} \"$@\"\n", script.display())).unwrap();
+        std::fs::set_permissions(&launcher, std::fs::Permissions::from_mode(0o755)).unwrap();
+        let installation = dir.join("installation.json");
+        std::fs::write(&installation, "{}").unwrap();
+        (dir.clone(), Paths { service: launcher, installation })
+    }
+
+    fn reserved(s: &mut Session) -> Vec<bool> {
+        s.tasks.gpu_ledger().gpus.iter().map(|g| g.reserved_bytes > 0).collect()
+    }
+
+    const NONE: [bool; 3] = [false, false, false];
+    const BOTH: [bool; 3] = [true, true, false];
+
+    #[test]
+    fn loading_reserves_every_allowed_card_and_every_way_out_releases() {
+        let _serial = SERIAL.lock().unwrap_or_else(PoisonError::into_inner);
+        let (dir, paths) = fake_models_service("ledger");
+        let (mut s, machine) = machine();
+        let start = |s: &mut Session| start_with(s, &paths, &dir.join("data")).unwrap();
+        start(&mut s);
+        let argv = call_service("GET", "/v1/status", None, HTTP_TIMEOUT).unwrap()["argv"].to_string();
+        // the 8 GB card is not listed; Vulkan counts the second card first
+        assert!(argv.contains(r#""--allowed-gpus","0000:01:00.0,0000:02:00.0","--vulkan-devices","0,1""#), "{argv}");
+        assert_eq!(reserved(&mut s), NONE, "nothing is loaded yet");
+
+        let m = json!({"modelId": "m"});
+        load(&mut s, &m).unwrap();
+        assert_eq!(reserved(&mut s), BOTH);
+        let ledger = s.tasks.gpu_ledger();
+        assert_eq!(ledger.gpus[0].grantable_bytes, Some(0), "all of it");
+        unload(&mut s, &m).unwrap();
+        assert_eq!(reserved(&mut s), NONE);
+
+        assert!(load(&mut s, &json!({"modelId": "broken"})).is_err());
+        assert_eq!(reserved(&mut s), NONE, "a failed load");
+        let e = load(&mut s, &json!({"modelId": "big"})).unwrap_err().to_string();
+        assert!(e.starts_with("AI_RUNTIME_RESOURCE_REJECTED: ") && e.contains("never fits"), "{e}");
+
+        // one card in use: all or nothing, and nothing stays queued
+        machine.lock().unwrap().current.gpus[1].vram_used_bytes = Some(15_500_000_000);
+        let reply = load(&mut s, &m).unwrap();
+        assert_eq!(reply["state"], "waiting", "{reply}");
+        assert_eq!((reserved(&mut s), s.tasks.held()), (NONE.to_vec(), 0));
+        machine.lock().unwrap().current.gpus[1].vram_used_bytes = Some(0);
+
+        load(&mut s, &m).unwrap();
+        stop(&mut s, &json!({})).unwrap();
+        assert_eq!((reserved(&mut s), s.tasks.held()), (NONE.to_vec(), 0), "stop");
+
+        // the service dies
+        start(&mut s);
+        load(&mut s, &m).unwrap();
+        if let Some(r) = RUNNING.lock().unwrap_or_else(PoisonError::into_inner).as_mut() {
+            r.child.kill().unwrap();
+            r.child.wait().unwrap();
+        }
+        ai_gpu::check(&mut s);
+        assert_eq!(s.tasks.held(), 0);
+        stop_service(&mut s);
+
+        // a card vanishes, a card is switched off, the project closes: the service is stopped first
+        for (what, change) in [("vanished", 0), ("switched off", 1), ("project closed", 2)] {
+            let whole = machine.lock().unwrap().clone();
+            start(&mut s);
+            load(&mut s, &m).unwrap();
+            match change {
+                0 => drop(machine.lock().unwrap().nominal.gpus.remove(1)),
+                1 => s.tasks.set_ai_gpus(&[("0000:02:00.0/10de:24b0".to_owned(), false)].into_iter().collect()),
+                _ => s.project = std::sync::Arc::new(crate::project_id::untitled()),
+            }
+            s.tasks.resample();
+            ai_gpu::check(&mut s);
+            assert!(!service_alive(), "{what}");
+            assert_eq!(s.tasks.held(), 0, "{what}");
+            *machine.lock().unwrap() = whole;
+            s.tasks.set_ai_gpus(&Default::default());
+            s.tasks.resample();
+        }
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn without_an_allowed_card_nothing_is_reserved() {
+        let _serial = SERIAL.lock().unwrap_or_else(PoisonError::into_inner);
+        let (dir, paths) = fake_models_service("cpu");
+        let (mut s, _machine) = machine();
+        let off = |pci: &str| (format!("{pci}/10de:24b0"), false);
+        s.tasks.set_ai_gpus(&[off("0000:01:00.0"), off("0000:02:00.0")].into_iter().collect());
+        start_with(&mut s, &paths, &dir.join("data")).unwrap();
+        let argv = call_service("GET", "/v1/status", None, HTTP_TIMEOUT).unwrap()["argv"].to_string();
+        assert!(argv.contains(r#""--allowed-gpus","","--vulkan-devices","""#), "{argv}");
+        load(&mut s, &json!({"modelId": "m"})).unwrap();
+        assert_eq!(s.tasks.held(), 0);
+        let e = s.execute("aiRuntime.jobStart", json!({"modelId": "m", "shape": [1], "data": [1.0], "device": "cuda"})).unwrap_err().to_string();
+        assert!(e.contains("RESOURCE_REJECTED"), "{e}");
+        stop_service(&mut s);
+        let _ = std::fs::remove_dir_all(&dir);
     }
 }

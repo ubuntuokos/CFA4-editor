@@ -1300,6 +1300,10 @@ fn hardware_report(params: &Value, cache: &std::sync::Mutex<Option<Value>>, prob
 pub fn run(mut s: Session) {
     // the task queue sees NVIDIA's VRAM too (NVML lives above the engine layer)
     s.tasks.set_sampler(std::sync::Arc::new(cfa4_platform::nvml::sample));
+    // and the AI runtime's card list gets Vulkan's device order (`ggml` counts them that way)
+    s.ai_gpu.set_vulkan_pci(std::sync::Arc::new(|| {
+        cfa4_gpu::transfer::vulkan_adapters().iter().map(|a| cfa4_gpu::transfer::DeviceIdent::of(&a.get_info()).pci).collect()
+    }));
     let rx = spawn_reader(s.explainer_cancel.clone());
     // open the GPU compositor's device now, so the monitor's first frame does not wait for it
     let gpu_warmup = std::thread::Builder::new()

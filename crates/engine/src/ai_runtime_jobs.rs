@@ -7,7 +7,7 @@ use std::time::Duration;
 
 use serde_json::{Value, json};
 
-use crate::ai_runtime::{call_service, new_token};
+use crate::ai_runtime::{call_service, coded, new_token};
 use crate::commands::{CommandSpec, always, bool_p};
 use crate::{EngineError, Result, Session};
 
@@ -26,18 +26,24 @@ fn required(p: &Value, key: &str) -> Result<Value> {
     p.get(key).cloned().ok_or_else(|| EngineError::Other(format!("`{key}` is required")))
 }
 
-fn start(_: &mut Session, p: &Value) -> Result<Value> {
+fn start(s: &mut Session, p: &Value) -> Result<Value> {
     let model = text(p, "modelId").ok_or_else(|| EngineError::Other("`modelId` is required".into()))?;
     let job = match text(p, "jobId") {
         Some(id) => id.to_owned(),
         None => new_token()?.chars().take(32).collect(),
     };
+    let device = text(p, "device").unwrap_or("cpu");
+    // a GPU job runs only on cards that are reserved (CFA4-VRAMSHARE-001 WP-06)
+    crate::ai_gpu::check(s);
+    if device != "cpu" && !crate::ai_gpu::holds_cards(s) {
+        return Err(coded("RESOURCE_REJECTED", "a GPU job needs the cards reserved: load an AI model first"));
+    }
     let body = json!({
         "job_id": job,
         "model_id": model,
         "shape": required(p, "shape")?,
         "data": required(p, "data")?,
-        "device": text(p, "device").unwrap_or("cpu"),
+        "device": device,
         "allow_experimental": bool_p(p, "allowExperimental").unwrap_or(false),
     });
     let reply = call_service("POST", "/v1/jobs/start", Some(&body), START_TIMEOUT)?;
