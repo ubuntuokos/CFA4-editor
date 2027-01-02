@@ -1,0 +1,7 @@
+asset:        assets/brushes/mypaint/kaerhon_v1/ink-slowline_s.myb
+title:        MyPaint brush preset kaerhon_v1/ink-slowline_s.myb
+author:       Guillaume Loussarévian
+source:       https://github.com/mypaint/mypaint-brushes, file brushes/kaerhon_v1/ink-slowline_s.myb at commit 08da4a48a4b63f2e0f3303942d7c21da8479ea9f
+license:      CC0-1.0
+added:        2027-01-01 by Claude (agent) for István (CFA4-IMAGE-INTELLIGENCE-001 K2.3)
+notes:        Licence per the upstream Licenses.dep5. Taken unchanged.

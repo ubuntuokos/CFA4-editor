@@ -146,6 +146,9 @@ mod scene_tests;
 mod voice_tests;
 
 #[cfg(test)]
+mod appear_tests;
+
+#[cfg(test)]
 mod lexicon_tests;
 
 #[cfg(test)]

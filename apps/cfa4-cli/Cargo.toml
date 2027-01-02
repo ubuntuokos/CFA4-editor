@@ -39,7 +39,9 @@ sha2 = { workspace = true }
 blake3 = { workspace = true }
 cfa4-route = { workspace = true }
 cfa4-engine = { workspace = true }
+cfa4-provider = { workspace = true }
 cfa4-store = { workspace = true }
+cfa4-pmem = { workspace = true }
 cfa4-assurance = { workspace = true, optional = true }
 cfa4-secret-broker = { workspace = true, optional = true }
 uuid = { version = "1", default-features = false, features = ["std", "v7"], optional = true }
@@ -59,6 +61,8 @@ zeroize = { workspace = true }
 cfa4-frame = { workspace = true }
 cfa4-hrtf = { workspace = true }
 cfa4-codecs = { workspace = true }
+cfa4-isobmff = { workspace = true }
+cfa4-h264enc = { workspace = true }
 cfa4-format = { workspace = true }
 cfa4-qc = { workspace = true }
 cfa4-platform = { workspace = true }

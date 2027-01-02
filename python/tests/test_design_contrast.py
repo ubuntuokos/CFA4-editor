@@ -15,7 +15,7 @@ import pytest
 
 from cfa4_qt.design import primitives as P
 from cfa4_qt.design.contrast import ensure_contrast, ratio
-from cfa4_qt.design.tokens import CFA4, DARK, DARKEST, LIGHT, Tokens
+from cfa4_qt.design.tokens import CFA4, CHARCOAL, CLASSIC, DARK, DARKEST, LIGHT, Tokens
 
 ROOT = Path(__file__).resolve().parents[2]
 # (foreground token, background token, minimum): text 4.5:1, icons 3:1
@@ -32,8 +32,10 @@ KNOWN_WEAK: dict[str, set[tuple[str, str]]] = {
     "dark": {("text_faint", "panel_bg"), ("hot_text", "panel_bg"), ("timecode", "panel_bg")},
     "light": {("text_faint", "panel_bg"), ("hot_text", "panel_bg"), ("timecode", "panel_bg")},
     "cfa4": set(),  # DS5: the new theme is held to every pair
+    "charcoal": set(),  # DS8a: the new themes are held to every pair
+    "classic": set(),
 }
-THEMES = {"darkest": DARKEST, "dark": DARK, "light": LIGHT, "cfa4": CFA4}
+THEMES = {"darkest": DARKEST, "dark": DARK, "light": LIGHT, "cfa4": CFA4, "charcoal": CHARCOAL, "classic": CLASSIC}
 
 
 def weak(t: Tokens) -> set[tuple[str, str]]:

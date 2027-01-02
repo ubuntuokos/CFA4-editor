@@ -49,6 +49,8 @@
 	Align to Video Frame	Justera mot videobildrutan
 	Align to Video Frame as Group	Justera mot videobildrutan som grupp
 	All Panels	Alla paneler
+	Viewer Focus	Fokus på förhandsvisning
+	Bin and Monitors	Mapp och bildskärmar
 	Amplitude and Compression	Amplitud och komprimering
 	An engine without `serve` was built from a branch without the Qt GUI: switch to the Qt GUI branch and build again, or pass --engine PATH.	En motor utan `serve` byggdes från en gren utan Qt-gränssnittet: byt till Qt GUI-grenen och bygg igen, eller ange --engine SÖKVÄG.
 	Anchor Point	Ankarpunkt
@@ -508,6 +510,8 @@
 	Step Back 1 Frame (Left)	Stega bakåt 1 bildruta (vänsterpil)
 	Step Forward 1 Frame (Right)	Stega framåt 1 bildruta (högerpil)
 	Darkest	Mörkast
+	Charcoal	Kol
+	Classic	Klassisk
 	Next Appearance Mode	Nästa utseendeläge
 	(no sequence)	(ingen sekvens)
 	All markers are hidden by the colour filter.	Alla markörer döljs av färgfiltret.
@@ -7751,3 +7755,34 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} borttagen fr
 	Read only: running workflows cannot be changed from here yet.	Skrivskyddat: pågående arbetsflöden kan ännu inte ändras härifrån.
 	Blur Background…	Gör bakgrunden oskarp…
 	Replace Background…	Byt bakgrund…
+	Command Search…	Sök kommandon…
+	Command Search	Kommandosökning
+	Search commands, effects and panels	Sök kommandon, effekter och paneler
+	Enter: run · Ctrl+D: favourite	Enter: kör · Ctrl+D: favorit
+	only from its menu	bara från menyn
+	{name} cannot simply be taken back. Press Enter again to run it.	{name} går inte bara att ångra. Tryck på Enter igen för att köra.
+	Search parameters	Sök parametrar
+	Favorite parameters	Favoritparametrar
+	“{w}” is not heard or marked on the timeline; the block stays where it was	“{w}” sägs inte och är inte markerat på tidslinjen; blocket stannar där det var
+	“{w}” comes before its page can start; the page starts at its place	“{w}” kommer innan sidan kan börja; sidan börjar på sin plats
+	on a roll or crawl only the page's first moment counts; “{w}” is ignored	på en rullande eller löpande sida räknas bara sidans första ögonblick; “{w}” ignoreras
+	“{w}” comes before its page starts; the block shows with the page	“{w}” kommer före sidans början; blocket visas med sidan
+	“{w}” comes after its page has ended; the block shows with the page	“{w}” kommer efter sidans slut; blocket visas med sidan
+	“{w}”: its block is not on a page	“{w}”: dess block finns inte på någon sida
+	a moment to appear at stands on a row without a name or picture; it is ignored	ett visningsögonblick står på en rad utan namn eller bild; det ignoreras
+	the block already has a moment to appear at; this one is ignored	blocket har redan ett visningsögonblick; det här ignoreras
+	“{v}” is not a moment to appear at: write a spoken word in quotes, a narration cue in brackets ([intro]) or a timeline marker after # (#Cast)	“{v}” är inget visningsögonblick: skriv ett talat ord inom citattecken, en berättarmarkering inom hakparentes ([intro]) eller en tidslinjemarkör efter # (#Rollista)
+	Until the narration ends ({time})	Tills berättarrösten slutar ({time})
+	Set 3D Asset Details	Ange uppgifter för 3D-tillgång
+	No job has run yet.	Inget jobb har körts ännu.
+	This version of the AI service does not support jobs.	Den här versionen av AI-tjänsten stöder inte jobb.
+	Add FCC Proxy	Lägg till FCC-proxy
+	Allow providers outside this computer	Tillåt leverantörer utanför den här datorn
+	FCC forwards what it gets to other services. CFA4 cannot check where it goes.	FCC skickar vidare det den får till andra tjänster. CFA4 kan inte kontrollera vart det tar vägen.
+	May get project text	Får ta emot projekttext
+	May get text I type	Får ta emot text som jag skriver
+	Needs a key	Kräver en nyckel
+	Store the key in the secret store as: {name}	Spara nyckeln i hemlighetslagret som: {name}
+	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	CFA4-databasen är inte tillgänglig, så inget kan tillåtas och inget skickas.
+	The server asks for a key. Store it in the secret store.	Servern begär en nyckel. Spara den i hemlighetslagret.
+	Use http:// for a server on this computer, or https:// for a provider on the internet.	Använd http:// för en server på den här datorn och https:// för en leverantör på internet.

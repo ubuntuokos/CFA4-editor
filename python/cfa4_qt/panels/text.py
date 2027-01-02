@@ -261,8 +261,8 @@ class TranscriptTab(QWidget):
                     style += f" background-color:{t.hover};"
                 spans.append(f'<a href="w:{i}" style="{style}">{html.escape(str(w.get("text") or ""))}</a>')
             out.append(
-                f'<p style="margin:0 0 2px 0; color:{t.text_dim}; font-size:11px; font-weight:600;">{head}</p>'
-                f'<p style="margin:0 0 10px 0; font-size:13px;">{" ".join(spans)}</p>'
+                f'<p style="margin:0 0 2px 0; color:{t.text_dim}; font-size:{scale.font_px(11)}px; font-weight:600;">{head}</p>'
+                f'<p style="margin:0 0 10px 0; font-size:{scale.font_px(13)}px;">{" ".join(spans)}</p>'
             )
         bar = self.view.verticalScrollBar().value()
         self.view.setHtml("".join(out))

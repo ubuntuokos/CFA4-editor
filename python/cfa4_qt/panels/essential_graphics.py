@@ -19,7 +19,7 @@ from collections.abc import Callable
 from typing import Any
 
 from PySide6.QtCore import QMimeData, QPointF, QRectF, QSettings, QSize, Qt, QTimer, Signal
-from PySide6.QtGui import QColor, QDrag, QFont, QIcon, QImage, QPainter, QPaintEvent, QPen, QPixmap
+from PySide6.QtGui import QColor, QDrag, QIcon, QImage, QPainter, QPaintEvent, QPen, QPixmap
 from PySide6.QtWidgets import (
     QAbstractItemView,
     QCheckBox,
@@ -46,6 +46,7 @@ from PySide6.QtWidgets import (
 from .. import theme
 from ..design import scale
 from ..hot_number import HotSpin
+from ..interaction.section import CollapsibleHeader
 from ..interaction.color import get_color, next_color_gesture
 from ..interaction.gradient import GradientEditor, stops_of
 from ..i18n import N_, fmt, tr
@@ -205,46 +206,20 @@ class GlyphButton(QToolButton):
         paint_glyph(p, r, self.how, t.c("text") if on or hover else t.c("text_dim"))
 
 
-class SectionHeader(QWidget):
+class SectionHeader(CollapsibleHeader):
     """A collapsible section's header row (egui's ``section_header``)."""
 
-    twirled = Signal(str)
+    top, chevron_x, text_x, reserve = 4, 6.0, 18, 50
 
     def __init__(self, title: str, open_: bool, parent: QWidget | None = None) -> None:
-        super().__init__(parent)
-        self.title = title
+        super().__init__(title, 34, parent)
         self.open = open_
         self.setObjectName(f"graphics.section.{title.replace(' ', '')}")
-        self.setFixedHeight(scale.px(34))
         self.extra: QWidget | None = None
 
     def resizeEvent(self, _e: Any) -> None:
         if self.extra is not None:
             self.extra.move(self.width() - self.extra.width() - 4, 4 + (30 - self.extra.height()) // 2)
-
-    def paintEvent(self, _e: QPaintEvent) -> None:
-        t = theme.current()
-        p = QPainter(self)
-        p.setRenderHint(QPainter.RenderHint.Antialiasing)
-        p.setPen(t.c("separator"))
-        p.drawLine(0, 4, self.width(), 4)
-        mid = 4 + 15
-        p.setPen(Qt.PenStyle.NoPen)
-        p.setBrush(t.c("text_dim"))
-        if self.open:
-            p.drawPolygon([QPointF(1, mid - 3), QPointF(11, mid - 3), QPointF(6, mid + 3)])
-        else:
-            p.drawPolygon([QPointF(3, mid - 5), QPointF(9, mid), QPointF(3, mid + 5)])
-        font = QFont(self.font())
-        font.setPixelSize(scale.font_px(13))
-        font.setWeight(QFont.Weight.DemiBold)
-        p.setFont(font)
-        p.setPen(t.c("text"))
-        p.drawText(QRectF(18, 4, self.width() - 50, 30), Qt.AlignmentFlag.AlignVCenter, tr(self.title))
-
-    def mousePressEvent(self, e: Any) -> None:
-        if e.button() == Qt.MouseButton.LeftButton:
-            self.twirled.emit(self.title)
 
 
 class ColorButton(QPushButton):

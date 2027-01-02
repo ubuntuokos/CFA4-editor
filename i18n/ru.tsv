@@ -28,6 +28,8 @@
 	Align to Video Frame	Выровнять по видеокадру
 	Align to Video Frame as Group	Выровнять как группу по видеокадру
 	All Panels	Все панели
+	Viewer Focus	Упор на просмотр
+	Bin and Monitors	Папка и мониторы
 	Alpha	Альфа
 	Appearance	Оформление
 	Appearance…	Оформление…
@@ -94,6 +96,8 @@
 	Cut	Вырезать
 	Dark	Темный
 	Darkest	Самый темный
+	Charcoal	Уголь
+	Classic	Классическая
 	Delete Render Files	Удалить файлы рендеринга
 	Delete Render Files In to Out	Удалить файлы рендеринга между точками входа и выхода
 	Delete Tracks…	Удалить дорожки…
@@ -7536,7 +7540,7 @@ skills.error	SKILL_NOT_FOUND	Навык не найден.
 skills.error	SKILL_PATH_ESCAPE	Навык вышел бы за пределы собственного каталога (запрещённый путь или символическая ссылка).
 skills.error	SKILL_UNKNOWN_ID	В реестре нет навыка с таким идентификатором.
 	Files	Файлы
-	Validated	Проверен
+	Validated	Проверено
 	Reviewed	Просмотрен
 	Review queue	Очередь на проверку
 	Released	Выпущен
@@ -7732,3 +7736,34 @@ skills.install	Removed the skill {name} from {target}.	Скилл {name} уда�
 	Read only: running workflows cannot be changed from here yet.	Только чтение: выполняющиеся рабочие процессы пока нельзя изменять отсюда.
 	Blur Background…	Размыть фон…
 	Replace Background…	Заменить фон…
+	Command Search…	Поиск команд…
+	Command Search	Поиск команд
+	Search commands, effects and panels	Поиск команд, эффектов и панелей
+	Enter: run · Ctrl+D: favourite	Enter: выполнить · Ctrl+D: избранное
+	only from its menu	только из своего меню
+	{name} cannot simply be taken back. Press Enter again to run it.	Действие «{name}» нельзя просто отменить. Нажмите Enter ещё раз, чтобы выполнить.
+	Search parameters	Поиск параметров
+	Favorite parameters	Избранные параметры
+	“{w}” is not heard or marked on the timeline; the block stays where it was	“{w}” не произносится и не отмечено на таймлайне; блок остаётся на месте
+	“{w}” comes before its page can start; the page starts at its place	“{w}” наступает раньше, чем может начаться его страница; страница начинается на своём месте
+	on a roll or crawl only the page's first moment counts; “{w}” is ignored	на прокручиваемой или бегущей странице учитывается только первый момент страницы; “{w}” пропускается
+	“{w}” comes before its page starts; the block shows with the page	“{w}” наступает до начала его страницы; блок появляется вместе со страницей
+	“{w}” comes after its page has ended; the block shows with the page	“{w}” наступает после конца его страницы; блок появляется вместе со страницей
+	“{w}”: its block is not on a page	“{w}”: его блок не находится ни на одной странице
+	a moment to appear at stands on a row without a name or picture; it is ignored	момент появления стоит в строке без имени или изображения; он пропускается
+	the block already has a moment to appear at; this one is ignored	у блока уже есть момент появления; этот пропускается
+	“{v}” is not a moment to appear at: write a spoken word in quotes, a narration cue in brackets ([intro]) or a timeline marker after # (#Cast)	“{v}” — не момент появления: напишите произносимое слово в кавычках, метку закадрового текста в квадратных скобках ([intro]) или маркер таймлайна после # (#Актёры)
+	Until the narration ends ({time})	До конца закадрового текста ({time})
+	Set 3D Asset Details	Задать сведения о 3D-ресурсе
+	No job has run yet.	Ни одно задание ещё не выполнялось.
+	This version of the AI service does not support jobs.	Эта версия службы ИИ не поддерживает задания.
+	Add FCC Proxy	Добавить прокси FCC
+	Allow providers outside this computer	Разрешить поставщиков за пределами этого компьютера
+	FCC forwards what it gets to other services. CFA4 cannot check where it goes.	FCC пересылает полученное другим службам. CFA4 не может проверить, куда оно уходит.
+	May get project text	Может получать текст проекта
+	May get text I type	Может получать набранный мной текст
+	Needs a key	Нужен ключ
+	Store the key in the secret store as: {name}	Сохраните ключ в хранилище секретов под именем: {name}
+	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	База данных CFA4 недоступна, поэтому ничего нельзя разрешить и ничего не отправляется.
+	The server asks for a key. Store it in the secret store.	Сервер запрашивает ключ. Сохраните его в хранилище секретов.
+	Use http:// for a server on this computer, or https:// for a provider on the internet.	Для сервера на этом компьютере используйте http://, а для поставщика в интернете — https://.

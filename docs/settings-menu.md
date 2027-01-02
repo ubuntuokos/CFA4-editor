@@ -33,6 +33,9 @@ Next step (approved 2026-11-27): [plans/CFA4-SETTINGS-HW-002.md](https://github.
     engine, then FFmpeg and GStreamer, [ADR 0005](adr/ADR-0005-media-backends.md)), each with
     whether it is compiled in, available and switched on, its version, licence and problem, and
     the patent-restricted codecs of the Ubuntu model ([licensing.md](licensing.md) §7).
+    Each entry also carries what the Adapter Registry says (`adapterId`, `adapterState`,
+    `adapterReason`, `licenseStatus`, CFA4-ADAPTER-REGISTRY-001 §5.1); a fallback takes a file only
+    while its adapter is `Enabled`.
 - OK saves only the changed keys; Reset Page… resets one category after a confirmation and keeps
   unsaved edits of the other pages. Settings the engine stores but does not act on yet are shown
   greyed out with "no effect yet".
@@ -146,7 +149,7 @@ Again, never polled) as a third kind on the same page: Details (manufacturer, pr
 serial number, `/dev/bus/usb/BBB/DDD`), Capabilities (protocol, available as files, user access),
 Settings (**Open in Media Browser** on the gvfs folder `/run/user/<uid>/gvfs/gphoto2:host=…` or
 `mtp:host=…`, matched by bus and device number or by name and only when unique; without one a note
-says that GNOME-based desktops mount it when the file manager opens it) and Diagnostics. Without
+says that opening the file manager mounts it) and Diagnostics. Without
 access to the device node the page names the udev rule's package (libgphoto2 for PTP, libmtp for
 MTP), and the Overview's camera row, which counts these devices too, warns. CFA4 mounts nothing and
 has no PTP/MTP code of its own.

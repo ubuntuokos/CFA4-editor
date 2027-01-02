@@ -140,6 +140,22 @@ Bezier handle sideways sets the influence; dragging it up or down makes the segm
 
 In the Lumetri curve editors: PageUp / PageDown choose a point, the arrows move it (Shift: finely),
 Insert adds a point after it, Delete removes it.
+## Command Search
+
+Edit ▸ Command Search… (Ctrl+Shift+P, rebindable as `app.commandSearch`) finds every command,
+effect, transition, preset and panel by typing, without regard to case or accents. Typing and
+choosing run nothing: Enter or a click does. A destructive command asks for a second Enter; a
+`human_only` command is only listed (run it from its menu); a disabled one is dimmed. Ctrl+D
+keeps a row as a favourite; favourites and recently run entries are listed first.
+
+## Panel sections, parameter search and favourites
+
+The collapsible sections of Properties, Essential Graphics, Essential Sound and Lumetri Color share
+one header (`interaction/section.py`; a click, Space or Enter), and each panel keeps which are open.
+Effect Controls and Properties have a parameter search field (every word, without regard to case or
+accents; it opens what it finds). Right-click a parameter to add it to the favourites: they are
+listed at the top of both panels, kept as effect and parameter ids (`params/favourites`), so a
+language change keeps them; a damaged saved value is ignored.
 
 ## Architecture
 
@@ -310,7 +326,7 @@ Decision record: `docs/adr/ADR-F8-QT6-RUST-ENGINE-2026-10-23.md`; parity status:
 | `python/cfa4_qt/crash.py` | never-crash guard for the Python side (log + error window) |
 | `python/cfa4_qt/audio_backend.py`, `media_backends.py` | audio output (QAudioSink), media backend listing |
 | `python/cfa4_qt/theme.py`, `branding.py`, `desktop_entry.py` | the theme (Qt palette and style sheet from the tokens), CFA4 logo, user desktop entry |
-| `python/cfa4_qt/design/` | the design system (CFA4-DESIGN-SYSTEM-001): `primitives.py` raw scales, `tokens.py` semantic colours per theme (Darkest, Dark, Light, CFA4), `qss.py` the style sheet from the tokens, `content.py` / `content_panels.py` colours of content, `contrast.py` the contrast helper, `scale.py` the interface size (`appearance.uiFontSize`, 7–24 pt) multiplier; guide: [`design-system.md`](design-system.md); no Qt import except for `QColor` in `Tokens.c()`; a colour literal outside it fails `scripts/ci/check_design_tokens.py` |
+| `python/cfa4_qt/design/` | the design system (CFA4-DESIGN-SYSTEM-001): `primitives.py` raw scales, `tokens.py` semantic colours per theme (Darkest, Dark, Light, CFA4, Charcoal, Classic), `qss.py` the style sheet from the tokens, `content.py` / `content_panels.py` colours of content, `contrast.py` the contrast helper, `scale.py` the interface size (`appearance.uiFontSize`, 7–24 pt) multiplier; guide: [`design-system.md`](design-system.md); no Qt import except for `QColor` in `Tokens.c()`; a colour literal outside it fails `scripts/ci/check_design_tokens.py` |
 | `python/cfa4_qt/status_bar.py`, `hot_number.py`, `calc.py`, `timecode.py`, `dialogs.py` | shared widgets and helpers |
 | `python/cfa4_qt/credits.py`, `export_summary.py` | About credits, export summary lines |
 | `python/cfa4_qt/panels/` | one module per panel or dialog (Project, Media Browser, Timeline, monitors, Effect Controls, mixers, Lumetri, Essential Graphics / Sound, Text, Export, Credits ([credits.md](credits.md)), Preferences, …) |
@@ -375,7 +391,8 @@ text is translated in all 32 full catalogs (`i18n/required/CFA4-MEDIA-QC.keys`).
 
 An installed package adds a studio with an entry point in the `cfa4.studios` group that names a `register(host)`
 function (`python/cfa4_qt/studio_host.py`): `host.add_panel` (closed until opened from the Window menu),
-`host.add_menu_action` (Tools, or File ▸ New with `new_project=True`), `host.engine` and `host.log`. A studio that
+`host.add_menu_action` (Tools, or File ▸ New with `new_project=True`), `host.add_audio_track_action` (the
+right-click menu of an audio track's header in the Timeline), `host.engine` and `host.log`. A studio that
 fails to load is logged in the Events panel and removed; without studios nothing changes.
 
 A studio stores its screenplays, entities and dependency edges with the `story.*` methods of `cfa4-cli serve`

@@ -136,3 +136,12 @@ fn a_media_layer_without_its_file_is_reported() {
     .unwrap();
     assert!(kinds(&mut s).contains(&"missingMedia".to_string()));
 }
+
+/// TASK-CONTROL-CENTER T1: a background frame sheet waits for its turn.
+#[test]
+fn a_background_sheet_waits_for_the_task_queue() {
+    let (mut s, clip) = title(json!({}));
+    let path = temp("queued");
+    crate::background::starved::waits_cancels_and_runs(&mut s, "graphics.frameSheet", json!({"clip": clip.0, "background": true, "path": path}));
+    let _ = std::fs::remove_file(&path);
+}

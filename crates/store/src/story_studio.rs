@@ -114,7 +114,18 @@ impl StoryStore {
             .await
             .map_err(db)?;
         if added == 0 {
-            return Err(StudioError::Exists(format!("screenplay {} already exists", scope.story_id)));
+            // a screenplay that only holds the project's canvas cast has no branch yet
+            let empty = tx
+                .query_opt(
+                    "SELECT 1 FROM story.screenplay s WHERE s.story_id = $1 AND s.project_id IS NOT DISTINCT FROM $2 \
+                     AND NOT EXISTS (SELECT 1 FROM story.screenplay_branch b WHERE b.story_id = s.story_id) FOR UPDATE",
+                    &[&scope.story_id, &scope.project_id],
+                )
+                .await
+                .map_err(db)?;
+            if empty.is_none() {
+                return Err(StudioError::Exists(format!("screenplay {} already exists", scope.story_id)));
+            }
         }
         tx.execute("INSERT INTO story.screenplay_branch (story_id, branch_id, head_revision) VALUES ($1, $2, 1)", &[&scope.story_id, &branch_id])
             .await

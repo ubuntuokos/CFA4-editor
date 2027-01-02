@@ -1,20 +1,28 @@
 {
   "source_repository": "https://github.com/ubuntuokos/CFA4-AI_modules",
-  "source_commit": "d1fb01cebffa645b861ed67c3d04af2758bd6f96",
+  "source_commit": "dbaf30feef245bf944a264f273362afaf4bf10d4",
   "original_crate_manifest_blob_sha1": "6e6b125817532cecebe31115d5e9314289edf992",
   "note": "Sources and README copied byte-for-byte from the pinned upstream commit by scripts/dev/vendor_ai_jobs.py; Cargo.toml adapted (workspace fields resolved, no workspace crate as local paths, no test targets). Used by cfa4-engine and cfa4-provider-host for the local AI servers (CFA4-AG-UI-INTEGRATION-001 F5).",
   "files": {
     "src/capability.rs": "f371c5ce2afa24392adfc807c4302bf83ee2bcb4",
+    "src/consent.rs": "2319adc520b485e107e07eccd5e864fdd7d77023",
+    "src/consent_tests.rs": "27ee2c13cd8bb770754a596fcb0eb957df2c4bf2",
+    "src/cost.rs": "00bf50d476d85bed16134559dabff207ae1ec74e",
     "src/discovery.rs": "5b2a5fe469934597ad92e1e9d51c7030d2344766",
-    "src/endpoint.rs": "05d153ab1adb31239871d528e36b1e873d5536d8",
-    "src/lib.rs": "4564cc8ec84f1009de8de4e681fbecc7188548bf",
-    "src/tests.rs": "4b4c1f8428f3285eabb895278d917e8b9ebead2b"
+    "src/endpoint.rs": "a80a5d5dde2725bfd6f485a557fbd971974d6759",
+    "src/fallback.rs": "eef5d32206b87d39bd8fa69f373e15cd44dc869b",
+    "src/lib.rs": "3aa3d1bec3055807f93f5f6a99992537f18667b2",
+    "src/tests.rs": "2790468ff8d657127f7182751b081c7411c11b4a"
   },
   "sha256": {
     "src/capability.rs": "7f340ef0683df48cc7631816f232eedb7509ad11b444b4e3102406ee084cf9a1",
+    "src/consent.rs": "b9f75d9cf93ab50048c1bc22309e9b08a81b3a2b91008310e3ebdce22ca3289f",
+    "src/consent_tests.rs": "8b59453abf9e046abe9905b0b06cf8c20f678e9f67dcfc8c37fec6db2c8a3141",
+    "src/cost.rs": "535083a5c619ac18cc887bcb56426993389071aaec9930c69fed725485867b17",
     "src/discovery.rs": "73e122a164df4038d69353860c676554dbbd7e9a954b5ad9cba28babed2351f0",
-    "src/endpoint.rs": "396a4798af4f86c22bdb3c70c50157fc77b58c103c6d3934cf618b7f745d8c2b",
-    "src/lib.rs": "ff0c4a0c8ec8bac481b6c958d6df761ea9dd07e9559621b5ed646d94553dffa9",
-    "src/tests.rs": "58d56669962c85cf808c2d2e8bb3cf204c41bd4338839d9be2e00e4d07454692"
+    "src/endpoint.rs": "4380019485801851b76f954d191652b0ecd6ecaf53c60410d78c774cbacbe8f2",
+    "src/fallback.rs": "db557a73df0adf76d73d6ca6c6d50dc2dcf66f4f1d699af1fc69f9746d4461a2",
+    "src/lib.rs": "8f75d4da6158f2f1ee289fd2dbdec07fba3bafcbba05e832ff481cc4a80de4de",
+    "src/tests.rs": "be1745de3879e20e7f73fa5b938ecb3bfeb7e3547e385da52d1739d48d03d0b8"
   }
 }

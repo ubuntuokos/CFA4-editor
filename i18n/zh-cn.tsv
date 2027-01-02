@@ -32,6 +32,8 @@
 	Align to Video Frame	与视频帧对齐
 	Align to Video Frame as Group	作为组与视频帧对齐
 	All Panels	所有面板
+	Viewer Focus	预览优先
+	Bin and Monitors	素材箱与监视器
 	Alpha	Alpha
 	Appearance	外观
 	Appearance…	外观…
@@ -96,6 +98,8 @@
 	Create Proxies…	创建代理文件…
 	Cut	剪切
 	Darkest	最暗
+	Charcoal	炭灰
+	Classic	经典
 	Delete Render Files	删除渲染文件
 	Delete Render Files In to Out	删除入点到出点间的渲染文件
 	Delete Tracks…	删除轨道…
@@ -7748,3 +7752,34 @@ skills.install	Removed the skill {name} from {target}.	已从 {target} 删除技
 	Read only: running workflows cannot be changed from here yet.	只读：暂时无法在此处更改正在运行的工作流。
 	Blur Background…	模糊背景…
 	Replace Background…	替换背景…
+	Command Search…	命令搜索…
+	Command Search	命令搜索
+	Search commands, effects and panels	搜索命令、效果和面板
+	Enter: run · Ctrl+D: favourite	Enter：运行 · Ctrl+D：收藏
+	only from its menu	仅能从其菜单运行
+	{name} cannot simply be taken back. Press Enter again to run it.	{name} 无法简单撤销。再次按 Enter 运行。
+	Search parameters	搜索参数
+	Favorite parameters	收藏的参数
+	“{w}” is not heard or marked on the timeline; the block stays where it was	“{w}”没有在旁白中说出,也不是时间线上的标记;该块保持原位
+	“{w}” comes before its page can start; the page starts at its place	“{w}”早于其页面能开始的时间;页面在原位开始
+	on a roll or crawl only the page's first moment counts; “{w}” is ignored	滚动或横向滚动页面只采用页面的第一个时刻;“{w}”被忽略
+	“{w}” comes before its page starts; the block shows with the page	“{w}”早于其页面开始;该块随页面一起出现
+	“{w}” comes after its page has ended; the block shows with the page	“{w}”晚于其页面结束;该块随页面一起出现
+	“{w}”: its block is not on a page	“{w}”:它的块不在任何页面上
+	a moment to appear at stands on a row without a name or picture; it is ignored	出现时刻位于没有名字或图片的行;已忽略
+	the block already has a moment to appear at; this one is ignored	该块已有出现时刻;此项被忽略
+	“{v}” is not a moment to appear at: write a spoken word in quotes, a narration cue in brackets ([intro]) or a timeline marker after # (#Cast)	“{v}”不是出现时刻:请用引号写出说出的词,用方括号写旁白提示([intro]),或在 # 后写时间线标记(#演员)
+	Until the narration ends ({time})	直到旁白结束({time})
+	Set 3D Asset Details	设置 3D 资源信息
+	No job has run yet.	尚未运行任何任务。
+	This version of the AI service does not support jobs.	此版本的 AI 服务不支持任务。
+	Add FCC Proxy	添加 FCC 代理
+	Allow providers outside this computer	允许本机以外的提供商
+	FCC forwards what it gets to other services. CFA4 cannot check where it goes.	FCC 会把收到的内容转发给其他服务。CFA4 无法检查其去向。
+	May get project text	可以接收项目文本
+	May get text I type	可以接收我输入的文本
+	Needs a key	需要密钥
+	Store the key in the secret store as: {name}	请在密钥库中按此名称保存密钥：{name}
+	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	CFA4 数据库不可用，因此无法授权，也不会发送任何内容。
+	The server asks for a key. Store it in the secret store.	服务器要求密钥。请将其保存到密钥库。
+	Use http:// for a server on this computer, or https:// for a provider on the internet.	本机上的服务器请使用 http://，互联网上的提供商请使用 https://。

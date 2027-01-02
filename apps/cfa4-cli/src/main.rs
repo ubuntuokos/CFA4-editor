@@ -40,10 +40,12 @@ mod crypt_cmd;
 mod engine_log;
 mod ff_args;
 mod ff_cmd;
+mod gpu_conformance;
 mod gpu_multi;
 mod gpu_report;
 mod gpu_transfer;
 mod media_ops;
+mod memory_host;
 mod mi_bench;
 mod probe;
 mod qc;
@@ -211,6 +213,9 @@ SUBCOMMANDS
                                 (status `unsupported`); exit code 1 only when the data differs
   mi-bench lexical --cases f.json [--k 10] [--split selection]
                                 lexical search measurement (Recall@K, p95) against the media index; JSON
+  gpu-conformance [--repeat N] [--allow-software]
+                                       check every GPU and hardware codec path (allocation, kernel,
+                                       transfer, device loss, decode/encode); prints JSON
   gpu-multi-check [--n N] [--layers K] [--repeat R] [--devices PCI,PCI]
                                 CFA4-VRAMSHARE-001 WP-04: a chain of K matrix products (N x N)
                                 on each hardware GPU alone and split between every ordered pair
@@ -328,6 +333,8 @@ impl Backend {
         }
         let mut s = Session::default();
         s.camera_host = Some(std::sync::Arc::new(camera_host::V4l2Cameras));
+        // `memory.*`: connects on the first call only
+        s.set_project_memory(std::sync::Arc::new(memory_host::StoreMemory));
         // user export presets (and other per-user libraries) from the data directory
         if let Some(dir) = a.opt("--data-dir").map(std::path::PathBuf::from).or_else(cfa4_engine::autosave::default_data_dir) {
             s.export_presets.set_dir(&dir);
@@ -816,6 +823,21 @@ async fn cli() {
                 std::process::exit(1);
             }
         }
+        "gpu-conformance" => {
+            let repeat = match a.opt("--repeat") {
+                None => gpu_conformance::DEFAULT_REPEAT,
+                Some(v) => v
+                    .parse()
+                    .ok()
+                    .filter(|n| (1..=gpu_conformance::MAX_REPEAT).contains(n))
+                    .unwrap_or_else(|| usage(format!("--repeat takes a number from 1 to {}", gpu_conformance::MAX_REPEAT))),
+            };
+            let (report, ok) = gpu_conformance::run(&gpu_conformance::Options { repeat, allow_software: a.flag("--allow-software") });
+            outln!("{report:#}");
+            if !ok {
+                std::process::exit(1);
+            }
+        }
         "gpu-multi-check" => {
             let number = |name: &str, default: u32, max: u32| match a.opt(name) {
                 None => default,
@@ -1137,6 +1159,11 @@ async fn cli() {
                     Ok(workflows) => s.tasks.set_workflows(std::sync::Arc::new(Workflows(workflows))),
                     Err(e) => diag(format_args!("cfa4-cli serve: the workflow view is off ({e}); tasks run as before")),
                 }
+                // consents for external AI providers (CFA4-AG-UI-INTEGRATION-001 F6); without them nothing is sent
+                match cfa4_store::StoreConfig::load().and_then(|c| cfa4_store::ai_provider::StoreProviders::start(c, std::time::Duration::from_secs(5))) {
+                    Ok(providers) => s.provider_records = Some(std::sync::Arc::new(Providers(providers))),
+                    Err(e) => diag(format_args!("cfa4-cli serve: AI provider consents are off ({e}); nothing is sent to providers")),
+                }
                 // the media index (CFA4-MEDIA-INTELLIGENCE-001 F1): search and status; without it the `mi.*` commands say so
                 match cfa4_store::StoreConfig::load().and_then(|c| cfa4_store::mi_engine::StoreIndex::start(c, std::time::Duration::from_secs(5))) {
                     Ok(index) => s.set_media_index(std::sync::Arc::new(index)),
@@ -1286,6 +1313,42 @@ fn set_custom_bounds(p: &mut Value, start: Option<&str>, end: Option<&str>) {
     }
     if let Some(s1) = end {
         p["endSeconds"] = parse_value(s1);
+    }
+}
+
+/// The engine's view of the stored AI provider consents.
+struct Providers(cfa4_store::ai_provider::StoreProviders);
+
+fn row_of(c: &cfa4_provider::Consent) -> cfa4_store::ai_provider::ConsentRow {
+    let data = if c.data == cfa4_provider::DataClass::UserText { "user_text" } else { "project_text" };
+    cfa4_store::ai_provider::ConsentRow {
+        project: c.project.clone().into(),
+        endpoint: c.endpoint.clone(),
+        destination: c.destination.clone(),
+        data: data.to_owned(),
+    }
+}
+
+impl cfa4_engine::ai_provider::ProviderRecords for Providers {
+    fn grant(&self, consent: &cfa4_provider::Consent, granted_by: &str) -> Result<bool, String> {
+        self.0.grant(row_of(consent), granted_by)
+    }
+
+    fn revoke(&self, consent: &cfa4_provider::Consent) -> Result<bool, String> {
+        self.0.revoke(row_of(consent))
+    }
+
+    fn consents(&self, project: &cfa4_provider::ProjectId) -> Result<Vec<cfa4_provider::Consent>, String> {
+        let rows = self.0.list(&String::from(project.clone()))?;
+        Ok(rows
+            .into_iter()
+            .map(|row| cfa4_provider::Consent {
+                project: project.clone(),
+                endpoint: row.endpoint,
+                destination: row.destination,
+                data: if row.data == "user_text" { cfa4_provider::DataClass::UserText } else { cfa4_provider::DataClass::ProjectText },
+            })
+            .collect())
     }
 }
 

@@ -5,7 +5,7 @@
 > Ha egy terv, PR vagy audit ellentmond ennek a dokumentumnak, ez a dokumentum az irányadó,
 > és az ellentmondást jelezni kell a tulajdonosnak (`ubuntuokos`), nem csendben feloldani.
 
-**Utolsó módosítás:** 2026-12-30 · **Tulajdonos:** ubuntuokos
+**Utolsó módosítás:** 2027-01-01 · **Tulajdonos:** ubuntuokos
 
 ## 1. Mi a CFA4?
 
@@ -47,6 +47,8 @@ támogatási idő. A CFA4 **önkéntes adománnyal** támogatható. A licencszab
 2. **Minden grafikus Ubuntu-változaton fusson** (lásd 3. pont), a mindenkori LTS-en.
    Jelenleg: **Ubuntu 26.04 LTS, AMD64**.
 3. **Az MI alapvetően helyi**: a felhasználó gépén fut, a felhasználó adatai nem hagyják el a gépet.
+   Egyetlen kivétel a külső AI-szolgáltató, kifejezett hozzájárulással, alapból kikapcsolva (8. pont,
+   [ADR 0027](docs/adr/ADR-0027-ugynoki-feluletmodell-es-kulso-ai-vegpontok.md)).
 4. **Gyártófüggetlen gyorsítás.** Semmi nem függhet egyetlen GPU-gyártótól. Az NVIDIA mellett az
    AMD és Intel GPU-k, valamint a gépben lévő NPU-k ugyanúgy használhatók legyenek (VA-API, Vulkan,
    ahol van: NPU), és mindig legyen CPU-s tartalék. NVIDIA-specifikus út (NVDEC, NVENC, CUDA) csak
@@ -65,27 +67,17 @@ támogatási idő. A CFA4 **önkéntes adománnyal** támogatható. A licencszab
    programfájl vagy a `cfa4` program saját indítási módja legyen, az adott terület terve dönti el.
    Első alkalmazása: a feliratozó terve ([`SUBTITLE-STUDIO-PLAN-001-FINAL-1.2`](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/SUBTITLE-STUDIO-PLAN-001-FINAL-1.2.md), D1).
 
-## 3. Célplatform: minden grafikus Ubuntu-változat
+## 3. Célplatform: KDE Plasma (Ubuntu 26.04)
 
-A Qt6 alkalmazásnak Waylanden **és** X11-en is működnie kell, mert a 26.04 változatai közül
-a GNOME-os és a Budgie csak Waylandet használ, több másik pedig még X11-et is kínál.
+A Qt6 alkalmazásnak KDE Plasma alatt Waylanden **és** X11-en is működnie kell (tulajdonosi
+döntés, 2026-12-31: csak KDE; a GNOME és a többi asztali környezet nem cél).
 
 | Változat (26.04 LTS) | Asztali környezet | Megjegyzés |
 |---|---|---|
-| Ubuntu | GNOME 50 | csak Wayland |
 | Kubuntu | KDE Plasma | **elsődleges fejlesztői környezet** |
 | Ubuntu Studio | KDE Plasma | kreatív célközönség, kiemelten fontos; **a tulajdonos referenciagépe** ([`docs/development/reference-machine.md`](docs/development/reference-machine.md)) |
-| Xubuntu | Xfce | |
-| Lubuntu | LXQt | Qt-alapú, könnyű |
-| Ubuntu Budgie | Budgie | csak Wayland |
-| Ubuntu Cinnamon | Cinnamon | |
-| Edubuntu | GNOME | |
-| Ubuntu Kylin | UKUI | |
 
-Az Ubuntu MATE-nek nincs 26.04-es kiadása, az Ubuntu Unity 26.04 nem LTS. Ezeket akkor
-vesszük fel, ha LTS-kiadásuk lesz.
-
-Minden változaton ellenőrizendő: telepítés és eltávolítás, menübejegyzés és ikon,
+Mindkét változaton ellenőrizendő: telepítés és eltávolítás, menübejegyzés és ikon,
 fájltársítás, megnyitás/mentés párbeszédablak, hang, GPU-gyorsítás és CPU-s tartalék.
 Csomagformátumok: `.deb` és `tar.gz`. Az AppImage és a Flatpak nem része a terjesztésnek (tulajdonosi döntés, 2026-12-29).
 
@@ -159,7 +151,7 @@ rögzíteni kell a licencét és a forrását, a modellek nem töltődnek le a f
 
 1. **Qt6-felület** az F8 ADR 2–7. lépése szerint: háttérszálak → médiaböngésző és projekt → idővonal
    → előnézet, hang és GPU → export → csomagolás.
-2. **Futás minden grafikus Ubuntu-változaton** (3. pont): Wayland és X11 teszt.
+2. **Futás KDE Plasma alatt** (3. pont): Wayland és X11 teszt.
 3. A meglévő vágóképességek átemelése a Qt6-felületre, Premiere-paritás folytatása.
 4. Új területek fokozatosan: konvertálás → feliratozás → hangszerkesztés → szinkron → publikálás
    → 2D animáció → 3D/VFX. Az élő stúdió (4. pont) a `CFA4-LIVE-STUDIO-001` terv szerint: az S0
@@ -187,3 +179,5 @@ A dokumentumok és a hozzájuk tartozó kód a `main`-ben vannak (#35, 2026-10-2
 - Mennyi MI-modell kerüljön a csomagba: **eldöntve** (tulajdonosi döntés, 2026-12-20, `AGENTS.md` R4.7). A CFA4 a modelleket nem terjeszti, csak az azokat használó alkalmazásokat; a csomag modellt nem tartalmaz. A felhasználó felelőssége, hogy a modell felhasználói feltételeit megismerje, és az első alkalommal magának töltse le.
 - Felhős MI: eldöntve (tulajdonosi döntés, 2027-01-01). A CFA4 MI-je alapvetően helyi; minden funkció felhő nélkül is működik. Felhős szolgáltatás kivételesen használható, a felhasználó kifejezett engedélyével. A kapcsoló alapból ki van kapcsolva. Adat csak ezzel az engedéllyel hagyhatja el a gépet. A részleteket az érintett tervek rögzítik (CFA4-FINAL-PLAN Provider Adapter, CFA4-AG-UI-INTEGRATION-001 szolgáltatói átjáró).
   - Külső videóforrás (erre a területre eldöntve, tulajdonosi döntés V-5, 2026-11-15; [CFA4-VIDEO-EXTERNAL-SOURCES-001](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/CFA4-VIDEO-EXTERNAL-SOURCES-001-1.0.md)): oEmbed-metaadat és ÁSZF-engedélyes letöltés kapcsolhatóan, külön folyamatban (`cfa4-fetch`), alapból kikapcsolva, kérésenkénti jóváhagyással és naplózással. A felhős MI kérdése más területekre nyitott marad.
+  - AI-szolgáltatók: **eldöntve** (tulajdonosi döntés, 2026-12-29): kivételesen, projektenkénti és adatosztályonkénti
+    hozzájárulással, alapból kikapcsolva; kép, videó és hang nem küldhető ([ADR 0027](docs/adr/ADR-0027-ugynoki-feluletmodell-es-kulso-ai-vegpontok.md)).

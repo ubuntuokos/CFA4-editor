@@ -14,6 +14,10 @@
 //!   on a card page also a vertical one, with `Below` / `Above` (see [`CardPoint`]).
 //! - **Voice** (`Hang`, `Szinkronhang`): who dubs the character on that row; it stands beside
 //!   the body cell of its row in its own column (content style `voice*` fields).
+//! - **Appear At** (`Megjelenés`, F10-C21a): when the block shows up: a spoken word of the
+//!   narration in quotes (`"Jordan"`, also `„…”`, `“…”`, `«…»`, `「…」`), a narration cue in
+//!   brackets (`[intro]`, the script's `[cue intro]`) or a timeline marker after `#` (`#Cast`);
+//!   see [`Appear`].
 //! - **Page Style** starts a new page with that style.
 //! - **Page Runtime** sets the current page's duration; **Page Gap** the empty time after it.
 //!   Durations are timecodes (`00:00:12:00`), seconds (`12s`, `1.5s`) or frames (`300f`).
@@ -47,6 +51,100 @@ pub enum Column {
     PageGap,
     /// The voice: who dubs the character (F10-C16, `Voice` / `Hang`).
     Voice,
+    /// When the block appears: a spoken word, a narration cue or a marker (F10-C21a).
+    Appear,
+}
+
+/// The `Appear At` column's name in CFA4's languages (lower case, without spaces, `-` and `_`).
+const APPEAR_HEADERS: &[&str] = &[
+    "appearat",
+    "appear",
+    "showat",
+    "megjelenés",
+    "megjelenik",
+    "erscheinen",
+    "einblenden",
+    "apparition",
+    "apparaîtà",
+    "aparición",
+    "aparecer",
+    "comparsa",
+    "apparire",
+    "aparição",
+    "aparecerem",
+    "verschijnen",
+    "visas",
+    "vises",
+    "näkyy",
+    "ilmub",
+    "pasirodo",
+    "pojawienie",
+    "pojawiasię",
+    "zobrazení",
+    "objeví",
+    "pojavi",
+    "pojavljivanje",
+    "појављивање",
+    "појава",
+    "появление",
+    "поява",
+    "появя",
+    "пайдаболу",
+    "გამოჩენა",
+    "εμφάνιση",
+    "görünme",
+    "görünür",
+    "muncul",
+    "xuấthiện",
+    "表示",
+    "登場",
+    "등장",
+    "표시",
+    "出现",
+    "出現",
+    "కనిపించు",
+];
+
+/// When a block appears (the `Appear At` column, F10-C21a). The words, cues and markers are
+/// matched on the timeline when the credits are placed or refreshed.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum Appear {
+    /// The first time these words are heard after the moment before (the narration's word
+    /// times, else a transcript's), compared without case and punctuation.
+    Words(String),
+    /// A `[cue name]` of the narration's script.
+    Cue(String),
+    /// A timeline marker, by name.
+    Marker(String),
+}
+
+/// Longest `Appear At` text kept (characters).
+pub const MAX_APPEAR_CHARS: usize = 200;
+
+impl Appear {
+    /// `"Jordan Lee"`, `[intro]` or `#Cast`; `None` for anything else.
+    pub fn parse(cell: &str) -> Option<Appear> {
+        let v = cell.trim();
+        if v.is_empty() || v.chars().count() > MAX_APPEAR_CHARS {
+            return None;
+        }
+        for (a, b) in [('"', '"'), ('„', '”'), ('“', '”'), ('”', '”'), ('«', '»'), ('»', '«'), ('「', '」'), ('『', '』'), ('\'', '\'')] {
+            if let Some(inner) = v.strip_prefix(a).and_then(|x| x.strip_suffix(b)) {
+                let w = inner.trim();
+                return (!w.is_empty()).then(|| Appear::Words(w.to_string()));
+            }
+        }
+        if let Some(inner) = v.strip_prefix('[').and_then(|x| x.strip_suffix(']')) {
+            let inner = inner.trim();
+            let name = inner.strip_prefix("cue ").map_or(inner, str::trim);
+            return (!name.is_empty()).then(|| Appear::Cue(name.to_string()));
+        }
+        if let Some(name) = v.strip_prefix('#') {
+            let name = name.trim();
+            return (!name.is_empty()).then(|| Appear::Marker(name.to_string()));
+        }
+        None
+    }
 }
 
 /// The `Voice` column's name in CFA4's languages (lower case, without spaces, `-` and `_`).
@@ -127,6 +225,7 @@ impl Column {
             "pageruntime" | "runtime" | "játékidő" | "oldalhossz" => Column::Runtime,
             "pagegap" | "oldalköz" => Column::PageGap,
             v if VOICE_HEADERS.contains(&v) => Column::Voice,
+            v if APPEAR_HEADERS.contains(&v) => Column::Appear,
             // F10-C25b: the other finished CFA4 languages
             v if crate::lexicon::column(v).is_some() => return crate::lexicon::column(v),
             // Cinecred's names in its other languages
@@ -220,6 +319,8 @@ pub struct Block {
     pub card_point: Option<CardPoint>,
     /// 1-based row of the block's first cell.
     pub row: usize,
+    /// When the block appears (`Appear At`, F10-C21a), with the row of its cell.
+    pub appear: Option<(usize, Appear)>,
 }
 
 /// A point along a spine (a column of blocks): its top, middle or bottom.
@@ -503,6 +604,7 @@ pub fn read_sheet(rows: &[Vec<String>], default_page: &str, default_content: &st
         let (gap, cstyle, spine_s) = (cell(Column::Gap), cell(Column::Style), cell(Column::Spine));
         let (pstyle, runtime, pgap) = (cell(Column::Page), cell(Column::Runtime), cell(Column::PageGap));
         let voice = cell(Column::Voice);
+        let appear = cell(Column::Appear);
         let body_blank = raw_body.trim().strip_prefix("{{").and_then(|x| x.strip_suffix("}}")).is_some_and(crate::cinecred::is_blank_word);
 
         // a new page
@@ -573,7 +675,10 @@ pub fn read_sheet(rows: &[Vec<String>], default_page: &str, default_content: &st
         let has_voice = !voice.trim().is_empty();
         if !has_head && !has_body && !has_tail && !has_voice && !has_pics {
             // an empty row (or one with only settings): ends the block; empty rows add a unit
-            let settings_only = [&gap, &cstyle, &spine_s, &pstyle, &runtime, &pgap].iter().any(|v| !v.trim().is_empty());
+            let settings_only = [&gap, &cstyle, &spine_s, &pstyle, &runtime, &pgap, &appear].iter().any(|v| !v.trim().is_empty());
+            if !appear.trim().is_empty() {
+                warn(&mut out, rowno, "a moment to appear at stands on a row without a name or picture; it is ignored".into());
+            }
             if !settings_only {
                 pending_units += 1.0;
             }
@@ -603,6 +708,7 @@ pub fn read_sheet(rows: &[Vec<String>], default_page: &str, default_content: &st
                 spine_cell: std::mem::take(&mut spine_cell_next),
                 card_point,
                 row: rowno,
+                appear: None,
             });
             pending_units = 0.0;
             // a picture block takes no further body cells
@@ -623,6 +729,21 @@ pub fn read_sheet(rows: &[Vec<String>], default_page: &str, default_content: &st
         if has_voice && let Some(b) = page.blocks.last_mut() {
             let at = b.body.len().saturating_sub(1);
             b.voices.push((at, voice.trim().to_string()));
+        }
+        if !appear.trim().is_empty() {
+            match (Appear::parse(&appear), page.blocks.last_mut()) {
+                (Some(a), Some(b)) if b.appear.is_none() => b.appear = Some((rowno, a)),
+                (Some(_), Some(_)) => warn(&mut out, rowno, "the block already has a moment to appear at; this one is ignored".into()),
+                (Some(_), None) => {}
+                (None, _) => warn(
+                    &mut out,
+                    rowno,
+                    format!(
+                        "`{}` is not a moment to appear at: write a spoken word in quotes, a narration cue in brackets ([intro]) or a timeline marker after # (#Cast)",
+                        appear.trim().chars().take(MAX_APPEAR_CHARS).collect::<String>()
+                    ),
+                ),
+            }
         }
     }
     if !page.blocks.is_empty() || out.pages.is_empty() {

@@ -25,6 +25,9 @@ from test_qt_settings_runtime import AiEngine  # noqa: E402
 SERVER = {"id": "server", "name": "Ollama", "address": "http://127.0.0.1:11434", "runsHere": False}
 
 
+CLOUD = {"id": "cloud", "name": "Cloud", "address": "https://api.example.com:443/v1", "runsHere": False, "overInternet": True, "keyName": "ai-provider/abc"}
+
+
 class ServerEngine(AiEngine):
     def __init__(self) -> None:
         super().__init__()
@@ -35,7 +38,8 @@ class ServerEngine(AiEngine):
             return super().execute(command, params, on_reply, on_error)
         self.sent.append((command, params or {}))
         replies: dict[str, Any] = {
-            "ai.provider.list": {"endpoints": [SERVER], "hostInstalled": True},
+            "ai.provider.list": {"endpoints": [SERVER, CLOUD], "hostInstalled": True, "allowExternal": False},
+            "ai.provider.consent.list": {"consents": [{"id": "cloud", "data": "userText", "current": True}]},
             "ai.provider.discover": {"servers": [{"url": "http://127.0.0.1:1234", "usualName": "LM Studio", "added": False}]},
             "ai.provider.status": {"health": "reachable", "models": [{"id": "llama", "class": "gateway"}, {"id": "big:cloud", "class": "external"}]},
         }
@@ -60,7 +64,7 @@ def commands(engine: ServerEngine) -> list[str]:
 def test_opening_the_page_searches_nothing_and_the_declaration_is_human_only(app: Any) -> None:
     engine = ServerEngine()
     d = PreferencesDialog(None, engine, AI_SERVERS_PAGE, devices=audio)
-    assert commands(engine) == ["ai.provider.list"]
+    assert commands(engine) == ["ai.provider.list", "ai.provider.consent.list"]
     check = find(d, QtWidgets.QCheckBox, "settings.aiServers.server.server.runsHere")
     assert check.property(HUMAN_ONLY_PROPERTY) and not check.isChecked()
     check.click()
@@ -80,8 +84,31 @@ def test_search_and_models_run_only_from_their_buttons(app: Any) -> None:
     d.close()
 
 
+def test_leaving_the_computer_and_consents_are_human_only(app: Any) -> None:
+    engine = ServerEngine()
+    d = PreferencesDialog(None, engine, AI_SERVERS_PAGE, devices=audio)
+    given = find(d, QtWidgets.QCheckBox, "settings.aiServers.server.cloud.userText")
+    other = find(d, QtWidgets.QCheckBox, "settings.aiServers.server.cloud.projectText")
+    external = find(d, QtWidgets.QCheckBox, "settings.aiServers.allowExternal")
+    assert given.isChecked() and not other.isChecked() and not external.isChecked()
+    assert d.findChild(QtWidgets.QCheckBox, "settings.aiServers.server.cloud.runsHere") is None
+    assert "ai-provider/abc" in find(d, QtWidgets.QLabel, "settings.aiServers.server.cloud.keyName").text()
+    for check in (given, other, external):
+        assert check.property(HUMAN_ONLY_PROPERTY)
+    find(d, QtWidgets.QCheckBox, "settings.aiServers.server.cloud.projectText").click()
+    assert engine.human[-1] == ("ai.provider.consent.grant", {"id": "cloud", "data": "projectText"})
+    find(d, QtWidgets.QCheckBox, "settings.aiServers.allowExternal").click()
+    allowed: dict[str, Any] = {"allow": True}
+    assert engine.human[-1] == ("ai.provider.allowExternal", allowed)
+    assert not [c for c in commands(engine) if c.endswith((".grant", ".revoke", ".allowExternal"))]
+    find(d, QtWidgets.QPushButton, "settings.aiServers.fcc").click()
+    fcc: dict[str, Any] = {"name": "FCC", "url": "http://127.0.0.1:8082", "needsKey": True}
+    assert any(c == "ai.provider.add" and dict(params) == fcc for c, params in engine.sent)
+    d.close()
+
+
 def test_errors_and_states_are_sentences() -> None:
-    assert "address on this computer" in error_text("AI_PROVIDER_ADDRESS: x")
+    assert "https://" in error_text("AI_PROVIDER_ADDRESS: x")
     assert error_text("AI_PROVIDER_HOST: x") == "The request to the AI server failed."
     assert status_text({"health": "needs_key"}).startswith("The server asks for a key")
     assert status_text({"health": "unreachable"}) == "The server does not answer."

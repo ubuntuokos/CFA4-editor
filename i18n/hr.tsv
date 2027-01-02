@@ -50,6 +50,8 @@
 	Align to Video Frame	Poravnaj s video kadrom
 	Align to Video Frame as Group	Poravnaj s video kadrom kao grupu
 	All Panels	Sve ploče
+	Viewer Focus	Fokus na pregled
+	Bin and Monitors	Mapa i monitori
 	All files	Sve datoteke
 	Amplitude and Compression	Amplituda i kompresija
 	An engine without `serve` was built from a branch without the Qt GUI: switch to the Qt GUI branch and build again, or pass --engine PATH.	Pogon bez naredbe `serve` izgrađen je iz grane bez Qt GUI-ja: prijeđite na granu s Qt GUI-jem i ponovno izgradite ili zadajte --engine PUTANJA.
@@ -584,6 +586,8 @@
 	Step Forward 1 Frame (Right)	Jedan kadar naprijed (desno)
 	Appearance	Izgled
 	Darkest	Najtamnije
+	Charcoal	Ugljen
+	Classic	Klasično
 	Next Appearance Mode	Sljedeći način izgleda
 	(no sequence)	(nema sekvence)
 	All markers are hidden by the colour filter.	Sve su oznake skrivene filtrom boja.
@@ -7751,3 +7755,34 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} uklonjen iz 
 	Read only: running workflows cannot be changed from here yet.	Samo za čitanje: pokrenuti tijekovi rada odavde se još ne mogu mijenjati.
 	Blur Background…	Zamuti pozadinu…
 	Replace Background…	Zamijeni pozadinu…
+	Command Search…	Pretraga naredbi…
+	Command Search	Pretraga naredbi
+	Search commands, effects and panels	Pretraži naredbe, efekte i ploče
+	Enter: run · Ctrl+D: favourite	Enter: pokreni · Ctrl+D: omiljeno
+	only from its menu	samo iz izbornika
+	{name} cannot simply be taken back. Press Enter again to run it.	{name} se ne može jednostavno poništiti. Ponovno pritisnite Enter za pokretanje.
+	Search parameters	Pretraži parametre
+	Favorite parameters	Omiljeni parametri
+	“{w}” is not heard or marked on the timeline; the block stays where it was	“{w}” se ne izgovara niti je označeno na vremenskoj crti; blok ostaje gdje je bio
+	“{w}” comes before its page can start; the page starts at its place	“{w}” dolazi prije nego što stranica može početi; stranica počinje na svom mjestu
+	on a roll or crawl only the page's first moment counts; “{w}” is ignored	na stranici koja se pomiče okomito ili vodoravno računa se samo prvi trenutak stranice; “{w}” se zanemaruje
+	“{w}” comes before its page starts; the block shows with the page	“{w}” dolazi prije početka stranice; blok se prikazuje sa stranicom
+	“{w}” comes after its page has ended; the block shows with the page	“{w}” dolazi nakon kraja stranice; blok se prikazuje sa stranicom
+	“{w}”: its block is not on a page	“{w}”: njegov blok nije ni na jednoj stranici
+	a moment to appear at stands on a row without a name or picture; it is ignored	trenutak pojavljivanja nalazi se u retku bez imena ili slike; zanemaruje se
+	the block already has a moment to appear at; this one is ignored	blok već ima trenutak pojavljivanja; ovaj se zanemaruje
+	“{v}” is not a moment to appear at: write a spoken word in quotes, a narration cue in brackets ([intro]) or a timeline marker after # (#Cast)	“{v}” nije trenutak pojavljivanja: upišite izgovorenu riječ u navodnicima, oznaku naracije u uglatim zagradama ([intro]) ili oznaku vremenske crte nakon # (#Glumci)
+	Until the narration ends ({time})	Do kraja naracije ({time})
+	Set 3D Asset Details	Postavi podatke o 3D resursu
+	No job has run yet.	Još nije pokrenut nijedan posao.
+	This version of the AI service does not support jobs.	Ova verzija AI usluge ne podržava poslove.
+	Add FCC Proxy	Dodaj FCC proxy
+	Allow providers outside this computer	Dopusti pružatelje izvan ovog računala
+	FCC forwards what it gets to other services. CFA4 cannot check where it goes.	FCC prosljeđuje primljeno drugim uslugama. CFA4 ne može provjeriti kamo ide.
+	May get project text	Smije primati tekst projekta
+	May get text I type	Smije primati tekst koji upisujem
+	Needs a key	Treba ključ
+	Store the key in the secret store as: {name}	Spremite ključ u spremište tajni kao: {name}
+	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	Baza podataka CFA4 nije dostupna pa se ništa ne može dopustiti i ništa se ne šalje.
+	The server asks for a key. Store it in the secret store.	Poslužitelj traži ključ. Spremite ga u spremište tajni.
+	Use http:// for a server on this computer, or https:// for a provider on the internet.	Za poslužitelj na ovom računalu koristite http://, a za pružatelja na internetu https://.

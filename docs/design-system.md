@@ -11,7 +11,7 @@ Scope: the Qt6 GUI only (R5.7).
 | Level | Module | What it holds |
 |---|---|---|
 | Primitives | `design/primitives.py` | Raw scales with no meaning: colours (`GREY_165`, `STEEL_149`, `AMBER_373`: the number is the HSL lightness in thousandths), type sizes (`TYPE_XS` … `TYPE_XXL`), spacing (`SPACE_XXS` … `SPACE_XXL`), radii, the control height, motion times. |
-| Semantic tokens | `design/tokens.py` | What a colour is for (`panel_bg`, `text`, `accent`, `playhead`, `meter_bg` …), one `Tokens` mapping per theme: `DARKEST`, `DARK`, `LIGHT`, `CFA4`. `BY_KIND` maps a theme id to its tokens. |
+| Semantic tokens | `design/tokens.py` | What a colour is for (`panel_bg`, `text`, `accent`, `playhead`, `meter_bg` …), one `Tokens` mapping per theme: `DARKEST`, `DARK`, `LIGHT`, `CFA4`, `CHARCOAL`, `CLASSIC`. `BY_KIND` maps a theme id to its tokens. |
 | Components | `design/qss.py`, `theme.py` | `style_sheet(tokens, pt)` generates the application style sheet; `theme.py` is the thin facade (`current()`, `Tokens`, `palette()`, `style_sheet()`, `with_appearance()`, `tokens_from_prefs()`, `THEMES`). |
 
 Colours of content (clip and label colours, meter and scope colours, drop markers, render-bar colours) are not theme
@@ -35,8 +35,9 @@ the style sheet and the contrast helper without a display.
 
 ## 3. Themes
 
-`theme.THEMES` lists the themes the Appearance settings offer: Darkest, Dark, Light and CFA4. The CFA4 theme is its own
-design (steel-blue greys, one amber accent); it uses no value measured from another product. The engine accepts the
+`theme.THEMES` lists the themes the Appearance settings offer: Darkest, Dark, Light, CFA4, Charcoal and Classic. The CFA4 theme is its own
+design (steel-blue greys, one amber accent); Charcoal (warm greys, teal accent) and Classic (blue-grey, blue accent; DS8a, D-DS17) are two more
+own designs. None uses a value measured from another product, and neither carries a product name (`docs/rules/assets.md`). The engine accepts the
 names in `appearance.colorTheme` (`crates/engine/src/settings.rs`); an unknown name falls back to today's theme.
 
 `tokens_from_prefs()` picks the theme from the engine's `appearance` preferences (Appearance Mode, the light and the
@@ -72,7 +73,7 @@ browser's thumbnail size and the Project panel's grid thumbnail size.
 
 The warning, error and label colours (`design/content.py`, `design/content_panels.py`) are named constants that do not
 change with the theme; only the surface colours of `Tokens` do. Each warning and error colour is held to 3:1 on the
-`panel_bg` of the four themes by `test_design_content_contrast.py`. The known weak pairs (Premiere-parity values, D-DS2,
+`panel_bg` of the six themes by `test_design_content_contrast.py`. The known weak pairs (Premiere-parity values, D-DS2,
 D-DS3) are listed there by name: Dark has `QC_FAIL` and `EXPORT_ERROR_RED`; Light has `MARK_WARN`, `SWITCH_WARN`,
 `OFFLINE_RED`, `KEY_WARN`, `EVENT_WARNING`, `QC_WARN` and the salmon/soft-red error labels (`ERROR_SALMON`,
 `ERROR_SOFT_RED`, `ERROR_RED_CLIP`, `ERROR_RED_PROFILE`, `ERROR_TEMPLATE`) and the two amber warnings. A new weak pair
@@ -98,3 +99,13 @@ Run them from the project environment: `.venv/bin/python -m pytest -q python/tes
 
 The tar and `.deb` packages copy `python/cfa4_qt` as a whole, so `design/` ships without a file list. The
 Linux x86_64 packages are the only target (R5.1).
+
+## Workspace layouts (DS8b)
+
+Besides egui's built-in layouts, Window ▸ Workspaces lists two of CFA4's own (D-DS17, CFA4-DESIGN-SYSTEM-001 §11.12),
+made from the same dock system (`WORKSPACE_LAYOUTS` in `main_window.py`, names in `window_menu.PRESET_WORKSPACES`):
+**Viewer Focus** (the Program monitor gets the room: the bins left, Effect Controls and Properties right, no Source monitor) and
+**Bin and Monitors** (the project bin and the Source monitor side by side left of the Program monitor). They have no
+shortcut (Alt+Shift+7 and 8 belong to the engine's Learning and Review presets); each is a command `window.workspace.<name>` like the
+other built-in layouts. Only the arrangement changes: saved workspaces are untouched, Reset and Restore Original work as for
+the others, and no function is added.

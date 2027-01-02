@@ -114,6 +114,60 @@ AMBER_533: Final = "#b48c5c"
 AMBER_675: Final = "#dcb47c"
 AMBER_769: Final = "#f4cc94"
 
+# DS8a (CFA4-DESIGN-SYSTEM-001 §11.12, D-DS17): the scales of the two further selectable themes, made for CFA4 (no value
+# measured from another program). ``COAL`` is a warm grey (hue 32°, 16 % saturation) with the ``TEAL`` accent (Charcoal theme);
+# the ``SLATE`` steps with hue 214° and the ``AZURE`` accent serve the Classic theme.
+
+AZURE_800: Final = "#aaceee"
+AZURE_780: Final = "#a2c9ec"
+AZURE_661: Final = "#6face2"
+AZURE_500: Final = "#2b85d4"
+AZURE_439: Final = "#2675ba"
+AZURE_380: Final = "#2165a1"
+
+COAL_880: Final = "#e5e1dc"
+COAL_720: Final = "#c3b8ac"
+COAL_600: Final = "#a99a89"
+COAL_400: Final = "#766756"
+COAL_300: Final = "#594d40"
+COAL_261: Final = "#4d4338"
+COAL_251: Final = "#4a4036"
+COAL_239: Final = "#473e33"
+COAL_220: Final = "#41392f"
+COAL_210: Final = "#3e362d"
+COAL_190: Final = "#383129"
+COAL_180: Final = "#352e27"
+COAL_169: Final = "#322c24"
+COAL_155: Final = "#2e2821"
+COAL_129: Final = "#26221c"
+COAL_90: Final = "#1b1713"
+COAL_71: Final = "#15120f"
+
+SLATE_878: Final = "#dce0e4"
+SLATE_720: Final = "#aeb6c1"
+SLATE_655: Final = "#9ca6b2"
+SLATE_469: Final = "#687687"
+SLATE_371: Final = "#525d6b"
+SLATE_329: Final = "#49535f"
+SLATE_320: Final = "#47505c"
+SLATE_310: Final = "#454e59"
+SLATE_290: Final = "#404954"
+SLATE_280: Final = "#3e4651"
+SLATE_261: Final = "#3a414b"
+SLATE_249: Final = "#373f48"
+SLATE_239: Final = "#353c45"
+SLATE_225: Final = "#323841"
+SLATE_200: Final = "#2c323a"
+SLATE_159: Final = "#23282e"
+SLATE_139: Final = "#1f2328"
+
+TEAL_761: Final = "#9ce8e5"
+TEAL_741: Final = "#94e6e3"
+TEAL_620: Final = "#62dad6"
+TEAL_500: Final = "#30cfc9"
+TEAL_361: Final = "#239591"
+TEAL_300: Final = "#1d7c79"
+
 
 # --- type ---------------------------------------------------------------------------------------------------
 

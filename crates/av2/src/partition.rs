@@ -116,7 +116,7 @@ pub fn partition_subsize(p: u8, b: u8) -> u8 {
     PARTITION_SUBSIZE.get(usize::from(p)).and_then(|row| row.get(usize::from(b))).copied().unwrap_or(BLOCK_INVALID)
 }
 
-fn h_midsize(b: u8) -> u8 {
+pub fn h_midsize(b: u8) -> u8 {
     H_PARTITION_MIDSIZE.get(usize::from(b)).copied().unwrap_or(BLOCK_INVALID)
 }
 

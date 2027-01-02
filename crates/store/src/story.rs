@@ -7,6 +7,7 @@
 use cfa4_creative_workflow::CreativeSnapshot;
 use serde_json::Value;
 
+use crate::story_studio::StudioError;
 use crate::{Store, StoreError, check_text};
 
 /// Typed access to `story.*`.
@@ -19,18 +20,27 @@ impl StoryStore {
         Self { store }
     }
 
-    /// Saves one creative project snapshot and the exploded P0 rows, in one transaction.
-    pub async fn save(&self, snapshot: &CreativeSnapshot, production_id: Option<&str>) -> Result<(), StoreError> {
+    /// Saves one creative project snapshot and the exploded P0 rows, in one transaction. Returns
+    /// the snapshot as stored: characters and locations refer to `story.entity` (D0), so a caller
+    /// continues from it.
+    pub async fn save(&self, snapshot: &CreativeSnapshot, production_id: Option<&str>) -> Result<CreativeSnapshot, StudioError> {
         check_text("project id", &snapshot.project.id, 1, 256)?;
         check_text("title", &snapshot.project.title, 1, 512)?;
         check_text("goal", &snapshot.project.goal, 0, 4096)?;
         if let Some(pid) = production_id {
             check_text("production id", pid, 1, 64)?;
         }
-        let snap = serde_json::to_value(snapshot).map_err(StoreError::query)?;
+        let mut snapshot = snapshot.clone();
         let revision = i32::try_from(snapshot.project.revision).unwrap_or(i32::MAX);
         let mut client = self.store.client().await?;
         let tx = client.transaction().await.map_err(StoreError::postgres)?;
+        let stored: Option<CreativeSnapshot> = tx
+            .query_opt("SELECT snapshot FROM story.creative_project WHERE id = $1 FOR UPDATE", &[&snapshot.project.id])
+            .await
+            .map_err(StoreError::postgres)?
+            .and_then(|row| row.try_get::<_, Value>(0).ok())
+            .and_then(|value| serde_json::from_value(value).ok());
+        let snap = serde_json::to_value(&snapshot).map_err(StoreError::query)?;
         tx.execute(
             "INSERT INTO story.creative_project (id, title, goal, state, revision, production_id, snapshot, updated_at) \
              VALUES ($1, $2, $3, $4, $5, $6, $7, now()) \
@@ -40,6 +50,10 @@ impl StoryStore {
         )
         .await
         .map_err(StoreError::postgres)?;
+        // after the project row: a screenplay refers to it
+        crate::story_cast::bind(&tx, &mut snapshot, stored.as_ref()).await?;
+        let bound = serde_json::to_value(&snapshot).map_err(StoreError::query)?;
+        tx.execute("UPDATE story.creative_project SET snapshot = $2 WHERE id = $1", &[&snapshot.project.id, &bound]).await.map_err(StoreError::postgres)?;
         tx.execute("DELETE FROM story.canvas_version WHERE project_id = $1", &[&snapshot.project.id]).await.map_err(StoreError::postgres)?;
         tx.execute("DELETE FROM story.canvas_object WHERE project_id = $1", &[&snapshot.project.id]).await.map_err(StoreError::postgres)?;
         tx.execute("DELETE FROM story.workflow_step WHERE project_id = $1", &[&snapshot.project.id]).await.map_err(StoreError::postgres)?;
@@ -105,7 +119,7 @@ impl StoryStore {
             }
         }
         tx.commit().await.map_err(StoreError::postgres)?;
-        Ok(())
+        Ok(snapshot)
     }
 
     /// Loads a stored snapshot.

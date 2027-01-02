@@ -855,7 +855,7 @@ Application	Cmd+Shift+H	file.mediaProperties	Ctrl+Shift+H	Cmd+Shift+H
 Application	Alt+Shift+9	window.workspace.allpanels	Alt+Shift+9	Alt+Shift+9
 Project	Shift+O	source.open	Shift+O	Shift+O
 History	Backspace	history.deleteRedoable	Backspace	Backspace
-### engine+qt / CFA4 Default: 260 bindings
+### engine+qt / CFA4 Default: 261 bindings
 Application	Cmd+Alt+N	file.newProject	Ctrl+Alt+N	Cmd+Alt+N
 Application	Cmd+N	file.newSequence	Ctrl+N	Cmd+N
 Application	Cmd+B	file.newBin	Ctrl+B	Cmd+B
@@ -1013,6 +1013,7 @@ Application	Cmd+Q	app.quit	Ctrl+Q	Cmd+Q
 Application	Shift+0	multicam.toggleView	Shift+0	Shift+0
 Application	0	multicam.recordToggle	0	0
 Application	Cmd+Alt+K	app.keyboardShortcuts	Ctrl+Alt+K	Cmd+Alt+K
+Application	Cmd+Shift+P	app.commandSearch	Ctrl+Shift+P	Cmd+Shift+P
 Application	=	view.zoomIn	=	=
 Application	-	view.zoomOut	-	-
 Application	\	view.zoomToSequence	\	\
@@ -1142,7 +1143,8 @@ Audio Track Mixer	Cmd+Shift+I	mixer.meterInputOnly	markers.clearIn
 Media Browser	Shift+O	mediaBrowser.openInSource	markers.goToOut
 Project	Shift+O	source.open	markers.goToOut
 History	Backspace	history.deleteRedoable	edit.clear
-### engine+qt / Premiere Pro Compatible: 263 bindings
+### engine+qt / Premiere Pro Compatible: 264 bindings
+Application	Cmd+Shift+P	app.commandSearch	Ctrl+Shift+P	Cmd+Shift+P
 Timeline	Cmd+W	sequence.close	Ctrl+W	Cmd+W
 Application	Alt+Shift+U	timeline.toggleMuteTargetedAudio	Alt+Shift+U	Alt+Shift+U
 Application	Alt+Shift+S	timeline.toggleSoloTargetedAudio	Alt+Shift+S	Alt+Shift+S
@@ -1428,7 +1430,7 @@ Properties	Cmd+Down	graphics.nudgeDown	timeline.selectNextClip
 Program	Cmd+R	view.showRulers	clip.speedDuration
 Text	Alt+M	captions.merge	markers.clearCurrent
 Media Browser	Shift+O	mediaBrowser.openInSource	markers.goToOut
-### engine+qt / Final Cut Pro Compatible: 251 bindings
+### engine+qt / Final Cut Pro Compatible: 252 bindings
 Application	Cmd+Alt+N	file.newProject	Ctrl+Alt+N	Cmd+Alt+N
 Application	Cmd+N	file.newSequence	Ctrl+N	Cmd+N
 Application	Shift+B	file.newBinFromSelection	Shift+B	Shift+B
@@ -1547,6 +1549,7 @@ Application	Cmd+Q	app.quit	Ctrl+Q	Cmd+Q
 Application	Shift+0	multicam.toggleView	Shift+0	Shift+0
 Application	0	multicam.recordToggle	0	0
 Application	Cmd+Alt+K	app.keyboardShortcuts	Ctrl+Alt+K	Cmd+Alt+K
+Application	Cmd+Shift+P	app.commandSearch	Ctrl+Shift+P	Cmd+Shift+P
 Application	Shift+=	timeline.expandAllTracks	Shift+=	Shift+=
 Application	Shift+-	timeline.minimizeAllTracks	Shift+-	Shift+-
 Application	Cmd+,	app.settings.general	Ctrl+,	Cmd+,
@@ -1708,7 +1711,7 @@ Audio Track Mixer	Cmd+Shift+I	mixer.meterInputOnly	markers.clearIn
 Media Browser	Shift+O	mediaBrowser.openInSource	markers.goToOut
 Project	Shift+O	source.open	markers.goToOut
 History	Backspace	history.deleteRedoable	edit.rippleDelete
-### engine+qt / Avid Media Composer Compatible: 239 bindings
+### engine+qt / Avid Media Composer Compatible: 240 bindings
 Application	Cmd+Alt+N	file.newProject	Ctrl+Alt+N	Cmd+Alt+N
 Application	Cmd+N	file.newSequence	Ctrl+N	Cmd+N
 Application	Cmd+B	file.newBin	Ctrl+B	Cmd+B
@@ -1823,6 +1826,7 @@ Application	Cmd+Q	app.quit	Ctrl+Q	Cmd+Q
 Application	Shift+0	multicam.toggleView	Shift+0	Shift+0
 Application	0	multicam.recordToggle	0	0
 Application	Cmd+Alt+K	app.keyboardShortcuts	Ctrl+Alt+K	Cmd+Alt+K
+Application	Cmd+Shift+P	app.commandSearch	Ctrl+Shift+P	Cmd+Shift+P
 Application	\	view.zoomToSequence	\	\
 Application	Shift+=	timeline.expandAllTracks	Shift+=	Shift+=
 Application	Shift+-	timeline.minimizeAllTracks	Shift+-	Shift+-

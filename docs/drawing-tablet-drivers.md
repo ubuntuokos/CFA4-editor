@@ -47,7 +47,7 @@ Commands below are standard tools named in the vendor or project guides and were
 
 1. **Is a tablet seen at all?** Connect it and move the pen. `lsusb` lists the USB device (vendor and product id).
    `libinput list-devices` shows the pen and pad devices the session received.
-2. **Which session?** Wayland (GNOME, Budgie and others) uses libinput through the compositor; X11 sessions use
+2. **Which session?** Wayland (KDE Plasma) uses libinput through the compositor; X11 sessions use
    XInput2, and `xserver-xorg-input-wacom` is relevant there only.
 3. **Wacom tablets:** the Ubuntu kernel and libinput normally work without a vendor driver. Use the Ubuntu
    packages (`libwacom-bin` for diagnostics). The system settings of your desktop own pressure curve, buttons and

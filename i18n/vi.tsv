@@ -46,6 +46,8 @@
 	Align to Video Frame	Căn theo khung hình video
 	Align to Video Frame as Group	Căn theo khung hình video theo nhóm
 	All Panels	Mọi bảng
+	Viewer Focus	Tập trung khung xem
+	Bin and Monitors	Thư mục và màn hình
 	Amplitude and Compression	Biên độ và nén
 	An engine without `serve` was built from a branch without the Qt GUI: switch to the Qt GUI branch and build again, or pass --engine PATH.	Engine không có `serve` được dựng từ một nhánh không có Qt GUI: hãy chuyển sang nhánh Qt GUI và dựng lại, hoặc truyền --engine PATH.
 	Anchor Point	Điểm neo
@@ -482,6 +484,8 @@
 	Step Forward 1 Frame (Right)	Tiến 1 khung hình (Right)
 	Appearance	Giao diện
 	Darkest	Tối nhất
+	Charcoal	Than
+	Classic	Cổ điển
 	(no sequence)	(không có chuỗi)
 	All markers are hidden by the colour filter.	Mọi điểm đánh dấu đều bị bộ lọc màu ẩn đi.
 	Audio {n}:	Âm thanh {n}:
@@ -7749,3 +7753,34 @@ skills.install	Removed the skill {name} from {target}.	Đã gỡ skill {name} kh
 	Read only: running workflows cannot be changed from here yet.	Chỉ đọc: chưa thể thay đổi từ đây các quy trình đang chạy.
 	Blur Background…	Làm mờ nền…
 	Replace Background…	Thay nền…
+	Command Search…	Tìm lệnh…
+	Command Search	Tìm lệnh
+	Search commands, effects and panels	Tìm lệnh, hiệu ứng và bảng
+	Enter: run · Ctrl+D: favourite	Enter: chạy · Ctrl+D: yêu thích
+	only from its menu	chỉ từ menu của nó
+	{name} cannot simply be taken back. Press Enter again to run it.	{name} không thể hoàn tác đơn giản. Nhấn Enter lần nữa để chạy.
+	Search parameters	Tìm tham số
+	Favorite parameters	Tham số yêu thích
+	“{w}” is not heard or marked on the timeline; the block stays where it was	“{w}” không được nói và không được đánh dấu trên dòng thời gian; khối giữ nguyên chỗ cũ
+	“{w}” comes before its page can start; the page starts at its place	“{w}” đến trước khi trang của nó có thể bắt đầu; trang bắt đầu ở chỗ của nó
+	on a roll or crawl only the page's first moment counts; “{w}” is ignored	trên trang cuộn hoặc chạy chữ chỉ thời điểm đầu tiên của trang được tính; “{w}” bị bỏ qua
+	“{w}” comes before its page starts; the block shows with the page	“{w}” đến trước khi trang của nó bắt đầu; khối hiện cùng trang
+	“{w}” comes after its page has ended; the block shows with the page	“{w}” đến sau khi trang của nó kết thúc; khối hiện cùng trang
+	“{w}”: its block is not on a page	“{w}”: khối của nó không nằm trên trang nào
+	a moment to appear at stands on a row without a name or picture; it is ignored	một thời điểm xuất hiện nằm trên hàng không có tên hay hình; bị bỏ qua
+	the block already has a moment to appear at; this one is ignored	khối đã có thời điểm xuất hiện; thời điểm này bị bỏ qua
+	“{v}” is not a moment to appear at: write a spoken word in quotes, a narration cue in brackets ([intro]) or a timeline marker after # (#Cast)	“{v}” không phải thời điểm xuất hiện: hãy viết từ được nói trong dấu ngoặc kép, dấu mốc lời dẫn trong ngoặc vuông ([intro]) hoặc điểm đánh dấu dòng thời gian sau # (#DienVien)
+	Until the narration ends ({time})	Đến khi lời dẫn kết thúc ({time})
+	Set 3D Asset Details	Đặt thông tin tài nguyên 3D
+	No job has run yet.	Chưa có tác vụ nào được chạy.
+	This version of the AI service does not support jobs.	Phiên bản dịch vụ AI này không hỗ trợ tác vụ.
+	Add FCC Proxy	Thêm proxy FCC
+	Allow providers outside this computer	Cho phép nhà cung cấp bên ngoài máy tính này
+	FCC forwards what it gets to other services. CFA4 cannot check where it goes.	FCC chuyển tiếp những gì nhận được tới dịch vụ khác. CFA4 không thể kiểm tra nó đi đâu.
+	May get project text	Được nhận văn bản của dự án
+	May get text I type	Được nhận văn bản tôi nhập
+	Needs a key	Cần khóa
+	Store the key in the secret store as: {name}	Lưu khóa vào kho bí mật với tên: {name}
+	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	Không dùng được cơ sở dữ liệu CFA4 nên không thể cho phép gì và không có gì được gửi đi.
+	The server asks for a key. Store it in the secret store.	Máy chủ yêu cầu khóa. Hãy lưu nó vào kho bí mật.
+	Use http:// for a server on this computer, or https:// for a provider on the internet.	Dùng http:// cho máy chủ trên máy tính này, hoặc https:// cho nhà cung cấp trên internet.

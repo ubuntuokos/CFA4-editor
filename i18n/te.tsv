@@ -54,6 +54,8 @@
 	Align to Video Frame	వీడియో ఫ్రేమ్‌కు సమలేఖనం చేయి
 	Align to Video Frame as Group	గ్రూప్‌గా వీడియో ఫ్రేమ్‌కు సమలేఖనం చేయి
 	All Panels	అన్ని ప్యానెల్‌లు
+	Viewer Focus	వీక్షణపై దృష్టి
+	Bin and Monitors	బిన్ మరియు మానిటర్లు
 	All files	అన్ని ఫైల్‌లు
 	Amplitude and Compression	యాంప్లిట్యూడ్ మరియు కంప్రెషన్
 	An engine without `serve` was built from a branch without the Qt GUI: switch to the Qt GUI branch and build again, or pass --engine PATH.	`serve` లేని ఇంజిన్ Qt GUI లేని బ్రాంచ్ నుండి బిల్డ్ చేయబడింది: Qt GUI బ్రాంచ్‌కు మారి మళ్లీ బిల్డ్ చేయండి, లేదా --engine PATH ఇవ్వండి.
@@ -572,6 +574,8 @@
 	Step Back 1 Frame (Left)	1 ఫ్రేమ్ వెనక్కి (Left)
 	Step Forward 1 Frame (Right)	1 ఫ్రేమ్ ముందుకు (Right)
 	Darkest	అత్యంత ముదురు
+	Charcoal	బొగ్గు
+	Classic	క్లాసిక్
 	Next Appearance Mode	తదుపరి రూప మోడ్
 	(no sequence)	(సీక్వెన్స్ లేదు)
 	All markers are hidden by the colour filter.	రంగు ఫిల్టర్ కారణంగా అన్ని మార్కర్లు దాచబడ్డాయి.
@@ -7695,3 +7699,34 @@ skills.install	Removed the skill {name} from {target}.	స్కిల్ {name}
 	Read only: running workflows cannot be changed from here yet.	చదవడానికి మాత్రమే: నడుస్తున్న పని విధానాలను ఇక్కడి నుండి ఇంకా మార్చలేరు.
 	Blur Background…	నేపథ్యాన్ని బ్లర్ చేయండి…
 	Replace Background…	నేపథ్యాన్ని మార్చండి…
+	Command Search…	కమాండ్ శోధన…
+	Command Search	కమాండ్ శోధన
+	Search commands, effects and panels	కమాండ్‌లు, ఎఫెక్ట్‌లు, ప్యానెల్‌లను శోధించు
+	Enter: run · Ctrl+D: favourite	Enter: అమలు · Ctrl+D: ఇష్టమైనది
+	only from its menu	దాని మెనూ నుండి మాత్రమే
+	{name} cannot simply be taken back. Press Enter again to run it.	{name} సులభంగా వెనక్కి తీసుకోలేము. అమలు చేయడానికి మళ్లీ Enter నొక్కండి.
+	Search parameters	పారామీటర్లలో వెతుకు
+	Favorite parameters	ఇష్టమైన పారామీటర్లు
+	“{w}” is not heard or marked on the timeline; the block stays where it was	“{w}” వ్యాఖ్యానంలో వినిపించదు, టైమ్‌లైన్‌లో గుర్తుగా కూడా లేదు; బ్లాక్ ఉన్నచోటే ఉంటుంది
+	“{w}” comes before its page can start; the page starts at its place	“{w}” దాని పేజీ మొదలయ్యే ముందే వస్తుంది; పేజీ తన స్థానంలోనే మొదలవుతుంది
+	on a roll or crawl only the page's first moment counts; “{w}” is ignored	రోల్ లేదా క్రాల్ పేజీలో పేజీ యొక్క మొదటి క్షణమే లెక్కలోకి వస్తుంది; “{w}” విస్మరించబడుతుంది
+	“{w}” comes before its page starts; the block shows with the page	“{w}” దాని పేజీ మొదలయ్యే ముందు వస్తుంది; బ్లాక్ పేజీతో పాటు కనిపిస్తుంది
+	“{w}” comes after its page has ended; the block shows with the page	“{w}” దాని పేజీ ముగిసిన తర్వాత వస్తుంది; బ్లాక్ పేజీతో పాటు కనిపిస్తుంది
+	“{w}”: its block is not on a page	“{w}”: దాని బ్లాక్ ఏ పేజీలోనూ లేదు
+	a moment to appear at stands on a row without a name or picture; it is ignored	కనిపించే క్షణం పేరు లేదా చిత్రం లేని వరుసలో ఉంది; విస్మరించబడుతుంది
+	the block already has a moment to appear at; this one is ignored	బ్లాక్‌కు ఇప్పటికే కనిపించే క్షణం ఉంది; ఇది విస్మరించబడుతుంది
+	“{v}” is not a moment to appear at: write a spoken word in quotes, a narration cue in brackets ([intro]) or a timeline marker after # (#Cast)	“{v}” కనిపించే క్షణం కాదు: పలికే పదాన్ని కోట్స్‌లో, వ్యాఖ్యాన సూచనను చతురస్ర బ్రాకెట్లలో ([intro]) లేదా టైమ్‌లైన్ మార్కర్‌ను # తర్వాత (#Cast) రాయండి
+	Until the narration ends ({time})	వ్యాఖ్యానం ముగిసే వరకు ({time})
+	Set 3D Asset Details	3D ఆస్తి వివరాలను సెట్ చేయండి
+	No job has run yet.	ఇంకా ఏ పని కూడా నడవలేదు.
+	This version of the AI service does not support jobs.	AI సేవ యొక్క ఈ వెర్షన్ పనులకు మద్దతు ఇవ్వదు.
+	Add FCC Proxy	FCC ప్రాక్సీని జోడించు
+	Allow providers outside this computer	ఈ కంప్యూటర్ బయట ఉన్న ప్రొవైడర్లను అనుమతించు
+	FCC forwards what it gets to other services. CFA4 cannot check where it goes.	FCC తనకు అందినదాన్ని ఇతర సేవలకు పంపుతుంది. అది ఎక్కడికి వెళుతుందో CFA4 తనిఖీ చేయలేదు.
+	May get project text	ప్రాజెక్ట్ వచనాన్ని పొందవచ్చు
+	May get text I type	నేను టైప్ చేసే వచనాన్ని పొందవచ్చు
+	Needs a key	కీ అవసరం
+	Store the key in the secret store as: {name}	రహస్యాల నిల్వలో కీని ఈ పేరుతో భద్రపరచండి: {name}
+	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	CFA4 డేటాబేస్ అందుబాటులో లేదు, కాబట్టి ఏదీ అనుమతించలేము, ఏదీ పంపబడదు.
+	The server asks for a key. Store it in the secret store.	సర్వర్ కీ అడుగుతోంది. దాన్ని రహస్యాల నిల్వలో భద్రపరచండి.
+	Use http:// for a server on this computer, or https:// for a provider on the internet.	ఈ కంప్యూటర్‌లోని సర్వర్‌కు http://, ఇంటర్నెట్‌లోని ప్రొవైడర్‌కు https:// వాడండి.

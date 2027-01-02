@@ -51,6 +51,8 @@
 	Align to Video Frame	Lygiuoti pagal vaizdo kadrą
 	Align to Video Frame as Group	Lygiuoti pagal vaizdo kadrą kaip grupę
 	All Panels	Visi skydeliai
+	Viewer Focus	Dėmesys peržiūrai
+	Bin and Monitors	Aplankas ir monitoriai
 	All files	Visi failai
 	Amplitude and Compression	Amplitudė ir glaudinimas
 	An engine without `serve` was built from a branch without the Qt GUI: switch to the Qt GUI branch and build again, or pass --engine PATH.	Variklis be `serve` buvo sukompiliuotas iš šakos be Qt sąsajos: perjunkite į Qt sąsajos šaką ir kompiliuokite iš naujo arba nurodykite --engine PATH.
@@ -585,6 +587,8 @@
 	Step Back 1 Frame (Left)	Vienu kadru atgal (kairėn)
 	Step Forward 1 Frame (Right)	Vienu kadru pirmyn (dešinėn)
 	Darkest	Tamsiausia
+	Charcoal	Anglis
+	Classic	Klasikinė
 	Next Appearance Mode	Kitas išvaizdos režimas
 	(no sequence)	(nėra sekos)
 	All markers are hidden by the colour filter.	Visos žymės paslėptos spalvų filtru.
@@ -7556,7 +7560,7 @@ skills.error	SKILL_NOT_FOUND	Skillas nerastas.
 skills.error	SKILL_PATH_ESCAPE	Skillas išeitų iš savo katalogo (draudžiamas kelias arba simbolinė nuoroda).
 skills.error	SKILL_UNKNOWN_ID	Registre nėra skillo su šiuo identifikatoriumi.
 	Files	Failai
-	Validated	Patikrinta
+	Validated	Patvirtinta
 	Reviewed	Peržiūrėta
 	Review queue	Peržiūros eilė
 	Released	Paleista
@@ -7752,3 +7756,34 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} pašalintas 
 	Read only: running workflows cannot be changed from here yet.	Tik skaitymui: vykdomų darbų eigų iš čia dar negalima keisti.
 	Blur Background…	Suliesti foną…
 	Replace Background…	Pakeisti foną…
+	Command Search…	Komandų paieška…
+	Command Search	Komandų paieška
+	Search commands, effects and panels	Ieškoti komandų, efektų ir skydelių
+	Enter: run · Ctrl+D: favourite	Enter: vykdyti · Ctrl+D: mėgstama
+	only from its menu	tik iš meniu
+	{name} cannot simply be taken back. Press Enter again to run it.	{name} negalima tiesiog atšaukti. Norėdami vykdyti, dar kartą paspauskite Enter.
+	Search parameters	Ieškoti parametrų
+	Favorite parameters	Mėgstami parametrai
+	“{w}” is not heard or marked on the timeline; the block stays where it was	“{w}” neištariamas ir nepažymėtas laiko juostoje; blokas lieka savo vietoje
+	“{w}” comes before its page can start; the page starts at its place	“{w}” būna anksčiau, nei gali prasidėti jo puslapis; puslapis prasideda savo vietoje
+	on a roll or crawl only the page's first moment counts; “{w}” is ignored	slenkančiame ar bėgančiame puslapyje skaičiuojama tik pirmoji puslapio akimirka; “{w}” praleidžiamas
+	“{w}” comes before its page starts; the block shows with the page	“{w}” būna prieš prasidedant jo puslapiui; blokas pasirodo su puslapiu
+	“{w}” comes after its page has ended; the block shows with the page	“{w}” būna pasibaigus jo puslapiui; blokas pasirodo su puslapiu
+	“{w}”: its block is not on a page	“{w}”: jo bloko nėra jokiame puslapyje
+	a moment to appear at stands on a row without a name or picture; it is ignored	pasirodymo akimirka yra eilutėje be vardo ar paveikslėlio; ji praleidžiama
+	the block already has a moment to appear at; this one is ignored	blokas jau turi pasirodymo akimirką; ši praleidžiama
+	“{v}” is not a moment to appear at: write a spoken word in quotes, a narration cue in brackets ([intro]) or a timeline marker after # (#Cast)	“{v}” nėra pasirodymo akimirka: įrašykite ištariamą žodį kabutėse, pasakojimo žymę laužtiniuose skliaustuose ([intro]) arba laiko juostos žymeklį po # (#Aktoriai)
+	Until the narration ends ({time})	Kol baigiasi pasakojimas ({time})
+	Set 3D Asset Details	Nustatyti 3D ištekliaus duomenis
+	No job has run yet.	Dar nebuvo vykdyta nė viena užduotis.
+	This version of the AI service does not support jobs.	Ši DI paslaugos versija nepalaiko užduočių.
+	Add FCC Proxy	Pridėti FCC tarpinį serverį
+	Allow providers outside this computer	Leisti tiekėjus už šio kompiuterio ribų
+	FCC forwards what it gets to other services. CFA4 cannot check where it goes.	FCC persiunčia gautą turinį kitoms paslaugoms. CFA4 negali patikrinti, kur jis patenka.
+	May get project text	Gali gauti projekto tekstą
+	May get text I type	Gali gauti mano įvestą tekstą
+	Needs a key	Reikia rakto
+	Store the key in the secret store as: {name}	Išsaugokite raktą paslapčių saugykloje pavadinimu: {name}
+	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	CFA4 duomenų bazė nepasiekiama, todėl nieko negalima leisti ir niekas nesiunčiama.
+	The server asks for a key. Store it in the secret store.	Serveris prašo rakto. Išsaugokite jį paslapčių saugykloje.
+	Use http:// for a server on this computer, or https:// for a provider on the internet.	Serveriui šiame kompiuteryje naudokite http://, o tiekėjui internete – https://.

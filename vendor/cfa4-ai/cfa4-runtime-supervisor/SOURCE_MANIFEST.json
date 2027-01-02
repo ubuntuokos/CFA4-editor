@@ -1,6 +1,6 @@
 {
   "source_repository": "https://github.com/ubuntuokos/CFA4-AI_modules",
-  "source_commit": "d1fb01cebffa645b861ed67c3d04af2758bd6f96",
+  "source_commit": "dbaf30feef245bf944a264f273362afaf4bf10d4",
   "original_crate_manifest_blob_sha1": "8a8d3d5ef3433fa9c840f02b730d877f3d71152b",
   "note": "Sources and README copied byte-for-byte from the pinned upstream commit by scripts/dev/vendor_ai_jobs.py; Cargo.toml adapted (workspace fields resolved, no workspace crate as local paths, no test targets). Used by cfa4-engine and cfa4-provider-host for the local AI servers (CFA4-AG-UI-INTEGRATION-001 F5).",
   "files": {

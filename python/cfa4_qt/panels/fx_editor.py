@@ -103,7 +103,7 @@ def db_of(y: float, r: QRectF, rng: float) -> float:
 
 def small_font(px: float) -> QFont:
     f = QFont()
-    f.setPixelSize(max(1, round(px)))
+    f.setPixelSize(scale.font_px(px))
     return f
 
 

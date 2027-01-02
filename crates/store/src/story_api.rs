@@ -4,6 +4,8 @@
 //! The studio methods (ADR 0025) take `storyId`, and `projectId` when the story belongs to a
 //! creative project. `doc` is stored as given, `contentHash` is its hash as the caller computes it.
 //!
+//! - `story.save` {snapshot, productionId?} returns `snapshot` as stored: canvas characters and
+//!   locations refer to `story.entity`. The caller continues from that snapshot.
 //! - `story.screenplay.create` {branchId?, doc, contentHash}; `story.screenplay.list` {projectId?}
 //! - `story.branch.list`; `story.branch.fork` {branchId, parentBranch, parentSha256, doc, contentHash}
 //! - `story.revision.list` {branchId}; `story.revision.load` {branchId, revision?};
@@ -183,8 +185,8 @@ pub fn handle(method: &str, p: &Value) -> Result<Value, StoryError> {
             let snap: CreativeSnapshot = serde_json::from_value(p.get("snapshot").cloned().unwrap_or(Value::Null)).map_err(|e| bad(e.to_string()))?;
             let production = p.get("productionId").and_then(Value::as_str).map(str::to_owned);
             run(move |store| async move {
-                store.story().save(&snap, production.as_deref()).await.map_err(store_error)?;
-                Ok(json!({ "saved": snap.project.id }))
+                let stored = store.story().save(&snap, production.as_deref()).await.map_err(studio_error)?;
+                Ok(json!({ "saved": stored.project.id, "snapshot": stored }))
             })
         }
         "story.load" => {

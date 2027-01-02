@@ -67,8 +67,8 @@ def test_stopping_turns_the_timer_into_a_rounded_entry(engine: Engine) -> None:
     start(engine, pid, task_id=task)
     age(engine, minutes=95)
     out = ok(engine, "backlot.time.stop")
-    (entry,) = out["entries"]
-    assert entry["minutes"] == 95 and entry["source"] == "timer" and entry["task_id"] == str(task) and entry["person_id"] == str(me)
+    entry = out["entries"][0]  # a timer that runs across the local midnight is cut in two (the test must not depend on the time of day)
+    assert sum(e["minutes"] for e in out["entries"]) == 95 and entry["source"] == "timer" and entry["task_id"] == str(task) and entry["person_id"] == str(me)
     assert entry["started_at"] is not None and entry["ended_at"] is not None
     assert ok(engine, "backlot.time.timer.get") is None
     assert err(engine, "backlot.time.stop") == "TIME_TIMER_NOT_FOUND"
@@ -98,7 +98,7 @@ def test_switching_stops_the_old_and_starts_the_new_in_one_transaction(engine: E
     start(engine, pid, note="first")
     age(engine, minutes=30)
     out = start(engine, pid, note="second", switch=True)
-    assert [e["minutes"] for e in out["stopped"]] == [30] and out["timer"]["note"] == "second"
+    assert sum(e["minutes"] for e in out["stopped"]) == 30 and out["timer"]["note"] == "second"
     # a switch that cannot stop the old one (too short) starts nothing new and keeps the old timer
     assert err(engine, "backlot.time.start", {"production_id": pid, "category_id": cat(engine, "meeting"), "note": "third", "switch": True}) == "TIME_ENTRY_TOO_SHORT"
     assert ok(engine, "backlot.time.timer.get")["note"] == "second"
@@ -132,7 +132,7 @@ def test_the_timer_survives_a_restart_of_the_service(engine: Engine, info: str) 
     try:
         got = ok(other, "backlot.time.timer.get")
         assert got["note"] == "long job" and got["running_seconds"] >= 20 * 60
-        assert ok(other, "backlot.time.stop")["entries"][0]["minutes"] == 20
+        assert sum(e["minutes"] for e in ok(other, "backlot.time.stop")["entries"]) == 20
     finally:
         other.dispose()
 

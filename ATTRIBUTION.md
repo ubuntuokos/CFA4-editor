@@ -88,6 +88,202 @@ iconography, images or other Adobe assets; open licences only; every asset attri
 | `assets/fonts/Inter-Italic.ttf` | The Inter Project Authors | https://github.com/rsms/inter | OFL-1.1 (`assets/fonts/OFL-Inter.txt`) |
 | `assets/fonts/NotoSerif-Regular.ttf` | The Noto Project Authors | https://github.com/notofonts/latin-greek-cyrillic | OFL-1.1 (`assets/fonts/OFL-NotoSerif.txt`) |
 | `assets/fonts/JetBrainsMono-Regular.ttf` | The JetBrains Mono Project Authors | https://github.com/JetBrains/JetBrainsMono | OFL-1.1 (`assets/fonts/OFL-JetBrainsMono.txt`) |
+| `assets/brushes/mypaint/Dieterle/8B_Pencil#1.myb` | Brien Dieterle | mypaint-brushes `brushes/Dieterle/8B_Pencil#1.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/Dieterle/Blender.myb` | Brien Dieterle | mypaint-brushes `brushes/Dieterle/Blender.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/Dieterle/Dissolver.myb` | Brien Dieterle | mypaint-brushes `brushes/Dieterle/Dissolver.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/Dieterle/Eraser.myb` | Brien Dieterle | mypaint-brushes `brushes/Dieterle/Eraser.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/Dieterle/Fan#1.myb` | Brien Dieterle | mypaint-brushes `brushes/Dieterle/Fan#1.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/Dieterle/Flat2#1.myb` | Brien Dieterle | mypaint-brushes `brushes/Dieterle/Flat2#1.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/Dieterle/Flight_Feathers.myb` | Brien Dieterle | mypaint-brushes `brushes/Dieterle/Flight_Feathers.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/Dieterle/Fount-offset#1.myb` | Brien Dieterle | mypaint-brushes `brushes/Dieterle/Fount-offset#1.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/Dieterle/Fountain_SF#1.myb` | Brien Dieterle | mypaint-brushes `brushes/Dieterle/Fountain_SF#1.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/Dieterle/HalfTone#1.myb` | Brien Dieterle | mypaint-brushes `brushes/Dieterle/HalfTone#1.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/Dieterle/HalfToneCMY#1.myb` | Brien Dieterle | mypaint-brushes `brushes/Dieterle/HalfToneCMY#1.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/Dieterle/Pencil-_Left_Handed.myb` | Brien Dieterle | mypaint-brushes `brushes/Dieterle/Pencil-_Left_Handed.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/Dieterle/Posterizer.myb` | Brien Dieterle | mypaint-brushes `brushes/Dieterle/Posterizer.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/Dieterle/Round#1.myb` | Brien Dieterle | mypaint-brushes `brushes/Dieterle/Round#1.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/Dieterle/Splash.myb` | Brien Dieterle | mypaint-brushes `brushes/Dieterle/Splash.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/Dieterle/Tail_Feathers.myb` | Brien Dieterle | mypaint-brushes `brushes/Dieterle/Tail_Feathers.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/Dieterle/Tail_Feathers2.myb` | Brien Dieterle | mypaint-brushes `brushes/Dieterle/Tail_Feathers2.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/Dieterle/WateryFlatbrush.myb` | Brien Dieterle | mypaint-brushes `brushes/Dieterle/WateryFlatbrush.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/Dieterle/arrow#1.myb` | Brien Dieterle | mypaint-brushes `brushes/Dieterle/arrow#1.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/classic/blend+paint.myb` | Martin Renold and the MyPaint Development Team | mypaint-brushes `brushes/classic/blend+paint.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/classic/blending_knife.myb` | Martin Renold and the MyPaint Development Team | mypaint-brushes `brushes/classic/blending_knife.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/classic/blur.myb` | Martin Renold and the MyPaint Development Team | mypaint-brushes `brushes/classic/blur.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/classic/brush.myb` | Martin Renold and the MyPaint Development Team | mypaint-brushes `brushes/classic/brush.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/classic/bulk.myb` | Martin Renold and the MyPaint Development Team | mypaint-brushes `brushes/classic/bulk.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/classic/calligraphy.myb` | Martin Renold and the MyPaint Development Team | mypaint-brushes `brushes/classic/calligraphy.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/classic/charcoal.myb` | Martin Renold and the MyPaint Development Team | mypaint-brushes `brushes/classic/charcoal.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/classic/coarse_bulk_1.myb` | Martin Renold and the MyPaint Development Team | mypaint-brushes `brushes/classic/coarse_bulk_1.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/classic/coarse_bulk_2.myb` | Martin Renold and the MyPaint Development Team | mypaint-brushes `brushes/classic/coarse_bulk_2.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/classic/coarse_bulk_3.myb` | Martin Renold and the MyPaint Development Team | mypaint-brushes `brushes/classic/coarse_bulk_3.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/classic/dry_brush.myb` | Martin Renold and the MyPaint Development Team | mypaint-brushes `brushes/classic/dry_brush.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/classic/imp_blending.myb` | Martin Renold and the MyPaint Development Team | mypaint-brushes `brushes/classic/imp_blending.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/classic/imp_details.myb` | Martin Renold and the MyPaint Development Team | mypaint-brushes `brushes/classic/imp_details.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/classic/impressionism.myb` | Martin Renold and the MyPaint Development Team | mypaint-brushes `brushes/classic/impressionism.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/classic/ink_blot.myb` | Martin Renold and the MyPaint Development Team | mypaint-brushes `brushes/classic/ink_blot.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/classic/ink_eraser.myb` | Martin Renold and the MyPaint Development Team | mypaint-brushes `brushes/classic/ink_eraser.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/classic/kabura.myb` | Martin Renold and the MyPaint Development Team | mypaint-brushes `brushes/classic/kabura.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/classic/knife.myb` | Martin Renold and the MyPaint Development Team | mypaint-brushes `brushes/classic/knife.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/classic/long_grass.myb` | Martin Renold and the MyPaint Development Team | mypaint-brushes `brushes/classic/long_grass.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/classic/marker_fat.myb` | Martin Renold and the MyPaint Development Team | mypaint-brushes `brushes/classic/marker_fat.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/classic/marker_small.myb` | Martin Renold and the MyPaint Development Team | mypaint-brushes `brushes/classic/marker_small.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/classic/modelling.myb` | Martin Renold and the MyPaint Development Team | mypaint-brushes `brushes/classic/modelling.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/classic/modelling2.myb` | Martin Renold and the MyPaint Development Team | mypaint-brushes `brushes/classic/modelling2.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/classic/pen.myb` | Martin Renold and the MyPaint Development Team | mypaint-brushes `brushes/classic/pen.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/classic/pencil.myb` | Martin Renold and the MyPaint Development Team | mypaint-brushes `brushes/classic/pencil.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/classic/pointy_ink.myb` | Martin Renold and the MyPaint Development Team | mypaint-brushes `brushes/classic/pointy_ink.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/classic/puantilism.myb` | Martin Renold and the MyPaint Development Team | mypaint-brushes `brushes/classic/puantilism.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/classic/puantilism2.myb` | Martin Renold and the MyPaint Development Team | mypaint-brushes `brushes/classic/puantilism2.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/classic/rounded.myb` | Martin Renold and the MyPaint Development Team | mypaint-brushes `brushes/classic/rounded.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/classic/short_grass.myb` | Martin Renold and the MyPaint Development Team | mypaint-brushes `brushes/classic/short_grass.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/classic/slow_ink.myb` | Martin Renold and the MyPaint Development Team | mypaint-brushes `brushes/classic/slow_ink.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/classic/smudge+paint.myb` | Martin Renold and the MyPaint Development Team | mypaint-brushes `brushes/classic/smudge+paint.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/classic/smudge.myb` | Martin Renold and the MyPaint Development Team | mypaint-brushes `brushes/classic/smudge.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/classic/textured_ink.myb` | Martin Renold and the MyPaint Development Team | mypaint-brushes `brushes/classic/textured_ink.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/classic/wet_knife.myb` | Martin Renold and the MyPaint Development Team | mypaint-brushes `brushes/classic/wet_knife.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/deevad/2B_pencil.myb` | David Revoy | mypaint-brushes `brushes/deevad/2B_pencil.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/deevad/4H_pencil.myb` | David Revoy | mypaint-brushes `brushes/deevad/4H_pencil.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/deevad/airbrush.myb` | David Revoy | mypaint-brushes `brushes/deevad/airbrush.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/deevad/ballpen.myb` | David Revoy | mypaint-brushes `brushes/deevad/ballpen.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/deevad/basic_digital_brush.myb` | David Revoy | mypaint-brushes `brushes/deevad/basic_digital_brush.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/deevad/basic_digital_brush_smudging.myb` | David Revoy | mypaint-brushes `brushes/deevad/basic_digital_brush_smudging.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/deevad/basic_digital_knife.myb` | David Revoy | mypaint-brushes `brushes/deevad/basic_digital_knife.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/deevad/basic_digital_knife_smudging.myb` | David Revoy | mypaint-brushes `brushes/deevad/basic_digital_knife_smudging.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/deevad/blending.myb` | David Revoy | mypaint-brushes `brushes/deevad/blending.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/deevad/brush.myb` | David Revoy | mypaint-brushes `brushes/deevad/brush.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/deevad/chalk.myb` | David Revoy | mypaint-brushes `brushes/deevad/chalk.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/deevad/detail_brush_large.myb` | David Revoy | mypaint-brushes `brushes/deevad/detail_brush_large.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/deevad/detail_brush_large_glazing.myb` | David Revoy | mypaint-brushes `brushes/deevad/detail_brush_large_glazing.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/deevad/detail_brush_thin.myb` | David Revoy | mypaint-brushes `brushes/deevad/detail_brush_thin.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/deevad/detail_brush_thin_glazing.myb` | David Revoy | mypaint-brushes `brushes/deevad/detail_brush_thin_glazing.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/deevad/fill.myb` | David Revoy | mypaint-brushes `brushes/deevad/fill.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/deevad/grainy_blending.myb` | David Revoy | mypaint-brushes `brushes/deevad/grainy_blending.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/deevad/kneaded_eraser.myb` | David Revoy | mypaint-brushes `brushes/deevad/kneaded_eraser.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/deevad/kneaded_eraser_large.myb` | David Revoy | mypaint-brushes `brushes/deevad/kneaded_eraser_large.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/deevad/large_hard_eraser.myb` | David Revoy | mypaint-brushes `brushes/deevad/large_hard_eraser.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/deevad/large_watercolor_fringe.myb` | David Revoy | mypaint-brushes `brushes/deevad/large_watercolor_fringe.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/deevad/liner.myb` | David Revoy | mypaint-brushes `brushes/deevad/liner.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/deevad/only_water_fringe.myb` | David Revoy | mypaint-brushes `brushes/deevad/only_water_fringe.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/deevad/pen-note.myb` | David Revoy | mypaint-brushes `brushes/deevad/pen-note.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/deevad/pen.myb` | David Revoy | mypaint-brushes `brushes/deevad/pen.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/deevad/rigger_brush.myb` | David Revoy | mypaint-brushes `brushes/deevad/rigger_brush.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/deevad/rigger_brush_thin.myb` | David Revoy | mypaint-brushes `brushes/deevad/rigger_brush_thin.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/deevad/rough.myb` | David Revoy | mypaint-brushes `brushes/deevad/rough.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/deevad/soft-dip-pen.myb` | David Revoy | mypaint-brushes `brushes/deevad/soft-dip-pen.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/deevad/sponge_smudging.myb` | David Revoy | mypaint-brushes `brushes/deevad/sponge_smudging.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/deevad/spray.myb` | David Revoy | mypaint-brushes `brushes/deevad/spray.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/deevad/spray2.myb` | David Revoy | mypaint-brushes `brushes/deevad/spray2.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/deevad/thin_hard_eraser.myb` | David Revoy | mypaint-brushes `brushes/deevad/thin_hard_eraser.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/deevad/thin_watercolor.myb` | David Revoy | mypaint-brushes `brushes/deevad/thin_watercolor.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/deevad/watercolor_expressive.myb` | David Revoy | mypaint-brushes `brushes/deevad/watercolor_expressive.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/deevad/watercolor_glazing.myb` | David Revoy | mypaint-brushes `brushes/deevad/watercolor_glazing.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/experimental/1pixel.myb` | Martin Renold and the MyPaint Development Team | mypaint-brushes `brushes/experimental/1pixel.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/experimental/DNA_brush.myb` | Martin Renold and the MyPaint Development Team | mypaint-brushes `brushes/experimental/DNA_brush.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/experimental/basic.myb` | Martin Renold and the MyPaint Development Team | mypaint-brushes `brushes/experimental/basic.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/experimental/bubble.myb` | Martin Renold and the MyPaint Development Team | mypaint-brushes `brushes/experimental/bubble.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/experimental/fur.myb` | Martin Renold and the MyPaint Development Team | mypaint-brushes `brushes/experimental/fur.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/experimental/glow.myb` | Martin Renold and the MyPaint Development Team | mypaint-brushes `brushes/experimental/glow.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/experimental/hard_blot.myb` | Martin Renold and the MyPaint Development Team | mypaint-brushes `brushes/experimental/hard_blot.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/experimental/hard_sting.myb` | Martin Renold and the MyPaint Development Team | mypaint-brushes `brushes/experimental/hard_sting.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/experimental/irregular_ink.myb` | Martin Renold and the MyPaint Development Team | mypaint-brushes `brushes/experimental/irregular_ink.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/experimental/leaves.myb` | Martin Renold and the MyPaint Development Team | mypaint-brushes `brushes/experimental/leaves.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/experimental/particules_3.myb` | Martin Renold and the MyPaint Development Team | mypaint-brushes `brushes/experimental/particules_3.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/experimental/particules_eraser.myb` | Martin Renold and the MyPaint Development Team | mypaint-brushes `brushes/experimental/particules_eraser.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/experimental/pick_and_drag.myb` | Martin Renold and the MyPaint Development Team | mypaint-brushes `brushes/experimental/pick_and_drag.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/experimental/pixel_hardink.myb` | Martin Renold and the MyPaint Development Team | mypaint-brushes `brushes/experimental/pixel_hardink.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/experimental/pixelblocking.myb` | Martin Renold and the MyPaint Development Team | mypaint-brushes `brushes/experimental/pixelblocking.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/experimental/sewing.myb` | Martin Renold and the MyPaint Development Team | mypaint-brushes `brushes/experimental/sewing.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/experimental/small_blot.myb` | Martin Renold and the MyPaint Development Team | mypaint-brushes `brushes/experimental/small_blot.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/experimental/soft.myb` | Martin Renold and the MyPaint Development Team | mypaint-brushes `brushes/experimental/soft.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/experimental/soft_irregular.myb` | Martin Renold and the MyPaint Development Team | mypaint-brushes `brushes/experimental/soft_irregular.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/experimental/spaced-blot.myb` | Martin Renold and the MyPaint Development Team | mypaint-brushes `brushes/experimental/spaced-blot.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/experimental/speed_blot.myb` | Martin Renold and the MyPaint Development Team | mypaint-brushes `brushes/experimental/speed_blot.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/experimental/subtle_pencil.myb` | Martin Renold and the MyPaint Development Team | mypaint-brushes `brushes/experimental/subtle_pencil.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/experimental/track.myb` | Martin Renold and the MyPaint Development Team | mypaint-brushes `brushes/experimental/track.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/kaerhon_v1/Airbrush_a.myb` | Guillaume Loussarévian | mypaint-brushes `brushes/kaerhon_v1/Airbrush_a.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/kaerhon_v1/Dirty_Transparent_sk.myb` | Guillaume Loussarévian | mypaint-brushes `brushes/kaerhon_v1/Dirty_Transparent_sk.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/kaerhon_v1/Sketcher2_sk.myb` | Guillaume Loussarévian | mypaint-brushes `brushes/kaerhon_v1/Sketcher2_sk.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/kaerhon_v1/Smear_sm.myb` | Guillaume Loussarévian | mypaint-brushes `brushes/kaerhon_v1/Smear_sm.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/kaerhon_v1/airbruch_press_a.myb` | Guillaume Loussarévian | mypaint-brushes `brushes/kaerhon_v1/airbruch_press_a.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/kaerhon_v1/airsmudge_a.myb` | Guillaume Loussarévian | mypaint-brushes `brushes/kaerhon_v1/airsmudge_a.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/kaerhon_v1/airsmudgeultimate_sk.myb` | Guillaume Loussarévian | mypaint-brushes `brushes/kaerhon_v1/airsmudgeultimate_sk.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/kaerhon_v1/classic_sk.myb` | Guillaume Loussarévian | mypaint-brushes `brushes/kaerhon_v1/classic_sk.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/kaerhon_v1/classicroundblock_static_c.myb` | Guillaume Loussarévian | mypaint-brushes `brushes/kaerhon_v1/classicroundblock_static_c.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/kaerhon_v1/extreme_round_l.myb` | Guillaume Loussarévian | mypaint-brushes `brushes/kaerhon_v1/extreme_round_l.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/kaerhon_v1/fill_c.myb` | Guillaume Loussarévian | mypaint-brushes `brushes/kaerhon_v1/fill_c.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/kaerhon_v1/flat_bar_l.myb` | Guillaume Loussarévian | mypaint-brushes `brushes/kaerhon_v1/flat_bar_l.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/kaerhon_v1/ink-slowline_s.myb` | Guillaume Loussarévian | mypaint-brushes `brushes/kaerhon_v1/ink-slowline_s.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/kaerhon_v1/ink_slow_s.myb` | Guillaume Loussarévian | mypaint-brushes `brushes/kaerhon_v1/ink_slow_s.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/kaerhon_v1/inkster_l.myb` | Guillaume Loussarévian | mypaint-brushes `brushes/kaerhon_v1/inkster_l.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/kaerhon_v1/paint_barrr_sm.myb` | Guillaume Loussarévian | mypaint-brushes `brushes/kaerhon_v1/paint_barrr_sm.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/kaerhon_v1/paint_radius_2_sm.myb` | Guillaume Loussarévian | mypaint-brushes `brushes/kaerhon_v1/paint_radius_2_sm.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/kaerhon_v1/paint_sm.myb` | Guillaume Loussarévian | mypaint-brushes `brushes/kaerhon_v1/paint_sm.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/kaerhon_v1/smudge_ink(0.7)_sm.myb` | Guillaume Loussarévian | mypaint-brushes `brushes/kaerhon_v1/smudge_ink(0.7)_sm.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/kaerhon_v1/wet_paint_sm.myb` | Guillaume Loussarévian | mypaint-brushes `brushes/kaerhon_v1/wet_paint_sm.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/ramon/100%_Opaque.myb` | Ramón Miranda | mypaint-brushes `brushes/ramon/100%_Opaque.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/ramon/2B_pencil.myb` | Ramón Miranda | mypaint-brushes `brushes/ramon/2B_pencil.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/ramon/B-pencil.myb` | Ramón Miranda | mypaint-brushes `brushes/ramon/B-pencil.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/ramon/Beamlight.myb` | Ramón Miranda | mypaint-brushes `brushes/ramon/Beamlight.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/ramon/BigAirbrush.myb` | Ramón Miranda | mypaint-brushes `brushes/ramon/BigAirbrush.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/ramon/Blur_Fast.myb` | Ramón Miranda | mypaint-brushes `brushes/ramon/Blur_Fast.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/ramon/Classic_Paint.myb` | Ramón Miranda | mypaint-brushes `brushes/ramon/Classic_Paint.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/ramon/Clouds.myb` | Ramón Miranda | mypaint-brushes `brushes/ramon/Clouds.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/ramon/Delayed_.myb` | Ramón Miranda | mypaint-brushes `brushes/ramon/Delayed_.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/ramon/Dirty_Noise.myb` | Ramón Miranda | mypaint-brushes `brushes/ramon/Dirty_Noise.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/ramon/Glow_Airbrush.myb` | Ramón Miranda | mypaint-brushes `brushes/ramon/Glow_Airbrush.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/ramon/Grain.myb` | Ramón Miranda | mypaint-brushes `brushes/ramon/Grain.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/ramon/Hard_Eraser.myb` | Ramón Miranda | mypaint-brushes `brushes/ramon/Hard_Eraser.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/ramon/Knife.myb` | Ramón Miranda | mypaint-brushes `brushes/ramon/Knife.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/ramon/Marker.myb` | Ramón Miranda | mypaint-brushes `brushes/ramon/Marker.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/ramon/P._Shade.myb` | Ramón Miranda | mypaint-brushes `brushes/ramon/P._Shade.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/ramon/Pastel_1.myb` | Ramón Miranda | mypaint-brushes `brushes/ramon/Pastel_1.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/ramon/Pen.myb` | Ramón Miranda | mypaint-brushes `brushes/ramon/Pen.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/ramon/PenBrush.myb` | Ramón Miranda | mypaint-brushes `brushes/ramon/PenBrush.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/ramon/RS_blendOP.myb` | Ramón Miranda | mypaint-brushes `brushes/ramon/RS_blendOP.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/ramon/Round.myb` | Ramón Miranda | mypaint-brushes `brushes/ramon/Round.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/ramon/Round_Bl.myb` | Ramón Miranda | mypaint-brushes `brushes/ramon/Round_Bl.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/ramon/Sketch_1.myb` | Ramón Miranda | mypaint-brushes `brushes/ramon/Sketch_1.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/ramon/Smear.myb` | Ramón Miranda | mypaint-brushes `brushes/ramon/Smear.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/ramon/Soft_Eraser.myb` | Ramón Miranda | mypaint-brushes `brushes/ramon/Soft_Eraser.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/ramon/Thin_Pen.myb` | Ramón Miranda | mypaint-brushes `brushes/ramon/Thin_Pen.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/ramon/Wet_Direction.myb` | Ramón Miranda | mypaint-brushes `brushes/ramon/Wet_Direction.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/ramon/wet_round.myb` | Ramón Miranda | mypaint-brushes `brushes/ramon/wet_round.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/tanda/acrylic-03-only-water.myb` | Marcelo "Tanda" Cerviño | mypaint-brushes `brushes/tanda/acrylic-03-only-water.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/tanda/acrylic-03-paint.myb` | Marcelo "Tanda" Cerviño | mypaint-brushes `brushes/tanda/acrylic-03-paint.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/tanda/acrylic-03-with-water.myb` | Marcelo "Tanda" Cerviño | mypaint-brushes `brushes/tanda/acrylic-03-with-water.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/tanda/acrylic-04-only-water.myb` | Marcelo "Tanda" Cerviño | mypaint-brushes `brushes/tanda/acrylic-04-only-water.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/tanda/acrylic-04-paint.myb` | Marcelo "Tanda" Cerviño | mypaint-brushes `brushes/tanda/acrylic-04-paint.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/tanda/acrylic-04-with-water.myb` | Marcelo "Tanda" Cerviño | mypaint-brushes `brushes/tanda/acrylic-04-with-water.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/tanda/acrylic-05-only-water.myb` | Marcelo "Tanda" Cerviño | mypaint-brushes `brushes/tanda/acrylic-05-only-water.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/tanda/acrylic-05-paint.myb` | Marcelo "Tanda" Cerviño | mypaint-brushes `brushes/tanda/acrylic-05-paint.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/tanda/acrylic-05-with-water.myb` | Marcelo "Tanda" Cerviño | mypaint-brushes `brushes/tanda/acrylic-05-with-water.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/tanda/charcoal-01.myb` | Marcelo "Tanda" Cerviño | mypaint-brushes `brushes/tanda/charcoal-01.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/tanda/charcoal-03.myb` | Marcelo "Tanda" Cerviño | mypaint-brushes `brushes/tanda/charcoal-03.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/tanda/charcoal-04.myb` | Marcelo "Tanda" Cerviño | mypaint-brushes `brushes/tanda/charcoal-04.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/tanda/charcoal-blur1.myb` | Marcelo "Tanda" Cerviño | mypaint-brushes `brushes/tanda/charcoal-blur1.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/tanda/marker-01.myb` | Marcelo "Tanda" Cerviño | mypaint-brushes `brushes/tanda/marker-01.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/tanda/marker-05.myb` | Marcelo "Tanda" Cerviño | mypaint-brushes `brushes/tanda/marker-05.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/tanda/oil-01-clean.myb` | Marcelo "Tanda" Cerviño | mypaint-brushes `brushes/tanda/oil-01-clean.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/tanda/oil-01-paint.myb` | Marcelo "Tanda" Cerviño | mypaint-brushes `brushes/tanda/oil-01-paint.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/tanda/oil-03-clean.myb` | Marcelo "Tanda" Cerviño | mypaint-brushes `brushes/tanda/oil-03-clean.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/tanda/oil-03-paint.myb` | Marcelo "Tanda" Cerviño | mypaint-brushes `brushes/tanda/oil-03-paint.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/tanda/oil-06-clean.myb` | Marcelo "Tanda" Cerviño | mypaint-brushes `brushes/tanda/oil-06-clean.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/tanda/oil-06-paint.myb` | Marcelo "Tanda" Cerviño | mypaint-brushes `brushes/tanda/oil-06-paint.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/tanda/oil-mop.myb` | Marcelo "Tanda" Cerviño | mypaint-brushes `brushes/tanda/oil-mop.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/tanda/pencil-2b.myb` | Marcelo "Tanda" Cerviño | mypaint-brushes `brushes/tanda/pencil-2b.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/tanda/pencil-8b.myb` | Marcelo "Tanda" Cerviño | mypaint-brushes `brushes/tanda/pencil-8b.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/tanda/splatter-02.myb` | Marcelo "Tanda" Cerviño | mypaint-brushes `brushes/tanda/splatter-02.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/tanda/splatter-04.myb` | Marcelo "Tanda" Cerviño | mypaint-brushes `brushes/tanda/splatter-04.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/tanda/texture-03.myb` | Marcelo "Tanda" Cerviño | mypaint-brushes `brushes/tanda/texture-03.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/tanda/texture-06.myb` | Marcelo "Tanda" Cerviño | mypaint-brushes `brushes/tanda/texture-06.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/tanda/texture-12.myb` | Marcelo "Tanda" Cerviño | mypaint-brushes `brushes/tanda/texture-12.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/tanda/water-01.myb` | Marcelo "Tanda" Cerviño | mypaint-brushes `brushes/tanda/water-01.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/tanda/water-02.myb` | Marcelo "Tanda" Cerviño | mypaint-brushes `brushes/tanda/water-02.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/tanda/water-05.myb` | Marcelo "Tanda" Cerviño | mypaint-brushes `brushes/tanda/water-05.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/tanda/water-06.myb` | Marcelo "Tanda" Cerviño | mypaint-brushes `brushes/tanda/water-06.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/tanda/watercolor-02-paint.myb` | Marcelo "Tanda" Cerviño | mypaint-brushes `brushes/tanda/watercolor-02-paint.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
+| `assets/brushes/mypaint/tanda/watercolor-02-water.myb` | Marcelo "Tanda" Cerviño | mypaint-brushes `brushes/tanda/watercolor-02-water.myb` at commit `08da4a48`, unchanged | CC0-1.0 |
 | `docs/plans/settings-menu/settings-accelerators-qt.png` | CFA4 contributors | Screenshot of the CFA4 Settings dialog for the CFA4-SETTINGS-* plans | GPL-3.0-or-later |
 | `docs/plans/settings-menu/settings-accelerators.png` | CFA4 contributors | Screenshot of the CFA4 Settings dialog for the CFA4-SETTINGS-* plans | GPL-3.0-or-later |
 | `docs/plans/settings-menu/settings-audioHardware-qt.png` | CFA4 contributors | Screenshot of the CFA4 Settings dialog for the CFA4-SETTINGS-* plans | GPL-3.0-or-later |

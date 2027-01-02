@@ -167,6 +167,8 @@
 	All markers are hidden by the colour filter.	색상 필터로 모든 마커가 숨겨졌습니다.
 	All media is online.	모든 미디어가 온라인입니다.
 	All Panels	모든 패널
+	Viewer Focus	뷰어 중심
+	Bin and Monitors	빈과 모니터
 	Allow current tool to change trim type of previously selected edit point	현재 도구로 이전 선택 편집점의 트림 유형 변경 허용
 	Allow Duplicate Media During Project Import	프로젝트 가져오기 시 중복 미디어 허용
 	Allow duplicate media during project import	프로젝트 가져오기 시 중복 미디어 허용
@@ -818,6 +820,8 @@
 	Darkens outside a feathered oval mask	페더 처리된 타원 마스크 바깥을 어둡게
 	Darker Color	더 어두운 색상
 	Darkest	가장 어둡게
+	Charcoal	차콜
+	Classic	클래식
 	Date Created	만든 날짜
 	Date Modified	수정한 날짜
 	Day for night: darker, cooler and less saturated	주간 야경: 더 어둡고 차갑고 저채도
@@ -7743,3 +7747,34 @@ skills.install	Removed the skill {name} from {target}.	스킬 {name}을(를) {ta
 	Read only: running workflows cannot be changed from here yet.	읽기 전용: 실행 중인 워크플로는 아직 여기에서 변경할 수 없습니다.
 	Blur Background…	배경 흐리게…
 	Replace Background…	배경 바꾸기…
+	Command Search…	명령 검색…
+	Command Search	명령 검색
+	Search commands, effects and panels	명령, 효과, 패널 검색
+	Enter: run · Ctrl+D: favourite	Enter: 실행 · Ctrl+D: 즐겨찾기
+	only from its menu	메뉴에서만
+	{name} cannot simply be taken back. Press Enter again to run it.	{name}은(는) 간단히 되돌릴 수 없습니다. 실행하려면 Enter를 다시 누르세요.
+	Search parameters	매개변수 검색
+	Favorite parameters	즐겨찾는 매개변수
+	“{w}” is not heard or marked on the timeline; the block stays where it was	“{w}”은(는) 내레이션에서 말해지지 않고 타임라인 마커에도 없습니다. 블록은 원래 위치에 있습니다
+	“{w}” comes before its page can start; the page starts at its place	“{w}”은(는) 페이지가 시작될 수 있는 시점보다 앞섭니다. 페이지는 원래 위치에서 시작합니다
+	on a roll or crawl only the page's first moment counts; “{w}” is ignored	롤이나 크롤 페이지에서는 페이지의 첫 시점만 사용됩니다. “{w}”은(는) 무시됩니다
+	“{w}” comes before its page starts; the block shows with the page	“{w}”은(는) 페이지 시작보다 앞섭니다. 블록은 페이지와 함께 표시됩니다
+	“{w}” comes after its page has ended; the block shows with the page	“{w}”은(는) 페이지가 끝난 뒤입니다. 블록은 페이지와 함께 표시됩니다
+	“{w}”: its block is not on a page	“{w}”: 해당 블록이 어느 페이지에도 없습니다
+	a moment to appear at stands on a row without a name or picture; it is ignored	표시 시점이 이름이나 그림이 없는 행에 있습니다. 무시됩니다
+	the block already has a moment to appear at; this one is ignored	블록에 이미 표시 시점이 있습니다. 이 값은 무시됩니다
+	“{v}” is not a moment to appear at: write a spoken word in quotes, a narration cue in brackets ([intro]) or a timeline marker after # (#Cast)	“{v}”은(는) 표시 시점이 아닙니다. 말하는 단어는 따옴표로, 내레이션 큐는 대괄호로([intro]), 타임라인 마커는 # 뒤에(#출연) 쓰세요
+	Until the narration ends ({time})	내레이션이 끝날 때까지 ({time})
+	Set 3D Asset Details	3D 에셋 정보 설정
+	No job has run yet.	아직 실행된 작업이 없습니다.
+	This version of the AI service does not support jobs.	이 버전의 AI 서비스는 작업을 지원하지 않습니다.
+	Add FCC Proxy	FCC 프록시 추가
+	Allow providers outside this computer	이 컴퓨터 외부의 제공자 허용
+	FCC forwards what it gets to other services. CFA4 cannot check where it goes.	FCC는 받은 내용을 다른 서비스로 전달합니다. CFA4는 어디로 가는지 확인할 수 없습니다.
+	May get project text	프로젝트 텍스트를 받을 수 있음
+	May get text I type	내가 입력한 텍스트를 받을 수 있음
+	Needs a key	키 필요
+	Store the key in the secret store as: {name}	비밀 저장소에 다음 이름으로 키를 저장하세요: {name}
+	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	CFA4 데이터베이스를 사용할 수 없으므로 아무것도 허용할 수 없고 아무것도 전송되지 않습니다.
+	The server asks for a key. Store it in the secret store.	서버가 키를 요청합니다. 비밀 저장소에 저장하세요.
+	Use http:// for a server on this computer, or https:// for a provider on the internet.	이 컴퓨터의 서버에는 http://, 인터넷의 제공자에는 https://를 사용하세요.

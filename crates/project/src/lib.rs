@@ -35,6 +35,7 @@ pub mod shared;
 pub mod studio;
 pub mod text_animator;
 pub mod transcript;
+pub mod vfx_graph;
 pub mod vtransition;
 pub mod zone;
 
@@ -1556,6 +1557,10 @@ pub struct Project {
     /// Shared (`Arc`) so undo snapshots don't copy them. Schema v29.
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     pub scores: BTreeMap<ItemId, std::sync::Arc<cfa4_midi::ScoreDocument>>,
+    /// VFX node graphs (editing data only, no evaluator); absent when the project has none.
+    /// Schema v35 (CFA4-VFX-001, VFX-2).
+    #[serde(default, skip_serializing_if = "vfx_graph::VfxGraphs::is_empty")]
+    pub vfx_graphs: vfx_graph::VfxGraphs,
 }
 
 /// How a sequence is shown in the Timeline panel: its zoom, scroll position and track heights.
@@ -1681,6 +1686,7 @@ impl Project {
             expressions: expr::Expressions::default(),
             camera: camera::CameraProject::default(),
             surface_profile: None,
+            vfx_graphs: vfx_graph::VfxGraphs::default(),
         }
     }
 
@@ -1721,6 +1727,7 @@ impl Project {
         self.scene3d.assets.iter().for_each(|a| see(a.id));
         self.expressions.items.iter().for_each(|e| see(e.id));
         self.camera.cameras.keys().for_each(|id| see(id.0));
+        self.vfx_graphs.items.iter().for_each(|g| see(g.id));
         // `lut.import` names LUTs `lut<id>`
         self.luts.iter().filter_map(|l| l.id.strip_prefix("lut")?.parse().ok()).for_each(&mut see);
         fn mixer(m: &MixerStrip) -> impl Iterator<Item = u64> + '_ {

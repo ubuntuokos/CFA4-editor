@@ -41,6 +41,8 @@
 	Align to Video Frame	Alinhar ao quadro de vídeo
 	Align to Video Frame as Group	Alinhar ao quadro de vídeo como grupo
 	All Panels	Todos os painéis
+	Viewer Focus	Foco no visualizador
+	Bin and Monitors	Pasta e monitores
 	Alpha	Alfa
 	Appearance	Aparência
 	Appearance…	Aparência…
@@ -105,6 +107,8 @@
 	Create Proxies…	Criar proxies…
 	Cut	Recortar
 	Darkest	Mais escuro
+	Charcoal	Carvão
+	Classic	Clássico
 	Delete Render Files	Excluir arquivos de renderização
 	Delete Render Files In to Out	Excluir arquivos de renderização da entrada à saída
 	Delete Tracks…	Excluir faixas…
@@ -7563,7 +7567,7 @@ skills.error	SKILL_NOT_FOUND	Skill não encontrado.
 skills.error	SKILL_PATH_ESCAPE	O skill sairia do próprio diretório (caminho proibido ou link simbólico).
 skills.error	SKILL_UNKNOWN_ID	Não há skill com esse identificador no registro.
 	Files	Arquivos
-	Validated	Validada
+	Validated	Validado
 	Reviewed	Revisada
 	Review queue	Fila de revisão
 	Released	Liberada
@@ -7759,3 +7763,34 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} removida de 
 	Read only: running workflows cannot be changed from here yet.	Somente leitura: os fluxos de trabalho em execução ainda não podem ser alterados aqui.
 	Blur Background…	Desfocar fundo…
 	Replace Background…	Substituir fundo…
+	Command Search…	Pesquisar comandos…
+	Command Search	Pesquisa de comandos
+	Search commands, effects and panels	Pesquisar comandos, efeitos e painéis
+	Enter: run · Ctrl+D: favourite	Enter: executar · Ctrl+D: favorito
+	only from its menu	só pelo menu
+	{name} cannot simply be taken back. Press Enter again to run it.	{name} não pode simplesmente ser desfeito. Pressione Enter de novo para executar.
+	Search parameters	Pesquisar parâmetros
+	Favorite parameters	Parâmetros favoritos
+	“{w}” is not heard or marked on the timeline; the block stays where it was	“{w}” não é falado nem está marcado na linha do tempo; o bloco fica onde estava
+	“{w}” comes before its page can start; the page starts at its place	“{w}” vem antes de a página poder começar; a página começa no seu lugar
+	on a roll or crawl only the page's first moment counts; “{w}” is ignored	numa rolagem ou letreiro só conta o primeiro momento da página; “{w}” é ignorado
+	“{w}” comes before its page starts; the block shows with the page	“{w}” vem antes do início da página; o bloco aparece com a página
+	“{w}” comes after its page has ended; the block shows with the page	“{w}” vem depois do fim da página; o bloco aparece com a página
+	“{w}”: its block is not on a page	“{w}”: o bloco não está em nenhuma página
+	a moment to appear at stands on a row without a name or picture; it is ignored	um momento de aparição está numa linha sem nome nem imagem; ele é ignorado
+	the block already has a moment to appear at; this one is ignored	o bloco já tem um momento de aparição; este é ignorado
+	“{v}” is not a moment to appear at: write a spoken word in quotes, a narration cue in brackets ([intro]) or a timeline marker after # (#Cast)	“{v}” não é um momento de aparição: escreva uma palavra falada entre aspas, uma marca de narração entre colchetes ([intro]) ou um marcador da linha do tempo depois de # (#Elenco)
+	Until the narration ends ({time})	Até o fim da narração ({time})
+	Set 3D Asset Details	Definir dados do ativo 3D
+	No job has run yet.	Nenhuma tarefa foi executada ainda.
+	This version of the AI service does not support jobs.	Esta versão do serviço de IA não oferece suporte a tarefas.
+	Add FCC Proxy	Adicionar proxy FCC
+	Allow providers outside this computer	Permitir provedores fora deste computador
+	FCC forwards what it gets to other services. CFA4 cannot check where it goes.	O FCC encaminha o que recebe a outros serviços. O CFA4 não pode verificar para onde vai.
+	May get project text	Pode receber texto do projeto
+	May get text I type	Pode receber o texto que eu digito
+	Needs a key	Precisa de uma chave
+	Store the key in the secret store as: {name}	Guarde a chave no cofre de segredos como: {name}
+	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	O banco de dados do CFA4 não está disponível, então nada pode ser permitido e nada é enviado.
+	The server asks for a key. Store it in the secret store.	O servidor pede uma chave. Guarde-a no cofre de segredos.
+	Use http:// for a server on this computer, or https:// for a provider on the internet.	Use http:// para um servidor neste computador ou https:// para um provedor na internet.

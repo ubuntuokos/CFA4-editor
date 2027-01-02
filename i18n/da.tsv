@@ -49,6 +49,8 @@
 	Align to Video Frame	Juster til videobillede
 	Align to Video Frame as Group	Juster til videobillede som gruppe
 	All Panels	Alle paneler
+	Viewer Focus	Fokus på visning
+	Bin and Monitors	Mappe og skærme
 	All files	Alle filer
 	Amplitude and Compression	Amplitude og kompression
 	An engine without `serve` was built from a branch without the Qt GUI: switch to the Qt GUI branch and build again, or pass --engine PATH.	En motor uden `serve` blev bygget fra en gren uden Qt-brugerfladen: skift til Qt-brugerfladens gren og byg igen, eller angiv --engine PATH.
@@ -541,6 +543,8 @@
 	Step Back 1 Frame (Left)	Et billede tilbage (venstre)
 	Step Forward 1 Frame (Right)	Et billede frem (højre)
 	Darkest	Mørkest
+	Charcoal	Trækul
+	Classic	Klassisk
 	Next Appearance Mode	Næste udseendetilstand
 	(no sequence)	(ingen sekvens)
 	All markers are hidden by the colour filter.	Alle markører er skjult af farvefilteret.
@@ -7751,3 +7755,34 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} fjernet fra 
 	Read only: running workflows cannot be changed from here yet.	Skrivebeskyttet: kørende arbejdsgange kan endnu ikke ændres herfra.
 	Blur Background…	Slør baggrund…
 	Replace Background…	Udskift baggrund…
+	Command Search…	Søg efter kommandoer…
+	Command Search	Kommandosøgning
+	Search commands, effects and panels	Søg efter kommandoer, effekter og paneler
+	Enter: run · Ctrl+D: favourite	Enter: kør · Ctrl+D: favorit
+	only from its menu	kun fra menuen
+	{name} cannot simply be taken back. Press Enter again to run it.	{name} kan ikke bare fortrydes. Tryk på Enter igen for at køre den.
+	Search parameters	Søg i parametre
+	Favorite parameters	Favoritparametre
+	“{w}” is not heard or marked on the timeline; the block stays where it was	“{w}” bliver ikke sagt og er ikke markeret på tidslinjen; blokken bliver, hvor den var
+	“{w}” comes before its page can start; the page starts at its place	“{w}” kommer, før siden kan begynde; siden begynder på sin plads
+	on a roll or crawl only the page's first moment counts; “{w}” is ignored	på en rullende eller løbende side tæller kun sidens første øjeblik; “{w}” ignoreres
+	“{w}” comes before its page starts; the block shows with the page	“{w}” kommer før sidens start; blokken vises med siden
+	“{w}” comes after its page has ended; the block shows with the page	“{w}” kommer efter sidens slutning; blokken vises med siden
+	“{w}”: its block is not on a page	“{w}”: dens blok er ikke på nogen side
+	a moment to appear at stands on a row without a name or picture; it is ignored	et visningsøjeblik står på en række uden navn eller billede; det ignoreres
+	the block already has a moment to appear at; this one is ignored	blokken har allerede et visningsøjeblik; dette ignoreres
+	“{v}” is not a moment to appear at: write a spoken word in quotes, a narration cue in brackets ([intro]) or a timeline marker after # (#Cast)	“{v}” er ikke et visningsøjeblik: skriv et talt ord i anførselstegn, et fortællermærke i firkantede parenteser ([intro]) eller en tidslinjemarkør efter # (#Medvirkende)
+	Until the narration ends ({time})	Indtil fortællingen slutter ({time})
+	Set 3D Asset Details	Angiv oplysninger om 3D-aktiv
+	No job has run yet.	Ingen opgave er kørt endnu.
+	This version of the AI service does not support jobs.	Denne version af AI-tjenesten understøtter ikke opgaver.
+	Add FCC Proxy	Tilføj FCC-proxy
+	Allow providers outside this computer	Tillad udbydere uden for denne computer
+	FCC forwards what it gets to other services. CFA4 cannot check where it goes.	FCC videresender det, den får, til andre tjenester. CFA4 kan ikke kontrollere, hvor det havner.
+	May get project text	Må få tekst fra projektet
+	May get text I type	Må få den tekst, jeg skriver
+	Needs a key	Kræver en nøgle
+	Store the key in the secret store as: {name}	Gem nøglen i hemmelighedslageret som: {name}
+	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	CFA4-databasen er ikke tilgængelig, så intet kan tillades, og intet sendes.
+	The server asks for a key. Store it in the secret store.	Serveren beder om en nøgle. Gem den i hemmelighedslageret.
+	Use http:// for a server on this computer, or https:// for a provider on the internet.	Brug http:// til en server på denne computer og https:// til en udbyder på internettet.

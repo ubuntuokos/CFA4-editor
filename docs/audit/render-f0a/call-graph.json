@@ -2958,6 +2958,13 @@
    "class": "other",
    "crate": "cfa4-cli",
    "kind": "struct",
+   "module": "gpu_conformance.rs",
+   "name": "Options"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-cli",
+   "kind": "struct",
    "module": "gpu_multi.rs",
    "name": "Options"
   },
@@ -2981,6 +2988,13 @@
    "kind": "struct",
    "module": "gpu_report.rs",
    "name": "Probes"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-cli",
+   "kind": "struct",
+   "module": "memory_host.rs",
+   "name": "StoreMemory"
   },
   {
    "class": "other",
@@ -3310,6 +3324,13 @@
    "kind": "struct",
    "module": "ai_provider.rs",
    "name": "AiProviderPrefs"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "trait",
+   "module": "ai_provider.rs",
+   "name": "ProviderRecords"
   },
   {
    "class": "other",
@@ -4071,6 +4092,13 @@
    "class": "other",
    "crate": "cfa4-engine",
    "kind": "struct",
+   "module": "media_route.rs",
+   "name": "MediaAdapter"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
    "module": "media_watch.rs",
    "name": "GrowingFiles"
   },
@@ -4087,6 +4115,20 @@
    "kind": "type",
    "module": "media_watch.rs",
    "name": "Stamp"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
+   "module": "memory.rs",
+   "name": "MemoryCall"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "trait",
+   "module": "memory.rs",
+   "name": "ProjectMemory"
   },
   {
    "class": "other",
@@ -7586,6 +7628,13 @@
    "crate": "cfa4-project",
    "kind": "struct",
    "module": "scene3d.rs",
+   "name": "AssetRecord"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "struct",
+   "module": "scene3d.rs",
    "name": "AssetSummary"
   },
   {
@@ -7748,6 +7797,34 @@
    "kind": "struct",
    "module": "transcript.rs",
    "name": "Word"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "struct",
+   "module": "vfx_graph.rs",
+   "name": "VfxEdge"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "struct",
+   "module": "vfx_graph.rs",
+   "name": "VfxGraph"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "struct",
+   "module": "vfx_graph.rs",
+   "name": "VfxGraphs"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "struct",
+   "module": "vfx_graph.rs",
+   "name": "VfxNode"
   },
   {
    "class": "other",
@@ -10232,6 +10309,31 @@
    "to": "cfa4-time"
   },
   {
+   "from": "cfa4-cli/gpu_conformance.rs",
+   "item": "EncoderFrame",
+   "to": "cfa4-export"
+  },
+  {
+   "from": "cfa4-cli/gpu_conformance.rs",
+   "item": "rgba_to_yuv420_8",
+   "to": "cfa4-export"
+  },
+  {
+   "from": "cfa4-cli/gpu_conformance.rs",
+   "item": "PixelData",
+   "to": "cfa4-frame"
+  },
+  {
+   "from": "cfa4-cli/gpu_conformance.rs",
+   "item": "export_renderer",
+   "to": "cfa4-gpu"
+  },
+  {
+   "from": "cfa4-cli/gpu_conformance.rs",
+   "item": "transfer",
+   "to": "cfa4-gpu"
+  },
+  {
    "from": "cfa4-cli/gpu_multi.rs",
    "item": "export_renderer",
    "to": "cfa4-gpu"
@@ -10274,6 +10376,11 @@
   {
    "from": "cfa4-cli/main.rs",
    "item": "agent_host",
+   "to": "cfa4-engine"
+  },
+  {
+   "from": "cfa4-cli/main.rs",
+   "item": "ai_provider",
    "to": "cfa4-engine"
   },
   {
@@ -10425,6 +10532,16 @@
    "from": "cfa4-cli/media_ops.rs",
    "item": "MIN_VERSION",
    "to": "cfa4-ffmpeg"
+  },
+  {
+   "from": "cfa4-cli/memory_host.rs",
+   "item": "autosave",
+   "to": "cfa4-engine"
+  },
+  {
+   "from": "cfa4-cli/memory_host.rs",
+   "item": "memory",
+   "to": "cfa4-engine"
   },
   {
    "from": "cfa4-cli/probe.rs",
@@ -12064,6 +12181,16 @@
   {
    "from": "cfa4-engine/credits.rs",
    "item": "TimeRange",
+   "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-engine/credits_appear.rs",
+   "item": "EffectInstance",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/credits_appear.rs",
+   "item": "Tick",
    "to": "cfa4-time"
   },
   {
@@ -15362,6 +15489,11 @@
    "to": "cfa4-time"
   },
   {
+   "from": "cfa4-engine/scene3d_registry.rs",
+   "item": "scene3d",
+   "to": "cfa4-project"
+  },
+  {
    "from": "cfa4-engine/scene3d_validate.rs",
    "item": "scene3d",
    "to": "cfa4-project"
@@ -16424,6 +16556,11 @@
   {
    "from": "cfa4-engine/vdb.rs",
    "item": "ItemId",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/vfx_graph.rs",
+   "item": "vfx_graph",
    "to": "cfa4-project"
   },
   {

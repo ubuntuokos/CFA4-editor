@@ -9,6 +9,7 @@ use std::time::SystemTime;
 
 use chrono::{DateTime, SecondsFormat, Utc};
 use serde::{Deserialize, Serialize};
+use sha2::{Digest, Sha256};
 use zeroize::Zeroizing;
 
 use crate::error::{BrokerError, Result};
@@ -58,6 +59,14 @@ impl SecretKey {
             && s.len() <= MAX_KEY_LEN
             && s.bytes().all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || matches!(b, b':' | b'.' | b'_' | b'-' | b'/'))
             && s.split('/').all(|part| !part.is_empty() && part != "." && part != "..")
+    }
+
+    /// The name of the key of one AI provider endpoint (CFA4-AG-UI-INTEGRATION-001 F6). The
+    /// destination is part of the name, so a key stored for one address is not found after the
+    /// endpoint was pointed elsewhere.
+    pub fn for_ai_provider(endpoint_id: &str, destination: &str) -> Result<Self> {
+        let digest = Sha256::new().chain_update(endpoint_id.as_bytes()).chain_update([0]).chain_update(destination.as_bytes()).finalize();
+        Self::new(format!("ai-provider/{}", digest.iter().take(16).map(|b| format!("{b:02x}")).collect::<String>()))
     }
 
     /// Validate an already-deserialized SecretKey.

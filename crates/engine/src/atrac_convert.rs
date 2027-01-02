@@ -23,7 +23,7 @@ use cfa4_time::TICKS_PER_SECOND;
 use serde_json::{Value, json};
 
 use crate::commands::{CommandSpec, always, bad, bool_p, str_p, u64_p};
-use crate::{EngineError, Result, Session};
+use crate::{Result, Session};
 
 const CMD: &str = "audio.atracConvert";
 /// Frames read from the source at a time.
@@ -211,8 +211,8 @@ fn run(s: &mut Session, p: &Value) -> Result<Value> {
             None => Err(bad(CMD, "the job did not finish")),
         };
     }
-    std::thread::Builder::new().name("atrac-convert".into()).spawn(work).map_err(|e| EngineError::Other(e.to_string()))?;
     s.jobs.push(job);
+    crate::background::start(s, id, crate::background::Need::interactive(256, 1), "atrac-convert", work)?;
     Ok(json!({"job": id}))
 }
 

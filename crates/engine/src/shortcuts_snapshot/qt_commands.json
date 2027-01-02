@@ -13,6 +13,7 @@
 {"id": "multicam.recordToggle", "label": "Multi-Camera Record On/Off Toggle", "menu": [], "shortcut": "0"},
 {"id": "multicam.editCamerasDialog", "label": "Edit Cameras…", "menu": [], "shortcut": ""},
 {"id": "app.keyboardShortcuts", "label": "Keyboard Shortcuts…", "menu": ["Edit"], "shortcut": "Cmd+Alt+K"},
+{"id": "app.commandSearch", "label": "Command Search…", "menu": ["Edit"], "shortcut": "Cmd+Shift+P"},
 {"id": "view.dynamicAudioWaveforms", "label": "Dynamic Audio Waveforms", "menu": ["View"], "shortcut": ""},
 {"id": "view.zoomIn", "label": "Zoom In", "menu": ["View"], "shortcut": "="},
 {"id": "view.zoomOut", "label": "Zoom Out", "menu": ["View"], "shortcut": "-"},

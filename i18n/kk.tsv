@@ -50,6 +50,8 @@
 	Align to Video Frame	Бейне кадрына туралау
 	Align to Video Frame as Group	Бейне кадрына топ ретінде туралау
 	All Panels	Барлық панельдер
+	Viewer Focus	Көріністі басты ету
+	Bin and Monitors	Қалта және мониторлар
 	All files	Барлық файлдар
 	Amplitude and Compression	Амплитуда және сығу
 	An engine without `serve` was built from a branch without the Qt GUI: switch to the Qt GUI branch and build again, or pass --engine PATH.	`serve` командасы жоқ қозғалтқыш Qt GUI жоқ тармақтан құрастырылған: Qt GUI тармағына ауысып, қайта құрастырыңыз немесе --engine ЖОЛ беріңіз.
@@ -589,6 +591,8 @@
 	Step Back 1 Frame (Left)	1 кадр артқа (сол)
 	Step Forward 1 Frame (Right)	1 кадр алға (оң)
 	Darkest	Ең күңгірт
+	Charcoal	Көмір
+	Classic	Классикалық
 	Next Appearance Mode	Келесі сыртқы түр режимі
 	(no sequence)	(тізбек жоқ)
 	All markers are hidden by the colour filter.	Барлық белгілер түс сүзгісімен жасырылған.
@@ -7555,7 +7559,7 @@ skills.error	SKILL_NOT_FOUND	Скил табылмады.
 skills.error	SKILL_PATH_ESCAPE	Скил өз каталогынан шығып кетер еді (тыйым салынған жол немесе символдық сілтеме).
 skills.error	SKILL_UNKNOWN_ID	Тізілімде мұндай идентификаторы бар скил жоқ.
 	Files	Файлдар
-	Validated	Тексерілді
+	Validated	Тексерілген
 	Reviewed	Қарап шығылды
 	Review queue	Қарау кезегі
 	Released	Босатылды
@@ -7751,3 +7755,34 @@ skills.install	Removed the skill {name} from {target}.	{name} скиллі {targ
 	Read only: running workflows cannot be changed from here yet.	Тек оқу үшін: орындалып жатқан жұмыс үдерістерін әзірге мұнда өзгерту мүмкін емес.
 	Blur Background…	Фонды бұлдырату…
 	Replace Background…	Фонды ауыстыру…
+	Command Search…	Пәрменді іздеу…
+	Command Search	Пәрменді іздеу
+	Search commands, effects and panels	Пәрмендерді, эффектілерді және панельдерді іздеу
+	Enter: run · Ctrl+D: favourite	Enter: орындау · Ctrl+D: таңдаулы
+	only from its menu	тек өз мәзірінен
+	{name} cannot simply be taken back. Press Enter again to run it.	{name} оңай қайтарылмайды. Орындау үшін Enter пернесін тағы басыңыз.
+	Search parameters	Параметрлерді іздеу
+	Favorite parameters	Таңдаулы параметрлер
+	“{w}” is not heard or marked on the timeline; the block stays where it was	“{w}” айтылмайды және уақыт сызығында белгіленбеген; блок орнында қалады
+	“{w}” comes before its page can start; the page starts at its place	“{w}” беті басталуы мүмкін уақыттан ерте келеді; бет өз орнында басталады
+	on a roll or crawl only the page's first moment counts; “{w}” is ignored	айналмалы немесе жүгірме бетте беттің тек бірінші сәті ескеріледі; “{w}” еленбейді
+	“{w}” comes before its page starts; the block shows with the page	“{w}” беттің басталуынан ерте келеді; блок бетпен бірге шығады
+	“{w}” comes after its page has ended; the block shows with the page	“{w}” бет аяқталғаннан кейін келеді; блок бетпен бірге шығады
+	“{w}”: its block is not on a page	“{w}”: оның блогы ешбір бетте жоқ
+	a moment to appear at stands on a row without a name or picture; it is ignored	пайда болу сәті аты не суреті жоқ жолда тұр; ол еленбейді
+	the block already has a moment to appear at; this one is ignored	блоктың пайда болу сәті бар; бұл еленбейді
+	“{v}” is not a moment to appear at: write a spoken word in quotes, a narration cue in brackets ([intro]) or a timeline marker after # (#Cast)	“{v}” пайда болу сәті емес: айтылатын сөзді тырнақшаға, баяндау белгісін тік жақшаға ([intro]) немесе уақыт сызығының белгісін # кейін (#Актерлер) жазыңыз
+	Until the narration ends ({time})	Баяндау аяқталғанша ({time})
+	Set 3D Asset Details	3D активінің мәліметтерін орнату
+	No job has run yet.	Әзірге бірде-бір тапсырма орындалған жоқ.
+	This version of the AI service does not support jobs.	AI қызметінің бұл нұсқасы тапсырмаларды қолдамайды.
+	Add FCC Proxy	FCC проксиін қосу
+	Allow providers outside this computer	Осы компьютерден тыс провайдерлерге рұқсат ету
+	FCC forwards what it gets to other services. CFA4 cannot check where it goes.	FCC алғанын басқа қызметтерге жібереді. CFA4 оның қайда баратынын тексере алмайды.
+	May get project text	Жоба мәтінін ала алады
+	May get text I type	Мен терген мәтінді ала алады
+	Needs a key	Кілт қажет
+	Store the key in the secret store as: {name}	Кілтті құпиялар қоймасында мына атпен сақтаңыз: {name}
+	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	CFA4 дерекқоры қолжетімсіз, сондықтан ештеңеге рұқсат берілмейді және ештеңе жіберілмейді.
+	The server asks for a key. Store it in the secret store.	Сервер кілт сұрайды. Оны құпиялар қоймасында сақтаңыз.
+	Use http:// for a server on this computer, or https:// for a provider on the internet.	Осы компьютердегі сервер үшін http://, интернеттегі провайдер үшін https:// пайдаланыңыз.

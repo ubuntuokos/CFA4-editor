@@ -39,6 +39,8 @@
 	Align to Video Frame	ビデオフレームに整列
 	Align to Video Frame as Group	グループとしてビデオフレームに整列
 	All Panels	すべてのパネル
+	Viewer Focus	ビューア重視
+	Bin and Monitors	ビンとモニター
 	Alpha	アルファ
 	Appearance	外観
 	Appearance…	外観…
@@ -103,6 +105,8 @@
 	Create Proxies…	プロキシを作成…
 	Cut	切り取り
 	Darkest	最も暗い
+	Charcoal	炭
+	Classic	クラシック
 	Delete Render Files	レンダリングファイルを削除
 	Delete Render Files In to Out	イン点からアウト点までのレンダリングファイルを削除
 	Delete Tracks…	トラックを削除…
@@ -6815,6 +6819,15 @@
 	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	レビューメモはありません。メモはイン／アウトの範囲、または再生ヘッド位置のフレームに付きます。
 	Review notes are not saved with the project.	レビューメモはプロジェクトに保存されません。
 	{note} (changed since the note was made)	{note}（メモ作成後に変更されました）
+	List VFX Graphs	VFXグラフの一覧
+	Add VFX Graph	VFXグラフを追加
+	Set VFX Graph	VFXグラフを設定
+	Remove VFX Graph	VFXグラフを削除
+	Add VFX Node	VFXノードを追加
+	Set VFX Node	VFXノードを設定
+	Remove VFX Node	VFXノードを削除
+	Add VFX Edge	VFXエッジを追加
+	Remove VFX Edge	VFXエッジを削除
 	A file name cannot be used. Rename the file and try again.	このファイル名は使えません。ファイル名を変更してからもう一度お試しください。
 	A file or folder was not accepted. See the details.	ファイルまたはフォルダーが受け付けられませんでした。詳細をご確認ください。
 	A limit was exceeded or something required is missing. See the details.	上限を超えたか、必要なものが足りません。詳細をご確認ください。
@@ -7758,3 +7771,34 @@ skills.install	Removed the skill {name} from {target}.	スキル {name} を {tar
 	Read only: running workflows cannot be changed from here yet.	読み取り専用：実行中のワークフローはまだここから変更できません。
 	Blur Background…	背景をぼかす…
 	Replace Background…	背景を置き換える…
+	Command Search…	コマンド検索…
+	Command Search	コマンド検索
+	Search commands, effects and panels	コマンド、エフェクト、パネルを検索
+	Enter: run · Ctrl+D: favourite	Enter：実行 · Ctrl+D：お気に入り
+	only from its menu	メニューからのみ
+	{name} cannot simply be taken back. Press Enter again to run it.	{name} は簡単には元に戻せません。実行するにはもう一度 Enter を押してください。
+	Search parameters	パラメーターを検索
+	Favorite parameters	お気に入りのパラメーター
+	“{w}” is not heard or marked on the timeline; the block stays where it was	“{w}”はナレーションで話されず、タイムラインのマーカーにもありません。ブロックは元の位置のままです
+	“{w}” comes before its page can start; the page starts at its place	“{w}”はページが始まれる時点より前です。ページは元の位置で始まります
+	on a roll or crawl only the page's first moment counts; “{w}” is ignored	ロールやクロールのページではページの最初のタイミングだけが使われます。“{w}”は無視されます
+	“{w}” comes before its page starts; the block shows with the page	“{w}”はページの開始より前です。ブロックはページと一緒に表示されます
+	“{w}” comes after its page has ended; the block shows with the page	“{w}”はページの終了より後です。ブロックはページと一緒に表示されます
+	“{w}”: its block is not on a page	“{w}”:そのブロックはどのページにもありません
+	a moment to appear at stands on a row without a name or picture; it is ignored	表示タイミングが名前も画像もない行にあります。無視されます
+	the block already has a moment to appear at; this one is ignored	このブロックにはすでに表示タイミングがあります。これは無視されます
+	“{v}” is not a moment to appear at: write a spoken word in quotes, a narration cue in brackets ([intro]) or a timeline marker after # (#Cast)	“{v}”は表示タイミングではありません。話される言葉を引用符で、ナレーションのキューを角かっこ([intro])で、タイムラインのマーカーを#の後に(#キャスト)書いてください
+	Until the narration ends ({time})	ナレーションが終わるまで({time})
+	Set 3D Asset Details	3Dアセットの詳細を設定
+	No job has run yet.	まだジョブは実行されていません。
+	This version of the AI service does not support jobs.	このバージョンの AI サービスはジョブに対応していません。
+	Add FCC Proxy	FCC プロキシを追加
+	Allow providers outside this computer	このコンピューター外のプロバイダーを許可
+	FCC forwards what it gets to other services. CFA4 cannot check where it goes.	FCC は受け取った内容を他のサービスに転送します。CFA4 はその送り先を確認できません。
+	May get project text	プロジェクトのテキストの受信を許可
+	May get text I type	入力したテキストの受信を許可
+	Needs a key	キーが必要
+	Store the key in the secret store as: {name}	次の名前でシークレットストアにキーを保存してください: {name}
+	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	CFA4 データベースを利用できないため、何も許可できず、何も送信されません。
+	The server asks for a key. Store it in the secret store.	サーバーがキーを要求しています。シークレットストアに保存してください。
+	Use http:// for a server on this computer, or https:// for a provider on the internet.	このコンピューター上のサーバーには http://、インターネット上のプロバイダーには https:// を使ってください。
