@@ -4340,6 +4340,9 @@ mod deep_sdr_tests;
 mod render_graph_flag_tests;
 
 #[cfg(test)]
+mod f3_wired_fault_tests;
+
+#[cfg(test)]
 mod convert_tests {
     use super::*;
 
