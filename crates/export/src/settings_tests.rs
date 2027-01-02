@@ -1434,6 +1434,28 @@ fn settings_serde_and_estimates() {
     assert_eq!(a.resolve(3840, 2160, FrameRate::FPS_30, 48_000).target_kbps, 49_766);
 }
 
+/// AM-2: `qcProfile` is optional; a preset written without it reads and writes as before, and no
+/// built-in preset names one (their output is unchanged).
+#[test]
+fn preset_qc_profile_is_optional() {
+    for p in builtin_presets() {
+        assert!(p.qc_profile.is_none(), "{}", p.name);
+        assert!(serde_json::to_value(&p).unwrap().get("qcProfile").is_none(), "{}", p.name);
+    }
+    let mut p = builtin_presets().remove(0);
+    p.qc_profile = Some(crate::presets::QcProfileRef { id: "delivery-web".into(), version: 2 });
+    let json = serde_json::to_value(&p).unwrap();
+    assert_eq!(json["qcProfile"], serde_json::json!({"id": "delivery-web", "version": 2}));
+    let back: ExportPreset = serde_json::from_value(json.clone()).unwrap();
+    assert_eq!(back.qc_profile, p.qc_profile);
+    // an incomplete or misspelt reference is an error, not a silently dropped requirement
+    for bad in [serde_json::json!({"id": "x"}), serde_json::json!({"id": "x", "version": 1, "sha": ""}), serde_json::json!({"id": "x", "version": -1})] {
+        let mut j = json.clone();
+        j["qcProfile"] = bad;
+        assert!(serde_json::from_value::<ExportPreset>(j).is_err());
+    }
+}
+
 #[test]
 fn builtin_presets_are_valid_and_unique() {
     let all = builtin_presets();

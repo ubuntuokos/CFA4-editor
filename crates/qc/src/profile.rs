@@ -117,6 +117,16 @@ pub struct CheckSpec {
     pub accept: Option<Bounds>,
 }
 
+/// What the requirements of a profile rest on.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Basis<'a> {
+    /// CFA4's own default values: a PASS says the file meets them, nothing about compliance with
+    /// any platform or standard, whatever the profile is called.
+    Cfa4Default,
+    /// Values taken from `source`, as it read on `checked` (`YYYY-MM-DD`).
+    Sourced { source: &'a str, checked: &'a str },
+}
+
 /// A parsed, validated profile.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -174,6 +184,14 @@ impl QcProfile {
     pub fn builtin(id: &str) -> Result<QcProfile, Error> {
         let (_, text) = BUILTIN.iter().find(|(i, _)| *i == id).ok_or_else(|| Error::UnknownProfile(id.chars().take(MAX_ID_LEN).collect()))?;
         QcProfile::from_toml(text)
+    }
+
+    /// Where the requirements come from, see [`Basis`].
+    pub fn basis(&self) -> Basis<'_> {
+        match self.target.as_ref().map(|t| (t.source.as_deref(), t.checked.as_deref())) {
+            Some((Some(source), Some(checked))) => Basis::Sourced { source, checked },
+            _ => Basis::Cfa4Default,
+        }
     }
 
     /// Turns `[target]` and `[tolerance]` into the check rows the evaluator reads. A row that the
