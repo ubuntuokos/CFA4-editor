@@ -82,6 +82,12 @@ class ReviewNotesPanel(QWidget):
         self.remove_button = QPushButton(tr("Remove"), self)
         self.remove_button.setObjectName("tacks.remove")
         self.remove_button.clicked.connect(self.remove)
+        # what to do next while picking, or why a click gave no spot
+        self.hint = QLabel(self)
+        self.hint.setObjectName("tacks.hint")
+        self.hint.setWordWrap(True)
+        self.hint.setTextFormat(Qt.TextFormat.PlainText)
+        self.hint.hide()
         saved = QLabel(tr("Review notes are not saved with the project."), self)
         saved.setObjectName("tacks.notSaved")
         saved.setWordWrap(True)
@@ -100,6 +106,7 @@ class ReviewNotesPanel(QWidget):
         layout.addWidget(self.list, 1)
         layout.addLayout(row)
         layout.addLayout(buttons)
+        layout.addWidget(self.hint)
         layout.addWidget(saved)
         self.set_tacks([])
 
@@ -125,6 +132,10 @@ class ReviewNotesPanel(QWidget):
         self.spots_changed.emit([], None)
 
     # ----- the spot on the picture -----
+    def show_hint(self, text: str) -> None:
+        self.hint.setText(text)
+        self.hint.setVisible(bool(text))
+
     def _pick_toggled(self, on: bool) -> None:
         self.pick_armed.emit(on and self.pending is None)
         if not on:
@@ -142,6 +153,7 @@ class ReviewNotesPanel(QWidget):
 
     def _set_pending(self, spot: dict[str, Any] | None) -> None:
         self.pending = spot
+        self.show_hint(tr("Spot marked. Write the note, then press Enter.") if spot else "")
         self.text.setPlaceholderText(tr("Write a note for this spot…") if spot else tr("Write a note for this range…"))
         self._show_spots()
 
