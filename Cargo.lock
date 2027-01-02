@@ -2791,6 +2791,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "cfa4-lottie"
+version = "0.10.0"
+dependencies = [
+ "cfa4-geom",
+ "cfa4-time",
+ "serde_json",
+]
+
+[[package]]
 name = "cfa4-mace"
 version = "0.10.0"
 dependencies = [

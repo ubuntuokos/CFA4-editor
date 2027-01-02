@@ -157,6 +157,7 @@ const LAYERS: &[(&str, u8)] = &[
     ("midi", 1),
     ("hrtf", 1),
     ("text", 1),
+    ("lottie", 1),
     ("route", 1),
     ("audit", 1),
     ("assurance", 2),

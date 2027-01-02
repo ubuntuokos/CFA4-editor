@@ -1,0 +1,15 @@
+[package]
+name = "cfa4-lottie"
+description = "CFA4 Lottie reader: bounded parsing of Lottie JSON and dotLottie manifests, and evaluation of an animation at a frame into paths and paints (no rendering)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+cfa4-time = { workspace = true }
+cfa4-geom = { workspace = true }
+serde_json = { workspace = true }
