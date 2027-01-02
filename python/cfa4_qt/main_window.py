@@ -136,6 +136,7 @@ from .status_bar import JobStatus, tool_hint
 from .timecode_sync import TimecodeSyncLink
 from .timecode import TICKS_PER_SECOND
 from .dcpomatic_menu import add_export_items as add_dcpomatic_export_items
+from .local_api import Indicator, local_api
 from .tools_menu import build_tools_menu
 from .window_menu import DEFAULT_WORKSPACE, SIMPLE_WORKSPACE, Workspaces, bind_free, build_window_menu, window_commands
 
@@ -649,6 +650,8 @@ class MainWindow(QMainWindow):
         self.statusBar().addPermanentWidget(self.timecode_sync.label)
         self._tc_devices: dict[str, Any] = {}
         self.audio_session_log: list[str] = []  # Settings ▸ Audio Hardware ▸ Diagnostics
+        self.local_api_indicator = Indicator(local_api(engine), self)
+        self.statusBar().addPermanentWidget(self.local_api_indicator)
         self.statusBar().addPermanentWidget(self.status_engine)
         self._card_watch()
         self._camera_restore()

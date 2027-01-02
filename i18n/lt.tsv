@@ -7752,3 +7752,11 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} pašalintas 
 	Read only: running workflows cannot be changed from here yet.	Tik skaitymui: vykdomų darbų eigų iš čia dar negalima keisti.
 	Blur Background…	Suliesti foną…
 	Replace Background…	Pakeisti foną…
+	Let other programs on this computer use the local model (API)	Leisti kitoms šio kompiuterio programoms naudoti vietinį modelį (API)
+	Copy key	Kopijuoti raktą
+	Local API open: {address}	Vietinė API atidaryta: {address}
+	answering a request	atsako į užklausą
+	Close API	Uždaryti API
+	Programs that have the key can use the API, and a program running under your own user account may be able to obtain it. It closes when CFA4 closes.	Raktą turinčios programos gali naudotis API, o jūsų naudotojo paskyroje veikianti programa gali sugebėti jį gauti. API uždaroma uždarius CFA4.
+	Load the local language model first.	Pirmiausia įkelkite vietinį kalbos modelį.
+	The local API needs the model on a supported graphics card.	Vietinei API reikia, kad modelis būtų palaikomoje vaizdo plokštėje.

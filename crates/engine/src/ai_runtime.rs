@@ -72,7 +72,7 @@ fn paths() -> Option<Paths> {
     (service.is_file() && installation.is_file()).then_some(Paths { service, installation })
 }
 
-fn new_token() -> Result<String> {
+pub(crate) fn new_token() -> Result<String> {
     let mut b = [0u8; 32];
     std::fs::File::open("/dev/urandom").and_then(|mut f| f.read_exact(&mut b)).map_err(|e| other(format!("no random source for the service token: {e}")))?;
     Ok(b.iter().map(|x| format!("{x:02x}")).collect())
@@ -101,6 +101,11 @@ fn request(addr: SocketAddr, method: &str, path: &str, token: &str, body: Option
 
 fn get(addr: SocketAddr, path: &str, token: &str) -> std::io::Result<(u16, String)> {
     request(addr, "GET", path, token, None, HTTP_TIMEOUT)
+}
+
+/// Whether the service this editor started still runs.
+pub(crate) fn service_alive() -> bool {
+    RUNNING.lock().unwrap_or_else(PoisonError::into_inner).as_mut().is_some_and(|r| matches!(r.child.try_wait(), Ok(None)))
 }
 
 /// Runs one call on the running service and returns its JSON body; the service's own error
@@ -226,6 +231,7 @@ fn launch(paths: &Paths, data_dir: &std::path::Path) -> Result<Value> {
 }
 
 fn stop(s: &mut Session, _: &Value) -> Result<Value> {
+    crate::ai_api::unloaded(s);
     close_all(s);
     let taken = RUNNING.lock().unwrap_or_else(PoisonError::into_inner).take();
     match taken {
@@ -257,16 +263,21 @@ fn model_id_param(p: &Value) -> Result<Value> {
     Ok(json!({"model_id": id}))
 }
 
-fn load(_: &mut Session, p: &Value) -> Result<Value> {
+fn load(s: &mut Session, p: &Value) -> Result<Value> {
     let mut body = model_id_param(p)?;
     if let Some(d) = p.get("device").and_then(Value::as_str) {
         body["device"] = json!(d);
     }
-    call_service("POST", "/v1/models/load", Some(&body), Duration::from_secs(120))
+    crate::ai_api::unloaded(s);
+    let status = call_service("POST", "/v1/models/load", Some(&body), Duration::from_secs(120))?;
+    crate::ai_api::loaded(s, body["model_id"].as_str().unwrap_or_default(), &status);
+    Ok(status)
 }
 
-fn unload(_: &mut Session, p: &Value) -> Result<Value> {
-    call_service("POST", "/v1/models/unload", Some(&model_id_param(p)?), HTTP_TIMEOUT)
+fn unload(s: &mut Session, p: &Value) -> Result<Value> {
+    let body = model_id_param(p)?;
+    crate::ai_api::unloaded(s);
+    call_service("POST", "/v1/models/unload", Some(&body), HTTP_TIMEOUT)
 }
 
 /// `human_only` (R5.12, ADR 0026): accepting a model's licence is a human decision, so only the
@@ -290,6 +301,10 @@ pub fn commands() -> Vec<CommandSpec> {
         spec("aiRuntime.inferPoll", "Read AI Answer", r#"{"jobId":str,"after"?:int}"#, poll),
         spec("aiRuntime.acceptLicense", "Accept AI Model Licence", r#"{"modelId":str}"#, accept_license),
         spec("aiRuntime.cancel", "Cancel AI Job", r#"{"jobId":str}"#, cancel),
+        spec("aiRuntime.api.enable", "Open the Local AI API", r#"{"challenge"?:str}"#, crate::ai_api::enable),
+        spec("aiRuntime.api.disable", "Close the Local AI API", "{}", crate::ai_api::disable),
+        spec("aiRuntime.api.status", "Local AI API Status", "{}", crate::ai_api::status),
+        spec("aiRuntime.api.pump", "Serve the Local AI API", "{}", crate::ai_api::pump),
     ]
 }
 
@@ -339,7 +354,12 @@ def serve():
         req = c.recv(65536).decode()
         path = req.split(' ')[1]
         if path == '/v1/hardware':
-            code, b = '200 OK', req.split('\r\n\r\n', 1)[1].encode()
+            report = json.loads(req.split('\r\n\r\n', 1)[1])
+            report['inventory'] = {'devices': [{'kind': 'gpu', 'vendor': 'nvidia'}]}
+            code, b = '200 OK', json.dumps(report).encode()
+        elif path == '/v1/models/load':
+            device = json.loads(req.split('\r\n\r\n', 1)[1]).get('device', 'cpu0')
+            code, b = '200 OK', json.dumps({'state': 'Resident', 'resident_devices': [device]}).encode()
         elif path == '/v1/models/register':
             code, b = '400 Bad Request', b'{"error":{"kind":"invalid_request","message":"no such model"}}'
         elif path == '/v1/infer/start':
@@ -394,6 +414,7 @@ sys.stdin.read()
         let e = register(&mut s, &json!({"manifest": {}})).unwrap_err().to_string();
         assert!(e.starts_with("AI_RUNTIME_INVALID_REQUEST: ") && e.contains("no such model"), "{e}");
         generations(&mut s);
+        crate::ai_api::tests::external(&mut s);
         assert_eq!(stop(&mut s, &json!({})).unwrap()["state"], "stopped");
         assert_eq!(stop(&mut s, &json!({})).unwrap()["wasRunning"], false);
         let e = models(&mut s, &json!({})).unwrap_err().to_string();

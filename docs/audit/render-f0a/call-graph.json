@@ -3301,6 +3301,13 @@
    "class": "other",
    "crate": "cfa4-engine",
    "kind": "struct",
+   "module": "ai_api.rs",
+   "name": "AiApi"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
    "module": "ai_jobs_approval.rs",
    "name": "LedgerApprovalPort"
   },

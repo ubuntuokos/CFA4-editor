@@ -8129,3 +8129,11 @@ skills.install	Removed the skill {name} from {target}.	A(z) {name} skill eltávo
 	Read only: running workflows cannot be changed from here yet.	Csak olvasható: a futó munkafolyamatok innen még nem módosíthatók.
 	Blur Background…	Háttér elmosása…
 	Replace Background…	Háttér cseréje…
+	Let other programs on this computer use the local model (API)	Más programok is használhassák ezen a gépen a helyi modellt (API)
+	Copy key	Kulcs másolása
+	Local API open: {address}	A helyi API nyitva: {address}
+	answering a request	egy kérésre válaszol
+	Close API	API bezárása
+	Programs that have the key can use the API, and a program running under your own user account may be able to obtain it. It closes when CFA4 closes.	Az API-t a kulcsot birtokló programok használhatják, és a saját felhasználói fiókod alatt futó program meg is szerezheti a kulcsot. A CFA4 bezárásakor az API is bezárul.
+	Load the local language model first.	Előbb töltsd be a helyi nyelvi modellt.
+	The local API needs the model on a supported graphics card.	A helyi API-hoz a modellnek támogatott videokártyán kell lennie.

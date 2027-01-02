@@ -7751,3 +7751,11 @@ skills.install	Removed the skill {name} from {target}.	Το skill {name} αφα�
 	Read only: running workflows cannot be changed from here yet.	Μόνο για ανάγνωση: οι ροές εργασίας που εκτελούνται δεν μπορούν ακόμη να αλλάξουν από εδώ.
 	Blur Background…	Θάμπωμα φόντου…
 	Replace Background…	Αντικατάσταση φόντου…
+	Let other programs on this computer use the local model (API)	Να επιτρέπεται σε άλλα προγράμματα του υπολογιστή να χρησιμοποιούν το τοπικό μοντέλο (API)
+	Copy key	Αντιγραφή κλειδιού
+	Local API open: {address}	Το τοπικό API είναι ανοιχτό: {address}
+	answering a request	απαντά σε αίτημα
+	Close API	Κλείσιμο API
+	Programs that have the key can use the API, and a program running under your own user account may be able to obtain it. It closes when CFA4 closes.	Όσα προγράμματα έχουν το κλειδί μπορούν να χρησιμοποιούν το API, και ένα πρόγραμμα που εκτελείται με τον δικό σας λογαριασμό χρήστη ίσως καταφέρει να το αποκτήσει. Κλείνει όταν κλείσει το CFA4.
+	Load the local language model first.	Φορτώστε πρώτα το τοπικό γλωσσικό μοντέλο.
+	The local API needs the model on a supported graphics card.	Το τοπικό API χρειάζεται το μοντέλο σε υποστηριζόμενη κάρτα γραφικών.

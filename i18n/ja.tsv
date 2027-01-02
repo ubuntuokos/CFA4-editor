@@ -7758,3 +7758,11 @@ skills.install	Removed the skill {name} from {target}.	スキル {name} を {tar
 	Read only: running workflows cannot be changed from here yet.	読み取り専用：実行中のワークフローはまだここから変更できません。
 	Blur Background…	背景をぼかす…
 	Replace Background…	背景を置き換える…
+	Let other programs on this computer use the local model (API)	このコンピューターのほかのプログラムにローカルモデルの使用を許可する (API)
+	Copy key	キーをコピー
+	Local API open: {address}	ローカル API は開いています: {address}
+	answering a request	リクエストに応答中
+	Close API	API を閉じる
+	Programs that have the key can use the API, and a program running under your own user account may be able to obtain it. It closes when CFA4 closes.	キーを持つプログラムは API を使用できます。また、あなたのユーザーアカウントで動作するプログラムはキーを入手できる可能性があります。CFA4 を終了すると API も閉じます。
+	Load the local language model first.	先にローカル言語モデルを読み込んでください。
+	The local API needs the model on a supported graphics card.	ローカル API には、対応するグラフィックスカード上のモデルが必要です。

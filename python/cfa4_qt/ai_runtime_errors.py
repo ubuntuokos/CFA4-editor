@@ -28,6 +28,8 @@ MODEL_FILES = N_("The model files are missing or have changed. Check the model i
 LICENSE = N_("The license of this model has not been accepted yet. Accept it in the Model Manager.")
 RESOURCES = N_("There is not enough memory, or the device is busy or unavailable. Try again later or choose a smaller model.")
 SECURITY = N_("The security policy refused the request.")
+API_NO_MODEL = N_("Load the local language model first.")
+API_NO_GPU = N_("The local API needs the model on a supported graphics card.")
 GENERIC = N_("The runtime could not complete the request. The details are in the diagnostics export.")
 
 # error code (after ``AI_RUNTIME_``) -> sentence; anything else is GENERIC
@@ -51,6 +53,9 @@ SENTENCES: dict[str, str] = {
     "RESOURCE_REJECTED": RESOURCES,
     "DEVICE_UNAVAILABLE": RESOURCES,
     "SECURITY_REJECTED": SECURITY,
+    "MODEL_NOT_LOADED": API_NO_MODEL,
+    "API_NEEDS_GPU": API_NO_GPU,
+    "API_GPU_UNMEASURED": API_NO_GPU,
 }
 
 

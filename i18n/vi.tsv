@@ -7749,3 +7749,11 @@ skills.install	Removed the skill {name} from {target}.	Đã gỡ skill {name} kh
 	Read only: running workflows cannot be changed from here yet.	Chỉ đọc: chưa thể thay đổi từ đây các quy trình đang chạy.
 	Blur Background…	Làm mờ nền…
 	Replace Background…	Thay nền…
+	Let other programs on this computer use the local model (API)	Cho phép chương trình khác trên máy tính này dùng mô hình cục bộ (API)
+	Copy key	Sao chép khóa
+	Local API open: {address}	API cục bộ đang mở: {address}
+	answering a request	đang trả lời một yêu cầu
+	Close API	Đóng API
+	Programs that have the key can use the API, and a program running under your own user account may be able to obtain it. It closes when CFA4 closes.	Chương trình có khóa có thể dùng API, và chương trình chạy dưới tài khoản người dùng của bạn có thể lấy được khóa. API đóng khi đóng CFA4.
+	Load the local language model first.	Trước hết hãy tải mô hình ngôn ngữ cục bộ.
+	The local API needs the model on a supported graphics card.	API cục bộ cần mô hình nằm trên card đồ họa được hỗ trợ.

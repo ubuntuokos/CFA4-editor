@@ -7748,3 +7748,11 @@ skills.install	Removed the skill {name} from {target}.	已从 {target} 删除技
 	Read only: running workflows cannot be changed from here yet.	只读：暂时无法在此处更改正在运行的工作流。
 	Blur Background…	模糊背景…
 	Replace Background…	替换背景…
+	Let other programs on this computer use the local model (API)	允许本机上的其他程序使用本地模型（API）
+	Copy key	复制密钥
+	Local API open: {address}	本地 API 已开启：{address}
+	answering a request	正在回答请求
+	Close API	关闭 API
+	Programs that have the key can use the API, and a program running under your own user account may be able to obtain it. It closes when CFA4 closes.	持有密钥的程序可以使用该 API，在你自己的用户账户下运行的程序也可能获取到密钥。关闭 CFA4 时 API 随之关闭。
+	Load the local language model first.	请先加载本地语言模型。
+	The local API needs the model on a supported graphics card.	本地 API 要求模型位于受支持的显卡上。

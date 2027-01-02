@@ -7751,3 +7751,11 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} poistettu ko
 	Read only: running workflows cannot be changed from here yet.	Vain luku: käynnissä olevia työnkulkuja ei voi vielä muuttaa täältä.
 	Blur Background…	Sumenna tausta…
 	Replace Background…	Korvaa tausta…
+	Let other programs on this computer use the local model (API)	Salli tämän tietokoneen muiden ohjelmien käyttää paikallista mallia (API)
+	Copy key	Kopioi avain
+	Local API open: {address}	Paikallinen API avoinna: {address}
+	answering a request	vastaa pyyntöön
+	Close API	Sulje API
+	Programs that have the key can use the API, and a program running under your own user account may be able to obtain it. It closes when CFA4 closes.	Ohjelmat, joilla on avain, voivat käyttää APIa, ja omalla käyttäjätililläsi toimiva ohjelma saattaa saada sen haltuunsa. API sulkeutuu, kun CFA4 suljetaan.
+	Load the local language model first.	Lataa ensin paikallinen kielimalli.
+	The local API needs the model on a supported graphics card.	Paikallinen API edellyttää, että malli on tuetulla näytönohjaimella.

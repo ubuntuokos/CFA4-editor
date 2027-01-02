@@ -7749,3 +7749,11 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} odstraněn z
 	Read only: running workflows cannot be changed from here yet.	Jen ke čtení: běžící pracovní postupy zatím odsud nelze měnit.
 	Blur Background…	Rozostřit pozadí…
 	Replace Background…	Vyměnit pozadí…
+	Let other programs on this computer use the local model (API)	Povolit ostatním programům v tomto počítači používat místní model (API)
+	Copy key	Kopírovat klíč
+	Local API open: {address}	Místní API otevřeno: {address}
+	answering a request	odpovídá na požadavek
+	Close API	Zavřít API
+	Programs that have the key can use the API, and a program running under your own user account may be able to obtain it. It closes when CFA4 closes.	Programy, které mají klíč, mohou API používat a program spuštěný pod vaším uživatelským účtem ho může být schopen získat. API se zavře při ukončení CFA4.
+	Load the local language model first.	Nejprve načtěte místní jazykový model.
+	The local API needs the model on a supported graphics card.	Místní API vyžaduje model na podporované grafické kartě.

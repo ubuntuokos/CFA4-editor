@@ -7751,3 +7751,11 @@ skills.install	Removed the skill {name} from {target}.	{name} скиллі {targ
 	Read only: running workflows cannot be changed from here yet.	Тек оқу үшін: орындалып жатқан жұмыс үдерістерін әзірге мұнда өзгерту мүмкін емес.
 	Blur Background…	Фонды бұлдырату…
 	Replace Background…	Фонды ауыстыру…
+	Let other programs on this computer use the local model (API)	Осы компьютердегі басқа бағдарламаларға жергілікті модельді пайдалануға рұқсат ету (API)
+	Copy key	Кілтті көшіру
+	Local API open: {address}	Жергілікті API ашық: {address}
+	answering a request	сұрауға жауап беруде
+	Close API	API-ді жабу
+	Programs that have the key can use the API, and a program running under your own user account may be able to obtain it. It closes when CFA4 closes.	Кілті бар бағдарламалар API-ді пайдалана алады, ал өз пайдаланушы тіркелгіңізбен жұмыс істейтін бағдарлама оны алуы мүмкін. CFA4 жабылғанда ол да жабылады.
+	Load the local language model first.	Алдымен жергілікті тілдік модельді жүктеңіз.
+	The local API needs the model on a supported graphics card.	Жергілікті API үшін модель қолдау көрсетілетін бейнекартада болуы керек.

@@ -7752,3 +7752,11 @@ skills.install	Removed the skill {name} from {target}.	სქილი {name} �
 	Read only: running workflows cannot be changed from here yet.	მხოლოდ წასაკითხად: მიმდინარე სამუშაო პროცესების აქედან შეცვლა ჯერ შეუძლებელია.
 	Blur Background…	ფონის დაბინდვა…
 	Replace Background…	ფონის ჩანაცვლება…
+	Let other programs on this computer use the local model (API)	ამ კომპიუტერის სხვა პროგრამებს ლოკალური მოდელის გამოყენების ნება (API)
+	Copy key	გასაღების კოპირება
+	Local API open: {address}	ლოკალური API გახსნილია: {address}
+	answering a request	პასუხობს მოთხოვნას
+	Close API	API-ს დახურვა
+	Programs that have the key can use the API, and a program running under your own user account may be able to obtain it. It closes when CFA4 closes.	პროგრამებს, რომლებსაც გასაღები აქვთ, შეუძლიათ API-ს გამოყენება, ხოლო თქვენი ანგარიშით გაშვებულმა პროგრამამ შესაძლოა მისი მოპოვება შეძლოს. CFA4-ის დახურვისას ის იხურება.
+	Load the local language model first.	ჯერ ჩატვირთეთ ლოკალური ენობრივი მოდელი.
+	The local API needs the model on a supported graphics card.	ლოკალურ API-ს სჭირდება მოდელი მხარდაჭერილ ვიდეობარათზე.

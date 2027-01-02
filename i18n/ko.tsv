@@ -7743,3 +7743,11 @@ skills.install	Removed the skill {name} from {target}.	스킬 {name}을(를) {ta
 	Read only: running workflows cannot be changed from here yet.	읽기 전용: 실행 중인 워크플로는 아직 여기에서 변경할 수 없습니다.
 	Blur Background…	배경 흐리게…
 	Replace Background…	배경 바꾸기…
+	Let other programs on this computer use the local model (API)	이 컴퓨터의 다른 프로그램이 로컬 모델을 사용하도록 허용 (API)
+	Copy key	키 복사
+	Local API open: {address}	로컬 API 열림: {address}
+	answering a request	요청에 응답하는 중
+	Close API	API 닫기
+	Programs that have the key can use the API, and a program running under your own user account may be able to obtain it. It closes when CFA4 closes.	키를 가진 프로그램은 API를 사용할 수 있으며, 본인 사용자 계정에서 실행되는 프로그램은 키를 얻을 수도 있습니다. CFA4를 닫으면 API도 닫힙니다.
+	Load the local language model first.	먼저 로컬 언어 모델을 불러오세요.
+	The local API needs the model on a supported graphics card.	로컬 API를 사용하려면 모델이 지원되는 그래픽 카드에 있어야 합니다.

@@ -7751,3 +7751,11 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} fjernet fra 
 	Read only: running workflows cannot be changed from here yet.	Skrivebeskyttet: kørende arbejdsgange kan endnu ikke ændres herfra.
 	Blur Background…	Slør baggrund…
 	Replace Background…	Udskift baggrund…
+	Let other programs on this computer use the local model (API)	Lad andre programmer på denne computer bruge den lokale model (API)
+	Copy key	Kopiér nøgle
+	Local API open: {address}	Lokal API åben: {address}
+	answering a request	besvarer en forespørgsel
+	Close API	Luk API
+	Programs that have the key can use the API, and a program running under your own user account may be able to obtain it. It closes when CFA4 closes.	Programmer med nøglen kan bruge API'en, og et program, der kører under din egen brugerkonto, kan muligvis få fat i den. Den lukkes, når CFA4 lukkes.
+	Load the local language model first.	Indlæs først den lokale sprogmodel.
+	The local API needs the model on a supported graphics card.	Den lokale API kræver modellen på et understøttet grafikkort.

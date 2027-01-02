@@ -7751,3 +7751,11 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} uklonjen iz 
 	Read only: running workflows cannot be changed from here yet.	Samo za čitanje: pokrenuti tokovi rada odavde se još ne mogu menjati.
 	Blur Background…	Zamuti pozadinu…
 	Replace Background…	Zameni pozadinu…
+	Let other programs on this computer use the local model (API)	Dozvoli drugim programima na ovom računaru da koriste lokalni model (API)
+	Copy key	Kopiraj ključ
+	Local API open: {address}	Lokalni API je otvoren: {address}
+	answering a request	odgovara na zahtev
+	Close API	Zatvori API
+	Programs that have the key can use the API, and a program running under your own user account may be able to obtain it. It closes when CFA4 closes.	Programi koji imaju ključ mogu da koriste API, a program pokrenut pod vašim korisničkim nalogom možda može da ga pribavi. Zatvara se kada se CFA4 zatvori.
+	Load the local language model first.	Prvo učitajte lokalni jezički model.
+	The local API needs the model on a supported graphics card.	Lokalnom API-ju je potreban model na podržanoj grafičkoj kartici.

@@ -16,6 +16,8 @@
 pub mod aaf_omf;
 mod adm_swap;
 pub mod agent_host;
+pub mod ai_api;
+mod ai_api_http;
 pub mod ai_jobs_approval;
 pub mod ai_jobs_commands;
 pub mod ai_provider;
@@ -805,6 +807,8 @@ pub struct Session {
     pub ai_jobs: ai_jobs_commands::AiJobs,
     /// Open `aiRuntime.infer` generations.
     pub ai_infer: ai_runtime_infer::AiInfer,
+    /// The local API for other programs on this computer (CFA4-DEV-OPENSET-LLM-002 H16).
+    pub ai_api: ai_api::AiApi,
     /// Auto-save ring + crash-recovery journal (native frontends start it; None = off).
     pub persistence: Option<autosave::Persistence>,
     /// Schema version of the file at `path` as found on disk (older = upgraded on load; the first
@@ -997,6 +1001,7 @@ impl Session {
             ai_job_audit: ai_jobs_approval::AiJobAudit::new(),
             ai_jobs: Default::default(),
             ai_infer: Default::default(),
+            ai_api: Default::default(),
             persistence: None,
             loaded_schema: cfa4_format::SCHEMA_VERSION,
             previews: Arc::new(previews::PreviewStore::temp()),
