@@ -49,27 +49,6 @@ fn models_dir_from(env: Option<std::ffi::OsString>, data_dir: Option<std::path::
     set.or_else(|| data_dir.map(|d| d.join("models")))
 }
 
-#[cfg(test)]
-mod models_dir_tests {
-    use super::models_dir_from;
-    use std::path::PathBuf;
-
-    #[test]
-    fn env_wins_when_absolute() {
-        let d = Some(PathBuf::from("/data"));
-        assert_eq!(models_dir_from(Some("/opt/AI-modells/CFA4".into()), d.clone()), Some(PathBuf::from("/opt/AI-modells/CFA4")));
-        assert_eq!(models_dir_from(Some("rel/models".into()), d.clone()), Some(PathBuf::from("/data/models")));
-        assert_eq!(models_dir_from(Some("".into()), d.clone()), Some(PathBuf::from("/data/models")));
-        assert_eq!(models_dir_from(None, d), Some(PathBuf::from("/data/models")));
-        assert_eq!(models_dir_from(None, None), None);
-    }
-
-    #[test]
-    fn dev_dir_is_the_owner_path() {
-        assert_eq!(super::DEV_MODELS_DIR, "/opt/AI-modells/CFA4");
-    }
-}
-
 /// Whether speech-to-text can run: the speech worker (AI-MOVE phase 4: the editor has no model
 /// inference of its own) is configured.
 pub fn speech_available() -> bool {
@@ -614,4 +593,25 @@ pub fn commands() -> Vec<CommandSpec> {
             true,
         ),
     ]
+}
+
+#[cfg(test)]
+mod models_dir_tests {
+    use super::models_dir_from;
+    use std::path::PathBuf;
+
+    #[test]
+    fn env_wins_when_absolute() {
+        let d = Some(PathBuf::from("/data"));
+        assert_eq!(models_dir_from(Some("/opt/AI-modells/CFA4".into()), d.clone()), Some(PathBuf::from("/opt/AI-modells/CFA4")));
+        assert_eq!(models_dir_from(Some("rel/models".into()), d.clone()), Some(PathBuf::from("/data/models")));
+        assert_eq!(models_dir_from(Some("".into()), d.clone()), Some(PathBuf::from("/data/models")));
+        assert_eq!(models_dir_from(None, d), Some(PathBuf::from("/data/models")));
+        assert_eq!(models_dir_from(None, None), None);
+    }
+
+    #[test]
+    fn dev_dir_is_the_owner_path() {
+        assert_eq!(super::DEV_MODELS_DIR, "/opt/AI-modells/CFA4");
+    }
 }
