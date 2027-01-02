@@ -7751,3 +7751,8 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} uklonjen iz 
 	Read only: running workflows cannot be changed from here yet.	Samo za čitanje: pokrenuti tijekovi rada odavde se još ne mogu mijenjati.
 	Blur Background…	Zamuti pozadinu…
 	Replace Background…	Zamijeni pozadinu…
+	AI patch	AI zakrpa
+	This clip	Ovaj isječak
+	Brush source	Izvor kista
+	{stroke} (missing)	{stroke} (nedostaje)
+	Add AI Patch	Dodaj AI zakrpu

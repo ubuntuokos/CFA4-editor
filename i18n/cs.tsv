@@ -7749,3 +7749,8 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} odstraněn z
 	Read only: running workflows cannot be changed from here yet.	Jen ke čtení: běžící pracovní postupy zatím odsud nelze měnit.
 	Blur Background…	Rozostřit pozadí…
 	Replace Background…	Vyměnit pozadí…
+	AI patch	AI záplata
+	This clip	Tento klip
+	Brush source	Zdroj štětce
+	{stroke} (missing)	{stroke} (chybí)
+	Add AI Patch	Přidat AI záplatu

@@ -7751,3 +7751,8 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} fjernet fra 
 	Read only: running workflows cannot be changed from here yet.	Skrivebeskyttet: kørende arbejdsgange kan endnu ikke ændres herfra.
 	Blur Background…	Slør baggrund…
 	Replace Background…	Udskift baggrund…
+	AI patch	AI-lap
+	This clip	Dette klip
+	Brush source	Penselkilde
+	{stroke} (missing)	{stroke} (mangler)
+	Add AI Patch	Tilføj AI-lap

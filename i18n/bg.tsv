@@ -7752,3 +7752,8 @@ skills.install	Removed the skill {name} from {target}.	Скилът {name} е п
 	Read only: running workflows cannot be changed from here yet.	Само за четене: все още изпълняваните работни процеси не могат да се променят оттук.
 	Blur Background…	Размазване на фона…
 	Replace Background…	Замяна на фона…
+	AI patch	AI кръпка
+	This clip	Този клип
+	Brush source	Източник на четката
+	{stroke} (missing)	{stroke} (липсва)
+	Add AI Patch	Добавяне на AI кръпка

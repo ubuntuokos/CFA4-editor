@@ -58,6 +58,8 @@ FLAGS: tuple[tuple[str, str], ...] = (
     ("this_frame", N_("Paint this frame only")),
 )
 TOOL_NAMES = {"clone": N_("Clone"), "erase": N_("Erase")}
+# what a stroke in the list can be: the tools above and what an AI model added
+STROKE_NAMES = {**TOOL_NAMES, "patch": N_("AI patch")}
 SYMMETRY_NAMES = {"none": N_("None"), "horizontal": N_("Mirror left to right"),
                   "vertical": N_("Mirror top to bottom"), "radial": N_("Radial")}
 
@@ -98,6 +100,11 @@ class PaintControls(QWidget):
         self.tool.setCurrentIndex(max(0, self.tool.findData(self.settings.tool)))
         self.tool.currentIndexChanged.connect(lambda _i: self._set("tool", str(self.tool.currentData())))
         form.addRow(tr("Tool"), self.tool)
+        self.source_media = QComboBox(self)
+        self.source_media.setObjectName(f"{name}.paint.source_media")
+        self.source_media.addItem(tr("This clip"), 0)
+        self.source_media.activated.connect(lambda _i: self._set_source_media())
+        form.addRow(tr("Brush source"), self.source_media)
         self.numbers: dict[str, QDoubleSpinBox] = {}
         for field, label, lo, hi, step, decimals in NUMBERS:
             box = CalcDoubleSpinBox(self)
@@ -177,6 +184,25 @@ class PaintControls(QWidget):
         if overlay is not None:
             overlay.view.update()
 
+    def _set_source_media(self) -> None:
+        self._set("source_media", int(self.source_media.currentData() or 0))
+        self.show_source()
+
+    def set_sources(self, sources: Any) -> None:
+        """``paint.list``'s ``sources``: the media the AI brush can paint from."""
+        found = [(s["id"], str(s.get("name", ""))) for s in (sources if isinstance(sources, list) else [])
+                 if isinstance(s, dict) and isinstance(s.get("id"), int)]
+        self.source_media.clear()
+        self.source_media.addItem(tr("This clip"), 0)
+        for item, name in found:
+            self.source_media.addItem(name, item)
+        at = self.source_media.findData(self.settings.source_media)
+        if at < 0:
+            self.settings.source_media = 0
+            at = 0
+        self.source_media.setCurrentIndex(at)
+        self.show_source()
+
     def _arm(self, on: bool) -> None:
         overlay = self.overlay()
         if overlay is None:
@@ -194,6 +220,7 @@ class PaintControls(QWidget):
         self.toggle.blockSignals(False)
 
     def show_source(self) -> None:
+        self.source.setVisible(not self.settings.source_media)
         overlay = self.overlay()
         at = overlay.brush.source if overlay is not None and overlay.brush.target == (self.clip, self.effect) else None
         if at is None:
@@ -209,8 +236,14 @@ class PaintControls(QWidget):
         for s in strokes if isinstance(strokes, list) else []:
             if not isinstance(s, dict) or not isinstance(s.get("id"), int):
                 continue
-            label = TOOL_NAMES.get(str(s.get("tool")))
-            item = QListWidgetItem(fmt("Stroke {n}: {tool}", n=s["id"], tool=tr(label) if label else str(s.get("tool"))))
+            label = STROKE_NAMES.get(str(s.get("tool")))
+            text = fmt("Stroke {n}: {tool}", n=s["id"], tool=tr(label) if label else str(s.get("tool")))
+            patch = s.get("patch")
+            if isinstance(patch, dict):
+                text = f"{text} – {patch.get('model', '')} {patch.get('model_version', '')}"
+            if s.get("missing"):
+                text = fmt("{stroke} (missing)", stroke=text)
+            item = QListWidgetItem(text)
             item.setData(Qt.ItemDataRole.UserRole, s["id"])
             item.setFlags(item.flags() | Qt.ItemFlag.ItemIsUserCheckable)
             item.setCheckState(Qt.CheckState.Checked if s.get("enabled", True) else Qt.CheckState.Unchecked)

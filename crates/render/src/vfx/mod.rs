@@ -62,6 +62,15 @@ pub trait FxEnv: Sync {
     fn frame_at_source(&self, _source: Tick, _upto: &EffectInstance) -> Option<Image> {
         None
     }
+    /// Another project item read as this clip (same timing, sized to the working layer) with
+    /// the effects before `upto`: the source of the Paint effect's AI brush.
+    fn media_frame(&self, _media: cfa4_project::ItemId, _time: cfa4_project::paint::CloneTime, _upto: &EffectInstance) -> Option<Image> {
+        None
+    }
+    /// The sequence's colour pipeline, when the environment knows it.
+    fn color_pipeline(&self) -> Option<cfa4_color::ColorPipeline> {
+        None
+    }
     /// The clip's raw picture `dt` seconds from now at `scale` × its source size (analysis).
     fn source_frame(&self, dt: f64, scale: f32) -> Option<Image>;
     /// Video track `index` (0 = V1) rendered alone at this time, output-sized.
@@ -134,7 +143,8 @@ impl ItemEnv<'_> {
     fn layer_before(&self, item: &cfa4_project::TrackItem, t2: Tick, upto: &EffectInstance) -> Option<Image> {
         let base = crate::base_layer(self.project, self.seq, item, t2, self.opts, self.sources, self.want)?;
         let mut img = resize(base, self.layer_size.0, self.layer_size.1);
-        let src = crate::source_size(self.project, item.item).unwrap_or((1, 1));
+        // effect coordinates are those of the clip's own media, also when another item is read
+        let src = crate::source_size(self.project, self.item.item).unwrap_or((1, 1));
         let cx = FxCtx {
             t: item.effect_time_at(t2),
             px_scale: (img.w as f32 / src.0.max(1) as f32).min(crate::MAX_EFFECT_PX_SCALE),
@@ -169,6 +179,29 @@ impl FxEnv for ItemEnv<'_> {
         held.frame_hold = Some(source);
         held.hold_filters = true;
         self.layer_before(&held, self.t, upto)
+    }
+    fn media_frame(&self, media: cfa4_project::ItemId, time: cfa4_project::paint::CloneTime, upto: &EffectInstance) -> Option<Image> {
+        use cfa4_project::ItemKind;
+        use cfa4_project::paint::CloneTime;
+        // media only: a sequence could hold this clip again
+        if !matches!(self.project.item(media)?.kind, ItemKind::Media(_) | ItemKind::Subclip { .. }) {
+            return None;
+        }
+        let mut other = self.item.clone();
+        other.item = media;
+        let t = match time {
+            CloneTime::Same => self.t,
+            CloneTime::Offset(n) => self.t + Tick::from_seconds_f64(f64::from(n) / self.seq.settings.frame_rate.as_f64()),
+            CloneTime::Frame(source) => {
+                other.frame_hold = Some(source);
+                other.hold_filters = true;
+                self.t
+            }
+        };
+        self.layer_before(&other, t, upto)
+    }
+    fn color_pipeline(&self) -> Option<cfa4_color::ColorPipeline> {
+        Some(self.seq.settings.color)
     }
     fn source_frame(&self, dt: f64, scale: f32) -> Option<Image> {
         let t2 = self.t + Tick::from_seconds_f64(dt);

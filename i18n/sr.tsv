@@ -7749,3 +7749,8 @@ skills.install	Removed the skill {name} from {target}.	Скилл {name} укл�
 	Read only: running workflows cannot be changed from here yet.	Само за читање: покренути токови рада одавде се још не могу мењати.
 	Blur Background…	Замути позадину…
 	Replace Background…	Замени позадину…
+	AI patch	AI закрпа
+	This clip	Овај клип
+	Brush source	Извор четкице
+	{stroke} (missing)	{stroke} (недостаје)
+	Add AI Patch	Додај AI закрпу

@@ -5,13 +5,17 @@
 //! when the clip has none). Points and clone positions are in source pixels. One command is one
 //! undo step. Out-of-range input is refused, never clamped.
 
+use std::io::Read;
+use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
 use cfa4_project::paint::{
-    CLONE_SCALE, CloneSource, CloneTime, MAX_COORD, MAX_DIAMETER, MAX_POINTS_PER_STROKE, MAX_STROKES, MAX_TAPER, PAINT_VERSION, PRESSURE_CURVE, PaintBrush,
-    PaintData, PaintPoint, PaintRange, PaintStroke, PaintTool, RADIAL_COPIES, Symmetry, SymmetryMode,
+    CLONE_SCALE, CloneSource, CloneTime, MAX_COORD, MAX_DIAMETER, MAX_PATCH_NAME, MAX_PATCH_SETTINGS, MAX_PATCH_SIDE, MAX_POINTS_PER_STROKE, MAX_STROKES,
+    MAX_TAPER, PAINT_VERSION, PRESSURE_CURVE, PaintBrush, PaintData, PaintPatch, PaintPoint, PaintRange, PaintStroke, PaintTool, RADIAL_COPIES, Symmetry,
+    SymmetryMode,
 };
-use cfa4_project::{ClipId, EffectInstance, TrackItem, TrackKind};
+use cfa4_project::{ClipId, EffectInstance, ItemId, ItemKind, Project, TrackItem, TrackKind};
+use cfa4_render::paint::patch;
 use cfa4_time::Tick;
 use serde_json::{Value, json};
 
@@ -31,8 +35,14 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
         spec(
             "paint.addStroke",
             "Add Paint Stroke",
-            r#"{"clip":id?,"effect":index|"paint"?,"tool":"clone"|"erase"?,"points":[[x,y,pressure?,ticks?]],"source":[x,y] (clone),"anchor":[x,y]?,"size":px?,"hardness":0..1?,"opacity":0..1?,"flow":0..1?,"spacing":0.01..10?,"pressureSize":bool?,"pressureOpacity":bool?,"pressureCurve":0.1..10?,"smoothing":0..1?,"taperIn":px?,"taperOut":px?,"symmetry":"none"|"horizontal"|"vertical"|"radial"?,"center":[x,y] (symmetry),"copies":2..32 (radial)?,"scale":n?,"rotation":deg?,"mirror":bool?,"frameOffset":n?,"sourceTime":ticks?,"includeStrokes":bool?,"range":"clip"|"frame"|{"start":ticks,"end":ticks}?}"#,
+            r#"{"clip":id?,"effect":index|"paint"?,"tool":"clone"|"erase"?,"points":[[x,y,pressure?,ticks?]],"source":[x,y] (clone),"anchor":[x,y]?,"size":px?,"hardness":0..1?,"opacity":0..1?,"flow":0..1?,"spacing":0.01..10?,"pressureSize":bool?,"pressureOpacity":bool?,"pressureCurve":0.1..10?,"smoothing":0..1?,"taperIn":px?,"taperOut":px?,"symmetry":"none"|"horizontal"|"vertical"|"radial"?,"center":[x,y] (symmetry),"copies":2..32 (radial)?,"scale":n?,"rotation":deg?,"mirror":bool?,"frameOffset":n?,"sourceTime":ticks?,"includeStrokes":bool?,"sourceMedia":itemId?,"range":"clip"|"frame"|{"start":ticks,"end":ticks}?}"#,
             add,
+        ),
+        spec(
+            "paint.addPatch",
+            "Add AI Patch",
+            r#"{"clip":id?,"effect":index|"paint"?,"file":"png","x":px,"y":px,"model":string,"modelVersion":string,"settings":string?,"opacity":0..1?,"range":"clip"|"frame"|{"start":ticks,"end":ticks}?}"#,
+            add_patch,
         ),
         spec("paint.removeStroke", "Remove Paint Stroke", r#"{"clip":id?,"effect":index|"paint"?,"id":n}"#, remove),
         spec(
@@ -244,7 +254,13 @@ fn range_of(p: &Value, now: PaintRange, or: Option<PaintRange>, cmd: &str) -> Re
 }
 
 fn clone_of(p: &Value, first: PaintPoint, cmd: &str) -> Result<CloneSource> {
-    let source = p.get("source").and_then(position).ok_or_else(|| bad(cmd, "a clone stroke needs `source`: [x, y]"))?;
+    let media =
+        p.get("sourceMedia").map(|_| u64_p(p, "sourceMedia").map(ItemId).ok_or_else(|| bad(cmd, "`sourceMedia` must be a project item id"))).transpose()?;
+    let source = match p.get("source") {
+        // the AI brush reads the same place of the other picture
+        None if media.is_some() => [first.x, first.y],
+        v => v.and_then(position).ok_or_else(|| bad(cmd, "a clone stroke needs `source`: [x, y]"))?,
+    };
     let anchor = match p.get("anchor") {
         None => [first.x, first.y],
         Some(v) => position(v).ok_or_else(|| bad(cmd, "`anchor` must be [x, y]"))?,
@@ -267,6 +283,7 @@ fn clone_of(p: &Value, first: PaintPoint, cmd: &str) -> Result<CloneSource> {
         mirror: flag(p, "mirror", false, cmd)?,
         time,
         include_strokes: flag(p, "includeStrokes", false, cmd)?,
+        media,
     })
 }
 
@@ -281,31 +298,124 @@ fn add(s: &mut Session, p: &Value) -> Result<Value> {
     let first = *points.first().ok_or_else(|| bad(CMD, "`points` is empty"))?;
     let clone = match tool {
         PaintTool::Clone => Some(clone_of(p, first, CMD)?),
-        PaintTool::Erase => None,
+        PaintTool::Erase | PaintTool::Patch => None,
     };
+    if let Some(m) = clone.and_then(|c| c.media)
+        && !picture_item(&s.project, m)
+    {
+        return Err(bad(CMD, "`sourceMedia` must be a media item with pictures"));
+    }
     let brush = brush_of(p, PaintBrush::default(), CMD)?;
     let symmetry = symmetry_of(p, None, CMD)?;
     let (index, id) = edit_clip(s, p, CMD, "Add Paint Stroke", |it, now| {
         let range = range_of(p, now, None, CMD)?;
-        let index = match effect_index(&it.effects, p, CMD)? {
-            Some(i) => i,
-            None => {
-                let def = cfa4_project::find_effect(EFFECT).ok_or_else(|| bad(CMD, "no Paint effect"))?;
-                it.effects.push(def.instance());
-                it.effects.len() - 1
-            }
-        };
-        let e = it.effects.get_mut(index).ok_or_else(|| bad(CMD, "no such effect"))?;
-        let data = Arc::make_mut(e.paint.get_or_insert_with(|| Arc::new(PaintData { version: PAINT_VERSION, next_id: 1, strokes: Vec::new() })));
-        if data.strokes.len() >= MAX_STROKES {
-            return Err(bad(CMD, format!("a Paint effect has at most {MAX_STROKES} strokes")));
-        }
-        let id = data.next_id.max(1);
-        data.next_id = id.saturating_add(1);
-        data.strokes.push(Arc::new(PaintStroke { id, tool, brush, points, range, clone, enabled: true, symmetry }));
+        let index = paint_effect(it, p, CMD)?;
+        let id = push_stroke(it, index, CMD, PaintStroke { id: 0, tool, brush, points, range, clone, enabled: true, symmetry, patch: None })?;
         Ok((index, id))
     })?;
     Ok(json!({"effect": index, "id": id}))
+}
+
+/// The addressed Paint effect, added when the clip has none.
+fn paint_effect(it: &mut TrackItem, p: &Value, cmd: &str) -> Result<usize> {
+    Ok(match effect_index(&it.effects, p, cmd)? {
+        Some(i) => i,
+        None => {
+            let def = cfa4_project::find_effect(EFFECT).ok_or_else(|| bad(cmd, "no Paint effect"))?;
+            it.effects.push(def.instance());
+            it.effects.len() - 1
+        }
+    })
+}
+
+/// Append `stroke` with the next id.
+fn push_stroke(it: &mut TrackItem, index: usize, cmd: &str, mut stroke: PaintStroke) -> Result<u64> {
+    let e = it.effects.get_mut(index).ok_or_else(|| bad(cmd, "no such effect"))?;
+    let data = Arc::make_mut(e.paint.get_or_insert_with(|| Arc::new(PaintData { version: PAINT_VERSION, next_id: 1, strokes: Vec::new() })));
+    if data.strokes.len() >= MAX_STROKES {
+        return Err(bad(cmd, format!("a Paint effect has at most {MAX_STROKES} strokes")));
+    }
+    stroke.id = data.next_id.max(1);
+    data.next_id = stroke.id.saturating_add(1);
+    let id = stroke.id;
+    data.strokes.push(Arc::new(stroke));
+    Ok(id)
+}
+
+/// A media item with pictures, which the AI brush may read.
+fn picture_item(project: &Project, id: ItemId) -> bool {
+    match project.item(id).map(|i| &i.kind) {
+        Some(ItemKind::Media(m)) => m.info.has_video(),
+        Some(ItemKind::Subclip { parent, .. }) => matches!(project.item(*parent).map(|i| &i.kind), Some(ItemKind::Media(m)) if m.info.has_video()),
+        _ => false,
+    }
+}
+
+/// The folder of the AI patch files: in the media cache, else what the renderer was given.
+fn patch_folder(s: &Session) -> Option<PathBuf> {
+    s.media_cache_dir().map(|d| crate::settings::ai_patch_root(&d)).or_else(patch::patch_dir)
+}
+
+/// Read a patch PNG and keep a copy under its hash.
+fn store_patch(dir: &Path, file: &str, cmd: &str) -> Result<(String, u32, u32)> {
+    let mut bytes = Vec::new();
+    let read = std::fs::File::open(file).and_then(|f| f.take(patch::MAX_PATCH_BYTES + 1).read_to_end(&mut bytes));
+    read.map_err(|e| bad(cmd, format!("`file`: {e}")))?;
+    if bytes.len() as u64 > patch::MAX_PATCH_BYTES {
+        return Err(bad(cmd, "`file` is too large"));
+    }
+    if !bytes.starts_with(b"\x89PNG") {
+        return Err(bad(cmd, "`file` must be a PNG"));
+    }
+    let raster = cfa4_media::still::decode_raster("patch.png", &bytes).map_err(|e| bad(cmd, format!("`file`: {e}")))?;
+    let (w, h) = (raster.width, raster.height);
+    if w == 0 || h == 0 || w > MAX_PATCH_SIDE || h > MAX_PATCH_SIDE {
+        return Err(bad(cmd, format!("a patch is at most {MAX_PATCH_SIDE} pixels wide and high")));
+    }
+    let sha256 = patch::hash(&bytes);
+    let to = patch::file_of(dir, &sha256).ok_or_else(|| bad(cmd, "bad patch hash"))?;
+    // written aside and renamed, so a half-written file never has the name
+    let part = to.with_extension(format!("{}.part", std::process::id()));
+    let written = std::fs::create_dir_all(dir).and_then(|()| std::fs::write(&part, &bytes)).and_then(|()| std::fs::rename(&part, &to));
+    written.map_err(|e| bad(cmd, format!("could not keep the patch: {e}")))?;
+    Ok((sha256, w, h))
+}
+
+fn add_patch(s: &mut Session, p: &Value) -> Result<Value> {
+    const CMD: &str = "paint.addPatch";
+    let file = str_p(p, "file").ok_or_else(|| bad(CMD, "need `file`, a PNG"))?.to_string();
+    let text = |k: &str, max: usize, required: bool| match str_p(p, k) {
+        Some(v) if v.len() <= max && (!required || !v.is_empty()) => Ok(v.to_string()),
+        None if !required && p.get(k).is_none() => Ok(String::new()),
+        _ => Err(bad(CMD, format!("`{k}` must be a text of at most {max} bytes"))),
+    };
+    let model = text("model", MAX_PATCH_NAME, true)?;
+    let model_version = text("modelVersion", MAX_PATCH_NAME, true)?;
+    let settings = text("settings", MAX_PATCH_SETTINGS, false)?;
+    let x = coord(p.get("x")).ok_or_else(|| bad(CMD, "need `x` in source pixels"))?;
+    let y = coord(p.get("y")).ok_or_else(|| bad(CMD, "need `y` in source pixels"))?;
+    let brush = PaintBrush { opacity: number(p, "opacity", (0.0, 1.0), 1.0, CMD)?, ..PaintBrush::default() };
+    let dir = patch_folder(s).ok_or_else(|| bad(CMD, "there is no media cache folder in this session"))?;
+    let (sha256, width, height) = store_patch(&dir, &file, CMD)?;
+    patch::set_patch_dir(Some(dir));
+    let found = PaintPatch { sha256: sha256.clone(), width, height, x, y, model, model_version, settings };
+    let (index, id) = edit_clip(s, p, CMD, "Add AI Patch", |it, now| {
+        let range = range_of(p, now, None, CMD)?;
+        let index = paint_effect(it, p, CMD)?;
+        let stroke = PaintStroke {
+            id: 0,
+            tool: PaintTool::Patch,
+            brush,
+            points: Vec::new(),
+            range,
+            clone: None,
+            enabled: true,
+            symmetry: None,
+            patch: Some(Box::new(found)),
+        };
+        Ok((index, push_stroke(it, index, CMD, stroke)?))
+    })?;
+    Ok(json!({"effect": index, "id": id, "sha256": sha256, "width": width, "height": height}))
 }
 
 fn stroke_index(data: &PaintData, p: &Value, cmd: &str) -> Result<usize> {
@@ -349,17 +459,38 @@ fn clear(s: &mut Session, p: &Value) -> Result<Value> {
 fn list(s: &mut Session, p: &Value) -> Result<Value> {
     const CMD: &str = "paint.list";
     let clip = target_clip(s, p, CMD)?;
+    let dir = patch_folder(s);
     let seq = s.active_sequence().ok_or(EngineError::NoSequence)?;
     let (_, it) = seq.find_item(clip).ok_or(cfa4_edit::EditError::NoItem(clip))?;
     let index = effect_index(&it.effects, p, CMD)?;
     let data = index.and_then(|i| it.effects.get(i)).and_then(|e| e.paint.as_deref());
+    let missing = |st: &PaintStroke| {
+        let file = st.patch.as_deref().and_then(|p| patch::file_of(dir.as_deref()?, &p.sha256));
+        match (&st.patch, &st.clone.and_then(|c| c.media)) {
+            (Some(_), _) => !file.is_some_and(|f| f.is_file()),
+            (None, Some(m)) => !picture_item(&s.project, *m),
+            _ => false,
+        }
+    };
     let strokes: Vec<Value> = data
         .into_iter()
         .flat_map(|d| &d.strokes)
-        .map(|s| json!({"id": s.id, "tool": s.tool, "enabled": s.enabled, "points": s.points.len(), "brush": s.brush, "range": s.range, "clone": s.clone, "symmetry": s.symmetry}))
+        .map(|s| {
+            json!({"id": s.id, "tool": s.tool, "enabled": s.enabled, "points": s.points.len(), "brush": s.brush, "range": s.range, "clone": s.clone,
+                "symmetry": s.symmetry, "patch": s.patch, "missing": missing(s)})
+        })
         .collect();
-    Ok(json!({"clip": clip.0, "effect": index, "strokes": strokes}))
+    // what the AI brush may read: the project's media with pictures, except the clip's own
+    let mut sources: Vec<(&str, u64)> =
+        s.project.items.iter().filter(|(id, _)| **id != it.item && picture_item(&s.project, **id)).map(|(id, i)| (i.name.as_str(), id.0)).collect();
+    sources.sort_unstable();
+    let sources: Vec<Value> = sources.into_iter().map(|(name, id)| json!({"id": id, "name": name})).collect();
+    Ok(json!({"clip": clip.0, "effect": index, "strokes": strokes, "sources": sources}))
 }
+
+#[cfg(test)]
+#[path = "paint_ai_tests.rs"]
+mod ai_tests;
 
 #[cfg(test)]
 #[path = "paint_tests.rs"]

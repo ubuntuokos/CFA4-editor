@@ -7743,3 +7743,8 @@ skills.install	Removed the skill {name} from {target}.	스킬 {name}을(를) {ta
 	Read only: running workflows cannot be changed from here yet.	읽기 전용: 실행 중인 워크플로는 아직 여기에서 변경할 수 없습니다.
 	Blur Background…	배경 흐리게…
 	Replace Background…	배경 바꾸기…
+	AI patch	AI 패치
+	This clip	이 클립
+	Brush source	브러시 소스
+	{stroke} (missing)	{stroke}(없음)
+	Add AI Patch	AI 패치 추가

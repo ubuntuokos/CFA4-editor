@@ -266,3 +266,33 @@ def test_the_symmetry_copies_match_the_renderer() -> None:
     turned = symmetry_copies("radial", 4, center)[1].map(QtCore.QPointF(42, 16))
     assert (turned.x(), turned.y()) == pytest.approx((32.0, 26.0))  # clockwise on screen
     assert len(symmetry_copies("radial", 4, center)) == 4 and len(symmetry_copies("none", 4, center)) == 1
+
+
+def test_the_ai_brush_paints_without_a_source_point(app: QtWidgets.QApplication) -> None:
+    o, sent, _v = overlay(app)
+    o.brush.settings.source_media = 7
+    o.brush.settings.scale = 2.0  # the clone's transform does not apply to the AI brush
+    drag(o, (100, 100), (120, 100))
+    assert sent[-1][0] == "paint.addStroke"
+    params = sent[-1][1]
+    assert params["sourceMedia"] == 7
+    assert not {"source", "anchor", "scale"} & set(params)
+    assert o.brush.source_outside() is False
+
+
+def test_the_brush_source_list_and_ai_patches_in_the_stroke_list(app: QtWidgets.QApplication) -> None:
+    sent: list[tuple[str, dict[str, Any]]] = []
+    parent = QtWidgets.QWidget()
+    controls = PaintControls(parent, 7, 1, "effectControls.1", lambda: None,
+                             lambda command, params: sent.append((command, params)))
+    controls.set_sources([{"id": 7, "name": "clean.mov"}, "junk"])
+    assert controls.source_media.count() == 2
+    controls.source_media.setCurrentIndex(1)
+    controls.source_media.activated.emit(1)
+    assert controls.settings.source_media == 7
+    # the item is gone: back to the clip itself
+    controls.set_sources([])
+    assert controls.settings.source_media == 0
+    controls.set_strokes([{"id": 1, "tool": "patch", "patch": {"model": "lama", "model_version": "2"}, "missing": True}])
+    text = controls.strokes.item(0).text()
+    assert "lama 2" in text and "missing" in text

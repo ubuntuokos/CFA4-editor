@@ -437,7 +437,9 @@ graph LR
 | `cfa4-engine/objects_track.rs` | `cfa4-render` | `cftrack`, `source_size`, `template`, `track` |
 | `cfa4-engine/objects_track.rs` | `cfa4-time` | `Tick` |
 | `cfa4-engine/opatom.rs` | `cfa4-media` | `SharedReader` |
+| `cfa4-engine/paint.rs` | `cfa4-media` | `still` |
 | `cfa4-engine/paint.rs` | `cfa4-project` | `ClipId`, `find_effect`, `paint` |
+| `cfa4-engine/paint.rs` | `cfa4-render` | `paint` |
 | `cfa4-engine/paint.rs` | `cfa4-time` | `Tick` |
 | `cfa4-engine/panels.rs` | `cfa4-color` | `ColorSpace` |
 | `cfa4-engine/panels.rs` | `cfa4-project` | `ClipId`, `ItemId`, `ItemKind`, `find` |
@@ -572,7 +574,7 @@ graph LR
 | `cfa4-engine/sequence_tools.rs` | `cfa4-time` | `FrameRate` |
 | `cfa4-engine/settings.rs` | `cfa4-media` | `MediaKind`, `backend_enabled`, `registered_fallbacks`, `set_backend_enabled` |
 | `cfa4-engine/settings.rs` | `cfa4-project` | `Label`, `Param`, `ParamValue`, `SequenceSettings`, `TrackItem` |
-| `cfa4-engine/settings.rs` | `cfa4-render` | `vfx` |
+| `cfa4-engine/settings.rs` | `cfa4-render` | `paint`, `vfx` |
 | `cfa4-engine/settings.rs` | `cfa4-time` | `FrameRate` |
 | `cfa4-engine/short_clips.rs` | `cfa4-project` | `ClipId` |
 | `cfa4-engine/shortcuts.rs` | `cfa4-project` | `legacy` |
@@ -971,7 +973,11 @@ graph LR
 | `cfa4-render/multicam.rs` | `cfa4-project` | `ItemId` |
 | `cfa4-render/multicam.rs` | `cfa4-time` | `Tick` |
 | `cfa4-render/offline.rs` | `cfa4-geom` | `Vec2` |
-| `cfa4-render/paint.rs` | `cfa4-project` | `EffectInstance`, `paint` |
+| `cfa4-render/paint.rs` | `cfa4-project` | `EffectInstance`, `ItemId`, `paint` |
+| `cfa4-render/paint/patch.rs` | `cfa4-color` | `ColorInfo`, `ColorPipeline` |
+| `cfa4-render/paint/patch.rs` | `cfa4-frame` | `VideoFrame` |
+| `cfa4-render/paint/patch.rs` | `cfa4-media` | `still` |
+| `cfa4-render/paint/patch.rs` | `cfa4-project` | `ItemId`, `paint` |
 | `cfa4-render/plan.rs` | `cfa4-color` | `InputTransform` |
 | `cfa4-render/plan.rs` | `cfa4-frame` | `VideoFrame` |
 | `cfa4-render/plan.rs` | `cfa4-geom` | `Affine` |
@@ -1032,8 +1038,9 @@ graph LR
 | `cfa4-render/vfx/light_looks.rs` | `cfa4-project` | `EffectInstance` |
 | `cfa4-render/vfx/lights.rs` | `cfa4-color` | `linear_to_srgb` |
 | `cfa4-render/vfx/lights.rs` | `cfa4-project` | `EffectInstance` |
+| `cfa4-render/vfx/mod.rs` | `cfa4-color` | `ColorPipeline` |
 | `cfa4-render/vfx/mod.rs` | `cfa4-geom` | `Affine` |
-| `cfa4-render/vfx/mod.rs` | `cfa4-project` | `EffectInstance`, `ItemKind`, `TrackItem`, `effect`, `graphic` |
+| `cfa4-render/vfx/mod.rs` | `cfa4-project` | `EffectInstance`, `ItemId`, `ItemKind`, `TrackItem`, `effect`, `graphic`, `paint` |
 | `cfa4-render/vfx/mod.rs` | `cfa4-time` | `Tick` |
 | `cfa4-render/vfx/mosh.rs` | `cfa4-project` | `EffectInstance` |
 | `cfa4-render/vfx/perspective.rs` | `cfa4-color` | `linear_to_srgb` |
@@ -1181,7 +1188,7 @@ graph LR
 
 ## 4. Nyilvános típusok osztályonként
 
-A többi 1017 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
+A többi 1018 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
 
 ### Képkocka, kép, pixel (44)
 

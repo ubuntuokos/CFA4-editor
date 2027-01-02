@@ -7757,3 +7757,8 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} dihapus dari
 	Read only: running workflows cannot be changed from here yet.	Hanya baca: alur kerja yang berjalan belum dapat diubah dari sini.
 	Blur Background…	Buramkan latar belakang…
 	Replace Background…	Ganti latar belakang…
+	AI patch	Tambalan AI
+	This clip	Klip ini
+	Brush source	Sumber kuas
+	{stroke} (missing)	{stroke} (hilang)
+	Add AI Patch	Tambah Tambalan AI

@@ -27,11 +27,11 @@ fn point(x: f32, y: f32) -> PaintPoint {
 }
 
 fn clone_from(anchor: [f32; 2], source: [f32; 2]) -> CloneSource {
-    CloneSource { anchor, source, scale: 1.0, rotation: 0.0, mirror: false, time: CloneTime::Same, include_strokes: false }
+    CloneSource { anchor, source, scale: 1.0, rotation: 0.0, mirror: false, time: CloneTime::Same, include_strokes: false, media: None }
 }
 
 fn stroke(tool: PaintTool, at: (f32, f32), clone: Option<CloneSource>) -> PaintStroke {
-    PaintStroke { id: 1, tool, brush: brush(8.0), points: vec![point(at.0, at.1)], range: None, clone, enabled: true, symmetry: None }
+    PaintStroke { id: 1, tool, brush: brush(8.0), points: vec![point(at.0, at.1)], range: None, clone, enabled: true, symmetry: None, patch: None }
 }
 
 fn effect(strokes: Vec<PaintStroke>) -> EffectInstance {

@@ -7516,6 +7516,13 @@
    "crate": "cfa4-project",
    "kind": "struct",
    "module": "paint.rs",
+   "name": "PaintPatch"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "struct",
+   "module": "paint.rs",
    "name": "PaintPoint"
   },
   {
@@ -14378,6 +14385,11 @@
   },
   {
    "from": "cfa4-engine/paint.rs",
+   "item": "still",
+   "to": "cfa4-media"
+  },
+  {
+   "from": "cfa4-engine/paint.rs",
    "item": "ClipId",
    "to": "cfa4-project"
   },
@@ -14390,6 +14402,11 @@
    "from": "cfa4-engine/paint.rs",
    "item": "paint",
    "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/paint.rs",
+   "item": "paint",
+   "to": "cfa4-render"
   },
   {
    "from": "cfa4-engine/paint.rs",
@@ -15625,6 +15642,11 @@
    "from": "cfa4-engine/settings.rs",
    "item": "TrackItem",
    "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/settings.rs",
+   "item": "paint",
+   "to": "cfa4-render"
   },
   {
    "from": "cfa4-engine/settings.rs",
@@ -19443,6 +19465,41 @@
   },
   {
    "from": "cfa4-render/paint.rs",
+   "item": "ItemId",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-render/paint.rs",
+   "item": "paint",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-render/paint/patch.rs",
+   "item": "ColorInfo",
+   "to": "cfa4-color"
+  },
+  {
+   "from": "cfa4-render/paint/patch.rs",
+   "item": "ColorPipeline",
+   "to": "cfa4-color"
+  },
+  {
+   "from": "cfa4-render/paint/patch.rs",
+   "item": "VideoFrame",
+   "to": "cfa4-frame"
+  },
+  {
+   "from": "cfa4-render/paint/patch.rs",
+   "item": "still",
+   "to": "cfa4-media"
+  },
+  {
+   "from": "cfa4-render/paint/patch.rs",
+   "item": "ItemId",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-render/paint/patch.rs",
    "item": "paint",
    "to": "cfa4-project"
   },
@@ -19828,12 +19885,22 @@
   },
   {
    "from": "cfa4-render/vfx/mod.rs",
+   "item": "ColorPipeline",
+   "to": "cfa4-color"
+  },
+  {
+   "from": "cfa4-render/vfx/mod.rs",
    "item": "Affine",
    "to": "cfa4-geom"
   },
   {
    "from": "cfa4-render/vfx/mod.rs",
    "item": "EffectInstance",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-render/vfx/mod.rs",
+   "item": "ItemId",
    "to": "cfa4-project"
   },
   {
@@ -19854,6 +19921,11 @@
   {
    "from": "cfa4-render/vfx/mod.rs",
    "item": "graphic",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-render/vfx/mod.rs",
+   "item": "paint",
    "to": "cfa4-project"
   },
   {
