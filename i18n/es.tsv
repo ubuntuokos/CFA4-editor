@@ -7908,3 +7908,11 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} eliminado de
 	A player set to a lower level does not play the DVD titles	Un reproductor con un nivel inferior no reproduce los títulos del DVD
 	Parental country	País del control parental
 	Two-letter country code of the parental table (for example US); empty: none	Código de país de dos letras de la tabla (por ejemplo US); vacío: ninguno
+# CFA4-VFX-001 E2 (VFX-I18N-1): missing VFX effect strings
+	Size at End of Life	Tamaño al final de la vida
+	Sprite	Sprite
+	Change Color Over Life	Cambiar color durante la vida
+# CFA4-VFX-001 E2 (VFX-I18N-1): VFX error code headers
+	The 3D render job is invalid	El trabajo de renderizado 3D no es válido
+	The 3D render backend failed	El motor de renderizado 3D ha fallado
+	The 3D render backend is not available	El motor de renderizado 3D no está disponible

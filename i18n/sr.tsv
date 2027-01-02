@@ -7851,3 +7851,11 @@ skills.install	Removed the skill {name} from {target}.	Скилл {name} укл�
 	A player set to a lower level does not play the DVD titles	Плејер подешен на нижи ниво не репродукује наслове DVD-а
 	Parental country	Земља родитељске контроле
 	Two-letter country code of the parental table (for example US); empty: none	Двословни код земље за табелу (нпр. US); празно: нема
+# CFA4-VFX-001 E2 (VFX-I18N-1): missing VFX effect strings
+	Size at End of Life	Величина на крају живота
+	Sprite	Спрајт
+	Change Color Over Life	Промена боје током живота
+# CFA4-VFX-001 E2 (VFX-I18N-1): VFX error code headers
+	The 3D render job is invalid	Задатак 3D рендеровања није исправан
+	The 3D render backend failed	Систем за 3D рендеровање је пријавио грешку
+	The 3D render backend is not available	Систем за 3D рендеровање није доступан

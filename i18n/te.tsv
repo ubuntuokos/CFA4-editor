@@ -7797,3 +7797,50 @@ skills.install	Removed the skill {name} from {target}.	స్కిల్ {name}
 	A player set to a lower level does not play the DVD titles	తక్కువ స్థాయికి సెట్ చేసిన ప్లేయర్ DVD శీర్షికలను ప్లే చేయదు
 	Parental country	తల్లిదండ్రుల నియంత్రణ దేశం
 	Two-letter country code of the parental table (for example US); empty: none	పట్టిక యొక్క రెండు అక్షరాల దేశ కోడ్ (ఉదా. US); ఖాళీ: ఏదీ లేదు
+# CFA4-VFX-001 E2 (VFX-I18N-1): missing VFX effect strings
+	Size at End of Life	జీవితకాలం ముగింపులో పరిమాణం
+	Sprite	స్ప్రైట్
+	Change Color Over Life	జీవితకాలంలో రంగు మార్చు
+	HSL Qualifier	HSL క్వాలిఫైయర్
+	Lightness Min	కనిష్ఠ ప్రకాశం
+	Lightness Max	గరిష్ఠ ప్రకాశం
+	Keep Selection	ఎంపికను ఉంచు
+	Remove Selection	ఎంపికను తీసివేయి
+	Matte View	మ్యాట్ వీక్షణ
+	Channel Matte	ఛానెల్ మ్యాట్
+	Matte Channel	మ్యాట్ ఛానెల్
+	Displacement Map	స్థానభ్రంశ మ్యాప్
+	Map	మ్యాప్
+	Horizontal Channel	క్షితిజ సమాంతర ఛానెల్
+	Vertical Channel	నిలువు ఛానెల్
+	Edges	అంచులు
+	Clamp	పరిమితం
+	Wrap	చుట్టు
+	Transparent	పారదర్శకం
+	Blur Type	బ్లర్ రకం
+	Blur Center	బ్లర్ కేంద్రం
+	Best	ఉత్తమం
+	Box Blur	బాక్స్ బ్లర్
+	Blur Radius	బ్లర్ వ్యాసార్థం
+	Iterations	పునరావృతాలు
+	Fractal Noise	ఫ్రాక్టల్ నాయిస్
+	Fractal	ఫ్రాక్టల్
+	Polar Coordinates	ధ్రువ నిరూపకాలు
+	Conversion	మార్పిడి
+	Rectangular to Polar	దీర్ఘచతురస్ర నుండి ధ్రువ
+	Polar to Rectangular	ధ్రువ నుండి దీర్ఘచతురస్ర
+	Motion Tile	మోషన్ టైల్
+	Tile Center	టైల్ కేంద్రం
+	Tile Width	టైల్ వెడల్పు
+	Tile Height	టైల్ ఎత్తు
+	Output Width	అవుట్‌పుట్ వెడల్పు
+	Output Height	అవుట్‌పుట్ ఎత్తు
+	Mirror Edges	అంచులను ప్రతిబింబించు
+	Time Displacement	సమయ స్థానభ్రంశం
+	Max Displacement (seconds)	గరిష్ఠ స్థానభ్రంశం (సెకన్లు)
+	Ripple	అలలు
+	Ripple Center	అలల కేంద్రం
+# CFA4-VFX-001 E2 (VFX-I18N-1): VFX error code headers
+	The 3D render job is invalid	3D రెండర్ పని చెల్లదు
+	The 3D render backend failed	3D రెండర్ బ్యాకెండ్ విఫలమైంది
+	The 3D render backend is not available	3D రెండర్ బ్యాకెండ్ అందుబాటులో లేదు

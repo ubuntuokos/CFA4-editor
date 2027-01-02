@@ -7853,3 +7853,11 @@ skills.install	Removed the skill {name} from {target}.	Το skill {name} αφα�
 	A player set to a lower level does not play the DVD titles	Μια συσκευή ρυθμισμένη σε χαμηλότερο επίπεδο δεν αναπαράγει τους τίτλους του DVD
 	Parental country	Χώρα γονικού ελέγχου
 	Two-letter country code of the parental table (for example US); empty: none	Διγράμματος κωδικός χώρας του πίνακα (π.χ. US)· κενό: καμία
+# CFA4-VFX-001 E2 (VFX-I18N-1): missing VFX effect strings
+	Size at End of Life	Μέγεθος στο τέλος ζωής
+	Sprite	Sprite
+	Change Color Over Life	Αλλαγή χρώματος κατά τη διάρκεια ζωής
+# CFA4-VFX-001 E2 (VFX-I18N-1): VFX error code headers
+	The 3D render job is invalid	Η εργασία απόδοσης 3D δεν είναι έγκυρη
+	The 3D render backend failed	Το σύστημα απόδοσης 3D απέτυχε
+	The 3D render backend is not available	Το σύστημα απόδοσης 3D δεν είναι διαθέσιμο

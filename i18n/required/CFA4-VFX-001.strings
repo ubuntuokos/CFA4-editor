@@ -1,0 +1,170 @@
+# CFA4-VFX-001 E2: names, parameter and choice labels of the VFX effects (kept in step by
+# crates/project/tests/vfx_i18n.rs, checked in every full catalog by python/tests/test_vfx_i18n.py)
+Air Resistance
+Alpha
+Alpha Channel
+Amount
+Amplitude
+Average
+Balance
+Best
+Bilateral Blur
+Birth Rate
+Blend With Original
+Blue
+Blur Center
+Blur Dimensions
+Blur Radius
+Blur Type
+Bounciness
+Box
+Box Blur
+Brightness
+Center
+Change Color Over Life
+Channel
+Channel Matte
+Choke
+Circle
+Clamp
+Clean Plate
+Clip Black
+Clip White
+Collide with Floor
+Color
+Color and Alpha
+Complexity
+Composite
+Composite on Original
+Contrast
+Conversion
+Difference Matte
+Direction
+Displacement Map
+Draft
+Edge Contrast
+Edges
+Emitter Height
+Emitter Position
+Emitter Shape
+Emitter Width
+End Color
+Evolution
+Fade Out
+Fill
+Floor Position
+Foreground Level
+Foreground Recovery
+Fractal
+Fractal Noise
+Friction
+Glow
+Glow Only
+Glow Radius
+Good
+Gravity
+Green
+HSL Qualifier
+Horizontal
+Horizontal Channel
+Horizontal Displacement
+Horizontal and Vertical
+Hue
+Hue Range
+Inner Matte
+Inner/Outer Matte
+Intensity
+Interpolation
+Iterations
+Keep Selection
+Key Color
+Lifetime (seconds)
+Lightness Max
+Lightness Min
+Line
+Luma
+Map
+Matte
+Matte Channel
+Matte Refine
+Matte View
+Max Displacement (seconds)
+Maximum
+Maximum then Minimum
+Method
+Minimax
+Minimum
+Minimum then Maximum
+Mirror Edges
+Motion Tile
+Noise Type
+None
+Off
+Opacity
+Operation
+Outer Matte
+Output
+Output Height
+Output Width
+Particle Size
+Particles
+Phase
+Point
+Polar Coordinates
+Polar to Rectangular
+Preserve Luminance
+Quality
+Radial Blur
+Radius
+Random Seed
+Rectangular to Polar
+Red
+Refine Amount
+Refine Detail
+Refine Radius
+Remove Selection
+Repeat Edge Pixels
+Reverse
+Ripple
+Ripple Center
+Sample Radius
+Saturation Min
+Scale
+Shape
+Size at End of Life
+Slices
+Softness
+Spill Compensation
+Spill Suppress
+Spin
+Spread
+Sprite
+Sprite Source
+Square
+Star
+Swirl
+Threshold
+Tile Center
+Tile Height
+Tile Width
+Time Displacement
+Tolerance
+Trail Length (seconds)
+Translucent Screen Key
+Transparent
+Turbulence
+Turbulence Speed
+Turbulent
+Velocity
+Velocity Random
+Vertical
+Vertical Channel
+Vertical Displacement
+Video 1
+Video 2
+Video 3
+Video 4
+Wavelength
+Wind
+Wrap
+Zoom
