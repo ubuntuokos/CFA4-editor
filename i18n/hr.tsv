@@ -5980,6 +5980,9 @@ export.summary	Low	niska
 	Narration	Naracija
 	Fit to Clip	Prilagodi isječku
 	Listen	Poslušaj
+	Find similar	Pronađi slične
+	Analysing sounds: {n} left…	Analiza zvukova: preostalo {n}…
+	Sounds similar to {name}	Zvukovi slični zvuku {name}
 	Suggested text ({length}), fits. Check it, then Apply.	Predloženi tekst ({length}) stane. Provjerite ga, zatim Primijeni.
 	Even the shortest suggestion ({length}) is too long.	Čak je i najkraći prijedlog ({length}) predug.
 	Narration fitted to the clip.	Naracija prilagođena isječku.
@@ -6301,6 +6304,13 @@ export.summary	Low	niska
 	Import pack…	Uvezi paket…
 	Open a recipe folder first; the pack is unpacked into it.	Prvo otvorite mapu s receptima; paket se raspakira u nju.
 	{n} files unpacked into {dest}.	{n} datoteka raspakirano u {dest}.
+	Save to library	Spremi u biblioteku
+	Saves the text as <id>.json in the open recipe folder, after the same checks as an import. It enters the library as a draft.	Sprema tekst kao <id>.json u otvorenu mapu recepata nakon istih provjera kao pri uvozu. U biblioteku ulazi kao skica.
+	Open a recipe folder first; the recipe is saved into it.	Prvo otvorite mapu recepata; recept se sprema u nju.
+	{file} saved to the library as a draft; it needs approval like any import.	{file} je spremljen u biblioteku kao skica; treba odobrenje kao svaki uvoz.
+	Nothing was saved: the file in the library stays as it was.	Ništa nije spremljeno: datoteka u biblioteci ostaje nepromijenjena.
+	Overwrite recipe	Prepiši recept
+	A recipe file with this id is already in the library. Overwrite it with this text?	U biblioteci već postoji datoteka recepta s ovim ID-om. Prepisati je ovim tekstom?
 	Background Replace	Zamjena pozadine
 	Replacement Layer	Zamjenski sloj
 	ADM file:	ADM datoteka:
@@ -7015,6 +7025,11 @@ export.summary	Low	niska
 	Note on Picture	Bilješka na slici
 	Click or drag on the Program monitor	Kliknite ili povucite na programskom monitoru
 	Write a note for this spot…	Napišite bilješku za ovo mjesto…
+	Click or drag on the picture. Esc cancels.	Kliknite ili povucite po slici. Esc odustaje.
+	Click inside the picture.	Kliknite unutar slike.
+	The monitor is not ready yet. Try again.	Monitor još nije spreman. Pokušajte ponovno.
+	Playback stopped. Click the spot again.	Reprodukcija je zaustavljena. Ponovno kliknite mjesto.
+	Spot marked. Write the note, then press Enter.	Mjesto je označeno. Napišite bilješku i pritisnite Enter.
 	Save Grade as LUT…	Spremi korekciju boje kao LUT…
 	Identity HaldCLUT…	Neutralni HaldCLUT…
 	Import CDL…	Uvezi CDL…
@@ -7853,3 +7868,10 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} uklonjen iz 
 	A player set to a lower level does not play the DVD titles	Reproduktor postavljen na nižu razinu ne reproducira naslove DVD-a
 	Parental country	Država roditeljskog nadzora
 	Two-letter country code of the parental table (for example US); empty: none	Dvoslovni kod države za tablicu (npr. US); prazno: nema
+	Write Chapters and Tags	Zapiši poglavlja i oznake
+	Chapters file	Datoteka poglavlja
+	Remove all chapters	Ukloni sva poglavlja
+	Artist name	Ime izvođača
+	Album name	Naziv albuma
+	Release date	Datum izdavanja
+	AFD:	AFD:

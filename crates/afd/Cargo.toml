@@ -1,6 +1,6 @@
 [package]
 name = "cfa4-afd"
-description = "SMPTE ST 2016-1 Active Format Description and Bar Data for CFA4: codes, information bytes, bar data, active image geometry (pure, no I/O)"
+description = "SMPTE ST 2016-1 Active Format Description and Bar Data for CFA4: codes, information bytes, bar data, active image geometry (pure, no I/O), the ST 2016-3 packet content and the AFD track of a recording"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
@@ -10,4 +10,7 @@ rust-version.workspace = true
 workspace = true
 
 [dependencies]
+cfa4-anc = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
 thiserror = { workspace = true }

@@ -56,3 +56,10 @@ records the scene and the SHA-256 on the project item.
 - **Licence list**: the engine checks `cfa4_recipe::validate::ALLOWED_LICENSES`; the credit-asking set is a copy
   of the one recipes use, kept next to it in `sfx.rs`.
 - **Metadata `sfx.*` shown in the Metadata panel**: not done.
+
+## Similar sounds (plan 5.3)
+
+`SoundProfile` (`catalog.rs`) describes a sound by length, loudness, crest factor, spectral centroid and
+zero-crossing rate, measured on its first 10 s; the engine command `sfx.similar` ranks the catalogue by the
+distance. No model and no database: profiles live as long as the loaded catalogue. **Not done:** storing
+them in `pgvector` (`cfa4-mi`) and embeddings from a model.

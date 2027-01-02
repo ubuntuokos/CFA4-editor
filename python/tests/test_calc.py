@@ -8,7 +8,7 @@ import pytest
 from cfa4_qt.calc import evaluate
 
 
-def test_calculations():
+def test_calculations() -> None:
     assert evaluate("100*2", 0) == 200
     assert evaluate("1920/3", 0) == 640
     assert evaluate("(50+10)*1.5", 0) == 90
@@ -21,14 +21,14 @@ def test_calculations():
     assert evaluate("42", 0) == 42
 
 
-def test_units_are_ignored():
+def test_units_are_ignored() -> None:
     assert evaluate("50%*2", 0) == 100
     assert evaluate("90°/2", 0) == 45
     assert evaluate("1920 px / 2", 0) == 960
     assert evaluate("-6 dB", 0) == -6
 
 
-def test_a_leading_times_or_divide_applies_to_the_current_value():
+def test_a_leading_times_or_divide_applies_to_the_current_value() -> None:
     assert evaluate("*2", 150) == 300
     assert evaluate("/3", 300) == 100
     assert evaluate("/2+1", 10) == 6
@@ -38,18 +38,18 @@ def test_a_leading_times_or_divide_applies_to_the_current_value():
 
 
 @pytest.mark.parametrize("bad", ["", "   ", "abc", "2*", "*", "(1+2", "1+2)", "1..2", "1/0", "0/0", "2**3", "1,5", "()", "1e3", "10x20"])
-def test_bad_input_gives_nothing(bad):
+def test_bad_input_gives_nothing(bad: str) -> None:
     assert evaluate(bad, 7) is None
 
 
-def test_limits():
+def test_limits() -> None:
     assert evaluate("*2", math.nan) is None
     assert evaluate("9" * 400, 0) is None, "too long"
     assert evaluate("(" * 100 + "1" + ")" * 100, 0) is None, "too deep"
     assert evaluate("-" * 100 + "1", 0) is None, "too many signs"
 
 
-def test_numbers_separated_by_spaces_or_a_unit_are_not_merged():
+def test_numbers_separated_by_spaces_or_a_unit_are_not_merged() -> None:
     for bad in ["10 x 20", "1 e 3", "1920 1080", "10px 20", "50% 2", "1 .5"]:
         assert evaluate(bad, 0) is None, bad
     assert evaluate("100 * 2", 0) == 200
@@ -58,7 +58,7 @@ def test_numbers_separated_by_spaces_or_a_unit_are_not_merged():
     assert evaluate("*2", 5) == 10
 
 
-def test_hot_number_takes_a_calculation():
+def test_hot_number_takes_a_calculation() -> None:
     QtWidgets = pytest.importorskip("PySide6.QtWidgets")
     QtTest = pytest.importorskip("PySide6.QtTest")
     from cfa4_qt.hot_number import HotSpin
@@ -84,7 +84,7 @@ def test_hot_number_takes_a_calculation():
     spin.close()
 
 
-def test_hot_number_drag_modifiers_cancel_and_menu():
+def test_hot_number_drag_modifiers_cancel_and_menu() -> None:
     """CFA4-BUI-ADAPTATION-001 N2: Shift is fine, Ctrl snaps, Esc takes the drag back."""
     QtWidgets = pytest.importorskip("PySide6.QtWidgets")
     QtTest = pytest.importorskip("PySide6.QtTest")

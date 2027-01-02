@@ -5981,6 +5981,9 @@ export.summary	Low	ниско
 	Narration	Разказ
 	Fit to Clip	Напасване към клипа
 	Listen	Слушане
+	Find similar	Намиране на подобни
+	Analysing sounds: {n} left…	Анализ на звуци: остават {n}…
+	Sounds similar to {name}	Звуци, подобни на {name}
 	Suggested text ({length}), fits. Check it, then Apply.	Предложен текст ({length}), побира се. Прегледайте го, после Прилагане.
 	Even the shortest suggestion ({length}) is too long.	Дори най-краткото предложение ({length}) е твърде дълго.
 	Narration fitted to the clip.	Разказът е напаснат към клипа.
@@ -6302,6 +6305,13 @@ export.summary	Low	ниско
 	Import pack…	Импортиране на пакет…
 	Open a recipe folder first; the pack is unpacked into it.	Първо отворете папка с рецепти; пакетът се разархивира в нея.
 	{n} files unpacked into {dest}.	{n} файла са разархивирани в {dest}.
+	Save to library	Запазване в библиотеката
+	Saves the text as <id>.json in the open recipe folder, after the same checks as an import. It enters the library as a draft.	Запазва текста като <id>.json в отворената папка с рецепти след същите проверки като при импорт. Влиза в библиотеката като чернова.
+	Open a recipe folder first; the recipe is saved into it.	Първо отворете папка с рецепти; рецептата се запазва в нея.
+	{file} saved to the library as a draft; it needs approval like any import.	{file} е запазен в библиотеката като чернова; нуждае се от одобрение като всеки импорт.
+	Nothing was saved: the file in the library stays as it was.	Нищо не е запазено: файлът в библиотеката остава непроменен.
+	Overwrite recipe	Презаписване на рецепта
+	A recipe file with this id is already in the library. Overwrite it with this text?	В библиотеката вече има файл с рецепта с този идентификатор. Да се презапише ли с този текст?
 	Background Replace	Замяна на фона
 	Replacement Layer	Заместващ слой
 	ADM file:	ADM файл:
@@ -7016,6 +7026,11 @@ export.summary	Low	ниско
 	Note on Picture	Бележка върху картината
 	Click or drag on the Program monitor	Щракнете или плъзнете върху програмния монитор
 	Write a note for this spot…	Напишете бележка за това място…
+	Click or drag on the picture. Esc cancels.	Щракнете или плъзнете върху картината. Esc отказва.
+	Click inside the picture.	Щракнете вътре в картината.
+	The monitor is not ready yet. Try again.	Мониторът още не е готов. Опитайте отново.
+	Playback stopped. Click the spot again.	Възпроизвеждането спря. Щракнете отново върху мястото.
+	Spot marked. Write the note, then press Enter.	Мястото е отбелязано. Напишете бележката и натиснете Enter.
 	Save Grade as LUT…	Запазване на корекцията като LUT…
 	Identity HaldCLUT…	Неутрален HaldCLUT…
 	Import CDL…	Импортиране на CDL…
@@ -7854,3 +7869,10 @@ skills.install	Removed the skill {name} from {target}.	Скилът {name} е п
 	A player set to a lower level does not play the DVD titles	Плейър с по-ниско ниво не възпроизвежда заглавията на DVD
 	Parental country	Държава за родителския контрол
 	Two-letter country code of the parental table (for example US); empty: none	Двубуквен код на държавата за таблицата (например US); празно: няма
+	Write Chapters and Tags	Запис на глави и етикети
+	Chapters file	Файл с глави
+	Remove all chapters	Премахни всички глави
+	Artist name	Име на изпълнителя
+	Album name	Име на албума
+	Release date	Дата на издаване
+	AFD:	AFD:

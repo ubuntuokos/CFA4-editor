@@ -73,6 +73,8 @@ NAMES = {
     "DCNC",
     "ISDCF",
     "SMPTE",
+    # DeckLink (CFA4-DECKLINK-001 F3.4.5): the signal name of SMPTE ST 2016-1
+    "AFD",
     "VTFP",
 }
 # US spelling -> British spelling (a key containing the left word needs an en-gb entry)

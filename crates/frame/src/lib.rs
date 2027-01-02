@@ -8,6 +8,7 @@
 #![cfg_attr(not(test), deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable))]
 
 pub mod biplanar;
+pub mod chroma;
 pub mod convert;
 pub mod gpu;
 pub mod pool;
@@ -20,10 +21,6 @@ use cfa4_color::{ColorInfo, DecodeTable, Matrix, Range, linear_to_srgb_u8, norma
 use cfa4_time::Tick;
 use rayon::prelude::*;
 use serde::{Deserialize, Serialize};
-
-/// Smallest full-size, opaque 8-bit Y'CbCr conversion that tabulates R' and B' per code pair
-/// (two tables of 65 536 values): below it the tables cost more than they save.
-const YUV8_PAIR_TABLE_MIN_PIXELS: usize = 1 << 18;
 
 /// Chroma subsampling of planar Y'CbCr.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
@@ -416,12 +413,14 @@ impl VideoFrame {
             return self.clone();
         }
         let (w, h) = (self.width as usize, self.height as usize);
+        let mut layout = self.layout;
         let data = match &self.data {
             PixelData::Gpu(_) => return self.host().rotated(quarter_turns),
             PixelData::Rgba8(d) => PixelData::Rgba8(Arc::new(rotate_plane(d, w, h, 4, q))),
             PixelData::RgbaF32(d) => PixelData::RgbaF32(Arc::new(rotate_plane(d, w, h, 4, q))),
             PixelData::Yuv8 { planes, chroma, alpha } => {
-                let ([cb, cr], chroma) = rotate_chroma(planes, *chroma, w, h, q);
+                let ([cb, cr], chroma, location) = rotate_chroma(planes, self.chroma_grid(*chroma), *chroma, self.layout.chroma_location, w, h, q);
+                layout.chroma_location = location;
                 PixelData::Yuv8 {
                     planes: [Arc::new(rotate_plane(&planes[0], w, h, 1, q)), Arc::new(cb), Arc::new(cr)],
                     chroma,
@@ -429,7 +428,8 @@ impl VideoFrame {
                 }
             }
             PixelData::Yuv16 { planes, chroma, bits, alpha } => {
-                let ([cb, cr], chroma) = rotate_chroma(planes, *chroma, w, h, q);
+                let ([cb, cr], chroma, location) = rotate_chroma(planes, self.chroma_grid(*chroma), *chroma, self.layout.chroma_location, w, h, q);
+                layout.chroma_location = location;
                 PixelData::Yuv16 {
                     planes: [Arc::new(rotate_plane(&planes[0], w, h, 1, q)), Arc::new(cb), Arc::new(cr)],
                     chroma,
@@ -444,7 +444,12 @@ impl VideoFrame {
             },
         };
         let (width, height, par) = if q % 2 == 1 { (self.height, self.width, (self.par.1, self.par.0)) } else { (self.width, self.height, self.par) };
-        VideoFrame { width, height, data, color: self.color, par, pts: self.pts, layout: self.layout }
+        VideoFrame { width, height, data, color: self.color, par, pts: self.pts, layout }
+    }
+
+    /// The chroma grid of this frame stored as `chroma` ([`chroma::ChromaGrid`]).
+    pub fn chroma_grid(&self, chroma: Chroma) -> chroma::ChromaGrid {
+        chroma::ChromaGrid::new(chroma, self.layout)
     }
 
     /// Convert to premultiplied linear RGBA f32 (the compositor's working format).
@@ -514,52 +519,65 @@ impl VideoFrame {
         let lin: Vec<f32> = (0..4096).map(|i| to_linear(i as f32 / 4095.0, info.transfer)).collect();
         let at = |v: f32| (v.clamp(0.0, 1.0) * 4095.0 + 0.5) as usize;
         let ytab: Vec<f32> = (0..256).map(|v| normalize_y(v, 8, info.range)).collect();
-        let ctab: Vec<f32> = (0..256).map(|v| normalize_c(v, 8, info.range)).collect();
+        let ctab = chroma16_table(info.range);
         let (kr, kb) = info.matrix.kr_kb();
         let kg = 1.0 - kr - kb;
         let (cr_r, cb_b) = (2.0 * (1.0 - kr), 2.0 * (1.0 - kb));
         let (cr_g, cb_g) = (cr_r * kr / kg, cb_b * kb / kg);
-        let pair =
-            |f: &(dyn Fn(f32, f32) -> f32 + Sync)| -> Vec<f32> { (0..1usize << 16).into_par_iter().map(|i| lin[at(f(ytab[i >> 8], ctab[i & 255]))]).collect() };
-        let rt = pair(&|yy, v| yy + cr_r * v);
-        let bt = pair(&|yy, u| yy + cb_b * u);
+        let grid = self.chroma_grid(*chroma);
+        let xt: Vec<chroma::Tap> = (0..w).map(|x| grid.tap_x(x, cw)).collect();
+        // the linear-table indices of a pixel from its luma code and interpolated chroma
+        let index = |yc: u8, u16ths: u32, v16ths: u32| {
+            let yy = ytab[usize::from(yc)];
+            let (u, v) = (ctab[u16ths as usize], ctab[v16ths as usize]);
+            [at(yy + cr_r * v), at(yy - cr_g * v - cb_g * u), at(yy + cb_b * u)]
+        };
+        // the interpolated chroma of source row `y`
+        let chroma_row = |y: usize, blend: &mut [u32], u: &mut [u32], v: &mut [u32]| {
+            let ty = grid.tap_y(y, ch);
+            chroma::row16(&planes[1], &xt, ty, blend, u);
+            chroma::row16(&planes[2], &xt, ty, blend, v);
+        };
         let mut out = vec![0u8; ow * oh * 4];
         if n == 1 {
-            let bytes = |t: Vec<f32>| -> Vec<u8> { t.into_par_iter().map(linear_to_srgb_u8).collect() };
-            let (rt, bt) = (bytes(rt), bytes(bt));
-            let gt: Vec<u8> = lin.iter().map(|&l| linear_to_srgb_u8(l)).collect();
-            out.par_chunks_mut(w * 4).enumerate().for_each(|(y, row)| {
-                let cy = y >> sy;
-                let (ys, us, vs) = (&planes[0][y * w..(y + 1) * w], &planes[1][cy * cw..(cy + 1) * cw], &planes[2][cy * cw..(cy + 1) * cw]);
-                for (x, (o, &yc)) in row.as_chunks_mut::<4>().0.iter_mut().zip(ys).enumerate() {
-                    let (yc, uc, vc) = (usize::from(yc), usize::from(us[x >> sx]), usize::from(vs[x >> sx]));
-                    let (yy, u, v) = (ytab[yc], ctab[uc], ctab[vc]);
-                    *o = [rt[yc << 8 | vc], gt[at(yy - cr_g * v - cb_g * u)], bt[yc << 8 | uc], 255];
-                }
-            });
+            let bytes: Vec<u8> = lin.iter().map(|&l| linear_to_srgb_u8(l)).collect();
+            out.par_chunks_mut(w * 4).enumerate().for_each_init(
+                || (vec![0u32; cw], vec![0u32; w], vec![0u32; w]),
+                |(blend, us, vs), (y, row)| {
+                    chroma_row(y, blend, us, vs);
+                    let ys = &planes[0][y * w..(y + 1) * w];
+                    for ((o, &yc), (&u, &v)) in row.as_chunks_mut::<4>().0.iter_mut().zip(ys).zip(us.iter().zip(vs.iter())) {
+                        let [r, g, b] = index(yc, u, v);
+                        *o = [bytes[r], bytes[g], bytes[b], 255];
+                    }
+                },
+            );
             return Some(out);
         }
         // the float conversion's sums, in its order, each sample weighted by its alpha of 1
         let inv = 1.0 / (n as f32 * n as f32);
-        out.par_chunks_mut(ow * 4).enumerate().for_each(|(oy, row)| {
-            for (ox, o) in row.as_chunks_mut::<4>().0.iter_mut().enumerate() {
-                let mut acc = [0f32; 3];
+        out.par_chunks_mut(ow * 4).enumerate().for_each_init(
+            || (vec![0u32; cw], vec![0u32; w * n], vec![0u32; w * n]),
+            |(blend, us, vs), (oy, row)| {
                 for dy in 0..n {
-                    let y = (oy * n + dy).min(h - 1);
-                    let cy = y >> sy;
-                    for dx in 0..n {
-                        let x = (ox * n + dx).min(w - 1);
-                        let cx = x >> sx;
-                        let (yc, uc, vc) = (usize::from(planes[0][y * w + x]), usize::from(planes[1][cy * cw + cx]), usize::from(planes[2][cy * cw + cx]));
-                        let (yy, u, v) = (ytab[yc], ctab[uc], ctab[vc]);
-                        acc[0] += rt[yc << 8 | vc] * 1.0;
-                        acc[1] += lin[at(yy - cr_g * v - cb_g * u)] * 1.0;
-                        acc[2] += bt[yc << 8 | uc] * 1.0;
-                    }
+                    chroma_row((oy * n + dy).min(h - 1), blend, &mut us[dy * w..(dy + 1) * w], &mut vs[dy * w..(dy + 1) * w]);
                 }
-                *o = [linear_to_srgb_u8(acc[0] * inv), linear_to_srgb_u8(acc[1] * inv), linear_to_srgb_u8(acc[2] * inv), 255];
-            }
-        });
+                for (ox, o) in row.as_chunks_mut::<4>().0.iter_mut().enumerate() {
+                    let mut acc = [0f32; 3];
+                    for dy in 0..n {
+                        let y = (oy * n + dy).min(h - 1);
+                        for dx in 0..n {
+                            let x = (ox * n + dx).min(w - 1);
+                            let [r, g, b] = index(planes[0][y * w + x], us[dy * w + x], vs[dy * w + x]);
+                            acc[0] += lin[r] * 1.0;
+                            acc[1] += lin[g] * 1.0;
+                            acc[2] += lin[b] * 1.0;
+                        }
+                    }
+                    *o = [linear_to_srgb_u8(acc[0] * inv), linear_to_srgb_u8(acc[1] * inv), linear_to_srgb_u8(acc[2] * inv), 255];
+                }
+            },
+        );
         Some(out)
     }
     /// Convert the rectangle `r` (inside the decimated picture) into `out`, which must hold exactly
@@ -659,59 +677,36 @@ impl VideoFrame {
                 let (sx, sy) = chroma.shifts();
                 let cw = w.div_ceil(1 << sx);
                 let ytab: Vec<f32> = (0..256).map(|v| normalize_y(v, 8, info.range)).collect();
-                let ctab: Vec<f32> = (0..256).map(|v| normalize_c(v, 8, info.range)).collect();
+                let ctab = chroma16_table(info.range);
                 let (kr, kb) = info.matrix.kr_kb();
                 let kg = 1.0 - kr - kb;
                 let (cr_r, cb_b) = (2.0 * (1.0 - kr), 2.0 * (1.0 - kb));
                 let (cr_g, cb_g) = (cr_r * kr / kg, cb_b * kb / kg);
                 let ch = h.div_ceil(1 << sy);
-                let fits = planes[0].len() >= w * h && planes[1].len() >= cw * ch && planes[2].len() >= cw * ch;
-                if n == 1 && alpha.is_none() && fits && r.w * r.h >= YUV8_PAIR_TABLE_MIN_PIXELS {
-                    // Full size and opaque (decoded video): R' depends on (Y', Cr) only and B' on
-                    // (Y', Cb), so their decoded values are tabulated once for all 65 536 code
-                    // pairs, with the very expressions the per-pixel loop below evaluates; G' is
-                    // decoded per pixel. Each value is the loop's `(0 + q * 1) * inv` exactly.
-                    let pair = |f: &(dyn Fn(f32, f32) -> f32 + Sync)| -> Vec<f32> {
-                        (0..1usize << 16).into_par_iter().map(|i| f(ytab[i >> 8], ctab[i & 255])).collect()
-                    };
-                    let rt = pair(&|yy, v| (0.0 + q(yy + cr_r * v) * 1.0) * inv);
-                    let bt = pair(&|yy, u| (0.0 + q(yy + cb_b * u) * 1.0) * inv);
-                    let opaque = (0.0f32 + 1.0) * inv;
-                    out.par_chunks_mut(r.w * 4).enumerate().for_each(|(ry, row)| {
-                        let y = r.y + ry;
-                        let cy = y >> sy;
-                        let (Some(ys), Some(us), Some(vs)) =
-                            (planes[0].get(y * w + r.x..y * w + r.x + r.w), planes[1].get(cy * cw..(cy + 1) * cw), planes[2].get(cy * cw..(cy + 1) * cw))
-                        else {
-                            row.fill(0.0);
-                            return;
-                        };
-                        for (rx, (o, &yc)) in row.as_chunks_mut::<4>().0.iter_mut().zip(ys).enumerate() {
-                            let cx = (r.x + rx) >> sx;
-                            let (yc, uc, vc) = (usize::from(yc), us.get(cx).copied().map_or(0, usize::from), vs.get(cx).copied().map_or(0, usize::from));
-                            let (yy, u, v) = (ytab[yc], ctab[uc], ctab[vc]);
-                            o[0] = rt[yc << 8 | vc];
-                            o[1] = (0.0 + q(yy - cr_g * v - cb_g * u) * 1.0) * inv;
-                            o[2] = bt[yc << 8 | uc];
-                            o[3] = opaque;
-                        }
-                    });
-                    return;
-                }
-                out.par_chunks_mut(r.w * 4).enumerate().for_each(|(ry, row)| {
+                let grid = self.chroma_grid(*chroma);
+                let xt: Vec<chroma::Tap> = (0..w).map(|x| grid.tap_x(x, cw)).collect();
+                // the source columns the region reads
+                let (first, end) = ((r.x * n).min(w - 1), ((r.x + r.w) * n).min(w));
+                let (columns, span) = (&xt[first..end], end - first);
+                let init = || (vec![0u32; cw], vec![0u32; span * n], vec![0u32; span * n]);
+                out.par_chunks_mut(r.w * 4).enumerate().for_each_init(init, |(blend, us, vs), (ry, row)| {
                     let oy = r.y + ry;
+                    for dy in 0..n {
+                        let ty = grid.tap_y((oy * n + dy).min(h - 1), ch);
+                        chroma::row16(&planes[1], columns, ty, blend, &mut us[dy * span..(dy + 1) * span]);
+                        chroma::row16(&planes[2], columns, ty, blend, &mut vs[dy * span..(dy + 1) * span]);
+                    }
                     for rx in 0..r.w {
                         let ox = r.x + rx;
                         let mut acc = [0f32; 4];
                         for dy in 0..n {
                             let y = (oy * n + dy).min(h - 1);
-                            let cy = y >> sy;
                             for dx in 0..n {
                                 let x = (ox * n + dx).min(w - 1);
-                                let cx = x >> sx;
+                                let c = dy * span + x.clamp(first, end - 1) - first;
                                 let yy = ytab[planes[0][y * w + x] as usize];
-                                let u = ctab[planes[1][cy * cw + cx] as usize];
-                                let v = ctab[planes[2][cy * cw + cx] as usize];
+                                let u = ctab[us[c] as usize];
+                                let v = ctab[vs[c] as usize];
                                 let a = alpha.as_ref().map_or(1.0, |al| al[y * w + x] as f32 / 255.0);
                                 acc[0] += q(yy + cr_r * v) * a;
                                 acc[1] += q(yy - cr_g * v - cb_g * u) * a;
@@ -734,9 +729,13 @@ impl VideoFrame {
                 // divisions per sample; a code past the table (a corrupt plane) is computed.
                 let codes = if bits <= 12 { 1usize << bits } else { 0 };
                 let ytab: Vec<f32> = (0..codes as u32).map(|v| normalize_y(v, bits, info.range)).collect();
-                let ctab: Vec<f32> = (0..codes as u32).map(|v| normalize_c(v, bits, info.range)).collect();
                 let ny = |v: u16| ytab.get(usize::from(v)).copied().unwrap_or_else(|| normalize_y(u32::from(v), bits, info.range));
-                let nc = |v: u16| ctab.get(usize::from(v)).copied().unwrap_or_else(|| normalize_c(u32::from(v), bits, info.range));
+                let (c0, c1) = (normalize_c(0, bits, info.range), normalize_c(1 << (bits.min(16) - 1), bits, info.range));
+                let cstep = (c1 - c0) / (16.0 * (1u32 << (bits.min(16) - 1)) as f32);
+                let nc = |v16: u32| c0 + v16 as f32 * cstep;
+                let ch = h.div_ceil(1 << sy);
+                let grid = self.chroma_grid(*chroma);
+                let xt: Vec<chroma::Tap> = (0..w).map(|x| grid.tap_x(x, cw)).collect();
                 out.par_chunks_mut(r.w * 4).enumerate().for_each(|(ry, row)| {
                     let oy = r.y + ry;
                     for rx in 0..r.w {
@@ -744,13 +743,13 @@ impl VideoFrame {
                         let mut acc = [0f32; 4];
                         for dy in 0..n {
                             let y = (oy * n + dy).min(h - 1);
-                            let cy = y >> sy;
+                            let ty = grid.tap_y(y, ch);
                             for dx in 0..n {
                                 let x = (ox * n + dx).min(w - 1);
-                                let cx = x >> sx;
+                                let tx = xt[x];
                                 let yy = ny(planes[0][y * w + x]);
-                                let u = nc(planes[1][cy * cw + cx]);
-                                let v = nc(planes[2][cy * cw + cx]);
+                                let u = nc(chroma::sample16(&planes[1], cw, tx, ty));
+                                let v = nc(chroma::sample16(&planes[2], cw, tx, ty));
                                 let rgb = ycbcr_to_rgb(yy, u, v, info.matrix);
                                 let a = alpha.as_ref().map_or(1.0, |al| al[y * w + x] as f32 / amax);
                                 acc[0] += q(rgb[0]) * a;
@@ -864,15 +863,19 @@ impl VideoFrame {
                 let (crr, cbb) = (2.0 * (1.0 - kr) * cs, 2.0 * (1.0 - kb) * cs);
                 let (cgr, cgb) = (crr * kr / kg, cbb * kb / kg);
                 let mut out = vec![0u8; w * h * 4];
-                out.par_chunks_mut(w * 4).enumerate().for_each(|(y, row)| {
-                    let cy = y >> sy;
+                let ch = h.div_ceil(1 << sy);
+                let grid = self.chroma_grid(*chroma);
+                let xt: Vec<chroma::Tap> = (0..w).map(|x| grid.tap_x(x, cw)).collect();
+                let init = || (vec![0u32; cw], vec![0u32; w], vec![0u32; w]);
+                out.par_chunks_mut(w * 4).enumerate().for_each_init(init, |(blend, us, vs), (y, row)| {
+                    let ty = grid.tap_y(y, ch);
+                    chroma::row16(&planes[1], &xt, ty, blend, us);
+                    chroma::row16(&planes[2], &xt, ty, blend, vs);
                     let yrow = &planes[0][y * w..y * w + w];
-                    let urow = &planes[1][cy * cw..cy * cw + cw];
-                    let vrow = &planes[2][cy * cw..cy * cw + cw];
                     for x in 0..w {
                         let yy = (yrow[x] as f32 - yo) * ys;
-                        let u = urow[x >> sx] as f32 - 128.0;
-                        let v = vrow[x >> sx] as f32 - 128.0;
+                        let u = us[x] as f32 / 16.0 - 128.0;
+                        let v = vs[x] as f32 / 16.0 - 128.0;
                         let o = &mut row[x * 4..x * 4 + 4];
                         o[0] = (yy + crr * v).round().clamp(0.0, 255.0) as u8;
                         o[1] = (yy - cgr * v - cgb * u).round().clamp(0.0, 255.0) as u8;
@@ -902,6 +905,13 @@ impl VideoFrame {
             _ => self.to_rgba8().as_chunks::<4>().0.iter().map(|p| (0.2126 * p[0] as f32 + 0.7152 * p[1] as f32 + 0.0722 * p[2] as f32) as u8).collect(),
         }
     }
+}
+
+/// [`normalize_c`] of every interpolated 8-bit chroma value, indexed by sixteen times the code.
+fn chroma16_table(range: Range) -> Vec<f32> {
+    let (c0, c1) = (normalize_c(0, 8, range), normalize_c(128, 8, range));
+    let step = (c1 - c0) / (16.0 * 128.0);
+    (0..=255u32 * 16).map(|v| c0 + v as f32 * step).collect()
 }
 
 /// Convert a row of premultiplied linear f32 RGBA into straight sRGB RGBA8.
@@ -1049,26 +1059,37 @@ fn rotate_plane<T: Copy + Default + Send + Sync>(src: &[T], w: usize, h: usize, 
     out
 }
 
-/// The two chroma planes of a `w`×`h` picture turned by `q` quarter turns, and their new format.
-fn rotate_chroma<T: Copy + Default + Send + Sync>(planes: &[Arc<Vec<T>>; 3], chroma: Chroma, w: usize, h: usize, q: u8) -> ([Vec<T>; 2], Chroma) {
+/// The two chroma planes of a `w`×`h` picture turned by `q` quarter turns, their new format and
+/// sample location. Where the turned samples fit no location the chroma is interpolated up to
+/// 4:4:4 first (always for a quarter turn of 4:2:2).
+fn rotate_chroma<T: Copy + Default + Send + Sync + Into<u32> + TryFrom<u32>>(
+    planes: &[Arc<Vec<T>>; 3],
+    grid: chroma::ChromaGrid,
+    chroma: Chroma,
+    location: ChromaLocation,
+    w: usize,
+    h: usize,
+    q: u8,
+) -> ([Vec<T>; 2], Chroma, ChromaLocation) {
     let (sx, sy) = chroma.shifts();
     let (cw, ch) = (w.div_ceil(1 << sx), h.div_ceil(1 << sy));
-    if chroma == Chroma::C422 && q % 2 == 1 {
-        // widen to 4:4:4 (each chroma sample covers two luma columns), then turn
-        let widen = |p: &[T]| -> Vec<T> {
-            let mut o = vec![T::default(); w * h];
-            if p.len() >= cw * h {
-                for y in 0..h {
-                    for x in 0..w {
-                        o[y * w + x] = p[y * cw + x / 2];
-                    }
+    if let Some(turned) = location.turned(chroma, w, h, q) {
+        return ([rotate_plane(&planes[1], cw, ch, 1, q), rotate_plane(&planes[2], cw, ch, 1, q)], chroma, turned);
+    }
+    let widen = |p: &[T]| -> Vec<T> {
+        let mut o = vec![T::default(); w * h];
+        if p.len() >= cw * ch {
+            let xt: Vec<chroma::Tap> = (0..w).map(|x| grid.tap_x(x, cw)).collect();
+            for (y, row) in o.chunks_exact_mut(w.max(1)).enumerate() {
+                let ty = grid.tap_y(y, ch);
+                for (v, &tx) in row.iter_mut().zip(&xt) {
+                    *v = T::try_from((chroma::sample16(p, cw, tx, ty) + 8) / 16).unwrap_or_default();
                 }
             }
-            o
-        };
-        return ([rotate_plane(&widen(&planes[1]), w, h, 1, q), rotate_plane(&widen(&planes[2]), w, h, 1, q)], Chroma::C444);
-    }
-    ([rotate_plane(&planes[1], cw, ch, 1, q), rotate_plane(&planes[2], cw, ch, 1, q)], chroma)
+        }
+        o
+    };
+    ([rotate_plane(&widen(&planes[1]), w, h, 1, q), rotate_plane(&widen(&planes[2]), w, h, 1, q)], Chroma::C444, location)
 }
 
 #[cfg(test)]
@@ -1165,7 +1186,7 @@ mod tests {
         assert_eq!((*chroma, &planes[0][..], &planes[1][..]), (Chroma::C420, &[4, 0, 5, 1, 6, 2, 7, 3][..], &[10, 20][..]));
         let r = yuv(Chroma::C422, vec![10, 20, 30, 40]).rotated(1);
         let PixelData::Yuv8 { planes, chroma, .. } = &r.data else { panic!() };
-        assert_eq!((*chroma, &planes[1][..]), (Chroma::C444, &[30, 10, 30, 10, 40, 20, 40, 20][..]));
+        assert_eq!((*chroma, &planes[1][..]), (Chroma::C444, &[30, 10, 35, 15, 40, 20, 40, 20][..]));
     }
 
     #[test]

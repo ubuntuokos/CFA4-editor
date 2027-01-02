@@ -83,6 +83,7 @@ cfa4-rawadapter = { workspace = true }
 cfa4-redline = { workspace = true }
 cfa4-interchange = { workspace = true }
 cfa4-captions = { workspace = true }
+cfa4-afd = { workspace = true }
 cfa4-humanize = { workspace = true }
 uuid = { version = "1", default-features = false, features = ["std", "v7"] }
 cfa4-credits = { workspace = true }
@@ -129,6 +130,7 @@ tokio-util = { version = "0.7.19", default-features = false }
 web-time = "1"
 
 [dev-dependencies]
+cfa4-anc = { workspace = true }
 proptest = { workspace = true }
 zip = { version = "9", default-features = false, features = ["deflate"] }
 base64 = { workspace = true }

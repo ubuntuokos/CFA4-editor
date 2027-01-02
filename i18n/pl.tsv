@@ -5978,6 +5978,9 @@ export.summary	Low	niska
 	Narration	Narracja
 	Fit to Clip	Dopasuj do klipu
 	Listen	Odsłuchaj
+	Find similar	Znajdź podobne
+	Analysing sounds: {n} left…	Analizowanie dźwięków: pozostało {n}…
+	Sounds similar to {name}	Dźwięki podobne do {name}
 	Suggested text ({length}), fits. Check it, then Apply.	Proponowany tekst ({length}) się mieści. Sprawdź go, a potem Zastosuj.
 	Even the shortest suggestion ({length}) is too long.	Nawet najkrótsza propozycja ({length}) jest za długa.
 	Narration fitted to the clip.	Narracja dopasowana do klipu.
@@ -6299,6 +6302,13 @@ export.summary	Low	niska
 	Import pack…	Importuj pakiet…
 	Open a recipe folder first; the pack is unpacked into it.	Najpierw otwórz folder z przepisami; pakiet zostanie w nim rozpakowany.
 	{n} files unpacked into {dest}.	Rozpakowano pliki: {n} do {dest}.
+	Save to library	Zapisz w bibliotece
+	Saves the text as <id>.json in the open recipe folder, after the same checks as an import. It enters the library as a draft.	Zapisuje tekst jako <id>.json w otwartym folderze przepisów po tych samych kontrolach co import. Trafia do biblioteki jako wersja robocza.
+	Open a recipe folder first; the recipe is saved into it.	Najpierw otwórz folder przepisów; przepis zostanie w nim zapisany.
+	{file} saved to the library as a draft; it needs approval like any import.	{file} zapisano w bibliotece jako wersję roboczą; wymaga zatwierdzenia jak każdy import.
+	Nothing was saved: the file in the library stays as it was.	Nic nie zapisano: plik w bibliotece pozostał bez zmian.
+	Overwrite recipe	Nadpisz przepis
+	A recipe file with this id is already in the library. Overwrite it with this text?	W bibliotece jest już plik przepisu z tym id. Nadpisać go tym tekstem?
 	Background Replace	Zamiana tła
 	Replacement Layer	Warstwa zastępcza
 	ADM file:	Plik ADM:
@@ -7013,6 +7023,11 @@ export.summary	Low	niska
 	Note on Picture	Notatka na obrazie
 	Click or drag on the Program monitor	Kliknij lub przeciągnij na monitorze programu
 	Write a note for this spot…	Napisz notatkę do tego miejsca…
+	Click or drag on the picture. Esc cancels.	Kliknij lub przeciągnij na obrazie. Esc anuluje.
+	Click inside the picture.	Kliknij wewnątrz obrazu.
+	The monitor is not ready yet. Try again.	Monitor nie jest jeszcze gotowy. Spróbuj ponownie.
+	Playback stopped. Click the spot again.	Odtwarzanie zatrzymane. Kliknij miejsce ponownie.
+	Spot marked. Write the note, then press Enter.	Miejsce zaznaczone. Wpisz notatkę i naciśnij Enter.
 	Save Grade as LUT…	Zapisz korekcję jako LUT…
 	Identity HaldCLUT…	Neutralny HaldCLUT…
 	Import CDL…	Importuj CDL…
@@ -7851,3 +7866,10 @@ skills.install	Removed the skill {name} from {target}.	Usunięto skill {name} z 
 	A player set to a lower level does not play the DVD titles	Odtwarzacz ustawiony na niższy poziom nie odtworzy tytułów DVD
 	Parental country	Kraj kontroli rodzicielskiej
 	Two-letter country code of the parental table (for example US); empty: none	Dwuliterowy kod kraju tabeli (na przykład US); puste: brak
+	Write Chapters and Tags	Zapisz rozdziały i tagi
+	Chapters file	Plik rozdziałów
+	Remove all chapters	Usuń wszystkie rozdziały
+	Artist name	Nazwa wykonawcy
+	Album name	Nazwa albumu
+	Release date	Data wydania
+	AFD:	AFD:

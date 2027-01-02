@@ -4,7 +4,9 @@
 from __future__ import annotations
 
 import os
+from collections.abc import Callable, Iterator
 from pathlib import Path
+from typing import TYPE_CHECKING, Any
 
 import pytest
 
@@ -16,22 +18,25 @@ from cfa4_qt.engine import EngineClient, locate_engine
 
 REAL = locate_engine()
 
+if TYPE_CHECKING:
+    from cfa4_qt.panels.events import EventsPanel
+
 
 @pytest.fixture(scope="module")
-def app():
+def app() -> Iterator[Any]:
     yield QtWidgets.QApplication.instance() or QtWidgets.QApplication([])
 
 
 @pytest.fixture(autouse=True)
-def no_modal_dialogs(monkeypatch):
-    def refuse(self, *_args, **_kwargs):
+def no_modal_dialogs(monkeypatch: pytest.MonkeyPatch) -> None:
+    def refuse(self: Any, *_args: Any, **_kwargs: Any) -> Any:
         raise AssertionError(f"modal dialog opened: {type(self).__name__} {self.objectName()!r}")
 
     monkeypatch.setattr(QtWidgets.QDialog, "exec", refuse)
     monkeypatch.setattr(QtWidgets.QMessageBox, "exec", refuse)
 
 
-def wait_until(app, predicate, timeout_ms: int = 10_000) -> bool:
+def wait_until(app: Any, predicate: Callable[[], object], timeout_ms: int = 10_000) -> bool:
     timer = QtCore.QElapsedTimer()
     timer.start()
     while not predicate():
@@ -41,7 +46,7 @@ def wait_until(app, predicate, timeout_ms: int = 10_000) -> bool:
     return True
 
 
-def test_ago_as_egui():
+def test_ago_as_egui() -> None:
     from cfa4_qt.panels.events import ago
 
     now = 10_000_000
@@ -50,7 +55,7 @@ def test_ago_as_egui():
     assert ago(now + 5_000, now) == "just now", "a clock that went back is not negative"
 
 
-def test_parse_entries_leaves_out_bad_ones():
+def test_parse_entries_leaves_out_bad_ones() -> None:
     from cfa4_qt.panels.events import parse_entries
 
     good = {"id": 3, "level": "error", "source": "clip.rename", "message": "need a name", "count": 2, "timeMs": 7}
@@ -60,7 +65,7 @@ def test_parse_entries_leaves_out_bad_ones():
 
 
 @pytest.mark.skipif(REAL is None, reason="Rust engine not built (cargo build -p cfa4-cli)")
-def test_real_engine_events_panel_as_egui(app, tmp_path: Path):
+def test_real_engine_events_panel_as_egui(app: Any, tmp_path: Path) -> None:
     """The engine's event log, newest first, with the GUI's own messages; a failed command shows
     once (the engine and the GUI both report it); repeats count up; the filter, the counts, the
     selected entry's details and Clear All as egui's."""
@@ -68,6 +73,7 @@ def test_real_engine_events_panel_as_egui(app, tmp_path: Path):
     from cfa4_qt.panels.events import LOCAL_IDS
 
     settings = QtCore.QSettings(str(tmp_path / "s.ini"), QtCore.QSettings.Format.IniFormat)
+    assert REAL is not None, "skipped above when the engine is not built"
     engine = EngineClient(REAL, ["--demo", "--data-dir", str(tmp_path / "data")])
     win = MainWindow(engine, settings)
     win.resize(1400, 900)
@@ -77,8 +83,12 @@ def test_real_engine_events_panel_as_egui(app, tmp_path: Path):
     win.docks["Events"].show()
     win.docks["Events"].raise_()
 
+    def entries() -> list[Any]:
+        found = [ev.list.topLevelItem(i) for i in range(ev.list.topLevelItemCount())]
+        return [item for item in found if item is not None]
+
     def rows() -> list[tuple[str, int]]:
-        return [(ev.list.topLevelItem(i).text(0), ev.list.topLevelItem(i).data(0, QtCore.Qt.ItemDataRole.UserRole)) for i in range(ev.list.topLevelItemCount())]
+        return [(item.text(0), item.data(0, QtCore.Qt.ItemDataRole.UserRole)) for item in entries()]
 
     def counts() -> tuple[str, str, str]:
         return (ev.counts["error"].text(), ev.counts["warning"].text(), ev.counts["info"].text())
@@ -90,6 +100,7 @@ def test_real_engine_events_panel_as_egui(app, tmp_path: Path):
         assert wait_until(app, lambda: not rows() and counts() == ("0", "0", "0") and ev.empty.isVisible(), 10_000)
         # refreshes and a selected clip (not a narration) log nothing: the Text to Speech panel no
         # longer asks tts.inspect without a narration clip (it failed on every refresh)
+        assert win.sequence is not None
         clip = next(it for t in win.sequence["video"] for it in t["items"])
         win.execute("timeline.select", {"clips": [clip["clip"]]})
         assert wait_until(app, lambda: clip["clip"] in ((win.sequence or {}).get("selection") or []), 10_000)
@@ -107,7 +118,7 @@ def test_real_engine_events_panel_as_egui(app, tmp_path: Path):
         win.execute("clip.rename", {})
         assert wait_until(app, lambda: len(rows()) == 1 and rows()[0][0].endswith("(×2)"), 10_000), rows()
         # a disabled command is a warning; the GUI's own message is info, newest first
-        done: list = []
+        done: list[Any] = []
         engine.execute("edit.redo", {}, on_reply=lambda r, _b: done.append(r), on_error=lambda m: done.append(m))
         assert wait_until(app, lambda: done, 10_000)
         ev.refresh()
@@ -124,12 +135,13 @@ def test_real_engine_events_panel_as_egui(app, tmp_path: Path):
         ev.set_level("info")
         assert len(rows()) == 3
         # a click selects the entry and shows its details; a second click deselects
-        item = next(ev.list.topLevelItem(i) for i in range(3) if ev.list.topLevelItem(i).data(0, QtCore.Qt.ItemDataRole.UserRole) == err_id)
+        item = next(it for it in entries()[:3] if it.data(0, QtCore.Qt.ItemDataRole.UserRole) == err_id)
         ev.list.itemClicked.emit(item, 0)
         assert wait_until(app, lambda: ev.selected == err_id and ev.details.isVisible(), 10_000)
         assert ev.details.text().startswith("Error · clip.rename · just now\n")
-        assert ev.list.currentItem().data(0, QtCore.Qt.ItemDataRole.UserRole) == err_id
-        item = next(ev.list.topLevelItem(i) for i in range(3) if ev.list.topLevelItem(i).data(0, QtCore.Qt.ItemDataRole.UserRole) == err_id)
+        current = ev.list.currentItem()
+        assert current is not None and current.data(0, QtCore.Qt.ItemDataRole.UserRole) == err_id
+        item = next(it for it in entries()[:3] if it.data(0, QtCore.Qt.ItemDataRole.UserRole) == err_id)
         ev.list.itemClicked.emit(item, 0)
         assert wait_until(app, lambda: ev.selected is None and ev.details.isHidden(), 10_000)
         # the state as egui's ui.panels.events
@@ -138,7 +150,7 @@ def test_real_engine_events_panel_as_egui(app, tmp_path: Path):
         # Clear All: the engine's log and the GUI's messages
         ev.clear_button.click()
         assert wait_until(app, lambda: not rows() and counts() == ("0", "0", "0") and not ev.local and ev.details.isHidden(), 10_000)
-        listed: list = []
+        listed: list[Any] = []
         engine.execute("events.list", {}, on_reply=lambda r, _b: listed.append(r))
         assert wait_until(app, lambda: listed, 10_000) and listed[0]["entries"] == []
     finally:
@@ -153,11 +165,11 @@ class _SpyEngine:
     def __init__(self) -> None:
         self.asked: list[str] = []
 
-    def execute(self, cid, params=None, on_reply=None, on_error=None):
+    def execute(self, cid: str, params: dict[str, Any] | None = None, on_reply: Any = None, on_error: Any = None) -> None:
         self.asked.append(cid)
 
 
-def _panel(app):
+def _panel(app: Any) -> EventsPanel:
     from cfa4_qt.panels.events import EventsPanel
 
     ev = EventsPanel()
@@ -165,7 +177,7 @@ def _panel(app):
     return ev
 
 
-def test_toasts_the_engine_did_not_log_stay(app):
+def test_toasts_the_engine_did_not_log_stay(app: Any) -> None:
     """Review fix: a toast the engine did not put in its log (an export queue's summary) stays in
     Events; one it logged (under its own source) is shown once."""
     from cfa4_qt.panels.events import Entry
@@ -178,7 +190,7 @@ def test_toasts_the_engine_did_not_log_stay(app):
     assert sorted((e.id < (1 << 40), e.message) for e in ev.entries()) == [(False, "Export queue: 2 done, 1 failed"), (True, "Saved")]
 
 
-def test_a_matched_gui_error_stays_retired_after_the_engine_repeats_it(app):
+def test_a_matched_gui_error_stays_retired_after_the_engine_repeats_it(app: Any) -> None:
     """Review fix: a failed command the engine logged hides the GUI's report for good; a later
     repeat (which moves the engine entry's time on) does not bring the old report back."""
     from cfa4_qt.panels.events import Entry
@@ -196,7 +208,7 @@ def test_a_matched_gui_error_stays_retired_after_the_engine_repeats_it(app):
     assert [e.message for e in ev.entries() if e.level == "error"] == ["need `name`"]
 
 
-def test_the_open_panel_reads_the_engine_log_again(app):
+def test_the_open_panel_reads_the_engine_log_again(app: Any) -> None:
     """Review fix: while Events is shown its timer also reads the engine's log, so a background
     job that finished (logged by the engine, no other refresh) shows up."""
     ev = _panel(app)

@@ -6010,6 +6010,9 @@
 	Narration	Narración
 	Fit to Clip	Ajustar al clip
 	Listen	Escuchar
+	Find similar	Buscar similares
+	Analysing sounds: {n} left…	Analizando sonidos: quedan {n}…
+	Sounds similar to {name}	Sonidos similares a {name}
 	Suggested text ({length}), fits. Check it, then Apply.	Texto sugerido ({length}), cabe. Revísalo y luego Aplicar.
 	Even the shortest suggestion ({length}) is too long.	Incluso la sugerencia más corta ({length}) es demasiado larga.
 	Narration fitted to the clip.	Narración ajustada al clip.
@@ -6331,6 +6334,13 @@
 	Import pack…	Importar paquete…
 	Open a recipe folder first; the pack is unpacked into it.	Abre primero una carpeta de recetas; el paquete se descomprime en ella.
 	{n} files unpacked into {dest}.	{n} archivos descomprimidos en {dest}.
+	Save to library	Guardar en la biblioteca
+	Saves the text as <id>.json in the open recipe folder, after the same checks as an import. It enters the library as a draft.	Guarda el texto como <id>.json en la carpeta de recetas abierta, tras las mismas comprobaciones que una importación. Entra en la biblioteca como borrador.
+	Open a recipe folder first; the recipe is saved into it.	Abra primero una carpeta de recetas; la receta se guarda en ella.
+	{file} saved to the library as a draft; it needs approval like any import.	{file} se guardó en la biblioteca como borrador; necesita aprobación como cualquier importación.
+	Nothing was saved: the file in the library stays as it was.	No se guardó nada: el archivo de la biblioteca queda como estaba.
+	Overwrite recipe	Sobrescribir receta
+	A recipe file with this id is already in the library. Overwrite it with this text?	Ya hay un archivo de receta con este id en la biblioteca. ¿Sobrescribirlo con este texto?
 	Background Replace	Reemplazo de fondo
 	Replacement Layer	Capa de reemplazo
 	ADM file:	Archivo ADM:
@@ -7033,6 +7043,11 @@
 	Note on Picture	Nota en la imagen
 	Click or drag on the Program monitor	Haz clic o arrastra en el monitor de programa
 	Write a note for this spot…	Escribe una nota para este punto…
+	Click or drag on the picture. Esc cancels.	Haz clic o arrastra en la imagen. Esc cancela.
+	Click inside the picture.	Haz clic dentro de la imagen.
+	The monitor is not ready yet. Try again.	El monitor aún no está listo. Inténtalo de nuevo.
+	Playback stopped. Click the spot again.	La reproducción se ha detenido. Vuelve a hacer clic en el punto.
+	Spot marked. Write the note, then press Enter.	Punto marcado. Escribe la nota y pulsa Intro.
 	Save Grade as LUT…	Guardar etalonaje como LUT…
 	Identity HaldCLUT…	HaldCLUT neutro…
 	Import CDL…	Importar CDL…
@@ -7908,3 +7923,10 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} eliminado de
 	A player set to a lower level does not play the DVD titles	Un reproductor con un nivel inferior no reproduce los títulos del DVD
 	Parental country	País del control parental
 	Two-letter country code of the parental table (for example US); empty: none	Código de país de dos letras de la tabla (por ejemplo US); vacío: ninguno
+	Write Chapters and Tags	Escribir capítulos y etiquetas
+	Chapters file	Archivo de capítulos
+	Remove all chapters	Quitar todos los capítulos
+	Artist name	Nombre del artista
+	Album name	Nombre del álbum
+	Release date	Fecha de lanzamiento
+	AFD:	AFD:

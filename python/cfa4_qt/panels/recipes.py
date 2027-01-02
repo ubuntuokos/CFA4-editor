@@ -18,7 +18,7 @@ here can change a project except Apply, and a refused Apply changes nothing.
 Automation ids: ``recipes.folder``, ``recipes.open``, ``recipes.search``, ``recipes.category``,
 ``recipes.tag``, ``recipes.list`` (rows are the parts ``recipes.item.<id>``), ``recipes.name``,
 ``recipes.summary``, ``recipes.meta``, ``recipes.slots``, ``recipes.param.<name>``,
-``recipes.preview``, ``recipes.scrub``, ``recipes.values``, ``recipes.source``, ``recipes.apply``,
+``recipes.preview``, ``recipes.scrub``, ``recipes.values``, ``recipes.source``, ``recipes.save``, ``recipes.apply``,
 ``recipes.message``.
 """
 
@@ -119,6 +119,7 @@ MOTIONS = {
 SHOW_ALL, SHOW_FAVOURITES, SHOW_RECENT = "all", "favourites", "recent"
 SAMPLES = 120
 REPLACE_HINT = "give `replace: true`"  # the engine's refusal text when keyframes would be overwritten (J-1)
+EXISTS_HINT = "already exists in the folder"  # the engine's refusal text when recipe.save would overwrite a file
 # one colour per curve, from the theme's chart-safe accents (cycled)
 PALETTE = CP.CURVE_PALETTE
 
@@ -414,11 +415,20 @@ class RecipeBrowserPanel(QWidget):
         self.values.setWordWrap(True)
         pl.addWidget(self.values)
         self.tabs.addTab(preview, tr("Preview"))
-        self.source = QPlainTextEdit(self.tabs)
+        source_page = QWidget(self.tabs)
+        sl = QVBoxLayout(source_page)
+        sl.setContentsMargins(0, 0, 0, 0)
+        self.source = QPlainTextEdit(source_page)
         self.source.setObjectName("recipes.source")
         self.source.setAccessibleName(tr("Source"))
         self.source.textChanged.connect(self._source_edited)
-        self.tabs.addTab(self.source, tr("Source"))
+        sl.addWidget(self.source, 1)
+        self.save_button = QPushButton(tr("Save to library"), source_page)
+        self.save_button.setObjectName("recipes.save")
+        self.save_button.setToolTip(tr("Saves the text as <id>.json in the open recipe folder, after the same checks as an import. It enters the library as a draft."))
+        self.save_button.clicked.connect(self.save_source)
+        sl.addWidget(self.save_button)
+        self.tabs.addTab(source_page, tr("Source"))
         rl.addWidget(self.tabs, 1)
         self.apply_button = QPushButton(tr("Apply to selected clips"), right)
         self.apply_button.setObjectName("recipes.apply")
@@ -717,6 +727,7 @@ class RecipeBrowserPanel(QWidget):
         self.apply_button.setEnabled(enabled)
         self._sync_favourite()
         self.source.setEnabled(enabled)
+        self.save_button.setEnabled(enabled)
         if result is None:
             self.name.setText(tr("Select a recipe"))
             self.summary.setText("")
@@ -904,6 +915,52 @@ class RecipeBrowserPanel(QWidget):
         if isinstance(result, dict):
             self._draw(result)
             self._say(tr("The source text is valid; this is its preview. Apply uses the library recipe."))
+
+    def save_source(self, replace: bool = False) -> None:
+        """Files the Source text into the open library folder (``recipe.save``: checked like an import,
+        never approved), then reloads the folder. An existing file of the same id is overwritten only
+        after the user says yes (``recipes.confirmOverwrite``, No by default)."""
+        if not self.folder:
+            self._say(tr("Open a recipe folder first; the recipe is saved into it."))
+            return
+        if not self._ready():
+            self._say(tr("The engine is not running."))
+            return
+        text = self.source.toPlainText()
+        params: dict[str, Any] = {"source": text, "dir": self.folder}
+        if replace is True:
+            params["replace"] = True
+        folder = self.folder
+
+        def saved(result: Any, _b: Any = None) -> None:
+            name = str(result.get("file", "")) if isinstance(result, dict) else ""
+            self.load_folder(folder)
+            self._say(fmt("{file} saved to the library as a draft; it needs approval like any import.", file=name))
+
+        def refused(message: Any) -> None:
+            msg = str(message)
+            if replace is not True and EXISTS_HINT in msg:
+                if self.confirm_overwrite(msg):
+                    self.save_source(True)
+                else:
+                    self._say(tr("Nothing was saved: the file in the library stays as it was."))
+                return
+            self._say(msg)
+
+        self.engine.execute("recipe.save", params, on_reply=saved, on_error=refused)
+
+    def confirm_overwrite(self, message: str) -> bool:
+        """The question (No by default); automation id ``recipes.confirmOverwrite``."""
+        box = QMessageBox(
+            QMessageBox.Icon.Question,
+            tr("Overwrite recipe"),
+            tr("A recipe file with this id is already in the library. Overwrite it with this text?") + "\n\n" + message,
+            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+            self,
+        )
+        box.setObjectName("recipes.confirmOverwrite")
+        box.setDefaultButton(QMessageBox.StandardButton.No)
+        return box.exec() == QMessageBox.StandardButton.Yes
 
     # ----- favourites and recently used (J-5): the user's own lists, kept in the settings -----
     def _ids(self, key: str) -> list[str]:

@@ -5983,6 +5983,9 @@
 	Narration	Narration
 	Fit to Clip	Ajuster au clip
 	Listen	Écouter
+	Find similar	Trouver des sons similaires
+	Analysing sounds: {n} left…	Analyse des sons : encore {n}…
+	Sounds similar to {name}	Sons similaires à {name}
 	Suggested text ({length}), fits. Check it, then Apply.	Texte suggéré ({length}), il tient. Vérifiez-le, puis Appliquer.
 	Even the shortest suggestion ({length}) is too long.	Même la suggestion la plus courte ({length}) est trop longue.
 	Narration fitted to the clip.	Narration ajustée au clip.
@@ -6304,6 +6307,13 @@
 	Import pack…	Importer un pack…
 	Open a recipe folder first; the pack is unpacked into it.	Ouvrez d’abord un dossier de recettes ; le pack y est décompressé.
 	{n} files unpacked into {dest}.	{n} fichiers décompressés dans {dest}.
+	Save to library	Enregistrer dans la bibliothèque
+	Saves the text as <id>.json in the open recipe folder, after the same checks as an import. It enters the library as a draft.	Enregistre le texte sous <id>.json dans le dossier de recettes ouvert, après les mêmes vérifications qu'un import. Il entre dans la bibliothèque comme brouillon.
+	Open a recipe folder first; the recipe is saved into it.	Ouvrez d'abord un dossier de recettes ; la recette y est enregistrée.
+	{file} saved to the library as a draft; it needs approval like any import.	{file} a été enregistré dans la bibliothèque comme brouillon ; il doit être approuvé comme tout import.
+	Nothing was saved: the file in the library stays as it was.	Rien n'a été enregistré : le fichier de la bibliothèque reste tel quel.
+	Overwrite recipe	Écraser la recette
+	A recipe file with this id is already in the library. Overwrite it with this text?	Un fichier de recette avec cet identifiant existe déjà dans la bibliothèque. L'écraser avec ce texte ?
 	Background Replace	Remplacement d'arrière-plan
 	Replacement Layer	Calque de remplacement
 	ADM file:	Fichier ADM :
@@ -7018,6 +7028,11 @@
 	Note on Picture	Note sur l’image
 	Click or drag on the Program monitor	Cliquez ou faites glisser sur le moniteur du programme
 	Write a note for this spot…	Écrivez une note pour cet endroit…
+	Click or drag on the picture. Esc cancels.	Cliquez ou faites glisser sur l’image. Échap annule.
+	Click inside the picture.	Cliquez à l’intérieur de l’image.
+	The monitor is not ready yet. Try again.	Le moniteur n’est pas encore prêt. Réessayez.
+	Playback stopped. Click the spot again.	La lecture s’est arrêtée. Cliquez à nouveau sur l’endroit.
+	Spot marked. Write the note, then press Enter.	Endroit marqué. Écrivez la note, puis appuyez sur Entrée.
 	Save Grade as LUT…	Enregistrer l'étalonnage en LUT…
 	Identity HaldCLUT…	HaldCLUT neutre…
 	Import CDL…	Importer un CDL…
@@ -7856,3 +7871,10 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} supprimé de
 	A player set to a lower level does not play the DVD titles	Un lecteur réglé sur un niveau inférieur ne lit pas les titres du DVD
 	Parental country	Pays du contrôle parental
 	Two-letter country code of the parental table (for example US); empty: none	Code pays à deux lettres de la table (par exemple US) ; vide : aucun
+	Write Chapters and Tags	Écrire des chapitres et des balises
+	Chapters file	Fichier de chapitres
+	Remove all chapters	Supprimer tous les chapitres
+	Artist name	Nom de l’artiste
+	Album name	Nom de l’album
+	Release date	Date de sortie
+	AFD:	AFD:

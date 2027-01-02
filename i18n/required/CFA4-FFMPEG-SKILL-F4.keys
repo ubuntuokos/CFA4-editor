@@ -100,3 +100,10 @@ Variable frame rate guard
 Waiting
 Work folder:
 “{value}” is not a valid number for “{name}”.
+# F5: metadata (write chapters and tags); the labels Title, Comment and Genre are existing entries
+Write Chapters and Tags
+Chapters file
+Remove all chapters
+Artist name
+Album name
+Release date

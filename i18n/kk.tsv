@@ -5980,6 +5980,9 @@ export.summary	Low	төмен
 	Narration	Дикторлық мәтін
 	Fit to Clip	Клипке сәйкестендіру
 	Listen	Тыңдау
+	Find similar	Ұқсастарын табу
+	Analysing sounds: {n} left…	Дыбыстар талдануда: {n} қалды…
+	Sounds similar to {name}	{name} дыбысына ұқсас дыбыстар
 	Suggested text ({length}), fits. Check it, then Apply.	Ұсынылған мәтін ({length}) сыяды. Тексеріп, кейін Қолдану.
 	Even the shortest suggestion ({length}) is too long.	Ең қысқа ұсыныстың өзі ({length}) тым ұзын.
 	Narration fitted to the clip.	Дикторлық мәтін клипке сәйкестендірілді.
@@ -6301,6 +6304,13 @@ export.summary	Low	төмен
 	Import pack…	Пакетті импорттау…
 	Open a recipe folder first; the pack is unpacked into it.	Алдымен рецепт қалтасын ашыңыз; пакет соған ашылады.
 	{n} files unpacked into {dest}.	{n} файл {dest} қалтасына ашылды.
+	Save to library	Кітапханаға сақтау
+	Saves the text as <id>.json in the open recipe folder, after the same checks as an import. It enters the library as a draft.	Мәтінді импорттағыдай тексерулерден кейін ашық рецепт қалтасына <id>.json ретінде сақтайды. Кітапханаға жоба ретінде түседі.
+	Open a recipe folder first; the recipe is saved into it.	Алдымен рецепт қалтасын ашыңыз; рецепт соған сақталады.
+	{file} saved to the library as a draft; it needs approval like any import.	{file} кітапханаға жоба ретінде сақталды; кез келген импорт сияқты бекітуді қажет етеді.
+	Nothing was saved: the file in the library stays as it was.	Ештеңе сақталмады: кітапханадағы файл бұрынғыдай қалды.
+	Overwrite recipe	Рецептті қайта жазу
+	A recipe file with this id is already in the library. Overwrite it with this text?	Кітапханада осы id-і бар рецепт файлы бұрыннан бар. Осы мәтінмен қайта жазу керек пе?
 	Background Replace	Фонды ауыстыру
 	Replacement Layer	Алмастыру қабаты
 	ADM file:	ADM файлы:
@@ -7015,6 +7025,11 @@ export.summary	Low	төмен
 	Note on Picture	Кескінге жазба
 	Click or drag on the Program monitor	Бағдарлама мониторында басыңыз немесе сүйреңіз
 	Write a note for this spot…	Осы орынға жазба жазыңыз…
+	Click or drag on the picture. Esc cancels.	Суретті басыңыз немесе сүйреңіз. Esc — бас тарту.
+	Click inside the picture.	Суреттің ішін басыңыз.
+	The monitor is not ready yet. Try again.	Монитор әлі дайын емес. Қайталап көріңіз.
+	Playback stopped. Click the spot again.	Ойнату тоқтады. Орынды қайта басыңыз.
+	Spot marked. Write the note, then press Enter.	Орын белгіленді. Жазбаны жазып, Enter басыңыз.
 	Save Grade as LUT…	Түс түзетуін LUT ретінде сақтау…
 	Identity HaldCLUT…	Бейтарап HaldCLUT…
 	Import CDL…	CDL импорттау…
@@ -7853,3 +7868,10 @@ skills.install	Removed the skill {name} from {target}.	{name} скиллі {targ
 	A player set to a lower level does not play the DVD titles	Төменгі деңгейге орнатылған ойнатқыш DVD атауларын ойнатпайды
 	Parental country	Ата-ана бақылауы елі
 	Two-letter country code of the parental table (for example US); empty: none	Кестенің екі әріптік ел коды (мысалы, US); бос: жоқ
+	Write Chapters and Tags	Тараулар мен тегтерді жазу
+	Chapters file	Тараулар файлы
+	Remove all chapters	Барлық тарауларды жою
+	Artist name	Орындаушы аты
+	Album name	Альбом атауы
+	Release date	Шығарылған күні
+	AFD:	AFD:

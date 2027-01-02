@@ -5960,6 +5960,9 @@
 	Narration	Закадровый текст
 	Fit to Clip	Подогнать под клип
 	Listen	Прослушать
+	Find similar	Найти похожие
+	Analysing sounds: {n} left…	Анализ звуков: осталось {n}…
+	Sounds similar to {name}	Звуки, похожие на {name}
 	Suggested text ({length}), fits. Check it, then Apply.	Предложенный текст ({length}) помещается. Проверьте его, затем Применить.
 	Even the shortest suggestion ({length}) is too long.	Даже самый короткий вариант ({length}) слишком длинный.
 	Narration fitted to the clip.	Закадровый текст подогнан под клип.
@@ -6281,6 +6284,13 @@
 	Import pack…	Импортировать пакет…
 	Open a recipe folder first; the pack is unpacked into it.	Сначала откройте папку рецептов: пакет будет распакован в неё.
 	{n} files unpacked into {dest}.	Файлов распаковано: {n}, папка {dest}.
+	Save to library	Сохранить в библиотеке
+	Saves the text as <id>.json in the open recipe folder, after the same checks as an import. It enters the library as a draft.	Сохраняет текст как <id>.json в открытой папке рецептов после тех же проверок, что и при импорте. В библиотеку попадает как черновик.
+	Open a recipe folder first; the recipe is saved into it.	Сначала откройте папку рецептов; рецепт сохранится в ней.
+	{file} saved to the library as a draft; it needs approval like any import.	{file} сохранён в библиотеке как черновик; как и любой импорт, он требует утверждения.
+	Nothing was saved: the file in the library stays as it was.	Ничего не сохранено: файл в библиотеке остался прежним.
+	Overwrite recipe	Перезаписать рецепт
+	A recipe file with this id is already in the library. Overwrite it with this text?	В библиотеке уже есть файл рецепта с этим id. Перезаписать его этим текстом?
 	Background Replace	Замена фона
 	Replacement Layer	Слой замены
 	ADM file:	Файл ADM:
@@ -6996,6 +7006,11 @@
 	Note on Picture	Заметка на изображении
 	Click or drag on the Program monitor	Щёлкните или проведите по программному монитору
 	Write a note for this spot…	Напишите заметку к этому месту…
+	Click or drag on the picture. Esc cancels.	Щёлкните или проведите по изображению. Esc — отмена.
+	Click inside the picture.	Щёлкните внутри изображения.
+	The monitor is not ready yet. Try again.	Монитор ещё не готов. Повторите попытку.
+	Playback stopped. Click the spot again.	Воспроизведение остановлено. Щёлкните место ещё раз.
+	Spot marked. Write the note, then press Enter.	Место отмечено. Напишите заметку и нажмите Enter.
 	Save Grade as LUT…	Сохранить цветокоррекцию как LUT…
 	Identity HaldCLUT…	Нейтральный HaldCLUT…
 	Import CDL…	Импорт CDL…
@@ -7834,3 +7849,10 @@ skills.install	Removed the skill {name} from {target}.	Скилл {name} уда�
 	A player set to a lower level does not play the DVD titles	Проигрыватель с более низким уровнем не воспроизводит заголовки DVD
 	Parental country	Страна родительского контроля
 	Two-letter country code of the parental table (for example US); empty: none	Двухбуквенный код страны таблицы (например, US); пусто: нет
+	Write Chapters and Tags	Запись глав и тегов
+	Chapters file	Файл глав
+	Remove all chapters	Удалить все главы
+	Artist name	Имя исполнителя
+	Album name	Название альбома
+	Release date	Дата выпуска
+	AFD:	AFD:
