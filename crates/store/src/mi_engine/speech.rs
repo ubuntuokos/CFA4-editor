@@ -43,9 +43,12 @@ impl WorkerRecogniser {
     }
 }
 
-/// `<data dir>/models`: `CFA4_DATA_DIR`, else `$XDG_DATA_HOME/cfa4`, else `~/.local/share/cfa4`
+/// [`cfa4_speech::models::models_dir_override`], else `<data dir>/models`: `CFA4_DATA_DIR`, else `$XDG_DATA_HOME/cfa4`, else `~/.local/share/cfa4`
 /// (the same order the editor uses).
 pub fn default_models_dir() -> Option<PathBuf> {
+    if let Some(dir) = cfa4_speech::models::models_dir_override() {
+        return Some(dir);
+    }
     let env = |k: &str| std::env::var_os(k).filter(|v| !v.is_empty()).map(PathBuf::from);
     let data = env("CFA4_DATA_DIR").or_else(|| env("XDG_DATA_HOME").map(|d| d.join("cfa4"))).or_else(|| env("HOME").map(|h| h.join(".local/share/cfa4")))?;
     Some(data.join("models"))

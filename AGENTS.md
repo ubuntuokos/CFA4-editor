@@ -134,3 +134,9 @@ Ez a szabály a CFA4 tervezési folyamatának kötelező része: **minden felhas
 - **R8.7** Elfogadási döntés: dokumentált eredmények alapján döntés az átvételről, módosításról vagy alternatív megoldásról; BLOCKER mellett nincs folytatás (R1.1, R1.2). [kézi]
   - Ez NEM jelenti, hogy a 7 lépés bármelyike kihagyható, akkor sem, ha a komponens „csak” opcionális gyorsító vagy külön folyamat: az önálló folyamat és ellenőrzés rá is vonatkozik (R5.4).
   - Ez NEM jelenti, hogy az elfogadási döntés helyettesíti a tulajdonosi jóváhagyást: a döntést a tulajdonos hagyja jóvá (R1.1, R1.7).
+
+<!-- repo-specifikus kiegészítés -->
+
+## Repó-specifikus kiegészítés (R0.7; tulajdonosi döntés, 2027-01-02)
+
+- **Tesztmodellek egy helyen (István, 2027-01-02):** az AI-modelleket (súlyfájl, ellenőrzőpont, hang, HF-gyorsítótár) a fejlesztői szálak, a tesztek és a tesztalkalmazás a tulajdonos gépén **kizárólag** a `/opt/AI-modells/CFA4` mappába töltik le, és onnan olvassák. Máshova (`~/.local/share`, `~/.cache`, `target/`, repó, `/tmp`) modell nem kerülhet. A CFA4 ezt a mappát magától használja, ha létezik és nincs `CFA4_DATA_DIR`; kézi letöltéshez és a modellt váró tesztekhez: `CFA4_MODELS_DIR`, `CFA4_PIPER_MODELS_DIR`, `CFA4_TEST_LLM_MODEL_DIR` erre vagy egy almappájára mutat, Python-eszközöknél `HF_HOME=/opt/AI-modells/CFA4/huggingface`, `TORCH_HOME=/opt/AI-modells/CFA4/torch`. Ha a mappa nem írható, megállsz és jelzed; nem választasz másik helyet. Ez NEM jelenti, hogy tesztmodell a repóba kerülhet, vagy a letöltéshez nem kell jóváhagyás (R4.7). CI-ben és más gépen a mappa hiánya nem hiba. [kézi]
