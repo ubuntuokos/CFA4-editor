@@ -108,6 +108,8 @@ pub(crate) struct KdmArgs {
     kdms: Vec<std::path::PathBuf>,
     recipient: Option<std::path::PathBuf>,
     at: Option<chrono::DateTime<chrono::Utc>>,
+    /// ISDCF-12: `DCP.PLAY.001` decodes every picture frame (the release mode), not a sample.
+    full_playout: bool,
 }
 
 fn kdm_args(cmd: &str, p: &Value) -> Result<KdmArgs> {
@@ -123,6 +125,7 @@ fn kdm_args(cmd: &str, p: &Value) -> Result<KdmArgs> {
         Some(_) => return Err(bad(cmd, "`kdm` is a path or a list of paths")),
     }
     out.recipient = str_p(p, "recipientCertificate").map(Into::into);
+    out.full_playout = bool_p(p, "fullPlayout").unwrap_or(false);
     if let Some(at) = str_p(p, "at") {
         let t = chrono::DateTime::parse_from_rfc3339(at).map_err(|_| bad(cmd, format!("`at` {at:?} is not an RFC 3339 time (2026-12-28T10:00:00Z)")))?;
         out.at = Some(t.with_timezone(&chrono::Utc));
@@ -154,6 +157,7 @@ fn start_with(s: &mut Session, cmd: &str, root: String, profile: Profile, kdm: K
     let (prog, res, out) = (job.progress.clone(), job.result.clone(), outcome.clone());
     let mut request = ValidationRequest::new(root.clone(), profile);
     (request.kdms, request.recipient_certificate, request.at) = (kdm.kdms, kdm.recipient, kdm.at);
+    request.full_playout = kdm.full_playout;
     let run = move || {
         let t0 = web_time::Instant::now();
         let control = ValidationControl::new();
@@ -328,7 +332,7 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
         spec(
             "dcp.validate",
             "Validate DCP Package",
-            r#"{"root":str,"profile":str?,"kdm":str|[str]?,"recipientCertificate":str?,"at":str?,"wait":bool=false}"#,
+            r#"{"root":str,"profile":str?,"kdm":str|[str]?,"recipientCertificate":str?,"at":str?,"fullPlayout":bool=false,"wait":bool=false}"#,
             validate,
         ),
         spec("dcp.validate.profiles", "List DCP Validation Profiles", "{}", profiles),
