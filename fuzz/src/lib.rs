@@ -1069,6 +1069,29 @@ pub fn thp(data: &[u8]) {
     }
 }
 
+pub fn hvqm4(data: &[u8]) {
+    let Ok(index) = cfa4_hvqm4::video_packets(data) else { return };
+    let Ok(header) = cfa4_hvqm4::Header::parse(data) else { return };
+    let info = header.video();
+    if u32::from(info.width()) * u32::from(info.height()) > 1 << 20 {
+        return;
+    }
+    if let Ok(mut d) = cfa4_hvqm4::VideoPacketDecoder::new(info) {
+        for p in index.iter().take(8) {
+            if d.decode(p.kind, p.display_index, p.of(data)).is_err() {
+                break;
+            }
+        }
+    }
+    if let Ok(mut a) = cfa4_hvqm4::SliceAudioDecoder::with_buffer(data, 1, vec![0i16; 1 << 16]) {
+        for _ in 0..64 {
+            if !matches!(a.next_block(), Ok(Some(_))) {
+                break;
+            }
+        }
+    }
+}
+
 pub fn mobiclip(data: &[u8]) {
     let _ = cfa4_mobiclip::probe(data);
     let Ok(m) = cfa4_mobiclip::parse(data) else { return };
@@ -1564,6 +1587,7 @@ pub const TARGETS: &[(&str, &str, Target)] = &[
     ("roq", "cfa4-roq", roq),
     ("mve", "cfa4-mve", mve),
     ("thp", "cfa4-thp", thp),
+    ("hvqm4", "cfa4-hvqm4", hvqm4),
     ("mobiclip", "cfa4-mobiclip", mobiclip),
     ("nstream", "cfa4-nstream", nstream),
     ("amv", "cfa4-amv", amv),
