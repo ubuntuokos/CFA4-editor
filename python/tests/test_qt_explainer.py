@@ -9,6 +9,7 @@ import pytest
 pytest.importorskip("PySide6.QtWidgets")
 
 from cfa4_qt.panels.explainer import ExplainerDialog, scene_lines
+from PySide6.QtCore import QEvent
 from PySide6.QtWidgets import QApplication, QWidget
 
 SCENE = {"id": "a", "start": 0, "duration": 254_016_000_000, "warnings": ["w"]}
@@ -80,3 +81,33 @@ def test_cancel_stops_a_running_build() -> None:
     assert not dialog.cancel_button.isEnabled()
     parent.deleteLater()
     app.processEvents()
+
+
+class Slow(Engine):
+    """Keeps every reply until the test delivers it."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.pending: list[Any] = []
+
+    def execute(self, command: str, params: dict[str, Any], on_reply: Any = None, on_error: Any = None) -> None:
+        self.calls.append((command, bool(params.get("dryRun"))))
+        self.pending.append(on_reply)
+
+
+def test_closing_during_a_preview_cancels_it_and_drops_the_late_reply() -> None:
+    app = QApplication.instance() or QApplication([])
+    parent, engine = QWidget(), Slow()
+    dialog = ExplainerDialog(parent, engine, lambda _m: None)  # type: ignore[arg-type]
+    dialog.path.setText("list.json")
+    dialog.preview()
+    assert dialog.cancel_button.isEnabled()
+    dialog.path.editingFinished.emit()  # the same path again: no second preview
+    assert engine.calls == [("explainer.build", True)]
+    dialog.reject()
+    assert engine.calls[-1] == ("explainer.cancel", False)
+    engine.pending[0]({"scenes": [SCENE]}, None)
+    assert dialog.scenes.count() == 0 and not dialog.build_button.isEnabled()
+    parent.deleteLater()
+    app.sendPostedEvents(None, QEvent.Type.DeferredDelete)
+    engine.pending[0]({"scenes": [SCENE]}, None)  # the window is gone: nothing to touch
