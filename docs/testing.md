@@ -13,6 +13,14 @@ cargo xtask sce-release-gate                   # CFA4-SCE-001 chapter 23: the 15
 CFA4_REQUIRE_ORACLES=1 cargo test --workspace   # CI: missing ffmpeg fails instead of skipping
 ```
 
+## 0. AI models in tests
+
+Tests, test applications and helper scripts that need an AI model (speech, voices, face, VAD) download it to
+`/opt/AI-modells/CFA4` on the owner's machine and nowhere else (owner decision, 2027-01-02). The path is named in one
+place, `cfa4_engine::transcript::models_dir()` (`CFA4_MODELS_DIR` overrides it, e.g. a temporary folder in a
+test). Never use a Hugging Face or torch cache, `<data dir>/models` or any other folder; `crates/engine/tests/models_dir.rs`
+fails when code does.
+
 ## 1. Kinds of tests
 
 | Kind | Where | Examples |
