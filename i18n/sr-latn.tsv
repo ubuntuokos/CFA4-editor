@@ -7751,3 +7751,9 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} uklonjen iz 
 	Read only: running workflows cannot be changed from here yet.	Samo za čitanje: pokrenuti tokovi rada odavde se još ne mogu menjati.
 	Blur Background…	Zamuti pozadinu…
 	Replace Background…	Zameni pozadinu…
+	Write Chapters and Tags	Upiši poglavlja i oznake
+	Chapters file	Datoteka poglavlja
+	Remove all chapters	Ukloni sva poglavlja
+	Artist name	Ime izvođača
+	Album name	Naziv albuma
+	Release date	Datum izdavanja

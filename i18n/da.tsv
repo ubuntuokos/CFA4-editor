@@ -7751,3 +7751,9 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} fjernet fra 
 	Read only: running workflows cannot be changed from here yet.	Skrivebeskyttet: kørende arbejdsgange kan endnu ikke ændres herfra.
 	Blur Background…	Slør baggrund…
 	Replace Background…	Udskift baggrund…
+	Write Chapters and Tags	Skriv kapitler og tags
+	Chapters file	Kapitelfil
+	Remove all chapters	Fjern alle kapitler
+	Artist name	Kunstnernavn
+	Album name	Albumnavn
+	Release date	Udgivelsesdato

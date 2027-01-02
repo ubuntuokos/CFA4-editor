@@ -7757,3 +7757,9 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} dihapus dari
 	Read only: running workflows cannot be changed from here yet.	Hanya baca: alur kerja yang berjalan belum dapat diubah dari sini.
 	Blur Background…	Buramkan latar belakang…
 	Replace Background…	Ganti latar belakang…
+	Write Chapters and Tags	Tulis bab dan tag
+	Chapters file	File bab
+	Remove all chapters	Hapus semua bab
+	Artist name	Nama artis
+	Album name	Nama album
+	Release date	Tanggal rilis

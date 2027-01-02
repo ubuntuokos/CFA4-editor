@@ -7749,3 +7749,9 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} odstraněn z
 	Read only: running workflows cannot be changed from here yet.	Jen ke čtení: běžící pracovní postupy zatím odsud nelze měnit.
 	Blur Background…	Rozostřit pozadí…
 	Replace Background…	Vyměnit pozadí…
+	Write Chapters and Tags	Zapsat kapitoly a štítky
+	Chapters file	Soubor s kapitolami
+	Remove all chapters	Odstranit všechny kapitoly
+	Artist name	Jméno interpreta
+	Album name	Název alba
+	Release date	Datum vydání

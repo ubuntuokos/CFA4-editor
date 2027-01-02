@@ -7749,3 +7749,9 @@ skills.install	Removed the skill {name} from {target}.	Đã gỡ skill {name} kh
 	Read only: running workflows cannot be changed from here yet.	Chỉ đọc: chưa thể thay đổi từ đây các quy trình đang chạy.
 	Blur Background…	Làm mờ nền…
 	Replace Background…	Thay nền…
+	Write Chapters and Tags	Ghi chương và thẻ
+	Chapters file	Tệp chương
+	Remove all chapters	Xóa tất cả chương
+	Artist name	Tên nghệ sĩ
+	Album name	Tên album
+	Release date	Ngày phát hành

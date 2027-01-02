@@ -7749,3 +7749,9 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} verwijderd u
 	Read only: running workflows cannot be changed from here yet.	Alleen-lezen: lopende werkstromen kunnen hier nog niet worden gewijzigd.
 	Blur Background…	Achtergrond vervagen…
 	Replace Background…	Achtergrond vervangen…
+	Write Chapters and Tags	Hoofdstukken en tags schrijven
+	Chapters file	Hoofdstukkenbestand
+	Remove all chapters	Alle hoofdstukken verwijderen
+	Artist name	Naam van de artiest
+	Album name	Naam van het album
+	Release date	Releasedatum

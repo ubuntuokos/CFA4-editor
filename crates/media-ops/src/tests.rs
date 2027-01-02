@@ -59,10 +59,10 @@ fn rejected(r: Result<plan::Plan, Reject>) -> Reject {
 }
 
 #[test]
-fn catalog_is_the_nine_operations_without_proxy_or_render() {
+fn catalog_is_the_allowed_operations_without_proxy_or_render() {
     let names: Vec<&str> = OPERATIONS.iter().map(|o| o.name).collect();
-    assert_eq!(names, ["probe", "check", "scenes", "cropdetect", "look", "loudness", "cut", "silence", "export"]);
-    for banned in ["proxy", "render", "batch", "caption", "verify"] {
+    assert_eq!(names, ["probe", "check", "scenes", "cropdetect", "look", "loudness", "cut", "silence", "export", "metadata"]);
+    for banned in ["proxy", "render", "batch", "caption", "verify", "join", "audio"] {
         assert!(catalog::find(banned).is_none());
     }
     for o in OPERATIONS {
@@ -534,5 +534,116 @@ mod outcomes {
         assert_eq!(classify(Exit::TimedOut, b"", false).kind, Some(Kind::Timeout));
         assert_eq!(classify(Exit::Cancelled, b"", false).kind, Some(Kind::Cancelled));
         assert_eq!(classify(Exit::Signal, b"", false).kind, Some(Kind::Cancelled));
+    }
+}
+
+/// F5, the first P1 operation (plan chapter "F5"): `metadata`. Fixed paths and a fake skill directory only;
+/// the run against the real skill is `apps/cfa4-cli/tests/media_ops_f5.rs`.
+mod metadata {
+    use super::*;
+
+    fn with(work: &Dir, media: &Dir, params: serde_json::Value) -> serde_json::Value {
+        let mut r = base(work, media, "metadata");
+        r["output"] = json!(work.s("out.mkv"));
+        r["params"] = params;
+        r
+    }
+
+    fn plan_of(r: serde_json::Value) -> Result<plan::Plan, Reject> {
+        plan::build(&request(r), &rt(), "t1")
+    }
+
+    #[test]
+    fn a_chapters_plan_copies_nothing_but_names_the_file_and_the_tags() {
+        let (work, media) = setup("meta1");
+        let chapters = media.file("chapters.txt");
+        let p = plan_of(with(&work, &media, json!({"chapters": chapters, "title": "Episode 12 – Å", "artist": ""}))).unwrap();
+        assert!(p.args.iter().any(|a| a.ends_with("scripts/metadata.py")));
+        assert!(p.args.contains(&format!("--chapters={}", chapters.display())));
+        assert!(p.args.contains(&"--title=Episode 12 – Å".to_string()), "Unicode stays as it is");
+        assert!(p.args.contains(&"--artist=".to_string()), "an empty value clears the tag");
+        for banned in ["--auto-chapters", "--chapters-out", "--description-out", "--overwrite"] {
+            assert!(!p.args.iter().any(|a| a.starts_with(banned)), "{banned}");
+        }
+        assert_eq!(p.commits.len(), 1, "one output, committed by hard link");
+        assert_eq!(p.inputs.len(), 2, "the chapters file is hashed like an input (AC-03)");
+        assert_eq!(p.inputs[1], chapters);
+        let positional: Vec<&String> = p.args.iter().filter(|a| !a.starts_with('-') && a.starts_with('/') && !a.ends_with(".py")).collect();
+        assert_eq!(positional.len(), 1, "only the media input is positional: {:?}", p.args);
+    }
+
+    #[test]
+    fn auto_chapters_and_their_side_files_are_not_on_the_list() {
+        let (work, media) = setup("meta2");
+        for key in ["autoChapters", "chaptersOut", "descriptionOut", "minChapter", "from", "overwrite", "output"] {
+            let r = rejected(plan_of(with(&work, &media, json!({"title": "t", key: true}))));
+            assert!(matches!(r, Reject::UnknownParam { .. }), "{key}: {r:?}");
+        }
+    }
+
+    #[test]
+    fn a_call_must_write_something_and_the_two_chapter_options_exclude_each_other() {
+        let (work, media) = setup("meta3");
+        let chapters = media.file("chapters.txt");
+        assert!(matches!(rejected(plan_of(with(&work, &media, json!({})))), Reject::BadParam { .. }));
+        assert!(matches!(rejected(plan_of(with(&work, &media, json!({"clearChapters": false})))), Reject::BadParam { .. }));
+        assert!(matches!(rejected(plan_of(with(&work, &media, json!({"chapters": chapters, "clearChapters": true})))), Reject::BadParam { .. }));
+        assert!(plan_of(with(&work, &media, json!({"clearChapters": true}))).is_ok());
+    }
+
+    #[test]
+    fn tag_text_is_bounded_and_has_no_control_characters() {
+        let (work, media) = setup("meta4");
+        for bad in [json!("a\nb"), json!("a\u{1b}[31m"), json!("a\u{0}b"), json!("x".repeat(257)), json!(5), json!(true), json!(null)] {
+            let r = rejected(plan_of(with(&work, &media, json!({"comment": bad.clone()}))));
+            assert!(matches!(r, Reject::BadParam { .. }), "{bad}: {r:?}");
+        }
+        // a leading `-` is only a value: the `--flag=value` form cannot be read as an option
+        let p = plan_of(with(&work, &media, json!({"title": "--chapters=/etc/passwd"}))).unwrap();
+        assert!(p.args.contains(&"--title=--chapters=/etc/passwd".to_string()));
+        assert!(plan_of(with(&work, &media, json!({"title": "x".repeat(256)}))).is_ok());
+    }
+
+    #[test]
+    fn the_chapters_file_follows_the_input_path_rules() {
+        let (work, media) = setup("meta5");
+        let outside = Dir::new("meta5-o");
+        let elsewhere = outside.file("chapters.txt");
+        let dash = media.file("-c.txt");
+        let dir = media.0.join("sub");
+        std::fs::create_dir(&dir).unwrap();
+        std::os::unix::fs::symlink(media.0.join("clip.mov"), media.0.join("link.txt")).unwrap();
+        for bad in [
+            json!(elsewhere),
+            json!(dash),
+            json!(dir),
+            json!(media.s("link.txt")),
+            json!(media.s("missing.txt")),
+            json!("chapters.txt"),
+            json!("https://example.com/c.txt"),
+            json!(format!("{}/../{}", media.0.display(), "x")),
+            json!(7),
+        ] {
+            let r = rejected(plan_of(with(&work, &media, json!({"chapters": bad.clone()}))));
+            assert!(matches!(r, Reject::Path { .. } | Reject::BadParam { .. }), "{bad}: {r:?}");
+        }
+    }
+
+    #[test]
+    fn the_output_must_be_a_container_with_chapters() {
+        let (work, media) = setup("meta6");
+        for name in ["out.wav", "out.mp3", "out.flac", "out.gif", "out", "out.mov.exe"] {
+            let mut r = with(&work, &media, json!({"title": "t"}));
+            r["output"] = json!(work.s(name));
+            assert!(matches!(rejected(plan_of(r)), Reject::Path { .. }), "{name}");
+        }
+        for name in ["o.mp4", "o.m4v", "o.m4a", "o.mov", "o.mkv", "o.mka", "o.webm", "O.MP4"] {
+            let mut r = with(&work, &media, json!({"title": "t"}));
+            r["output"] = json!(work.s(name));
+            assert!(plan_of(r).is_ok(), "{name}");
+        }
+        let mut r = with(&work, &media, json!({"title": "t"}));
+        r.as_object_mut().unwrap().remove("output");
+        assert!(matches!(rejected(plan_of(r)), Reject::Limit(_)), "output is required");
     }
 }

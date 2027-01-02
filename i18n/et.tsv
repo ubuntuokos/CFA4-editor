@@ -7751,3 +7751,9 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} eemaldati as
 	Read only: running workflows cannot be changed from here yet.	Ainult lugemiseks: käimasolevaid töövooge ei saa siit veel muuta.
 	Blur Background…	Hägusta taust…
 	Replace Background…	Asenda taust…
+	Write Chapters and Tags	Kirjuta peatükid ja sildid
+	Chapters file	Peatükkide fail
+	Remove all chapters	Eemalda kõik peatükid
+	Artist name	Esitaja nimi
+	Album name	Albumi nimi
+	Release date	Väljaandmise kuupäev

@@ -7751,3 +7751,9 @@ skills.install	Removed the skill {name} from {target}.	Το skill {name} αφα�
 	Read only: running workflows cannot be changed from here yet.	Μόνο για ανάγνωση: οι ροές εργασίας που εκτελούνται δεν μπορούν ακόμη να αλλάξουν από εδώ.
 	Blur Background…	Θάμπωμα φόντου…
 	Replace Background…	Αντικατάσταση φόντου…
+	Write Chapters and Tags	Εγγραφή κεφαλαίων και ετικετών
+	Chapters file	Αρχείο κεφαλαίων
+	Remove all chapters	Αφαίρεση όλων των κεφαλαίων
+	Artist name	Όνομα καλλιτέχνη
+	Album name	Όνομα άλμπουμ
+	Release date	Ημερομηνία κυκλοφορίας

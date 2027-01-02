@@ -7777,3 +7777,9 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} eliminado de
 	Read only: running workflows cannot be changed from here yet.	Solo lectura: los flujos de trabajo en curso aún no se pueden modificar desde aquí.
 	Blur Background…	Desenfocar fondo…
 	Replace Background…	Reemplazar fondo…
+	Write Chapters and Tags	Escribir capítulos y etiquetas
+	Chapters file	Archivo de capítulos
+	Remove all chapters	Quitar todos los capítulos
+	Artist name	Nombre del artista
+	Album name	Nombre del álbum
+	Release date	Fecha de lanzamiento

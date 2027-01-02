@@ -7732,3 +7732,9 @@ skills.install	Removed the skill {name} from {target}.	Скилл {name} уда�
 	Read only: running workflows cannot be changed from here yet.	Только чтение: выполняющиеся рабочие процессы пока нельзя изменять отсюда.
 	Blur Background…	Размыть фон…
 	Replace Background…	Заменить фон…
+	Write Chapters and Tags	Запись глав и тегов
+	Chapters file	Файл глав
+	Remove all chapters	Удалить все главы
+	Artist name	Имя исполнителя
+	Album name	Название альбома
+	Release date	Дата выпуска
