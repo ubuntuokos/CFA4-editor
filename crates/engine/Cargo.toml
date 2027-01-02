@@ -28,6 +28,8 @@ vvc-external = ["cfa4-codecs/vvc-external"]
 
 [dependencies]
 cfa4-time = { workspace = true }
+# AR-3: the media fallbacks come from the Adapter Registry (CFA4-ADAPTER-REGISTRY-001 §5.1)
+cfa4-adapters = { workspace = true }
 cfa4-tlx = { workspace = true }
 cfa4-texture-model = { workspace = true }
 cfa4-texture-backend = { workspace = true }

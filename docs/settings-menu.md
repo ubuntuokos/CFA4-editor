@@ -33,6 +33,9 @@ Next step (approved 2026-11-27): [plans/CFA4-SETTINGS-HW-002.md](https://github.
     engine, then FFmpeg and GStreamer, [ADR 0005](adr/ADR-0005-media-backends.md)), each with
     whether it is compiled in, available and switched on, its version, licence and problem, and
     the patent-restricted codecs of the Ubuntu model ([licensing.md](licensing.md) §7).
+    Each entry also carries what the Adapter Registry says (`adapterId`, `adapterState`,
+    `adapterReason`, `licenseStatus`, CFA4-ADAPTER-REGISTRY-001 §5.1); a fallback takes a file only
+    while its adapter is `Enabled`.
 - OK saves only the changed keys; Reset Page… resets one category after a confirmation and keeps
   unsaved edits of the other pages. Settings the engine stores but does not act on yet are shown
   greyed out with "no effect yet".

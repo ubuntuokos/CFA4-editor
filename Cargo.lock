@@ -2043,6 +2043,7 @@ version = "0.10.0"
 dependencies = [
  "async-trait",
  "base64 0.23.1",
+ "cfa4-adapters",
  "cfa4-ai-jobs",
  "cfa4-ai-workers",
  "cfa4-approval",
