@@ -675,3 +675,66 @@ time_entry = Table(
     Column("retired_at", TIMESTAMP(timezone=True)),
     *_common(),
 )
+
+calendar_event = Table(
+    "calendar_event",
+    metadata,
+    Column("id", Uuid, primary_key=True),
+    Column("production_id", Uuid, nullable=False),
+    Column("title", Text, nullable=False),
+    Column("description", Text),
+    Column("location_text", Text),
+    Column("tz", Text, nullable=False),
+    Column("all_day", Boolean, nullable=False),
+    Column("start_local", TIMESTAMP(timezone=False), nullable=False),
+    Column("end_local", TIMESTAMP(timezone=False), nullable=False),
+    Column("busy", Boolean, nullable=False),
+    Column("rrule", Text),
+    Column("series_split_from_id", Uuid),
+    Column("external_uid", Text),
+    Column("first_start_utc", TIMESTAMP(timezone=True), nullable=False),
+    Column("last_end_utc", TIMESTAMP(timezone=True)),
+    Column("retired_at", TIMESTAMP(timezone=True)),
+    *_common(),
+)
+
+calendar_event_override = Table(
+    "calendar_event_override",
+    metadata,
+    Column("event_id", Uuid, primary_key=True),
+    Column("occurrence_local", TIMESTAMP(timezone=False), primary_key=True),
+    Column("kind", Text, nullable=False),
+    Column("title", Text),
+    Column("location_text", Text),
+    Column("start_local", TIMESTAMP(timezone=False)),
+    Column("end_local", TIMESTAMP(timezone=False)),
+)
+
+calendar_event_participant = Table(
+    "calendar_event_participant",
+    metadata,
+    Column("event_id", Uuid, primary_key=True),
+    Column("person_id", Uuid, primary_key=True),
+)
+
+calendar_event_link = Table(
+    "calendar_event_link",
+    metadata,
+    Column("event_id", Uuid, primary_key=True),
+    Column("production_id", Uuid, nullable=False),
+    Column("subject_kind", Text, primary_key=True),
+    Column("subject_id", Uuid, primary_key=True),
+)
+
+shooting_day = Table(
+    "shooting_day",
+    metadata,
+    Column("id", Uuid, primary_key=True),
+    Column("production_id", Uuid, nullable=False),
+    Column("shoot_date", Date, nullable=False),
+    Column("unit", Text, nullable=False),
+    Column("label", Text),
+    Column("note", Text),
+    Column("retired_at", TIMESTAMP(timezone=True)),
+    *_common(),
+)
