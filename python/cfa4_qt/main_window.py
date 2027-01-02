@@ -288,6 +288,18 @@ WORKSPACE_LAYOUTS: dict[str, dict[str, Any]] = {
         "left": [(["Project"], 0), (["Source"], 0)],
         "right": [],
     },
+    # DS8b: CFA4's own layouts. Viewer Focus: the Program monitor gets the room, the bins left, the controls right.
+    # Bin and Monitors: the project bin and the Source monitor side by side left of the Program monitor.
+    "Viewer Focus": {
+        "left": [(["Project", "Media Browser", "Effects"], 0)],
+        "right": [(["Effect Controls", "Properties"], 0)],
+        "rightWidth": 300,
+    },
+    "Bin and Monitors": {
+        "left": [(["Project", "Media Browser", "Libraries", "Effects"], 0), (["Source"], 0)],
+        "leftSplit": Qt.Orientation.Horizontal,
+        "right": [],
+    },
     "All Panels": {
         "left": [(["Source", "Effect Controls", "Audio Clip Mixer", "Metadata", "Lumetri Scopes", "Text"], 0), (PROJECT_GROUP, 0)],
         "right": [(["Lumetri Color", "Essential Graphics", "Essential Sound", "Text to Speech", "Properties", "Audio Track Mixer"], 0)],

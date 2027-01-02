@@ -51,6 +51,8 @@
 	Align to Video Frame	Lygiuoti pagal vaizdo kadrą
 	Align to Video Frame as Group	Lygiuoti pagal vaizdo kadrą kaip grupę
 	All Panels	Visi skydeliai
+	Viewer Focus	Dėmesys peržiūrai
+	Bin and Monitors	Aplankas ir monitoriai
 	All files	Visi failai
 	Amplitude and Compression	Amplitudė ir glaudinimas
 	An engine without `serve` was built from a branch without the Qt GUI: switch to the Qt GUI branch and build again, or pass --engine PATH.	Variklis be `serve` buvo sukompiliuotas iš šakos be Qt sąsajos: perjunkite į Qt sąsajos šaką ir kompiliuokite iš naujo arba nurodykite --engine PATH.

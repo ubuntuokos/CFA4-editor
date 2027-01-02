@@ -49,6 +49,8 @@
 	Align to Video Frame	Στοίχιση ως προς το καρέ βίντεο
 	Align to Video Frame as Group	Στοίχιση ως προς το καρέ βίντεο ως ομάδα
 	All Panels	Όλα τα πάνελ
+	Viewer Focus	Εστίαση στην προβολή
+	Bin and Monitors	Φάκελος και οθόνες
 	All files	Όλα τα αρχεία
 	Amplitude and Compression	Πλάτος και συμπίεση
 	An engine without `serve` was built from a branch without the Qt GUI: switch to the Qt GUI branch and build again, or pass --engine PATH.	Μια μηχανή χωρίς `serve` δημιουργήθηκε από κλάδο χωρίς το Qt GUI: μεταβείτε στον κλάδο του Qt GUI και κάντε ξανά build, ή δώστε --engine PATH.

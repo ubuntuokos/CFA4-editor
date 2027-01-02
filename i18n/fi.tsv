@@ -49,6 +49,8 @@
 	Align to Video Frame	Tasaa videokehykseen
 	Align to Video Frame as Group	Tasaa videokehykseen ryhmänä
 	All Panels	Kaikki paneelit
+	Viewer Focus	Esikatselu keskiössä
+	Bin and Monitors	Kansio ja näytöt
 	All files	Kaikki tiedostot
 	Amplitude and Compression	Amplitudi ja kompressio
 	An engine without `serve` was built from a branch without the Qt GUI: switch to the Qt GUI branch and build again, or pass --engine PATH.	Moottori ilman `serve`-komentoa on käännetty haarasta, jossa ei ole Qt-käyttöliittymää: vaihda Qt-käyttöliittymän haaraan ja käännä uudelleen tai anna --engine PATH.

@@ -54,6 +54,8 @@
 	Align to Video Frame	వీడియో ఫ్రేమ్‌కు సమలేఖనం చేయి
 	Align to Video Frame as Group	గ్రూప్‌గా వీడియో ఫ్రేమ్‌కు సమలేఖనం చేయి
 	All Panels	అన్ని ప్యానెల్‌లు
+	Viewer Focus	వీక్షణపై దృష్టి
+	Bin and Monitors	బిన్ మరియు మానిటర్లు
 	All files	అన్ని ఫైల్‌లు
 	Amplitude and Compression	యాంప్లిట్యూడ్ మరియు కంప్రెషన్
 	An engine without `serve` was built from a branch without the Qt GUI: switch to the Qt GUI branch and build again, or pass --engine PATH.	`serve` లేని ఇంజిన్ Qt GUI లేని బ్రాంచ్ నుండి బిల్డ్ చేయబడింది: Qt GUI బ్రాంచ్‌కు మారి మళ్లీ బిల్డ్ చేయండి, లేదా --engine PATH ఇవ్వండి.

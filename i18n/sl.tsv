@@ -51,6 +51,8 @@
 	Align to Video Frame	Poravnaj s sličico videa
 	Align to Video Frame as Group	Poravnaj s sličico videa kot skupino
 	All Panels	Vse plošče
+	Viewer Focus	Poudarek na predogledu
+	Bin and Monitors	Mapa in monitorji
 	All files	Vse datoteke
 	Amplitude and Compression	Amplituda in stiskanje
 	An engine without `serve` was built from a branch without the Qt GUI: switch to the Qt GUI branch and build again, or pass --engine PATH.	Pogon brez ukaza `serve` je bil zgrajen iz veje brez Qt GUI: preklopite na vejo s Qt GUI in ga zgradite znova ali podajte --engine POT.

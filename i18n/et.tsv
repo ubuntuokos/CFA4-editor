@@ -49,6 +49,8 @@
 	Align to Video Frame	Joonda videokaadriga
 	Align to Video Frame as Group	Joonda videokaadriga rühmana
 	All Panels	Kõik paneelid
+	Viewer Focus	Fookus eelvaatel
+	Bin and Monitors	Kaust ja monitorid
 	Amplitude and Compression	Amplituud ja tihendus
 	An engine without `serve` was built from a branch without the Qt GUI: switch to the Qt GUI branch and build again, or pass --engine PATH.	Ilma `serve`-ita mootor ehitati harust, milles pole Qt GUI-d: lülitu Qt GUI harule ja ehita uuesti või anna --engine PATH.
 	Anchor Point	Ankurpunkt

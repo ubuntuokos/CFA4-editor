@@ -49,6 +49,8 @@
 	Align to Video Frame	Justera mot videobildrutan
 	Align to Video Frame as Group	Justera mot videobildrutan som grupp
 	All Panels	Alla paneler
+	Viewer Focus	Fokus på förhandsvisning
+	Bin and Monitors	Mapp och bildskärmar
 	Amplitude and Compression	Amplitud och komprimering
 	An engine without `serve` was built from a branch without the Qt GUI: switch to the Qt GUI branch and build again, or pass --engine PATH.	En motor utan `serve` byggdes från en gren utan Qt-gränssnittet: byt till Qt GUI-grenen och bygg igen, eller ange --engine SÖKVÄG.
 	Anchor Point	Ankarpunkt

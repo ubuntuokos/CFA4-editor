@@ -49,6 +49,8 @@
 	Align to Video Frame	Juster til videobillede
 	Align to Video Frame as Group	Juster til videobillede som gruppe
 	All Panels	Alle paneler
+	Viewer Focus	Fokus på visning
+	Bin and Monitors	Mappe og skærme
 	All files	Alle filer
 	Amplitude and Compression	Amplitude og kompression
 	An engine without `serve` was built from a branch without the Qt GUI: switch to the Qt GUI branch and build again, or pass --engine PATH.	En motor uden `serve` blev bygget fra en gren uden Qt-brugerfladen: skift til Qt-brugerfladens gren og byg igen, eller angiv --engine PATH.

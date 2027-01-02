@@ -49,6 +49,8 @@
 	Align to Video Frame	Подравняване спрямо видеокадъра
 	Align to Video Frame as Group	Подравняване спрямо видеокадъра като група
 	All Panels	Всички панели
+	Viewer Focus	Фокус върху монитора
+	Bin and Monitors	Папка и монитори
 	Amplitude and Compression	Амплитуда и компресия
 	An engine without `serve` was built from a branch without the Qt GUI: switch to the Qt GUI branch and build again, or pass --engine PATH.	Двигател без `serve` е компилиран от клон без Qt GUI: превключете към клона с Qt GUI и компилирайте отново или подайте --engine ПЪТ.
 	Anchor Point	Котвена точка

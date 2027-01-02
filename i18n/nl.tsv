@@ -47,6 +47,8 @@
 	Align to Video Frame	Uitlijnen op videoframe
 	Align to Video Frame as Group	Als groep uitlijnen op videoframe
 	All Panels	Alle panelen
+	Viewer Focus	Focus op voorbeeld
+	Bin and Monitors	Bak en monitoren
 	All files	Alle bestanden
 	Amplitude and Compression	Amplitude en compressie
 	An engine without `serve` was built from a branch without the Qt GUI: switch to the Qt GUI branch and build again, or pass --engine PATH.	Een engine zonder `serve` is gebouwd vanuit een branch zonder de Qt-GUI: schakel over naar de Qt-GUI-branch en bouw opnieuw, of geef --engine PATH op.
