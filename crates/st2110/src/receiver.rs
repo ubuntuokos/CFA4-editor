@@ -18,6 +18,7 @@ use std::collections::BTreeMap;
 use crate::Error;
 use crate::format::VideoFormat;
 use crate::pack::{Depacketizer, Image};
+use crate::rtcp::{ClockEstimate, ClockEstimator, SenderReport, parse_sender_reports};
 use crate::rtp::{RtpPacket, extended_sequence};
 
 /// Most packets held for a gap; beyond it the gap is given up at once.
@@ -65,6 +66,10 @@ pub struct ReceiverStats {
     /// Images handed out, and how many of them were complete.
     pub images: u64,
     pub complete_images: u64,
+    /// RTCP Sender Reports used for the clock estimate (V-07).
+    pub rtcp_reports: u64,
+    /// RTCP datagrams that were malformed, and Sender Reports of another SSRC than the stream's.
+    pub rtcp_ignored: u64,
 }
 
 struct Held {
@@ -80,6 +85,8 @@ pub struct Receiver {
     next: Option<u32>,
     held: BTreeMap<u32, Held>,
     stats: ReceiverStats,
+    ssrc: Option<u32>,
+    clock: ClockEstimator,
 }
 
 impl Receiver {
@@ -92,6 +99,8 @@ impl Receiver {
             next: None,
             held: BTreeMap::new(),
             stats: ReceiverStats::default(),
+            ssrc: None,
+            clock: ClockEstimator::new(crate::clock::VIDEO_CLOCK),
         })
     }
 
@@ -132,6 +141,37 @@ impl Receiver {
         self.depacketizer.flush();
     }
 
+    /// One RTCP datagram (from either leg): its Sender Reports of the stream's SSRC feed the media-clock
+    /// estimate of a `mediaclk:sender` stream (V-07). Never fails: what is wrong with it is counted.
+    /// Until the first RTP packet has named the SSRC, every report is taken.
+    pub fn push_rtcp(&mut self, datagram: &[u8]) {
+        let Ok(reports) = parse_sender_reports(datagram) else {
+            self.stats.rtcp_ignored += 1;
+            return;
+        };
+        for sr in reports {
+            self.add_report(&sr);
+        }
+    }
+
+    fn add_report(&mut self, sr: &SenderReport) {
+        if self.ssrc.is_some_and(|s| s != sr.ssrc) {
+            self.stats.rtcp_ignored += 1;
+        } else if self.clock.add(sr) {
+            self.stats.rtcp_reports += 1;
+        }
+    }
+
+    /// The estimate of the sender's media clock against its wall clock, once a report has come.
+    pub fn clock_estimate(&self) -> Option<ClockEstimate> {
+        self.clock.estimate()
+    }
+
+    /// The sender's wall-clock time (nanoseconds since 1900) of an RTP timestamp, by the estimate.
+    pub fn sender_time_ns(&self, rtp_timestamp: u32) -> Option<u128> {
+        self.clock.ntp_nanos_at(rtp_timestamp)
+    }
+
     /// One datagram that arrived on `leg` at `now_us`. Never fails: what is wrong with it is counted.
     pub fn push(&mut self, leg: Leg, now_us: u64, datagram: &[u8]) {
         let seq = match RtpPacket::parse(datagram) {
@@ -142,6 +182,9 @@ impl Receiver {
             }
         };
         self.stats.received[leg.index()] += 1;
+        if self.ssrc.is_none() {
+            self.ssrc = RtpPacket::parse(datagram).ok().map(|p| p.header.ssrc);
+        }
         let Some(next) = self.next else {
             self.next = Some(seq);
             self.deliver(leg, seq, datagram);
@@ -384,5 +427,33 @@ mod tests {
             r.push(Leg::Primary, 0, &d);
             assert!(r.held() <= MAX_HELD_PACKETS);
         }
+    }
+
+    #[test]
+    fn sender_reports_of_the_streams_ssrc_feed_the_clock_estimate() {
+        use crate::rtcp::{SenderReport, write_sender_report};
+        let sr = |ssrc, secs: u64| {
+            write_sender_report(&SenderReport {
+                ssrc,
+                ntp: (3_900_000_000 + secs) << 32,
+                rtp_timestamp: (secs * 90_000) as u32,
+                packet_count: 0,
+                octet_count: 0,
+            })
+        };
+        let (frames, _) = frames(1, 0);
+        let mut rx = Receiver::new(format(), 2_000).unwrap();
+        assert!(rx.clock_estimate().is_none());
+        rx.push_rtcp(&sr(0x1234, 0)); // before the first RTP packet every SSRC is taken
+        rx.push(Leg::Primary, 0, &frames[0][0]);
+        rx.push_rtcp(&sr(0x1234, 2));
+        rx.push_rtcp(&sr(0x1234, 2)); // the copy from the other leg
+        rx.push_rtcp(&sr(0x9999, 3)); // another stream
+        rx.push_rtcp(&[1, 2, 3]);
+        let s = rx.stats();
+        assert_eq!((s.rtcp_reports, s.rtcp_ignored), (2, 2));
+        let est = rx.clock_estimate().unwrap();
+        assert!(est.settled && est.drift_ppb == 0, "{est:?}");
+        assert_eq!(rx.sender_time_ns(90_000 * 2), Some(3_900_000_002u128 * 1_000_000_000));
     }
 }

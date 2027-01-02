@@ -92,6 +92,13 @@ if let Some(image) = rx.pop() { /* image.data, image.complete */ }
   counts the loss, the image is incomplete). At most 8192 packets are held; a jump of more than 65536 in the
   sequence restarts the stream; malformed datagrams are counted, never fatal. `stats()` reports received and
   delivered per leg, duplicates, malformed, lost, reordered, restarts and images (complete or not).
+- **RTCP clock estimate** (`rtcp`, T3, V-07): for a `mediaclk:sender` stream. `parse_sender_reports` reads every Sender
+  Report of a compound RTCP datagram (other packet types skipped, every length checked). `ClockEstimator` keeps the last 32
+  reports (RTP timestamp unwrapped) and gives the media clock's drift against the sender's wall clock in ppb (measured once
+  the reports span 1 s), the largest deviation of a report from the fitted line, and `ntp_nanos_at(rtp)`, the sender's time
+  of an RTP timestamp. A report that goes back in time or implies more than 10 000 ppm drift restarts the estimate (counted);
+  the copy from the second ST 2022-7 leg is ignored. `Receiver::push_rtcp` takes reports of the stream's SSRC and counts the
+  rest; `LegConfig::rtcp_port` opens an RTCP socket per leg (`from_sdp` sets RTP port + 1 for `mediaclk:sender`).
 - **UDP** (`net`, T3): `Stream::start(format, legs, link_offset_us)` opens one socket per leg (one or two; a multicast
   group is joined on the given interface, `SO_REUSEADDR`, an 8 MiB receive buffer whose granted size is reported),
   one thread per leg with a 2 ms receive timeout (so a quiet network still gives up a gap), all feeding one

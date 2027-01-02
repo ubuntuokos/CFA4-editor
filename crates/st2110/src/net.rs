@@ -24,6 +24,7 @@ use socket2::{Domain, Protocol, Socket, Type};
 use crate::format::VideoFormat;
 use crate::pack::Image;
 use crate::receiver::{Leg, Receiver, ReceiverStats};
+use crate::rtcp::ClockEstimate;
 use crate::sdp::Session;
 use crate::{EXTENDED_UDP_LIMIT, Error};
 
@@ -42,6 +43,10 @@ pub struct LegConfig {
     pub port: u16,
     /// The local interface address that joins the group (`0.0.0.0`: the system chooses).
     pub interface: Ipv4Addr,
+    /// Where the sender's RTCP arrives (the RTP port + 1 unless the SDP says otherwise). Needed only
+    /// for a `mediaclk:sender` stream, whose Sender Reports give the media-clock estimate (V-07);
+    /// `None` opens no RTCP socket.
+    pub rtcp_port: Option<u16>,
 }
 
 /// Errors from starting a stream.
@@ -91,6 +96,7 @@ pub struct Stream {
     shared: Arc<Shared>,
     threads: Vec<JoinHandle<()>>,
     local: Vec<SocketAddr>,
+    rtcp_local: Vec<SocketAddr>,
 }
 
 impl Stream {
@@ -104,6 +110,13 @@ impl Stream {
         let mut sockets = Vec::new();
         for (i, leg) in legs.iter().enumerate() {
             sockets.push(open(leg).map_err(|source| NetError::Socket { leg: i, source })?);
+        }
+        let mut rtcp_sockets = Vec::new();
+        for (i, leg) in legs.iter().enumerate() {
+            if let Some(port) = leg.rtcp_port {
+                let rtcp = LegConfig { port, rtcp_port: None, ..*leg };
+                rtcp_sockets.push(open(&rtcp).map_err(|source| NetError::Socket { leg: i, source })?.0);
+            }
         }
         let shared = Arc::new(Shared {
             receiver: Mutex::new(receiver),
@@ -142,12 +155,49 @@ impl Stream {
                 }
             }
         }
-        Ok(Stream { shared, threads, local })
+        let mut rtcp_local = Vec::new();
+        for (i, socket) in rtcp_sockets.into_iter().enumerate() {
+            if let Ok(addr) = socket.local_addr() {
+                rtcp_local.push(addr);
+            }
+            let sh = Arc::clone(&shared);
+            let spawned = std::thread::Builder::new().name(format!("st2110-rtcp-{i}")).spawn(move || {
+                if catch_unwind(AssertUnwindSafe(|| rtcp_loop(&sh, &socket))).is_err() {
+                    sh.failed.store(true, Ordering::Relaxed);
+                }
+            });
+            match spawned {
+                Ok(h) => threads.push(h),
+                Err(e) => {
+                    shared.stop.store(true, Ordering::Relaxed);
+                    for h in threads {
+                        let _ = h.join();
+                    }
+                    return Err(NetError::Thread(e));
+                }
+            }
+        }
+        Ok(Stream { shared, threads, local, rtcp_local })
     }
 
     /// The addresses the legs are bound to (a port 0 in the configuration becomes the real port).
     pub fn local_addrs(&self) -> &[SocketAddr] {
         &self.local
+    }
+
+    /// The addresses the RTCP sockets are bound to (only for legs with an `rtcp_port`).
+    pub fn rtcp_addrs(&self) -> &[SocketAddr] {
+        &self.rtcp_local
+    }
+
+    /// The estimate of the sender's media clock from its RTCP Sender Reports (V-07).
+    pub fn clock_estimate(&self) -> Option<ClockEstimate> {
+        lock(&self.shared.receiver).clock_estimate()
+    }
+
+    /// The sender's wall-clock time (nanoseconds since 1900) of an RTP timestamp, by that estimate.
+    pub fn sender_time_ns(&self, rtp_timestamp: u32) -> Option<u128> {
+        lock(&self.shared.receiver).sender_time_ns(rtp_timestamp)
     }
 
     /// The newest finished image, if one arrived since the last call.
@@ -235,6 +285,25 @@ fn receive_loop(shared: &Shared, socket: &UdpSocket, leg: Leg) {
     }
 }
 
+/// Reads the RTCP of a stream: small datagrams, so the receive timeout can be longer than the RTP one.
+fn rtcp_loop(shared: &Shared, socket: &UdpSocket) {
+    let mut buf = vec![0u8; 2048];
+    while !shared.stop.load(Ordering::Relaxed) {
+        match socket.recv(&mut buf) {
+            Ok(n) => {
+                if let Some(datagram) = buf.get(..n) {
+                    lock(&shared.receiver).push_rtcp(datagram);
+                }
+            }
+            Err(e) if matches!(e.kind(), io::ErrorKind::WouldBlock | io::ErrorKind::TimedOut | io::ErrorKind::Interrupted) => {}
+            Err(_) => {
+                shared.socket_errors.fetch_add(1, Ordering::Relaxed);
+                std::thread::sleep(Duration::from_millis(10));
+            }
+        }
+    }
+}
+
 /// The stream a receiver SDP describes: its video format and where each leg arrives (one `video`
 /// section, or the two sections of an ST 2022-7 `DUP` pair). The SDP must pass the ST 2110 checks
 /// of [`crate::validate`]; the connection of a section is its own `c=` line, else the session's.
@@ -256,7 +325,9 @@ pub fn from_sdp(text: &str, interface: Ipv4Addr) -> Result<(VideoFormat, Vec<Leg
         // `IN IP4 239.10.10.1/32`
         let addr = conn.split_whitespace().nth(2).and_then(|a| a.split('/').next()).and_then(|a| a.parse::<Ipv4Addr>().ok());
         let address = addr.ok_or_else(|| Error::Unsupported(format!("c={conn} (an IPv4 address is needed)")))?;
-        legs.push(LegConfig { address, port: m.port, interface });
+        // A `mediaclk:sender` stream is followed by its RTCP Sender Reports (RFC 3550: RTP port + 1).
+        let rtcp_port = if matches!(m.mediaclk(), Ok(crate::sdp::MediaClock::Sender)) { m.port.checked_add(1) } else { None };
+        legs.push(LegConfig { address, port: m.port, interface, rtcp_port });
     }
     let format = format.ok_or(Error::Missing("a video media section"))?;
     if legs.is_empty() || legs.len() > 2 {
@@ -276,7 +347,7 @@ mod tests {
     }
 
     fn loopback() -> LegConfig {
-        LegConfig { address: Ipv4Addr::LOCALHOST, port: 0, interface: Ipv4Addr::UNSPECIFIED }
+        LegConfig { address: Ipv4Addr::LOCALHOST, port: 0, interface: Ipv4Addr::UNSPECIFIED, rtcp_port: None }
     }
 
     /// `n` consecutive images of one stream (one packetizer: the sequence numbers run on).
@@ -378,9 +449,45 @@ a=ts-refclk:ptp=IEEE1588-2008:00-00-00-FF-FE-00-00-01:127\r\na=mediaclk:direct=0
     fn an_sdp_gives_the_format_and_the_leg() {
         let (f, legs) = from_sdp(SDP, Ipv4Addr::UNSPECIFIED).unwrap();
         assert_eq!((f.width, f.height), (64, 16));
-        assert_eq!(legs, vec![LegConfig { address: Ipv4Addr::new(239, 10, 10, 1), port: 5004, interface: Ipv4Addr::UNSPECIFIED }]);
+        assert_eq!(legs, vec![LegConfig { address: Ipv4Addr::new(239, 10, 10, 1), port: 5004, interface: Ipv4Addr::UNSPECIFIED, rtcp_port: None }]);
         assert!(from_sdp("v=0\r\n", Ipv4Addr::UNSPECIFIED).is_err());
         assert!(from_sdp(&SDP.replace("239.10.10.1/32", "ff02::1/32"), Ipv4Addr::UNSPECIFIED).is_err());
+    }
+
+    #[test]
+    fn sender_reports_over_udp_give_the_clock_estimate() {
+        use crate::rtcp::{SenderReport, write_sender_report};
+        let with_rtcp = LegConfig { rtcp_port: Some(0), ..loopback() };
+        let stream = Stream::start(format(), &[with_rtcp], 2_000).unwrap();
+        assert_eq!((stream.rtcp_addrs().len(), stream.clock_estimate()), (1, None));
+        let tx = UdpSocket::bind("127.0.0.1:0").unwrap();
+        // the RTP stream (SSRC 7) names the SSRC; a report of another SSRC is ignored
+        tx.send_to(&frame(0).0[0], stream.local_addrs()[0]).unwrap();
+        wait_for(|| (stream.stats().receiver.received[0] == 1).then_some(())).expect("the packet");
+        let ntp = |s: u64| (3_900_000_000 + s) << 32;
+        for s in 0..3u64 {
+            let sr = SenderReport { ssrc: 7, ntp: ntp(s), rtp_timestamp: (s * 90_000) as u32, packet_count: 1, octet_count: 1 };
+            tx.send_to(&write_sender_report(&sr), stream.rtcp_addrs()[0]).unwrap();
+        }
+        tx.send_to(&write_sender_report(&SenderReport { ssrc: 8, ntp: ntp(9), rtp_timestamp: 5, packet_count: 0, octet_count: 0 }), stream.rtcp_addrs()[0])
+            .unwrap();
+        tx.send_to(&[9, 9], stream.rtcp_addrs()[0]).unwrap();
+        wait_for(|| (stream.stats().receiver.rtcp_reports == 3 && stream.stats().receiver.rtcp_ignored == 2).then_some(())).expect("the reports");
+        let est = stream.clock_estimate().unwrap();
+        assert!(est.settled && est.drift_ppb.abs() < 50, "{est:?}");
+        let t = stream.sender_time_ns(90_000 * 3).unwrap();
+        assert!(t.abs_diff(3_900_000_003u128 * 1_000_000_000) < 1_000, "{t}");
+        assert!(!stream.stats().failed);
+    }
+
+    #[test]
+    fn a_sender_clock_sdp_opens_the_rtcp_port() {
+        let sender = SDP
+            .replace("mediaclk:direct=0", "mediaclk:sender")
+            .replace("ts-refclk:ptp=IEEE1588-2008:00-00-00-FF-FE-00-00-01:127", "ts-refclk:localmac=00-11-22-33-44-55");
+        let (_, legs) = from_sdp(&sender, Ipv4Addr::UNSPECIFIED).unwrap();
+        assert_eq!(legs[0].rtcp_port, Some(5005));
+        assert_eq!(from_sdp(SDP, Ipv4Addr::UNSPECIFIED).unwrap().1[0].rtcp_port, None);
     }
 
     #[test]
@@ -390,7 +497,8 @@ a=ts-refclk:ptp=IEEE1588-2008:00-00-00-FF-FE-00-00-01:127\r\na=mediaclk:direct=0
         let taken = UdpSocket::bind("127.0.0.1:0").unwrap();
         // SO_REUSEADDR lets a second socket share the port for multicast; an address that is not
         // ours cannot be bound at all
-        let not_ours = LegConfig { address: Ipv4Addr::new(203, 0, 113, 7), port: taken.local_addr().unwrap().port(), interface: Ipv4Addr::UNSPECIFIED };
+        let not_ours =
+            LegConfig { address: Ipv4Addr::new(203, 0, 113, 7), port: taken.local_addr().unwrap().port(), interface: Ipv4Addr::UNSPECIFIED, rtcp_port: None };
         assert!(matches!(Stream::start(format(), &[not_ours], 1_000), Err(NetError::Socket { leg: 0, .. })));
     }
 }
