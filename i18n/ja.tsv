@@ -7818,3 +7818,23 @@ skills.install	Removed the skill {name} from {target}.	スキル {name} を {tar
 	NVLink: not active	NVLink: 無効
 	NVLink: unknown	NVLink: 不明
 	An idle card may run its link below the maximum.	アイドル状態のカードは、リンクを最大値より低く動作させることがあります。
+	Sound Design	サウンドデザイン
+	Footstep	足音
+	Impact	衝撃音
+	Cloth rustle	衣擦れ
+	Wind	風
+	Rain	雨
+	Water	水
+	Engine	エンジン
+	Mechanical hum	機械のうなり
+	Pitch (Hz)	ピッチ (Hz)
+	Water flow	水の流れ
+	Start RPM	開始回転数
+	End RPM	終了回転数
+	Cylinders	気筒数
+	Engine load	エンジン負荷
+	Mains frequency (Hz)	電源周波数 (Hz)
+	Fan speed (Hz)	ファン速度 (Hz)
+	Seed	乱数シード
+	To the end	最後まで
+	The sound is louder than full scale: lower the gain.	音がフルスケールを超えています。ゲインを下げてください。

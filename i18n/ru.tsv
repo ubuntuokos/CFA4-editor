@@ -7783,3 +7783,23 @@ skills.install	Removed the skill {name} from {target}.	Скилл {name} уда�
 	NVLink: not active	NVLink: не активен
 	NVLink: unknown	NVLink: неизвестно
 	An idle card may run its link below the maximum.	Простаивающая карта может снижать скорость соединения ниже максимальной.
+	Sound Design	Саунд-дизайн
+	Footstep	Шаг
+	Impact	Удар
+	Cloth rustle	Шорох ткани
+	Wind	Ветер
+	Rain	Дождь
+	Water	Вода
+	Engine	Двигатель
+	Mechanical hum	Гул механизма
+	Pitch (Hz)	Высота тона (Гц)
+	Water flow	Поток воды
+	Start RPM	Начальные обороты
+	End RPM	Конечные обороты
+	Cylinders	Цилиндры
+	Engine load	Нагрузка двигателя
+	Mains frequency (Hz)	Частота сети (Гц)
+	Fan speed (Hz)	Скорость вентилятора (Гц)
+	Seed	Случайное зерно
+	To the end	До конца
+	The sound is louder than full scale: lower the gain.	Звук громче полной шкалы: уменьшите усиление.

@@ -7746,3 +7746,23 @@ skills.install	Removed the skill {name} from {target}.	స్కిల్ {name}
 	NVLink: not active	NVLink: క్రియాశీలం కాదు
 	NVLink: unknown	NVLink: తెలియదు
 	An idle card may run its link below the maximum.	ఖాళీగా ఉన్న కార్డు తన లింక్‌ను గరిష్ఠం కంటే తక్కువగా నడపవచ్చు.
+	Sound Design	ధ్వని రూపకల్పన
+	Footstep	అడుగు చప్పుడు
+	Impact	తాకిడి
+	Cloth rustle	వస్త్రం గలగల
+	Wind	గాలి
+	Rain	వర్షం
+	Water	నీరు
+	Engine	ఇంజిన్
+	Mechanical hum	యంత్రపు మోత
+	Pitch (Hz)	స్వరస్థాయి (Hz)
+	Water flow	నీటి ప్రవాహం
+	Start RPM	ప్రారంభ RPM
+	End RPM	ముగింపు RPM
+	Cylinders	సిలిండర్లు
+	Engine load	ఇంజిన్ భారం
+	Mains frequency (Hz)	విద్యుత్ పౌనఃపున్యం (Hz)
+	Fan speed (Hz)	ఫ్యాన్ వేగం (Hz)
+	Seed	యాదృచ్ఛిక విత్తనం
+	To the end	చివరి వరకు
+	The sound is louder than full scale: lower the gain.	ధ్వని పూర్తి స్థాయి కంటే బిగ్గరగా ఉంది: గెయిన్ తగ్గించండి.

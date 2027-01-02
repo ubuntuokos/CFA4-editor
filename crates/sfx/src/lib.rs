@@ -38,11 +38,12 @@ pub use catalog::{
 };
 pub use error::DesignError;
 pub use generators::{
-    ClothParams, EngineParams, FootstepParams, HumParams, ImpactParams, ProceduralKind, RainParams, WaterParams, WindParams, render_duration, render_mono,
+    ClothParams, EngineParams, FootstepParams, GENERATORS, HumParams, ImpactParams, ParamSpec, ProceduralKind, RainParams, WaterParams, WindParams,
+    render_duration, render_mono,
 };
 pub use library::{Library, SfxError, hash_file, verify};
 pub use manifest::{Entry, License, ManifestError, Rejected, parse_manifest, safe_relative};
-pub use pcm::{DEFAULT_SAMPLE_RATE, PlanarAudio, SUPPORTED_SAMPLE_RATES};
+pub use pcm::{DEFAULT_SAMPLE_RATE, MAX_LAYERS, PlanarAudio, SUPPORTED_SAMPLE_RATES};
 pub use scene::{FoleyLayer, SoundDesignScene};
 
 /// Exact media time used by every Sound Design timestamp (AC-05).

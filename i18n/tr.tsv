@@ -7801,3 +7801,23 @@ skills.install	Removed the skill {name} from {target}.	{name} skill {target} kon
 	NVLink: not active	NVLink: etkin değil
 	NVLink: unknown	NVLink: bilinmiyor
 	An idle card may run its link below the maximum.	Boştaki bir kart bağlantısını en yüksek hızın altında çalıştırabilir.
+	Sound Design	Ses tasarımı
+	Footstep	Ayak sesi
+	Impact	Darbe
+	Cloth rustle	Kumaş hışırtısı
+	Wind	Rüzgâr
+	Rain	Yağmur
+	Water	Su
+	Engine	Motor
+	Mechanical hum	Makine uğultusu
+	Pitch (Hz)	Perde (Hz)
+	Water flow	Su akışı
+	Start RPM	Başlangıç devri
+	End RPM	Bitiş devri
+	Cylinders	Silindirler
+	Engine load	Motor yükü
+	Mains frequency (Hz)	Şebeke frekansı (Hz)
+	Fan speed (Hz)	Fan hızı (Hz)
+	Seed	Rastgelelik tohumu
+	To the end	Sonuna kadar
+	The sound is louder than full scale: lower the gain.	Ses tam ölçekten yüksek: kazancı azaltın.

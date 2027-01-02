@@ -7802,3 +7802,23 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} borttagen fr
 	NVLink: not active	NVLink: inte aktiv
 	NVLink: unknown	NVLink: okänd
 	An idle card may run its link below the maximum.	Ett inaktivt kort kan köra sin länk under maxvärdet.
+	Sound Design	Ljuddesign
+	Footstep	Fotsteg
+	Impact	Smäll
+	Cloth rustle	Tygprassel
+	Wind	Vind
+	Rain	Regn
+	Water	Vatten
+	Engine	Motor
+	Mechanical hum	Maskinbrum
+	Pitch (Hz)	Tonhöjd (Hz)
+	Water flow	Vattenflöde
+	Start RPM	Startvarvtal
+	End RPM	Slutvarvtal
+	Cylinders	Cylindrar
+	Engine load	Motorbelastning
+	Mains frequency (Hz)	Nätfrekvens (Hz)
+	Fan speed (Hz)	Fläkthastighet (Hz)
+	Seed	Slumpfrö
+	To the end	Till slutet
+	The sound is louder than full scale: lower the gain.	Ljudet är starkare än full skala: sänk förstärkningen.

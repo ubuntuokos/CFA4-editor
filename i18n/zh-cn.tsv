@@ -7799,3 +7799,23 @@ skills.install	Removed the skill {name} from {target}.	已从 {target} 删除技
 	NVLink: not active	NVLink：未活动
 	NVLink: unknown	NVLink：未知
 	An idle card may run its link below the maximum.	空闲的显卡可能以低于最高值的速度运行链路。
+	Sound Design	声音设计
+	Footstep	脚步声
+	Impact	撞击声
+	Cloth rustle	衣物摩擦声
+	Wind	风
+	Rain	雨
+	Water	水
+	Engine	发动机
+	Mechanical hum	机械嗡鸣
+	Pitch (Hz)	音高 (Hz)
+	Water flow	水流
+	Start RPM	起始转速
+	End RPM	结束转速
+	Cylinders	气缸数
+	Engine load	发动机负载
+	Mains frequency (Hz)	电源频率 (Hz)
+	Fan speed (Hz)	风扇转速 (Hz)
+	Seed	随机种子
+	To the end	到结尾
+	The sound is louder than full scale: lower the gain.	声音超过满刻度：请降低增益。

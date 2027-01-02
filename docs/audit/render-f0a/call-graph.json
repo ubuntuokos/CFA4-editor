@@ -16181,6 +16181,11 @@
    "to": "cfa4-render"
   },
   {
+   "from": "cfa4-engine/sound_design.rs",
+   "item": "Tick",
+   "to": "cfa4-time"
+  },
+  {
    "from": "cfa4-engine/source_monitor.rs",
    "item": "ClipId",
    "to": "cfa4-project"

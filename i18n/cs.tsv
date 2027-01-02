@@ -7800,3 +7800,23 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} odstraněn z
 	NVLink: not active	NVLink: neaktivní
 	NVLink: unknown	NVLink: neznámé
 	An idle card may run its link below the maximum.	Nečinná karta může mít linku pomalejší než maximum.
+	Sound Design	Zvukový design
+	Footstep	Krok
+	Impact	Náraz
+	Cloth rustle	Šustění látky
+	Wind	Vítr
+	Rain	Déšť
+	Water	Voda
+	Engine	Motor
+	Mechanical hum	Hučení stroje
+	Pitch (Hz)	Výška (Hz)
+	Water flow	Proud vody
+	Start RPM	Počáteční otáčky
+	End RPM	Koncové otáčky
+	Cylinders	Válce
+	Engine load	Zatížení motoru
+	Mains frequency (Hz)	Síťová frekvence (Hz)
+	Fan speed (Hz)	Otáčky ventilátoru (Hz)
+	Seed	Náhodné semínko
+	To the end	Až do konce
+	The sound is louder than full scale: lower the gain.	Zvuk je hlasitější než plný rozsah: snižte zesílení.

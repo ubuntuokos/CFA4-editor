@@ -8209,3 +8209,21 @@ skills.install	Removed the skill {name} from {target}.	A(z) {name} skill eltávo
 	Landlock ABI 3 (file truncation rules)	Landlock ABI 3 (fájlcsonkítási szabályok)
 	Landlock ABI 4 (network port rules)	Landlock ABI 4 (hálózati portszabályok)
 	seccomp filter	seccomp-szűrő
+	Sound Design	Hangtervezés
+	Footstep	Lépés
+	Impact	Becsapódás
+	Cloth rustle	Ruhasusogás
+	Rain	Eső
+	Water	Víz
+	Mechanical hum	Gépzúgás
+	Pitch (Hz)	Hangmagasság (Hz)
+	Water flow	Vízfolyás
+	Start RPM	Kezdő fordulatszám
+	End RPM	Záró fordulatszám
+	Cylinders	Hengerek
+	Engine load	Motorterhelés
+	Mains frequency (Hz)	Hálózati frekvencia (Hz)
+	Fan speed (Hz)	Ventilátor-fordulat (Hz)
+	Seed	Véletlenmag
+	To the end	A végéig
+	The sound is louder than full scale: lower the gain.	A hang a teljes kivezérlésnél hangosabb: csökkentse az erősítést.

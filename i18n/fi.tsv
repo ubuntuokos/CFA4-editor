@@ -7802,3 +7802,23 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} poistettu ko
 	NVLink: not active	NVLink: ei aktiivinen
 	NVLink: unknown	NVLink: tuntematon
 	An idle card may run its link below the maximum.	Joutilas kortti voi käyttää yhteyttään enimmäisnopeutta hitaammin.
+	Sound Design	Äänisuunnittelu
+	Footstep	Askel
+	Impact	Isku
+	Cloth rustle	Kankaan kahina
+	Wind	Tuuli
+	Rain	Sade
+	Water	Vesi
+	Engine	Moottori
+	Mechanical hum	Koneen hurina
+	Pitch (Hz)	Sävelkorkeus (Hz)
+	Water flow	Veden virtaus
+	Start RPM	Alkukierrokset
+	End RPM	Loppukierrokset
+	Cylinders	Sylinterit
+	Engine load	Moottorin kuorma
+	Mains frequency (Hz)	Verkkotaajuus (Hz)
+	Fan speed (Hz)	Tuulettimen nopeus (Hz)
+	Seed	Satunnaissiemen
+	To the end	Loppuun asti
+	The sound is louder than full scale: lower the gain.	Ääni ylittää täyden asteikon: pienennä vahvistusta.

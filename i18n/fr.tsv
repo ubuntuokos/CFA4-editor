@@ -7805,3 +7805,23 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} supprimé de
 	NVLink: not active	NVLink : non actif
 	NVLink: unknown	NVLink : inconnu
 	An idle card may run its link below the maximum.	Une carte inactive peut utiliser sa liaison en dessous du maximum.
+	Sound Design	Conception sonore
+	Footstep	Bruit de pas
+	Impact	Choc
+	Cloth rustle	Froissement de tissu
+	Wind	Vent
+	Rain	Pluie
+	Water	Eau
+	Engine	Moteur
+	Mechanical hum	Ronronnement mécanique
+	Pitch (Hz)	Hauteur (Hz)
+	Water flow	Débit d’eau
+	Start RPM	Régime initial
+	End RPM	Régime final
+	Cylinders	Cylindres
+	Engine load	Charge du moteur
+	Mains frequency (Hz)	Fréquence du secteur (Hz)
+	Fan speed (Hz)	Vitesse du ventilateur (Hz)
+	Seed	Graine aléatoire
+	To the end	Jusqu’à la fin
+	The sound is louder than full scale: lower the gain.	Le son dépasse la pleine échelle : baissez le gain.

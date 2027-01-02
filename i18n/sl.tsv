@@ -7803,3 +7803,23 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} odstranjen i
 	NVLink: not active	NVLink: nedejaven
 	NVLink: unknown	NVLink: neznano
 	An idle card may run its link below the maximum.	Nedejavna kartica lahko povezavo uporablja pod največjo hitrostjo.
+	Sound Design	Oblikovanje zvoka
+	Footstep	Korak
+	Impact	Udarec
+	Cloth rustle	Šelestenje blaga
+	Wind	Veter
+	Rain	Dež
+	Water	Voda
+	Engine	Motor
+	Mechanical hum	Brnenje stroja
+	Pitch (Hz)	Višina tona (Hz)
+	Water flow	Tok vode
+	Start RPM	Začetni vrtljaji
+	End RPM	Končni vrtljaji
+	Cylinders	Valji
+	Engine load	Obremenitev motorja
+	Mains frequency (Hz)	Omrežna frekvenca (Hz)
+	Fan speed (Hz)	Hitrost ventilatorja (Hz)
+	Seed	Seme naključnosti
+	To the end	Do konca
+	The sound is louder than full scale: lower the gain.	Zvok presega polno lestvico: zmanjšajte ojačanje.

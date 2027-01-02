@@ -7802,3 +7802,23 @@ skills.install	Removed the skill {name} from {target}.	{name} скиллі {targ
 	NVLink: not active	NVLink: белсенді емес
 	NVLink: unknown	NVLink: белгісіз
 	An idle card may run its link below the maximum.	Бос тұрған карта байланысын максимумнан төмен жұмыс істетуі мүмкін.
+	Sound Design	Дыбыс дизайны
+	Footstep	Қадам
+	Impact	Соққы
+	Cloth rustle	Мата сыбдыры
+	Wind	Жел
+	Rain	Жаңбыр
+	Water	Су
+	Engine	Қозғалтқыш
+	Mechanical hum	Механизм гүрілі
+	Pitch (Hz)	Дыбыс биіктігі (Hz)
+	Water flow	Су ағыны
+	Start RPM	Бастапқы айналым
+	End RPM	Соңғы айналым
+	Cylinders	Цилиндрлер
+	Engine load	Қозғалтқыш жүктемесі
+	Mains frequency (Hz)	Желі жиілігі (Hz)
+	Fan speed (Hz)	Желдеткіш жылдамдығы (Hz)
+	Seed	Кездейсоқтық дәні
+	To the end	Соңына дейін
+	The sound is louder than full scale: lower the gain.	Дыбыс толық шкаладан қатты: күшейтуді азайтыңыз.

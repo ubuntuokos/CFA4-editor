@@ -7800,3 +7800,23 @@ skills.install	Removed the skill {name} from {target}.	Скилл {name} укл�
 	NVLink: not active	NVLink: није активан
 	NVLink: unknown	NVLink: непознато
 	An idle card may run its link below the maximum.	Неактивна картица може да користи везу испод максимума.
+	Sound Design	Дизајн звука
+	Footstep	Корак
+	Impact	Удар
+	Cloth rustle	Шуштање тканине
+	Wind	Ветар
+	Rain	Киша
+	Water	Вода
+	Engine	Мотор
+	Mechanical hum	Брујање машине
+	Pitch (Hz)	Висина тона (Hz)
+	Water flow	Ток воде
+	Start RPM	Почетни обртаји
+	End RPM	Крајњи обртаји
+	Cylinders	Цилиндри
+	Engine load	Оптерећење мотора
+	Mains frequency (Hz)	Мрежна фреквенција (Hz)
+	Fan speed (Hz)	Брзина вентилатора (Hz)
+	Seed	Семе случајности
+	To the end	До краја
+	The sound is louder than full scale: lower the gain.	Звук је гласнији од пуне скале: смањите појачање.

@@ -7802,3 +7802,23 @@ skills.install	Removed the skill {name} from {target}.	Το skill {name} αφα�
 	NVLink: not active	NVLink: ανενεργό
 	NVLink: unknown	NVLink: άγνωστο
 	An idle card may run its link below the maximum.	Μια αδρανής κάρτα μπορεί να λειτουργεί τη σύνδεσή της κάτω από το μέγιστο.
+	Sound Design	Σχεδίαση ήχου
+	Footstep	Βήμα
+	Impact	Πρόσκρουση
+	Cloth rustle	Θρόισμα υφάσματος
+	Wind	Άνεμος
+	Rain	Βροχή
+	Water	Νερό
+	Engine	Κινητήρας
+	Mechanical hum	Βόμβος μηχανής
+	Pitch (Hz)	Τονικό ύψος (Hz)
+	Water flow	Ροή νερού
+	Start RPM	Στροφές αρχής
+	End RPM	Στροφές τέλους
+	Cylinders	Κύλινδροι
+	Engine load	Φορτίο κινητήρα
+	Mains frequency (Hz)	Συχνότητα δικτύου (Hz)
+	Fan speed (Hz)	Ταχύτητα ανεμιστήρα (Hz)
+	Seed	Σπόρος τυχαιότητας
+	To the end	Έως το τέλος
+	The sound is louder than full scale: lower the gain.	Ο ήχος ξεπερνά την πλήρη κλίμακα: μειώστε την ενίσχυση.
