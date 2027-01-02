@@ -8175,6 +8175,50 @@ skills.install	Removed the skill {name} from {target}.	A(z) {name} skill eltávo
 	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	A CFA4 adatbázisa nem érhető el, ezért semmit nem lehet engedélyezni, és semmi nem küldődik el.
 	The server asks for a key. Store it in the secret store.	A szerver kulcsot kér. Tárold a titoktárban.
 	Use http:// for a server on this computer, or https:// for a provider on the internet.	Ezen a gépen futó szerverhez http://, internetes szolgáltatóhoz https:// címet adj meg.
+	Calendar	Naptár
+	A participant is on leave	Egy résztvevő szabadságon van
+	All day	Egész nap
+	Busy (counts as a conflict)	Foglalt (ütközésnek számít)
+	Cancel this occurrence	Ez az előfordulás elmarad
+	Deadlines	Határidők
+	Does not repeat	Nem ismétlődik
+	Every day	Minden nap
+	Every month	Minden hónap
+	Every week	Minden hét
+	Mon	H
+	Tue	K
+	Wed	Sze
+	Thu	Cs
+	Fri	P
+	Sat	Szo
+	Sun	V
+	New event	Új esemény
+	New shooting day	Új forgatási nap
+	Participants	Résztvevők
+	Remove the event	Az esemény törlése
+	Repeat	Ismétlés
+	Resource	Erőforrás
+	Saved. {n} conflict(s): see the list below.	Mentve. {n} ütközés: lásd az alábbi listát.
+	Shooting days	Forgatási napok
+	Shooting on a public holiday	Forgatás munkaszüneti napon
+	The participant is overloaded that day	A résztvevő aznap túlterhelt
+	The whole series	A teljes sorozat
+	These layers could not be shown: {names}	Ezeket a rétegeket nem lehetett megjeleníteni: {names}
+	This and the following	Ez és a következők
+	This move causes {n} conflict(s). Move it anyway?	Az áthelyezés {n} ütközést okoz. Mégis áthelyezi?
+	This occurrence	Ez az előfordulás
+	Time zone	Időzóna
+	Two events of one person overlap	Egy személy két eseménye átfedi egymást
+	Unavailability	Nem elérhető
+	This event cannot be saved as it is.	Az esemény így nem menthető.
+	The event no longer exists.	Az esemény már nem létezik.
+	This time zone is not known. Use a name such as Europe/Budapest.	Ez az időzóna ismeretlen. Használjon ilyen nevet: Europe/Budapest.
+	That occurrence does not exist.	Ez az előfordulás nem létezik.
+	That range is too large.	Ez a tartomány túl nagy.
+	A layer of the calendar could not be shown.	A naptár egyik rétegét nem lehetett megjeleníteni.
+	The repeat rule is not valid.	Az ismétlési szabály érvénytelen.
+	There is already a shooting day for that date and unit.	Erre a napra és egységre már van forgatási nap.
+	This shooting day cannot be saved as it is.	A forgatási nap így nem menthető.
 	Normal duration	Szokásos időtartam
 	Slower than usual	A szokásosnál lassabb
 	Very long (still possible)	Nagyon hosszú (így is elindítható)

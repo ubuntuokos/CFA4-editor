@@ -493,3 +493,39 @@ class TimeReportRangeTooLarge(BacklotError):
 
 class TimeExportFailed(BacklotError):
     code = "TIME_EXPORT_FAILED"
+
+
+class CalendarEventNotFound(BacklotError):
+    code = "CALENDAR_EVENT_NOT_FOUND"
+
+
+class CalendarEventInvalid(BacklotError):
+    code = "CALENDAR_EVENT_INVALID"
+
+
+class CalendarTimezoneUnknown(BacklotError):
+    code = "CALENDAR_TIMEZONE_UNKNOWN"
+
+
+class CalendarLinkKindUnknown(BacklotError):
+    code = "CALENDAR_LINK_KIND_UNKNOWN"
+
+
+class CalendarOccurrenceNotFound(BacklotError):
+    code = "CALENDAR_OCCURRENCE_NOT_FOUND"
+
+
+class CalendarRangeTooLarge(BacklotError):
+    code = "CALENDAR_RANGE_TOO_LARGE"
+
+
+class CalendarLayerFailed(BacklotError):
+    code = "CALENDAR_LAYER_FAILED"
+
+
+class ShootingDayExists(BacklotError):
+    code = "SHOOTING_DAY_EXISTS"
+
+
+class ShootingDayInvalid(BacklotError):
+    code = "SHOOTING_DAY_INVALID"
