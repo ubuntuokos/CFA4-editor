@@ -34,9 +34,10 @@
 //! crop: [l, t, r, b]}`; any field may be left out (it keeps its value).
 //!
 //! The mixer strip of a sound source (S3), on `source.add` and `source.set` of an `audioInput` or
-//! `audioOutput` source: `volumeDb` (-100 to 20, default 0), `muted` (default false) and
-//! `syncOffsetMs` (-950 to 20000, default 0: delays the sound against the picture). The source's
-//! JSON carries them as `mix`. A hidden source is off; a muted one is captured and metered but not
+//! `audioOutput` source: `volumeDb` (-100 to 20, default 0), `muted` (default false),
+//! `syncOffsetMs` (-950 to 20000, default 0: delays the sound against the picture) and
+//! `monitoring` (default false: the operator also hears the source on the default output). The
+//! source's JSON carries them as `mix`. A hidden source is off; a muted one is captured and metered but not
 //! heard.
 
 use std::sync::Arc;
@@ -77,15 +78,15 @@ fn source_json(src: &StudioSource) -> Value {
     v
 }
 
-/// Applies `p.volumeDb`, `p.muted` and `p.syncOffsetMs` (the mixer strip of a sound source, S3) to
+/// Applies `p.volumeDb`, `p.muted`, `p.syncOffsetMs` and `p.monitoring` (the mixer strip of a sound source, S3) to
 /// `mix`. Only a sound source has a strip: for any other source the fields are an error.
 fn apply_mix(cmd: &str, audio: bool, mix: &mut model::AudioMix, p: &Value) -> Result<()> {
-    let given = ["volumeDb", "muted", "syncOffsetMs"].iter().any(|k| p.get(*k).is_some_and(|v| !v.is_null()));
+    let given = ["volumeDb", "muted", "syncOffsetMs", "monitoring"].iter().any(|k| p.get(*k).is_some_and(|v| !v.is_null()));
     if !given {
         return Ok(());
     }
     if !audio {
-        return Err(bad(cmd, "`volumeDb`, `muted` and `syncOffsetMs` belong to audioInput and audioOutput sources"));
+        return Err(bad(cmd, "`volumeDb`, `muted`, `syncOffsetMs` and `monitoring` belong to audioInput and audioOutput sources"));
     }
     if let Some(v) = p.get("volumeDb").filter(|v| !v.is_null()) {
         let db = v.as_f64().filter(|x| x.is_finite() && (f64::from(model::MIN_VOLUME_DB)..=f64::from(model::MAX_VOLUME_DB)).contains(x));
@@ -94,6 +95,9 @@ fn apply_mix(cmd: &str, audio: bool, mix: &mut model::AudioMix, p: &Value) -> Re
     }
     if let Some(v) = p.get("muted").filter(|v| !v.is_null()) {
         mix.muted = v.as_bool().ok_or_else(|| bad(cmd, "`muted` must be true or false"))?;
+    }
+    if let Some(v) = p.get("monitoring").filter(|v| !v.is_null()) {
+        mix.monitoring = v.as_bool().ok_or_else(|| bad(cmd, "`monitoring` must be true or false"))?;
     }
     if let Some(v) = p.get("syncOffsetMs").filter(|v| !v.is_null()) {
         mix.sync_offset_ms = v
@@ -605,14 +609,14 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
         c(
             "live.studio.source.add",
             "Add Studio Source",
-            r##"{"scene":id?,"type":"color"|"image"|"text"|"media"|"liveGraphics"|"audioInput"|"audioOutput","name":string?,"color":"#RRGGBB[AA]"|[r,g,b,a]?,"width":px?,"height":px?,"path":file?,"device":id?,"fps":n?,"text":string?,"font":family?,"size":px?,"transform":{"x","y","scaleX","scaleY","rotation","crop":[l,t,r,b]}?,"visible":bool?,"volumeDb":-100..20?,"muted":bool?,"syncOffsetMs":-950..20000?}"##,
+            r##"{"scene":id?,"type":"color"|"image"|"text"|"media"|"liveGraphics"|"audioInput"|"audioOutput","name":string?,"color":"#RRGGBB[AA]"|[r,g,b,a]?,"width":px?,"height":px?,"path":file?,"device":id?,"fps":n?,"text":string?,"font":family?,"size":px?,"transform":{"x","y","scaleX","scaleY","rotation","crop":[l,t,r,b]}?,"visible":bool?,"volumeDb":-100..20?,"muted":bool?,"syncOffsetMs":-950..20000?,"monitoring":bool?}"##,
             has_scenes,
             source_add,
         ),
         c(
             "live.studio.source.set",
             "Change Studio Source",
-            r#"{"id":source,"name":string?,"visible":bool?,"transform":{…}?,"volumeDb"?,"muted"?,"syncOffsetMs"?,"color"?,"width"?,"height"?,"path"?,"device"?,"fps"?,"text"?,"font"?,"size"?,"merge":key?}"#,
+            r#"{"id":source,"name":string?,"visible":bool?,"transform":{…}?,"volumeDb"?,"muted"?,"syncOffsetMs"?,"monitoring"?,"color"?,"width"?,"height"?,"path"?,"device"?,"fps"?,"text"?,"font"?,"size"?,"merge":key?}"#,
             has_sources,
             source_set,
         ),
