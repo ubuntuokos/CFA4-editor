@@ -29,6 +29,8 @@ A tulajdonos gépén a tesztekhez, mérésekhez és próbákhoz a fejlesztői sz
 - Letöltés előtt meg kell nézni, megvan-e már a modell az `/opt/AI-modells` alatt. A `CFA4` mappán kívüli
   tartalom a tulajdonosé: csak olvasható, nem mozgatható, nem törölhető.
 - A modellt olvasó tesztek erre a mappára mutatnak (pl. `CFA4_YUNET_MODEL=/opt/AI-modells/CFA4/<modell-azonosító>/<fájl>`).
+- A tesztalkalmazást `bash scripts/dev/run-test-app.sh` indítja: `CFA4_MODELS_DIR=/opt/AI-modells/CFA4`, és a
+  program a saját modellletöltéseit is ide teszi. Más indításnál ezt a változót be kell állítani.
 - A licencre és a letöltés jóváhagyására vonatkozó szabály (R4.7) változatlan. A GitHub runnerein futó CI-t ez nem érinti.
 
 ## Mérési következmények
