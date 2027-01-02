@@ -168,5 +168,64 @@ pub fn check_version(theirs: u32) -> Result<(), ProtocolError> {
     if theirs == PROTOCOL_VERSION { Ok(()) } else { Err(ProtocolError::Version { theirs, ours: PROTOCOL_VERSION }) }
 }
 
+/// What [`read_line`] found.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum Line {
+    /// One line, without its newline.
+    Text(String),
+    /// A line longer than [`MAX_LINE`]; its bytes were read and thrown away (never stored), and the
+    /// number of bytes is given.
+    TooLong(usize),
+}
+
+/// Reads one line from `reader` with memory bounded by [`MAX_LINE`]: a peer that never sends a
+/// newline cannot make the reader grow. `Ok(None)` is the end of the stream. Bytes that are not
+/// UTF-8 are replaced, so they reach [`decode_line`] as a malformed line, not as an I/O error.
+pub fn read_line<R: std::io::BufRead>(reader: &mut R) -> std::io::Result<Option<Line>> {
+    let mut line: Vec<u8> = Vec::new();
+    let mut total = 0usize;
+    let mut seen_any = false;
+    loop {
+        let (used, done) = {
+            let buf = match reader.fill_buf() {
+                Ok(b) => b,
+                Err(e) if e.kind() == std::io::ErrorKind::Interrupted => continue,
+                Err(e) => return Err(e),
+            };
+            if buf.is_empty() {
+                break;
+            }
+            seen_any = true;
+            match buf.iter().position(|b| *b == b'\n') {
+                Some(i) => {
+                    if total.saturating_add(i) <= MAX_LINE {
+                        line.extend_from_slice(buf.get(..i).unwrap_or(&[]));
+                    }
+                    total = total.saturating_add(i).saturating_add(1);
+                    (i + 1, true)
+                }
+                None => {
+                    if total.saturating_add(buf.len()) <= MAX_LINE {
+                        line.extend_from_slice(buf);
+                    }
+                    total = total.saturating_add(buf.len());
+                    (buf.len(), false)
+                }
+            }
+        };
+        reader.consume(used);
+        if done {
+            break;
+        }
+    }
+    if !seen_any {
+        return Ok(None);
+    }
+    if total > MAX_LINE {
+        return Ok(Some(Line::TooLong(total)));
+    }
+    Ok(Some(Line::Text(String::from_utf8_lossy(&line).into_owned())))
+}
+
 #[cfg(test)]
 mod tests;
