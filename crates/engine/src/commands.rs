@@ -1837,6 +1837,7 @@ fn build() -> Vec<CommandSpec> {
             has_seq,
             crate::interchange::export
         ),
+        cmd!("file.importReceipts", "Import Receipts", [], None, r#"{"path":str?}"#, always, crate::interchange::receipts),
         cmd!("file.exportEdl", "EDL…", ["File", "Export"], None, r#"{"path":str}"#, has_seq, |s, p| {
             let mut q = p.clone();
             q["format"] = json!("edl");

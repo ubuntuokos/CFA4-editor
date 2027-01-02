@@ -29,6 +29,7 @@ pub mod multicam;
 mod narration;
 pub mod object;
 pub mod paint;
+pub mod receipt;
 pub mod reconstruction;
 pub mod scene3d;
 pub mod shared;
@@ -1556,6 +1557,10 @@ pub struct Project {
     /// Shared (`Arc`) so undo snapshots don't copy them. Schema v29.
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     pub scores: BTreeMap<ItemId, std::sync::Arc<cfa4_midi::ScoreDocument>>,
+    /// Records of interchange imports (`file.importReceipts`), oldest first. Schema v35
+    /// (CFA4-RENDER-INTEGRATION-PLAN-001 G-AM-5). Additive: missing in old projects.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub import_receipts: Vec<receipt::ImportReceipt>,
 }
 
 /// How a sequence is shown in the Timeline panel: its zoom, scroll position and track heights.
@@ -1671,6 +1676,7 @@ impl Project {
             narrations: BTreeMap::new(),
             explainers: Vec::new(),
             scores: BTreeMap::new(),
+            import_receipts: Vec::new(),
             notes: String::new(),
             credits_templates: Vec::new(),
             studio: LiveStudio::default(),
