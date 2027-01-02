@@ -227,6 +227,7 @@ pub mod trim;
 mod user_luts;
 pub mod variants;
 pub mod vdb;
+pub mod vfx_graph;
 pub mod viewport3d;
 pub mod viewport3d_geometry;
 pub mod voiceover;
@@ -2327,6 +2328,8 @@ mod transcript_tests;
 mod trim_tests;
 #[cfg(test)]
 mod vdb_tests;
+#[cfg(test)]
+mod vfx_graph_tests;
 #[cfg(test)]
 mod vfx_tests;
 #[cfg(test)]

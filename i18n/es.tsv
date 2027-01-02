@@ -6813,6 +6813,15 @@
 	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	No hay notas de revisión. Una nota corresponde al intervalo de entrada/salida o al fotograma del cabezal de reproducción.
 	Review notes are not saved with the project.	Las notas de revisión no se guardan con el proyecto.
 	{note} (changed since the note was made)	{note} (ha cambiado desde que se creó la nota)
+	List VFX Graphs	Listar grafos VFX
+	Add VFX Graph	Añadir grafo VFX
+	Set VFX Graph	Ajustar grafo VFX
+	Remove VFX Graph	Quitar grafo VFX
+	Add VFX Node	Añadir nodo VFX
+	Set VFX Node	Ajustar nodo VFX
+	Remove VFX Node	Quitar nodo VFX
+	Add VFX Edge	Añadir arista VFX
+	Remove VFX Edge	Quitar arista VFX
 	A file name cannot be used. Rename the file and try again.	No se puede usar un nombre de archivo. Cambie el nombre del archivo e inténtelo de nuevo.
 	A file or folder was not accepted. See the details.	No se aceptó un archivo o una carpeta. Consulte los detalles.
 	A limit was exceeded or something required is missing. See the details.	Se superó un límite o falta algo necesario. Consulte los detalles.

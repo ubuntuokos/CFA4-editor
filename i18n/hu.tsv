@@ -7053,6 +7053,15 @@ gesture.error	{key} is required	{key} megadása kötelező
 	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Nincs ellenőrzési megjegyzés. A megjegyzés a be- és kilépési pont közti tartományhoz, vagy a lejátszófejnél lévő képkockához tartozik.
 	Review notes are not saved with the project.	Az ellenőrzési megjegyzések nem mentődnek a projekttel.
 	{note} (changed since the note was made)	{note} (a megjegyzés óta megváltozott)
+	List VFX Graphs	VFX-gráfok listázása
+	Add VFX Graph	VFX-gráf hozzáadása
+	Set VFX Graph	VFX-gráf beállítása
+	Remove VFX Graph	VFX-gráf eltávolítása
+	Add VFX Node	VFX-csomópont hozzáadása
+	Set VFX Node	VFX-csomópont beállítása
+	Remove VFX Node	VFX-csomópont eltávolítása
+	Add VFX Edge	VFX-él hozzáadása
+	Remove VFX Edge	VFX-él eltávolítása
 	A file name cannot be used. Rename the file and try again.	A fájlnév nem használható. Nevezze át a fájlt, és próbálja újra.
 	A file or folder was not accepted. See the details.	Egy fájl vagy mappa nem fogadható el. Lásd a részleteket.
 	A limit was exceeded or something required is missing. See the details.	Egy korlát túllépve, vagy hiányzik valami szükséges. Lásd a részleteket.
