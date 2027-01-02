@@ -101,3 +101,25 @@ fn camera_ids_from_alloc_are_unique_and_monotonic() {
     assert!(b > a);
     assert_eq!(s.project.camera.cameras.len(), 2);
 }
+
+#[test]
+fn camera_set_refuses_a_caller_chosen_id() {
+    let mut s = session();
+    let before = s.project.next_id;
+    for id in [before, u64::MAX / 2, u64::MAX] {
+        let err = s.execute("camera.set", json!({"camera": camera_json(Some(id), "X")})).unwrap_err().to_string();
+        assert!(err.contains("unknown camera id"), "{err}");
+    }
+    assert_eq!(s.project.next_id, before);
+    assert!(s.project.camera.cameras.is_empty());
+}
+
+#[test]
+fn camera_list_source_kind_carries_no_data() {
+    let mut s = session();
+    let mut cam = camera_json(None, "A");
+    cam["identity"]["source"] = json!({"Dng": {"make": "Acme", "model": "One"}});
+    s.execute("camera.set", json!({"camera": cam})).unwrap();
+    let listed = s.execute("camera.list", json!({})).unwrap();
+    assert_eq!(listed["cameras"][0]["source_kind"], "Dng");
+}

@@ -524,3 +524,21 @@ fn v17_minimal_loads_without_external_records() {
     let doc: serde_json::Value = serde_json::from_slice(&bytes).unwrap();
     assert!(doc["project"].get("external").is_none(), "an empty `external` writes no key");
 }
+
+#[test]
+fn a_damaged_camera_is_dropped_on_load_and_the_rest_opens() {
+    use cfa4_project::camera::{CameraEntity, CameraId, Checked};
+    let mut p = Project::new("damaged camera");
+    let good = CameraId(p.alloc_id());
+    let bad = CameraId(p.alloc_id());
+    p.camera.cameras.insert(good, CameraEntity::new(good));
+    let mut broken = CameraEntity::new(bad);
+    broken.intrinsics.focal_length_mm = -1.0;
+    p.camera.cameras.insert(bad, broken);
+    p.camera.active_camera = Some(bad);
+    let back = decode(&encode(&p, false)).unwrap().project;
+    assert!(back.camera.checked());
+    assert!(back.camera.cameras.contains_key(&good));
+    assert!(!back.camera.cameras.contains_key(&bad));
+    assert_eq!(back.camera.active_camera, None);
+}

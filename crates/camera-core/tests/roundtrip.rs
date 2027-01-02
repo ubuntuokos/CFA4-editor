@@ -162,3 +162,39 @@ fn camera_ids_are_distinct() {
     assert_ne!(a, b);
     assert!(a < b);
 }
+
+#[test]
+fn sanitize_drops_damaged_cameras_and_clears_bad_references() {
+    let mut p = CameraProject::default();
+    for id in 1..=5 {
+        p.cameras.insert(CameraId(id), CameraEntity::new(CameraId(id)));
+    }
+    let parents = [(1, 2), (2, 1), (3, 1), (4, 5)];
+    for (child, parent) in parents {
+        if let Some(c) = p.cameras.get_mut(&CameraId(child)) {
+            c.extrinsics.parent = Some(CameraId(parent));
+        }
+    }
+    if let Some(c) = p.cameras.get_mut(&CameraId(5)) {
+        c.intrinsics.focal_length_mm = -1.0;
+    }
+    p.active_camera = Some(CameraId(5));
+    assert!(!p.checked());
+
+    assert!(p.sanitize() > 0);
+    assert!(p.checked());
+    assert!(!p.cameras.contains_key(&CameraId(5)));
+    assert_eq!(p.cameras[&CameraId(3)].extrinsics.parent, Some(CameraId(1)), "a valid link survives");
+    assert_eq!(p.cameras[&CameraId(4)].extrinsics.parent, None);
+    assert_eq!(p.active_camera, None);
+    assert_eq!(p.sanitize(), 0, "a repaired section stays as it is");
+}
+
+#[test]
+fn horizontal_fov() {
+    let mut i = Intrinsics { focal_length_mm: 18.0, sensor_width_mm: 36.0, ..Intrinsics::default() };
+    let fov = i.fov_h_rad().unwrap();
+    assert!((fov - std::f64::consts::FRAC_PI_2).abs() < 1e-12);
+    i.focal_length_mm = 0.0;
+    assert_eq!(i.fov_h_rad(), None);
+}
