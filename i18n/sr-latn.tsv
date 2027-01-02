@@ -6301,6 +6301,13 @@ export.summary	Low	nizak
 	Import pack…	Uvezi paket…
 	Open a recipe folder first; the pack is unpacked into it.	Prvo otvorite fasciklu sa receptima; paket se raspakuje u nju.
 	{n} files unpacked into {dest}.	{n} datoteka raspakovano u {dest}.
+	Save to library	Sačuvaj u biblioteku
+	Saves the text as <id>.json in the open recipe folder, after the same checks as an import. It enters the library as a draft.	Čuva tekst kao <id>.json u otvorenoj fascikli recepata posle istih provera kao pri uvozu. U biblioteku ulazi kao nacrt.
+	Open a recipe folder first; the recipe is saved into it.	Prvo otvorite fasciklu recepata; recept se čuva u njoj.
+	{file} saved to the library as a draft; it needs approval like any import.	{file} je sačuvan u biblioteci kao nacrt; treba odobrenje kao svaki uvoz.
+	Nothing was saved: the file in the library stays as it was.	Ništa nije sačuvano: datoteka u biblioteci ostaje nepromenjena.
+	Overwrite recipe	Prepiši recept
+	A recipe file with this id is already in the library. Overwrite it with this text?	U biblioteci već postoji datoteka recepta sa ovim ID-om. Prepisati je ovim tekstom?
 	Background Replace	Zamena pozadine
 	Replacement Layer	Zamenski sloj
 	ADM file:	ADM datoteka:
@@ -7853,3 +7860,9 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} uklonjen iz 
 	A player set to a lower level does not play the DVD titles	Plejer podešen na niži nivo ne reprodukuje naslove DVD-a
 	Parental country	Zemlja roditeljske kontrole
 	Two-letter country code of the parental table (for example US); empty: none	Dvoslovni kod zemlje za tabelu (npr. US); prazno: nema
+	Write Chapters and Tags	Upiši poglavlja i oznake
+	Chapters file	Datoteka poglavlja
+	Remove all chapters	Ukloni sva poglavlja
+	Artist name	Ime izvođača
+	Album name	Naziv albuma
+	Release date	Datum izdavanja

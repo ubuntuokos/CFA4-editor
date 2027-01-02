@@ -26,8 +26,8 @@ Design principles:
 ## 1. Layers
 
 ```text
- L6  apps/cfa4-cli · apps/cfa4-studio-host · apps/cfa4-fetch · apps/cfa4-media-host · apps/cfa4-system-helper · apps/cfa4-provider-host
- L5  automation · store (cfa4-store) · tcsync-io · alsa-announce · surface · surface-adapters · platform · gstreamer (cfa4-gstreamer, optional) · ffmpeg (cfa4-ffmpeg, optional) · obs (cfa4-obs) · media-ops (cfa4-media-ops)
+ L6  apps/cfa4-cli · apps/cfa4-studio-host · apps/cfa4-io-host · apps/cfa4-fetch · apps/cfa4-media-host · apps/cfa4-system-helper · apps/cfa4-provider-host
+ L5  automation · store (cfa4-store) · tcsync-io · alsa-announce · surface · surface-adapters · platform · gstreamer (cfa4-gstreamer, optional) · ffmpeg (cfa4-ffmpeg, optional) · obs (cfa4-obs) · decklink (cfa4-decklink) · io (cfa4-io) · media-ops (cfa4-media-ops)
  L4  engine
  L3  render · render-contracts (cfa4-render-contracts) · render-slices (cfa4-render-slices) · render-node (cfa4-render-node) · gpu · export · smart-edit · qc · golden (test-only)
  L3  render · render-contracts (cfa4-render-contracts) · render-slices (cfa4-render-slices) · scene-job (cfa4-scene-job) · gpu · export · smart-edit · qc · golden (test-only)
@@ -35,7 +35,7 @@ Design principles:
  L2  tasks (cfa4-tasks) · assurance (cfa4-assurance) · edit · objtrack · mi · recipe · codecs · interchange · captions · external · credits · speech · face · tts · tts-text · hte · humanize · creative-workflow (cfa4-creative-workflow)
  L1  frame · io-core · capture · media · project · camera-core · audio-dsp · hrtf · text · route (cfa4-route) · audit (cfa4-audit) · adapters (cfa4-adapters) · tcsync · tlx · afd · surface-model · metrics · live · sandbox · usd-probe · model3d · surface-catalog
  L2  tasks (cfa4-tasks) · edit · objtrack · mi · recipe · codecs · interchange · captions · external · credits · speech · face · tts · tts-text · hte · creative-workflow (cfa4-creative-workflow)
- L1  frame · io-core · capture · media · project · camera-core · audio-dsp · hrtf · text · route (cfa4-route) · audit (cfa4-audit) · adapters (cfa4-adapters) · tcsync · tlx · afd · surface-model · metrics · live · sandbox · usd-probe · model3d · surface-catalog · brush
+ L1  frame · io-core · capture · media · project · camera-core · audio-dsp · hrtf · text · route (cfa4-route) · audit (cfa4-audit) · adapters (cfa4-adapters) · tcsync · tlx · afd · surface-model · metrics · live · sandbox · usd-probe · model3d · surface-catalog · brush · lottie
  L0  foundation: time · geom · color · bitstream · testkit (dev-dependency only)
      codecs/containers: isobmff · matroska · mxf · cfb · mpegts · st2110 · ogg · h264 · h264enc · hevc · vp9 · av1 · mpeg2v · dv · lcevc · prores · dnx · apv · dng · aac · ac3 · dts · mpa · opus
      documents: dcp
@@ -50,6 +50,7 @@ Crates are named `cfa4-<dir>` (`crates/time` is `cfa4-time`); new CFA4 crates ar
 | `time` | L0 | `Tick`, `FrameRate`, `TimeRange`, timecode parse/format (NDF/DF, frames, feet+frames, samples) |
 | `geom` | L0 | `Vec2`, `Rect`, `Affine`, Motion-transform composition |
 | `brush` | L1 | `cfa4-brush`: raster brush engine adapter: checked MyPaint `.myb` presets, pointer strokes onto a bounded tiled canvas over the vendored `hokusai-core` (`vendor/hokusai-core`, per-event work limits) ([plan](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-IMAGE-INTELLIGENCE-001.md) K2.3) |
+| `lottie` | L1 | `cfa4-lottie`: bounded Lottie JSON reader, dotLottie manifest pick, evaluation of a frame into transformed paths and paints; no rendering, expressions or effects ([plan](https://github.com/ubuntuokos/CFA4-Plans/blob/main/CFA4-editor/docs/plans/CFA4-TITLE-CREDITS-001-1.1.md) 21, C26a; [README](../crates/lottie/README.md)) |
 | `color` | L0 | colour spaces, transfer functions, YUV↔RGB matrices, LUTs |
 | `bitstream` | L0 | bit reader/writer, Exp-Golomb, emulation prevention |
 | `isobmff` | L0 | MP4/MOV demux and mux |
@@ -143,6 +144,8 @@ Crates are named `cfa4-<dir>` (`crates/time` is `cfa4-time`); new CFA4 crates ar
 | `io-core` | L1 | `cfa4-io-core`: shared media I/O core (CFA4-DECKLINK-READY-001 R1): the PTP state reader (`ptp4l` through `pmc`, TAI time, ST 2110 sender clock signalling), used by the live studio and later media I/O hosts; next the versioned frame ring ([README](../crates/io-core/README.md)) |
 | `anc` | L0 | `cfa4-anc`: ancillary data packets (ST 291 and relatives) for the SDI area and ST 2110-40 (CFA4-DECKLINK-001 F0.5; skeleton, [README](../crates/anc/README.md)) |
 | `capture` | L1 | `cfa4-capture`: the device-independent capture and playout interface, the HAL (CFA4-DECKLINK-001 F0.5; types and traits, no provider yet, [README](../crates/capture/README.md)) |
+| `decklink` | L5 | `cfa4-decklink`: the DeckLink binding (CFA4-DECKLINK-001 F1b.1, F1b.2, F1b.8, [ADR 0019](adr/ADR-0019-decklink-io.md)): a C++ shim over the Desktop Video SDK (`extern "C"` and plain structs only, a bounded event queue, the vendor library loaded with `dlopen` at run time and never linked), the only `unsafe` in `ffi` with ABI tests, and `DeckLinkProvider`, the `cfa4_capture::DeviceProvider`; runs only in `cfa4-io-host`; device list, attributes, profile, busy state and events work against a scripted backend, capture needs the reference card ([README](../crates/decklink/README.md)) |
+| `io` | L5 | `cfa4-io`: the supervisor of the `cfa4-io-host` process (CFA4-DECKLINK-001 F1b.3): starts it, speaks the `cfa4-capture` line protocol, refuses another protocol version, restarts it after a crash with a back-off, reports the devices lost and found again, gives up after too many crashes ([README](../crates/io/README.md)) |
 | `frame` | L1 | `VideoFrame` (planar YUV / RGBA8 / linear RGBA f32, colour metadata), `AudioBuffer` |
 | `media` | L1 | `MediaSource` trait, probing/openers, frame cache, generators, stills, image sequences, WAV / Broadcast WAV (PCM, G.711, G.722, ADPCM) |
 | `project` | L1 | document model, effect definitions, keyframes |
@@ -230,6 +233,7 @@ Crates are named `cfa4-<dir>` (`crates/time` is `cfa4-time`); new CFA4 crates ar
 | `cfa4` | L6 | desktop binary: eframe/wgpu window, cpal audio output, file dialogs, TCP control server |
 | `cfa4-cli` | L6 | headless CLI: `exec`, `run`, `inspect`, `describe`, `commands`, `import`, `export`, `render`, `probe`, `mcp`; `--bridge` targets the running app |
 | `cfa4-studio-host` | L6 | the live studio's own process: runs libobs (or the software backend), shows the scene the engine sends (S1: the project's current studio scene, `live.studio.scene.*` / `live.studio.source.*`), writes program frames into the frame ring; started, watched and restarted by the engine (`live.studio.host.*`), so a libobs crash never ends the editor (plan D2) |
+| `cfa4-io-host` | L6 | the capture and playout host (CFA4-DECKLINK-001 F1b.3): owns the device provider (DeckLink, or the mock device) in its own process so a fault in the vendor library never ends the editor; JSON lines on its standard streams (`cfa4_capture::protocol`); started, watched and restarted by `cfa4-io`; opening an input and the `ioHost` sandbox profile come with F1b.4 and F1b.5 |
 | `cfa4-fetch` | L6 | the downloader process (D5): reads one request on stdin, confines itself with the `fetch` profile of `cfa4-sandbox` (writes only the target directory, TCP out only to port 443 or the configured HTTPS proxy, no program start; refuses to run without the protections, plan D4), downloads over HTTPS (ureq + rustls, HTTPS-only redirects), checks size and SHA-256, reports JSON lines |
 | `cfa4-provider-host-bin` | L6 | the program `cfa4-provider-host`: the vendored AI_modules host process that talks to local AI servers, loopback only, in the `providerHost` profile of `cfa4-sandbox` ([ai-providers.md](ai-providers.md)) |
 | `cfa4-media-host` | L6 | the media host process (B4): FFmpeg and GStreamer decode one opened file, confined with the `mediaHost` profile; pictures return on the frame ring; a parser crash ends this process only |

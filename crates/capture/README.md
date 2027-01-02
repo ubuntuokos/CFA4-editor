@@ -12,7 +12,7 @@ A provider only gives and takes pictures, sound, timecode, ancillary data, HDR m
 
 ## Control protocol (`protocol`, F1a.3)
 
-The JSON-lines vocabulary between the supervisor and a provider process (`cfa4-io-host`, ADR 0019): `Command` and `Event`, `encode_line` / `decode_line` (lines bounded to 1 MiB; unknown messages are `ProtocolError::Unknown` so an older peer can ignore them), `check_version`. Pictures go through the frame ring (`cfa4-io-core`), whose path `Event::InputOpened` reports. No socket and no process here: the transport is the supervisor's (`cfa4-io`, F1b).
+The JSON-lines vocabulary between the supervisor and a provider process (`cfa4-io-host`, ADR 0019): `Command` and `Event`, `encode_line` / `decode_line` (lines bounded to 1 MiB; unknown messages are `ProtocolError::Unknown` so an older peer can ignore them), `check_version`, and `read_line` (a line read with memory bounded by the limit: an oversize line is thrown away, never stored). `DeviceEvent` also carries `FramesDropped` and `Busy` (F1b.8). Pictures go through the frame ring (`cfa4-io-core`), whose path `Event::InputOpened` reports. No socket and no process here: the transport is the supervisor's (`cfa4-io`, F1b).
 
 ## Mock provider (`mock`, F1a.4)
 

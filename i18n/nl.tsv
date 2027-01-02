@@ -6299,6 +6299,13 @@ export.summary	Low	laag
 	Import pack…	Pakket importeren…
 	Open a recipe folder first; the pack is unpacked into it.	Open eerst een receptenmap; het pakket wordt daarin uitgepakt.
 	{n} files unpacked into {dest}.	{n} bestanden uitgepakt in {dest}.
+	Save to library	Opslaan in de bibliotheek
+	Saves the text as <id>.json in the open recipe folder, after the same checks as an import. It enters the library as a draft.	Slaat de tekst op als <id>.json in de geopende receptenmap, na dezelfde controles als bij importeren. Hij komt als concept in de bibliotheek.
+	Open a recipe folder first; the recipe is saved into it.	Open eerst een receptenmap; het recept wordt daarin opgeslagen.
+	{file} saved to the library as a draft; it needs approval like any import.	{file} is als concept in de bibliotheek opgeslagen; het moet net als elke import worden goedgekeurd.
+	Nothing was saved: the file in the library stays as it was.	Er is niets opgeslagen: het bestand in de bibliotheek blijft zoals het was.
+	Overwrite recipe	Recept overschrijven
+	A recipe file with this id is already in the library. Overwrite it with this text?	Er staat al een receptbestand met dit id in de bibliotheek. Overschrijven met deze tekst?
 	Background Replace	Achtergrond vervangen
 	Replacement Layer	Vervangende laag
 	ADM file:	ADM-bestand:
@@ -7851,3 +7858,9 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} verwijderd u
 	A player set to a lower level does not play the DVD titles	Een speler die op een lager niveau staat, speelt de dvd-titels niet af
 	Parental country	Land van het kinderslot
 	Two-letter country code of the parental table (for example US); empty: none	Tweeletterige landcode van de tabel (bijvoorbeeld US); leeg: geen
+	Write Chapters and Tags	Hoofdstukken en tags schrijven
+	Chapters file	Hoofdstukkenbestand
+	Remove all chapters	Alle hoofdstukken verwijderen
+	Artist name	Naam van de artiest
+	Album name	Naam van het album
+	Release date	Releasedatum

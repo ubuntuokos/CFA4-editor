@@ -1,6 +1,6 @@
 {
  "contract_version": "1.0",
- "note": "Subset of `python3 scripts/_contract.py --json --static` of ffmpeg-skill 2.22.1 (commit 8b6c30528d70b262d8211c6ad0cf88b0de93d8c2): the nine allow-listed tools, flags and enums only. Full contract SHA-256 5e45e84551b26d56a7de178551fabe0ef126468ffc35aff7923c2d8077fdb2f7 (CFA4-FFMPEG-SKILL-F0-2026-11-29). Replaced by the quarterly review.",
+ "note": "Subset of `python3 scripts/_contract.py --json --static` of ffmpeg-skill 2.22.1 (commit 8b6c30528d70b262d8211c6ad0cf88b0de93d8c2): the allow-listed tools (nine in F1; `metadata` added in F5), flags and enums only. Full contract SHA-256 5e45e84551b26d56a7de178551fabe0ef126468ffc35aff7923c2d8077fdb2f7 (CFA4-FFMPEG-SKILL-F0-2026-11-29). Replaced by the quarterly review.",
  "skill": {
   "id": "ffmpeg-skill",
   "version": "2.22.1"
@@ -826,6 +826,178 @@
     }
    },
    "script": "scripts/loudness.py"
+  },
+  {
+   "name": "metadata",
+   "properties": {
+    "album": {
+     "cli": [
+      "--album"
+     ],
+     "type": "string"
+    },
+    "artist": {
+     "cli": [
+      "--artist"
+     ],
+     "type": "string"
+    },
+    "auto_chapters": {
+     "cli": [
+      "--auto-chapters"
+     ],
+     "type": "boolean"
+    },
+    "chapters": {
+     "cli": [
+      "--chapters"
+     ],
+     "type": "string"
+    },
+    "chapters_out": {
+     "cli": [
+      "--chapters-out"
+     ],
+     "type": "string"
+    },
+    "clear_chapters": {
+     "cli": [
+      "--clear-chapters"
+     ],
+     "type": "boolean"
+    },
+    "comment": {
+     "cli": [
+      "--comment"
+     ],
+     "type": "string"
+    },
+    "date": {
+     "cli": [
+      "--date"
+     ],
+     "type": "string"
+    },
+    "description_out": {
+     "cli": [
+      "--description-out"
+     ],
+     "type": "string"
+    },
+    "detect_from": {
+     "cli": [
+      "--from"
+     ],
+     "type": "string",
+     "enum": [
+      "silence",
+      "scenes",
+      "both"
+     ]
+    },
+    "dry_run": {
+     "cli": [
+      "--dry-run"
+     ],
+     "type": "boolean"
+    },
+    "fast": {
+     "cli": [
+      "--fast"
+     ],
+     "type": "boolean"
+    },
+    "genre": {
+     "cli": [
+      "--genre"
+     ],
+     "type": "string"
+    },
+    "input": {
+     "cli": "positional",
+     "type": "string"
+    },
+    "json": {
+     "cli": [
+      "--json"
+     ],
+     "type": "boolean"
+    },
+    "json_brief": {
+     "cli": [
+      "--json-brief"
+     ],
+     "type": "boolean"
+    },
+    "max_chapters": {
+     "cli": [
+      "--max-chapters"
+     ],
+     "type": "integer"
+    },
+    "min_chapter": {
+     "cli": [
+      "--min-chapter"
+     ],
+     "type": "number"
+    },
+    "output": {
+     "cli": [
+      "-o",
+      "--output"
+     ],
+     "type": "string"
+    },
+    "overwrite": {
+     "cli": [
+      "--overwrite"
+     ],
+     "type": "boolean"
+    },
+    "plan": {
+     "cli": [
+      "--plan"
+     ],
+     "type": "string"
+    },
+    "progress": {
+     "cli": [
+      "--progress"
+     ],
+     "type": "boolean"
+    },
+    "scene_threshold": {
+     "cli": [
+      "--scene-threshold"
+     ],
+     "type": "number"
+    },
+    "silence_min": {
+     "cli": [
+      "--silence-min"
+     ],
+     "type": "number"
+    },
+    "silence_threshold": {
+     "cli": [
+      "--silence-threshold"
+     ],
+     "type": "number"
+    },
+    "timeout": {
+     "cli": [
+      "--timeout"
+     ],
+     "type": "number"
+    },
+    "title": {
+     "cli": [
+      "--title"
+     ],
+     "type": "string"
+    }
+   },
+   "script": "scripts/metadata.py"
   },
   {
    "name": "probe",

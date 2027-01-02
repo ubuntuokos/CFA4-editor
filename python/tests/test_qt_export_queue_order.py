@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import os
+from collections.abc import Callable, Iterator
 from pathlib import Path
 from typing import Any
 
@@ -19,20 +20,20 @@ REAL = locate_engine()
 
 
 @pytest.fixture(scope="module")
-def app():
+def app() -> Iterator[Any]:
     yield QtWidgets.QApplication.instance() or QtWidgets.QApplication([])
 
 
 @pytest.fixture(autouse=True)
-def no_modal_dialogs(monkeypatch):
-    def refuse(self, *_args, **_kwargs):
+def no_modal_dialogs(monkeypatch: pytest.MonkeyPatch) -> None:
+    def refuse(self: Any, *_args: Any, **_kwargs: Any) -> Any:
         raise AssertionError(f"modal dialog opened: {type(self).__name__} {self.objectName()!r}")
 
     monkeypatch.setattr(QtWidgets.QDialog, "exec", refuse)
     monkeypatch.setattr(QtWidgets.QMessageBox, "exec", refuse)
 
 
-def wait_until(app, predicate, timeout_ms: int = 10_000) -> bool:
+def wait_until(app: Any, predicate: Callable[[], object], timeout_ms: int = 10_000) -> bool:
     timer = QtCore.QElapsedTimer()
     timer.start()
     while not predicate():
@@ -43,20 +44,21 @@ def wait_until(app, predicate, timeout_ms: int = 10_000) -> bool:
 
 
 @pytest.mark.skipif(REAL is None, reason="Rust engine not built (cargo build -p cfa4-cli)")
-def test_real_engine_export_queue_up_and_down_as_egui(app, tmp_path: Path):
+def test_real_engine_export_queue_up_and_down_as_egui(app: Any, tmp_path: Path) -> None:
     """Up / Down move the selected export in the queue (the engine's order, which the queue
     encodes in); the selection follows it; Up is off at the top, Down at the bottom, and both
     with no single export selected."""
     from cfa4_qt.main_window import MainWindow
 
     settings = QtCore.QSettings(str(tmp_path / "s.ini"), QtCore.QSettings.Format.IniFormat)
+    assert REAL is not None, "skipped above when the engine is not built"
     engine = EngineClient(REAL, ["--demo", "--data-dir", str(tmp_path / "data")])
     win = MainWindow(engine, settings)
     win.show()
     engine.start()
 
     def done_exec(cid: str, params: dict[str, Any]) -> Any:
-        out: list = []
+        out: list[Any] = []
         engine.execute(cid, params, on_reply=lambda r, _b: out.append(r), on_error=lambda m: out.append(("error", m)))
         assert wait_until(app, lambda: out, 10_000), cid
         assert not (isinstance(out[0], tuple) and out[0][0] == "error"), out[0]
@@ -72,8 +74,11 @@ def test_real_engine_export_queue_up_and_down_as_egui(app, tmp_path: Path):
         dlg = win.export_dialog
         assert dlg is not None and dlg.isVisible()
 
+        table = dlg.table
+
         def order() -> list[str]:
-            return [Path(dlg.table.item(r, 1).text()).name for r in range(dlg.table.rowCount())]
+            items = [table.item(r, 1) for r in range(table.rowCount())]
+            return [Path(item.text()).name if item is not None else "" for item in items]
 
         assert wait_until(app, lambda: order() == names, 10_000), order()
         up, down = dlg.queue_up, dlg.queue_down

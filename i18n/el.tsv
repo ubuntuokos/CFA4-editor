@@ -6301,6 +6301,13 @@ export.summary	Low	χαμηλή
 	Import pack…	Εισαγωγή πακέτου…
 	Open a recipe folder first; the pack is unpacked into it.	Ανοίξτε πρώτα έναν φάκελο συνταγών· το πακέτο αποσυμπιέζεται σε αυτόν.
 	{n} files unpacked into {dest}.	{n} αρχεία αποσυμπιέστηκαν στο {dest}.
+	Save to library	Αποθήκευση στη βιβλιοθήκη
+	Saves the text as <id>.json in the open recipe folder, after the same checks as an import. It enters the library as a draft.	Αποθηκεύει το κείμενο ως <id>.json στον ανοιχτό φάκελο συνταγών, μετά τους ίδιους ελέγχους με την εισαγωγή. Μπαίνει στη βιβλιοθήκη ως πρόχειρο.
+	Open a recipe folder first; the recipe is saved into it.	Ανοίξτε πρώτα έναν φάκελο συνταγών· η συνταγή αποθηκεύεται σε αυτόν.
+	{file} saved to the library as a draft; it needs approval like any import.	Το {file} αποθηκεύτηκε στη βιβλιοθήκη ως πρόχειρο· χρειάζεται έγκριση όπως κάθε εισαγωγή.
+	Nothing was saved: the file in the library stays as it was.	Δεν αποθηκεύτηκε τίποτα: το αρχείο στη βιβλιοθήκη παραμένει όπως ήταν.
+	Overwrite recipe	Αντικατάσταση συνταγής
+	A recipe file with this id is already in the library. Overwrite it with this text?	Υπάρχει ήδη αρχείο συνταγής με αυτό το id στη βιβλιοθήκη. Να αντικατασταθεί με αυτό το κείμενο;
 	Background Replace	Αντικατάσταση φόντου
 	Replacement Layer	Επίπεδο αντικατάστασης
 	ADM file:	Αρχείο ADM:
@@ -7853,3 +7860,9 @@ skills.install	Removed the skill {name} from {target}.	Το skill {name} αφα�
 	A player set to a lower level does not play the DVD titles	Μια συσκευή ρυθμισμένη σε χαμηλότερο επίπεδο δεν αναπαράγει τους τίτλους του DVD
 	Parental country	Χώρα γονικού ελέγχου
 	Two-letter country code of the parental table (for example US); empty: none	Διγράμματος κωδικός χώρας του πίνακα (π.χ. US)· κενό: καμία
+	Write Chapters and Tags	Εγγραφή κεφαλαίων και ετικετών
+	Chapters file	Αρχείο κεφαλαίων
+	Remove all chapters	Αφαίρεση όλων των κεφαλαίων
+	Artist name	Όνομα καλλιτέχνη
+	Album name	Όνομα άλμπουμ
+	Release date	Ημερομηνία κυκλοφορίας

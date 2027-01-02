@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import os
+from collections.abc import Callable, Iterator
 from pathlib import Path
 from typing import Any
 
@@ -20,20 +21,20 @@ REAL = locate_engine()
 
 
 @pytest.fixture(scope="module")
-def app():
+def app() -> Iterator[Any]:
     yield QtWidgets.QApplication.instance() or QtWidgets.QApplication([])
 
 
 @pytest.fixture(autouse=True)
-def no_modal_dialogs(monkeypatch):
-    def refuse(self, *_args, **_kwargs):
+def no_modal_dialogs(monkeypatch: pytest.MonkeyPatch) -> None:
+    def refuse(self: Any, *_args: Any, **_kwargs: Any) -> Any:
         raise AssertionError(f"modal dialog opened: {type(self).__name__} {self.objectName()!r}")
 
     monkeypatch.setattr(QtWidgets.QDialog, "exec", refuse)
     monkeypatch.setattr(QtWidgets.QMessageBox, "exec", refuse)
 
 
-def wait_until(app, predicate, timeout_ms: int = 10_000) -> bool:
+def wait_until(app: Any, predicate: Callable[[], object], timeout_ms: int = 10_000) -> bool:
     timer = QtCore.QElapsedTimer()
     timer.start()
     while not predicate():
@@ -43,7 +44,7 @@ def wait_until(app, predicate, timeout_ms: int = 10_000) -> bool:
     return True
 
 
-def test_shift_and_dynamic_texts_as_egui():
+def test_shift_and_dynamic_texts_as_egui() -> None:
     from cfa4_qt.panels.trim_monitor import dynamic_text, shift_text
 
     assert [shift_text(n) for n in (3, 0, -2, None)] == ["+3", "0", "-2", "0"]
@@ -61,7 +62,7 @@ def _drag(widget: Any, dx: int, escape: bool = False) -> None:
     a = QtCore.QPointF(widget.width() / 2 - dx / 2, widget.height() / 2)
     b = QtCore.QPointF(a.x() + dx, a.y())
 
-    def at(p):
+    def at(p: Any) -> Any:
         return widget.mapToGlobal(p.toPoint()).toPointF()
 
     QtWidgets.QApplication.sendEvent(widget, ev(t.MouseButtonPress, a, at(a), left, left, mods))
@@ -73,7 +74,7 @@ def _drag(widget: Any, dx: int, escape: bool = False) -> None:
 
 
 @pytest.mark.skipif(REAL is None, reason="Rust engine not built (cargo build -p cfa4-cli)")
-def test_real_engine_trim_monitor_and_dynamic_trimming_as_egui(app, tmp_path: Path):
+def test_real_engine_trim_monitor_and_dynamic_trimming_as_egui(app: Any, tmp_path: Path) -> None:
     """Trim mode as egui's: selecting an edit point turns the Program monitor into the two-up Trim
     Monitor (both frames, clip names, timecodes, shift counters, −N/−1/+1/+N, Apply Default
     Transitions); its buttons and drags trim; J/L trim dynamically and K commits one undo step,
@@ -83,6 +84,7 @@ def test_real_engine_trim_monitor_and_dynamic_trimming_as_egui(app, tmp_path: Pa
     from cfa4_qt.timecode import format_timecode, frame_ticks
 
     settings = QtCore.QSettings(str(tmp_path / "s.ini"), QtCore.QSettings.Format.IniFormat)
+    assert REAL is not None, "skipped above when the engine is not built"
     engine = EngineClient(REAL, ["--demo", "--data-dir", str(tmp_path / "data")])
     win = MainWindow(engine, settings)
     win.resize(1600, 1000)
@@ -95,7 +97,7 @@ def test_real_engine_trim_monitor_and_dynamic_trimming_as_egui(app, tmp_path: Pa
         return list(((win.sequence or {}).get("video") or [{}])[0].get("items") or [])
 
     def done_exec(cid: str, params: dict[str, Any]) -> Any:
-        out: list = []
+        out: list[Any] = []
         engine.execute(cid, params, on_reply=lambda r, _b: out.append(r), on_error=lambda m: out.append(("error", m)))
         assert wait_until(app, lambda: out, 10_000), cid
         win.schedule_refresh()
@@ -174,12 +176,12 @@ def test_real_engine_trim_monitor_and_dynamic_trimming_as_egui(app, tmp_path: Pa
         win.transport("playback.stop")
         assert wait_until(app, lambda: info("dynamic") is None and trim.dynamic.text() == "", 10_000)
         assert not trim.escape.isEnabled()
-        labels: list = []
+        labels: list[Any] = []
         engine.execute("history.list", {}, on_reply=lambda r, _b: labels.append(r))
         assert wait_until(app, lambda: labels, 10_000)
         assert "Dynamic Rolling Edit" in str(labels[0])
         # the committed edit, as the engine has it (the window's copy may still be refreshing)
-        seq: list = []
+        seq: list[Any] = []
         engine.execute("sequence.inspect", {}, on_reply=lambda r, _b: seq.append(r))
         assert wait_until(app, lambda: seq, 10_000)
         cut1 = seq[0]["video"][0]["items"][0]["end"]

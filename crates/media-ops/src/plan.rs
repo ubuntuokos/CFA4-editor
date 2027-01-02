@@ -45,8 +45,18 @@ fn safe_chars(text: &str, allowed: impl Fn(char) -> bool) -> bool {
     !text.is_empty() && text.len() <= 64 && text.chars().all(allowed)
 }
 
+/// What a parameter may need besides its value: where files may be, and the lists it adds to.
+struct Ctx<'a> {
+    work_dir: &'a std::path::Path,
+    roots: &'a [PathBuf],
+    run_tag: &'a str,
+    commits: Vec<Commit>,
+    /// Files the skill reads that are not media inputs (`Kind::InFile`): hashed and sandbox-readable like inputs.
+    extra_inputs: Vec<PathBuf>,
+}
+
 /// One parameter → its argument. `None`: nothing to pass (a `false` flag).
-fn argument(op: &Operation, p: &Param, value: &Value, work_dir: &std::path::Path, run_tag: &str, commits: &mut Vec<Commit>) -> Result<Option<String>, Reject> {
+fn argument(op: &Operation, p: &Param, value: &Value, cx: &mut Ctx<'_>) -> Result<Option<String>, Reject> {
     let key = p.key;
     let flag = p.flag;
     match p.kind {
@@ -89,15 +99,42 @@ fn argument(op: &Operation, p: &Param, value: &Value, work_dir: &std::path::Path
             Some((c, r)) if [c, r].iter().all(|n| n.parse::<u32>().is_ok_and(|n| (1..=20).contains(&n)) && n.len() <= 2) => Ok(Some(format!("{flag}={c}x{r}"))),
             _ => Err(bad(op, key, "must be COLSxROWS, each 1..=20")),
         },
+        Kind::Text { max_bytes } => match value.as_str() {
+            // Any Unicode is kept as it is (plan L8); only control characters are refused (no line breaks, no escapes).
+            Some(s) if s.len() <= max_bytes && !s.chars().any(char::is_control) => Ok(Some(format!("{flag}={s}"))),
+            _ => Err(bad(op, key, format!("must be text of at most {max_bytes} bytes without control characters"))),
+        },
+        Kind::InFile => {
+            let text = value.as_str().ok_or_else(|| bad(op, key, "must be a path"))?;
+            let path = paths::check_input(text, cx.roots)?;
+            let arg = format!("{flag}={}", path.display());
+            cx.extra_inputs.push(path);
+            Ok(Some(arg))
+        }
         Kind::OutFile { exts } => {
             let text = value.as_str().ok_or_else(|| bad(op, key, "must be a path"))?;
-            let final_path = paths::check_output("output file", text, work_dir, exts)?;
-            let staging = paths::staging_path(&final_path, run_tag);
+            let final_path = paths::check_output("output file", text, cx.work_dir, exts)?;
+            let staging = paths::staging_path(&final_path, cx.run_tag);
             let arg = format!("{flag}={}", staging.display());
-            commits.push(Commit { staging, final_path });
+            cx.commits.push(Commit { staging, final_path });
             Ok(Some(arg))
         }
     }
+}
+
+/// Parameter combinations the skill would refuse anyway; refused here first so that nothing starts (AC-02).
+fn check_combination(op: &Operation, params: &serde_json::Map<String, Value>) -> Result<(), Reject> {
+    if op.name != "metadata" {
+        return Ok(());
+    }
+    let given = |key: &str| params.get(key).is_some_and(|v| v.as_bool() != Some(false));
+    if given("chapters") && given("clearChapters") {
+        return Err(bad(op, "clearChapters", "cannot be used together with `chapters`"));
+    }
+    if !op.params.iter().any(|p| given(p.key)) {
+        return Err(bad(op, "chapters", "nothing to write: give `chapters`, `clearChapters` or at least one tag"));
+    }
+    Ok(())
 }
 
 /// Validate `req` against the catalog and the path rules and build the plan. Nothing is started,
@@ -124,19 +161,26 @@ pub fn build(req: &Request, rt: &Runtime, run_tag: &str) -> Result<Plan, Reject>
 
     // parameters: every key must be listed
     let mut flags = Vec::new();
-    let mut commits = Vec::new();
     for key in req.params.keys() {
         if op.param(key).is_none() {
             return Err(Reject::UnknownParam { op: op.name, key: key.chars().take(64).collect() });
         }
     }
+    let mut cx = Ctx { work_dir: &work_dir, roots: &roots, run_tag, commits: Vec::new(), extra_inputs: Vec::new() };
     for p in op.params {
         if let Some(value) = req.params.get(p.key)
-            && let Some(arg) = argument(op, p, value, &work_dir, run_tag, &mut commits)?
+            && let Some(arg) = argument(op, p, value, &mut cx)?
         {
             flags.push(arg);
         }
     }
+    check_combination(op, &req.params)?;
+    let Ctx { mut commits, extra_inputs, .. } = cx;
+    // the positional arguments are the media inputs only; the files the skill reads besides them are hashed and
+    // readable in the sandbox like inputs
+    let media_inputs = inputs.clone();
+    let mut inputs = inputs;
+    inputs.extend(extra_inputs);
 
     // the main output
     let measure_only = |key: &str| req.params.get(key).and_then(Value::as_bool) == Some(true);
@@ -165,7 +209,7 @@ pub fn build(req: &Request, rt: &Runtime, run_tag: &str) -> Result<Plan, Reject>
 
     // argument vector: python flags (no user site, no byte code), script, inputs, fixed, params, adapter-set
     let mut args = vec!["-B".to_string(), "-s".into(), rt.script(op.script).display().to_string()];
-    args.extend(inputs.iter().map(|p| p.display().to_string()));
+    args.extend(media_inputs.iter().map(|p| p.display().to_string()));
     args.extend(op.fixed.iter().map(|s| (*s).to_string()));
     args.extend(flags);
     args.push("--json".into());
