@@ -20,6 +20,9 @@ pub const SILENCE_DB: f32 = -120.0;
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub enum AudioKind {
+    /// The sound of a playing file: the device is the path of its sound ring
+    /// ([`crate::ring::create_sound`]).
+    Media,
     /// A microphone or line input.
     Input,
     /// What the computer plays (the monitor of an output device).

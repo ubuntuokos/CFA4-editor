@@ -103,7 +103,7 @@ impl From<cfa4_io_core::ring::RingError> for StudioError {
 /// Result alias of this crate.
 pub type Result<T> = std::result::Result<T, StudioError>;
 
-pub use cfa4_io_core::frame::{Frame, PixelFormat};
+pub use cfa4_io_core::frame::{Audio, AudioFormat, Frame, PixelFormat};
 
 /// Output video of the studio: the canvas size and the frame rate.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]

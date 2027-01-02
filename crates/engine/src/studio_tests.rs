@@ -428,3 +428,14 @@ a=ts-refclk:ptp=IEEE1588-2008:00-00-00-FF-FE-00-00-01:127\r\na=mediaclk:direct=0
     s.undo().expect("undo");
     assert!(matches!(&s.project.studio.scenes[0].sources[0].kind, SourceKind::St2110 { link_offset_us: 0, .. }));
 }
+
+#[test]
+fn a_media_file_has_a_mixer_strip_and_plays_its_sound() {
+    use super::{AudioDirection, program_audio};
+    let mut s = Session::default();
+    s.execute("live.studio.scene.add", json!({})).expect("scene");
+    let out = s.execute("live.studio.source.add", json!({"type": "media", "path": "/tmp/a.mp4", "volumeDb": -6})).expect("media")["source"].clone();
+    assert_eq!(out["mix"]["volumeDb"], json!(-6.0));
+    let audio = program_audio(&s.project.studio);
+    assert_eq!((audio.len(), audio[0].direction, audio[0].mix.volume_db), (1, AudioDirection::Media, -6.0));
+}

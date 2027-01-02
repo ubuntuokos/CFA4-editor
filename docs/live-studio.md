@@ -48,6 +48,14 @@ keeps its identity across reboots and ports. A camera can be opened by one layer
 is empty or a camera cannot be opened for lack of permission, the user may not be in the `video`
 group.
 
+## Media file sound (S3)
+
+A `media` source with an audio track has a mixer strip like the other sound sources: the same
+`volumeDb`, `muted` and `syncOffsetMs`, and it is part of the program sound. The player decodes the
+file, converts it to 48 kHz stereo and hands it to the host in 20 ms chunks through a second shared
+ring next to the picture ring; the host feeds them to libobs (the `cfa4_sound` input), so the fader
+and the sync offset act on it the same way as on a capture. A file without sound stays silent.
+
 ## Measuring picture and sound sync
 
 `cfa4_obs::sync::flash_to_beep_ms` gives the offset between the first flash of a picture series and

@@ -327,17 +327,31 @@ fn build_scene(sync: &mut SceneSync, s: &Session) -> HostScene {
     sync.problems = problems;
     let audio = studio::program_audio(st)
         .into_iter()
-        .map(|a| AudioRef {
-            id: a.source,
-            kind: match a.direction {
-                studio::AudioDirection::Input => AudioKind::Input,
-                studio::AudioDirection::Output => AudioKind::Output,
-            },
-            device: a.device,
-            mix: cfa4_obs::sources::AudioMix { volume_db: a.mix.volume_db, muted: a.mix.muted, sync_offset_ms: a.mix.sync_offset_ms },
+        .filter_map(|a| {
+            let (kind, device) = match a.direction {
+                studio::AudioDirection::Input => (AudioKind::Input, a.device),
+                studio::AudioDirection::Output => (AudioKind::Output, a.device),
+                // a file that is not playing, or has no sound, has none to mix
+                studio::AudioDirection::Media => (AudioKind::Media, sound_of(sync, a.source)?),
+            };
+            Some(AudioRef {
+                id: a.source,
+                kind,
+                device,
+                mix: cfa4_obs::sources::AudioMix { volume_db: a.mix.volume_db, muted: a.mix.muted, sync_offset_ms: a.mix.sync_offset_ms },
+            })
         })
         .collect();
     HostScene { revision: sync.revision, layers: host_layers, audio }
+}
+
+/// The sound ring of the playing file `id`, if it has sound.
+fn sound_of(sync: &SceneSync, id: u64) -> Option<String> {
+    let prefix = format!("{id}|");
+    sync.feeds.iter().find_map(|(k, f)| match f {
+        Feed::Media(m) if k.starts_with(&prefix) => m.sound.as_ref().map(|p| p.to_string_lossy().into_owned()),
+        _ => None,
+    })
 }
 
 fn screen_target(t: cfa4_project::studio::ScreenTarget) -> cfa4_obs::sources::ScreenTarget {

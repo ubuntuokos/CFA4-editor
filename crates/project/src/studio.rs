@@ -319,6 +319,11 @@ impl SourceKind {
         matches!(self, SourceKind::AudioInput { .. } | SourceKind::AudioOutput { .. })
     }
 
+    /// Whether the source has a mixer strip: sound sources and playing files.
+    pub fn has_sound(&self) -> bool {
+        self.is_audio() || matches!(self, SourceKind::Media { .. })
+    }
+
     /// Whether the source's picture keeps changing (a playing file, the live program): the host
     /// takes it as a feed of frames, not as one picture.
     pub fn is_moving(&self) -> bool {

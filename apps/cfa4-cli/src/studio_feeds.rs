@@ -39,8 +39,11 @@ pub struct MediaFeed {
     pub ring: PathBuf,
     pub width: u32,
     pub height: u32,
+    /// The ring of the file's sound; `None` for a silent file.
+    pub sound: Option<PathBuf>,
     stop: Arc<AtomicBool>,
     thread: Option<std::thread::JoinHandle<()>>,
+    sound_thread: Option<std::thread::JoinHandle<()>>,
 }
 
 impl MediaFeed {
@@ -63,6 +66,8 @@ impl MediaFeed {
         let stop = Arc::new(AtomicBool::new(false));
         let stop2 = stop.clone();
         let label = name.to_owned();
+        let has_sound = !info.audio_streams.is_empty();
+        let sound_source = source.clone();
         let thread = std::thread::Builder::new().name("cfa4-studio-media".into()).spawn(move || {
             let run = std::panic::AssertUnwindSafe(|| play(&*source, &mut writer, (width, height), rate, duration, looping, &stop2));
             if std::panic::catch_unwind(run).is_err() {
@@ -76,7 +81,41 @@ impl MediaFeed {
                 return Err(format!("starting the player: {e}"));
             }
         };
-        Ok(Self { ring, width, height, stop, thread: Some(thread) })
+        // a sound that cannot start leaves the picture playing
+        let mut feed = Self { ring, width, height, sound: None, stop, thread: Some(thread), sound_thread: None };
+        if has_sound && let Err(e) = feed.start_sound(dir, name, sound_source, duration, looping) {
+            log::warn!("live studio: the sound of {name}: {e}");
+        }
+        Ok(feed)
+    }
+
+    fn start_sound(&mut self, dir: &Path, name: &str, source: SharedSource, duration: Tick, looping: bool) -> Result<(), String> {
+        let path = ring::create_sound(dir).map_err(|e| e.to_string())?;
+        let mut writer = match RingWriter::open(&path, 1) {
+            Ok(w) => w,
+            Err(e) => {
+                ring::remove(&path);
+                return Err(e.to_string());
+            }
+        };
+        let stop = self.stop.clone();
+        let label = name.to_owned();
+        let thread = std::thread::Builder::new().name("cfa4-studio-sound".into()).spawn(move || {
+            let run = std::panic::AssertUnwindSafe(|| play_sound(&*source, &mut writer, duration, looping, &stop));
+            if std::panic::catch_unwind(run).is_err() {
+                log::warn!("live studio: playing the sound of {label} failed; it stops");
+            }
+        });
+        match thread {
+            Ok(t) => {
+                (self.sound, self.sound_thread) = (Some(path), Some(t));
+                Ok(())
+            }
+            Err(e) => {
+                ring::remove(&path);
+                Err(format!("starting the player: {e}"))
+            }
+        }
     }
 }
 
@@ -86,8 +125,75 @@ impl Drop for MediaFeed {
         if let Some(t) = self.thread.take() {
             let _ = t.join();
         }
+        if let Some(t) = self.sound_thread.take() {
+            let _ = t.join();
+        }
+        if let Some(sound) = &self.sound {
+            ring::remove(sound);
+        }
         ring::remove(&self.ring);
     }
+}
+
+/// The sound player: 20 ms chunks of stereo, each written when it is due on the wall clock (the
+/// picture's player starts at the same moment), from the start again when looping.
+fn play_sound(source: &dyn cfa4_media::MediaSource, writer: &mut RingWriter, duration: Tick, looping: bool, stop: &AtomicBool) {
+    let total = i64::try_from(i128::from(duration.0) * i128::from(ring::SOUND_RATE) / i128::from(cfa4_time::TICKS_PER_SECOND)).unwrap_or(i64::MAX).max(1);
+    let chunk = ring::SOUND_CHUNK;
+    let start = Instant::now();
+    let mut k = 0u64;
+    while !stop.load(Ordering::SeqCst) {
+        let samples = k.saturating_mul(chunk as u64);
+        let due = Duration::from_nanos(samples.saturating_mul(1_000_000_000) / u64::from(ring::SOUND_RATE));
+        let now = start.elapsed();
+        if now < due {
+            std::thread::sleep((due - now).min(Duration::from_millis(50)));
+            continue;
+        }
+        k += 1;
+        // far behind (a slow decoder, a suspended machine): drop, do not burst
+        if now.saturating_sub(due) > Duration::from_millis(200) {
+            continue;
+        }
+        let at = i64::try_from(samples).unwrap_or(i64::MAX);
+        if !looping && at >= total {
+            return;
+        }
+        let buffer = match source.audio(at % total, chunk, ring::SOUND_RATE) {
+            Ok(b) => b,
+            Err(e) => {
+                log::debug!("live studio: decoding sound at sample {at}: {e}");
+                continue;
+            }
+        };
+        let frame = Frame {
+            width: 16,
+            height: 16,
+            stride: 64,
+            format: PixelFormat::Bgra8,
+            pts_ns: u64::try_from(due.as_nanos()).unwrap_or(u64::MAX),
+            data: vec![0; 1024],
+        };
+        let extras = ring::Extras { audio: Some(stereo_s32(&buffer.channels, chunk)), ..Default::default() };
+        if writer.write_with(&frame, &extras).is_err() {
+            return;
+        }
+    }
+}
+
+/// `frames` interleaved stereo 32-bit sample frames of planar sound: the first two channels, a mono
+/// one on both sides, silence where there is nothing.
+fn stereo_s32(channels: &[Vec<f32>], frames: usize) -> cfa4_obs::Audio {
+    let left = channels.first();
+    let right = channels.get(1).or(left);
+    let mut data = Vec::with_capacity(frames * 8);
+    for i in 0..frames {
+        for side in [left, right] {
+            let v = side.and_then(|c| c.get(i)).copied().filter(|v| v.is_finite()).unwrap_or(0.0).clamp(-1.0, 1.0);
+            data.extend_from_slice(&((f64::from(v) * f64::from(i32::MAX)) as i32).to_le_bytes());
+        }
+    }
+    cfa4_obs::Audio { channels: 2, format: cfa4_obs::AudioFormat::S32, data }
 }
 
 /// The player: the frame due on the wall clock, decoded and written; frames that are late are
@@ -387,5 +493,13 @@ a=ts-refclk:ptp=IEEE1588-2008:00-00-00-FF-FE-00-00-01:127\r\na=mediaclk:direct=0
         let e = St2110Feed::start(&d, &pq, 0).err().expect("PQ is refused");
         assert!(e.contains("PQ"), "{e}");
         let _ = std::fs::remove_dir_all(&d);
+    }
+
+    #[test]
+    fn planar_sound_becomes_interleaved_stereo() {
+        let mono = stereo_s32(&[vec![1.0, f32::NAN]], 3);
+        assert_eq!((mono.channels, mono.sample_frames()), (2, 3));
+        let samples: Vec<i32> = mono.data.chunks_exact(4).map(|b| i32::from_le_bytes([b[0], b[1], b[2], b[3]])).collect();
+        assert_eq!(samples, [i32::MAX, i32::MAX, 0, 0, 0, 0]);
     }
 }

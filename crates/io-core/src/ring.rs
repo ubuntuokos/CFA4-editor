@@ -231,6 +231,20 @@ fn create_with(dir: &Path, g: Geometry) -> Result<PathBuf> {
     Err(RingError::Ring("no free frame ring name".into()))
 }
 
+/// Creates a ring that carries sound in chunks: `slots` (2..=16) of them, each at most
+/// `audio_bytes` beside a token 16×16 picture. A reader takes them in order ([`RingReader::get`]).
+pub fn create_chunks(dir: &Path, audio_bytes: u64, slots: u32) -> Result<PathBuf> {
+    if !(2..=16).contains(&slots) {
+        return Err(RingError::Invalid(format!("a chunk ring has 2..=16 slots, not {slots}")));
+    }
+    let mut g = Geometry::for_format(MIN_SIDE, MIN_SIDE, PixelFormat::Bgra8, audio_bytes, 0)?;
+    g.slots = slots;
+    if g.file_len() > MAX_FILE {
+        return Err(RingError::Invalid("the sound chunks do not fit a ring".into()));
+    }
+    create_with(dir, g)
+}
+
 /// Removes a ring file (ignores a file already gone).
 pub fn remove(path: &Path) {
     let _ = std::fs::remove_file(path);
@@ -384,6 +398,14 @@ impl RingReader {
             }
         }
         Ok(None)
+    }
+
+    /// Frame `seq`, or `None` when it is not (or no longer) in the ring, or cannot be read.
+    pub fn get(&self, seq: u64) -> Result<Option<RingFrame>> {
+        if seq == 0 {
+            return Ok(None);
+        }
+        Ok(self.read_slot(seq)?.flatten())
     }
 
     /// `Ok(None)`: torn, try again. `Ok(Some(None))`: dropped for good (unknown format).
@@ -642,5 +664,21 @@ mod tests {
         let slot = HEADER + (1 % u64::from(SLOTS)) * (SLOT_HEADER + u64::from(W * H * 4) + 16);
         file.write_all_at(&u32::MAX.to_le_bytes(), slot + 56).expect("poke");
         assert!(reader.latest().is_err());
+    }
+
+    #[test]
+    fn chunks_are_read_in_order_and_old_ones_are_gone() {
+        let path = create_chunks(&dir(), 64, 4).expect("ring");
+        let mut w = RingWriter::open(&path, 1).expect("writer");
+        let r = RingReader::open(&path).expect("reader");
+        for i in 1..=6u64 {
+            w.write(&Frame { width: 16, height: 16, stride: 64, format: PixelFormat::Bgra8, pts_ns: i, data: vec![0; 1024] }).expect("write");
+        }
+        assert!(r.get(1).expect("read").is_none(), "overwritten");
+        assert_eq!(r.get(3).expect("read").map(|f| f.frame.pts_ns), Some(3));
+        assert_eq!(r.get(6).expect("read").map(|f| f.frame.pts_ns), Some(6));
+        assert!(r.get(7).expect("read").is_none() && r.get(0).expect("read").is_none());
+        assert!(create_chunks(&dir(), 64, 17).is_err());
+        remove(&path);
     }
 }
