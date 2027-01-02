@@ -105,6 +105,8 @@ fn the_model_runs_and_finds_no_face_in_a_flat_picture() {
         eprintln!("skipped: set CFA4_YUNET_MODEL to the downloaded yunet_n_dynamic.onnx");
         return;
     };
+    // test models are downloaded only into /opt/AI-modells/CFA4 (docs/testing.md §6), e.g.
+    // CFA4_YUNET_MODEL=/opt/AI-modells/CFA4/yunet/yunet_n_dynamic.onnx
     let net = YuNet::from_file(std::path::Path::new(&path)).expect("the model loads");
     // a grey gradient (what an ffmpeg test source without people looks like): no face
     let (w, h) = (100, 70);
