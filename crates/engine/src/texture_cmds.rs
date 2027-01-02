@@ -29,7 +29,7 @@ use cfa4_texture_nntc::NntcBackend;
 use cfa4_texture_orch::{CacheIndex, CachedEntry, OrchError, Orchestrator};
 
 use crate::commands::{CommandSpec, always, bad, bool_p, str_p, u64_p};
-use crate::{EngineError, Result, Session};
+use crate::{Result, Session};
 
 /// Most source files of one encode job (the NNTC limit is the smaller one).
 const MAX_SOURCES: usize = 16;
@@ -281,7 +281,7 @@ fn encode(s: &mut Session, p: &Value) -> Result<Value> {
         run();
         poll(s);
     } else {
-        std::thread::Builder::new().name("cfa4-texture".into()).spawn(run).map_err(|e| EngineError::Other(e.to_string()))?;
+        crate::background::start(s, id, crate::background::Need::background(1024, 2), "cfa4-texture", run)?;
     }
     let mut out = json!({"job": id});
     if wait && let Some((_, v)) = s.texture.results.iter().find(|(j, _)| *j == id) {

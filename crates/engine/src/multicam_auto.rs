@@ -220,7 +220,7 @@ fn start_job(s: &mut Session, mics: Vec<Mic>, clip: TrackItem, steps: usize) -> 
     };
     let work = crate::export_tools::guard_job(job.progress.clone(), job.result.clone(), work);
     s.jobs.push(job);
-    std::thread::Builder::new().name("cfa4-autoswitch".into()).spawn(work).map_err(|e| EngineError::Other(e.to_string()))?;
+    crate::background::start(s, id, crate::background::Need::background(512, 1), "cfa4-autoswitch", work)?;
     Ok(json!({"job": id}))
 }
 
@@ -562,6 +562,10 @@ mod tests {
         assert_eq!(s.active_sequence().unwrap().audio_tracks, audio_before, "audio is left alone");
         s.execute("edit.undo", json!({})).unwrap();
         assert_eq!(cuts(&s), [(0, 0)], "one undo step");
+
+        // TASK-CONTROL-CENTER T1: the background analysis waits for its turn
+        let starved = json!({"clips": [clip], "microphones": mics, "background": true});
+        crate::background::starved::waits_cancels_and_runs(&mut s, CMD, starved);
 
         // the same as a background job: preview, then apply what it heard
         let job = s.execute(CMD, json!({"clips": [clip], "microphones": mics, "background": true})).unwrap()["job"].as_u64().unwrap();
