@@ -6295,6 +6295,13 @@ export.summary	Low	lav
 	Import pack…	Importér pakke…
 	Open a recipe folder first; the pack is unpacked into it.	Åbn først en opskriftsmappe; pakken pakkes ud i den.
 	{n} files unpacked into {dest}.	{n} filer udpakket i {dest}.
+	Save to library	Gem i biblioteket
+	Saves the text as <id>.json in the open recipe folder, after the same checks as an import. It enters the library as a draft.	Gemmer teksten som <id>.json i den åbne opskriftsmappe efter de samme kontroller som ved import. Den kommer ind i biblioteket som en kladde.
+	Open a recipe folder first; the recipe is saved into it.	Åbn først en opskriftsmappe; opskriften gemmes i den.
+	{file} saved to the library as a draft; it needs approval like any import.	{file} er gemt i biblioteket som en kladde; den skal godkendes som enhver import.
+	Nothing was saved: the file in the library stays as it was.	Intet blev gemt: filen i biblioteket er uændret.
+	Overwrite recipe	Overskriv opskrift
+	A recipe file with this id is already in the library. Overwrite it with this text?	Der er allerede en opskriftsfil med dette id i biblioteket. Vil du overskrive den med denne tekst?
 	Background Replace	Udskift baggrund
 	Replacement Layer	Erstatningslag
 	ADM file:	ADM-fil:

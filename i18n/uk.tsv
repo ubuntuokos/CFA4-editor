@@ -6275,6 +6275,13 @@
 	Import pack…	Імпортувати пакет…
 	Open a recipe folder first; the pack is unpacked into it.	Спершу відкрийте теку рецептів: пакет буде розпаковано в неї.
 	{n} files unpacked into {dest}.	Файлів розпаковано: {n}, тека {dest}.
+	Save to library	Зберегти в бібліотеці
+	Saves the text as <id>.json in the open recipe folder, after the same checks as an import. It enters the library as a draft.	Зберігає текст як <id>.json у відкритій теці рецептів після тих самих перевірок, що й імпорт. У бібліотеку потрапляє як чернетка.
+	Open a recipe folder first; the recipe is saved into it.	Спершу відкрийте теку рецептів; рецепт збережеться в ній.
+	{file} saved to the library as a draft; it needs approval like any import.	{file} збережено в бібліотеці як чернетку; як і будь-який імпорт, вона потребує затвердження.
+	Nothing was saved: the file in the library stays as it was.	Нічого не збережено: файл у бібліотеці залишився без змін.
+	Overwrite recipe	Перезаписати рецепт
+	A recipe file with this id is already in the library. Overwrite it with this text?	У бібліотеці вже є файл рецепта з цим id. Перезаписати його цим текстом?
 	Background Replace	Заміна тла
 	Replacement Layer	Шар заміни
 	ADM file:	Файл ADM:
