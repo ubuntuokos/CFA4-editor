@@ -452,7 +452,7 @@ pub enum HandSource {
     Manual,
     /// (b) the calibrating Learn.
     Calibration,
-    /// (c) the desktop's setting (KDE `kcminputrc`, GNOME `gsettings`).
+    /// (c) the desktop's setting (KDE `kcminputrc`).
     Desktop,
 }
 
@@ -473,7 +473,7 @@ pub struct Hand {
     pub manual: Option<bool>,
     pub calibrated: Option<bool>,
     pub desktop: Option<bool>,
-    /// `kde-device`, `kde-defaults`, `libinput-default`, `gnome` or `unknown`.
+    /// `kde-device`, `kde-defaults`, `libinput-default` or `unknown`.
     pub desktop_origin: String,
     /// The swap in use (changes only with nothing held, V-34).
     pub applied: Option<bool>,
