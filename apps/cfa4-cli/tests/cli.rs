@@ -469,6 +469,20 @@ fn binaural_renders_a_surround_file_to_two_ears_deterministically() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
+/// An EOF right after the start ends the session while the GPU compositor's device is still being
+/// opened in the background; the process used to exit under it and crash (a few runs in a hundred).
+#[test]
+fn serve_ends_cleanly_on_eof_right_after_the_start() {
+    let dir = std::env::temp_dir().join(format!("cfa4-serve-eof-{}", std::process::id()));
+    std::fs::create_dir_all(&dir).expect("temp dir");
+    for i in 0..40 {
+        let out =
+            Command::new(env!("CARGO_BIN_EXE_cfa4-cli")).args(["serve", "--no-db", "--data-dir"]).arg(&dir).stdin(Stdio::null()).output().expect("run serve");
+        assert!(out.status.success(), "run {i}: {} {}", out.status, String::from_utf8_lossy(&out.stderr));
+    }
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
 /// CFA4-DCPOMATIC-002 E1 (#1496): `serve` does not confine the engine by default, because the
 /// profile has no per-file permission yet and blocks files outside the project folder and the
 /// DCP-o-matic tools. `--confine` applies it. The Qt GUI starts `serve` without the flag.
