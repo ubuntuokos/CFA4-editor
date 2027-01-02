@@ -1812,6 +1812,7 @@ fn presets_save(s: &mut Session, p: &Value) -> Result<Value> {
         category: str_p(p, "category").unwrap_or("User").to_string(),
         description: str_p(p, "description").map(str::to_string).unwrap_or_else(|| format!("{} (custom)", settings.format.label())),
         settings,
+        qc_profile: None,
         builtin: false,
     };
     match existing {

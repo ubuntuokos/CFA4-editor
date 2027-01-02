@@ -22,6 +22,8 @@ use crate::profile::Bounds;
 pub const MAX_LIST: usize = 32;
 /// Longest label in a list.
 pub const MAX_LABEL: usize = 64;
+/// Longest `source` text of a target.
+pub const MAX_SOURCE: usize = 512;
 
 /// Bounds that grade a number: inside `pass` is PASS, inside `accept` only is WARN.
 #[derive(Debug, Clone, Copy, PartialEq, Default, Serialize, Deserialize)]
@@ -184,6 +186,13 @@ pub struct Target {
     pub audio: Option<AudioTarget>,
     #[serde(default)]
     pub loudness: Option<LoudnessTarget>,
+    /// Where the requirements come from (a document, a web page). Without it the target is CFA4's
+    /// own default and says nothing about what a platform or a broadcaster accepts.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub source: Option<String>,
+    /// The day `source` was last checked, `YYYY-MM-DD`. Given together with `source`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub checked: Option<String>,
 }
 
 /// A tolerance in milliseconds: `pass` and `accept` are the largest absolute differences.
@@ -241,6 +250,20 @@ impl Target {
     }
 
     fn check(&self) -> Result<(), String> {
+        match (&self.source, &self.checked) {
+            (None, None) => {}
+            (Some(s), Some(d)) => {
+                if s.trim().is_empty() || s.len() > MAX_SOURCE {
+                    return Err(format!("source: empty or longer than {MAX_SOURCE} bytes"));
+                }
+                // chrono alone also takes `2027-1-2` or `+2027-1-01`, so the shape is checked too
+                let shaped = d.len() == 10 && d.bytes().enumerate().all(|(i, b)| if i == 4 || i == 7 { b == b'-' } else { b.is_ascii_digit() });
+                if !shaped || chrono::NaiveDate::parse_from_str(d, "%Y-%m-%d").is_err() {
+                    return Err("checked: not a date written as YYYY-MM-DD".into());
+                }
+            }
+            _ => return Err("source and checked: give both or neither".into()),
+        }
         if let Some(c) = &self.container {
             if c.allow.is_empty() {
                 return Err("container.allow: no container".into());
