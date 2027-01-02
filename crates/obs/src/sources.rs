@@ -53,11 +53,14 @@ pub struct AudioMix {
     /// Delays the sound against the picture, in milliseconds (negative: advances it).
     #[serde(default)]
     pub sync_offset_ms: i32,
+    /// The operator also hears the source on the default output (libobs monitoring).
+    #[serde(default)]
+    pub monitoring: bool,
 }
 
 impl Default for AudioMix {
     fn default() -> Self {
-        AudioMix { volume_db: 0.0, muted: false, sync_offset_ms: 0 }
+        AudioMix { volume_db: 0.0, muted: false, sync_offset_ms: 0, monitoring: false }
     }
 }
 
@@ -76,7 +79,7 @@ impl AudioMix {
     /// The strip with every number inside its limits (the host reads it from another process).
     pub fn clamped(self) -> Self {
         let volume_db = if self.volume_db.is_finite() { self.volume_db.clamp(MIN_VOLUME_DB, MAX_VOLUME_DB) } else { 0.0 };
-        AudioMix { volume_db, muted: self.muted, sync_offset_ms: self.sync_offset_ms.clamp(MIN_SYNC_MS, MAX_SYNC_MS) }
+        AudioMix { volume_db, sync_offset_ms: self.sync_offset_ms.clamp(MIN_SYNC_MS, MAX_SYNC_MS), ..self }
     }
 
     /// The linear factor libobs multiplies the samples with.
@@ -409,16 +412,16 @@ mod tests {
     fn the_mixer_strip_is_clamped_and_does_not_change_the_capture() {
         let a = AudioRef { id: 1, kind: AudioKind::Input, device: String::new(), mix: AudioMix::default() };
         assert_eq!(serde_json::to_string(&a).expect("json"), r#"{"id":1,"kind":"input","device":""}"#);
-        let b = AudioRef { mix: AudioMix { volume_db: -6.0, muted: true, sync_offset_ms: 40 }, ..a.clone() };
+        let b = AudioRef { mix: AudioMix { volume_db: -6.0, muted: true, sync_offset_ms: 40, ..Default::default() }, ..a.clone() };
         let line = serde_json::to_string(&b).expect("json");
-        assert_eq!(line, r#"{"id":1,"kind":"input","device":"","mix":{"volumeDb":-6.0,"muted":true,"syncOffsetMs":40}}"#);
+        assert_eq!(line, r#"{"id":1,"kind":"input","device":"","mix":{"volumeDb":-6.0,"muted":true,"syncOffsetMs":40,"monitoring":false}}"#);
         assert_eq!(serde_json::from_str::<AudioRef>(&line).ok(), Some(b.clone()));
         assert!(a.same_capture(&b) && a != b);
         assert!(!a.same_capture(&AudioRef { id: 2, ..a.clone() }));
         assert!((AudioMix::default().gain() - 1.0).abs() < 1e-6);
         assert!((AudioMix { volume_db: -20.0, ..Default::default() }.gain() - 0.1).abs() < 1e-6);
         assert_eq!(AudioMix { sync_offset_ms: 40, ..Default::default() }.sync_offset_ns(), 40_000_000);
-        let wild = AudioMix { volume_db: f32::INFINITY, muted: false, sync_offset_ms: i32::MIN }.clamped();
+        let wild = AudioMix { volume_db: f32::INFINITY, muted: false, sync_offset_ms: i32::MIN, ..Default::default() }.clamped();
         assert_eq!((wild.volume_db, wild.sync_offset_ms), (0.0, MIN_SYNC_MS));
         assert_eq!(AudioMix { volume_db: 1e9, ..Default::default() }.clamped().volume_db, MAX_VOLUME_DB);
         // a line of another version with a strip field missing or extra still reads
