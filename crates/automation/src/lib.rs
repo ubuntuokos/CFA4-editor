@@ -11,7 +11,6 @@
 #![cfg_attr(not(test), deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable))]
 
 pub mod bridge;
-mod ctx;
 pub mod long_job;
 pub mod server;
 
@@ -28,8 +27,6 @@ pub enum AutomationError {
     Bridge(String),
     #[error("app: {0}")]
     App(String),
-    #[error(transparent)]
-    Ctx(#[from] cfa4_ctx::CtxError),
     #[error("{0}")]
     Other(String),
 }
