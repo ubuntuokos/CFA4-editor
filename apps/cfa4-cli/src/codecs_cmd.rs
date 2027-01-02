@@ -343,6 +343,7 @@ const NOT_CODECS: &[&str] = &[
     "ingest",
     "ingest-capture",
     "decklink",
+    "io",
     "model3d",
     "redline",
     "edit",
