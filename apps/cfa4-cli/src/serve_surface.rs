@@ -550,7 +550,7 @@ impl State {
         gesture_ui::evdev_present(&present);
         gesture_ui::evdev_set_wayland(wayland_session());
         // E5: the desktop's values; the swap applies in the engine once nothing is held (V-34)
-        let desktop = self.pointer_desktop.get_or_insert_with(|| DesktopReader::from_env()).read_all(&found.nodes, Instant::now());
+        let desktop = self.pointer_desktop.get_or_insert_with(DesktopReader::from_env).read_all(&found.nodes, Instant::now());
         gesture_ui::evdev_desktop(&desktop_infos(&desktop));
         for node in found.nodes {
             let id = node.device.0.clone();
