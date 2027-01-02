@@ -22,10 +22,8 @@
 //!   KConfig's escapes (`\\`, `\s`, `\t`, `\n`, `\r`, `\xNN`, and the `\\;` / `\\,`
 //!   keep-as-is forms) as `printableToString` / `charFromHex` do (`kconfigini.cpp` 718–809). A
 //!   missing, unreadable, too large or binary file is skipped ("unknown" when no layer remains).
-//! - **GNOME** ([`GnomeProbe`], best effort, 6/15): `/usr/bin/gsettings get
-//!   org.gnome.desktop.peripherals.mouse left-handed` outside Flatpak only, in a background
-//!   thread with a time limit, at most every [`GNOME_REFRESH`]; in Flatpak "unknown" (no dconf
-//!   permission, 6/23).
+//! - **Other desktops**: "unknown", no tool is run; the manual setting and the
+//!   Learn calibration decide (plan 1.2 4.4 (c), chapter 33).
 //! - [`middle_forced`]: the sysfs level of V-14 (6/14 level 1): a node with `BTN_LEFT` and
 //!   `BTN_RIGHT` but no `BTN_MIDDLE` has libinput's middle emulation on, and it cannot be
 //!   switched off. A set `BTN_MIDDLE` bit says nothing (libinput: set on mice even without the
@@ -34,8 +32,7 @@
 use std::collections::BTreeMap;
 use std::io::Read;
 use std::path::{Path, PathBuf};
-use std::sync::mpsc;
-use std::time::{Duration, Instant};
+use std::time::Instant;
 
 use cfa4_surface_model::DeviceId;
 
@@ -45,13 +42,6 @@ use crate::pointer_scan::PointerNode;
 pub const KCMINPUTRC_MAX_BYTES: u64 = 256 * 1024;
 /// Entries kept from one file (R2.4).
 const MAX_ENTRIES: usize = 16_384;
-/// The GNOME tool (plan 4, 6/15).
-pub const GSETTINGS: &str = "/usr/bin/gsettings";
-/// How often `gsettings` is asked again while evdev devices are scanned.
-pub const GNOME_REFRESH: Duration = Duration::from_secs(10);
-/// How long one `gsettings` run may take.
-pub const GNOME_TIMEOUT: Duration = Duration::from_secs(2);
-
 const BTN_LEFT: u16 = 0x110;
 const BTN_RIGHT: u16 = 0x111;
 const BTN_MIDDLE: u16 = 0x112;
@@ -60,7 +50,6 @@ const BTN_MIDDLE: u16 = 0x112;
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Desktop {
     Kde,
-    Gnome,
     Other,
 }
 
@@ -70,9 +59,6 @@ pub fn desktop_from(xdg_current_desktop: Option<&str>) -> Desktop {
         let entry = entry.trim();
         if entry.eq_ignore_ascii_case("KDE") {
             return Desktop::Kde;
-        }
-        if entry.eq_ignore_ascii_case("GNOME") || entry.to_ascii_uppercase().starts_with("GNOME-") {
-            return Desktop::Gnome;
         }
     }
     Desktop::Other
@@ -391,8 +377,6 @@ pub enum Origin {
     KdeDefaults,
     /// `kcminputrc` read, the key set nowhere: libinput's default.
     LibinputDefault,
-    /// `gsettings` (global, not per device).
-    Gnome,
 }
 
 impl Origin {
@@ -402,7 +386,6 @@ impl Origin {
             Origin::KdeDevice => "kde-device",
             Origin::KdeDefaults => "kde-defaults",
             Origin::LibinputDefault => "libinput-default",
-            Origin::Gnome => "gnome",
         }
     }
 }
@@ -459,89 +442,6 @@ pub fn middle_forced(buttons: &[u16]) -> bool {
     buttons.contains(&BTN_LEFT) && buttons.contains(&BTN_RIGHT) && !buttons.contains(&BTN_MIDDLE)
 }
 
-/// `gsettings get` output: `true` or `false`.
-pub fn parse_gsettings_bool(out: &str) -> Option<bool> {
-    match out.trim() {
-        "true" => Some(true),
-        "false" => Some(false),
-        _ => None,
-    }
-}
-
-/// The GNOME `left-handed` key, asked in a background thread so the surface loop never waits.
-pub struct GnomeProbe {
-    program: PathBuf,
-    timeout: Duration,
-    refresh: Duration,
-    last: Option<(Instant, Option<bool>)>,
-    running: Option<mpsc::Receiver<Option<bool>>>,
-}
-
-impl GnomeProbe {
-    pub fn new(program: PathBuf, timeout: Duration, refresh: Duration) -> Self {
-        GnomeProbe { program, timeout, refresh, last: None, running: None }
-    }
-
-    /// The last answer (`None` until one came, or when it was unusable); starts a new run when
-    /// the last one is older than the refresh time.
-    pub fn poll(&mut self, now: Instant) -> Option<bool> {
-        if let Some(rx) = &self.running {
-            match rx.try_recv() {
-                Ok(value) => {
-                    self.last = Some((now, value));
-                    self.running = None;
-                }
-                Err(mpsc::TryRecvError::Disconnected) => {
-                    self.last = Some((now, None));
-                    self.running = None;
-                }
-                Err(mpsc::TryRecvError::Empty) => {}
-            }
-        }
-        let stale = self.last.is_none_or(|(at, _)| now.saturating_duration_since(at) >= self.refresh);
-        if stale && self.running.is_none() {
-            let (tx, rx) = mpsc::channel();
-            let (program, timeout) = (self.program.clone(), self.timeout);
-            let started = std::thread::Builder::new().name("cfa4-gsettings".into()).spawn(move || {
-                let value = std::panic::catch_unwind(|| run_gsettings(&program, timeout)).unwrap_or(None);
-                let _ = tx.send(value);
-            });
-            match started {
-                Ok(_) => self.running = Some(rx),
-                Err(_) => self.last = Some((now, None)),
-            }
-        }
-        self.last.and_then(|(_, value)| value)
-    }
-}
-
-fn run_gsettings(program: &Path, timeout: Duration) -> Option<bool> {
-    use std::process::{Command, Stdio};
-    let mut child = Command::new(program)
-        .args(["get", "org.gnome.desktop.peripherals.mouse", "left-handed"])
-        .stdin(Stdio::null())
-        .stdout(Stdio::piped())
-        .stderr(Stdio::null())
-        .spawn()
-        .ok()?;
-    let start = Instant::now();
-    loop {
-        match child.try_wait() {
-            Ok(Some(status)) if status.success() => break,
-            Ok(Some(_)) | Err(_) => return None,
-            Ok(None) if start.elapsed() >= timeout => {
-                let _ = child.kill();
-                let _ = child.wait();
-                return None;
-            }
-            Ok(None) => std::thread::sleep(Duration::from_millis(10)),
-        }
-    }
-    let mut out = String::new();
-    child.stdout.take()?.take(64).read_to_string(&mut out).ok()?;
-    parse_gsettings_bool(&out)
-}
-
 /// What [`DesktopReader::read_all`] gives for one node.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct NodeDesktop {
@@ -554,17 +454,15 @@ pub struct NodeDesktop {
 /// Reads the desktop settings of the scanned nodes (the KConfig layers once per call).
 pub struct DesktopReader {
     desktop: Desktop,
-    in_flatpak: bool,
     /// The 6/23 user file (highest priority).
     kcminputrc: Option<PathBuf>,
     /// `$XDG_CONFIG_DIRS` files in preference order (first is higher priority).
     kcminputrc_system: Vec<PathBuf>,
-    gnome: GnomeProbe,
 }
 
 impl DesktopReader {
-    pub fn new(desktop: Desktop, in_flatpak: bool, kcminputrc: Option<PathBuf>, gnome: GnomeProbe) -> Self {
-        DesktopReader { desktop, in_flatpak, kcminputrc, kcminputrc_system: Vec::new(), gnome }
+    pub fn new(desktop: Desktop, kcminputrc: Option<PathBuf>) -> Self {
+        DesktopReader { desktop, kcminputrc, kcminputrc_system: Vec::new() }
     }
 
     /// System-level `kcminputrc` paths in preference order (first is higher priority). Additive;
@@ -580,15 +478,14 @@ impl DesktopReader {
         let in_flatpak = root.join(".flatpak-info").exists();
         let env = |name: &str| std::env::var(name).ok();
         let desktop = desktop_from(env("XDG_CURRENT_DESKTOP").as_deref());
-        DesktopReader::new(desktop, in_flatpak, kcminputrc_path(in_flatpak, &env), GnomeProbe::new(PathBuf::from(GSETTINGS), GNOME_TIMEOUT, GNOME_REFRESH))
-            .with_system_paths(kcminputrc_system_paths(in_flatpak, &env))
+        DesktopReader::new(desktop, kcminputrc_path(in_flatpak, &env)).with_system_paths(kcminputrc_system_paths(in_flatpak, &env))
     }
 
     pub fn desktop(&self) -> Desktop {
         self.desktop
     }
 
-    pub fn read_all(&mut self, nodes: &[PointerNode], now: Instant) -> Vec<NodeDesktop> {
+    pub fn read_all(&mut self, nodes: &[PointerNode], _now: Instant) -> Vec<NodeDesktop> {
         let kde = match self.desktop {
             Desktop::Kde => {
                 let mut paths: Vec<PathBuf> = self.kcminputrc_system.iter().rev().cloned().collect();
@@ -600,23 +497,13 @@ impl DesktopReader {
             }
             _ => None,
         };
-        let gnome = match self.desktop {
-            Desktop::Gnome if !self.in_flatpak => DesktopSetting { value: self.gnome.poll(now), origin: Origin::Gnome },
-            _ => DesktopSetting::default(),
-        };
         nodes
             .iter()
             .map(|node| {
                 let has_middle = node.buttons.contains(&BTN_MIDDLE);
                 let settings = match (&kde, self.desktop) {
                     (Some(cfg), _) => kde_lookup(cfg, node.key.vendor, node.key.product, &node.name, has_middle),
-                    (None, Desktop::Gnome) => DesktopPointer { left_handed: gnome, middle_emulation: DesktopSetting::default() },
                     _ => DesktopPointer::default(),
-                };
-                // an unanswered GNOME probe is "unknown", not "gnome"
-                let settings = DesktopPointer {
-                    left_handed: if settings.left_handed.value.is_some() { settings.left_handed } else { DesktopSetting::default() },
-                    ..settings
                 };
                 NodeDesktop { device: node.device.clone(), settings, middle_forced: middle_forced(&node.buttons) }
             })
@@ -685,8 +572,9 @@ mod tests {
     #[test]
     fn the_desktop_comes_from_xdg_current_desktop() {
         assert_eq!(desktop_from(Some("KDE")), Desktop::Kde);
-        assert_eq!(desktop_from(Some("ubuntu:GNOME")), Desktop::Gnome);
-        assert_eq!(desktop_from(Some("GNOME-Classic:GNOME")), Desktop::Gnome);
+        assert_eq!(desktop_from(Some("ubuntu:Budgie")), Desktop::Other, "not KDE: no desktop tool");
+        assert_eq!(desktop_from(Some("Budgie:X-Unknown")), Desktop::Other);
+        assert_eq!(desktop_from(Some("ubuntu:KDE")), Desktop::Kde);
         assert_eq!(desktop_from(Some("X-Cinnamon")), Desktop::Other);
         assert_eq!(desktop_from(None), Desktop::Other);
     }
@@ -824,9 +712,8 @@ MiddleButtonEmulation=false
         assert_eq!(kde_lookup(&locked_file, 1, 2, "Ordinary", true).left_handed.value, Some(true), "file-level [$i] stops later layers");
         assert_eq!(kde_lookup(&locked_file, 1, 2, "Ordinary", true).middle_emulation.origin, Origin::LibinputDefault);
         // the reader uses the same cascade
-        let gnome = || GnomeProbe::new(d.join("none"), Duration::from_millis(100), GNOME_REFRESH);
-        let mut reader = DesktopReader::new(Desktop::Kde, false, Some(user.join("kcminputrc")), gnome())
-            .with_system_paths(vec![sys_hi.join("kcminputrc"), sys_lo.join("kcminputrc")]);
+        let mut reader =
+            DesktopReader::new(Desktop::Kde, Some(user.join("kcminputrc"))).with_system_paths(vec![sys_hi.join("kcminputrc"), sys_lo.join("kcminputrc")]);
         let mut ordinary_node = node("a", "Ordinary", &[0x110, 0x111, 0x112]);
         ordinary_node.key = crate::pointer_scan::device_key(3, 1, 2, "Ordinary", &ordinary_node.phys, "");
         let got = reader.read_all(&[ordinary_node], Instant::now());
@@ -874,53 +761,6 @@ MiddleButtonEmulation=false
         assert!(!middle_forced(&[0x110]));
     }
 
-    #[test]
-    fn gsettings_output_is_a_bool_or_unknown() {
-        assert_eq!(parse_gsettings_bool("true\n"), Some(true));
-        assert_eq!(parse_gsettings_bool("false"), Some(false));
-        assert_eq!(parse_gsettings_bool("No such schema"), None);
-    }
-
-    fn script(d: &Path, name: &str, body: &str) -> PathBuf {
-        use std::os::unix::fs::PermissionsExt;
-        let p = d.join(name);
-        assert!(std::fs::write(&p, format!("#!/bin/sh\n{body}\n")).is_ok());
-        assert!(std::fs::set_permissions(&p, std::fs::Permissions::from_mode(0o755)).is_ok());
-        p
-    }
-
-    fn poll_until(probe: &mut GnomeProbe, want: Option<bool>) -> Option<bool> {
-        let start = Instant::now();
-        let mut got = probe.poll(Instant::now());
-        while got != want && start.elapsed() < Duration::from_secs(5) {
-            std::thread::sleep(Duration::from_millis(20));
-            got = probe.poll(Instant::now());
-        }
-        got
-    }
-
-    /// 6/15: best effort in the background; a hanging tool is killed and gives "unknown".
-    #[test]
-    fn the_gnome_probe_runs_in_the_background_with_a_limit() {
-        let d = dir("gsettings");
-        let yes = script(&d, "yes", "echo true");
-        let mut probe = GnomeProbe::new(yes, Duration::from_secs(2), Duration::from_secs(60));
-        assert_eq!(poll_until(&mut probe, Some(true)), Some(true));
-        let hang = script(&d, "hang", "sleep 5; echo true");
-        let mut slow = GnomeProbe::new(hang, Duration::from_millis(100), Duration::from_secs(60));
-        let start = Instant::now();
-        assert_eq!(slow.poll(Instant::now()), None, "never waits");
-        assert!(start.elapsed() < Duration::from_millis(100));
-        std::thread::sleep(Duration::from_millis(400));
-        assert_eq!(slow.poll(Instant::now()), None, "killed after the limit");
-        assert!(slow.running.is_none() && slow.last.is_some());
-        let mut missing = GnomeProbe::new(d.join("none"), Duration::from_secs(1), Duration::from_secs(60));
-        let _ = missing.poll(Instant::now());
-        std::thread::sleep(Duration::from_millis(100));
-        assert_eq!(missing.poll(Instant::now()), None);
-        let _ = std::fs::remove_dir_all(&d);
-    }
-
     fn node(id: &str, name: &str, buttons: &[u16]) -> PointerNode {
         use crate::pointer_scan::PointerKind;
         PointerNode {
@@ -939,24 +779,21 @@ MiddleButtonEmulation=false
         }
     }
 
-    /// Plan 9.6 tests (E5): the reader on a fake config dir; KDE reads the file, Flatpak GNOME
-    /// is "unknown", another desktop is "unknown"; the sysfs level is given in every case.
+    /// Plan 9.6 tests (E5): the reader on a fake config dir; KDE reads the file, another
+    /// desktop is "unknown"; the sysfs level is given in every case.
     #[test]
     fn the_reader_gives_per_node_settings() {
         let d = dir("reader");
         assert!(std::fs::write(d.join("kcminputrc"), RC).is_ok());
         let nodes = [node("a", "Logitech G502 HERO Gaming Mouse", &[0x110, 0x111, 0x112]), node("b", "Two Button", &[0x110, 0x111])];
-        let gnome = || GnomeProbe::new(d.join("none"), Duration::from_millis(100), GNOME_REFRESH);
-        let mut kde = DesktopReader::new(Desktop::Kde, false, Some(d.join("kcminputrc")), gnome());
+        let mut kde = DesktopReader::new(Desktop::Kde, Some(d.join("kcminputrc")));
         let got = kde.read_all(&nodes, Instant::now());
         assert_eq!(got.len(), 2);
         assert_eq!(got.first().map(|n| n.settings.left_handed.value), Some(Some(true)));
         assert_eq!(got.get(1).map(|n| (n.middle_forced, n.settings.left_handed.origin)), Some((true, Origin::LibinputDefault)));
-        let mut kde_missing = DesktopReader::new(Desktop::Kde, true, Some(d.join("nope")), gnome());
+        let mut kde_missing = DesktopReader::new(Desktop::Kde, Some(d.join("nope")));
         assert!(kde_missing.read_all(&nodes, Instant::now()).iter().all(|n| n.settings == DesktopPointer::default()));
-        let mut flatpak_gnome = DesktopReader::new(Desktop::Gnome, true, None, gnome());
-        assert!(flatpak_gnome.read_all(&nodes, Instant::now()).iter().all(|n| n.settings == DesktopPointer::default()));
-        let mut other = DesktopReader::new(Desktop::Other, false, Some(d.join("kcminputrc")), gnome());
+        let mut other = DesktopReader::new(Desktop::Other, Some(d.join("kcminputrc")));
         let got = other.read_all(&nodes, Instant::now());
         assert!(got.iter().all(|n| n.settings == DesktopPointer::default()), "kcminputrc is read on KDE only");
         assert_eq!(got.iter().map(|n| n.middle_forced).collect::<Vec<_>>(), vec![false, true]);
