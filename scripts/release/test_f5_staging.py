@@ -192,6 +192,29 @@ class F5StagingTests(unittest.TestCase):
                     with self.assertRaisesRegex(AuditError, message):
                         f5.smart_cut_mkv_frame_accurate_smoke(cli, tmp / "src.mkv", tmp / "work", os.environ)
 
+    def test_h264_matroska_fixture_is_encoded_by_the_packaged_cli(self):
+        """The base FFmpeg has no H.264 encoder: CFA4 encodes the picture, FFmpeg only remuxes."""
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            calls = []
+
+            def fake_invoke(args, **_kwargs):
+                calls.append(args)
+                if args[0] == "ffmpeg":
+                    Path(args[-1]).write_bytes(b"mkv")
+                    return ""
+                return "\n".join(json.dumps({"line": n, "ok": True}) for n in (1, 2, 3))
+
+            with patch.object(f5, "invoke", fake_invoke):
+                made = f5.make_smart_cut_mkv_h264_fixture(tmp / "cfa4-cli", "ffmpeg", tmp / "src.ts",
+                                                          tmp / "work", {})
+            self.assertEqual(made, tmp / "work" / f5.MKV_H264_FIXTURE_NAME)
+            self.assertEqual(calls[1][calls[1].index("-c:v") + 1], "copy")
+            with patch.object(f5, "invoke", return_value='{"line": 1, "ok": false}'), \
+                    self.assertRaisesRegex(AuditError, "no Smart Cut H.264 fixture"):
+                f5.make_smart_cut_mkv_h264_fixture(tmp / "cfa4-cli", "ffmpeg", tmp / "src.ts",
+                                                   tmp / "work", {})
+
     def test_mkv_companion_is_found_next_to_the_fixture(self):
         with tempfile.TemporaryDirectory() as tmp:
             tmp = Path(tmp)
