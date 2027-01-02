@@ -7772,3 +7772,4 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} pašalintas 
 	the block already has a moment to appear at; this one is ignored	blokas jau turi pasirodymo akimirką; ši praleidžiama
 	“{v}” is not a moment to appear at: write a spoken word in quotes, a narration cue in brackets ([intro]) or a timeline marker after # (#Cast)	“{v}” nėra pasirodymo akimirka: įrašykite ištariamą žodį kabutėse, pasakojimo žymę laužtiniuose skliaustuose ([intro]) arba laiko juostos žymeklį po # (#Aktoriai)
 	Until the narration ends ({time})	Kol baigiasi pasakojimas ({time})
+	Set 3D Asset Details	Nustatyti 3D ištekliaus duomenis

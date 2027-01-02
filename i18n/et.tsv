@@ -7771,3 +7771,4 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} eemaldati as
 	the block already has a moment to appear at; this one is ignored	plokil on juba ilmumise hetk; see jäetakse vahele
 	“{v}” is not a moment to appear at: write a spoken word in quotes, a narration cue in brackets ([intro]) or a timeline marker after # (#Cast)	“{v}” ei ole ilmumise hetk: kirjuta kõneldav sõna jutumärkidesse, jutustuse märk nurksulgudesse ([intro]) või ajajoone marker # järele (#Näitlejad)
 	Until the narration ends ({time})	Kuni jutustus lõpeb ({time})
+	Set 3D Asset Details	Määra 3D-vara andmed

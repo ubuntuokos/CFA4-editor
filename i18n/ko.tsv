@@ -7763,3 +7763,4 @@ skills.install	Removed the skill {name} from {target}.	스킬 {name}을(를) {ta
 	the block already has a moment to appear at; this one is ignored	블록에 이미 표시 시점이 있습니다. 이 값은 무시됩니다
 	“{v}” is not a moment to appear at: write a spoken word in quotes, a narration cue in brackets ([intro]) or a timeline marker after # (#Cast)	“{v}”은(는) 표시 시점이 아닙니다. 말하는 단어는 따옴표로, 내레이션 큐는 대괄호로([intro]), 타임라인 마커는 # 뒤에(#출연) 쓰세요
 	Until the narration ends ({time})	내레이션이 끝날 때까지 ({time})
+	Set 3D Asset Details	3D 에셋 정보 설정

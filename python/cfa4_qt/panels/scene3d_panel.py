@@ -33,6 +33,7 @@ from PySide6.QtWidgets import (
 )
 
 from ..i18n import N_, fmt, tr
+from .scene3d_registry import Scene3dAssetRecord
 from .scene3d_validate import Scene3dValidateDialog
 from .scene3d_view import Scene3dViewDialog
 
@@ -95,6 +96,9 @@ class Scene3dPanel(QDialog):
         self.route.activated.connect(self._route_chosen)
         route_row.addWidget(self.route, 1)
         root.addLayout(route_row)
+
+        self.record = Scene3dAssetRecord(lambda params: self._command("scene3d.setAssetRecord", params))
+        root.addWidget(self.record)
 
         root.addWidget(QLabel(tr("Not carried over from the file:")))
         self.unsupported = QListWidget()
@@ -207,6 +211,7 @@ class Scene3dPanel(QDialog):
         a = self.current_asset()
         self.unsupported.clear()
         self.dependencies.clear()
+        self.record.show_asset(None if a is None else dict(a))
         if a is not None:
             i = self.route.findData(a.get("route", "A"))
             self.route.setCurrentIndex(max(i, 0))

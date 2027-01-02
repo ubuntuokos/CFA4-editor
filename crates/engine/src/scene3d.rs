@@ -35,6 +35,7 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
     .into_iter()
     .chain(crate::scene3d_core::commands())
     .chain(crate::scene3d_validate::commands())
+    .chain(crate::scene3d_registry::commands())
     .collect()
 }
 
@@ -109,6 +110,8 @@ fn view(a: &Scene3dAsset) -> Value {
         "unsupported": a.unsupported.iter().map(|u| json!({"code": u.code, "detail": u.detail})).collect::<Vec<_>>(),
         "activeCamera": a.active_camera, "activeAnimation": a.active_animation,
         "overrides": a.overrides.len(),
+        "version": a.record.earlier.len() + 1, "earlier": a.record.earlier,
+        "origin": a.record.origin, "licence": a.record.licence,
     })
 }
 
@@ -149,6 +152,7 @@ fn import(s: &mut Session, p: &Value) -> Result<Value> {
             active_animation: None,
             overrides: Vec::new(),
             humanoid: None,
+            record: Default::default(),
             extra: Default::default(),
         });
         bump_scene(proj);
@@ -244,6 +248,7 @@ fn relink(s: &mut Session, p: &Value) -> Result<Value> {
             a.path = abs;
             a.dependencies = deps_of(&model).into_iter().take(MAX_ENTRIES).collect();
             if !same {
+                a.record.replaced(&a.sha256);
                 a.sha256 = hash;
                 a.format = format_name(model.format).to_string();
                 a.importer_version = cfa4_model3d::IMPORTER_VERSION;

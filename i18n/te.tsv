@@ -7715,3 +7715,4 @@ skills.install	Removed the skill {name} from {target}.	స్కిల్ {name}
 	the block already has a moment to appear at; this one is ignored	బ్లాక్‌కు ఇప్పటికే కనిపించే క్షణం ఉంది; ఇది విస్మరించబడుతుంది
 	“{v}” is not a moment to appear at: write a spoken word in quotes, a narration cue in brackets ([intro]) or a timeline marker after # (#Cast)	“{v}” కనిపించే క్షణం కాదు: పలికే పదాన్ని కోట్స్‌లో, వ్యాఖ్యాన సూచనను చతురస్ర బ్రాకెట్లలో ([intro]) లేదా టైమ్‌లైన్ మార్కర్‌ను # తర్వాత (#Cast) రాయండి
 	Until the narration ends ({time})	వ్యాఖ్యానం ముగిసే వరకు ({time})
+	Set 3D Asset Details	3D ఆస్తి వివరాలను సెట్ చేయండి

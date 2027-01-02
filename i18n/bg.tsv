@@ -7772,3 +7772,4 @@ skills.install	Removed the skill {name} from {target}.	Скилът {name} е п
 	the block already has a moment to appear at; this one is ignored	блокът вече има момент на появяване; този се пренебрегва
 	“{v}” is not a moment to appear at: write a spoken word in quotes, a narration cue in brackets ([intro]) or a timeline marker after # (#Cast)	“{v}” не е момент на появяване: напишете изговорена дума в кавички, знак от разказа в квадратни скоби ([intro]) или маркер от времевата линия след # (#Актьори)
 	Until the narration ends ({time})	До края на разказа ({time})
+	Set 3D Asset Details	Задаване на данни за 3D ресурс

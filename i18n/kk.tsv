@@ -7771,3 +7771,4 @@ skills.install	Removed the skill {name} from {target}.	{name} скиллі {targ
 	the block already has a moment to appear at; this one is ignored	блоктың пайда болу сәті бар; бұл еленбейді
 	“{v}” is not a moment to appear at: write a spoken word in quotes, a narration cue in brackets ([intro]) or a timeline marker after # (#Cast)	“{v}” пайда болу сәті емес: айтылатын сөзді тырнақшаға, баяндау белгісін тік жақшаға ([intro]) немесе уақыт сызығының белгісін # кейін (#Актерлер) жазыңыз
 	Until the narration ends ({time})	Баяндау аяқталғанша ({time})
+	Set 3D Asset Details	3D активінің мәліметтерін орнату

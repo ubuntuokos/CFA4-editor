@@ -7789,3 +7789,4 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} aus {target}
 	the block already has a moment to appear at; this one is ignored	der Block hat bereits einen Erscheinungszeitpunkt; dieser wird ignoriert
 	“{v}” is not a moment to appear at: write a spoken word in quotes, a narration cue in brackets ([intro]) or a timeline marker after # (#Cast)	“{v}” ist kein Erscheinungszeitpunkt: Schreibe ein gesprochenes Wort in Anführungszeichen, einen Sprechertext-Cue in eckigen Klammern ([intro]) oder eine Zeitleistenmarke nach # (#Besetzung)
 	Until the narration ends ({time})	Bis die Erzählstimme endet ({time})
+	Set 3D Asset Details	3D-Asset-Angaben festlegen

@@ -7769,3 +7769,4 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} rimossa da {
 	the block already has a moment to appear at; this one is ignored	il blocco ha già un momento di comparsa; questo viene ignorato
 	“{v}” is not a moment to appear at: write a spoken word in quotes, a narration cue in brackets ([intro]) or a timeline marker after # (#Cast)	“{v}” non è un momento di comparsa: scrivi una parola pronunciata tra virgolette, un segnale di narrazione tra parentesi quadre ([intro]) o un marcatore della timeline dopo # (#Cast)
 	Until the narration ends ({time})	Fino alla fine della narrazione ({time})
+	Set 3D Asset Details	Imposta dati della risorsa 3D

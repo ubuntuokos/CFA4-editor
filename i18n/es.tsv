@@ -7806,3 +7806,4 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} eliminado de
 	the block already has a moment to appear at; this one is ignored	el bloque ya tiene un momento de aparición; este se ignora
 	“{v}” is not a moment to appear at: write a spoken word in quotes, a narration cue in brackets ([intro]) or a timeline marker after # (#Cast)	“{v}” no es un momento de aparición: escribe una palabra hablada entre comillas, una marca de narración entre corchetes ([intro]) o un marcador de la línea de tiempo tras # (#Reparto)
 	Until the narration ends ({time})	Hasta que termina la narración ({time})
+	Set 3D Asset Details	Definir datos del activo 3D

@@ -7771,3 +7771,4 @@ skills.install	Removed the skill {name} from {target}.	Το skill {name} αφα�
 	the block already has a moment to appear at; this one is ignored	το μπλοκ έχει ήδη στιγμή εμφάνισης· αυτή αγνοείται
 	“{v}” is not a moment to appear at: write a spoken word in quotes, a narration cue in brackets ([intro]) or a timeline marker after # (#Cast)	το “{v}” δεν είναι στιγμή εμφάνισης: γράψτε μια λέξη που ακούγεται σε εισαγωγικά, ένα σημάδι αφήγησης σε αγκύλες ([intro]) ή έναν δείκτη της γραμμής χρόνου μετά το # (#Ηθοποιοί)
 	Until the narration ends ({time})	Μέχρι το τέλος της αφήγησης ({time})
+	Set 3D Asset Details	Ορισμός στοιχείων αντικειμένου 3D

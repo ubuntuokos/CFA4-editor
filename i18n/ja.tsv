@@ -7787,3 +7787,4 @@ skills.install	Removed the skill {name} from {target}.	スキル {name} を {tar
 	the block already has a moment to appear at; this one is ignored	このブロックにはすでに表示タイミングがあります。これは無視されます
 	“{v}” is not a moment to appear at: write a spoken word in quotes, a narration cue in brackets ([intro]) or a timeline marker after # (#Cast)	“{v}”は表示タイミングではありません。話される言葉を引用符で、ナレーションのキューを角かっこ([intro])で、タイムラインのマーカーを#の後に(#キャスト)書いてください
 	Until the narration ends ({time})	ナレーションが終わるまで({time})
+	Set 3D Asset Details	3Dアセットの詳細を設定

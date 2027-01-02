@@ -7769,3 +7769,4 @@ skills.install	Removed the skill {name} from {target}.	Скилл {name} укл�
 	the block already has a moment to appear at; this one is ignored	блок већ има тренутак појављивања; овај се занемарује
 	“{v}” is not a moment to appear at: write a spoken word in quotes, a narration cue in brackets ([intro]) or a timeline marker after # (#Cast)	“{v}” није тренутак појављивања: упишите изговорену реч под наводницима, ознаку нарације у угластим заградама ([intro]) или ознаку временске линије после # (#Glumci)
 	Until the narration ends ({time})	До краја нарације ({time})
+	Set 3D Asset Details	Постави податке о 3D ресурсу

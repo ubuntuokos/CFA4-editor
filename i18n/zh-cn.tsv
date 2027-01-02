@@ -7768,3 +7768,4 @@ skills.install	Removed the skill {name} from {target}.	已从 {target} 删除技
 	the block already has a moment to appear at; this one is ignored	该块已有出现时刻;此项被忽略
 	“{v}” is not a moment to appear at: write a spoken word in quotes, a narration cue in brackets ([intro]) or a timeline marker after # (#Cast)	“{v}”不是出现时刻:请用引号写出说出的词,用方括号写旁白提示([intro]),或在 # 后写时间线标记(#演员)
 	Until the narration ends ({time})	直到旁白结束({time})
+	Set 3D Asset Details	设置 3D 资源信息

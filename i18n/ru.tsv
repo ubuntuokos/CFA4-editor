@@ -7752,3 +7752,4 @@ skills.install	Removed the skill {name} from {target}.	Скилл {name} уда�
 	the block already has a moment to appear at; this one is ignored	у блока уже есть момент появления; этот пропускается
 	“{v}” is not a moment to appear at: write a spoken word in quotes, a narration cue in brackets ([intro]) or a timeline marker after # (#Cast)	“{v}” — не момент появления: напишите произносимое слово в кавычках, метку закадрового текста в квадратных скобках ([intro]) или маркер таймлайна после # (#Актёры)
 	Until the narration ends ({time})	До конца закадрового текста ({time})
+	Set 3D Asset Details	Задать сведения о 3D-ресурсе

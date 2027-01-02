@@ -8158,3 +8158,4 @@ skills.install	Removed the skill {name} from {target}.	A(z) {name} skill eltávo
 	the block already has a moment to appear at; this one is ignored	a blokknak már van megjelenési időpontja; ez nem számít
 	“{v}” is not a moment to appear at: write a spoken word in quotes, a narration cue in brackets ([intro]) or a timeline marker after # (#Cast)	“{v}” nem megjelenési időpont: írj idézőjelek közé egy elhangzó szót, szögletes zárójelbe egy narrációs jelet ([intro]), vagy # után egy idővonal-jelölőt (#Szereplők)
 	Until the narration ends ({time})	Ameddig a narráció tart ({time})
+	Set 3D Asset Details	3D-eszköz adatainak beállítása

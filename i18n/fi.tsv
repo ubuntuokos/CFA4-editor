@@ -7771,3 +7771,4 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} poistettu ko
 	the block already has a moment to appear at; this one is ignored	lohkolla on jo ilmestymishetki; tämä ohitetaan
 	“{v}” is not a moment to appear at: write a spoken word in quotes, a narration cue in brackets ([intro]) or a timeline marker after # (#Cast)	“{v}” ei ole ilmestymishetki: kirjoita puhuttu sana lainausmerkkeihin, kertojan merkki hakasulkeisiin ([intro]) tai aikajanan merkki #-merkin jälkeen (#Näyttelijät)
 	Until the narration ends ({time})	Kunnes kertojan puhe päättyy ({time})
+	Set 3D Asset Details	Aseta 3D-aineiston tiedot

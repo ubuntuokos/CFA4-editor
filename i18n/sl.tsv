@@ -7772,3 +7772,4 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} odstranjen i
 	the block already has a moment to appear at; this one is ignored	blok že ima trenutek prikaza; ta se prezre
 	“{v}” is not a moment to appear at: write a spoken word in quotes, a narration cue in brackets ([intro]) or a timeline marker after # (#Cast)	“{v}” ni trenutek prikaza: izgovorjeno besedo napišite v narekovajih, oznako pripovedi v oglatih oklepajih ([intro]) ali oznako časovnice za # (#Igralci)
 	Until the narration ends ({time})	Do konca pripovedi ({time})
+	Set 3D Asset Details	Nastavi podatke o 3D sredstvu
