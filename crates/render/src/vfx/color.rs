@@ -465,3 +465,42 @@ pub(super) fn minimax(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
         _ => *img = out,
     }
 }
+
+/// Black/white by level (CFA4-VFX-001, E9), compared on the display-encoded values: of the
+/// luminance, of each colour channel on its own, or of the alpha. Invert swaps the two sides.
+pub(super) fn threshold(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
+    let level = |id: &str| {
+        let v = fv(e, id, cx);
+        if v.is_finite() { v.clamp(0.0, 100.0) / 100.0 } else { 0.5 }
+    };
+    let invert = bv(e, "invert");
+    let cut = move |v: f32, at: f32| if (v >= at) != invert { 1.0 } else { 0.0 };
+    match chv(e, "channel") {
+        1 => {
+            let at = [level("red"), level("green"), level("blue")];
+            img.map_rgb(|c, _, _| {
+                let v = enc(c);
+                dec([cut(v[0], at[0]), cut(v[1], at[1]), cut(v[2], at[2])])
+            });
+        }
+        2 => {
+            // the matte changes, so the premultiplied colour is rescaled with it
+            let at = level("level");
+            img.px.chunks_exact_mut(4).for_each(|p| {
+                let a = p[3];
+                let na = cut(a, at);
+                if a > 1e-6 {
+                    let k = na / a;
+                    p[0] *= k;
+                    p[1] *= k;
+                    p[2] *= k;
+                }
+                p[3] = na;
+            });
+        }
+        _ => {
+            let at = level("level");
+            img.map_rgb(|c, _, _| [cut(luma(enc(c)), at); 3]);
+        }
+    }
+}

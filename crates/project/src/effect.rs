@@ -294,6 +294,7 @@ pub const CFA4_OWN: &[&str] = &[
     "fill",
     "bilateral_blur",
     "minimax",
+    "threshold",
     "paint",
     "slit_scan",
     "time_displacement",

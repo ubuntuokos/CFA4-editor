@@ -615,6 +615,19 @@ pub(super) fn defs() -> Vec<EffectDef> {
         ),
         video("bilateral_blur", "Bilateral Blur", BLUR, vec![px("radius", "Radius", 0.0, 100.0, 30.0), pct("threshold", "Threshold", 10.0)]),
         video(
+            "threshold",
+            "Threshold",
+            IMAGE_CONTROL,
+            vec![
+                ch("channel", "Channel", &["Luminance", "RGB", "Alpha"], 0),
+                pct("level", "Level", 50.0),
+                pct("red", "Red", 50.0),
+                pct("green", "Green", 50.0),
+                pct("blue", "Blue", 50.0),
+                b("invert", "Invert", false),
+            ],
+        ),
+        video(
             "channel_mix",
             "Channel Mix",
             IMAGE_CONTROL,
@@ -1644,6 +1657,7 @@ pub(super) fn apply_badges(v: &mut [EffectDef]) {
                 | "rounded_crop"
                 | "bilateral_blur"
                 | "minimax"
+                | "threshold"
                 | "logo_cutout"
                 | "luma_key"
                 | "track_matte"
@@ -1666,7 +1680,7 @@ pub(super) fn apply_badges(v: &mut [EffectDef]) {
             Some("Legacy") => !matches!(id, "camera_blur"),
             _ if folder == "Obsolete" => false,
             // CFA4's own CPU-only effects get no badge
-            _ => !matches!(id, "clone" | "stroke" | "temporal_denoise" | "fill" | "bilateral_blur" | "minimax"),
+            _ => !matches!(id, "clone" | "stroke" | "temporal_denoise" | "fill" | "bilateral_blur" | "minimax" | "threshold"),
         };
         e.accelerated = accel;
         e.float32 = a32;
