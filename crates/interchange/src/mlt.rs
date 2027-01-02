@@ -149,6 +149,8 @@ struct Imp<'a, 'd, 'r> {
     /// Frames added to the key positions of the filter being read: Shotcut counts them from the
     /// filter's `in`, CFA4 from the start of the clip (SC-5.3). 0 for Kdenlive.
     key_shift: i64,
+    /// An animation string read since the last filter ended in `;loop` (MLT 7.43, SC-5.8).
+    loop_seen: bool,
     /// Nested timelines being read (their tractor ids), to stop a cycle and to bound the depth.
     nest: Vec<String>,
     /// Index of the top-level sequence being read, for the report's machine-readable places.
@@ -248,6 +250,7 @@ pub(crate) fn import(text: &str, opts: &ImportOptions, report: &mut Report) -> R
         placed: Vec::new(),
         pending: Vec::new(),
         key_shift: 0,
+        loop_seen: false,
         nest: Vec::new(),
         seq_no: 0,
         proxies: HashMap::new(),
@@ -255,6 +258,9 @@ pub(crate) fn import(text: &str, opts: &ImportOptions, report: &mut Report) -> R
         seqs: Vec::new(),
         cur_seq: None,
     };
+    if has_prefixed_property(root, "duck_") {
+        imp.report.unsupported("automatic audio ducking settings (duck_*) are not imported: the audio plays without ducking");
+    }
     imp.report.info(match dialect {
         Dialect::Kdenlive => format!("Kdenlive project (MLT {})", root.attribute("version").unwrap_or("?")),
         Dialect::Shotcut => format!("Shotcut project (MLT {})", root.attribute("version").unwrap_or("?")),
@@ -1000,6 +1006,7 @@ impl<'a, 'd> Imp<'a, 'd, '_> {
         let first = self.frames_attr(entry, "in").unwrap_or(0).max(0);
         self.at_time(ti.start);
         for (on_entry, f) in children(entry, "filter").map(|f| (true, f)).chain(children(prod, "filter").map(|f| (false, f))) {
+            self.loop_report(ti);
             if prop(f, "internal_added").is_some() {
                 continue;
             }
@@ -1042,6 +1049,16 @@ impl<'a, 'd> Imp<'a, 'd, '_> {
             } else {
                 self.report.unsupported_at(at, format!("the effect {service:?} is not imported yet"));
             }
+        }
+        self.loop_report(ti);
+    }
+
+    /// Report a `;loop` the last filter's animation ended in (SC-5.8): CFA4 has no repeating keys, so
+    /// the keys that were imported play once.
+    fn loop_report(&mut self, ti: &TrackItem) {
+        if std::mem::take(&mut self.loop_seen) {
+            let at = format!("{}, clip {:?}, frame {}", self.cur_track, ti.name, self.rate.frame_at(ti.start));
+            self.report.warn_at(at, "an animation ends in \"loop\": CFA4 does not repeat keys, so an imported filter plays its keys once");
         }
     }
 
@@ -1116,6 +1133,11 @@ impl<'a, 'd> Imp<'a, 'd, '_> {
         for part in s.split(';').map(str::trim).filter(|p| !p.is_empty()) {
             if out.len() >= 10_000 {
                 return None;
+            }
+            // MLT 7.43 ends an animation with `;loop` to repeat it: the keys still load, the repeat is reported
+            if part == "loop" {
+                self.loop_seen = true;
+                continue;
             }
             let (pos, interp, value) = if let Some((p, v)) = part.split_once("~=") {
                 (p, Interpolation::AutoBezier, v)
@@ -1362,6 +1384,7 @@ mod tests {
             placed: Vec::new(),
             pending: Vec::new(),
             key_shift: 0,
+            loop_seen: false,
             nest: Vec::new(),
             seq_no: 0,
             proxies: HashMap::new(),
