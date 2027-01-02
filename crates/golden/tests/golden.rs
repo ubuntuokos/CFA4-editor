@@ -623,6 +623,33 @@ fn vfx_particle_sprites() -> Scene {
     b.at(36)
 }
 
+/// CFA4-VFX-001 E9: a half-opaque solid Fill over footage.
+fn vfx_fill() -> Scene {
+    let mut b = Builder::new(1);
+    let forest = b.demo(DemoScene::Forest);
+    let c = b.place(0, forest, 0, 48);
+    b.effect(c, "fill", &[("color", ParamValue::Color([0.1, 0.3, 0.9, 1.0])), ("opacity", fl(50.0))]);
+    b.at(12)
+}
+
+/// CFA4-VFX-001 E9: Minimax (maximum) growing the bright parts of a night city.
+fn vfx_minimax() -> Scene {
+    let mut b = Builder::new(1);
+    let city = b.demo(DemoScene::CityNight);
+    let c = b.place(0, city, 0, 48);
+    b.effect(c, "minimax", &[("operation", ParamValue::Choice(1)), ("radius", fl(6.0))]);
+    b.at(12)
+}
+
+/// CFA4-VFX-001 E9: Bilateral Blur smoothing dunes while keeping their edges.
+fn vfx_bilateral_blur() -> Scene {
+    let mut b = Builder::new(1);
+    let dunes = b.demo(DemoScene::Dunes);
+    let c = b.place(0, dunes, 0, 48);
+    b.effect(c, "bilateral_blur", &[("radius", fl(12.0)), ("threshold", fl(15.0))]);
+    b.at(12)
+}
+
 /// (name, title, scene).
 fn scenes() -> Vec<(&'static str, &'static str, fn() -> Scene)> {
     vec![
@@ -653,6 +680,9 @@ fn scenes() -> Vec<(&'static str, &'static str, fn() -> Scene)> {
         ("vfx_vr_rotate", "VR Rotate Sphere", vfx_vr_rotate),
         ("vfx_stylize", "Channel Mix, Color Emboss and Rounded Crop", vfx_stylize),
         ("vfx_particle_sprites", "Particles with a sprite from a switched-off track and trails", vfx_particle_sprites),
+        ("vfx_fill", "Fill at half opacity", vfx_fill),
+        ("vfx_minimax", "Minimax, maximum", vfx_minimax),
+        ("vfx_bilateral_blur", "Bilateral Blur", vfx_bilateral_blur),
     ]
 }
 
@@ -721,7 +751,10 @@ goldens!(
     vfx_spacer_stroke_shadow,
     vfx_vr_rotate,
     vfx_stylize,
-    vfx_particle_sprites
+    vfx_particle_sprites,
+    vfx_fill,
+    vfx_minimax,
+    vfx_bilateral_blur
 );
 
 /// Effects panel ▸ Lumetri Presets thumbnail grid: every built-in preset graded by our Lumetri on
