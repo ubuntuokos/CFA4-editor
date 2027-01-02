@@ -5,7 +5,7 @@
 > **Állapot:** a tulajdonos 2026-10-27-én jóváhagyta (V1–V10, a 5. pont javaslataival) · **Készült:** 2026-10-27 ·
 > **Forrás:** [VenturiVideo/Venturi](https://github.com/VenturiVideo/Venturi) `main` @ `cdc1c0f`
 > (2026-10-26, v0.8.1, alfa) · **CFA4:** `main` @ `16debf9` · **Kapcsolódik:**
-> [`CFA4-KDENLIVE-PLAN-001`](plans/CFA4-KDENLIVE-PLAN-001-FINAL-1.0.md) (KDN-1–KDN-62), [`gaps.md`](gaps.md) (G-számok),
+> [`CFA4-KDENLIVE-PLAN-001`](https://github.com/ubuntuokos/CFA4-Plans/blob/main/archive/source-documents/CFA4-editor/docs/plans/CFA4-KDENLIVE-PLAN-001-FINAL-1.0.md) (KDN-1–KDN-62), [`gaps.md`](gaps.md) (G-számok),
 > [ADR 0004](adr/ADR-0004-compute-routing.md), [ADR 0005](adr/ADR-0005-media-backends.md)
 
 Ez a dokumentum a Kdenlive-terv mintájára veti össze a Venturi képességeit és működési elveit a
@@ -197,8 +197,8 @@ csak rögzítjük, megvalósítás nem javasolt.
 
 A Venturi `install.sh` az AppImage-et `~/.local/bin`-be teszi, menüt, ikont és MIME-társítást
 regisztrál (`XDG_DATA_HOME`), adott verzióra rögzíthető, és `--uninstall`-lal a projektek
-megtartásával eltávolít. A CFA4 kiadása HOLD-on van (F9), de az AppImage-csomaghoz ez a
-minta átvehető, amikor a kiadás elindul.
+megtartásával eltávolít. A CFA4 kiadása HOLD-on van (F9), de a `tar.gz`-hez tartozó `install.sh`-hoz ez a
+minta átvehető, amikor a kiadás elindul (az AppImage nem része a CFA4 terjesztésének, 2026-12-29).
 
 ### V10 · Stabil, újra nem osztott azonosítók · P2 · 4–8 óra (audit)
 
@@ -251,7 +251,7 @@ kódrészhez sor a [`licensing.md` §5](licensing.md) nyilvántartásban.
 
 - Venturi: `README.md`, `ARCHITECTURE.md`, `TODO.md`, `plans/*.md`, `docs/MCP.md`,
   `crates/vv-vad`, `crates/vv-media/src/encode.rs` (`check_colors`) @ `cdc1c0f`.
-- CFA4: [`CFA4-KDENLIVE-PLAN-001`](plans/CFA4-KDENLIVE-PLAN-001-FINAL-1.0.md), [`gaps.md`](gaps.md) G11,
+- CFA4: [`CFA4-KDENLIVE-PLAN-001`](https://github.com/ubuntuokos/CFA4-Plans/blob/main/archive/source-documents/CFA4-editor/docs/plans/CFA4-KDENLIVE-PLAN-001-FINAL-1.0.md), [`gaps.md`](gaps.md) G11,
   [`control-protocol.md`](control-protocol.md), `crates/route`, `crates/speech`, `crates/automation`.
 
 ## Változásnapló

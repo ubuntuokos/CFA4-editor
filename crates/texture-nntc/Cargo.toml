@@ -15,3 +15,7 @@ cfa4-texture-backend = { workspace = true }
 cfa4-texture-host = { workspace = true }
 serde_json = { workspace = true }
 sha2 = { workspace = true }
+
+[dev-dependencies]
+wgpu = { version = "30", features = ["wgsl", "vulkan", "gles"] }
+pollster = "1.0"

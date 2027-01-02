@@ -1,8 +1,9 @@
 """Hardware & Devices ▸ **Cameras & Card Readers** (CFA4-SETTINGS-HW-005 R1,
-``docs/plans/CFA4-SETTINGS-HW-005.md``): a read-only device page.
+``docs/plans/CFA4-SETTINGS-HW-005.md``): the camera device page.
 
 * Cameras and capture cards: Qt's ``QMediaDevices.videoInputs()`` (V4L2, PipeWire), followed
-  through ``videoInputsChanged``. CFA4 opens no camera here; recording belongs to Live Studio.
+  through ``videoInputsChanged``. The Settings tab of a camera holds its hardware controls and
+  profiles (``camera_controls``, CFA4-PRO-CAMERA-SYSTEM-001 P3); recording belongs to Live Studio.
 * Camera cards: mounted volumes under the user's removable places (``/media/<user>``,
   ``/run/media/<user>``) that hold a known camera folder (``DCIM``, ``PRIVATE/AVCHD``,
   ``PRIVATE/M4ROOT``, ``XDROOT``, ``CONTENTS``, ``CLIP``, ``BRAW``). Only folder names are looked
@@ -40,6 +41,7 @@ from PySide6.QtCore import QObject, Qt, QTimer, Signal
 from PySide6.QtWidgets import QComboBox, QFormLayout, QLabel, QPushButton, QVBoxLayout, QWidget
 
 from ..i18n import N_, fmt, tr
+from .camera_controls import CameraControlsPanel
 from .device_page import CAPABILITIES, DETAILS, DIAGNOSTICS, SETTINGS, DeviceEntry, DevicePage, rows_widget
 from .settings_devices import LOG_LINES, STORAGE_PAGE, Volume, size, volumes
 from .settings_overview import EXTRA_ROWS, Row
@@ -399,7 +401,7 @@ class CameraPages(QObject):
         col = QVBoxLayout(box)
         col.setContentsMargins(0, 0, 0, 0)
         col.setSpacing(scale.px(8))
-        col.addWidget(label(box, tr("Read-only: the cameras and capture cards the system reports, and the camera cards connected. CFA4 opens no camera here."), dim=True))
+        col.addWidget(label(box, tr("The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here."), dim=True))
         b = QPushButton(tr("Detect Again"), box)
         b.setObjectName("settings.cameras.refresh")
         b.setAutoDefault(False)
@@ -435,6 +437,8 @@ class CameraPages(QObject):
                                         (tr("Default"), tr("Yes") if cam.default else tr("No"))], "settings.cameras.details")
         if key == "capabilities":
             return label(parent, "\n".join(format_lines(cam.formats)) or tr("The system reports no format."), "settings.cameras.formats")
+        if callable(getattr(self.engine, "execute", None)):
+            return CameraControlsPanel(parent, self.engine, (cam.id, cam.name))
         return label(parent, tr("CFA4 does not record from cameras yet: recording comes with Live Studio."), dim=True)
 
     def _card_tab(self, key: str, card: Card, parent: QWidget, label: Callable[..., QLabel]) -> QWidget:

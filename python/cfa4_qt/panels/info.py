@@ -9,8 +9,8 @@ from __future__ import annotations
 
 from typing import Any
 
-from PySide6.QtCore import QRect, QRectF, QSize, Qt, QTimer, Signal
-from PySide6.QtGui import QColor, QFont, QIcon, QMouseEvent, QPainter, QPaintEvent, QPixmap
+from PySide6.QtCore import QEvent, QRect, QRectF, QSize, Qt, QTimer, Signal
+from PySide6.QtGui import QColor, QFocusEvent, QFont, QIcon, QMouseEvent, QPainter, QPaintEvent, QPixmap
 from PySide6.QtWidgets import (
     QComboBox,
     QFormLayout,
@@ -153,7 +153,7 @@ class MarkerList(QWidget):
             self._hover = i
             self.update()
 
-    def leaveEvent(self, _e) -> None:
+    def leaveEvent(self, _e: QEvent) -> None:
         self._hover = -1
         self.update()
 
@@ -300,7 +300,7 @@ class MetadataPanel(QWidget):
         scroll.setWidgetResizable(True)
         scroll.setFrameShape(QFrame.Shape.NoFrame)
         scroll.setWidget(self.body)
-        self.scroll = scroll
+        self.scroll_area = scroll
         layout = QVBoxLayout(self)
         layout.setContentsMargins(scale.px(10), scale.px(8), scale.px(10), scale.px(8))
         layout.addWidget(self.header)
@@ -321,7 +321,7 @@ class MetadataPanel(QWidget):
         self.item, self.fields = item, fields
         has = item is not None and bool(fields)
         self.empty.setVisible(not has)
-        self.scroll.setVisible(has)
+        self.scroll_area.setVisible(has)
         self.header.setVisible(has)
         while self.form.rowCount():
             self.form.removeRow(0)
@@ -437,7 +437,9 @@ class InfoPanel(QWidget):
 
     @staticmethod
     def _fps(settings: Any) -> str:
-        rate = settings.get("frame_rate") if isinstance(settings, dict) else None
+        rate: Any = settings.get("frame_rate") if isinstance(settings, dict) else None
+        num: Any
+        den: Any
         try:
             num, den = (rate.get("num"), rate.get("den")) if isinstance(rate, dict) else rate
             v = float(num) / float(den)
@@ -596,11 +598,11 @@ class NotesEdit(QPlainTextEdit):
         super().__init__(parent)
         self.session = 0
 
-    def focusInEvent(self, e) -> None:
+    def focusInEvent(self, e: QFocusEvent) -> None:
         self.session += 1  # a new undo step
         super().focusInEvent(e)
 
-    def focusOutEvent(self, e) -> None:
+    def focusOutEvent(self, e: QFocusEvent) -> None:
         super().focusOutEvent(e)
         parent = self.parent()
         if isinstance(parent, NotesPanel):

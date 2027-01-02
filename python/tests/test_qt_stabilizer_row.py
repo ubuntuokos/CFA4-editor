@@ -110,3 +110,26 @@ def test_an_error_is_shown_and_sizes_are_short(app: Any) -> None:
     assert row.job is None and "switched off" in row.status.text()
     assert size_text(0) == "0 B" and size_text(2048) == "2.0 KB" and size_text(5 * 1024**3) == "5.0 GB"
     panel.close()
+
+
+def test_the_3d_camera_fallback_is_shown_and_only_for_that_method(app: Any) -> None:
+    panel, engine, _s = _panel("3-D Camera")
+    row = panel.stabilizer_rows[(3, 0)]
+    assert row.watch.isActive() and row.fallback.isHidden() and row.height() == row.fallback.y() + row.fallback.height()
+    for reason, start in (("lowParallax", "No camera parallax"), ("noPose", "No camera pose")):
+        engine.status = {"analysing": False, "done": 0, "total": 0, "cacheFiles": 0, "cacheBytes": 0, "cameraFallback": reason}
+        row.ask_status()
+        assert row.fallback.text().startswith(start) and not row.fallback.isHidden()
+    engine.status = {"analysing": False, "done": 0, "total": 0, "cacheFiles": 0, "cacheBytes": 0, "cameraFallback": None}
+    row.ask_status()
+    assert row.fallback.text() == "" and row.fallback.isHidden()
+    # a value the engine invents is ignored, and another method shows nothing and stops watching
+    engine.status = {"cameraFallback": "whatever"}
+    row.ask_status()
+    assert row.fallback.text() == ""
+    engine.status = {"cameraFallback": "noPose"}
+    row.set_method("Subspace Warp")
+    row.ask_status()
+    assert row.fallback.text() == "" and not row.watch.isActive()
+    assert row.height() < row.fallback.y() + row.fallback.height()
+    panel.close()

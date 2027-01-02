@@ -1,4 +1,4 @@
-//! `ai.job.approve` (CFA4-AI-JOBS-001 WP5, D-G, ADR-0017): a person's decision on an AI job step's
+//! `ai.job.approve` (CFA4-AI-JOBS-001 WP5, D-G, ADR-0026): a person's decision on an AI job step's
 //! writing tool call. The shared entry point refuses it; the GUI gesture path runs it, and it is
 //! the only writer of `APPROVED` on the approval ledger. Each decision goes into the audit chain.
 

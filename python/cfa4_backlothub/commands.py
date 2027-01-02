@@ -27,6 +27,8 @@ from .structure import config as scfg
 from .structure import entities as ent
 from .structure import operations as ops
 from .dashboard import handlers as dh
+from .planning import handlers as ph
+from .timetrack import handlers as tth
 from .search import handlers as sh
 from .rundown import handlers as rh
 from .task import handlers as th
@@ -44,7 +46,7 @@ class Param:
     help: str = ""
 
 
-_JSON_TYPES: dict[str, dict[str, Any]] = {"str": {"type": "string"}, "int": {"type": "integer"}, "bool": {"type": "boolean"}, "uuid": {"type": "string", "format": "uuid"}, "date": {"type": "string", "format": "date"}, "json": {"type": "object"}, "array": {"type": "array", "items": {"type": "object"}}, "uuids": {"type": "array", "items": {"type": "string", "format": "uuid"}}}
+_JSON_TYPES: dict[str, dict[str, Any]] = {"str": {"type": "string"}, "int": {"type": "integer"}, "bool": {"type": "boolean"}, "uuid": {"type": "string", "format": "uuid"}, "date": {"type": "string", "format": "date"}, "json": {"type": "object"}, "array": {"type": "array", "items": {"type": "object"}}, "list": {"type": "array", "items": {"type": ["string", "integer"]}}, "uuids": {"type": "array", "items": {"type": "string", "format": "uuid"}}}
 
 
 @dataclass(frozen=True)
@@ -721,6 +723,119 @@ COMMANDS: dict[str, Command] = {
         Command("backlot.rundown.item.remove", "command.backlot.rundown.item.remove", ("Rundown", "Items", "Remove"), (Param("id", "uuid", True),), rh.item_remove),
         Command("backlot.rundown.item.move", "command.backlot.rundown.item.move", ("Rundown", "Items", "Move"),
                 (Param("id", "uuid", True), Param("position", "int"), Param("block_id", "uuid", help="another block of the same rundown")), rh.item_move),
+        # ---- Resource Planning, preparation (step 15, G2-15 section 6): resources, teams, calendars (no load, Gantt or forecast yet)
+        Command("backlot.resource.create", "command.backlot.resource.create", ("Resources", "New"),
+                (Param("person_id", "uuid", True), Param("roles", "list", help="roles, e.g. animator, compositor"), Param("note", "str")), ph.resource_create),
+        Command("backlot.resource.update", "command.backlot.resource.update", ("Resources", "Edit"),
+                (Param("id", "uuid", True), Param("row_version", "int", True), Param("roles", "list"), Param("note", "str")), ph.resource_update),
+        Command("backlot.resource.retire", "command.backlot.resource.retire", ("Resources", "Retire"),
+                (Param("id", "uuid", True), Param("retired", "bool", help="false brings the resource back")), ph.resource_retire),
+        Command("backlot.resource.get", "command.backlot.resource.get", ("Resources", "Get"), (Param("id", "uuid", True),), ph.resource_get, modifies=False),
+        Command("backlot.resource.list", "command.backlot.resource.list", ("Resources", "List"),
+                (Param("include_retired", "bool"), Param("role", "str"), Param("limit", "int"), Param("offset", "int")), ph.resource_list, modifies=False),
+        Command("backlot.resource.calendar.set", "command.backlot.resource.calendar.set", ("Resources", "Work time"),
+                (Param("resource_id", "uuid", True), Param("calendar_id", "uuid", True), Param("valid_from", "date", True), Param("percent", "int", help="1..100, part time")),
+                ph.resource_calendar_set),
+        Command("backlot.calendar.create", "command.backlot.calendar.create", ("Resources", "Calendars", "New"),
+                (Param("code", "str", True), Param("name", "str", True), Param("weekly_minutes", "list", True, "Monday..Sunday, minutes"), Param("country", "str")),
+                ph.calendar_create),
+        Command("backlot.calendar.get", "command.backlot.calendar.get", ("Resources", "Calendars", "Get"), (Param("id", "uuid", True),), ph.calendar_get, modifies=False),
+        Command("backlot.calendar.list", "command.backlot.calendar.list", ("Resources", "Calendars", "List"), (), ph.calendar_list, modifies=False),
+        Command("backlot.calendar.exception.add", "command.backlot.calendar.exception.add", ("Resources", "Calendars", "Add exception"),
+                (Param("calendar_id", "uuid", help="a holiday, other_off or extra_work of a calendar"), Param("resource_id", "uuid", help="a leave, other_off or extra_work of one resource"),
+                 Param("kind", "str", True, "holiday, leave, other_off, extra_work"), Param("date_from", "date", True), Param("date_to", "date"),
+                 Param("minutes_override", "int", help="the day's minutes; needed by extra_work, otherwise 0 = whole day off"), Param("label", "str")),
+                ph.exception_add),
+        Command("backlot.calendar.exception.remove", "command.backlot.calendar.exception.remove", ("Resources", "Calendars", "Remove exception"),
+                (Param("id", "uuid", True),), ph.exception_remove),
+        Command("backlot.calendar.exception.list", "command.backlot.calendar.exception.list", ("Resources", "Calendars", "Exceptions"),
+                (Param("calendar_id", "uuid"), Param("resource_id", "uuid"), Param("date_from", "date", True), Param("date_to", "date")), ph.exception_list, modifies=False),
+        Command("backlot.team.create", "command.backlot.team.create", ("Resources", "Teams", "New"),
+                (Param("code", "str", True), Param("name", "str", True), Param("kind", "str", help="department or team"), Param("production_id", "uuid"), Param("label_key", "str")),
+                ph.team_create),
+        Command("backlot.team.list", "command.backlot.team.list", ("Resources", "Teams", "List"),
+                (Param("production_id", "uuid"), Param("include_retired", "bool"), Param("limit", "int"), Param("offset", "int")), ph.team_list, modifies=False),
+        Command("backlot.team.member.add", "command.backlot.team.member.add", ("Resources", "Teams", "Add member"),
+                (Param("team_id", "uuid", True), Param("resource_id", "uuid", True), Param("valid_from", "date"), Param("valid_until", "date")), ph.team_member_add),
+        Command("backlot.team.member.remove", "command.backlot.team.member.remove", ("Resources", "Teams", "End membership"),
+                (Param("team_id", "uuid", True), Param("resource_id", "uuid", True), Param("valid_until", "date")), ph.team_member_remove),
+        Command("backlot.resource.load", "command.backlot.resource.load", ("Resources", "Load"),
+                (Param("resource_id", "uuid"), Param("team_id", "uuid"), Param("production_id", "uuid"), Param("date_from", "date"), Param("date_to", "date"), Param("as_of", "date"), Param("threshold_percent", "int"), Param("scenario", "uuid", help="a schedule scenario: the plan with its differences")), ph.resource_load, modifies=False),
+        Command("backlot.resource.conflicts", "command.backlot.resource.conflicts", ("Resources", "Conflicts"),
+                (Param("resource_id", "uuid"), Param("team_id", "uuid"), Param("production_id", "uuid"), Param("date_from", "date"), Param("date_to", "date"), Param("as_of", "date"), Param("threshold_percent", "int"), Param("scenario", "uuid", help="a schedule scenario: the plan with its differences")), ph.resource_conflicts, modifies=False),
+        Command("backlot.schedule.forecast", "command.backlot.schedule.forecast", ("Resources", "Forecast"),
+                (Param("resource_id", "uuid"), Param("team_id", "uuid"), Param("production_id", "uuid"), Param("date_from", "date"), Param("date_to", "date"), Param("as_of", "date"), Param("threshold_percent", "int"), Param("scenario", "uuid", help="a schedule scenario: the plan with its differences")), ph.schedule_forecast, modifies=False),
+        Command("backlot.schedule.gantt", "command.backlot.schedule.gantt", ("Resources", "Schedule", "Gantt"),
+                (Param("production_id", "uuid", True), Param("date_from", "date"), Param("date_to", "date")), ph.schedule_gantt, modifies=False),
+        Command("backlot.schedule.critical_path", "command.backlot.schedule.critical_path", ("Resources", "Schedule", "Critical path"),
+                (Param("production_id", "uuid", True),), ph.schedule_critical_path, modifies=False),
+        Command("backlot.schedule.dependencies.check", "command.backlot.schedule.dependencies.check", ("Resources", "Schedule", "Check dependencies"),
+                (Param("production_id", "uuid", True),), ph.schedule_check, modifies=False),
+        Command("backlot.schedule.shift", "command.backlot.schedule.shift", ("Resources", "Schedule", "Shift"),
+                (Param("production_id", "uuid", True), Param("task_id", "uuid", True), Param("working_days", "int", True), Param("cascade", "bool"), Param("dry_run", "bool")),
+                ph.schedule_shift),
+        Command("backlot.calendar.production.set", "command.backlot.calendar.production.set", ("Resources", "Calendars", "Production calendar"),
+                (Param("production_id", "uuid", True), Param("calendar_id", "uuid")), ph.production_calendar_set),
+        Command("backlot.calendar.holidays.generate", "command.backlot.calendar.holidays.generate", ("Resources", "Calendars", "Generate holidays"),
+                (Param("calendar_id", "uuid", True), Param("years", "list", True), Param("country", "str"), Param("subdivision", "str"), Param("dry_run", "bool")),
+                ph.holidays_generate),
+        Command("backlot.schedule.scenario.create", "command.backlot.schedule.scenario.create", ("Resources", "Scenarios", "New"),
+                (Param("production_id", "uuid", True), Param("name", "str", True), Param("note", "str")), ph.scenario_create),
+        Command("backlot.schedule.scenario.set_task", "command.backlot.schedule.scenario.set_task", ("Resources", "Scenarios", "Change task"),
+                (Param("scenario_id", "uuid", True), Param("task_id", "uuid", True), Param("start_date", "date"), Param("due_date", "date"), Param("estimate_minutes", "int")), ph.scenario_set_task),
+        Command("backlot.schedule.scenario.set_assignment", "command.backlot.schedule.scenario.set_assignment", ("Resources", "Scenarios", "Change assignee"),
+                (Param("scenario_id", "uuid", True), Param("task_id", "uuid", True), Param("person_id", "uuid", True), Param("op", "str", True, help="add or remove")), ph.scenario_set_assignment),
+        Command("backlot.schedule.scenario.compare", "command.backlot.schedule.scenario.compare", ("Resources", "Scenarios", "Compare"),
+                (Param("scenario_id", "uuid", True), Param("date_from", "date"), Param("date_to", "date"), Param("as_of", "date")), ph.scenario_compare, modifies=False),
+        Command("backlot.schedule.scenario.accept", "command.backlot.schedule.scenario.accept", ("Resources", "Scenarios", "Accept"),
+                (Param("scenario_id", "uuid", True),), ph.scenario_accept),
+        Command("backlot.schedule.scenario.discard", "command.backlot.schedule.scenario.discard", ("Resources", "Scenarios", "Discard"),
+                (Param("scenario_id", "uuid", True),), ph.scenario_discard),
+        Command("backlot.schedule.scenario.list", "command.backlot.schedule.scenario.list", ("Resources", "Scenarios", "List"),
+                (Param("production_id", "uuid", True), Param("state", "str")), ph.scenario_list, modifies=False),
+        # ---- TimeTracker (step 16, G2-16 section 6): stopper, entries, categories, timesheets (the transitions are generated), report, export
+        Command("backlot.time.start", "command.backlot.time.start", ("Time", "Start timer"),
+                (Param("production_id", "uuid", True), Param("category_id", "uuid", True), Param("task_id", "uuid"), Param("note", "str"),
+                 Param("switch", "bool", help="stop a running timer and start this one"), Param("timezone", "str"), Param("confirm_overlap", "bool")), tth.time_start),
+        Command("backlot.time.stop", "command.backlot.time.stop", ("Time", "Stop timer"),
+                (Param("ended_at", "str", help="ISO 8601 with offset; required for a stale timer"), Param("timezone", "str"), Param("confirm_overlap", "bool"),
+                 Param("stale_hours", "int")), tth.time_stop),
+        Command("backlot.time.timer.get", "command.backlot.time.timer.get", ("Time", "Timer"), (Param("stale_hours", "int"),), tth.timer_get, modifies=False),
+        Command("backlot.time.timer.discard", "command.backlot.time.timer.discard", ("Time", "Discard timer"), (), tth.timer_discard),
+        Command("backlot.time.entry.add", "command.backlot.time.entry.add", ("Time", "Entries", "Add"),
+                (Param("production_id", "uuid", True), Param("category_id", "uuid", True), Param("task_id", "uuid"), Param("person_id", "uuid"),
+                 Param("work_date", "date"), Param("minutes", "int"), Param("started_at", "str"), Param("ended_at", "str"), Param("note", "str"),
+                 Param("timezone", "str"), Param("confirm_overlap", "bool")), tth.entry_add),
+        Command("backlot.time.entry.update", "command.backlot.time.entry.update", ("Time", "Entries", "Change"),
+                (Param("id", "uuid", True), Param("row_version", "int", True), Param("note", "str"), Param("category_id", "uuid"), Param("task_id", "uuid"),
+                 Param("work_date", "date"), Param("minutes", "int"), Param("started_at", "str"), Param("ended_at", "str"), Param("timezone", "str"),
+                 Param("confirm_overlap", "bool")), tth.entry_update),
+        Command("backlot.time.entry.delete", "command.backlot.time.entry.delete", ("Time", "Entries", "Delete"), (Param("id", "uuid", True),), tth.entry_delete),
+        Command("backlot.time.entry.correct", "command.backlot.time.entry.correct", ("Time", "Entries", "Correct"),
+                (Param("entry_id", "uuid", True), Param("minutes", "int", True, "signed, not zero"), Param("note", "str", True, "the reason"), Param("work_date", "date")),
+                tth.entry_correct),
+        Command("backlot.time.entry.get", "command.backlot.time.entry.get", ("Time", "Entries", "Get"), (Param("id", "uuid", True),), tth.entry_get, modifies=False),
+        Command("backlot.time.entry.list", "command.backlot.time.entry.list", ("Time", "Entries", "List"),
+                (Param("production_id", "uuid"), Param("task_id", "uuid"), Param("person_id", "uuid"), Param("category_id", "uuid"), Param("date_from", "date"), Param("date_to", "date"), Param("timesheet_status", "str"), Param("under_entity_id", "uuid", help="the subtree of this element"), Param("timesheet_id", "uuid"), Param("include_retired", "bool"), Param("limit", "int"), Param("offset", "int")), tth.entry_list, modifies=False),
+        Command("backlot.time_category.create", "command.backlot.time_category.create", ("Time", "Categories", "New"),
+                (Param("production_id", "uuid", True), Param("code", "str", True), Param("name", "str", True), Param("requires_task", "bool")), tth.category_create),
+        Command("backlot.time_category.update", "command.backlot.time_category.update", ("Time", "Categories", "Change"),
+                (Param("id", "uuid", True), Param("row_version", "int", True), Param("name", "str"), Param("requires_task", "bool")), tth.category_update),
+        Command("backlot.time_category.retire", "command.backlot.time_category.retire", ("Time", "Categories", "Retire"),
+                (Param("id", "uuid", True), Param("retired", "bool", help="false brings the category back")), tth.category_retire),
+        Command("backlot.time_category.list", "command.backlot.time_category.list", ("Time", "Categories", "List"),
+                (Param("production_id", "uuid"), Param("include_retired", "bool")), tth.category_list, modifies=False),
+        Command("backlot.timesheet.get", "command.backlot.timesheet.get", ("Time", "Timesheets", "Get"),
+                (Param("id", "uuid"), Param("production_id", "uuid"), Param("week_start", "date"), Param("person_id", "uuid")), tth.timesheet_get, modifies=False),
+        Command("backlot.timesheet.list", "command.backlot.timesheet.list", ("Time", "Timesheets", "List"),
+                (Param("production_id", "uuid", True), Param("person_id", "uuid"), Param("status", "str"), Param("week_from", "date"), Param("week_to", "date"),
+                 Param("limit", "int"), Param("offset", "int")), tth.timesheet_list, modifies=False),
+        Command("backlot.time.report", "command.backlot.time.report", ("Time", "Report"),
+                (Param("production_id", "uuid"), Param("task_id", "uuid"), Param("person_id", "uuid"), Param("category_id", "uuid"), Param("date_from", "date"), Param("date_to", "date"), Param("timesheet_status", "str"), Param("under_entity_id", "uuid", help="the subtree of this element"), Param("group_by", "list", help="up to three of task, entity, person, category, production, task_type, week, month"),
+                 Param("limit", "int"), Param("offset", "int")), tth.time_report, modifies=False),
+        Command("backlot.time.export", "command.backlot.time.export", ("Time", "Export"),
+                (Param("format", "str", True, "csv or pdf"), Param("path", "str", True, "absolute file path"), Param("production_id", "uuid"), Param("task_id", "uuid"), Param("person_id", "uuid"), Param("category_id", "uuid"), Param("date_from", "date"), Param("date_to", "date"), Param("timesheet_status", "str"), Param("under_entity_id", "uuid", help="the subtree of this element"), Param("timesheet_id", "uuid"),
+                 Param("group_by", "list")), tth.time_export),
         Command("backlot.open", "command.backlot.open", ("View", "BacklotHub"),
                 (Param("production_id", "uuid"), Param("task_id", "uuid")), _open_ui, modifies=False),
         Command("backlot.comment.list", "command.backlot.comment.list", ("Comment", "List"),
@@ -749,7 +864,7 @@ def _coerce(param: Param, raw: Any) -> Any:
             if not isinstance(raw, list):
                 raise ValueError("a list of uuids is expected")
             return [x if isinstance(x, uuid.UUID) else uuid.UUID(str(x)) for x in raw]
-        if param.kind == "array":
+        if param.kind in ("array", "list"):
             if not isinstance(raw, list):
                 raise ValueError("a list is expected")
             return raw

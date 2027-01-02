@@ -1,0 +1,15 @@
+{
+  "source_repository": "https://github.com/ubuntuokos/CFA4-AI_modules",
+  "source_commit": "6f6abd51a7498bceb9bfb3f168b4c2e2dce892f2",
+  "original_crate_manifest_blob_sha1": "52377c4482aadb8ce4bc24bafc43bc020d2cafb9",
+  "note": "Sources and README copied byte-for-byte from the pinned upstream commit by scripts/dev/vendor_ai_jobs.py; Cargo.toml adapted (workspace fields resolved, no test targets). Used only by cfa4-store for the project memory (CFA4-AGENTIC-INTELLIGENCE-001 E2).",
+  "files": {
+    "README.md": "fd91e17a4afb787755b557caff3ac65ce7a71cf4",
+    "src/context.rs": "a9d9687f6264e13f50043bf893f959cc070eddf5",
+    "src/error.rs": "8e513ee78efa69a46173450823ed43d226406383",
+    "src/id.rs": "2a6499b9d53141bac83edbb9beadee04ab095c87",
+    "src/lib.rs": "e653c225de223c8fff98cdc6062c9f42736518d7",
+    "src/record.rs": "18c1489b48a96057212b00df246c54a45a92b88c",
+    "src/transfer.rs": "47a1e3e8ece51fa6c348a8f5e451ad62e36e969d"
+  }
+}

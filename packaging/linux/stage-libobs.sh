@@ -13,7 +13,7 @@
 #   --depends-out FILE the Ubuntu packages that provide the libraries libobs and its modules load,
 #                      one per line (.deb Depends; glibc and libgcc are already in nfpm-live-studio.yaml)
 #
-#   --bundle           the relocatable layout of the tarball and the AppImage (plan XII.4: the same content in
+#   --bundle           the relocatable layout of the tarball (plan XII.4: the same content in
 #                      every format): DIR/usr/lib/cfa4/libobs-VERSION/ instead of /opt/cfa4, with the RUNPATH of
 #                      every library and module rewritten to $ORIGIN-relative paths, so libobs finds itself and
 #                      CFA4's FFmpeg (DIR/usr/lib/cfa4/NAME/lib, from --ffmpeg-name, e.g. ffmpeg-8.1.1) wherever

@@ -267,6 +267,11 @@ fn add_node(s: &mut Session, p: &Value) -> Result<Value> {
         return Err(bad(C, "unknown assetUuid"));
     }
     let parent = str_p(p, "parent").map(str::to_string);
+    if let Some(u) = &parent
+        && s.project.scene3d.node_by_uuid(u).is_none()
+    {
+        return Err(bad(C, "unknown parent"));
+    }
     let id = s.edit("Add 3D Scene Node", |proj, _| {
         let id = proj.alloc_id();
         let uuid = uuid::Uuid::now_v7().to_string();
@@ -297,6 +302,23 @@ fn set_node(s: &mut Session, p: &Value) -> Result<Value> {
     if let Some(v) = p.get("visible") {
         next.visible = v.as_bool().ok_or_else(|| bad(C, "`visible` is a boolean"))?;
     }
+    // `parent`: a node uuid, or null to take the node out of its group. The local transform is kept.
+    if let Some(v) = p.get("parent") {
+        next.parent = match v {
+            Value::Null => None,
+            Value::String(u) if u.is_empty() => None,
+            Value::String(u) => {
+                if s.project.scene3d.node_by_uuid(u).is_none() {
+                    return Err(bad(C, "unknown parent"));
+                }
+                if is_under(&s.project.scene3d.nodes, u, &uuid) {
+                    return Err(bad(C, "a node cannot be under itself"));
+                }
+                Some(u.clone())
+            }
+            _ => return Err(bad(C, "`parent` is a node uuid or null")),
+        };
+    }
     next.transform = parse_transform(C, p, next.transform)?;
     s.edit("Set 3D Scene Node", |proj, _| {
         if let Some(n) = proj.scene3d.nodes.iter_mut().find(|n| n.uuid == uuid) {
@@ -312,14 +334,50 @@ fn remove_node(s: &mut Session, p: &Value) -> Result<Value> {
     const C: &str = "scene3d.removeNode";
     check_revision(s, C, p)?;
     let uuid = uuid_p(C, p, "uuid")?.to_string();
-    s.project.scene3d.node_by_uuid(&uuid).ok_or_else(|| bad(C, format!("no node {uuid}")))?;
+    let removed = s.project.scene3d.node_by_uuid(&uuid).cloned().ok_or_else(|| bad(C, format!("no node {uuid}")))?;
     s.edit("Remove 3D Scene Node", |proj, _| {
+        // the children move up and keep their place
+        for n in proj.scene3d.nodes.iter_mut().filter(|n| n.parent.as_deref() == Some(uuid.as_str())) {
+            n.transform = under(&removed.transform, &n.transform);
+            n.parent = removed.parent.clone().filter(|p| *p != n.uuid);
+        }
         proj.scene3d.nodes.retain(|n| n.uuid != uuid);
         proj.scene3d.tracks.retain(|t| t.target != uuid);
         bump_scene(proj);
         Ok(())
     })?;
     Ok(json!({"uuid": uuid, "revision": s.project.scene3d.revision}))
+}
+
+/// Whether `node` is `ancestor` or lies somewhere under it.
+fn is_under(nodes: &[SceneNode], node: &str, ancestor: &str) -> bool {
+    let mut at = Some(node);
+    // a stored cycle ends at the node count
+    for _ in 0..=nodes.len() {
+        let Some(u) = at else { return false };
+        if u == ancestor {
+            return true;
+        }
+        at = nodes.iter().find(|n| n.uuid == u).and_then(|n| n.parent.as_deref());
+    }
+    true
+}
+
+/// `child`, given relative to `parent`, relative to the parent's parent. Exact while the parent is
+/// scaled evenly or the child is not rotated.
+fn under(parent: &Transform, child: &Transform) -> Transform {
+    let [x, y, z, w] = parent.normalized_rotation().unwrap_or([0.0, 0.0, 0.0, 1.0]);
+    let [cx, cy, cz, cw] = child.normalized_rotation().unwrap_or([0.0, 0.0, 0.0, 1.0]);
+    let [vx, vy, vz] = [0, 1, 2].map(|i| parent.scale[i] * child.translation[i]);
+    // v + 2w(q × v) + 2q × (q × v)
+    let [ax, ay, az] = [y * vz - z * vy, z * vx - x * vz, x * vy - y * vx];
+    let moved = [vx + 2.0 * (w * ax + y * az - z * ay), vy + 2.0 * (w * ay + z * ax - x * az), vz + 2.0 * (w * az + x * ay - y * ax)];
+    let out = Transform {
+        translation: [0, 1, 2].map(|i| parent.translation[i] + moved[i]),
+        rotation: [w * cx + x * cw + y * cz - z * cy, w * cy - x * cz + y * cw + z * cx, w * cz + x * cy - y * cx + z * cw, w * cw - x * cx - y * cy - z * cz],
+        scale: [0, 1, 2].map(|i| parent.scale[i] * child.scale[i]),
+    };
+    if out.is_finite() { out } else { *child }
 }
 
 fn add_track(s: &mut Session, p: &Value) -> Result<Value> {

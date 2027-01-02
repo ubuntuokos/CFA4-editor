@@ -24,9 +24,7 @@ from PySide6.QtWidgets import (
     QAbstractItemView,
     QApplication,
     QCheckBox,
-    QColorDialog,
     QComboBox,
-    QDoubleSpinBox,
     QHBoxLayout,
     QHeaderView,
     QLabel,
@@ -43,10 +41,13 @@ from PySide6.QtWidgets import (
 )
 
 from .. import theme
+from ..caption_conflict import CaptionRevisions
 from ..design import scale
+from ..interaction.color import get_color
 from ..i18n import N_, fmt, tr
 from .tab_ids import IdTabBar
 from ..design import content_panels as CP
+from ..interaction.spin import CalcDoubleSpinBox
 
 TABS = (("Transcript", N_("Transcript")), ("Captions", N_("Captions")), ("Graphics", N_("Graphics")))
 ID_ROLE = Qt.ItemDataRole.UserRole
@@ -373,13 +374,16 @@ class CaptionsTab(QWidget):
         self.merge = _tool(self.body, "text.captions.merge", "⛓", N_("Merge selected captions"))
         self.delete = _tool(self.body, "text.captions.delete", "🗑", N_("Delete selected captions"))
         self.export = _tool(self.body, "text.captions.export", "⇪", N_("Export captions…"))
+        self.styles = _tool(self.body, "text.captions.styles", "Aa", N_("Caption styles"))
+        self.styles_dialog: Any = None
+        self.styles.clicked.connect(self._open_styles)
         # at the shown playhead: while playing the engine's stays where playback started
         self.add.clicked.connect(lambda: panel.send("captions.add", {"track": self.track().get("id"), "time": panel.playhead()}))
         self.split.clicked.connect(self._split)
         self.merge.clicked.connect(lambda: panel.send("captions.merge", {}))
         self.delete.clicked.connect(lambda: panel.send("captions.delete", {}))
         self.export.clicked.connect(lambda: panel.run.emit("captions.export", {"track": self.track().get("id")}))
-        for b in (self.add, self.split, self.merge, self.delete, self.export):
+        for b in (self.add, self.split, self.merge, self.delete, self.export, self.styles):
             bar.addWidget(b)
         bar.addStretch(1)
         self.table = QTableWidget(0, len(self.COLUMNS), self.body)
@@ -405,7 +409,7 @@ class CaptionsTab(QWidget):
         self.font_box.setMinimumContentsLength(4)
         self.font_box.setSizeAdjustPolicy(QComboBox.SizeAdjustPolicy.AdjustToMinimumContentsLengthWithIcon)
         self.font_box.activated.connect(lambda _i: self._style({"font": self.font_box.currentText()}))
-        self.size_box = QDoubleSpinBox(self.body)
+        self.size_box = CalcDoubleSpinBox(self.body)
         self.size_box.setObjectName("text.captions.style.size")
         self.size_box.setRange(8, 200)
         self.size_box.setSingleStep(0.5)
@@ -453,11 +457,18 @@ class CaptionsTab(QWidget):
         self.note = QLabel(self.body)
         self.note.setObjectName("text.captions.note")
         self.note.setEnabled(False)
+        # what the last import or export could not keep (AC-02): visible until the next one
+        self.report = QLabel(self.body)
+        self.report.setObjectName("text.captions.report")
+        self.report.setWordWrap(True)
+        self.report.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
+        self.report.setVisible(False)
         v = QVBoxLayout(self.body)
         v.setContentsMargins(0, 0, 0, 0)
         v.addLayout(bar)
         v.addWidget(self.table, 1)
         v.addWidget(self.note)
+        v.addWidget(self.report)
         v.addLayout(style)
         v.addLayout(place)
         self.stack = QStackedWidget(self)
@@ -466,6 +477,23 @@ class CaptionsTab(QWidget):
         lay = QVBoxLayout(self)
         lay.setContentsMargins(0, 0, 0, 0)
         lay.addWidget(self.stack)
+
+    def set_report(self, command: str, result: Any) -> None:
+        """Show the warnings of an import or the losses of an export (the engine's own lines, in
+        English: they carry the stable detail), or clear the last report when there are none."""
+        key = "warnings" if command == "captions.import" else "losses"
+        items = [str(x) for x in (result.get(key) if isinstance(result, dict) else None) or [] if isinstance(x, str)]
+        if not items:
+            self.report.clear()
+            self.report.setVisible(False)
+            return
+        head = tr("Import notes") if command == "captions.import" else tr("Export notes")
+        shown = items[:20]
+        lines = [f"{head} ({len(items)}):", *(f"• {x}" for x in shown)]
+        if len(items) > len(shown):
+            lines.append(f"… +{len(items) - len(shown)}")
+        self.report.setText("\n".join(lines))
+        self.report.setVisible(True)
 
     def tracks(self) -> list[dict[str, Any]]:
         return [t for t in self.data.get("tracks") or [] if isinstance(t, dict)]
@@ -484,12 +512,32 @@ class CaptionsTab(QWidget):
 
     def set_data(self, data: Any) -> None:
         self.data = data if isinstance(data, dict) else {}
+        # F3.4: the revisions shown are the base of the next change (AC-16)
+        self.panel.revisions.set_tracks(self.tracks())
         self.stack.setCurrentWidget(self.body if self.tracks() else self.empty)
         self._fill()
+        self._refresh_styles()
 
     def set_fonts(self, fonts: list[str]) -> None:
         self.fonts = fonts
         self._fill_style()
+        if self.styles_dialog is not None:
+            self.styles_dialog.set_fonts(fonts)
+
+    def _open_styles(self) -> None:
+        """The named styles of the track (F3.3): a window of its own, refreshed with the list."""
+        from .caption_styles import CaptionStylesDialog
+
+        if self.styles_dialog is None:
+            self.styles_dialog = CaptionStylesDialog(self.panel.send, lambda: list(self.data.get("selection") or []), self.window())
+            self.styles_dialog.set_fonts(self.fonts)
+        self.styles_dialog.set_track(self.track())
+        self.styles_dialog.show()
+        self.styles_dialog.raise_()
+
+    def _refresh_styles(self) -> None:
+        if self.styles_dialog is not None and self.styles_dialog.isVisible():
+            self.styles_dialog.set_track(self.track())
 
     def _size_changed(self, v: float) -> None:
         if not self._filling:
@@ -518,6 +566,7 @@ class CaptionsTab(QWidget):
             self.merge.setEnabled(len(sel) > 1)
             self.delete.setEnabled(bool(sel))
             self.export.setEnabled(bool(track.get("captions")))
+            self.styles.setEnabled(bool(track))
             q = self.search.text().lower()
             rows = [
                 (n, c)
@@ -629,7 +678,7 @@ class CaptionsTab(QWidget):
 
     def _pick_color(self) -> None:
         current = QColor(str(self.color.property("cfa4_color") or CP.WHITE))
-        color = QColorDialog.getColor(current, self, tr("Text colour"))
+        color = get_color(current, self, tr("Text colour"))
         if color.isValid():
             self._style({"color": [color.red(), color.green(), color.blue(), 255]})
 
@@ -831,6 +880,7 @@ class TextPanel(QWidget):
         super().__init__(parent)
         self.setObjectName("panel.Text")
         self.engine = engine
+        self.revisions = CaptionRevisions()  # F3.4: the caption revisions the GUI last showed
         self.sequence: dict[str, Any] | None = None
         self.formats: list[str] = []
         self.speech = False

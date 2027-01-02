@@ -114,6 +114,12 @@ impl Weights {
         Ok(Weights { map })
     }
 
+    /// Weights from tensors made in a test.
+    #[cfg(all(test, feature = "kokoro-burn"))]
+    pub(crate) fn from_map(map: HashMap<String, Tensor>) -> Weights {
+        Weights { map }
+    }
+
     pub(crate) fn get(&self, name: &str) -> Result<Tensor, TtsError> {
         self.map.get(name).cloned().ok_or_else(|| err(format!("missing weight `{name}`")))
     }

@@ -14,6 +14,7 @@ cfa4-speech = { workspace = true }
 cfa4-project = { workspace = true }
 # MIT OR Apache-2.0 worker protocol of CFA4-sdk, vendored snapshot with a hash manifest.
 cfa4-ai-protocol = { workspace = true }
+serde = { workspace = true }
 serde_json = { workspace = true }
 
 [dev-dependencies]

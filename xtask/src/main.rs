@@ -22,6 +22,7 @@
 //!   WASM is no longer a release/CI gate; the legacy `wasm` command stays opt-in.
 
 mod parity;
+mod sce_bench;
 mod sce_gate;
 mod version;
 
@@ -34,6 +35,7 @@ const LAYERS: &[(&str, u8)] = &[
     ("testkit", 0),
     ("time", 0),
     ("geom", 0),
+    ("brush", 1),
     ("color", 0),
     ("bitstream", 0),
     ("isobmff", 0),
@@ -157,6 +159,7 @@ const LAYERS: &[(&str, u8)] = &[
     ("text", 1),
     ("route", 1),
     ("audit", 1),
+    ("assurance", 2),
     ("adapters", 1),
     ("tcsync", 1),
     ("tlx", 1),
@@ -171,6 +174,7 @@ const LAYERS: &[(&str, u8)] = &[
     ("live", 1),
     ("sandbox", 1),
     ("expr", 1),
+    ("expr-host", 1),
     ("vdb", 1),
     ("usd-probe", 1),
     ("usd-import", 1),
@@ -208,14 +212,17 @@ const LAYERS: &[(&str, u8)] = &[
     ("face", 2),
     ("ai-workers", 3),
     ("tts", 2),
+    ("ai-runtime", 2),
     ("tts-text", 2),
     ("hte", 2),
+    ("humanize", 2), // CFA4-HUMANIZER-001: depends on nothing (pure text checks)
     ("creative-workflow", 2),
     ("interchange", 2),
     ("rawadapter", 2),
     ("redline", 2),
     ("render", 3),
     ("render-contracts", 3),
+    ("render-slices", 3),
     ("gpu", 3),
     ("golden", 3),
     ("cinema-acceptance", 3),
@@ -233,6 +240,7 @@ const LAYERS: &[(&str, u8)] = &[
     ("fetch-client", 3),
     ("account-client", 3),
     ("media-host-client", 3),
+    ("plugin-host-client", 3),
     ("secret-broker", 3),
     ("format", 3),
     ("engine", 4),
@@ -245,9 +253,13 @@ const LAYERS: &[(&str, u8)] = &[
     ("cli", 6),
     ("studio-host", 6),
     ("fetch", 6),
+    ("account", 6),
+    ("provider-host-bin", 6),
     ("media-host", 6),
+    ("plugin-host", 6),
     ("system-helper", 6),
     ("secret-broker-bin", 6),
+    ("skills", 2),
 ];
 
 /// L0 crates that are not codecs/containers (no `bitstream`-only restriction).
@@ -255,6 +267,7 @@ const L0_FOUNDATION: &[&str] = &["time", "geom", "color", "bitstream", "testkit"
 
 /// Allowed same-layer edges (from, to).
 const SAME_LAYER: &[(&str, &str)] = &[
+    ("render-slices", "render-contracts"),
     ("texture-ktx", "route"),
     ("hrtf", "audio-dsp"),
     ("recipe", "approval"),
@@ -264,6 +277,8 @@ const SAME_LAYER: &[(&str, &str)] = &[
     ("dcp-inspect", "dcp-validate"),
     ("pkg-validate", "qc"),
     ("vdb", "sandbox"),
+    ("expr-host", "expr"),
+    ("expr-host", "sandbox"),
     ("account-client", "fetch-client"),
     ("usd-probe", "sandbox"),
     ("usd-import", "usd-probe"),
@@ -285,6 +300,7 @@ const SAME_LAYER: &[(&str, &str)] = &[
     ("ingest-capture", "ingest"),
     ("project", "media"),
     ("project", "frame"),
+    ("project", "midi"),
     ("project", "camera-core"),
     ("effects", "keyframe"),
     ("audio", "keyframe"),
@@ -301,6 +317,8 @@ const SAME_LAYER: &[(&str, &str)] = &[
     ("automation", "store"),
     // the control surface MIDI reader takes its hot-plug from the shared System Announce crate (CONTROL-SURFACE-001 F1b-A, plan D-2)
     ("surface", "alsa-announce"),
+    ("speech", "ai-runtime"), // R3.2: the Whisper encoder on the GPU runs through the AI runtime
+    ("tts", "ai-runtime"),    // R3.3: the Kokoro decoder on the GPU runs through the AI runtime
 ];
 
 /// Crates that must not appear below L5 (UI toolkits, windowing, OS audio/menus).
@@ -336,7 +354,20 @@ fn workspace_crates(md: &Value) -> Vec<(String, Vec<String>)> {
         .filter(|p| {
             !matches!(
                 p["name"].as_str(),
-                Some("xtask" | "cfa4-docpath" | "rsmedia" | "rsmpeg" | "rusty_ffmpeg" | "cfa4-ai-jobs" | "cfa4-ai-runtime-api" | "cfa4-ai-protocol")
+                Some(
+                    "xtask"
+                        | "cfa4-docpath"
+                        | "rsmedia"
+                        | "rsmpeg"
+                        | "rusty_ffmpeg"
+                        | "cfa4-ai-jobs"
+                        | "cfa4-ai-runtime-api"
+                        | "cfa4-spatial-model"
+                        | "cfa4-spatial"
+                        | "cfa4-recon"
+                        | "cfa4-pmem"
+                        | "cfa4-ai-protocol"
+                )
             )
         })
         .map(|p| {
@@ -576,6 +607,23 @@ fn ci() -> Result<(), String> {
     let cargo = env!("CARGO");
     fmt_check()?;
     run(Command::new(cargo).args(["clippy", "--workspace", "--all-targets", "--release", "--", "-D", "warnings"]))?;
+    // The audit tool is behind a feature (CFA4-AUDIT-PROJECT-001): compile and test that branch too.
+    run(Command::new(cargo).args([
+        "clippy",
+        "-p",
+        "cfa4-store",
+        "-p",
+        "cfa4-cli",
+        "--all-targets",
+        "--release",
+        "--features",
+        "cfa4-store/assurance,cfa4-cli/assurance",
+        "--",
+        "-D",
+        "warnings",
+    ]))?;
+    run(Command::new(cargo).args(["test", "-p", "cfa4-store", "--release", "--features", "assurance", "--lib", "assurance"]))?;
+    run(Command::new(cargo).args(["test", "-p", "cfa4-assurance", "--release", "--features", "github"]))?;
     // Full optimized release tests (including FFmpeg oracles) run in the dedicated CI job.
     layers()?;
     assets()?;
@@ -655,6 +703,7 @@ fn main() -> ExitCode {
         "ci" => ci(),
         "cinema-oracles" => cinema_oracles(),
         "sce-release-gate" => sce_gate::run(&std::env::args().skip(2).collect::<Vec<_>>()),
+        "sce-bench" => sce_bench::run(&std::env::args().skip(2).collect::<Vec<_>>()),
         "version" => {
             let rest: Vec<String> = std::env::args().skip(2).collect();
             version::run(&root(), &rest.iter().map(String::as_str).collect::<Vec<_>>())
@@ -664,7 +713,7 @@ fn main() -> ExitCode {
             parity::run(&root(), &rest.iter().map(String::as_str).collect::<Vec<_>>())
         }
         _ => Err(
-            "usage: cargo xtask <layers|assets|wasm|fuzz-targets|fixtures [crate…]|parity [--area menus|commands|panels|effects|transitions] [--reference FILE] [--out FILE] [--min PERCENT] [--min-exact COUNT]|parity --area all [--committed]|parity --ci|parity --check-reference|parity --check-ratchet --base REF|parity --check-checklist|parity --write-checklist|version [set X.Y.Z]|ci|cinema-oracles [--check|--install …|--corpus|--print-env]|sce-release-gate [--list|--only N,M|--json FILE|--strict]>"
+            "usage: cargo xtask <layers|assets|wasm|fuzz-targets|fixtures [crate…]|parity [--area menus|commands|panels|effects|transitions] [--reference FILE] [--out FILE] [--min PERCENT] [--min-exact COUNT]|parity --area all [--committed]|parity --ci|parity --check-reference|parity --check-ratchet --base REF|parity --check-checklist|parity --write-checklist|version [set X.Y.Z]|ci|cinema-oracles [--check|--install …|--corpus|--print-env]|sce-bench [--out FILE]|sce-release-gate [--list|--only N,M|--json FILE|--strict]>"
                 .into(),
         ),
     };

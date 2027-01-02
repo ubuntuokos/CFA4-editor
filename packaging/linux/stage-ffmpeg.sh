@@ -9,9 +9,13 @@
 #   --dest DIR         where DIR/lib and DIR/share/doc are written
 #   --restricted       the cfa4-restricted-extras build (x264 and x265 required); without it the
 #                      build must not contain any patent-restricted encoder (docs/licensing.md §7)
+#   --vvenc DIR        the VVenC install prefix a `--enable-libvvenc` restricted build links
+#                      (default: $CFA4_VVENC_BUILD, else /opt/cfa4/vvenc; VVC-07f, ADR 0013 §6). Its
+#                      shared library is staged next to the FFmpeg libraries with its licence and
+#                      source commit; the version must be the pin of packaging/vvc-decode/vvenc.json
 #   --bundle           also copy the third-party libraries the FFmpeg libraries load (the
-#                      relocatable formats: tarball, AppImage, Flatpak), with their copyright
-#                      files; libraries every Ubuntu 26.04 desktop and the Flatpak runtime provide
+#                      relocatable formats: tarball), with their copyright
+#                      files; libraries every Ubuntu 26.04 desktop provides
 #                      (glibc, libstdc++, zlib, VA-API, DRM, X11/Wayland/GL) stay on the host
 #   --depends-out FILE the Ubuntu packages that provide those libraries, one per line (.deb
 #                      Depends; glibc and libgcc are already listed in nfpm.yaml)
@@ -24,7 +28,7 @@ set -euo pipefail
 # shellcheck source=packaging/ffmpeg-version.env
 . "$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)/packaging/ffmpeg-version.env"
 version="$CFA4_FFMPEG_VERSION"
-build="" dest="" restricted=0 bundle=0 depends_out=""
+build="" dest="" restricted=0 bundle=0 depends_out="" vvenc="${CFA4_VVENC_BUILD:-/opt/cfa4/vvenc}"
 while [ $# -gt 0 ]; do
   case "$1" in
     --build) build="${2:?--build needs a directory}"; shift 2 ;;
@@ -32,11 +36,12 @@ while [ $# -gt 0 ]; do
     --restricted) restricted=1; shift ;;
     --bundle) bundle=1; shift ;;
     --depends-out) depends_out="${2:?--depends-out needs a file}"; shift 2 ;;
-    -h | --help) sed -n '3,22p' "$0"; exit 0 ;;
+    --vvenc) vvenc="${2:?--vvenc needs a directory}"; shift 2 ;;
+    -h | --help) sed -n '3,26p' "$0"; exit 0 ;;
     *) echo "unknown argument: $1" >&2; exit 2 ;;
   esac
 done
-[[ -n "$build" && -n "$dest" ]] || { echo "usage: $0 --build DIR --dest DIR [--restricted] [--bundle] [--depends-out FILE]" >&2; exit 2; }
+[[ -n "$build" && -n "$dest" ]] || { echo "usage: $0 --build DIR --dest DIR [--restricted] [--bundle] [--depends-out FILE] [--vvenc DIR]" >&2; exit 2; }
 fail() { echo "error: $*" >&2; exit 1; }
 for tool in readelf patchelf ldd dpkg-query; do
   command -v "$tool" >/dev/null || fail "$tool is required to stage FFmpeg (apt: binutils patchelf libc-bin dpkg)"
@@ -83,6 +88,40 @@ elif [[ -n "$restricted_libs" ]]; then
   fail "the base build in $build links patent-restricted libraries ($restricted_libs); those belong in cfa4-restricted-extras"
 fi
 
+# H.266/VVC encoding (VVC-07f): a build with --enable-libvvenc loads VVenC, which is not an Ubuntu
+# package: its shared library is staged from the pinned prefix, so the extras package stays
+# self-contained. Patent-restricted like x264/x265, so never in the base package.
+uses_vvenc=0
+for lib in "${libs[@]}"; do
+  needed "$lib" | grep -Eq '^libvvenc\.so' && uses_vvenc=1
+done
+vvenc_lib="" vvenc_licence="" vvenc_commit=""
+if (( uses_vvenc )); then
+  (( restricted )) || fail "the base build in $build links libvvenc (patent-restricted); it belongs in cfa4-restricted-extras"
+  shopt -s nullglob
+  vvenc_libs=("$vvenc"/lib/libvvenc.so.*.*.*)
+  shopt -u nullglob
+  (( ${#vvenc_libs[@]} == 1 )) || fail "no single libvvenc.so.X.Y.Z in $vvenc/lib (VVenC prefix; --vvenc DIR or CFA4_VVENC_BUILD)"
+  vvenc_lib="${vvenc_libs[0]}"
+  pin_json="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)/packaging/vvc-decode/vvenc.json"
+  pin_version="$(sed -n 's/.*"version": *"v\{0,1\}\([0-9.]*\)".*/\1/p' "$pin_json")"
+  pin_commit="$(sed -n 's/.*"commit": *"\([0-9a-f]\{40\}\)".*/\1/p' "$pin_json")"
+  [ -n "$pin_version" ] && [ -n "$pin_commit" ] || fail "cannot read the VVenC pin from $pin_json"
+  [[ "$(basename "$vvenc_lib")" == "libvvenc.so.$pin_version" ]] \
+    || fail "$vvenc_lib is not VVenC $pin_version, the pin of packaging/vvc-decode/vvenc.json"
+  for candidate in "$vvenc/share/doc/vvenc/LICENSE.txt" "$vvenc/LICENSE.txt"; do
+    [ -s "$candidate" ] && { vvenc_licence="$candidate"; break; }
+  done
+  [ -n "$vvenc_licence" ] || fail "no VVenC licence (LICENSE.txt) in $vvenc; it must ship with the library"
+  vvenc_commit="$pin_commit"
+  [ -s "$vvenc/VVENC_COMMIT" ] && vvenc_commit="$(tr -d '[:space:]' <"$vvenc/VVENC_COMMIT")"
+  [[ "$vvenc_commit" == "$pin_commit" ]] || fail "$vvenc was built from $vvenc_commit, the pin is $pin_commit"
+  soname_vvenc="$(soname "$vvenc_lib")"
+  [ -n "$soname_vvenc" ] || fail "$vvenc_lib has no SONAME"
+  libs+=("$vvenc_lib")
+  own+="$soname_vvenc "
+fi
+
 # Libraries that stay on the host. glibc_re: covered by nfpm.yaml's libc6 / libgcc-s1 Depends.
 glibc_re='^(linux-vdso|ld-linux|libc\.so|libm\.so|libdl\.so|libpthread\.so|librt\.so|libresolv\.so|libmvec\.so|libgcc_s\.so)'
 host_re='^(linux-vdso|ld-linux|libc\.so|libm\.so|libdl\.so|libpthread\.so|librt\.so|libresolv\.so|libmvec\.so|libgcc_s\.so|libstdc\+\+\.so|libz\.so|libva(-[a-z0-9]+)?\.so|libdrm\.so|libX[A-Za-z0-9]*\.so|libxcb[a-z0-9-]*\.so|libwayland-[a-z]+\.so|libGL[A-Za-z]*\.so|libEGL\.so|libvulkan\.so|libOpenCL\.so)'
@@ -103,7 +142,7 @@ for lib in "${libs[@]}"; do
     [[ "$arrow" == "=>" ]] || continue
     [[ "$path" == "not" ]] && fail "$(basename "$lib") needs $name, which is not installed"
     resolved["$name"]="$path"
-  done < <(ldd "$lib")
+  done < <(LD_LIBRARY_PATH="${vvenc_lib:+$(dirname "$vvenc_lib")}" ldd "$lib")
 done
 
 mkdir -p "$dest/lib" "$dest/share/doc/ffmpeg"
@@ -113,6 +152,11 @@ for lib in "${libs[@]}"; do
   install -m644 -- "$lib" "$dest/lib/$name"
 done
 cp -- "$doc"/* "$dest/share/doc/ffmpeg/"
+if [ -n "$vvenc_lib" ]; then
+  mkdir -p "$dest/share/doc/vvenc"
+  install -m644 -- "$vvenc_licence" "$dest/share/doc/vvenc/LICENSE.txt"
+  printf '%s\n' "$vvenc_commit" >"$dest/share/doc/vvenc/SOURCE-COMMIT"
+fi
 
 declare -A depends=()
 for lib in "${libs[@]}"; do

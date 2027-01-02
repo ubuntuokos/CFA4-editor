@@ -21,7 +21,8 @@
 use cfa4_engine::{Event, Session};
 use serde_json::{Value, json};
 use std::io::{BufRead, Read, Write};
-use std::sync::mpsc;
+use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::{Arc, mpsc};
 use std::time::Duration;
 
 /// Protocol version, bumped on incompatible changes. The Qt client checks it in `hello`.
@@ -67,7 +68,7 @@ impl Reply {
 
 /// Reads stdin on its own thread so the main loop can keep pumping export jobs and the auto-save
 /// worker between requests.
-fn spawn_reader() -> mpsc::Receiver<Incoming> {
+fn spawn_reader(explainer_cancel: Arc<AtomicBool>) -> mpsc::Receiver<Incoming> {
     let (tx, rx) = mpsc::channel();
     std::thread::spawn(move || {
         let stdin = std::io::stdin();
@@ -96,12 +97,20 @@ fn spawn_reader() -> mpsc::Receiver<Incoming> {
                 }
                 continue;
             }
+            // the main loop is busy while it builds: the stop request must be seen here
+            if stops_explainer(&buf) {
+                explainer_cancel.store(true, Ordering::Relaxed);
+            }
             if tx.send(Incoming::Line(buf)).is_err() {
                 return;
             }
         }
     });
     rx
+}
+
+fn stops_explainer(line: &[u8]) -> bool {
+    parse_request(line).is_ok_and(|(_, method, params)| method == "engine.execute" && params.get("command").and_then(Value::as_str) == Some("explainer.cancel"))
 }
 
 fn write_reply(out: &mut dyn Write, r: &Reply) -> std::io::Result<()> {
@@ -273,6 +282,10 @@ impl cfa4_engine::DisplayRenderer for DisplayGpu {
         sources: &dyn cfa4_render::SourceProvider,
     ) -> Option<(usize, usize, Vec<u8>, bool)> {
         self.0.render_display_rgba8(project, seq, t, opts, sources)
+    }
+
+    fn assist_rgba8(&mut self, assist: &cfa4_render::assist::Assist, lut: Option<&cfa4_engine::Lut>, w: usize, px: &mut [u8]) -> bool {
+        self.0.assist_rgba8(assist, lut, w, px)
     }
 }
 
@@ -940,7 +953,7 @@ pub fn handle(s: &mut Session, id: Value, method: &str, params: Value) -> Option
                 Err(e) => Reply::err(id, e),
             }
         }
-        // Qt GUI user-gesture path for `human_only` commands (ADR 0017, ADR 0021). The control
+        // Qt GUI user-gesture path for `human_only` commands (ADR 0026, ADR 0021). The control
         // channel, MCP and CLI keep using `engine.execute`, which refuses those ids.
         "engine.executeHuman" => {
             let Some(cmd) = params.get("command").and_then(Value::as_str).map(str::to_string) else {
@@ -1035,6 +1048,17 @@ pub fn handle(s: &mut Session, id: Value, method: &str, params: Value) -> Option
             Ok(v) => Reply::ok(id, v),
             Err(e) => Reply::err_code(id, e.message, e.code),
         },
+        // the Qt audit window's own user gesture (R5.12); no command, CLI verb or MCP tool maps here
+        #[cfg(feature = "assurance")]
+        cfa4_store::assurance_api::HUMAN_VERDICT => match cfa4_store::assurance_api::handle_human(&params) {
+            Ok(v) => Reply::ok(id, v),
+            Err(e) => Reply::err_code(id, e.message, e.code),
+        },
+        #[cfg(feature = "assurance")]
+        m if cfa4_store::assurance_api::owns(m) => match cfa4_store::assurance_api::handle(m, &params) {
+            Ok(v) => Reply::ok(id, v),
+            Err(e) => Reply::err_code(id, e.message, e.code),
+        },
         m if cfa4_store::story_api::owns(m) => match cfa4_store::story_api::handle(m, &params) {
             Ok(v) => Reply::ok(id, v),
             Err(e) => Reply::err_code(id, e.message, e.code),
@@ -1045,6 +1069,14 @@ pub fn handle(s: &mut Session, id: Value, method: &str, params: Value) -> Option
         },
         "audio.render" => match render_audio(s, &params) {
             Ok((meta, bytes)) => Reply::with_binary(id, meta, bytes),
+            Err(e) => Reply::err(id, e),
+        },
+        "score.record.start" => match crate::serve_record::start(s, &params) {
+            Ok(v) => Reply::ok(id, v),
+            Err(e) => Reply::err(id, e),
+        },
+        "score.record.stop" => match crate::serve_record::stop(s) {
+            Ok(v) => Reply::ok(id, v),
             Err(e) => Reply::err(id, e),
         },
         "surface.devices" => Reply::ok(id, crate::serve_surface::devices(s)),
@@ -1155,7 +1187,13 @@ pub fn handle(s: &mut Session, id: Value, method: &str, params: Value) -> Option
         },
         // Settings ▸ Hardware & Devices ▸ Accelerators and Media & Playback ▸ Decoding & Encoding
         // (CFA4-SETTINGS-HW-002): the same JSON as `cfa4-cli hardware` / `cfa4-cli codecs`
-        "hardware.inventory" => Reply::ok(id, hardware_report(&params, &HARDWARE, crate::settings_cmd::hardware)),
+        "hardware.inventory" => Reply::ok(id, inventory_report(s, &params)),
+        // Settings ▸ Accelerators ▸ Compatibility Report: the same as one document the user saves
+        "hardware.compatibilityReport" => {
+            let report = inventory_report(s, &params);
+            let home = std::env::var("HOME").ok();
+            Reply::ok(id, json!({ "report": crate::gpu_report::document(&report, std::path::Path::new("/"), home.as_deref()) }))
+        }
         "codecs.capabilities" => Reply::ok(id, hardware_report(&params, &CODECS, crate::codecs_cmd::codecs)),
         // Settings ▸ Hardware & Devices ▸ Cameras & Card Readers: PTP/MTP cameras and phones from
         // `/sys/bus/usb/devices` (CFA4-SETTINGS-HW-006 R1); asked on opening and on Detect Again
@@ -1207,6 +1245,31 @@ pub fn handle(s: &mut Session, id: Value, method: &str, params: Value) -> Option
     Some(reply)
 }
 
+/// `hardware.inventory`: the probe is cached; the per-card AI use and free VRAM follow the
+/// preferences and NVML on each call, the drivers are asked once per refresh.
+fn inventory_report(s: &Session, params: &Value) -> Value {
+    let mut report = hardware_report(params, &HARDWARE, crate::settings_cmd::hardware);
+    let compute = cfa4_platform::nvml::devices().iter().filter_map(|d| Some((d.pci.to_string(), d.compute_capability?))).collect();
+    let snapshot = cfa4_platform::nvml::sample();
+    cfa4_engine::hardware_prefs::annotate(&mut report, &snapshot, &s.prefs.hardware.ai_gpus, &compute);
+    let refresh = params.get("refresh").and_then(Value::as_bool).unwrap_or(false);
+    let probes = {
+        let mut cached = PROBES.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
+        match &*cached {
+            Some(p) if !refresh => p.clone(),
+            _ => {
+                let p = crate::gpu_report::probe(!snapshot.nominal.gpus.is_empty());
+                *cached = Some(p.clone());
+                p
+            }
+        }
+    };
+    crate::gpu_report::annotate(&mut report, std::path::Path::new("/"), &snapshot, &probes);
+    report
+}
+
+static PROBES: std::sync::Mutex<Option<crate::gpu_report::Probes>> = std::sync::Mutex::new(None);
+
 /// The last `hardware.inventory` and `codecs.capabilities` reports of this session. Probing
 /// registers the hardware decoder and asks GStreamer, which can take a moment, so a report is made
 /// once and again only on `{"refresh": true}` (the Settings page's Detect Again).
@@ -1228,7 +1291,9 @@ fn hardware_report(params: &Value, cache: &std::sync::Mutex<Option<Value>>, prob
 
 /// Serves until stdin closes or `app.quit` arrives.
 pub fn run(mut s: Session) {
-    let rx = spawn_reader();
+    // the task queue sees NVIDIA's VRAM too (NVML lives above the engine layer)
+    s.tasks.set_sampler(std::sync::Arc::new(cfa4_platform::nvml::sample));
+    let rx = spawn_reader(s.explainer_cancel.clone());
     // open the GPU compositor's device now, so the monitor's first frame does not wait for it
     let _ = std::thread::Builder::new().name("cfa4-display-gpu".into()).spawn(|| {
         display_renderer();
@@ -1304,6 +1369,7 @@ pub fn run(mut s: Session) {
             Ok(v) => v,
             Err(_) => vec![json!({"event": "surfaceError", "code": "internal", "error": "control surfaces: a fault was contained; the session continues"})],
         };
+        let _ = std::panic::catch_unwind(crate::serve_record::upkeep);
         let system_events = crate::serve_system::upkeep();
         let engine_events = s.drain_events().into_iter().map(|ev| event_json(&ev));
         for json in engine_events.chain(sync_events).chain(surface_events).chain(system_events) {
@@ -1974,6 +2040,14 @@ mod tests {
         let head: Value = serde_json::from_slice(&buf[..nl]).expect("json");
         assert_eq!(head["binary"], json!(4));
         assert_eq!(&buf[nl + 1..], &[1, 2, 3, 4]);
+    }
+
+    #[test]
+    fn only_a_cancel_request_stops_the_explainer() {
+        assert!(stops_explainer(br#"{"id":1,"method":"engine.execute","params":{"command":"explainer.cancel","params":{}}}"#));
+        assert!(!stops_explainer(br#"{"id":1,"method":"engine.execute","params":{"command":"explainer.build","params":{"path":"explainer.cancel"}}}"#));
+        assert!(!stops_explainer(br#"{"id":1,"method":"explainer.cancel"}"#));
+        assert!(!stops_explainer(b"explainer.cancel"));
     }
 
     #[test]

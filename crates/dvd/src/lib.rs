@@ -123,6 +123,10 @@ pub struct TitleSetSpec {
     /// Chapter starts as 90 kHz offsets from the first picture; chapter 1 starts at 0. A chapter
     /// begins at the first VOBU that starts at or after its time.
     pub chapters: Vec<u64>,
+    /// Regions the disc must not play in (CFA4-DVD-MENU-001 D3b): bit `n - 1` set prohibits region
+    /// `n` (1 to 8). 0, the default, plays everywhere. Only the first title's value is written
+    /// (`VIDEO_TS.IFO` holds it once for the disc); all eight bits set is refused.
+    pub region_mask: u8,
 }
 
 /// One subtitle: a bitmap of `w * h` pixels with the values 0 (clear), 1 (text, white), 2 (outline,
@@ -158,7 +162,16 @@ pub struct Authored {
 }
 
 /// Scan the VOB in `vob`, fill its navigation packs (in place) and find its cells.
+/// A disc that prohibits all eight regions plays nowhere: refuse it rather than write it.
+fn check_region(spec: &TitleSetSpec) -> Result<()> {
+    if spec.region_mask == 0xFF {
+        return Err(Error::Vob("region_mask 0xFF prohibits all eight regions: the disc would play nowhere".into()));
+    }
+    Ok(())
+}
+
 fn author_parts<F: Read + Write + Seek>(vob: &mut F, spec: &TitleSetSpec) -> Result<(nav::Scan, Vec<std::ops::Range<usize>>)> {
+    check_region(spec)?;
     let kinds: Vec<AudioKind> = spec.audio.iter().map(|a| a.kind).collect();
     let scan = nav::scan(vob, &kinds, spec.timing)?;
     if scan.vobus.iter().any(|v| v.s_ptm == u32::MAX) {
@@ -189,7 +202,7 @@ pub fn write_disc(dir: &Path, vob: &Path, spec: &TitleSetSpec) -> Result<Authore
     {
         std::fs::write(out.join(name), data)?;
     }
-    write_title_vobs(&mut f, &out, authored.sectors)?;
+    write_title_vobs(&mut f, &out, 1, authored.sectors)?;
     Ok(authored)
 }
 
@@ -198,9 +211,11 @@ pub fn write_disc(dir: &Path, vob: &Path, spec: &TitleSetSpec) -> Result<Authore
 pub enum MenuAction {
     /// Title menu: play title `n` from its start.
     PlayTitle(u8),
-    /// Title menu: open the chapter menu.
+    /// Title menu: open the chapter menu (of title 1).
     ShowChapterMenu,
-    /// Chapter menu: play title 1 of the title set from chapter `n`.
+    /// Title menu of a disc with several titles: open the chapter menu of title `n`.
+    ShowTitleChapterMenu(u8),
+    /// Chapter menu: play the title of the menu's own title set from chapter `n`.
     PlayChapter(u16),
     /// Chapter menu: back to the title menu.
     ShowMainMenu,
@@ -266,10 +281,11 @@ pub struct AuthoredMenus {
 /// Which domain a menu lives in decides which commands its buttons may use.
 #[derive(Clone, Copy, PartialEq, Eq)]
 enum Domain {
-    /// Video manager menu; whether a chapter menu exists to open.
-    Vmgm { chapter_menu: bool },
-    /// Title-set menu; the number of chapters (cells) a button may play.
-    Vtsm { chapters: usize },
+    /// Video manager menu; the number of titles and which of them (bit `n - 1`) have a chapter
+    /// menu to open.
+    Vmgm { titles: u8, chapter_menus: u128 },
+    /// Menu of title set `vts`; the number of chapters (cells) a button may play.
+    Vtsm { vts: u8, chapters: usize },
 }
 
 /// The menu id of the chapter (part-of-title) menu in the title set.
@@ -277,10 +293,14 @@ const PTT_MENU: u8 = 7;
 
 fn action_command(a: MenuAction, domain: Domain) -> Result<vm::Cmd> {
     Ok(match (a, domain) {
-        // one title is authored
-        (MenuAction::PlayTitle(1), Domain::Vmgm { .. }) => vm::jump_tt(1),
-        (MenuAction::ShowChapterMenu, Domain::Vmgm { chapter_menu: true }) => vm::jump_ss(vm::Menu::Vtsm { vts: 1, title: 1, menu: PTT_MENU }),
-        (MenuAction::PlayChapter(c), Domain::Vtsm { chapters }) if (1..=1023).contains(&c) && usize::from(c) <= chapters => vm::jump_vts_ptt(1, c),
+        (MenuAction::PlayTitle(n), Domain::Vmgm { titles, .. }) if (1..=titles).contains(&n) => vm::jump_tt(n),
+        (MenuAction::ShowChapterMenu, Domain::Vmgm { chapter_menus, .. }) if chapter_menus & 1 != 0 => {
+            vm::jump_ss(vm::Menu::Vtsm { vts: 1, title: 1, menu: PTT_MENU })
+        }
+        (MenuAction::ShowTitleChapterMenu(n), Domain::Vmgm { titles, chapter_menus }) if (1..=titles).contains(&n) && chapter_menus >> (n - 1) & 1 != 0 => {
+            vm::jump_ss(vm::Menu::Vtsm { vts: n, title: 1, menu: PTT_MENU })
+        }
+        (MenuAction::PlayChapter(c), Domain::Vtsm { vts, chapters }) if (1..=1023).contains(&c) && usize::from(c) <= chapters => vm::jump_vts_ptt(vts, c),
         (MenuAction::ShowMainMenu, Domain::Vtsm { .. }) => vm::jump_ss(vm::Menu::Vmgm(2)),
         (other, _) => return Err(Error::Vob(format!("{other:?} is not possible in this menu"))),
     })
@@ -327,8 +347,8 @@ fn build_menu(spec: &TitleSetSpec, menu: &MenuSpec, domain: Domain) -> Result<Bu
 /// command that shows it, `VTS_01_0.IFO` the chapter menu if there is one.
 pub fn author_with_menus<F: Read + Write + Seek>(vob: &mut F, spec: &TitleSetSpec, menus: &DiscMenus) -> Result<AuthoredMenus> {
     let (scan, cells) = author_parts(vob, spec)?;
-    let main = build_menu(spec, &menus.main, Domain::Vmgm { chapter_menu: menus.chapters.is_some() })?;
-    let chapters = menus.chapters.as_ref().map(|c| build_menu(spec, c, Domain::Vtsm { chapters: cells.len() })).transpose()?;
+    let main = build_menu(spec, &menus.main, Domain::Vmgm { titles: 1, chapter_menus: u128::from(menus.chapters.is_some()) })?;
+    let chapters = menus.chapters.as_ref().map(|c| build_menu(spec, c, Domain::Vtsm { vts: 1, chapters: cells.len() })).transpose()?;
     let main_info = ifo::MenuIfo {
         vobus: &main.scan.vobus,
         cells: &main.cells,
@@ -370,19 +390,133 @@ pub fn write_disc_with_menus(dir: &Path, vob: &Path, spec: &TitleSetSpec, menus:
     if let Some(c) = &authored.chapter_vob {
         std::fs::write(out.join("VTS_01_0.VOB"), c)?;
     }
-    write_title_vobs(&mut f, &out, authored.disc.sectors)?;
+    write_title_vobs(&mut f, &out, 1, authored.disc.sectors)?;
     Ok(authored)
 }
 
-/// Split the authored title VOB into `VTS_01_n.VOB` files of at most 1 GiB.
-fn write_title_vobs(f: &mut File, out: &Path, sectors: u32) -> Result<()> {
+/// The most titles (title sets) a disc holds.
+pub const MAX_TITLES: usize = 99;
+
+/// One title of a multi-title disc: its own title set, and a chapter menu if it has one.
+#[derive(Clone, Debug)]
+pub struct DiscTitle {
+    pub spec: TitleSetSpec,
+    pub chapter_menu: Option<MenuSpec>,
+}
+
+/// One authored title set of a multi-title disc.
+#[derive(Clone, Debug)]
+pub struct AuthoredTitle {
+    /// `VTS_nn_0.IFO` (and `.BUP`).
+    pub vts_ifo: Vec<u8>,
+    /// `VTS_nn_0.VOB`: the chapter menu.
+    pub chapter_vob: Option<Vec<u8>>,
+    pub vobus: usize,
+    pub chapters: usize,
+    pub sectors: u32,
+}
+
+/// A multi-title disc: `VIDEO_TS.IFO`, the title menu VOB and the title sets.
+#[derive(Clone, Debug)]
+pub struct AuthoredDisc {
+    pub vmg_ifo: Vec<u8>,
+    /// `VIDEO_TS.VOB`: the title menu.
+    pub menu_vob: Option<Vec<u8>>,
+    pub titles: Vec<AuthoredTitle>,
+}
+
+/// Author a disc with one title set per title. `vobs[k]` is the VOB of title `k + 1` (its
+/// navigation packs are filled in place). `main` is the title menu: its buttons play titles
+/// (`PlayTitle(n)`) or open a chapter menu (`ShowTitleChapterMenu(n)`). All titles must share the
+/// video standard and the picture shape, as a disc has one video format.
+pub fn author_disc<F: Read + Write + Seek>(vobs: &mut [F], titles: &[DiscTitle], main: Option<&MenuSpec>) -> Result<AuthoredDisc> {
+    if titles.is_empty() || titles.len() > MAX_TITLES {
+        return Err(Error::Vob(format!("a disc holds 1..={MAX_TITLES} titles, got {}", titles.len())));
+    }
+    if vobs.len() != titles.len() {
+        return Err(Error::Vob(format!("{} titles but {} VOBs", titles.len(), vobs.len())));
+    }
+    let first = &titles[0].spec;
+    check_region(first)?;
+    if titles.iter().any(|t| t.spec.timing != first.timing || t.spec.widescreen != first.widescreen || t.spec.width != first.width) {
+        return Err(Error::Vob("all titles of a disc share one video standard, aspect and width".into()));
+    }
+    let mut parts = Vec::with_capacity(titles.len());
+    for (vob, t) in vobs.iter_mut().zip(titles) {
+        parts.push(author_parts(vob, &t.spec)?);
+    }
+    let mut chapter_menus = 0u128;
+    for (k, t) in titles.iter().enumerate() {
+        if t.chapter_menu.is_some() {
+            chapter_menus |= 1 << k;
+        }
+    }
+    let count = titles.len() as u8;
+    let main_built = main.map(|m| build_menu(first, m, Domain::Vmgm { titles: count, chapter_menus })).transpose()?;
+    let mut sets = Vec::with_capacity(titles.len());
+    for (k, (t, (scan, cells))) in titles.iter().zip(&parts).enumerate() {
+        let built = t.chapter_menu.as_ref().map(|m| build_menu(&t.spec, m, Domain::Vtsm { vts: k as u8 + 1, chapters: cells.len() })).transpose()?;
+        let info = built.as_ref().zip(t.chapter_menu.as_ref()).map(|(b, m)| ifo::MenuIfo {
+            vobus: &b.scan.vobus,
+            cells: &b.cells,
+            vob_sectors: b.scan.total_sectors,
+            palette: &m.palette,
+            first_button: 1,
+            language: m.language,
+        });
+        let vts_ifo = ifo::build_vts(&t.spec, &scan.vobus, cells, scan.total_sectors, 1, info.as_ref());
+        sets.push(AuthoredTitle { vts_ifo, chapter_vob: built.map(|b| b.vob), vobus: scan.vobus.len(), chapters: cells.len(), sectors: scan.total_sectors });
+    }
+    let main_info = main_built.as_ref().zip(main).map(|(b, m)| ifo::MenuIfo {
+        vobus: &b.scan.vobus,
+        cells: &b.cells,
+        vob_sectors: b.scan.total_sectors,
+        palette: &m.palette,
+        first_button: 1,
+        language: m.language,
+    });
+    let list: Vec<(usize, &[u8])> = sets.iter().map(|s| (s.chapters, s.vts_ifo.as_slice())).collect();
+    let vmg_ifo = ifo::build_vmg_titles(first, &list, main_info.as_ref());
+    Ok(AuthoredDisc { vmg_ifo, menu_vob: main_built.map(|b| b.vob), titles: sets })
+}
+
+/// [`author_disc`] for VOB files on disk, and writes the disc folder `dir/VIDEO_TS`:
+/// `VIDEO_TS.IFO`/`.BUP`, the title menu `VIDEO_TS.VOB`, and for title `n` the files
+/// `VTS_nn_0.IFO`/`.BUP`, `VTS_nn_0.VOB` (chapter menu) and `VTS_nn_1.VOB` … (split at 1 GiB).
+pub fn write_disc_titles(dir: &Path, vobs: &[&Path], titles: &[DiscTitle], main: Option<&MenuSpec>) -> Result<AuthoredDisc> {
+    let mut files = Vec::with_capacity(vobs.len());
+    for v in vobs {
+        files.push(std::fs::OpenOptions::new().read(true).write(true).open(v)?);
+    }
+    let authored = author_disc(&mut files, titles, main)?;
+    let out = dir.join("VIDEO_TS");
+    std::fs::create_dir_all(&out)?;
+    std::fs::write(out.join("VIDEO_TS.IFO"), &authored.vmg_ifo)?;
+    std::fs::write(out.join("VIDEO_TS.BUP"), &authored.vmg_ifo)?;
+    if let Some(m) = &authored.menu_vob {
+        std::fs::write(out.join("VIDEO_TS.VOB"), m)?;
+    }
+    for (k, (t, f)) in authored.titles.iter().zip(files.iter_mut()).enumerate() {
+        let n = k as u8 + 1;
+        std::fs::write(out.join(format!("VTS_{n:02}_0.IFO")), &t.vts_ifo)?;
+        std::fs::write(out.join(format!("VTS_{n:02}_0.BUP")), &t.vts_ifo)?;
+        if let Some(c) = &t.chapter_vob {
+            std::fs::write(out.join(format!("VTS_{n:02}_0.VOB")), c)?;
+        }
+        write_title_vobs(f, &out, n, t.sectors)?;
+    }
+    Ok(authored)
+}
+
+/// Split the authored title VOB into `VTS_<vts>_n.VOB` files of at most 1 GiB.
+fn write_title_vobs(f: &mut File, out: &Path, vts: u8, sectors: u32) -> Result<()> {
     f.seek(SeekFrom::Start(0))?;
     let mut left = sectors;
     let mut part = 1;
     let mut buf = vec![0u8; SECTOR * 256];
     while left > 0 {
         let take = left.min(MAX_VOB_SECTORS);
-        let mut w = File::create(out.join(format!("VTS_01_{part}.VOB")))?;
+        let mut w = File::create(out.join(format!("VTS_{vts:02}_{part}.VOB")))?;
         let mut todo = take as usize;
         while todo > 0 {
             let n = todo.min(256);

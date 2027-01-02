@@ -59,6 +59,8 @@ writing them is `crates/format` (`cfa4-format`); the engine's `file.*` commands 
 | 17 | Object Mask | tracked objects (`project.objects`: object tracks per media item, media time); no-op step |
 | 18 | CFA4-VIDEO-EXTERNAL-SOURCES-001 F1 | external-source records (`project.external`: where imported data came from, per project item; `ExternalRecord` in `cfa4-project`, repaired on load); no-op step. Rows 14–17 were added later (plan V-14); rows from v19 to v21 are still missing |
 | 22 | CFA4-THREEJS-PLAN-001 G2 | scene core on `project.scene3d`: cameras, lights, nodes, Tick keyframes, viewport, stable UUIDs next to existing `u64` asset ids. v19 assets without a UUID receive a stable one on load. Older builds refuse v22 rather than dropping the new fields |
+| 25 | CFA4-AGENTIC-INTELLIGENCE-001 E1 | stable project identity (`project.project_uuid`, see [ADR 0024](adr/ADR-0024-project-identity.md)): new projects get it at creation, older files at their first save; Save As to another file, Save a Copy and exported projects get a new one; templates have none; no-op step |
+| 34 | CFA4-BUI-ADAPTATION-001 C2 | multi-stop gradient fills of graphic layers (`gradient_stops`); no-op step: older files keep their two-colour ramp. Older builds refuse v34 rather than drawing the gradient with two colours |
 
 **Schema owner (owner decision, István, 2026-12-23):** the `.fcproj` schema (`crates/format`, `crates/project`) is owned by the CFA4-editor merge host. Every schema bump is coordinated through a `Gazda: …` issue, and a version number is assigned only after the earlier schema PRs have merged, so migrations never collide (the next free version, with the host's approval).
 
@@ -390,6 +392,14 @@ Create Proxies dialog ids: `proxies.preset.<id>`, `proxies.destination`, `proxie
 `proxies.ok`, `proxies.cancel`. Monitor button: `program.transport.media.toggleProxies` (and
 `source.…`). It is lit while proxies are on.
 
+### Layered stills (PSD, OpenRaster)
+
+`file.import {paths, layered: "merged"|"layers"}` (default `merged`). `merged` imports the picture
+stored in the file; `layers` builds one sequence of the canvas size with a track per layer (the
+bottom layer on V1) and a nested sequence per group. `file.layeredInfo {paths}` answers
+`{files: [{path, layers}]}` for the `.psd` / `.ora` paths; the Qt6 window uses it and asks when a
+file has more than one layer. What does not come through is listed in the Import Report.
+
 ### Ingest settings
 
 `project.ingestSettings {enabled, action: copy|transcode|createProxies|copyAndCreateProxies,
@@ -485,9 +495,19 @@ description is taken are left out of the list. Commands: `sequenceProfiles.list`
 pixel aspect and frame rate in one undo step and lists in `notApplied` what CFA4 sequences can't
 take yet (`interlaced`, `spherical`).
 
+Two optional fields, `"sampleRate"` (whole Hz, 8000 to 384000) and `"workingSpace"` (`rec709`,
+`rec2100-pq` or `rec2100-hlg`), make a profile also set the audio sample rate and the working colour
+space; a profile without them leaves the sequence's own values alone, as do all built-in profiles.
+A profile that has either field is written as `"version": 2`; one that has neither stays
+`"version": 1`, so older builds keep reading it. A version 1 file or bundle never has the fields: if
+one is present anyway it is ignored. A value outside the range, a colour space CFA4 does not know,
+or a wrong type makes the profile invalid and it is skipped like any other bad profile. The New
+Sequence dialog fills in the rate and colour space of the picked profile, and what the dialog shows
+when OK is pressed is what the new sequence gets.
+
 Sharing: `sequenceProfiles.export {path, descriptions?, overwrite?}` writes the user's own profiles
 (or the named ones, built-in included) as one bundle,
-`{"format": "cfa4.sequence-profiles", "version": 1, "profiles": [{…}, …]}` (each entry as in the
+`{"format": "cfa4.sequence-profiles", "version": 1 or 2, "profiles": [{…}, …]}` (the version is 2 when any entry uses the two optional fields; each entry as in the
 file above, without `format` and `version`), and refuses to replace an existing file unless
 `overwrite` is true. `sequenceProfiles.import {path, onConflict?}` reads a bundle or a single
 `cfa4.sequence-profile` file (at most 2 MiB, at most 2048 profiles) and never overwrites: a profile

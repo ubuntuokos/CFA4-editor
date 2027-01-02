@@ -63,7 +63,7 @@ fn has_narration_clip(s: &Session) -> std::result::Result<(), String> {
 }
 
 /// Script and settings from params, on top of `base`.
-fn settings(cmd: &str, p: &Value, base: Option<&Narration>) -> Result<Narration> {
+pub(crate) fn settings(cmd: &str, p: &Value, base: Option<&Narration>) -> Result<Narration> {
     // a setting of the wrong type is an error, never silently replaced by a default
     for key in ["text", "voice", "pitch"] {
         if p.get(key).is_some_and(|v| !v.is_string()) {
@@ -96,7 +96,7 @@ fn settings(cmd: &str, p: &Value, base: Option<&Narration>) -> Result<Narration>
 pub type SynthCache = Arc<Mutex<Vec<(String, Arc<tts::Audio>)>>>;
 const CACHE_ENTRIES: usize = 6;
 
-fn cache_key(n: &Narration) -> String {
+pub(crate) fn cache_key(n: &Narration) -> String {
     format!("{}\u{1f}{}\u{1f}{}\u{1f}{}", n.voice, n.pitch.id(), n.pace.to_bits(), n.text)
 }
 
@@ -113,7 +113,7 @@ fn render(n: &Narration, models_dir: Option<&std::path::Path>) -> std::result::R
     voice.synthesize(&n.text, &tts::Params { semitones: n.pitch.semitones(), pace: n.pace })
 }
 
-fn synthesize(s: &Session, cmd: &str, n: &Narration) -> Result<Arc<tts::Audio>> {
+pub(crate) fn synthesize(s: &Session, cmd: &str, n: &Narration) -> Result<Arc<tts::Audio>> {
     let key = cache_key(n);
     if let Some(a) = s.tts_cache.lock().unwrap_or_else(PoisonError::into_inner).iter().find(|(k, _)| *k == key).map(|(_, a)| a.clone()) {
         return Ok(a);
@@ -129,7 +129,7 @@ fn sequence_rate(s: &Session) -> u32 {
 }
 
 /// TTS mono `f32` at the engine rate, resampled to the sequence rate before the mixer (ADR 0022).
-fn to_sequence_audio(s: &Session, audio: &tts::Audio) -> (Vec<f32>, u32) {
+pub(crate) fn to_sequence_audio(s: &Session, audio: &tts::Audio) -> (Vec<f32>, u32) {
     let to = sequence_rate(s);
     let from = audio.sample_rate.max(1);
     if from == to {
@@ -143,7 +143,7 @@ fn to_sequence_audio(s: &Session, audio: &tts::Audio) -> (Vec<f32>, u32) {
 fn set_timing(n: &mut Narration, audio: &tts::Audio) {
     let at = |sample: usize| Tick::from_units(sample as i64, i64::from(audio.sample_rate.max(1)));
     n.words = audio.words.iter().map(|w| NarrationWord { text: w.text.clone(), start: at(w.start), end: at(w.end) }).collect();
-    n.cues = audio.cues.iter().map(|c| NarrationCue { name: c.name.clone(), at: at(c.at) }).collect();
+    n.cues = audio.cues.iter().map(|c| NarrationCue { name: c.name.clone(), time: at(c.at) }).collect();
 }
 
 fn cache_put(c: &SynthCache, key: String, a: Arc<tts::Audio>) {
@@ -475,19 +475,46 @@ fn captions_from_narration(s: &mut Session, p: &Value) -> Result<Value> {
     let rules = CaptionRules {
         max_chars: u64_p(p, "maxChars").map_or(d.max_chars, |n| n.clamp(1, 200) as usize),
         lines: u64_p(p, "lines").map_or(d.lines, |n| n.clamp(1, 2) as usize),
+        max_duration: match p.get("maxSeconds") {
+            Some(v) => {
+                Tick::from_seconds_f64(v.as_f64().filter(|x| x.is_finite()).ok_or_else(|| bad(CAPTIONS, "`maxSeconds` must be a number"))?.clamp(0.5, 60.0))
+            }
+            None => d.max_duration,
+        },
         ..d
+    };
+    let existing = match p.get("track") {
+        Some(v) if !v.is_null() => Some(crate::captions::track_param(s, p).ok_or_else(|| bad(CAPTIONS, "no such caption track"))?),
+        _ => None,
     };
     let blocks = caption_blocks(&words, &rules, s.sequence_rate());
     let format = str_p(p, "format").and_then(CaptionFormat::from_name).unwrap_or_default();
     let name = str_p(p, "name").unwrap_or(BASE_NAME).to_string();
     let count = blocks.len();
     let track = s.edit_sequence("Create Captions from Narration", |q, ctx, st| {
-        let id = TrackId(ctx.alloc());
-        let mut t = CaptionTrack::new(id, name, format);
-        t.captions = blocks_to_captions(&blocks, ctx);
-        q.caption_tracks.insert(0, t);
+        let mut captions = blocks_to_captions(&blocks, &words, ctx);
         st.caption_selection.clear();
-        Ok(id)
+        match existing {
+            Some(id) => {
+                let t = q.caption_tracks.iter_mut().find(|t| t.id == id).ok_or_else(|| bad(CAPTIONS, "no such caption track"))?;
+                if t.locked {
+                    return Err(bad(CAPTIONS, "the caption track is locked"));
+                }
+                if captions.iter().any(|c| t.captions.iter().any(|o| o.start < c.start + c.duration && c.start < o.start + o.duration)) {
+                    return Err(bad(CAPTIONS, "the caption track already has captions there"));
+                }
+                t.captions.append(&mut captions);
+                t.captions.sort_by_key(|c| c.start);
+                Ok(id)
+            }
+            None => {
+                let id = TrackId(ctx.alloc());
+                let mut t = CaptionTrack::new(id, name, format);
+                t.captions = captions;
+                q.caption_tracks.insert(0, t);
+                Ok(id)
+            }
+        }
     })?;
     Ok(json!({"track": track.0, "captions": count}))
 }

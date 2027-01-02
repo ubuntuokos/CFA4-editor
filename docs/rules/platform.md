@@ -65,8 +65,8 @@ attribution and original copyright/licence requirements remain in force.
     in-process or separate, and no proprietary plug-ins (docs/licensing.md §4).
   - Inherited upstream code keeps its MIT/Apache notices (`LICENSE-MIT`, `LICENSE-APACHE`, `NOTICE`).
   - PySide6/Qt6 (LGPLv3) is compatible. The .deb and the tarball use Ubuntu's `python3-pyside6.*`;
-    the AppImage and the Flatpak carry PySide6 / Qt 6 unmodified and replaceable (owner decision
-    2026-11-09; rules in [docs/development/linux.md](../../docs/development/linux.md), "Python / Qt license
+    there is no AppImage and no Flatpak (owner decision
+    2026-12-29; rules in [docs/development/linux.md](../../docs/development/linux.md), "Python / Qt license
     and origin requirements").
 - Upstream brand names, marks and icons are removed from CFA4 and must not be reintroduced
   (`python/tests/test_independence.py` guards this). Retain the upstream MIT/Apache copyright
@@ -195,7 +195,7 @@ Never commit large binary fixtures to this repo; fetch them pinned by commit and
 - [docs/agents.md](../../docs/agents.md): driving CFA4 over MCP / the control channel, and the agent work loop
 - [docs/control-protocol.md](../../docs/control-protocol.md): control-channel method reference
 - [ATTRIBUTION.md](../../ATTRIBUTION.md): asset index
-- [ROADMAP.md](../../ROADMAP.md), [docs/target-app-parity.md](../../docs/target-app-parity.md), [docs/gaps.md](../../docs/gaps.md): stage, parity with Premiere Pro and the ranked work list
+- [docs/target-app-parity.md](../../docs/target-app-parity.md), [docs/gaps.md](../../docs/gaps.md): stage, parity with Premiere Pro and the ranked work list
 
 ## Contributor credits (About window)
 

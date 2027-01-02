@@ -36,7 +36,7 @@ pub mod trim;
 pub use effector::{Delta, Effector, EffectorKey, Falloff, Field, phase_at, sample_keys};
 pub use error::MotionError;
 pub use extrude::{ExtrudeParams, ExtrudedMesh, extrude};
-pub use particles::{Emitter as ParticleEmitter, Particle, Shape as ParticleShape};
+pub use particles::{Area as ParticleArea, Emitter as ParticleEmitter, Floor as ParticleFloor, Particle, Shape as ParticleShape};
 pub use path::{BakedKey, MotionPath, PathEase, Waypoint};
 pub use repeater::{Instance, Layout, Repeater};
 pub use stagger::{StaggerOrder, unit_progress, unit_rank};

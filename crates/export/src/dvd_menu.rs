@@ -21,6 +21,9 @@ pub struct DvdMenu {
     pub title: String,
     pub play_label: String,
     pub chapters_label: String,
+    /// Label of a title button on a disc with several titles; `{n}` is the title number and
+    /// `{name}` its sequence name.
+    pub title_label: String,
     /// Label of a chapter button; `{n}` is the chapter number.
     pub chapter_label: String,
     pub back_label: String,
@@ -42,6 +45,7 @@ impl Default for DvdMenu {
             title: String::new(),
             play_label: "Play".into(),
             chapters_label: "Chapters".into(),
+            title_label: "{name}".into(),
             chapter_label: "Chapter {n}".into(),
             back_label: "Back".into(),
             background: "#102040".into(),
@@ -276,6 +280,66 @@ pub fn build(menu: &DvdMenu, spec: &TitleSetSpec) -> Result<DiscMenus> {
     Ok(DiscMenus { main, chapters: chapter_page })
 }
 
+/// Rows (a heading and buttons) one menu page holds: the overlay is as high as the picture
+/// minus its margins, a row takes 1.7 times the text size.
+pub const MAX_MENU_ROWS: usize = 8;
+
+/// The menus of a disc with several titles: the title menu (a button per title, and one that
+/// opens the chapter menu of each title that has one) and each title's chapter menu. `titles`
+/// are the sequence names and title sets in title order.
+pub fn build_titles(menu: &DvdMenu, titles: &[(&str, &TitleSetSpec)]) -> Result<(MenuSpec, Vec<Option<MenuSpec>>)> {
+    let Some((_, first)) = titles.first() else { return Err(bad("a disc needs at least one title")) };
+    let lang = menu.language.trim().to_ascii_lowercase();
+    let language = match lang.as_bytes() {
+        [a, b] if a.is_ascii_lowercase() && b.is_ascii_lowercase() => [*a, *b],
+        _ => return Err(bad(format!("language {:?}: two letters, for example en", menu.language))),
+    };
+    let h: u32 = if first.timing == Timing::Pal { 576 } else { 480 };
+    let picture = if menu.background_image.trim().is_empty() {
+        flat_picture(h, first, background_ycbcr(&menu.background)?)?
+    } else {
+        coded_picture(h, first, &image_planes(menu.background_image.trim(), h)?)?
+    };
+    let has_heading = !menu.title.trim().is_empty();
+    let with_chapters: Vec<bool> = titles.iter().map(|(_, s)| menu.chapter_menu && s.chapters.len() > 1).collect();
+    let rows = usize::from(has_heading) + titles.len() + with_chapters.iter().filter(|c| **c).count();
+    if rows > MAX_MENU_ROWS {
+        return Err(bad(format!(
+            "the title menu holds {MAX_MENU_ROWS} rows (heading and buttons), this disc needs {rows}: use fewer titles, or switch the chapter menu off"
+        )));
+    }
+    let mut main = Page::new(h);
+    if has_heading {
+        main.row(menu.title.trim());
+    }
+    for (i, (name, _)) in titles.iter().enumerate() {
+        let n = u8::try_from(i + 1).unwrap_or(u8::MAX);
+        main.button(&menu.title_label.replace("{n}", &n.to_string()).replace("{name}", name), MenuAction::PlayTitle(n))?;
+        if with_chapters[i] {
+            main.button(&format!("{}: {}", name, menu.chapters_label), MenuAction::ShowTitleChapterMenu(n))?;
+        }
+    }
+    let main = finish_page(main, picture.clone(), language);
+    let mut pages = Vec::with_capacity(titles.len());
+    for ((name, spec), with) in titles.iter().zip(&with_chapters) {
+        let chapters = spec.chapters.len();
+        if !with {
+            pages.push(None);
+            continue;
+        }
+        if chapters > MAX_MENU_CHAPTERS {
+            return Err(bad(format!("the chapter menu of {name:?} lists at most {MAX_MENU_CHAPTERS} chapters, it has {chapters}")));
+        }
+        let mut p = Page::new(h);
+        for n in 1..=chapters {
+            p.button(&menu.chapter_label.replace("{n}", &n.to_string()), MenuAction::PlayChapter(u16::try_from(n).unwrap_or(u16::MAX)))?;
+        }
+        p.button(&menu.back_label, MenuAction::ShowMainMenu)?;
+        pages.push(Some(finish_page(p, picture.clone(), language)));
+    }
+    Ok((main, pages))
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -288,6 +352,7 @@ mod tests {
             audio: Vec::new(),
             subtitles: Vec::new(),
             chapters: (0..chapters as u64).map(|c| c * 90_000).collect(),
+            region_mask: 0,
         }
     }
 
@@ -316,6 +381,24 @@ mod tests {
                 }
             }
         }
+    }
+
+    #[test]
+    fn a_disc_with_several_titles_lists_them_and_the_chapter_menus_of_those_that_have_one() {
+        let (a, b) = (spec(3), spec(1));
+        let (main, pages) = build_titles(&DvdMenu { title: "Disc".into(), ..Default::default() }, &[("Film", &a), ("Extra", &b)]).unwrap();
+        let actions: Vec<MenuAction> = main.buttons.iter().map(|b| b.action).collect();
+        assert_eq!(actions, [MenuAction::PlayTitle(1), MenuAction::ShowTitleChapterMenu(1), MenuAction::PlayTitle(2)]);
+        assert!(pages[0].is_some() && pages[1].is_none());
+        assert_eq!(pages[0].as_ref().unwrap().buttons.len(), 4);
+    }
+
+    #[test]
+    fn too_many_rows_for_one_title_menu_are_refused_with_a_reason() {
+        let s = spec(1);
+        let many: Vec<(&str, &TitleSetSpec)> = (0..9).map(|_| ("T", &s)).collect();
+        let e = build_titles(&DvdMenu::default(), &many).unwrap_err().to_string();
+        assert!(e.contains("8 rows"), "{e}");
     }
 
     #[test]

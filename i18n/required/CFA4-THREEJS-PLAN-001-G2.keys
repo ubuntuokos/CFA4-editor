@@ -1,0 +1,17 @@
+# CFA4-THREEJS-PLAN-001 G2: scene3d command labels (FINAL 2.0 §11.2)
+3D Scene Snapshot
+Evaluate 3D Scene
+Add Virtual Camera
+Set Virtual Camera
+Remove Virtual Camera
+Add 3D Light
+Set 3D Light
+Remove 3D Light
+Add 3D Scene Node
+Set 3D Scene Node
+Remove 3D Scene Node
+Add 3D Animation Track
+Set 3D Keyframe
+Remove 3D Keyframe
+Set 3D Viewport State
+Set 3D Selection

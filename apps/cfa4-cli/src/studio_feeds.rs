@@ -141,6 +141,102 @@ fn play(
     }
 }
 
+/// An ST 2110-20 video stream from the network feeding a frame ring (ST 2110 plan, phase T3): the
+/// stream's receiver threads (`cfa4_st2110::net::Stream`) put the images together, and a thread of
+/// ours turns each complete one into RGBA and writes it to the ring. A frame that arrived damaged
+/// (lost packets) is not shown: the previous one stays, and the loss is in the receiver's counters.
+pub struct St2110Feed {
+    pub ring: PathBuf,
+    pub width: u32,
+    pub height: u32,
+    stream: Arc<cfa4_st2110::net::Stream>,
+    stop: Arc<AtomicBool>,
+    thread: Option<std::thread::JoinHandle<()>>,
+}
+
+impl St2110Feed {
+    /// Joins the stream the SDP describes and starts feeding a new ring in `dir`.
+    pub fn start(dir: &Path, sdp: &str, link_offset_us: u32) -> Result<Self, String> {
+        let (format, legs) = cfa4_st2110::net::from_sdp(sdp, std::net::Ipv4Addr::UNSPECIFIED).map_err(|e| e.to_string())?;
+        cfa4_st2110::rgba::check(&format).map_err(|e| e.to_string())?;
+        checked_side("the ST 2110 stream", format.width, format.height)?;
+        let link_offset = if link_offset_us == 0 { cfa4_st2110::receiver::DEFAULT_LINK_OFFSET_US } else { u64::from(link_offset_us) };
+        let stream = Arc::new(cfa4_st2110::net::Stream::start(format.clone(), &legs, link_offset).map_err(|e| e.to_string())?);
+        let (width, height) = (format.width, format.height);
+        let ring = ring::create_sized(dir, width, height).map_err(|e| e.to_string())?;
+        let mut writer = match RingWriter::open(&ring, 1) {
+            Ok(w) => w,
+            Err(e) => {
+                ring::remove(&ring);
+                return Err(e.to_string());
+            }
+        };
+        let stop = Arc::new(AtomicBool::new(false));
+        let (stop2, stream2) = (stop.clone(), stream.clone());
+        let thread = std::thread::Builder::new().name("cfa4-studio-st2110".into()).spawn(move || {
+            let run = std::panic::AssertUnwindSafe(|| show_stream(&stream2, &format, &mut writer, &stop2));
+            if std::panic::catch_unwind(run).is_err() {
+                log::warn!("live studio: showing an ST 2110 stream failed; the source stops");
+            }
+        });
+        let thread = match thread {
+            Ok(t) => t,
+            Err(e) => {
+                ring::remove(&ring);
+                return Err(format!("starting the ST 2110 feed: {e}"));
+            }
+        };
+        Ok(Self { ring, width, height, stream, stop, thread: Some(thread) })
+    }
+
+    /// The receiver's counters (packets, losses, duplicates, images shown).
+    pub fn stats(&self) -> cfa4_st2110::net::StreamStats {
+        self.stream.stats()
+    }
+}
+
+impl Drop for St2110Feed {
+    fn drop(&mut self) {
+        self.stop.store(true, Ordering::SeqCst);
+        if let Some(t) = self.thread.take() {
+            let _ = t.join();
+        }
+        ring::remove(&self.ring);
+    }
+}
+
+/// Takes the images the stream makes and writes the complete ones as RGBA frames; ends when `stop`
+/// is set, or when the ring cannot be written.
+fn show_stream(stream: &cfa4_st2110::net::Stream, format: &cfa4_st2110::VideoFormat, writer: &mut RingWriter, stop: &AtomicBool) {
+    let start = Instant::now();
+    let mut reported = false;
+    while !stop.load(Ordering::SeqCst) {
+        let Some(image) = stream.take_image() else {
+            std::thread::sleep(Duration::from_millis(2));
+            continue;
+        };
+        if !image.complete {
+            continue;
+        }
+        let rgba = cfa4_st2110::rows_to_planes(format, &image.data).and_then(|p| cfa4_st2110::rgba::to_rgba8(format, &p));
+        match rgba {
+            Ok(rgba) => {
+                let pts = u64::try_from(start.elapsed().as_nanos()).unwrap_or(u64::MAX);
+                if writer.write(&rgba_frame(format.width, format.height, rgba, pts)).is_err() {
+                    return;
+                }
+            }
+            Err(e) => {
+                // a format this build cannot show: say so once, keep receiving (the counters still run)
+                if !reported {
+                    log::warn!("live studio: an ST 2110 picture cannot be shown: {e}");
+                    reported = true;
+                }
+            }
+        }
+    }
+}
+
 /// The live graphics program feeding a frame ring, drawn on the engine's thread.
 pub struct LiveFeed {
     pub ring: PathBuf,
@@ -230,6 +326,66 @@ mod tests {
         let ring = f.ring.clone();
         drop(f);
         assert!(!ring.exists(), "the ring goes with the feed");
+        let _ = std::fs::remove_dir_all(&d);
+    }
+
+    /// An SDP of a 64×16 10-bit 4:2:2 BT.709 stream to `127.0.0.1:port`.
+    fn sdp(port: u16) -> String {
+        format!(
+            "v=0\r\no=- 1 1 IN IP4 127.0.0.1\r\ns=t\r\nt=0 0\r\nm=video {port} RTP/AVP 96\r\nc=IN IP4 127.0.0.1\r\n\
+a=rtpmap:96 raw/90000\r\n\
+a=fmtp:96 sampling=YCbCr-4:2:2; width=64; height=16; exactframerate=50; depth=10; TCS=SDR; colorimetry=BT709; PM=2110GPM; SSN=ST2110-20:2017; TP=2110TPN\r\n\
+a=ts-refclk:ptp=IEEE1588-2008:00-00-00-FF-FE-00-00-01:127\r\na=mediaclk:direct=0\r\n"
+        )
+    }
+
+    #[test]
+    fn an_st2110_stream_becomes_rgba_frames_in_a_ring() {
+        use cfa4_st2110::video::{Colorimetry, Depth, FrameRate, Sampling};
+        use cfa4_st2110::{Packetizer, Planes, VideoFormat, planes_to_rows};
+        let d = dir("st2110");
+        let port = {
+            let s = std::net::UdpSocket::bind("127.0.0.1:0").expect("port");
+            s.local_addr().expect("addr").port()
+        };
+        let feed = St2110Feed::start(&d, &sdp(port), 0).expect("feed");
+        assert_eq!((feed.width, feed.height), (64, 16));
+        let reader = RingReader::open(&feed.ring).expect("reader");
+        // white: Y 940, Cb = Cr = 512 (10-bit narrow range)
+        let f = VideoFormat::progressive(Sampling::YCbCr422, Depth::D10, 64, 16, FrameRate::new(50, 1).expect("rate"), Colorimetry::Bt709);
+        let planes = Planes { width: 64, height: 16, planes: vec![vec![940; 64 * 16], vec![512; 32 * 16], vec![512; 32 * 16]] };
+        let image = planes_to_rows(&f, &planes).expect("rows");
+        let mut p = Packetizer::new(f, 96, 7, 1).expect("packetizer");
+        let tx = std::net::UdpSocket::bind("127.0.0.1:0").expect("tx");
+        let until = Instant::now() + Duration::from_secs(10);
+        let got = loop {
+            // a frame every 20 ms until the first picture is in the ring
+            p.packetize(&image, 0, false, |dg| {
+                tx.send_to(dg, ("127.0.0.1", port)).expect("send");
+            })
+            .expect("packetize");
+            std::thread::sleep(Duration::from_millis(20));
+            if let Some(g) = reader.latest().expect("read") {
+                break g;
+            }
+            assert!(Instant::now() < until, "no frame in the ring: {:?}", feed.stats());
+        };
+        assert_eq!((got.frame.width, got.frame.height, got.frame.format), (64, 16, PixelFormat::Rgba8));
+        assert_eq!(&got.frame.data[..4], &[255, 255, 255, 255]);
+        let ring = feed.ring.clone();
+        drop(feed);
+        assert!(!ring.exists(), "the ring goes with the feed");
+        let _ = std::fs::remove_dir_all(&d);
+    }
+
+    #[test]
+    fn an_st2110_stream_that_cannot_be_shown_or_read_is_an_error_at_the_start() {
+        let d = dir("st2110-bad");
+        let port = 40_000;
+        assert!(St2110Feed::start(&d, "v=0\r\n", 0).is_err());
+        let pq = sdp(port).replace("TCS=SDR", "TCS=PQ");
+        let e = St2110Feed::start(&d, &pq, 0).err().expect("PQ is refused");
+        assert!(e.contains("PQ"), "{e}");
         let _ = std::fs::remove_dir_all(&d);
     }
 }

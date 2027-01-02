@@ -892,6 +892,7 @@
 	Pinned Edges	Закачени ръбове
 	Point Text	Точков текст
 	Polygon Sides	Страни на многоъгълника
+	Trim Path	Подрязване на път
 	Postroll	Последващо превъртане
 	Preroll	Предварително превъртане
 	Responsive Design - Position	Адаптивен дизайн - позиция
@@ -1325,6 +1326,7 @@
 	Show Event Indicator	Показване на индикатора за събития
 	Show Home	Показване на началния екран
 	Show Mask Tracker Preview	Показване на визуализация на проследяването на маската
+	Desktop notifications for long work and decisions	Известия на работния плот за дълги задачи и решения
 	Show Open Dialog	Показване на диалога за отваряне
 	Show Project Load Error Dialog	Показване на диалога за грешка при зареждане на проект
 	Show Rich Tool Tips	Показване на разширени подсказки
@@ -6444,77 +6446,75 @@ export.summary	Low	ниско
 	Spectrogram	Спектрограма
 	No audio to show	Няма звук за показване
 	Sequence mix	Микс на секвенцията
-	Create project	Create project
+	Create project	Създаване на проект
 	Creative Projects	Creative Projects
 	Creative Skill Library	Creative Skill Library
 	Intelligent Canvas	Intelligent Canvas
-	Approve project	Approve project
-	Cancel execution	Cancel execution
-	Kill Switch	Kill Switch
-	No creative project yet.	No creative project yet.
-	Project id	Project id
-	Project id and title are required.	Project id and title are required.
-	Waiting for approval	Waiting for approval
-	Waiting for approval: {ids}	Waiting for approval: {ids}
-	Active step: {id}	Active step: {id}
-	{title} · {state} · runtime {runtime}	{title} · {state} · runtime {runtime}
-	Manual	Manual
-	Hybrid	Hybrid
-	Proposal	Proposal
-	No canvas yet.	No canvas yet.
-	New payload	New payload
-	Preview impact	Preview impact
-	Apply to selected object	Apply to selected object
-	Restore version	Restore version
-	Impact preview	Impact preview
-	Impact: {n} objects	Impact: {n} objects
-	{n} canvas objects	{n} canvas objects
-	No skills yet.	No skills yet.
-	Skill id	Skill id
-	Skill name	Skill name
-	Import skill	Import skill
-	Review selected	Review selected
-	Make available	Make available
-	Skill id and name are required.	Skill id and name are required.
-	{n} skill versions, {blocked} blocked	{n} skill versions, {blocked} blocked
-	Model recommendation	Model recommendation
-	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.
-	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.
-	Create Creative Project	Create Creative Project
-	List Creative Projects	List Creative Projects
-	Load Creative Project	Load Creative Project
-	Creative Project State	Creative Project State
-	Change Creative Project State	Change Creative Project State
-	Approve Creative Project	Approve Creative Project
-	Creative Project Snapshot	Creative Project Snapshot
+	Approve project	Одобряване на проекта
+	Cancel execution	Отказ на изпълнението
+	Kill Switch	Авариен стоп
+	No creative project yet.	Все още няма творчески проект.
+	Project id	ID на проекта
+	Project id and title are required.	Изискват се ID и заглавие на проекта.
+	Waiting for approval	Изчаква одобрение
+	Waiting for approval: {ids}	Изчаква одобрение: {ids}
+	Active step: {id}	Активна стъпка: {id}
+	{title} · {state} · runtime {runtime}	{title} · {state} · среда за изпълнение {runtime}
+	Manual	Ръчен
+	Hybrid	Хибриден
+	Proposal	Предложение
+	No canvas yet.	Все още няма платно.
+	New payload	Ново съдържание
+	Preview impact	Преглед на въздействието
+	Apply to selected object	Прилагане към избрания обект
+	Restore version	Възстановяване на версия
+	Impact preview	Преглед на въздействието
+	Impact: {n} objects	Засегнати обекти: {n}
+	{n} canvas objects	Обекти в платното: {n}
+	No skills yet.	Все още няма умения.
+	Skill id	ID на умението
+	Skill name	Име на умението
+	Import skill	Импортиране на умение
+	Review selected	Преглед на избраното
+	Make available	Предоставяне
+	Skill id and name are required.	Изискват се ID и име на умението.
+	{n} skill versions, {blocked} blocked	Версии на умения: {n}, блокирани: {blocked}
+	Model recommendation	Препоръка за модел
+	CFA4 does not distribute models. You start every download yourself. Only you decide whether to accept a model licence. Manual editing continues without a model.	CFA4 не разпространява модели. Всяко изтегляне стартирате сами. Само вие решавате дали да приемете лиценза на модел. Ръчният монтаж работи и без модел.
+	Function: {function}. Hardware: {hardware}. Source: {source}. Licence: {license}.	Функция: {function}. Хардуер: {hardware}. Източник: {source}. Лиценз: {license}.
+	Create Creative Project	Създаване на творчески проект
+	List Creative Projects	Списък на творческите проекти
+	Load Creative Project	Зареждане на творчески проект
+	Creative Project State	Състояние на творческия проект
+	Change Creative Project State	Промяна на състоянието на творческия проект
+	Approve Creative Project	Одобряване на творчески проект
+	Creative Project Snapshot	Моментна снимка на творческия проект
 	Add Creative Workflow Step	Add Creative Workflow Step
-	Creative Workflow State	Creative Workflow State
-	Start Creative Execution	Start Creative Execution
-	Pause Creative Execution	Pause Creative Execution
-	Resume Creative Execution	Resume Creative Execution
-	Cancel Creative Execution	Cancel Creative Execution
-	Start Creative Step	Start Creative Step
-	Complete Creative Step	Complete Creative Step
-	Creative Kill Switch	Creative Kill Switch
+	Creative Workflow State	Състояние на творческия работен процес
+	Start Creative Execution	Стартиране на творческото изпълнение
+	Pause Creative Execution	Пауза на творческото изпълнение
+	Resume Creative Execution	Продължаване на творческото изпълнение
+	Cancel Creative Execution	Отказ на творческото изпълнение
+	Start Creative Step	Стартиране на творческа стъпка
+	Complete Creative Step	Завършване на творческа стъпка
+	Creative Kill Switch	Творчески авариен стоп
 	Submit Creative Proposal	Submit Creative Proposal
-	List Creative Proposals	List Creative Proposals
-	Approve Creative Proposal	Approve Creative Proposal
+	List Creative Proposals	Списък на творческите предложения
+	Approve Creative Proposal	Одобряване на творческо предложение
 	Import Creative Skill	Import Creative Skill
-	Review Creative Skill	Review Creative Skill
-	Make Creative Skill Available	Make Creative Skill Available
-	Run Creative Skill	Run Creative Skill
-	List Creative Skills	List Creative Skills
-	Creative Canvas State	Creative Canvas State
-	Insert Canvas Object	Insert Canvas Object
-	Link Canvas Objects	Link Canvas Objects
-	Preview Canvas Impact	Preview Canvas Impact
-	Apply Canvas Change	Apply Canvas Change
+	Review Creative Skill	Преглед на творческо умение
+	Make Creative Skill Available	Предоставяне на творческо умение
+	Run Creative Skill	Изпълнение на творческо умение
+	List Creative Skills	Списък на творческите умения
+	Creative Canvas State	Състояние на творческото платно
+	Insert Canvas Object	Вмъкване на обект в платното
+	Link Canvas Objects	Свързване на обекти в платното
+	Preview Canvas Impact	Преглед на въздействието върху платното
+	Apply Canvas Change	Прилагане на промяна по платното
 	Apply Critical Canvas Change	Apply Critical Canvas Change
-	Undo Canvas Change	Undo Canvas Change
-	Restore Canvas Version	Restore Canvas Version
-	Recommend Creative Model	Recommend Creative Model
-	Download Creative Model	Download Creative Model
-	Accept Creative Model License	Accept Creative Model License
+	Undo Canvas Change	Отмяна на промяната по платното
+	Restore Canvas Version	Възстановяване на версия на платното
+	Recommend Creative Model	Препоръчване на творчески модел
 	AI	ИИ
 	Kind	Вид
 	Object	Обект
@@ -6530,6 +6530,14 @@ export.summary	Low	ниско
 	No changes	Няма промени
 	The project changed; this plan was not applied.	Проектът се промени; този план не беше приложен.
 	H.266 (VVC)	H.266 (VVC)
+	Device choice	Избор на устройство
+	Preview and compositing	Преглед и композиране
+	CPU only	Само CPU
+	Allow vendor-specific backends (such as NVIDIA's decoder)	Разрешаване на бекенди на конкретен производител (напр. декодера на NVIDIA)
+	Reset to Automatic	Връщане към Автоматично
+	A change applies after CFA4 restarts.	Промяната важи след рестартиране на CFA4.
+	The saved choices cannot be used: {warning}	Запазеният избор не може да се използва: {warning}
+	The choice was not saved: {error}	Изборът не е запазен: {error}
 	Add 3D Light	Добавяне на 3D светлина
 	Add 3D Scene Node	Добавяне на възел на 3D сцена
 	Add Virtual Camera	Добавяне на виртуална камера
@@ -6651,6 +6659,30 @@ export.summary	Low	ниско
 	The driver catalog could not be read.	Каталогът с драйвери не може да бъде прочетен.
 	The CompositionMetadataAsset names the DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 and gives a valid MainSoundConfiguration (RDD 52 section 8.6, ST 429-16)	CompositionMetadataAsset посочва DCP Constraints Profile SMPTE-RDD-52:2020-Bv2.1 и дава валидна MainSoundConfiguration (RDD 52, раздел 8.6, ST 429-16)
 	Cloner…	Клонер…
+	Aligned	Подравнено
+	Clear All Strokes	Изчистване на всички щрихи
+	Clone source: {x}, {y}	Източник за клониране: {x}, {y}
+	Ctrl+click on the picture to set the clone source.	Щракнете с Ctrl върху картината, за да зададете източника за клониране.
+	Delete Stroke	Изтриване на щриха
+	Erase	Изтриване
+	Flow	Поток
+	Hardness	Твърдост
+	Mirror source	Огледален източник
+	No clone source: Ctrl+click on the picture.	Няма източник за клониране: щракнете с Ctrl върху картината.
+	Opacity follows pressure	Непрозрачността следва натиска
+	Paint on monitor	Рисуване на монитора
+	Paint this frame only	Рисуване само на този кадър
+	Sample earlier strokes	Вземане и от предишните щрихи
+	Show source under the pointer	Показване на източника под показалеца
+	Size follows pressure	Размерът следва натиска
+	Source frame offset	Отместване на изходния кадър
+	Source rotation	Завъртане на източника
+	Source scale	Мащаб на източника
+	Spacing	Разстояние
+	Stroke {n}: {tool}	Щрих {n}: {tool}
+	Strokes	Щрихи
+	The source is outside the picture: nothing is painted here.	Източникът е извън картината: тук нищо не се рисува.
+	Tool	Инструмент
 # CFA4-CFA3-CREATIVE-001 1.0 F4: activity indicator
 	TRANSCRIPT	ТРАНСКРИПЦИЯ
 	GENERATING	ГЕНЕРИРАНЕ
@@ -6703,6 +6735,12 @@ export.summary	Low	ниско
 	{name}: clock drift {ppm} ppm, {ms} ms over {minutes} min	{name}: отклонение на часовника {ppm} ppm, {ms} ms за {minutes} мин
 	{name}: the drift is not constant (around {times} s), so it is not corrected automatically	{name}: отклонението не е постоянно (около {times} s), затова не се коригира автоматично
 	Analyzing audio…	Анализиране на звука…
+	unknown	неизвестно
+	Free memory {free}, reserved {reserved}	Свободна памет {free}, запазена {reserved}
+	Processors reserved {reserved} of {budget}	Запазени процесори {reserved} от {budget}
+	{gpu}: free VRAM {free}, reserved {reserved}	{gpu}: свободна VRAM {free}, запазена {reserved}
+	Waiting for your decision	Чака вашето решение
+	External request: {who}	Външна заявка: {who}
 	Insert the selected words at the playhead	Вмъкни избраните думи при позицията за възпроизвеждане
 	Overwrite with the selected words at the playhead	Презапиши с избраните думи при позицията за възпроизвеждане
 	Show Source Transcript (Shift+Z)	Покажи транскрипта на източника (Shift+Z)
@@ -6724,6 +6762,10 @@ export.summary	Low	ниско
 	Track plane forward and apply	Следи равнината напред и приложи
 	Tracking {done}/{total}	Следене {done}/{total}
 	Plane applied	Равнината е приложена
+# CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
+	Detected by the kernel	Открито от ядрото
+	Kernel driver	Драйвер на ядрото
+	Reported by the hardware, not measured.	Съобщено от хардуера, не измерено.
 	External source: {summary}	Външен източник: {summary}
 	{provider}, revision {revision}, {file}	{provider}, ревизия {revision}, {file}
 	{provider}, revision {revision}	{provider}, ревизия {revision}
@@ -6964,9 +7006,6 @@ export.summary	Low	ниско
 	The levels must ascend.	Нивата трябва да са във възходящ ред.
 	The monitoring LUT is no longer in the project.	LUT за наблюдение вече не е в проекта.
 # CFA4-DIGITAL-DRAWING-001 D2: kernel-detected tablets
-	Detected by the kernel	Открито от ядрото
-	Kernel driver	Драйвер на ядрото
-	Reported by the hardware, not measured.	Съобщено от хардуера, не измерено.
 	An encrypted Interop composition has its subtitles in the clear, because Interop subtitles cannot be encrypted (ISDCF Doc 14)	Шифрована Interop композиция има субтитрите си в чист вид, защото Interop субтитрите не могат да се шифроват (ISDCF Doc 14)
 	Note on Picture	Бележка върху картината
 	Click or drag on the Program monitor	Щракнете или плъзнете върху програмния монитор
@@ -6997,6 +7036,15 @@ export.summary	Low	ниско
 	Check error	Грешка при проверката
 	The report was saved.	Отчетът е запазен.
 	Bank {bank} of {banks}	Банк {bank} от {banks}
+	Show the timecode on the device display	Показване на времевия код на дисплея на устройството
+	This profile does not say how to show a timecode, so the switch has no effect.	Този профил не описва как да се показва времеви код, затова превключвателят няма ефект.
+	The template must start with F0, end with F7 and contain exactly one TC marker.	Шаблонът трябва да започва с F0, да завършва с F7 и да съдържа точно един маркер TC.
+	Digits	Цифри
+	OSC remote control	OSC дистанционно управление
+	Allow other computers	Разрешаване на други компютри
+	Allowed senders (one IP address per line)	Разрешени подателите (по един IP адрес на ред)
+	Other computers can control CFA4 only from the addresses listed here. Leave it off unless you trust your network.	Други компютри могат да управляват CFA4 само от изброените тук адреси. Оставете изключено, ако не се доверявате на мрежата си.
+	OSC on {address}: {messages} messages, {rejected} rejected, {malformed} malformed	OSC на {address}: {messages} съобщения, {rejected} отхвърлени, {malformed} повредени
 	This codec cannot go into the chosen container.	Този кодек не може да бъде поставен в избрания контейнер.
 	This container is not supported for copying.	Този контейнер не се поддържа за копиране.
 	This cut point cannot be copied without re-encoding.	Тази точка на рязане не може да се копира без прекодиране.
@@ -7032,3 +7080,675 @@ export.summary	Low	ниско
 	Get Camera	Вземи камера
 	Set Camera	Задай камера
 	Delete Camera	Изтрий камера
+	Stopped with the engine	Спряна заедно с двигателя
+	No finished tasks yet.	Още няма приключени задачи.
+	{n} unreadable records left out	{n} нечетими записа са пропуснати
+	Low priority	Нисък приоритет
+	High priority	Висок приоритет
+	Move earlier in the queue	Преместване по-напред в опашката
+	Move later in the queue	Преместване по-назад в опашката
+# CFA4-DIGITAL-DRAWING-001 D2: live pen test
+	Draw here with the pen to test it.	Рисувайте тук с писеца, за да го изпробвате.
+	Copy the report	Копиране на отчета
+# CFA4-DIGITAL-DRAWING-001 D6: manual setup guide
+	Manual setup. CFA4 runs none of these commands.	Ръчна настройка. CFA4 не изпълнява нито една от тези команди.
+	Install preview (not run)	Преглед на инсталирането (не се изпълнява)
+	Undo preview (not run)	Преглед на отмяната (не се изпълнява)
+	Ticked attributes are removed.	Отметнатите атрибути се премахват.
+	Three-Way Color Corrector	Трипътен цветен коректор
+	Tonal Range	Тонален диапазон
+	Shadow Hue	Сенки: Оттенък
+	Shadow Balance	Сенки: Баланс
+	Shadow Level	Сенки: Ниво
+	Shadow Softness	Сенки: Мекота
+	Midtone Hue	Средни тонове: Оттенък
+	Midtone Balance	Средни тонове: Баланс
+	Midtone Level	Средни тонове: Ниво
+	Highlight Hue	Светли тонове: Оттенък
+	Highlight Balance	Светли тонове: Баланс
+	Highlight Level	Светли тонове: Ниво
+	Highlight Softness	Светли тонове: Мекота
+	Maintain Audio Pitch	Запазване на височината на звука
+	Humanoid profile	Хуманоиден профил
+	Profile:	Профил:
+	Technical animation check, not a medical or biomechanical assessment.	Техническа проверка на анимацията, а не медицинска или биомеханична оценка.
+	Facing:	Посока напред:
+	Left/right length difference (%):	Разлика в дължината ляво/дясно (%):
+	Ignored bend (degrees):	Пренебрегвано сгъване (градуси):
+	Bone roles:	Роли на костите:
+	RP 2046-2 Protected Aspect Ratios	RP 2046-2 Защитени съотношения на страните
+	Paint	Рисуване
+	Add Paint Stroke	Добавяне на щрих
+	Remove Paint Stroke	Премахване на щрих
+	Change Paint Stroke	Промяна на щрих
+	Clear Paint Strokes	Изчистване на щрихите
+	List Paint Strokes	Списък на щрихите
+	Camera controls…	Управление на камерата…
+	Camera controls	Управление на камерата
+	Reset to Defaults	Връщане към стойностите по подразбиране
+	Restore when the camera is reconnected	Възстановяване при повторно свързване на камерата
+	This camera has no controls.	Тази камера няма настройки за управление.
+	No camera found.	Не е намерена камера.
+	Remove the camera profile {name}?	Да се премахне ли профилът на камерата {name}?
+	Some values were not applied:	Някои стойности не бяха приложени:
+	The cameras and capture cards the system reports, and the camera cards connected. CFA4 records nothing here.	Камерите и платките за прихващане, отчетени от системата, и свързаните карти от камери. CFA4 не записва нищо тук.
+	Build Explainer Video	Създаване на обяснително видео
+	Update Explainer Video	Обновяване на обяснително видео
+	Cancel Explainer Video	Отказ от обяснителното видео
+	Explainer Build	Създаване на обяснително видео
+	Explainer Update	Обновяване на обяснително видео
+	Explainer Script	Сценарий на обяснително видео
+	Update	Обнови
+	Build	Създай
+	Explainer video scenes: {count}	Сцени на обяснителното видео: {count}
+	Caption styles	Стилове на субтитрите
+	Line spacing	Междуредие
+	Margin	Поле
+	Outline	Контур
+	Database setup	Настройване на база данни
+	Don't ask again	Не питай отново
+	Install and set up	Инсталирай и настрой
+	Not now	Не сега
+	Set up	Настрой
+	The task queue and the AI features need a PostgreSQL database, which is not installed on this computer. Editing, playback and saving work without it.	Опашката със задачи и функциите с ИИ се нуждаят от база данни PostgreSQL, която не е инсталирана на този компютър. Монтажът, възпроизвеждането и запазването работят и без нея.
+	The task queue and the AI features need the CFA4 database cluster, which is not set up for you yet. Editing, playback and saving work without it.	Опашката със задачи и функциите с ИИ се нуждаят от клъстера на базата данни на CFA4, който още не е настроен за вас. Монтажът, възпроизвеждането и запазването работят и без него.
+	These commands run as administrator, only after you approve this plan and enter your password:	Тези команди се изпълняват като администратор, едва след като одобрите този план и въведете паролата си:
+	PostgreSQL older than 18 is installed. CFA4 does not change or upgrade it, so the task queue and the AI features stay off. Editing is not affected.	Инсталиран е PostgreSQL, по-стар от версия 18. CFA4 не го променя и не го надгражда, затова опашката със задачи и функциите с ИИ остават изключени. Монтажът не е засегнат.
+	This caption track was changed by someone else after you loaded it. Your change was not applied.	Този трак със субтитри е променен от някой друг, след като сте го заредили. Вашата промяна не е приложена.
+	Camera control is not available in this package.	Управлението на камерата не е достъпно в този пакет.
+# CFA4-CREATIVE-AI-WORKFLOW-001: studios
+	The studio {name} could not be loaded: {error}	Студиото {name} не можа да бъде заредено: {error}
+	Audio Input	Аудиовход
+	Audio Output	Аудиоизход
+# DCP validation: the KDM rules (CFA4-DCP-VALIDATION-001 20, DCP-32)
+	The KDM is well-formed and names a composition, a validity window and keys (ST 430-1 section 6.3)	KDM е правилно оформено и назовава композиция, срок на валидност и ключове (ST 430-1 раздел 6.3)
+	The KDM signature verifies and covers both authenticated parts (ST 430-1 section 8, ST 430-3)	Подписът на KDM се проверява и покрива и двете автентикирани части (ST 430-1 раздел 8, ST 430-3)
+	The KDM validity window contains the time of the check (ST 430-1 sections 6.3.7 and 6.3.8)	Срокът на валидност на KDM съдържа момента на проверката (ST 430-1 раздели 6.3.7 и 6.3.8)
+	The KDM is for a composition of the package (ST 430-1 section 6.3.3)	KDM е за композиция от пакета (ST 430-1 раздел 6.3.3)
+	The KDM has a key for every encrypted track file of its composition (ST 430-1 section 6.3.9)	KDM има ключ за всеки шифрован файл на композицията си (ST 430-1 раздел 6.3.9)
+	The KDM recipient is the given target certificate (ST 430-1 section 6.3.2)	Получателят на KDM е зададеният сертификат на целевото устройство (ST 430-1 раздел 6.3.2)
+	The KDM has no key its composition does not use (ST 430-1 section 6.3.9)	KDM няма ключ, който композицията му не използва (ST 430-1 раздел 6.3.9)
+	KDM Delivery	Доставка на KDM
+	Layers are blended in linear light, so soft edges and half-transparent layers can differ from the drawing program. Import merged to match the file exactly.	Слоевете се смесват в линейна светлина, затова меките ръбове и полупрозрачните слоеве може да се различават от програмата за рисуване. За точно съвпадение с файла импортирайте обединено.
+	The file stores no merged picture: it was built from the layers.	Файлът не съдържа обединено изображение: то е изградено от слоевете.
+	16 bits per channel were reduced to 8.	16 бита на канал са намалени до 8.
+	Text came in as pixels and cannot be edited.	Текстът е внесен като пиксели и не може да се редактира.
+	A smart object came in as its stored pixels.	Интелигентен обект е внесен със запазените си пиксели.
+	Layer effects were left out.	Ефектите на слоя са пропуснати.
+	A vector mask was left out.	Векторна маска е пропусната.
+	An adjustment or fill layer was left out.	Коригиращ или запълващ слой е пропуснат.
+	Layer data that is not understood was skipped.	Неразпознати данни за слой са пропуснати.
+	A clipping mask was applied to the layer's transparency; moving the layer moves it away from its base.	Изрязваща маска е приложена към прозрачността на слоя; преместването на слоя го отдалечава от основата.
+	Clipping to a group is not supported: the layer was imported unclipped.	Изрязване спрямо група не се поддържа: слоят е импортиран без изрязване.
+	The svg:plus mode was imported as Linear Dodge (Add), which only approximates it.	Режимът svg:plus е импортиран като Linear Dodge (Add), което само го приближава.
+	The blend mode is not supported and was imported as Normal.	Режимът на смесване не се поддържа и е импортиран като Normal.
+	A pass-through group with less than full opacity can look different.	Преминаваща група с непълна непрозрачност може да изглежда различно.
+	An empty layer was left out.	Празен слой е пропуснат.
+	Music Score	Партитура
+	New Score	Нова партитура
+	Add Track	Добавяне на писта
+	Remove Track	Премахване на писта
+	Piano Roll	Пиано ролка
+	Sheet Music	Нотен текст
+	Quantize	Квантуване
+	Transpose Up	Транспониране нагоре
+	Transpose Down	Транспониране надолу
+	This sequence has no score.	Тази секвенция няма партитура.
+	MIDI and MusicXML files	Файлове MIDI и MusicXML
+	Use for AI tasks	Използване за AI задачи
+	This card drives the display, so a large AI task can make it stutter.	Тази карта управлява екрана, затова голяма AI задача може да го накара да насича.
+	CFA4 cannot tell whether this card drives a display, so it is treated as if it did.	CFA4 не може да определи дали тази карта управлява екран, затова я третира така, сякаш го прави.
+	CFA4 cannot read this card’s memory size or address, so it cannot be set for AI tasks.	CFA4 не може да прочете обема на паметта или адреса на тази карта, затова тя не може да бъде настроена за AI задачи.
+	CFA4 lists the GPUs and NPUs the system reports and changes nothing on the system; “Use for AI tasks” is a setting of CFA4 only. Every job also runs on the CPU when no accelerator can take it.	CFA4 изброява GPU и NPU, които системата съобщава, и не променя нищо в системата; „Използване за AI задачи“ е настройка само на CFA4. Всяка задача се изпълнява и на процесора, когато никой ускорител не може да я поеме.
+	Automatic Switching…	Автоматично превключване…
+	Automatic Switching	Автоматично превключване
+	Separate microphones	Отделни микрофони
+	Transcript speakers (less accurate)	Говорители от транскрипцията (по-неточно)
+	Wide camera:	Широка камера:
+	Shortest shot (s):	Най-кратък кадър (сек):
+	Cut before speech (s):	Разрез преди речта (сек):
+	Not a microphone	Не е микрофон
+	No camera	Без камера
+	None (keep the shot)	Няма (кадърът остава)
+	The multi-camera source has no transcript with speakers.	Мултикамерният източник няма транскрипция с говорители.
+	Starts on {camera}	Начало с {camera}
+	No cuts: nobody speaks long enough to switch.	Няма разрези: никой не говори достатъчно дълго за превключване.
+	{n} cut(s)	{n} разрез(а)
+# AC-16 (CFA4-MAGNITUDE-RUNTIME-ADOPTION-001): translated runtime error sentences
+	The local inference runtime is not installed.	Локалната среда за изводи не е инсталирана.
+	The local inference runtime is not running. Turn it on first.	Локалната среда за изводи не работи. Първо я включете.
+	Confirm the expert-use warning first.	Първо потвърдете предупреждението за експертна употреба.
+	The inference engine did not answer or has stopped. Turn the runtime off and on again.	Машината за изводи не отговори или е спряла. Изключете и включете отново средата.
+	The runtime does not support this model or this engine version.	Средата не поддържа този модел или тази версия на машината.
+	The model files are missing or have changed. Check the model in the Model Manager.	Файловете на модела липсват или са променени. Проверете модела в Мениджъра на модели.
+	The license of this model has not been accepted yet. Accept it in the Model Manager.	Лицензът на този модел още не е приет. Приемете го в Мениджъра на модели.
+	There is not enough memory, or the device is busy or unavailable. Try again later or choose a smaller model.	Няма достатъчно памет или устройството е заето или недостъпно. Опитайте по-късно или изберете по-малък модел.
+	The security policy refused the request.	Политиката за сигурност отхвърли заявката.
+	The runtime could not complete the request. The details are in the diagnostics export.	Средата не можа да изпълни заявката. Подробности има в диагностичния експорт.
+	Arrow	Стрелка
+	Straight	Права
+	Elbow	Чупка
+	Line Width	Дебелина на линията
+	Start Cap	Начален накрайник
+	End Cap	Краен накрайник
+	Route	Трасе
+	New Arrow	Нова стрелка
+	Connect Line	Свързване на линия
+	Disconnect Line	Разкачване на линия
+# CFA4-HUMANIZER-001
+	Accept	Приемане
+	Added: {kind} “{value}”	Добавено: {kind} „{value}“
+	Check rewrite	Проверка на преработката
+	Formal and informal address are mixed	Смесени са официално и неофициално обръщение
+	Humanizer	Очовечаване на текст
+	Long sentences: {words} words on average	Дълги изречения: средно {words} думи
+	Missing or changed: {kind} “{value}”	Липсва или е променено: {kind} „{value}“
+	No style hints	Няма стилови бележки
+	Nothing protected changed	Нищо защитено не е променено
+	Number	Число
+	Original	Оригинал
+	Pasted text	Поставен текст
+	Protected content	Защитено съдържание
+	Quotation	Цитат
+	Rewrite	Преработка
+	Rewrite applied	Преработката е приложена
+	Stock phrase: “{phrase}”	Шаблонен израз: „{phrase}“
+	Style hints	Стилови бележки
+	Term	Термин
+	Text to Speech script	Сценарий за синтез на реч
+	Tidy up	Подреждане
+	{count} sentences start with “{word}”	{count} изречения започват с „{word}“
+	Blocked: not permitted	Блокирано: не е разрешено
+	Blocked: worker missing	Блокирано: липсва работен процес
+	Compress	Компресиране
+	Compression job {job} started	Задачата за компресиране {job} е стартирана
+	GPU features, comma separated	GPU функции, разделени със запетая
+	Manifest file	Файл на манифеста
+	Missing GPU features: {features}	Липсващи GPU функции: {features}
+	Not valid: {count} problems	Невалидно: {count} проблема
+	Other	Друго
+	Scratch directory	Работна папка
+	Source files, comma separated	Изходни файлове, разделени със запетая
+	Store directory	Папка за съхранение
+	Supported	Поддържа се
+	Supported with limitations	Поддържа се с ограничения
+	Template manifest	Шаблонен манифест
+	Texture Compression…	Компресиране на текстури…
+	Valid: {files} files checked	Валидно: проверени са {files} файла
+	H.266/VVC software encoding (VVenC)	Софтуерно кодиране на H.266/VVC (VVenC)
+	Import notes	Бележки при импортиране
+	Export notes	Бележки при експортиране
+	Caption files	Файлове с надписи
+	No camera parallax: using the Subspace Warp	Няма паралакс на камерата: използва се Subspace Warp
+	No camera pose found: using the Subspace Warp	Не е намерена поза на камерата: използва се Subspace Warp
+	Shows the 3-D Camera effect that was rendered last.	Показва последно визуализирания ефект „3D камера“.
+	Do not change	Без промяна
+# CFA4-DCP-VALIDATION-001 DCP-33 (KDM in the Qt panel)
+	KDM…	KDM…
+	Target certificate…	Сертификат на целта…
+	Choose the KDM files	Изберете файловете KDM
+	KDM files (*.xml);;All files (*)	KDM файлове (*.xml);;Всички файлове (*)
+	Choose the target device certificate	Изберете сертификата на целевото устройство
+	Certificates (*.pem *.crt *.cer *.der);;All files (*)	Сертификати (*.pem *.crt *.cer *.der);;Всички файлове (*)
+	No KDM selected	Няма избран KDM
+	KDM files: {n}	KDM файлове: {n}
+	Target certificate: {name}	Сертификат на целта: {name}
+	KDM checks	Проверки на KDM
+	All KDMs	Всички KDM
+	Choose Instrument…	Инструмент…
+	Built-in synthesizer	Вграден синтезатор
+	Preset number	Номер на пресет
+	Render Audio…	Рендиране на аудио…
+	Export PDF…	Експортиране на PDF…
+	Instrument files	Файлове с инструменти
+	Find Plugins	Търсене на добавки
+	Load Preset…	Зареждане на пресет…
+	Looking for plugins…	Търсене на добавки…
+	No instrument plugin found.	Не е намерена инструментална добавка.
+	Choose a plugin…	Изберете добавка…
+	Preset files	Файлове с пресети
+	PDF saved: {path}	PDF е записан: {path}
+	Could not write the PDF file.	PDF файлът не можа да бъде записан.
+	Time (s)	Време (s)
+	Musical Note	Музикална нота
+	Key Velocity	Сила на удара
+	Controller	Контролер
+	Pitch Bend	Изменение на височината
+	Aftertouch	Натиск след удар
+	Controller number	Номер на контролера
+	Delete Event	Изтриване на събитието
+	Humanize	Очовечаване
+	Event List	Списък на събитията
+	Record MIDI	MIDI запис
+	Stop Recording	Спиране на записа
+	Bar number	Номер на такта
+	Beat number	Номер на времето в такта
+	Add at Playhead	Добавяне при показалеца
+	Move to Playhead	Преместване при показалеца
+	Remove Hit Point	Премахване на синхронната точка
+	Align Tempo	Подравняване на темпото
+	Bar {bar}, beat {beat}: {seconds} s	Такт {bar}, време {beat}: {seconds} s
+	Explainers	Обяснителни
+	Explainer – Process	Обяснение – процес
+	Explainer – Comparison	Обяснение – сравнение
+	Explainer – Timeline	Обяснение – хронология
+	Explainer – Big Number	Обяснение – голямо число
+	Explainer – List	Обяснение – списък
+	Explainer – Architecture	Обяснение – архитектура
+	Three to six steps joined by arrows.	От три до шест стъпки, свързани със стрелки.
+	Two sides with a heading and three points each.	Две страни със заглавие и по три точки.
+	Up to five dated events down a line.	До пет датирани събития по линия.
+	A large figure with a heading and an explanation.	Голямо число със заглавие и пояснение.
+	Up to five points that can appear one by one.	До пет точки, които могат да се появяват една по една.
+	Four boxes joined by connectors that follow them.	Четири кутии, свързани с връзки, които ги следват.
+	Step {n}	Стъпка {n}
+	Show Step {n}	Показване на стъпка {n}
+	Event {n}	Събитие {n}
+	Show Event {n}	Показване на събитие {n}
+	Point {n}	Точка {n}
+	Show Point {n}	Показване на точка {n}
+	Box {n}	Кутия {n}
+	Show Box {n}	Показване на кутия {n}
+	Left Heading	Ляво заглавие
+	Right Heading	Дясно заглавие
+	Left Point {n}	Лява точка {n}
+	Right Point {n}	Дясна точка {n}
+	Number Color	Цвят на числото
+	Caption	Надпис
+	Import layered image	Импортиране на изображение със слоеве
+	{name} has several layers. How should it be imported?	{name} има няколко слоя. Как да бъде импортирано?
+	As layers	Като слоеве
+	Spatial Analysis	Пространствен анализ
+	Objects	Обекти
+	Motion and Events	Движение и събития
+	Object Boxes	Рамки на обектите
+	There are no tracked objects in this project.	В този проект няма проследени обекти.
+	No class	Без клас
+	Zones	Зони
+	Draw Zone	Начертай зона
+	Draw Line	Начертай линия
+	Click the corners on the Program monitor. Enter closes the zone, Esc cancels.	Щракнете върху ъглите в програмния монитор. Enter затваря зоната, Esc отказва.
+	Click the two ends on the Program monitor. Esc cancels.	Щракнете върху двата края в програмния монитор. Esc отказва.
+	Shortest stay that is listed	Най-кратък престой в списъка
+	Enters	Влиза
+	Leaves	Излиза
+	Stays	Остава
+	Crosses	Пресича
+	The sequence changed since this analysis. Analyze again.	Секвенцията е променена след този анализ. Анализирайте отново.
+	Set Zone	Задай зона
+	Remove Zone	Премахни зона
+	List Zones	Изброй зоните
+	Set Spatial Overlay	Задай пространствен слой
+	Add Zone	Добави зона
+	Change Zone	Промени зона
+	DVD titles	DVD заглавия
+	Tick the sequences to write as further titles of the DVD	Отбележете секвенциите, които да се запишат като допълнителни заглавия на DVD
+	HDR Vivid Analysis…	HDR Vivid анализ…
+	HDR Vivid Analysis	HDR Vivid анализ
+	Sidecar file:	Придружаващ файл:
+	Frames to average:	Кадри за усредняване:
+	An HDR picture track file and its composition signal HDR the same way (DCI HDR Addendum 1.2.2 section 7.2)	Файлът с картина HDR и неговият списък за възпроизвеждане сигнализират HDR по един и същи начин (DCI HDR Addendum 1.2.2, раздел 7.2)
+	An HDR picture keeps the edit rates, size and codestream sizes of the DCI HDR Addendum 1.2.2 (tables 2, 3 and 5)	Картина HDR спазва честотите на кадрите, размера и размерите на кодовите потоци от DCI HDR Addendum 1.2.2 (таблици 2, 3 и 5)
+	A P-HFR picture track file (ISDCF 2012) is recognised and its rates are checked; it is not written	Файл с картина P-HFR (ISDCF 2012) се разпознава и честотите му се проверяват; не се записва
+	Relations	Отношения
+	Trajectories	Траектории
+	Appears	Появява се
+	Disappears	Изчезва
+	Stops	Спира
+	Gets closer to	Приближава се до
+	Stands still	Стои на място
+	Moves steadily	Движи се равномерно
+	Speeds up	Ускорява
+	Slows down	Забавя
+	Turns	Завива
+	Left of	Вляво от
+	Right of	Вдясно от
+	Overlaps	Припокрива
+	Moves away from	Отдалечава се от
+	Add Markers	Добавяне на маркери
+	These may be the same object, hidden for a while:	Това може да е същият обект, скрит за известно време:
+	Join Objects	Обединяване на обекти
+	Motion on the picture: the movement of the camera is included.	Движение в кадъра: включено е и движението на камерата.
+	Too many objects to compare with each other. Analyze fewer at once.	Твърде много обекти за сравнение. Анализирайте по-малко наведнъж.
+	Analyze the tracked objects to see results here.	Анализирайте проследените обекти, за да видите резултати тук.
+	Nothing was found.	Нищо не е намерено.
+	{shown} of {total} results	{shown} от {total} резултата
+	Analyze Tracked Objects	Анализ на проследените обекти
+	Spatial Analysis Results	Резултати от пространствения анализ
+	Apply Spatial Findings	Прилагане на пространствените резултати
+	Add Spatial Markers	Добавяне на пространствени маркери
+# VVC-07d: the restricted codecs package in Settings ▸ Media Backends (CFA4-VVC-PLAN-001, 14.1)
+	H.266/VVC decoding (VVdeC)	H.266/VVC декодиране (VVdeC)
+	H.266/VVC decoding (separate process)	H.266/VVC декодиране (отделен процес)
+	The installed restricted codecs package ({extras}) does not match CFA4 ({base}). Update both together: {command}	Инсталираният пакет с ограничени кодеци ({extras}) не съвпада с CFA4 ({base}). Обновете двата заедно: {command}
+	Narration script	Текст на разказа
+	Plan delivery	Планиране на изговора
+	Phrase	Фраза
+	Length scale	Коефициент на дължина
+	Pause in milliseconds	Пауза (ms)
+	Pronunciations, one per line: written = spoken	Произношения, по едно на ред: написано = изговорено
+	Target length (seconds)	Целева дължина (секунди)
+	Fit length	Напасване на дължината
+	Save take	Запазване на дубъл
+	Send to Text to Speech	Изпращане към „Текст към реч“
+	The length fits	Дължината е подходяща
+	Tempo adjusted to the length	Темпото е напаснато към дължината
+	A shorter text is needed	Нужен е по-кратък текст
+	A longer text is needed	Нужен е по-дълъг текст
+	Length scale and pause must be numbers	Коефициентът на дължина и паузата трябва да са числа
+	{verdict}: {seconds} seconds	{verdict}: {seconds} s
+	Saved take {n}	Дубъл {n}
+	Sign language video is on channel 15 with the SLVS label, a valid block header and the Sign Language Video metadata of the composition (RDD 52 section 10.3.3 and Annex A, ISDCF Doc 13)	Видеото на жестомимичен език е на канал 15 с етикет SLVS, валиден заглавен блок и метаданните Sign Language Video на списъка за възпроизвеждане (RDD 52, раздел 10.3.3 и приложение A, ISDCF Doc 13)
+	3D Reconstruction	3D реконструкция
+	Check Dataset…	Проверка на набор от данни…
+	Choose the folder of a COLMAP dataset.	Изберете папката на COLMAP набор от данни.
+	Starting a reconstruction is not available yet.	Стартирането на реконструкция все още не е достъпно.
+	Import Result…	Импортиране на резултат…
+	There are no reconstructions in this project.	В този проект няма реконструкции.
+	There is no 3D preview yet.	Все още няма 3D преглед.
+	COLMAP dataset folder	Папка с COLMAP набор от данни
+	Reconstruction result folder	Папка с резултата от реконструкцията
+	{images} images, {cameras} cameras, {points} points	{images} изображения, {cameras} камери, {points} точки
+	Expected time: not measured	Очаквано време: не е измерено
+	Gaussian points: {n}	Гаусови точки: {n}
+	Files are missing	Липсват файлове
+	The size of the scene is not known.	Размерът на сцената не е известен.
+	Check Reconstruction Dataset	Проверка на набор за реконструкция
+	Import Reconstruction	Импортиране на реконструкция
+	List Reconstructions	Списък на реконструкциите
+# CFA4-FFMPEG-9.1-001 P7 (R15): the texts of the launcher entries, the software-centre metadata and the polkit prompt (packaging/linux/l10n_entries.py)
+	Video Editor	Видео редактор
+	Linux video editor under development	Видео редактор за Linux в разработка
+	video;editor;film;timeline;color;grading;nle;	видео;редактор;филм;времева линия;цвят;корекция;nle;
+	short;vertical;reels;shorts;tiktok;clip;video;	кратко;вертикално;reels;shorts;tiktok;клип;видео;
+	video;video editor;timeline;color grading;nle;	видео;видео редактор;времева линия;цветокорекция;nle;
+	CFA4 is a native video editor under development for Ubuntu 26.04 on AMD64 systems. It provides a timeline editing interface, local media import and export, and tools for working with picture and sound. The application is developed separately from its upstream parent, and this development build is not yet approved for general release.	CFA4 е роден видео редактор за системи AMD64 с Ubuntu 26.04, който е в разработка. Предлага интерфейс за монтаж с времева линия, локален внос и износ на медии и инструменти за работа с картина и звук. Приложението се разработва отделно от първоизточника си, а тази разработваща версия още не е одобрена за общо издание.
+	Change system settings for CFA4 (GPU access, VA-API drivers, the udev rule of control surface decks, optional encrypted secret vault, the PostgreSQL server of the task queue and the AI features)	Промяна на системни настройки за CFA4 (достъп до GPU, драйвери VA-API, правилото udev за контролните пултове, незадължително шифровано хранилище за тайни, PostgreSQL сървърът на опашката със задачи и функциите с изкуствен интелект)
+	CFA4 needs your password to apply the change you approved	CFA4 се нуждае от паролата ви, за да приложи одобрената от вас промяна
+	CFA4 Quick Clip	CFA4 Бърз клип
+# CFA4-VFX-001 E5a: particle air resistance (machine translation, not reviewed by a native speaker)
+	Air Resistance	Въздушно съпротивление
+	Check narration	Проверка на разказа
+	The sequence has no narration clips	Секвенцията няма клипове с разказ
+	Narration {n}	Разказ {n}
+	Partly	Частично
+	Differs	Различава се
+	Cannot be checked	Не може да се провери
+	Captions and speech	Субтитри и реч
+	Speech length	Дължина на речта
+	Protected content in the audio	Защитено съдържание в звука
+	Character voice	Глас на героя
+	Audio and picture offset	Отместване между звук и картина
+	The voice gave no word times	Гласът не даде времена на думите
+	There are no captions over the narration	Над разказа няма субтитри
+	The captions and the speech say different words	Субтитрите и речта съдържат различни думи
+	A caption starts more than 200 ms from its speech	Субтитър започва на повече от 200 ms от речта си
+	The captions follow the speech	Субтитрите следват речта
+	The speech is within 5% of the target length	Речта е в рамките на 5% от целевата дължина
+	The speech misses the target length by more than 5%	Речта се отклонява с повече от 5% от целевата дължина
+	No target length was given	Не е зададена целева дължина
+	The narration audio has no transcript	Звукът на разказа няма препис
+	Some protected content was not recognised in the audio	Част от защитеното съдържание не беше разпозната в звука
+	The protected content is recognised in the audio	Защитеното съдържание се разпознава в звука
+	There are no character voice profiles	Няма гласови профили на герои
+	Audio and picture offset needs a person to review it	Отместването между звук и картина трябва да се прегледа от човек
+	Explanation	Обяснение
+
+# CFA4-THREEJS-PLAN-001 G2: scene3d command labels
+	3D Scene Snapshot	Моментна снимка на 3D сцена
+	Evaluate 3D Scene	Оценяване на 3D сцена
+	Set Virtual Camera	Задаване на виртуална камера
+	Remove Virtual Camera	Премахване на виртуална камера
+	Set 3D Light	Задаване на 3D светлина
+	Remove 3D Light	Премахване на 3D светлина
+	Set 3D Scene Node	Задаване на възел на 3D сцена
+	Remove 3D Scene Node	Премахване на възел на 3D сцена
+	Add 3D Animation Track	Добавяне на 3D анимационна пътека
+	Set 3D Keyframe	Задаване на 3D ключов кадър
+	Remove 3D Keyframe	Премахване на 3D ключов кадър
+	Set 3D Viewport State	Задаване на състоянието на 3D изгледа
+	Set 3D Selection	Задаване на 3D селекция
+# CFA4-VFX-001 E5b: particle floor collision (machine translation, not reviewed by a native speaker)
+	Collide with Floor	Сблъсък с пода
+	Floor Position	Положение на пода
+	Bounciness	Еластичност
+	Friction	Триене
+	This camera has no permanent identifier; its device number can change.	Тази камера няма постоянен идентификатор; номерът на устройството може да се промени.
+# CFA4-VFX-001 E9: Minimax effect (machine translation, not reviewed by a native speaker)
+	Minimax	Минимакс
+	Minimum then Maximum	Минимум, после максимум
+	Maximum then Minimum	Максимум, после минимум
+	Color and Alpha	Цвят и алфа
+	Picture (lip sync)	Картина (синхрон на устните)
+	Lip sync is not available yet	Синхронът на устните още не е наличен
+	AI service: compute capability {version}	Услуга за ИИ: изчислителна способност {version}
+	Activate Skill	Активиране на скил
+	Deactivate Skill	Деактивиране на скил
+	Delete Skill	Изтриване на скил
+	Evaluate Skill Gate	Оценка на контролната точка на скила
+	Import Skill…	Импортиране на скил…
+	Install Skill into Harness	Инсталиране на скил в harness
+	Uninstall Skill from Harness	Премахване на скил от harness
+	List Skills	Списък на скиловете
+	Quarantine Skill	Поставяне на скила под карантина
+	Release Skill from Quarantine	Освобождаване на скила от карантина
+	Scan Skill for Security Issues	Сканиране на скила за проблеми със сигурността
+	Skill Report	Отчет за скила
+	Skill State	Състояние на скила
+	Validate Skill	Проверка на скила
+	Quarantined	Под карантина
+skills.error	AUDIT_UNAVAILABLE	В дневника за одит не може да се пише, затова действието не може да бъде изпълнено.
+skills.error	SCANNER_MISSING	Скенерът за сигурност не е инсталиран; проверката не е изпълнена.
+skills.error	SKILLQA_BAD_ARGUMENTS	Невалидни параметри.
+skills.error	SKILLQA_INTERNAL	Вътрешна грешка при проверката на умение.
+skills.error	SKILLQA_OUTPUT_INVALID	Резултатът от проверката на умение е невалиден и не се приема.
+skills.error	SKILLQA_POLICY_INVALID	Файлът с правила на портала за качество е невалиден.
+skills.error	SKILLQA_REVIEW_INVALID	Сертификатът от прегледа е невалиден.
+skills.error	SKILLQA_TIMEOUT	Проверката на умение надхвърли времевия лимит.
+skills.error	SKILL_AMBIGUOUS_ID	Идентификаторът съвпада с няколко умения; посочете повече от него.
+skills.error	SKILL_BAD_TRANSITION	Това действие не е разрешено от текущото състояние.
+skills.error	SKILL_BLOCKED	Порталът за качество блокира умението; не може да се активира.
+skills.error	SKILL_CONFIRM_REQUIRED	Действието изисква изрично потвърждение.
+skills.error	SKILL_INVALID_ARCHIVE	Пакетът на умението е невалиден или нечетим.
+skills.error	SKILL_IO_ERROR	Файлова операция се провали при управлението на умението.
+skills.error	SKILL_LIMIT_EXCEEDED	Умението надхвърля допустимия размер или брой файлове.
+skills.error	SKILL_NOT_FOUND	Умението не е намерено.
+skills.error	SKILL_PATH_ESCAPE	Умението би излязло извън собствената си директория (забранен път или символна връзка).
+skills.error	SKILL_UNKNOWN_ID	В регистъра няма умение с този идентификатор.
+	Files	Файлове
+	Validated	Валидиран
+	Reviewed	Прегледан
+	Review queue	Опашка за преглед
+	Released	Освободен
+	Skill Manager	Мениджър на скилове
+	Import File…	Импортиране на файл…
+	Import Folder…	Импортиране на папка…
+	Finding	Находка
+	Harness	Harness
+	Uninstall…	Деинсталиране…
+	Installs	Инсталации
+	Scan	Сканиране
+	Evaluate gate	Оценяване на качествената бариера
+	Deactivate	Деактивиране
+	Quarantine…	Поставяне под карантина…
+	Activate…	Активиране…
+	Release…	Освобождаване…
+	Release this skill from quarantine?	Да се освободи ли този скил от карантина?
+	Delete this skill and its reports? This cannot be undone.	Да се изтрие ли този скил и докладите му? Това не може да се отмени.
+	Working…	Работи се…
+	No skills. Import a skill file or folder.	Няма скилове. Импортирайте файл или папка на скил.
+	The report shows the skill as it was when the report was made; evaluating the gate makes a new one.	Докладът показва скила към момента на създаването му; оценяването на бариерата създава нов.
+	Changes since the previous version:	Промени спрямо предишната версия:
+	Allowed tools	Разрешени инструменти
+	Reason for quarantine:	Причина за карантината:
+	The gate did not pass. Give the reason for overriding it:	Бариерата не е премината. Посочете причина за заобикалянето ѝ:
+	Activate this skill?	Да се активира ли този скил?
+	User folder	Потребителска папка
+	Project folder	Папка на проекта
+	Install for Claude Code into:	Инсталиране за Claude Code в:
+	Skill Manager…	Мениджър на скилове…
+skills.error	INSTALL_NOT_APPROVED	Скилът не премина качествената бариера и не може да се инсталира.
+skills.error	INSTALL_TARGET_UNSUPPORTED	За този harness няма изпитан път за инсталиране; поддържа се само папката със скилове на Claude Code.
+skills.error	INSTALL_EXISTS	Вече е инсталиран скил с това име; презаписва се само при изрично искане.
+skills.error	INSTALL_PATH_ESCAPE	Целта на инсталацията би излязла извън разрешената папка.
+skills.error	INSTALL_HASH_MISMATCH	Съдържанието се различава от проверенoто състояние, операцията е спряна.
+skills.error	UNINSTALL_NOT_OURS	CFA4 не е инсталирал този скил и затова не го премахва.
+skills.error	SKILL_INSTALL_LEFT_BEHIND	Остана инсталирано копие, защото е променено или не може да се премахне. Проверете ръчно.
+skills.error	SKILL_STILL_INSTALLED	Скилът все още е инсталиран и не може да се изтрие. Първо го деинсталирайте, деактивирайте или поставете под карантина.
+skills.install	Dry run: would install the skill {name} into {target} ({count} files, {bytes} bytes). Nothing was written.	Проба: скилът {name} би се инсталирал в {target} (файлове: {count}, байтове: {bytes}). Нищо не е записано.
+skills.install	Dry run: a skill already exists at {target}; it is replaced only on explicit request.	Проба: в {target} вече има скил; заменя се само при изрично искане.
+skills.install	Install the skill {name} into {target}?	Да се инсталира ли скилът {name} в {target}?
+skills.install	Installed the skill {name} into {target}.	Скилът {name} е инсталиран в {target}.
+skills.install	Dry run: would remove the skill {name} from {target}. Nothing was written.	Проба: скилът {name} би се премахнал от {target}. Нищо не е записано.
+skills.install	Remove the skill {name} from {target}?	Да се премахне ли скилът {name} от {target}?
+skills.install	Removed the skill {name} from {target}.	Скилът {name} е премахнат от {target}.
+	Coverage	Покритие
+	Exact name	Точно име
+	New executables	Нови изпълними файлове
+	Origin	Произход
+	Policy version	Версия на правилата
+	Quality gate	Качествена бариера
+# CFA4-BUI-ADAPTATION-001 N2: number field menu (machine translation, not reviewed by a native speaker)
+	Edit Value	Редактиране на стойността
+	Steps waiting for approval: {steps}	Стъпки, чакащи одобрение: {steps}
+	Local AI Servers	Локални сървъри с ИИ
+	Mark a server only if it runs its models on this computer. CFA4 cannot check this, and text you send to it goes there.	Отбелязвайте сървър само ако изпълнява моделите си на този компютър. CFA4 не може да провери това и изпратеният му текст отива там.
+	Models: {list}	Модели: {list}
+	No local server found.	Не е намерен локален сървър.
+	Only an address on this computer is accepted, for example http://127.0.0.1:11434	Приема се само адрес на този компютър, например http://127.0.0.1:11434
+	Runs on this computer	Работи на този компютър
+	Search for Local Servers	Търсене на локални сървъри
+	Show Models	Показване на моделите
+	The program that talks to AI servers is not installed.	Програмата, която комуникира със сървърите с ИИ, не е инсталирана.
+	The request to the AI server failed.	Заявката към сървъра с ИИ е неуспешна.
+	The server asks for a key, which is not supported yet.	Сървърът иска ключ, което още не се поддържа.
+	The server does not answer.	Сървърът не отговаря.
+	{model} (runs in a cloud)	{model} (работи в облак)
+	Smoothing	Изглаждане
+	Taper in (px)	Изтъняване в началото (px)
+	Taper out (px)	Изтъняване в края (px)
+	Pressure curve	Крива на натиска
+	Symmetry centre X (%)	Център на симетрия X (%)
+	Symmetry centre Y (%)	Център на симетрия Y (%)
+	Mirror left to right	Огледално отляво надясно
+	Mirror top to bottom	Огледално отгоре надолу
+	Symmetry	Симетрия
+	Radial copies	Радиални копия
+	Shift+drag draws a straight line.	Shift+плъзгане чертае права линия.
+	3D View…	3D изглед…
+	3D View	3D изглед
+	Project camera	Камера на проекта
+	Time (s):	Време (s):
+	Drag to rotate, scroll to zoom.	Плъзнете за завъртане, превъртете за мащабиране.
+	No geometry to draw	Няма геометрия за изчертаване
+	Shown without animation	Показано без анимация
+	The active animation is missing	Активната анимация липсва
+	Too large for the preview	Твърде голямо за прегледа
+# CFA4-VFX-001 E5c: particle sprite and trail (machine translation, not reviewed by a native speaker)
+	Sprite Source	Източник на спрайт
+	Trail Length (seconds)	Дължина на следата (секунди)
+# CFA4-BUI-ADAPTATION-001 C1: colour picker (machine translation, not reviewed by a native speaker)
+	Hue and saturation	Оттенък и наситеност
+	Before	Преди
+	After	След
+	The values are display (encoded) values.	Стойностите са за показване (кодирани).
+	Hex value	Шестнадесетична стойност
+	Recent colors	Скорошни цветове
+	This file is already in the project.	Този файл вече е в проекта.
+	Some scene objects refer to a removed asset.	Някои обекти в сцената сочат към премахнат ресурс.
+	Write Back Edits to Spreadsheet	Връщане на редакциите в таблицата
+	Write Back Edits to Spreadsheet…	Връщане на редакциите в таблицата…
+	Write Back Edits…	Връщане на редакциите…
+	Put the text you edited on the pages back into the credits' table, row by row	Връща текста, редактиран по страниците, в таблицата на надписите, ред по ред
+	Also write the spreadsheet file (one that is not CSV gets a new CSV beside it)	Записване и във файла на таблицата (ако не е CSV, до него се създава нов CSV)
+	Your edits on the pages would change {n} rows of the credits' table. Untick what you do not want.	Редакциите ви по страниците ще променят {n} реда от таблицата на надписите. Махнете отметката от това, което не искате.
+	None of your edits on the pages can be written back to the credits' table.	Никоя от редакциите ви по страниците не може да се върне в таблицата на надписите.
+	These edited layers stay on the pages only, because their text is not one cell of the sheet: {names}	Тези редактирани слоеве остават само на страниците, защото текстът им не е една клетка от таблицата: {names}
+	Writing back…	Връщане…
+	Written back: {n} rows changed.	Върнато: променени редове: {n}.
+	Saved to {file}.	Записано в {file}.
+	Export Video…	Експорт на видео…
+	Make a video of the credits with the editor's export settings; no project is kept	Създава видео от надписите с настройките за експорт на редактора; не се пази проект
+	Preparing the export…	Подготовка на експорта…
+	Gradient Stops	Цветови точки на прелива
+	Gradient stops	Цветови точки на прелива
+	Stop position	Позиция на точката
+	Stop color	Цвят на точката
+	Add stop	Добавяне на точка
+	Remove stop	Премахване на точката
+# CFA4-VFX-001 E9: Bilateral Blur effect (machine translation, not reviewed by a native speaker)
+	Bilateral Blur	Двустранно замъгляване
+# CFA4-VFX-001 E6b: parenting and null object (machine translation, not reviewed by a native speaker)
+	Parent to Top Clip	Родител: горният клип
+	Clear Parent	Премахване на родителя
+	Null Object	Празен обект
+	Set Parent	Задаване на родител
+	New Null Object	Нов празен обект
+	Open in Editor	Отваряне в редактора
+	Place the credits in a new project in the CFA4 editor, with your edits	Поставя надписите в нов проект в редактора на CFA4, с вашите редакции
+	Opening in the editor…	Отваряне в редактора…
+	Edit in CFA4 Credits…	Редактиране в CFA4 Надписи…
+	Opened in CFA4 Credits: {file}	Отворено в CFA4 Надписи: {file}
+	CFA4 Credits could not be started.	CFA4 Надписи не може да се стартира.
+	Zoom to Fit	Побиране в изгледа
+	Lock this curve against dragging	Заключване на кривата срещу влачене
+	Hide this curve	Скриване на тази крива
+	Show the other open curves here	Показване на другите отворени криви тук
+	DVD regions	DVD региони
+	Tick the regions the disc may play in; all ticked plays everywhere	Отбележете регионите, в които дискът може да се възпроизвежда; всички отбелязани означава навсякъде
+	Link offset (µs)	Отместване на връзката (µs)
+	The file could not be read.	Файлът не можа да бъде прочетен.
+	Every frame of every unencrypted picture track file decodes completely, to the size of the picture descriptor and three 12-bit components (playout check, ISDCF-12)	Всеки кадър на всеки некриптиран файл с картина се декодира изцяло, до размера на дескриптора на картината и три 12-битови компонента (проверка на възпроизвеждането, ISDCF-12)
+	Emitter Shape	Форма на емитера
+	Emitter Width	Ширина на емитера
+	Emitter Height	Височина на емитера
+	Point	Точка
+	Turbulence	Турбулентност
+	Turbulence Speed	Скорост на турбулентността
+	Swirl	Завихряне
+	Compatibility Report…	Отчет за съвместимост…
+	Save Compatibility Report	Запазване на отчета за съвместимост
+	The report could not be saved: {error}	Отчетът не можа да бъде запазен: {error}
+	Dedicated	Дискретна
+	Integrated	Интегрирана
+	Display connected	Свързан дисплей
+	Video memory	Видеопамет
+	Compute capability	Изчислителна способност
+	Support level	Ниво на поддръжка
+	T0: detected only	T0: само разпознато
+	T1: a driver starts on this device	T1: драйвер стартира на това устройство
+	Driver version	Версия на драйвера
+	Shader precision	Точност на шейдърите
+	Hardware encoding	Хардуерно кодиране
+	Backends	Изпълнителни модули
+	JSON files (*.json)	JSON файлове (*.json)
+	GPU type	Тип GPU
+	needs an NVIDIA GPU on the proprietary driver	изисква NVIDIA GPU със собственическия драйвер
+	needs another vendor's GPU	изисква GPU от друг производител
+	needs a GPU with a VA-API driver	изисква GPU с VA-API драйвер
+	Original status	Първоначално състояние
+	Today	Днес
+	Validity	Валидност
+	Work without the network	Работа без мрежа
+	New run…	Ново изпълнение…
+	Record judgement	Записване на преценка
+	Folder with the clones	Папка с клонингите
+	Started	Стартирано
+	The audit could not run: {reason}	Одитът не можа да се изпълни: {reason}
+	Expired	Изтекло
+	Judgement	Преценка
+	Evidence file	Файл с доказателство
+	Runs	Изпълнения
+	Earlier audits	Предишни одити
+	Audit	Одит
+	Workflows	Работни процеси
+	Workflow	Работен процес
+	Current step	Текуща стъпка
+	Attempt	Опит
+	Depends on	Зависи от
+	Resources	Ресурси
+	Checkpoint	Контролна точка
+	No workflows in this project.	Няма работни процеси в този проект.
+	Read only: running workflows cannot be changed from here yet.	Само за четене: все още изпълняваните работни процеси не могат да се променят оттук.
+	Blur Background…	Размазване на фона…
+	Replace Background…	Замяна на фона…

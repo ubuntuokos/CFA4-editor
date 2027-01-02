@@ -407,6 +407,13 @@ fn menu_pgci_ut(spec: &TitleSetSpec, m: &MenuIfo<'_>, entry_id: u8) -> Vec<u8> {
 /// VIDEO_TS.IFO of a one-title disc whose title set starts after the menu (if any). Without a
 /// menu the first-play command is `JumpTT 1` and the file is what it always was.
 pub(crate) fn build_vmg(spec: &TitleSetSpec, chapters: usize, vts_ifo: &[u8], menu: Option<&MenuIfo<'_>>) -> Vec<u8> {
+    build_vmg_titles(spec, &[(chapters, vts_ifo)], menu)
+}
+
+/// VIDEO_TS.IFO of a disc with one title per title set: `titles` holds, for title set `k + 1`,
+/// its number of chapters and its `VTS_kk_0.IFO`. `spec` is the first title's (the menus use its
+/// video attributes; all titles share the video standard).
+pub(crate) fn build_vmg_titles(spec: &TitleSetSpec, titles: &[(usize, &[u8])], menu: Option<&MenuIfo<'_>>) -> Vec<u8> {
     // sector 0: MAT and the first-play PGC; 1: TT_SRPT; 2: VMG_VTS_ATRT; then the menu tables
     let mut tail: Vec<Vec<u8>> = Vec::new();
     let pgci_ut = menu.map(|m| menu_pgci_ut(spec, m, 0x82));
@@ -416,6 +423,7 @@ pub(crate) fn build_vmg(spec: &TitleSetSpec, chapters: usize, vts_ifo: &[u8], me
     let n = 3 + tail.iter().map(|t| sectors(t)).sum::<u32>();
     let menu_sectors = menu.map_or(0, |m| m.vob_sectors);
     let vts_sector = 2 * n + menu_sectors;
+    let count = titles.len().clamp(1, 99);
     let mut fp = vec![0u8; 0xEC];
     // first play: the menu if there is one, else the title, as the one pre command
     let mut table = vec![0u8; 8];
@@ -431,10 +439,11 @@ pub(crate) fn build_vmg(spec: &TitleSetSpec, chapters: usize, vts_ifo: &[u8], me
     put32(&mut mat, 0x0C, 2 * n + menu_sectors - 1);
     put32(&mut mat, 0x1C, n - 1);
     put16(&mut mat, 0x20, 0x0010);
+    mat[0x23] = spec.region_mask; // vmg_category bits 16-23: the prohibited regions
     put16(&mut mat, 0x26, 1);
     put16(&mut mat, 0x28, 1);
     mat[0x2A] = 1;
-    put16(&mut mat, 0x3E, 1);
+    put16(&mut mat, 0x3E, count as u16);
     mat[0x40..0x40 + 8].copy_from_slice(b"CFA4    ");
     put32(&mut mat, 0x80, n * SECTOR as u32 - 1);
     put32(&mut mat, 0x84, 0x400);
@@ -453,28 +462,37 @@ pub(crate) fn build_vmg(spec: &TitleSetSpec, chapters: usize, vts_ifo: &[u8], me
         put16(&mut mat, 0x154, 1);
     }
     mat[0x400..0x400 + fp.len()].copy_from_slice(&fp);
-    // TT_SRPT: one title
+    // TT_SRPT: one title per title set; the title sets follow each other on the disc, each as
+    // long as its own IFO says (its MAT's last sector of the title set, 0x0C, plus one)
     let mut tt = vec![0u8; 8];
-    put16(&mut tt, 0, 1);
-    let mut e = [0u8; 12];
-    e[0] = 0x03;
-    e[1] = 1;
-    e[2..4].copy_from_slice(&(chapters as u16).to_be_bytes());
-    e[6] = 1;
-    e[7] = 1;
-    e[8..12].copy_from_slice(&vts_sector.to_be_bytes());
-    tt.extend_from_slice(&e);
+    put16(&mut tt, 0, count as u16);
+    let mut start = vts_sector;
+    for (k, (chapters, vts_ifo)) in titles.iter().take(count).enumerate() {
+        let mut e = [0u8; 12];
+        e[0] = 0x03;
+        e[1] = 1;
+        e[2..4].copy_from_slice(&(*chapters as u16).to_be_bytes());
+        e[6] = k as u8 + 1;
+        e[7] = 1;
+        e[8..12].copy_from_slice(&start.to_be_bytes());
+        tt.extend_from_slice(&e);
+        let last = vts_ifo.get(0x0C..0x10).map_or(0, |b| u32::from_be_bytes([b[0], b[1], b[2], b[3]]));
+        start = start.saturating_add(last).saturating_add(1);
+    }
     let end = (tt.len() - 1) as u32;
     put32(&mut tt, 4, end);
     pad_to_sector(&mut tt);
-    // VMG_VTS_ATRT: a copy of the VTS attributes
-    let mut at = vec![0u8; 8];
-    put16(&mut at, 0, 1);
-    put32(&mut at, 8, 12);
-    let mut vts = vec![0u8; 8];
-    put32(&mut vts, 0, 7 + 0x300);
-    vts.extend_from_slice(&vts_ifo.get(0x100..0x400).map_or_else(|| vts_attributes(spec), <[u8]>::to_vec));
-    at.extend_from_slice(&vts);
+    // VMG_VTS_ATRT: a copy of each title set's attributes
+    let mut at = vec![0u8; 8 + 4 * count];
+    put16(&mut at, 0, count as u16);
+    for (k, (_, vts_ifo)) in titles.iter().take(count).enumerate() {
+        let entry_at = at.len() as u32;
+        put32(&mut at, 8 + 4 * k, entry_at);
+        let mut vts = vec![0u8; 8];
+        put32(&mut vts, 0, 7 + 0x300);
+        vts.extend_from_slice(&vts_ifo.get(0x100..0x400).map_or_else(|| vts_attributes(spec), <[u8]>::to_vec));
+        at.extend_from_slice(&vts);
+    }
     let end = (at.len() - 1) as u32;
     put32(&mut at, 4, end);
     pad_to_sector(&mut at);
@@ -516,10 +534,26 @@ mod tests {
         };
         // three cells; the second one continues the clock, the third one jumps
         let vobus = [vobu(0, 100, 90_000, 135_000), vobu(100, 200, 135_000, 180_000), vobu(200, 300, 900_000, 945_000)];
-        let spec = TitleSetSpec { timing: Timing::Ntsc, widescreen: false, width: 720, audio: Vec::new(), subtitles: Vec::new(), chapters: vec![0] };
+        let spec =
+            TitleSetSpec { timing: Timing::Ntsc, widescreen: false, width: 720, audio: Vec::new(), subtitles: Vec::new(), chapters: vec![0], region_mask: 0 };
         let p = pgc(&spec, &vobus, &[0..1, 1..2, 2..3], 1, None);
         let cp = usize::from(u16::from_be_bytes([p[0xE8], p[0xE9]]));
         let category: Vec<u8> = (0..3).map(|c| p[cp + 24 * c]).collect();
         assert_eq!(category, [0x00, 0x00, 0x02]);
+    }
+    #[test]
+    fn the_region_mask_is_the_second_byte_of_the_vmg_category() {
+        let mut spec =
+            TitleSetSpec { timing: Timing::Ntsc, widescreen: false, width: 720, audio: Vec::new(), subtitles: Vec::new(), chapters: vec![0], region_mask: 0 };
+        let plain = build_vmg(&spec, 1, &[0u8; 2048], None);
+        assert_eq!(&plain[0x22..0x26], &[0, 0, 0, 0], "no region prohibited: the bytes stay what they were");
+        // regions 1 and 3 prohibited: bits 0 and 2
+        spec.region_mask = 0b0000_0101;
+        let masked = build_vmg(&spec, 1, &[0u8; 2048], None);
+        assert_eq!(&masked[0x22..0x26], &[0, 0b0000_0101, 0, 0]);
+        // nothing else of the file changes
+        let mut same = masked.clone();
+        same[0x23] = 0;
+        assert_eq!(same, plain);
     }
 }

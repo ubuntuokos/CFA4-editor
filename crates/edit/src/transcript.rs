@@ -18,7 +18,8 @@
 use std::collections::BTreeMap;
 use std::sync::Arc;
 
-use cfa4_project::{Caption, ClipId, ItemId, Sequence, TrackId, Transcript};
+use cfa4_project::caption_model::MAX_WORD_TIMES;
+use cfa4_project::{Caption, ClipId, CueExt, ItemId, Sequence, TrackId, Transcript, WordTime, new_cue_uuid};
 use cfa4_time::{FrameRate, TICKS_PER_SECOND, Tick, TimeRange};
 
 use crate::EditCtx;
@@ -407,19 +408,34 @@ pub fn caption_blocks(words: &[SeqWord], rules: &CaptionRules, rate: FrameRate) 
     out
 }
 
-/// Caption blocks as captions (ids from `ctx`).
-pub fn blocks_to_captions(blocks: &[CaptionBlock], ctx: &mut EditCtx<'_>) -> Vec<Caption> {
+/// Caption blocks as captions (ids from `ctx`). `words` is the slice the blocks were laid out
+/// from ([`caption_blocks`]): each caption gets a fresh `cue_uuid` and the times of its words,
+/// as offsets from its start, with the recogniser's confidence.
+pub fn blocks_to_captions(blocks: &[CaptionBlock], words: &[SeqWord], ctx: &mut EditCtx<'_>) -> Vec<Caption> {
     blocks
         .iter()
-        .map(|b| Caption {
-            id: ClipId(ctx.alloc()),
-            start: b.start,
-            duration: b.end - b.start,
-            text: b.text.clone(),
-            speaker: b.speaker.clone(),
-            cue_id: None,
-            settings: String::new(),
-            ext: Default::default(),
+        .map(|b| {
+            let mut ext = CueExt { cue_uuid: new_cue_uuid(), ..Default::default() };
+            let mut prev_end = Tick::ZERO;
+            for w in words.get(b.words.clone()).unwrap_or_default().iter().take(MAX_WORD_TIMES) {
+                // offsets inside the block; overlapping or reversed words are cut, never reordered
+                let start = (w.start - b.start).max(prev_end);
+                let end = (w.end - b.start).min(b.end - b.start);
+                if end > start {
+                    ext.word_times.push(WordTime { start, end, confidence: w.confidence.clamp(0.0, 1.0) });
+                    prev_end = end;
+                }
+            }
+            Caption {
+                id: ClipId(ctx.alloc()),
+                start: b.start,
+                duration: b.end - b.start,
+                text: b.text.clone(),
+                speaker: b.speaker.clone(),
+                cue_id: None,
+                settings: String::new(),
+                ext,
+            }
         })
         .collect()
 }

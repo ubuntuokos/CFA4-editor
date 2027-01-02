@@ -263,11 +263,11 @@ fn not_a_dcp_is_left_to_the_other_importers() {
     std::fs::write(&xml, "<CompositionPlaylist/>").unwrap();
     let mut s = demo();
     // no asset map beside it: not a DCP (and not a format CFA4 imports)
-    assert!(crate::dcp_import::import_package(&mut s, &xml.to_string_lossy(), None).is_none());
-    assert!(crate::dcp_import::import_package(&mut s, &dir.to_string_lossy(), None).is_none());
+    assert!(crate::dcp_import::import_package(&mut s, &xml.to_string_lossy(), None, false).is_none());
+    assert!(crate::dcp_import::import_package(&mut s, &dir.to_string_lossy(), None, false).is_none());
     // an asset map without playlists is an error, not a crash
     std::fs::write(dir.join("ASSETMAP.xml"), r#"<AssetMap xmlns="http://www.smpte-ra.org/schemas/429-9/2007/AM"><AssetList/></AssetMap>"#).unwrap();
-    let e = crate::dcp_import::import_package(&mut s, &dir.to_string_lossy(), None).unwrap().unwrap_err().to_string();
+    let e = crate::dcp_import::import_package(&mut s, &dir.to_string_lossy(), None, false).unwrap().unwrap_err().to_string();
     assert!(e.contains("no composition playlist"), "{e}");
     let _ = std::fs::remove_dir_all(&dir);
 }
@@ -306,5 +306,28 @@ fn a_damaged_file_does_not_stop_the_rest_of_the_package() {
     let doc = &r["documents"][0];
     assert!(!doc["warnings"].as_array().unwrap().is_empty(), "the damage is reported: {r}");
     assert_eq!(doc["compositions"].as_array().unwrap().len(), 1, "{r}");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// ISDCF Doc 12: importing the same package again does not bring its track files in a second time,
+/// and says so; `importAgain` brings them in anyway.
+#[test]
+fn importing_the_same_package_twice_adds_no_second_copy_of_its_media() {
+    let dir = scratch("twice");
+    let pkg = export_dcp(&dir);
+    let media = |s: &Session| s.project.items.values().filter(|i| i.as_media().is_some()).count();
+    let mut s = demo();
+    let first = s.execute("file.import", json!({"paths": [pkg.to_string_lossy()]})).unwrap();
+    assert_eq!(first["documents"][0]["reused"], 0, "{first}");
+    let media_first = media(&s);
+    let second = s.execute("file.import", json!({"paths": [pkg.to_string_lossy()]})).unwrap();
+    assert_eq!(media(&s), media_first, "the track files are in the project once: {second}");
+    assert!(second["documents"][0]["reused"].as_u64().unwrap() > 0, "{second}");
+    let warnings = second["documents"][0]["warnings"].to_string();
+    assert!(warnings.contains("already in the project"), "{warnings}");
+    // the second playlist still gets its own sequence
+    assert_eq!(second["documents"][0]["compositions"].as_array().unwrap().len(), 1, "{second}");
+    s.execute("file.import", json!({"paths": [pkg.to_string_lossy()], "importAgain": true})).unwrap();
+    assert!(media(&s) > media_first, "importAgain brings the files in again");
     let _ = std::fs::remove_dir_all(&dir);
 }

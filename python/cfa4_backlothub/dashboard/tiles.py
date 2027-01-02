@@ -14,9 +14,11 @@ from sqlalchemy import Connection, text
 
 from ..db.uow import Actor
 from ..errors import InvalidInput
+from ..planning import tiles as cap_tiles
 from ..production.service import _require_member
 
 CATEGORIES = ("planned", "active", "on_hold", "closed", "cancelled")
+
 OVERVIEW_MAX = 200
 LIST_MAX = 100
 AUDIT_WINDOW = 200_000  # "recent changes" look at the latest this-many audit events only (bounded; the audit table is large)
@@ -299,6 +301,8 @@ TILES: dict[str, Tile] = {
         Tile("tasks.mine", "tile.tasks.mine", "production", (("limit", "int"),), tasks_mine),
         Tile("entities.progress", "tile.entities.progress", "production", (("entity_id", "uuid"),), entities_progress),
         Tile("changes.recent", "tile.changes.recent", "production", (("limit", "int"),), changes_recent),
+        Tile("capacity.overloaded_resources", "tile.capacity.overloaded_resources", "global", (("production_id", "uuid"), ("team_id", "uuid")), cap_tiles.overloaded_resources),
+        Tile("capacity.utilization", "tile.capacity.utilization", "global", (("production_id", "uuid"), ("team_id", "uuid")), cap_tiles.utilization),
     )
 }
 SUMMARY_TILES = tuple(i for i, t in TILES.items() if t.scope == "production")

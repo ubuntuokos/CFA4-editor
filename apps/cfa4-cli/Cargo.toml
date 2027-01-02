@@ -21,17 +21,18 @@ gstreamer = ["cfa4-gstreamer/gstreamer"]
 # files, e.g. PKG_CONFIG_PATH=/opt/cfa4/ffmpeg-VERSION/lib/pkgconfig from
 # scripts/dev/build-ffmpeg.sh). Without it the app behaves exactly as before.
 ffmpeg = ["cfa4-ffmpeg/ffmpeg"]
-# Speech-to-text (Text panel ▸ Transcribe) with Whisper on the CPU, and model downloads.
-whisper = ["cfa4-engine/whisper", "cfa4-engine/speech-download"]
+# Speech-model downloads (Whisper, Silero VAD) by the confined cfa4-fetch process. The models run
+# in the AI worker of CFA4-AI_modules (AI-MOVE phase 4), not in this process.
+speech-download = ["cfa4-engine/speech-download"]
 # Face detection (YuNet on the CPU via tract) for Auto Reframe's Face subject and the Quick Clip
 # split screen, and the model's download (CFA4-CFA3-CREATIVE-001 0.4 §3).
 face = ["cfa4-engine/yunet", "cfa4-engine/speech-download"]
 # Natural Text to Speech voices (Kokoro-82M on the CPU). The Qt GUI's `cfa4-cli serve` engine
 # needs this feature; the model is never bundled (R4.7).
 neural-voices = ["cfa4-engine/neural-voices"]
-# Silero VAD speech detection (tract, CPU). The Qt serve engine needs this feature; the model
-# is downloaded by the user after licence acceptance.
-silero = ["cfa4-engine/silero"]
+# `assurance.*` and `cfa4-cli assurance` (CFA4-AUDIT-PROJECT-001): a developer tool, not in the
+# user packages (plan D-1).
+assurance = ["cfa4-store/assurance", "dep:cfa4-assurance", "cfa4-assurance/github", "dep:cfa4-secret-broker", "dep:uuid"]
 
 [dependencies]
 sha2 = { workspace = true }
@@ -39,10 +40,15 @@ blake3 = { workspace = true }
 cfa4-route = { workspace = true }
 cfa4-engine = { workspace = true }
 cfa4-store = { workspace = true }
+cfa4-assurance = { workspace = true, optional = true }
+cfa4-secret-broker = { workspace = true, optional = true }
+uuid = { version = "1", default-features = false, features = ["std", "v7"], optional = true }
 cfa4-mi = { workspace = true }
 cfa4-export = { workspace = true }
 cfa4-project = { workspace = true }
+cfa4-st2110 = { workspace = true }
 cfa4-render = { workspace = true }
+cfa4-render-slices = { path = "../../crates/render-slices" }
 cfa4-scopes = { workspace = true }
 cfa4-audio-dsp = { workspace = true }
 cfa4-time = { workspace = true }
@@ -56,6 +62,7 @@ cfa4-codecs = { workspace = true }
 cfa4-format = { workspace = true }
 cfa4-qc = { workspace = true }
 cfa4-platform = { workspace = true }
+cfa4-tasks = { workspace = true }
 cfa4-gstreamer = { workspace = true }
 cfa4-obs = { workspace = true }
 cfa4-ffmpeg = { workspace = true }
@@ -71,6 +78,7 @@ cfa4-automation = { workspace = true }
 cfa4-tcsync = { workspace = true }
 cfa4-tcsync-io = { workspace = true }
 cfa4-surface = { workspace = true }
+cfa4-midi = { workspace = true }
 cfa4-surface-catalog = { workspace = true }
 cfa4-surface-model = { workspace = true }
 cfa4-surface-adapters = { workspace = true, features = ["mirabox"] }
@@ -84,6 +92,8 @@ wgpu = { version = "30", default-features = false, features = ["wgsl", "vulkan",
 
 [dev-dependencies]
 tempfile = "3.27"
+cfa4-tasks = { workspace = true }
+cfa4-time = { workspace = true }
 cfa4-testkit = { workspace = true }
 cfa4-metrics = { workspace = true }
 cfa4-tts = { workspace = true }

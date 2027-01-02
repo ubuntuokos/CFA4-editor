@@ -125,3 +125,27 @@ def test_a_note_on_the_picture_is_picked_on_the_monitor_and_drawn() -> None:
     panel.close()
     app.processEvents()
     assert overlay.shown_spots() == []
+
+
+def test_arming_takes_the_keyboard_so_that_escape_cancels() -> None:
+    """The *Note on Picture* button has the focus when it arms: Esc must still reach the monitor."""
+    from PySide6.QtWidgets import QApplication, QPushButton, QVBoxLayout, QWidget
+
+    from cfa4_qt.panels.program_overlay import ProgramOverlay
+
+    app = QApplication.instance() or QApplication([])
+    window = QWidget()
+    layout = QVBoxLayout(window)
+    button, view = QPushButton(window), QWidget(window)
+    layout.addWidget(button)
+    layout.addWidget(view)
+    window.show()
+    window.activateWindow()
+    button.setFocus()
+    app.processEvents()
+    assert button.hasFocus()
+    overlay = ProgramOverlay(view, None, lambda _c, _p: None)
+    overlay.arm_spot(True)
+    assert view.hasFocus()
+    overlay.arm_spot(False)
+    window.close()

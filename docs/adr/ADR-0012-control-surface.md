@@ -81,7 +81,7 @@ A meglévő keretek:
 - A Qt-oldalon egy új `surfaceAction`-kezelő a meglévő `commands.py` útvonalat hívja; új Preferences-lap,
   profilszerkesztő és MIDI Monitor panel készül (F1/F2).
 - Új dokumentumsorok: `architecture.md` (L5 `surface`), `control-protocol.md`/`qt-gui.md` (`surface.*`),
-  `hardware-parity.md` (ShuttlePRO, MIDI), jog-shuttle sor a `CFA4-KDENLIVE-PLAN-001-FINAL-1.0.md`-ben (a Kdenlive-terv
+  `hardware-parity.md` (ShuttlePRO, MIDI), jog-shuttle sor a [`CFA4-KDENLIVE-PLAN-001`](https://github.com/ubuntuokos/CFA4-Plans/blob/main/archive/source-documents/CFA4-editor/docs/plans/CFA4-KDENLIVE-PLAN-001-FINAL-1.0.md)-ben (a Kdenlive-terv
   projektjének döntése, `coordination.md` §2.8), `qt-parity.md`
   (Control Surface GUI), `licensing.md`, `NOTICE`, szükség esetén `deny.toml`.
 - A `cfa4-surface` és a `cfa4-tcsync-io` két külön szekvenszer-kliens ugyanabban a folyamatban; ugyanarra a hardverportra
