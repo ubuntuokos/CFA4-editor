@@ -61,6 +61,19 @@ NAMES = {
     "Intel",
     "NVIDIA",
     "MB",
+    # digital cinema standard names (CineCert, plan CFA4-CINECERT-001 ch.18)
+    "DCP",
+    "CPL",
+    "PKL",
+    "KDM",
+    "IMF",
+    "MXF",
+    "ASSETMAP",
+    "VOLINDEX",
+    "DCNC",
+    "ISDCF",
+    "SMPTE",
+    "VTFP",
 }
 # US spelling -> British spelling (a key containing the left word needs an en-gb entry)
 BRITISH = {

@@ -7755,4 +7755,6 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} dihapus dari
 	Checkpoint	Titik periksa
 	No workflows in this project.	Tidak ada alur kerja dalam proyek ini.
 	Read only: running workflows cannot be changed from here yet.	Hanya baca: alur kerja yang berjalan belum dapat diubah dari sini.
+	Blur Background…	Buramkan latar belakang…
+	Replace Background…	Ganti latar belakang…
 	A skill is untrusted text and code. CFA4 never runs it. This decision is yours alone and is written to the audit log.	Skill adalah teks dan kode yang tidak tepercaya. CFA4 tidak pernah menjalankannya. Keputusan ini sepenuhnya milikmu dan dicatat di log audit.

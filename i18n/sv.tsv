@@ -7749,4 +7749,6 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} borttagen fr
 	Checkpoint	Kontrollpunkt
 	No workflows in this project.	Inga arbetsflöden i det här projektet.
 	Read only: running workflows cannot be changed from here yet.	Skrivskyddat: pågående arbetsflöden kan ännu inte ändras härifrån.
+	Blur Background…	Gör bakgrunden oskarp…
+	Replace Background…	Byt bakgrund…
 	A skill is untrusted text and code. CFA4 never runs it. This decision is yours alone and is written to the audit log.	En skill är opålitlig text och kod. CFA4 kör den aldrig. Det här beslutet är helt ditt och skrivs till granskningsloggen.

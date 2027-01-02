@@ -7750,4 +7750,6 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} odstranjen i
 	Checkpoint	Kontrolna točka
 	No workflows in this project.	V tem projektu ni delovnih tokov.
 	Read only: running workflows cannot be changed from here yet.	Samo za branje: delujočih delovnih tokov od tu še ni mogoče spreminjati.
+	Blur Background…	Zamegli ozadje…
+	Replace Background…	Zamenjaj ozadje…
 	A skill is untrusted text and code. CFA4 never runs it. This decision is yours alone and is written to the audit log.	Skill je nezaupanja vredno besedilo in koda. CFA4 je nikoli ne izvede. Ta odločitev je samo tvoja in se zapiše v revizijsko dnevniško datoteko.
