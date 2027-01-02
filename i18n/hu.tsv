@@ -8229,3 +8229,23 @@ skills.install	Removed the skill {name} from {target}.	A(z) {name} skill eltávo
 	The sound is louder than full scale: lower the gain.	A hang a teljes kivezérlésnél hangosabb: csökkentse az erősítést.
 	Sync offset (ms)	Szinkroneltolás (ms)
 	This scene has no audio input or output source.	Ebben a jelenetben nincs hangbemeneti vagy hangkimeneti forrás.
+	Storyboard…	Storyboard…
+	Storyboard	Storyboard
+	Lens	Objektív
+	Movement	Kameramozgás
+	Picture	Kép
+	Add shot	Snitt hozzáadása
+	Add frame	Képkocka hozzáadása
+	Extreme close-up	Szuperközeli
+	Close-up	Közelkép
+	Medium close-up	Félközeli
+	Medium shot	Szekond
+	Medium long shot	Amerikai plán
+	Long shot	Totál
+	Extreme long shot	Nagytotál
+	Static	Álló kamera
+	Dolly in	Ráközelítő fahrt
+	Dolly out	Távolodó fahrt
+	Truck	Oldalfahrt
+	Crane	Daru
+	Handheld	Kézikamera
