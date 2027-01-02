@@ -7853,3 +7853,18 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} eemaldati as
 	A player set to a lower level does not play the DVD titles	Madalamale tasemele seatud mängija ei esita DVD pealkirju
 	Parental country	Lapseluku riik
 	Two-letter country code of the parental table (for example US); empty: none	Tabeli kaheleheline riigikood (näiteks US); tühi: puudub
+	Cache	Vahemälu
+	Compile time	Kompileerimisaeg
+	Estimate	Hinnang
+	Fallback	Varulahendus
+	Load time	Laadimisaeg
+	No validation evidence for this device.	Selle seadme kohta puuduvad valideerimistõendid.
+	Not registered	Registreerimata
+	Precision	Täpsus
+	Run time	Käitusaeg
+	Runtimes	Käituskeskkonnad
+	Statistics	Statistika
+	This application installs no driver or library. Install them with your system's own tools.	See rakendus ei paigalda ühtegi draiverit ega teeki. Paigaldage need oma süsteemi tööriistadega.
+	Unverified	Kontrollimata
+	Utilization	Koormus
+	Display GPU	Kuvari GPU

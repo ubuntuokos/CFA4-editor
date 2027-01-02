@@ -7870,3 +7870,18 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} aus {target}
 	A player set to a lower level does not play the DVD titles	Ein auf eine niedrigere Stufe eingestellter Player spielt die DVD-Titel nicht ab
 	Parental country	Land der Jugendschutztabelle
 	Two-letter country code of the parental table (for example US); empty: none	Zweibuchstabiger Ländercode der Tabelle (zum Beispiel US); leer: keiner
+	Cache	Zwischenspeicher
+	Compile time	Kompilierzeit
+	Estimate	Schätzung
+	Fallback	Ausweichlösung
+	Load time	Ladezeit
+	No validation evidence for this device.	Für dieses Gerät liegt kein Validierungsnachweis vor.
+	Not registered	Nicht registriert
+	Precision	Genauigkeit
+	Run time	Laufzeit
+	Runtimes	Laufzeitumgebungen
+	Statistics	Statistik
+	This application installs no driver or library. Install them with your system's own tools.	Diese Anwendung installiert weder Treiber noch Bibliotheken. Installieren Sie diese mit den Werkzeugen Ihres Systems.
+	Unverified	Nicht verifiziert
+	Utilization	Auslastung
+	Display GPU	Anzeige-GPU

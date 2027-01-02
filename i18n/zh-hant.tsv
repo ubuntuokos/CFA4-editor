@@ -7850,3 +7850,18 @@ skills.install	Removed the skill {name} from {target}.	已從 {target} 移除技
 	A player set to a lower level does not play the DVD titles	設定為較低級別的播放器不會播放DVD標題
 	Parental country	家長控制國家
 	Two-letter country code of the parental table (for example US); empty: none	表的兩位國家代碼（例如 US）；留空：無
+	Cache	快取
+	Compile time	編譯時間
+	Estimate	估計值
+	Fallback	後備方案
+	Load time	載入時間
+	No validation evidence for this device.	此裝置沒有驗證證據。
+	Not registered	未註冊
+	Precision	精確度
+	Run time	執行時間
+	Runtimes	執行環境
+	Statistics	統計
+	This application installs no driver or library. Install them with your system's own tools.	本應用程式不會安裝任何驅動程式或函式庫。請使用系統內建工具安裝。
+	Unverified	未驗證
+	Utilization	使用率
+	Display GPU	顯示用 GPU

@@ -7851,3 +7851,18 @@ skills.install	Removed the skill {name} from {target}.	Đã gỡ skill {name} kh
 	A player set to a lower level does not play the DVD titles	Đầu phát đặt ở mức thấp hơn sẽ không phát các tiêu đề DVD
 	Parental country	Quốc gia kiểm soát của phụ huynh
 	Two-letter country code of the parental table (for example US); empty: none	Mã quốc gia hai chữ cái của bảng (ví dụ US); để trống: không có
+	Cache	Bộ nhớ đệm
+	Compile time	Thời gian biên dịch
+	Estimate	Ước tính
+	Fallback	Phương án dự phòng
+	Load time	Thời gian nạp
+	No validation evidence for this device.	Không có bằng chứng xác thực cho thiết bị này.
+	Not registered	Chưa đăng ký
+	Precision	Độ chính xác
+	Run time	Thời gian chạy
+	Runtimes	Môi trường chạy
+	Statistics	Thống kê
+	This application installs no driver or library. Install them with your system's own tools.	Ứng dụng này không cài đặt trình điều khiển hay thư viện nào. Hãy cài đặt bằng công cụ của hệ thống.
+	Unverified	Chưa xác minh
+	Utilization	Mức sử dụng
+	Display GPU	GPU hiển thị

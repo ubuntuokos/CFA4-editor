@@ -7852,3 +7852,18 @@ skills.install	Removed the skill {name} from {target}.	{name} skill {target} kon
 	A player set to a lower level does not play the DVD titles	Daha düşük düzeye ayarlı bir oynatıcı DVD başlıklarını oynatmaz
 	Parental country	Ebeveyn denetimi ülkesi
 	Two-letter country code of the parental table (for example US); empty: none	Tablonun iki harfli ülke kodu (örneğin US); boş: yok
+	Cache	Önbellek
+	Compile time	Derleme süresi
+	Estimate	Tahmin
+	Fallback	Yedek yol
+	Load time	Yükleme süresi
+	No validation evidence for this device.	Bu aygıt için doğrulama kanıtı yok.
+	Not registered	Kayıtlı değil
+	Precision	Hassasiyet
+	Run time	Çalışma süresi
+	Runtimes	Çalışma ortamları
+	Statistics	İstatistikler
+	This application installs no driver or library. Install them with your system's own tools.	Bu uygulama hiçbir sürücü veya kitaplık kurmaz. Bunları sisteminizin kendi araçlarıyla kurun.
+	Unverified	Doğrulanmadı
+	Utilization	Kullanım
+	Display GPU	Ekran GPU'su

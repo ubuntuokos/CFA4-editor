@@ -7851,3 +7851,18 @@ skills.install	Removed the skill {name} from {target}.	Скилл {name} укл�
 	A player set to a lower level does not play the DVD titles	Плејер подешен на нижи ниво не репродукује наслове DVD-а
 	Parental country	Земља родитељске контроле
 	Two-letter country code of the parental table (for example US); empty: none	Двословни код земље за табелу (нпр. US); празно: нема
+	Cache	Кеш
+	Compile time	Време превођења
+	Estimate	Процена
+	Fallback	Резервно решење
+	Load time	Време учитавања
+	No validation evidence for this device.	Нема доказа о провери за овај уређај.
+	Not registered	Није регистровано
+	Precision	Прецизност
+	Run time	Време извршавања
+	Runtimes	Извршна окружења
+	Statistics	Статистика
+	This application installs no driver or library. Install them with your system's own tools.	Ова апликација не инсталира драјвере ни библиотеке. Инсталирајте их алаткама свог система.
+	Unverified	Непроверено
+	Utilization	Искоришћеност
+	Display GPU	GPU екрана

@@ -7853,3 +7853,18 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} borttagen fr
 	A player set to a lower level does not play the DVD titles	En spelare inställd på lägre nivå spelar inte upp dvd-titlarna
 	Parental country	Land för föräldrakontroll
 	Two-letter country code of the parental table (for example US); empty: none	Landskod med två bokstäver för tabellen (till exempel US); tom: ingen
+	Cache	Cacheminne
+	Compile time	Kompileringstid
+	Estimate	Uppskattning
+	Fallback	Reservlösning
+	Load time	Inläsningstid
+	No validation evidence for this device.	Det finns inget valideringsunderlag för den här enheten.
+	Not registered	Inte registrerad
+	Precision	Precision (noggrannhet)
+	Run time	Körtid
+	Runtimes	Körmiljöer
+	Statistics	Statistik
+	This application installs no driver or library. Install them with your system's own tools.	Det här programmet installerar ingen drivrutin eller något bibliotek. Installera dem med systemets egna verktyg.
+	Unverified	Overifierad
+	Utilization	Belastning
+	Display GPU	Skärm-GPU

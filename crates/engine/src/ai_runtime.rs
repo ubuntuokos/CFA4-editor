@@ -397,6 +397,12 @@ sys.stdin.read()
         assert_eq!(s.execute("aiRuntime.jobStart", json!({"modelId": "m", "shape": [1], "data": [1.0]})).unwrap()["path"], "/v1/jobs/start");
         assert_eq!(s.execute("aiRuntime.jobStatus", json!({})).unwrap()["path"], "/v1/jobs/status");
         assert_eq!(s.execute("aiRuntime.jobCancel", json!({"jobId": "j"})).unwrap()["path"], "/v1/jobs/cancel");
+        // the view commands (MR-13) reach their routes
+        assert_eq!(s.execute("aiRuntime.overview", json!({})).unwrap()["path"], "/v1/overview");
+        assert_eq!(s.execute("aiRuntime.cacheDelete", json!({"key": "k"})).unwrap()["path"], "/v1/cache/delete");
+        assert_eq!(s.execute("aiRuntime.cacheLimit", json!({"limitBytes": 5})).unwrap()["path"], "/v1/cache/limit");
+        assert!(s.execute("aiRuntime.cacheDelete", json!({})).unwrap_err().to_string().contains("key"));
+        assert!(s.execute("aiRuntime.cacheLimit", json!({"limitBytes": -1})).unwrap_err().to_string().contains("limitBytes"));
         // the service's error kind becomes the stable code the GUI translates (AC-16)
         let e = register(&mut s, &json!({"manifest": {}})).unwrap_err().to_string();
         assert!(e.starts_with("AI_RUNTIME_INVALID_REQUEST: ") && e.contains("no such model"), "{e}");

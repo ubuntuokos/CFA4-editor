@@ -7853,3 +7853,18 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} poistettu ko
 	A player set to a lower level does not play the DVD titles	Alemmalle tasolle asetettu soitin ei toista DVD:n nimikkeitä
 	Parental country	Lapsilukon maa
 	Two-letter country code of the parental table (for example US); empty: none	Taulukon kaksikirjaiminen maakoodi (esim. US); tyhjä: ei mitään
+	Cache	Välimuisti
+	Compile time	Käännösaika
+	Estimate	Arvio
+	Fallback	Varamenettely
+	Load time	Latausaika
+	No validation evidence for this device.	Tälle laitteelle ei ole validointinäyttöä.
+	Not registered	Ei rekisteröity
+	Precision	Tarkkuus
+	Run time	Suoritusaika
+	Runtimes	Suoritusympäristöt
+	Statistics	Tilastot
+	This application installs no driver or library. Install them with your system's own tools.	Tämä sovellus ei asenna ajureita eikä kirjastoja. Asenna ne järjestelmäsi omilla työkaluilla.
+	Unverified	Ei varmennettu
+	Utilization	Käyttöaste
+	Display GPU	Näyttö-GPU

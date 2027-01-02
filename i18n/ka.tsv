@@ -7854,3 +7854,18 @@ skills.install	Removed the skill {name} from {target}.	სქილი {name} �
 	A player set to a lower level does not play the DVD titles	დაბალ დონეზე დაყენებული პლეერი DVD-ს სათაურებს არ უკრავს
 	Parental country	მშობლის კონტროლის ქვეყანა
 	Two-letter country code of the parental table (for example US); empty: none	ცხრილის ორასოიანი ქვეყნის კოდი (მაგალითად US); ცარიელი: არცერთი
+	Cache	ქეში
+	Compile time	კომპილაციის დრო
+	Estimate	შეფასება
+	Fallback	სარეზერვო ვარიანტი
+	Load time	ჩატვირთვის დრო
+	No validation evidence for this device.	ამ მოწყობილობისთვის ვალიდაციის მტკიცებულება არ არსებობს.
+	Not registered	რეგისტრირებული არ არის
+	Precision	სიზუსტე
+	Run time	შესრულების დრო
+	Runtimes	შესრულების გარემოები
+	Statistics	სტატისტიკა
+	This application installs no driver or library. Install them with your system's own tools.	ეს აპლიკაცია არ აყენებს არცერთ დრაივერს ან ბიბლიოთეკას. დააყენეთ ისინი თქვენი სისტემის ხელსაწყოებით.
+	Unverified	დაუდასტურებელი
+	Utilization	დატვირთვა
+	Display GPU	ეკრანის GPU

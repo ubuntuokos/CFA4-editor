@@ -2,3 +2,19 @@
 No job has run yet.
 This version of the AI service does not support jobs.
 Validated
+# MR-13: the six views of the Inference Runtime page
+Cache
+Compile time
+Estimate
+Fallback
+Load time
+No validation evidence for this device.
+Not registered
+Precision
+Run time
+Runtimes
+Statistics
+This application installs no driver or library. Install them with your system's own tools.
+Unverified
+Utilization
+Display GPU

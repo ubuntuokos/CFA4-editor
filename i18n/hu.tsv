@@ -8281,3 +8281,16 @@ skills.install	Removed the skill {name} from {target}.	A(z) {name} skill eltávo
 	A player set to a lower level does not play the DVD titles	Az alacsonyabb szintre állított lejátszó nem játssza le a DVD címeit
 	Parental country	Szülői tábla országa
 	Two-letter country code of the parental table (for example US); empty: none	A szülői tábla kétbetűs országkódja (például US); üres: nincs
+	Cache	Gyorsítótár
+	Compile time	Fordítási idő
+	Fallback	Visszalépés
+	Load time	Betöltési idő
+	No validation evidence for this device.	Ehhez az eszközhöz nincs validálási bizonyíték.
+	Not registered	Nincs bejegyezve
+	Precision	Precízió
+	Run time	Futási idő
+	Runtimes	Futtatók
+	Statistics	Statisztika
+	This application installs no driver or library. Install them with your system's own tools.	Ez az alkalmazás nem telepít illesztőprogramot vagy könyvtárat. Telepítse őket a rendszer saját eszközeivel.
+	Unverified	Nem igazolt
+	Display GPU	Kijelző-GPU

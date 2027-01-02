@@ -7845,3 +7845,18 @@ skills.install	Removed the skill {name} from {target}.	스킬 {name}을(를) {ta
 	A player set to a lower level does not play the DVD titles	낮은 등급으로 설정된 플레이어는 DVD 타이틀을 재생하지 않습니다
 	Parental country	시청 등급 국가
 	Two-letter country code of the parental table (for example US); empty: none	표의 두 글자 국가 코드(예: US). 비우면 없음
+	Cache	캐시
+	Compile time	컴파일 시간
+	Estimate	추정치
+	Fallback	대체 경로
+	Load time	로드 시간
+	No validation evidence for this device.	이 장치에 대한 검증 증거가 없습니다.
+	Not registered	등록되지 않음
+	Precision	정밀도
+	Run time	실행 시간
+	Runtimes	런타임
+	Statistics	통계
+	This application installs no driver or library. Install them with your system's own tools.	이 애플리케이션은 드라이버나 라이브러리를 설치하지 않습니다. 시스템의 자체 도구로 설치하세요.
+	Unverified	미검증
+	Utilization	사용률
+	Display GPU	디스플레이 GPU

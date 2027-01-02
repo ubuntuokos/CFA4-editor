@@ -7851,3 +7851,18 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} verwijderd u
 	A player set to a lower level does not play the DVD titles	Een speler die op een lager niveau staat, speelt de dvd-titels niet af
 	Parental country	Land van het kinderslot
 	Two-letter country code of the parental table (for example US); empty: none	Tweeletterige landcode van de tabel (bijvoorbeeld US); leeg: geen
+	Cache	Cachegeheugen
+	Compile time	Compilatietijd
+	Estimate	Schatting
+	Fallback	Terugvaloptie
+	Load time	Laadtijd
+	No validation evidence for this device.	Er is geen validatiebewijs voor dit apparaat.
+	Not registered	Niet geregistreerd
+	Precision	Precisie
+	Run time	Uitvoeringstijd
+	Runtimes	Runtimeomgevingen
+	Statistics	Statistieken
+	This application installs no driver or library. Install them with your system's own tools.	Deze toepassing installeert geen stuurprogramma of bibliotheek. Installeer ze met de eigen hulpmiddelen van uw systeem.
+	Unverified	Niet geverifieerd
+	Utilization	Gebruik
+	Display GPU	Beeldscherm-GPU
