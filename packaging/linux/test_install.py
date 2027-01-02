@@ -430,7 +430,7 @@ class InstallTests(unittest.TestCase):
                 self.assertTrue(any(n.endswith("/" + path) for n in names), path)
             # the mpv playback shaders and their README (CFA4-SHADERS-001 Z1)
             shaders = sorted(q.name for q in (HERE.parent / "mpv-shaders").glob("*.glsl"))
-            self.assertEqual(len(shaders), 5, shaders)
+            self.assertEqual(len(shaders), 6, shaders)
             for shader in [*shaders, "README.md"]:
                 path = "share/cfa4/mpv-shaders/" + shader
                 self.assertTrue(any(n.endswith("/" + path) for n in names), path)
