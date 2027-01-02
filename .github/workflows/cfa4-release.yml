@@ -1,7 +1,7 @@
 name: CFA4 release (draft in CinemaFundArchitecture4)
 
 # Plan CFA4-TERJESZTES-001 11, D8-D10: the editor builds, the release repository receives.
-# The build is cfa4-four-formats-hosted.yml (no build logic here, no secret there). Only the
+# The build is cfa4-packages-hosted.yml (no build logic here, no secret there). Only the
 # publish job sees CFA4_RELEASE_TOKEN (environment `release`, fine-grained, Contents of
 # CinemaFundArchitecture4 only); without it every publishing step is skipped (a dry run).
 # It creates a draft only; publishing it is the owner's manual step.
@@ -44,7 +44,7 @@ jobs:
   build:
     needs: check
     # "./" is what actionlint 1.7.12 knows
-    uses: ./.github/workflows/cfa4-four-formats-hosted.yml # zizmor: ignore[self-repository]
+    uses: ./.github/workflows/cfa4-packages-hosted.yml # zizmor: ignore[self-repository]
     with:
       version: ${{ inputs.version }}
       upload-packages: true
