@@ -31,6 +31,8 @@ description: |-
   DCP mastering (Interop, 3D, subtitles, encrypted DCPs and KDMs) runs CFA4's own build of the
   DCP-o-matic 2.18.51 command-line tools (GPL-2.0-or-later), carried in /usr/lib/cfa4/dcpomatic
   and started only by CFA4.
+  Machine translation runs in a separate worker process (cfa4-hte-worker with CFA4's own CTranslate2
+  build without Intel MKL, /opt/cfa4/ctranslate2); translation models are downloaded by the user, never shipped.
 
 # The binaries link glibc, libgcc_s and, since ADR 0002 step 6 (owner decision 2026-10-25), the
 # system GStreamer libraries (LGPL-2.1-or-later, from Ubuntu's archive, never bundled). Windowing
@@ -126,6 +128,14 @@ contents:
   # Its licences and BUILDINFO are in share/doc there; its system libraries are in Depends.
   - src: ${DCPOM_DEB}/usr/lib/cfa4/dcpomatic/
     dst: /usr/lib/cfa4/dcpomatic/
+    type: tree
+  # the translation worker and CFA4's MKL-free CTranslate2 (CFA4-HUNGARIAN-TRANSLATION-ENGINE-001 N-2, base package;
+  # packaging/linux/stage-hte-worker.sh). Its licences and BUILDINFO are in /usr/share/doc/cfa4/ctranslate2; models are not shipped (R4.7).
+  - src: ${HTE_DEB}/opt/cfa4/ctranslate2/
+    dst: /opt/cfa4/ctranslate2/
+    type: tree
+  - src: ${HTE_DEB}/usr/share/doc/cfa4/ctranslate2/
+    dst: /usr/share/doc/cfa4/ctranslate2/
     type: tree
   - src: ${STAGE}/usr/share/
     dst: /usr/share/

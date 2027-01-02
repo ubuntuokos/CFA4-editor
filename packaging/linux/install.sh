@@ -101,6 +101,13 @@ if [ -n "$ffmpeg_dir" ]; then
     fi
   done
 fi
+# The translation worker with CFA4's MKL-free CTranslate2 (HTE-001 N-2): lib/cfa4/ctranslate2/{bin,lib}; the worker finds
+# the library through its $ORIGIN/../lib run-time path. Replaced as a whole so no library of an older build stays behind.
+if [ -x "$source_dir/lib/cfa4/ctranslate2/bin/cfa4-hte-worker" ]; then
+  rm -rf -- "${prefix:?}/lib/cfa4/ctranslate2"
+  mkdir -p -- "$prefix/lib/cfa4"
+  cp -R -- "$source_dir/lib/cfa4/ctranslate2" "$prefix/lib/cfa4/ctranslate2"
+fi
 # The live studio (CFA4-LIVE-STUDIO-001 XII.4), when this tarball carries it: CFA4's libobs build and the
 # studio host, found by the engine next to cfa4-cli (../lib/cfa4/libobs-VERSION, $ORIGIN RUNPATH). Replaced as
 # a whole like the FFmpeg; the Ubuntu libraries it loads are listed in share/doc/cfa4-live-studio/DEPENDS.txt.
