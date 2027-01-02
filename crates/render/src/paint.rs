@@ -15,6 +15,10 @@ use cfa4_project::paint::{
 };
 use rayon::prelude::*;
 
+pub mod patch;
+
+use cfa4_project::ItemId;
+
 use crate::Image;
 use crate::effects::FxCtx;
 
@@ -35,10 +39,19 @@ pub fn apply(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
     }
     // the effect's input, kept once something has been painted over it
     let mut input: Option<Image> = None;
-    let mut frames: Vec<(CloneTime, Option<Image>)> = Vec::new();
+    let mut frames: Vec<((CloneTime, Option<ItemId>), Option<Image>)> = Vec::new();
     let mut work = WORK_LIMIT;
     for s in data.strokes.iter().take(MAX_STROKES) {
         if !s.enabled || s.range.is_some_and(|r| !r.contains(cx.t)) {
+            continue;
+        }
+        if s.tool == PaintTool::Patch {
+            if let Some(p) = s.patch.as_deref() {
+                let keep = input.is_none().then(|| img.clone());
+                if patch::apply(img, p, s.brush.opacity, cx, &mut work) && keep.is_some() {
+                    input = keep;
+                }
+            }
             continue;
         }
         let path = path(s, scale);
@@ -59,17 +72,18 @@ pub fn apply(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
                         input = Some(img.clone());
                     }
                     let map = CloneMap::new(&c, scale);
-                    if c.time == CloneTime::Same {
+                    if c.time == CloneTime::Same && c.media.is_none() {
                         let patch = {
                             let from = if c.include_strokes { before.as_ref().unwrap_or(img) } else { input.as_ref().unwrap_or(img) };
                             sample(from, &cov, &map, copy)
                         };
                         paste(img, &cov, &patch);
                     } else {
-                        let i = match frames.iter().position(|(t, _)| *t == c.time) {
+                        let key = (c.time, c.media);
+                        let i = match frames.iter().position(|(k, _)| *k == key) {
                             Some(i) => i,
                             None if frames.len() < MAX_FRAMES => {
-                                frames.push((c.time, other_frame(c.time, e, cx, img.w, img.h)));
+                                frames.push((key, other_frame(c.time, c.media, e, cx, img.w, img.h)));
                                 frames.len() - 1
                             }
                             None => continue,
@@ -79,7 +93,7 @@ pub fn apply(img: &mut Image, e: &EffectInstance, cx: &FxCtx<'_>) {
                         paste(img, &cov, &patch);
                     }
                 }
-                (PaintTool::Clone, None) => {}
+                (PaintTool::Clone, None) | (PaintTool::Patch, _) => {}
             }
         }
     }
@@ -164,8 +178,12 @@ fn path(s: &PaintStroke, scale: f32) -> Vec<(f32, f32, f32)> {
 }
 
 /// The frame a time-offset clone reads, at the working size; `None` outside a clip render.
-fn other_frame(time: CloneTime, e: &EffectInstance, cx: &FxCtx<'_>, w: usize, h: usize) -> Option<Image> {
+fn other_frame(time: CloneTime, media: Option<ItemId>, e: &EffectInstance, cx: &FxCtx<'_>, w: usize, h: usize) -> Option<Image> {
     let env = cx.env?;
+    if let Some(m) = media {
+        let img = env.media_frame(m, time, e)?;
+        return (img.w == w && img.h == h).then_some(img);
+    }
     let img = match time {
         CloneTime::Same => return None,
         CloneTime::Offset(n) => {
@@ -429,3 +447,7 @@ fn blend(img: &mut Image, cov: &Coverage, src: impl Fn(usize, usize) -> Option<[
 #[cfg(test)]
 #[path = "paint_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "paint_patch_tests.rs"]
+mod patch_tests;

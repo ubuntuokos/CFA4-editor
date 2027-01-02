@@ -7748,3 +7748,8 @@ skills.install	Removed the skill {name} from {target}.	已從 {target} 移除技
 	Read only: running workflows cannot be changed from here yet.	唯讀：目前尚無法在此變更執行中的工作流程。
 	Blur Background…	模糊背景…
 	Replace Background…	替換背景…
+	AI patch	AI 修補
+	This clip	此剪輯
+	Brush source	筆刷來源
+	{stroke} (missing)	{stroke}（遺失）
+	Add AI Patch	新增 AI 修補

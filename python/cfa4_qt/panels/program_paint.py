@@ -68,6 +68,7 @@ class BrushSettings:
     copies: int = 6  # radial symmetry
     center_x: float = 50.0  # symmetry centre, percent of the picture
     center_y: float = 50.0
+    source_media: int = 0  # the AI brush: a project item to paint from (0: the clip itself)
 
 
 def clone_map(anchor: QPointF, source: QPointF, scale: float, rotation: float, mirror: bool) -> QTransform:
@@ -117,7 +118,12 @@ def stroke_params(brush: BrushSettings, clip: int, effect: int, points: list[lis
         out.update(symmetry=brush.symmetry, center=[center.x(), center.y()])
         if brush.symmetry == "radial":
             out["copies"] = brush.copies
-    if tool == "clone" and source is not None:
+    if tool == "clone" and brush.source_media:
+        # the AI brush reads the same place of another picture, so there is no source point
+        out.update(sourceMedia=brush.source_media)
+        if brush.frame_offset:
+            out["frameOffset"] = brush.frame_offset
+    elif tool == "clone" and source is not None:
         out["source"] = [source.x(), source.y()]
         if anchor is not None:
             out["anchor"] = [anchor.x(), anchor.y()]
@@ -218,7 +224,7 @@ class PaintTool:
 
     def _map_at(self, dest: QPointF) -> QTransform | None:
         """The clone map as it stands for a stroke starting at ``dest`` (clip pixels)."""
-        if self.source is None:
+        if self.source is None or self.settings.source_media:
             return None
         s = self.settings
         anchor = self.anchor if s.aligned and self.anchor is not None else dest
@@ -306,7 +312,7 @@ class PaintTool:
         return True
 
     def _begin(self, sample: TabletSample | None, tool: str, to_clip: QTransform, straight: bool = False) -> None:
-        if tool == "clone" and self.source is None:
+        if tool == "clone" and self.source is None and not self.settings.source_media:
             self.overlay.paint_message.emit(tr("Ctrl+click on the picture to set the clone source."))
             return
         if self.tracker.press(sample):
@@ -328,7 +334,7 @@ class PaintTool:
             ticks = max(0, s.t_ms - t0) * TICKS_PER_SECOND // 1000
             pts.append([p.x(), p.y(), 1.0 if s.pressure is None else s.pressure, ticks])
         anchor = None
-        if self._stroke_tool == "clone" and self.settings.aligned:
+        if self._stroke_tool == "clone" and self.settings.aligned and not self.settings.source_media:
             if self.anchor is None:
                 self.anchor = QPointF(pts[0][0], pts[0][1])
             anchor = self.anchor
@@ -367,7 +373,7 @@ class PaintTool:
         if self.tracker.active:
             self._paint_stroke(p, accent, r)
         hover = self.hover
-        if self.source is not None:
+        if self.source is not None and not self.settings.source_media:
             at = t.map(self.source)
             p.setPen(QPen(accent, 1.0))
             p.drawLine(at + QPointF(-6, 0), at + QPointF(6, 0))
@@ -437,7 +443,7 @@ class PaintTool:
         """The source under the pointer: the picture on screen moved by the inverse clone map.
         A source on another frame is not shown (that frame is not on screen)."""
         s = self.settings
-        if not s.preview or s.tool != "clone" or s.frame_offset or self.source is None:
+        if not s.preview or s.tool != "clone" or s.frame_offset or s.source_media or self.source is None:
             return
         image = getattr(self.overlay.view, "shown", None)
         if image is None or image.isNull():

@@ -2837,6 +2837,7 @@ class EffectControlsPanel(QWidget):
     def _show_strokes(self, key: tuple[int, int], row: PaintControls, reply: Any) -> None:
         if self.paint_rows.get(key) is row and isinstance(reply, dict):
             row.set_strokes(reply.get("strokes"))
+            row.set_sources(reply.get("sources"))
 
     def mask_pen(self, clip: int, effect: int, on: bool) -> None:
         """The pen: place a free-drawn Bezier mask's points on the Program monitor."""

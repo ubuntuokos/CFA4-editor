@@ -7750,3 +7750,8 @@ skills.install	Removed the skill {name} from {target}.	{name} skill {target} kon
 	Read only: running workflows cannot be changed from here yet.	Salt okunur: çalışan iş akışları henüz buradan değiştirilemez.
 	Blur Background…	Arka planı bulanıklaştır…
 	Replace Background…	Arka planı değiştir…
+	AI patch	Yapay zekâ yaması
+	This clip	Bu klip
+	Brush source	Fırça kaynağı
+	{stroke} (missing)	{stroke} (eksik)
+	Add AI Patch	Yapay Zekâ Yaması Ekle

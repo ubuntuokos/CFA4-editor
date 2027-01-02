@@ -7769,3 +7769,8 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} aus {target}
 	Read only: running workflows cannot be changed from here yet.	Nur lesen: Laufende Arbeitsabläufe können hier noch nicht geändert werden.
 	Blur Background…	Hintergrund weichzeichnen…
 	Replace Background…	Hintergrund ersetzen…
+	AI patch	KI-Flicken
+	This clip	Dieser Clip
+	Brush source	Pinselquelle
+	{stroke} (missing)	{stroke} (fehlt)
+	Add AI Patch	KI-Flicken hinzufügen

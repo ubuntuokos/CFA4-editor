@@ -7751,3 +7751,8 @@ skills.install	Removed the skill {name} from {target}.	{name} скиллі {targ
 	Read only: running workflows cannot be changed from here yet.	Тек оқу үшін: орындалып жатқан жұмыс үдерістерін әзірге мұнда өзгерту мүмкін емес.
 	Blur Background…	Фонды бұлдырату…
 	Replace Background…	Фонды ауыстыру…
+	AI patch	AI жамауы
+	This clip	Осы клип
+	Brush source	Қылқалам көзі
+	{stroke} (missing)	{stroke} (жоқ)
+	Add AI Patch	AI жамауын қосу

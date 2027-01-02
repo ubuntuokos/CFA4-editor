@@ -7777,3 +7777,8 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} eliminado de
 	Read only: running workflows cannot be changed from here yet.	Solo lectura: los flujos de trabajo en curso aún no se pueden modificar desde aquí.
 	Blur Background…	Desenfocar fondo…
 	Replace Background…	Reemplazar fondo…
+	AI patch	Parche de IA
+	This clip	Este clip
+	Brush source	Origen del pincel
+	{stroke} (missing)	{stroke} (falta)
+	Add AI Patch	Añadir parche de IA

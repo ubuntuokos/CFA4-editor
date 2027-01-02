@@ -7751,3 +7751,8 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} poistettu ko
 	Read only: running workflows cannot be changed from here yet.	Vain luku: käynnissä olevia työnkulkuja ei voi vielä muuttaa täältä.
 	Blur Background…	Sumenna tausta…
 	Replace Background…	Korvaa tausta…
+	AI patch	Tekoälypaikka
+	This clip	Tämä leike
+	Brush source	Siveltimen lähde
+	{stroke} (missing)	{stroke} (puuttuu)
+	Add AI Patch	Lisää tekoälypaikka

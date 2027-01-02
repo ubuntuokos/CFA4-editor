@@ -7732,3 +7732,8 @@ skills.install	Removed the skill {name} from {target}.	Скилл {name} уда�
 	Read only: running workflows cannot be changed from here yet.	Только чтение: выполняющиеся рабочие процессы пока нельзя изменять отсюда.
 	Blur Background…	Размыть фон…
 	Replace Background…	Заменить фон…
+	AI patch	ИИ-заплатка
+	This clip	Этот клип
+	Brush source	Источник кисти
+	{stroke} (missing)	{stroke} (отсутствует)
+	Add AI Patch	Добавить ИИ-заплатку

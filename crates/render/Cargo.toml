@@ -27,6 +27,7 @@ blake3 = { workspace = true }
 rayon = { workspace = true }
 serde = { workspace = true }
 serde_json = { workspace = true }
+sha2 = { workspace = true }
 
 [dev-dependencies]
 # ΔE2000 of the baked-grade test (CFA4-PROFESSIONAL-COLOR-SUITE-001 C2).

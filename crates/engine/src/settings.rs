@@ -2389,6 +2389,11 @@ pub fn analysis_root(cache: &Path) -> PathBuf {
     cache.join("Analysis")
 }
 
+/// Where the Paint effect's AI patches are kept inside the media cache.
+pub fn ai_patch_root(cache: &Path) -> PathBuf {
+    cache.join("AiPatches")
+}
+
 /// Where unsaved projects keep their render previews inside the media cache.
 pub fn previews_root(cache: &Path) -> PathBuf {
     cache.join("Previews")
@@ -2473,6 +2478,9 @@ pub fn enforce_policy(dir: &Path, prefs: &MediaCachePrefs, keep: Option<&Path>, 
         return (0, 0);
     }
     let mut files = cache_files(dir);
+    // an AI patch is part of the project's picture and only a model run could make it again
+    let patches = ai_patch_root(dir);
+    files.retain(|f| !f.0.starts_with(&patches));
     let removed = match prefs.management.as_str() {
         "olderThan" => {
             let max_age = std::time::Duration::from_secs(prefs.older_than_days as u64 * 86_400);
@@ -2529,6 +2537,7 @@ impl Session {
         let dir = self.media_cache_dir();
         // Warp Stabilizer keeps its analyses in the media cache (so its policy and Delete… apply)
         cfa4_render::vfx::set_analysis_cache_dir(dir.as_deref().map(analysis_root));
+        cfa4_render::paint::patch::set_patch_dir(dir.as_deref().map(ai_patch_root));
         let Some(dir) = dir else { return };
         let root = previews_root(&dir);
         if self.previews.temp_root() != Some(root.clone()) {

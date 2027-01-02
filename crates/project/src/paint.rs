@@ -54,6 +54,35 @@ pub struct PaintStroke {
     /// Mirrored or rotated copies of the stroke, drawn with it.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub symmetry: Option<Symmetry>,
+    /// The computed pixels of an AI patch ([`PaintTool::Patch`]); its `points` are empty.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub patch: Option<Box<PaintPatch>>,
+}
+
+/// Largest side of an AI patch, pixels.
+pub const MAX_PATCH_SIDE: u32 = 8_192;
+/// Longest model name or version of an AI patch, bytes.
+pub const MAX_PATCH_NAME: usize = 200;
+/// Longest settings text of an AI patch, bytes.
+pub const MAX_PATCH_SETTINGS: usize = 4_096;
+
+/// What an AI model computed for a part of the picture (CFA4-IMAGE-INTELLIGENCE-001 K5): the
+/// project keeps the reference, the pixels are a cached PNG named by its SHA-256. The alpha of
+/// that picture is the mask; nothing outside it changes.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct PaintPatch {
+    /// SHA-256 of the PNG file, lower-case hex.
+    pub sha256: String,
+    pub width: u32,
+    pub height: u32,
+    /// Top left corner in source pixels; one patch pixel is one source pixel.
+    pub x: f32,
+    pub y: f32,
+    pub model: String,
+    pub model_version: String,
+    /// The model's settings, as the caller wrote them.
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub settings: String,
 }
 
 /// The copies a symmetric stroke draws, around `center` (source pixels).
@@ -81,6 +110,8 @@ pub enum PaintTool {
     Clone,
     /// Bring back the effect's input where earlier strokes painted over it.
     Erase,
+    /// Lay an AI model's result over the picture; erase, clone and remove it as any stroke.
+    Patch,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
@@ -176,6 +207,10 @@ pub struct CloneSource {
     /// with a time offset, which always reads the other frame's effect input.
     #[serde(default)]
     pub include_strokes: bool,
+    /// Read from this project item instead of the clip (the "AI brush": an improved version of
+    /// the same footage, timed like the source). `source` and `anchor` are then equal.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub media: Option<crate::ItemId>,
 }
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]

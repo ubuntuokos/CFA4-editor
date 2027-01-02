@@ -118,6 +118,15 @@ bottom) or radial copies of every stroke around the chosen centre; a clone copy 
 stroke shows, mirrored or turned. Where copies overlap, a brush that is not fully opaque builds up. These are stored with
 each stroke (project schema 33).
 
+**AI brush and AI patches.** *Brush source* (next to the tool) picks another project item, for
+example a denoised or upscaled render of the same footage: the clone brush then paints that picture
+in, only where you draw. It must be timed like the clip. An **AI patch** is what a model computed
+for a part of the picture (`paint.addPatch`: a PNG whose transparency is the mask, its place in
+source pixels and the model's name and version). It sits in the stroke list, marked with the model;
+erase, clone over, fade or delete it like any stroke. The project keeps a reference; the pixels are
+in the media cache's `AiPatches` folder, which the automatic cache deletion leaves alone. If the
+file is gone, the list says so and the picture stays as it was. No model is shipped or run by this
+step.
 
 ## Keyframe graphs and curves
 
