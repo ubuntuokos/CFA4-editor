@@ -1696,6 +1696,7 @@ dependencies = [
  "cfa4-obs",
  "cfa4-ogg",
  "cfa4-platform",
+ "cfa4-pmem",
  "cfa4-project",
  "cfa4-qc",
  "cfa4-render",

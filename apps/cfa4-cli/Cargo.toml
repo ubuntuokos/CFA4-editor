@@ -40,6 +40,7 @@ blake3 = { workspace = true }
 cfa4-route = { workspace = true }
 cfa4-engine = { workspace = true }
 cfa4-store = { workspace = true }
+cfa4-pmem = { workspace = true }
 cfa4-assurance = { workspace = true, optional = true }
 cfa4-secret-broker = { workspace = true, optional = true }
 uuid = { version = "1", default-features = false, features = ["std", "v7"], optional = true }

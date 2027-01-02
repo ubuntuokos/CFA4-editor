@@ -122,6 +122,7 @@ pub mod media_index;
 pub mod media_pool;
 pub mod media_route;
 pub mod media_watch;
+pub mod memory;
 pub mod mixer;
 pub mod multicam;
 pub mod multicam_auto;
@@ -881,6 +882,8 @@ pub struct Session {
     /// ([`Session::set_media_index`]); the commands then say it is not available, editing is
     /// unaffected.
     pub media_index: Option<std::sync::Arc<dyn cfa4_mi::MediaIndex>>,
+    /// The project memory the `memory.*` commands call ([`Session::set_project_memory`]).
+    pub project_memory: Option<std::sync::Arc<dyn memory::ProjectMemory>>,
     /// Background jobs waiting for, or holding, their resources ([`background`]).
     pub background: background::Background,
     /// Media QC jobs whose results are still to be applied (`qc.*` commands).
@@ -1033,6 +1036,7 @@ impl Session {
             hte: Default::default(),
             creative: Default::default(),
             media_index: None,
+            project_memory: None,
             background: Default::default(),
             qc: Default::default(),
             dcp_validation: Default::default(),
@@ -1184,6 +1188,10 @@ impl Session {
 
     /// Replace preferences (persisting them and updating the worker).
     /// Install the media index the `mi.*` commands use (the application injects the PostgreSQL one).
+    pub fn set_project_memory(&mut self, memory: std::sync::Arc<dyn memory::ProjectMemory>) {
+        self.project_memory = Some(memory);
+    }
+
     pub fn set_media_index(&mut self, index: std::sync::Arc<dyn cfa4_mi::MediaIndex>) {
         self.media_index = Some(index);
     }
