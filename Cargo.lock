@@ -1293,8 +1293,16 @@ name = "cfa4-account"
 version = "0.10.0"
 dependencies = [
  "cfa4-account-client",
+ "cfa4-fetch-client",
+ "cfa4-sandbox",
  "cfa4-secret-broker",
+ "chrono",
+ "getrandom 0.4.4",
+ "rustls",
+ "serde",
+ "serde_json",
  "tempfile",
+ "ureq",
 ]
 
 [[package]]
@@ -1349,6 +1357,9 @@ dependencies = [
 name = "cfa4-afd"
 version = "0.10.0"
 dependencies = [
+ "cfa4-anc",
+ "serde",
+ "serde_json",
  "thiserror 2.0.21",
 ]
 
@@ -1646,6 +1657,7 @@ name = "cfa4-captions"
 version = "0.10.0"
 dependencies = [
  "base64 0.23.1",
+ "cfa4-anc",
  "cfa4-color",
  "cfa4-project",
  "cfa4-text",
@@ -2017,6 +2029,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "cfa4-decklink"
+version = "0.10.0"
+dependencies = [
+ "cc",
+ "cfa4-capture",
+ "cfa4-decklink",
+ "log",
+ "thiserror 2.0.21",
+]
+
+[[package]]
 name = "cfa4-dirac"
 version = "0.10.0"
 dependencies = [
@@ -2109,8 +2132,10 @@ dependencies = [
  "async-trait",
  "base64 0.23.1",
  "cfa4-adapters",
+ "cfa4-afd",
  "cfa4-ai-jobs",
  "cfa4-ai-workers",
+ "cfa4-anc",
  "cfa4-approval",
  "cfa4-atracenc",
  "cfa4-audio-dsp",
@@ -2681,7 +2706,9 @@ dependencies = [
 name = "cfa4-ingest-capture"
 version = "0.10.0"
 dependencies = [
+ "cfa4-afd",
  "cfa4-anc",
+ "cfa4-captions",
  "cfa4-capture",
  "cfa4-frame",
  "cfa4-ingest",
@@ -2708,6 +2735,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "cfa4-io"
+version = "0.10.0"
+dependencies = [
+ "cfa4-capture",
+ "log",
+ "serde",
+ "serde_json",
+ "thiserror 2.0.21",
+]
+
+[[package]]
 name = "cfa4-io-core"
 version = "0.10.0"
 dependencies = [
@@ -2718,6 +2756,16 @@ dependencies = [
  "serde",
  "serde_json",
  "thiserror 2.0.21",
+]
+
+[[package]]
+name = "cfa4-io-host"
+version = "0.10.0"
+dependencies = [
+ "cfa4-capture",
+ "cfa4-decklink",
+ "cfa4-io",
+ "rustix",
 ]
 
 [[package]]
@@ -2780,6 +2828,15 @@ dependencies = [
  "base64 0.23.1",
  "serde_json",
  "sha2",
+]
+
+[[package]]
+name = "cfa4-lottie"
+version = "0.10.0"
+dependencies = [
+ "cfa4-geom",
+ "cfa4-time",
+ "serde_json",
 ]
 
 [[package]]

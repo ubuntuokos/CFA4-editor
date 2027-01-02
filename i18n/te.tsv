@@ -5965,6 +5965,9 @@ export.summary	Low	తక్కువ
 	Narration	వ్యాఖ్యానం
 	Fit to Clip	క్లిప్‌కు సరిపెట్టు
 	Listen	విను
+	Find similar	సారూప్యమైనవి కనుగొనండి
+	Analysing sounds: {n} left…	శబ్దాలను విశ్లేషిస్తోంది: ఇంకా {n}…
+	Sounds similar to {name}	{name} లాంటి శబ్దాలు
 	Suggested text ({length}), fits. Check it, then Apply.	సూచించిన వచనం ({length}) సరిపోతుంది. పరిశీలించి, ఆపై వర్తింపజేయి.
 	Even the shortest suggestion ({length}) is too long.	అతి చిన్న సూచన కూడా ({length}) చాలా పొడవుగా ఉంది.
 	Narration fitted to the clip.	వ్యాఖ్యానం క్లిప్‌కు సరిపెట్టబడింది.
@@ -6244,6 +6247,13 @@ export.summary	Low	తక్కువ
 	Import pack…	ప్యాక్ దిగుమతి చేయండి…
 	Open a recipe folder first; the pack is unpacked into it.	ముందుగా రెసిపీ ఫోల్డర్ తెరవండి; ప్యాక్ అందులో అన్‌ప్యాక్ అవుతుంది.
 	{n} files unpacked into {dest}.	{n} ఫైళ్లు {dest}లో అన్‌ప్యాక్ చేయబడ్డాయి.
+	Save to library	లైబ్రరీలో సేవ్ చేయి
+	Saves the text as <id>.json in the open recipe folder, after the same checks as an import. It enters the library as a draft.	దిగుమతికి వర్తించే తనిఖీల తర్వాత టెక్స్ట్‌ను తెరిచిన రెసిపీ ఫోల్డర్‌లో <id>.json గా సేవ్ చేస్తుంది. ఇది డ్రాఫ్ట్‌గా లైబ్రరీలోకి వస్తుంది.
+	Open a recipe folder first; the recipe is saved into it.	ముందుగా రెసిపీ ఫోల్డర్‌ను తెరవండి; రెసిపీ దానిలో సేవ్ అవుతుంది.
+	{file} saved to the library as a draft; it needs approval like any import.	{file} డ్రాఫ్ట్‌గా లైబ్రరీలో సేవ్ అయింది; ప్రతి దిగుమతిలాగే దీనికి ఆమోదం కావాలి.
+	Nothing was saved: the file in the library stays as it was.	ఏదీ సేవ్ కాలేదు: లైబ్రరీలోని ఫైల్ అలాగే ఉంది.
+	Overwrite recipe	రెసిపీని ఓవర్‌రైట్ చేయి
+	A recipe file with this id is already in the library. Overwrite it with this text?	ఈ id తో రెసిపీ ఫైల్ ఇప్పటికే లైబ్రరీలో ఉంది. ఈ టెక్స్ట్‌తో ఓవర్‌రైట్ చేయాలా?
 	Background Replace	నేపథ్య భర్తీ
 	Replacement Layer	భర్తీ లేయర్
 	ADM file:	ADM file:
@@ -6958,6 +6968,11 @@ export.summary	Low	తక్కువ
 	Note on Picture	చిత్రంపై గమనిక
 	Click or drag on the Program monitor	ప్రోగ్రామ్ మానిటర్‌పై క్లిక్ చేయండి లేదా లాగండి
 	Write a note for this spot…	ఈ స్థలానికి ఒక గమనిక రాయండి…
+	Click or drag on the picture. Esc cancels.	చిత్రంపై క్లిక్ చేయండి లేదా లాగండి. Esc రద్దు చేస్తుంది.
+	Click inside the picture.	చిత్రం లోపల క్లిక్ చేయండి.
+	The monitor is not ready yet. Try again.	మానిటర్ ఇంకా సిద్ధంగా లేదు. మళ్ళీ ప్రయత్నించండి.
+	Playback stopped. Click the spot again.	ప్లేబ్యాక్ ఆగింది. ఆ స్థలంపై మళ్ళీ క్లిక్ చేయండి.
+	Spot marked. Write the note, then press Enter.	స్థలం గుర్తించబడింది. గమనిక రాసి Enter నొక్కండి.
 	Save Grade as LUT…	గ్రేడ్‌ను LUTగా సేవ్ చేయి…
 	Identity HaldCLUT…	తటస్థ HaldCLUT…
 	Import CDL…	CDL దిగుమతి చేయి…
@@ -7797,3 +7812,10 @@ skills.install	Removed the skill {name} from {target}.	స్కిల్ {name}
 	A player set to a lower level does not play the DVD titles	తక్కువ స్థాయికి సెట్ చేసిన ప్లేయర్ DVD శీర్షికలను ప్లే చేయదు
 	Parental country	తల్లిదండ్రుల నియంత్రణ దేశం
 	Two-letter country code of the parental table (for example US); empty: none	పట్టిక యొక్క రెండు అక్షరాల దేశ కోడ్ (ఉదా. US); ఖాళీ: ఏదీ లేదు
+	Write Chapters and Tags	అధ్యాయాలు మరియు ట్యాగ్‌లను వ్రాయండి
+	Chapters file	అధ్యాయాల ఫైల్
+	Remove all chapters	అన్ని అధ్యాయాలను తొలగించండి
+	Artist name	కళాకారుని పేరు
+	Album name	ఆల్బమ్ పేరు
+	Release date	విడుదల తేదీ
+	AFD:	AFD:

@@ -203,6 +203,47 @@ register_type(
     )
 )
 register_type(
+    SearchType(  # G2-17 section 2: the calendar event (title, place, description) and the shooting day (label) are searchable
+        name="calendar_event",
+        from_sql="backlot.calendar_event x",
+        production_sql="x.production_id",
+        title_sql="x.title",
+        code_sql=None,
+        status_sql=None,
+        path_sql=None,
+        snippet_sql="x.description",
+        text_columns=("x.title", "x.location_text"),
+        default_order="x.first_start_utc, x.id",
+        fields=(
+            Field("title", "x.title", "text"),
+            Field("location", "x.location_text", "text"),
+            Field("start", "x.first_start_utc::date", "date"),
+            Field("all_day", "x.all_day", "bool", sortable=False),
+            Field("busy", "x.busy", "bool", sortable=False),
+            Field("recurring", "(x.rrule IS NOT NULL)", "bool", sortable=False),
+        ),
+    )
+)
+register_type(
+    SearchType(
+        name="shooting_day",
+        from_sql="backlot.shooting_day x",
+        production_sql="x.production_id",
+        title_sql="coalesce(x.label, 'Unit ' || x.unit) || ' · ' || x.shoot_date::text",
+        code_sql=None,
+        status_sql=None,
+        path_sql=None,
+        snippet_sql="x.note",
+        text_columns=("x.label",),
+        default_order="x.shoot_date, x.unit",
+        fields=(
+            Field("label", "x.label", "text"),
+            Field("date", "x.shoot_date", "date"),
+            Field("unit", "x.unit", "text"),
+        ),
+    )
+)
+register_type(
     SearchType(
         name="comment",
         from_sql="backlot.comment x",

@@ -42,6 +42,7 @@ cargo run --release -p cfa4-cli -- mcp --demo    # headless MCP server on stdio
 | `CFA4_CPU_COMPOSITE=1` | Disables the GPU compositor |
 | `CFA4_DEV_DESKTOP_ENTRY=1` | Linux, opt-in: a run from a source tree installs a user-level desktop entry (and the icons from `assets/cfa4`) so the taskbar shows the CFA4 icon. Nothing is written without it; packaged runs never write one |
 | `CFA4_DATA_DIR` | Same as `--data-dir <dir>`: auto-save, crash recovery, settings and logs |
+| `CFA4_MODELS_DIR` | Where downloaded AI models live; an absolute path. Default `/opt/AI-modells/CFA4` (owner decision, 2027-01-02): tests, test apps and helper scripts download models there and nowhere else. Code gets it only from `cfa4_engine::transcript::models_dir()` |
 | `RUST_LOG` | Log levels for standard error and the log file (see [Logs](#logs)) |
 
 `cfa4 --help` lists the app's options. An option it does not know, or a control port that is

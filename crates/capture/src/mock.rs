@@ -50,6 +50,9 @@ pub struct MockConfig {
     pub signal_loss: Option<(u64, u64)>,
     /// The stream ends after this many frame numbers (`None`: endless).
     pub frames: Option<u64>,
+    /// Extra ancillary packets: each is added to the frame with that number (a known AFD or
+    /// caption sequence for the tests of the ANC paths; the signal has none of its own).
+    pub anc_script: Vec<(u64, AncPacket)>,
 }
 
 impl MockConfig {
@@ -65,6 +68,7 @@ impl MockConfig {
             format_change: None,
             signal_loss: None,
             frames: None,
+            anc_script: Vec::new(),
         }
     }
 
@@ -291,7 +295,7 @@ fn build(cfg: &MockConfig, mode: VideoMode, seq: u64, mode_start: u64, no_signal
         video,
         audio: Some(PcmBlock { sample_rate: SAMPLE_RATE, channels: cfg.channels, bits: 24, interleaved }),
         timecode: Some(tc),
-        anc: vec![anc],
+        anc: std::iter::once(anc).chain(cfg.anc_script.iter().filter(|(n, _)| *n == seq).map(|(_, p)| p.clone())).collect(),
         hdr: None,
         clocks: FrameClocks {
             stream,

@@ -5986,6 +5986,9 @@
 	Narration	Narasi
 	Fit to Clip	Sesuaikan dengan klip
 	Listen	Dengarkan
+	Find similar	Cari yang mirip
+	Analysing sounds: {n} left…	Menganalisis suara: tersisa {n}…
+	Sounds similar to {name}	Suara yang mirip dengan {name}
 	Suggested text ({length}), fits. Check it, then Apply.	Teks yang disarankan ({length}) muat. Periksa, lalu Terapkan.
 	Even the shortest suggestion ({length}) is too long.	Saran terpendek pun ({length}) terlalu panjang.
 	Narration fitted to the clip.	Narasi disesuaikan dengan klip.
@@ -6307,6 +6310,13 @@
 	Import pack…	Impor paket…
 	Open a recipe folder first; the pack is unpacked into it.	Buka folder resep terlebih dahulu; paket diekstrak ke dalamnya.
 	{n} files unpacked into {dest}.	{n} berkas diekstrak ke {dest}.
+	Save to library	Simpan ke pustaka
+	Saves the text as <id>.json in the open recipe folder, after the same checks as an import. It enters the library as a draft.	Menyimpan teks sebagai <id>.json di folder resep yang terbuka, setelah pemeriksaan yang sama seperti impor. Masuk ke pustaka sebagai draf.
+	Open a recipe folder first; the recipe is saved into it.	Buka folder resep dahulu; resep disimpan di dalamnya.
+	{file} saved to the library as a draft; it needs approval like any import.	{file} disimpan ke pustaka sebagai draf; perlu persetujuan seperti setiap impor.
+	Nothing was saved: the file in the library stays as it was.	Tidak ada yang disimpan: berkas di pustaka tetap seperti semula.
+	Overwrite recipe	Timpa resep
+	A recipe file with this id is already in the library. Overwrite it with this text?	Berkas resep dengan id ini sudah ada di pustaka. Timpa dengan teks ini?
 	Background Replace	Ganti latar belakang
 	Replacement Layer	Lapisan pengganti
 	ADM file:	Berkas ADM:
@@ -7021,6 +7031,11 @@
 	Note on Picture	Catatan pada Gambar
 	Click or drag on the Program monitor	Klik atau seret di monitor Program
 	Write a note for this spot…	Tulis catatan untuk titik ini…
+	Click or drag on the picture. Esc cancels.	Klik atau seret pada gambar. Esc membatalkan.
+	Click inside the picture.	Klik di dalam gambar.
+	The monitor is not ready yet. Try again.	Monitor belum siap. Coba lagi.
+	Playback stopped. Click the spot again.	Pemutaran berhenti. Klik titik itu lagi.
+	Spot marked. Write the note, then press Enter.	Titik ditandai. Tulis catatan, lalu tekan Enter.
 	Save Grade as LUT…	Simpan grading sebagai LUT…
 	Identity HaldCLUT…	HaldCLUT netral…
 	Import CDL…	Impor CDL…
@@ -7859,3 +7874,10 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} dihapus dari
 	A player set to a lower level does not play the DVD titles	Pemutar yang diatur ke tingkat lebih rendah tidak memutar judul DVD
 	Parental country	Negara kontrol orang tua
 	Two-letter country code of the parental table (for example US); empty: none	Kode negara dua huruf untuk tabel (misalnya US); kosong: tidak ada
+	Write Chapters and Tags	Tulis bab dan tag
+	Chapters file	File bab
+	Remove all chapters	Hapus semua bab
+	Artist name	Nama artis
+	Album name	Nama album
+	Release date	Tanggal rilis
+	AFD:	AFD:

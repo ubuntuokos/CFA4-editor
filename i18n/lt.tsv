@@ -5981,6 +5981,9 @@ export.summary	Low	žema
 	Narration	Įgarsinimas
 	Fit to Clip	Pritaikyti klipui
 	Listen	Klausyti
+	Find similar	Rasti panašius
+	Analysing sounds: {n} left…	Analizuojami garsai: liko {n}…
+	Sounds similar to {name}	Garsai, panašūs į {name}
 	Suggested text ({length}), fits. Check it, then Apply.	Siūlomas tekstas ({length}) telpa. Peržiūrėkite ir pasirinkite Taikyti.
 	Even the shortest suggestion ({length}) is too long.	Net trumpiausias pasiūlymas ({length}) per ilgas.
 	Narration fitted to the clip.	Įgarsinimas pritaikytas klipui.
@@ -6302,6 +6305,13 @@ export.summary	Low	žema
 	Import pack…	Importuoti paketą…
 	Open a recipe folder first; the pack is unpacked into it.	Pirmiausia atidarykite receptų aplanką; paketas bus išpakuotas į jį.
 	{n} files unpacked into {dest}.	{n} failų išpakuota į {dest}.
+	Save to library	Įrašyti į biblioteką
+	Saves the text as <id>.json in the open recipe folder, after the same checks as an import. It enters the library as a draft.	Įrašo tekstą kaip <id>.json į atidarytą receptų aplanką po tų pačių patikrų kaip importuojant. Į biblioteką patenka kaip juodraštis.
+	Open a recipe folder first; the recipe is saved into it.	Pirmiausia atidarykite receptų aplanką; receptas bus įrašytas į jį.
+	{file} saved to the library as a draft; it needs approval like any import.	{file} įrašytas į biblioteką kaip juodraštis; jam reikia patvirtinimo kaip ir kiekvienam importui.
+	Nothing was saved: the file in the library stays as it was.	Nieko neįrašyta: failas bibliotekoje liko toks, koks buvo.
+	Overwrite recipe	Perrašyti receptą
+	A recipe file with this id is already in the library. Overwrite it with this text?	Bibliotekoje jau yra recepto failas su šiuo id. Perrašyti jį šiuo tekstu?
 	Background Replace	Fono pakeitimas
 	Replacement Layer	Pakeitimo sluoksnis
 	ADM file:	ADM failas:
@@ -7016,6 +7026,11 @@ export.summary	Low	žema
 	Note on Picture	Pastaba vaizde
 	Click or drag on the Program monitor	Spustelėkite arba vilkite programos monitoriuje
 	Write a note for this spot…	Parašykite pastabą šiai vietai…
+	Click or drag on the picture. Esc cancels.	Spustelėkite arba vilkite vaizde. Esc atšaukia.
+	Click inside the picture.	Spustelėkite vaizdo viduje.
+	The monitor is not ready yet. Try again.	Monitorius dar neparuoštas. Bandykite dar kartą.
+	Playback stopped. Click the spot again.	Atkūrimas sustabdytas. Spustelėkite vietą dar kartą.
+	Spot marked. Write the note, then press Enter.	Vieta pažymėta. Parašykite pastabą ir paspauskite Enter.
 	Save Grade as LUT…	Išsaugoti spalvų korekciją kaip LUT…
 	Identity HaldCLUT…	Neutralus HaldCLUT…
 	Import CDL…	Importuoti CDL…
@@ -7854,3 +7869,10 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} pašalintas 
 	A player set to a lower level does not play the DVD titles	Žemesniam lygiui nustatytas grotuvas DVD pavadinimų neleidžia
 	Parental country	Tėvų kontrolės šalis
 	Two-letter country code of the parental table (for example US); empty: none	Dviejų raidžių lentelės šalies kodas (pvz., US); tuščia: nėra
+	Write Chapters and Tags	Įrašyti skyrius ir žymas
+	Chapters file	Skyrių failas
+	Remove all chapters	Pašalinti visus skyrius
+	Artist name	Atlikėjo vardas
+	Album name	Albumo pavadinimas
+	Release date	Išleidimo data
+	AFD:	AFD:

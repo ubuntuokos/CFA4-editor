@@ -11,6 +11,7 @@ use std::path::PathBuf;
 use std::sync::Arc;
 
 use cfa4_color::{ColorInfo, ColorSpace, Gamut, Primaries, Transfer};
+use cfa4_frame::{Chroma, PixelData, VideoFrame};
 use cfa4_geom::Vec2;
 use cfa4_media::generators::GeneratorSource;
 use cfa4_media::{DemoScene, Generator, MediaSource, SharedSource};
@@ -622,6 +623,33 @@ fn vfx_particle_sprites() -> Scene {
     b.at(36)
 }
 
+/// CFA4-VFX-001 E9: a half-opaque solid Fill over footage.
+fn vfx_fill() -> Scene {
+    let mut b = Builder::new(1);
+    let forest = b.demo(DemoScene::Forest);
+    let c = b.place(0, forest, 0, 48);
+    b.effect(c, "fill", &[("color", ParamValue::Color([0.1, 0.3, 0.9, 1.0])), ("opacity", fl(50.0))]);
+    b.at(12)
+}
+
+/// CFA4-VFX-001 E9: Minimax (maximum) growing the bright parts of a night city.
+fn vfx_minimax() -> Scene {
+    let mut b = Builder::new(1);
+    let city = b.demo(DemoScene::CityNight);
+    let c = b.place(0, city, 0, 48);
+    b.effect(c, "minimax", &[("operation", ParamValue::Choice(1)), ("radius", fl(6.0))]);
+    b.at(12)
+}
+
+/// CFA4-VFX-001 E9: Bilateral Blur smoothing dunes while keeping their edges.
+fn vfx_bilateral_blur() -> Scene {
+    let mut b = Builder::new(1);
+    let dunes = b.demo(DemoScene::Dunes);
+    let c = b.place(0, dunes, 0, 48);
+    b.effect(c, "bilateral_blur", &[("radius", fl(12.0)), ("threshold", fl(15.0))]);
+    b.at(12)
+}
+
 /// (name, title, scene).
 fn scenes() -> Vec<(&'static str, &'static str, fn() -> Scene)> {
     vec![
@@ -652,6 +680,9 @@ fn scenes() -> Vec<(&'static str, &'static str, fn() -> Scene)> {
         ("vfx_vr_rotate", "VR Rotate Sphere", vfx_vr_rotate),
         ("vfx_stylize", "Channel Mix, Color Emboss and Rounded Crop", vfx_stylize),
         ("vfx_particle_sprites", "Particles with a sprite from a switched-off track and trails", vfx_particle_sprites),
+        ("vfx_fill", "Fill at half opacity", vfx_fill),
+        ("vfx_minimax", "Minimax, maximum", vfx_minimax),
+        ("vfx_bilateral_blur", "Bilateral Blur", vfx_bilateral_blur),
     ]
 }
 
@@ -720,7 +751,10 @@ goldens!(
     vfx_spacer_stroke_shadow,
     vfx_vr_rotate,
     vfx_stylize,
-    vfx_particle_sprites
+    vfx_particle_sprites,
+    vfx_fill,
+    vfx_minimax,
+    vfx_bilateral_blur
 );
 
 /// Effects panel ▸ Lumetri Presets thumbnail grid: every built-in preset graded by our Lumetri on
@@ -1001,4 +1035,180 @@ fn gpu_effect_chains_match_cpu_render() {
         failures.push(format!("½ resolution: interior p99 {p99}, mean {mean}"));
     }
     assert!(failures.is_empty(), "GPU effect chains differ from the CPU render:\n{}", failures.join("\n"));
+}
+
+// ---- GPU export parity in linear float (CFA4-RENDER-INTEGRATION-PLAN-001, F4) ----
+
+/// How a [`Deep`] source hands its demo picture on.
+#[derive(Clone, Copy)]
+enum DeepFormat {
+    /// Limited-range BT.709 Y'CbCr, `bits` deep.
+    Yuv(u32, Chroma),
+    /// Full-range planar R'G'B', `bits` deep, with the frame's colour description.
+    Rgb(u32, ColorInfo),
+    /// 8-bit RGBA with a left-to-right alpha ramp.
+    AlphaRamp,
+}
+
+/// A demo picture re-packed into the high-bit-depth and alpha layouts the goldens do not have.
+struct Deep {
+    inner: SharedSource,
+    format: DeepFormat,
+}
+
+impl MediaSource for Deep {
+    fn info(&self) -> &cfa4_media::MediaInfo {
+        self.inner.info()
+    }
+    fn video_frame(&self, req: cfa4_media::FrameRequest) -> cfa4_media::Result<Arc<VideoFrame>> {
+        let f = self.inner.video_frame(req)?;
+        let (w, h) = (f.width as usize, f.height as usize);
+        let px = f.to_rgba8();
+        let norm = |i: usize, k: usize| f32::from(px[i * 4 + k]) / 255.0;
+        let mut nf = VideoFrame::rgba8(f.width, f.height, Vec::new());
+        match self.format {
+            DeepFormat::Yuv(bits, chroma) => {
+                let unit = (1u32 << (bits - 8)) as f32;
+                let (sx, sy) = chroma.shifts();
+                let (cw, ch) = (w.div_ceil(1 << sx), h.div_ceil(1 << sy));
+                let ycc = |i: usize| {
+                    let (r, g, b) = (norm(i, 0), norm(i, 1), norm(i, 2));
+                    let y = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+                    [y, (b - y) / 1.8556, (r - y) / 1.5748]
+                };
+                let luma: Vec<u16> = (0..w * h).map(|i| ((16.0 + 219.0 * ycc(i)[0]) * unit).round() as u16).collect();
+                let plane = |k: usize| -> Vec<u16> {
+                    (0..cw * ch).map(|i| ((128.0 + 224.0 * ycc(((i / cw) << sy) * w + ((i % cw) << sx))[k]) * unit).round() as u16).collect()
+                };
+                nf.data = PixelData::Yuv16 { planes: [Arc::new(luma), Arc::new(plane(1)), Arc::new(plane(2))], chroma, bits, alpha: None };
+                nf.color = ColorInfo::REC709;
+            }
+            DeepFormat::Rgb(bits, color) => {
+                let max = ((1u32 << bits) - 1) as f32;
+                let plane = |k: usize| Arc::new((0..w * h).map(|i| (norm(i, k) * max).round() as u16).collect::<Vec<u16>>());
+                nf.data = PixelData::Rgb16 { planes: [plane(0), plane(1), plane(2)], bits, alpha: None };
+                nf.color = color;
+            }
+            DeepFormat::AlphaRamp => {
+                let mut out = px.to_vec();
+                for (i, p) in out.as_chunks_mut::<4>().0.iter_mut().enumerate() {
+                    p[3] = ((i % w) * 255 / w.max(2).saturating_sub(1)) as u8;
+                }
+                nf = VideoFrame::rgba8(f.width, f.height, out);
+            }
+        }
+        Ok(Arc::new(nf))
+    }
+    fn audio(&self, start: i64, frames: usize, sample_rate: u32) -> cfa4_media::Result<cfa4_frame::AudioBuffer> {
+        self.inner.audio(start, frames, sample_rate)
+    }
+}
+
+/// A `width × height` sequence with `format` footage, turned and shrunk over 8-bit demo footage.
+fn deep_scene(format: DeepFormat, width: u32, height: u32) -> Scene {
+    let mut b = Builder::new(2);
+    b.p.sequence_mut(b.seq).unwrap().settings.width = width;
+    b.p.sequence_mut(b.seq).unwrap().settings.height = height;
+    let bg = b.demo(DemoScene::Dunes);
+    let fg = b.demo(DemoScene::OceanSunset);
+    let inner = b.map.0.remove(&fg).unwrap();
+    b.map.0.insert(fg, Arc::new(Deep { inner, format }) as SharedSource);
+    b.place(0, bg, 0, 48);
+    let top = b.place(1, fg, 0, 48);
+    let (w, h) = (f64::from(width), f64::from(height));
+    b.fixed(top, "motion", &[("scale", fl(70.0)), ("rotation", fl(8.0)), ("position", pt(w * 0.55, h * 0.45))]);
+    b.fixed(top, "opacity", &[("opacity", fl(80.0))]);
+    b.at(12)
+}
+
+/// Pixels at least 1.5 px from every layer outline (as [`interior_diff`] does); every pixel of a
+/// plan that has no layer list.
+fn interior_mask(plan: &cfa4_render::plan::FramePlan) -> Box<dyn Fn(usize) -> bool> {
+    let cfa4_render::plan::FramePlan::Layers { width, layers, .. } = plan else { return Box::new(|_| true) };
+    let width = *width;
+    let inv: Vec<_> = layers.iter().filter_map(|l| Some((l.matrix.inverse()?, l.size().0 as f64, l.size().1 as f64))).collect();
+    Box::new(move |i| {
+        let (x, y) = ((i % width) as f64 + 0.5, (i / width) as f64 + 0.5);
+        !inv.iter().any(|(m, fw, fh)| {
+            let c = [(-1.5, -1.5), (1.5, -1.5), (-1.5, 1.5), (1.5, 1.5)].map(|(dx, dy)| {
+                let p = m.apply(Vec2::new(x + dx, y + dy));
+                p.x >= 0.0 && p.y >= 0.0 && p.x <= *fw && p.y <= *fh
+            });
+            c.iter().any(|v| *v != c[0])
+        })
+    })
+}
+
+/// The export path (`ExportRenderer`, float accumulator) against the CPU reference on every golden
+/// scene and on 10/12/16-bit, PQ, DCI X′Y′Z′, alpha and DCI-size fixtures. Prints one line of
+/// figures per scene. The GPU limits of AC-04/AC-18 are still to be measured on the reference
+/// machine, so only what already holds for the GPU is asserted: the GPU draws every scene it is
+/// given, the sizes match, and the 8-bit over-black difference away from layer outlines stays within
+/// the existing parity tolerance (p99 ≤ 6, mean < 1.5).
+#[test]
+fn gpu_export_float_parity() {
+    let Some(mut gpu) = cfa4_gpu::ExportRenderer::new() else {
+        eprintln!("SKIPPED (gpu export float parity): no adapter");
+        return;
+    };
+    let adapter = cfa4_gpu::shared_adapter().map_or_else(String::new, |a| format!("{} ({:?}, {:?}, {})", a.name, a.backend, a.device_type, a.driver_info));
+    eprintln!("adapter: {adapter}");
+    let mut cases: Vec<(String, Scene)> = scenes().into_iter().map(|(n, _, make)| (n.to_string(), make())).collect();
+    let pq = ColorInfo { transfer: Transfer::Pq, primaries: Primaries::Bt2020, ..ColorInfo::SRGB_FULL };
+    let xyz = ColorInfo { primaries: Primaries::Xyz, transfer: Transfer::St428, ..ColorInfo::SRGB_FULL };
+    for (name, format) in [
+        ("yuv10_420", DeepFormat::Yuv(10, Chroma::C420)),
+        ("yuv10_422", DeepFormat::Yuv(10, Chroma::C422)),
+        ("yuv12_444", DeepFormat::Yuv(12, Chroma::C444)),
+        ("yuv16_444", DeepFormat::Yuv(16, Chroma::C444)),
+        ("rgb12_pq2020", DeepFormat::Rgb(12, pq)),
+        ("rgb12_xyz", DeepFormat::Rgb(12, xyz)),
+        ("alpha_ramp", DeepFormat::AlphaRamp),
+    ] {
+        cases.push((name.into(), deep_scene(format, W, H)));
+    }
+    cases.push(("dci2k_yuv10_422".into(), deep_scene(DeepFormat::Yuv(10, Chroma::C422), 2048, 1080)));
+    cases.push(("dci4k_rgb12_xyz".into(), deep_scene(DeepFormat::Rgb(12, xyz), 4096, 2160)));
+
+    let mut failures = Vec::new();
+    for (name, s) in cases {
+        let t = RATE.tick_of(s.frame);
+        let cpu = render_sequence(&s.project, s.seq, t, RenderOptions::default(), &s.sources);
+        let plan = cfa4_render::plan::plan_frame(&s.project, s.seq, t, RenderOptions::default(), &s.sources);
+        let kind = match plan {
+            cfa4_render::plan::FramePlan::Layers { .. } => "layers",
+            cfa4_render::plan::FramePlan::Image(_) => "cpu image",
+            cfa4_render::plan::FramePlan::Composite { .. } => "cpu transition",
+        };
+        let Some(img) = gpu.render(&s.project, s.seq, t, RenderOptions::default(), &s.sources) else {
+            // the export path hands transitions to the CPU renderer; nothing else may be declined
+            if kind != "cpu transition" {
+                failures.push(format!("{name}: the GPU declined a {kind} plan"));
+            }
+            eprintln!("{name} ({kind}): rendered by the CPU");
+            continue;
+        };
+        assert_eq!((img.w, img.h), (cpu.w, cpu.h), "{name}");
+        let mask = interior_mask(&plan);
+        let m = cfa4_golden::parity::measure(&cpu.px, &img.px, cpu.w, cpu.h, &mask).unwrap();
+        let whole = cfa4_golden::parity::measure(&cpu.px, &img.px, cpu.w, cpu.h, |_| true).unwrap();
+        let (a, b) = (cpu.over_black_rgba8(), img.over_black_rgba8());
+        let mut d: Vec<u32> = a
+            .as_chunks::<4>()
+            .0
+            .iter()
+            .zip(b.as_chunks::<4>().0)
+            .enumerate()
+            .filter(|(i, _)| mask(*i))
+            .map(|(_, (x, y))| (0..3).map(|k| u32::from(x[k].abs_diff(y[k]))).max().unwrap_or(0))
+            .collect();
+        d.sort_unstable();
+        let (p99, mean) = (d[d.len() * 99 / 100], f64::from(d.iter().sum::<u32>()) / d.len() as f64);
+        eprintln!("{name} ({kind}): 8-bit p99 {p99} mean {mean:.3}; {m}");
+        eprintln!("{name} whole picture: {whole}");
+        if p99 > 6 || mean >= 1.5 {
+            failures.push(format!("{name}: 8-bit interior p99 {p99}, mean {mean:.3}"));
+        }
+    }
+    assert!(failures.is_empty(), "GPU export differs from the CPU reference:\n{}", failures.join("\n"));
 }

@@ -6210,6 +6210,9 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Narration	Narráció
 	Fit to Clip	Illesztés a kliphez
 	Listen	Meghallgatás
+	Find similar	Hasonlók keresése
+	Analysing sounds: {n} left…	Hangok elemzése: még {n}…
+	Sounds similar to {name}	Ehhez hasonló hangok: {name}
 	Suggested text ({length}), fits. Check it, then Apply.	Javasolt szöveg ({length}), belefér. Nézd át, majd kattints az Alkalmaz gombra.
 	Even the shortest suggestion ({length}) is too long.	Még a legrövidebb javaslat ({length}) is túl hosszú.
 	Narration fitted to the clip.	A narráció a klip hosszához illesztve.
@@ -6639,6 +6642,13 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Enter a password.	Adjon meg egy jelszót.
 	The passwords do not match.	A két jelszó nem egyezik.
 	Import pack…	Csomag importálása…
+	Save to library	Mentés a könyvtárba
+	Saves the text as <id>.json in the open recipe folder, after the same checks as an import. It enters the library as a draft.	A szöveget <id>.json néven menti a megnyitott receptmappába, az importtal azonos ellenőrzések után. Piszkozatként kerül a könyvtárba.
+	Open a recipe folder first; the recipe is saved into it.	Előbb nyisson meg egy receptmappát; a recept abba mentődik.
+	{file} saved to the library as a draft; it needs approval like any import.	{file} piszkozatként a könyvtárba mentve; jóváhagyás kell hozzá, mint minden importhoz.
+	Nothing was saved: the file in the library stays as it was.	Nem történt mentés: a könyvtárban lévő fájl változatlan maradt.
+	Overwrite recipe	Recept felülírása
+	A recipe file with this id is already in the library. Overwrite it with this text?	Ezzel az azonosítóval már van receptfájl a könyvtárban. Felülírja ezzel a szöveggel?
 	Open a recipe folder first; the pack is unpacked into it.	Előbb nyisson meg egy receptmappát; a csomag abba kicsomagolódik.
 	{n} files unpacked into {dest}.	{n} fájl kicsomagolva ide: {dest}.
 	Background Replace	Háttér cseréje
@@ -7273,6 +7283,11 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Note on Picture	Megjegyzés a képre
 	Click or drag on the Program monitor	Kattints vagy húzz a Program monitoron
 	Write a note for this spot…	Írj megjegyzést ehhez a helyhez…
+	Click or drag on the picture. Esc cancels.	Kattints vagy húzz a képen. Esc: mégse.
+	Click inside the picture.	A képen belülre kattints.
+	The monitor is not ready yet. Try again.	A monitor még nem áll készen. Próbáld újra.
+	Playback stopped. Click the spot again.	A lejátszás megállt. Kattints újra a helyre.
+	Spot marked. Write the note, then press Enter.	Hely kijelölve. Írd be a megjegyzést, majd Enter.
 	Save Grade as LUT…	Színkorrekció mentése LUT-ként…
 	Identity HaldCLUT…	Semleges HaldCLUT…
 	Import CDL…	CDL importálása…
@@ -8250,7 +8265,7 @@ skills.install	Removed the skill {name} from {target}.	A(z) {name} skill eltávo
 	Handheld	Kézikamera
 	Task GPU Memory	Feladatok GPU-memóriája
 	the GPU is not available	a GPU nem érhető el
-	Place	Elhelyezés
+	Place	Helyszín
 	Save as prefab	Mentés sablonként
 	Save 3D Prefab	3D sablon mentése
 	Place 3D Prefab	3D sablon elhelyezése
@@ -8281,3 +8296,54 @@ skills.install	Removed the skill {name} from {target}.	A(z) {name} skill eltávo
 	A player set to a lower level does not play the DVD titles	Az alacsonyabb szintre állított lejátszó nem játssza le a DVD címeit
 	Parental country	Szülői tábla országa
 	Two-letter country code of the parental table (for example US); empty: none	A szülői tábla kétbetűs országkódja (például US); üres: nincs
+	Write Chapters and Tags	Fejezetek és címkék írása
+	Chapters file	Fejezetfájl
+	Remove all chapters	Összes fejezet eltávolítása
+	Artist name	Előadó neve
+	Album name	Album neve
+	Release date	Megjelenés dátuma
+	AFD:	AFD:
+	Calendar	Naptár
+	A participant is on leave	Egy résztvevő szabadságon van
+	All day	Egész nap
+	Busy (counts as a conflict)	Foglalt (ütközésnek számít)
+	Cancel this occurrence	Ez az előfordulás elmarad
+	Deadlines	Határidők
+	Does not repeat	Nem ismétlődik
+	Every day	Minden nap
+	Every month	Minden hónap
+	Every week	Minden hét
+	Mon	H
+	Tue	K
+	Wed	Sze
+	Thu	Cs
+	Fri	P
+	Sat	Szo
+	Sun	V
+	New event	Új esemény
+	New shooting day	Új forgatási nap
+	Participants	Résztvevők
+	Remove the event	Az esemény törlése
+	Repeat	Ismétlés
+	Resource	Erőforrás
+	Saved. {n} conflict(s): see the list below.	Mentve. {n} ütközés: lásd az alábbi listát.
+	Shooting days	Forgatási napok
+	Shooting on a public holiday	Forgatás munkaszüneti napon
+	The participant is overloaded that day	A résztvevő aznap túlterhelt
+	The whole series	A teljes sorozat
+	These layers could not be shown: {names}	Ezeket a rétegeket nem lehetett megjeleníteni: {names}
+	This and the following	Ez és a következők
+	This move causes {n} conflict(s). Move it anyway?	Az áthelyezés {n} ütközést okoz. Mégis áthelyezi?
+	This occurrence	Ez az előfordulás
+	Time zone	Időzóna
+	Two events of one person overlap	Egy személy két eseménye átfedi egymást
+	Unavailability	Nem elérhető
+	This event cannot be saved as it is.	Az esemény így nem menthető.
+	The event no longer exists.	Az esemény már nem létezik.
+	This time zone is not known. Use a name such as Europe/Budapest.	Ez az időzóna ismeretlen. Használjon ilyen nevet: Europe/Budapest.
+	That occurrence does not exist.	Ez az előfordulás nem létezik.
+	That range is too large.	Ez a tartomány túl nagy.
+	A layer of the calendar could not be shown.	A naptár egyik rétegét nem lehetett megjeleníteni.
+	The repeat rule is not valid.	Az ismétlési szabály érvénytelen.
+	There is already a shooting day for that date and unit.	Erre a napra és egységre már van forgatási nap.
+	This shooting day cannot be saved as it is.	A forgatási nap így nem menthető.

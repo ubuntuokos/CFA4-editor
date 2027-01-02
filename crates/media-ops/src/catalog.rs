@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-//! The allow-list: nine operations of ffmpeg-skill (plan 1.1, "Első műveletkészlet").
+//! The allow-list: nine operations of ffmpeg-skill (plan 1.1, "Első műveletkészlet") and, from F5, `metadata`
+//! (the first P1 operation, plan chapter "F5").
 //!
 //! Left out on purpose: `render`, `batch`, every `--transcribe` / `--model` / `--engine` / `--words`
 //! (speech models are downloaded by the skill), `--hw` (empty on Linux), and the switches the adapter
@@ -35,6 +36,13 @@ pub enum Kind {
     Segments,
     /// `COLSxROWS`, each 1..=20.
     Tiles,
+    /// Free text for a container tag: at most `max_bytes` UTF-8 bytes, no control character (empty clears the tag).
+    Text {
+        max_bytes: usize,
+    },
+    /// An existing plain file under a read root or the work directory (read by the skill, so it is hashed
+    /// before and after like an input, AC-03).
+    InFile,
     /// A new file directly in the work directory (EDL, contact sheet, time map).
     OutFile {
         exts: &'static [&'static str],
@@ -87,6 +95,15 @@ const fn int(key: &'static str, flag: &'static str, min: i64, max: i64) -> Param
 const fn num(key: &'static str, flag: &'static str, min: f64, max: f64) -> Param {
     Param { key, flag, kind: Kind::Num { min, max } }
 }
+
+/// A container tag (`--title`, …): 256 bytes is room for any title, far below an argument-size problem.
+const fn tag(key: &'static str, flag: &'static str) -> Param {
+    Param { key, flag, kind: Kind::Text { max_bytes: 256 } }
+}
+
+/// Containers that can hold chapter markers (the skill's `CHAPTER_CONTAINERS`). `metadata` writes only into
+/// these: a tag-only write into `.mp3` or `.flac` is not on the first-iteration list.
+const CHAPTER_OUT: &[&str] = &["mp4", "m4v", "m4a", "mov", "mkv", "mka", "webm"];
 
 const PLATFORMS: &[&str] = &[
     "broadcast",
@@ -271,6 +288,27 @@ pub const OPERATIONS: &[Operation] = &[
         fixed: &["--preset=prores"],
         params: &[],
         note: "ProRes 422 HQ only: the base FFmpeg build has no software H.264, HEVC or AV1 encoder",
+    },
+    Operation {
+        name: "metadata",
+        script: "scripts/metadata.py",
+        role: Role::Execution,
+        min_inputs: 1,
+        max_inputs: 1,
+        output: Output::Required,
+        out_exts: CHAPTER_OUT,
+        fixed: &[],
+        params: &[
+            Param { key: "chapters", flag: "--chapters", kind: Kind::InFile },
+            flag("clearChapters", "--clear-chapters"),
+            tag("title", "--title"),
+            tag("artist", "--artist"),
+            tag("album", "--album"),
+            tag("comment", "--comment"),
+            tag("date", "--date"),
+            tag("genre", "--genre"),
+        ],
+        note: "chapters and tags only, every stream copied bit for bit (`-c copy`); no `--auto-chapters` (it runs silence and scene analysis); needs `chapters`, `clearChapters` or a tag",
     },
 ];
 

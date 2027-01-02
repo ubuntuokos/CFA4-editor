@@ -32,7 +32,7 @@ previewing a recipe never touches a project; `recipe.apply` writes the clip's ke
 
 | Item | Status | Reason |
 |---|---|---|
-| Saving a recipe edited in the Source tab into the library folder | open, needs an owner decision | the panel previews edited text but writes no file; a user-made recipe would have to enter the library through the same import checks and the approval flow |
+| Saving a recipe edited in the Source tab into the library folder | done (István chose "both": save and the import checks) | `recipe.save {source, dir, replace?}` (`crates/engine/src/recipes.rs`): the text goes through `parse_recipe` and a trial import against the folder, must be `user_made`, is written as `<id>.json` via a temporary file and rename (no symlink, no overwrite without `replace`), and enters the library on the next load as `Draft`; approval stays with the approval flow (E1, see the next row). The Source tab has a "Save to library" button (`recipes.save`; overwriting asks, `recipes.confirmOverwrite`, No by default) |
 | Apply through the F4 approval ledger and the Timeline Adapter | open, waits for E1 (`plan.prepare/commit/discard`, ticket #49) | `recipe.apply` is one undo step on the clips directly; a `Draft` recipe can be applied today, which the shared gate should decide |
 | A rendered frame in the preview (the clip with the recipe applied, at the scrub position) | open | the Preview tab draws the native curves; a picture needs a throw-away copy of the project through the F3 preview path |
 | Choosing the slot-to-clip binding in the panel | done | with several slots and at least as many selected clips, the panel shows one choice per slot (the selected clips as `#id`, first slot on the first clip) and Apply sends `bind {slot: clip}` |

@@ -10,6 +10,7 @@
 pub mod cdf_default;
 #[rustfmt::skip]
 pub mod block_flags;
+pub mod block_grid;
 pub mod block_tables;
 pub mod cdf_set;
 pub mod decode_partition;
@@ -27,6 +28,7 @@ pub mod obu;
 pub mod palette_dip;
 pub mod palette_tokens;
 pub mod partition;
+pub mod recon;
 pub mod residual;
 pub mod secondary_transform;
 pub mod seq;

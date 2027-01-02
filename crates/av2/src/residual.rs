@@ -909,7 +909,7 @@ pub fn coeffs(
             if sym.read_symbol(cdfs.cdf_mut(&DEFAULT_EOB_EXTRA_CDF, &[])?)? != 0 {
                 eob += 1 << (eob_pt - 3);
             }
-            for i in (0..=(eob_pt - 4) as i32).rev() {
+            for i in (0..=(eob_pt as i32 - 4)).rev() {
                 if sym.read_literal(1) != 0 {
                     eob += 1 << i;
                 }

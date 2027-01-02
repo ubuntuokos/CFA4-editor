@@ -84,12 +84,13 @@ def test_a_note_on_the_picture_is_picked_on_the_monitor_and_drawn() -> None:
     panel.spots_changed.connect(overlay.set_spots)
     overlay.spot_picked.connect(panel.set_spot)
     overlay.spot_cancelled.connect(panel.clear_spot)
+    overlay.spot_refused.connect(panel.show_hint)
     sent: list[tuple[str, dict[str, Any]]] = []
     panel.command.connect(lambda c, p: sent.append((c, p)))
     engine.tacks = [{**TACK, "spot": {"point": [200, 100], "clip": 1, "uid": 2}}]
     panel.show()
     panel.set_sequence(SEQUENCE)
-    assert overlay.shown_spots() == [(QRectF(QPointF(110, 70), QPointF(110, 70)), False)]
+    assert overlay.shown_spots() == [(QRectF(QPointF(110, 70), QPointF(110, 70)), False, "too dark?")]
 
     def mouse(kind: QEvent.Type, x: float, y: float) -> QMouseEvent:
         at = QPointF(x, y)
@@ -102,12 +103,33 @@ def test_a_note_on_the_picture_is_picked_on_the_monitor_and_drawn() -> None:
 
     # a click is a point, in frame pixels
     panel.pick_button.click()
+    assert overlay.spot_message == "Click or drag on the picture. Esc cancels."
+    # a press beside the picture says so and picking goes on
+    assert overlay.press(mouse(QEvent.Type.MouseButtonPress, 0, 0))
+    assert overlay.spot_armed and overlay.spot_drag is None
+    assert panel.hint.text() == overlay.spot_message == "Click inside the picture."
     drag((490, 290), (490, 290))
-    assert not overlay.spot_armed
+    assert not overlay.spot_armed and overlay.spot_message == ""
+    assert panel.hint.isVisible() and panel.hint.text() == "Spot marked. Write the note, then press Enter."
     panel.text.setText("this logo")
     panel.add_button.click()
     assert sent[-1] == ("tack.add", {"text": "this logo", "kind": "note", "point": [960.0, 540.0], "start": 254_016_000_000})
     assert not panel.pick_button.isChecked() and panel.pending is None
+
+    assert panel.hint.isHidden()
+
+    # a click before the monitor has its picture, or while playing, says why
+    panel.pick_button.click()
+    ready, overlay.data = overlay.data, None
+    overlay.press(mouse(QEvent.Type.MouseButtonPress, 490, 290))
+    assert panel.hint.text() == "The monitor is not ready yet. Try again."
+    overlay.data = ready
+    overlay.monitor.playing = True
+    overlay.monitor.stop = lambda: setattr(overlay.monitor, "playing", False)
+    overlay.press(mouse(QEvent.Type.MouseButtonPress, 490, 290))
+    assert panel.hint.text() == "Playback stopped. Click the spot again."
+    assert overlay.spot_armed and overlay.spot_drag is None
+    panel.pick_button.setChecked(False)
 
     # a drag is a rectangle, kept inside the frame
     panel.pick_button.click()
@@ -149,3 +171,39 @@ def test_arming_takes_the_keyboard_so_that_escape_cancels() -> None:
     assert view.hasFocus()
     overlay.arm_spot(False)
     window.close()
+
+
+def test_a_note_s_text_is_drawn_beside_its_spot() -> None:
+    """The picture shows what was written, not only where."""
+    from PySide6.QtCore import QRectF
+    from PySide6.QtGui import QColor, QImage, QPainter
+    from PySide6.QtWidgets import QApplication, QWidget
+
+    from cfa4_qt.panels.program_overlay import SPOT_LABEL_WIDTH, ProgramOverlay
+
+    app = QApplication.instance() or QApplication([])
+
+    class _View(QWidget):
+        def picture_rect(self) -> QRectF:
+            return QRectF(0, 0, 480, 270)
+
+    class _Monitor:
+        playhead = 0
+
+    view = _View()
+    view.resize(480, 270)
+    overlay = ProgramOverlay(view, None, lambda _c, _p: None)
+    overlay.monitor = _Monitor()
+    overlay.data = {"frame": [1920, 1080]}
+    overlay.set_spots([{"id": 1, "start": 0, "end": 5, "text": "too dark " * 40, "spot": {"point": [1800, 500]}}])
+    image = QImage(480, 270, QImage.Format.Format_RGB32)
+    image.fill(QColor("gray"))
+    p = QPainter(image)
+    ((mark, _selected, text),) = overlay.shown_spots()
+    label = overlay.spot_label_rect(p, mark, text)
+    overlay._paint_spots(p)
+    p.end()
+    # near the right edge the text goes to the left of the mark, inside the view
+    assert label.width() <= SPOT_LABEL_WIDTH and label.left() >= 0 and label.right() < mark.left()
+    assert image.pixelColor(int(label.left()) + 6, int(label.center().y())) != QColor("gray")
+    app.processEvents()

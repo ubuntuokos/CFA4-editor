@@ -178,6 +178,10 @@
   },
   {
    "from": "cfa4-golden",
+   "to": "cfa4-color"
+  },
+  {
+   "from": "cfa4-golden",
    "to": "cfa4-metrics"
   },
   {
@@ -455,10 +459,6 @@
   {
    "from": "cfa4-ffmpeg",
    "to": "cfa4-testkit"
-  },
-  {
-   "from": "cfa4-golden",
-   "to": "cfa4-color"
   },
   {
    "from": "cfa4-golden",
@@ -1889,6 +1889,13 @@
    "kind": "trait",
    "module": "timeline_render.rs",
    "name": "RenderedFrames"
+  },
+  {
+   "class": "frame",
+   "crate": "cfa4-frame",
+   "kind": "struct",
+   "module": "chroma.rs",
+   "name": "ChromaGrid"
   },
   {
    "class": "frame",
@@ -5849,6 +5856,13 @@
    "class": "other",
    "crate": "cfa4-frame",
    "kind": "struct",
+   "module": "chroma.rs",
+   "name": "Tap"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-frame",
+   "kind": "struct",
    "module": "convert.rs",
    "name": "Conversion"
   },
@@ -5921,6 +5935,13 @@
    "kind": "struct",
    "module": "lib.rs",
    "name": "Vec2"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-golden",
+   "kind": "struct",
+   "module": "parity.rs",
+   "name": "LinearParity"
   },
   {
    "class": "other",
@@ -17891,6 +17912,16 @@
    "to": "cfa4-time"
   },
   {
+   "from": "cfa4-golden/parity.rs",
+   "item": "Gamut",
+   "to": "cfa4-color"
+  },
+  {
+   "from": "cfa4-golden/parity.rs",
+   "item": "MetricError",
+   "to": "cfa4-metrics"
+  },
+  {
    "from": "cfa4-golden/validation.rs",
    "item": "MetricError",
    "to": "cfa4-metrics"
@@ -18023,6 +18054,11 @@
   {
    "from": "cfa4-gpu/lib.rs",
    "item": "Chroma",
+   "to": "cfa4-frame"
+  },
+  {
+   "from": "cfa4-gpu/lib.rs",
+   "item": "chroma",
    "to": "cfa4-frame"
   },
   {

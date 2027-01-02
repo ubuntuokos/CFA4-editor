@@ -5980,6 +5980,9 @@ export.summary	Low	låg
 	Narration	Berättarröst
 	Fit to Clip	Anpassa till klipp
 	Listen	Lyssna
+	Find similar	Hitta liknande
+	Analysing sounds: {n} left…	Analyserar ljud: {n} kvar…
+	Sounds similar to {name}	Ljud som liknar {name}
 	Suggested text ({length}), fits. Check it, then Apply.	Föreslagen text ({length}) får plats. Granska den och välj sedan Använd.
 	Even the shortest suggestion ({length}) is too long.	Även det kortaste förslaget ({length}) är för långt.
 	Narration fitted to the clip.	Berättarrösten anpassad till klippet.
@@ -6301,6 +6304,13 @@ export.summary	Low	låg
 	Import pack…	Importera paket…
 	Open a recipe folder first; the pack is unpacked into it.	Öppna först en receptmapp; paketet packas upp i den.
 	{n} files unpacked into {dest}.	{n} filer uppackade i {dest}.
+	Save to library	Spara i biblioteket
+	Saves the text as <id>.json in the open recipe folder, after the same checks as an import. It enters the library as a draft.	Sparar texten som <id>.json i den öppna receptmappen efter samma kontroller som vid import. Den hamnar i biblioteket som utkast.
+	Open a recipe folder first; the recipe is saved into it.	Öppna först en receptmapp; receptet sparas i den.
+	{file} saved to the library as a draft; it needs approval like any import.	{file} sparades i biblioteket som utkast; det måste godkännas som varje import.
+	Nothing was saved: the file in the library stays as it was.	Inget sparades: filen i biblioteket är oförändrad.
+	Overwrite recipe	Skriv över recept
+	A recipe file with this id is already in the library. Overwrite it with this text?	Det finns redan en receptfil med detta id i biblioteket. Skriva över den med den här texten?
 	Background Replace	Byt bakgrund
 	Replacement Layer	Ersättningslager
 	ADM file:	ADM-fil:
@@ -7015,6 +7025,11 @@ export.summary	Low	låg
 	Note on Picture	Anteckning i bilden
 	Click or drag on the Program monitor	Klicka eller dra i programmonitorn
 	Write a note for this spot…	Skriv en anteckning för den här platsen…
+	Click or drag on the picture. Esc cancels.	Klicka eller dra i bilden. Esc avbryter.
+	Click inside the picture.	Klicka inuti bilden.
+	The monitor is not ready yet. Try again.	Monitorn är inte klar än. Försök igen.
+	Playback stopped. Click the spot again.	Uppspelningen stoppades. Klicka på platsen igen.
+	Spot marked. Write the note, then press Enter.	Platsen är markerad. Skriv anteckningen och tryck på Enter.
 	Save Grade as LUT…	Spara färggradering som LUT…
 	Identity HaldCLUT…	Neutral HaldCLUT…
 	Import CDL…	Importera CDL…
@@ -7853,3 +7868,10 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} borttagen fr
 	A player set to a lower level does not play the DVD titles	En spelare inställd på lägre nivå spelar inte upp dvd-titlarna
 	Parental country	Land för föräldrakontroll
 	Two-letter country code of the parental table (for example US); empty: none	Landskod med två bokstäver för tabellen (till exempel US); tom: ingen
+	Write Chapters and Tags	Skriv kapitel och taggar
+	Chapters file	Kapitelfil
+	Remove all chapters	Ta bort alla kapitel
+	Artist name	Artistens namn
+	Album name	Albumets namn
+	Release date	Utgivningsdatum
+	AFD:	AFD:

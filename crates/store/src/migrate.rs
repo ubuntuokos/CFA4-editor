@@ -553,7 +553,7 @@ CREATE TABLE mi.asset (
     CHECK ((hash_alg IS NULL) = (content_hash IS NULL)),
     CHECK (index_state = 'pending_hash' OR content_hash IS NOT NULL)
 );
--- which project files use an asset; `project_id` stays empty until the `.fcproj` has a stable id
+-- which project files use an asset; `project_id` stays empty until the `.fcproj` has a stable id (renamed `project_uuid` by step 3, MI-N7)
 CREATE TABLE mi.project_link (
     asset_id uuid NOT NULL REFERENCES mi.asset (id) ON DELETE CASCADE,
     project_path text NOT NULL CHECK (length(project_path) BETWEEN 1 AND 4096),
@@ -674,6 +674,17 @@ CREATE TABLE mi.change_event (
 CREATE INDEX change_event_asset ON mi.change_event (asset_id, id);
 "#,
         down: "DROP TABLE mi.change_event;",
+    },
+    // MI-N7 (CFA4-MEDIA-INTELLIGENCE-001 J.4): the link to a project is the stable `project_uuid` of the
+    // `.fcproj` (AGENTIC D-2, ADR 0024), not `project_id`. Still nullable: a row written before a project
+    // carried the uuid keeps working by path; a missing uuid is never a search error.
+    Step {
+        version: 3,
+        up: r#"
+ALTER TABLE mi.project_link RENAME COLUMN project_id TO project_uuid;
+CREATE INDEX project_link_uuid ON mi.project_link (project_uuid) WHERE project_uuid IS NOT NULL;
+"#,
+        down: "DROP INDEX mi.project_link_uuid; ALTER TABLE mi.project_link RENAME COLUMN project_uuid TO project_id;",
     },
 ];
 

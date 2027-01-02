@@ -367,16 +367,20 @@ fn the_mixer_strip_of_a_sound_source_is_edited_and_validated() {
     let bg = source(&mut s, json!({"type": "color"}));
     let mic = source(&mut s, json!({"type": "audioInput", "volumeDb": -6.5, "muted": true, "syncOffsetMs": 80}));
     let shown = ok(&mut s, "live.studio.scenes", json!({}));
-    assert_eq!(shown["scenes"][0]["sources"][1]["mix"], json!({"volumeDb": -6.5, "muted": true, "syncOffsetMs": 80}));
+    assert_eq!(shown["scenes"][0]["sources"][1]["mix"], json!({"volumeDb": -6.5, "muted": true, "syncOffsetMs": 80, "monitoring": false}));
     // a plain strip is still shown, with its defaults
     let desk = source(&mut s, json!({"type": "audioOutput"}));
     let shown = ok(&mut s, "live.studio.scenes", json!({}));
-    assert_eq!(shown["scenes"][0]["sources"][2]["mix"], json!({"volumeDb": 0.0, "muted": false, "syncOffsetMs": 0}));
+    assert_eq!(shown["scenes"][0]["sources"][2]["mix"], json!({"volumeDb": 0.0, "muted": false, "syncOffsetMs": 0, "monitoring": false}));
     // a part of the strip changes, the rest stays
     ok(&mut s, "live.studio.source.set", json!({"id": mic, "muted": false}));
     let a = program_audio(&s.project.studio);
     assert_eq!((a[0].source, a[0].mix.volume_db, a[0].mix.muted, a[0].mix.sync_offset_ms), (mic, -6.5, false, 80));
     assert_eq!(a[1].source, desk);
+    ok(&mut s, "live.studio.source.set", json!({"id": desk, "monitoring": true}));
+    assert!(program_audio(&s.project.studio)[1].mix.monitoring);
+    s.undo();
+    assert!(!program_audio(&s.project.studio)[1].mix.monitoring, "monitoring is one undo step");
     for p in [
         json!({"id": mic, "volumeDb": 21}),
         json!({"id": mic, "volumeDb": -101}),
@@ -387,6 +391,8 @@ fn the_mixer_strip_of_a_sound_source_is_edited_and_validated() {
         json!({"id": mic, "syncOffsetMs": 1.5}),
         json!({"id": mic, "syncOffsetMs": 5_000_000_000i64}),
         json!({"id": bg, "muted": true}),
+        json!({"id": mic, "monitoring": 1}),
+        json!({"id": bg, "monitoring": true}),
     ] {
         assert!(s.execute("live.studio.source.set", p.clone()).is_err(), "{p}");
     }

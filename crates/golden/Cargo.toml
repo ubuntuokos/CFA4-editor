@@ -15,6 +15,7 @@ workspace = true
 # and serialisation, never the renderer. Scenes and rendering stay in the dev-dependencies.
 # Goldens live in `goldens/` (see docs/testing.md §3).
 [dependencies]
+cfa4-color = { workspace = true }
 cfa4-metrics = { workspace = true }
 serde = { workspace = true }
 serde_json = { workspace = true }
@@ -23,7 +24,6 @@ sha2 = { workspace = true }
 [dev-dependencies]
 cfa4-testkit = { workspace = true }
 cfa4-lineart = { workspace = true }
-cfa4-color = { workspace = true }
 cfa4-frame = { workspace = true }
 cfa4-time = { workspace = true }
 cfa4-geom = { workspace = true }

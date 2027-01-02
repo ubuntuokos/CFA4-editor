@@ -6024,6 +6024,9 @@
 	Narration	Sprechertext
 	Fit to Clip	An Clip anpassen
 	Listen	Anhören
+	Find similar	Ähnliche suchen
+	Analysing sounds: {n} left…	Klänge werden analysiert: noch {n}…
+	Sounds similar to {name}	Ähnliche Klänge wie {name}
 	Suggested text ({length}), fits. Check it, then Apply.	Vorgeschlagener Text ({length}), passt. Prüfen, dann Anwenden.
 	Even the shortest suggestion ({length}) is too long.	Selbst der kürzeste Vorschlag ({length}) ist zu lang.
 	Narration fitted to the clip.	Sprechertext an den Clip angepasst.
@@ -6345,6 +6348,13 @@
 	Import pack…	Paket importieren…
 	Open a recipe folder first; the pack is unpacked into it.	Öffnen Sie zuerst einen Rezeptordner; das Paket wird darin entpackt.
 	{n} files unpacked into {dest}.	{n} Dateien in {dest} entpackt.
+	Save to library	In der Bibliothek speichern
+	Saves the text as <id>.json in the open recipe folder, after the same checks as an import. It enters the library as a draft.	Speichert den Text als <id>.json im geöffneten Rezeptordner, nach denselben Prüfungen wie beim Import. Er kommt als Entwurf in die Bibliothek.
+	Open a recipe folder first; the recipe is saved into it.	Öffnen Sie zuerst einen Rezeptordner; das Rezept wird darin gespeichert.
+	{file} saved to the library as a draft; it needs approval like any import.	{file} wurde als Entwurf in der Bibliothek gespeichert; es braucht eine Freigabe wie jeder Import.
+	Nothing was saved: the file in the library stays as it was.	Es wurde nichts gespeichert: Die Datei in der Bibliothek bleibt unverändert.
+	Overwrite recipe	Rezept überschreiben
+	A recipe file with this id is already in the library. Overwrite it with this text?	In der Bibliothek liegt schon eine Rezeptdatei mit dieser ID. Mit diesem Text überschreiben?
 	Background Replace	Hintergrund ersetzen
 	Replacement Layer	Ersatzebene
 	ADM file:	ADM-Datei:
@@ -7034,6 +7044,11 @@
 	Note on Picture	Notiz im Bild
 	Click or drag on the Program monitor	In den Programmmonitor klicken oder darin ziehen
 	Write a note for this spot…	Notiz zu dieser Stelle schreiben…
+	Click or drag on the picture. Esc cancels.	Ins Bild klicken oder ziehen. Esc bricht ab.
+	Click inside the picture.	Klicken Sie ins Bild.
+	The monitor is not ready yet. Try again.	Der Monitor ist noch nicht bereit. Versuchen Sie es erneut.
+	Playback stopped. Click the spot again.	Wiedergabe angehalten. Klicken Sie die Stelle erneut an.
+	Spot marked. Write the note, then press Enter.	Stelle markiert. Notiz schreiben und Enter drücken.
 	Save Grade as LUT…	Grading als LUT speichern…
 	Identity HaldCLUT…	Neutrales HaldCLUT…
 	Import CDL…	CDL importieren…
@@ -7870,3 +7885,10 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} aus {target}
 	A player set to a lower level does not play the DVD titles	Ein auf eine niedrigere Stufe eingestellter Player spielt die DVD-Titel nicht ab
 	Parental country	Land der Jugendschutztabelle
 	Two-letter country code of the parental table (for example US); empty: none	Zweibuchstabiger Ländercode der Tabelle (zum Beispiel US); leer: keiner
+	Write Chapters and Tags	Kapitel und Tags schreiben
+	Chapters file	Kapiteldatei
+	Remove all chapters	Alle Kapitel entfernen
+	Artist name	Name des Künstlers
+	Album name	Albumname
+	Release date	Veröffentlichungsdatum
+	AFD:	AFD:

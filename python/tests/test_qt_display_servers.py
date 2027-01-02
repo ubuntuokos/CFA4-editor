@@ -29,6 +29,7 @@ import time
 from collections.abc import Iterator
 from contextlib import contextmanager
 from pathlib import Path
+from typing import Any, NoReturn
 
 import pytest
 
@@ -58,7 +59,7 @@ def _engine(tmp_path: Path) -> str:
     return str(fake)
 
 
-def _skip(reason: str) -> None:
+def _skip(reason: str) -> NoReturn:
     """Skip, or fail where CI promised the display servers (``CFA4_REQUIRE_DISPLAY_SERVERS=1``)."""
     if os.environ.get("CFA4_REQUIRE_DISPLAY_SERVERS") == "1":
         pytest.fail(reason)
@@ -124,13 +125,14 @@ class _Client:
         self.file = self.sock.makefile("rb")
         self.n = 0
 
-    def call(self, method: str, params: dict | None = None) -> dict:
+    def call(self, method: str, params: dict[str, Any] | None = None) -> dict[str, Any]:
         self.n += 1
         self.sock.sendall(json.dumps({"id": self.n, "method": method, "params": params or {}}).encode() + b"\n")
         reply = json.loads(self.file.readline())
         assert reply.get("id") == self.n, reply
         assert reply.get("ok") is True, reply
-        return reply.get("result")
+        result: dict[str, Any] = reply.get("result")
+        return result
 
     def close(self) -> None:
         self.file.close()

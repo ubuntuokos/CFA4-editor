@@ -169,6 +169,57 @@ fn spectral_centroid_hz(samples: &[f32], sample_rate: u32) -> f32 {
     if mag_sum <= 0.0 { 0.0 } else { (weighted / mag_sum) as f32 }
 }
 
+/// Samples per analysis window of [`SoundProfile::measure`].
+const PROFILE_WINDOW: usize = 512;
+/// Windows spread over the analysed audio for the spectral centroid.
+const PROFILE_WINDOWS: usize = 16;
+
+/// Acoustic profile of one sound, for "sounds like this one" (plan 5.3): no model, no database,
+/// deterministic. Five features on fixed scales, so a distance does not depend on what else is in
+/// the catalogue. It is a ranking, not a probability.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct SoundProfile([f32; 5]);
+
+impl SoundProfile {
+    /// `mono` is the start of the sound (the caller bounds it); `duration` is the whole sound's.
+    pub fn measure(mono: &[f32], sample_rate: u32, duration: Tick) -> Self {
+        let clean = |v: f32| if v.is_finite() { v.clamp(-8.0, 8.0) } else { 0.0 };
+        let mut sum = 0.0f64;
+        let mut peak = 0.0f32;
+        for &s in mono {
+            let s = clean(s);
+            sum += f64::from(s) * f64::from(s);
+            peak = peak.max(s.abs());
+        }
+        let rms = if mono.is_empty() { 0.0 } else { (sum / mono.len() as f64).sqrt() as f32 };
+        // the centroid of windows spread over the sound, each weighted by its energy: the first
+        // window alone is often silence or only the attack
+        let step = (mono.len() / PROFILE_WINDOWS).max(PROFILE_WINDOW);
+        let (mut weighted, mut weight) = (0.0f64, 0.0f64);
+        for window in mono.chunks(step).take(PROFILE_WINDOWS) {
+            let window = window.get(..PROFILE_WINDOW).unwrap_or(window);
+            let energy: f64 = window.iter().map(|&s| f64::from(clean(s)).powi(2)).sum();
+            weighted += energy * f64::from(spectral_centroid_hz(window, sample_rate));
+            weight += energy;
+        }
+        let centroid = if weight > 0.0 { (weighted / weight) as f32 } else { 0.0 };
+        let db = |v: f32| 20.0 * v.max(1e-6).log10();
+        let seconds = (duration.0.max(0) as f64 / Tick::from_units(1, 1).0 as f64) as f32;
+        Self([
+            seconds.max(0.01).log2() / 2.0,  // one unit: four times as long
+            db(rms) / 12.0,                  // one unit: 12 dB
+            (db(peak) - db(rms)) / 6.0,      // one unit: 6 dB of crest factor (percussive or steady)
+            centroid.max(20.0).log2(),       // one unit: one octave
+            zero_crossing_rate(mono) * 10.0, // one unit: a tenth of the samples (noisiness)
+        ])
+    }
+
+    /// Euclidean distance: 0 for the same features, larger is less alike.
+    pub fn distance(&self, other: &Self) -> f32 {
+        self.0.iter().zip(other.0.iter()).map(|(a, b)| (a - b) * (a - b)).sum::<f32>().sqrt()
+    }
+}
+
 /// Validate descriptor caps (R2.4).
 pub fn check_descriptor(d: &AudioSearchDescriptor) -> Result<(), DesignError> {
     if d.tags.len() > MAX_TAGS || d.tags.iter().any(|t| t.trim().is_empty() || t.chars().count() > MAX_TEXT) {
@@ -319,6 +370,20 @@ mod tests {
         let ranked = search_catalog(&entries, &q);
         assert_eq!(ranked[0].id, "rain-1");
         assert_eq!(ranked[1].id, "wind-1");
+    }
+
+    #[test]
+    fn sound_profile_ranks_the_closer_sound_first_and_takes_hostile_samples() {
+        let tone = |hz: f32, amp: f32, n: usize| (0..n).map(|i| amp * (i as f32 * hz * std::f32::consts::TAU / 48_000.0).sin()).collect::<Vec<_>>();
+        let second = Tick::from_units(1, 1);
+        let low = SoundProfile::measure(&tone(200.0, 0.5, 48_000), 48_000, second);
+        let near = SoundProfile::measure(&tone(240.0, 0.5, 48_000), 48_000, second);
+        let high = SoundProfile::measure(&tone(6_000.0, 0.5, 48_000), 48_000, second);
+        assert_eq!(low.distance(&low), 0.0);
+        assert!(low.distance(&near) < low.distance(&high), "{} {}", low.distance(&near), low.distance(&high));
+        for mono in [&[][..], &[f32::NAN, f32::INFINITY, -1e30][..], &[0.0; 7][..]] {
+            assert!(low.distance(&SoundProfile::measure(mono, 0, Tick(i64::MIN))).is_finite());
+        }
     }
 
     #[test]

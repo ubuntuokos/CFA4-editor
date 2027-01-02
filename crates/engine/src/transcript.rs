@@ -29,9 +29,22 @@ fn spec(id: &'static str, label: &'static str, menu: &'static [&'static str], pa
     CommandSpec { id, label, menu, shortcut: None, params, enabled, run, journal }
 }
 
-/// Where downloaded speech models live (`<data dir>/models`).
+/// The one default folder for every downloaded AI model (speech, voices, face, VAD), on the
+/// owner's machine (owner decision, 2027-01-02): nothing downloads models anywhere else.
+pub const DEFAULT_MODELS_DIR: &str = "/opt/AI-modells/CFA4";
+
+/// `CFA4_MODELS_DIR` overrides [`DEFAULT_MODELS_DIR`] (an absolute path; tests point it at a temporary folder).
+pub const MODELS_DIR_ENV: &str = "CFA4_MODELS_DIR";
+
+/// [`models_dir`] from the value of [`MODELS_DIR_ENV`]: an absolute, non-empty path wins, else the default.
+pub fn models_dir_from(env: Option<std::ffi::OsString>) -> std::path::PathBuf {
+    env.map(std::path::PathBuf::from).filter(|p| p.is_absolute()).unwrap_or_else(|| std::path::PathBuf::from(DEFAULT_MODELS_DIR))
+}
+
+/// Where downloaded AI models live: `CFA4_MODELS_DIR`, else `/opt/AI-modells/CFA4`. The only
+/// place that names this folder; every model download and lookup goes through it.
 pub fn models_dir() -> Option<std::path::PathBuf> {
-    crate::autosave::default_data_dir().map(|d| d.join("models"))
+    Some(models_dir_from(std::env::var_os(MODELS_DIR_ENV)))
 }
 
 /// Whether speech-to-text can run: the speech worker (AI-MOVE phase 4: the editor has no model

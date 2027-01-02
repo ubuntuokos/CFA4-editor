@@ -44,6 +44,7 @@ cfa4-audit = { path = "crates/audit" }
 cfa4-assurance = { path = "crates/assurance" }
 cfa4-adapters = { path = "crates/adapters" }
 cfa4-geom = { path = "crates/geom" }
+cfa4-lottie = { path = "crates/lottie" }
 cfa4-brush = { path = "crates/brush" }
 cfa4-motion = { path = "crates/motion" }
 cfa4-color = { path = "crates/color" }
@@ -59,8 +60,11 @@ cfa4-dvd = { path = "crates/dvd" }
 cfa4-bluray = { path = "crates/bluray" }
 cfa4-st2110 = { path = "crates/st2110" }
 cfa4-io-core = { path = "crates/io-core" }
+cfa4-afd = { path = "crates/afd" }
 cfa4-anc = { path = "crates/anc" }
 cfa4-capture = { path = "crates/capture" }
+cfa4-decklink = { path = "crates/decklink" }
+cfa4-io = { path = "crates/io" }
 cfa4-mpeg2v = { path = "crates/mpeg2v" }
 cfa4-dv = { path = "crates/dv" }
 cfa4-lcevc = { path = "crates/lcevc" }

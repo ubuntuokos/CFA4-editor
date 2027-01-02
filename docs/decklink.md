@@ -83,3 +83,53 @@ Minden hardveres mérés eredménye a `docs/development/reference-machine.md` m�
 | --- | --- | --- |
 | 1 | A kártya megvásárlása és beszerelése (D8), a PCIe-hely kiválasztása | tulajdonos |
 | 2 | Jelgenerátor és referencia-szinkronjel beszerzése vagy kölcsönzése | tulajdonos |
+
+## 3. A DeckLink-réteg fordítása és tesztelése (F1b.1–F1b.3, F1b.8)
+
+| Mit | Hogyan |
+| --- | --- |
+| Alapértelmezett build | `cargo build -p cfa4-io-host`: SDK-fejléc nélkül is fordul; a DeckLink-szolgáltató `NotInstalled` (telepítési útmutatóval), az eszközlista üres. Ez kerül a CI-be |
+| Tesztek (CI és helyben) | `cargo test -p cfa4-decklink -p cfa4-io -p cfa4-io-host -p cfa4-capture`: a C++ shim a forgatókönyv-vezérelt `fake` háttérrel fut (nincs SDK, nincs hardver), a felügyelő shell-szkript hosttal és a valódi `cfa4-io-host` bináris ellen is próbálva |
+| Valódi SDK | `CFA4_DECKLINK_SDK_DIR=/út/az/SDK-hoz cargo build -p cfa4-io-host --features decklink` (a könyvtár, amelyben a `DeckLinkAPI.h` van, vagy ennek `include` / `Linux/include` alkönyvtára; a fejlécek nem kerülnek a repóba, 1.2) |
+| Mit nem fordít a CI | `crates/decklink/shim/sdk_backend.cpp`: SDK nélkül nem fordítható. **Az F1b.4 előtt a referenciagépen le kell fordítani és ki kell próbálni** (1.5, 1. sor); amíg ez nem történt meg, nincs bizonyíték arra, hogy az SDK-ághoz tartozó kód fordul |
+| Még nincs | eszközfelderítés és hot-plug (`IDeckLinkDiscovery`), módtámogatás, a bemenet gyűrűhöz kötése, és az `ioHost` sandbox-profil alkalmazása a hostban (F1b.4–F1b.7, F1b.9; kártyához kötött) |
+
+## 4. ANC, feliratok és AFD (F3)
+
+A hardver nélküli rész: a kártya nélkül, a mock eszközzel és a `cfa4-anc` tesztvektoraival ellenőrizhető.
+
+### 4.1 Mi hova kerül
+
+| Tartalom | Hol | Megjegyzés |
+| --- | --- | --- |
+| ST 291 csomag, paritás, ellenőrzőösszeg, v210 VANC-sor | `cfa4-anc` (`st291`, `v210`) | sérült csomag (paritás, összeg, hossz) a `faults` listában, nincs összeomlás |
+| ST 334 feliratcsomag (DID 61h, SDID 01h) → felirat, MCC | `cfa4-captions::anc` | a CDP-k változatlanul kerülnek az MCC-be |
+| AFD és bar data (ST 2016-3: DID 41h, SDID 05h, 8 adatszó) | `cfa4-afd::anc` | írás szigorú, olvasás a fenntartott szavakra elnéző és számol |
+| AFD-sáv (változáspontok, számlálók) | `cfa4-afd::AfdTrack` | legfeljebb 65 536 változáspont, felette `truncated` |
+
+### 4.2 Oldalfájlok a felvétel mellett
+
+A `cfa4-ingest-capture` a felvétel lezárása után, a médiafájl neve alapján, atomikusan (ideiglenes név, majd átnevezés) írja:
+
+- `<név>.afd.json` (`cfa4-afd-track/1`): képkockaszám, képfrekvencia, változáspontok (az AFD-bájt és az öt bar data bájt; csomag nélküli szakasz külön állapot), számlálók. Ha a jelben nem volt AFD, nincs fájl.
+- `<név>.mcc`: a jelben érkezett feliratcsomagok (CEA-608 és CEA-708) változatlanul; az MCC csak 24, 25, 29,97, 50 és 59,94 Hz-en értelmezett, más képfrekvencián a jelentés `lost` sort kap.
+
+A `RecordReport.preserved` az `afd-sidecar` és a `captions-sidecar` nevet adja; ha az oldalfájl nem írható, a `lost` listában `afd_sidecar` vagy `captions_sidecar` sor jelzi, és nem marad félig írt fájl.
+
+A felvett MXF fájl maga is viszi az ANC-t (ST 436), ezért az MXF-ből a felirat a meglévő „MXF ANC captions” importtal is bekerül feliratsávként; az MCC az önálló, szerkesztőprogramtól független másolat.
+
+### 4.3 Az AFD a klipen és a felületen (F3.4.4–F3.4.6)
+
+A médiafájl importálásakor (`file.import`) a motor megkeresi a fájl melletti `<név>.afd.json` oldalfájlt (a névszabály a felvételé: a médiafájl neve `afd.json` kiterjesztéssel), és a klip metaadatába az **`AFD`** mezőt írja:
+
+- Az érték tömör és nyelvfüggetlen: a kódok az első előfordulásuk sorrendjében, legfeljebb négy (utána `…`), majd a kódolt képarány. Például `10 · 16:9`, `10/8/10 · 16:9`. A bar data és a képkockánkénti sáv nem kerül a mezőbe; az oldalfájl a teljes adat.
+- A mező **csak olvasó**: a Metadata panel nem szerkeszthetőként listázza, a `metadata.set` elutasítja (`read-only`), akkor is, ha a klipnek nincs ilyen mezője. A többi mező szerkesztése változatlan.
+- Nincs oldalfájl, nincs benne csomag, az oldalfájl sérült, ismeretlen sémaverziójú vagy 8 MiB-nál nagyobb: nincs mező, az import többi része változatlan. A régi projektek is változatlanok; a mező a projekttel együtt mentődik és töltődik.
+- Az import és a mező egyetlen visszavonási lépés („Import …”).
+- A Qt6 Info panel az `AFD:` sort a Video és Codec sorok után mutatja, ha a mező van.
+
+Az AFD-t a program **nem alkalmazza a képre** (nincs vágás vagy keretezés az `active_image` szerint), és a renderelt export nem viszi tovább; az AFD szerkesztése, MXF/MOV-beágyazása és más forrásból érkező AFD olvasása külön terv tárgya (CFA4-DECKLINK-001 12.4).
+
+### 4.4 Ami még nincs meg (az F3 többi része)
+
+Az ATC időkód (F3.4b), az ST 2038 (F3.5), a kimeneti visszaírás (F3.6) és a kártya ANC-API-ja (F3.2, az F1b után) külön munka. A valódi hurokteszt (ismert AFD-sorozat a kártya kimenetén és bemenetén) hardvert kér; az F1b.9 szkriptjével készül, addig a `docs/development/deferred-physical-tests.md` sora tartja (R1.15).

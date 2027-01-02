@@ -1,0 +1,17 @@
+[package]
+name = "cfa4-io"
+description = "Supervisor of the capture and playout host process (layer L5, CFA4-DECKLINK-001 F1b.3, ADR 0019): starts cfa4-io-host, speaks the cfa4-capture line protocol, restarts it after a crash and reports its state"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+cfa4-capture = { workspace = true }
+log = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }

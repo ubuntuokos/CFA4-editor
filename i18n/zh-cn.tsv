@@ -5984,6 +5984,9 @@
 	Narration	旁白
 	Fit to Clip	适配剪辑
 	Listen	试听
+	Find similar	查找相似声音
+	Analysing sounds: {n} left…	正在分析声音：剩余 {n}…
+	Sounds similar to {name}	与 {name} 相似的声音
 	Suggested text ({length}), fits. Check it, then Apply.	建议文本（{length}）可以放下。请检查后应用。
 	Even the shortest suggestion ({length}) is too long.	即使最短的建议（{length}）也太长。
 	Narration fitted to the clip.	旁白已适配剪辑。
@@ -6305,6 +6308,13 @@
 	Import pack…	导入包…
 	Open a recipe folder first; the pack is unpacked into it.	请先打开配方文件夹；包会解压到其中。
 	{n} files unpacked into {dest}.	已将 {n} 个文件解压到 {dest}。
+	Save to library	保存到库
+	Saves the text as <id>.json in the open recipe folder, after the same checks as an import. It enters the library as a draft.	经过与导入相同的检查后,将文本以 <id>.json 保存到已打开的配方文件夹。它以草稿形式进入库。
+	Open a recipe folder first; the recipe is saved into it.	请先打开配方文件夹;配方会保存到其中。
+	{file} saved to the library as a draft; it needs approval like any import.	{file} 已作为草稿保存到库;与任何导入一样需要批准。
+	Nothing was saved: the file in the library stays as it was.	未保存任何内容:库中的文件保持原样。
+	Overwrite recipe	覆盖配方
+	A recipe file with this id is already in the library. Overwrite it with this text?	库中已有相同 id 的配方文件。要用此文本覆盖吗?
 	Background Replace	背景替换
 	Replacement Layer	替换图层
 	ADM file:	ADM 文件：
@@ -6993,6 +7003,11 @@
 	Note on Picture	在画面上添加备注
 	Click or drag on the Program monitor	在节目监视器上单击或拖动
 	Write a note for this spot…	为此位置写备注…
+	Click or drag on the picture. Esc cancels.	在画面上单击或拖动。按 Esc 取消。
+	Click inside the picture.	请在画面内单击。
+	The monitor is not ready yet. Try again.	监视器尚未就绪，请重试。
+	Playback stopped. Click the spot again.	播放已停止，请再次单击该位置。
+	Spot marked. Write the note, then press Enter.	位置已标记。写下备注后按 Enter。
 	Save Grade as LUT…	将调色另存为 LUT…
 	Identity HaldCLUT…	中性 HaldCLUT…
 	Import CDL…	导入 CDL…
@@ -7850,3 +7865,10 @@ skills.install	Removed the skill {name} from {target}.	已从 {target} 删除技
 	A player set to a lower level does not play the DVD titles	设置为较低级别的播放器不会播放DVD标题
 	Parental country	家长控制国家
 	Two-letter country code of the parental table (for example US); empty: none	表的两位国家代码（例如 US）；留空：无
+	Write Chapters and Tags	写入章节和标签
+	Chapters file	章节文件
+	Remove all chapters	移除所有章节
+	Artist name	艺术家名称
+	Album name	专辑名称
+	Release date	发行日期
+	AFD:	AFD:

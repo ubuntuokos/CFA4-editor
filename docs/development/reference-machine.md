@@ -18,6 +18,44 @@ ne kérdezze meg újra a tulajdonostól. Ha a gép változik, ezt a fájlt kell 
 | Grafikai platform | Wayland |
 | Qt | 6.10.2 |
 | Rendszermag | 7.0.0-43-generic (64 bit) |
+| AI-modellek mappája (fejlesztés, teszt) | `/opt/AI-modells/CFA4`; modell máshova nem tölthető le (`AGENTS.md` R4.8; tulajdonosi döntés, 2027-01-02) |
+
+## Tesztmodellek helye (tulajdonosi döntés, 2027-01-02)
+
+A tulajdonos gépén a tesztekhez, mérésekhez és próbákhoz a fejlesztői szálak **minden MI-modellt** az
+`/opt/AI-modells/CFA4/<modell-azonosító>/` mappába töltenek (az írásmód `AI-modells`).
+
+- Máshova (home-mappa, `/tmp`, repó, `~/.cache`, Hugging Face- vagy Ollama-gyorsítótár) modell nem kerülhet.
+  Az eszközök gyorsítótárát is ide kell állítani (pl. `HF_HOME=/opt/AI-modells/CFA4/.hf`, `TORCH_HOME=/opt/AI-modells/CFA4/.torch`).
+- Letöltés előtt meg kell nézni, megvan-e már a modell az `/opt/AI-modells` alatt. A `CFA4` mappán kívüli
+  tartalom a tulajdonosé: csak olvasható, nem mozgatható, nem törölhető.
+- A modellt olvasó tesztek erre a mappára mutatnak (pl. `CFA4_YUNET_MODEL=/opt/AI-modells/CFA4/<modell-azonosító>/<fájl>`).
+- A licencre és a letöltés jóváhagyására vonatkozó szabály (R4.7) változatlan. A GitHub runnerein futó CI-t ez nem érinti.
+
+## Tesztmodellek helye (tulajdonosi döntés, István, 2027-01-02)
+
+A tesztekhez és mérésekhez szükséges **minden AI-modellt** ezen a gépen kizárólag a
+`/opt/AI-modells/CFA4` mappába szabad letölteni vagy átalakítani (az írásmód `AI-modells`, ne javítsd).
+Máshova nem kerülhet modell: sem a `~/.cache`, sem a `~/.local/share`, sem a munkafa `target/models`
+mappájába, sem a home-ban nyitott új mappába. Ez minden fejlesztői szálra vonatkozik, a segédletöltésekre
+(Hugging Face, PyTorch) is.
+
+A letöltés vagy a teszt futtatása **előtt**, ugyanabban a shellben:
+
+```sh
+export CFA4_MODELS_DIR=/opt/AI-modells/CFA4
+export HF_HOME=/opt/AI-modells/CFA4/huggingface
+export TORCH_HOME=/opt/AI-modells/CFA4/torch
+```
+
+- A `CFA4_MODELS_DIR` alatt modellenként egy almappa van (`<modell-azonosító>/`). A többi tesztváltozó
+  (`CFA4_PIPER_MODELS_DIR`, `CFA4_PIPER_MODEL`, `CFA4_YUNET_MODEL`, `CFA4_KOKORO_DIR`,
+  `CFA4_TEST_LLM_MODEL_DIR`) is ezen a mappán belülre mutat.
+- A tesztalkalmazás modelltáraként (Beállítások) ugyanezt a mappát kell választani. A beépített beszéd-,
+  hang- és arcmodellek letöltője ma még az adatkönyvtárba (`<adatkönyvtár>/models`) ír, ezért a
+  tesztalkalmazásban ne indíts ilyen letöltést, amíg ez nincs átállítva.
+- Ha a mappa nem írható vagy nincs elég hely, ne tölts máshova: jelezd a tulajdonosnak.
+- A már máshol lévő, korábban letöltött modelleket a tulajdonos kérése nélkül nem töröljük és nem mozgatjuk.
 
 ## Mérési következmények
 
@@ -36,3 +74,7 @@ ne kérdezze meg újra a tulajdonostól. Ha a gép változik, ezt a fájlt kell 
   ([`VISION.md`](../../VISION.md) 2.5, [`docs/performance.md`](../performance.md)).
 - A tulajdonos döntésével kihagyott fizikai teszteket a
   [`deferred-physical-tests.md`](deferred-physical-tests.md) lista tartja számon (2026-11-22).
+
+## Teszt-AI-modellek helye (tulajdonosi döntés, 2027-01-02)
+
+A fejlesztői és tesztelő munkamenetek a tesztek AI-modelljeit kizárólag a `/opt/AI-modells/CFA4` mappába töltik le (az `AI-modells` írásmód a tulajdonosé, nem javítandó). Más letöltési hely nincs. Részletek: [`docs/testing.md`](../testing.md) §6.

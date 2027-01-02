@@ -265,6 +265,14 @@ pub fn is_freeform_key(k: &str) -> bool {
     k == FREEFORM_POS || k == FREEFORM_STACK || k.starts_with(ARRANGEMENT_PREFIX)
 }
 
+/// Metadata keys the program fills in and the user cannot edit (listed, but not editable): the AFD
+/// of a DeckLink recording (DECKLINK-001 F3.4.4).
+pub const READONLY_KEYS: [&str; 1] = [crate::afd_clip::AFD_KEY];
+
+pub fn is_readonly_key(k: &str) -> bool {
+    READONLY_KEYS.iter().any(|r| r.eq_ignore_ascii_case(k))
+}
+
 pub fn is_internal_key(k: &str) -> bool {
     INTERNAL_KEYS.contains(&k) || k.starts_with(ARRANGEMENT_PREFIX)
 }
