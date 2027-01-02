@@ -381,6 +381,7 @@ const NOT_CODECS: &[&str] = &[
     "render-node",
     "route",
     "sandbox",
+    "scene-job",
     "scopes",
     "smart-edit",
     "speech",
