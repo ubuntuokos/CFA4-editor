@@ -178,6 +178,10 @@
   },
   {
    "from": "cfa4-golden",
+   "to": "cfa4-color"
+  },
+  {
+   "from": "cfa4-golden",
    "to": "cfa4-metrics"
   },
   {
@@ -455,10 +459,6 @@
   {
    "from": "cfa4-ffmpeg",
    "to": "cfa4-testkit"
-  },
-  {
-   "from": "cfa4-golden",
-   "to": "cfa4-color"
   },
   {
    "from": "cfa4-golden",
@@ -5865,6 +5865,13 @@
    "kind": "struct",
    "module": "lib.rs",
    "name": "Vec2"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-golden",
+   "kind": "struct",
+   "module": "parity.rs",
+   "name": "LinearParity"
   },
   {
    "class": "other",
@@ -17650,6 +17657,16 @@
    "from": "cfa4-frame/side.rs",
    "item": "Tick",
    "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-golden/parity.rs",
+   "item": "Gamut",
+   "to": "cfa4-color"
+  },
+  {
+   "from": "cfa4-golden/parity.rs",
+   "item": "MetricError",
+   "to": "cfa4-metrics"
   },
   {
    "from": "cfa4-golden/validation.rs",
