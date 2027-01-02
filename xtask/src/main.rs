@@ -222,6 +222,7 @@ const LAYERS: &[(&str, u8)] = &[
     ("render", 3),
     ("render-contracts", 3),
     ("render-slices", 3),
+    ("render-node", 3),
     ("gpu", 3),
     ("golden", 3),
     ("cinema-acceptance", 3),
