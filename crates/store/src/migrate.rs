@@ -766,6 +766,18 @@ CREATE TABLE story.edge (
         down: "DROP TABLE story.edge, story.entity_version, story.entity, story.screenplay_version, \
            story.screenplay_branch, story.screenplay;",
     },
+    // World facts are versioned story entities too (CFA4-CREATIVE-AI-WORKFLOW-001 ch. 25, CAD-12): the
+    // World State is a query over them, not a store of its own
+    Step {
+        version: 3,
+        up: r#"
+ALTER TABLE story.entity DROP CONSTRAINT entity_kind_check,
+    ADD CONSTRAINT entity_kind_check CHECK (kind IN ('CHARACTER', 'LOCATION', 'PROP', 'WORLD_FACT'));
+"#,
+        down: "DELETE FROM story.entity WHERE kind = 'WORLD_FACT'; \
+           ALTER TABLE story.entity DROP CONSTRAINT entity_kind_check, \
+           ADD CONSTRAINT entity_kind_check CHECK (kind IN ('CHARACTER', 'LOCATION', 'PROP'));",
+    },
 ];
 
 /// Central and repository audit (CFA4-AUDIT-PROJECT-001, plan ch. 5). The application role may only
