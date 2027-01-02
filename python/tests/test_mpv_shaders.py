@@ -27,6 +27,7 @@ NAMES = [
     "cfa4-black-bar-filler.glsl",
     "cfa4-spot-correction.glsl",
     "cfa4-screenxizer-cylinder.glsl",
+    "cfa4-screenxizer-cube.glsl",
     "cfa4-adaptive-sharpen.glsl",
 ]
 # 8-bit output, bilinear taps on the GPU
@@ -317,6 +318,74 @@ def test_screenxizer_spreads_the_edges_over_the_side_screens(tmp_path: Path, cur
     compare(out, lambda x, y: (ramp(src((x + 0.5) / w), w), ramp((y + 0.5) / h, h), 0.5))
     # the far ends show the picture's own edges
     assert out[h // 2][0][0] < 2 / 255 and out[h // 2][w - 1][0] > 253 / 255
+
+
+def cube_src(u: float, s: float, k: float, h: float) -> float:
+    """Where `cfa4-screenxizer-cube.glsl` samples for output x = `u` (the plan's geometry)."""
+    if s <= 0 or s <= u <= 1 - s:
+        return 0.5 + (u - 0.5) / (1 - 2 * s) * k
+    length = min(2 * s / (1 - 2 * s), 0.95 * h)
+    t = length * min(max((s - u) / s if u < s else (u - (1 - s)) / s, 0.0), 1.0)
+    # the wall point t from the corner, seen from the seat, on the main screen's plane
+    x = h / (h - t)
+    g = (x - 1) / (h / (h - length) - 1) if length > 0 else 0.0
+    d = 0.5 * k + 0.5 * (1 - k) * g
+    return 0.5 - d if u < s else 0.5 + d
+
+
+@pytest.mark.parametrize(
+    ("s", "k", "h"),
+    [
+        (0.25, 0.7, 3.0),
+        (0.3333, 0.8, 3.0),
+        # the wall would reach the seat: held at 0.95 h
+        (0.45, 0.5, 0.5),
+        # the whole picture on the main screen: the walls repeat its edge
+        (0.2, 1.0, 10.0),
+        (0.0, 0.6, 1.0),
+    ],
+)
+def test_screenxizer_cube_continues_the_main_screen_on_the_walls(tmp_path: Path, s: float, k: float, h: float) -> None:
+    w, rows = 200, 24
+    out = gpu(
+        "cfa4-screenxizer-cube.glsl", {"side_width": s, "main_source": k, "seat_distance": h}, w, rows, tmp_path
+    )
+    compare(out, lambda x, y: (ramp(cube_src((x + 0.5) / w, s, k, h), w), ramp((y + 0.5) / rows, rows), 0.5))
+    mid = out[rows // 2]
+    reds = [p[0] for p in mid]
+    # monotonic left to right, no NaN and no black bar anywhere
+    assert all(b >= a - TOL for a, b in zip(reds, reds[1:], strict=False)), reds
+    assert all(abs(p[2] - 0.5) <= TOL for row in out for p in row), "black or broken pixels"
+    # the main screen shows the middle of the picture unchanged
+    c = w // 2
+    assert mid[c][0] == pytest.approx(ramp(0.5 + ((c + 0.5) / w - 0.5) / (1 - 2 * s) * k, w), abs=TOL)
+    if s > 0:
+        # the walls end at the picture's own edges (the outermost pixel centres sit half a pixel
+        # inside, where a close seat stretches the most), and the corner has no step
+        assert cube_src(0.0, s, k, h) == pytest.approx(0.0) and cube_src(1.0, s, k, h) == pytest.approx(1.0)
+        assert reds[0] == min(reds) and reds[-1] == max(reds)
+        for corner in (round(s * w), round((1 - s) * w)):
+            step = abs(mid[corner][0] - mid[corner - 1][0])
+            assert step <= 2 * max(abs(reds[i + 1] - reds[i]) for i in range(w - 1)) + TOL, (corner, step)
+
+
+def test_screenxizer_cube_geometry_is_a_straight_line_continuation() -> None:
+    # the shader's closed form equals the projection through the seat, and it never leaves 0..1
+    for s in (0.05, 0.2, 0.3333, 0.45):
+        for h in (0.5, 1.0, 3.0, 10.0):
+            length = min(2 * s / (1 - 2 * s), 0.95 * h)
+            for i in range(101):
+                q = i / 100
+                closed = q * (h - length) / (h - q * length)
+                projected = (h / (h - q * length) - 1) / (h / (h - length) - 1)
+                assert closed == pytest.approx(projected, abs=1e-9)
+                assert 0.0 <= closed <= 1.0
+    # a point on the wall, the seat and its image on the main screen's plane are on one line
+    h, t = 3.0, 1.2
+    x = h / (h - t)
+    seat, wall, image = (0.0, -h), (1.0, -t), (x, 0.0)
+    cross = (wall[0] - seat[0]) * (image[1] - seat[1]) - (wall[1] - seat[1]) * (image[0] - seat[0])
+    assert cross == pytest.approx(0.0, abs=1e-12)
 
 
 def sharpen_channel(c: float, n: float, s: float, e: float, w: float, amount: float, limit: float) -> float:
