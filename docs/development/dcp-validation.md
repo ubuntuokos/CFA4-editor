@@ -73,6 +73,14 @@ where one engine fails and the other does not is a divergence to read, not a tes
 (`DcpInspect::locate()` finds nothing) it says so and passes. The media cases (picture, sound) are not in it
 yet: they need the engine's asdcplib ([cinema-oracles.md](cinema-oracles.md)).
 
+**Running it on the reference machine (DCP-34).** `bash scripts/dev/dcp-parity-run.sh --check` lists the
+prerequisites (Ubuntu 26.04 x86_64, ruby, asdcp-info) and ends with `READY` or `NOT READY`; it is read-only and
+works on any host. `--run` installs the pinned engine (`setup-dcp-inspect.sh --install --verify`), runs the
+`parity` and `real_engine` tests and writes a measurement record (`target/dcp-parity/jegyzokonyv-*.md`: date,
+CPU, OS, CFA4 commit, engine commit and gems, asdcp-info version, SHA-256 of `report.md` and of the unfiltered
+log). `--protocol REPORT [LOG]` builds only the record from an existing report. The script never writes to the
+system and never calls apt or sudo. The record belongs in the CFA4-Plans measurement folder, not in this repository.
+
 ## Commands and the Qt window (DCP-12)
 
 The engine runs the native backend as a background job; the Qt6 GUI and the control channel drive it
