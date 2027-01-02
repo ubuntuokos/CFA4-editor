@@ -5975,6 +5975,9 @@ export.summary	Low	žema
 	Narration	Įgarsinimas
 	Fit to Clip	Pritaikyti klipui
 	Listen	Klausyti
+	Find similar	Rasti panašius
+	Analysing sounds: {n} left…	Analizuojami garsai: liko {n}…
+	Sounds similar to {name}	Garsai, panašūs į {name}
 	Suggested text ({length}), fits. Check it, then Apply.	Siūlomas tekstas ({length}) telpa. Peržiūrėkite ir pasirinkite Taikyti.
 	Even the shortest suggestion ({length}) is too long.	Net trumpiausias pasiūlymas ({length}) per ilgas.
 	Narration fitted to the clip.	Įgarsinimas pritaikytas klipui.

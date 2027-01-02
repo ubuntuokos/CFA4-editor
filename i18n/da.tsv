@@ -5974,6 +5974,9 @@ export.summary	Low	lav
 	Narration	Speak
 	Fit to Clip	Tilpas til klip
 	Listen	Lyt
+	Find similar	Find lignende
+	Analysing sounds: {n} left…	Analyserer lyde: {n} tilbage…
+	Sounds similar to {name}	Lyde der ligner {name}
 	Suggested text ({length}), fits. Check it, then Apply.	Foreslået tekst ({length}) passer. Gennemse den, og vælg så Anvend.
 	Even the shortest suggestion ({length}) is too long.	Selv det korteste forslag ({length}) er for langt.
 	Narration fitted to the clip.	Speak tilpasset klippet.

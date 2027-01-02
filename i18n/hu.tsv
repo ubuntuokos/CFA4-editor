@@ -6204,6 +6204,9 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Narration	Narráció
 	Fit to Clip	Illesztés a kliphez
 	Listen	Meghallgatás
+	Find similar	Hasonlók keresése
+	Analysing sounds: {n} left…	Hangok elemzése: még {n}…
+	Sounds similar to {name}	Ehhez hasonló hangok: {name}
 	Suggested text ({length}), fits. Check it, then Apply.	Javasolt szöveg ({length}), belefér. Nézd át, majd kattints az Alkalmaz gombra.
 	Even the shortest suggestion ({length}) is too long.	Még a legrövidebb javaslat ({length}) is túl hosszú.
 	Narration fitted to the clip.	A narráció a klip hosszához illesztve.

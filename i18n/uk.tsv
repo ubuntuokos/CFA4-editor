@@ -5954,6 +5954,9 @@
 	Narration	Закадровий текст
 	Fit to Clip	Підігнати під кліп
 	Listen	Прослухати
+	Find similar	Знайти схожі
+	Analysing sounds: {n} left…	Аналіз звуків: залишилося {n}…
+	Sounds similar to {name}	Звуки, схожі на {name}
 	Suggested text ({length}), fits. Check it, then Apply.	Запропонований текст ({length}) вміщується. Перевірте його, потім Застосувати.
 	Even the shortest suggestion ({length}) is too long.	Навіть найкоротший варіант ({length}) задовгий.
 	Narration fitted to the clip.	Закадровий текст підігнано під кліп.

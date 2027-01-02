@@ -7,14 +7,23 @@
 //! * `sfx.place` checks the hash again just before importing (the file may have changed since the
 //!   load), imports the file, records its id, licence, source and credit line on the project item
 //!   and places it on an audio track, all as one undo step.
+//! * `sfx.similar` ranks the catalogue by how much each sound is like a chosen one (acoustic
+//!   features, no model). Analysis is bounded per call; the reply says how many are still to do.
 //! * `sfx.attribution` lists the credit lines the project's sounds ask for, so they are not lost.
 //! * Nothing here writes outside the project.
 
-use cfa4_sfx::{Entry, Library, Rejected};
+use cfa4_sfx::catalog::SoundProfile;
+use cfa4_sfx::{Entry, Library, Rejected, Tick};
 use serde_json::{Value, json};
 
 use crate::commands::{CommandSpec, always, bad, f64_p, item_p, str_p};
 use crate::{Result, Session};
+
+/// Files one `sfx.similar` call analyses, so a large catalogue does not block the engine.
+const ANALYSE_PER_CALL: usize = 100;
+/// Seconds of a sound the profile is measured on.
+const ANALYSE_SECONDS: i64 = 10;
+const ANALYSE_RATE: u32 = 48_000;
 
 const KEY_ID: &str = "sfx.id";
 const KEY_LICENSE: &str = "sfx.license";
@@ -80,6 +89,66 @@ fn get(s: &mut Session, p: &Value) -> Result<Value> {
     r["sha256"] = json!(e.sha256);
     r["file"] = json!(lib.path_of(e).to_string_lossy());
     Ok(r)
+}
+
+/// The profile of one catalogue sound, or `None` when its file changed or cannot be decoded.
+fn profile(s: &Session, root: &std::path::Path, e: &Entry) -> Option<SoundProfile> {
+    cfa4_sfx::verify(root, e).ok()?;
+    let src = s.media.open_file(&root.join(&e.file).to_string_lossy(), &*s.services).ok()?;
+    let info = src.info();
+    info.audio()?;
+    let duration = info.duration;
+    let cap = ANALYSE_SECONDS * i64::from(ANALYSE_RATE);
+    let frames = duration.to_units_floor(i64::from(ANALYSE_RATE)).clamp(0, cap) as usize;
+    if frames == 0 {
+        return None;
+    }
+    let buf = src.audio(0, frames, ANALYSE_RATE).ok()?;
+    let channels = buf.channels.len().max(1) as f32;
+    let mono: Vec<f32> = (0..buf.frames()).map(|i| buf.channels.iter().filter_map(|c| c.get(i)).sum::<f32>() / channels).collect();
+    Some(SoundProfile::measure(&mono, ANALYSE_RATE, Tick(duration.0)))
+}
+
+fn similar(s: &mut Session, p: &Value) -> Result<Value> {
+    const CMD: &str = "sfx.similar";
+    let lib = library(s, CMD)?;
+    let id = str_p(p, "sfx").ok_or_else(|| bad(CMD, "need `sfx` (a sound id)"))?.to_string();
+    let chosen = lib.get(&id).ok_or_else(|| bad(CMD, format!("no sound `{id}` in the catalogue")))?.clone();
+    let limit = f64_p(p, "limit").filter(|n| *n >= 1.0).map_or(20, |n| n.min(200.0) as usize);
+    let root = lib.root.clone();
+    // the chosen sound first, then those not analysed yet
+    let todo: Vec<Entry> = std::iter::once(&chosen)
+        .chain(lib.entries.iter().filter(|e| e.id != id))
+        .filter(|e| !lib.profiles.contains_key(&e.id))
+        .take(ANALYSE_PER_CALL)
+        .cloned()
+        .collect();
+    let done: Vec<(String, Option<SoundProfile>)> = todo.iter().map(|e| (e.id.clone(), profile(s, &root, e))).collect();
+    let lib = s.sfx.as_mut().ok_or_else(|| bad(CMD, "no sound catalogue is loaded (use sfx.loadDir)"))?;
+    lib.profiles.extend(done);
+    let Some(Some(wanted)) = lib.profiles.get(&id).copied() else {
+        return Err(bad(CMD, format!("the sound `{id}` cannot be analysed (it changed, or it cannot be decoded)")));
+    };
+    let (mut pending, mut failed) = (0usize, 0usize);
+    let mut hits: Vec<(f32, &Entry)> = Vec::new();
+    for e in lib.entries.iter().filter(|e| e.id != id) {
+        match lib.profiles.get(&e.id) {
+            Some(Some(other)) => hits.push((wanted.distance(other), e)),
+            Some(None) => failed += 1,
+            None => pending += 1,
+        }
+    }
+    hits.sort_by(|a, b| a.0.total_cmp(&b.0).then_with(|| a.1.id.cmp(&b.1.id)));
+    hits.truncate(limit);
+    let rows: Vec<Value> = hits
+        .into_iter()
+        .map(|(distance, e)| {
+            let mut r = row(e);
+            r["distance"] = json!(distance);
+            r
+        })
+        .collect();
+    Ok(json!({"sfx": id, "sounds": rows, "pending": pending, "failed": failed}))
 }
 
 fn place(s: &mut Session, p: &Value) -> Result<Value> {
@@ -159,6 +228,16 @@ pub fn commands() -> Vec<CommandSpec> {
             journal: false,
         },
         CommandSpec { id: "sfx.get", label: "Sound Details", menu: &[], shortcut: None, params: r#"{"sfx":id}"#, enabled: always, run: get, journal: false },
+        CommandSpec {
+            id: "sfx.similar",
+            label: "Find Similar Sounds",
+            menu: &[],
+            shortcut: None,
+            params: r#"{"sfx":id,"limit":int? (1..200, default 20)}"#,
+            enabled: always,
+            run: similar,
+            journal: false,
+        },
         CommandSpec {
             id: "sfx.place",
             label: "Place Sound Effect",

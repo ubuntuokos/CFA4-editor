@@ -6004,6 +6004,9 @@
 	Narration	Narración
 	Fit to Clip	Ajustar al clip
 	Listen	Escuchar
+	Find similar	Buscar similares
+	Analysing sounds: {n} left…	Analizando sonidos: quedan {n}…
+	Sounds similar to {name}	Sonidos similares a {name}
 	Suggested text ({length}), fits. Check it, then Apply.	Texto sugerido ({length}), cabe. Revísalo y luego Aplicar.
 	Even the shortest suggestion ({length}) is too long.	Incluso la sugerencia más corta ({length}) es demasiado larga.
 	Narration fitted to the clip.	Narración ajustada al clip.

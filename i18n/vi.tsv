@@ -5972,6 +5972,9 @@ export.summary	Low	thấp
 	Narration	Lời dẫn
 	Fit to Clip	Khớp với clip
 	Listen	Nghe thử
+	Find similar	Tìm âm tương tự
+	Analysing sounds: {n} left…	Đang phân tích âm thanh: còn {n}…
+	Sounds similar to {name}	Âm thanh giống {name}
 	Suggested text ({length}), fits. Check it, then Apply.	Văn bản gợi ý ({length}) vừa. Hãy xem lại rồi Áp dụng.
 	Even the shortest suggestion ({length}) is too long.	Ngay cả gợi ý ngắn nhất ({length}) cũng quá dài.
 	Narration fitted to the clip.	Đã khớp lời dẫn với clip.
