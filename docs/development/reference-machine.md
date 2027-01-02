@@ -21,11 +21,12 @@ ne kérdezze meg újra a tulajdonostól. Ha a gép változik, ezt a fájlt kell 
 
 ## Tesztmodellek helye (tulajdonosi döntés, 2027-01-02)
 
-A tulajdonos gépén a tesztekhez, mérésekhez és próbákhoz a fejlesztői szálak **minden MI-modellt** az
-`/opt/AI-modells/CFA4/<modell-azonosító>/` mappába töltenek (az írásmód `AI-modells`).
+A tulajdonos gépén az `/opt/AI-modells/CFA4/<modell-azonosító>/` mappába (az írásmód `AI-modells`, a mappa
+megvan) **csak a futtatott teszthez tartozó MI-modell** tölthető: a fejlesztői szál saját tervének tesztjéhez
+szükséges modell (pl. `CFA4-KATOPSIS-ADAPTATION-001` 11. fejezet).
 
-- Máshova (home-mappa, `/tmp`, repó, `~/.cache`, Hugging Face- vagy Ollama-gyorsítótár) modell nem kerülhet.
-  Az eszközök gyorsítótárát is ide kell állítani (pl. `HF_HOME=/opt/AI-modells/CFA4/.hf`, `TORCH_HOME=/opt/AI-modells/CFA4/.torch`).
+- Más modell, gyorsítótár, mérési vagy munkafájl nem kerül a mappába.
+- Teszthez tartozó modell máshova (home-mappa, `/tmp`, repó, `~/.cache`) nem kerülhet: közvetlenül ide kell tölteni.
 - Letöltés előtt meg kell nézni, megvan-e már a modell az `/opt/AI-modells` alatt. A `CFA4` mappán kívüli
   tartalom a tulajdonosé: csak olvasható, nem mozgatható, nem törölhető.
 - A modellt olvasó tesztek erre a mappára mutatnak (pl. `CFA4_YUNET_MODEL=/opt/AI-modells/CFA4/<modell-azonosító>/<fájl>`).
