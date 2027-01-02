@@ -134,3 +134,10 @@ Ez a szabály a CFA4 tervezési folyamatának kötelező része: **minden felhas
 - **R8.7** Elfogadási döntés: dokumentált eredmények alapján döntés az átvételről, módosításról vagy alternatív megoldásról; BLOCKER mellett nincs folytatás (R1.1, R1.2). [kézi]
   - Ez NEM jelenti, hogy a 7 lépés bármelyike kihagyható, akkor sem, ha a komponens „csak” opcionális gyorsító vagy külön folyamat: az önálló folyamat és ellenőrzés rá is vonatkozik (R5.4).
   - Ez NEM jelenti, hogy az elfogadási döntés helyettesíti a tulajdonosi jóváhagyást: a döntést a tulajdonos hagyja jóvá (R1.1, R1.7).
+
+<!-- repo-specifikus kiegészítés -->
+
+## Repó-specifikus kiegészítés (R0.7; tulajdonosi döntés, 2027-01-02, AI-modellek mappája)
+
+- **R-MODELL** (tulajdonosi döntés, 2027-01-02) A tesztek és a tesztalkalmazás AI-modelljei CSAK István gépén az `/opt/AI-modells/CFA4` mappába kerülhetnek (`<mappa>/<modell-id>/`); a `CFA4_MODELS_DIR` környezeti változó felülírhatja. Nincs szétszórt letöltés: se `target/`, se `~/.cache`, se HF/torch/ONNX gyorsítótár, se más mappa. Kódban: az AI_modules repóban `cfa4_speech::models::test_models_dir()`. [kézi]
+  - Ez NEM jelenti, hogy modell a repóba vagy a csomagba kerülhet (R4.7), vagy hogy a termék modelltárának helyét a felhasználó helyett ez döntené el.
