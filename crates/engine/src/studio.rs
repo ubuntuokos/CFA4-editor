@@ -14,6 +14,9 @@
 //! | `live.studio.scene.rename` | `{id, name}` | |
 //! | `live.studio.scene.select` | `{id}` | puts the scene on the program |
 //! | `live.studio.scene.move` | `{id, index}` | its place in the scene list |
+//! | `live.studio.preview.select` | `{id}` | studio mode (S4): puts the scene on the preview, the program stays |
+//! | `live.studio.preview.off` | – | leaves studio mode |
+//! | `live.studio.take` | – | the preview scene goes on the program (a cut), the old one to the preview |
 //! | `live.studio.source.add` | `{scene?, type, name?, …kind fields, transform?, visible?}` | a source on top of the scene (default: the current one) |
 //! | `live.studio.source.set` | `{id, name?, visible?, transform?, …kind fields, merge?}` | changes a source (`merge`: calls with the same key share one undo step, as a drag does) |
 //! | `live.studio.source.remove` | `{id}` | |
@@ -57,6 +60,7 @@ const MAX_PICTURE_BYTES: u64 = 512 << 20;
 fn studio_json(st: &LiveStudio) -> Value {
     json!({
         "current": st.current,
+        "preview": st.preview,
         "scenes": st.scenes.iter().map(|sc| scene_json(sc, st.current == Some(sc.id))).collect::<Vec<_>>(),
     })
 }
@@ -379,6 +383,9 @@ fn scene_remove(s: &mut Session, p: &Value) -> Result<Value> {
         if st.current == Some(id) {
             st.current = st.scenes.get(i).or(st.scenes.last()).map(|sc| sc.id);
         }
+        if st.preview == Some(id) {
+            st.preview = None;
+        }
         Ok(())
     })?;
     Ok(json!({"removed": id, "current": s.project.studio.current}))
@@ -407,6 +414,42 @@ fn scene_select(s: &mut Session, p: &Value) -> Result<Value> {
         })?;
     }
     Ok(json!({"current": id}))
+}
+
+fn preview_select(s: &mut Session, p: &Value) -> Result<Value> {
+    let id = scene_id_p(s, "live.studio.preview.select", p)?;
+    if s.project.studio.preview != Some(id) {
+        s.edit("Preview Studio Scene", |pr, _| {
+            pr.studio.preview = Some(id);
+            Ok(())
+        })?;
+    }
+    Ok(json!({"preview": id, "current": s.project.studio.current}))
+}
+
+fn preview_off(s: &mut Session, _: &Value) -> Result<Value> {
+    if s.project.studio.preview.is_some() {
+        s.edit("Leave Studio Mode", |pr, _| {
+            pr.studio.preview = None;
+            Ok(())
+        })?;
+    }
+    Ok(json!({"preview": Value::Null, "current": s.project.studio.current}))
+}
+
+/// TAKE in studio mode: the preview scene goes on the program and the old program scene to the preview.
+fn take(s: &mut Session, _: &Value) -> Result<Value> {
+    const CMD: &str = "live.studio.take";
+    let next = s.project.studio.preview.ok_or_else(|| bad(CMD, "choose a preview scene first (`live.studio.preview.select`)"))?;
+    if s.project.studio.current != Some(next) {
+        s.edit("Take Studio Scene", |pr, _| {
+            let old = pr.studio.current.replace(next);
+            pr.studio.preview = old.or(Some(next));
+            Ok(())
+        })?;
+    }
+    let st = &s.project.studio;
+    Ok(json!({"current": st.current, "preview": st.preview}))
 }
 
 fn scene_move(s: &mut Session, p: &Value) -> Result<Value> {
@@ -602,6 +645,9 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
         c("live.studio.scene.rename", "Rename Studio Scene", r#"{"id":scene,"name":string}"#, has_scenes, scene_rename),
         c("live.studio.scene.select", "Select Studio Scene", r#"{"id":scene}"#, has_scenes, scene_select),
         c("live.studio.scene.move", "Move Studio Scene", r#"{"id":scene,"index":n}"#, has_scenes, scene_move),
+        c("live.studio.preview.select", "Preview Studio Scene", r#"{"id":scene}"#, has_scenes, preview_select),
+        c("live.studio.preview.off", "Leave Studio Mode", r#"{}"#, has_scenes, preview_off),
+        c("live.studio.take", "Take Studio Scene", r#"{}"#, has_scenes, take),
         c(
             "live.studio.source.add",
             "Add Studio Source",
