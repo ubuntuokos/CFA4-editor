@@ -7760,3 +7760,13 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} odstranjen i
 	{name} cannot simply be taken back. Press Enter again to run it.	Dejanja {name} ni mogoče preprosto razveljaviti. Za zagon znova pritisnite Enter.
 	Search parameters	Išči parametre
 	Favorite parameters	Priljubljeni parametri
+	“{w}” is not heard or marked on the timeline; the block stays where it was	“{w}” se ne izgovori in ni označeno na časovnici; blok ostane, kjer je bil
+	“{w}” comes before its page can start; the page starts at its place	“{w}” pride, preden se stran lahko začne; stran se začne na svojem mestu
+	on a roll or crawl only the page's first moment counts; “{w}” is ignored	na drsni ali tekoči strani šteje le prvi trenutek strani; “{w}” se prezre
+	“{w}” comes before its page starts; the block shows with the page	“{w}” pride pred začetkom strani; blok se prikaže s stranjo
+	“{w}” comes after its page has ended; the block shows with the page	“{w}” pride po koncu strani; blok se prikaže s stranjo
+	“{w}”: its block is not on a page	“{w}”: njegov blok ni na nobeni strani
+	a moment to appear at stands on a row without a name or picture; it is ignored	trenutek prikaza stoji v vrstici brez imena ali slike; se prezre
+	the block already has a moment to appear at; this one is ignored	blok že ima trenutek prikaza; ta se prezre
+	“{v}” is not a moment to appear at: write a spoken word in quotes, a narration cue in brackets ([intro]) or a timeline marker after # (#Cast)	“{v}” ni trenutek prikaza: izgovorjeno besedo napišite v narekovajih, oznako pripovedi v oglatih oklepajih ([intro]) ali oznako časovnice za # (#Igralci)
+	Until the narration ends ({time})	Do konca pripovedi ({time})

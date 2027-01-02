@@ -7758,3 +7758,13 @@ skills.install	Removed the skill {name} from {target}.	{name} skill {target} kon
 	{name} cannot simply be taken back. Press Enter again to run it.	{name} kolayca geri alınamaz. Çalıştırmak için Enter'a yeniden basın.
 	Search parameters	Parametrelerde ara
 	Favorite parameters	Favori parametreler
+	“{w}” is not heard or marked on the timeline; the block stays where it was	“{w}” seslendirilmiyor ve zaman çizelgesinde işaretli değil; blok yerinde kalır
+	“{w}” comes before its page can start; the page starts at its place	“{w}”, sayfası başlayabilmeden önce geliyor; sayfa kendi yerinde başlar
+	on a roll or crawl only the page's first moment counts; “{w}” is ignored	kayan veya akan bir sayfada yalnızca sayfanın ilk anı sayılır; “{w}” yok sayılır
+	“{w}” comes before its page starts; the block shows with the page	“{w}”, sayfasının başlangıcından önce geliyor; blok sayfayla birlikte görünür
+	“{w}” comes after its page has ended; the block shows with the page	“{w}”, sayfası bittikten sonra geliyor; blok sayfayla birlikte görünür
+	“{w}”: its block is not on a page	“{w}”: bloğu hiçbir sayfada değil
+	a moment to appear at stands on a row without a name or picture; it is ignored	bir görünme anı ad veya resim olmayan bir satırda; yok sayılır
+	the block already has a moment to appear at; this one is ignored	bloğun zaten bir görünme anı var; bu yok sayılır
+	“{v}” is not a moment to appear at: write a spoken word in quotes, a narration cue in brackets ([intro]) or a timeline marker after # (#Cast)	“{v}” bir görünme anı değil: söylenen bir sözcüğü tırnak içinde, bir anlatım işaretini köşeli ayraç içinde ([intro]) ya da # ardından bir zaman çizelgesi işaretçisini (#Oyuncular) yazın
+	Until the narration ends ({time})	Anlatım bitene kadar ({time})

@@ -7740,3 +7740,13 @@ skills.install	Removed the skill {name} from {target}.	Скіл {name} вида�
 	{name} cannot simply be taken back. Press Enter again to run it.	Дію «{name}» не можна просто скасувати. Натисніть Enter ще раз, щоб виконати.
 	Search parameters	Пошук параметрів
 	Favorite parameters	Обрані параметри
+	“{w}” is not heard or marked on the timeline; the block stays where it was	“{w}” не звучить і не позначено на часовій шкалі; блок лишається на місці
+	“{w}” comes before its page can start; the page starts at its place	“{w}” настає раніше, ніж може початися його сторінка; сторінка починається на своєму місці
+	on a roll or crawl only the page's first moment counts; “{w}” is ignored	на прокручуваній або біжучій сторінці враховується лише перший момент сторінки; “{w}” пропускається
+	“{w}” comes before its page starts; the block shows with the page	“{w}” настає до початку його сторінки; блок з'являється разом зі сторінкою
+	“{w}” comes after its page has ended; the block shows with the page	“{w}” настає після кінця його сторінки; блок з'являється разом зі сторінкою
+	“{w}”: its block is not on a page	“{w}”: його блок не стоїть на жодній сторінці
+	a moment to appear at stands on a row without a name or picture; it is ignored	момент появи стоїть у рядку без імені чи зображення; його пропущено
+	the block already has a moment to appear at; this one is ignored	блок уже має момент появи; цей пропущено
+	“{v}” is not a moment to appear at: write a spoken word in quotes, a narration cue in brackets ([intro]) or a timeline marker after # (#Cast)	“{v}” — не момент появи: напишіть вимовлене слово в лапках, мітку озвучення у квадратних дужках ([intro]) або маркер часової шкали після # (#Актори)
+	Until the narration ends ({time})	До кінця озвучення ({time})

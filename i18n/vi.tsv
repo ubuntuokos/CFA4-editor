@@ -7757,3 +7757,13 @@ skills.install	Removed the skill {name} from {target}.	Đã gỡ skill {name} kh
 	{name} cannot simply be taken back. Press Enter again to run it.	{name} không thể hoàn tác đơn giản. Nhấn Enter lần nữa để chạy.
 	Search parameters	Tìm tham số
 	Favorite parameters	Tham số yêu thích
+	“{w}” is not heard or marked on the timeline; the block stays where it was	“{w}” không được nói và không được đánh dấu trên dòng thời gian; khối giữ nguyên chỗ cũ
+	“{w}” comes before its page can start; the page starts at its place	“{w}” đến trước khi trang của nó có thể bắt đầu; trang bắt đầu ở chỗ của nó
+	on a roll or crawl only the page's first moment counts; “{w}” is ignored	trên trang cuộn hoặc chạy chữ chỉ thời điểm đầu tiên của trang được tính; “{w}” bị bỏ qua
+	“{w}” comes before its page starts; the block shows with the page	“{w}” đến trước khi trang của nó bắt đầu; khối hiện cùng trang
+	“{w}” comes after its page has ended; the block shows with the page	“{w}” đến sau khi trang của nó kết thúc; khối hiện cùng trang
+	“{w}”: its block is not on a page	“{w}”: khối của nó không nằm trên trang nào
+	a moment to appear at stands on a row without a name or picture; it is ignored	một thời điểm xuất hiện nằm trên hàng không có tên hay hình; bị bỏ qua
+	the block already has a moment to appear at; this one is ignored	khối đã có thời điểm xuất hiện; thời điểm này bị bỏ qua
+	“{v}” is not a moment to appear at: write a spoken word in quotes, a narration cue in brackets ([intro]) or a timeline marker after # (#Cast)	“{v}” không phải thời điểm xuất hiện: hãy viết từ được nói trong dấu ngoặc kép, dấu mốc lời dẫn trong ngoặc vuông ([intro]) hoặc điểm đánh dấu dòng thời gian sau # (#DienVien)
+	Until the narration ends ({time})	Đến khi lời dẫn kết thúc ({time})

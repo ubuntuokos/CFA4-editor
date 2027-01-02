@@ -7777,3 +7777,13 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} aus {target}
 	{name} cannot simply be taken back. Press Enter again to run it.	{name} lässt sich nicht einfach zurücknehmen. Drücke erneut die Eingabetaste, um es auszuführen.
 	Search parameters	Parameter suchen
 	Favorite parameters	Favorisierte Parameter
+	“{w}” is not heard or marked on the timeline; the block stays where it was	“{w}” wird nicht gesprochen und ist auf der Zeitleiste nicht markiert; der Block bleibt, wo er war
+	“{w}” comes before its page can start; the page starts at its place	“{w}” liegt vor dem frühesten Beginn seiner Seite; die Seite beginnt an ihrer Stelle
+	on a roll or crawl only the page's first moment counts; “{w}” is ignored	auf einer Roll- oder Laufschrift-Seite zählt nur der erste Zeitpunkt der Seite; “{w}” wird ignoriert
+	“{w}” comes before its page starts; the block shows with the page	“{w}” liegt vor dem Beginn seiner Seite; der Block erscheint mit der Seite
+	“{w}” comes after its page has ended; the block shows with the page	“{w}” liegt nach dem Ende seiner Seite; der Block erscheint mit der Seite
+	“{w}”: its block is not on a page	“{w}”: sein Block steht auf keiner Seite
+	a moment to appear at stands on a row without a name or picture; it is ignored	ein Erscheinungszeitpunkt steht in einer Zeile ohne Namen oder Bild; er wird ignoriert
+	the block already has a moment to appear at; this one is ignored	der Block hat bereits einen Erscheinungszeitpunkt; dieser wird ignoriert
+	“{v}” is not a moment to appear at: write a spoken word in quotes, a narration cue in brackets ([intro]) or a timeline marker after # (#Cast)	“{v}” ist kein Erscheinungszeitpunkt: Schreibe ein gesprochenes Wort in Anführungszeichen, einen Sprechertext-Cue in eckigen Klammern ([intro]) oder eine Zeitleistenmarke nach # (#Besetzung)
+	Until the narration ends ({time})	Bis die Erzählstimme endet ({time})

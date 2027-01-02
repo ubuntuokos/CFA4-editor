@@ -146,6 +146,7 @@ fn split_rows(b: Block) -> Vec<Block> {
             spine_cell: k == 0 && b.spine_cell,
             card_point: b.card_point,
             row: if k == 0 { b.row } else { b.body_rows.get(k).copied().unwrap_or(b.row) },
+            appear: if k == 0 { b.appear.clone() } else { None },
         })
         .collect()
 }

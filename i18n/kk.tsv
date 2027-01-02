@@ -7759,3 +7759,13 @@ skills.install	Removed the skill {name} from {target}.	{name} скиллі {targ
 	{name} cannot simply be taken back. Press Enter again to run it.	{name} оңай қайтарылмайды. Орындау үшін Enter пернесін тағы басыңыз.
 	Search parameters	Параметрлерді іздеу
 	Favorite parameters	Таңдаулы параметрлер
+	“{w}” is not heard or marked on the timeline; the block stays where it was	“{w}” айтылмайды және уақыт сызығында белгіленбеген; блок орнында қалады
+	“{w}” comes before its page can start; the page starts at its place	“{w}” беті басталуы мүмкін уақыттан ерте келеді; бет өз орнында басталады
+	on a roll or crawl only the page's first moment counts; “{w}” is ignored	айналмалы немесе жүгірме бетте беттің тек бірінші сәті ескеріледі; “{w}” еленбейді
+	“{w}” comes before its page starts; the block shows with the page	“{w}” беттің басталуынан ерте келеді; блок бетпен бірге шығады
+	“{w}” comes after its page has ended; the block shows with the page	“{w}” бет аяқталғаннан кейін келеді; блок бетпен бірге шығады
+	“{w}”: its block is not on a page	“{w}”: оның блогы ешбір бетте жоқ
+	a moment to appear at stands on a row without a name or picture; it is ignored	пайда болу сәті аты не суреті жоқ жолда тұр; ол еленбейді
+	the block already has a moment to appear at; this one is ignored	блоктың пайда болу сәті бар; бұл еленбейді
+	“{v}” is not a moment to appear at: write a spoken word in quotes, a narration cue in brackets ([intro]) or a timeline marker after # (#Cast)	“{v}” пайда болу сәті емес: айтылатын сөзді тырнақшаға, баяндау белгісін тік жақшаға ([intro]) немесе уақыт сызығының белгісін # кейін (#Актерлер) жазыңыз
+	Until the narration ends ({time})	Баяндау аяқталғанша ({time})

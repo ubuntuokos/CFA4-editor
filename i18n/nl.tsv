@@ -7757,3 +7757,13 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} verwijderd u
 	{name} cannot simply be taken back. Press Enter again to run it.	{name} is niet zomaar terug te draaien. Druk nogmaals op Enter om het uit te voeren.
 	Search parameters	Parameters zoeken
 	Favorite parameters	Favoriete parameters
+	“{w}” is not heard or marked on the timeline; the block stays where it was	“{w}” wordt niet uitgesproken en staat niet als markering op de tijdlijn; het blok blijft waar het was
+	“{w}” comes before its page can start; the page starts at its place	“{w}” valt voordat de pagina kan beginnen; de pagina begint op haar plaats
+	on a roll or crawl only the page's first moment counts; “{w}” is ignored	op een rol- of looptekstpagina telt alleen het eerste moment van de pagina; “{w}” wordt genegeerd
+	“{w}” comes before its page starts; the block shows with the page	“{w}” valt vóór het begin van de pagina; het blok verschijnt met de pagina
+	“{w}” comes after its page has ended; the block shows with the page	“{w}” valt na het einde van de pagina; het blok verschijnt met de pagina
+	“{w}”: its block is not on a page	“{w}”: het blok staat op geen enkele pagina
+	a moment to appear at stands on a row without a name or picture; it is ignored	een verschijnmoment staat op een rij zonder naam of afbeelding; het wordt genegeerd
+	the block already has a moment to appear at; this one is ignored	het blok heeft al een verschijnmoment; dit wordt genegeerd
+	“{v}” is not a moment to appear at: write a spoken word in quotes, a narration cue in brackets ([intro]) or a timeline marker after # (#Cast)	“{v}” is geen verschijnmoment: schrijf een gesproken woord tussen aanhalingstekens, een vertelcue tussen vierkante haken ([intro]) of een tijdlijnmarkering na # (#Cast)
+	Until the narration ends ({time})	Tot het einde van de voice-over ({time})

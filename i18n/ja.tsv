@@ -7775,3 +7775,13 @@ skills.install	Removed the skill {name} from {target}.	スキル {name} を {tar
 	{name} cannot simply be taken back. Press Enter again to run it.	{name} は簡単には元に戻せません。実行するにはもう一度 Enter を押してください。
 	Search parameters	パラメーターを検索
 	Favorite parameters	お気に入りのパラメーター
+	“{w}” is not heard or marked on the timeline; the block stays where it was	“{w}”はナレーションで話されず、タイムラインのマーカーにもありません。ブロックは元の位置のままです
+	“{w}” comes before its page can start; the page starts at its place	“{w}”はページが始まれる時点より前です。ページは元の位置で始まります
+	on a roll or crawl only the page's first moment counts; “{w}” is ignored	ロールやクロールのページではページの最初のタイミングだけが使われます。“{w}”は無視されます
+	“{w}” comes before its page starts; the block shows with the page	“{w}”はページの開始より前です。ブロックはページと一緒に表示されます
+	“{w}” comes after its page has ended; the block shows with the page	“{w}”はページの終了より後です。ブロックはページと一緒に表示されます
+	“{w}”: its block is not on a page	“{w}”:そのブロックはどのページにもありません
+	a moment to appear at stands on a row without a name or picture; it is ignored	表示タイミングが名前も画像もない行にあります。無視されます
+	the block already has a moment to appear at; this one is ignored	このブロックにはすでに表示タイミングがあります。これは無視されます
+	“{v}” is not a moment to appear at: write a spoken word in quotes, a narration cue in brackets ([intro]) or a timeline marker after # (#Cast)	“{v}”は表示タイミングではありません。話される言葉を引用符で、ナレーションのキューを角かっこ([intro])で、タイムラインのマーカーを#の後に(#キャスト)書いてください
+	Until the narration ends ({time})	ナレーションが終わるまで({time})

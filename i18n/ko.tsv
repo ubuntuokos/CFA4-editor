@@ -7751,3 +7751,13 @@ skills.install	Removed the skill {name} from {target}.	스킬 {name}을(를) {ta
 	{name} cannot simply be taken back. Press Enter again to run it.	{name}은(는) 간단히 되돌릴 수 없습니다. 실행하려면 Enter를 다시 누르세요.
 	Search parameters	매개변수 검색
 	Favorite parameters	즐겨찾는 매개변수
+	“{w}” is not heard or marked on the timeline; the block stays where it was	“{w}”은(는) 내레이션에서 말해지지 않고 타임라인 마커에도 없습니다. 블록은 원래 위치에 있습니다
+	“{w}” comes before its page can start; the page starts at its place	“{w}”은(는) 페이지가 시작될 수 있는 시점보다 앞섭니다. 페이지는 원래 위치에서 시작합니다
+	on a roll or crawl only the page's first moment counts; “{w}” is ignored	롤이나 크롤 페이지에서는 페이지의 첫 시점만 사용됩니다. “{w}”은(는) 무시됩니다
+	“{w}” comes before its page starts; the block shows with the page	“{w}”은(는) 페이지 시작보다 앞섭니다. 블록은 페이지와 함께 표시됩니다
+	“{w}” comes after its page has ended; the block shows with the page	“{w}”은(는) 페이지가 끝난 뒤입니다. 블록은 페이지와 함께 표시됩니다
+	“{w}”: its block is not on a page	“{w}”: 해당 블록이 어느 페이지에도 없습니다
+	a moment to appear at stands on a row without a name or picture; it is ignored	표시 시점이 이름이나 그림이 없는 행에 있습니다. 무시됩니다
+	the block already has a moment to appear at; this one is ignored	블록에 이미 표시 시점이 있습니다. 이 값은 무시됩니다
+	“{v}” is not a moment to appear at: write a spoken word in quotes, a narration cue in brackets ([intro]) or a timeline marker after # (#Cast)	“{v}”은(는) 표시 시점이 아닙니다. 말하는 단어는 따옴표로, 내레이션 큐는 대괄호로([intro]), 타임라인 마커는 # 뒤에(#출연) 쓰세요
+	Until the narration ends ({time})	내레이션이 끝날 때까지 ({time})

@@ -7756,3 +7756,13 @@ skills.install	Removed the skill {name} from {target}.	已从 {target} 删除技
 	{name} cannot simply be taken back. Press Enter again to run it.	{name} 无法简单撤销。再次按 Enter 运行。
 	Search parameters	搜索参数
 	Favorite parameters	收藏的参数
+	“{w}” is not heard or marked on the timeline; the block stays where it was	“{w}”没有在旁白中说出,也不是时间线上的标记;该块保持原位
+	“{w}” comes before its page can start; the page starts at its place	“{w}”早于其页面能开始的时间;页面在原位开始
+	on a roll or crawl only the page's first moment counts; “{w}” is ignored	滚动或横向滚动页面只采用页面的第一个时刻;“{w}”被忽略
+	“{w}” comes before its page starts; the block shows with the page	“{w}”早于其页面开始;该块随页面一起出现
+	“{w}” comes after its page has ended; the block shows with the page	“{w}”晚于其页面结束;该块随页面一起出现
+	“{w}”: its block is not on a page	“{w}”:它的块不在任何页面上
+	a moment to appear at stands on a row without a name or picture; it is ignored	出现时刻位于没有名字或图片的行;已忽略
+	the block already has a moment to appear at; this one is ignored	该块已有出现时刻;此项被忽略
+	“{v}” is not a moment to appear at: write a spoken word in quotes, a narration cue in brackets ([intro]) or a timeline marker after # (#Cast)	“{v}”不是出现时刻:请用引号写出说出的词,用方括号写旁白提示([intro]),或在 # 后写时间线标记(#演员)
+	Until the narration ends ({time})	直到旁白结束({time})

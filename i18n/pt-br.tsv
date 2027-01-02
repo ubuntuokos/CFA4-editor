@@ -7767,3 +7767,13 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} removida de 
 	{name} cannot simply be taken back. Press Enter again to run it.	{name} não pode simplesmente ser desfeito. Pressione Enter de novo para executar.
 	Search parameters	Pesquisar parâmetros
 	Favorite parameters	Parâmetros favoritos
+	“{w}” is not heard or marked on the timeline; the block stays where it was	“{w}” não é falado nem está marcado na linha do tempo; o bloco fica onde estava
+	“{w}” comes before its page can start; the page starts at its place	“{w}” vem antes de a página poder começar; a página começa no seu lugar
+	on a roll or crawl only the page's first moment counts; “{w}” is ignored	numa rolagem ou letreiro só conta o primeiro momento da página; “{w}” é ignorado
+	“{w}” comes before its page starts; the block shows with the page	“{w}” vem antes do início da página; o bloco aparece com a página
+	“{w}” comes after its page has ended; the block shows with the page	“{w}” vem depois do fim da página; o bloco aparece com a página
+	“{w}”: its block is not on a page	“{w}”: o bloco não está em nenhuma página
+	a moment to appear at stands on a row without a name or picture; it is ignored	um momento de aparição está numa linha sem nome nem imagem; ele é ignorado
+	the block already has a moment to appear at; this one is ignored	o bloco já tem um momento de aparição; este é ignorado
+	“{v}” is not a moment to appear at: write a spoken word in quotes, a narration cue in brackets ([intro]) or a timeline marker after # (#Cast)	“{v}” não é um momento de aparição: escreva uma palavra falada entre aspas, uma marca de narração entre colchetes ([intro]) ou um marcador da linha do tempo depois de # (#Elenco)
+	Until the narration ends ({time})	Até o fim da narração ({time})

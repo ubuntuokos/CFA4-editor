@@ -16378,9 +16378,10 @@ def test_credits_engine_notes_are_translated():
 
     root = _P(__file__).resolve().parents[2] / "crates" / "credits" / "src"
     engine = _P(__file__).resolve().parents[2] / "crates" / "engine" / "src" / "credits.rs"
+    appear = engine.with_name("credits_appear.rs")  # F10-C21a
     # literal openings of the engine's notes (up to the first value): each must be matched by one
     found = set()
-    for src in [*root.glob("*.rs"), engine]:
+    for src in [*root.glob("*.rs"), engine, appear]:
         # tests, and the checks (validate.rs: issues with codes, shown by issue_text) are not notes
         if "test" in src.name or src.name == "validate.rs":
             continue

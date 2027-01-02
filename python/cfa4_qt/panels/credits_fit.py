@@ -36,6 +36,8 @@ SUGGESTIONS = {
     "musicLength": N_("The whole music ({time})"),
     "soundEnd": N_("Until the sound ends ({time})"),
     "lastBar": N_("To the last bar line ({time})"),
+    # F10-C21a: the credits end with the narration
+    "narrationEnd": N_("Until the narration ends ({time})"),
 }
 
 
@@ -237,6 +239,9 @@ class CreditsFitDialog(QDialog):
                 p.pop("audio", None)
         else:
             p["use"] = chosen.property("use")
+            # the narration's end needs no music, unless the cards follow its beat
+            if p["use"] == "narrationEnd" and not (self.cards_on_beat.isChecked() or self.align.isChecked()):
+                p.pop("audio", None)
         return p
 
     def apply(self) -> None:

@@ -28,6 +28,7 @@ spaces, `-` and `_` do not matter; the list is in `crates/credits/src/lexicon.rs
 | Page Runtime | Játékidő | Page length: `00:00:12:00`, `12s`, `300f`. On a scroll page the speed is kept and the gaps between blocks stretch or shrink to fit (up to 20-fold); if they cannot, the speed changes, with a warning |
 | Page Gap | Oldalköz | Empty time after the page; negative overlaps the next page |
 | Voice | Hang, Szinkronhang | Who dubs the character on this row (also in CFA4's other languages: `Stimme`, `Voix`, `Голос`, `声優` …); see [Voices](#voices-dubbing) |
+| Appear At | Megjelenés | When the block appears: a spoken word in quotes (`"Jordan Lee"`), a narration cue in brackets (`[intro]`) or a timeline marker after `#` (`#Cast`); see [Appearing with the narration](#appearing-with-the-narration) |
 
 A new head, an empty row, a new style or a new page starts a new block. `{{Blank}}` is an empty
 line inside a block. Line breaks inside a cell are kept.
@@ -323,6 +324,28 @@ animated film) put the voice in the Body. A voice-only row joins the block's las
   can map any control to `voice`.
 - The built-in credits template *Dubbed Version* shows the cast with voices and a dubbing crew
   under its own heading.
+
+## Appearing with the narration
+
+The `Appear At` column (`Megjelenés`, also `Erscheinen`, `Apparition`, `Aparición` … in CFA4's
+other languages) ties a block to a moment on the sequence, so a name comes up when it is said:
+
+- `"Jordan Lee"` (in any quotes: `„…”`, `«…»`, `「…」` too): the first time these words are heard
+  after the moment before. The words come from the narration clips' own word times (Text to
+  Speech), else from the sequence's transcript; case and punctuation do not count.
+- `[intro]` (or `[cue intro]`): a cue of a narration's script.
+- `#Cast`: a timeline marker by its name. It needs no narration and no AI.
+
+The page whose first block has a moment starts there (the first page moves the whole credits, the
+others make the gap before them longer); on a card, title or lower-third page every other bound
+block is hidden until its moment. On a roll or crawl only the page's first moment counts. The
+moments are looked up again on each import and refresh, so the binding lives in the spreadsheet
+and follows a regenerated narration or a moved marker. A word that is not heard, a cue or marker
+that is not there, or a moment outside its page leaves the block where it was, with a warning.
+
+*Fit Credits to Music…* also offers **Until the narration ends**: the credits last from their
+start to the last word of the sequence's narration (`use: "narrationEnd"`, no music needed), as one
+undo step like the other lengths.
 
 ## Cinecred projects
 
@@ -674,7 +697,7 @@ CFA4) and the running order (rundown) follow in their own plan,
 | `graphics.credits.thumbnail` | (query) | as preview, plus `page`, `at` (0–1, moment in the page), `width`, `guides`, `grid` → `{width, height, page, pages, time, pngBase64}`: the page's background (a picture or video as grey) and text with the roll, crawl or fades applied, pictures outlined, guides drawn (a card's spine points as diamonds) |
 | `graphics.credits.validate` | (query; shown in the Credits window) | as preview, or `clip` for placed credits → `{errors, warnings, infos, issues: [{code, severity, page?, row?, values, message}]}` |
 | `graphics.credits.music` | (query; the Fit window) | `audio`?, `clip`? → `{audio, name, start, duration, soundEnd, bpm, beat, beats, suggestions: [{id: musicLength/soundEnd/lastBar, total}], credits, natural, fit}`; changes nothing |
-| `graphics.credits.fit` | Graphics and Titles ▸ Fit Credits to Music… | `clip`?, `total` / `seconds` / `use` (a suggestion id, default `musicLength`), `audio`?, `cardsOnBeat`, `alignToAudio`, `off` → `{clips, group, end, fit, report: {natural, target, result, scrollPages}, warnings}`; one undo step |
+| `graphics.credits.fit` | Graphics and Titles ▸ Fit Credits to Music… | `clip`?, `total` / `seconds` / `use` (a suggestion id, default `musicLength`; `narrationEnd` needs no music), `audio`?, `cardsOnBeat`, `alignToAudio`, `off` → `{clips, group, end, fit, report: {natural, target, result, scrollPages}, warnings}`; one undo step |
 | `graphics.credits.select` | Timeline: right-click a credits page ▸ Select Entire Credits | `clip`? (a page; default the selection) → `{group, clip (the first page), pages, selection}`: every page with its backgrounds and pictures |
 | `graphics.credits.save` | Credits window: *Save as Credits File…*; timeline: right-click a credits page ▸ Edit in CFA4 Credits… | `to` (.cfa4credits), and `clip` (placed credits, with their hand edits and, unless they name one, the spreadsheet's folder as `pictureDir`; default the selection) or `from` {import parameters} → `{path, rows, edits}` |
 | `graphics.credits.diff` | (query) | `clip`?, `source`? (the spreadsheet's new place) → `{group, clip (a page of the group), source, changes: [{id, kind: added/removed/changed, oldRows, newRows (1-based), before, after}], manual: [{key, page, layer, text, survivesAll}]}` |

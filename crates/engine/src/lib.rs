@@ -51,6 +51,7 @@ pub mod control_surfaces;
 mod copy_commands;
 pub mod creative_workflow;
 pub mod credits;
+mod credits_appear;
 pub mod dcp_drive;
 pub mod dcp_export;
 pub mod dcp_import;
@@ -2092,6 +2093,8 @@ mod contact_sheet_tests;
 mod copy_commands_tests;
 #[cfg(test)]
 mod creative_workflow_tests;
+#[cfg(test)]
+mod credits_appear_tests;
 #[cfg(test)]
 mod dcp_import_tests;
 #[cfg(test)]

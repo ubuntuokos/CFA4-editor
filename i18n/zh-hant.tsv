@@ -7756,3 +7756,13 @@ skills.install	Removed the skill {name} from {target}.	已從 {target} 移除技
 	{name} cannot simply be taken back. Press Enter again to run it.	{name} 無法直接復原。再按一次 Enter 執行。
 	Search parameters	搜尋參數
 	Favorite parameters	最愛的參數
+	“{w}” is not heard or marked on the timeline; the block stays where it was	「{w}」沒有在旁白中說出,也不是時間軸上的標記;該區塊保持原位
+	“{w}” comes before its page can start; the page starts at its place	「{w}」早於其頁面能開始的時間;頁面在原位開始
+	on a roll or crawl only the page's first moment counts; “{w}” is ignored	滾動或橫向捲動頁面只採用頁面的第一個時刻;「{w}」被忽略
+	“{w}” comes before its page starts; the block shows with the page	「{w}」早於其頁面開始;該區塊隨頁面一起出現
+	“{w}” comes after its page has ended; the block shows with the page	「{w}」晚於其頁面結束;該區塊隨頁面一起出現
+	“{w}”: its block is not on a page	「{w}」:它的區塊不在任何頁面上
+	a moment to appear at stands on a row without a name or picture; it is ignored	出現時刻位於沒有名字或圖片的列;已忽略
+	the block already has a moment to appear at; this one is ignored	該區塊已有出現時刻;此項被忽略
+	“{v}” is not a moment to appear at: write a spoken word in quotes, a narration cue in brackets ([intro]) or a timeline marker after # (#Cast)	「{v}」不是出現時刻:請用引號寫出說出的詞,用方括號寫旁白提示([intro]),或在 # 後寫時間軸標記(#演員)
+	Until the narration ends ({time})	直到旁白結束({time})

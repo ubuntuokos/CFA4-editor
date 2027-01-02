@@ -7759,3 +7759,13 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} fjernet fra 
 	{name} cannot simply be taken back. Press Enter again to run it.	{name} kan ikke bare fortrydes. Tryk på Enter igen for at køre den.
 	Search parameters	Søg i parametre
 	Favorite parameters	Favoritparametre
+	“{w}” is not heard or marked on the timeline; the block stays where it was	“{w}” bliver ikke sagt og er ikke markeret på tidslinjen; blokken bliver, hvor den var
+	“{w}” comes before its page can start; the page starts at its place	“{w}” kommer, før siden kan begynde; siden begynder på sin plads
+	on a roll or crawl only the page's first moment counts; “{w}” is ignored	på en rullende eller løbende side tæller kun sidens første øjeblik; “{w}” ignoreres
+	“{w}” comes before its page starts; the block shows with the page	“{w}” kommer før sidens start; blokken vises med siden
+	“{w}” comes after its page has ended; the block shows with the page	“{w}” kommer efter sidens slutning; blokken vises med siden
+	“{w}”: its block is not on a page	“{w}”: dens blok er ikke på nogen side
+	a moment to appear at stands on a row without a name or picture; it is ignored	et visningsøjeblik står på en række uden navn eller billede; det ignoreres
+	the block already has a moment to appear at; this one is ignored	blokken har allerede et visningsøjeblik; dette ignoreres
+	“{v}” is not a moment to appear at: write a spoken word in quotes, a narration cue in brackets ([intro]) or a timeline marker after # (#Cast)	“{v}” er ikke et visningsøjeblik: skriv et talt ord i anførselstegn, et fortællermærke i firkantede parenteser ([intro]) eller en tidslinjemarkør efter # (#Medvirkende)
+	Until the narration ends ({time})	Indtil fortællingen slutter ({time})

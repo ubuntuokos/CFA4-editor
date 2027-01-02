@@ -7757,3 +7757,13 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} odstraněn z
 	{name} cannot simply be taken back. Press Enter again to run it.	{name} nelze jen tak vrátit. Stisknutím Enter znovu jej spustíte.
 	Search parameters	Hledat parametry
 	Favorite parameters	Oblíbené parametry
+	“{w}” is not heard or marked on the timeline; the block stays where it was	“{w}” nezazní ani není označeno na časové ose; blok zůstává na svém místě
+	“{w}” comes before its page can start; the page starts at its place	“{w}” přichází dřív, než může stránka začít; stránka začíná na svém místě
+	on a roll or crawl only the page's first moment counts; “{w}” is ignored	na rolovací nebo běžící stránce se počítá jen první okamžik stránky; “{w}” se ignoruje
+	“{w}” comes before its page starts; the block shows with the page	“{w}” přichází před začátkem stránky; blok se zobrazí se stránkou
+	“{w}” comes after its page has ended; the block shows with the page	“{w}” přichází po konci stránky; blok se zobrazí se stránkou
+	“{w}”: its block is not on a page	“{w}”: jeho blok není na žádné stránce
+	a moment to appear at stands on a row without a name or picture; it is ignored	okamžik zobrazení stojí v řádku bez jména nebo obrázku; ignoruje se
+	the block already has a moment to appear at; this one is ignored	blok už má okamžik zobrazení; tento se ignoruje
+	“{v}” is not a moment to appear at: write a spoken word in quotes, a narration cue in brackets ([intro]) or a timeline marker after # (#Cast)	“{v}” není okamžik zobrazení: napište vyslovené slovo do uvozovek, značku vyprávění do hranatých závorek ([intro]) nebo značku časové osy za # (#Obsazení)
+	Until the narration ends ({time})	Do konce vyprávění ({time})
