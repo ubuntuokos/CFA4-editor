@@ -17,7 +17,7 @@ section: video
 priority: optional
 maintainer: ${CFA4_MAINTAINER}
 vendor: CFA4 contributors
-homepage: https://github.com/ubuntuokos/CFA4-editor
+homepage: https://github.com/ubuntuokos/CinemaFundArchitecture4
 license: GPL-3.0-or-later
 description: |-
   Live studio for CFA4: libobs 33 and the studio host

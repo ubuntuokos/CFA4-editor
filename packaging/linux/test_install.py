@@ -396,7 +396,7 @@ class InstallTests(unittest.TestCase):
         sbom.write_text('{"bomFormat": "CycloneDX", "specVersion": "1.6"}\n')
         result = subprocess.run(
             # shell-script stand-ins cannot link FFmpeg: the local-test tarball without it
-            ["bash", str(HERE / "package.sh"), "--skip-build", "--formats", "tar", "--without-ffmpeg"],
+            ["bash", str(HERE / "package.sh"), "--skip-build", "--formats", "tar", "--without-ffmpeg", "--without-hte-worker"],
             env={**os.environ, "CARGO_TARGET_DIR": str(target), "DIST": str(dist),
                  "CFA4_ALLOW_LOCAL_PACKAGING": "1", "CFA4_THIRD_PARTY_LICENSES_FILE": str(notices),
                  "CFA4_SBOM_FILE": str(sbom)},

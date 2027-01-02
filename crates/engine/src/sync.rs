@@ -14,7 +14,7 @@
 //!
 //! `offset` (frames) shifts every clip but the reference by that much (a known delay to correct).
 
-use cfa4_audio_dsp::sync::{DriftFit, SyncOptions, SyncResult, find_offset, measure_drift, mixdown};
+use cfa4_audio_dsp::sync::{DriftFit, SyncOptions, SyncResult, find_head_offset, find_offset, measure_drift, mixdown};
 use cfa4_project::{ItemId, Project, TrackItem};
 use cfa4_time::{FrameRate, TICKS_PER_SECOND, Tick, TimeRange};
 use serde_json::{Value, json};
@@ -209,9 +209,6 @@ pub struct DriftOptions {
     pub correct: bool,
 }
 
-/// Head of a clip used to find where it starts when drift smears the whole-length match.
-const HEAD_SECONDS: u64 = 120;
-
 /// Samples of `c`'s media range from `start` (mono, at [`ANALYSIS_RATE`]), for drift windows.
 fn window_reader<'a>(s: &'a Session, c: &SyncClip) -> Option<(impl FnMut(i64, usize) -> Option<Vec<f32>> + 'a, i64)> {
     let src = s.source(c.item)?;
@@ -231,18 +228,13 @@ fn window_reader<'a>(s: &'a Session, c: &SyncClip) -> Option<(impl FnMut(i64, us
 }
 
 /// The match of `c` against the reference and its drift. When the whole-length match is unclear,
-/// the head of the clip is tried, and kept only if windows along the clip confirm it.
+/// heads of the clip are tried ([`find_head_offset`]), and the match is kept only if windows along the clip confirm it.
 fn match_audio(s: &Session, reference: &SyncClip, c: &SyncClip, a: &[f32], rate: Option<FrameRate>) -> Result<(SyncResult, Option<Drift>)> {
     let b = clip_audio(s, c).ok_or_else(|| EngineError::Other(format!("{} has no audio to synchronize by", c.name)))?;
     let whole = find_offset(a, &b, ANALYSIS_RATE, &SyncOptions::default())
         .ok_or_else(|| EngineError::Other(format!("{} and {} have no common audio", reference.name, c.name)))?;
     let Some(rate) = rate else { return Ok((whole, None)) };
-    let seed = if whole.reliable() {
-        Some(whole)
-    } else {
-        let head = b.len().min((HEAD_SECONDS * ANALYSIS_RATE as u64) as usize);
-        b.get(..head).and_then(|h| find_offset(a, h, ANALYSIS_RATE, &SyncOptions::default())).filter(SyncResult::reliable)
-    };
+    let seed = if whole.reliable() { Some(whole) } else { find_head_offset(a, &b, ANALYSIS_RATE, &SyncOptions::default()) };
     let half_frame = rate.frame_duration().to_units_floor(ANALYSIS_RATE as i64) as f64 / 2.0;
     let fit = seed.and_then(|seed| {
         let (mut read_a, len_a) = window_reader(s, reference)?;

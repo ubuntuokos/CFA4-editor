@@ -1,0 +1,23 @@
+[package]
+name = "cfa4-render-node"
+description = "CFA4 render node (KDN-14 slice S5 of CFA4-KDENLIVE-EXECUTION-PLAN-001, D-19): the authenticated, TLS-protected transport between the editor and a render-only machine, with a pairing code for the first connection and a path policy for every file the node touches"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+hmac = { workspace = true }
+sha2 = { workspace = true }
+getrandom = { workspace = true }
+rcgen = { version = "0.14", default-features = false, features = ["ring", "pem"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+serde = { workspace = true }
+serde_json = { workspace = true }
+log = { workspace = true }
+
+[dev-dependencies]
+tempfile = "3.27"

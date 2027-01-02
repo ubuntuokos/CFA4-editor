@@ -23,6 +23,65 @@ fn matrix(format: &VideoFormat) -> (f32, f32) {
     }
 }
 
+/// The viewer's own choice of colorimetry and transfer characteristic for a stream that signals
+/// `UNSPECIFIED` (plan V-08). It never replaces what the sender did signal.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+pub struct ViewOverride {
+    pub colorimetry: Option<Colorimetry>,
+    pub tcs: Option<Tcs>,
+}
+
+/// Which parts of a stream's signalling are `UNSPECIFIED`, so that the receiver should ask the user.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+pub struct NeedsOverride {
+    pub colorimetry: bool,
+    pub tcs: bool,
+}
+
+impl NeedsOverride {
+    pub fn any(self) -> bool {
+        self.colorimetry || self.tcs
+    }
+}
+
+/// What a stream leaves `UNSPECIFIED`. Without an override [`to_rgba8`] shows such a stream with a guess
+/// (BT.709 from 720 lines up, BT.601 below; SDR).
+pub fn needs_override(format: &VideoFormat) -> NeedsOverride {
+    NeedsOverride { colorimetry: format.colorimetry == Colorimetry::Unspecified, tcs: format.tcs == Some(Tcs::Unspecified) }
+}
+
+/// `format` with the user's choice applied. Only what the stream left `UNSPECIFIED` may be chosen;
+/// a value the sender signalled is not replaced, and `UNSPECIFIED` or `ALPHA` is not a choice.
+pub fn apply_override(format: &VideoFormat, choice: &ViewOverride) -> Result<VideoFormat, Error> {
+    let mut f = format.clone();
+    let needs = needs_override(format);
+    if let Some(c) = choice.colorimetry {
+        if !needs.colorimetry {
+            return Err(Error::Invalid("colorimetry is signalled by the sender and cannot be overridden"));
+        }
+        if matches!(c, Colorimetry::Unspecified | Colorimetry::Alpha) {
+            return Err(Error::Invalid("colorimetry override must name a colour system"));
+        }
+        f.colorimetry = c;
+    }
+    if let Some(t) = choice.tcs {
+        if !needs.tcs {
+            return Err(Error::Invalid("TCS is signalled by the sender and cannot be overridden"));
+        }
+        if t == Tcs::Unspecified {
+            return Err(Error::Invalid("TCS override must name a transfer characteristic"));
+        }
+        f.tcs = Some(t);
+    }
+    f.validate()?;
+    Ok(f)
+}
+
+/// [`to_rgba8`] of the stream with the user's choice applied.
+pub fn to_rgba8_with(format: &VideoFormat, choice: &ViewOverride, planes: &Planes) -> Result<Vec<u8>, Error> {
+    to_rgba8(&apply_override(format, choice)?, planes)
+}
+
 /// Whether a stream of this format can be shown, and if not, why.
 pub fn check(format: &VideoFormat) -> Result<(), Error> {
     match format.tcs {
@@ -159,5 +218,50 @@ mod tests {
         assert!(to_rgba8(&f, &Planes { width: 4, height: 2, planes: vec![vec![0; 8]] }).is_err());
         // a sample above the depth is masked, not an index out of range
         assert!(to_rgba8(&f, &planes(u16::MAX, u16::MAX, u16::MAX, 2)).is_ok());
+    }
+
+    #[test]
+    fn an_unspecified_stream_takes_the_users_choice_and_a_signalled_one_does_not() {
+        let mut f = fmt(Sampling::YCbCr422, Depth::D10, Colorimetry::Unspecified);
+        f.tcs = Some(Tcs::Unspecified);
+        assert_eq!(needs_override(&f), NeedsOverride { colorimetry: true, tcs: true });
+        // 4 x 2 is below 720 lines: without a choice the guess is BT.601; with BT.709 chosen the colour differs
+        let (y, cb, cr) = forward709(200.0 / 255.0, 30.0 / 255.0, 90.0 / 255.0);
+        let p = planes(y, cb, cr, 2);
+        let guessed = to_rgba8(&f, &p).unwrap();
+        let choice = ViewOverride { colorimetry: Some(Colorimetry::Bt709), tcs: Some(Tcs::Sdr) };
+        let chosen = to_rgba8_with(&f, &choice, &p).unwrap();
+        assert_ne!(guessed[..3], chosen[..3]);
+        for (got, want) in chosen[..3].iter().zip([200i32, 30, 90]) {
+            assert!((i32::from(*got) - want).abs() <= 2, "{:?}", &chosen[..4]);
+        }
+        let applied = apply_override(&f, &choice).unwrap();
+        assert_eq!((applied.colorimetry, applied.tcs), (Colorimetry::Bt709, Some(Tcs::Sdr)));
+        assert!(!needs_override(&applied).any());
+        // a choice that still cannot be shown is refused with its reason
+        let pq = ViewOverride { colorimetry: None, tcs: Some(Tcs::Pq) };
+        assert!(to_rgba8_with(&f, &pq, &p).unwrap_err().to_string().contains("PQ"));
+    }
+
+    #[test]
+    fn the_sender_signalling_is_not_overridden_and_bad_choices_are_refused() {
+        let mut f = fmt(Sampling::YCbCr422, Depth::D10, Colorimetry::Bt709);
+        f.tcs = Some(Tcs::Sdr);
+        assert!(!needs_override(&f).any());
+        assert!(apply_override(&f, &ViewOverride { colorimetry: Some(Colorimetry::Bt2020), tcs: None }).is_err());
+        assert!(apply_override(&f, &ViewOverride { colorimetry: None, tcs: Some(Tcs::Hlg) }).is_err());
+        assert_eq!(apply_override(&f, &ViewOverride::default()).unwrap(), f);
+        let mut u = fmt(Sampling::YCbCr422, Depth::D10, Colorimetry::Unspecified);
+        u.tcs = Some(Tcs::Unspecified);
+        for bad in [
+            ViewOverride { colorimetry: Some(Colorimetry::Unspecified), tcs: None },
+            ViewOverride { colorimetry: Some(Colorimetry::Alpha), tcs: None },
+            ViewOverride { colorimetry: None, tcs: Some(Tcs::Unspecified) },
+        ] {
+            assert!(apply_override(&u, &bad).is_err(), "{bad:?}");
+        }
+        // colorimetry left out of the choice stays as signalled
+        let only_tcs = apply_override(&u, &ViewOverride { colorimetry: None, tcs: Some(Tcs::Sdr) }).unwrap();
+        assert_eq!((only_tcs.colorimetry, only_tcs.tcs), (Colorimetry::Unspecified, Some(Tcs::Sdr)));
     }
 }

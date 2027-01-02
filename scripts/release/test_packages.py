@@ -60,7 +60,7 @@ def dcpomatic_entries() -> dict[str, int]:
 
 class FourFormatArtifactTests(unittest.TestCase):
     def setUp(self):
-        self.tmp = tempfile.TemporaryDirectory(prefix="cfa4-four-formats-")
+        self.tmp = tempfile.TemporaryDirectory(prefix="cfa4-packages-")
         self.addCleanup(self.tmp.cleanup)
         self.dist = Path(self.tmp.name)
         self.names = audit.expected_names(VERSION)
@@ -116,6 +116,10 @@ class FourFormatArtifactTests(unittest.TestCase):
             f"{audit.FFMPEG_DIR}/share/doc/ffmpeg/COPYING.GPLv3": b"GPL",
             f"{audit.FFMPEG_DIR}/share/doc/ffmpeg/LICENSE.md": b"licence",
             f"{audit.FFMPEG_DIR}/share/doc/ffmpeg/AMF-LICENSE.txt": b"MIT",
+            f"{audit.HTE_DIR}/bin/cfa4-hte-worker": b"\x7fELF fixture",
+            f"{audit.HTE_DIR}/lib/libctranslate2.so.4": b"\x7fELF fixture",
+            "share/doc/cfa4/ctranslate2/BUILDINFO": b"build",
+            "share/doc/cfa4/ctranslate2/CTranslate2.LICENSE": b"MIT",
             **doc_entries(DOC),
             **catalog_entries("lib/cfa4/python"),
             **profile_entries("share/cfa4/control-surfaces"),
@@ -180,6 +184,10 @@ class FourFormatArtifactTests(unittest.TestCase):
                 f"{audit.FFMPEG_DEB_DIR}/lib/libavformat.so.62": 9,
                 f"{audit.FFMPEG_DEB_DIR}/lib/libavutil.so.60": 9,
                 **{f"{audit.FFMPEG_DEB_DIR}/{doc}": 9 for doc in audit.FFMPEG_DOCS},
+                f"{audit.HTE_DEB_DIR}/bin/cfa4-hte-worker": 9,
+                f"{audit.HTE_DEB_DIR}/lib/libctranslate2.so.4.9.2": 9,
+                "usr/share/doc/cfa4/ctranslate2/BUILDINFO": 9,
+                "usr/share/doc/cfa4/ctranslate2/CTranslate2.LICENSE": 9,
                 **{f"usr/{DOC}/{doc}": 9 for doc in audit.package_docs()},
                 **catalog_entries("usr/lib/cfa4/python", 9),
                 **profile_entries("usr/share/cfa4/control-surfaces", sizes=True),
@@ -430,6 +438,19 @@ class FourFormatArtifactTests(unittest.TestCase):
         self.make_tar(path, unsafe=True)
         with self.assertRaisesRegex(audit.AuditError, "unsafe"):
             audit.verify_tarball(path, VERSION)
+
+    def test_reject_tarball_without_translation_worker(self):
+        path = self.dist / self.names[1]
+        self.make_tar(path, remove={f"{audit.HTE_DIR}/bin/cfa4-hte-worker"})
+        with self.assertRaisesRegex(audit.AuditError, "translation worker"):
+            audit.verify_tarball(path, VERSION)
+
+    def test_reject_tarball_with_mkl_or_a_model_next_to_the_worker(self):
+        for bad in (f"{audit.HTE_DIR}/lib/libmkl_rt.so.2", f"{audit.HTE_DIR}/lib/libiomp5.so", f"{audit.HTE_DIR}/model.bin"):
+            path = self.dist / self.names[1]
+            self.make_tar(path, extra={bad})
+            with self.assertRaisesRegex(audit.AuditError, "MKL/OpenMP or model"):
+                audit.verify_tarball(path, VERSION)
 
     def test_reject_tarball_without_ffmpeg(self):
         path = self.dist / self.names[1]

@@ -357,7 +357,7 @@ class EventDialog(QDialog):
             li.setFlags(li.flags() | Qt.ItemFlag.ItemIsUserCheckable)
             li.setCheckState(Qt.CheckState.Checked if pr["id"] in chosen else Qt.CheckState.Unchecked)
             self.people.addItem(li)
-        for label, widget in ((N_("Title"), self.title), (N_("Place"), self.place), (N_("Start"), self.start), (N_("End"), self.end), (N_("Time zone"), self.zone), (N_("Repeat"), self.repeat)):
+        for label, widget in ((N_("Title"), self.title), (N_("Location"), self.place), (N_("Start"), self.start), (N_("End"), self.end), (N_("Time zone"), self.zone), (N_("Repeat"), self.repeat)):
             form.addRow(tr(label), widget)
         form.addRow("", self.all_day)
         form.addRow("", self.busy)

@@ -2752,6 +2752,9 @@
 	Length	სიგრძე
 	Lens Blur	ობიექტივის გაბუნდოვნება
 	Lens Distortion	ობიექტივის დამახინჯება
+	Lens Calibration	ლინზის კალიბრაცია
+	Import calibration…	კალიბრაციის იმპორტი…
+	Import Lens Calibration	ლინზის კალიბრაციის იმპორტი
 	Lens Flare	ობიექტივის ანათება
 	Lens Type	ობიექტივის ტიპი
 	Level 1	დონე 1
@@ -5598,7 +5601,7 @@ export.summary	Low	დაბალი
 	Product	პროდუქტი
 	Protocol	პროტოკოლი
 	Reading the USB devices failed: {error}	USB მოწყობილობების წაკითხვა ვერ მოხერხდა: {error}
-	The system has not mounted it as files; on GNOME-based desktops opening the file manager mounts it.	სისტემას ის ფაილებად არ მიუმაგრებია; GNOME-ზე დაფუძნებულ სამუშაო მაგიდებზე მას ფაილების მმართველის გახსნა მიამაგრებს.
+	The system has not mounted it as files; opening the file manager mounts it.	სისტემას ის ფაილებად არ მიუმაგრებია; მას ფაილების მმართველის გახსნა მიამაგრებს.
 	USB camera / phone (PTP/MTP)	USB კამერა / ტელეფონი (PTP/MTP)
 	USB device {id}	USB მოწყობილობა {id}
 	USB ids	USB იდენტიფიკატორები
@@ -5907,7 +5910,6 @@ export.summary	Low	დაბალი
 	Calibration: press the left button, then the right button, on the selected mouse, then Stop.	კალიბრაცია: არჩეულ მაუსზე დააჭირეთ მარცხენა, შემდეგ მარჯვენა ღილაკს, შემდეგ „გაჩერება“.
 	Evdev devices	evdev მოწყობილობები
 	Evdev reads only the devices switched on here, and only while a CFA4 window is active.	evdev კითხულობს მხოლოდ აქ ჩართულ მოწყობილობებს და მხოლოდ მაშინ, როცა CFA4-ის ფანჯარა აქტიურია.
-	Flatpak has no access to input devices: flatpak override --user --device=input io.github.ubuntuokos.cfa4 (Flatpak 1.15.6 or newer).	Flatpak-ს არ აქვს წვდომა შეყვანის მოწყობილობებზე: flatpak override --user --device=input io.github.ubuntuokos.cfa4 (საჭიროა Flatpak 1.15.6 ან უფრო ახალი).
 	Left/right swap	მარცხენა/მარჯვენას შენაცვლება
 	Middle-button emulation is on for this mouse.	ამ მაუსზე შუა ღილაკის ემულაცია ჩართულია.
 	No permission to read this device: install CFA4's udev rule (uaccess) and plug it in again.	მოწყობილობის წაკითხვის უფლება არ არის: დააყენეთ CFA4-ის udev წესი (uaccess) და ხელახლა შეაერთეთ მოწყობილობა.
@@ -7159,7 +7161,6 @@ export.summary	Low	დაბალი
 	These commands run as administrator, only after you approve this plan and enter your password:	ეს ბრძანებები სრულდება ადმინისტრატორის სახით, მხოლოდ მას შემდეგ, რაც ამ გეგმას დაამტკიცებთ და პაროლს შეიყვანთ:
 	PostgreSQL older than 18 is installed. CFA4 does not change or upgrade it, so the task queue and the AI features stay off. Editing is not affected.	დაყენებულია 18-ზე ძველი PostgreSQL. CFA4 მას არ ცვლის და არ განაახლებს, ამიტომ ამოცანების რიგი და ხელოვნური ინტელექტის ფუნქციები გამორთული რჩება. მონტაჟზე ეს გავლენას არ ახდენს.
 	This caption track was changed by someone else after you loaded it. Your change was not applied.	ეს სუბტიტრების ტრეკი სხვამ შეცვალა მას შემდეგ, რაც ჩატვირთეთ. თქვენი ცვლილება არ გამოიყენა.
-	Camera control is not available in this package.	კამერის მართვა ამ პაკეტში მიუწვდომელია.
 # CFA4-CREATIVE-AI-WORKFLOW-001: studios
 	The studio {name} could not be loaded: {error}	სტუდია {name} ვერ ჩაიტვირთა: {error}
 	Audio Input	აუდიო შეყვანა
@@ -7787,3 +7788,69 @@ skills.install	Removed the skill {name} from {target}.	სქილი {name} �
 	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	CFA4-ის მონაცემთა ბაზა მიუწვდომელია, ამიტომ ვერაფერი დაიშვება და არაფერი იგზავნება.
 	The server asks for a key. Store it in the secret store.	სერვერი გასაღებს ითხოვს. შეინახეთ ის საიდუმლოებების საცავში.
 	Use http:// for a server on this computer, or https:// for a provider on the internet.	ამ კომპიუტერის სერვერისთვის გამოიყენეთ http://, ინტერნეტის მომწოდებლისთვის კი https://.
+	Normal duration	ჩვეულებრივი ხანგრძლივობა
+	Slower than usual	ჩვეულებრივზე ნელი
+	Very long (still possible)	ძალიან ხანგრძლივი (მაინც შესაძლებელია)
+	Cannot run now	ახლა ვერ გაეშვება
+	Call a task slower above	დავალება ნელად ითვლება ამაზე მეტისას
+	Call a task very long above	დავალება ძალიან ხანგრძლივად ითვლება ამაზე მეტისას
+	Placement of the graphics cards	გრაფიკული ბარათების განლაგება
+	NUMA node: {value}	NUMA კვანძი: {value}
+	PCIe link: {now} (at most {max})	PCIe კავშირი: {now} (მაქსიმუმ {max})
+	NVLink: active	NVLink: აქტიური
+	NVLink: not active	NVLink: არააქტიური
+	NVLink: unknown	NVLink: უცნობი
+	An idle card may run its link below the maximum.	უქმად მყოფმა ბარათმა შეიძლება კავშირი მაქსიმუმზე დაბლა ამუშაოს.
+	Sound Design	ხმის დიზაინი
+	Footstep	ნაბიჯი
+	Impact	დარტყმა
+	Cloth rustle	ქსოვილის შრიალი
+	Wind	ქარი
+	Rain	წვიმა
+	Water	წყალი
+	Engine	ძრავა
+	Mechanical hum	მექანიკური გუგუნი
+	Pitch (Hz)	ბგერის სიმაღლე (Hz)
+	Water flow	წყლის დინება
+	Start RPM	საწყისი ბრუნები
+	End RPM	საბოლოო ბრუნები
+	Cylinders	ცილინდრები
+	Engine load	ძრავის დატვირთვა
+	Mains frequency (Hz)	ქსელის სიხშირე (Hz)
+	Fan speed (Hz)	ვენტილატორის სიჩქარე (Hz)
+	Seed	შემთხვევითობის მარცვალი
+	To the end	ბოლომდე
+	The sound is louder than full scale: lower the gain.	ხმა სრულ შკალაზე ხმამაღალია: შეამცირეთ გაძლიერება.
+	Sync offset (ms)	სინქრონიზაციის წანაცვლება (ms)
+	This scene has no audio input or output source.	ამ სცენას არ აქვს აუდიოშესავლის ან აუდიოგამოსავლის წყარო.
+	Place	განთავსება
+	Save as prefab	შაბლონად შენახვა
+	Save 3D Prefab	3D შაბლონის შენახვა
+	Place 3D Prefab	3D შაბლონის განთავსება
+	Remove 3D Prefab	3D შაბლონის წაშლა
+	List Drawings	ნახატების სია
+	Go to Next Drawing	შემდეგ ნახატზე გადასვლა
+	Go to Previous Drawing	წინა ნახატზე გადასვლა
+	New Drawing	ახალი ნახატი
+	Hold Drawing	ნახატის შეყოვნება
+	Duplicate Drawing	ნახატის დუბლირება
+	Delete Drawing	ნახატის წაშლა
+	Onion Skin	ხახვის კანი
+	Frame-by-frame drawing	კადრ-კადრ ხატვა
+	Keys while painting: , previous drawing, . next drawing, N new drawing, O onion skin.	კლავიშები ხატვისას: , წინა ნახატი, . შემდეგი ნახატი, N ახალი ნახატი, O ხახვის კანი.
+	Frames per drawing	კადრები ერთ ნახატზე
+	Drawings before	ნახატები მანამდე
+	Drawings after	ნახატები შემდეგ
+	Onion skin opacity	ხახვის კანის გაუმჭვირვალობა
+	Fade per drawing	გაფერმკრთალება ნახატზე
+	Colour before	ფერი მანამდე
+	Colour after	ფერი შემდეგ
+	Under the current drawing	მიმდინარე ნახატის ქვეშ
+	Onion skin colour	ხახვის კანის ფერი
+	Drawings	ნახატები
+	Ink Tool	მელნის ინსტრუმენტი
+	Select a graphic clip to draw on.	აირჩიეთ გრაფიკული კლიპი დასახატად.
+	DVD parental level	DVD-ს მშობლის დონე
+	A player set to a lower level does not play the DVD titles	დაბალ დონეზე დაყენებული პლეერი DVD-ს სათაურებს არ უკრავს
+	Parental country	მშობლის კონტროლის ქვეყანა
+	Two-letter country code of the parental table (for example US); empty: none	ცხრილის ორასოიანი ქვეყნის კოდი (მაგალითად US); ცარიელი: არცერთი

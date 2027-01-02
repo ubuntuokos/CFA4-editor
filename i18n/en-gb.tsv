@@ -244,7 +244,6 @@
 	Save the clip's color effects as a .cube or .clf LUT	Save the clip's colour effects as a .cube or .clf LUT
 	not a per-pixel color effect	not a per-pixel colour effect
 	Three-Way Color Corrector	Three-Way Colour Corrector
-	Camera control is not available in this package.	Camera control is not available in this package.
 # CFA4-CREATIVE-AI-WORKFLOW-001: studios
 	The studio {name} could not be loaded: {error}	The studio {name} could not be loaded: {error}
 	Layers are blended in linear light, so soft edges and half-transparent layers can differ from the drawing program. Import merged to match the file exactly.	Layers are blended in linear light, so soft edges and half-transparent layers can differ from the drawing program. Import merged to match the file exactly.
@@ -281,3 +280,13 @@
 	Stop color	Stop colour
 	Search parameters	Search parameters
 	Favorite parameters	Favourite parameters
+	Normal duration	Normal duration
+	Slower than usual	Slower than usual
+	Very long (still possible)	Very long (still possible)
+	Cannot run now	Cannot run now
+	Call a task slower above	Call a task slower above
+	Call a task very long above	Call a task very long above
+# KDN-64: from the Kdenlive translations (GPL-3.0-only OR LicenseRef-KDE-Accepted-GPL)
+	Don't ask again	Do not ask again
+	Sync offset (ms)	Sync offset (ms)
+	This scene has no audio input or output source.	This scene has no audio input or output source.

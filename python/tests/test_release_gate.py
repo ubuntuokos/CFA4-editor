@@ -20,7 +20,7 @@ class ReleaseDecisionTests(unittest.TestCase):
     def test_current_held_inventory_is_valid(self) -> None:
         result = release_gate.evaluate(self.inventory)
         self.assertEqual(result["decision"], "HOLD")
-        self.assertIn("real_four_format_build", result["open_gates"])
+        self.assertIn("real_package_build", result["open_gates"])
         self.assertIn("licensing_brand_attribution_sbom", result["open_gates"])
         self.assertIn("full_qt6_nle_parity", result["open_gates"])
 

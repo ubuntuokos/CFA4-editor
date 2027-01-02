@@ -509,7 +509,7 @@ class CameraPages(QObject):
             col.addWidget(b, 0, Qt.AlignmentFlag.AlignLeft)
             col.addWidget(label(box, tr("CFA4 imports nothing by itself: choose the clips in the Media Browser."), dim=True))
         else:
-            col.addWidget(label(box, tr("The system has not mounted it as files; on GNOME-based desktops opening the file manager mounts it."),
+            col.addWidget(label(box, tr("The system has not mounted it as files; opening the file manager mounts it."),
                                 "settings.cameras.usb.gvfsNote", dim=True))
         return box
 

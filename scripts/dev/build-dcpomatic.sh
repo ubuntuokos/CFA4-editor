@@ -21,7 +21,7 @@
 # belong only in cfa4-restricted-extras (docs/licensing.md section 7).
 set -euo pipefail
 # The pinned DCP-o-matic release (the tag of the commit fetched below). stage-dcpomatic.sh,
-# packaging/linux/package.sh, scripts/release/build-cfa4-four-formats.sh and
+# packaging/linux/package.sh, scripts/release/build-cfa4-packages.sh and
 # scripts/release/verify_cfa4_packages.py read it from this line (CFA4-DCPOMATIC-002 K5).
 DCPOMATIC_VERSION=2.18.51
 D=${DCPOM_DIR:-$HOME/dcpom}

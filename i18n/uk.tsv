@@ -1984,6 +1984,9 @@
 	Length	Довжина
 	Lens Blur	Розмиття об'єктива
 	Lens Distortion	Дисторсія об'єктива
+	Lens Calibration	Калібрування об’єктива
+	Import calibration…	Імпортувати калібрування…
+	Import Lens Calibration	Імпорт калібрування об’єктива
 	Lens Flare	Відблиск об'єктива
 	Lens Type	Тип об'єктива
 	Level 1	Рівень 1
@@ -5573,7 +5576,7 @@
 	Product	Продукт
 	Protocol	Протокол
 	Reading the USB devices failed: {error}	Не вдалося прочитати USB-пристрої: {error}
-	The system has not mounted it as files; on GNOME-based desktops opening the file manager mounts it.	Система не змонтувала його як файли; у середовищах на основі GNOME його монтує відкриття файлового менеджера.
+	The system has not mounted it as files; opening the file manager mounts it.	Система не змонтувала його як файли; його монтує відкриття файлового менеджера.
 	USB camera / phone (PTP/MTP)	USB-камера / телефон (PTP/MTP)
 	USB device {id}	USB-пристрій {id}
 	USB ids	Ідентифікатори USB
@@ -5886,7 +5889,6 @@
 	Calibration: press the left button, then the right button, on the selected mouse, then Stop.	Калібрування: натисніть на вибраній миші ліву, потім праву кнопку, потім «Стоп».
 	Evdev devices	Пристрої evdev
 	Evdev reads only the devices switched on here, and only while a CFA4 window is active.	Evdev читає лише ввімкнені тут пристрої і лише поки вікно CFA4 активне.
-	Flatpak has no access to input devices: flatpak override --user --device=input io.github.ubuntuokos.cfa4 (Flatpak 1.15.6 or newer).	Flatpak не має доступу до пристроїв введення: flatpak override --user --device=input io.github.ubuntuokos.cfa4 (потрібен Flatpak 1.15.6 або новіший).
 	Left/right swap	Обмін лівої/правої
 	Middle-button emulation is on for this mouse.	Для цієї миші ввімкнено емуляцію середньої кнопки.
 	No permission to read this device: install CFA4's udev rule (uaccess) and plug it in again.	Немає дозволу на читання пристрою: встановіть правило udev для CFA4 (uaccess) і перепідключіть пристрій.
@@ -7139,7 +7141,6 @@
 	These commands run as administrator, only after you approve this plan and enter your password:	Ці команди виконуються від імені адміністратора, лише після того як ви схвалите цей план і введете пароль:
 	PostgreSQL older than 18 is installed. CFA4 does not change or upgrade it, so the task queue and the AI features stay off. Editing is not affected.	Встановлено PostgreSQL старішої за 18 версії. CFA4 не змінює і не оновлює її, тому черга завдань і функції ШІ залишаються вимкненими. Монтаж це не стосується.
 	This caption track was changed by someone else after you loaded it. Your change was not applied.	Цю доріжку субтитрів змінив хтось інший після того, як ви її завантажили. Вашу зміну не застосовано.
-	Camera control is not available in this package.	Керування камерою недоступне в цьому пакунку.
 # CFA4-CREATIVE-AI-WORKFLOW-001: studios
 	The studio {name} could not be loaded: {error}	Не вдалося завантажити студію {name}: {error}
 	Audio Input	Аудіовхід
@@ -7767,3 +7768,69 @@ skills.install	Removed the skill {name} from {target}.	Скіл {name} вида�
 	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	База даних CFA4 недоступна, тому нічого не можна дозволити і нічого не надсилається.
 	The server asks for a key. Store it in the secret store.	Сервер просить ключ. Збережіть його у сховищі секретів.
 	Use http:// for a server on this computer, or https:// for a provider on the internet.	Для сервера на цьому комп’ютері використовуйте http://, а для постачальника в інтернеті — https://.
+	Normal duration	Звичайна тривалість
+	Slower than usual	Повільніше, ніж зазвичай
+	Very long (still possible)	Дуже довго (все ж можливо)
+	Cannot run now	Зараз виконати неможливо
+	Call a task slower above	Вважати завдання повільним понад
+	Call a task very long above	Вважати завдання дуже довгим понад
+	Placement of the graphics cards	Розміщення відеокарт
+	NUMA node: {value}	Вузол NUMA: {value}
+	PCIe link: {now} (at most {max})	З’єднання PCIe: {now} (щонайбільше {max})
+	NVLink: active	NVLink: активний
+	NVLink: not active	NVLink: неактивний
+	NVLink: unknown	NVLink: невідомо
+	An idle card may run its link below the maximum.	Карта в простої може знижувати швидкість з’єднання нижче максимальної.
+	Sound Design	Звуковий дизайн
+	Footstep	Крок
+	Impact	Удар
+	Cloth rustle	Шурхіт тканини
+	Wind	Вітер
+	Rain	Дощ
+	Water	Вода
+	Engine	Двигун
+	Mechanical hum	Гудіння механізму
+	Pitch (Hz)	Висота тону (Гц)
+	Water flow	Потік води
+	Start RPM	Початкові оберти
+	End RPM	Кінцеві оберти
+	Cylinders	Циліндри
+	Engine load	Навантаження двигуна
+	Mains frequency (Hz)	Частота мережі (Гц)
+	Fan speed (Hz)	Швидкість вентилятора (Гц)
+	Seed	Випадкове зерно
+	To the end	До кінця
+	The sound is louder than full scale: lower the gain.	Звук гучніший за повну шкалу: зменште підсилення.
+	Sync offset (ms)	Зміщення синхронізації (мс)
+	This scene has no audio input or output source.	У цій сцені немає джерела аудіовходу чи аудіовиходу.
+	Place	Розмістити
+	Save as prefab	Зберегти як префаб
+	Save 3D Prefab	Зберегти 3D-префаб
+	Place 3D Prefab	Розмістити 3D-префаб
+	Remove 3D Prefab	Видалити 3D-префаб
+	List Drawings	Список малюнків
+	Go to Next Drawing	До наступного малюнка
+	Go to Previous Drawing	До попереднього малюнка
+	New Drawing	Новий малюнок
+	Hold Drawing	Утримувати малюнок
+	Duplicate Drawing	Дублювати малюнок
+	Delete Drawing	Видалити малюнок
+	Onion Skin	Цибулинна шкірка
+	Frame-by-frame drawing	Покадрове малювання
+	Keys while painting: , previous drawing, . next drawing, N new drawing, O onion skin.	Клавіші під час малювання: , попередній малюнок, . наступний малюнок, N новий малюнок, O цибулинна шкірка.
+	Frames per drawing	Кадрів на малюнок
+	Drawings before	Малюнків до
+	Drawings after	Малюнків після
+	Onion skin opacity	Непрозорість цибулинної шкірки
+	Fade per drawing	Згасання на малюнок
+	Colour before	Колір попередніх
+	Colour after	Колір наступних
+	Under the current drawing	Під поточним малюнком
+	Onion skin colour	Колір цибулинної шкірки
+	Drawings	Малюнки
+	Ink Tool	Інструмент «Чорнило»
+	Select a graphic clip to draw on.	Виберіть графічний кліп, на якому потрібно малювати.
+	DVD parental level	Батьківський рівень DVD
+	A player set to a lower level does not play the DVD titles	Програвач із нижчим рівнем не відтворює заголовки DVD
+	Parental country	Країна батьківського контролю
+	Two-letter country code of the parental table (for example US); empty: none	Двобуквений код країни таблиці (наприклад, US); порожньо: немає

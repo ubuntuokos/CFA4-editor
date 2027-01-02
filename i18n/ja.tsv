@@ -1981,6 +1981,9 @@
 	Length	長さ
 	Lens Blur	レンズぼかし
 	Lens Distortion	レンズゆがみ
+	Lens Calibration	レンズキャリブレーション
+	Import calibration…	キャリブレーションを読み込む…
+	Import Lens Calibration	レンズキャリブレーションを読み込む
 	Lens Flare	レンズフレア
 	Lens Type	レンズの種類
 	Level 1	レベル 1
@@ -5629,7 +5632,7 @@
 	Product	製品
 	Protocol	プロトコル
 	Reading the USB devices failed: {error}	USB デバイスの読み取りに失敗しました: {error}
-	The system has not mounted it as files; on GNOME-based desktops opening the file manager mounts it.	システムはこれをファイルとしてマウントしていません。GNOME ベースのデスクトップでは、ファイルマネージャーを開くとマウントされます。
+	The system has not mounted it as files; opening the file manager mounts it.	システムはこれをファイルとしてマウントしていません。ファイルマネージャーを開くとマウントされます。
 	USB camera / phone (PTP/MTP)	USB カメラ / 電話 (PTP/MTP)
 	USB device {id}	USB デバイス {id}
 	USB ids	USB ID
@@ -5938,7 +5941,6 @@
 	Calibration: press the left button, then the right button, on the selected mouse, then Stop.	校正: 選択したマウスで左ボタン、次に右ボタンを押し、最後に停止を押します。
 	Evdev devices	evdev デバイス
 	Evdev reads only the devices switched on here, and only while a CFA4 window is active.	evdev はここでオンにしたデバイスだけを、CFA4 のウィンドウがアクティブな間だけ読み取ります。
-	Flatpak has no access to input devices: flatpak override --user --device=input io.github.ubuntuokos.cfa4 (Flatpak 1.15.6 or newer).	Flatpak に入力デバイスへのアクセス権がありません: flatpak override --user --device=input io.github.ubuntuokos.cfa4 (Flatpak 1.15.6 以降)。
 	Left/right swap	左右の入れ替え
 	Middle-button emulation is on for this mouse.	このマウスでは中ボタンのエミュレーションがオンです。
 	No permission to read this device: install CFA4's udev rule (uaccess) and plug it in again.	このデバイスを読み取る権限がありません: CFA4 の udev ルール (uaccess) をインストールし、デバイスを挿し直してください。
@@ -7174,7 +7176,6 @@
 	These commands run as administrator, only after you approve this plan and enter your password:	これらのコマンドは管理者として実行されます。この計画を承認し、パスワードを入力した後にのみ実行されます:
 	PostgreSQL older than 18 is installed. CFA4 does not change or upgrade it, so the task queue and the AI features stay off. Editing is not affected.	18より古いPostgreSQLがインストールされています。CFA4はこれを変更もアップグレードもしないため、タスクキューとAI機能はオフのままです。編集には影響しません。
 	This caption track was changed by someone else after you loaded it. Your change was not applied.	このキャプショントラックは、読み込んだ後に他のユーザーによって変更されました。あなたの変更は適用されていません。
-	Camera control is not available in this package.	このパッケージではカメラ制御は利用できません。
 # CFA4-CREATIVE-AI-WORKFLOW-001: studios
 	The studio {name} could not be loaded: {error}	スタジオ {name} を読み込めませんでした: {error}
 	Audio Input	オーディオ入力
@@ -7802,3 +7803,69 @@ skills.install	Removed the skill {name} from {target}.	スキル {name} を {tar
 	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	CFA4 データベースを利用できないため、何も許可できず、何も送信されません。
 	The server asks for a key. Store it in the secret store.	サーバーがキーを要求しています。シークレットストアに保存してください。
 	Use http:// for a server on this computer, or https:// for a provider on the internet.	このコンピューター上のサーバーには http://、インターネット上のプロバイダーには https:// を使ってください。
+	Normal duration	通常の所要時間
+	Slower than usual	通常より時間がかかる
+	Very long (still possible)	非常に長い（実行は可能）
+	Cannot run now	現在は実行できません
+	Call a task slower above	これを超えると「時間がかかる」タスク
+	Call a task very long above	これを超えると「非常に長い」タスク
+	Placement of the graphics cards	グラフィックカードの配置
+	NUMA node: {value}	NUMA ノード: {value}
+	PCIe link: {now} (at most {max})	PCIe リンク: {now}（最大 {max}）
+	NVLink: active	NVLink: 有効
+	NVLink: not active	NVLink: 無効
+	NVLink: unknown	NVLink: 不明
+	An idle card may run its link below the maximum.	アイドル状態のカードは、リンクを最大値より低く動作させることがあります。
+	Sound Design	サウンドデザイン
+	Footstep	足音
+	Impact	衝撃音
+	Cloth rustle	衣擦れ
+	Wind	風
+	Rain	雨
+	Water	水
+	Engine	エンジン
+	Mechanical hum	機械のうなり
+	Pitch (Hz)	ピッチ (Hz)
+	Water flow	水の流れ
+	Start RPM	開始回転数
+	End RPM	終了回転数
+	Cylinders	気筒数
+	Engine load	エンジン負荷
+	Mains frequency (Hz)	電源周波数 (Hz)
+	Fan speed (Hz)	ファン速度 (Hz)
+	Seed	乱数シード
+	To the end	最後まで
+	The sound is louder than full scale: lower the gain.	音がフルスケールを超えています。ゲインを下げてください。
+	Sync offset (ms)	同期オフセット (ms)
+	This scene has no audio input or output source.	このシーンには音声入力または音声出力のソースがありません。
+	Place	配置
+	Save as prefab	プレハブとして保存
+	Save 3D Prefab	3Dプレハブを保存
+	Place 3D Prefab	3Dプレハブを配置
+	Remove 3D Prefab	3Dプレハブを削除
+	List Drawings	作画の一覧
+	Go to Next Drawing	次の作画へ移動
+	Go to Previous Drawing	前の作画へ移動
+	New Drawing	新規作画
+	Hold Drawing	作画を保持
+	Duplicate Drawing	作画を複製
+	Delete Drawing	作画を削除
+	Onion Skin	オニオンスキン
+	Frame-by-frame drawing	コマ撮り作画
+	Keys while painting: , previous drawing, . next drawing, N new drawing, O onion skin.	ペイント中のキー: , 前の作画、. 次の作画、N 新規作画、O オニオンスキン。
+	Frames per drawing	作画あたりのフレーム数
+	Drawings before	前の作画数
+	Drawings after	後の作画数
+	Onion skin opacity	オニオンスキンの不透明度
+	Fade per drawing	作画ごとの減衰
+	Colour before	前の色
+	Colour after	後の色
+	Under the current drawing	現在の作画の下
+	Onion skin colour	オニオンスキンの色
+	Drawings	作画
+	Ink Tool	インクツール
+	Select a graphic clip to draw on.	描画するグラフィッククリップを選択してください。
+	DVD parental level	DVDのペアレンタルレベル
+	A player set to a lower level does not play the DVD titles	低いレベルに設定されたプレーヤーはDVDのタイトルを再生しません
+	Parental country	ペアレンタルの国
+	Two-letter country code of the parental table (for example US); empty: none	テーブルの2文字の国コード（例：US）。空欄：なし

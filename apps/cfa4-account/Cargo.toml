@@ -13,9 +13,22 @@ workspace = true
 name = "cfa4_account"
 path = "src/lib.rs"
 
+[[bin]]
+name = "cfa4-account"
+path = "src/main.rs"
+
 [dependencies]
 cfa4-account-client = { workspace = true }
+cfa4-fetch-client = { workspace = true }
+cfa4-sandbox = { workspace = true }
 cfa4-secret-broker = { workspace = true }
+chrono = { workspace = true }
+getrandom = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+# HTTPS in pure Rust, as in cfa4-fetch: rustls with the ring provider and the system's verifier.
+ureq = { version = "3", default-features = false, features = ["rustls-no-provider", "platform-verifier"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
 
 [dev-dependencies]
 tempfile = "3.27"

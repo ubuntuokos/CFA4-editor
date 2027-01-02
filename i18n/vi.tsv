@@ -2625,6 +2625,9 @@
 	Left - Right	Trái - Phải
 	Lens Blur	Mờ ống kính
 	Lens Distortion	Méo ống kính
+	Lens Calibration	Hiệu chỉnh ống kính
+	Import calibration…	Nhập hiệu chỉnh…
+	Import Lens Calibration	Nhập hiệu chỉnh ống kính
 	Lens Type	Loại ống kính
 	Levels	Mức
 	Lifted blacks, softer contrast, muted colour	Vùng đen được nâng, tương phản dịu hơn, màu trầm
@@ -5595,7 +5598,7 @@ export.summary	Low	thấp
 	Product	Sản phẩm
 	Protocol	Giao thức
 	Reading the USB devices failed: {error}	Không đọc được thiết bị USB: {error}
-	The system has not mounted it as files; on GNOME-based desktops opening the file manager mounts it.	Hệ thống chưa gắn nó dưới dạng tệp; trên các môi trường dựa trên GNOME, mở trình quản lý tệp sẽ gắn nó.
+	The system has not mounted it as files; opening the file manager mounts it.	Hệ thống chưa gắn nó dưới dạng tệp; mở trình quản lý tệp sẽ gắn nó.
 	USB camera / phone (PTP/MTP)	Máy ảnh / điện thoại USB (PTP/MTP)
 	USB device {id}	Thiết bị USB {id}
 	USB ids	Mã USB
@@ -5904,7 +5907,6 @@ export.summary	Low	thấp
 	Calibration: press the left button, then the right button, on the selected mouse, then Stop.	Hiệu chỉnh: nhấn nút trái, rồi nút phải trên chuột đã chọn, sau đó nhấn Dừng.
 	Evdev devices	Thiết bị evdev
 	Evdev reads only the devices switched on here, and only while a CFA4 window is active.	Evdev chỉ đọc các thiết bị được bật ở đây, và chỉ khi một cửa sổ CFA4 đang hoạt động.
-	Flatpak has no access to input devices: flatpak override --user --device=input io.github.ubuntuokos.cfa4 (Flatpak 1.15.6 or newer).	Flatpak không có quyền truy cập thiết bị nhập: flatpak override --user --device=input io.github.ubuntuokos.cfa4 (Flatpak 1.15.6 trở lên).
 	Left/right swap	Đổi trái/phải
 	Middle-button emulation is on for this mouse.	Giả lập nút giữa đang bật cho chuột này.
 	No permission to read this device: install CFA4's udev rule (uaccess) and plug it in again.	Không có quyền đọc thiết bị này: cài quy tắc udev của CFA4 (uaccess) rồi cắm lại thiết bị.
@@ -7156,7 +7158,6 @@ export.summary	Low	thấp
 	These commands run as administrator, only after you approve this plan and enter your password:	Các lệnh này chạy với quyền quản trị, chỉ sau khi bạn chấp thuận kế hoạch này và nhập mật khẩu:
 	PostgreSQL older than 18 is installed. CFA4 does not change or upgrade it, so the task queue and the AI features stay off. Editing is not affected.	Đã cài PostgreSQL cũ hơn phiên bản 18. CFA4 không thay đổi hay nâng cấp nó, nên hàng đợi tác vụ và các tính năng AI vẫn tắt. Việc dựng phim không bị ảnh hưởng.
 	This caption track was changed by someone else after you loaded it. Your change was not applied.	Track phụ đề này đã bị người khác thay đổi sau khi bạn tải nó. Thay đổi của bạn chưa được áp dụng.
-	Camera control is not available in this package.	Không thể điều khiển máy ảnh trong gói này.
 # CFA4-CREATIVE-AI-WORKFLOW-001: studios
 	The studio {name} could not be loaded: {error}	Không thể tải studio {name}: {error}
 	Audio Input	Đầu vào âm thanh
@@ -7784,3 +7785,69 @@ skills.install	Removed the skill {name} from {target}.	Đã gỡ skill {name} kh
 	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	Không dùng được cơ sở dữ liệu CFA4 nên không thể cho phép gì và không có gì được gửi đi.
 	The server asks for a key. Store it in the secret store.	Máy chủ yêu cầu khóa. Hãy lưu nó vào kho bí mật.
 	Use http:// for a server on this computer, or https:// for a provider on the internet.	Dùng http:// cho máy chủ trên máy tính này, hoặc https:// cho nhà cung cấp trên internet.
+	Normal duration	Thời lượng bình thường
+	Slower than usual	Chậm hơn thường lệ
+	Very long (still possible)	Rất lâu (vẫn có thể chạy)
+	Cannot run now	Hiện không thể chạy
+	Call a task slower above	Coi tác vụ là chậm khi vượt quá
+	Call a task very long above	Coi tác vụ là rất lâu khi vượt quá
+	Placement of the graphics cards	Vị trí của các card đồ họa
+	NUMA node: {value}	Nút NUMA: {value}
+	PCIe link: {now} (at most {max})	Liên kết PCIe: {now} (tối đa {max})
+	NVLink: active	NVLink: đang hoạt động
+	NVLink: not active	NVLink: không hoạt động
+	NVLink: unknown	NVLink: không rõ
+	An idle card may run its link below the maximum.	Card đang rảnh có thể chạy liên kết dưới mức tối đa.
+	Sound Design	Thiết kế âm thanh
+	Footstep	Tiếng bước chân
+	Impact	Va chạm
+	Cloth rustle	Tiếng vải sột soạt
+	Wind	Gió
+	Rain	Mưa
+	Water	Nước
+	Engine	Động cơ
+	Mechanical hum	Tiếng ù máy móc
+	Pitch (Hz)	Cao độ (Hz)
+	Water flow	Dòng nước
+	Start RPM	Vòng tua đầu
+	End RPM	Vòng tua cuối
+	Cylinders	Xi lanh
+	Engine load	Tải động cơ
+	Mains frequency (Hz)	Tần số điện lưới (Hz)
+	Fan speed (Hz)	Tốc độ quạt (Hz)
+	Seed	Hạt giống ngẫu nhiên
+	To the end	Đến hết
+	The sound is louder than full scale: lower the gain.	Âm thanh vượt mức toàn thang: hãy giảm độ lợi.
+	Sync offset (ms)	Độ lệch đồng bộ (ms)
+	This scene has no audio input or output source.	Cảnh này không có nguồn đầu vào hoặc đầu ra âm thanh.
+	Place	Đặt
+	Save as prefab	Lưu thành prefab
+	Save 3D Prefab	Lưu prefab 3D
+	Place 3D Prefab	Đặt prefab 3D
+	Remove 3D Prefab	Xóa prefab 3D
+	List Drawings	Liệt kê bản vẽ
+	Go to Next Drawing	Đến bản vẽ tiếp theo
+	Go to Previous Drawing	Đến bản vẽ trước
+	New Drawing	Bản vẽ mới
+	Hold Drawing	Giữ bản vẽ
+	Duplicate Drawing	Nhân đôi bản vẽ
+	Delete Drawing	Xóa bản vẽ
+	Onion Skin	Giấy bóng mờ
+	Frame-by-frame drawing	Vẽ từng khung hình
+	Keys while painting: , previous drawing, . next drawing, N new drawing, O onion skin.	Phím khi vẽ: , bản vẽ trước, . bản vẽ tiếp theo, N bản vẽ mới, O giấy bóng mờ.
+	Frames per drawing	Số khung hình mỗi bản vẽ
+	Drawings before	Số bản vẽ trước
+	Drawings after	Số bản vẽ sau
+	Onion skin opacity	Độ mờ đục của giấy bóng
+	Fade per drawing	Nhạt dần theo bản vẽ
+	Colour before	Màu bản trước
+	Colour after	Màu bản sau
+	Under the current drawing	Dưới bản vẽ hiện tại
+	Onion skin colour	Màu giấy bóng mờ
+	Drawings	Bản vẽ
+	Ink Tool	Công cụ mực
+	Select a graphic clip to draw on.	Chọn một clip đồ họa để vẽ lên.
+	DVD parental level	Mức phụ huynh của DVD
+	A player set to a lower level does not play the DVD titles	Đầu phát đặt ở mức thấp hơn sẽ không phát các tiêu đề DVD
+	Parental country	Quốc gia kiểm soát của phụ huynh
+	Two-letter country code of the parental table (for example US); empty: none	Mã quốc gia hai chữ cái của bảng (ví dụ US); để trống: không có

@@ -8,6 +8,16 @@ use serde::{Deserialize, Serialize};
 use crate::settings::{AudioCodec, AudioSettings, BitrateMode, MxfVideoCodec, Scaling};
 use crate::{ExportSettings, Format};
 
+/// The QC profile a preset delivers to: the profile's id and version (`cfa4-qc`). Only a name:
+/// whoever checks the export loads the profile and reports it when it is missing or has another
+/// version.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct QcProfileRef {
+    pub id: String,
+    pub version: u32,
+}
+
 /// A named set of export settings (`path` and `range` are left empty).
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -20,6 +30,9 @@ pub struct ExportPreset {
     #[serde(default)]
     pub description: String,
     pub settings: ExportSettings,
+    /// The QC profile the export is meant to pass, if the preset names one.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub qc_profile: Option<QcProfileRef>,
     /// Built in (not saved, cannot be deleted).
     #[serde(skip)]
     pub builtin: bool,
@@ -213,7 +226,7 @@ fn imf(size: (u32, u32)) -> ExportSettings {
 }
 
 fn p(name: &str, category: &str, description: &str, settings: ExportSettings) -> ExportPreset {
-    ExportPreset { name: name.into(), category: category.into(), description: description.into(), settings, builtin: true }
+    ExportPreset { name: name.into(), category: category.into(), description: description.into(), settings, qc_profile: None, builtin: true }
 }
 
 /// Every built-in preset, in browser order.

@@ -544,7 +544,7 @@ class _FrameViewBase(_ViewBase):
         super().mouseDoubleClickEvent(e)
 
     def tabletEvent(self, e: QTabletEvent) -> None:
-        if self.overlay is not None and not self.hand and self.overlay.brush.tablet(e):
+        if self.overlay is not None and not self.hand and (self.overlay.ink.tablet(e) or self.overlay.brush.tablet(e)):
             e.accept()
             return
         super().tabletEvent(e)
@@ -1323,6 +1323,9 @@ class Monitor(QWidget):
         draft = self.draft_frames(scale)
         assist_on = self.target == "program" and self.mv.display == "composite" and assist.is_active(self.mv.assist)
         views = json.dumps(self.mv.assist, sort_keys=True) if assist_on else ""
+        onion = self.onion_skin()
+        if onion is not None:
+            views += json.dumps(onion, sort_keys=True)
         key = (t, self.revision, width, height, scale, self.mv.display, self.content_key(), draft, views, self.grid_on())
         self._frame_wanted = None
         if key == self._shown:
@@ -1337,6 +1340,8 @@ class Monitor(QWidget):
             params["draft"] = True
         if assist_on:
             params["assist"] = self.mv.assist
+        if onion is not None:
+            params["onion"] = True
         if self.engine.frames.enabled:
             # through shared memory, one ring per monitor: no copy per frame (qt-parity 5.5)
             params["shm"] = self.target
@@ -1346,6 +1351,14 @@ class Monitor(QWidget):
             on_reply=functools.partial(self._on_frame, key),
             on_error=self._on_frame_error,
         )
+
+    def onion_skin(self) -> dict[str, Any] | None:
+        """The Paint effect's onion skin to draw now (``paint.onionSkin``): on the paused Program
+        monitor's composite picture only, so playback goes without it."""
+        if self.target != "program" or self.playing or self.mv.display != "composite":
+            return None
+        onion = (getattr(self, "sequence", None) or {}).get("onionSkin")
+        return onion if isinstance(onion, dict) and onion.get("enabled") is True else None
 
     def draft_frames(self, scale: float) -> bool:
         """egui's ``draft_playback``: draft decoding only while playing at 1/2 resolution or

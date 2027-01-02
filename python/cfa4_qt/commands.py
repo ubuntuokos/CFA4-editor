@@ -258,10 +258,11 @@ class CommandRegistry:
             if path in menus:
                 return menus[path]
             title = tr(path[-1])
-            if len(path) == 1:
-                menu = bar.addMenu(title)
-            else:
-                menu = menu_for(path[:-1]).addMenu(title)
+            # parented at construction: PySide 6.10 (Ubuntu 26.04) deletes the menu that
+            # addMenu(title) returns once its Python wrappers are gone
+            owner: QMenuBar | QMenu = bar if len(path) == 1 else menu_for(path[:-1])
+            menu = QMenu(title, owner)
+            owner.addMenu(menu)
             menu.setObjectName("menu." + ".".join(path))
             menus[path] = menu
             return menu

@@ -2614,6 +2614,9 @@
 	Left - Right	Lewy - prawy
 	Lens Blur	Rozmycie obiektywu
 	Lens Distortion	Zniekształcenie obiektywu
+	Lens Calibration	Kalibracja obiektywu
+	Import calibration…	Importuj kalibrację…
+	Import Lens Calibration	Importuj kalibrację obiektywu
 	Lens Type	Typ obiektywu
 	Lifted blacks, softer contrast, muted colour	Podniesione czernie, łagodniejszy kontrast, stonowane kolory
 	Light 1	Światło 1
@@ -5595,7 +5598,7 @@ export.summary	Low	niska
 	Product	Produkt
 	Protocol	Protokół
 	Reading the USB devices failed: {error}	Odczyt urządzeń USB nie powiódł się: {error}
-	The system has not mounted it as files; on GNOME-based desktops opening the file manager mounts it.	System nie zamontował go jako plików; w środowiskach opartych na GNOME otwarcie menedżera plików je montuje.
+	The system has not mounted it as files; opening the file manager mounts it.	System nie zamontował go jako plików; otwarcie menedżera plików je montuje.
 	USB camera / phone (PTP/MTP)	Aparat / telefon USB (PTP/MTP)
 	USB device {id}	Urządzenie USB {id}
 	USB ids	Identyfikatory USB
@@ -5904,7 +5907,6 @@ export.summary	Low	niska
 	Calibration: press the left button, then the right button, on the selected mouse, then Stop.	Kalibracja: naciśnij lewy, a potem prawy przycisk wybranej myszy, a następnie Zatrzymaj.
 	Evdev devices	Urządzenia evdev
 	Evdev reads only the devices switched on here, and only while a CFA4 window is active.	Evdev czyta tylko urządzenia włączone tutaj i tylko wtedy, gdy okno CFA4 jest aktywne.
-	Flatpak has no access to input devices: flatpak override --user --device=input io.github.ubuntuokos.cfa4 (Flatpak 1.15.6 or newer).	Flatpak nie ma dostępu do urządzeń wejściowych: flatpak override --user --device=input io.github.ubuntuokos.cfa4 (Flatpak 1.15.6 lub nowszy).
 	Left/right swap	Zamiana lewy/prawy
 	Middle-button emulation is on for this mouse.	Emulacja środkowego przycisku jest włączona dla tej myszy.
 	No permission to read this device: install CFA4's udev rule (uaccess) and plug it in again.	Brak uprawnień do odczytu urządzenia: zainstaluj regułę udev CFA4 (uaccess) i podłącz je ponownie.
@@ -7156,7 +7158,6 @@ export.summary	Low	niska
 	These commands run as administrator, only after you approve this plan and enter your password:	Te polecenia są uruchamiane jako administrator, dopiero po zatwierdzeniu tego planu i podaniu hasła:
 	PostgreSQL older than 18 is installed. CFA4 does not change or upgrade it, so the task queue and the AI features stay off. Editing is not affected.	Zainstalowano PostgreSQL w wersji starszej niż 18. CFA4 nie zmienia go ani nie aktualizuje, więc kolejka zadań i funkcje AI pozostają wyłączone. Montaż nie jest dotknięty.
 	This caption track was changed by someone else after you loaded it. Your change was not applied.	Ta ścieżka napisów została zmieniona przez kogoś innego po jej wczytaniu. Twoja zmiana nie została zastosowana.
-	Camera control is not available in this package.	Sterowanie kamerą nie jest dostępne w tym pakiecie.
 # CFA4-CREATIVE-AI-WORKFLOW-001: studios
 	The studio {name} could not be loaded: {error}	Nie można wczytać studia {name}: {error}
 	Audio Input	Wejście audio
@@ -7784,3 +7785,69 @@ skills.install	Removed the skill {name} from {target}.	Usunięto skill {name} z 
 	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	Baza danych CFA4 jest niedostępna, więc niczego nie można dopuścić i nic nie jest wysyłane.
 	The server asks for a key. Store it in the secret store.	Serwer wymaga klucza. Zapisz go w magazynie sekretów.
 	Use http:// for a server on this computer, or https:// for a provider on the internet.	Dla serwera na tym komputerze użyj http://, a dla dostawcy w internecie https://.
+	Normal duration	Zwykły czas trwania
+	Slower than usual	Wolniej niż zwykle
+	Very long (still possible)	Bardzo długo (nadal możliwe)
+	Cannot run now	Nie można teraz uruchomić
+	Call a task slower above	Zadanie uznawaj za wolniejsze powyżej
+	Call a task very long above	Zadanie uznawaj za bardzo długie powyżej
+	Placement of the graphics cards	Rozmieszczenie kart graficznych
+	NUMA node: {value}	Węzeł NUMA: {value}
+	PCIe link: {now} (at most {max})	Łącze PCIe: {now} (maksymalnie {max})
+	NVLink: active	NVLink: aktywny
+	NVLink: not active	NVLink: nieaktywny
+	NVLink: unknown	NVLink: nieznany
+	An idle card may run its link below the maximum.	Bezczynna karta może używać łącza poniżej maksimum.
+	Sound Design	Projektowanie dźwięku
+	Footstep	Krok
+	Impact	Uderzenie
+	Cloth rustle	Szelest tkaniny
+	Wind	Wiatr
+	Rain	Deszcz
+	Water	Woda
+	Engine	Silnik
+	Mechanical hum	Buczenie maszyny
+	Pitch (Hz)	Wysokość (Hz)
+	Water flow	Przepływ wody
+	Start RPM	Obroty początkowe
+	End RPM	Obroty końcowe
+	Cylinders	Cylindry
+	Engine load	Obciążenie silnika
+	Mains frequency (Hz)	Częstotliwość sieci (Hz)
+	Fan speed (Hz)	Prędkość wentylatora (Hz)
+	Seed	Ziarno losowości
+	To the end	Do końca
+	The sound is louder than full scale: lower the gain.	Dźwięk przekracza pełną skalę: zmniejsz wzmocnienie.
+	Sync offset (ms)	Przesunięcie synchronizacji (ms)
+	This scene has no audio input or output source.	Ta scena nie ma źródła wejścia ani wyjścia dźwięku.
+	Place	Umieść
+	Save as prefab	Zapisz jako prefab
+	Save 3D Prefab	Zapisz prefab 3D
+	Place 3D Prefab	Umieść prefab 3D
+	Remove 3D Prefab	Usuń prefab 3D
+	List Drawings	Lista rysunków
+	Go to Next Drawing	Przejdź do następnego rysunku
+	Go to Previous Drawing	Przejdź do poprzedniego rysunku
+	New Drawing	Nowy rysunek
+	Hold Drawing	Przytrzymaj rysunek
+	Duplicate Drawing	Duplikuj rysunek
+	Delete Drawing	Usuń rysunek
+	Onion Skin	Kalka cebulowa
+	Frame-by-frame drawing	Rysowanie klatka po klatce
+	Keys while painting: , previous drawing, . next drawing, N new drawing, O onion skin.	Klawisze podczas malowania: , poprzedni rysunek, . następny rysunek, N nowy rysunek, O kalka cebulowa.
+	Frames per drawing	Klatek na rysunek
+	Drawings before	Rysunki wstecz
+	Drawings after	Rysunki w przód
+	Onion skin opacity	Krycie kalki cebulowej
+	Fade per drawing	Zanikanie na rysunek
+	Colour before	Kolor wcześniejszych
+	Colour after	Kolor późniejszych
+	Under the current drawing	Pod bieżącym rysunkiem
+	Onion skin colour	Kolor kalki cebulowej
+	Drawings	Rysunki
+	Ink Tool	Narzędzie Tusz
+	Select a graphic clip to draw on.	Wybierz klip graficzny, na którym chcesz rysować.
+	DVD parental level	Poziom rodzicielski DVD
+	A player set to a lower level does not play the DVD titles	Odtwarzacz ustawiony na niższy poziom nie odtworzy tytułów DVD
+	Parental country	Kraj kontroli rodzicielskiej
+	Two-letter country code of the parental table (for example US); empty: none	Dwuliterowy kod kraju tabeli (na przykład US); puste: brak

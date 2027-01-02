@@ -73,6 +73,11 @@ where one engine fails and the other does not is a divergence to read, not a tes
 (`DcpInspect::locate()` finds nothing) it says so and passes. The media cases (picture, sound) are not in it
 yet: they need the engine's asdcplib ([cinema-oracles.md](cinema-oracles.md)).
 
+`bash scripts/dev/dcp-parity-run.sh --run` (DCP-34) does the real run on an Ubuntu 26.04 machine: it installs and
+verifies the pinned engine, runs `parity` and `real_engine`, and writes a record (`RECORD.md`: commits, gem and
+tool versions, machine, SHA-256 of the raw log and of the report) into `target/dcp-parity-record/`. `--check`
+only reports the prerequisites. The record is a measurement log and goes to the CFA4-Plans repository, not here.
+
 ## Commands and the Qt window (DCP-12)
 
 The engine runs the native backend as a background job; the Qt6 GUI and the control channel drive it
@@ -217,6 +222,10 @@ key**: the message id, the composition, the validity window, the `KeyIdList`, th
 so the other profiles and their reports are unchanged. `dcp.validate` takes `kdm` (a path or a list of paths,
 at most 64), `recipientCertificate` (PEM or DER) and `at` (an RFC 3339 time; the time of the run when absent).
 Without a KDM every KDM rule is `SKIPPED` ("no KDM was given"), never `PASS`.
+
+`dcp.validate` also takes `fullPlayout` (bool, default false; ISDCF-12): `DCP.PLAY.001`, the playout check
+that decodes the picture, then reads every frame (the release mode) instead of a sample (the first, the last and
+every 24th). The rule is optional on `smpte-cinema` 8, `delivery-preflight` 9 and `rdd52-bv21` 10.
 
 | Rule | Checks | Result when it does not hold |
 |---|---|---|

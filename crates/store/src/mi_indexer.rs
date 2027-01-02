@@ -1,13 +1,14 @@
 //! Runs the first stages of an `index` task against the `mi` schema (CFA4-MEDIA-INTELLIGENCE-001
 //! F1, F2): the sampled content hash, the container facts, and, when a [`ShotDetector`] is
-//! plugged in with [`Indexer::with_shot_detector`], the shots.
+//! plugged in with [`Indexer::with_shot_detector`], the shots, and, with a
+//! [`SpeechRecognizer`] ([`Indexer::with_speech_recogniser`]), the transcript.
 //!
 //! The order and the numbers of the stages are `cfa4_tasks::index::IndexStage`; the work of one
 //! stage is `cfa4_mi::stages`. This module joins them to the rows: it reads the task's last
 //! checkpoint, continues with the next stage, writes the result of each stage and its checkpoint,
 //! and stops cleanly when the caller cancels. A task that lost its lease therefore never starts
-//! over and never hashes a file twice. The transcript stage comes with its own slice, and without a
-//! shot detector the shot stage does not exist either: until then the run ends as
+//! over and never hashes a file twice. Without a shot detector the shot stage does not exist, and
+//! without an installed recogniser (no speech worker or model) the transcript stage is not run: the run ends as
 //! [`IndexOutcome::Indexed`] with the coverage it has.
 //!
 //! Media is read on a blocking thread (`spawn_blocking`): the hash reads up to 16 MiB of a file.
@@ -15,8 +16,9 @@
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
 
+use cfa4_mi::asr::Limits;
 use cfa4_mi::stages::{hash_stage, metadata_stage};
-use cfa4_mi::{IndexState, MediaSource, MetadataProbe, MiError, ShotDetector, shots_stage};
+use cfa4_mi::{IndexState, MediaSource, MetadataProbe, MiError, ShotDetector, SpeechRecognizer, shots_stage, transcript_stage};
 use cfa4_tasks::index::{IndexJob, IndexStage};
 use cfa4_time::Tick;
 use serde::Serialize;
@@ -67,6 +69,7 @@ pub struct Indexer {
     source: Arc<dyn MediaSource>,
     probe: Arc<dyn MetadataProbe>,
     shots: Option<Arc<dyn ShotDetector>>,
+    speech: Option<Arc<dyn SpeechRecognizer>>,
 }
 
 fn query(detail: impl Into<String>) -> StoreError {
@@ -75,7 +78,7 @@ fn query(detail: impl Into<String>) -> StoreError {
 
 impl Indexer {
     pub fn new(store: Store, source: Arc<dyn MediaSource>, probe: Arc<dyn MetadataProbe>) -> Self {
-        Self { store, source, probe, shots: None }
+        Self { store, source, probe, shots: None, speech: None }
     }
 
     /// Run the shot stage with `detector`. Without one the stage does not exist and a run stops
@@ -83,6 +86,15 @@ impl Indexer {
     #[must_use]
     pub fn with_shot_detector(mut self, detector: Arc<dyn ShotDetector>) -> Self {
         self.shots = Some(detector);
+        self
+    }
+
+    /// Run the transcript stage with `recogniser`. Without one, or with one that is not installed
+    /// ([`MiError::Unavailable`]: no speech worker, no model), the stage is not run and the
+    /// coverage says the index has no transcript; that is not a failure.
+    #[must_use]
+    pub fn with_speech_recogniser(mut self, recogniser: Arc<dyn SpeechRecognizer>) -> Self {
+        self.speech = Some(recogniser);
         self
     }
 
@@ -120,7 +132,14 @@ impl Indexer {
                     },
                     None => break,
                 },
-                IndexStage::Transcript => break,
+                IndexStage::Transcript => match &self.speech {
+                    Some(recogniser) => match self.transcript(recogniser.clone(), &job.asset_id, job.generation, &path, &cancel).await? {
+                        Transcript::Done(detail) => detail,
+                        Transcript::NotInstalled => break,
+                        Transcript::Cancelled => return Ok(IndexOutcome::Cancelled),
+                    },
+                    None => break,
+                },
             };
             mi.save_checkpoint(&task_id, current.number(), &job.asset_id, job.generation, &detail).await?;
             finished.push(current);
@@ -181,6 +200,34 @@ impl Indexer {
         Ok(Some(json!({ "shots": written })))
     }
 
+    /// Recognise the speech and store the lines in the building generation.
+    async fn transcript(
+        &self,
+        recogniser: Arc<dyn SpeechRecognizer>,
+        asset_id: &str,
+        generation: u64,
+        path: &str,
+        cancel: &Arc<AtomicBool>,
+    ) -> Result<Transcript, StoreError> {
+        let (path_owned, flag) = (path.to_owned(), cancel.clone());
+        let found = tokio::task::spawn_blocking(move || transcript_stage(recogniser.as_ref(), &path_owned, &Limits::default(), &flag))
+            .await
+            .map_err(|e| query(format!("the speech worker stopped: {e}")))?;
+        let lines = match found {
+            Ok(lines) => lines,
+            Err(MiError::Cancelled) => return Ok(Transcript::Cancelled),
+            Err(MiError::Unavailable(why)) => {
+                log::info!("media index: no transcript for {path}: {why}");
+                return Ok(Transcript::NotInstalled);
+            }
+            Err(e) => return Err(query(format!("recognising the speech of {path}: {e}"))),
+        };
+        // a stage that runs again writes its lines once
+        crate::mi_text::MiText::new(self.store.clone()).clear_recognised(asset_id, generation).await?;
+        let written = crate::mi_asr::import_asr(&self.store, asset_id, generation, &lines).await?;
+        Ok(Transcript::Done(json!({ "lines": written, "skippedWords": lines.skipped })))
+    }
+
     async fn metadata(&self, asset_id: &str, path: &str) -> Result<serde_json::Value, StoreError> {
         let (probe, path_owned) = (self.probe.clone(), path.to_owned());
         let facts = tokio::task::spawn_blocking(move || metadata_stage(probe.as_ref(), &path_owned))
@@ -204,6 +251,13 @@ impl Indexer {
         }
         Ok(json!({ "durationTicks": facts.duration.map(|d| d.0), "format": facts.format }))
     }
+}
+
+enum Transcript {
+    Done(serde_json::Value),
+    /// No speech worker or model: the stage does not run and no checkpoint is written.
+    NotInstalled,
+    Cancelled,
 }
 
 enum HashStep {

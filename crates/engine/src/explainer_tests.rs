@@ -264,3 +264,12 @@ fn a_cancelled_build_changes_nothing_until_the_cancel_is_answered() {
     s.execute("explainer.build", json!({"script": list})).unwrap();
     assert!(clips(&s) > 0);
 }
+
+#[test]
+fn a_build_speaks_each_scene_once_however_many_scenes_there_are() {
+    let mut s = session("once");
+    let scenes: Vec<Value> = (0..9).map(|i| scene(&format!("s{i}"), &format!("Scene number {i}."))).collect();
+    let before = crate::narration::RENDERS.with(std::cell::Cell::get);
+    s.execute("explainer.build", json!({"script": {"version": 1, "scenes": scenes}})).unwrap();
+    assert_eq!(crate::narration::RENDERS.with(std::cell::Cell::get) - before, 9);
+}

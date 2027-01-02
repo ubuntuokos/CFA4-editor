@@ -40,6 +40,7 @@ from PySide6.QtWidgets import (
     QComboBox,
     QDialog,
     QDialogButtonBox,
+    QFileDialog,
     QFrame,
     QHBoxLayout,
     QLabel,
@@ -225,6 +226,8 @@ STABILIZER_FALLBACK = {
 }
 CAMERA_METHOD = "3-D Camera"
 FALLBACK_WATCH_MS = 3000
+# the effect that takes a lens calibration file (CFA4-UNREAL-CAPABILITY-ADAPTATION-001 N-1)
+LENS_EFFECT = "lens_distortion"
 
 
 class LinedRow(QWidget):
@@ -580,6 +583,38 @@ def size_text(n: int) -> str:
         if value < 1024 or unit == "GB":
             return f"{value:.1f} {unit}"
     return f"{n} B"
+
+
+class LensCalibrationRow(LinedRow):
+    """Under Lens Distortion: "Import calibration…" reads an OpenCV-style calibration file
+    (``lens.importCalibration``): Brown-Conrady model, ``k1``..``k3``, ``p1``, ``p2``, the focal
+    length and the principal point, in one undo step. The engine refuses a bad file with a reason
+    (the status bar and the event log show it); nothing changes then."""
+
+    def __init__(self, panel: EffectControlsPanel, parent: QWidget, clip: int, index: int, name: str) -> None:
+        super().__init__(parent)
+        self.panel = panel
+        self.clip = clip
+        self.index = index
+        self.setFixedHeight(ROW_H)
+        self.setObjectName(f"{name}.lensCalibration")
+        label = QLabel(tr("Lens Calibration"), self)
+        label.setStyleSheet(f"color: {theme.current().text_dim};")
+        label.move(42, 0)
+        label.setFixedHeight(ROW_H)
+        self.button = QPushButton(tr("Import calibration…"), self)
+        self.button.setObjectName(f"{name}.lensCalibration.import")
+        self.button.setAutoDefault(False)
+        self.button.setGeometry(160, 2, 150, ROW_H - 4)
+        self.button.clicked.connect(self.choose)
+
+    def choose(self) -> None:
+        path, _filter = QFileDialog.getOpenFileName(self, tr("Import Lens Calibration"), "", "*.json")
+        if path:
+            self.import_file(path)
+
+    def import_file(self, path: str) -> None:
+        self.panel.send("lens.importCalibration", {"clip": self.clip, "effect": self.index, "path": path})
 
 
 class ParamRow(LinedRow):
@@ -2737,6 +2772,8 @@ class EffectControlsPanel(QWidget):
                     brush = PaintControls(self.column, cid, index, f"{prefix}.{index}", self.program_overlay, self.send)
                     self.paint_rows[(cid, index)] = brush
                     self._add(brush)
+                if str(e.get("effect") or "") == LENS_EFFECT:
+                    self._add(LensCalibrationRow(self, self.column, cid, index, f"{prefix}.{index}"))
                 if str(e.get("effect") or "") in PLANE_TARGETS:
                     plane = PlaneTrackRow(self, self.column, cid, index, str(e.get("effect")), f"{prefix}.{index}")
                     self.other_rows.setdefault((cid, index), []).append(plane)
@@ -2928,8 +2965,12 @@ class EffectControlsPanel(QWidget):
             target = None
         for key, row in self.paint_rows.items():
             row.set_armed(key == target)
+            row.drawings.set_onion((getattr(self.main_window(), "sequence", None) or {}).get("onionSkin"))
             if self.engine is None or not getattr(self.engine, "running", False):
                 continue
+            self.engine.execute("paint.drawings", {"clip": key[0], "effect": key[1]},
+                                on_reply=lambda r, _b, row=row, key=key: self._show_drawings(key, row, r),
+                                on_error=lambda _m: None)
             self.engine.execute("paint.list", {"clip": key[0], "effect": key[1]},
                                 on_reply=lambda r, _b, row=row, key=key: self._show_strokes(key, row, r),
                                 on_error=lambda _m: None)
@@ -2937,6 +2978,10 @@ class EffectControlsPanel(QWidget):
     def _show_strokes(self, key: tuple[int, int], row: PaintControls, reply: Any) -> None:
         if self.paint_rows.get(key) is row and isinstance(reply, dict):
             row.set_strokes(reply.get("strokes"))
+
+    def _show_drawings(self, key: tuple[int, int], row: PaintControls, reply: Any) -> None:
+        if self.paint_rows.get(key) is row:
+            row.drawings.set_drawings(reply)
 
     def mask_pen(self, clip: int, effect: int, on: bool) -> None:
         """The pen: place a free-drawn Bezier mask's points on the Program monitor."""

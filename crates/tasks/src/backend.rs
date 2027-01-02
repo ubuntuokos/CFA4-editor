@@ -9,7 +9,7 @@
 
 use crate::manager::{Manager, Request};
 use crate::monitor::Monitor;
-use crate::queue::{NewTask, Priority, Queue, QueueConfig, QueueError, QueueEvent, State, Task, UtcMs};
+use crate::queue::{Actor, NewTask, Priority, Queue, QueueConfig, QueueError, QueueEvent, State, Task, UtcMs};
 use crate::resources::Snapshot;
 
 /// The queue operations the engine needs; the same set as the store's async `TaskBackend`.
@@ -24,6 +24,8 @@ pub trait QueueBackend: Send {
     fn checkpoint(&mut self, id: &str, owner: &str, stage: u64) -> Result<(), QueueError>;
     fn finish(&mut self, id: &str, owner: &str, to: State, now: UtcMs, reason: &str, manager: &mut Manager) -> Result<(), QueueError>;
     fn cancel(&mut self, id: &str, expected_version: u64, now: UtcMs) -> Result<State, QueueError>;
+    /// A cancel the user did not ask for (a GPU vanished), with its reason.
+    fn cancel_as(&mut self, id: &str, expected_version: u64, now: UtcMs, by: Actor, reason: &str) -> Result<State, QueueError>;
     fn cancelled(&mut self, id: &str, owner: &str, now: UtcMs, manager: &mut Manager) -> Result<(), QueueError>;
     fn pause(&mut self, id: &str, expected_version: u64, now: UtcMs) -> Result<(), QueueError>;
     fn resume(&mut self, id: &str, expected_version: u64, now: UtcMs) -> Result<(), QueueError>;
@@ -62,6 +64,9 @@ impl QueueBackend for Queue {
     }
     fn cancel(&mut self, id: &str, expected_version: u64, now: UtcMs) -> Result<State, QueueError> {
         Queue::cancel(self, id, expected_version, now)
+    }
+    fn cancel_as(&mut self, id: &str, expected_version: u64, now: UtcMs, by: Actor, reason: &str) -> Result<State, QueueError> {
+        Queue::cancel_as(self, id, expected_version, now, by, reason)
     }
     fn cancelled(&mut self, id: &str, owner: &str, now: UtcMs, manager: &mut Manager) -> Result<(), QueueError> {
         Queue::cancelled(self, id, owner, now, manager)

@@ -16,7 +16,7 @@ if TYPE_CHECKING:
 else:
     QtWidgets = pytest.importorskip("PySide6.QtWidgets", exc_type=ImportError)
 
-from cfa4_qt.panels.camera_controls import CameraControlsPanel, CameraRestorer, CameraSurfaceFeed, sandbox_without_cameras, snap  # noqa: E402
+from cfa4_qt.panels.camera_controls import CameraControlsPanel, CameraRestorer, CameraSurfaceFeed, snap  # noqa: E402
 
 CONTROLS: list[dict[str, Any]] = [
     {"id": 1, "name": "Brightness", "kind": "integer", "min": 0, "max": 100, "step": 10, "value": 50},
@@ -175,15 +175,6 @@ def test_a_button_applies_a_profile_and_reports_what_failed(app: Any) -> None:
     CameraSurfaceFeed(app, engine, said.append).apply_profile(params)
     assert engine.last("devices.camera.profile.apply") == {"name": "stage"}
     assert said == ["Exposure: set automatically"]
-
-
-def test_a_sandbox_without_video_nodes_is_named(tmp_path: Any) -> None:
-    (tmp_path / "dev").mkdir()
-    assert not sandbox_without_cameras(str(tmp_path))
-    (tmp_path / ".flatpak-info").write_text("[Application]\n")
-    assert sandbox_without_cameras(str(tmp_path))
-    (tmp_path / "dev" / "video0").touch()
-    assert not sandbox_without_cameras(str(tmp_path))
 
 
 def test_a_camera_known_only_by_its_number_is_marked(app: Any) -> None:

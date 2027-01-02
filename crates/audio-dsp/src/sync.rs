@@ -307,6 +307,30 @@ pub fn find_offset(a: &[f32], b: &[f32], sample_rate: u32, opts: &SyncOptions) -
     Some(SyncResult { lag, lag_fine: lag as f64 + frac as f64, confidence, distinct, inverted })
 }
 
+/// Head lengths (seconds) tried, longest first, when the whole-length match is unclear.
+const SEED_HEAD_SECONDS: [u64; 3] = [120, 60, 30];
+
+/// A starting lag for [`measure_drift`] when the whole-length match of `b` against `a` is unclear:
+/// clock drift smears the correlation peak the longer the stretch is, so with a weak common sound
+/// a shorter head of `b` can match clearly where a longer one does not. The first reliable head,
+/// longest first; `None` when none is (the drift windows must then not be measured).
+pub fn find_head_offset(a: &[f32], b: &[f32], sample_rate: u32, opts: &SyncOptions) -> Option<SyncResult> {
+    let sr = u64::from(sample_rate.max(1));
+    let mut tried = usize::MAX;
+    for secs in SEED_HEAD_SECONDS {
+        let len = usize::try_from(secs.saturating_mul(sr)).unwrap_or(usize::MAX).min(b.len());
+        if len == tried {
+            continue;
+        }
+        tried = len;
+        let found = b.get(..len).and_then(|h| find_offset(a, h, sample_rate, opts)).filter(SyncResult::reliable);
+        if found.is_some() {
+            return found;
+        }
+    }
+    None
+}
+
 /// Length of one drift measurement window (seconds).
 const DRIFT_WINDOW_SECONDS: i64 = 8;
 /// Shortest common stretch a clock drift is measured over (seconds).
@@ -631,6 +655,8 @@ mod tests {
         hash_noise(i, seed) * (1.0 - f) + hash_noise(i + 1, seed) * f
     }
 
+    const WEAK_DB: f32 = -15.0;
+
     fn drift_of(ppm: f64, seed_b: u64, jump: bool) -> Option<DriftFit> {
         let (sr, len, lag) = (8000u32, 600 * 8000i64, 16_000i64);
         let mut a = |s: i64, n: usize| Some((s..(s + n as i64).min(len + lag)).map(|i| recorded(i, 0, 0.0, 1)).collect());
@@ -654,5 +680,41 @@ mod tests {
         assert_eq!(drift_of(0.0, 1 << 40, false), None);
         let d = drift_of(0.0, 1, true).expect("measured");
         assert!(!d.linear(), "{d:?}");
+    }
+
+    /// A talker both microphones hear only faintly (the other one is each microphone's own
+    /// voice) on a 41.7 ppm fast clock: the 120 s head is smeared past recognition, a shorter one
+    /// is not, and the drift windows then measure the clock.
+    #[test]
+    fn a_weak_common_sound_on_a_drifting_clock_is_seeded_by_a_shorter_head() {
+        let (sr, len, lag) = (8000u32, 600 * 8000i64, 16_000i64);
+        let noise = |i: i64, seed: u64| hash_noise(i, seed.wrapping_mul(0xD6E8_FEB8_6659_FD93));
+        // 200 ms syllables of random loudness with pauses
+        let voice = |i: i64, seed: u64| {
+            let g = noise(i.div_euclid(1600), seed ^ 0xABCD) + 0.5;
+            if g < 0.3 { 0.0 } else { g * (noise(i, seed) + noise(i - 1, seed) + noise(i - 2, seed)) / 3.0 }
+        };
+        let gain = 10f32.powf(WEAK_DB / 20.0);
+        let mic_a = |i: i64| voice(i, 100) + voice(i, 1);
+        let mic_b = |n: i64| {
+            let t = n as f64 / (1.0 + 41.7e-6) + lag as f64;
+            let (i, f) = (t.floor() as i64, (t - t.floor()) as f32);
+            voice(n, 200) + gain * (voice(i, 1) * (1.0 - f) + voice(i + 1, 1) * f)
+        };
+        let a: Vec<f32> = (0..len + lag).map(mic_a).collect();
+        let b: Vec<f32> = (0..len).map(mic_b).collect();
+        let opts = SyncOptions::default();
+        let head = b.get(..120 * sr as usize).and_then(|h| find_offset(&a, h, sr, &opts)).expect("correlates");
+        assert!(!head.reliable(), "{head:?}");
+        let seed = find_head_offset(&a, &b, sr, &opts).expect("a shorter head matches");
+        assert!((seed.lag - lag).abs() < 80, "{seed:?}");
+        let read = |x: &[f32], s: i64, n: usize| {
+            let s = usize::try_from(s).ok()?.min(x.len());
+            x.get(s..s.saturating_add(n).min(x.len())).map(<[f32]>::to_vec)
+        };
+        let d = measure_drift(&mut |s, n| read(&a, s, n), &mut |s, n| read(&b, s, n), len + lag, len, seed.lag, sr, 160.0).expect("measured");
+        assert!((-d.slope * 1e6 - 41.7).abs() < 5.0 && d.linear(), "{d:?}");
+        let unrelated: Vec<f32> = (0..len).map(|n| voice(n, 300)).collect();
+        assert_eq!(find_head_offset(&a, &unrelated, sr, &opts), None);
     }
 }

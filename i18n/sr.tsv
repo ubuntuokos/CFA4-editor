@@ -2695,6 +2695,9 @@
 	Left to Right	Слева надесно
 	Lens Blur	Замућење сочива
 	Lens Distortion	Изобличење сочива
+	Lens Calibration	Калибрација објектива
+	Import calibration…	Увези калибрацију…
+	Import Lens Calibration	Увоз калибрације објектива
 	Lens Type	Врста сочива
 	Level 1	Ниво 1
 	Level 2	Ниво 2
@@ -5595,7 +5598,7 @@ export.summary	Low	низак
 	Product	Производ
 	Protocol	Протокол
 	Reading the USB devices failed: {error}	Читање USB уређаја није успело: {error}
-	The system has not mounted it as files; on GNOME-based desktops opening the file manager mounts it.	Систем га није монтирао као датотеке; на окружењима заснованим на GNOME-у монтира га отварање менаџера датотека.
+	The system has not mounted it as files; opening the file manager mounts it.	Систем га није монтирао као датотеке; монтира га отварање менаџера датотека.
 	USB camera / phone (PTP/MTP)	USB камера / телефон (PTP/MTP)
 	USB device {id}	USB уређај {id}
 	USB ids	USB идентификатори
@@ -5904,7 +5907,6 @@ export.summary	Low	низак
 	Calibration: press the left button, then the right button, on the selected mouse, then Stop.	Калибрација: на изабраном мишу притисните леви, па десни тастер, а затим Заустави.
 	Evdev devices	Evdev уређаји
 	Evdev reads only the devices switched on here, and only while a CFA4 window is active.	Evdev чита само овде укључене уређаје и само док је прозор CFA4 активан.
-	Flatpak has no access to input devices: flatpak override --user --device=input io.github.ubuntuokos.cfa4 (Flatpak 1.15.6 or newer).	Flatpak нема приступ улазним уређајима: flatpak override --user --device=input io.github.ubuntuokos.cfa4 (Flatpak 1.15.6 или новији).
 	Left/right swap	Замена лево/десно
 	Middle-button emulation is on for this mouse.	Емулација средњег тастера је укључена за овај миш.
 	No permission to read this device: install CFA4's udev rule (uaccess) and plug it in again.	Нема дозволе за читање уређаја: инсталирајте udev правило за CFA4 (uaccess) и поново прикључите уређај.
@@ -7156,7 +7158,6 @@ export.summary	Low	низак
 	These commands run as administrator, only after you approve this plan and enter your password:	Ове команде се извршавају као администратор, тек пошто одобрите овај план и унесете лозинку:
 	PostgreSQL older than 18 is installed. CFA4 does not change or upgrade it, so the task queue and the AI features stay off. Editing is not affected.	Инсталиран је PostgreSQL старији од верзије 18. CFA4 га не мења нити надограђује, па ред задатака и АИ функције остају искључени. Монтажа није погођена.
 	This caption track was changed by someone else after you loaded it. Your change was not applied.	Ову стазу титлова је променио неко други након што сте је учитали. Ваша промена није примењена.
-	Camera control is not available in this package.	Управљање камером није доступно у овом пакету.
 # CFA4-CREATIVE-AI-WORKFLOW-001: studios
 	The studio {name} could not be loaded: {error}	Студио {name} није могуће учитати: {error}
 	Audio Input	Аудио улаз
@@ -7784,3 +7785,69 @@ skills.install	Removed the skill {name} from {target}.	Скилл {name} укл�
 	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	CFA4 база података није доступна, па ништа не може да се дозволи и ништа се не шаље.
 	The server asks for a key. Store it in the secret store.	Сервер тражи кључ. Сачувајте га у складишту тајни.
 	Use http:// for a server on this computer, or https:// for a provider on the internet.	За сервер на овом рачунару користите http://, а за добављача на интернету https://.
+	Normal duration	Уобичајено трајање
+	Slower than usual	Спорије него обично
+	Very long (still possible)	Веома дуго (ипак могуће)
+	Cannot run now	Тренутно не може да се покрене
+	Call a task slower above	Задатак је спорији изнад
+	Call a task very long above	Задатак је веома дуг изнад
+	Placement of the graphics cards	Смештај графичких картица
+	NUMA node: {value}	NUMA чвор: {value}
+	PCIe link: {now} (at most {max})	PCIe веза: {now} (највише {max})
+	NVLink: active	NVLink: активан
+	NVLink: not active	NVLink: није активан
+	NVLink: unknown	NVLink: непознато
+	An idle card may run its link below the maximum.	Неактивна картица може да користи везу испод максимума.
+	Sound Design	Дизајн звука
+	Footstep	Корак
+	Impact	Удар
+	Cloth rustle	Шуштање тканине
+	Wind	Ветар
+	Rain	Киша
+	Water	Вода
+	Engine	Мотор
+	Mechanical hum	Брујање машине
+	Pitch (Hz)	Висина тона (Hz)
+	Water flow	Ток воде
+	Start RPM	Почетни обртаји
+	End RPM	Крајњи обртаји
+	Cylinders	Цилиндри
+	Engine load	Оптерећење мотора
+	Mains frequency (Hz)	Мрежна фреквенција (Hz)
+	Fan speed (Hz)	Брзина вентилатора (Hz)
+	Seed	Семе случајности
+	To the end	До краја
+	The sound is louder than full scale: lower the gain.	Звук је гласнији од пуне скале: смањите појачање.
+	Sync offset (ms)	Померај синхронизације (ms)
+	This scene has no audio input or output source.	Ова сцена нема извор аудио улаза ни излаза.
+	Place	Постави
+	Save as prefab	Сачувај као префаб
+	Save 3D Prefab	Сачувај 3D префаб
+	Place 3D Prefab	Постави 3D префаб
+	Remove 3D Prefab	Уклони 3D префаб
+	List Drawings	Списак цртежа
+	Go to Next Drawing	Иди на следећи цртеж
+	Go to Previous Drawing	Иди на претходни цртеж
+	New Drawing	Нови цртеж
+	Hold Drawing	Задржи цртеж
+	Duplicate Drawing	Дуплирај цртеж
+	Delete Drawing	Обриши цртеж
+	Onion Skin	Лукова љуска
+	Frame-by-frame drawing	Цртање кадар по кадар
+	Keys while painting: , previous drawing, . next drawing, N new drawing, O onion skin.	Тастери током сликања: , претходни цртеж, . следећи цртеж, N нови цртеж, O лукова љуска.
+	Frames per drawing	Кадрова по цртежу
+	Drawings before	Цртежа пре
+	Drawings after	Цртежа после
+	Onion skin opacity	Непрозирност лукове љуске
+	Fade per drawing	Бледење по цртежу
+	Colour before	Боја пре
+	Colour after	Боја после
+	Under the current drawing	Испод тренутног цртежа
+	Onion skin colour	Боја лукове љуске
+	Drawings	Цртежи
+	Ink Tool	Алат за мастило
+	Select a graphic clip to draw on.	Изаберите графички клип на којем ћете цртати.
+	DVD parental level	Родитељски ниво DVD-а
+	A player set to a lower level does not play the DVD titles	Плејер подешен на нижи ниво не репродукује наслове DVD-а
+	Parental country	Земља родитељске контроле
+	Two-letter country code of the parental table (for example US); empty: none	Двословни код земље за табелу (нпр. US); празно: нема

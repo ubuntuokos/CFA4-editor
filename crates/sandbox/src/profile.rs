@@ -41,11 +41,20 @@ pub enum ProcessKind {
     /// TCP to the configured ports (loopback only unless it was
     /// started to leave the computer), its private socket directory, no user file, no program start.
     ProviderHost,
+    /// The model scanner (CFA4-SECURITY-001 1.4, IV.2; MODEL-MANAGER-001 6b): reads the one already
+    /// downloaded model file it inspects, writes at most a report directory, no network, and starts
+    /// only its own fixed runner. The profile exists and is testable; no process applies it yet (B3).
+    ModelScanner,
+    /// The general AI worker (CFA4-SECURITY-001 1.4, IV.2, Q-G3: training, validator and donor
+    /// workers): reads the job's input directory and its hash-checked model files, writes only the
+    /// job's output directory, no network, no program start. The profile exists and is testable; no
+    /// process applies it yet (B3).
+    AiWorker,
 }
 
 impl ProcessKind {
     /// Every kind, in the order of plan IV.2.
-    pub const ALL: [ProcessKind; 13] = [
+    pub const ALL: [ProcessKind; 15] = [
         ProcessKind::QtGui,
         ProcessKind::Engine,
         ProcessKind::MediaHost,
@@ -59,6 +68,8 @@ impl ProcessKind {
         ProcessKind::MediaOps,
         ProcessKind::AgentHost,
         ProcessKind::ProviderHost,
+        ProcessKind::ModelScanner,
+        ProcessKind::AiWorker,
     ];
 
     /// Stable id (serde name), for `security.status` and logs.
@@ -77,6 +88,30 @@ impl ProcessKind {
             ProcessKind::MediaOps => "mediaOps",
             ProcessKind::AgentHost => "agentHost",
             ProcessKind::ProviderHost => "providerHost",
+            ProcessKind::ModelScanner => "modelScanner",
+            ProcessKind::AiWorker => "aiWorker",
+        }
+    }
+
+    /// Whether the code of this process applies its profile at start-up today (plan IV.4: a profile
+    /// that exists but is not applied is reported by `security.status`, and the process runs
+    /// "without protection, unsupported" under D4 until it is). `BrowserSource` counts as applied: it
+    /// is confined from outside, by Chromium's sandbox and AppArmor. Not applied yet: the Qt GUI, the
+    /// studio and I/O hosts, the account sign-in, the scanner and the AI worker (phases B3, B6, B7).
+    pub fn applied_in_code(self) -> bool {
+        match self {
+            ProcessKind::Engine
+            | ProcessKind::MediaHost
+            | ProcessKind::Fetch
+            | ProcessKind::PluginHost
+            | ProcessKind::ModelConverter
+            | ProcessKind::MediaOps
+            | ProcessKind::AgentHost
+            | ProcessKind::ProviderHost
+            | ProcessKind::BrowserSource => true,
+            ProcessKind::QtGui | ProcessKind::StudioHost | ProcessKind::IoHost | ProcessKind::Account | ProcessKind::ModelScanner | ProcessKind::AiWorker => {
+                false
+            }
         }
     }
 
@@ -96,6 +131,8 @@ impl ProcessKind {
             ProcessKind::MediaOps => "Media operations (ffmpeg-skill adapter)",
             ProcessKind::AgentHost => "Agent host (AI job tools)",
             ProcessKind::ProviderHost => "AI provider host",
+            ProcessKind::ModelScanner => "Model scanner",
+            ProcessKind::AiWorker => "AI worker",
         }
     }
 
@@ -184,6 +221,17 @@ pub struct Context {
     /// home). Its inputs are [`Context::media`], its program files [`Context::app_dirs`], the
     /// programs it may start [`Context::helper_exes`].
     pub media_ops_work_dir: Option<PathBuf>,
+    /// Model scanner: the optional report directory (read-write). The one file it inspects is
+    /// [`Context::model_source`], its fixed runner [`Context::helper_exes`].
+    pub scan_report_dir: Option<PathBuf>,
+    /// AI worker: the job's input directories (read) and its hash-checked model files (read). The
+    /// job's output directory is [`Context::ai_output_dir`]; the model files are not writable.
+    pub ai_input_dirs: Vec<PathBuf>,
+    pub ai_model_files: Vec<PathBuf>,
+    /// AI worker: the only directory it writes into (read-write).
+    pub ai_output_dir: Option<PathBuf>,
+    /// AI worker: the job asks for the GPU device nodes (training and donor workers).
+    pub ai_gpu: bool,
 }
 
 /// One process's rules.
@@ -338,6 +386,21 @@ impl Profile {
                     Network::Outbound { ports: ctx.loopback_ports.iter().chain(&ctx.fetch_ports).copied().collect() }
                 };
                 (network, false)
+            }
+            ProcessKind::ModelScanner => {
+                // the one downloaded file and the scanner's own program files; at most a report
+                // directory is written, and only the fixed runner may be started
+                read.extend(some(&ctx.model_source));
+                write.extend(some(&ctx.scan_report_dir));
+                exec.extend(ctx.helper_exes.iter().cloned());
+                (Network::None, false)
+            }
+            ProcessKind::AiWorker => {
+                // input and hash-checked models are read-only; the output directory is the only write
+                read.extend(ctx.ai_input_dirs.iter().cloned());
+                read.extend(ctx.ai_model_files.iter().cloned());
+                write.extend(some(&ctx.ai_output_dir));
+                (Network::None, ctx.ai_gpu)
             }
         };
         Profile { kind, read, write, outputs, exec, network, devices, gpu }

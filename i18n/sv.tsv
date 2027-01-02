@@ -2738,6 +2738,9 @@
 	Left - Right	Vänster - höger
 	Lens Blur	Linsoskärpa
 	Lens Distortion	Linsförvrängning
+	Lens Calibration	Objektivkalibrering
+	Import calibration…	Importera kalibrering…
+	Import Lens Calibration	Importera objektivkalibrering
 	Lens Flare	Linsreflex
 	Lens Type	Linstyp
 	Lifted blacks, softer contrast, muted colour	Upplyft svart, mjukare kontrast, dämpade färger
@@ -5597,7 +5600,7 @@ export.summary	Low	låg
 	Product	Produkt
 	Protocol	Protokoll
 	Reading the USB devices failed: {error}	Det gick inte att läsa USB-enheterna: {error}
-	The system has not mounted it as files; on GNOME-based desktops opening the file manager mounts it.	Systemet har inte monterat den som filer; på GNOME-baserade skrivbord monteras den när filhanteraren öppnas.
+	The system has not mounted it as files; opening the file manager mounts it.	Systemet har inte monterat den som filer; den monteras när filhanteraren öppnas.
 	USB camera / phone (PTP/MTP)	USB-kamera / telefon (PTP/MTP)
 	USB device {id}	USB-enhet {id}
 	USB ids	USB-id
@@ -5906,7 +5909,6 @@ export.summary	Low	låg
 	Calibration: press the left button, then the right button, on the selected mouse, then Stop.	Kalibrering: tryck på vänster knapp och sedan höger knapp på den valda musen, och sedan Stoppa.
 	Evdev devices	Evdev-enheter
 	Evdev reads only the devices switched on here, and only while a CFA4 window is active.	Evdev läser bara enheterna som slagits på här, och bara medan ett CFA4-fönster är aktivt.
-	Flatpak has no access to input devices: flatpak override --user --device=input io.github.ubuntuokos.cfa4 (Flatpak 1.15.6 or newer).	Flatpak har ingen åtkomst till inmatningsenheter: flatpak override --user --device=input io.github.ubuntuokos.cfa4 (Flatpak 1.15.6 eller nyare).
 	Left/right swap	Byte av vänster/höger
 	Middle-button emulation is on for this mouse.	Mittknappsemulering är på för den här musen.
 	No permission to read this device: install CFA4's udev rule (uaccess) and plug it in again.	Ingen behörighet att läsa enheten: installera CFA4:s udev-regel (uaccess) och anslut den igen.
@@ -7158,7 +7160,6 @@ export.summary	Low	låg
 	These commands run as administrator, only after you approve this plan and enter your password:	Dessa kommandon körs som administratör, först efter att du godkänt den här planen och angett ditt lösenord:
 	PostgreSQL older than 18 is installed. CFA4 does not change or upgrade it, so the task queue and the AI features stay off. Editing is not affected.	En PostgreSQL äldre än 18 är installerad. CFA4 ändrar eller uppgraderar den inte, så uppgiftskön och AI-funktionerna förblir avstängda. Redigering påverkas inte.
 	This caption track was changed by someone else after you loaded it. Your change was not applied.	Det här undertextspåret ändrades av någon annan efter att du läste in det. Din ändring tillämpades inte.
-	Camera control is not available in this package.	Kamerastyrning är inte tillgänglig i det här paketet.
 # CFA4-CREATIVE-AI-WORKFLOW-001: studios
 	The studio {name} could not be loaded: {error}	Studion {name} kunde inte läsas in: {error}
 	Audio Input	Ljudingång
@@ -7786,3 +7787,69 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} borttagen fr
 	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	CFA4-databasen är inte tillgänglig, så inget kan tillåtas och inget skickas.
 	The server asks for a key. Store it in the secret store.	Servern begär en nyckel. Spara den i hemlighetslagret.
 	Use http:// for a server on this computer, or https:// for a provider on the internet.	Använd http:// för en server på den här datorn och https:// för en leverantör på internet.
+	Normal duration	Normal tidsåtgång
+	Slower than usual	Långsammare än vanligt
+	Very long (still possible)	Mycket lång (fortfarande möjlig)
+	Cannot run now	Kan inte köras nu
+	Call a task slower above	Kalla en uppgift långsammare över
+	Call a task very long above	Kalla en uppgift mycket lång över
+	Placement of the graphics cards	Grafikkortens placering
+	NUMA node: {value}	NUMA-nod: {value}
+	PCIe link: {now} (at most {max})	PCIe-länk: {now} (högst {max})
+	NVLink: active	NVLink: aktiv
+	NVLink: not active	NVLink: inte aktiv
+	NVLink: unknown	NVLink: okänd
+	An idle card may run its link below the maximum.	Ett inaktivt kort kan köra sin länk under maxvärdet.
+	Sound Design	Ljuddesign
+	Footstep	Fotsteg
+	Impact	Smäll
+	Cloth rustle	Tygprassel
+	Wind	Vind
+	Rain	Regn
+	Water	Vatten
+	Engine	Motor
+	Mechanical hum	Maskinbrum
+	Pitch (Hz)	Tonhöjd (Hz)
+	Water flow	Vattenflöde
+	Start RPM	Startvarvtal
+	End RPM	Slutvarvtal
+	Cylinders	Cylindrar
+	Engine load	Motorbelastning
+	Mains frequency (Hz)	Nätfrekvens (Hz)
+	Fan speed (Hz)	Fläkthastighet (Hz)
+	Seed	Slumpfrö
+	To the end	Till slutet
+	The sound is louder than full scale: lower the gain.	Ljudet är starkare än full skala: sänk förstärkningen.
+	Sync offset (ms)	Synkförskjutning (ms)
+	This scene has no audio input or output source.	Den här scenen har ingen ljudingångs- eller ljudutgångskälla.
+	Place	Placera
+	Save as prefab	Spara som prefab
+	Save 3D Prefab	Spara 3D-prefab
+	Place 3D Prefab	Placera 3D-prefab
+	Remove 3D Prefab	Ta bort 3D-prefab
+	List Drawings	Lista teckningar
+	Go to Next Drawing	Gå till nästa teckning
+	Go to Previous Drawing	Gå till föregående teckning
+	New Drawing	Ny teckning
+	Hold Drawing	Håll teckning
+	Duplicate Drawing	Duplicera teckning
+	Delete Drawing	Ta bort teckning
+	Onion Skin	Lökskal
+	Frame-by-frame drawing	Teckning bildruta för bildruta
+	Keys while painting: , previous drawing, . next drawing, N new drawing, O onion skin.	Tangenter vid målning: , föregående teckning, . nästa teckning, N ny teckning, O lökskal.
+	Frames per drawing	Bildrutor per teckning
+	Drawings before	Teckningar före
+	Drawings after	Teckningar efter
+	Onion skin opacity	Lökskalets opacitet
+	Fade per drawing	Toning per teckning
+	Colour before	Färg före
+	Colour after	Färg efter
+	Under the current drawing	Under aktuell teckning
+	Onion skin colour	Lökskalets färg
+	Drawings	Teckningar
+	Ink Tool	Bläckverktyg
+	Select a graphic clip to draw on.	Markera ett grafikklipp att rita på.
+	DVD parental level	DVD:ns föräldranivå
+	A player set to a lower level does not play the DVD titles	En spelare inställd på lägre nivå spelar inte upp dvd-titlarna
+	Parental country	Land för föräldrakontroll
+	Two-letter country code of the parental table (for example US); empty: none	Landskod med två bokstäver för tabellen (till exempel US); tom: ingen

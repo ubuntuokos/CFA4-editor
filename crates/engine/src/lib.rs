@@ -113,6 +113,7 @@ mod layered_import;
 #[cfg(test)]
 mod layered_import_tests;
 pub mod legibility;
+mod lens_calibration;
 pub mod live;
 mod live_data;
 pub mod ltc_read;
@@ -121,6 +122,7 @@ pub mod marker_exports;
 pub mod masks;
 pub mod media_browser;
 pub mod media_index;
+mod media_map;
 pub mod media_pool;
 pub mod media_route;
 pub mod media_watch;
@@ -134,6 +136,7 @@ pub mod objects_track;
 mod opatom;
 mod pack;
 pub mod paint;
+pub mod paint_drawing;
 pub mod panels;
 pub mod parenting;
 pub mod paste_media;
@@ -175,6 +178,7 @@ pub mod render_sliced;
 mod route_cmd;
 pub mod scene3d;
 pub mod scene3d_core;
+mod scene3d_prefab;
 mod scene3d_registry;
 mod scene3d_validate;
 pub mod scene_detect;
@@ -201,6 +205,7 @@ mod smart_cut_mpeg;
 mod smart_cut_ranges;
 mod smart_render;
 pub mod social;
+pub mod sound_design;
 pub mod source_monitor;
 pub mod spatial;
 pub mod spatial_analysis;
@@ -702,6 +707,9 @@ pub struct EditorState {
     /// Zones and object boxes over the Program monitor's picture (`spatial.overlay.set`).
     #[serde(default)]
     pub spatial_overlay: spatial_analysis::SpatialOverlay,
+    /// The Paint effect's onion skin on the Program monitor (`paint.onionSkin`).
+    #[serde(default)]
+    pub onion_skin: paint_drawing::OnionSkinSettings,
     /// Multi-Camera Audio Follows Video: switching a multi-camera clip's angle switches its linked
     /// audio clips too.
     #[serde(default)]
@@ -1914,12 +1922,16 @@ impl Session {
     /// warning; [`cfa4_render::assist`]). These are view parameters of this frame only: nothing is
     /// stored, and export, previews and scopes never see them. `keep_alpha` leaves the picture's
     /// alpha in the fourth byte.
+    ///
+    /// `onion` adds the Paint effect's onion skin (`paint.onionSkin`), likewise to this view only;
+    /// such a frame is drawn by the CPU renderer.
     pub fn try_render_program_assist(
         &self,
         scale: f32,
         t: Tick,
         assist: &cfa4_render::assist::Assist,
         keep_alpha: bool,
+        onion: Option<cfa4_render::OnionSkin>,
         mut display: Option<&mut dyn DisplayRenderer>,
     ) -> Result<AssistFrame> {
         assist.check().map_err(EngineError::Other)?;
@@ -1928,7 +1940,7 @@ impl Session {
         let pipe = sequence.settings.color;
         let lut = cfa4_render::luts::resolve(Some(&self.project), &assist.lut);
         let lut_missing = !assist.lut.is_empty() && lut.is_none();
-        let frame = if !keep_alpha && !assist.needs_linear(&pipe) {
+        let frame = if onion.is_none() && !keep_alpha && !assist.needs_linear(&pipe) {
             // the ordinary monitor frame (GPU or CPU), marked afterwards, on the GPU if it can
             let renderer = display.as_mut().map(|d| &mut **d as &mut dyn DisplayRenderer);
             let (w, h, mut px, offline, on_gpu) = self.try_render_program_rgba8_using(scale, t, renderer)?;
@@ -1939,7 +1951,7 @@ impl Session {
         } else {
             let provider = self.media.provider(self.project.clone(), self.services.clone()).recording();
             let t = self.sequence_rate().snap(t.max(Tick::ZERO));
-            let opts = cfa4_render::RenderOptions { scale, captions: true, working_output: true, ..Default::default() };
+            let opts = cfa4_render::RenderOptions { scale, captions: true, working_output: true, onion, ..Default::default() };
             let img = cfa4_render::render_sequence(&self.project, seq, t, opts, &provider);
             let px = cfa4_render::assist::apply_linear(assist, lut.as_deref(), &pipe, &img, keep_alpha);
             (img.w, img.h, px, provider.offline_used(), false)
@@ -2154,6 +2166,8 @@ mod keyframe_nav_tests;
 #[cfg(test)]
 mod legibility_tests;
 #[cfg(test)]
+mod lens_calibration_tests;
+#[cfg(test)]
 mod linked_speed_tests;
 #[cfg(test)]
 mod linked_trim_tests;
@@ -2238,6 +2252,8 @@ mod quick_clip_dub_tests;
 #[cfg(test)]
 mod quick_clip_fit_tests;
 #[cfg(test)]
+mod quick_clip_identity_tests;
+#[cfg(test)]
 mod quick_clip_reframe_tests;
 #[cfg(test)]
 mod quick_clip_reveal_tests;
@@ -2311,6 +2327,8 @@ mod smart_cut_tests;
 mod smart_render_tests;
 #[cfg(test)]
 mod social_tests;
+#[cfg(test)]
+mod sound_design_tests;
 #[cfg(test)]
 mod spatial_analysis_tests;
 #[cfg(test)]

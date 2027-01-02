@@ -1964,6 +1964,9 @@
 	Length	Lunghezza
 	Lens Blur	Sfocatura obiettivo
 	Lens Distortion	Distorsione obiettivo
+	Lens Calibration	Calibrazione dell’obiettivo
+	Import calibration…	Importa calibrazione…
+	Import Lens Calibration	Importa calibrazione dell’obiettivo
 	Lens Flare	Riflesso obiettivo
 	Lens Type	Tipo di obiettivo
 	Level 1	Livello 1
@@ -5595,7 +5598,7 @@
 	Product	Prodotto
 	Protocol	Protocollo
 	Reading the USB devices failed: {error}	Lettura dei dispositivi USB non riuscita: {error}
-	The system has not mounted it as files; on GNOME-based desktops opening the file manager mounts it.	Il sistema non lo ha montato come file; sui desktop basati su GNOME, aprire il file manager lo monta.
+	The system has not mounted it as files; opening the file manager mounts it.	Il sistema non lo ha montato come file; aprire il file manager lo monta.
 	USB camera / phone (PTP/MTP)	Fotocamera / telefono USB (PTP/MTP)
 	USB device {id}	Dispositivo USB {id}
 	USB ids	ID USB
@@ -5904,7 +5907,6 @@
 	Calibration: press the left button, then the right button, on the selected mouse, then Stop.	Calibrazione: premi il tasto sinistro, poi quello destro sul mouse selezionato, quindi Ferma.
 	Evdev devices	Dispositivi evdev
 	Evdev reads only the devices switched on here, and only while a CFA4 window is active.	Evdev legge solo i dispositivi attivati qui, e solo mentre una finestra di CFA4 è attiva.
-	Flatpak has no access to input devices: flatpak override --user --device=input io.github.ubuntuokos.cfa4 (Flatpak 1.15.6 or newer).	Flatpak non ha accesso ai dispositivi di input: flatpak override --user --device=input io.github.ubuntuokos.cfa4 (Flatpak 1.15.6 o successivo).
 	Left/right swap	Scambio sinistra/destra
 	Middle-button emulation is on for this mouse.	L'emulazione del tasto centrale è attiva per questo mouse.
 	No permission to read this device: install CFA4's udev rule (uaccess) and plug it in again.	Nessun permesso per leggere questo dispositivo: installa la regola udev di CFA4 (uaccess) e ricollegalo.
@@ -7156,7 +7158,6 @@
 	These commands run as administrator, only after you approve this plan and enter your password:	Questi comandi vengono eseguiti come amministratore, solo dopo che hai approvato questo piano e inserito la password:
 	PostgreSQL older than 18 is installed. CFA4 does not change or upgrade it, so the task queue and the AI features stay off. Editing is not affected.	È installato un PostgreSQL precedente alla versione 18. CFA4 non lo modifica né lo aggiorna, quindi la coda delle attività e le funzioni IA restano disattivate. Il montaggio non è interessato.
 	This caption track was changed by someone else after you loaded it. Your change was not applied.	Questa traccia di sottotitoli è stata modificata da qualcun altro dopo che l'hai caricata. La tua modifica non è stata applicata.
-	Camera control is not available in this package.	Il controllo della videocamera non è disponibile in questo pacchetto.
 # CFA4-CREATIVE-AI-WORKFLOW-001: studios
 	The studio {name} could not be loaded: {error}	Impossibile caricare lo studio {name}: {error}
 	Audio Input	Ingresso audio
@@ -7784,3 +7785,69 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} rimossa da {
 	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	Il database di CFA4 non è disponibile, quindi non si può consentire nulla e nulla viene inviato.
 	The server asks for a key. Store it in the secret store.	Il server richiede una chiave. Salvala nell'archivio dei segreti.
 	Use http:// for a server on this computer, or https:// for a provider on the internet.	Usa http:// per un server su questo computer o https:// per un fornitore su internet.
+	Normal duration	Durata normale
+	Slower than usual	Più lento del solito
+	Very long (still possible)	Molto lungo (comunque possibile)
+	Cannot run now	Non eseguibile ora
+	Call a task slower above	Considera lenta un’attività oltre
+	Call a task very long above	Considera molto lunga un’attività oltre
+	Placement of the graphics cards	Posizione delle schede grafiche
+	NUMA node: {value}	Nodo NUMA: {value}
+	PCIe link: {now} (at most {max})	Collegamento PCIe: {now} (al massimo {max})
+	NVLink: active	NVLink: attivo
+	NVLink: not active	NVLink: non attivo
+	NVLink: unknown	NVLink: sconosciuto
+	An idle card may run its link below the maximum.	Una scheda inattiva può usare il collegamento sotto il massimo.
+	Sound Design	Progettazione sonora
+	Footstep	Passo
+	Impact	Impatto
+	Cloth rustle	Fruscio di tessuto
+	Wind	Vento
+	Rain	Pioggia
+	Water	Acqua
+	Engine	Motore
+	Mechanical hum	Ronzio meccanico
+	Pitch (Hz)	Altezza (Hz)
+	Water flow	Flusso d’acqua
+	Start RPM	Giri iniziali
+	End RPM	Giri finali
+	Cylinders	Cilindri
+	Engine load	Carico del motore
+	Mains frequency (Hz)	Frequenza di rete (Hz)
+	Fan speed (Hz)	Velocità ventola (Hz)
+	Seed	Seme casuale
+	To the end	Fino alla fine
+	The sound is louder than full scale: lower the gain.	Il suono supera il fondo scala: abbassa il guadagno.
+	Sync offset (ms)	Scostamento di sincronizzazione (ms)
+	This scene has no audio input or output source.	Questa scena non ha sorgenti di ingresso o uscita audio.
+	Place	Posiziona
+	Save as prefab	Salva come prefab
+	Save 3D Prefab	Salva prefab 3D
+	Place 3D Prefab	Posiziona prefab 3D
+	Remove 3D Prefab	Rimuovi prefab 3D
+	List Drawings	Elenca disegni
+	Go to Next Drawing	Vai al disegno successivo
+	Go to Previous Drawing	Vai al disegno precedente
+	New Drawing	Nuovo disegno
+	Hold Drawing	Mantieni disegno
+	Duplicate Drawing	Duplica disegno
+	Delete Drawing	Elimina disegno
+	Onion Skin	Carta velina
+	Frame-by-frame drawing	Disegno fotogramma per fotogramma
+	Keys while painting: , previous drawing, . next drawing, N new drawing, O onion skin.	Tasti durante la pittura: , disegno precedente, . disegno successivo, N nuovo disegno, O carta velina.
+	Frames per drawing	Fotogrammi per disegno
+	Drawings before	Disegni precedenti
+	Drawings after	Disegni successivi
+	Onion skin opacity	Opacità della carta velina
+	Fade per drawing	Dissolvenza per disegno
+	Colour before	Colore precedenti
+	Colour after	Colore successivi
+	Under the current drawing	Sotto il disegno corrente
+	Onion skin colour	Colore della carta velina
+	Drawings	Disegni
+	Ink Tool	Strumento inchiostro
+	Select a graphic clip to draw on.	Seleziona una clip grafica su cui disegnare.
+	DVD parental level	Livello parentale del DVD
+	A player set to a lower level does not play the DVD titles	Un lettore impostato su un livello inferiore non riproduce i titoli del DVD
+	Parental country	Paese del controllo parentale
+	Two-letter country code of the parental table (for example US); empty: none	Codice paese di due lettere della tabella (ad esempio US); vuoto: nessuno

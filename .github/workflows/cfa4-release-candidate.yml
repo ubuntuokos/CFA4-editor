@@ -34,7 +34,7 @@ jobs:
       - name: Policy and format script syntax
         run: |
           bash scripts/ci/require-ubuntu-2604.sh
-          bash -n scripts/release/build-cfa4-four-formats.sh
+          bash -n scripts/release/build-cfa4-packages.sh
           bash -n scripts/release/check-cfa4-package-prereqs.sh
           bash -n packaging/linux/package.sh
           bash -n packaging/linux/install.sh
@@ -107,7 +107,7 @@ jobs:
         env:
           CFA4_ALLOW_LOCAL_PACKAGING: '1'
           NFPM: ${{ vars.CFA4_NFPM }}
-        run: bash scripts/release/build-cfa4-four-formats.sh
+        run: bash scripts/release/build-cfa4-packages.sh
       - name: Stage package payloads and audit local runtime (no host-wide installation)
         run: |
           python3 scripts/release/f5_staged_runtime.py \

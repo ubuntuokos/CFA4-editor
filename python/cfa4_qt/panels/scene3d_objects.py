@@ -1,6 +1,6 @@
 """The object list of the 3D View (CFA4-THREEJS-PLAN-001 G3): the project's scene nodes, with
-placing an asset, grouping, removing a node, visibility and position / rotation / scale. Every change is one
-``scene3d.addNode`` / ``setNode`` / ``removeNode`` command; the widget stores nothing.
+placing an asset, grouping, prefabs, removing a node, visibility and position / rotation / scale. Every change is one
+``scene3d.addNode`` / ``setNode`` / ``removeNode`` / ``*Prefab`` command; the widget stores nothing.
 
 Automation ids: ``scene3d.view.objects.*``; state as JSON (``ui_state`` / ``set_ui_state``).
 """
@@ -129,6 +129,23 @@ class Scene3dObjects(QWidget):
         self.remove_button.setObjectName("scene3d.view.objects.remove")
         self.remove_button.clicked.connect(lambda _c=False: self.remove())
         root.addWidget(self.remove_button)
+        self.save_prefab_button = QPushButton(tr("Save as prefab"))
+        self.save_prefab_button.setObjectName("scene3d.view.objects.savePrefab")
+        self.save_prefab_button.clicked.connect(lambda _c=False: self.save_prefab())
+        root.addWidget(self.save_prefab_button)
+        prefab_row = QHBoxLayout()
+        self.prefab = QComboBox()
+        self.prefab.setObjectName("scene3d.view.objects.prefab")
+        prefab_row.addWidget(self.prefab, 1)
+        self.place_button = QPushButton(tr("Place"))
+        self.place_button.setObjectName("scene3d.view.objects.placePrefab")
+        self.place_button.clicked.connect(lambda _c=False: self.place_prefab())
+        prefab_row.addWidget(self.place_button)
+        self.drop_button = QPushButton(tr("Delete"))
+        self.drop_button.setObjectName("scene3d.view.objects.removePrefab")
+        self.drop_button.clicked.connect(lambda _c=False: self.remove_prefab())
+        prefab_row.addWidget(self.drop_button)
+        root.addLayout(prefab_row)
         self.status = QLabel("")
         self.status.setObjectName("scene3d.view.objects.status")
         self.status.setWordWrap(True)
@@ -166,6 +183,15 @@ class Scene3dObjects(QWidget):
         self.asset.addItem(tr("(none)"), "")  # an empty node, to group others under
         self.asset.setCurrentIndex(max(0, self.asset.findData(asset)))
 
+        prefab = self.prefab.currentData()
+        self.prefab.clear()
+        for p in scene.get("prefabs") or []:
+            if isinstance(p, dict) and isinstance(p.get("uuid"), str):
+                self.prefab.addItem(str(p.get("name", "")), p["uuid"])
+        self.prefab.setCurrentIndex(max(0, self.prefab.findData(prefab)) if self.prefab.count() else -1)
+        for widget in (self.prefab, self.place_button, self.drop_button):
+            widget.setEnabled(self.prefab.count() > 0)
+
         self.list.blockSignals(True)
         self.list.clear()
         self._nodes = {}
@@ -186,7 +212,7 @@ class Scene3dObjects(QWidget):
         selected = self.selected_uuid() or ""
         node = self._nodes.get(selected)
         self._fill_parents(selected)
-        for widget in [self.parent_box, self.visible, self.remove_button, *(b for boxes in self.fields.values() for b in boxes)]:
+        for widget in [self.parent_box, self.visible, self.remove_button, self.save_prefab_button, *(b for boxes in self.fields.values() for b in boxes)]:
             widget.setEnabled(node is not None)
         node = node or {}
         self.visible.setChecked(node.get("visible", True) is not False)
@@ -264,6 +290,45 @@ class Scene3dObjects(QWidget):
 
         self.engine.execute("scene3d.removeNode", {"uuid": uuid}, on_reply=done, on_error=self._failed)
 
+    def save_prefab(self) -> None:
+        uuid = self.selected_uuid()
+        if uuid is None:
+            return
+
+        def done(result: Any, _blob: bytes | None) -> None:
+            saved = result.get("uuid") if isinstance(result, dict) else None
+            if isinstance(saved, str):
+                self.prefab.addItem("", saved)  # the reload fills the name and keeps the choice
+                self.prefab.setCurrentIndex(self.prefab.count() - 1)
+            self.status.setText("")
+            self.reload()
+
+        self.engine.execute("scene3d.savePrefab", {"uuid": uuid}, on_reply=done, on_error=self._failed)
+
+    def place_prefab(self) -> None:
+        prefab = self.prefab.currentData()
+        if not prefab:
+            return
+
+        def done(result: Any, _blob: bytes | None) -> None:
+            uuid = result.get("uuid") if isinstance(result, dict) else None
+            self._select_next = uuid if isinstance(uuid, str) else None
+            self.status.setText("")
+            self.reload()
+
+        self.engine.execute("scene3d.placePrefab", {"uuid": prefab}, on_reply=done, on_error=self._failed)
+
+    def remove_prefab(self) -> None:
+        prefab = self.prefab.currentData()
+        if not prefab:
+            return
+
+        def done(_result: Any, _blob: bytes | None) -> None:
+            self.status.setText("")
+            self.reload()
+
+        self.engine.execute("scene3d.removePrefab", {"uuid": prefab}, on_reply=done, on_error=self._failed)
+
     def _failed(self, message: str) -> None:
         self.status.setText(message)
 
@@ -271,6 +336,7 @@ class Scene3dObjects(QWidget):
         return {
             "objects": [self.list.item(i).text().strip() for i in range(self.list.count())],
             "selected": self.selected_uuid(),
+            "prefabs": [self.prefab.itemText(i) for i in range(self.prefab.count())],
             "status": self.status.text(),
         }
 

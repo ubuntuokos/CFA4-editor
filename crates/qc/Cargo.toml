@@ -12,6 +12,7 @@ workspace = true
 [dependencies]
 cfa4-audio-dsp = { workspace = true }
 cfa4-captions = { workspace = true }
+chrono = { workspace = true }
 cfa4-codecs = { workspace = true }
 cfa4-color = { workspace = true }
 cfa4-frame = { workspace = true }

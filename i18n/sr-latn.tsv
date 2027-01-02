@@ -2697,6 +2697,9 @@
 	Left to Right	Sleva nadesno
 	Lens Blur	Zamućenje sočiva
 	Lens Distortion	Izobličenje sočiva
+	Lens Calibration	Kalibracija objektiva
+	Import calibration…	Uvezi kalibraciju…
+	Import Lens Calibration	Uvoz kalibracije objektiva
 	Lens Type	Vrsta sočiva
 	Level 1	Nivo 1
 	Level 2	Nivo 2
@@ -5597,7 +5600,7 @@ export.summary	Low	nizak
 	Product	Proizvod
 	Protocol	Protokol
 	Reading the USB devices failed: {error}	Čitanje USB uređaja nije uspelo: {error}
-	The system has not mounted it as files; on GNOME-based desktops opening the file manager mounts it.	Sistem ga nije montirao kao datoteke; na okruženjima zasnovanim na GNOME-u montira ga otvaranje menadžera datoteka.
+	The system has not mounted it as files; opening the file manager mounts it.	Sistem ga nije montirao kao datoteke; montira ga otvaranje menadžera datoteka.
 	USB camera / phone (PTP/MTP)	USB kamera / telefon (PTP/MTP)
 	USB device {id}	USB uređaj {id}
 	USB ids	USB identifikatori
@@ -5906,7 +5909,6 @@ export.summary	Low	nizak
 	Calibration: press the left button, then the right button, on the selected mouse, then Stop.	Kalibracija: na izabranom mišu pritisnite levi, pa desni taster, a zatim Zaustavi.
 	Evdev devices	Evdev uređaji
 	Evdev reads only the devices switched on here, and only while a CFA4 window is active.	Evdev čita samo ovde uključene uređaje i samo dok je prozor CFA4 aktivan.
-	Flatpak has no access to input devices: flatpak override --user --device=input io.github.ubuntuokos.cfa4 (Flatpak 1.15.6 or newer).	Flatpak nema pristup ulaznim uređajima: flatpak override --user --device=input io.github.ubuntuokos.cfa4 (Flatpak 1.15.6 ili noviji).
 	Left/right swap	Zamena levo/desno
 	Middle-button emulation is on for this mouse.	Emulacija srednjeg tastera je uključena za ovaj miš.
 	No permission to read this device: install CFA4's udev rule (uaccess) and plug it in again.	Nema dozvole za čitanje uređaja: instalirajte udev pravilo za CFA4 (uaccess) i ponovo priključite uređaj.
@@ -7158,7 +7160,6 @@ export.summary	Low	nizak
 	These commands run as administrator, only after you approve this plan and enter your password:	Ove komande se izvršavaju kao administrator, tek pošto odobrite ovaj plan i unesete lozinku:
 	PostgreSQL older than 18 is installed. CFA4 does not change or upgrade it, so the task queue and the AI features stay off. Editing is not affected.	Instaliran je PostgreSQL stariji od verzije 18. CFA4 ga ne menja niti nadograđuje, pa red zadataka i AI funkcije ostaju isključeni. Montaža nije pogođena.
 	This caption track was changed by someone else after you loaded it. Your change was not applied.	Ovu stazu titlova je promenio neko drugi nakon što ste je učitali. Vaša promena nije primenjena.
-	Camera control is not available in this package.	Upravljanje kamerom nije dostupno u ovom paketu.
 # CFA4-CREATIVE-AI-WORKFLOW-001: studios
 	The studio {name} could not be loaded: {error}	Studio {name} nije moguće učitati: {error}
 	Audio Input	Audio ulaz
@@ -7786,3 +7787,69 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} uklonjen iz 
 	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	CFA4 baza podataka nije dostupna, pa ništa ne može da se dozvoli i ništa se ne šalje.
 	The server asks for a key. Store it in the secret store.	Server traži ključ. Sačuvajte ga u skladištu tajni.
 	Use http:// for a server on this computer, or https:// for a provider on the internet.	Za server na ovom računaru koristite http://, a za dobavljača na internetu https://.
+	Normal duration	Uobičajeno trajanje
+	Slower than usual	Sporije nego obično
+	Very long (still possible)	Veoma dugo (ipak moguće)
+	Cannot run now	Trenutno ne može da se pokrene
+	Call a task slower above	Zadatak je sporiji iznad
+	Call a task very long above	Zadatak je veoma dug iznad
+	Placement of the graphics cards	Smeštaj grafičkih kartica
+	NUMA node: {value}	NUMA čvor: {value}
+	PCIe link: {now} (at most {max})	PCIe veza: {now} (najviše {max})
+	NVLink: active	NVLink: aktivan
+	NVLink: not active	NVLink: nije aktivan
+	NVLink: unknown	NVLink: nepoznato
+	An idle card may run its link below the maximum.	Neaktivna kartica može da koristi vezu ispod maksimuma.
+	Sound Design	Dizajn zvuka
+	Footstep	Korak
+	Impact	Udar
+	Cloth rustle	Šuštanje tkanine
+	Wind	Vetar
+	Rain	Kiša
+	Water	Voda
+	Engine	Motor
+	Mechanical hum	Brujanje mašine
+	Pitch (Hz)	Visina tona (Hz)
+	Water flow	Tok vode
+	Start RPM	Početni obrtaji
+	End RPM	Krajnji obrtaji
+	Cylinders	Cilindri
+	Engine load	Opterećenje motora
+	Mains frequency (Hz)	Mrežna frekvencija (Hz)
+	Fan speed (Hz)	Brzina ventilatora (Hz)
+	Seed	Seme slučajnosti
+	To the end	Do kraja
+	The sound is louder than full scale: lower the gain.	Zvuk je glasniji od pune skale: smanjite pojačanje.
+	Sync offset (ms)	Pomeraj sinhronizacije (ms)
+	This scene has no audio input or output source.	Ova scena nema izvor audio ulaza ni izlaza.
+	Place	Postavi
+	Save as prefab	Sačuvaj kao prefab
+	Save 3D Prefab	Sačuvaj 3D prefab
+	Place 3D Prefab	Postavi 3D prefab
+	Remove 3D Prefab	Ukloni 3D prefab
+	List Drawings	Spisak crteža
+	Go to Next Drawing	Idi na sledeći crtež
+	Go to Previous Drawing	Idi na prethodni crtež
+	New Drawing	Novi crtež
+	Hold Drawing	Zadrži crtež
+	Duplicate Drawing	Dupliraj crtež
+	Delete Drawing	Obriši crtež
+	Onion Skin	Lukova ljuska
+	Frame-by-frame drawing	Crtanje kadar po kadar
+	Keys while painting: , previous drawing, . next drawing, N new drawing, O onion skin.	Tasteri tokom slikanja: , prethodni crtež, . sledeći crtež, N novi crtež, O lukova ljuska.
+	Frames per drawing	Kadrova po crtežu
+	Drawings before	Crteža pre
+	Drawings after	Crteža posle
+	Onion skin opacity	Neprozirnost lukove ljuske
+	Fade per drawing	Bleđenje po crtežu
+	Colour before	Boja pre
+	Colour after	Boja posle
+	Under the current drawing	Ispod trenutnog crteža
+	Onion skin colour	Boja lukove ljuske
+	Drawings	Crteži
+	Ink Tool	Alat za mastilo
+	Select a graphic clip to draw on.	Izaberite grafički klip na kojem ćete crtati.
+	DVD parental level	Roditeljski nivo DVD-a
+	A player set to a lower level does not play the DVD titles	Plejer podešen na niži nivo ne reprodukuje naslove DVD-a
+	Parental country	Zemlja roditeljske kontrole
+	Two-letter country code of the parental table (for example US); empty: none	Dvoslovni kod zemlje za tabelu (npr. US); prazno: nema

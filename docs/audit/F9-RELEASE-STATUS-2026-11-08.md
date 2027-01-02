@@ -26,7 +26,7 @@ Cél: Ubuntu 26.04 AMD64, négy csomagformátum (.deb, AppImage, Flatpak, tar.gz
 | `protected_main_integration` | OPEN | **PASS-ra javasolt** | a PR-lánc bekerült, a `main` védett, kötelező teljes CI-kapuval |
 | `real_four_format_build` | OPEN | OPEN, **részben teljesül** | 2026-10-26: négy valódi csomag épült a saját futtatón, de nem a mostani `main`-ből |
 | `full_qt6_nle_parity` | OPEN | OPEN, **nagyrészt teljesül** | `docs/qt-parity.md`: nincs ❌ sor, 4 sor 🟡 |
-| `desktop_kde_gnome_cinnamon_runtime` | OPEN | OPEN, **részben teljesül** | valódi X11- és Wayland-szerveren fut a CI-ban, telepített csomaggal asztali környezetenként még nem |
+| `desktop_kde_runtime` | OPEN | OPEN, **részben teljesül** | valódi X11- és Wayland-szerveren fut a CI-ban, telepített csomaggal asztali környezetenként még nem |
 | `av_content_sync_precision` | OPEN | OPEN, **részben teljesül** | a Qt-lejátszás a hanghoz igazítja a képet (#475), valódi kimeneti mérés nincs |
 | `runtime_abi_dependencies` | OPEN | OPEN | a 2026-10-25-i mérés óta nincs újabb (azóta került a csomagba a Qt GUI) |
 | `licensing_brand_attribution_sbom` | OPEN | OPEN | a #6 lezárult, a maradék a #220-ban és a nyitott #248-ban van |
@@ -88,11 +88,11 @@ A nyitott M5.Qt PR-ok (#712, #716, #723, #727, #729, #731, összevonva #733) tov
 érintenek. A kapu akkor zárható, amikor a négy 🟡 sor ✅ lesz, és a tulajdonos fizikailag is
 kipróbálta.
 
-### `desktop_kde_gnome_cinnamon_runtime`: OPEN, részben teljesül
+### `desktop_kde_runtime`: OPEN, részben teljesül
 - A #503 (2026-11-03) óta a Qt GUI a CI-ban valódi X11-szerveren (Xvfb, `xcb`) és valódi
   Wayland-kompozitoron (weston headless) fut, és a vezérlőcsatorna vezérli.
-- Hiányzik: telepített csomagból, formátumonként, KDE / GNOME / Cinnamon (és a többi 26.04
-  változat) munkamenetében futtatva még nincs mérés.
+- Hiányzik: telepített csomagból, formátumonként, KDE Plasma munkamenetében futtatva még nincs mérés
+  (a kapu azonosítója 2027-01-01-től `desktop_kde_runtime`: csak KDE, István döntése).
 
 ### `av_content_sync_precision`: OPEN, részben teljesül
 - A #475 (2026-11-04) óta a Qt-lejátszásban a kép a hangot követi. A Qt `perf.stats` megmutatja
@@ -139,7 +139,7 @@ eltávolítására. Ez a `real_four_format_build` után következik.
    (`real_four_format_build`).
 2. Futásidejű függőségek újramérése a négy csomagon (`runtime_abi_dependencies`).
 3. Tiszta VM-telepítés és -eltávolítás, majd asztali környezetenkénti futtatás
-   (`clean_vm_install_uninstall`, `desktop_kde_gnome_cinnamon_runtime`). Ehhez a tulajdonos
+   (`clean_vm_install_uninstall`, `desktop_kde_runtime`). Ehhez a tulajdonos
    gépe vagy egy saját futtató kell.
 4. #220 és #248 (licenc és szabadalom).
 5. A négy 🟡 Qt-paritássor, A/V tartalmi mérés, AV1 NVDEC (#18) és HEIF.

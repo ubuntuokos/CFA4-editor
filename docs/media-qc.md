@@ -207,6 +207,12 @@ no clipped samples, loudness range reported (optional), frame count exact, durat
 within one frame at 25 fps (40 ms). The bounds are the owner's decision (2026-11-28); copy the file
 for a broadcaster's own spec.
 
+**Where a target comes from.** `[target]` may name its `source` (a document or a web page, at most 512 bytes) and `checked`, the day it was last read
+(`YYYY-MM-DD`); both or neither. Without them the values are CFA4's own defaults: a PASS says the file meets them and nothing about
+compliance with a platform or a standard, whatever the profile is called. No built-in profile names a source today. An export preset may name the
+profile it delivers to (`"qcProfile": {"id": "delivery-web", "version": 2}` in the preset file); the export queue does not act on it yet, and no
+built-in preset names one.
+
 **Archive and mezzanine profiles** (`cfa4-qc-profile/2`, owner decision 2026-12-19, plan `MEDIA-QC-2026-10-27` chapter 9): there is no fixed
 "archive" threshold, because how to archive is the user's choice. Four starting points ship in the library, each a starting point, not a standard:
 

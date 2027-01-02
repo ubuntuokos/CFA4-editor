@@ -195,6 +195,24 @@ pub fn anc(data: &[u8]) {
     if let Ok(p) = cfa4_anc::decode_block(data) {
         std::hint::black_box(p);
     }
+    // ST 291 words (F3.1): the input as 16-bit words; every scan terminates without a panic
+    let words: Vec<u16> = data.chunks(2).map(|c| u16::from_le_bytes([c[0], c.get(1).copied().unwrap_or(0)])).collect();
+    let scan = cfa4_anc::scan_words(&words, 9, cfa4_anc::AncStream::Luma);
+    for p in &scan.packets {
+        // what was found re-packs to a valid packet that scans back to the same content
+        let again = cfa4_anc::scan_words(&cfa4_anc::packet_words(p), 9, cfa4_anc::AncStream::Luma);
+        assert_eq!(again.packets.first().map(|q| (q.did, q.sdid, q.payload().to_vec())), Some((p.did, p.sdid, p.payload().to_vec())));
+    }
+    // v210 lines (the first byte picks the width) and the AFD / caption readers on the packets
+    if let Some((&w, line)) = data.split_first() {
+        if let Ok(s) = cfa4_anc::v210::scan_line(line, usize::from(w) * 8 + 1, 9) {
+            for p in &s.packets {
+                let _ = cfa4_afd::anc::from_packet(p);
+                let _ = cfa4_captions::anc::cdp(p);
+            }
+        }
+    }
+    let _ = cfa4_afd::AfdTrack::from_json(data);
 }
 
 /// The Blu-ray authoring scan of an untrusted M2TS clip (the clip is cut to whole aligned units,
@@ -204,11 +222,47 @@ pub fn bluray(data: &[u8]) {
     let spec = BdSpec {
         video: VideoSpec { coding: VideoCoding::H264, format: VideoFormat::P1080, rate: FrameRate::F24, aspect: Aspect::W16x9 },
         audio: vec![AudioSpec { layout: AudioLayout::Stereo, rate: SampleRate::Hz48, language: *b"eng" }],
+        subtitles: Vec::new(),
         chapters: vec![0, 90_000],
     };
     let whole = data.len() - data.len() % cfa4_bluray::ALIGNED_UNIT;
     if let Ok(a) = cfa4_bluray::author(&data[..whole], &spec) {
         std::hint::black_box(a);
+    }
+}
+
+/// The encrypted-file header and the first chunks: the key derivation is capped at 4 MiB and one pass
+/// (the reader accepts far more, which is the slow part, not the parser), the password is fixed.
+pub fn crypt(data: &[u8]) {
+    let le = |at: usize| data.get(at..at + 4).map_or(0, |b| u32::from_le_bytes([b[0], b[1], b[2], b[3]]));
+    if data.len() >= 24 && (le(12) > 4096 || le(16) > 1 || le(20) > 2) {
+        return;
+    }
+    let _ = cfa4_crypt::is_encrypted(data);
+    let mut out = Vec::new();
+    let _ = cfa4_crypt::decrypt(data, &mut out, b"fuzz");
+}
+
+/// The HDR Vivid metadata parsers: static metadata, both framings of the dynamic metadata, the
+/// T.35 payload and the AVS extension; what parses is written back.
+pub fn hdrvivid(data: &[u8]) {
+    if let Ok(m) = cfa4_hdrvivid::StaticMetadata::parse_avs(data) {
+        let _ = m.validate();
+        std::hint::black_box(m.write_avs());
+    }
+    for framing in [cfa4_hdrvivid::Framing::T35, cfa4_hdrvivid::Framing::Avs] {
+        if let Ok(d) = cfa4_hdrvivid::Dynamic::parse(data, framing) {
+            let _ = d.validate();
+            let _ = d.write(framing);
+        }
+    }
+    let _ = cfa4_hdrvivid::has_long_zero_run(data);
+    if let Ok(p) = cfa4_hdrvivid::T35Payload::parse(data) {
+        let _ = p.version();
+        let _ = p.write();
+    }
+    if let Ok(e) = cfa4_hdrvivid::AvsDynamicExtension::parse(data) {
+        let _ = e.version();
     }
 }
 
@@ -1304,6 +1358,7 @@ pub fn dvd(data: &[u8]) {
         width: [720, 704, 352][usize::from(a >> 4) % 3],
         audio,
         subtitles: vec![*b"en"; usize::from(b >> 6)],
+        region_mask: 0,
         chapters: vec![0, u64::from(b) * 90_000, u64::from(a) * 900_000],
     };
     let mut vob = std::io::Cursor::new(i.rest().to_vec());
@@ -1439,6 +1494,8 @@ pub const TARGETS: &[(&str, &str, Target)] = &[
     ("st2110", "cfa4-st2110", st2110),
     ("tta", "cfa4-tta", tta),
     ("qcelp", "cfa4-qcelp", qcelp),
+    ("crypt", "cfa4-crypt", crypt),
+    ("hdrvivid", "cfa4-hdrvivid", hdrvivid),
     ("ape", "cfa4-ape", ape),
     ("wavpack", "cfa4-wavpack", wavpack),
     ("anc", "cfa4-anc", anc),

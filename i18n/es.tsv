@@ -1992,6 +1992,9 @@
 	Length	Longitud
 	Lens Blur	Desenfoque de lente
 	Lens Distortion	Distorsión de lente
+	Lens Calibration	Calibración de la lente
+	Import calibration…	Importar calibración…
+	Import Lens Calibration	Importar calibración de la lente
 	Lens Flare	Destello de lente
 	Lens Type	Tipo de lente
 	Level 1	Nivel 1
@@ -5627,7 +5630,7 @@
 	Product	Producto
 	Protocol	Protocolo
 	Reading the USB devices failed: {error}	No se pudieron leer los dispositivos USB: {error}
-	The system has not mounted it as files; on GNOME-based desktops opening the file manager mounts it.	El sistema no lo ha montado como archivos; en escritorios basados en GNOME, abrir el gestor de archivos lo monta.
+	The system has not mounted it as files; opening the file manager mounts it.	El sistema no lo ha montado como archivos; abrir el gestor de archivos lo monta.
 	USB camera / phone (PTP/MTP)	Cámara / teléfono USB (PTP/MTP)
 	USB device {id}	Dispositivo USB {id}
 	USB ids	Identificadores USB
@@ -5936,7 +5939,6 @@
 	Calibration: press the left button, then the right button, on the selected mouse, then Stop.	Calibración: pulsa el botón izquierdo y luego el derecho en el ratón seleccionado; después, Detener.
 	Evdev devices	Dispositivos evdev
 	Evdev reads only the devices switched on here, and only while a CFA4 window is active.	Evdev solo lee los dispositivos activados aquí, y solo mientras una ventana de CFA4 está activa.
-	Flatpak has no access to input devices: flatpak override --user --device=input io.github.ubuntuokos.cfa4 (Flatpak 1.15.6 or newer).	Flatpak no tiene acceso a los dispositivos de entrada: flatpak override --user --device=input io.github.ubuntuokos.cfa4 (Flatpak 1.15.6 o posterior).
 	Left/right swap	Intercambio izquierda/derecha
 	Middle-button emulation is on for this mouse.	La emulación del botón central está activada en este ratón.
 	No permission to read this device: install CFA4's udev rule (uaccess) and plug it in again.	Sin permiso para leer este dispositivo: instala la regla udev de CFA4 (uaccess) y vuelve a conectarlo.
@@ -7010,6 +7012,7 @@
 	Dither 8-bit output	Aplicar tramado a la salida de 8 bits
 	Reduces banding in smooth gradients; no effect on 10-bit and HDR output	Reduce las bandas en los degradados suaves; no afecta a la salida de 10 bits ni HDR
 	Media Index Status	Estado del índice de medios
+	Media Context Map	Mapa de contexto multimedia
 	Index Media	Indexar medios
 	Search Media	Buscar medios
 	Monitor Assist	Ayudas de monitor
@@ -7192,7 +7195,6 @@
 	These commands run as administrator, only after you approve this plan and enter your password:	Estos comandos se ejecutan como administrador, solo después de que apruebe este plan e introduzca su contraseña:
 	PostgreSQL older than 18 is installed. CFA4 does not change or upgrade it, so the task queue and the AI features stay off. Editing is not affected.	Hay instalado un PostgreSQL anterior a la versión 18. CFA4 no lo modifica ni lo actualiza, así que la cola de tareas y las funciones de IA siguen desactivadas. La edición no se ve afectada.
 	This caption track was changed by someone else after you loaded it. Your change was not applied.	Otra persona modificó esta pista de subtítulos después de que la cargara. Su cambio no se aplicó.
-	Camera control is not available in this package.	El control de la cámara no está disponible en este paquete.
 # CFA4-CREATIVE-AI-WORKFLOW-001: studios
 	The studio {name} could not be loaded: {error}	No se pudo cargar el estudio {name}: {error}
 	Audio Input	Entrada de audio
@@ -7821,3 +7823,88 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} eliminado de
 	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	La base de datos de CFA4 no está disponible, por lo que no se puede permitir nada y no se envía nada.
 	The server asks for a key. Store it in the secret store.	El servidor pide una clave. Guárdala en el almacén de secretos.
 	Use http:// for a server on this computer, or https:// for a provider on the internet.	Usa http:// para un servidor de este equipo o https:// para un proveedor de internet.
+	Normal duration	Duración normal
+	Slower than usual	Más lento de lo habitual
+	Very long (still possible)	Muy largo (aún posible)
+	Cannot run now	No se puede ejecutar ahora
+	Call a task slower above	Considerar lenta una tarea por encima de
+	Call a task very long above	Considerar muy larga una tarea por encima de
+	Placement of the graphics cards	Ubicación de las tarjetas gráficas
+	NUMA node: {value}	Nodo NUMA: {value}
+	PCIe link: {now} (at most {max})	Enlace PCIe: {now} (como máximo {max})
+	NVLink: active	NVLink: activo
+	NVLink: not active	NVLink: no activo
+	NVLink: unknown	NVLink: desconocido
+	An idle card may run its link below the maximum.	Una tarjeta inactiva puede usar su enlace por debajo del máximo.
+# Settings > Security: process labels and missing-protection texts of `security.status` (CFA4-SECURITY-001 1.4, B1, N4)
+	Qt GUI	Interfaz Qt
+	Engine	Motor
+	Media host (FFmpeg, GStreamer)	Proceso de medios (FFmpeg, GStreamer)
+	Live studio host	Proceso del estudio en vivo
+	Capture and playout host	Proceso de captura y reproducción
+	Browser source	Fuente de navegador
+	Downloader	Descargador
+	Plug-in host	Proceso de complementos
+	Model converter	Conversor de modelos
+	Account sign-in	Inicio de sesión de la cuenta
+	Media operations (ffmpeg-skill adapter)	Operaciones multimedia (adaptador de ffmpeg-skill)
+	Agent host (AI job tools)	Proceso de agentes (herramientas de la tarea de IA)
+	AI provider host	Proceso del proveedor de IA
+	Model scanner	Analizador de modelos
+	AI worker	Trabajador de IA
+	AppArmor (Chromium sandbox profile)	AppArmor (perfil de la caja de arena de Chromium)
+	Landlock ABI 3 (file truncation rules)	Landlock ABI 3 (reglas de truncamiento de archivos)
+	Landlock ABI 4 (network port rules)	Landlock ABI 4 (reglas de puertos de red)
+	seccomp filter	Filtro seccomp
+	Sound Design	Diseño de sonido
+	Footstep	Paso
+	Impact	Impacto
+	Cloth rustle	Roce de tela
+	Wind	Viento
+	Rain	Lluvia
+	Water	Agua
+	Mechanical hum	Zumbido mecánico
+	Pitch (Hz)	Tono (Hz)
+	Water flow	Caudal de agua
+	Start RPM	RPM iniciales
+	End RPM	RPM finales
+	Cylinders	Cilindros
+	Engine load	Carga del motor
+	Mains frequency (Hz)	Frecuencia de red (Hz)
+	Fan speed (Hz)	Velocidad del ventilador (Hz)
+	Seed	Semilla
+	To the end	Hasta el final
+	The sound is louder than full scale: lower the gain.	El sonido supera la escala completa: baje la ganancia.
+	Sync offset (ms)	Desfase de sincronización (ms)
+	This scene has no audio input or output source.	Esta escena no tiene ninguna fuente de entrada o salida de audio.
+	Place	Colocar
+	Save as prefab	Guardar como prefab
+	Save 3D Prefab	Guardar prefab 3D
+	Place 3D Prefab	Colocar prefab 3D
+	Remove 3D Prefab	Quitar prefab 3D
+	List Drawings	Listar dibujos
+	Go to Next Drawing	Ir al dibujo siguiente
+	Go to Previous Drawing	Ir al dibujo anterior
+	New Drawing	Nuevo dibujo
+	Hold Drawing	Mantener dibujo
+	Duplicate Drawing	Duplicar dibujo
+	Delete Drawing	Eliminar dibujo
+	Onion Skin	Papel cebolla
+	Frame-by-frame drawing	Dibujo fotograma a fotograma
+	Keys while painting: , previous drawing, . next drawing, N new drawing, O onion skin.	Teclas al pintar: , dibujo anterior, . dibujo siguiente, N dibujo nuevo, O papel cebolla.
+	Frames per drawing	Fotogramas por dibujo
+	Drawings before	Dibujos anteriores
+	Drawings after	Dibujos posteriores
+	Onion skin opacity	Opacidad del papel cebolla
+	Fade per drawing	Atenuación por dibujo
+	Colour before	Color anterior
+	Colour after	Color posterior
+	Under the current drawing	Debajo del dibujo actual
+	Onion skin colour	Color del papel cebolla
+	Drawings	Dibujos
+	Ink Tool	Herramienta de tinta
+	Select a graphic clip to draw on.	Seleccione un clip de gráficos sobre el que dibujar.
+	DVD parental level	Nivel parental del DVD
+	A player set to a lower level does not play the DVD titles	Un reproductor con un nivel inferior no reproduce los títulos del DVD
+	Parental country	País del control parental
+	Two-letter country code of the parental table (for example US); empty: none	Código de país de dos letras de la tabla (por ejemplo US); vacío: ninguno

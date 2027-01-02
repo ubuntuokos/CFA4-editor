@@ -675,6 +675,14 @@ pub struct ExportSettings {
     /// set prohibits region `n` (1 to 8); 0 (the default) plays everywhere, 255 is refused.
     #[serde(default)]
     pub dvd_region_mask: u8,
+    /// DVD-Video export: the parental level of the titles, 1 to 8 (a player set to a lower level does
+    /// not play them); 0, the default, no restriction (CFA4-DVD-MENU-001 D3b).
+    #[serde(default)]
+    pub dvd_parental_level: u8,
+    /// DVD-Video export: the ISO 3166 country code (two capital letters) of the parental table; empty
+    /// is `XX`, no country.
+    #[serde(default)]
+    pub dvd_parental_country: String,
     /// Internal: the number (1 and up) of the title being exported into a multi-title disc.
     #[serde(skip)]
     pub dvd_title: u32,
@@ -1148,6 +1156,8 @@ impl Default for ExportSettings {
             mpeg2_container: String::new(),
             dvd_pulldown: String::new(),
             dvd_region_mask: 0,
+            dvd_parental_level: 0,
+            dvd_parental_country: String::new(),
             dvd_menu: None,
             dvd_titles: Vec::new(),
             dvd_title: 0,
@@ -1523,6 +1533,18 @@ impl ExportSettings {
                     }
                 }
                 other => return Err(ExportError::Unsupported(format!("dvdPulldown {other:?}: off or soft"))),
+            }
+            if self.dvd_parental_level != 0 || !self.dvd_parental_country.is_empty() {
+                if self.format != Format::Mpeg2 || Mpeg2Container::from_name(&self.mpeg2_container) != Some(Mpeg2Container::Dvd) {
+                    return Err(ExportError::Unsupported("a DVD parental level (dvdParentalLevel) needs the DVD-Video container (mpeg2Container dvd)".into()));
+                }
+                if self.dvd_parental_level > 8 {
+                    return Err(ExportError::Unsupported("dvdParentalLevel: 0 (none) or 1 to 8".into()));
+                }
+                let c = self.dvd_parental_country.as_bytes();
+                if !c.is_empty() && !(c.len() == 2 && c.iter().all(u8::is_ascii_uppercase)) {
+                    return Err(ExportError::Unsupported("dvdParentalCountry: two capital letters (ISO 3166), e.g. US".into()));
+                }
             }
             if self.dvd_region_mask != 0 {
                 if self.format != Format::Mpeg2 || Mpeg2Container::from_name(&self.mpeg2_container) != Some(Mpeg2Container::Dvd) {

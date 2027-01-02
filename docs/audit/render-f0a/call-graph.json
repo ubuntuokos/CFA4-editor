@@ -4190,6 +4190,13 @@
    "class": "other",
    "crate": "cfa4-engine",
    "kind": "struct",
+   "module": "paint_drawing.rs",
+   "name": "OnionSkinSettings"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
    "module": "panels.rs",
    "name": "EventLog"
   },
@@ -5550,6 +5557,13 @@
    "kind": "struct",
    "module": "presets.rs",
    "name": "ExportPreset"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-export",
+   "kind": "struct",
+   "module": "presets.rs",
+   "name": "QcProfileRef"
   },
   {
    "class": "other",
@@ -7703,6 +7717,13 @@
   {
    "class": "other",
    "crate": "cfa4-project",
+   "kind": "struct",
+   "module": "scene3d.rs",
+   "name": "Prefab"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
    "kind": "enum",
    "module": "scene3d.rs",
    "name": "Route"
@@ -8105,6 +8126,13 @@
    "kind": "struct",
    "module": "picture.rs",
    "name": "PictureFacts"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-qc",
+   "kind": "enum",
+   "module": "profile.rs",
+   "name": "Basis"
   },
   {
    "class": "other",
@@ -8726,6 +8754,13 @@
    "class": "other",
    "crate": "cfa4-render",
    "kind": "struct",
+   "module": "paint/onion.rs",
+   "name": "OnionSkin"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-render",
+   "kind": "struct",
    "module": "plan.rs",
    "name": "LayerFx"
   },
@@ -8903,6 +8938,13 @@
    "kind": "struct",
    "module": "vfx/glitch.rs",
    "name": "Vhs"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-render",
+   "kind": "struct",
+   "module": "vfx/lens_calibration.rs",
+   "name": "Calibration"
   },
   {
    "class": "other",
@@ -13624,6 +13666,11 @@
    "to": "cfa4-time"
   },
   {
+   "from": "cfa4-engine/lens_calibration.rs",
+   "item": "vfx",
+   "to": "cfa4-render"
+  },
+  {
    "from": "cfa4-engine/lib.rs",
    "item": "Lut",
    "to": "cfa4-color"
@@ -13746,6 +13793,11 @@
   {
    "from": "cfa4-engine/lib.rs",
    "item": "Image",
+   "to": "cfa4-render"
+  },
+  {
+   "from": "cfa4-engine/lib.rs",
+   "item": "OnionSkin",
    "to": "cfa4-render"
   },
   {
@@ -14036,6 +14088,21 @@
   {
    "from": "cfa4-engine/media_browser.rs",
    "item": "format_time",
+   "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-engine/media_map.rs",
+   "item": "ItemId",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/media_map.rs",
+   "item": "TrackId",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/media_map.rs",
+   "item": "Tick",
    "to": "cfa4-time"
   },
   {
@@ -14520,6 +14587,31 @@
   },
   {
    "from": "cfa4-engine/paint.rs",
+   "item": "Tick",
+   "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-engine/paint_drawing.rs",
+   "item": "srgb_to_linear",
+   "to": "cfa4-color"
+  },
+  {
+   "from": "cfa4-engine/paint_drawing.rs",
+   "item": "ClipId",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/paint_drawing.rs",
+   "item": "paint",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/paint_drawing.rs",
+   "item": "OnionSkin",
+   "to": "cfa4-render"
+  },
+  {
+   "from": "cfa4-engine/paint_drawing.rs",
    "item": "Tick",
    "to": "cfa4-time"
   },
@@ -15489,6 +15581,11 @@
    "to": "cfa4-time"
   },
   {
+   "from": "cfa4-engine/scene3d_prefab.rs",
+   "item": "scene3d",
+   "to": "cfa4-project"
+  },
+  {
    "from": "cfa4-engine/scene3d_registry.rs",
    "item": "scene3d",
    "to": "cfa4-project"
@@ -16167,6 +16264,11 @@
    "from": "cfa4-engine/social.rs",
    "item": "source_size",
    "to": "cfa4-render"
+  },
+  {
+   "from": "cfa4-engine/sound_design.rs",
+   "item": "Tick",
+   "to": "cfa4-time"
   },
   {
    "from": "cfa4-engine/source_monitor.rs",
@@ -19582,6 +19684,16 @@
    "from": "cfa4-render/paint.rs",
    "item": "paint",
    "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-render/paint/onion.rs",
+   "item": "paint",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-render/paint/onion.rs",
+   "item": "Tick",
+   "to": "cfa4-time"
   },
   {
    "from": "cfa4-render/plan.rs",

@@ -157,9 +157,12 @@ platforms** G4, G9, G17; **performance** G16; **ecosystem** G11; **measurement**
   `cargo xtask ci`). The `parity` job in `ci-linux.yml` (full validation: label, merge queue or manual run;
   part of `full-validation-gate`) runs the ratchet against the base and `--ci`, and keeps the report as
   the `parity-report` artifact.
-- **Measured (committed references, 2026-11-25):** panels 24/28 present (1 stub, 23 unrated), menus
-  16/17 present (16 unrated), effects 161/161 and transitions 87/87 present (3 approximate, the rest
-  unrated); no item is rated exact yet.
+- **Measured (committed references, 2026-11-25; re-run 2027-01-02, unchanged):** panels 24/28 present
+  (1 stub, 23 unrated), menus 16/17 present (16 unrated), effects 161/161 present (2 approximate, the rest
+  unrated), transitions 87/87 present (1 approximate, the rest unrated), commands 4/10 present (4 unrated);
+  no item is rated exact yet. Still missing: menu Window ▸ Workspaces; panels Captions, Comparison View and
+  two more (see the `--area all` report); commands Begin Text Editing, Open Search, Play from Playhead to
+  Out Point, Select Find Box, Show Program Transcript, Toggle Full Screen.
 - **Commands (G7.12):** a small committed reference, `xtask/parity/reference/commands.json`: only the 10 command names that
   `docs/keyboard.md` spells out one by one (4 present). It is not a full command list; no complete list of the target's
   command names is committed, so the area grows only when more names are written into `docs/`.

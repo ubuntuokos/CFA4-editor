@@ -48,6 +48,7 @@ pub mod gpumem;
 pub mod history;
 pub mod index;
 pub mod journal;
+pub mod ledger;
 pub mod lifecycle;
 pub mod manager;
 pub mod monitor;
@@ -66,13 +67,14 @@ pub use class::{AiFloor, FloorReason, RamProfile, ai_floor, cpu_llm_floor, ram_p
 pub use history::{HistoryCursor, HistoryEntry, HistoryPage, MAX_HISTORY, TaskHistory};
 pub use index::{IndexJob, IndexStage};
 pub use journal::{Note, TaskJournal};
+pub use ledger::{GpuLedger, Ledger, LedgerGrant, PeerAccess, RamLedger, gpu_inventory_complete, ledger};
 pub use lifecycle::{
     AiApproval, AiJobObservation, AiJobsName, AiRunStage, JobDisplayState, LicenseSubject, NEEDS_ACCEPTANCE, ResourceSituation, ai_jobs_name, display_ai_job,
     display_non_ai, is_sdk_capability_id, is_transitional_capability_alias, outer_layer_may_retry,
 };
 pub use manager::{Class, Denied, GpuRequest, Grant, Manager, Request, ReservationId, Resource, WaitReason};
 pub use monitor::{Event, Level, Monitor, MonitorConfig, NominalChange, Signal};
-pub use plan::{Assessment, Confidence, Decision, Estimate, ExecutionPath, Fit, Job, Metric, Plan, Provider, Tolerance, plan};
+pub use plan::{Assessment, Confidence, Decision, Estimate, ExecutionPath, Fit, Job, Metric, Outlook, OutlookSettings, Plan, Provider, Tolerance, plan};
 pub use queue::{Actor, MissedStart, NewTask, Priority, Queue, QueueConfig, QueueError, QueueEvent, StartMode, State, Task, Transition, UtcMs};
 pub use render::{RenderEvent, RenderEventKind, RenderFallback, RenderProgress, RenderState};
 pub use render_workers::{Assignment, Choice, Limit, PRESSURE_HIGH_BP, WorkerNeed, choose_workers};

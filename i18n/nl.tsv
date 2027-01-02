@@ -2669,6 +2669,9 @@
 	Left - Right	Links - rechts
 	Lens Blur	Lensvervaging
 	Lens Distortion	Lensvervorming
+	Lens Calibration	Lenskalibratie
+	Import calibration…	Kalibratie importeren…
+	Import Lens Calibration	Lenskalibratie importeren
 	Lens Type	Lenstype
 	Level 1	Niveau 1
 	Level 2	Niveau 2
@@ -5595,7 +5598,7 @@ export.summary	Low	laag
 	Product	Product
 	Protocol	Protocol
 	Reading the USB devices failed: {error}	Lezen van de USB-apparaten mislukt: {error}
-	The system has not mounted it as files; on GNOME-based desktops opening the file manager mounts it.	Het systeem heeft het niet als bestanden aangekoppeld; op GNOME-gebaseerde desktops koppelt het openen van de bestandsbeheerder het aan.
+	The system has not mounted it as files; opening the file manager mounts it.	Het systeem heeft het niet als bestanden aangekoppeld; het openen van de bestandsbeheerder koppelt het aan.
 	USB camera / phone (PTP/MTP)	USB-camera / telefoon (PTP/MTP)
 	USB device {id}	USB-apparaat {id}
 	USB ids	USB-id's
@@ -5904,7 +5907,6 @@ export.summary	Low	laag
 	Calibration: press the left button, then the right button, on the selected mouse, then Stop.	Kalibratie: druk op de gekozen muis op de linkerknop, dan op de rechterknop, daarna op Stoppen.
 	Evdev devices	Evdev-apparaten
 	Evdev reads only the devices switched on here, and only while a CFA4 window is active.	Evdev leest alleen de hier ingeschakelde apparaten, en alleen zolang een CFA4-venster actief is.
-	Flatpak has no access to input devices: flatpak override --user --device=input io.github.ubuntuokos.cfa4 (Flatpak 1.15.6 or newer).	Flatpak heeft geen toegang tot invoerapparaten: flatpak override --user --device=input io.github.ubuntuokos.cfa4 (Flatpak 1.15.6 of nieuwer).
 	Left/right swap	Links/rechts wisselen
 	Middle-button emulation is on for this mouse.	Middelste-knopemulatie staat aan voor deze muis.
 	No permission to read this device: install CFA4's udev rule (uaccess) and plug it in again.	Geen toestemming om dit apparaat te lezen: installeer de udev-regel van CFA4 (uaccess) en sluit het opnieuw aan.
@@ -7156,7 +7158,6 @@ export.summary	Low	laag
 	These commands run as administrator, only after you approve this plan and enter your password:	Deze opdrachten worden als beheerder uitgevoerd, pas nadat u dit plan goedkeurt en uw wachtwoord invoert:
 	PostgreSQL older than 18 is installed. CFA4 does not change or upgrade it, so the task queue and the AI features stay off. Editing is not affected.	Er is een PostgreSQL ouder dan 18 geïnstalleerd. CFA4 wijzigt of upgradet die niet, dus de taakwachtrij en de AI-functies blijven uit. Bewerken wordt niet beïnvloed.
 	This caption track was changed by someone else after you loaded it. Your change was not applied.	Dit ondertitelspoor is door iemand anders gewijzigd nadat u het had geladen. Uw wijziging is niet toegepast.
-	Camera control is not available in this package.	Camerabediening is niet beschikbaar in dit pakket.
 # CFA4-CREATIVE-AI-WORKFLOW-001: studios
 	The studio {name} could not be loaded: {error}	De studio {name} kon niet worden geladen: {error}
 	Audio Input	Audio-ingang
@@ -7784,3 +7785,69 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} verwijderd u
 	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	De CFA4-database is niet beschikbaar, dus er kan niets worden toegestaan en er wordt niets verzonden.
 	The server asks for a key. Store it in the secret store.	De server vraagt om een sleutel. Bewaar die in de geheimenopslag.
 	Use http:// for a server on this computer, or https:// for a provider on the internet.	Gebruik http:// voor een server op deze computer, of https:// voor een aanbieder op internet.
+	Normal duration	Normale duur
+	Slower than usual	Trager dan gewoonlijk
+	Very long (still possible)	Zeer lang (toch mogelijk)
+	Cannot run now	Kan nu niet worden uitgevoerd
+	Call a task slower above	Noem een taak trager boven
+	Call a task very long above	Noem een taak zeer lang boven
+	Placement of the graphics cards	Plaatsing van de grafische kaarten
+	NUMA node: {value}	NUMA-node: {value}
+	PCIe link: {now} (at most {max})	PCIe-verbinding: {now} (maximaal {max})
+	NVLink: active	NVLink: actief
+	NVLink: not active	NVLink: niet actief
+	NVLink: unknown	NVLink: onbekend
+	An idle card may run its link below the maximum.	Een inactieve kaart kan haar verbinding onder het maximum laten werken.
+	Sound Design	Geluidsontwerp
+	Footstep	Voetstap
+	Impact	Klap
+	Cloth rustle	Stofgeritsel
+	Wind	Windgeluid
+	Rain	Regen
+	Water	Watergeluid
+	Engine	Motor
+	Mechanical hum	Machinegezoem
+	Pitch (Hz)	Toonhoogte (Hz)
+	Water flow	Waterstroom
+	Start RPM	Begintoerental
+	End RPM	Eindtoerental
+	Cylinders	Cilinders
+	Engine load	Motorbelasting
+	Mains frequency (Hz)	Netfrequentie (Hz)
+	Fan speed (Hz)	Ventilatorsnelheid (Hz)
+	Seed	Willekeurzaad
+	To the end	Tot het einde
+	The sound is louder than full scale: lower the gain.	Het geluid is luider dan de volle schaal: verlaag de versterking.
+	Sync offset (ms)	Synchronisatieverschuiving (ms)
+	This scene has no audio input or output source.	Deze scène heeft geen bron voor audio-invoer of -uitvoer.
+	Place	Plaatsen
+	Save as prefab	Opslaan als prefab
+	Save 3D Prefab	3D-prefab opslaan
+	Place 3D Prefab	3D-prefab plaatsen
+	Remove 3D Prefab	3D-prefab verwijderen
+	List Drawings	Tekeningen weergeven
+	Go to Next Drawing	Naar volgende tekening
+	Go to Previous Drawing	Naar vorige tekening
+	New Drawing	Nieuwe tekening
+	Hold Drawing	Tekening vasthouden
+	Duplicate Drawing	Tekening dupliceren
+	Delete Drawing	Tekening verwijderen
+	Onion Skin	Uienschil
+	Frame-by-frame drawing	Beeld voor beeld tekenen
+	Keys while painting: , previous drawing, . next drawing, N new drawing, O onion skin.	Toetsen tijdens schilderen: , vorige tekening, . volgende tekening, N nieuwe tekening, O uienschil.
+	Frames per drawing	Beelden per tekening
+	Drawings before	Tekeningen ervoor
+	Drawings after	Tekeningen erna
+	Onion skin opacity	Dekking van uienschil
+	Fade per drawing	Vervaging per tekening
+	Colour before	Kleur ervoor
+	Colour after	Kleur erna
+	Under the current drawing	Onder de huidige tekening
+	Onion skin colour	Kleur van uienschil
+	Drawings	Tekeningen
+	Ink Tool	Inktgereedschap
+	Select a graphic clip to draw on.	Selecteer een grafische clip om op te tekenen.
+	DVD parental level	Kinderslot-niveau van de dvd
+	A player set to a lower level does not play the DVD titles	Een speler die op een lager niveau staat, speelt de dvd-titels niet af
+	Parental country	Land van het kinderslot
+	Two-letter country code of the parental table (for example US); empty: none	Tweeletterige landcode van de tabel (bijvoorbeeld US); leeg: geen

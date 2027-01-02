@@ -3234,6 +3234,16 @@ def test_real_engine_mpeg2_export_picks_the_container(app, tmp_path: Path):
         dlg.dvd_region_boxes[0].setChecked(True)
         dlg.dvd_region_boxes[2].setChecked(True)
         assert "dvdRegionMask" not in dlg.params()
+        # DVD parental level (D3b): none sends nothing; a level goes out with its upper-cased country
+        assert dlg.dvd_parental_level.isEnabled() and not dlg.dvd_parental_country.isEnabled()
+        assert "dvdParentalLevel" not in dlg.params()
+        dlg.dvd_parental_level.setCurrentIndex(dlg.dvd_parental_level.findData(6))
+        assert dlg.dvd_parental_country.isEnabled() and dlg.params()["dvdParentalLevel"] == 6
+        assert "dvdParentalCountry" not in dlg.params()
+        dlg.dvd_parental_country.setText("us")
+        assert dlg.params()["dvdParentalCountry"] == "US"
+        dlg.dvd_parental_level.setCurrentIndex(0)
+        assert "dvdParentalLevel" not in dlg.params() and "dvdParentalCountry" not in dlg.params()
         # so is a Blu-ray Disc folder (BDMV)
         dlg.container.setCurrentIndex(dlg.container.findData("bdmv"))
         assert dlg._package() and dlg._extension() == "" and dlg.audio.isEnabled()
@@ -5837,7 +5847,7 @@ def test_desktop_entry_is_opt_in_and_never_overrides_a_package(tmp_path: Path, m
     system = tmp_path / "system"
     monkeypatch.setenv("XDG_DATA_HOME", str(home))
     monkeypatch.setenv("XDG_DATA_DIRS", str(system))
-    for var in ("APPIMAGE", "FLATPAK_ID", *de.ENV_FLAGS):
+    for var in de.ENV_FLAGS:
         monkeypatch.delenv(var, raising=False)
     entry = home / "applications" / "io.github.ubuntuokos.cfa4.desktop"
     assert not de.requested_by_env()
@@ -5856,11 +5866,7 @@ def test_desktop_entry_is_opt_in_and_never_overrides_a_package(tmp_path: Path, m
     (system / "applications").mkdir(parents=True)
     (system / "applications" / "io.github.ubuntuokos.cfa4.desktop").write_text("[Desktop Entry]\n", encoding="utf-8")
     assert de.install(io.StringIO()) and not entry.exists()
-    # AppImage / Flatpak runs never write
     (system / "applications" / "io.github.ubuntuokos.cfa4.desktop").unlink()
-    monkeypatch.setenv("FLATPAK_ID", "io.github.ubuntuokos.cfa4")
-    assert not de.install(io.StringIO()) and not entry.exists()
-    monkeypatch.delenv("FLATPAK_ID")
     # paths a desktop entry cannot carry are refused, not written broken
     with pytest.raises(ValueError):
         de.exec_line(["/tmp/a%b/cfa4-qt"])
@@ -5905,7 +5911,7 @@ def test_window_menu_lists_every_egui_panel_with_its_shortcut(app, fake_engine: 
             "window.surfaceAssignments",
             "window.mouseGestures",
         ]
-        have = {"Project", "Effects", "History", "Source", "Effect Controls", "Program", "Timeline", "Properties", "Events", "Tools", "Audio Meters", "Info", "Markers", "Metadata", "Project Notes", "Timecode", "Progress", "Audio Track Mixer", "Audio Clip Mixer", "Reference Monitor", "Lumetri Scopes", "Lumetri Color", "Media Browser", "Text", "Essential Sound", "Essential Graphics", "Text to Speech", "Libraries", "Task Manager", "Workflows", "Plan Review", "Creative Projects", "Intelligent Canvas", "Creative Skill Library", "Recipes", "Sound Effects", "Spectrogram", "Production Board", "Object View", "Review Notes", "Music Score", "Humanizer", "Spatial Analysis", "3D Reconstruction"}
+        have = {"Project", "Effects", "History", "Source", "Effect Controls", "Program", "Timeline", "Properties", "Events", "Tools", "Audio Meters", "Info", "Markers", "Metadata", "Project Notes", "Timecode", "Progress", "Audio Track Mixer", "Audio Clip Mixer", "Reference Monitor", "Lumetri Scopes", "Lumetri Color", "Media Browser", "Text", "Essential Sound", "Essential Graphics", "Text to Speech", "Libraries", "Task Manager", "Workflows", "Plan Review", "Creative Projects", "Intelligent Canvas", "Creative Skill Library", "Recipes", "Sound Effects", "Sound Design", "Spectrogram", "Production Board", "Object View", "Review Notes", "Music Score", "Humanizer", "Spatial Analysis", "3D Reconstruction"}
         for a, p in zip(panels, PANELS, strict=True):
             assert a.isEnabled() == (p.title in have), p.title
             if p.shortcut and a.isEnabled():

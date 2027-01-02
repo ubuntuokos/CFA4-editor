@@ -2975,6 +2975,9 @@
 	Length	Dolžina
 	Lens Blur	Zameglitev objektiva
 	Lens Distortion	Popačenje objektiva
+	Lens Calibration	Kalibracija objektiva
+	Import calibration…	Uvozi kalibracijo…
+	Import Lens Calibration	Uvoz kalibracije objektiva
 	Lens Flare	Blesk objektiva
 	Lens Type	Vrsta objektiva
 	Level 1	Raven 1
@@ -5598,7 +5601,7 @@ export.summary	Low	nizka
 	Product	Izdelek
 	Protocol	Protokol
 	Reading the USB devices failed: {error}	Branje naprav USB ni uspelo: {error}
-	The system has not mounted it as files; on GNOME-based desktops opening the file manager mounts it.	Sistem je ni priklopil kot datoteke; na namizjih, ki temeljijo na GNOME, jo priklopi odprtje upravljalnika datotek.
+	The system has not mounted it as files; opening the file manager mounts it.	Sistem je ni priklopil kot datoteke; jo priklopi odprtje upravljalnika datotek.
 	USB camera / phone (PTP/MTP)	Kamera / telefon USB (PTP/MTP)
 	USB device {id}	Naprava USB {id}
 	USB ids	ID-ji USB
@@ -5907,7 +5910,6 @@ export.summary	Low	nizka
 	Calibration: press the left button, then the right button, on the selected mouse, then Stop.	Umerjanje: na izbrani miški pritisnite levi, nato desni gumb, nato Ustavi.
 	Evdev devices	Naprave evdev
 	Evdev reads only the devices switched on here, and only while a CFA4 window is active.	Evdev bere samo tukaj vklopljene naprave in samo, ko je okno CFA4 aktivno.
-	Flatpak has no access to input devices: flatpak override --user --device=input io.github.ubuntuokos.cfa4 (Flatpak 1.15.6 or newer).	Flatpak nima dostopa do vhodnih naprav: flatpak override --user --device=input io.github.ubuntuokos.cfa4 (Flatpak 1.15.6 ali novejši).
 	Left/right swap	Zamenjava levo/desno
 	Middle-button emulation is on for this mouse.	Posnemanje srednjega gumba je za to miško vklopljeno.
 	No permission to read this device: install CFA4's udev rule (uaccess) and plug it in again.	Ni dovoljenja za branje naprave: namestite pravilo udev za CFA4 (uaccess) in napravo znova priključite.
@@ -7159,7 +7161,6 @@ export.summary	Low	nizka
 	These commands run as administrator, only after you approve this plan and enter your password:	Ti ukazi se izvedejo kot skrbnik, šele ko potrdite ta načrt in vnesete geslo:
 	PostgreSQL older than 18 is installed. CFA4 does not change or upgrade it, so the task queue and the AI features stay off. Editing is not affected.	Nameščen je PostgreSQL, starejši od različice 18. CFA4 ga ne spreminja in ne posodablja, zato čakalna vrsta opravil in funkcije UI ostanejo izklopljene. Montaža ni prizadeta.
 	This caption track was changed by someone else after you loaded it. Your change was not applied.	Ta podnapisna sled je bila spremenjena, ko ste jo naložili, in sicer jo je spremenil nekdo drug. Vaša sprememba ni bila uporabljena.
-	Camera control is not available in this package.	Upravljanje kamere v tem paketu ni na voljo.
 # CFA4-CREATIVE-AI-WORKFLOW-001: studios
 	The studio {name} could not be loaded: {error}	Studia {name} ni bilo mogoče naložiti: {error}
 	Audio Input	Zvočni vhod
@@ -7787,3 +7788,69 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} odstranjen i
 	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	Podatkovna zbirka CFA4 ni na voljo, zato ni mogoče ničesar dovoliti in nič se ne pošlje.
 	The server asks for a key. Store it in the secret store.	Strežnik zahteva ključ. Shranite ga v hrambo skrivnosti.
 	Use http:// for a server on this computer, or https:// for a provider on the internet.	Za strežnik na tem računalniku uporabite http://, za ponudnika na internetu pa https://.
+	Normal duration	Običajno trajanje
+	Slower than usual	Počasneje kot običajno
+	Very long (still possible)	Zelo dolgo (še vedno mogoče)
+	Cannot run now	Trenutno ni mogoče zagnati
+	Call a task slower above	Opravilo je počasnejše nad
+	Call a task very long above	Opravilo je zelo dolgo nad
+	Placement of the graphics cards	Razporeditev grafičnih kartic
+	NUMA node: {value}	Vozlišče NUMA: {value}
+	PCIe link: {now} (at most {max})	Povezava PCIe: {now} (največ {max})
+	NVLink: active	NVLink: dejaven
+	NVLink: not active	NVLink: nedejaven
+	NVLink: unknown	NVLink: neznano
+	An idle card may run its link below the maximum.	Nedejavna kartica lahko povezavo uporablja pod največjo hitrostjo.
+	Sound Design	Oblikovanje zvoka
+	Footstep	Korak
+	Impact	Udarec
+	Cloth rustle	Šelestenje blaga
+	Wind	Veter
+	Rain	Dež
+	Water	Voda
+	Engine	Motor
+	Mechanical hum	Brnenje stroja
+	Pitch (Hz)	Višina tona (Hz)
+	Water flow	Tok vode
+	Start RPM	Začetni vrtljaji
+	End RPM	Končni vrtljaji
+	Cylinders	Valji
+	Engine load	Obremenitev motorja
+	Mains frequency (Hz)	Omrežna frekvenca (Hz)
+	Fan speed (Hz)	Hitrost ventilatorja (Hz)
+	Seed	Seme naključnosti
+	To the end	Do konca
+	The sound is louder than full scale: lower the gain.	Zvok presega polno lestvico: zmanjšajte ojačanje.
+	Sync offset (ms)	Zamik sinhronizacije (ms)
+	This scene has no audio input or output source.	Ta prizor nima vira zvočnega vhoda ali izhoda.
+	Place	Postavi
+	Save as prefab	Shrani kot predlogo
+	Save 3D Prefab	Shrani 3D-predlogo
+	Place 3D Prefab	Postavi 3D-predlogo
+	Remove 3D Prefab	Odstrani 3D-predlogo
+	List Drawings	Seznam risb
+	Go to Next Drawing	Pojdi na naslednjo risbo
+	Go to Previous Drawing	Pojdi na prejšnjo risbo
+	New Drawing	Nova risba
+	Hold Drawing	Zadrži risbo
+	Duplicate Drawing	Podvoji risbo
+	Delete Drawing	Izbriši risbo
+	Onion Skin	Čebulna lupina
+	Frame-by-frame drawing	Risanje sličico za sličico
+	Keys while painting: , previous drawing, . next drawing, N new drawing, O onion skin.	Tipke med slikanjem: , prejšnja risba, . naslednja risba, N nova risba, O čebulna lupina.
+	Frames per drawing	Sličic na risbo
+	Drawings before	Risb prej
+	Drawings after	Risb pozneje
+	Onion skin opacity	Prekrivnost čebulne lupine
+	Fade per drawing	Bledenje na risbo
+	Colour before	Barva prej
+	Colour after	Barva pozneje
+	Under the current drawing	Pod trenutno risbo
+	Onion skin colour	Barva čebulne lupine
+	Drawings	Risbe
+	Ink Tool	Orodje za črnilo
+	Select a graphic clip to draw on.	Izberite grafični posnetek, na katerega želite risati.
+	DVD parental level	Starševski nivo DVD
+	A player set to a lower level does not play the DVD titles	Predvajalnik, nastavljen na nižji nivo, naslovov DVD ne predvaja
+	Parental country	Država starševskega nadzora
+	Two-letter country code of the parental table (for example US); empty: none	Dvočrkovna koda države za tabelo (npr. US); prazno: brez

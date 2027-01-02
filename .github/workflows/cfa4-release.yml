@@ -1,0 +1,132 @@
+name: CFA4 release (draft in CinemaFundArchitecture4)
+
+# Plan CFA4-TERJESZTES-001 11, D8-D10: the editor builds, the release repository receives.
+# The build is cfa4-packages-hosted.yml (no build logic here, no secret there). Only the
+# publish job sees CFA4_RELEASE_TOKEN (environment `release`, fine-grained, Contents of
+# CinemaFundArchitecture4 only); without it every publishing step is skipped (a dry run).
+# It creates a draft only; publishing it is the owner's manual step.
+#
+# RELEASE HOLD (F9): the first real release needs the owner's separate approval (K4).
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version without "v", e.g. 0.3.0 or 0.3.0-rc.1'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cfa4-release
+  cancel-in-progress: false
+
+jobs:
+  check:
+    name: main and a valid version
+    if: ${{ github.repository == 'ubuntuokos/CFA4-editor' }}
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    steps:
+      - name: Refuse other branches and malformed versions
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          if [[ "$GITHUB_REF" != "refs/heads/main" ]]; then
+            echo "::error::releases are built from main only, not $GITHUB_REF"; exit 1
+          fi
+          if [[ ! "$VERSION" =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-[0-9A-Za-z][0-9A-Za-z.-]*)?$ ]]; then
+            echo "::error::not a version like 1.2.3 or 1.2.3-rc.1"; exit 1
+          fi
+
+  build:
+    needs: check
+    # "./" is what actionlint 1.7.12 knows
+    uses: ./.github/workflows/cfa4-packages-hosted.yml # zizmor: ignore[self-repository]
+    with:
+      version: ${{ inputs.version }}
+      upload-packages: true
+
+  publish:
+    name: Draft release
+    needs: build
+    runs-on: ubuntu-26.04
+    timeout-minutes: 60
+    environment: release
+    permissions:
+      contents: write # the v<version> tag on the built commit of this repository
+    env:
+      VERSION: ${{ inputs.version }}
+      DIST_REPO: ubuntuokos/CinemaFundArchitecture4
+    steps:
+      - name: Is the release token there?
+        id: token
+        env:
+          RELEASE_TOKEN: ${{ secrets.CFA4_RELEASE_TOKEN }}
+        run: |
+          if [[ -n "$RELEASE_TOKEN" ]]; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "present=false" >> "$GITHUB_OUTPUT"
+            echo "Dry run: no CFA4_RELEASE_TOKEN, nothing is published." >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Checkout CFA4 repository
+        if: ${{ steps.token.outputs.present == 'true' }}
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: The version must be the one of the built commit
+        if: ${{ steps.token.outputs.present == 'true' }}
+        run: |
+          committed="$(sed -n '/^\[workspace\.package\]/,/^\[workspace\.dependencies\]/s/^version = "\(.*\)"$/\1/p' Cargo.toml)"
+          if [[ "$committed" != "$VERSION" ]]; then
+            echo "::error::Cargo.toml says '$committed', not '$VERSION': bump it on main first"; exit 1
+          fi
+      - name: Download the packages
+        if: ${{ steps.token.outputs.present == 'true' }}
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: cfa4-release-packages
+          path: dist/release
+      - name: Check SHA256SUMS.txt
+        if: ${{ steps.token.outputs.present == 'true' }}
+        run: |
+          cd dist/release
+          grep -qxF "# Forrás: ${GITHUB_REPOSITORY}@${GITHUB_SHA}" SHA256SUMS.txt
+          sha256sum -c SHA256SUMS.txt
+      - name: Draft release and source tag
+        if: ${{ steps.token.outputs.present == 'true' }}
+        env:
+          GH_TOKEN: ${{ secrets.CFA4_RELEASE_TOKEN }}
+          EDITOR_TOKEN: ${{ github.token }}
+        run: |
+          tag="v$VERSION"
+          # every refusal comes before the first write
+          drafts="$(gh api --paginate "repos/$DIST_REPO/releases?per_page=100" \
+            --jq ".[] | select(.tag_name == \"$tag\") | .draft")"
+          if [[ "$drafts" == *false* ]]; then
+            echo "::error::$tag is already published: bump the version"; exit 1
+          fi
+          tagged="$(GH_TOKEN="$EDITOR_TOKEN" gh api "repos/$GITHUB_REPOSITORY/git/matching-refs/tags/$tag" \
+            --jq ".[] | select(.ref == \"refs/tags/$tag\") | .object.sha")"
+          if [[ -n "$tagged" && "$tagged" != "$GITHUB_SHA" ]]; then
+            echo "::error::tag $tag of $GITHUB_REPOSITORY points at $tagged, not at $GITHUB_SHA"; exit 1
+          fi
+
+          printf 'Forrás: %s@%s\n' "$GITHUB_REPOSITORY" "$GITHUB_SHA" > notes.md
+          prerelease=()
+          if [[ "$VERSION" == *-* ]]; then prerelease=(--prerelease); fi
+          if [[ -z "$drafts" ]]; then
+            gh release create "$tag" --repo "$DIST_REPO" --draft --target main \
+              --title "CFA4 $tag" --notes-file notes.md "${prerelease[@]}" dist/release/*
+          else
+            gh release upload "$tag" --repo "$DIST_REPO" --clobber dist/release/*
+            gh release edit "$tag" --repo "$DIST_REPO" --draft --notes-file notes.md
+          fi
+          if [[ -z "$tagged" ]]; then
+            GH_TOKEN="$EDITOR_TOKEN" gh api "repos/$GITHUB_REPOSITORY/git/refs" \
+              -f ref="refs/tags/$tag" -f sha="$GITHUB_SHA" --silent
+          fi
+          echo "Draft $tag in $DIST_REPO (publish it by hand)." >> "$GITHUB_STEP_SUMMARY"

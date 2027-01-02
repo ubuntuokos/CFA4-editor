@@ -2946,6 +2946,9 @@
 	Length	Pikkus
 	Lens Blur	Objektiivi hägu
 	Lens Distortion	Objektiivi moonutus
+	Lens Calibration	Objektiivi kalibreerimine
+	Import calibration…	Impordi kalibreering…
+	Import Lens Calibration	Impordi objektiivi kalibreering
 	Lens Flare	Objektiivi läige
 	Lens Type	Objektiivi tüüp
 	Level 1	Tase 1
@@ -5597,7 +5600,7 @@ export.summary	Low	madal
 	Product	Toode
 	Protocol	Protokoll
 	Reading the USB devices failed: {error}	USB-seadmete lugemine nurjus: {error}
-	The system has not mounted it as files; on GNOME-based desktops opening the file manager mounts it.	Süsteem pole seda failidena haakinud; GNOME-põhistel töölaudadel haagib selle failihalduri avamine.
+	The system has not mounted it as files; opening the file manager mounts it.	Süsteem pole seda failidena haakinud; selle haagib failihalduri avamine.
 	USB camera / phone (PTP/MTP)	USB-kaamera / telefon (PTP/MTP)
 	USB device {id}	USB-seade {id}
 	USB ids	USB-tunnused
@@ -5906,7 +5909,6 @@ export.summary	Low	madal
 	Calibration: press the left button, then the right button, on the selected mouse, then Stop.	Kalibreerimine: vajuta valitud hiirel vasakut, siis paremat nuppu ja seejärel Peata.
 	Evdev devices	Evdev-seadmed
 	Evdev reads only the devices switched on here, and only while a CFA4 window is active.	Evdev loeb ainult siin sisse lülitatud seadmeid ja ainult siis, kui CFA4 aken on aktiivne.
-	Flatpak has no access to input devices: flatpak override --user --device=input io.github.ubuntuokos.cfa4 (Flatpak 1.15.6 or newer).	Flatpakil pole ligipääsu sisendseadmetele: flatpak override --user --device=input io.github.ubuntuokos.cfa4 (Flatpak 1.15.6 või uuem).
 	Left/right swap	Vasaku/parema vahetus
 	Middle-button emulation is on for this mouse.	Selle hiire keskmise nupu emuleerimine on sees.
 	No permission to read this device: install CFA4's udev rule (uaccess) and plug it in again.	Pole õigust seadet lugeda: paigalda CFA4 udev-reegel (uaccess) ja ühenda seade uuesti.
@@ -7158,7 +7160,6 @@ export.summary	Low	madal
 	These commands run as administrator, only after you approve this plan and enter your password:	Need käsud käivitatakse administraatorina, alles pärast seda, kui oled selle plaani heaks kiitnud ja sisestanud parooli:
 	PostgreSQL older than 18 is installed. CFA4 does not change or upgrade it, so the task queue and the AI features stay off. Editing is not affected.	Paigaldatud on versioonist 18 vanem PostgreSQL. CFA4 ei muuda ega uuenda seda, mistõttu ülesannete järjekord ja tehisintellekti funktsioonid jäävad välja lülitatuks. Monteerimist see ei mõjuta.
 	This caption track was changed by someone else after you loaded it. Your change was not applied.	Seda subtiitrite rada muutis keegi teine pärast selle laadimist. Teie muudatust ei rakendatud.
-	Camera control is not available in this package.	Kaamera juhtimine pole selles paketis saadaval.
 # CFA4-CREATIVE-AI-WORKFLOW-001: studios
 	The studio {name} could not be loaded: {error}	Stuudiot {name} ei õnnestunud laadida: {error}
 	Audio Input	Heli sisend
@@ -7786,3 +7787,69 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} eemaldati as
 	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	CFA4 andmebaas pole saadaval, seega ei saa midagi lubada ja midagi ei saadeta.
 	The server asks for a key. Store it in the secret store.	Server küsib võtit. Salvesta see saladuste hoidlasse.
 	Use http:// for a server on this computer, or https:// for a provider on the internet.	Kasuta selle arvuti serveri jaoks http:// ja internetis oleva teenusepakkuja jaoks https://.
+	Normal duration	Tavaline kestus
+	Slower than usual	Tavapärasest aeglasem
+	Very long (still possible)	Väga pikk (siiski võimalik)
+	Cannot run now	Praegu ei saa käivitada
+	Call a task slower above	Nimeta ülesanne aeglasemaks üle
+	Call a task very long above	Nimeta ülesanne väga pikaks üle
+	Placement of the graphics cards	Graafikakaartide paigutus
+	NUMA node: {value}	NUMA sõlm: {value}
+	PCIe link: {now} (at most {max})	PCIe ühendus: {now} (kuni {max})
+	NVLink: active	NVLink: aktiivne
+	NVLink: not active	NVLink: pole aktiivne
+	NVLink: unknown	NVLink: teadmata
+	An idle card may run its link below the maximum.	Jõudeolev kaart võib hoida ühendust alla maksimumi.
+	Sound Design	Helikujundus
+	Footstep	Samm
+	Impact	Löök
+	Cloth rustle	Riide sahin
+	Wind	Tuul
+	Rain	Vihm
+	Water	Vesi
+	Engine	Mootor
+	Mechanical hum	Masina undamine
+	Pitch (Hz)	Helikõrgus (Hz)
+	Water flow	Veevool
+	Start RPM	Algpöörded
+	End RPM	Lõpppöörded
+	Cylinders	Silindrid
+	Engine load	Mootori koormus
+	Mains frequency (Hz)	Võrgusagedus (Hz)
+	Fan speed (Hz)	Ventilaatori kiirus (Hz)
+	Seed	Juhuseeme
+	To the end	Lõpuni
+	The sound is louder than full scale: lower the gain.	Heli on täisskaalast valjem: vähendage võimendust.
+	Sync offset (ms)	Sünkroonimisnihe (ms)
+	This scene has no audio input or output source.	Selles stseenis pole helisisendi ega heliväljundi allikat.
+	Place	Paiguta
+	Save as prefab	Salvesta prefabina
+	Save 3D Prefab	Salvesta 3D-prefab
+	Place 3D Prefab	Paiguta 3D-prefab
+	Remove 3D Prefab	Eemalda 3D-prefab
+	List Drawings	Joonistuste loend
+	Go to Next Drawing	Järgmise joonistuse juurde
+	Go to Previous Drawing	Eelmise joonistuse juurde
+	New Drawing	Uus joonistus
+	Hold Drawing	Hoia joonistust
+	Duplicate Drawing	Dubleeri joonistus
+	Delete Drawing	Kustuta joonistus
+	Onion Skin	Sibulakoor
+	Frame-by-frame drawing	Kaader-kaadrilt joonistamine
+	Keys while painting: , previous drawing, . next drawing, N new drawing, O onion skin.	Klahvid maalimisel: , eelmine joonistus, . järgmine joonistus, N uus joonistus, O sibulakoor.
+	Frames per drawing	Kaadreid joonistuse kohta
+	Drawings before	Joonistusi enne
+	Drawings after	Joonistusi pärast
+	Onion skin opacity	Sibulakoore läbipaistmatus
+	Fade per drawing	Hajumine joonistuse kohta
+	Colour before	Värv enne
+	Colour after	Värv pärast
+	Under the current drawing	Praeguse joonistuse all
+	Onion skin colour	Sibulakoore värv
+	Drawings	Joonistused
+	Ink Tool	Tindi tööriist
+	Select a graphic clip to draw on.	Valige graafikaklipp, millele joonistada.
+	DVD parental level	DVD lapselukk
+	A player set to a lower level does not play the DVD titles	Madalamale tasemele seatud mängija ei esita DVD pealkirju
+	Parental country	Lapseluku riik
+	Two-letter country code of the parental table (for example US); empty: none	Tabeli kaheleheline riigikood (näiteks US); tühi: puudub

@@ -3194,6 +3194,9 @@ export.summary	Low	alacsony
 	Length	Hossz
 	Lens Blur	Objektíves elmosás
 	Lens Distortion	Objektívtorzítás
+	Lens Calibration	Objektívkalibráció
+	Import calibration…	Kalibráció importálása…
+	Import Lens Calibration	Objektívkalibráció importálása
 	Lens Flare	Objektív-fényfolt
 	Lens Type	Objektív típusa
 	Level 1	1. szint
@@ -5681,7 +5684,7 @@ export.summary	Low	alacsony
 	Product	Termék
 	Protocol	Protokoll
 	Reading the USB devices failed: {error}	Az USB-eszközök beolvasása nem sikerült: {error}
-	The system has not mounted it as files; on GNOME-based desktops opening the file manager mounts it.	A rendszer nem csatolta fájlként; a GNOME-alapú asztalokon a fájlkezelő megnyitása csatolja.
+	The system has not mounted it as files; opening the file manager mounts it.	A rendszer nem csatolta fájlként; a fájlkezelő megnyitása csatolja.
 	USB camera / phone (PTP/MTP)	USB-fényképezőgép / telefon (PTP/MTP)
 	USB device {id}	USB-eszköz: {id}
 	USB ids	USB-azonosítók
@@ -6000,7 +6003,6 @@ export.summary	Low	alacsony
 	Calibration: press the left button, then the right button, on the selected mouse, then Stop.	Kalibrálás: nyomja meg a kiválasztott egéren a bal, majd a jobb gombot, aztán a Leállítást.
 	Evdev devices	Evdev-eszközök
 	Evdev reads only the devices switched on here, and only while a CFA4 window is active.	Az evdev csak az itt bekapcsolt eszközöket olvassa, és csak akkor, ha egy CFA4-ablak aktív.
-	Flatpak has no access to input devices: flatpak override --user --device=input io.github.ubuntuokos.cfa4 (Flatpak 1.15.6 or newer).	A Flatpak nem fér hozzá a beviteli eszközökhöz: flatpak override --user --device=input io.github.ubuntuokos.cfa4 (Flatpak 1.15.6 vagy újabb).
 	Left/right swap	Bal/jobb felcserélése
 	Middle-button emulation is on for this mouse.	Ezen az egéren be van kapcsolva a középsőgomb-emuláció.
 	No permission to read this device: install CFA4's udev rule (uaccess) and plug it in again.	Nincs jog az eszköz olvasásához: telepítse a CFA4 udev-szabályát (uaccess), és csatlakoztassa újra az eszközt.
@@ -7250,6 +7252,7 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Dither 8-bit output	Dithering a 8 bites kimeneten
 	Reduces banding in smooth gradients; no effect on 10-bit and HDR output	Csökkenti a sávosodást a sima átmenetekben; a 10 bites és HDR kimenetre nem hat
 	Media Index Status	A médiaindex állapota
+	Media Context Map	Média-kontextustérkép
 	Index Media	Média indexelése
 	Search Media	Média keresése
 	Monitor Assist	Monitorsegédek
@@ -7432,7 +7435,6 @@ gesture.error	{key} is required	{key} megadása kötelező
 	These commands run as administrator, only after you approve this plan and enter your password:	Ezek a parancsok rendszergazdaként futnak, csak miután jóváhagyja ezt a tervet és megadja a jelszavát:
 	PostgreSQL older than 18 is installed. CFA4 does not change or upgrade it, so the task queue and the AI features stay off. Editing is not affected.	18-nál régebbi PostgreSQL van telepítve. A CFA4 nem módosítja és nem frissíti, ezért a feladatsor és a MI-funkciók kikapcsolva maradnak. A vágást ez nem érinti.
 	This caption track was changed by someone else after you loaded it. Your change was not applied.	Ezt a feliratsávot valaki más módosította, miután betöltötte. A módosítása nem lett alkalmazva.
-	Camera control is not available in this package.	A kameravezérlés ebben a csomagban nem érhető el.
 # CFA4-CREATIVE-AI-WORKFLOW-001: studios
 	The studio {name} could not be loaded: {error}	A(z) {name} stúdió nem tölthető be: {error}
 	Audio Input	Hangbemenet
@@ -7919,7 +7921,7 @@ skills.install	Removed the skill {name} from {target}.	A(z) {name} skill eltávo
 	Validated	Ellenőrzött
 	Reviewed	Átnézve
 	Review queue	Átnézésre vár
-	Released	Kiengedve
+	Released	Feloldva
 	Skill Manager	Skillkezelő
 	Import File…	Fájl importálása…
 	Import Folder…	Mappa importálása…
@@ -7932,8 +7934,8 @@ skills.install	Removed the skill {name} from {target}.	A(z) {name} skill eltávo
 	Deactivate	Kikapcsolás
 	Quarantine…	Karanténba…
 	Activate…	Aktiválás…
-	Release…	Kiengedés…
-	Release this skill from quarantine?	Kiengeded ezt a skillt a karanténból?
+	Release…	Feloldás…
+	Release this skill from quarantine?	Feloldod ezt a skillt a karanténból?
 	Delete this skill and its reports? This cannot be undone.	Törlöd ezt a skillt és a jelentéseit? Ez nem vonható vissza.
 	Working…	Folyamatban…
 	No skills. Import a skill file or folder.	Nincs skill. Importálj egy skillfájlt vagy -mappát.
@@ -8193,7 +8195,6 @@ skills.install	Removed the skill {name} from {target}.	A(z) {name} skill eltávo
 	New event	Új esemény
 	New shooting day	Új forgatási nap
 	Participants	Résztvevők
-	Place	Helyszín
 	Remove the event	Az esemény törlése
 	Repeat	Ismétlés
 	Resource	Erőforrás
@@ -8218,3 +8219,109 @@ skills.install	Removed the skill {name} from {target}.	A(z) {name} skill eltávo
 	The repeat rule is not valid.	Az ismétlési szabály érvénytelen.
 	There is already a shooting day for that date and unit.	Erre a napra és egységre már van forgatási nap.
 	This shooting day cannot be saved as it is.	A forgatási nap így nem menthető.
+	Normal duration	Szokásos időtartam
+	Slower than usual	A szokásosnál lassabb
+	Very long (still possible)	Nagyon hosszú (így is elindítható)
+	Cannot run now	Jelenleg nem futtatható
+	Call a task slower above	Lassabbnak számít a feladat e felett
+	Call a task very long above	Nagyon hosszúnak számít a feladat e felett
+	Placement of the graphics cards	A grafikus kártyák elhelyezkedése
+	NUMA node: {value}	NUMA-csomópont: {value}
+	PCIe link: {now} (at most {max})	PCIe-kapcsolat: {now} (legfeljebb {max})
+	NVLink: active	NVLink: aktív
+	NVLink: not active	NVLink: nem aktív
+	NVLink: unknown	NVLink: ismeretlen
+	An idle card may run its link below the maximum.	Tétlen kártyán a kapcsolat a maximum alatt futhat.
+# Settings > Security: process labels and missing-protection texts of `security.status` (CFA4-SECURITY-001 1.4, B1, N4)
+	Qt GUI	Qt felület
+	Engine	Motor
+	Media host (FFmpeg, GStreamer)	Médiafolyamat (FFmpeg, GStreamer)
+	Live studio host	Élő stúdió folyamata
+	Capture and playout host	Rögzítő és lejátszó folyamat
+	Browser source	Böngészőforrás
+	Downloader	Letöltő
+	Plug-in host	Bővítményfuttató
+	Model converter	Modellátalakító
+	Account sign-in	Fiók-bejelentkezés
+	Media operations (ffmpeg-skill adapter)	Médiaműveletek (ffmpeg-skill illesztő)
+	Agent host (AI job tools)	Ügynökfuttató (az MI-feladat eszközei)
+	AI provider host	MI-szolgáltató folyamata
+	Model scanner	Modellvizsgáló
+	AI worker	MI-feldolgozó
+	AppArmor (Chromium sandbox profile)	AppArmor (Chromium homokdoboz-profil)
+	Landlock ABI 3 (file truncation rules)	Landlock ABI 3 (fájlcsonkítási szabályok)
+	Landlock ABI 4 (network port rules)	Landlock ABI 4 (hálózati portszabályok)
+	seccomp filter	seccomp-szűrő
+	Sound Design	Hangtervezés
+	Footstep	Lépés
+	Impact	Becsapódás
+	Cloth rustle	Ruhasusogás
+	Rain	Eső
+	Water	Víz
+	Mechanical hum	Gépzúgás
+	Pitch (Hz)	Hangmagasság (Hz)
+	Water flow	Vízfolyás
+	Start RPM	Kezdő fordulatszám
+	End RPM	Záró fordulatszám
+	Cylinders	Hengerek
+	Engine load	Motorterhelés
+	Mains frequency (Hz)	Hálózati frekvencia (Hz)
+	Fan speed (Hz)	Ventilátor-fordulat (Hz)
+	Seed	Véletlenmag
+	To the end	A végéig
+	The sound is louder than full scale: lower the gain.	A hang a teljes kivezérlésnél hangosabb: csökkentse az erősítést.
+	Sync offset (ms)	Szinkroneltolás (ms)
+	This scene has no audio input or output source.	Ebben a jelenetben nincs hangbemeneti vagy hangkimeneti forrás.
+	Storyboard…	Storyboard…
+	Storyboard	Storyboard
+	Lens	Objektív
+	Movement	Kameramozgás
+	Picture	Kép
+	Add shot	Snitt hozzáadása
+	Add frame	Képkocka hozzáadása
+	Extreme close-up	Szuperközeli
+	Close-up	Közelkép
+	Medium close-up	Félközeli
+	Medium shot	Szekond
+	Medium long shot	Amerikai plán
+	Long shot	Totál
+	Extreme long shot	Nagytotál
+	Static	Álló kamera
+	Dolly in	Ráközelítő fahrt
+	Dolly out	Távolodó fahrt
+	Truck	Oldalfahrt
+	Crane	Daru
+	Handheld	Kézikamera
+	Task GPU Memory	Feladatok GPU-memóriája
+	the GPU is not available	a GPU nem érhető el
+	Place	Elhelyezés
+	Save as prefab	Mentés sablonként
+	Save 3D Prefab	3D sablon mentése
+	Place 3D Prefab	3D sablon elhelyezése
+	Remove 3D Prefab	3D sablon eltávolítása
+	List Drawings	Rajzok listázása
+	Go to Next Drawing	Ugrás a következő rajzra
+	Go to Previous Drawing	Ugrás az előző rajzra
+	New Drawing	Új rajz
+	Hold Drawing	Rajz tartása
+	Duplicate Drawing	Rajz másolása
+	Delete Drawing	Rajz törlése
+	Onion Skin	Hagymahéj
+	Frame-by-frame drawing	Képkockánkénti rajzolás
+	Keys while painting: , previous drawing, . next drawing, N new drawing, O onion skin.	Billentyűk festés közben: , előző rajz, . következő rajz, N új rajz, O hagymahéj.
+	Frames per drawing	Képkocka rajzonként
+	Drawings before	Korábbi rajzok
+	Drawings after	Következő rajzok
+	Onion skin opacity	Hagymahéj átlátszatlansága
+	Fade per drawing	Halványítás rajzonként
+	Colour before	Korábbiak színe
+	Colour after	Következők színe
+	Under the current drawing	Az aktuális rajz alatt
+	Onion skin colour	Hagymahéj színe
+	Drawings	Rajzok
+	Ink Tool	Tintaeszköz
+	Select a graphic clip to draw on.	Jelöljön ki egy grafikus klipet, amelyre rajzolhat.
+	DVD parental level	DVD szülői szint
+	A player set to a lower level does not play the DVD titles	Az alacsonyabb szintre állított lejátszó nem játssza le a DVD címeit
+	Parental country	Szülői tábla országa
+	Two-letter country code of the parental table (for example US); empty: none	A szülői tábla kétbetűs országkódja (például US); üres: nincs

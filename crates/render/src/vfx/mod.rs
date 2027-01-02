@@ -23,6 +23,7 @@ pub(crate) use color::cdl;
 pub(crate) mod distort;
 pub(crate) mod glitch;
 mod immersive;
+pub mod lens_calibration;
 pub(crate) mod light_looks;
 mod lights;
 pub mod mosh;
@@ -60,6 +61,11 @@ pub trait FxEnv: Sync {
     /// Like [`Self::frame`], but the frame at media time `source` (the Paint effect's clone from a
     /// fixed frame). `None` when the environment has no clip to read.
     fn frame_at_source(&self, _source: Tick, _upto: &EffectInstance) -> Option<Image> {
+        None
+    }
+    /// The onion skin the monitor asked for, oriented for this clip (a reversed clip plays its
+    /// later drawings first).
+    fn onion_skin(&self) -> Option<crate::OnionSkin> {
         None
     }
     /// The clip's raw picture `dt` seconds from now at `scale` × its source size (analysis).
@@ -183,6 +189,9 @@ impl FxEnv for ItemEnv<'_> {
     }
     fn layer_to_output(&self) -> Affine {
         self.layer_to_output
+    }
+    fn onion_skin(&self) -> Option<crate::OnionSkin> {
+        self.opts.onion.map(|o| if self.item.reverse { o.reversed() } else { o })
     }
     fn clip_seconds(&self) -> f64 {
         self.item.duration.seconds()

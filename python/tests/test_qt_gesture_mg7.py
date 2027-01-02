@@ -195,10 +195,10 @@ def test_a_keyboard_interface_shows_the_warning_the_rule_and_the_permission_guid
 
 
 def test_the_global_access_states_have_guidance(app: Any) -> None:
-    engine = EvdevEngine("flatpakNoInput")
+    engine = EvdevEngine("noSysfs")
     dialog = _dialog(engine)
     access = find(dialog, QtWidgets.QLabel, "settings.controlSurfaces.gesture.input.access")
-    assert "--device=input" in access.text() and not access.isHidden()
+    assert "device list" in access.text() and not access.isHidden()
     dialog.close()
     assert _access_text("ok") == ""
     assert _access_text("noSysfs")

@@ -1018,6 +1018,7 @@ fn a_queued_export_waits_for_memory_and_starts_once_there_is_room() {
     let check = s.execute("tasks.check", json!({"class": "finalRender", "ramBytes": GIB})).unwrap();
     assert_eq!(check["verdict"], "wait", "{check}");
     assert!(check["reasons"][0].as_str().unwrap().contains("memory"), "{check}");
+    assert_eq!(check["outlook"], json!(null), "no time estimate: no category, never a guessed one");
     assert!(s.execute("tasks.check", json!({"class": "bogus"})).is_err());
     assert_eq!(s.tasks.held(), 0, "a check reserves nothing");
 }
@@ -1895,6 +1896,24 @@ fn the_dvd_region_mask_parameter_is_checked() {
     assert_eq!(set.dvd_region_mask, 5);
     assert!(run(json!(255)).unwrap_err().to_string().contains("dvdRegionMask"));
     assert!(run(json!("x")).unwrap_err().to_string().contains("dvdRegionMask"));
+}
+
+/// CFA4-DVD-MENU-001 D3b: `dvdParentalLevel` and `dvdParentalCountry` reach the settings; a level above 8
+/// is refused by name.
+#[test]
+fn the_dvd_parental_parameters_are_checked() {
+    let s = demo();
+    let run = |v: Value| {
+        crate::export_tools::settings_from_params(
+            &s,
+            &json!({"format": "mpeg2", "mpeg2Container": "dvd", "dvdParentalLevel": v, "dvdParentalCountry": "US"}),
+            "file.exportMedia",
+        )
+    };
+    let (_, set) = run(json!(6)).unwrap();
+    assert_eq!((set.dvd_parental_level, set.dvd_parental_country.as_str()), (6, "US"));
+    assert!(run(json!(9)).unwrap_err().to_string().contains("dvdParentalLevel"));
+    assert!(run(json!("x")).unwrap_err().to_string().contains("dvdParentalLevel"));
 }
 
 /// CFA4-BLURAY-001 B3: `bdSubtitles` and `bdSubtitleLanguage` reach the settings; a language that

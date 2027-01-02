@@ -21,15 +21,17 @@ use std::sync::Arc;
 use std::sync::atomic::AtomicBool;
 
 use cfa4_mi::stages::FsSource;
-use cfa4_mi::{AssetStatus, IndexPriority, IndexState, MediaIndex, MiError, SearchHit, TextQuery};
+use cfa4_mi::{AssetStatus, IndexPriority, IndexState, MapAssets, MediaIndex, MiError, SearchHit, TextQuery, check_map_paths};
 use cfa4_tasks::index::IndexJob;
 
 use crate::mi_indexer::Indexer;
 
 mod probe;
 mod shots;
+mod speech;
 pub use probe::MediaProbe;
 pub use shots::RenderShotDetector;
+pub use speech::{WorkerRecogniser, default_models_dir};
 
 use crate::{Store, StoreConfig, StoreError};
 
@@ -46,6 +48,7 @@ enum Request {
     Status(Option<String>, Reply<Vec<AssetStatus>>),
     Search(TextQuery, Reply<Vec<SearchHit>>),
     Register(String, bool, Reply<AssetStatus>),
+    Segments(Vec<String>, Reply<MapAssets>),
 }
 
 pub struct StoreIndex {
@@ -116,6 +119,11 @@ impl MediaIndex for StoreIndex {
         query.words()?; // the same checks as the in-memory index
         self.call(|r| Request::Search(query.clone(), r))
     }
+
+    fn segments(&self, paths: &[String]) -> Result<MapAssets, MiError> {
+        check_map_paths(paths)?;
+        self.call(|r| Request::Segments(paths.to_vec(), r))
+    }
 }
 
 fn check_path(path: &str) -> Result<(), MiError> {
@@ -175,6 +183,9 @@ fn run(config: StoreConfig, rx: Receiver<Request>, jobs: SyncSender<IndexJob>, r
             Request::Register(path, on_demand, reply) => {
                 let _ = reply.send(rt.block_on(register(&store, &jobs, &path, on_demand)));
             }
+            Request::Segments(paths, reply) => {
+                let _ = reply.send(rt.block_on(store.mi().map_assets(&paths)));
+            }
         }
     }
 }
@@ -199,7 +210,12 @@ fn run_indexer(config: StoreConfig, jobs: Receiver<IndexJob>, stop: Arc<AtomicBo
         log::warn!("media index: the indexer could not connect; index requests stay pending");
         return;
     };
-    let indexer = Indexer::new(store, Arc::new(FsSource), Arc::new(MediaProbe)).with_shot_detector(Arc::new(RenderShotDetector::new()));
+    let mut indexer = Indexer::new(store, Arc::new(FsSource), Arc::new(MediaProbe)).with_shot_detector(Arc::new(RenderShotDetector::new()));
+    // the transcript stage runs only where the user installed the speech worker and a model
+    match default_models_dir().and_then(|dir| WorkerRecogniser::from_env(&dir, cfa4_speech::models::DEFAULT_MODEL)) {
+        Some(recogniser) => indexer = indexer.with_speech_recogniser(Arc::new(recogniser)),
+        None => log::info!("media index: no speech worker or model; the index has no transcript"),
+    }
     while let Ok(job) = jobs.recv() {
         if stop.load(std::sync::atomic::Ordering::Relaxed) {
             return;

@@ -155,3 +155,7 @@ required-features = ["vvc-external"]
 [[test]]
 name = "vvc_rasl"
 required-features = ["vvc-external"]
+
+[[test]]
+name = "vvc_threads"
+required-features = ["vvc-external"]

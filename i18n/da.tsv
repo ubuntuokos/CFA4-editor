@@ -2799,6 +2799,9 @@
 	Left - Right	Venstre - højre
 	Lens Blur	Objektivsløring
 	Lens Distortion	Objektivforvrængning
+	Lens Calibration	Objektivkalibrering
+	Import calibration…	Importér kalibrering…
+	Import Lens Calibration	Importér objektivkalibrering
 	Lens Flare	Linseskær
 	Lens Type	Objektivtype
 	Level 1	Niveau 1
@@ -5597,7 +5600,7 @@ export.summary	Low	lav
 	Product	Produkt
 	Protocol	Protokol
 	Reading the USB devices failed: {error}	Læsning af USB-enhederne mislykkedes: {error}
-	The system has not mounted it as files; on GNOME-based desktops opening the file manager mounts it.	Systemet har ikke monteret den som filer; på GNOME-baserede skriveborde monteres den, når filhåndteringen åbnes.
+	The system has not mounted it as files; opening the file manager mounts it.	Systemet har ikke monteret den som filer; den monteres, når filhåndteringen åbnes.
 	USB camera / phone (PTP/MTP)	USB-kamera / telefon (PTP/MTP)
 	USB device {id}	USB-enhed {id}
 	USB ids	USB-id'er
@@ -5906,7 +5909,6 @@ export.summary	Low	lav
 	Calibration: press the left button, then the right button, on the selected mouse, then Stop.	Kalibrering: tryk på venstre knap og derefter højre knap på den valgte mus, og derefter Stop.
 	Evdev devices	Evdev-enheder
 	Evdev reads only the devices switched on here, and only while a CFA4 window is active.	Evdev læser kun de enheder, der er slået til her, og kun mens et CFA4-vindue er aktivt.
-	Flatpak has no access to input devices: flatpak override --user --device=input io.github.ubuntuokos.cfa4 (Flatpak 1.15.6 or newer).	Flatpak har ikke adgang til inputenheder: flatpak override --user --device=input io.github.ubuntuokos.cfa4 (Flatpak 1.15.6 eller nyere).
 	Left/right swap	Byt venstre/højre
 	Middle-button emulation is on for this mouse.	Emulering af midterknap er slået til for denne mus.
 	No permission to read this device: install CFA4's udev rule (uaccess) and plug it in again.	Ingen tilladelse til at læse enheden: installér CFA4's udev-regel (uaccess), og tilslut den igen.
@@ -7158,7 +7160,6 @@ export.summary	Low	lav
 	These commands run as administrator, only after you approve this plan and enter your password:	Disse kommandoer kører som administrator, først når du har godkendt denne plan og indtastet din adgangskode:
 	PostgreSQL older than 18 is installed. CFA4 does not change or upgrade it, so the task queue and the AI features stay off. Editing is not affected.	En PostgreSQL ældre end 18 er installeret. CFA4 ændrer eller opgraderer den ikke, så opgavekøen og AI-funktionerne forbliver slået fra. Redigering påvirkes ikke.
 	This caption track was changed by someone else after you loaded it. Your change was not applied.	Dette undertekstspor blev ændret af en anden, efter du indlæste det. Din ændring blev ikke anvendt.
-	Camera control is not available in this package.	Kamerastyring er ikke tilgængelig i denne pakke.
 # CFA4-CREATIVE-AI-WORKFLOW-001: studios
 	The studio {name} could not be loaded: {error}	Studiet {name} kunne ikke indlæses: {error}
 	Audio Input	Lydindgang
@@ -7786,3 +7787,69 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} fjernet fra 
 	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	CFA4-databasen er ikke tilgængelig, så intet kan tillades, og intet sendes.
 	The server asks for a key. Store it in the secret store.	Serveren beder om en nøgle. Gem den i hemmelighedslageret.
 	Use http:// for a server on this computer, or https:// for a provider on the internet.	Brug http:// til en server på denne computer og https:// til en udbyder på internettet.
+	Normal duration	Normal varighed
+	Slower than usual	Langsommere end normalt
+	Very long (still possible)	Meget lang (stadig mulig)
+	Cannot run now	Kan ikke køre nu
+	Call a task slower above	Kald en opgave langsommere over
+	Call a task very long above	Kald en opgave meget lang over
+	Placement of the graphics cards	Grafikkortenes placering
+	NUMA node: {value}	NUMA-node: {value}
+	PCIe link: {now} (at most {max})	PCIe-forbindelse: {now} (højst {max})
+	NVLink: active	NVLink: aktiv
+	NVLink: not active	NVLink: ikke aktiv
+	NVLink: unknown	NVLink: ukendt
+	An idle card may run its link below the maximum.	Et inaktivt kort kan køre sin forbindelse under maksimum.
+	Sound Design	Lyddesign
+	Footstep	Fodtrin
+	Impact	Anslag
+	Cloth rustle	Stofraslen
+	Wind	Vind
+	Rain	Regn
+	Water	Vand
+	Engine	Motor
+	Mechanical hum	Maskinbrummen
+	Pitch (Hz)	Tonehøjde (Hz)
+	Water flow	Vandstrøm
+	Start RPM	Startomdrejninger
+	End RPM	Slutomdrejninger
+	Cylinders	Cylindre
+	Engine load	Motorbelastning
+	Mains frequency (Hz)	Netfrekvens (Hz)
+	Fan speed (Hz)	Blæserhastighed (Hz)
+	Seed	Tilfældighedsfrø
+	To the end	Til slutningen
+	The sound is louder than full scale: lower the gain.	Lyden er kraftigere end fuld skala: sænk forstærkningen.
+	Sync offset (ms)	Synkroniseringsforskydning (ms)
+	This scene has no audio input or output source.	Denne scene har ingen lydindgangs- eller lydudgangskilde.
+	Place	Placer
+	Save as prefab	Gem som prefab
+	Save 3D Prefab	Gem 3D-prefab
+	Place 3D Prefab	Placer 3D-prefab
+	Remove 3D Prefab	Fjern 3D-prefab
+	List Drawings	Vis tegninger
+	Go to Next Drawing	Gå til næste tegning
+	Go to Previous Drawing	Gå til forrige tegning
+	New Drawing	Ny tegning
+	Hold Drawing	Hold tegning
+	Duplicate Drawing	Dupliker tegning
+	Delete Drawing	Slet tegning
+	Onion Skin	Løgskind
+	Frame-by-frame drawing	Tegning billede for billede
+	Keys while painting: , previous drawing, . next drawing, N new drawing, O onion skin.	Taster under maling: , forrige tegning, . næste tegning, N ny tegning, O løgskind.
+	Frames per drawing	Billeder pr. tegning
+	Drawings before	Tegninger før
+	Drawings after	Tegninger efter
+	Onion skin opacity	Løgskindets dækkraft
+	Fade per drawing	Udtoning pr. tegning
+	Colour before	Farve før
+	Colour after	Farve efter
+	Under the current drawing	Under den aktuelle tegning
+	Onion skin colour	Løgskindets farve
+	Drawings	Tegninger
+	Ink Tool	Blækværktøj
+	Select a graphic clip to draw on.	Vælg et grafisk klip at tegne på.
+	DVD parental level	DVD-forældrekontrol
+	A player set to a lower level does not play the DVD titles	En afspiller indstillet til et lavere niveau afspiller ikke dvd-titlerne
+	Parental country	Land for forældrekontrol
+	Two-letter country code of the parental table (for example US); empty: none	Landekode på to bogstaver til tabellen (f.eks. US); tom: ingen
