@@ -5975,6 +5975,9 @@ export.summary	Low	დაბალი
 	Narration	ნარაცია
 	Fit to Clip	კლიპზე მორგება
 	Listen	მოსმენა
+	Find similar	მსგავსის პოვნა
+	Analysing sounds: {n} left…	ხმების ანალიზი: დარჩა {n}…
+	Sounds similar to {name}	{name}-ის მსგავსი ხმები
 	Suggested text ({length}), fits. Check it, then Apply.	შემოთავაზებული ტექსტი ({length}) ეტევა. გადახედეთ და შემდეგ — გამოყენება.
 	Even the shortest suggestion ({length}) is too long.	ყველაზე მოკლე შეთავაზებაც კი ({length}) ზედმეტად გრძელია.
 	Narration fitted to the clip.	ნარაცია კლიპზე მორგებულია.

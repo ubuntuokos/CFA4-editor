@@ -5974,6 +5974,9 @@ export.summary	Low	låg
 	Narration	Berättarröst
 	Fit to Clip	Anpassa till klipp
 	Listen	Lyssna
+	Find similar	Hitta liknande
+	Analysing sounds: {n} left…	Analyserar ljud: {n} kvar…
+	Sounds similar to {name}	Ljud som liknar {name}
 	Suggested text ({length}), fits. Check it, then Apply.	Föreslagen text ({length}) får plats. Granska den och välj sedan Använd.
 	Even the shortest suggestion ({length}) is too long.	Även det kortaste förslaget ({length}) är för långt.
 	Narration fitted to the clip.	Berättarrösten anpassad till klippet.

@@ -5972,6 +5972,9 @@ export.summary	Low	niska
 	Narration	Narracja
 	Fit to Clip	Dopasuj do klipu
 	Listen	Odsłuchaj
+	Find similar	Znajdź podobne
+	Analysing sounds: {n} left…	Analizowanie dźwięków: pozostało {n}…
+	Sounds similar to {name}	Dźwięki podobne do {name}
 	Suggested text ({length}), fits. Check it, then Apply.	Proponowany tekst ({length}) się mieści. Sprawdź go, a potem Zastosuj.
 	Even the shortest suggestion ({length}) is too long.	Nawet najkrótsza propozycja ({length}) jest za długa.
 	Narration fitted to the clip.	Narracja dopasowana do klipu.

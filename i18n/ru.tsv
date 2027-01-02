@@ -5954,6 +5954,9 @@
 	Narration	Закадровый текст
 	Fit to Clip	Подогнать под клип
 	Listen	Прослушать
+	Find similar	Найти похожие
+	Analysing sounds: {n} left…	Анализ звуков: осталось {n}…
+	Sounds similar to {name}	Звуки, похожие на {name}
 	Suggested text ({length}), fits. Check it, then Apply.	Предложенный текст ({length}) помещается. Проверьте его, затем Применить.
 	Even the shortest suggestion ({length}) is too long.	Даже самый короткий вариант ({length}) слишком длинный.
 	Narration fitted to the clip.	Закадровый текст подогнан под клип.

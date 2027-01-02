@@ -46,6 +46,9 @@ class FakeEngine:
             q = str(params.get("query", "")).lower()
             rows = [s for s in SOUNDS if q in str(s["name"]).lower() or q in str(s["id"])]
             reply = {"sounds": rows, "total": len(rows)}
+        elif command == "sfx.similar":
+            left = 3 if sum(c == command for c, _ in self.calls) == 1 else 0
+            reply = {"sounds": [] if left else [SOUNDS[1]], "pending": left, "failed": 0}
         elif command == "sfx.get":
             reply = next(dict(s, sha256="0" * 64, file="/sounds/" + str(s["id"]) + ".wav") for s in SOUNDS if s["id"] == params["sfx"])
         if on_reply:
@@ -218,3 +221,18 @@ def test_listen_is_off_without_an_audio_output(app: Any) -> None:
     p.select("door-slam")
     assert p.place_button.isEnabled() and not p.listen_button.isEnabled()
     p.listen()  # no player: nothing happens
+
+
+def test_find_similar_asks_until_analysed_and_shows_the_ranking(app: Any) -> None:
+    engine = FakeEngine()
+    panel = sp.SfxPanel(engine)
+    panel.load_folder("/sounds")
+    assert not panel.similar_button.isEnabled()
+    panel.select("door-slam")
+    assert panel.similar_button.isEnabled()
+    panel.similar_button.click()
+    assert [c for c, _ in engine.calls].count("sfx.similar") == 2
+    assert engine.last("sfx.similar")["sfx"] == "door-slam"
+    assert [panel.list.item(i).text() for i in range(panel.list.count())] == ["Whoosh"]
+    panel.search.setText("door")
+    assert [panel.list.item(i).text() for i in range(panel.list.count())] == ["Door slam"]

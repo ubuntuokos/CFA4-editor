@@ -5974,6 +5974,9 @@ export.summary	Low	χαμηλή
 	Narration	Αφήγηση
 	Fit to Clip	Προσαρμογή στο κλιπ
 	Listen	Ακρόαση
+	Find similar	Εύρεση παρόμοιων
+	Analysing sounds: {n} left…	Ανάλυση ήχων: απομένουν {n}…
+	Sounds similar to {name}	Ήχοι παρόμοιοι με {name}
 	Suggested text ({length}), fits. Check it, then Apply.	Προτεινόμενο κείμενο ({length}), χωράει. Ελέγξτε το και μετά Εφαρμογή.
 	Even the shortest suggestion ({length}) is too long.	Ακόμη και η συντομότερη πρόταση ({length}) είναι πολύ μεγάλη.
 	Narration fitted to the clip.	Η αφήγηση προσαρμόστηκε στο κλιπ.
