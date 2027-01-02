@@ -96,15 +96,19 @@ fn a_missing_or_modified_model_is_not_installed() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
-/// End to end with the real model, when `CFA4_YUNET_MODEL` names the downloaded
+/// End to end with the real model, when `CFA4_YUNET_MODEL` (default `/opt/AI-modells/CFA4/yunet/`) names the downloaded
 /// `yunet_n_dynamic.onnx` (the model is never committed; without it the test says so and passes).
 #[cfg(feature = "yunet")]
 #[test]
 fn the_model_runs_and_finds_no_face_in_a_flat_picture() {
-    let Some(path) = std::env::var_os("CFA4_YUNET_MODEL") else {
-        eprintln!("skipped: set CFA4_YUNET_MODEL to the downloaded yunet_n_dynamic.onnx");
+    // `CFA4_YUNET_MODEL`, else the owner's one model folder `/opt/AI-modells/CFA4/yunet/`
+    let path = std::env::var_os("CFA4_YUNET_MODEL")
+        .map(std::path::PathBuf::from)
+        .unwrap_or_else(|| std::path::PathBuf::from("/opt/AI-modells/CFA4/yunet/yunet_n_dynamic.onnx"));
+    if !path.is_file() {
+        eprintln!("skipped: {} not found (set CFA4_YUNET_MODEL)", path.display());
         return;
-    };
+    }
     let net = YuNet::from_file(std::path::Path::new(&path)).expect("the model loads");
     // a grey gradient (what an ffmpeg test source without people looks like): no face
     let (w, h) = (100, 70);
