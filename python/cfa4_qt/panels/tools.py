@@ -43,6 +43,7 @@ GROUPS: tuple[tuple[ToolDef, ...], ...] = (
         ToolDef("pen", N_("Pen Tool"), "P"),
         ToolDef("rectangle", N_("Rectangle Tool"), ""),
         ToolDef("ellipse", N_("Ellipse Tool"), ""),
+        ToolDef("ink", N_("Ink Tool"), ""),
     ),
     (ToolDef("hand", N_("Hand Tool"), "H"), ToolDef("zoom", N_("Zoom Tool"), "Z")),
     (ToolDef("type", N_("Type Tool"), "T"), ToolDef("verticalType", N_("Vertical Type Tool"), "")),
@@ -107,6 +108,10 @@ def _paint(tool: str, p: QPainter, s: float) -> None:
         p.drawRect(QRectF(pt(0.2, 0.3), pt(0.8, 0.7)))
     elif tool == "ellipse":
         p.drawEllipse(QRectF(pt(0.2, 0.3), pt(0.8, 0.7)))
+    elif tool == "ink":
+        path = QPainterPath(pt(0.2, 0.75))
+        path.cubicTo(pt(0.35, 0.2), pt(0.55, 0.9), pt(0.8, 0.3))
+        p.drawPath(path)
     elif tool == "hand":
         for i, x in enumerate((0.32, 0.44, 0.56, 0.68)):
             top = 0.25 if i in (1, 2) else 0.32

@@ -43,6 +43,7 @@ from PySide6.QtWidgets import QWidget
 from .. import theme
 from .guides import SNAP_COLOR, snap_move
 from .program_graphics import DRAW_TOOLS, GraphicsTools
+from .program_ink import InkTool
 from .program_paint import PaintTool
 from ..design import content_panels as CP
 
@@ -289,6 +290,7 @@ class ProgramOverlay(QObject):
         self._again = False
         self.graphics = GraphicsTools(self)  # the Selection / shape / pen tools on graphic layers
         self.brush = PaintTool(self)  # painting with the Paint effect
+        self.ink = InkTool(self)  # drawing ink strokes (CFA4-DIGITAL-DRAWING-001)
         # review notes (OF-4): picking a spot, the drag doing it, and the spots to draw
         self.spot_armed = False
         self.spot_drag: list[QPointF] | None = None
@@ -509,6 +511,11 @@ class ProgramOverlay(QObject):
         editing the transform box and masks."""
         if tool != "selection":
             self.brush.stop()
+        if tool == "ink":
+            self.brush.stop()
+            self.ink.start()
+        else:
+            self.ink.stop()
         self.enabled = tool not in DRAW_TOOLS
         self.graphics.set_tool(tool)
         if not self.enabled:
@@ -518,7 +525,7 @@ class ProgramOverlay(QObject):
     def paint(self, p: QPainter) -> None:
         p.save()
         p.setRenderHint(QPainter.RenderHint.Antialiasing)
-        if self.pen is None and not self.brush.active:
+        if self.pen is None and not self.brush.active and not self.ink.active:
             self.graphics.paint(p)
         self._paint_spatial(p)
         self._paint_spots(p)
@@ -526,6 +533,8 @@ class ProgramOverlay(QObject):
             self._paint_pen(p)
         elif self.brush.active:
             self.brush.paint(p)
+        elif self.ink.active:
+            self.ink.paint(p)
         else:
             pl = self.placement()
             if pl is not None:
@@ -1001,6 +1010,8 @@ class ProgramOverlay(QObject):
             return self._zone_press(e)
         if self.eyedropper is not None:
             return self._eyedropper_press(e)
+        if self.ink.active:
+            return self.ink.press(e)
         if self.brush.active:
             return self.brush.press(e)
         if self.pen is not None:
@@ -1119,6 +1130,8 @@ class ProgramOverlay(QObject):
         if self.eyedropper is not None:
             self.view.setCursor(Qt.CursorShape.CrossCursor)
             return True
+        if self.ink.active:
+            return self.ink.move(e)
         if self.brush.active:
             return self.brush.move(e)
         if self.pen is not None:
@@ -1191,6 +1204,8 @@ class ProgramOverlay(QObject):
     def release(self, e: QMouseEvent) -> bool:
         if self.spot_armed:
             return self._spot_release(e)
+        if self.ink.active:
+            return self.ink.release(e)
         if self.brush.active:
             return self.brush.release(e)
         if self.pen is not None:
