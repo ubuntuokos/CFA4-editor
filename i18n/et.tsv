@@ -6295,6 +6295,13 @@ export.summary	Low	madal
 	Import pack…	Impordi pakett…
 	Open a recipe folder first; the pack is unpacked into it.	Avage esmalt retseptikaust; pakett pakitakse sinna lahti.
 	{n} files unpacked into {dest}.	{n} faili pakiti lahti kausta {dest}.
+	Save to library	Salvesta teeki
+	Saves the text as <id>.json in the open recipe folder, after the same checks as an import. It enters the library as a draft.	Salvestab teksti avatud retseptikausta failina <id>.json, samade kontrollide järel nagu import. Teeki jõuab see mustandina.
+	Open a recipe folder first; the recipe is saved into it.	Avage kõigepealt retseptikaust; retsept salvestatakse sinna.
+	{file} saved to the library as a draft; it needs approval like any import.	{file} salvestati teeki mustandina; see vajab kinnitamist nagu iga import.
+	Nothing was saved: the file in the library stays as it was.	Midagi ei salvestatud: teegi fail jääb endiseks.
+	Overwrite recipe	Kirjuta retsept üle
+	A recipe file with this id is already in the library. Overwrite it with this text?	Teegis on selle ID-ga retseptifail juba olemas. Kas kirjutada see selle tekstiga üle?
 	Background Replace	Tausta asendamine
 	Replacement Layer	Asenduskiht
 	ADM file:	ADM-fail:
