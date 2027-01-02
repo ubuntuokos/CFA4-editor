@@ -7853,3 +7853,7 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} borttagen fr
 	A player set to a lower level does not play the DVD titles	En spelare inställd på lägre nivå spelar inte upp dvd-titlarna
 	Parental country	Land för föräldrakontroll
 	Two-letter country code of the parental table (for example US); empty: none	Landskod med två bokstäver för tabellen (till exempel US); tom: ingen
+	The brush of the Ink tool on the Program monitor. The pen buttons and the tablet's own pressure curve are system settings.	Penseln för bläckverktyget i programmonitorn. Pennans knappar och surfplattans egen trycckurva är systeminställningar.
+	Ink pressure curve	Bläckets trycckurva
+	Ink brush width	Bläckpenselns bredd
+	Ink brush colour	Bläckpenselns färg

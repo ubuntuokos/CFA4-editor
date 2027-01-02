@@ -7853,3 +7853,7 @@ skills.install	Removed the skill {name} from {target}.	Το skill {name} αφα�
 	A player set to a lower level does not play the DVD titles	Μια συσκευή ρυθμισμένη σε χαμηλότερο επίπεδο δεν αναπαράγει τους τίτλους του DVD
 	Parental country	Χώρα γονικού ελέγχου
 	Two-letter country code of the parental table (for example US); empty: none	Διγράμματος κωδικός χώρας του πίνακα (π.χ. US)· κενό: καμία
+	The brush of the Ink tool on the Program monitor. The pen buttons and the tablet's own pressure curve are system settings.	Το πινέλο του εργαλείου μελανιού στην οθόνη προγράμματος. Τα κουμπιά της γραφίδας και η δική της καμπύλη πίεσης του tablet είναι ρυθμίσεις συστήματος.
+	Ink pressure curve	Καμπύλη πίεσης μελανιού
+	Ink brush width	Πλάτος πινέλου μελανιού
+	Ink brush colour	Χρώμα πινέλου μελανιού

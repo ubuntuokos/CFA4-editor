@@ -13,6 +13,7 @@ events themselves are read by :mod:`cfa4_qt.tablet_input`.
 
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Any
 
@@ -32,6 +33,8 @@ from ..tablet_input import (
 from ..timecode import TICKS_PER_SECOND
 
 if TYPE_CHECKING:
+    from collections.abc import Callable
+
     from .program_overlay import ProgramOverlay
 
 MAX_POINTS = 20_000  # the engine's limit per stroke (crates/project/src/graphic_ink.rs)
@@ -75,6 +78,31 @@ def stroke_params(brush: InkBrush, clip: Any, samples: list[TabletSample], to_ca
     return out
 
 
+# the brush preferences (Hardware & Devices > Drawing Tablets > Settings) and the engine's ranges
+BRUSH_PREFS = ("tablets.pressureCurve", "tablets.defaultWidth", "tablets.defaultColor")
+CURVE_RANGE = (0.25, 4.0)
+WIDTH_RANGE = (0.5, 500.0)
+
+
+def brush_from_prefs(values: dict[str, Any], base: InkBrush | None = None) -> InkBrush:
+    """The brush the preferences describe; a missing, odd or out-of-range value keeps the default
+    (the engine repairs a file it loads, this guards an older engine or a hand-made reply)."""
+    out = InkBrush(**vars(base)) if base is not None else InkBrush()
+
+    def number(key: str, lo_hi: tuple[float, float], fallback: float) -> float:
+        v = values.get(key)
+        if isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(v):
+            return fallback
+        return min(lo_hi[1], max(lo_hi[0], float(v)))
+
+    out.gamma = number("tablets.pressureCurve", CURVE_RANGE, out.gamma)
+    out.width = number("tablets.defaultWidth", WIDTH_RANGE, out.width)
+    c = QColor(str(values.get("tablets.defaultColor") or ""))
+    if c.isValid():
+        out.color = c.name()
+    return out
+
+
 class InkTool:
     """The ink mode of one :class:`ProgramOverlay`."""
 
@@ -87,7 +115,26 @@ class InkTool:
         self._target: tuple[Any, QTransform] | None = None  # (clip, view -> canvas), fixed at the press
         self._eraser = False
 
+    def load_prefs(self) -> None:
+        """Reads the brush preferences; the next stroke uses them (CFA4-DIGITAL-DRAWING-001 D4b)."""
+        engine = getattr(self.overlay, "engine", None)
+        if engine is None or not getattr(engine, "running", False):
+            return
+        got: dict[str, Any] = {}
+
+        def reply(key: str) -> Callable[[Any, Any], None]:
+            def on(r: Any, _b: Any = None) -> None:
+                got[key] = r
+                if len(got) == len(BRUSH_PREFS):
+                    self.brush = brush_from_prefs(got, self.brush)
+
+            return on
+
+        for key in BRUSH_PREFS:
+            engine.execute("prefs.get", {"key": key}, on_reply=reply(key), on_error=lambda _m: None)
+
     def start(self) -> None:
+        self.load_prefs()
         self.active = True
         self.tracker.cancel()
         self.overlay.view.setCursor(Qt.CursorShape.CrossCursor)

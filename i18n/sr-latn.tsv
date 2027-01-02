@@ -7853,3 +7853,7 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} uklonjen iz 
 	A player set to a lower level does not play the DVD titles	Plejer podešen na niži nivo ne reprodukuje naslove DVD-a
 	Parental country	Zemlja roditeljske kontrole
 	Two-letter country code of the parental table (for example US); empty: none	Dvoslovni kod zemlje za tabelu (npr. US); prazno: nema
+	The brush of the Ink tool on the Program monitor. The pen buttons and the tablet's own pressure curve are system settings.	Četkica alata Mastilo na programskom monitoru. Dugmad olovke i sopstvena kriva pritiska tableta su sistemska podešavanja.
+	Ink pressure curve	Kriva pritiska mastila
+	Ink brush width	Širina četkice za mastilo
+	Ink brush colour	Boja četkice za mastilo

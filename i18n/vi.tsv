@@ -7851,3 +7851,7 @@ skills.install	Removed the skill {name} from {target}.	Đã gỡ skill {name} kh
 	A player set to a lower level does not play the DVD titles	Đầu phát đặt ở mức thấp hơn sẽ không phát các tiêu đề DVD
 	Parental country	Quốc gia kiểm soát của phụ huynh
 	Two-letter country code of the parental table (for example US); empty: none	Mã quốc gia hai chữ cái của bảng (ví dụ US); để trống: không có
+	The brush of the Ink tool on the Program monitor. The pen buttons and the tablet's own pressure curve are system settings.	Cọ của công cụ Mực trên màn hình chương trình. Các nút bút và đường cong áp lực riêng của máy tính bảng là cài đặt hệ thống.
+	Ink pressure curve	Đường cong áp lực mực
+	Ink brush width	Độ rộng cọ mực
+	Ink brush colour	Màu cọ mực

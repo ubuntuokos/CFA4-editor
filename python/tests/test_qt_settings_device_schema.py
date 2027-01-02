@@ -44,6 +44,12 @@ DEVICE_CATEGORIES: list[dict[str, Any]] = [
                      {"type": "choice", "choices": [{"value": "nothing", "label": "Nothing"}, {"value": "notify", "label": "Notify"},
                                                     {"value": "openMediaBrowser", "label": "Open the Media Browser"}]})]},
 ]
+DEVICE_CATEGORIES.append(
+    {"id": "tablets", "title": "Drawing Tablets", "group": "hardware", "defaults": {"pressureCurve": 1.0, "defaultWidth": 8.0, "defaultColor": "#ffffff"},
+     "rows": [{"type": "custom", "id": "tabletDevices"},
+              _field("tablets.pressureCurve", "Ink pressure curve", {"type": "float", "min": 0.25, "max": 4.0, "decimals": 2, "unit": ""}),
+              _field("tablets.defaultWidth", "Ink brush width", {"type": "float", "min": 0.5, "max": 500.0, "decimals": 1, "unit": "px"}),
+              _field("tablets.defaultColor", "Ink brush colour", {"type": "color"})]})
 DEVICE_SCHEMA: dict[str, Any] = {**SCHEMA, "categories": [*SCHEMA["categories"], *DEVICE_CATEGORIES]}
 
 
@@ -51,7 +57,8 @@ class Engine(DeviceEngine):
     def __init__(self) -> None:
         super().__init__()
         self.values = {"memory": {"frameCacheMb": 512}, "displays": {"fullscreenPlayback": "DP-1"}, "storage": {"lowSpaceGb": 200},
-                       "cameras": {"onCardInserted": "openMediaBrowser"}}
+                       "cameras": {"onCardInserted": "openMediaBrowser"},
+                       "tablets": {"pressureCurve": 1.0, "defaultWidth": 8.0, "defaultColor": "#ffffff"}}
 
     def execute(self, command: str, params: dict[str, Any] | None = None, on_reply: Any = None, on_error: Any = None) -> int:
         if command == "prefs.schema" and on_reply:
@@ -127,4 +134,26 @@ def test_card_action_is_the_schema_choice_and_resets(app: Any, tmp_path: Path) -
     assert d.values["cameras"]["onCardInserted"] == "nothing"
     d.reset_page()
     assert d.values["cameras"] == {"onCardInserted": "notify"}
+    d.close()
+
+
+def test_ink_brush_is_a_settings_tab_of_the_tablets(app: Any) -> None:
+    """CFA4-DIGITAL-DRAWING-001 D4b: the three brush fields come from the schema, are set in place and reset."""
+    from cfa4_qt.panels.settings_inputs import Tablet
+
+    pens = [Tablet("1001", "Wacom Intuos Pro Pen", "pen", 2, "seat0", frozenset({"pressure"}))]
+    d = PreferencesDialog(None, Engine(), "tablets", displays=list, mounts=list, pens=lambda: list(pens))
+    assert d.reset_button.isEnabled()  # a schema page now: Reset restores the brush
+    find(d, QtWidgets.QWidget, "settings.tablets.page").select("1001")
+    find(d, QtWidgets.QTabWidget, "settings.tablets.page.tabs").setCurrentIndex(2)
+    curve = find(d, QtWidgets.QDoubleSpinBox, "settings.tablets.pressureCurve")
+    assert curve.value() == 1.0 and (curve.minimum(), curve.maximum()) == (0.25, 4.0)
+    curve.setValue(2.0)
+    assert d.values["tablets"]["pressureCurve"] == 2.0
+    width = find(d, QtWidgets.QDoubleSpinBox, "settings.tablets.defaultWidth")
+    width.setValue(14.5)
+    assert d.values["tablets"]["defaultWidth"] == 14.5
+    assert find(d, QtWidgets.QWidget, "settings.tablets.defaultColor") is not None
+    d.reset_page()
+    assert d.values["tablets"] == {"pressureCurve": 1.0, "defaultWidth": 8.0, "defaultColor": "#ffffff"}
     d.close()

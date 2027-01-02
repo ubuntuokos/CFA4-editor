@@ -7869,3 +7869,7 @@ skills.install	Removed the skill {name} from {target}.	スキル {name} を {tar
 	A player set to a lower level does not play the DVD titles	低いレベルに設定されたプレーヤーはDVDのタイトルを再生しません
 	Parental country	ペアレンタルの国
 	Two-letter country code of the parental table (for example US); empty: none	テーブルの2文字の国コード（例：US）。空欄：なし
+	The brush of the Ink tool on the Program monitor. The pen buttons and the tablet's own pressure curve are system settings.	プログラムモニターのインクツールのブラシです。ペンのボタンとタブレット自体の筆圧カーブはシステム設定です。
+	Ink pressure curve	インクの筆圧カーブ
+	Ink brush width	インクブラシの幅
+	Ink brush colour	インクブラシの色

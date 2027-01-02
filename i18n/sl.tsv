@@ -7854,3 +7854,7 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} odstranjen i
 	A player set to a lower level does not play the DVD titles	Predvajalnik, nastavljen na nižji nivo, naslovov DVD ne predvaja
 	Parental country	Država starševskega nadzora
 	Two-letter country code of the parental table (for example US); empty: none	Dvočrkovna koda države za tabelo (npr. US); prazno: brez
+	The brush of the Ink tool on the Program monitor. The pen buttons and the tablet's own pressure curve are system settings.	Čopič orodja Črnilo na programskem monitorju. Gumbi peresa in lastna krivulja pritiska tablice so sistemske nastavitve.
+	Ink pressure curve	Krivulja pritiska črnila
+	Ink brush width	Širina čopiča za črnilo
+	Ink brush colour	Barva čopiča za črnilo

@@ -7834,3 +7834,7 @@ skills.install	Removed the skill {name} from {target}.	Скилл {name} уда�
 	A player set to a lower level does not play the DVD titles	Проигрыватель с более низким уровнем не воспроизводит заголовки DVD
 	Parental country	Страна родительского контроля
 	Two-letter country code of the parental table (for example US); empty: none	Двухбуквенный код страны таблицы (например, US); пусто: нет
+	The brush of the Ink tool on the Program monitor. The pen buttons and the tablet's own pressure curve are system settings.	Кисть инструмента «Чернила» в мониторе программы. Кнопки пера и собственная кривая нажима планшета — системные настройки.
+	Ink pressure curve	Кривая нажима чернил
+	Ink brush width	Ширина кисти чернил
+	Ink brush colour	Цвет кисти чернил

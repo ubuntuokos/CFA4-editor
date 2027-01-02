@@ -7845,3 +7845,7 @@ skills.install	Removed the skill {name} from {target}.	스킬 {name}을(를) {ta
 	A player set to a lower level does not play the DVD titles	낮은 등급으로 설정된 플레이어는 DVD 타이틀을 재생하지 않습니다
 	Parental country	시청 등급 국가
 	Two-letter country code of the parental table (for example US); empty: none	표의 두 글자 국가 코드(예: US). 비우면 없음
+	The brush of the Ink tool on the Program monitor. The pen buttons and the tablet's own pressure curve are system settings.	프로그램 모니터의 잉크 도구 브러시입니다. 펜 버튼과 태블릿 자체의 필압 곡선은 시스템 설정입니다.
+	Ink pressure curve	잉크 필압 곡선
+	Ink brush width	잉크 브러시 너비
+	Ink brush colour	잉크 브러시 색상

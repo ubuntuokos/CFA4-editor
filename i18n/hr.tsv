@@ -7853,3 +7853,7 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} uklonjen iz 
 	A player set to a lower level does not play the DVD titles	Reproduktor postavljen na nižu razinu ne reproducira naslove DVD-a
 	Parental country	Država roditeljskog nadzora
 	Two-letter country code of the parental table (for example US); empty: none	Dvoslovni kod države za tablicu (npr. US); prazno: nema
+	The brush of the Ink tool on the Program monitor. The pen buttons and the tablet's own pressure curve are system settings.	Kist alata Tinta na programskom monitoru. Tipke olovke i vlastita krivulja pritiska tableta sistemske su postavke.
+	Ink pressure curve	Krivulja pritiska tinte
+	Ink brush width	Širina kista za tintu
+	Ink brush colour	Boja kista za tintu

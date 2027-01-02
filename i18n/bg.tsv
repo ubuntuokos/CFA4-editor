@@ -7854,3 +7854,7 @@ skills.install	Removed the skill {name} from {target}.	Скилът {name} е п
 	A player set to a lower level does not play the DVD titles	Плейър с по-ниско ниво не възпроизвежда заглавията на DVD
 	Parental country	Държава за родителския контрол
 	Two-letter country code of the parental table (for example US); empty: none	Двубуквен код на държавата за таблицата (например US); празно: няма
+	The brush of the Ink tool on the Program monitor. The pen buttons and the tablet's own pressure curve are system settings.	Четката на инструмента за мастило в програмния монитор. Бутоните на писалката и собствената крива на натиск на таблета са системни настройки.
+	Ink pressure curve	Крива на натиска на мастилото
+	Ink brush width	Ширина на четката за мастило
+	Ink brush colour	Цвят на четката за мастило

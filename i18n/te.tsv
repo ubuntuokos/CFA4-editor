@@ -7797,3 +7797,7 @@ skills.install	Removed the skill {name} from {target}.	స్కిల్ {name}
 	A player set to a lower level does not play the DVD titles	తక్కువ స్థాయికి సెట్ చేసిన ప్లేయర్ DVD శీర్షికలను ప్లే చేయదు
 	Parental country	తల్లిదండ్రుల నియంత్రణ దేశం
 	Two-letter country code of the parental table (for example US); empty: none	పట్టిక యొక్క రెండు అక్షరాల దేశ కోడ్ (ఉదా. US); ఖాళీ: ఏదీ లేదు
+	The brush of the Ink tool on the Program monitor. The pen buttons and the tablet's own pressure curve are system settings.	ప్రోగ్రామ్ మానిటర్‌లో ఇంక్ సాధనం బ్రష్. పెన్ బటన్లు మరియు టాబ్లెట్ స్వంత ఒత్తిడి వక్రరేఖ సిస్టమ్ సెట్టింగ్‌లు.
+	Ink pressure curve	ఇంక్ ఒత్తిడి వక్రరేఖ
+	Ink brush width	ఇంక్ బ్రష్ వెడల్పు
+	Ink brush colour	ఇంక్ బ్రష్ రంగు

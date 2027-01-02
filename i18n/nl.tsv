@@ -7851,3 +7851,7 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} verwijderd u
 	A player set to a lower level does not play the DVD titles	Een speler die op een lager niveau staat, speelt de dvd-titels niet af
 	Parental country	Land van het kinderslot
 	Two-letter country code of the parental table (for example US); empty: none	Tweeletterige landcode van de tabel (bijvoorbeeld US); leeg: geen
+	The brush of the Ink tool on the Program monitor. The pen buttons and the tablet's own pressure curve are system settings.	De kwast van het Inkt-gereedschap in de programmamonitor. De pentoetsen en de eigen drukcurve van de tablet zijn systeeminstellingen.
+	Ink pressure curve	Drukcurve van de inkt
+	Ink brush width	Breedte van de inktkwast
+	Ink brush colour	Kleur van de inktkwast
