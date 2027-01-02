@@ -111,6 +111,7 @@ mod layered_import;
 #[cfg(test)]
 mod layered_import_tests;
 pub mod legibility;
+mod lens_calibration;
 pub mod live;
 mod live_data;
 pub mod ltc_read;
@@ -2135,6 +2136,8 @@ mod keyboard_tests;
 mod keyframe_nav_tests;
 #[cfg(test)]
 mod legibility_tests;
+#[cfg(test)]
+mod lens_calibration_tests;
 #[cfg(test)]
 mod linked_speed_tests;
 #[cfg(test)]
