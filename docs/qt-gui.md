@@ -391,7 +391,8 @@ text is translated in all 32 full catalogs (`i18n/required/CFA4-MEDIA-QC.keys`).
 
 An installed package adds a studio with an entry point in the `cfa4.studios` group that names a `register(host)`
 function (`python/cfa4_qt/studio_host.py`): `host.add_panel` (closed until opened from the Window menu),
-`host.add_menu_action` (Tools, or File ▸ New with `new_project=True`), `host.engine` and `host.log`. A studio that
+`host.add_menu_action` (Tools, or File ▸ New with `new_project=True`), `host.add_audio_track_action` (the
+right-click menu of an audio track's header in the Timeline), `host.engine` and `host.log`. A studio that
 fails to load is logged in the Events panel and removed; without studios nothing changes.
 
 A studio stores its screenplays, entities and dependency edges with the `story.*` methods of `cfa4-cli serve`

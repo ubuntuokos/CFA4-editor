@@ -570,6 +570,8 @@ class TimelineCanvas(QWidget):
         self.last_dialog: QDialog | None = None
         # the main window: runs the context menus' commands, knows which are enabled
         self.menu_host: timeline_menus.MenuHost | None = None
+        # installed studios' items for an audio track header: (object name, label, run(track id))
+        self.audio_track_actions: list[tuple[str, str, Callable[[int], None]]] = []
         self._hover_color: Any = None  # the track whose colour strip the pointer is over
         self.render_bar: list[dict[str, Any]] = []  # ``sequence.renderBar``'s ``bar`` spans
         # Show GOP Boundaries (WP-08): each video clip's access points (``export.gopMarks``)
@@ -1973,6 +1975,16 @@ class TimelineCanvas(QWidget):
             a.triggered.connect(lambda _c=False, t=title: self.command.emit("timeline.setTrack", {"track": row.track_id, "label": t}))
         return menu
 
+    def audio_track_menu(self, row: Row) -> QMenu:
+        """The studios' items for an audio track (MC-02: composing starts from the track)."""
+        menu = QMenu(self)
+        menu.setObjectName(f"timeline.track.{row.short}.menu")
+        for name, label, run in self.audio_track_actions:
+            a = menu.addAction(label)
+            a.setObjectName(name)
+            a.triggered.connect(lambda _c=False, r=run: r(int(row.track_id)))
+        return menu
+
     def _press_header(self, row: Row, cell: HeaderCell) -> None:
         if cell.key == "color":
             self._popup(self.track_color_menu(row), self.mapToGlobal(cell.rect.bottomLeft()))
@@ -2665,8 +2677,13 @@ class TimelineCanvas(QWidget):
             if head is not None:
                 self._popup(self.caption_track_menu(head[1]), global_pos)
             return
+        if self.sequence is not None and pos.x() < z(HEADER_W):
+            row, _cell = self.header_hit(pos)
+            if row is not None and row.kind == "audio" and self.audio_track_actions:
+                self._popup(self.audio_track_menu(row), global_pos)
+            return
         host = self.menu_host
-        if host is None or self.sequence is None or pos.x() < z(HEADER_W):
+        if host is None or self.sequence is None:
             return
         if pos.y() < z(RULER_H):
             marker = self.marker_at(pos)
