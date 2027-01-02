@@ -7853,3 +7853,11 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} borttagen fr
 	A player set to a lower level does not play the DVD titles	En spelare inställd på lägre nivå spelar inte upp dvd-titlarna
 	Parental country	Land för föräldrakontroll
 	Two-letter country code of the parental table (for example US); empty: none	Landskod med två bokstäver för tabellen (till exempel US); tom: ingen
+# CFA4-VFX-001 E2 (VFX-I18N-1): missing VFX effect strings
+	Size at End of Life	Storlek vid livslängdens slut
+	Sprite	Sprite
+	Change Color Over Life	Ändra färg under livslängden
+# CFA4-VFX-001 E2 (VFX-I18N-1): VFX error code headers
+	The 3D render job is invalid	3D-renderingsjobbet är ogiltigt
+	The 3D render backend failed	3D-renderingsmotorn misslyckades
+	The 3D render backend is not available	3D-renderingsmotorn är inte tillgänglig

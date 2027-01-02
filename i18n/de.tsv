@@ -7870,3 +7870,7 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} aus {target}
 	A player set to a lower level does not play the DVD titles	Ein auf eine niedrigere Stufe eingestellter Player spielt die DVD-Titel nicht ab
 	Parental country	Land der Jugendschutztabelle
 	Two-letter country code of the parental table (for example US); empty: none	Zweibuchstabiger Ländercode der Tabelle (zum Beispiel US); leer: keiner
+# CFA4-VFX-001 E2 (VFX-I18N-1): VFX error code headers
+	The 3D render job is invalid	Der 3D-Renderauftrag ist ungültig
+	The 3D render backend failed	Das 3D-Render-Backend ist fehlgeschlagen
+	The 3D render backend is not available	Das 3D-Render-Backend ist nicht verfügbar

@@ -290,3 +290,9 @@
 	Don't ask again	Do not ask again
 	Sync offset (ms)	Sync offset (ms)
 	This scene has no audio input or output source.	This scene has no audio input or output source.
+# CFA4-VFX-001 E2 (VFX-I18N-1): missing VFX effect strings
+	Blur Center	Blur Centre
+	Tile Center	Tile Centre
+	Ripple Center	Ripple Centre
+	Change Color Over Life	Change Colour Over Life
+	Color and Alpha	Colour and Alpha

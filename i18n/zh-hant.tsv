@@ -7850,3 +7850,11 @@ skills.install	Removed the skill {name} from {target}.	已從 {target} 移除技
 	A player set to a lower level does not play the DVD titles	設定為較低級別的播放器不會播放DVD標題
 	Parental country	家長控制國家
 	Two-letter country code of the parental table (for example US); empty: none	表的兩位國家代碼（例如 US）；留空：無
+# CFA4-VFX-001 E2 (VFX-I18N-1): missing VFX effect strings
+	Size at End of Life	生命週期結束時的大小
+	Sprite	精靈圖
+	Change Color Over Life	隨生命週期改變顏色
+# CFA4-VFX-001 E2 (VFX-I18N-1): VFX error code headers
+	The 3D render job is invalid	3D 算圖工作無效
+	The 3D render backend failed	3D 算圖後端發生錯誤
+	The 3D render backend is not available	3D 算圖後端無法使用

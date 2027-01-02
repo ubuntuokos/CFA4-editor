@@ -7851,3 +7851,11 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} odstraněn z
 	A player set to a lower level does not play the DVD titles	Přehrávač nastavený na nižší úroveň DVD tituly nepřehraje
 	Parental country	Země rodičovské kontroly
 	Two-letter country code of the parental table (for example US); empty: none	Dvoupísmenný kód země pro tabulku (například US); prázdné: žádná
+# CFA4-VFX-001 E2 (VFX-I18N-1): missing VFX effect strings
+	Size at End of Life	Velikost na konci života
+	Sprite	Sprite
+	Change Color Over Life	Měnit barvu během života
+# CFA4-VFX-001 E2 (VFX-I18N-1): VFX error code headers
+	The 3D render job is invalid	Úloha 3D renderování je neplatná
+	The 3D render backend failed	Modul 3D renderování selhal
+	The 3D render backend is not available	Modul 3D renderování není k dispozici

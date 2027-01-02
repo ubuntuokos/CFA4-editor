@@ -7853,3 +7853,11 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} eemaldati as
 	A player set to a lower level does not play the DVD titles	Madalamale tasemele seatud mängija ei esita DVD pealkirju
 	Parental country	Lapseluku riik
 	Two-letter country code of the parental table (for example US); empty: none	Tabeli kaheleheline riigikood (näiteks US); tühi: puudub
+# CFA4-VFX-001 E2 (VFX-I18N-1): missing VFX effect strings
+	Size at End of Life	Suurus eluea lõpus
+	Sprite	Sprait
+	Change Color Over Life	Muuda eluea jooksul värvi
+# CFA4-VFX-001 E2 (VFX-I18N-1): VFX error code headers
+	The 3D render job is invalid	3D-renderdustöö on vigane
+	The 3D render backend failed	3D-renderdusmootor andis vea
+	The 3D render backend is not available	3D-renderdusmootor pole saadaval
