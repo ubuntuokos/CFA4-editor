@@ -17,12 +17,14 @@ ST2046_ACTION_SAFE: tuple[float, float] = (7.0, 7.0)
 ST2046_TITLE_SAFE: tuple[float, float] = (10.0, 10.0)
 
 
-# SMPTE RP 2046-2: protected aspect ratios for 16:9 pictures that are also shown on 4:3 displays. The
-# recommended practice text is not in the repository; these values come from secondary sources given by
-# the owner (the NAB 2010 summary, "SMPTE RP 2046-2 defines only 90%, 90% safe areas", and an After
-# Effects guide) and are *user-supplied, without the standard's text* (R4.3, R4.6). Only the 4:3 centre-cut
-# graticule is drawn: the 4:3 area cut from the sides of the picture and the 90 % x 90 % area inside it.
-# The letterbox graticule is the 90 % area of the whole 16:9 picture (the ST 2046-1 title area).
+# SMPTE RP 2046-2:2009, Safe Areas for Protection of Alternate Aspect Ratios, 4.1 and Table 1 (DOI
+# 10.5594/SMPTE.RP2046-2.2009; the text is in CFA4-private, not here, R4.6). For a 16:9 picture shown on 4:3
+# displays as well ("16:9 with alternative 4:3 centre", AFD '1111'): the 4:3 centre cut is 3/4 of the picture
+# width (RP 221), and the protected area is 90 % of its width and 90 % of its height. The letterbox case (4.2,
+# AFD '1010') is the ST 2046-1 16:9 title area, which the ST 2046-1 overlay already draws. Not done: the 14:9
+# AFD states (ITU-R BT.1379-2). The ``min`` guard for pictures that are not 16:9 is a CFA4 extension: the
+# practice only covers 16:9 pictures. Coordinates are in display space (the picture rect of the monitor), so
+# non-square-pixel formats (720 x 576) work out the same as in the table.
 RP2046_2_AREA = 0.90
 RP2046_2_ASPECT = 4.0 / 3.0
 
