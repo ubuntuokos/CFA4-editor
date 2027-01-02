@@ -46,6 +46,31 @@ pub enum Message {
     },
     Ping,
     Pong,
+    /// Editor to node: a file is coming (`size` bytes, `sha256` in hex). The name is relative to the node folder.
+    Put {
+        name: String,
+        size: u64,
+        sha256: String,
+    },
+    /// Node to editor: the `Put` is accepted, send the chunks.
+    PutReady,
+    /// A piece of a file, in hex (either direction).
+    Chunk {
+        hex: String,
+    },
+    /// Node to editor: the file arrived whole and its checksum matches.
+    Stored {
+        sha256: String,
+    },
+    /// Editor to node: send this file back.
+    Get {
+        name: String,
+    },
+    /// Node to editor: the file is coming, its size and checksum first.
+    Blob {
+        size: u64,
+        sha256: String,
+    },
 }
 
 #[derive(Debug)]
