@@ -3,8 +3,10 @@
 use std::path::Path;
 
 use serde_json::{Value, json};
+use sha2::{Digest, Sha256};
 
 use cfa4_interchange::{ExportOptions, Format, ImportOptions};
+use cfa4_project::receipt::{ImportReceipt, ReceiptEntry};
 use cfa4_project::{BinId, ItemId, ItemKind, MediaRef};
 
 use crate::{EngineError, Result, Session};
@@ -46,6 +48,90 @@ fn report_entries_json(r: &cfa4_interchange::Report, seqs: &[ItemId]) -> Vec<Val
             })
         })
         .collect()
+}
+
+/// Environment variable that turns receipt writing off (`0`); imports are otherwise unchanged.
+const RECEIPT_ENV: &str = "CFA4_IMPORT_RECEIPT";
+
+/// The most report entries one receipt keeps; the rest are counted in `omitted_entries`.
+const MAX_RECEIPT_ENTRIES: usize = 10_000;
+
+/// The document's dialect and the version of the application that wrote it, where it says so. Only
+/// XML documents carry either; the other formats name neither.
+fn source_info(bytes: &[u8], format: Format) -> (Option<String>, Option<String>) {
+    if !matches!(format, Format::Mlt | Format::Fcp7Xml | Format::Fcpxml) {
+        return (None, None);
+    }
+    let text = String::from_utf8_lossy(bytes);
+    let options = roxmltree::ParsingOptions { allow_dtd: true, ..Default::default() };
+    let Ok(doc) = roxmltree::Document::parse_with_options(text.trim_start_matches('\u{feff}'), options) else {
+        return (None, None);
+    };
+    let root = doc.root_element();
+    if format != Format::Mlt {
+        return (root.attribute("version").map(|v| format!("{} {v}", root.tag_name().name())), None);
+    }
+    let property = |name: &str| {
+        root.descendants()
+            .find(|n| n.tag_name().name() == "property" && n.attribute("name") == Some(name))
+            .and_then(|n| n.text())
+            .map(str::trim)
+            .filter(|v| !v.is_empty())
+            .map(str::to_string)
+    };
+    let has_prefix = |prefix: &str| root.descendants().any(|n| n.tag_name().name() == "property" && n.attribute("name").is_some_and(|a| a.starts_with(prefix)));
+    // as the MLT reader decides it: Shotcut first
+    let shotcut_title = root.attribute("title").and_then(|t| t.strip_prefix("Shotcut version")).map(str::trim);
+    if shotcut_title.is_some() || has_prefix("shotcut") {
+        (Some("shotcut".into()), shotcut_title.filter(|v| !v.is_empty()).map(str::to_string))
+    } else if has_prefix("kdenlive:") {
+        (Some("kdenlive".into()), property("kdenlive:docproperties.kdenliveversion"))
+    } else {
+        (Some("mlt".into()), None)
+    }
+}
+
+/// The receipt of one import of `bytes` (CFA4-RENDER-INTEGRATION-PLAN-001 G-AM-5).
+fn receipt(path: &str, bytes: &[u8], format: Format, report: &cfa4_interchange::Report, sequences: &[ItemId]) -> ImportReceipt {
+    let (dialect, source_version) = source_info(bytes, format);
+    ImportReceipt {
+        file_name: Path::new(path).file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default(),
+        sha256: Sha256::digest(bytes).iter().map(|b| format!("{b:02x}")).collect(),
+        format: format.name().to_string(),
+        dialect,
+        source_version,
+        importer_version: env!("CARGO_PKG_VERSION").to_string(),
+        sequences: sequences.to_vec(),
+        entries: report
+            .entries
+            .iter()
+            .take(MAX_RECEIPT_ENTRIES)
+            .map(|e| ReceiptEntry {
+                level: format!("{:?}", e.level).to_ascii_lowercase(),
+                class: e.class.map(|c| c.name().to_string()),
+                message: e.message.clone(),
+                count: e.count,
+                location: e.location.clone(),
+            })
+            .collect(),
+        omitted_entries: report.entries.len().saturating_sub(MAX_RECEIPT_ENTRIES) as u64,
+    }
+}
+
+/// `file.importReceipts {path?}`: the project's import receipts, also written to `path` as JSON.
+pub fn receipts(s: &mut Session, p: &Value) -> Result<Value> {
+    let receipts = serde_json::to_value(&s.project.import_receipts).map_err(|e| EngineError::Other(e.to_string()))?;
+    let mut out = json!({ "receipts": receipts });
+    match p.get("path") {
+        None | Some(Value::Null) => {}
+        Some(v) => {
+            let path = v.as_str().ok_or_else(|| crate::commands::bad("file.importReceipts", "`path` is not a string".to_string()))?;
+            let text = serde_json::to_vec_pretty(&out).map_err(|e| EngineError::Other(e.to_string()))?;
+            s.services.write_file(path, &text).map_err(|e| EngineError::Other(format!("{path}: {e}")))?;
+            out["path"] = json!(path);
+        }
+    }
+    Ok(out)
 }
 
 fn is_file_media(item: &cfa4_project::ProjectItem) -> bool {
@@ -116,8 +202,13 @@ pub fn import(s: &mut Session, path: &str, bytes: &[u8], format: Format, bin: Op
     }
     let before: std::collections::HashSet<ItemId> = s.project.items.keys().copied().collect();
     let name = opts.name.clone().unwrap_or_else(|| format.name().to_string());
+    let write_receipt = std::env::var_os(RECEIPT_ENV).is_none_or(|v| v != "0");
     let (seqs, sized) = s.edit(&format!("Import {name}"), |proj, _| {
         let (seqs, sized) = cfa4_interchange::merge_into_sized(proj, fragment, bin);
+        // part of the import's undo step: undoing the import takes its receipt with it
+        if write_receipt {
+            proj.import_receipts.push(receipt(path, bytes, format, &report, &seqs));
+        }
         // A document that sets only some Motion parameters leaves the others at their "auto"
         // (NaN) defaults. Resolve them as placing a clip does, for every format. A media file's
         // picture size is only what the document says so far (an EDL says nothing: the importer
@@ -281,5 +372,82 @@ mod embedded_audio_tests {
         assert_eq!(stored["/files/cut Audio.wav"], b"first");
         assert_eq!(stored["/files/cut Audio (2).wav"], b"second");
         assert_eq!(stored["/files/cut Audio (3).wav"], b"new audio");
+    }
+}
+
+/// AC-30: the import receipt of Kdenlive and Shotcut documents.
+#[cfg(test)]
+mod receipt_tests {
+    use serde_json::json;
+    use sha2::{Digest, Sha256};
+
+    use crate::Session;
+    use crate::media_test_util::tmp_dir;
+
+    const KDENLIVE: &str = r#"<?xml version="1.0"?><mlt version="7.22.0" producer="main_bin">
+<profile width="320" height="180" progressive="1" frame_rate_num="25" frame_rate_den="1"/>
+<chain id="c0" out="99"><property name="mlt_service">avformat-novalidate</property><property name="resource">missing-a.mp4</property>
+<filter><property name="mlt_service">frei0r.nonexistent</property><property name="kdenlive_id">unknownThing</property></filter></chain>
+<playlist id="main_bin"><property name="kdenlive:docproperties.kdenliveversion">24.12.3</property><entry producer="c0" in="0" out="99"/></playlist>
+<playlist id="playlist0"><entry producer="c0" in="0" out="39"/></playlist>
+<tractor id="tractor0"><track producer="playlist0"/></tractor></mlt>"#;
+
+    const SHOTCUT: &str = r#"<?xml version="1.0"?><mlt version="7.22.0" title="Shotcut version 26.2.16" producer="main_bin">
+<profile width="320" height="180" progressive="1" frame_rate_num="25" frame_rate_den="1"/>
+<playlist id="main_bin"><property name="xml_retain">1</property></playlist>
+<chain id="c0" out="99"><property name="mlt_service">avformat-novalidate</property><property name="resource">missing-a.mp4</property></chain>
+<playlist id="playlist0"><property name="shotcut:video">1</property><entry producer="c0" in="0" out="39"/></playlist>
+<tractor id="tractor0"><property name="shotcut">1</property><track producer="playlist0"/></tractor></mlt>"#;
+
+    #[test]
+    fn a_kdenlive_and_a_shotcut_import_leave_receipts_that_survive_save_and_reopen() {
+        let d = tmp_dir("am3-receipt");
+        let mut s = Session::default();
+        for (name, text) in [("cut.kdenlive", KDENLIVE), ("cut.mlt", SHOTCUT)] {
+            let doc = d.join(name);
+            std::fs::write(&doc, text).unwrap();
+            s.execute("file.import", json!({"paths": [doc.to_string_lossy()]})).unwrap();
+            assert_eq!(std::fs::read(&doc).unwrap(), text.as_bytes(), "the source is untouched");
+        }
+        let r = s.project.import_receipts.clone();
+        assert_eq!(r.len(), 2);
+        for (receipt, text) in r.iter().zip([KDENLIVE, SHOTCUT]) {
+            let hash: String = Sha256::digest(text.as_bytes()).iter().map(|b| format!("{b:02x}")).collect();
+            assert_eq!(receipt.sha256, hash);
+            assert_eq!(receipt.sequences.len(), 1);
+            assert!(!receipt.entries.is_empty());
+            assert_eq!(receipt.importer_version, env!("CARGO_PKG_VERSION"));
+        }
+        assert_eq!(r[0].file_name, "cut.kdenlive");
+        assert_eq!((r[0].dialect.as_deref(), r[0].source_version.as_deref()), (Some("kdenlive"), Some("24.12.3")));
+        assert_eq!((r[1].dialect.as_deref(), r[1].source_version.as_deref()), (Some("shotcut"), Some("26.2.16")));
+        assert!(r[0].entries.iter().any(|e| e.class.as_deref() == Some("unsupported")), "{:?}", r[0].entries);
+
+        let project = d.join("p.fcproj").to_string_lossy().to_string();
+        s.execute("file.saveAs", json!({"path": project})).unwrap();
+        let mut t = Session::default();
+        t.execute("file.open", json!({"path": project})).unwrap();
+        assert_eq!(t.project.import_receipts, r);
+
+        let out = d.join("receipts.json").to_string_lossy().to_string();
+        let answer = t.execute("file.importReceipts", json!({"path": out})).unwrap();
+        let written: serde_json::Value = serde_json::from_slice(&std::fs::read(&out).unwrap()).unwrap();
+        assert_eq!(written["receipts"], answer["receipts"]);
+        assert_eq!(written["receipts"].as_array().map(Vec::len), Some(2));
+
+        // the receipt belongs to the import's undo step
+        s.execute("edit.undo", json!({})).unwrap();
+        assert_eq!(s.project.import_receipts.len(), 1);
+        let _ = std::fs::remove_dir_all(&d);
+    }
+
+    #[test]
+    fn an_older_project_opens_without_receipts_and_loses_nothing() {
+        let mut old: serde_json::Value = serde_json::from_slice(&cfa4_format::encode(&cfa4_project::Project::new("old"), false)).unwrap();
+        old["schema_version"] = json!(34);
+        let loaded = cfa4_format::decode(&serde_json::to_vec(&old).unwrap()).unwrap();
+        assert!(loaded.project.import_receipts.is_empty());
+        let saved: serde_json::Value = serde_json::from_slice(&cfa4_format::encode(&loaded.project, false)).unwrap();
+        assert_eq!(saved["project"], old["project"]);
     }
 }

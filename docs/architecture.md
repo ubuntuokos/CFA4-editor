@@ -905,6 +905,12 @@ AAF (the media of the clips inside it is prepared with the rest), its sound mixe
 in OMF, a nested sequence in FCP7 XML, FCPXML and OTIO, and one `AX` event in an EDL (table in the
 [interchange README](../crates/interchange/README.md)).
 
+Every interchange import also leaves a receipt in the project (`Project::import_receipts`, project
+schema 35): the source file's name and SHA-256, format, dialect and writing application's version
+where the document says so, the importer's version and the loss report. `file.importReceipts
+{path?}` returns them and, with `path`, writes them as JSON. The source document is not copied into
+the project. `CFA4_IMPORT_RECEIPT=0` turns the writing off.
+
 ## 7. Automation surfaces
 
 All of these dispatch the same command ids.

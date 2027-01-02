@@ -2146,6 +2146,7 @@ dependencies = [
  "image",
  "log",
  "proptest",
+ "roxmltree",
  "serde",
  "serde_json",
  "sha2",
