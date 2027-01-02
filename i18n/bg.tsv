@@ -7854,3 +7854,9 @@ skills.install	Removed the skill {name} from {target}.	Скилът {name} е п
 	A player set to a lower level does not play the DVD titles	Плейър с по-ниско ниво не възпроизвежда заглавията на DVD
 	Parental country	Държава за родителския контрол
 	Two-letter country code of the parental table (for example US); empty: none	Двубуквен код на държавата за таблицата (например US); празно: няма
+	Write Chapters and Tags	Запис на глави и етикети
+	Chapters file	Файл с глави
+	Remove all chapters	Премахни всички глави
+	Artist name	Име на изпълнителя
+	Album name	Име на албума
+	Release date	Дата на издаване

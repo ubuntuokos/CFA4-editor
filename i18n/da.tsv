@@ -7853,3 +7853,9 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} fjernet fra 
 	A player set to a lower level does not play the DVD titles	En afspiller indstillet til et lavere niveau afspiller ikke dvd-titlerne
 	Parental country	Land for forældrekontrol
 	Two-letter country code of the parental table (for example US); empty: none	Landekode på to bogstaver til tabellen (f.eks. US); tom: ingen
+	Write Chapters and Tags	Skriv kapitler og tags
+	Chapters file	Kapitelfil
+	Remove all chapters	Fjern alle kapitler
+	Artist name	Kunstnernavn
+	Album name	Albumnavn
+	Release date	Udgivelsesdato

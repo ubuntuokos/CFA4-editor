@@ -7853,3 +7853,9 @@ skills.install	Removed the skill {name} from {target}.	Το skill {name} αφα�
 	A player set to a lower level does not play the DVD titles	Μια συσκευή ρυθμισμένη σε χαμηλότερο επίπεδο δεν αναπαράγει τους τίτλους του DVD
 	Parental country	Χώρα γονικού ελέγχου
 	Two-letter country code of the parental table (for example US); empty: none	Διγράμματος κωδικός χώρας του πίνακα (π.χ. US)· κενό: καμία
+	Write Chapters and Tags	Εγγραφή κεφαλαίων και ετικετών
+	Chapters file	Αρχείο κεφαλαίων
+	Remove all chapters	Αφαίρεση όλων των κεφαλαίων
+	Artist name	Όνομα καλλιτέχνη
+	Album name	Όνομα άλμπουμ
+	Release date	Ημερομηνία κυκλοφορίας

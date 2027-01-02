@@ -7850,3 +7850,9 @@ skills.install	Removed the skill {name} from {target}.	已从 {target} 删除技
 	A player set to a lower level does not play the DVD titles	设置为较低级别的播放器不会播放DVD标题
 	Parental country	家长控制国家
 	Two-letter country code of the parental table (for example US); empty: none	表的两位国家代码（例如 US）；留空：无
+	Write Chapters and Tags	写入章节和标签
+	Chapters file	章节文件
+	Remove all chapters	移除所有章节
+	Artist name	艺术家名称
+	Album name	专辑名称
+	Release date	发行日期

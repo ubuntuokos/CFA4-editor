@@ -7853,3 +7853,9 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} eemaldati as
 	A player set to a lower level does not play the DVD titles	Madalamale tasemele seatud mängija ei esita DVD pealkirju
 	Parental country	Lapseluku riik
 	Two-letter country code of the parental table (for example US); empty: none	Tabeli kaheleheline riigikood (näiteks US); tühi: puudub
+	Write Chapters and Tags	Kirjuta peatükid ja sildid
+	Chapters file	Peatükkide fail
+	Remove all chapters	Eemalda kõik peatükid
+	Artist name	Esitaja nimi
+	Album name	Albumi nimi
+	Release date	Väljaandmise kuupäev

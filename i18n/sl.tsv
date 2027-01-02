@@ -7854,3 +7854,9 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} odstranjen i
 	A player set to a lower level does not play the DVD titles	Predvajalnik, nastavljen na nižji nivo, naslovov DVD ne predvaja
 	Parental country	Država starševskega nadzora
 	Two-letter country code of the parental table (for example US); empty: none	Dvočrkovna koda države za tabelo (npr. US); prazno: brez
+	Write Chapters and Tags	Zapiši poglavja in oznake
+	Chapters file	Datoteka poglavij
+	Remove all chapters	Odstrani vsa poglavja
+	Artist name	Ime izvajalca
+	Album name	Ime albuma
+	Release date	Datum izida

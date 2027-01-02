@@ -8288,3 +8288,9 @@ skills.install	Removed the skill {name} from {target}.	A(z) {name} skill eltávo
 	A player set to a lower level does not play the DVD titles	Az alacsonyabb szintre állított lejátszó nem játssza le a DVD címeit
 	Parental country	Szülői tábla országa
 	Two-letter country code of the parental table (for example US); empty: none	A szülői tábla kétbetűs országkódja (például US); üres: nincs
+	Write Chapters and Tags	Fejezetek és címkék írása
+	Chapters file	Fejezetfájl
+	Remove all chapters	Összes fejezet eltávolítása
+	Artist name	Előadó neve
+	Album name	Album neve
+	Release date	Megjelenés dátuma

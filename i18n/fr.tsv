@@ -7856,3 +7856,9 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} supprimé de
 	A player set to a lower level does not play the DVD titles	Un lecteur réglé sur un niveau inférieur ne lit pas les titres du DVD
 	Parental country	Pays du contrôle parental
 	Two-letter country code of the parental table (for example US); empty: none	Code pays à deux lettres de la table (par exemple US) ; vide : aucun
+	Write Chapters and Tags	Écrire des chapitres et des balises
+	Chapters file	Fichier de chapitres
+	Remove all chapters	Supprimer tous les chapitres
+	Artist name	Nom de l’artiste
+	Album name	Nom de l’album
+	Release date	Date de sortie

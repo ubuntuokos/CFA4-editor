@@ -7870,3 +7870,9 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} aus {target}
 	A player set to a lower level does not play the DVD titles	Ein auf eine niedrigere Stufe eingestellter Player spielt die DVD-Titel nicht ab
 	Parental country	Land der Jugendschutztabelle
 	Two-letter country code of the parental table (for example US); empty: none	Zweibuchstabiger Ländercode der Tabelle (zum Beispiel US); leer: keiner
+	Write Chapters and Tags	Kapitel und Tags schreiben
+	Chapters file	Kapiteldatei
+	Remove all chapters	Alle Kapitel entfernen
+	Artist name	Name des Künstlers
+	Album name	Albumname
+	Release date	Veröffentlichungsdatum

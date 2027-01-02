@@ -7834,3 +7834,9 @@ skills.install	Removed the skill {name} from {target}.	Скіл {name} вида�
 	A player set to a lower level does not play the DVD titles	Програвач із нижчим рівнем не відтворює заголовки DVD
 	Parental country	Країна батьківського контролю
 	Two-letter country code of the parental table (for example US); empty: none	Двобуквений код країни таблиці (наприклад, US); порожньо: немає
+	Write Chapters and Tags	Записати розділи й теги
+	Chapters file	Файл розділів
+	Remove all chapters	Видалити всі розділи
+	Artist name	Ім’я виконавця
+	Album name	Назва альбому
+	Release date	Дата випуску

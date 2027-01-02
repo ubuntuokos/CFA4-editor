@@ -7845,3 +7845,9 @@ skills.install	Removed the skill {name} from {target}.	스킬 {name}을(를) {ta
 	A player set to a lower level does not play the DVD titles	낮은 등급으로 설정된 플레이어는 DVD 타이틀을 재생하지 않습니다
 	Parental country	시청 등급 국가
 	Two-letter country code of the parental table (for example US); empty: none	표의 두 글자 국가 코드(예: US). 비우면 없음
+	Write Chapters and Tags	챕터 및 태그 쓰기
+	Chapters file	챕터 파일
+	Remove all chapters	모든 챕터 제거
+	Artist name	아티스트 이름
+	Album name	앨범 이름
+	Release date	발매일

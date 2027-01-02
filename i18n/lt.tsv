@@ -7854,3 +7854,9 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} pašalintas 
 	A player set to a lower level does not play the DVD titles	Žemesniam lygiui nustatytas grotuvas DVD pavadinimų neleidžia
 	Parental country	Tėvų kontrolės šalis
 	Two-letter country code of the parental table (for example US); empty: none	Dviejų raidžių lentelės šalies kodas (pvz., US); tuščia: nėra
+	Write Chapters and Tags	Įrašyti skyrius ir žymas
+	Chapters file	Skyrių failas
+	Remove all chapters	Pašalinti visus skyrius
+	Artist name	Atlikėjo vardas
+	Album name	Albumo pavadinimas
+	Release date	Išleidimo data

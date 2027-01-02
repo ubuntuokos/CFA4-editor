@@ -7853,3 +7853,9 @@ skills.install	Removed the skill {name} from {target}.	{name} скиллі {targ
 	A player set to a lower level does not play the DVD titles	Төменгі деңгейге орнатылған ойнатқыш DVD атауларын ойнатпайды
 	Parental country	Ата-ана бақылауы елі
 	Two-letter country code of the parental table (for example US); empty: none	Кестенің екі әріптік ел коды (мысалы, US); бос: жоқ
+	Write Chapters and Tags	Тараулар мен тегтерді жазу
+	Chapters file	Тараулар файлы
+	Remove all chapters	Барлық тарауларды жою
+	Artist name	Орындаушы аты
+	Album name	Альбом атауы
+	Release date	Шығарылған күні
