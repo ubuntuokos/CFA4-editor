@@ -7783,3 +7783,9 @@ skills.install	Removed the skill {name} from {target}.	已從 {target} 移除技
 	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	CFA4 資料庫無法使用，因此無法授權，也不會傳送任何內容。
 	The server asks for a key. Store it in the secret store.	伺服器要求金鑰。請將它儲存到密鑰庫。
 	Use http:// for a server on this computer, or https:// for a provider on the internet.	本機上的伺服器請使用 http://，網際網路上的供應商請使用 https://。
+	Normal duration	正常耗時
+	Slower than usual	比平常慢
+	Very long (still possible)	耗時很長（仍可執行）
+	Cannot run now	目前無法執行
+	Call a task slower above	超過此時間視為較慢工作
+	Call a task very long above	超過此時間視為極長工作

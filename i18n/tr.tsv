@@ -7785,3 +7785,9 @@ skills.install	Removed the skill {name} from {target}.	{name} skill {target} kon
 	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	CFA4 veritabanı kullanılamıyor, bu yüzden hiçbir şeye izin verilemez ve hiçbir şey gönderilmez.
 	The server asks for a key. Store it in the secret store.	Sunucu anahtar istiyor. Onu gizli bilgi deposunda saklayın.
 	Use http:// for a server on this computer, or https:// for a provider on the internet.	Bu bilgisayardaki sunucu için http://, internetteki sağlayıcı için https:// kullanın.
+	Normal duration	Normal süre
+	Slower than usual	Normalden yavaş
+	Very long (still possible)	Çok uzun (yine de mümkün)
+	Cannot run now	Şu anda çalıştırılamaz
+	Call a task slower above	Görevi şunun üzerinde yavaş say
+	Call a task very long above	Görevi şunun üzerinde çok uzun say

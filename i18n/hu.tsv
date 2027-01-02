@@ -8173,3 +8173,9 @@ skills.install	Removed the skill {name} from {target}.	A(z) {name} skill eltávo
 	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	A CFA4 adatbázisa nem érhető el, ezért semmit nem lehet engedélyezni, és semmi nem küldődik el.
 	The server asks for a key. Store it in the secret store.	A szerver kulcsot kér. Tárold a titoktárban.
 	Use http:// for a server on this computer, or https:// for a provider on the internet.	Ezen a gépen futó szerverhez http://, internetes szolgáltatóhoz https:// címet adj meg.
+	Normal duration	Szokásos időtartam
+	Slower than usual	A szokásosnál lassabb
+	Very long (still possible)	Nagyon hosszú (így is elindítható)
+	Cannot run now	Jelenleg nem futtatható
+	Call a task slower above	Lassabbnak számít a feladat e felett
+	Call a task very long above	Nagyon hosszúnak számít a feladat e felett

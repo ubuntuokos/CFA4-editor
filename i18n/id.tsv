@@ -7792,3 +7792,9 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} dihapus dari
 	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	Basis data CFA4 tidak tersedia, jadi tidak ada yang bisa diizinkan dan tidak ada yang dikirim.
 	The server asks for a key. Store it in the secret store.	Server meminta kunci. Simpan di penyimpanan rahasia.
 	Use http:// for a server on this computer, or https:// for a provider on the internet.	Gunakan http:// untuk server di komputer ini, atau https:// untuk penyedia di internet.
+	Normal duration	Durasi normal
+	Slower than usual	Lebih lambat dari biasanya
+	Very long (still possible)	Sangat lama (tetap bisa dijalankan)
+	Cannot run now	Tidak dapat dijalankan sekarang
+	Call a task slower above	Anggap tugas lebih lambat di atas
+	Call a task very long above	Anggap tugas sangat lama di atas

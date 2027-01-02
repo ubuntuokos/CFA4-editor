@@ -7786,3 +7786,9 @@ skills.install	Removed the skill {name} from {target}.	{name} скиллі {targ
 	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	CFA4 дерекқоры қолжетімсіз, сондықтан ештеңеге рұқсат берілмейді және ештеңе жіберілмейді.
 	The server asks for a key. Store it in the secret store.	Сервер кілт сұрайды. Оны құпиялар қоймасында сақтаңыз.
 	Use http:// for a server on this computer, or https:// for a provider on the internet.	Осы компьютердегі сервер үшін http://, интернеттегі провайдер үшін https:// пайдаланыңыз.
+	Normal duration	Қалыпты ұзақтық
+	Slower than usual	Әдеттегіден баяу
+	Very long (still possible)	Өте ұзақ (әлі де мүмкін)
+	Cannot run now	Қазір іске қосу мүмкін емес
+	Call a task slower above	Тапсырма баяу саналатын шек
+	Call a task very long above	Тапсырма өте ұзақ саналатын шек

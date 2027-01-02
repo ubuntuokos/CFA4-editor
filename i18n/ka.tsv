@@ -7787,3 +7787,9 @@ skills.install	Removed the skill {name} from {target}.	სქილი {name} �
 	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	CFA4-ის მონაცემთა ბაზა მიუწვდომელია, ამიტომ ვერაფერი დაიშვება და არაფერი იგზავნება.
 	The server asks for a key. Store it in the secret store.	სერვერი გასაღებს ითხოვს. შეინახეთ ის საიდუმლოებების საცავში.
 	Use http:// for a server on this computer, or https:// for a provider on the internet.	ამ კომპიუტერის სერვერისთვის გამოიყენეთ http://, ინტერნეტის მომწოდებლისთვის კი https://.
+	Normal duration	ჩვეულებრივი ხანგრძლივობა
+	Slower than usual	ჩვეულებრივზე ნელი
+	Very long (still possible)	ძალიან ხანგრძლივი (მაინც შესაძლებელია)
+	Cannot run now	ახლა ვერ გაეშვება
+	Call a task slower above	დავალება ნელად ითვლება ამაზე მეტისას
+	Call a task very long above	დავალება ძალიან ხანგრძლივად ითვლება ამაზე მეტისას

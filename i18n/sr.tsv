@@ -7784,3 +7784,9 @@ skills.install	Removed the skill {name} from {target}.	Скилл {name} укл�
 	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	CFA4 база података није доступна, па ништа не може да се дозволи и ништа се не шаље.
 	The server asks for a key. Store it in the secret store.	Сервер тражи кључ. Сачувајте га у складишту тајни.
 	Use http:// for a server on this computer, or https:// for a provider on the internet.	За сервер на овом рачунару користите http://, а за добављача на интернету https://.
+	Normal duration	Уобичајено трајање
+	Slower than usual	Спорије него обично
+	Very long (still possible)	Веома дуго (ипак могуће)
+	Cannot run now	Тренутно не може да се покрене
+	Call a task slower above	Задатак је спорији изнад
+	Call a task very long above	Задатак је веома дуг изнад

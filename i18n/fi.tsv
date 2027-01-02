@@ -7786,3 +7786,9 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} poistettu ko
 	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	CFA4-tietokanta ei ole käytettävissä, joten mitään ei voi sallia eikä mitään lähetetä.
 	The server asks for a key. Store it in the secret store.	Palvelin pyytää avainta. Tallenna se salaisuuksien säilöön.
 	Use http:// for a server on this computer, or https:// for a provider on the internet.	Käytä tämän tietokoneen palvelimelle http:// ja internetin palveluntarjoajalle https://.
+	Normal duration	Normaali kesto
+	Slower than usual	Tavallista hitaampi
+	Very long (still possible)	Erittäin pitkä (silti mahdollinen)
+	Cannot run now	Ei voida suorittaa nyt
+	Call a task slower above	Tehtävä on tavallista hitaampi yli
+	Call a task very long above	Tehtävä on erittäin pitkä yli

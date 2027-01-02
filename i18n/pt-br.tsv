@@ -7794,3 +7794,9 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} removida de 
 	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	O banco de dados do CFA4 não está disponível, então nada pode ser permitido e nada é enviado.
 	The server asks for a key. Store it in the secret store.	O servidor pede uma chave. Guarde-a no cofre de segredos.
 	Use http:// for a server on this computer, or https:// for a provider on the internet.	Use http:// para um servidor neste computador ou https:// para um provedor na internet.
+	Normal duration	Duração normal
+	Slower than usual	Mais lento que o normal
+	Very long (still possible)	Muito longo (ainda possível)
+	Cannot run now	Não pode ser executado agora
+	Call a task slower above	Considerar a tarefa lenta acima de
+	Call a task very long above	Considerar a tarefa muito longa acima de

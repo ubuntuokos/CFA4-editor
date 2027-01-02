@@ -2158,8 +2158,9 @@ fn build() -> Vec<CommandSpec> {
                     "finalRender" => Class::FinalRender,
                     other => return Err(bad("tasks.check", format!("unknown class `{other}`"))),
                 };
-                let v = s.tasks.preview(class, u64_p(p, "ramBytes").unwrap_or(0), u64_p(p, "cpuMilli").unwrap_or(0));
-                Ok(serde_json::json!({"verdict": v.verdict, "reasons": v.reasons, "ahead": v.ahead}))
+                let settings = s.prefs.general.outlook_settings();
+                let v = s.tasks.preview(class, u64_p(p, "ramBytes").unwrap_or(0), u64_p(p, "cpuMilli").unwrap_or(0), &settings);
+                Ok(serde_json::json!({"verdict": v.verdict, "reasons": v.reasons, "ahead": v.ahead, "outlook": v.outlook}))
             }
         ),
         // MI-F1: the Media Intelligence index (CFA4-MEDIA-INTELLIGENCE-001); behind `cfa4_mi::MediaIndex`

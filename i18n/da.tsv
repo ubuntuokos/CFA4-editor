@@ -7786,3 +7786,9 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} fjernet fra 
 	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	CFA4-databasen er ikke tilgængelig, så intet kan tillades, og intet sendes.
 	The server asks for a key. Store it in the secret store.	Serveren beder om en nøgle. Gem den i hemmelighedslageret.
 	Use http:// for a server on this computer, or https:// for a provider on the internet.	Brug http:// til en server på denne computer og https:// til en udbyder på internettet.
+	Normal duration	Normal varighed
+	Slower than usual	Langsommere end normalt
+	Very long (still possible)	Meget lang (stadig mulig)
+	Cannot run now	Kan ikke køre nu
+	Call a task slower above	Kald en opgave langsommere over
+	Call a task very long above	Kald en opgave meget lang over

@@ -7778,3 +7778,9 @@ skills.install	Removed the skill {name} from {target}.	스킬 {name}을(를) {ta
 	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	CFA4 데이터베이스를 사용할 수 없으므로 아무것도 허용할 수 없고 아무것도 전송되지 않습니다.
 	The server asks for a key. Store it in the secret store.	서버가 키를 요청합니다. 비밀 저장소에 저장하세요.
 	Use http:// for a server on this computer, or https:// for a provider on the internet.	이 컴퓨터의 서버에는 http://, 인터넷의 제공자에는 https://를 사용하세요.
+	Normal duration	보통 소요 시간
+	Slower than usual	평소보다 느림
+	Very long (still possible)	매우 오래 걸림(실행은 가능)
+	Cannot run now	지금은 실행할 수 없음
+	Call a task slower above	이보다 길면 느린 작업
+	Call a task very long above	이보다 길면 매우 긴 작업

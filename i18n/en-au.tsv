@@ -49,3 +49,9 @@
 	video;editor;film;timeline;color;grading;nle;	video;editor;film;timeline;colour;grading;nle;
 	video;video editor;timeline;color grading;nle;	video;video editor;timeline;colour grading;nle;
 	This camera has no permanent identifier; its device number can change.	This camera has no permanent identifier; its device number can change.
+	Normal duration	Normal duration
+	Slower than usual	Slower than usual
+	Very long (still possible)	Very long (still possible)
+	Cannot run now	Cannot run now
+	Call a task slower above	Call a task slower above
+	Call a task very long above	Call a task very long above

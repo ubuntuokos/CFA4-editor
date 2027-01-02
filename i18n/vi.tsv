@@ -7784,3 +7784,9 @@ skills.install	Removed the skill {name} from {target}.	Đã gỡ skill {name} kh
 	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	Không dùng được cơ sở dữ liệu CFA4 nên không thể cho phép gì và không có gì được gửi đi.
 	The server asks for a key. Store it in the secret store.	Máy chủ yêu cầu khóa. Hãy lưu nó vào kho bí mật.
 	Use http:// for a server on this computer, or https:// for a provider on the internet.	Dùng http:// cho máy chủ trên máy tính này, hoặc https:// cho nhà cung cấp trên internet.
+	Normal duration	Thời lượng bình thường
+	Slower than usual	Chậm hơn thường lệ
+	Very long (still possible)	Rất lâu (vẫn có thể chạy)
+	Cannot run now	Hiện không thể chạy
+	Call a task slower above	Coi tác vụ là chậm khi vượt quá
+	Call a task very long above	Coi tác vụ là rất lâu khi vượt quá

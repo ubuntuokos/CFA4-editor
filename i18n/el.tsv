@@ -7786,3 +7786,9 @@ skills.install	Removed the skill {name} from {target}.	Το skill {name} αφα�
 	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	Η βάση δεδομένων του CFA4 δεν είναι διαθέσιμη, επομένως τίποτα δεν μπορεί να επιτραπεί και τίποτα δεν αποστέλλεται.
 	The server asks for a key. Store it in the secret store.	Ο διακομιστής ζητά κλειδί. Αποθηκεύστε το στον χώρο απορρήτων.
 	Use http:// for a server on this computer, or https:// for a provider on the internet.	Χρησιμοποιήστε http:// για διακομιστή σε αυτόν τον υπολογιστή ή https:// για πάροχο στο διαδίκτυο.
+	Normal duration	Κανονική διάρκεια
+	Slower than usual	Πιο αργό από το συνηθισμένο
+	Very long (still possible)	Πολύ μεγάλη διάρκεια (παραμένει εφικτό)
+	Cannot run now	Δεν μπορεί να εκτελεστεί τώρα
+	Call a task slower above	Μια εργασία θεωρείται πιο αργή πάνω από
+	Call a task very long above	Μια εργασία θεωρείται πολύ μεγάλη πάνω από

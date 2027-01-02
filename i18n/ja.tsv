@@ -7802,3 +7802,9 @@ skills.install	Removed the skill {name} from {target}.	スキル {name} を {tar
 	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	CFA4 データベースを利用できないため、何も許可できず、何も送信されません。
 	The server asks for a key. Store it in the secret store.	サーバーがキーを要求しています。シークレットストアに保存してください。
 	Use http:// for a server on this computer, or https:// for a provider on the internet.	このコンピューター上のサーバーには http://、インターネット上のプロバイダーには https:// を使ってください。
+	Normal duration	通常の所要時間
+	Slower than usual	通常より時間がかかる
+	Very long (still possible)	非常に長い（実行は可能）
+	Cannot run now	現在は実行できません
+	Call a task slower above	これを超えると「時間がかかる」タスク
+	Call a task very long above	これを超えると「非常に長い」タスク

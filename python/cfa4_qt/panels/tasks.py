@@ -62,6 +62,9 @@ DECISIONS = (("runNow", N_("Run now"), "▶"), ("nextSlot", N_("Next slot"), "�
 # tasks that have not started can be moved within their class (``tasks.setPriority``)
 NOT_STARTED = ("scheduled", "queued", "waiting", "paused", "blocked")
 PRIORITIES = ("low", "normal", "high")
+# ``tasks.check``'s time category; an engine sends none while the time is unknown
+OUTLOOKS = {"normal": N_("Normal duration"), "slower": N_("Slower than usual"), "veryLong": N_("Very long (still possible)"), "notExecutableNow": N_("Cannot run now")}
+CHECK_LIMIT = 16  # different requests asked per poll
 PRIORITY_NOTES = {"low": N_("Low priority"), "high": N_("High priority")}
 # the panel's own actions of the decision rows: they show, they never decide
 SHOW_TASK = "panel.showTask"
@@ -227,7 +230,7 @@ def task_rows(tasks: Any) -> list[dict[str, Any]]:
         note = PRIORITY_NOTES.get(str(t.get("priority") or ""))
         if note:
             detail = " · ".join(p for p in (tr(note), detail) if p)
-        out.append({
+        entry = {
             "kind": "task",
             "id": t.get("id"),
             "name": str(t.get("label") or t.get("id") or "")[:200],
@@ -236,8 +239,33 @@ def task_rows(tasks: Any) -> list[dict[str, Any]]:
             "eta": "",
             "finished": state in ("succeeded", "failed", "cancelled"),
             "actions": [(key, tr(label), icon, "tasks.decide", {"id": t["id"], "action": key}) for key, label, icon in DECISIONS if key in offered] if decide else _moves(t),
-        })
+        }
+        if state in NOT_STARTED:
+            entry["check"] = _request(t)
+        out.append(entry)
     return out
+
+
+def _request(t: dict[str, Any]) -> tuple[str, int, int] | None:
+    """What ``tasks.check`` is asked about a task that has not started."""
+    cls = str(t.get("class") or "")
+    if cls not in TASK_CLASSES:
+        return None
+    ram, cpu = (min(max(_number(t.get(k)) or 0.0, 0.0), float(1 << 62)) for k in ("ramBytes", "cpuMilli"))
+    return cls, int(ram), int(cpu)
+
+
+def outlook_note(result: Any) -> str:
+    """The time category of a ``tasks.check`` reply, with the reasons when it cannot run; "" when
+    the engine sends none."""
+    if not isinstance(result, dict):
+        return ""
+    key = result.get("outlook")
+    if not isinstance(key, str) or key not in OUTLOOKS:
+        return ""
+    note = tr(OUTLOOKS[key])
+    reasons = "; ".join(_strings(result.get("reasons")))[:500] if key == "notExecutableNow" else ""
+    return f"{note}: {reasons}" if reasons else note
 
 
 def _note(rid: str, text: str) -> dict[str, Any]:
@@ -397,6 +425,7 @@ class TaskManagerPanel(QWidget):
         self.polls = 0
         self.unavailable: dict[str, str] = {}
         self.pending: set[str] = set()
+        self.outlooks: dict[tuple[str, int, int], str] = {}
         self.summary = QLabel(tr("Nothing is running."), self)
         self.summary.setObjectName("taskManager.summary")
         self.summary.setWordWrap(True)
@@ -470,12 +499,37 @@ class TaskManagerPanel(QWidget):
             return
         for key, cmd, parse in (("jobs", "jobs.list", job_rows), ("exports", "export.queue.list", export_rows), ("queue", "tasks.list", task_rows), ("approvals", "external.approval.list", approval_rows), ("ai", "ai.job.list", ai_job_rows)):
             self._read(key, cmd, {}, parse)
+        self._check_waiting()
         if "resources" not in self.pending:
             self.pending.add("resources")
             self.engine.execute("tasks.resources", {}, on_reply=lambda r, _b: self.set_resources(r), on_error=lambda _m: self.set_resources(None))
         if self.polls % HISTORY_EVERY == 0 and self.groups["history"].isExpanded():
             self._read_history()
         self.polls += 1
+
+    def _check_waiting(self) -> None:
+        """Ask ``tasks.check`` once for each different request of the tasks not yet started."""
+        wanted = list(dict.fromkeys(r["check"] for r in self.sources["queue"] if r.get("check")))[:CHECK_LIMIT]
+        self.outlooks = {k: v for k, v in self.outlooks.items() if k in wanted}
+        for request in wanted:
+            key = f"check:{request}"
+            if key in self.pending:
+                continue
+            self.pending.add(key)
+            cls, ram, cpu = request
+            self.engine.execute(
+                "tasks.check",
+                {"class": cls, "ramBytes": ram, "cpuMilli": cpu},
+                on_reply=lambda r, _b, request=request: self.set_outlook(request, r),
+                on_error=lambda _m, request=request: self.set_outlook(request, None),
+            )
+
+    def set_outlook(self, request: tuple[str, int, int], result: Any) -> None:
+        self.pending.discard(f"check:{request}")
+        note = outlook_note(result)
+        if self.outlooks.get(request, "") != note:
+            self.outlooks[request] = note
+            self.redraw()
 
     def _read_history(self) -> None:
         if getattr(self.engine, "running", False):
@@ -520,6 +574,8 @@ class TaskManagerPanel(QWidget):
             group = self.groups[key]
             source = decisions if key == "decisions" else self.sources[key]
             rows = [r for r in source if show_finished or key == "history" or not r["finished"]]
+            if key == "queue":
+                rows = [self._with_outlook(r) for r in rows]
             if key in self.unavailable:
                 note = tr("Not reported by this engine yet.") if key == "queue" else fmt("Not available: {why}", why=self.unavailable[key])
                 rows = [{"kind": key, "id": "unavailable", "name": note, "state": "", "detail": "", "eta": "", "finished": False, "actions": []}]
@@ -539,6 +595,10 @@ class TaskManagerPanel(QWidget):
         self.groups["decisions"].setHidden(not decisions)
         self.summary.setText(summary(self.sources["jobs"] + self.sources["exports"]))
         self.summary.setAccessibleDescription(self.summary.text())
+
+    def _with_outlook(self, row: dict[str, Any]) -> dict[str, Any]:
+        note = self.outlooks.get(row.get("check"), "")  # type: ignore[arg-type]
+        return {**row, "detail": " · ".join(p for p in (note, row["detail"]) if p)} if note else row
 
     def _fill(self, item: QTreeWidgetItem, r: dict[str, Any]) -> None:
         key = f"taskManager.{r['kind']}.{r['id']}"

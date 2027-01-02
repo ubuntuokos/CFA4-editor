@@ -7787,3 +7787,9 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} pašalintas 
 	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	CFA4 duomenų bazė nepasiekiama, todėl nieko negalima leisti ir niekas nesiunčiama.
 	The server asks for a key. Store it in the secret store.	Serveris prašo rakto. Išsaugokite jį paslapčių saugykloje.
 	Use http:// for a server on this computer, or https:// for a provider on the internet.	Serveriui šiame kompiuteryje naudokite http://, o tiekėjui internete – https://.
+	Normal duration	Įprasta trukmė
+	Slower than usual	Lėčiau nei įprasta
+	Very long (still possible)	Labai ilgai (vis tiek įmanoma)
+	Cannot run now	Dabar paleisti negalima
+	Call a task slower above	Užduotis laikoma lėtesne virš
+	Call a task very long above	Užduotis laikoma labai ilga virš

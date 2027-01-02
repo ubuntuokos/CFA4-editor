@@ -7784,3 +7784,9 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} odstraněn z
 	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	Databáze CFA4 není dostupná, takže nelze nic povolit a nic se neodesílá.
 	The server asks for a key. Store it in the secret store.	Server vyžaduje klíč. Uložte ho do úložiště tajemství.
 	Use http:// for a server on this computer, or https:// for a provider on the internet.	Pro server na tomto počítači použijte http://, pro poskytovatele na internetu https://.
+	Normal duration	Běžná doba trvání
+	Slower than usual	Pomalejší než obvykle
+	Very long (still possible)	Velmi dlouhé (stále možné)
+	Cannot run now	Nyní nelze spustit
+	Call a task slower above	Úlohu označit jako pomalejší nad
+	Call a task very long above	Úlohu označit jako velmi dlouhou nad

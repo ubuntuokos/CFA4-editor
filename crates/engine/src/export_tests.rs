@@ -1018,6 +1018,7 @@ fn a_queued_export_waits_for_memory_and_starts_once_there_is_room() {
     let check = s.execute("tasks.check", json!({"class": "finalRender", "ramBytes": GIB})).unwrap();
     assert_eq!(check["verdict"], "wait", "{check}");
     assert!(check["reasons"][0].as_str().unwrap().contains("memory"), "{check}");
+    assert_eq!(check["outlook"], json!(null), "no time estimate: no category, never a guessed one");
     assert!(s.execute("tasks.check", json!({"class": "bogus"})).is_err());
     assert_eq!(s.tasks.held(), 0, "a check reserves nothing");
 }
