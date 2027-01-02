@@ -14,5 +14,5 @@ Face detection for CFA4 (layer L2): Auto Reframe's **Face** subject and the Quic
 - **Without the model** (or the feature) nothing fails: Auto Reframe keeps the saliency centroid.
 - `decode`, `nms` and `pick` are pure functions, tested without the model; with
   `CFA4_YUNET_MODEL=/path/yunet_n_dynamic.onnx` the end-to-end test runs the real model. Without the
-  variable it looks for `/opt/AI-modells/CFA4/yunet/yunet_n_dynamic.onnx` (AGENTS.md R9.1).
+  variable it looks for `/opt/AI-modells/CFA4/yunet/yunet_n_dynamic.onnx`.
 - `examples/probe.rs`: faces in a raw RGB file (`ffmpeg -i in.jpg -f rawvideo -pix_fmt rgb24 in.rgb`).
