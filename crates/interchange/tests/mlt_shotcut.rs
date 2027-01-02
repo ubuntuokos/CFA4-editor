@@ -410,3 +410,83 @@ fn image_sequences_and_proxy_clips() {
     assert_eq!(o.media, cfa4_project::MediaRef::File { path: "/orig/a.mp4".into() }, "{rep}");
     assert_eq!(o.proxy, Some(cfa4_project::MediaRef::File { path: "/proxy/a.mp4".into() }));
 }
+
+// ---- SC-5.7: Shotcut Adjustment Clip (`meta.fx_cut`) -> Adjustment Layer ----------------------
+
+/// V1 holds a clip, V2 an Adjustment Clip over it. `fx_cut` is written on the producer and the entry
+/// as Shotcut 26.9 does; `filters` sit on the color producer.
+fn adjustment_doc(fx_cut: &str, filters: &str, entry_extra: &str) -> String {
+    let extra = format!(
+        r#"<producer id="adj" in="0" out="49"><property name="mlt_service">color</property><property name="resource">0</property><property name="meta.fx_cut">{fx_cut}</property>{filters}</producer>"#
+    );
+    let pl = format!(
+        r#"<playlist id="playlist0"><property name="shotcut:video">1</property><property name="shotcut:name">V1</property><entry producer="c0" in="0" out="49"/></playlist>
+<playlist id="playlist1"><property name="shotcut:video">1</property><property name="shotcut:name">V2</property><blank length="10"/><entry producer="adj" in="0" out="29">{entry_extra}</entry></playlist>"#
+    );
+    doc(&pl, r#"<track producer="playlist0"/><track producer="playlist1"/>"#, &extra)
+}
+
+fn is_adjustment(imp: &Imported, t: &Track, i: usize) -> bool {
+    imp.project.item(t.items[i].item).is_some_and(|p| matches!(p.kind, cfa4_project::ItemKind::AdjustmentLayer { .. }))
+}
+
+const HUE: &str = r#"<filter><property name="mlt_service">brightness</property><property name="shotcut:filter">brightnessOpacity</property><property name="level">1.5</property></filter>"#;
+
+#[test]
+fn an_adjustment_clip_becomes_an_adjustment_layer_with_its_filter() {
+    let (imp, rep) = open(adjustment_doc("1", HUE, r#"<property name="meta.fx_cut">1</property>"#).as_bytes());
+    let s = seq(&imp);
+    assert_eq!(s.video_tracks.len(), 2, "{rep}");
+    let (lower, upper) = (&s.video_tracks[0], &s.video_tracks[1]);
+    // the lower clip is a normal clip with no filter; the layer sits where the entry is, as long as the entry
+    assert!(!is_adjustment(&imp, lower, 0), "{rep}");
+    assert!(lower.items[0].effect("brightness_contrast").is_none(), "{rep}");
+    assert!(is_adjustment(&imp, upper, 0), "{rep}");
+    assert_eq!(spans(upper, 25), vec![(10, 30)], "{rep}");
+    assert!(upper.items[0].effect("brightness_contrast").is_some(), "{rep}");
+    assert!(rep.mentions("Adjustment Layer"), "{rep}");
+    assert!(!rep.mentions("changes nothing"), "{rep}");
+}
+
+#[test]
+fn a_fx_cut_on_the_entry_alone_is_enough() {
+    let doc = adjustment_doc("0", HUE, r#"<property name="meta.fx_cut">1</property>"#);
+    let (imp, rep) = open(doc.as_bytes());
+    assert!(is_adjustment(&imp, &seq(&imp).video_tracks[1], 0), "{rep}");
+}
+
+#[test]
+fn an_unknown_filter_on_the_adjustment_clip_is_named_and_the_empty_layer_reported() {
+    let f = r#"<filter><property name="mlt_service">rnnoise</property><property name="shotcut:filter">rnnoise</property></filter>"#;
+    let (imp, rep) = open(adjustment_doc("1", f, "").as_bytes());
+    let upper = &seq(&imp).video_tracks[1];
+    assert!(is_adjustment(&imp, upper, 0), "{rep}");
+    assert!(rep.mentions("rnnoise"), "{rep}");
+    assert!(rep.mentions("changes nothing"), "{rep}");
+}
+
+#[test]
+fn an_adjustment_clip_on_the_lowest_track_is_reported() {
+    let extra = r#"<producer id="adj" in="0" out="49"><property name="mlt_service">color</property><property name="resource">0</property><property name="meta.fx_cut">1</property></producer>"#;
+    let pl = r#"<playlist id="playlist0"><property name="shotcut:video">1</property><entry producer="adj" in="0" out="9"/></playlist>"#;
+    let (imp, rep) = open(doc(pl, r#"<track producer="playlist0"/>"#, extra).as_bytes());
+    assert!(is_adjustment(&imp, &seq(&imp).video_tracks[0], 0), "{rep}");
+    assert!(rep.mentions("nothing below"), "{rep}");
+}
+
+#[test]
+fn a_broken_or_zero_fx_cut_is_an_ordinary_clip_and_never_a_crash() {
+    for v in ["0", "", "abc", "1e9999", "-", " "] {
+        let (imp, rep) = open(adjustment_doc(v, HUE, "").as_bytes());
+        let upper = &seq(&imp).video_tracks[1];
+        assert!(!is_adjustment(&imp, upper, 0), "fx_cut {v:?}: {rep}");
+    }
+}
+
+#[test]
+fn an_adjustment_clip_on_an_audio_track_is_not_made_a_layer() {
+    let extra = r#"<producer id="adj" in="0" out="49"><property name="mlt_service">color</property><property name="resource">0</property><property name="meta.fx_cut">1</property></producer>"#;
+    let pl = r#"<playlist id="playlist0"><property name="shotcut:audio">1</property><entry producer="adj" in="0" out="9"/></playlist>"#;
+    let (imp, rep) = open(doc(pl, r#"<track producer="playlist0"/>"#, extra).as_bytes());
+    assert!(seq(&imp).video_tracks.is_empty(), "{rep}");
+}

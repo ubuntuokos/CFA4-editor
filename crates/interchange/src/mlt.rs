@@ -110,6 +110,13 @@ fn is_mix(prod: Node<'_, '_>) -> bool {
                 && children(prod, "transition").any(|t| matches!(prop(t, "mlt_service"), Some("luma" | "movit.luma_mix")))))
 }
 
+/// Whether `n` (a producer or a playlist entry) is marked as a Shotcut Adjustment Clip: the property
+/// `meta.fx_cut` is a non-zero whole number (SC-5.7). Anything else, a missing or broken value
+/// included, is not.
+fn is_fx_cut(n: Node<'_, '_>) -> bool {
+    prop(n, "meta.fx_cut").and_then(|v| v.trim().parse::<i64>().ok()).is_some_and(|v| v != 0)
+}
+
 /// Whether any element below `n` has a property whose name starts with `prefix`.
 fn has_prefixed_property(n: Node<'_, '_>, prefix: &str) -> bool {
     n.descendants().any(|d| d.is_element() && d.tag_name().name() == "property" && d.attribute("name").is_some_and(|k| k.starts_with(prefix)))
@@ -680,14 +687,21 @@ impl<'a, 'd> Imp<'a, 'd, '_> {
                     let frames = last.saturating_sub(first).saturating_add(1);
                     let start = cursor;
                     cursor = cursor.saturating_add(frames);
-                    let Some((item, speed)) = self.media_of(pid, prod, kind, 0) else { continue };
+                    // a Shotcut Adjustment Clip (`meta.fx_cut`) is a CFA4 Adjustment Layer (SC-5.7)
+                    let fx_cut = self.dialect == Dialect::Shotcut && kind == TrackKind::Video && (is_fx_cut(prod) || is_fx_cut(e));
+                    let made = if fx_cut { Some((self.adjustment_layer(pid, prod, frames), 1.0)) } else { self.media_of(pid, prod, kind, 0) };
+                    let Some((item, speed)) = made else { continue };
                     let name = self.clip_name(prod, item);
                     let mut ti = self.b.clip(item, kind, &name, self.rate.tick_of(start), self.rate.tick_of(frames), Tick::ZERO);
                     ti.source_in = crate::common::scaled(self.rate.tick_of(first), speed);
                     if (speed - 1.0).abs() > 1e-9 {
                         ti.speed = speed;
                     }
+                    let before = ti.effects.len();
                     self.effects(e, prod, kind, &mut ti);
+                    if fx_cut {
+                        self.adjustment_report(&ti, before, start);
+                    }
                     out.push(Laid { ti, start, end: cursor });
                 }
                 // nested playlists are not mixes, only the entry and blank elements place clips
@@ -695,6 +709,35 @@ impl<'a, 'd> Imp<'a, 'd, '_> {
             }
         }
         out
+    }
+
+    /// The Adjustment Layer item of a Shotcut Adjustment Clip: one item per producer, as long as the
+    /// producer (or the longest entry that uses it), the size and rate of the sequence (SC-5.7). The
+    /// producer's own picture is not imported: Shotcut hides it too.
+    fn adjustment_layer(&mut self, pid: &str, prod: Node<'a, 'd>, frames: i64) -> ItemId {
+        let key = format!("fx_cut:{pid}");
+        if let Some(id) = self.b.find_media(&key) {
+            return id;
+        }
+        let length = self.frames_attr(prod, "out").map(|o| o.saturating_add(1)).unwrap_or(0).max(frames).max(1);
+        let name = prop(prod, "shotcut:caption").filter(|n| !n.is_empty()).unwrap_or("Adjustment Layer").to_string();
+        let kind = ItemKind::AdjustmentLayer { width: self.dim.0 as u32, height: self.dim.1 as u32, rate: self.rate, duration: self.rate.tick_of(length) };
+        let id = self.b.p.add_item(&name, Label::Lavender, kind, None);
+        self.b.register_media(&key, id);
+        id
+    }
+
+    /// What the importer says about an Adjustment Clip: that it became a layer, and when the layer
+    /// would do nothing (no filter CFA4 knows, or no video track below it).
+    fn adjustment_report(&mut self, ti: &TrackItem, effects_before: usize, start: i64) {
+        let at = format!("{}, clip {:?}, frame {start}", self.cur_track, ti.name);
+        self.report.info("a Shotcut Adjustment Clip was imported as an Adjustment Layer: its filters apply to the tracks below it");
+        if ti.effects.len() == effects_before {
+            self.report.warn_at(at.clone(), "the Adjustment Layer has no filter CFA4 knows and changes nothing");
+        }
+        if self.report.context.as_ref().is_some_and(|c| c.video && c.track == 0) {
+            self.report.warn_at(at, "the Adjustment Layer is on the lowest video track: there is nothing below it to adjust");
+        }
     }
 
     /// Place laid clips on track `at` (or the next free one); the track each clip got.
