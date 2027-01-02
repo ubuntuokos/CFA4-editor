@@ -27,7 +27,7 @@
 use cfa4_route::Vendor;
 use serde::{Deserialize, Serialize};
 
-use crate::budget::Budget;
+use crate::budget::{Budget, GpuBudget};
 use crate::monitor::{Level, Monitor, Signal};
 use crate::resources::Snapshot;
 
@@ -143,6 +143,17 @@ struct Held {
     unsettled_samples: u32,
 }
 
+/// What one budgeted GPU can still give, as [`Manager::check`] computes it.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(crate) struct GpuRoom {
+    /// The VRAM signal is sustained: the card takes no new work.
+    pub(crate) pressured: bool,
+    /// Budget minus what reservations already hold.
+    pub(crate) in_budget: u64,
+    /// Free on the card now, minus the reserve and the unsettled grants; `None`: unreadable.
+    pub(crate) now: Option<u64>,
+}
+
 /// Samples after a grant before its use is assumed to show in [`Snapshot`]'s current load.
 pub const DEFAULT_SETTLE_SAMPLES: u32 = 3;
 
@@ -218,6 +229,30 @@ impl Manager {
         self.held.iter().filter(|h| h.gpu_node.as_deref() == Some(node)).fold(0u64, |a, h| a.saturating_add(h.request.gpu.as_ref().map_or(0, |g| g.vram_bytes)))
     }
 
+    /// The VRAM reservations held on `node`: id, class and bytes.
+    pub fn vram_grants<'a>(&'a self, node: &'a str) -> impl Iterator<Item = (ReservationId, Class, u64)> + 'a {
+        self.held
+            .iter()
+            .filter(move |h| h.gpu_node.as_deref() == Some(node))
+            .filter_map(|h| h.request.gpu.as_ref().map(|g| (h.id, h.request.class, g.vram_bytes)))
+    }
+
+    /// The GPUs that hold a reservation now (each once, in order).
+    pub fn reserved_gpu_nodes(&self) -> Vec<String> {
+        let mut nodes: Vec<String> = self.held.iter().filter_map(|h| h.gpu_node.clone()).collect();
+        nodes.sort();
+        nodes.dedup();
+        nodes
+    }
+
+    pub(crate) fn gpu_room(&self, g: &GpuBudget, snap: &Snapshot, monitor: &Monitor) -> GpuRoom {
+        GpuRoom {
+            pressured: monitor.level(&Signal::Vram(g.node.clone())) == Level::Sustained,
+            in_budget: g.vram_bytes.saturating_sub(self.reserved_vram_bytes(&g.node)),
+            now: snap.vram_free_bytes(&g.node).map(|f| f.saturating_sub(g.vram_reserve_bytes).saturating_sub(self.unsettled_vram_bytes(&g.node))),
+        }
+    }
+
     /// Grant everything `request` needs, or nothing.
     pub fn try_reserve(&mut self, request: &Request, snap: &Snapshot, monitor: &Monitor) -> Result<Grant, Denied> {
         let gpu_node = self.check(request, snap, monitor)?;
@@ -289,20 +324,16 @@ impl Manager {
             let mut best: Option<(bool, u64, &str)> = None;
             let mut gpu_waits = Vec::new();
             for g in fitting {
-                let signal = Signal::Vram(g.node.clone());
-                let level = monitor.level(&signal);
-                if level == Level::Sustained {
-                    gpu_waits.push(WaitReason::Pressure { signal, level });
+                let GpuRoom { pressured, in_budget: free_in_budget, now } = self.gpu_room(g, snap, monitor);
+                if pressured {
+                    gpu_waits.push(WaitReason::Pressure { signal: Signal::Vram(g.node.clone()), level: Level::Sustained });
                     continue;
                 }
-                let free_in_budget = g.vram_bytes.saturating_sub(self.reserved_vram_bytes(&g.node));
                 if gpu.vram_bytes > free_in_budget {
                     gpu_waits.push(WaitReason::Reserved { resource: Resource::Vram { node: Some(g.node.clone()) }, free_in_budget });
                     continue;
                 }
-                let Some(free_now) =
-                    snap.vram_free_bytes(&g.node).map(|f| f.saturating_sub(g.vram_reserve_bytes).saturating_sub(self.unsettled_vram_bytes(&g.node)))
-                else {
+                let Some(free_now) = now else {
                     gpu_waits.push(WaitReason::Unknown { resource: Resource::Vram { node: Some(g.node.clone()) } });
                     continue;
                 };

@@ -8249,3 +8249,5 @@ skills.install	Removed the skill {name} from {target}.	A(z) {name} skill eltávo
 	Truck	Oldalfahrt
 	Crane	Daru
 	Handheld	Kézikamera
+	Task GPU Memory	Feladatok GPU-memóriája
+	the GPU is not available	a GPU nem érhető el

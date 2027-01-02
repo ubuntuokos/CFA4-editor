@@ -48,6 +48,7 @@ pub mod gpumem;
 pub mod history;
 pub mod index;
 pub mod journal;
+pub mod ledger;
 pub mod lifecycle;
 pub mod manager;
 pub mod monitor;
@@ -66,6 +67,7 @@ pub use class::{AiFloor, FloorReason, RamProfile, ai_floor, cpu_llm_floor, ram_p
 pub use history::{HistoryCursor, HistoryEntry, HistoryPage, MAX_HISTORY, TaskHistory};
 pub use index::{IndexJob, IndexStage};
 pub use journal::{Note, TaskJournal};
+pub use ledger::{GpuLedger, Ledger, LedgerGrant, PeerAccess, RamLedger, gpu_inventory_complete, ledger};
 pub use lifecycle::{
     AiApproval, AiJobObservation, AiJobsName, AiRunStage, JobDisplayState, LicenseSubject, NEEDS_ACCEPTANCE, ResourceSituation, ai_jobs_name, display_ai_job,
     display_non_ai, is_sdk_capability_id, is_transitional_capability_alias, outer_layer_may_retry,
