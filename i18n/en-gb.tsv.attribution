@@ -6,3 +6,6 @@ license:      GPL-3.0-or-later
 license-file: LICENSE
 added:        2026-12-23 by ubuntuokos (sidecar; the catalog predates it)
 notes:        Clean-room British English (spelling overrides) spellings that differ from the US-English source (207 entries), written from the plain meaning of the English labels; no proprietary localisation resource was consulted or copied.
+source-2:     1 entries taken from the Kdenlive translations (KDE l10n, po/en_GB/kdenlive.po)
+license-2:    GPL-3.0-only OR LicenseRef-KDE-Accepted-GPL (Kdenlive REUSE.toml, po/**)
+authors-2:    Steve Allewell
