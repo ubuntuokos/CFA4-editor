@@ -7773,3 +7773,5 @@ skills.install	Removed the skill {name} from {target}.	{name} skill {target} kon
 	“{v}” is not a moment to appear at: write a spoken word in quotes, a narration cue in brackets ([intro]) or a timeline marker after # (#Cast)	“{v}” bir görünme anı değil: söylenen bir sözcüğü tırnak içinde, bir anlatım işaretini köşeli ayraç içinde ([intro]) ya da # ardından bir zaman çizelgesi işaretçisini (#Oyuncular) yazın
 	Until the narration ends ({time})	Anlatım bitene kadar ({time})
 	Set 3D Asset Details	3B varlık bilgilerini ayarla
+	No job has run yet.	Henüz hiçbir iş çalıştırılmadı.
+	This version of the AI service does not support jobs.	Yapay zekâ hizmetinin bu sürümü işleri desteklemiyor.

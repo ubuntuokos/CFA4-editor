@@ -7766,3 +7766,5 @@ skills.install	Removed the skill {name} from {target}.	스킬 {name}을(를) {ta
 	“{v}” is not a moment to appear at: write a spoken word in quotes, a narration cue in brackets ([intro]) or a timeline marker after # (#Cast)	“{v}”은(는) 표시 시점이 아닙니다. 말하는 단어는 따옴표로, 내레이션 큐는 대괄호로([intro]), 타임라인 마커는 # 뒤에(#출연) 쓰세요
 	Until the narration ends ({time})	내레이션이 끝날 때까지 ({time})
 	Set 3D Asset Details	3D 에셋 정보 설정
+	No job has run yet.	아직 실행된 작업이 없습니다.
+	This version of the AI service does not support jobs.	이 버전의 AI 서비스는 작업을 지원하지 않습니다.

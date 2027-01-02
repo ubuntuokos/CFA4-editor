@@ -4423,6 +4423,7 @@ fn build() -> Vec<CommandSpec> {
     v.extend(crate::dcp_export::commands());
     v.extend(crate::ai_runtime::commands());
     v.extend(crate::ai_provider::specs());
+    v.extend(crate::ai_runtime_jobs::commands());
     v.extend(crate::ai_jobs_commands::commands());
     v.extend(crate::transcript::commands());
     v.extend(crate::external_import::commands());

@@ -7772,3 +7772,5 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} odstraněn z
 	“{v}” is not a moment to appear at: write a spoken word in quotes, a narration cue in brackets ([intro]) or a timeline marker after # (#Cast)	“{v}” není okamžik zobrazení: napište vyslovené slovo do uvozovek, značku vyprávění do hranatých závorek ([intro]) nebo značku časové osy za # (#Obsazení)
 	Until the narration ends ({time})	Do konce vyprávění ({time})
 	Set 3D Asset Details	Nastavit údaje 3D aktiva
+	No job has run yet.	Zatím neproběhla žádná úloha.
+	This version of the AI service does not support jobs.	Tato verze služby AI nepodporuje úlohy.

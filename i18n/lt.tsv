@@ -7560,7 +7560,7 @@ skills.error	SKILL_NOT_FOUND	Skillas nerastas.
 skills.error	SKILL_PATH_ESCAPE	Skillas išeitų iš savo katalogo (draudžiamas kelias arba simbolinė nuoroda).
 skills.error	SKILL_UNKNOWN_ID	Registre nėra skillo su šiuo identifikatoriumi.
 	Files	Failai
-	Validated	Patikrinta
+	Validated	Patvirtinta
 	Reviewed	Peržiūrėta
 	Review queue	Peržiūros eilė
 	Released	Paleista
@@ -7775,3 +7775,5 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} pašalintas 
 	“{v}” is not a moment to appear at: write a spoken word in quotes, a narration cue in brackets ([intro]) or a timeline marker after # (#Cast)	“{v}” nėra pasirodymo akimirka: įrašykite ištariamą žodį kabutėse, pasakojimo žymę laužtiniuose skliaustuose ([intro]) arba laiko juostos žymeklį po # (#Aktoriai)
 	Until the narration ends ({time})	Kol baigiasi pasakojimas ({time})
 	Set 3D Asset Details	Nustatyti 3D ištekliaus duomenis
+	No job has run yet.	Dar nebuvo vykdyta nė viena užduotis.
+	This version of the AI service does not support jobs.	Ši DI paslaugos versija nepalaiko užduočių.

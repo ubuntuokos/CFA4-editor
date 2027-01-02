@@ -21,6 +21,8 @@ Not here yet: model registration, load and inference commands, and the Qt enable
 
 A generation is a task of the CFA4 task queue (ACS-6, CFA4-DEV-OPENSET-LLM-002 H7). `aiRuntime.infer {"request": …}` returns `{jobId, state}` (`running`, or `waiting` with `waitReasons`) at once; `aiRuntime.inferPoll {jobId, after}` returns the new `chunks`, `next`, `done` and `error`, so a partial answer can be shown; `aiRuntime.cancel {jobId}` stops it. With `"wait": true` the command returns only when the answer is complete (at most 10 minutes). At most 4 generations are open at once. The engine adds the open project's `project_uuid` to the request; prompt and answer are not logged, journalled or kept in the task record.
 
+`aiRuntime.jobStart`, `aiRuntime.jobStatus` and `aiRuntime.jobCancel` run an ONNX model through the service: it checks compatibility, records the plan and the decision, runs the job in the ONNX worker and answers with the execution report (backend, device, compatibility, time, error). `jobStart` returns at once; `jobStatus` without a `jobId` reports the last job, which the Inference Runtime page shows. Nothing falls back to another device, and a path without validation evidence runs only with `allowExperimental`.
+
 `aiRuntime.acceptLicense` is `human_only` (R5.12, ADR 0026): only the GUI's own user-gesture path may run it; the control channel, CLI and MCP refuse it. It was added to the `HUMAN_ONLY` list on the owner's decision of 2026-12-18 ("Felvegyem az aiRuntime.acceptLicense parancsot a human_only listába (ADR 0026)?" → "Igen, human_only"). The GUI dialog that calls it belongs to the Model Manager and is not built here.
 
 ## Error codes (AC-16)

@@ -7780,3 +7780,5 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} dihapus dari
 	“{v}” is not a moment to appear at: write a spoken word in quotes, a narration cue in brackets ([intro]) or a timeline marker after # (#Cast)	“{v}” bukan momen muncul: tulis kata yang diucapkan dalam tanda kutip, penanda narasi dalam kurung siku ([intro]) atau penanda linimasa setelah # (#Pemeran)
 	Until the narration ends ({time})	Sampai narasi berakhir ({time})
 	Set 3D Asset Details	Atur Detail Aset 3D
+	No job has run yet.	Belum ada tugas yang dijalankan.
+	This version of the AI service does not support jobs.	Versi layanan AI ini tidak mendukung tugas.

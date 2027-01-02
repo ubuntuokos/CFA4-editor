@@ -7916,7 +7916,7 @@ skills.install	Remove the skill {name} from {target}?	Eltávolítja a(z) {name} 
 skills.install	Removed the skill {name} from {target}.	A(z) {name} skill eltávolítva innen: {target}.
 	Quarantined	Karanténban
 	Files	Fájlok
-	Validated	Ellenőrizve
+	Validated	Ellenőrzött
 	Reviewed	Átnézve
 	Review queue	Átnézésre vár
 	Released	Kiengedve
@@ -8161,3 +8161,5 @@ skills.install	Removed the skill {name} from {target}.	A(z) {name} skill eltávo
 	“{v}” is not a moment to appear at: write a spoken word in quotes, a narration cue in brackets ([intro]) or a timeline marker after # (#Cast)	“{v}” nem megjelenési időpont: írj idézőjelek közé egy elhangzó szót, szögletes zárójelbe egy narrációs jelet ([intro]), vagy # után egy idővonal-jelölőt (#Szereplők)
 	Until the narration ends ({time})	Ameddig a narráció tart ({time})
 	Set 3D Asset Details	3D-eszköz adatainak beállítása
+	No job has run yet.	Még nem futott feladat.
+	This version of the AI service does not support jobs.	Az MI-szolgáltatás ezen változata nem támogatja a feladatokat.

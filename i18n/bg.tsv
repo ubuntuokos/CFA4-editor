@@ -7560,7 +7560,7 @@ skills.error	SKILL_NOT_FOUND	Умението не е намерено.
 skills.error	SKILL_PATH_ESCAPE	Умението би излязло извън собствената си директория (забранен път или символна връзка).
 skills.error	SKILL_UNKNOWN_ID	В регистъра няма умение с този идентификатор.
 	Files	Файлове
-	Validated	Валидиран
+	Validated	Потвърдено
 	Reviewed	Прегледан
 	Review queue	Опашка за преглед
 	Released	Освободен
@@ -7775,3 +7775,5 @@ skills.install	Removed the skill {name} from {target}.	Скилът {name} е п
 	“{v}” is not a moment to appear at: write a spoken word in quotes, a narration cue in brackets ([intro]) or a timeline marker after # (#Cast)	“{v}” не е момент на появяване: напишете изговорена дума в кавички, знак от разказа в квадратни скоби ([intro]) или маркер от времевата линия след # (#Актьори)
 	Until the narration ends ({time})	До края на разказа ({time})
 	Set 3D Asset Details	Задаване на данни за 3D ресурс
+	No job has run yet.	Все още не е изпълнявана задача.
+	This version of the AI service does not support jobs.	Тази версия на услугата за ИИ не поддържа задачи.

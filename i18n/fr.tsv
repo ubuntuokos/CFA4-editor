@@ -7777,3 +7777,5 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} supprimé de
 	“{v}” is not a moment to appear at: write a spoken word in quotes, a narration cue in brackets ([intro]) or a timeline marker after # (#Cast)	“{v}” n'est pas un moment d'apparition : écrivez un mot prononcé entre guillemets, un repère de narration entre crochets ([intro]) ou un marqueur de timeline après # (#Distribution)
 	Until the narration ends ({time})	Jusqu'à la fin de la narration ({time})
 	Set 3D Asset Details	Définir les informations de la ressource 3D
+	No job has run yet.	Aucune tâche n’a encore été exécutée.
+	This version of the AI service does not support jobs.	Cette version du service d’IA ne prend pas en charge les tâches.

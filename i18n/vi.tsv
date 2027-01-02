@@ -7772,3 +7772,5 @@ skills.install	Removed the skill {name} from {target}.	Đã gỡ skill {name} kh
 	“{v}” is not a moment to appear at: write a spoken word in quotes, a narration cue in brackets ([intro]) or a timeline marker after # (#Cast)	“{v}” không phải thời điểm xuất hiện: hãy viết từ được nói trong dấu ngoặc kép, dấu mốc lời dẫn trong ngoặc vuông ([intro]) hoặc điểm đánh dấu dòng thời gian sau # (#DienVien)
 	Until the narration ends ({time})	Đến khi lời dẫn kết thúc ({time})
 	Set 3D Asset Details	Đặt thông tin tài nguyên 3D
+	No job has run yet.	Chưa có tác vụ nào được chạy.
+	This version of the AI service does not support jobs.	Phiên bản dịch vụ AI này không hỗ trợ tác vụ.

@@ -21,6 +21,7 @@ pub mod ai_jobs_commands;
 pub mod ai_provider;
 pub mod ai_runtime;
 pub mod ai_runtime_infer;
+pub mod ai_runtime_jobs;
 pub mod ai_tools;
 pub mod as02_import;
 mod atrac_convert;

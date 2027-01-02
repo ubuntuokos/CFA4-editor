@@ -7540,7 +7540,7 @@ skills.error	SKILL_NOT_FOUND	Навык не найден.
 skills.error	SKILL_PATH_ESCAPE	Навык вышел бы за пределы собственного каталога (запрещённый путь или символическая ссылка).
 skills.error	SKILL_UNKNOWN_ID	В реестре нет навыка с таким идентификатором.
 	Files	Файлы
-	Validated	Проверен
+	Validated	Проверено
 	Reviewed	Просмотрен
 	Review queue	Очередь на проверку
 	Released	Выпущен
@@ -7755,3 +7755,5 @@ skills.install	Removed the skill {name} from {target}.	Скилл {name} уда�
 	“{v}” is not a moment to appear at: write a spoken word in quotes, a narration cue in brackets ([intro]) or a timeline marker after # (#Cast)	“{v}” — не момент появления: напишите произносимое слово в кавычках, метку закадрового текста в квадратных скобках ([intro]) или маркер таймлайна после # (#Актёры)
 	Until the narration ends ({time})	До конца закадрового текста ({time})
 	Set 3D Asset Details	Задать сведения о 3D-ресурсе
+	No job has run yet.	Ни одно задание ещё не выполнялось.
+	This version of the AI service does not support jobs.	Эта версия службы ИИ не поддерживает задания.

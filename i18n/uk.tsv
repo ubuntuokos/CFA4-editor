@@ -7755,3 +7755,5 @@ skills.install	Removed the skill {name} from {target}.	Скіл {name} вида�
 	“{v}” is not a moment to appear at: write a spoken word in quotes, a narration cue in brackets ([intro]) or a timeline marker after # (#Cast)	“{v}” — не момент появи: напишіть вимовлене слово в лапках, мітку озвучення у квадратних дужках ([intro]) або маркер часової шкали після # (#Актори)
 	Until the narration ends ({time})	До кінця озвучення ({time})
 	Set 3D Asset Details	Задати відомості про 3D-ресурс
+	No job has run yet.	Жодне завдання ще не виконувалося.
+	This version of the AI service does not support jobs.	Ця версія служби ШІ не підтримує завдання.

@@ -7771,3 +7771,5 @@ skills.install	Removed the skill {name} from {target}.	已從 {target} 移除技
 	“{v}” is not a moment to appear at: write a spoken word in quotes, a narration cue in brackets ([intro]) or a timeline marker after # (#Cast)	「{v}」不是出現時刻:請用引號寫出說出的詞,用方括號寫旁白提示([intro]),或在 # 後寫時間軸標記(#演員)
 	Until the narration ends ({time})	直到旁白結束({time})
 	Set 3D Asset Details	設定 3D 資產資訊
+	No job has run yet.	尚未執行任何工作。
+	This version of the AI service does not support jobs.	此版本的 AI 服務不支援工作。

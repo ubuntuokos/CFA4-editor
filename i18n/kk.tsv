@@ -7559,7 +7559,7 @@ skills.error	SKILL_NOT_FOUND	Скил табылмады.
 skills.error	SKILL_PATH_ESCAPE	Скил өз каталогынан шығып кетер еді (тыйым салынған жол немесе символдық сілтеме).
 skills.error	SKILL_UNKNOWN_ID	Тізілімде мұндай идентификаторы бар скил жоқ.
 	Files	Файлдар
-	Validated	Тексерілді
+	Validated	Тексерілген
 	Reviewed	Қарап шығылды
 	Review queue	Қарау кезегі
 	Released	Босатылды
@@ -7774,3 +7774,5 @@ skills.install	Removed the skill {name} from {target}.	{name} скиллі {targ
 	“{v}” is not a moment to appear at: write a spoken word in quotes, a narration cue in brackets ([intro]) or a timeline marker after # (#Cast)	“{v}” пайда болу сәті емес: айтылатын сөзді тырнақшаға, баяндау белгісін тік жақшаға ([intro]) немесе уақыт сызығының белгісін # кейін (#Актерлер) жазыңыз
 	Until the narration ends ({time})	Баяндау аяқталғанша ({time})
 	Set 3D Asset Details	3D активінің мәліметтерін орнату
+	No job has run yet.	Әзірге бірде-бір тапсырма орындалған жоқ.
+	This version of the AI service does not support jobs.	AI қызметінің бұл нұсқасы тапсырмаларды қолдамайды.

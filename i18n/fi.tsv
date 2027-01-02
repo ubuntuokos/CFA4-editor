@@ -7559,7 +7559,7 @@ skills.error	SKILL_NOT_FOUND	Skilliä ei löytynyt.
 skills.error	SKILL_PATH_ESCAPE	Skill poistuisi omasta hakemistostaan (kielletty polku tai symbolinen linkki).
 skills.error	SKILL_UNKNOWN_ID	Rekisterissä ei ole skilliä tällä tunnisteella.
 	Files	Tiedostot
-	Validated	Vahvistettu
+	Validated	Validoitu
 	Reviewed	Tarkistettu
 	Review queue	Tarkistusjono
 	Released	Vapautettu
@@ -7774,3 +7774,5 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} poistettu ko
 	“{v}” is not a moment to appear at: write a spoken word in quotes, a narration cue in brackets ([intro]) or a timeline marker after # (#Cast)	“{v}” ei ole ilmestymishetki: kirjoita puhuttu sana lainausmerkkeihin, kertojan merkki hakasulkeisiin ([intro]) tai aikajanan merkki #-merkin jälkeen (#Näyttelijät)
 	Until the narration ends ({time})	Kunnes kertojan puhe päättyy ({time})
 	Set 3D Asset Details	Aseta 3D-aineiston tiedot
+	No job has run yet.	Yhtään työtä ei ole vielä suoritettu.
+	This version of the AI service does not support jobs.	Tämä tekoälypalvelun versio ei tue töitä.

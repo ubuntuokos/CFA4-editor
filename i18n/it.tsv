@@ -7557,7 +7557,7 @@ skills.error	SKILL_NOT_FOUND	Skill non trovato.
 skills.error	SKILL_PATH_ESCAPE	Lo skill uscirebbe dalla propria directory (percorso vietato o collegamento simbolico).
 skills.error	SKILL_UNKNOWN_ID	Nessuno skill con questo identificatore nel registro.
 	Files	File
-	Validated	Convalidata
+	Validated	Convalidato
 	Reviewed	Revisionata
 	Review queue	Coda di revisione
 	Released	Rilasciata
@@ -7772,3 +7772,5 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} rimossa da {
 	“{v}” is not a moment to appear at: write a spoken word in quotes, a narration cue in brackets ([intro]) or a timeline marker after # (#Cast)	“{v}” non è un momento di comparsa: scrivi una parola pronunciata tra virgolette, un segnale di narrazione tra parentesi quadre ([intro]) o un marcatore della timeline dopo # (#Cast)
 	Until the narration ends ({time})	Fino alla fine della narrazione ({time})
 	Set 3D Asset Details	Imposta dati della risorsa 3D
+	No job has run yet.	Non è ancora stato eseguito alcun processo.
+	This version of the AI service does not support jobs.	Questa versione del servizio di IA non supporta i processi.

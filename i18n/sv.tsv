@@ -7774,3 +7774,5 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} borttagen fr
 	“{v}” is not a moment to appear at: write a spoken word in quotes, a narration cue in brackets ([intro]) or a timeline marker after # (#Cast)	“{v}” är inget visningsögonblick: skriv ett talat ord inom citattecken, en berättarmarkering inom hakparentes ([intro]) eller en tidslinjemarkör efter # (#Rollista)
 	Until the narration ends ({time})	Tills berättarrösten slutar ({time})
 	Set 3D Asset Details	Ange uppgifter för 3D-tillgång
+	No job has run yet.	Inget jobb har körts ännu.
+	This version of the AI service does not support jobs.	Den här versionen av AI-tjänsten stöder inte jobb.

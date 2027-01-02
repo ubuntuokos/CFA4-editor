@@ -7559,7 +7559,7 @@ skills.error	SKILL_NOT_FOUND	Το skill δεν βρέθηκε.
 skills.error	SKILL_PATH_ESCAPE	Το skill θα έβγαινε από τον δικό του κατάλογο (απαγορευμένη διαδρομή ή συμβολικός σύνδεσμος).
 skills.error	SKILL_UNKNOWN_ID	Δεν υπάρχει skill με αυτό το αναγνωριστικό στο μητρώο.
 	Files	Αρχεία
-	Validated	Επικυρώθηκε
+	Validated	Επικυρωμένο
 	Reviewed	Ελέγχθηκε
 	Review queue	Ουρά ελέγχου
 	Released	Αποδεσμεύτηκε
@@ -7774,3 +7774,5 @@ skills.install	Removed the skill {name} from {target}.	Το skill {name} αφα�
 	“{v}” is not a moment to appear at: write a spoken word in quotes, a narration cue in brackets ([intro]) or a timeline marker after # (#Cast)	το “{v}” δεν είναι στιγμή εμφάνισης: γράψτε μια λέξη που ακούγεται σε εισαγωγικά, ένα σημάδι αφήγησης σε αγκύλες ([intro]) ή έναν δείκτη της γραμμής χρόνου μετά το # (#Ηθοποιοί)
 	Until the narration ends ({time})	Μέχρι το τέλος της αφήγησης ({time})
 	Set 3D Asset Details	Ορισμός στοιχείων αντικειμένου 3D
+	No job has run yet.	Δεν έχει εκτελεστεί ακόμη καμία εργασία.
+	This version of the AI service does not support jobs.	Αυτή η έκδοση της υπηρεσίας ΤΝ δεν υποστηρίζει εργασίες.

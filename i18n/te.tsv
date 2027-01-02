@@ -7718,3 +7718,5 @@ skills.install	Removed the skill {name} from {target}.	స్కిల్ {name}
 	“{v}” is not a moment to appear at: write a spoken word in quotes, a narration cue in brackets ([intro]) or a timeline marker after # (#Cast)	“{v}” కనిపించే క్షణం కాదు: పలికే పదాన్ని కోట్స్‌లో, వ్యాఖ్యాన సూచనను చతురస్ర బ్రాకెట్లలో ([intro]) లేదా టైమ్‌లైన్ మార్కర్‌ను # తర్వాత (#Cast) రాయండి
 	Until the narration ends ({time})	వ్యాఖ్యానం ముగిసే వరకు ({time})
 	Set 3D Asset Details	3D ఆస్తి వివరాలను సెట్ చేయండి
+	No job has run yet.	ఇంకా ఏ పని కూడా నడవలేదు.
+	This version of the AI service does not support jobs.	AI సేవ యొక్క ఈ వెర్షన్ పనులకు మద్దతు ఇవ్వదు.

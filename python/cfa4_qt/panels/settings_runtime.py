@@ -12,6 +12,9 @@ the commands shows the runtime as not installed. Models are managed in the Model
 Object names: ``settings.runtime``, ``settings.runtime.warning``, ``settings.runtime.status``,
 ``settings.runtime.confirm``, ``settings.runtime.enable``, ``settings.runtime.error``, ``settings.runtime.capabilities.experimental``, ``settings.runtime.capabilities.unavailable``,
 ``settings.runtime.isolation``.
+
+Below the switch the page shows the execution report of the last model job
+(``aiRuntime.jobStatus``, MR-25.5): ``settings.runtime.job`` and ``settings.runtime.job.refresh``.
 """
 
 from __future__ import annotations
@@ -19,7 +22,7 @@ from __future__ import annotations
 from collections.abc import Callable
 from typing import Any
 
-from PySide6.QtWidgets import QCheckBox, QFrame, QLabel, QVBoxLayout, QWidget
+from PySide6.QtWidgets import QCheckBox, QFrame, QLabel, QPushButton, QVBoxLayout, QWidget
 
 from .. import theme
 from ..ai_runtime_errors import error_text
@@ -66,6 +69,7 @@ def runtime_page(parent: QWidget, label: Callable[..., QLabel], engine: Any = No
     col.addWidget(error)
     if engine is not None:
         _wire(engine, status, confirm, enable, error)
+        _wire_job(engine, box, col, label)
     col.addWidget(label(box, tr("Experimental, not verified: text generation, chat, image understanding, structured extraction."), "settings.runtime.capabilities.experimental"))
     col.addWidget(label(box, tr("Not available: embeddings, audio and video."), "settings.runtime.capabilities.unavailable", dim=True))
     iso = label(box, tr("The engine runs as a separate process that only this application can reach on this computer. It has no network access at run time, sends no telemetry and downloads no models. Only model files you supply yourself are used."), "settings.runtime.isolation")
@@ -111,3 +115,43 @@ def _wire(engine: Any, status: QLabel, confirm: QCheckBox, enable: QCheckBox, er
     confirm.toggled.connect(lambda _on: enable.setEnabled(state["installed"] and confirm.isChecked() or enable.isChecked()))
     enable.toggled.connect(toggled)
     refresh()
+
+
+def job_text(reply: Any) -> str:
+    """The last job and its execution report as lines; values the service did not measure are left out."""
+    data = reply if isinstance(reply, dict) else {}
+    phases = {"pending": tr("Pending"), "running": tr("Running"), "succeeded": tr("Done"), "failed": tr("Failed"), "cancelled": tr("Cancelled")}
+    phase = phases.get(str(data.get("phase")))
+    if phase is None:
+        return tr("No job has run yet.")
+    lines = [f"{tr('Job')}: {phase}"]
+    report = data.get("report")
+    if isinstance(report, dict):
+        lines.append(f"{tr('Model')}: {str(report.get('model_id', ''))[:128]}")
+        device = report.get("device_used") or tr("Unknown")
+        lines.append(f"{tr('Device')}: {str(device)[:64]} ({str(report.get('backend', ''))[:64]})")
+        states = {"Validated": tr("Validated"), "Experimental": tr("Experimental")}
+        state = states.get(str(report.get("compatibility")))
+        if state is not None:
+            lines.append(f"{tr('Compatibility')}: {state}")
+        if isinstance(report.get("inference_ms"), int):
+            lines.append(f"{tr('Time')}: {report['inference_ms']} ms")
+    if data.get("error"):
+        lines.append(f"{tr('Error')}: {str(data['error'])[:300]}")
+    return "\n".join(lines)
+
+
+def _wire_job(engine: Any, box: QWidget, col: QVBoxLayout, label: Callable[..., QLabel]) -> None:
+    report = label(box, "", "settings.runtime.job")
+    report.setWordWrap(True)
+    report.setVisible(False)
+    button = QPushButton(tr("Refresh"), box)
+    button.setObjectName("settings.runtime.job.refresh")
+
+    def show(text: str) -> None:
+        report.setText(text)
+        report.setVisible(True)
+
+    button.clicked.connect(lambda _checked=False: engine.execute("aiRuntime.jobStatus", {}, on_reply=lambda r, _b=None: show(job_text(r)), on_error=lambda m: show(error_text(m))))
+    col.addWidget(button)
+    col.addWidget(report)

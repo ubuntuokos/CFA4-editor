@@ -7560,7 +7560,7 @@ skills.error	SKILL_NOT_FOUND	სკილი ვერ მოიძებნა.
 skills.error	SKILL_PATH_ESCAPE	სკილი თავისი დირექტორიიდან გავიდოდა (აკრძალული გზა ან სიმბოლური ბმული).
 skills.error	SKILL_UNKNOWN_ID	რეესტრში ამ იდენტიფიკატორით სკილი არ არის.
 	Files	ფაილები
-	Validated	დადასტურებული
+	Validated	დამოწმებული
 	Reviewed	განხილული
 	Review queue	განხილვის რიგი
 	Released	გათავისუფლებული
@@ -7775,3 +7775,5 @@ skills.install	Removed the skill {name} from {target}.	სქილი {name} �
 	“{v}” is not a moment to appear at: write a spoken word in quotes, a narration cue in brackets ([intro]) or a timeline marker after # (#Cast)	“{v}” არ არის გამოჩენის მომენტი: დაწერეთ წარმოთქმული სიტყვა ბრჭყალებში, თხრობის ნიშანი კვადრატულ ფრჩხილებში ([intro]) ან დროის ზოლის მარკერი # -ის შემდეგ (#მსახიობები)
 	Until the narration ends ({time})	სანამ თხრობა დასრულდება ({time})
 	Set 3D Asset Details	3D რესურსის მონაცემების დაყენება
+	No job has run yet.	ამოცანა ჯერ არ შესრულებულა.
+	This version of the AI service does not support jobs.	AI სერვისის ამ ვერსიას ამოცანების მხარდაჭერა არ აქვს.

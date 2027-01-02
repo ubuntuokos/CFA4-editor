@@ -7772,3 +7772,5 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} verwijderd u
 	“{v}” is not a moment to appear at: write a spoken word in quotes, a narration cue in brackets ([intro]) or a timeline marker after # (#Cast)	“{v}” is geen verschijnmoment: schrijf een gesproken woord tussen aanhalingstekens, een vertelcue tussen vierkante haken ([intro]) of een tijdlijnmarkering na # (#Cast)
 	Until the narration ends ({time})	Tot het einde van de voice-over ({time})
 	Set 3D Asset Details	Gegevens van 3D-asset instellen
+	No job has run yet.	Er is nog geen taak uitgevoerd.
+	This version of the AI service does not support jobs.	Deze versie van de AI-service ondersteunt geen taken.

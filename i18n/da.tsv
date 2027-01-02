@@ -7774,3 +7774,5 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} fjernet fra 
 	“{v}” is not a moment to appear at: write a spoken word in quotes, a narration cue in brackets ([intro]) or a timeline marker after # (#Cast)	“{v}” er ikke et visningsøjeblik: skriv et talt ord i anførselstegn, et fortællermærke i firkantede parenteser ([intro]) eller en tidslinjemarkør efter # (#Medvirkende)
 	Until the narration ends ({time})	Indtil fortællingen slutter ({time})
 	Set 3D Asset Details	Angiv oplysninger om 3D-aktiv
+	No job has run yet.	Ingen opgave er kørt endnu.
+	This version of the AI service does not support jobs.	Denne version af AI-tjenesten understøtter ikke opgaver.

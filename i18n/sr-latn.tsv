@@ -7774,3 +7774,5 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} uklonjen iz 
 	“{v}” is not a moment to appear at: write a spoken word in quotes, a narration cue in brackets ([intro]) or a timeline marker after # (#Cast)	“{v}” nije trenutak pojavljivanja: upišite izgovorenu reč pod navodnicima, oznaku naracije u uglastim zagradama ([intro]) ili oznaku vremenske linije posle # (#Glumci)
 	Until the narration ends ({time})	Do kraja naracije ({time})
 	Set 3D Asset Details	Postavi podatke o 3D resursu
+	No job has run yet.	Nijedan posao još nije pokrenut.
+	This version of the AI service does not support jobs.	Ova verzija AI usluge ne podržava poslove.
