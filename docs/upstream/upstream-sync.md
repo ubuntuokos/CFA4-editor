@@ -342,9 +342,9 @@ változásai nincsenek ebben a táblában, mert a D6 csak a craft-media bitstrea
 | Upstream kiadás | Upstream PR | Cím (upstream) | Kat. | Döntés | Alkalmazhatóság | Köteg | CFA4 PR | Állapot |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0.21.1 | #5604 | Release: [upstream] v0.21.1 (hotfix for #5568) | F | kihagy: nem Linux x86_64, CI, kiadás, dokumentáció vagy infrastruktúra | – | – | – | lezárva |
-| 0.21.0 | #1388 | M6.5: bound null-monitor transport and throttle preview polling | A | átvesz (Qt6) | kézi port | – | – | tervezett |
+| 0.21.0 | #1388 | M6.5: bound null-monitor transport and throttle preview polling | A | nem veszi át | a Qt6 export ablak előnézete eseményvezérelt, nincs saját lejátszás-átvitele | U1-A5 | – | lezárva |
 | 0.21.0 | #2474 | fix(media): bound decoded animated GIF and APNG frames in shared cache | A | átvesz | kézi port | U1-A4 | #1806 | PR nyitva |
-| 0.21.0 | #2708 | fix(media): bound decoded animated GIF and APNG frames in shared cache | A | átvesz | kézi port | – | – | tervezett |
+| 0.21.0 | #2708 | fix(media): bound decoded animated GIF and APNG frames in shared cache | A | már megvan: ugyanaz a változás, mint a #2474 (U1-A4) | kézi port | – | – | lezárva |
 | 0.21.0 | #2954 | fix(format): reject oversized persisted media dimensions | A | átvesz | tisztán | U1-A1 | – | PR nyitva |
 | 0.21.0 | #4756 | test: allow bounded coverage overhead in pin-chain stress test | A | átvesz | kézi port | U1-A4 | #1806 | PR nyitva |
 | 0.21.0 | #4777 | test: bound coverage-slowed performance checks | A | átvesz | tisztán | U1-A4 | #1806 | PR nyitva |
@@ -491,7 +491,7 @@ változásai nincsenek ebben a táblában, mert a D6 csak a craft-media bitstrea
 | 0.21.0 | #5352 | ci: pin [upstream]/[upstream]-common-actions to @main universally | F | kihagy: nem Linux x86_64, CI, kiadás, dokumentáció vagy infrastruktúra | – | – | – | lezárva |
 | 0.20.1 | #4170 | audio: bound project-driven buffer sizes before allocating | A | átvesz | kézi port | U1-A4 | #1806 | PR nyitva |
 | 0.20.1 | #4229 | codecs: bound the search for a random-access sample and honour cancellation in it | A | átvesz | kézi port | U1-A4 | #1806 | PR nyitva |
-| 0.20.1 | #4260 | tests: write artifacts into a fresh private temp folder instead of a predictable name | A | átvesz | kézi port | – | – | tervezett |
+| 0.20.1 | #4260 | tests: write artifacts into a fresh private temp folder instead of a predictable name | A | átvesz | kézi port | U1-A5 | – | tervezett |
 | 0.20.1 | #4264 | engine, ui: default screenshot, session log and voice-over folders go in a private temp folder | A | átvesz | kézi port | U1-A2 | – | PR nyitva |
 | 0.20.1 | #4187 | codecs: evict interior GOP cache frames when both ends are protected | B | halaszt: kézi átírást igényel | kézi port | – | – | tervezett |
 | 0.20.1 | #4104 | audio-dsp: validate stored remix plans so pieces cannot stack on one output | C | tulajdonosi döntés | tisztán | – | – | tervezett |
@@ -660,7 +660,7 @@ változásai nincsenek ebben a táblában, mert a D6 csak a craft-media bitstrea
 | 0.18.0 | #3708 | Monitor: full-screen Program monitor cinema mode (#3652) | D | tulajdonosi döntés | kézi port | – | – | tervezett |
 | 0.18.0 | #4234 | About: credits tables fit without side-scrolling and their columns resize | D | tulajdonosi döntés | tisztán | – | – | tervezett |
 | 0.18.0 | #4356 | Timeline: a dragged transition snaps like a trimmed clip (#4328) | D | tulajdonosi döntés | a fájl nincs a CFA4-ben | – | – | tervezett |
-| 0.18.0 | #3964 | i18n(zh-cn): translate the 41 strings the report listed as missing | E | tulajdonosi döntés | – | – | – | tervezett |
+| 0.18.0 | #3964 | i18n(zh-cn): translate the 41 strings the report listed as missing | E | kihagy: a CFA4 katalógusában minden érintett szöveg már le van fordítva, a többi csak egui-szöveg | – | – | – | lezárva |
 | 0.18.0 | #3090 | docs: explain video fades and audio volume keyframes (#2973) | F | kihagy: nem Linux x86_64, CI, kiadás, dokumentáció vagy infrastruktúra | – | – | – | lezárva |
 | 0.18.0 | #3935 | Reject '+'-signed audio channel numbers in EDL import | F | kihagy: nem Linux x86_64, CI, kiadás, dokumentáció vagy infrastruktúra | – | – | – | lezárva |
 | 0.18.0 | #3960 | i18n(ru): translate the 64 strings the missing-translations report listed (#1674) | F | kihagy: nem Linux x86_64, CI, kiadás, dokumentáció vagy infrastruktúra | – | – | – | lezárva |
@@ -701,11 +701,11 @@ változásai nincsenek ebben a táblában, mert a D6 csak a craft-media bitstrea
 | 0.17.0 | #3749 | Focus the Source monitor when a clip is opened in it (#3669) | D | tulajdonosi döntés | a fájl nincs a CFA4-ben | – | – | tervezett |
 | 0.17.0 | #3795 | Play/Stop once per Space press, not on key repeat | D | tulajdonosi döntés | a fájl nincs a CFA4-ben | – | – | tervezett |
 | 0.17.0 | #3897 | ui: media browser test re-maximizes after Shift+O opens Source | D | tulajdonosi döntés | a fájl nincs a CFA4-ben | – | – | tervezett |
-| 0.17.0 | #3784 | i18n(sv): translate 49 new strings | E | tulajdonosi döntés | – | – | – | tervezett |
+| 0.17.0 | #3784 | i18n(sv): translate 49 new strings | E | kihagy: a CFA4 katalógusában minden érintett szöveg már le van fordítva, a többi csak egui-szöveg | – | – | – | lezárva |
 | 0.16.0 | #512 | fix(gpu): the export device avoids Intel's crashing Vulkan driver too | A | kihagy: nem Linux x86_64 cél | kézi port | – | – | lezárva |
 | 0.16.0 | #1716 | cfb: reject NUL in entry names, checked sector arithmetic, allocation-free name compare | A | átvesz | tisztán | U1-A1 | – | PR nyitva |
-| 0.16.0 | #1996 | Properties: the Style row's buttons show the selected characters' bold, italic, caps and underline | A | átvesz (Qt6) | kézi port | – | – | tervezett |
-| 0.16.0 | #2024 | fix(shortcuts): dialog commands the engine defaults can be bound to a key | A | átvesz (Qt6) | kézi port | – | – | tervezett |
+| 0.16.0 | #1996 | Properties: the Style row's buttons show the selected characters' bold, italic, caps and underline | A | átvesz (Qt6) | kézi port | U1-A5 | – | tervezett |
+| 0.16.0 | #2024 | fix(shortcuts): dialog commands the engine defaults can be bound to a key | A | átvesz (Qt6) | kézi port | U1-A5 | – | tervezett |
 | 0.16.0 | #936 | fix(export): a failed encoder factory does not stop the next one | B | átvesz | kézi port | U1-B | #1931 | PR nyitva |
 | 0.16.0 | #1424 | ui: keep the waveform anchored while a remix drag previews | B | kihagy: a Qt6-ban nincs remix-húzás előnézet | tisztán | – | – | lezárva |
 | 0.16.0 | #1644 | fix(linux): add an "All files" filter to the Open Project dialog | B | kihagy: a Qt6 megnyitóablakban már van All files | kézi port | – | – | lezárva |
