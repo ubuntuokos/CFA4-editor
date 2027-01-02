@@ -690,7 +690,7 @@ class CardDelegate(QStyledItemDelegate):
         p.setBrush(pal.alternateBase() if selected else pal.base())
         p.drawRoundedRect(bg, 4, 4)
         font = QFont(option.font)
-        font.setPixelSize(max(8, round(self.view.font_points - 1)))
+        font.setPixelSize(scale.font_px(max(8, round(self.view.font_points - 1))))
         p.setFont(font)
         if row.get("bin") is not None:
             p.fillRect(th, QColor(content.BIN_CARD_BG))
@@ -842,7 +842,7 @@ class FreeformCanvas(QWidget):
             if isinstance(st, int):
                 counts[st] = counts.get(st, 0) + 1
         font = QFont(self.font())
-        font.setPixelSize(max(8, round(self.view.font_points - 1)))
+        font.setPixelSize(scale.font_px(max(8, round(self.view.font_points - 1))))
         p.setFont(font)
         names, durs = bool(self._opt("showNames", True)), bool(self._opt("showDurations", True))
         for c in self._order():

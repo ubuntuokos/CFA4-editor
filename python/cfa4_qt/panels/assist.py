@@ -29,6 +29,7 @@ from PySide6.QtWidgets import (
 )
 
 from ..design import content_panels as CP
+from ..design import scale
 from ..i18n import N_, fmt, tr
 from ..interaction.spin import CalcDoubleSpinBox
 
@@ -226,7 +227,7 @@ def paint_legend(p: QPainter, area: QRectF, info: dict[str, Any]) -> None:
     unit = "IRE" if info.get("unit") == "ire" else "cd/m²"
     p.save()
     font = p.font()
-    font.setPixelSize(10)
+    font.setPixelSize(scale.font_px(10))
     p.setFont(font)
     metrics = p.fontMetrics()
     x, y = area.left() + 6.0, area.bottom() - 18.0
