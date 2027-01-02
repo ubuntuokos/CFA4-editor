@@ -7819,3 +7819,5 @@ skills.install	Removed the skill {name} from {target}.	已從 {target} 移除技
 	Seed	隨機種子
 	To the end	到結尾
 	The sound is louder than full scale: lower the gain.	聲音超過滿刻度：請降低增益。
+	Sync offset (ms)	同步偏移（ms）
+	This scene has no audio input or output source.	此場景沒有音訊輸入或輸出來源。

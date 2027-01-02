@@ -7838,3 +7838,5 @@ skills.install	Removed the skill {name} from {target}.	スキル {name} を {tar
 	Seed	乱数シード
 	To the end	最後まで
 	The sound is louder than full scale: lower the gain.	音がフルスケールを超えています。ゲインを下げてください。
+	Sync offset (ms)	同期オフセット (ms)
+	This scene has no audio input or output source.	このシーンには音声入力または音声出力のソースがありません。

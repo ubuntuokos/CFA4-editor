@@ -7822,3 +7822,5 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} uklonjen iz 
 	Seed	Sjeme slučajnosti
 	To the end	Do kraja
 	The sound is louder than full scale: lower the gain.	Zvuk je glasniji od pune skale: smanjite pojačanje.
+	Sync offset (ms)	Pomak sinkronizacije (ms)
+	This scene has no audio input or output source.	Ova scena nema izvor audioulaza ni audioizlaza.

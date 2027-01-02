@@ -7822,3 +7822,5 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} eemaldati as
 	Seed	Juhuseeme
 	To the end	Lõpuni
 	The sound is louder than full scale: lower the gain.	Heli on täisskaalast valjem: vähendage võimendust.
+	Sync offset (ms)	Sünkroonimisnihe (ms)
+	This scene has no audio input or output source.	Selles stseenis pole helisisendi ega heliväljundi allikat.

@@ -7876,3 +7876,5 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} eliminado de
 	Seed	Semilla
 	To the end	Hasta el final
 	The sound is louder than full scale: lower the gain.	El sonido supera la escala completa: baje la ganancia.
+	Sync offset (ms)	Desfase de sincronización (ms)
+	This scene has no audio input or output source.	Esta escena no tiene ninguna fuente de entrada o salida de audio.

@@ -7820,3 +7820,5 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} rimossa da {
 	Seed	Seme casuale
 	To the end	Fino alla fine
 	The sound is louder than full scale: lower the gain.	Il suono supera il fondo scala: abbassa il guadagno.
+	Sync offset (ms)	Scostamento di sincronizzazione (ms)
+	This scene has no audio input or output source.	Questa scena non ha sorgenti di ingresso o uscita audio.

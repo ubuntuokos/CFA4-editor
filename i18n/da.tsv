@@ -7822,3 +7822,5 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} fjernet fra 
 	Seed	Tilfældighedsfrø
 	To the end	Til slutningen
 	The sound is louder than full scale: lower the gain.	Lyden er kraftigere end fuld skala: sænk forstærkningen.
+	Sync offset (ms)	Synkroniseringsforskydning (ms)
+	This scene has no audio input or output source.	Denne scene har ingen lydindgangs- eller lydudgangskilde.

@@ -7766,3 +7766,5 @@ skills.install	Removed the skill {name} from {target}.	స్కిల్ {name}
 	Seed	యాదృచ్ఛిక విత్తనం
 	To the end	చివరి వరకు
 	The sound is louder than full scale: lower the gain.	ధ్వని పూర్తి స్థాయి కంటే బిగ్గరగా ఉంది: గెయిన్ తగ్గించండి.
+	Sync offset (ms)	సమకాలీకరణ ఆఫ్‌సెట్ (ms)
+	This scene has no audio input or output source.	ఈ సన్నివేశంలో ఆడియో ఇన్‌పుట్ లేదా అవుట్‌పుట్ మూలం లేదు.

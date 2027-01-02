@@ -64,5 +64,9 @@ against the picture, start from the number `flash_to_beep_ms` measures). Set the
 `live.studio.source.add` / `source.set`; the source's JSON carries them as `mix`, and a change is
 one undo step. The host applies a changed strip to the running capture in place (libobs
 `obs_source_set_volume`, `_set_muted`, `_set_sync_offset`), so the sound does not drop out. A muted
-source is still metered (`sourceLevel`). Other sources refuse these fields. The Qt6 faders and the
-filters (noise suppression, gate, compressor, EQ) are later S3 steps.
+source is still metered (`sourceLevel`). Other sources refuse these fields.
+
+The Live Studio workspace has a **Mixer** box next to the source list: one strip per sound source of
+the current scene, with the level meter, a fader and a dB box, **Mute** and the sync offset in
+milliseconds. Monitoring and the sound filters (noise suppression, gate, compressor, EQ) are later S3
+steps.

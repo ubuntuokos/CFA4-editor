@@ -7839,3 +7839,5 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} aus {target}
 	Seed	Zufallsstartwert
 	To the end	Bis zum Ende
 	The sound is louder than full scale: lower the gain.	Der Ton ist lauter als die Vollaussteuerung: Verstärkung verringern.
+	Sync offset (ms)	Synchronversatz (ms)
+	This scene has no audio input or output source.	Diese Szene hat keine Audioeingangs- oder Audioausgangsquelle.

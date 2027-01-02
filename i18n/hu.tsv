@@ -8227,3 +8227,5 @@ skills.install	Removed the skill {name} from {target}.	A(z) {name} skill eltávo
 	Seed	Véletlenmag
 	To the end	A végéig
 	The sound is louder than full scale: lower the gain.	A hang a teljes kivezérlésnél hangosabb: csökkentse az erősítést.
+	Sync offset (ms)	Szinkroneltolás (ms)
+	This scene has no audio input or output source.	Ebben a jelenetben nincs hangbemeneti vagy hangkimeneti forrás.

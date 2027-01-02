@@ -7,8 +7,8 @@ read with ``live.studio.scenes``; every change is one engine command (``live.stu
 picture is the S0 preview (``panels/live_studio.py``): the program frames of ``cfa4-studio-host``.
 Selecting a scene puts it on the program (studio mode with a separate preview comes in S4).
 
-Layout (D5): the program picture in the middle, the source's properties beside it, the scene list
-and the source list of the current scene below.
+Layout (D5): the program picture in the middle, the source's properties beside it, the scene list,
+the source list of the current scene and the mixer of its sound sources (S3) below.
 """
 
 from __future__ import annotations
@@ -43,6 +43,7 @@ from ..interaction.color import get_color
 from ..i18n import tr
 from .camera_controls import controls_dialog
 from .live_studio import LiveStudioPreview
+from .live_studio_mixer import StudioMixer
 from ..design import content_panels as CP
 from ..interaction.spin import CalcDoubleSpinBox, CalcSpinBox
 
@@ -56,6 +57,7 @@ CAPTURE_TYPES = ("camera", "screen", "st2110", "audioInput", "audioOutput")  # t
 DEVICE_TYPES = ("camera", "audioInput", "audioOutput")  # sources that pick a device from `live.studio.device.list`
 SOUND_TYPES = ("audioInput", "audioOutput")  # no picture: a level instead
 STATUS_POLL_MS = 1000
+LEVEL_POLL_MS = 100  # the mixer's meters (the host reports a level every 50 ms)
 LEVEL_FLOOR_DB = -60.0  # the level bar is empty at and below this
 REFRESH_DEBOUNCE_MS = 40
 SCENE_ROLE = Qt.ItemDataRole.UserRole
@@ -201,6 +203,9 @@ class StudioWorkspace(QWidget):
             tr("Sources"), self.source_list, [self.source_add, self.source_remove, self.source_up, self.source_down]
         )
 
+        self.mixer = StudioMixer(self._mix_edited, self)
+        self._level_asked: set[int] = set()  # sources whose level reply has not arrived yet
+
         # ----- properties -----
         self.props = QGroupBox(tr("Properties"), self)
         self.props.setObjectName("live_studio.props")
@@ -260,6 +265,7 @@ class StudioWorkspace(QWidget):
         bottom = QSplitter(Qt.Orientation.Horizontal, self)
         bottom.addWidget(scenes_box)
         bottom.addWidget(sources_box)
+        bottom.addWidget(self.mixer)
         main = QSplitter(Qt.Orientation.Vertical, self)
         main.addWidget(top)
         main.addWidget(bottom)
@@ -276,6 +282,9 @@ class StudioWorkspace(QWidget):
         self._status_timer = QTimer(self)
         self._status_timer.setInterval(STATUS_POLL_MS)
         self._status_timer.timeout.connect(self.poll_status)
+        self._level_timer = QTimer(self)
+        self._level_timer.setInterval(LEVEL_POLL_MS)
+        self._level_timer.timeout.connect(self.poll_levels)
         engine.engine_event.connect(self._on_event)
         self._update_buttons()
         self._show_properties(None)
@@ -406,6 +415,7 @@ class StudioWorkspace(QWidget):
                     if src["id"] == self.selected_source:
                         self.source_list.setCurrentItem(item)
             ids = [s["id"] for s in sources]
+            self.mixer.show_sources([s for s in sources if s.get("type") in SOUND_TYPES])
             if self.selected_source not in ids:
                 self.selected_source = None
             self._show_properties(next((s for s in sources if s["id"] == self.selected_source), None))
@@ -841,10 +851,29 @@ class StudioWorkspace(QWidget):
 
         self.engine.execute("live.studio.source.status", {"id": source_id}, on_reply=arrived, on_error=failed)
 
+    def poll_levels(self) -> None:
+        """Ask for the level of every sound source of the current scene; a source whose last answer
+        is still on the way is not asked again."""
+        if not self.engine.running or not self.isVisible():
+            return
+        for source_id in list(self.mixer.strips):
+            if source_id not in self._level_asked:
+                self._level_asked.add(source_id)
+                self._ask_status(source_id)
+
+    def _mix_edited(self, source_id: int, fields: dict[str, Any], merge: str | None) -> None:
+        """A mixer control changed (``merge``: edits with this key share one undo step)."""
+        params: dict[str, Any] = {"id": source_id, **fields}
+        if merge:
+            params["merge"] = merge
+        self.run("live.studio.source.set", params)
+
     def _status_arrived(self, source_id: int, result: Any) -> None:
+        self._level_asked.discard(source_id)
         if not isinstance(result, dict):
             return
         self.states[source_id] = result
+        self.mixer.set_level(source_id, level_percent(result.get("peakDb")))
         src = self._source(source_id)
         if src is None:
             return
@@ -881,15 +910,19 @@ class StudioWorkspace(QWidget):
         super().showEvent(event)
         self.refresh()
         self._status_timer.start()
+        self._level_timer.start()
         if self.auto_start and self.engine.running and not self.preview.frame_timer.isActive():
             self.preview.start_host()
 
     def hideEvent(self, event: Any) -> None:
         self._status_timer.stop()
+        self._level_timer.stop()
+        self._level_asked.clear()
         super().hideEvent(event)
 
     def closeEvent(self, event: Any) -> None:
         self._timer.stop()
         self._status_timer.stop()
+        self._level_timer.stop()
         self.preview.close()
         super().closeEvent(event)

@@ -7823,3 +7823,5 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} pašalintas 
 	Seed	Atsitiktinumo sėkla
 	To the end	Iki pabaigos
 	The sound is louder than full scale: lower the gain.	Garsas viršija pilną skalę: sumažinkite stiprinimą.
+	Sync offset (ms)	Sinchronizacijos poslinkis (ms)
+	This scene has no audio input or output source.	Šioje scenoje nėra garso įvesties ar išvesties šaltinio.

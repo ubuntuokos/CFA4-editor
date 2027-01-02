@@ -7822,3 +7822,5 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} poistettu ko
 	Seed	Satunnaissiemen
 	To the end	Loppuun asti
 	The sound is louder than full scale: lower the gain.	Ääni ylittää täyden asteikon: pienennä vahvistusta.
+	Sync offset (ms)	Synkronointisiirtymä (ms)
+	This scene has no audio input or output source.	Tässä näkymässä ei ole äänitulon tai äänilähdön lähdettä.

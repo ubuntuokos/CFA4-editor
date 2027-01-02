@@ -7822,3 +7822,5 @@ skills.install	Removed the skill {name} from {target}.	{name} скиллі {targ
 	Seed	Кездейсоқтық дәні
 	To the end	Соңына дейін
 	The sound is louder than full scale: lower the gain.	Дыбыс толық шкаладан қатты: күшейтуді азайтыңыз.
+	Sync offset (ms)	Синхрондау ығысуы (ms)
+	This scene has no audio input or output source.	Бұл көріністе аудио кірісі немесе шығысы көзі жоқ.

@@ -7820,3 +7820,5 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} verwijderd u
 	Seed	Willekeurzaad
 	To the end	Tot het einde
 	The sound is louder than full scale: lower the gain.	Het geluid is luider dan de volle schaal: verlaag de versterking.
+	Sync offset (ms)	Synchronisatieverschuiving (ms)
+	This scene has no audio input or output source.	Deze scène heeft geen bron voor audio-invoer of -uitvoer.

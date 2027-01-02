@@ -7803,3 +7803,5 @@ skills.install	Removed the skill {name} from {target}.	Скилл {name} уда�
 	Seed	Случайное зерно
 	To the end	До конца
 	The sound is louder than full scale: lower the gain.	Звук громче полной шкалы: уменьшите усиление.
+	Sync offset (ms)	Смещение синхронизации (мс)
+	This scene has no audio input or output source.	В этой сцене нет источника аудиовхода или аудиовыхода.
