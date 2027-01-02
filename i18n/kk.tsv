@@ -7853,3 +7853,7 @@ skills.install	Removed the skill {name} from {target}.	{name} скиллі {targ
 	A player set to a lower level does not play the DVD titles	Төменгі деңгейге орнатылған ойнатқыш DVD атауларын ойнатпайды
 	Parental country	Ата-ана бақылауы елі
 	Two-letter country code of the parental table (for example US); empty: none	Кестенің екі әріптік ел коды (мысалы, US); бос: жоқ
+	The brush of the Ink tool on the Program monitor. The pen buttons and the tablet's own pressure curve are system settings.	Бағдарлама мониторындағы сия құралының қылқаламы. Қалам түймелері мен планшеттің өз қысым қисығы жүйелік параметрлер.
+	Ink pressure curve	Сияның қысым қисығы
+	Ink brush width	Сия қылқаламының ені
+	Ink brush colour	Сия қылқаламының түсі

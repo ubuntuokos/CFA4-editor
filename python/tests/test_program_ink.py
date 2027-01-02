@@ -16,7 +16,7 @@ from PySide6.QtCore import QEvent, QPointF, Qt
 from PySide6.QtGui import QMouseEvent, QTransform
 from PySide6.QtWidgets import QApplication, QWidget
 
-from cfa4_qt.panels.program_ink import InkBrush, InkTool, stroke_params
+from cfa4_qt.panels.program_ink import BRUSH_PREFS, InkBrush, InkTool, brush_from_prefs, stroke_params
 from cfa4_qt.tablet_input import TabletSample
 
 
@@ -111,3 +111,49 @@ def test_without_a_graphic_clip_nothing_is_sent_and_the_user_is_told(app: QAppli
 def test_an_inactive_tool_takes_no_pen_events(app: QApplication) -> None:
     tool = InkTool(Overlay(QWidget()))  # type: ignore[arg-type]
     assert not tool.active and tool.tablet(None) is False  # type: ignore[arg-type]
+
+
+def test_brush_from_prefs_takes_what_is_valid_and_keeps_the_rest() -> None:
+    b = brush_from_prefs({"tablets.pressureCurve": 2.0, "tablets.defaultWidth": 14.5, "tablets.defaultColor": "#FF8800"})
+    assert (b.gamma, b.width, b.color) == (2.0, 14.5, "#ff8800")
+    # out of range is clamped to the engine's range, odd values keep the default
+    big = brush_from_prefs({"tablets.pressureCurve": 99, "tablets.defaultWidth": 1e9})
+    assert (big.gamma, big.width) == (4.0, 500.0)
+    odd = brush_from_prefs({"tablets.pressureCurve": "x", "tablets.defaultWidth": float("nan"), "tablets.defaultColor": "red!"}, InkBrush(width=3.0))
+    assert (odd.gamma, odd.width) == (1.0, 3.0) and odd.color == InkBrush().color
+    assert brush_from_prefs({"tablets.defaultWidth": True}).width == 8.0  # a bool is not a number
+
+
+class PrefsEngine:
+    running = True
+
+    def __init__(self, values: dict[str, Any]) -> None:
+        self.values = values
+        self.asked: list[str] = []
+
+    def execute(self, command: str, params: dict[str, Any], on_reply: Any = None, on_error: Any = None) -> int:
+        assert command == "prefs.get"
+        self.asked.append(params["key"])
+        if params["key"] in self.values:
+            on_reply(self.values[params["key"]], None)
+        elif on_error:
+            on_error("no such key")
+        return len(self.asked)
+
+
+def with_engine(eng: PrefsEngine) -> Overlay:
+    o = Overlay(QWidget())
+    o.engine = eng  # type: ignore[attr-defined]
+    return o
+
+
+def test_the_tool_reads_the_brush_when_it_starts(app: QApplication) -> None:
+    eng = PrefsEngine({"tablets.pressureCurve": 2.0, "tablets.defaultWidth": 20.0, "tablets.defaultColor": "#00ff00"})
+    tool = InkTool(with_engine(eng))  # type: ignore[arg-type]
+    tool.start()
+    assert sorted(eng.asked) == sorted(BRUSH_PREFS)
+    assert (tool.brush.gamma, tool.brush.width, tool.brush.color) == (2.0, 20.0, "#00ff00")
+    # an engine that lacks a key leaves the brush as it was
+    tool2 = InkTool(with_engine(PrefsEngine({"tablets.defaultWidth": 20.0})))  # type: ignore[arg-type]
+    tool2.start()
+    assert tool2.brush.width == 8.0

@@ -8281,3 +8281,7 @@ skills.install	Removed the skill {name} from {target}.	A(z) {name} skill eltávo
 	A player set to a lower level does not play the DVD titles	Az alacsonyabb szintre állított lejátszó nem játssza le a DVD címeit
 	Parental country	Szülői tábla országa
 	Two-letter country code of the parental table (for example US); empty: none	A szülői tábla kétbetűs országkódja (például US); üres: nincs
+	The brush of the Ink tool on the Program monitor. The pen buttons and the tablet's own pressure curve are system settings.	A Tinta eszköz ecsetje a programmonitoron. A toll gombjai és a táblagép saját nyomásgörbéje rendszerbeállítások.
+	Ink pressure curve	A tinta nyomásgörbéje
+	Ink brush width	A tintaecset szélessége
+	Ink brush colour	A tintaecset színe

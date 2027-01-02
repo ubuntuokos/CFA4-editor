@@ -93,6 +93,7 @@ fn categories_follow_premiere_order() {
             "displays",
             "storage",
             "cameras",
+            "tablets",
             "audioHardware",
             "autoSave",
             "color",
@@ -1379,4 +1380,35 @@ fn recent_colors_validate_and_persist() {
     }
     assert_eq!(s.prefs.appearance.recent_colors.len(), 2);
     let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn drawing_brush_prefs_are_settable_and_clamped() {
+    // CFA4-DIGITAL-DRAWING-001 D4b: the Ink tool's brush, a category of the Hardware group
+    let mut s = Session::default();
+    assert_eq!(s.execute("prefs.get", json!({"key": "tablets.pressureCurve"})).unwrap(), json!(1.0));
+    assert_eq!(s.execute("prefs.get", json!({"key": "tablets.defaultWidth"})).unwrap(), json!(8.0));
+    assert_eq!(s.execute("prefs.get", json!({"key": "tablets.defaultColor"})).unwrap(), json!("#ffffff"));
+    s.execute("prefs.set", json!({"values": {"tablets.pressureCurve": 2.0, "tablets.defaultWidth": 14.5, "tablets.defaultColor": "#FF8800"}})).unwrap();
+    assert_eq!((s.prefs.tablets.pressure_curve, s.prefs.tablets.default_width), (2.0, 14.5));
+    assert_eq!(s.prefs.tablets.default_color, "#ff8800");
+    // out of range numbers are clamped to the schema's range; a colour that is not #rrggbb is refused
+    s.execute("prefs.set", json!({"values": {"tablets.pressureCurve": 99.0, "tablets.defaultWidth": 1.0e9}})).unwrap();
+    assert_eq!((s.prefs.tablets.pressure_curve, s.prefs.tablets.default_width), (settings::PRESSURE_CURVE_RANGE.1, settings::BRUSH_WIDTH_RANGE.1));
+    assert!(s.execute("prefs.set", json!({"key": "tablets.defaultColor", "value": "red"})).is_err());
+    assert_eq!(s.prefs.tablets.default_color, "#ff8800");
+    assert!(s.execute("prefs.set", json!({"key": "tablets.nope", "value": 1})).is_err());
+    // a hand-edited file is repaired on load
+    let p = Preferences::from_value(json!({"tablets": {"pressureCurve": 0.0, "defaultWidth": -3.0, "defaultColor": "#12"}}));
+    assert_eq!(
+        (p.tablets.pressure_curve, p.tablets.default_width, p.tablets.default_color.as_str()),
+        (settings::PRESSURE_CURVE_RANGE.0, settings::BRUSH_WIDTH_RANGE.0, "#ffffff")
+    );
+    // the category lists and resets them; every field is one the tool reads
+    assert_eq!(settings::category("tablets").map(|c| c.group), Some("hardware"));
+    for key in ["tablets.pressureCurve", "tablets.defaultWidth", "tablets.defaultColor"] {
+        assert!(settings::field(key).is_some_and(|f| f.wired), "{key}");
+    }
+    let defaults = s.execute("prefs.schema", json!({"category": "tablets"})).unwrap()["categories"][0]["defaults"].clone();
+    assert_eq!(defaults, json!({"pressureCurve": 1.0, "defaultWidth": 8.0, "defaultColor": "#ffffff"}));
 }

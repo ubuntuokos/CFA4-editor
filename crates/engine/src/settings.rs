@@ -1068,6 +1068,44 @@ impl Default for CameraPrefs {
     }
 }
 
+/// Hardware & Devices ▸ Drawing Tablets ▸ Settings (CFA4-DIGITAL-DRAWING-001 D4b): the brush of the
+/// Ink tool on the Program monitor. Only fields the tool reads are here.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase", default)]
+pub struct TabletPrefs {
+    /// The pressure curve: effective pressure = pressure ^ curve (1 = as the pen reports it; above 1
+    /// needs a firmer press for a thick line, below 1 a lighter one).
+    pub pressure_curve: f64,
+    /// The brush width in graphic canvas pixels.
+    pub default_width: f64,
+    /// The brush colour, `#rrggbb`.
+    pub default_color: String,
+}
+
+impl Default for TabletPrefs {
+    fn default() -> Self {
+        Self { pressure_curve: 1.0, default_width: 8.0, default_color: "#ffffff".into() }
+    }
+}
+
+/// The range of [`TabletPrefs::pressure_curve`].
+pub const PRESSURE_CURVE_RANGE: (f64, f64) = (0.25, 4.0);
+/// The range of [`TabletPrefs::default_width`] (canvas pixels).
+pub const BRUSH_WIDTH_RANGE: (f64, f64) = (0.5, 500.0);
+
+impl TabletPrefs {
+    pub(crate) fn clamp(&mut self) {
+        let fix = |v: f64, (lo, hi): (f64, f64), default: f64| if v.is_finite() { v.clamp(lo, hi) } else { default };
+        self.pressure_curve = fix(self.pressure_curve, PRESSURE_CURVE_RANGE, 1.0);
+        self.default_width = fix(self.default_width, BRUSH_WIDTH_RANGE, 8.0);
+        if parse_hex(&self.default_color).is_none() {
+            self.default_color = "#ffffff".into();
+        } else {
+            self.default_color = self.default_color.to_ascii_lowercase();
+        }
+    }
+}
+
 /// The values of [`CameraPrefs::on_card_inserted`] and their labels (the `cameras` category's
 /// choice, CFA4-SETTINGS-HW-009).
 pub const CARD_INSERTED: &[(&str, &str)] = &[("nothing", "Nothing"), ("notify", "Notify"), ("openMediaBrowser", "Open the Media Browser")];
@@ -1627,6 +1665,17 @@ static CATEGORIES: &[Category] = &[
         group: "hardware",
         title: "Cameras & Card Readers",
         rows: &[Row::Custom("cameraDevices"), f("cameras.onCardInserted", "When a camera card is inserted", Kind::Choice(CARD_INSERTED), true)],
+    },
+    Category {
+        id: "tablets",
+        group: "hardware",
+        title: "Drawing Tablets",
+        rows: &[
+            Row::Custom("tabletDevices"),
+            f("tablets.pressureCurve", "Ink pressure curve", float(PRESSURE_CURVE_RANGE.0, PRESSURE_CURVE_RANGE.1, 2, ""), true),
+            f("tablets.defaultWidth", "Ink brush width", float(BRUSH_WIDTH_RANGE.0, BRUSH_WIDTH_RANGE.1, 1, "px"), true),
+            f("tablets.defaultColor", "Ink brush colour", Kind::Color, true),
+        ],
     },
     Category {
         id: "audioHardware",

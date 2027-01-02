@@ -7854,3 +7854,7 @@ skills.install	Removed the skill {name} from {target}.	სქილი {name} �
 	A player set to a lower level does not play the DVD titles	დაბალ დონეზე დაყენებული პლეერი DVD-ს სათაურებს არ უკრავს
 	Parental country	მშობლის კონტროლის ქვეყანა
 	Two-letter country code of the parental table (for example US); empty: none	ცხრილის ორასოიანი ქვეყნის კოდი (მაგალითად US); ცარიელი: არცერთი
+	The brush of the Ink tool on the Program monitor. The pen buttons and the tablet's own pressure curve are system settings.	პროგრამის მონიტორზე მელნის ხელსაწყოს ფუნჯი. კალმის ღილაკები და პლანშეტის საკუთარი წნევის მრუდი სისტემის პარამეტრებია.
+	Ink pressure curve	მელნის წნევის მრუდი
+	Ink brush width	მელნის ფუნჯის სიგანე
+	Ink brush colour	მელნის ფუნჯის ფერი

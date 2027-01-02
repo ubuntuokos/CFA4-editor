@@ -7854,3 +7854,7 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} pašalintas 
 	A player set to a lower level does not play the DVD titles	Žemesniam lygiui nustatytas grotuvas DVD pavadinimų neleidžia
 	Parental country	Tėvų kontrolės šalis
 	Two-letter country code of the parental table (for example US); empty: none	Dviejų raidžių lentelės šalies kodas (pvz., US); tuščia: nėra
+	The brush of the Ink tool on the Program monitor. The pen buttons and the tablet's own pressure curve are system settings.	Rašalo įrankio teptukas programos monitoriuje. Rašiklio mygtukai ir paties planšetės slėgio kreivė yra sistemos nustatymai.
+	Ink pressure curve	Rašalo slėgio kreivė
+	Ink brush width	Rašalo teptuko plotis
+	Ink brush colour	Rašalo teptuko spalva

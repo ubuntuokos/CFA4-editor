@@ -7853,3 +7853,7 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} eemaldati as
 	A player set to a lower level does not play the DVD titles	Madalamale tasemele seatud mängija ei esita DVD pealkirju
 	Parental country	Lapseluku riik
 	Two-letter country code of the parental table (for example US); empty: none	Tabeli kaheleheline riigikood (näiteks US); tühi: puudub
+	The brush of the Ink tool on the Program monitor. The pen buttons and the tablet's own pressure curve are system settings.	Tindivahendi pintsel programmimonitoris. Pliiatsi nupud ja tahvelarvuti enda survekõver on süsteemi seaded.
+	Ink pressure curve	Tindi survekõver
+	Ink brush width	Tindipintsli laius
+	Ink brush colour	Tindipintsli värv

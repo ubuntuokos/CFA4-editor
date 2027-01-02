@@ -7850,3 +7850,7 @@ skills.install	Removed the skill {name} from {target}.	已从 {target} 删除技
 	A player set to a lower level does not play the DVD titles	设置为较低级别的播放器不会播放DVD标题
 	Parental country	家长控制国家
 	Two-letter country code of the parental table (for example US); empty: none	表的两位国家代码（例如 US）；留空：无
+	The brush of the Ink tool on the Program monitor. The pen buttons and the tablet's own pressure curve are system settings.	节目监视器中墨迹工具的画笔。笔按键和数位板自身的压感曲线属于系统设置。
+	Ink pressure curve	墨迹压感曲线
+	Ink brush width	墨迹画笔宽度
+	Ink brush colour	墨迹画笔颜色

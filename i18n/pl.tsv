@@ -7851,3 +7851,7 @@ skills.install	Removed the skill {name} from {target}.	Usunięto skill {name} z 
 	A player set to a lower level does not play the DVD titles	Odtwarzacz ustawiony na niższy poziom nie odtworzy tytułów DVD
 	Parental country	Kraj kontroli rodzicielskiej
 	Two-letter country code of the parental table (for example US); empty: none	Dwuliterowy kod kraju tabeli (na przykład US); puste: brak
+	The brush of the Ink tool on the Program monitor. The pen buttons and the tablet's own pressure curve are system settings.	Pędzel narzędzia Atrament w monitorze programu. Przyciski pióra i własna krzywa nacisku tabletu to ustawienia systemowe.
+	Ink pressure curve	Krzywa nacisku atramentu
+	Ink brush width	Szerokość pędzla atramentu
+	Ink brush colour	Kolor pędzla atramentu

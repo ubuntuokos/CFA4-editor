@@ -7859,3 +7859,7 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} dihapus dari
 	A player set to a lower level does not play the DVD titles	Pemutar yang diatur ke tingkat lebih rendah tidak memutar judul DVD
 	Parental country	Negara kontrol orang tua
 	Two-letter country code of the parental table (for example US); empty: none	Kode negara dua huruf untuk tabel (misalnya US); kosong: tidak ada
+	The brush of the Ink tool on the Program monitor. The pen buttons and the tablet's own pressure curve are system settings.	Kuas alat Tinta di monitor program. Tombol pena dan kurva tekanan bawaan tablet adalah pengaturan sistem.
+	Ink pressure curve	Kurva tekanan tinta
+	Ink brush width	Lebar kuas tinta
+	Ink brush colour	Warna kuas tinta

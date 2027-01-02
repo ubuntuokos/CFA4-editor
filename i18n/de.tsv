@@ -7870,3 +7870,7 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} aus {target}
 	A player set to a lower level does not play the DVD titles	Ein auf eine niedrigere Stufe eingestellter Player spielt die DVD-Titel nicht ab
 	Parental country	Land der Jugendschutztabelle
 	Two-letter country code of the parental table (for example US); empty: none	Zweibuchstabiger Ländercode der Tabelle (zum Beispiel US); leer: keiner
+	The brush of the Ink tool on the Program monitor. The pen buttons and the tablet's own pressure curve are system settings.	Der Pinsel des Tinte-Werkzeugs im Programmmonitor. Die Stifttasten und die eigene Druckkurve des Tabletts sind Systemeinstellungen.
+	Ink pressure curve	Druckkurve der Tinte
+	Ink brush width	Breite des Tintenpinsels
+	Ink brush colour	Farbe des Tintenpinsels

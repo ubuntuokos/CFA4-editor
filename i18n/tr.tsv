@@ -7852,3 +7852,7 @@ skills.install	Removed the skill {name} from {target}.	{name} skill {target} kon
 	A player set to a lower level does not play the DVD titles	Daha düşük düzeye ayarlı bir oynatıcı DVD başlıklarını oynatmaz
 	Parental country	Ebeveyn denetimi ülkesi
 	Two-letter country code of the parental table (for example US); empty: none	Tablonun iki harfli ülke kodu (örneğin US); boş: yok
+	The brush of the Ink tool on the Program monitor. The pen buttons and the tablet's own pressure curve are system settings.	Program monitöründeki Mürekkep aracının fırçası. Kalem düğmeleri ve tabletin kendi basınç eğrisi sistem ayarlarıdır.
+	Ink pressure curve	Mürekkep basınç eğrisi
+	Ink brush width	Mürekkep fırçası genişliği
+	Ink brush colour	Mürekkep fırçası rengi

@@ -7856,3 +7856,7 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} supprimé de
 	A player set to a lower level does not play the DVD titles	Un lecteur réglé sur un niveau inférieur ne lit pas les titres du DVD
 	Parental country	Pays du contrôle parental
 	Two-letter country code of the parental table (for example US); empty: none	Code pays à deux lettres de la table (par exemple US) ; vide : aucun
+	The brush of the Ink tool on the Program monitor. The pen buttons and the tablet's own pressure curve are system settings.	Le pinceau de l'outil Encre dans le moniteur de programme. Les boutons du stylet et la courbe de pression propre à la tablette sont des réglages système.
+	Ink pressure curve	Courbe de pression de l'encre
+	Ink brush width	Largeur du pinceau d'encre
+	Ink brush colour	Couleur du pinceau d'encre
