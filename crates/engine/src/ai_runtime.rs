@@ -390,8 +390,9 @@ sys.stdin.read()
         assert_eq!(unload(&mut s, &json!({"modelId": "m"})).unwrap()["path"], "/v1/models/unload");
         assert!(unload(&mut s, &json!({})).unwrap_err().to_string().contains("modelId"));
         assert!(register(&mut s, &json!({})).unwrap_err().to_string().contains("manifest"));
-        let e = infer(&mut s, &json!({"request": {"job_id": "j"}})).unwrap_err().to_string();
-        assert!(e.contains("no such model"), "{e}");
+        // the service's error on a started inference reaches the caller (`infer` starts a job since H7)
+        let e = infer(&mut s, &json!({"request": {"model_id": "broken-model"}})).unwrap_err().to_string();
+        assert!(e.contains("ENGINE_CRASHED"), "{e}");
         // the job commands (MR-25.5) reach their routes
         assert_eq!(s.execute("aiRuntime.jobStart", json!({"modelId": "m", "shape": [1], "data": [1.0]})).unwrap()["path"], "/v1/jobs/start");
         assert_eq!(s.execute("aiRuntime.jobStatus", json!({})).unwrap()["path"], "/v1/jobs/status");
