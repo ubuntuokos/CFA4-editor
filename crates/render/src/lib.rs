@@ -931,6 +931,9 @@ pub fn arc_source(s: impl cfa4_media::MediaSource + 'static) -> SharedSource {
 mod tests;
 
 #[cfg(test)]
+mod mq_cpu_tests;
+
+#[cfg(test)]
 mod track_bench_tests;
 
 #[cfg(test)]
