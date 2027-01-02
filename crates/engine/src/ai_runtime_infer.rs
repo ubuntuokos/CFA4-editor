@@ -22,12 +22,17 @@ const MAX_ID_LEN: usize = 128;
 /// Longest wait for the service to accept a job (it may have to load the model first).
 const START_TIMEOUT: Duration = Duration::from_secs(120);
 const POLL_TIMEOUT: Duration = Duration::from_secs(5);
+/// A cancel must not stall the editor; the service cancels the token before it answers.
+const CANCEL_TIMEOUT: Duration = Duration::from_secs(1);
 const POLL_PAUSE: Duration = Duration::from_millis(100);
 
 struct Job {
     task: String,
     /// The request, held until the queue lets the job start.
     waiting: Option<Value>,
+    class: Class,
+    /// A job of the local API (13A): its answer is not readable by commands.
+    external: bool,
 }
 
 /// The session's open generations, by job id.
@@ -47,6 +52,19 @@ fn close(s: &mut Session, id: &str, outcome: Outcome) {
     }
 }
 
+/// Whether the job is open and nobody cancelled its task (the Tasks panel may).
+pub(crate) fn is_open(s: &Session, id: &str) -> bool {
+    s.ai_infer.jobs.get(id).is_some_and(|j| !matches!(s.tasks.state(&j.task), Some(cfa4_tasks::State::Cancelling | cfa4_tasks::State::Cancelled)))
+}
+
+/// Cancels a job without waiting long for the service and forgets it.
+pub(crate) fn abort(s: &mut Session, id: &str) {
+    if s.ai_infer.jobs.get(id).is_some_and(|j| j.waiting.is_none()) {
+        let _ = call_service("POST", "/v1/cancel", Some(&json!({"job_id": id})), CANCEL_TIMEOUT);
+    }
+    close(s, id, Outcome::Cancelled);
+}
+
 /// Ends every open generation (the service is being stopped).
 pub(crate) fn close_all(s: &mut Session) {
     for (_, job) in std::mem::take(&mut s.ai_infer.jobs) {
@@ -60,8 +78,8 @@ fn launch(s: &mut Session, id: &str) -> Result<Option<Vec<String>>> {
     if job.waiting.is_none() {
         return Ok(None);
     }
-    let task = job.task.clone();
-    match s.tasks.admit(&task, |h| h.fit(Class::Interactive, 0, 0)) {
+    let (task, class) = (job.task.clone(), job.class);
+    match s.tasks.admit(&task, |h| h.fit(class, 0, 0)) {
         Admission::Wait(reasons) => return Ok(Some(reasons)),
         Admission::Refused(reason) => {
             close(s, id, Outcome::Failed);
@@ -78,7 +96,7 @@ fn launch(s: &mut Session, id: &str) -> Result<Option<Vec<String>>> {
 }
 
 /// The chunks from `after` on; a finished job is forgotten once they have been handed out.
-fn step(s: &mut Session, id: &str, after: u64) -> Result<Value> {
+pub(crate) fn step(s: &mut Session, id: &str, after: u64) -> Result<Value> {
     if let Some(reasons) = launch(s, id)? {
         return Ok(json!({"jobId": id, "state": "waiting", "waitReasons": reasons, "chunks": [], "next": 0, "done": false, "error": null}));
     }
@@ -134,8 +152,8 @@ fn collect(s: &mut Session, id: &str) -> Result<Value> {
     }
 }
 
-pub(crate) fn infer(s: &mut Session, p: &Value) -> Result<Value> {
-    let mut request = p.get("request").filter(|r| r.is_object()).cloned().ok_or_else(|| bad("aiRuntime.infer", "`request` (an object) is required"))?;
+/// Opens a job; [`step`] starts it when the queue admits it.
+pub(crate) fn submit(s: &mut Session, mut request: Value, class: Class, label: &str, external: bool) -> Result<String> {
     if s.ai_infer.jobs.len() >= MAX_JOBS {
         return Err(coded("RESOURCE_REJECTED", "too many open generations; read or cancel one first"));
     }
@@ -150,8 +168,15 @@ pub(crate) fn infer(s: &mut Session, p: &Value) -> Result<Value> {
     request["job_id"] = json!(id);
     // the open project, never what the caller claims
     request["project_uuid"] = json!(s.project.project_uuid);
-    s.tasks.set_label(&task, "AI generation");
-    s.ai_infer.jobs.insert(id.clone(), Job { task, waiting: Some(request) });
+    s.tasks.set_label(&task, label);
+    s.ai_infer.jobs.insert(id.clone(), Job { task, waiting: Some(request), class, external });
+    Ok(id)
+}
+
+pub(crate) fn infer(s: &mut Session, p: &Value) -> Result<Value> {
+    let request = p.get("request").filter(|r| r.is_object()).cloned().ok_or_else(|| bad("aiRuntime.infer", "`request` (an object) is required"))?;
+    crate::ai_api::preempt(s);
+    let id = submit(s, request, Class::Interactive, "AI generation", false)?;
     if bool_p(p, "wait") == Some(true) {
         return collect(s, &id);
     }
@@ -163,7 +188,7 @@ pub(crate) fn infer(s: &mut Session, p: &Value) -> Result<Value> {
 
 pub(crate) fn poll(s: &mut Session, p: &Value) -> Result<Value> {
     let id = job_id(p)?;
-    if !s.ai_infer.jobs.contains_key(&id) {
+    if !s.ai_infer.jobs.get(&id).is_some_and(|j| !j.external) {
         return Err(coded("INVALID_REQUEST", "no such job"));
     }
     step(s, &id, u64_p(p, "after").unwrap_or(0))
@@ -171,6 +196,9 @@ pub(crate) fn poll(s: &mut Session, p: &Value) -> Result<Value> {
 
 pub(crate) fn cancel(s: &mut Session, p: &Value) -> Result<Value> {
     let id = job_id(p)?;
+    if s.ai_infer.jobs.get(&id).is_some_and(|j| j.external) {
+        return Err(coded("INVALID_REQUEST", "no such job"));
+    }
     if s.ai_infer.jobs.get(&id).is_some_and(|j| j.waiting.is_some()) {
         close(s, &id, Outcome::Cancelled);
         return Ok(json!({"ok": true}));

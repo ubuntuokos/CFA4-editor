@@ -7695,3 +7695,11 @@ skills.install	Removed the skill {name} from {target}.	స్కిల్ {name}
 	Read only: running workflows cannot be changed from here yet.	చదవడానికి మాత్రమే: నడుస్తున్న పని విధానాలను ఇక్కడి నుండి ఇంకా మార్చలేరు.
 	Blur Background…	నేపథ్యాన్ని బ్లర్ చేయండి…
 	Replace Background…	నేపథ్యాన్ని మార్చండి…
+	Let other programs on this computer use the local model (API)	ఈ కంప్యూటర్‌లోని ఇతర ప్రోగ్రామ్‌లు స్థానిక మోడల్‌ను ఉపయోగించడానికి అనుమతించు (API)
+	Copy key	కీని కాపీ చేయి
+	Local API open: {address}	స్థానిక API తెరిచి ఉంది: {address}
+	answering a request	ఒక అభ్యర్థనకు సమాధానమిస్తోంది
+	Close API	API మూసివేయి
+	Programs that have the key can use the API, and a program running under your own user account may be able to obtain it. It closes when CFA4 closes.	కీ ఉన్న ప్రోగ్రామ్‌లు API ను ఉపయోగించగలవు, మీ స్వంత వినియోగదారు ఖాతాలో నడిచే ప్రోగ్రామ్ దానిని పొందగలగవచ్చు. CFA4 మూసినప్పుడు ఇది మూసుకుంటుంది.
+	Load the local language model first.	ముందుగా స్థానిక భాషా మోడల్‌ను లోడ్ చేయండి.
+	The local API needs the model on a supported graphics card.	స్థానిక API కి మద్దతు ఉన్న గ్రాఫిక్స్ కార్డ్‌లో మోడల్ ఉండాలి.

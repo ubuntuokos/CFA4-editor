@@ -57,6 +57,7 @@ pub fn command_specs() -> &'static [CommandSpec] {
 /// change or the owner's explicit approval. The Plan Review adds its seven ids in F3; CFA4-AI-JOBS-001
 /// WP5 adds `ai.job.approve` (the step-level approval of an AI job).
 /// `external.log` joined on the owner's DP-15 decision (Horváth István, 2026-12-13 20:42).
+/// `aiRuntime.api.enable` (opening the local model to other programs) is CFA4-DEV-OPENSET-LLM-002 13A.3, approved 2027-01-01.
 /// `ingest.release` (taking a recording out of quarantine) joined on the owner's decision of 2026-12-24.
 /// `export.postCommand.set` (the command run after an export, KDN-15 c) joined on the owner's approval of D-18 (2026-12-25).
 /// `ai.provider.declareLocal` (the statement that an AI server runs on this computer) joined on the owner's decision of 2026-12-30 ("Igen, csak ember").
@@ -75,6 +76,7 @@ pub const HUMAN_ONLY: &[&str] = &[
     "creative.skill.makeAvailable",
     "creative.canvas.applyCritical",
     "aiRuntime.acceptLicense",
+    "aiRuntime.api.enable",
     "ai.provider.declareLocal",
     "ai.job.approve",
     "ingest.release",

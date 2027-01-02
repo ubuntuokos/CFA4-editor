@@ -11,7 +11,8 @@ the commands shows the runtime as not installed. Models are managed in the Model
 
 Object names: ``settings.runtime``, ``settings.runtime.warning``, ``settings.runtime.status``,
 ``settings.runtime.confirm``, ``settings.runtime.enable``, ``settings.runtime.error``, ``settings.runtime.capabilities.experimental``, ``settings.runtime.capabilities.unavailable``,
-``settings.runtime.isolation``.
+``settings.runtime.isolation``. The switch of the local API for other programs is in
+:mod:`cfa4_qt.local_api`.
 """
 
 from __future__ import annotations
@@ -24,6 +25,7 @@ from PySide6.QtWidgets import QCheckBox, QFrame, QLabel, QVBoxLayout, QWidget
 from .. import theme
 from ..ai_runtime_errors import error_text
 from ..i18n import N_, tr
+from ..local_api import SettingsBox, local_api
 from ..design import scale
 
 RUNTIME_PAGE = "localAiRuntime"
@@ -66,6 +68,7 @@ def runtime_page(parent: QWidget, label: Callable[..., QLabel], engine: Any = No
     col.addWidget(error)
     if engine is not None:
         _wire(engine, status, confirm, enable, error)
+        col.addWidget(SettingsBox(local_api(engine), box))
     col.addWidget(label(box, tr("Experimental, not verified: text generation, chat, image understanding, structured extraction."), "settings.runtime.capabilities.experimental"))
     col.addWidget(label(box, tr("Not available: embeddings, audio and video."), "settings.runtime.capabilities.unavailable", dim=True))
     iso = label(box, tr("The engine runs as a separate process that only this application can reach on this computer. It has no network access at run time, sends no telemetry and downloads no models. Only model files you supply yourself are used."), "settings.runtime.isolation")

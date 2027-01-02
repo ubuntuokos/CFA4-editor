@@ -7732,3 +7732,11 @@ skills.install	Removed the skill {name} from {target}.	Скіл {name} вида�
 	Read only: running workflows cannot be changed from here yet.	Лише читання: запущені робочі процеси поки що не можна змінювати звідси.
 	Blur Background…	Розмити тло…
 	Replace Background…	Замінити тло…
+	Let other programs on this computer use the local model (API)	Дозволити іншим програмам на цьому комп'ютері використовувати локальну модель (API)
+	Copy key	Копіювати ключ
+	Local API open: {address}	Локальний API відкрито: {address}
+	answering a request	відповідає на запит
+	Close API	Закрити API
+	Programs that have the key can use the API, and a program running under your own user account may be able to obtain it. It closes when CFA4 closes.	Програми, що мають ключ, можуть користуватися API, а програма, запущена під вашим обліковим записом, може зуміти його отримати. API закривається під час закриття CFA4.
+	Load the local language model first.	Спершу завантажте локальну мовну модель.
+	The local API needs the model on a supported graphics card.	Для локального API модель має бути на підтримуваній відеокарті.

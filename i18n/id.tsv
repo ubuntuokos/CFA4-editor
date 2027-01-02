@@ -7757,3 +7757,11 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} dihapus dari
 	Read only: running workflows cannot be changed from here yet.	Hanya baca: alur kerja yang berjalan belum dapat diubah dari sini.
 	Blur Background…	Buramkan latar belakang…
 	Replace Background…	Ganti latar belakang…
+	Let other programs on this computer use the local model (API)	Izinkan program lain di komputer ini memakai model lokal (API)
+	Copy key	Salin kunci
+	Local API open: {address}	API lokal terbuka: {address}
+	answering a request	sedang menjawab permintaan
+	Close API	Tutup API
+	Programs that have the key can use the API, and a program running under your own user account may be able to obtain it. It closes when CFA4 closes.	Program yang memiliki kunci dapat memakai API, dan program yang berjalan di akun pengguna Anda sendiri mungkin bisa memperolehnya. API ditutup saat CFA4 ditutup.
+	Load the local language model first.	Muat dulu model bahasa lokal.
+	The local API needs the model on a supported graphics card.	API lokal memerlukan model pada kartu grafis yang didukung.

@@ -7759,3 +7759,11 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} removida de 
 	Read only: running workflows cannot be changed from here yet.	Somente leitura: os fluxos de trabalho em execução ainda não podem ser alterados aqui.
 	Blur Background…	Desfocar fundo…
 	Replace Background…	Substituir fundo…
+	Let other programs on this computer use the local model (API)	Permitir que outros programas deste computador usem o modelo local (API)
+	Copy key	Copiar chave
+	Local API open: {address}	API local aberta: {address}
+	answering a request	respondendo a uma solicitação
+	Close API	Fechar API
+	Programs that have the key can use the API, and a program running under your own user account may be able to obtain it. It closes when CFA4 closes.	Os programas que têm a chave podem usar a API, e um programa executado na sua própria conta de usuário pode conseguir obtê-la. Ela é fechada quando o CFA4 é fechado.
+	Load the local language model first.	Carregue primeiro o modelo de linguagem local.
+	The local API needs the model on a supported graphics card.	A API local precisa do modelo em uma placa de vídeo compatível.
