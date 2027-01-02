@@ -33,6 +33,12 @@ Apache-2.0 OR BSD-3-Clause); this crate has no `unsafe`. Layer L1: it depends on
 | `mediaOps` | the approved inputs, the skill and FFmpeg directories | the work directory (`Context::media_ops_work_dir`) | none | only `python3`, `ffmpeg`, `ffprobe` (`Context::helper_exes`) |
 | `agentHost` | app dirs, project, media, fonts | cache, runtime dir | none | none |
 | `providerHost` | app dirs | socket directory | TCP on the configured loopback ports | none |
+| `modelScanner` | the one model file (`Context::model_source`) | at most a report directory (`Context::scan_report_dir`) | none | only its fixed runner (`Context::helper_exes`) |
+| `aiWorker` | the job's input directories and hash-checked model files (`Context::ai_input_dirs`, `ai_model_files`) | the job's output directory (`Context::ai_output_dir`) | none | none (GPU only when `Context::ai_gpu`) |
+
+`security.status` marks every kind with `applied`: whether code confines the process with its profile
+today (`ProcessKind::applied_in_code`). `profileNotApplied` lists the kinds whose profile exists and is
+tested but that no code applies yet (plan IV.4); such a process runs without protection and is unsupported (D4).
 
 "The system" is `SYSTEM_READ` (`/usr`, `/lib*`, `/etc`, `/opt/cfa4`, `/sys`, this process's own
 `/proc` entries, a few `/proc` summaries, the fontconfig cache), never `$HOME` or other processes'

@@ -173,9 +173,16 @@ mod tests {
                 "account",
                 "mediaOps",
                 "agentHost",
-                "providerHost"
+                "providerHost",
+                "modelScanner",
+                "aiWorker"
             ]
         );
+        // IV.4: a profile that exists but no code applies is reported
+        let not_applied: Vec<&str> = v["profileNotApplied"].as_array().unwrap().iter().filter_map(|k| k.as_str()).collect();
+        assert!(not_applied.contains(&"modelScanner") && not_applied.contains(&"aiWorker") && !not_applied.contains(&"engine"), "{not_applied:?}");
+        let scanner = v["processes"].as_array().unwrap().iter().find(|p| p["kind"] == "modelScanner").unwrap();
+        assert_eq!(scanner["applied"], false);
         // in-process Session tests do not confine; `cfa4-cli serve` does (phase B3)
         assert!(v["self"]["kind"].is_null());
         // hostile parameters are ignored, never a crash

@@ -7837,3 +7837,23 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} eliminado de
 	NVLink: not active	NVLink: no activo
 	NVLink: unknown	NVLink: desconocido
 	An idle card may run its link below the maximum.	Una tarjeta inactiva puede usar su enlace por debajo del máximo.
+# Settings > Security: process labels and missing-protection texts of `security.status` (CFA4-SECURITY-001 1.4, B1, N4)
+	Qt GUI	Interfaz Qt
+	Engine	Motor
+	Media host (FFmpeg, GStreamer)	Proceso de medios (FFmpeg, GStreamer)
+	Live studio host	Proceso del estudio en vivo
+	Capture and playout host	Proceso de captura y reproducción
+	Browser source	Fuente de navegador
+	Downloader	Descargador
+	Plug-in host	Proceso de complementos
+	Model converter	Conversor de modelos
+	Account sign-in	Inicio de sesión de la cuenta
+	Media operations (ffmpeg-skill adapter)	Operaciones multimedia (adaptador de ffmpeg-skill)
+	Agent host (AI job tools)	Proceso de agentes (herramientas de la tarea de IA)
+	AI provider host	Proceso del proveedor de IA
+	Model scanner	Analizador de modelos
+	AI worker	Trabajador de IA
+	AppArmor (Chromium sandbox profile)	AppArmor (perfil de la caja de arena de Chromium)
+	Landlock ABI 3 (file truncation rules)	Landlock ABI 3 (reglas de truncamiento de archivos)
+	Landlock ABI 4 (network port rules)	Landlock ABI 4 (reglas de puertos de red)
+	seccomp filter	Filtro seccomp

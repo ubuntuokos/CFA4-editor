@@ -216,7 +216,7 @@ fn status_lists_every_process_kind() {
     let procs = v["processes"].as_array().unwrap();
     assert_eq!(procs.len(), ProcessKind::ALL.len());
     for p in procs {
-        for k in ["kind", "label", "read", "write", "outputs", "exec", "network", "devices", "gpu", "canStart", "missing"] {
+        for k in ["kind", "label", "read", "write", "outputs", "exec", "network", "devices", "gpu", "canStart", "applied", "missing"] {
             assert!(!p[k].is_null(), "{k} in {p}");
         }
     }
@@ -224,6 +224,99 @@ fn status_lists_every_process_kind() {
     assert!(v["support"]["seccomp"].is_boolean());
     assert!(v["self"]["seccompMode"].is_u64());
     assert_eq!(v["unsupported"], false);
+    // IV.4: the report names the kinds whose profile exists but is not applied by any code yet
+    let not_applied: Vec<&str> = v["profileNotApplied"].as_array().unwrap().iter().filter_map(|k| k.as_str()).collect();
+    assert_eq!(not_applied, ["qtGui", "studioHost", "ioHost", "account", "modelScanner", "aiWorker"]);
+    for p in procs {
+        let kind = ProcessKind::from_id(p["kind"].as_str().unwrap()).unwrap();
+        assert_eq!(p["applied"], kind.applied_in_code(), "{p}");
+        assert_eq!(not_applied.contains(&kind.id()), !kind.applied_in_code());
+    }
+}
+
+#[test]
+fn the_model_scanner_reads_one_file_and_writes_at_most_a_report_directory() {
+    let c = Context {
+        model_source: Some("/models/m.safetensors".into()),
+        scan_report_dir: Some("/run/scan-report".into()),
+        helper_exes: vec!["/opt/cfa4/bin/cfa4-model-scan".into()],
+        // nothing else a context can name may reach the scanner
+        project_dirs: vec!["/work/film".into()],
+        media: vec!["/media/rushes".into()],
+        ai_output_dir: Some("/work/ai-out".into()),
+        loopback_ports: vec![9876],
+        ..Context::default()
+    };
+    let p = Profile::for_process(ProcessKind::ModelScanner, &c);
+    assert_eq!(p.read, vec![PathBuf::from("/models/m.safetensors")]);
+    assert_eq!(p.write, vec![PathBuf::from("/run/scan-report")]);
+    assert_eq!(p.exec, vec![PathBuf::from("/opt/cfa4/bin/cfa4-model-scan")]);
+    assert_eq!(p.network, Network::None);
+    assert!(p.outputs.is_empty() && p.devices.is_empty() && !p.gpu);
+    assert!(!p.covers(std::path::Path::new("/work/film/project.fcproj")) && !p.covers(std::path::Path::new("/home/u/.ssh/id_ed25519")));
+    // without a report directory nothing is writable, without a runner nothing starts
+    let bare = Profile::for_process(ProcessKind::ModelScanner, &Context { model_source: Some("/m".into()), ..Context::default() });
+    assert!(bare.write.is_empty() && bare.exec.is_empty());
+    assert_eq!((ProcessKind::ModelScanner.id(), ProcessKind::ModelScanner.label()), ("modelScanner", "Model scanner"));
+}
+
+#[test]
+fn the_ai_worker_writes_only_the_job_output_and_never_its_inputs() {
+    let c = Context {
+        ai_input_dirs: vec!["/jobs/7/in".into()],
+        ai_model_files: vec!["/models/a.safetensors".into()],
+        ai_output_dir: Some("/jobs/7/out".into()),
+        project_dirs: vec!["/work/film".into()],
+        media: vec!["/media/rushes".into()],
+        helper_exes: vec!["/usr/bin/python3".into()],
+        loopback_ports: vec![9876],
+        ..Context::default()
+    };
+    let p = Profile::for_process(ProcessKind::AiWorker, &c);
+    assert_eq!(p.read, vec![PathBuf::from("/jobs/7/in"), PathBuf::from("/models/a.safetensors")]);
+    assert_eq!(p.write, vec![PathBuf::from("/jobs/7/out")]);
+    assert_eq!(p.network, Network::None);
+    assert!(p.exec.is_empty(), "no program start");
+    assert!(!p.gpu, "no GPU unless the job asks for it");
+    assert!(!p.write.contains(&PathBuf::from("/jobs/7/in")) && !p.write.contains(&PathBuf::from("/models/a.safetensors")));
+    assert!(!p.covers(std::path::Path::new("/work/film/project.fcproj")), "the project is not reachable");
+    assert!(Profile::for_process(ProcessKind::AiWorker, &Context { ai_gpu: true, ..c }).gpu);
+    assert_eq!((ProcessKind::AiWorker.id(), ProcessKind::AiWorker.label()), ("aiWorker", "AI worker"));
+}
+
+/// Every label and every `missing` text `security.status` can put in front of the user is in the
+/// Hungarian and the Spanish catalog (CFA4-SECURITY-001 1.4 IX.3, N4): a new kind or text without
+/// its rows fails here, so it cannot go in untranslated.
+#[test]
+fn every_security_text_is_in_the_hungarian_and_spanish_catalogs() {
+    let catalogs = [("hu", include_str!("../../../i18n/hu.tsv")), ("es", include_str!("../../../i18n/es.tsv"))];
+    let mut texts: Vec<String> = ProcessKind::ALL.iter().map(|k| k.label().to_string()).collect();
+    let all_missing = Support::default();
+    for k in ProcessKind::ALL {
+        texts.extend(missing(&Profile::for_process(k, &Context::default()), &all_missing));
+    }
+    texts.sort();
+    texts.dedup();
+    assert!(texts.len() >= 15 + 4 - 1, "{texts:?}");
+    for (code, text) in catalogs {
+        let rows: std::collections::BTreeMap<&str, &str> = text
+            .lines()
+            .filter(|l| !l.starts_with('#'))
+            .filter_map(|l| {
+                let mut c = l.split('\t');
+                match (c.next(), c.next(), c.next(), c.next()) {
+                    (Some(""), Some(src), Some(tr), None) if !src.is_empty() && !tr.is_empty() => Some((src, tr)),
+                    _ => None,
+                }
+            })
+            .collect();
+        for t in &texts {
+            let tr = rows.get(t.as_str()).copied();
+            assert!(tr.is_some(), "no {code} row for {t:?} in i18n/{code}.tsv");
+            // a few names (`Engine`, `Qt GUI`) may stay as they are; the rest must differ from English
+            assert!(tr.is_some_and(|x| x != t.as_str()) || matches!(t.as_str(), "Qt GUI" | "Engine"), "{code}: {t:?} is not translated");
+        }
+    }
 }
 
 #[cfg(target_os = "linux")]
