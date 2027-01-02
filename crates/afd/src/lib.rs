@@ -9,9 +9,11 @@
 //! - the geometry: the line numbering of the production formats and the active image rectangle
 //!   ([`VideoFormat`], [`active_image`]).
 //!
-//! The ancillary data packet of ST 2016-3 (DID/SDID, parity, checksum) and the KLV coding of
-//! ST 2016-5 are not here; the packet belongs to `cfa4-anc` (DECKLINK F3.1), which can carry the
-//! bytes this crate makes.
+//! The ST 2016-3 packet content lives in [`anc`] (DECKLINK F3.4.1: the eight user data words
+//! of the packet, mapped to [`Afd`] and [`BarData`]); the carrier packet, its parity and checksum
+//! belong to `cfa4-anc`. [`track`] keeps the AFD of a recording as change points and reads and
+//! writes the `<media>.afd.json` side file (F3.4.2–F3.4.3). The KLV coding of ST 2016-5 is not
+//! here.
 //!
 //! Written from the public document's section and table numbers; no text of the standard is
 //! reproduced. Every input is hostile (`docs/rules/never-crash.md`): no panics, every range
@@ -20,12 +22,15 @@
 #![forbid(unsafe_code)]
 
 mod afd;
+pub mod anc;
 mod bars;
 mod geometry;
+pub mod track;
 
 pub use afd::{ActiveFormat, Afd, AfdCode, AltCentre, ImageAspect, Placement};
 pub use bars::BarData;
 pub use geometry::{ActiveImage, Rect, VideoFormat, active_image};
+pub use track::{AfdTrack, TrackError};
 
 /// Why a value, byte or geometry was refused.
 #[derive(Clone, Debug, PartialEq, Eq, thiserror::Error)]
@@ -48,6 +53,9 @@ pub enum AfdError {
     /// A bar line or pixel number is not a line or pixel of the video format.
     #[error("bar position {0} is outside the video format")]
     BarPosition(i64),
+    /// An AFD packet whose data count is not 8.
+    #[error("AFD packet has {0} user data words instead of 8")]
+    DataCount(usize),
     /// The bars leave no active image.
     #[error("the bars leave no active image")]
     EmptyImage,

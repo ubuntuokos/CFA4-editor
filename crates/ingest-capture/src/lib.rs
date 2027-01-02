@@ -15,7 +15,10 @@
 
 use std::fs::File;
 use std::io::BufWriter;
+use std::path::{Path, PathBuf};
 
+use cfa4_afd::AfdTrack;
+use cfa4_anc::AncPacket;
 use cfa4_capture::{CaptureError, CaptureStream, CapturedFrame, PcmBlock, VideoMode};
 use cfa4_frame::{Chroma, PixelData};
 use cfa4_ingest::contract::Container;
@@ -62,7 +65,18 @@ struct Open {
     had_anc: bool,
     had_timecode: bool,
     had_audio: bool,
+    /// The AFD of the written frames (F3.4.2); written beside the file as `<name>.afd.json`.
+    afd: AfdTrack,
+    /// The caption distribution packets with the frame (of the file) they arrived in (F3.3);
+    /// written beside the file as `<name>.mcc`. Bounded by [`MAX_CDPS`].
+    cdps: Vec<(i64, AncPacket)>,
+    cdps_dropped: u64,
+    /// The time code of the first written frame, as a frame count (the frame 0 of the MCC file).
+    first_timecode: Option<(i64, bool)>,
 }
+
+/// Most caption packets kept for the MCC side file (over a million frames, 9 hours at 30 Hz).
+const MAX_CDPS: usize = 1 << 20;
 
 /// The ingest backend for a capture device.
 pub struct CaptureRecorder {
@@ -139,6 +153,10 @@ impl Recorder for CaptureRecorder {
             had_anc: false,
             had_timecode: false,
             had_audio: false,
+            afd: AfdTrack::new(),
+            cdps: Vec::new(),
+            cdps_dropped: 0,
+            first_timecode: None,
         });
         Ok(handle)
     }
@@ -171,6 +189,9 @@ impl Recorder for CaptureRecorder {
             }
         }
         let mut lost = Vec::new();
+        if a.writer_was_used() {
+            a.write_sidecars(&mut preserved, &mut lost);
+        }
         if a.filled > 0 {
             lost.push(("dropped_frames".to_string(), format!("{} frame(s) filled with the last picture and silence", a.filled)));
         }
@@ -222,6 +243,7 @@ impl Open {
         self.had_audio |= f.audio.is_some();
         self.had_timecode |= f.timecode.is_some();
         self.had_anc |= !f.anc.is_empty();
+        self.note_anc(&f);
         let anc = anc_element(&f);
         let w = self.writer.as_mut().ok_or_else(|| backend("no writer"))?;
         w.push_picture(&picture, FrameInfo::intra()).map_err(backend)?;
@@ -232,6 +254,55 @@ impl Open {
         self.last_picture = Some(picture);
         self.frames += 1;
         Ok(())
+    }
+
+    /// Takes the AFD and the captions of a frame that is being written (its file frame is
+    /// `self.frames`).
+    fn note_anc(&mut self, f: &CapturedFrame) {
+        let frame = self.frames;
+        self.afd.push(frame, f.anc.iter(), None);
+        if self.first_timecode.is_none() {
+            self.first_timecode = Some(f.timecode.map_or((0, false), |t| (timecode_frames(&t, f.mode), t.drop_frame)));
+        }
+        for p in f.anc.iter().filter(|p| cfa4_captions::anc::cdp(p).is_some()) {
+            if self.cdps.len() >= MAX_CDPS {
+                self.cdps_dropped += 1;
+            } else {
+                self.cdps.push((i64::try_from(frame).unwrap_or(i64::MAX), p.clone()));
+            }
+        }
+    }
+
+    /// The side files of the recording, written after the media file is closed: the AFD track
+    /// and the MCC captions. Each is written atomically (a temporary name, then a rename); a
+    /// file that cannot be written is listed in `lost`, never half written.
+    fn write_sidecars(&self, preserved: &mut Vec<String>, lost: &mut Vec<(String, String)>) {
+        let Some(mode) = self.mode else { return };
+        if !self.afd.is_empty() {
+            let json = self.afd.to_json((mode.rate_num, mode.rate_den));
+            match write_atomic(&sidecar(&self.target, "afd.json"), json.as_bytes()) {
+                Ok(()) => preserved.push("afd-sidecar".into()),
+                Err(e) => lost.push(("afd_sidecar".into(), format!("the AFD side file could not be written: {e}"))),
+            }
+            if self.afd.truncated() {
+                lost.push(("afd_changes".into(), format!("{} AFD change point(s) beyond the limit were not kept", self.afd.counters().dropped_changes)));
+            }
+        }
+        if !self.cdps.is_empty() {
+            let rate = cfa4_time::FrameRate::new(i64::from(mode.rate_num), i64::from(mode.rate_den));
+            let (first, drop_frame) = self.first_timecode.unwrap_or((0, false));
+            let frames = self.cdps.iter().map(|(n, p)| (n.saturating_add(first), p));
+            match cfa4_captions::anc::mcc(frames, rate, drop_frame) {
+                Some(text) => match write_atomic(&sidecar(&self.target, "mcc"), text.as_bytes()) {
+                    Ok(()) => preserved.push("captions-sidecar".into()),
+                    Err(e) => lost.push(("captions_sidecar".into(), format!("the MCC side file could not be written: {e}"))),
+                },
+                None => lost.push(("captions_sidecar".into(), "captions in the signal, but MCC has no time code rate for this frame rate".into())),
+            }
+            if self.cdps_dropped > 0 {
+                lost.push(("captions_packets".into(), format!("{} caption packet(s) beyond the limit were not written to the MCC file", self.cdps_dropped)));
+            }
+        }
     }
 
     /// `n` frames of the last picture with silent audio and no ANC.
@@ -276,6 +347,24 @@ impl Open {
         self.channels = channels;
         Ok(())
     }
+}
+
+/// The side file of a recording: the media file's name with its extension replaced.
+fn sidecar(target: &str, extension: &str) -> PathBuf {
+    Path::new(target).with_extension(extension)
+}
+
+/// Writes `bytes` to `path` through a temporary name in the same folder, so a reader never sees a
+/// half-written file and a failed write leaves nothing behind.
+fn write_atomic(path: &Path, bytes: &[u8]) -> std::io::Result<()> {
+    let mut tmp = path.as_os_str().to_owned();
+    tmp.push(".part");
+    let tmp = PathBuf::from(tmp);
+    let result = std::fs::write(&tmp, bytes).and_then(|()| std::fs::rename(&tmp, path));
+    if result.is_err() {
+        let _ = std::fs::remove_file(&tmp);
+    }
+    result
 }
 
 /// Little-endian 24-bit PCM from the block (low `bits` significant bits per sample; 32-bit
