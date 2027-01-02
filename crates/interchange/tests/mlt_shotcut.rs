@@ -491,7 +491,6 @@ fn an_adjustment_clip_on_an_audio_track_is_not_made_a_layer() {
     assert!(seq(&imp).video_tracks.is_empty(), "{rep}");
 }
 
-
 // ---- SC-5.8: automatic ducking and `;loop` are reported exactly -------------------------------
 
 #[test]
