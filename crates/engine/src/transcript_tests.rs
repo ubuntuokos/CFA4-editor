@@ -271,3 +271,15 @@ fn source_clip_words_mark_the_source_range_and_insert() {
     assert_eq!(t.execute("transcript.inspect", json!({"item": item.0})).unwrap()["words"], r["words"]);
     assert!(s.execute("transcript.inspect", json!({"item": u64::MAX})).is_err());
 }
+
+#[test]
+fn models_dir_follows_the_override_only_when_it_is_absolute() {
+    use std::path::PathBuf;
+    let data = Some(PathBuf::from("/home/u/.local/share/cfa4"));
+    let r = |o: Option<&str>| crate::transcript::resolve_models_dir(o.map(Into::into), data.clone());
+    assert_eq!(r(Some("/opt/AI-modells/CFA4")), Some(PathBuf::from("/opt/AI-modells/CFA4")));
+    assert_eq!(r(None), Some(PathBuf::from("/home/u/.local/share/cfa4/models")));
+    assert_eq!(r(Some("")), Some(PathBuf::from("/home/u/.local/share/cfa4/models")));
+    assert_eq!(r(Some("models")), Some(PathBuf::from("/home/u/.local/share/cfa4/models")));
+    assert_eq!(crate::transcript::resolve_models_dir(None, None), None);
+}

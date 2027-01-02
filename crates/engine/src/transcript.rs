@@ -29,9 +29,15 @@ fn spec(id: &'static str, label: &'static str, menu: &'static [&'static str], pa
     CommandSpec { id, label, menu, shortcut: None, params, enabled, run, journal }
 }
 
-/// Where downloaded speech models live (`<data dir>/models`).
+/// Where downloaded models live: `$CFA4_MODELS_DIR` (an absolute path; owner decision 2027-01-02: test
+/// models of the owner's machine all go to `/opt/AI-modells/CFA4`), else `<data dir>/models`.
 pub fn models_dir() -> Option<std::path::PathBuf> {
-    crate::autosave::default_data_dir().map(|d| d.join("models"))
+    resolve_models_dir(std::env::var_os("CFA4_MODELS_DIR"), crate::autosave::default_data_dir())
+}
+
+/// [`models_dir`] on its inputs: an empty or relative override is ignored.
+pub(crate) fn resolve_models_dir(over: Option<std::ffi::OsString>, data_dir: Option<std::path::PathBuf>) -> Option<std::path::PathBuf> {
+    over.map(std::path::PathBuf::from).filter(|p| p.is_absolute()).or_else(|| data_dir.map(|d| d.join("models")))
 }
 
 /// Whether speech-to-text can run: the speech worker (AI-MOVE phase 4: the editor has no model
