@@ -15,6 +15,9 @@
 
 pub mod aaf_omf;
 mod adm_swap;
+pub mod afd_clip;
+#[cfg(test)]
+mod afd_clip_tests;
 pub mod agent_host;
 pub mod ai_jobs_approval;
 pub mod ai_jobs_commands;

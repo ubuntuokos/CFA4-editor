@@ -491,6 +491,9 @@ class InfoPanel(QWidget):
             if fields.get("Video Info"):
                 lines.append((tr("Video:"), f"{fields.get('Frame Rate', '')}, {fields['Video Info']}"))
                 lines.append((tr("Codec:"), fields.get("Video Codec", "")))
+                # DeckLink recordings (F3.4.4): a read-only summary such as "10 · 16:9"; absent otherwise
+                if fields.get("AFD"):
+                    lines.append((tr("AFD:"), fields["AFD"]))
             if fields.get("Audio Info"):
                 lines.append((tr("Audio:"), " - ".join(x for x in (fields["Audio Info"], fields.get("Audio Codec", "")) if x)))
             lines.append((tr("Duration:"), fields.get("Media Duration", "")))
