@@ -223,6 +223,7 @@ const LAYERS: &[(&str, u8)] = &[
     ("render-contracts", 3),
     ("render-slices", 3),
     ("render-node", 3),
+    ("scene-backend", 3),
     ("scene-job", 3),
     ("gpu", 3),
     ("golden", 3),
@@ -268,6 +269,8 @@ const L0_FOUNDATION: &[&str] = &["time", "geom", "color", "bitstream", "testkit"
 
 /// Allowed same-layer edges (from, to).
 const SAME_LAYER: &[(&str, &str)] = &[
+    ("scene-backend", "scene-job"),
+    ("scene-backend", "render-contracts"),
     ("scene-job", "render-contracts"),
     ("render-slices", "render-contracts"),
     ("texture-ktx", "route"),
