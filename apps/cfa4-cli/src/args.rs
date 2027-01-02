@@ -42,6 +42,8 @@ const VALUED: &[&str] = &[
     "--root",
     "--sarif",
     "--broker-socket",
+    "--md",
+    "--since",
 ];
 
 #[derive(Debug, Default)]
@@ -150,6 +152,13 @@ mod tests {
 
     fn args(s: &str) -> Args {
         Args::parse(s.split_whitespace().map(str::to_string))
+    }
+
+    #[test]
+    fn assurance_paths_are_option_values() {
+        let a = args("assurance report 0199 --md out.md --since earlier.json");
+        assert_eq!(a.positionals, ["assurance", "report", "0199"]);
+        assert_eq!((a.opt("--md"), a.opt("--since")), (Some("out.md"), Some("earlier.json")));
     }
 
     #[test]
