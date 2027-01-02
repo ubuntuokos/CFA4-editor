@@ -428,3 +428,17 @@ a=ts-refclk:ptp=IEEE1588-2008:00-00-00-FF-FE-00-00-01:127\r\na=mediaclk:direct=0
     s.undo().expect("undo");
     assert!(matches!(&s.project.studio.scenes[0].sources[0].kind, SourceKind::St2110 { link_offset_us: 0, .. }));
 }
+
+#[test]
+fn take_swaps_the_preview_and_the_program() {
+    let mut s = Session::default();
+    let a = scene(&mut s, "A");
+    let b = scene(&mut s, "B");
+    assert!(s.execute("live.studio.take", json!({})).is_err(), "no preview yet");
+    ok(&mut s, "live.studio.preview.select", json!({"id": b}));
+    assert_eq!(s.project.studio.current, Some(a), "the preview does not change the program");
+    ok(&mut s, "live.studio.take", json!({}));
+    assert_eq!((s.project.studio.current, s.project.studio.preview), (Some(b), Some(a)));
+    ok(&mut s, "live.studio.scene.remove", json!({"id": a}));
+    assert_eq!((s.project.studio.current, s.project.studio.preview), (Some(b), None));
+}

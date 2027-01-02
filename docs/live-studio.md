@@ -48,6 +48,14 @@ keeps its identity across reboots and ports. A camera can be opened by one layer
 is empty or a camera cannot be opened for lack of permission, the user may not be in the `video`
 group.
 
+## Studio mode (S4): preview and program
+
+`live.studio.preview.select {"id"}` puts a scene on the preview; the program does not change.
+`live.studio.take` swaps them: the preview scene goes on the program and the old one to the preview.
+`live.studio.preview.off` leaves studio mode. The take is a cut; transitions, multiview, projectors
+and the Qt6 view are later S4 steps. `live.studio.scene.select` still puts a scene on the program
+directly. (`live.take` is something else: TAKE of the C10 live graphics.)
+
 ## Measuring picture and sound sync
 
 `cfa4_obs::sync::flash_to_beep_ms` gives the offset between the first flash of a picture series and

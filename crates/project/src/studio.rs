@@ -67,6 +67,9 @@ pub struct LiveStudio {
     /// The scene on the program (the host shows it).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub current: Option<u64>,
+    /// The scene on the preview (studio mode, S4); `None`: studio mode is off.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub preview: Option<u64>,
 }
 
 /// One scene.
@@ -435,7 +438,7 @@ impl StudioSource {
 impl LiveStudio {
     /// True when there are no scenes (the project file then has no `studio` key).
     pub fn is_empty(&self) -> bool {
-        self.scenes.is_empty() && self.current.is_none()
+        self.scenes.is_empty() && self.current.is_none() && self.preview.is_none()
     }
 
     /// The scene `id`.
@@ -498,6 +501,9 @@ impl LiveStudio {
             }
             self.scenes.push(scene);
         }
+        if self.preview.is_some_and(|c| self.scene(c).is_none()) {
+            self.preview = None;
+        }
         if self.current.is_some_and(|c| self.scene(c).is_none()) {
             self.current = self.scenes.first().map(|s| s.id);
         }
@@ -525,6 +531,7 @@ mod tests {
         let st = LiveStudio {
             scenes: vec![StudioScene { id: 3, name: "Main".into(), sources: vec![color(4), StudioSource { kind: SourceKind::text("Hi"), ..color(5) }] }],
             current: Some(3),
+            preview: None,
         };
         let json = serde_json::to_string(&st).expect("json");
         assert!(json.contains(r#""kind":{"type":"color","color":[10,20,30,255],"width":100,"height":50}"#), "{json}");
@@ -610,6 +617,7 @@ mod tests {
                 StudioScene { id: 1, name: "duplicate".into(), sources: vec![] },
             ],
             current: Some(99),
+            preview: None,
         };
         let dropped = st.repair();
         assert_eq!(dropped, 6, "NaN transform, empty path, NUL in a media path, infinite text size, duplicate source id, duplicate scene");
@@ -628,6 +636,7 @@ mod tests {
         let mut many = LiveStudio {
             scenes: (0..MAX_SCENES as u64 + 5).map(|i| StudioScene { id: 1000 + i, name: String::new(), sources: vec![] }).collect(),
             current: None,
+            preview: None,
         };
         assert_eq!(many.repair(), 5);
         assert_eq!(many.scenes.len(), MAX_SCENES);
@@ -655,6 +664,7 @@ mod tests {
                 ],
             }],
             current: Some(1),
+            preview: None,
         };
         assert_eq!(st.repair(), 2, "an SDP with a NUL or too long is dropped");
         assert_eq!(st.scenes[0].sources.iter().map(|s| s.id).collect::<Vec<_>>(), [2]);
@@ -683,6 +693,7 @@ mod tests {
                 ],
             }],
             current: Some(1),
+            preview: None,
         };
         assert_eq!(st.repair(), 2, "a device id that is too long or has a NUL is dropped");
         assert_eq!(st.scenes[0].sources.iter().map(|s| s.id).collect::<Vec<_>>(), [2, 3]);
@@ -713,6 +724,7 @@ mod tests {
                 ],
             }],
             current: Some(1),
+            preview: None,
         };
         assert_eq!(st.repair(), 1, "a device id with a NUL is dropped");
         let k = |i: usize| st.scenes[0].sources[i].kind.clone();
@@ -722,7 +734,7 @@ mod tests {
 
     #[test]
     fn sources_are_found_by_id() {
-        let st = LiveStudio { scenes: vec![StudioScene { id: 1, name: "A".into(), sources: vec![color(2), color(3)] }], current: Some(1) };
+        let st = LiveStudio { scenes: vec![StudioScene { id: 1, name: "A".into(), sources: vec![color(2), color(3)] }], current: Some(1), preview: None };
         assert_eq!(st.find_source(3), Some((1, 1)));
         assert_eq!(st.find_source(9), None);
         assert_eq!(st.current_scene().map(|s| s.id), Some(1));
