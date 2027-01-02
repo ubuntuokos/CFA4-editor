@@ -22,6 +22,9 @@ struct U {
     q3: vec4<f32>,   // gamut matrix row 1, tone-mapping source peak cd/m²
     q4: vec4<f32>,   // gamut matrix row 2, tone-mapping target peak cd/m²
     q5: vec4<f32>,   // desaturation luma weights, desaturation on
+    // Chroma grid (`cfa4_frame::chroma::ChromaGrid`): half width; rows (0 full, 1 half, 2 half
+    // and repeated); twice the sample's offset in luma pixels, x and y.
+    cg: vec4<f32>,
 };
 
 @group(0) @binding(0) var<uniform> u: U;
@@ -168,6 +171,56 @@ fn managed(rgb: vec3<f32>) -> vec3<f32> {
     return c;
 }
 
+// The two chroma indices (x, y) and the weight of the second in quarters (z) for luma index x.
+fn chroma_tap(x: i32, mode: u32, off2: i32, len: i32) -> vec3<i32> {
+    if mode == 0u {
+        let i = min(x, len - 1);
+        return vec3(i, i, 0);
+    }
+    if mode == 2u {
+        let i = min(x >> 1u, len - 1);
+        return vec3(i, i, 0);
+    }
+    let q = 2 * x - off2;
+    let i = q >> 2u;
+    return vec3(clamp(i, 0, len - 1), clamp(i + 1, 0, len - 1), q & 3);
+}
+
+fn chroma_at(t: texture_2d<f32>, tx: vec3<i32>, ty: vec3<i32>) -> f32 {
+    let fx = f32(tx.z) * 0.25;
+    let fy = f32(ty.z) * 0.25;
+    let a = mix(textureLoad(t, vec2(tx.x, ty.x), 0).r, textureLoad(t, vec2(tx.y, ty.x), 0).r, fx);
+    let b = mix(textureLoad(t, vec2(tx.x, ty.y), 0).r, textureLoad(t, vec2(tx.y, ty.y), 0).r, fx);
+    return mix(a, b, fy);
+}
+
+// The linear premultiplied picture at luma pixel i (inside the picture): chroma interpolated to
+// the pixel, then converted and linearised, in the CPU's order (`VideoFrame::to_linear_f32`).
+fn yuv_texel(i: vec2<i32>) -> vec4<f32> {
+    let cs = u.p2.z;
+    let len = vec2<i32>(textureDimensions(tex1));
+    let tx = chroma_tap(i.x, u32(u.cg.x), i32(u.cg.z), len.x);
+    let ty = chroma_tap(i.y, u32(u.cg.y), i32(u.cg.w), len.y);
+    let yc = textureLoad(tex0, i, 0).r * cs;
+    let cb = chroma_at(tex1, tx, ty) * cs;
+    let cr = chroma_at(tex2, tx, ty) * cs;
+    let y = (yc - u.p1.x) / u.p1.y;
+    let b = (cb - u.p1.z) / u.p1.w;
+    let r = (cr - u.p1.z) / u.p1.w;
+    let kr = u.p2.x; let kb = u.p2.y; let kg = 1.0 - kr - kb;
+    let R = y + 2.0 * (1.0 - kr) * r;
+    let B = y + 2.0 * (1.0 - kb) * b;
+    let G = (y - kr * R - kb * B) / kg;
+    // straight alpha from the alpha plane (full resolution, like luma), premultiplied here
+    var a = 1.0;
+    if u.p3.y > 0.0 {
+        a = clamp(textureLoad(tex3, i, 0).r * u.p3.y, 0.0, 1.0);
+    }
+    var lin = to_linear(vec3(R, G, B));
+    if u.q0.x > 0.5 { lin = managed(vec3(R, G, B)); }
+    return vec4(lin * a, a);
+}
+
 // One linear premultiplied sample at source position p.
 fn sample(p: vec2<f32>) -> vec4<f32> {
     let kind = u32(u.p0.y);
@@ -179,26 +232,24 @@ fn sample(p: vec2<f32>) -> vec4<f32> {
     if kind == 1u {
         return load4(tex0, p);
     }
-    let cs = u.p2.z;
-    let yc = load4(tex0, p).r * cs;
-    let cp = p * u.src.zw / u.src.xy;
-    let cb = load4(tex1, cp).r * cs;
-    let cr = load4(tex2, cp).r * cs;
-    let y = (yc - u.p1.x) / u.p1.y;
-    let b = (cb - u.p1.z) / u.p1.w;
-    let r = (cr - u.p1.z) / u.p1.w;
-    let kr = u.p2.x; let kb = u.p2.y; let kg = 1.0 - kr - kb;
-    let R = y + 2.0 * (1.0 - kr) * r;
-    let B = y + 2.0 * (1.0 - kb) * b;
-    let G = (y - kr * R - kb * B) / kg;
-    // straight alpha from the alpha plane (full resolution, like luma), premultiplied here
-    var a = 1.0;
-    if u.p3.y > 0.0 {
-        a = clamp(load4(tex3, p).r * u.p3.y, 0.0, 1.0);
+    // bilinear over the linear picture (as `load4`, but each of the four texels is converted first)
+    let d = vec2<i32>(textureDimensions(tex0));
+    var q = p - 0.5;
+    let rq = round(q);
+    if abs(q.x - rq.x) < 1e-4 { q.x = rq.x; }
+    if abs(q.y - rq.y) < 1e-4 { q.y = rq.y; }
+    let i = vec2<i32>(floor(q));
+    let f = q - floor(q);
+    let i0 = clamp(i, vec2(0), d - 1);
+    var c = yuv_texel(i0);
+    // (a sample on a pixel centre, the 1:1 case, needs that pixel only)
+    if f.x != 0.0 || f.y != 0.0 {
+        let i1 = clamp(i + 1, vec2(0), d - 1);
+        let top = mix(c, yuv_texel(vec2(i1.x, i0.y)), f.x);
+        let bottom = mix(yuv_texel(vec2(i0.x, i1.y)), yuv_texel(i1), f.x);
+        c = mix(top, bottom, f.y);
     }
-    var lin = to_linear(vec3(R, G, B));
-    if u.q0.x > 0.5 { lin = managed(vec3(R, G, B)); }
-    return vec4(lin * a, a);
+    return c;
 }
 
 // The layer's premultiplied linear colour at this pixel, opacity applied.

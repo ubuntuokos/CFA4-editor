@@ -1,4 +1,5 @@
 use super::*;
+use cfa4_frame::{ChromaLocation, FieldOrder, FrameLayout};
 use cfa4_geom::{Affine, Vec2};
 use cfa4_render::Blend;
 use cfa4_render::plan::execute_cpu;
@@ -21,6 +22,7 @@ fn yuv_code_range_uniforms() {
                 code_levels: levels,
                 alpha: 0.0,
                 chroma: (1, 1),
+                grid: None,
                 size: (1, 1),
                 color: cfa4_color::ColorInfo { range, ..cfa4_color::ColorInfo::REC709 },
                 input: None,
@@ -704,4 +706,55 @@ fn gpu_object_coverage_timing() {
     let worst = cpu.iter().zip(&gpu).map(|(a, b)| (a - b).abs()).fold(0f32, f32::max);
     eprintln!("object mask 1920x1080 feather 12: CPU {t_cpu:?}, GPU {t_gpu:?} (with upload and readback), max diff {worst:e}");
     assert!(worst < 2e-4);
+}
+
+/// F4-2: both paths interpolate chroma at the signalled location, then linearise per luma pixel.
+#[test]
+fn gpu_chroma_siting_matches_cpu() {
+    let Some((dev, q)) = device() else {
+        eprintln!("no GPU adapter; skipping");
+        return;
+    };
+    let mut c = GpuCompositor::new(&dev, &q);
+    // odd sizes and neighbouring chroma samples far apart, so a siting error cannot hide
+    let (w, h) = (33u32, 19u32);
+    let mut worst = Vec::new();
+    for chroma in [Chroma::C420, Chroma::C422] {
+        let (cw, ch) = (w.div_ceil(2), if chroma == Chroma::C420 { h.div_ceil(2) } else { h });
+        let y: Vec<u8> = (0..w * h).map(|i| (60 + (i * 7) % 120) as u8).collect();
+        let u: Vec<u8> = (0..cw * ch).map(|i| if (i % cw + i / cw) % 2 == 0 { 70 } else { 190 }).collect();
+        let v: Vec<u8> = (0..cw * ch).map(|i| (60 + (i * 53) % 140) as u8).collect();
+        for location in (0..6).filter_map(ChromaLocation::from_code) {
+            for field_order in [FieldOrder::Progressive, FieldOrder::TopFirst] {
+                let frame = Arc::new(VideoFrame {
+                    width: w,
+                    height: h,
+                    data: PixelData::Yuv8 { planes: [Arc::new(y.clone()), Arc::new(u.clone()), Arc::new(v.clone())], chroma, alpha: None },
+                    color: cfa4_color::ColorInfo::REC709,
+                    par: (1, 1),
+                    pts: Default::default(),
+                    layout: FrameLayout { field_order, chroma_location: location },
+                });
+                // 1:1 and a half-pixel shift (bilinear over the converted pixels)
+                for (dx, dy) in [(0.0, 0.0), (0.5, 0.5)] {
+                    let m = Affine::translate(dx, dy);
+                    let plan = FramePlan::Layers { width: w as usize, height: h as usize, layers: vec![PlanLayer::new(frame.clone(), m, 1.0, Blend::Normal)] };
+                    let cpu = execute_cpu(&plan).over_black_rgba8();
+                    c.composite(&plan);
+                    let gpu = c.read_output().expect("readback").2;
+                    assert_eq!(gpu.len(), cpu.len());
+                    // the anti-aliased layer border is not part of this comparison
+                    let max = (1..h as usize - 1)
+                        .flat_map(|row| (1..w as usize - 1).map(move |col| (row * w as usize + col) * 4))
+                        .flat_map(|i| (i..i + 3).map(|k| cpu[k].abs_diff(gpu[k])))
+                        .max()
+                        .unwrap_or(255);
+                    if max > 1 {
+                        worst.push(format!("{chroma:?} {location:?} {field_order:?} shift {dx}: {max}"));
+                    }
+                }
+            }
+        }
+    }
+    assert!(worst.is_empty(), "{}", worst.join("\n"));
 }
