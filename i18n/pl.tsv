@@ -5689,6 +5689,17 @@ export.summary	Low	niska
 	Cannot be read	Nie można odczytać
 	missing	brak
 	The 3D asset was removed.	Zasób 3D został usunięty.
+	3D clips of this asset:	Klipy 3D tego zasobu:
+	The 3D clip was changed.	Klip 3D został zmieniony.
+	Render request: animation time {secs} s (route {route}).	Żądanie renderowania: czas animacji {secs} s (ścieżka {route}).
+	That time is outside the clip.	Ta chwila leży poza klipem.
+	Render Preview	Narysuj podgląd
+	3D preview engine:	Silnik podglądu 3D:
+	Built-in (software)	Wbudowany (programowy)
+	Preview, not a final render: flat shading, no textures or shadows.	Podgląd, nie końcowy render: cieniowanie płaskie, bez tekstur i cieni.
+	Rendered {w}×{h}, {n} pixels drawn.	Narysowano {w}×{h}, {n} pikseli.
+	Place on timeline	Umieść na osi czasu
+	The 3D clip was placed on the timeline.	Klip 3D umieszczono na osi czasu.
 	The 3D asset was imported.	Zasób 3D został zaimportowany.
 	Clip Black	Obcięcie czerni
 	Clip White	Obcięcie bieli

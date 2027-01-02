@@ -5689,6 +5689,17 @@
 	Cannot be read	Impossibile leggere
 	missing	mancante
 	The 3D asset was removed.	La risorsa 3D è stata rimossa.
+	3D clips of this asset:	Clip 3D di questa risorsa:
+	The 3D clip was changed.	La clip 3D è stata modificata.
+	Render request: animation time {secs} s (route {route}).	Richiesta di rendering: tempo di animazione {secs} s (percorso {route}).
+	That time is outside the clip.	Quell'istante è fuori dalla clip.
+	Render Preview	Genera anteprima
+	3D preview engine:	Motore di anteprima 3D:
+	Built-in (software)	Integrato (software)
+	Preview, not a final render: flat shading, no textures or shadows.	Anteprima, non un render finale: ombreggiatura piatta, senza texture né ombre.
+	Rendered {w}×{h}, {n} pixels drawn.	Generato {w}×{h}, {n} pixel disegnati.
+	Place on timeline	Posiziona sulla timeline
+	The 3D clip was placed on the timeline.	La clip 3D è stata posizionata sulla timeline.
 	The 3D asset was imported.	La risorsa 3D è stata importata.
 	Clip Black	Taglio del nero
 	Clip White	Taglio del bianco

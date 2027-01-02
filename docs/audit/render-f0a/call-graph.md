@@ -538,7 +538,10 @@ graph LR
 | `cfa4-engine/render_sliced.rs` | `cfa4-export` | `ExportSettings`, `export_range` |
 | `cfa4-engine/render_sliced.rs` | `cfa4-time` | `FrameRate`, `Tick` |
 | `cfa4-engine/route_cmd.rs` | `cfa4-route` | `Device`, `DeviceId`, `report` |
-| `cfa4-engine/scene3d.rs` | `cfa4-project` | `Project`, `scene3d` |
+| `cfa4-engine/scene3d.rs` | `cfa4-export` | `still` |
+| `cfa4-engine/scene3d.rs` | `cfa4-project` | `ItemKind`, `Label`, `Project`, `scene3d` |
+| `cfa4-engine/scene3d.rs` | `cfa4-render` | `raster3d` |
+| `cfa4-engine/scene3d.rs` | `cfa4-time` | `Tick` |
 | `cfa4-engine/scene3d_core.rs` | `cfa4-project` | `scene3d` |
 | `cfa4-engine/scene3d_core.rs` | `cfa4-time` | `Tick` |
 | `cfa4-engine/scene3d_validate.rs` | `cfa4-project` | `scene3d` |
@@ -1170,6 +1173,8 @@ graph LR
 | `cfa4-render` | `multicam.rs` | `render_angle_thumbnail` |
 | `cfa4-render` | `multicam.rs` | `render_grid` |
 | `cfa4-render` | `multicam.rs` | `render_grid_page` |
+| `cfa4-render` | `raster3d.rs` | `render_scene` |
+| `cfa4-render` | `raster3d.rs` | `render_view` |
 | `cfa4-render` | `remix.rs` | `is_remixed` |
 | `cfa4-smart-edit` | `smart_render.rs` | `plan_smart_render` |
 | `cfa4-testkit` | `golden.rs` | `encode_png` |
@@ -1181,9 +1186,9 @@ graph LR
 
 ## 4. Nyilvános típusok osztályonként
 
-A többi 1017 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
+A többi 1019 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
 
-### Képkocka, kép, pixel (44)
+### Képkocka, kép, pixel (46)
 
 | Crate | Modul | Fajta | Típus |
 |---|---|---|---|
@@ -1228,6 +1233,8 @@ A többi 1017 nyilvános típus („other” osztály) csak a `call-graph.json`-
 | `cfa4-render` | `mask.rs` | struct | `ObjectRaster` |
 | `cfa4-render` | `multicam.rs` | struct | `PageLayout` |
 | `cfa4-render` | `plan.rs` | enum | `FramePlan` |
+| `cfa4-render` | `raster3d.rs` | enum | `Raster3dError` |
+| `cfa4-render` | `raster3d.rs` | struct | `Raster3dLimits` |
 | `cfa4-render` | `scheduler.rs` | struct | `FrameCache` |
 | `cfa4-render` | `scheduler.rs` | struct | `FrameKey` |
 | `cfa4-smart-edit` | `media_index.rs` | struct | `FrameIndexEntry` |

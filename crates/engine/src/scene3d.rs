@@ -6,7 +6,11 @@
 //! per asset and switching loses nothing (P-A3).
 
 use cfa4_model3d::{Format, Limits, Scene3d as Model};
-use cfa4_project::scene3d::{AssetDependency, AssetSummary, MAX_ASSETS, MAX_ENTRIES, NodeOverride, Route, Scene3dAsset, UnsupportedItem};
+use cfa4_project::scene3d::{
+    AssetDependency, AssetSummary, MAX_ASSETS, MAX_CLIPS, MAX_ENTRIES, MAX_SPEED_TERM, MAX_TEXT, NodeOverride, Route, Scene3dAsset, Scene3dClip,
+    UnsupportedItem,
+};
+use cfa4_time::Tick;
 use serde_json::{Value, json};
 use std::path::Path;
 
@@ -31,6 +35,33 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
             true,
         ),
         c("scene3d.remove", "Remove 3D Asset", r#"{"id":n}"#, remove, true),
+        c(
+            "scene3d.clipAdd",
+            "Add 3D Clip",
+            r#"{"asset":n,"duration":n,"name":str?,"camera":n|null?,"animation":n|null?,"animStart":n?,"speedNum":n?,"speedDen":n?,"loop":bool?}"#,
+            clip_add,
+            true,
+        ),
+        c(
+            "scene3d.clipSet",
+            "Edit 3D Clip",
+            r#"{"id":n,"name":str?,"camera":n|null?,"animation":n|null?,"duration":n?,"animStart":n?,"speedNum":n?,"speedDen":n?,"loop":bool?}"#,
+            clip_set,
+            true,
+        ),
+        c("scene3d.clipRemove", "Remove 3D Clip", r#"{"id":n}"#, clip_remove, true),
+        c("scene3d.clipList", "List 3D Clips", "{}", clip_list, false),
+        c("scene3d.clipPlace", "Place 3D Clip on the Timeline", r#"{"id":n,"time":n?,"frame":n?,"seconds":n?,"track":n?}"#, clip_place, true),
+        c("scene3d.itemPreview", "Preview Request of a Timeline 3D Clip", r#"{"clip":n,"time":n?,"frame":n?,"seconds":n?}"#, item_preview, false),
+        c("scene3d.clipPreview", "Preview Request of a 3D Clip", r#"{"id":n,"at":n}"#, clip_preview, false),
+        c("scene3d.clipRender", "Render 3D Clip Preview", r#"{"id":n,"at":n,"width":n?,"height":n?,"out":str?}"#, clip_render, false),
+        c(
+            "scene3d.itemRender",
+            "Render Timeline 3D Clip Preview",
+            r#"{"clip":n,"time":n?,"frame":n?,"seconds":n?,"width":n?,"height":n?,"out":str?}"#,
+            item_render,
+            false,
+        ),
     ]
     .into_iter()
     .chain(crate::scene3d_core::commands())
@@ -256,6 +287,11 @@ fn relink(s: &mut Session, p: &Value) -> Result<Value> {
                 }
                 a.active_camera = None;
                 a.active_animation = None;
+                // indices of the old file mean nothing in a different one
+                for c in proj.scene3d.clips.iter_mut().filter(|c| c.asset == id) {
+                    c.camera = None;
+                    c.animation = None;
+                }
             }
         }
         bump_scene(proj);
@@ -343,6 +379,8 @@ fn remove(s: &mut Session, p: &Value) -> Result<Value> {
     check_revision(s, C, p)?;
     s.edit("Remove 3D Asset", |proj, _| {
         proj.scene3d.assets.retain(|a| a.id != id);
+        // a clip cannot outlive its asset; one undo step brings both back
+        proj.drop_scene3d_clips(|c| c.asset == id);
         bump_scene(proj);
         Ok(())
     })?;
@@ -384,4 +422,276 @@ fn export(s: &mut Session, p: &Value) -> Result<Value> {
     }
     let files = write_export(&plan, out_dir, &stem, bool_p(p, "overwrite").unwrap_or(false)).map_err(|e| bad(C, e.to_string()))?;
     Ok(json!({"written": true, "loss": loss, "files": files.iter().map(|f| f.to_string_lossy()).collect::<Vec<_>>()}))
+}
+
+/// An optional integer parameter that may be `null`: `Ok(None)` when absent, `Ok(Some(None))` for null.
+fn opt_idx(cmd: &str, p: &Value, key: &str, limit: u64) -> Result<Option<Option<u64>>> {
+    match p.get(key) {
+        None => Ok(None),
+        Some(Value::Null) => Ok(Some(None)),
+        Some(v) => {
+            let i = v.as_u64().ok_or_else(|| bad(cmd, format!("`{key}` is an index or null")))?;
+            if i >= limit { Err(bad(cmd, format!("`{key}` {i} is out of range ({limit})"))) } else { Ok(Some(Some(i))) }
+        }
+    }
+}
+
+fn int_p(cmd: &str, p: &Value, key: &str, lo: i64, hi: i64) -> Result<Option<i64>> {
+    match p.get(key) {
+        None => Ok(None),
+        Some(v) => {
+            let n = v.as_i64().filter(|n| (lo..=hi).contains(n)).ok_or_else(|| bad(cmd, format!("`{key}` is a whole number from {lo} to {hi}")))?;
+            Ok(Some(n))
+        }
+    }
+}
+
+fn clip_view(c: &Scene3dClip) -> Value {
+    json!({
+        "id": c.id, "name": c.name, "asset": c.asset, "camera": c.camera, "animation": c.animation,
+        "animStart": c.anim_start.0, "duration": c.duration.0, "speedNum": c.speed_num, "speedDen": c.speed_den, "loop": c.looped,
+    })
+}
+
+/// Applies the optional fields of `p` to `c` (shared by add and set); validates against `a`.
+fn apply_clip(cmd: &str, p: &Value, a: &Scene3dAsset, c: &mut Scene3dClip) -> Result<()> {
+    if let Some(n) = str_p(p, "name") {
+        if n.len() > MAX_TEXT {
+            return Err(bad(cmd, "`name` is too long"));
+        }
+        c.name = n.to_string();
+    }
+    if let Some(v) = opt_idx(cmd, p, "camera", a.summary.cameras)? {
+        c.camera = v;
+    }
+    if let Some(v) = opt_idx(cmd, p, "animation", a.summary.animations)? {
+        c.animation = v;
+    }
+    if let Some(n) = int_p(cmd, p, "duration", 1, Tick::MAX.0)? {
+        c.duration = Tick(n);
+    }
+    if let Some(n) = int_p(cmd, p, "animStart", 0, Tick::MAX.0)? {
+        c.anim_start = Tick(n);
+    }
+    if let Some(n) = int_p(cmd, p, "speedNum", 1, MAX_SPEED_TERM)? {
+        c.speed_num = n;
+    }
+    if let Some(n) = int_p(cmd, p, "speedDen", 1, MAX_SPEED_TERM)? {
+        c.speed_den = n;
+    }
+    if let Some(b) = bool_p(p, "loop") {
+        c.looped = b;
+    }
+    Ok(())
+}
+
+fn clip_add(s: &mut Session, p: &Value) -> Result<Value> {
+    const C: &str = "scene3d.clipAdd";
+    let asset = u64_p(p, "asset").ok_or_else(|| bad(C, "need `asset`"))?;
+    if p.get("duration").is_none() {
+        return Err(bad(C, "need `duration` (ticks)"));
+    }
+    let a = s.project.scene3d.get(asset).ok_or_else(|| bad(C, format!("no 3D asset {asset}")))?.clone();
+    if s.project.scene3d.clips.len() >= MAX_CLIPS {
+        return Err(bad(C, format!("a project holds at most {MAX_CLIPS} 3D clips")));
+    }
+    // default pick: what the asset has selected
+    let mut clip = Scene3dClip {
+        id: 0,
+        name: format!("{} clip", a.name),
+        asset,
+        camera: a.active_camera,
+        animation: a.active_animation,
+        anim_start: Tick::ZERO,
+        duration: Tick(1),
+        speed_num: 1,
+        speed_den: 1,
+        looped: false,
+    };
+    apply_clip(C, p, &a, &mut clip)?;
+    let id = s.edit("Add 3D Clip", |proj, _| {
+        clip.id = proj.alloc_id();
+        let id = clip.id;
+        proj.scene3d.clips.push(clip);
+        Ok(id)
+    })?;
+    Ok(json!({"id": id, "clip": s.project.scene3d.clip(id).map(clip_view)}))
+}
+
+fn clip_id(cmd: &str, s: &Session, p: &Value) -> Result<(u64, Scene3dClip)> {
+    let id = id_p(cmd, p)?;
+    let c = s.project.scene3d.clip(id).ok_or_else(|| bad(cmd, format!("no 3D clip {id}")))?.clone();
+    Ok((id, c))
+}
+
+fn clip_set(s: &mut Session, p: &Value) -> Result<Value> {
+    const C: &str = "scene3d.clipSet";
+    let (id, mut clip) = clip_id(C, s, p)?;
+    let a = s.project.scene3d.get(clip.asset).ok_or_else(|| bad(C, "the clip's asset is gone"))?.clone();
+    apply_clip(C, p, &a, &mut clip)?;
+    s.edit("Edit 3D Clip", |proj, _| {
+        if let Some(c) = proj.scene3d.clips.iter_mut().find(|c| c.id == id) {
+            *c = clip;
+        }
+        Ok(())
+    })?;
+    Ok(json!({"id": id, "clip": s.project.scene3d.clip(id).map(clip_view)}))
+}
+
+fn clip_remove(s: &mut Session, p: &Value) -> Result<Value> {
+    const C: &str = "scene3d.clipRemove";
+    let (id, _) = clip_id(C, s, p)?;
+    s.edit("Remove 3D Clip", |proj, _| {
+        proj.drop_scene3d_clips(|c| c.id == id);
+        Ok(())
+    })?;
+    Ok(json!({"id": id}))
+}
+
+fn clip_list(s: &mut Session, _p: &Value) -> Result<Value> {
+    Ok(json!({"clips": s.project.scene3d.clips.iter().map(clip_view).collect::<Vec<_>>()}))
+}
+
+/// The time-dependent preview of a clip as a *request*: which file, route, camera, animation and
+/// animation time a picture must be drawn for at the clip-local tick `at`. This command only answers
+/// the request (`rendered: false`); the picture itself is `scene3d.clipRender`, drawn by the built-in
+/// software 3D preview (N-5) with no external engine.
+fn clip_preview(s: &mut Session, p: &Value) -> Result<Value> {
+    const C: &str = "scene3d.clipPreview";
+    let (id, clip) = clip_id(C, s, p)?;
+    let at = int_p(C, p, "at", i64::MIN / 4, i64::MAX / 4)?.ok_or_else(|| bad(C, "need `at` (ticks from the clip start)"))?;
+    preview_request(s, C, id, &clip, Tick(at))
+}
+
+fn preview_request(s: &Session, c: &str, id: u64, clip: &Scene3dClip, at: Tick) -> Result<Value> {
+    let a = s.project.scene3d.get(clip.asset).ok_or_else(|| bad(c, "the clip's asset is gone"))?;
+    // the animation's length comes from the file, so the pick must still match it
+    let doc = s.path.as_deref().map(Path::new);
+    let anim_len = match clip.animation {
+        None => Tick::ZERO,
+        Some(i) => {
+            let path = crate::doc_path::resolve(&a.path, doc).map_err(|e| bad(c, e.to_string()))?;
+            let (model, hash) = read_asset(Path::new(&path)).map_err(|e| bad(c, e))?;
+            if hash != a.sha256 {
+                return Err(bad(c, "the file changed since it was imported; check it and relink first"));
+            }
+            let secs = model.animations.get(i as usize).map(|x| x.duration_secs).ok_or_else(|| bad(c, "the animation no longer exists in the file"))?;
+            if secs.is_finite() && secs > 0.0 { Tick::from_seconds_f64(secs.min(1.0e6)) } else { Tick::ZERO }
+        }
+    };
+    let time = clip.animation_time(at, anim_len);
+    Ok(json!({
+        "id": id, "rendered": false, "inside": time.is_some(),
+        "asset": a.id, "path": a.path, "sha256": a.sha256, "route": if a.route == Route::A { "A" } else { "B" },
+        "camera": clip.camera, "animation": clip.animation,
+        "animationTime": time.map(|t| t.0), "animationSeconds": time.map(Tick::seconds),
+    }))
+}
+
+/// `scene3d.clipPlace`: the 3D clip as a real timeline clip (video track, at `time` or the
+/// playhead, the clip's own length, one undo step). It is draggable and trimmable like any other
+/// clip; its picture stays empty until a 3D backend renders it (VFX-8), so nothing is drawn.
+fn clip_place(s: &mut Session, p: &Value) -> Result<Value> {
+    const C: &str = "scene3d.clipPlace";
+    let (id, clip) = clip_id(C, s, p)?;
+    s.project.scene3d.get(clip.asset).ok_or_else(|| bad(C, "the clip's asset is gone"))?;
+    let (name, dur) = (clip.name.clone(), clip.duration);
+    let existing = s.project.items.values().find(|i| matches!(&i.kind, cfa4_project::ItemKind::Scene3dClip(c) if *c == id)).map(|i| i.id);
+    let item_name = name.clone();
+    let ti = crate::graphics::place_video_clip(s, C, &name, p, "Place 3D Clip", Vec::new(), move |pr, _| {
+        let item = existing.unwrap_or_else(|| pr.add_item(&item_name, cfa4_project::Label::Mango, cfa4_project::ItemKind::Scene3dClip(id), None));
+        (item, dur)
+    })?;
+    Ok(json!({"id": id, "clip": ti.0}))
+}
+
+/// `scene3d.itemPreview`: the render request for a 3D clip on the timeline at sequence time `time`
+/// (default the playhead): trims and the clip's own speed, loop and start are applied. No pixels.
+fn item_preview(s: &mut Session, p: &Value) -> Result<Value> {
+    const C: &str = "scene3d.itemPreview";
+    let cid = crate::commands::clip_p(p, "clip").ok_or_else(|| bad(C, "need `clip` (a timeline clip)"))?;
+    let t = crate::commands::time_p(s, p, "").unwrap_or_else(|| s.playhead());
+    let seq = s.active_sequence().ok_or(crate::EngineError::NoSequence)?;
+    let ti = seq.all_tracks().find_map(|tr| tr.item(cid)).ok_or_else(|| bad(C, "no such timeline clip"))?;
+    let id = match s.project.item(ti.item).map(|i| &i.kind) {
+        Some(cfa4_project::ItemKind::Scene3dClip(c)) => *c,
+        _ => return Err(bad(C, "the clip is not a 3D clip")),
+    };
+    let clip = s.project.scene3d.clip(id).ok_or_else(|| bad(C, "the 3D clip is gone"))?.clone();
+    // the clip's local tick: how far into it the timeline clip is, plus what was trimmed off its head
+    let local = (t - ti.start) + ti.source_in;
+    let inside = t >= ti.start && t < ti.end();
+    let mut v = preview_request(s, C, id, &clip, if inside { local } else { Tick(-1) })?;
+    v["clip"] = json!(cid.0);
+    Ok(v)
+}
+
+/// Largest side of a 3D preview picture asked of the engine.
+const MAX_RENDER_SIDE: i64 = 4096;
+const DEFAULT_RENDER: (i64, i64) = (640, 360);
+
+/// `scene3d.clipRender`: one picture of a 3D clip at the clip-local tick `at`, from the clip's camera at its
+/// animation time, drawn by the built-in software 3D preview ([`cfa4_render::raster3d`], N-5). The picture is
+/// a preview (flat shading, no textures or shadows), premultiplied linear RGBA; with `out` it is written as a
+/// PNG, without it the answer carries only what was drawn.
+fn clip_render(s: &mut Session, p: &Value) -> Result<Value> {
+    const C: &str = "scene3d.clipRender";
+    let (id, clip) = clip_id(C, s, p)?;
+    let at = int_p(C, p, "at", i64::MIN / 4, i64::MAX / 4)?.ok_or_else(|| bad(C, "need `at` (ticks from the clip start)"))?;
+    render_clip_at(s, C, p, id, &clip, Tick(at))
+}
+
+/// `scene3d.itemRender`: the same for a 3D clip on the timeline at sequence time `time` (default the playhead),
+/// trims and the clip's own speed, loop and start applied.
+fn item_render(s: &mut Session, p: &Value) -> Result<Value> {
+    const C: &str = "scene3d.itemRender";
+    let cid = crate::commands::clip_p(p, "clip").ok_or_else(|| bad(C, "need `clip` (a timeline clip)"))?;
+    let t = crate::commands::time_p(s, p, "").unwrap_or_else(|| s.playhead());
+    let seq = s.active_sequence().ok_or(crate::EngineError::NoSequence)?;
+    let ti = seq.all_tracks().find_map(|tr| tr.item(cid)).ok_or_else(|| bad(C, "no such timeline clip"))?;
+    let id = match s.project.item(ti.item).map(|i| &i.kind) {
+        Some(cfa4_project::ItemKind::Scene3dClip(c)) => *c,
+        _ => return Err(bad(C, "the clip is not a 3D clip")),
+    };
+    let clip = s.project.scene3d.clip(id).ok_or_else(|| bad(C, "the 3D clip is gone"))?.clone();
+    let local = (t - ti.start) + ti.source_in;
+    let inside = t >= ti.start && t < ti.end();
+    let mut v = render_clip_at(s, C, p, id, &clip, if inside { local } else { Tick(-1) })?;
+    v["clip"] = json!(cid.0);
+    Ok(v)
+}
+
+fn render_clip_at(s: &mut Session, c: &str, p: &Value, id: u64, clip: &Scene3dClip, at: Tick) -> Result<Value> {
+    let side = |key: &str, default: i64| int_p(c, p, key, 1, MAX_RENDER_SIDE).map(|v| v.unwrap_or(default));
+    let (w, h) = (side("width", DEFAULT_RENDER.0)?, side("height", DEFAULT_RENDER.1)?);
+    let out = str_p(p, "out").filter(|o| !o.is_empty());
+    let geo = s.media.scene3d_geometry(&s.project, clip.asset).map_err(|e| bad(c, e))?;
+    let picked = clip.animation.and_then(|i| usize::try_from(i).ok());
+    let anim_len = match picked {
+        None => Tick::ZERO,
+        Some(i) => {
+            let secs = geo.scene.animations.get(i).map(|x| x.duration_secs).ok_or_else(|| bad(c, "the animation no longer exists in the file"))?;
+            if secs.is_finite() && secs > 0.0 { Tick::from_seconds_f64(secs.min(1.0e6)) } else { Tick::ZERO }
+        }
+    };
+    let time = clip.animation_time(at, anim_len);
+    let mut v = json!({
+        "id": id, "engine": "builtin", "rendered": false, "inside": time.is_some(), "width": w, "height": h,
+        "camera": clip.camera, "animation": clip.animation, "animationTime": time.map(|t| t.0), "animationSeconds": time.map(Tick::seconds),
+        "note": "preview: flat shading, no textures or shadows",
+    });
+    let Some(time) = time else { return Ok(v) };
+    let sel = picked.map(|i| (i, time.seconds()));
+    let img = cfa4_render::raster3d::render_view(&geo, clip.camera, sel, w as usize, h as usize, &cfa4_render::raster3d::Raster3dLimits::default())
+        .map_err(|e| bad(c, e.to_string()))?;
+    let covered = img.px.chunks_exact(4).filter(|p| p[3] > 0.0).count();
+    v["rendered"] = json!(true);
+    v["coveredPixels"] = json!(covered);
+    if let Some(out) = out {
+        let png = cfa4_export::still::encode(&img, cfa4_export::still::StillFormat::Png, 8).map_err(|e| bad(c, e.to_string()))?;
+        std::fs::write(out, &png).map_err(|e| bad(c, format!("cannot write {out}: {e}")))?;
+        v["out"] = json!(out);
+        v["bytes"] = json!(png.len());
+    }
+    Ok(v)
 }

@@ -18,6 +18,8 @@ pub struct MeshGeometry {
 pub struct SceneGeometry {
     pub scene: Scene3d,
     pub meshes: Vec<MeshGeometry>,
+    /// The node channels of each animation (`animations[i]` belongs to `scene.animations[i]`); glTF only.
+    pub animations: Vec<crate::AnimationTracks>,
 }
 
 /// Parse an asset from memory with its geometry. `base_dir` is where a glTF's external buffers
@@ -26,14 +28,14 @@ pub fn parse_geometry(bytes: &[u8], format: Format, base_dir: Option<&Path>, lim
     if bytes.len() as u64 > limits.max_bytes {
         return Err(Error::TooLarge { what: "file", limit: limits.max_bytes });
     }
-    let (scene, meshes) = match format {
+    let (scene, meshes, animations) = match format {
         Format::Gltf | Format::Glb => gltf::parse(bytes, format, limits, Some(base_dir))?,
-        Format::Obj => obj::parse(bytes, limits, true)?,
-        Format::Stl => stl::parse(bytes, limits, true)?,
+        Format::Obj => obj::parse(bytes, limits, true).map(|(s, m)| (s, m, Vec::new()))?,
+        Format::Stl => stl::parse(bytes, limits, true).map(|(s, m)| (s, m, Vec::new()))?,
         // The USD worker returns counts and bounds only, never geometry (U2): there is nothing to export from it.
         Format::Usd => return Err(crate::invalid(format, "USD geometry is not read in this process; export from a USD asset is not available")),
     };
-    Ok(SceneGeometry { scene, meshes })
+    Ok(SceneGeometry { scene, meshes, animations })
 }
 
 /// Read an asset and its geometry from disk; also returns the main file's SHA-256.
