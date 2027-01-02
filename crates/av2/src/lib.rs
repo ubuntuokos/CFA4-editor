@@ -10,6 +10,7 @@
 pub mod cdf_default;
 #[rustfmt::skip]
 pub mod block_flags;
+pub mod block_grid;
 pub mod block_tables;
 pub mod cdf_set;
 pub mod decode_partition;
