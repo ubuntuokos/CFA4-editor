@@ -22,7 +22,7 @@ fn rig() -> Rig {
 }
 
 fn config(rig: &Rig, enabled: bool) -> NodeConfig {
-    NodeConfig { enabled, bind: "127.0.0.1:0".parse().unwrap(), state_dir: rig.state_path.clone(), folder: rig.folder_path.clone() }
+    NodeConfig { enabled, bind: "127.0.0.1:0".parse().unwrap(), state_dir: rig.state_path.clone(), folder: rig.folder_path.clone(), max_file_bytes: 1 << 20 }
 }
 
 fn start(rig: &Rig) -> (Node, SocketAddr) {
@@ -166,5 +166,113 @@ fn the_key_and_the_pairing_list_are_private_files() {
         let mode = std::fs::metadata(r.state_path.join(name)).unwrap().permissions().mode() & 0o777;
         assert_eq!(mode, 0o600, "{name}");
     }
+    node.stop();
+}
+
+// --- S5b: file transfer over the secure channel ---
+
+fn paired_session(node: &Node, addr: SocketAddr) -> client::Session {
+    let code = node.new_pairing_code().unwrap();
+    let paired = pair(addr, &code).unwrap();
+    client::connect(addr, &Credentials::Paired(paired), T).unwrap()
+}
+
+fn sample(len: usize) -> Vec<u8> {
+    (0..len).map(|i| (i * 31 % 251) as u8).collect()
+}
+
+#[test]
+fn a_file_goes_to_the_node_and_comes_back_identical() {
+    let r = rig();
+    let (node, addr) = start(&r);
+    let mut s = paired_session(&node, addr);
+    let work = tempfile::tempdir().unwrap();
+    let src = work.path().join("media.bin");
+    let data = sample(600_000); // three chunks
+    std::fs::write(&src, &data).unwrap();
+    s.put_file(&src, "jobs/a/media.bin").unwrap();
+    assert_eq!(std::fs::read(r.folder_path.join("jobs/a/media.bin")).unwrap(), data);
+    let back = work.path().join("back.bin");
+    s.get_file("jobs/a/media.bin", &back).unwrap();
+    assert_eq!(std::fs::read(&back).unwrap(), data);
+    s.ping().unwrap();
+    node.stop();
+}
+
+#[test]
+fn a_bad_path_is_refused_and_nothing_is_written() {
+    let r = rig();
+    let (node, addr) = start(&r);
+    let work = tempfile::tempdir().unwrap();
+    let src = work.path().join("m.bin");
+    std::fs::write(&src, sample(1000)).unwrap();
+    for name in ["../escape.bin", "/tmp/escape.bin", "a/../../escape.bin", "x\\y.bin", "half.part"] {
+        let mut s = paired_session(&node, addr);
+        assert!(matches!(s.put_file(&src, name), Err(ClientError::Denied(_))), "{name}");
+    }
+    assert_eq!(std::fs::read_dir(&r.folder_path).unwrap().count(), 0);
+    node.stop();
+}
+
+#[test]
+fn a_symbolic_link_in_the_folder_is_not_followed() {
+    let r = rig();
+    let outside = tempfile::tempdir().unwrap();
+    std::os::unix::fs::symlink(outside.path(), r.folder_path.join("link")).unwrap();
+    let (node, addr) = start(&r);
+    let work = tempfile::tempdir().unwrap();
+    let src = work.path().join("m.bin");
+    std::fs::write(&src, sample(1000)).unwrap();
+    let mut s = paired_session(&node, addr);
+    assert!(matches!(s.put_file(&src, "link/m.bin"), Err(ClientError::Denied(_))));
+    assert_eq!(std::fs::read_dir(outside.path()).unwrap().count(), 0);
+    node.stop();
+}
+
+#[test]
+fn a_file_over_the_cap_is_refused() {
+    let r = rig();
+    let (node, addr) = start(&r); // the test cap is 1 MiB
+    let work = tempfile::tempdir().unwrap();
+    let src = work.path().join("big.bin");
+    std::fs::write(&src, sample((1 << 20) + 1)).unwrap();
+    let mut s = paired_session(&node, addr);
+    assert!(matches!(s.put_file(&src, "big.bin"), Err(ClientError::Denied(_))));
+    assert!(!r.folder_path.join("big.bin").exists());
+    node.stop();
+}
+
+#[test]
+fn a_wrong_checksum_leaves_no_file_behind() {
+    let r = rig();
+    let (node, addr) = start(&r);
+    let mut s = paired_session(&node, addr);
+    let data = sample(5000);
+    s.send(&Message::Put { name: "m.bin".into(), size: data.len() as u64, sha256: "0".repeat(64) }).unwrap();
+    assert!(matches!(s.recv().unwrap(), Message::PutReady));
+    s.send(&Message::Chunk { hex: cfa4_render_node::transfer::hex(&data) }).unwrap();
+    assert!(matches!(s.recv().unwrap(), Message::Denied { .. }));
+    assert_eq!(std::fs::read_dir(&r.folder_path).unwrap().count(), 0);
+    node.stop();
+}
+
+#[test]
+fn an_unpaired_peer_cannot_put_or_get() {
+    let r = rig();
+    let (node, addr) = start(&r);
+    let (mut raw, _nonce) = client::open(addr, T).unwrap();
+    raw.send(&Message::Put { name: "m.bin".into(), size: 1, sha256: "0".repeat(64) }).unwrap();
+    assert!(matches!(raw.recv(), Ok(Message::Denied { .. }) | Err(_)));
+    assert_eq!(std::fs::read_dir(&r.folder_path).unwrap().count(), 0);
+    node.stop();
+}
+
+#[test]
+fn a_missing_file_is_not_found() {
+    let r = rig();
+    let (node, addr) = start(&r);
+    let mut s = paired_session(&node, addr);
+    let work = tempfile::tempdir().unwrap();
+    assert!(matches!(s.get_file("nope.bin", &work.path().join("x")), Err(ClientError::Denied(_))));
     node.stop();
 }

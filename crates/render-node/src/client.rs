@@ -2,6 +2,7 @@
 
 use crate::pairing;
 use crate::tls;
+use crate::transfer;
 use crate::wire::{self, MAX_FRAME, MAX_FRAME_PRE_AUTH, Message, PROTOCOL, WireError};
 use rustls::pki_types::ServerName;
 use rustls::{ClientConnection, StreamOwned};
@@ -146,5 +147,39 @@ impl Session {
             Message::Denied { reason } => Err(ClientError::Denied(reason)),
             _ => Err(ClientError::Protocol("no pong".into())),
         }
+    }
+
+    /// Send a local file to the node under a relative `name`; the node confirms the checksum.
+    pub fn put_file(&mut self, path: &std::path::Path, name: &str) -> Result<(), ClientError> {
+        let (size, sha256) = transfer::digest(path).map_err(|e| ClientError::Protocol(e.to_string()))?;
+        self.send(&Message::Put { name: name.to_string(), size, sha256: sha256.clone() })?;
+        match self.recv()? {
+            Message::PutReady => {}
+            Message::Denied { reason } => return Err(ClientError::Denied(reason)),
+            _ => return Err(ClientError::Protocol("unexpected answer to put".into())),
+        }
+        transfer::send_body(&mut self.tls, path, size).map_err(|e| ClientError::Protocol(e.to_string()))?;
+        match self.recv()? {
+            Message::Stored { sha256: back } if back == sha256 => Ok(()),
+            Message::Denied { reason } => Err(ClientError::Denied(reason)),
+            _ => Err(ClientError::Protocol("the node did not confirm the file".into())),
+        }
+    }
+
+    /// Fetch a file from the node into `dest` (made owner-only, checked against the node's checksum). `dest` must not exist.
+    pub fn get_file(&mut self, name: &str, dest: &std::path::Path) -> Result<(), ClientError> {
+        self.send(&Message::Get { name: name.to_string() })?;
+        let (size, sha256) = match self.recv()? {
+            Message::Blob { size, sha256 } if transfer::is_sha256(&sha256) => (size, sha256),
+            Message::Denied { reason } => return Err(ClientError::Denied(reason)),
+            _ => return Err(ClientError::Protocol("unexpected answer to get".into())),
+        };
+        let part = dest.with_extension("part");
+        let result = transfer::receive_body(&mut self.tls, &part, size, &sha256);
+        if result.is_ok() && !dest.exists() && std::fs::rename(&part, dest).is_ok() {
+            return Ok(());
+        }
+        let _ = std::fs::remove_file(&part);
+        Err(ClientError::Protocol(result.err().map_or_else(|| "cannot place the file".into(), |e| e.to_string())))
     }
 }

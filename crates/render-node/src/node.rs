@@ -2,12 +2,13 @@
 //!
 //! Off by default: [`Node::start`] refuses unless [`NodeConfig::enabled`] is set. Before a peer has
 //! proved itself only `Pair` or `Auth` is accepted, in a small frame, within a short time; afterwards only
-//! `Ping` is served in this slice (render jobs come with S5b). There is no shell and no external command
+//! `Ping` and file transfer (`Put`, `Get`, inside the node folder) are served; render jobs come later in S5b. There is no shell and no external command
 //! on this path, and every file the node will touch goes through the [`PathPolicy`].
 
 use crate::pairing::{self, Offer};
 use crate::policy::PathPolicy;
 use crate::tls::{self, Identity};
+use crate::transfer;
 use crate::wire::{self, MAX_FRAME, MAX_FRAME_PRE_AUTH, Message, PROTOCOL, WireError};
 use rustls::{ServerConfig, ServerConnection, StreamOwned};
 use std::collections::HashMap;
@@ -52,7 +53,12 @@ pub struct NodeConfig {
     pub state_dir: PathBuf,
     /// The only folder the node works in.
     pub folder: PathBuf,
+    /// The largest single file the node accepts from an editor.
+    pub max_file_bytes: u64,
 }
+
+/// A sensible default cap for one file: 64 GiB.
+pub const DEFAULT_MAX_FILE_BYTES: u64 = 64 << 30;
 
 struct Shared {
     tls: Arc<ServerConfig>,
@@ -61,6 +67,7 @@ struct Shared {
     paired: Mutex<HashMap<String, String>>,
     paired_path: PathBuf,
     policy: PathPolicy,
+    max_file_bytes: u64,
     active: AtomicUsize,
     stop: AtomicBool,
 }
@@ -96,6 +103,7 @@ impl Node {
             paired: Mutex::new(paired),
             paired_path,
             policy,
+            max_file_bytes: config.max_file_bytes,
             active: AtomicUsize::new(0),
             stop: AtomicBool::new(false),
         });
@@ -250,10 +258,21 @@ fn serve(stream: TcpStream, shared: &Shared) {
         }
     }
     let _ = tls.sock.set_read_timeout(Some(IDLE_TIMEOUT));
+    let _ = tls.sock.set_write_timeout(Some(IDLE_TIMEOUT));
     loop {
         match wire::read_frame(&mut tls, MAX_FRAME) {
             Ok(Message::Ping) => {
                 if wire::write_frame(&mut tls, &Message::Pong).is_err() {
+                    return;
+                }
+            }
+            Ok(Message::Put { name, size, sha256 }) => {
+                if !handle_put(&mut tls, shared, &name, size, &sha256) {
+                    return;
+                }
+            }
+            Ok(Message::Get { name }) => {
+                if !handle_get(&mut tls, shared, &name) {
                     return;
                 }
             }
@@ -264,4 +283,57 @@ fn serve(stream: TcpStream, shared: &Shared) {
             Err(WireError::Io(_)) | Err(_) => return,
         }
     }
+}
+
+/// The suffix of a file being received; a finished file never carries it.
+const PART: &str = ".part";
+
+/// Receive one file. `false` when the connection must be closed.
+fn handle_put<S: std::io::Read + std::io::Write>(tls: &mut S, shared: &Shared, name: &str, size: u64, sha256: &str) -> bool {
+    if name.ends_with(PART) || !transfer::is_sha256(sha256) || size > shared.max_file_bytes {
+        deny(tls, "refused");
+        return false;
+    }
+    let Ok(target) = shared.policy.resolve(name) else {
+        deny(tls, "path refused");
+        return false;
+    };
+    let Ok(suffix) = pairing::random_hex(8) else { return false };
+    let Ok(part) = shared.policy.resolve(&format!("{name}.{suffix}{PART}")) else {
+        deny(tls, "path refused");
+        return false;
+    };
+    if let Some(parent) = target.parent()
+        && std::fs::create_dir_all(parent).is_err()
+    {
+        deny(tls, "cannot store");
+        return false;
+    }
+    if wire::write_frame(tls, &Message::PutReady).is_err() {
+        return false;
+    }
+    let received = transfer::receive_body(tls, &part, size, sha256);
+    let stored = received.is_ok() && std::fs::rename(&part, &target).is_ok();
+    if !stored {
+        let _ = std::fs::remove_file(&part);
+        deny(tls, "not stored");
+        return false;
+    }
+    wire::write_frame(tls, &Message::Stored { sha256: sha256.to_string() }).is_ok()
+}
+
+/// Send one file back. `false` when the connection must be closed.
+fn handle_get<S: std::io::Read + std::io::Write>(tls: &mut S, shared: &Shared, name: &str) -> bool {
+    let target = match shared.policy.resolve(name) {
+        Ok(path) if !name.ends_with(PART) && path.is_file() => path,
+        _ => {
+            deny(tls, "no such file");
+            return false;
+        }
+    };
+    let Ok((size, sha256)) = transfer::digest(&target) else {
+        deny(tls, "cannot read");
+        return false;
+    };
+    wire::write_frame(tls, &Message::Blob { size, sha256 }).is_ok() && transfer::send_body(tls, &target, size).is_ok()
 }

@@ -12,6 +12,7 @@ pub mod node;
 pub mod pairing;
 pub mod policy;
 pub mod tls;
+pub mod transfer;
 pub mod wire;
 
 pub use client::{ClientError, Credentials, PairedNode, Session, connect};
