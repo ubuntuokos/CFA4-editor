@@ -673,7 +673,9 @@ mod tests {
         }
         // the sound sources (S2b): checked, and carried to the loaded scene
         let sound = |n: usize, device: &str| HostScene {
-            audio: (0..n as u64).map(|id| AudioRef { id, kind: crate::sources::AudioKind::Input, device: device.into(), mix: Default::default() }).collect(),
+            audio: (0..n as u64)
+                .map(|id| AudioRef { id, kind: crate::sources::AudioKind::Input, device: device.into(), mix: Default::default(), filters: Vec::new() })
+                .collect(),
             ..Default::default()
         };
         assert_eq!(sound(2, "mic").load().expect("load").audio.len(), 2);

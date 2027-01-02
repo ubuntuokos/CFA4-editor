@@ -335,9 +335,36 @@ fn build_scene(sync: &mut SceneSync, s: &Session) -> HostScene {
             },
             device: a.device,
             mix: cfa4_obs::sources::AudioMix { volume_db: a.mix.volume_db, muted: a.mix.muted, sync_offset_ms: a.mix.sync_offset_ms },
+            filters: host_filters(&a.filters),
         })
         .collect();
     HostScene { revision: sync.revision, layers: host_layers, audio }
+}
+
+/// The switched-on filters of a chain, as the host applies them.
+fn host_filters(filters: &[cfa4_project::studio::AudioFilter]) -> Vec<cfa4_obs::sources::AudioFilter> {
+    filters
+        .iter()
+        .filter(|f| f.enabled)
+        .map(|f| cfa4_obs::sources::AudioFilter {
+            kind: host_filter_kind(f.kind),
+            params: f.kind.params().iter().map(|p| (p.name.to_string(), f.value(p))).collect(),
+        })
+        .collect()
+}
+
+fn host_filter_kind(kind: cfa4_project::studio::AudioFilterKind) -> cfa4_obs::sources::FilterKind {
+    use cfa4_obs::sources::FilterKind as Out;
+    use cfa4_project::studio::AudioFilterKind as In;
+    match kind {
+        In::NoiseSuppression => Out::NoiseSuppression,
+        In::NoiseGate => Out::NoiseGate,
+        In::Compressor => Out::Compressor,
+        In::Limiter => Out::Limiter,
+        In::Expander => Out::Expander,
+        In::Gain => Out::Gain,
+        In::Equalizer => Out::Equalizer,
+    }
 }
 
 fn screen_target(t: cfa4_project::studio::ScreenTarget) -> cfa4_obs::sources::ScreenTarget {
@@ -752,6 +779,21 @@ mod tests {
         assert_eq!(source_status(&s, &json!({"id": hidden})).expect("hidden")["state"], "idle", "a hidden source is off");
         assert!(device_list(&json!({"kind": "audioInput"})).is_err(), "the software backend lists nothing");
         assert_eq!(stop()["state"], "stopped");
+    }
+
+    /// The project's filter numbers and the host's table must not drift apart.
+    #[test]
+    fn every_filter_and_number_reaches_the_host() {
+        for kind in cfa4_project::studio::AudioFilterKind::ALL {
+            let keys = host_filter_kind(kind).keys();
+            assert_eq!(keys.len(), kind.params().len(), "{}", kind.name());
+            for (p, k) in kind.params().iter().zip(keys) {
+                assert_eq!((p.name, p.default, p.min, p.max), (k.name, k.default, k.min, k.max), "{}", kind.name());
+            }
+        }
+        let mut off = cfa4_project::studio::AudioFilter::new(cfa4_project::studio::AudioFilterKind::Gain);
+        off.enabled = false;
+        assert!(host_filters(&[off]).is_empty(), "a switched-off filter is not applied");
     }
 
     #[test]

@@ -10,7 +10,8 @@
 # SHA-256 below, or (CFA4_LIBOBS_SOURCE=git) the 33.0.1 tag, checked against its commit. Ubuntu's own
 # package is older (26.04: 32.1.0, without the browser source) and is not used.
 #
-# What is built: libobs and libobs-opengl, plus (S2, CFA4-LIVE-STUDIO-001-S2 D-S2-1) exactly three
+# What is built: libobs and libobs-opengl, obs-filters (S3; noise suppression is RNNoise from the
+# release's own BSD-3-Clause copy, no SpeexDSP), plus (S2, CFA4-LIVE-STUDIO-001-S2 D-S2-1) three
 # capture modules: linux-v4l2 (cameras), linux-pipewire (screen and window through the XDG portal),
 # linux-pulseaudio (audio input and output capture). OBS 33 builds all its core modules or none, so
 # the build replaces plugins/CMakeLists.txt of the unpacked release with the allow-list
@@ -110,6 +111,10 @@ flags=(
   -DENABLE_UDEV=ON
   -DENABLE_PIPEWIRE=ON
   -DENABLE_PULSEAUDIO=ON
+  # obs-filters: RNNoise from the release itself (the same on every system), no SpeexDSP
+  -DENABLE_RNNOISE=ON
+  -DCMAKE_DISABLE_FIND_PACKAGE_Librnnoise=ON
+  -DENABLE_SPEEXDSP=OFF
   -DENABLE_WAYLAND=ON
   -DENABLE_RELOCATABLE=OFF
   -DOBS_VERSION_OVERRIDE="${version}"
@@ -126,7 +131,7 @@ fi
 "${install_cmd[@]}" >"${tmp}/install.log"
 
 # The installed capture modules are exactly the allow-list (S2, D-S2-1), and each finds its libraries.
-modules=(linux-pipewire linux-pulseaudio linux-v4l2)
+modules=(linux-pipewire linux-pulseaudio linux-v4l2 obs-filters)
 installed="$(cd "${prefix}/lib/obs-modules/core" && ls | sort | tr '\n' ' ')"
 expected="$(printf '%s.so\n' "${modules[@]}" | sort | tr '\n' ' ')"
 if [[ "$installed" != "$expected" ]]; then

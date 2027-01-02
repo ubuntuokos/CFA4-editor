@@ -59,7 +59,7 @@ ls "$build"/lib/libobs-opengl.so* >/dev/null 2>&1 || fail "no libobs-opengl in $
 
 # the installed capture modules are exactly the allow-list (S2, D-S2-1)
 modules="$(cd "$build/lib/obs-modules/core" 2>/dev/null && ls | sort | tr '\n' ' ' || true)"
-expected="linux-pipewire.so linux-pulseaudio.so linux-v4l2.so "
+expected="linux-pipewire.so linux-pulseaudio.so linux-v4l2.so obs-filters.so "
 [ "$modules" = "$expected" ] || fail "OBS modules are '${modules}', expected only '${expected}'"
 
 # no JPEG XS anywhere in the tree (plan D10, register row EX-060)

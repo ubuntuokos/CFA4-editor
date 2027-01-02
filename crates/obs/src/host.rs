@@ -750,7 +750,13 @@ mod tests {
         let with_audio = HostScene {
             revision: 1,
             layers: vec![],
-            audio: vec![crate::sources::AudioRef { id: 2, kind: crate::sources::AudioKind::Input, device: String::new(), mix: Default::default() }],
+            audio: vec![crate::sources::AudioRef {
+                id: 2,
+                kind: crate::sources::AudioKind::Input,
+                device: String::new(),
+                mix: Default::default(),
+                filters: Vec::new(),
+            }],
         };
         let line = serde_json::to_string(&HostCommand::Scene { scene: with_audio.clone() }).expect("json");
         assert_eq!(line, r#"{"cmd":"scene","scene":{"revision":1,"layers":[],"audio":[{"id":2,"kind":"input","device":""}]}}"#);

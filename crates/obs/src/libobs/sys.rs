@@ -9,7 +9,7 @@
 #![allow(unsafe_code)]
 
 use super::ffi;
-use crate::sources::{AudioKind, AudioMix, CameraSpec, Device, ScreenSpec, ScreenTarget};
+use crate::sources::{AudioFilter, AudioKind, AudioMix, CameraSpec, Device, FilterKind, MAX_FILTERS, ScreenSpec, ScreenTarget};
 use crate::{Frame, PixelFormat, Result, StudioError};
 use libloading::Library;
 use std::ffi::{CStr, CString, c_char, c_void};
@@ -17,8 +17,8 @@ use std::path::Path;
 use std::sync::{Arc, Condvar, Mutex, PoisonError};
 use std::time::Duration;
 
-/// The capture modules the build installs (`scripts/dev/libobs-modules.cmake`).
-pub const CAPTURE_MODULES: &[&str] = &["linux-v4l2", "linux-pulseaudio", "linux-pipewire"];
+/// The capture and filter modules the build installs (`scripts/dev/libobs-modules.cmake`).
+pub const CAPTURE_MODULES: &[&str] = &["linux-v4l2", "linux-pulseaudio", "linux-pipewire", "obs-filters"];
 
 /// Sample rate of the audio mix (S2).
 pub const AUDIO_SAMPLE_RATE: u32 = 48_000;
@@ -77,6 +77,10 @@ pub struct Api {
     data_create: ffi::FnDataCreate,
     data_set_string: ffi::FnDataSetString,
     data_set_int: ffi::FnDataSetInt,
+    data_set_double: ffi::FnDataSetDouble,
+    source_filter_add: ffi::FnSourceFilter,
+    source_filter_remove: ffi::FnSourceFilter,
+    get_source_output_flags: ffi::FnGetSourceOutputFlags,
     source_update: ffi::FnSourceUpdate,
     data_set_bool: ffi::FnDataSetBool,
     data_get_string: ffi::FnDataGetString,
@@ -150,6 +154,10 @@ impl Api {
                 data_create: symbol(&lib, b"obs_data_create\0")?,
                 data_set_string: symbol(&lib, b"obs_data_set_string\0")?,
                 data_set_int: symbol(&lib, b"obs_data_set_int\0")?,
+                data_set_double: symbol(&lib, b"obs_data_set_double\0")?,
+                source_filter_add: symbol(&lib, b"obs_source_filter_add\0")?,
+                source_filter_remove: symbol(&lib, b"obs_source_filter_remove\0")?,
+                get_source_output_flags: symbol(&lib, b"obs_get_source_output_flags\0")?,
                 source_update: symbol(&lib, b"obs_source_update\0")?,
                 data_set_bool: symbol(&lib, b"obs_data_set_bool\0")?,
                 data_get_string: symbol(&lib, b"obs_data_get_string\0")?,
@@ -614,6 +622,7 @@ pub struct AudioCapture {
     pub channel: u32,
     param: *mut c_void,
     pub level: Arc<LevelSlot>,
+    filters: Vec<(FilterKind, *mut ffi::obs_source_t)>,
 }
 
 // SAFETY: the pointers are libobs objects owned by this value and used from one thread at a time;
@@ -659,7 +668,7 @@ impl Api {
         }
         // SAFETY: channel 1.. is a valid audio channel; libobs takes its own reference.
         unsafe { (self.set_output_source)(channel, source) };
-        Ok(AudioCapture { source, volmeter, channel, param, level })
+        Ok(AudioCapture { source, volmeter, channel, param, level, filters: Vec::new() })
     }
 
     fn set_audio_mix_raw(&self, source: *mut ffi::obs_source_t, mix: AudioMix) {
@@ -677,8 +686,91 @@ impl Api {
         self.set_audio_mix_raw(a.source, mix);
     }
 
+    /// Brings the filter chain of a running source to `filters`. The same kinds in the same order
+    /// are updated in place (a filter keeps its state); otherwise the chain is built again.
+    ///
+    /// A filter libobs does not have is left out, and reported in the error.
+    pub fn set_audio_filters(&self, a: &mut AudioCapture, filters: &[AudioFilter]) -> Result<()> {
+        let filters = filters.get(..filters.len().min(MAX_FILTERS)).unwrap_or_default();
+        if a.filters.iter().map(|(k, _)| *k).eq(filters.iter().map(|f| f.kind)) {
+            for ((_, existing), spec) in a.filters.iter().zip(filters) {
+                let settings = self.filter_settings(spec)?;
+                // SAFETY: a live filter of ours and live settings; libobs copies what it keeps.
+                unsafe {
+                    (self.source_update)(*existing, settings);
+                    (self.data_release)(settings);
+                }
+            }
+            return Ok(());
+        }
+        self.remove_audio_filters(a);
+        let mut missing = Vec::new();
+        for spec in filters {
+            let id = spec.kind.obs_id();
+            // SAFETY: a NUL-terminated id. libobs creates a placeholder for an unknown type, so ask first.
+            if unsafe { (self.get_source_output_flags)(id.as_ptr()) } == 0 {
+                missing.push(id.to_string_lossy().into_owned());
+                continue;
+            }
+            let settings = self.filter_settings(spec)?;
+            // SAFETY: NUL-terminated strings and live settings; we own the returned reference.
+            let filter = unsafe { (self.source_create_private)(id.as_ptr(), id.as_ptr(), settings) };
+            // SAFETY: our reference to the settings; the filter holds its own.
+            unsafe { (self.data_release)(settings) };
+            if filter.is_null() {
+                missing.push(id.to_string_lossy().into_owned());
+                continue;
+            }
+            // SAFETY: both are live sources; libobs takes its own reference to the filter.
+            unsafe { (self.source_filter_add)(a.source, filter) };
+            a.filters.push((spec.kind, filter));
+        }
+        if missing.is_empty() {
+            Ok(())
+        } else {
+            Err(StudioError::Backend(format!("filters not available (the obs-filters module is not loaded): {}", missing.join(", "))))
+        }
+    }
+
+    /// The libobs settings of one filter; the caller releases them.
+    fn filter_settings(&self, spec: &AudioFilter) -> Result<*mut ffi::obs_data_t> {
+        // SAFETY: no arguments; returns settings the caller owns.
+        let settings = unsafe { (self.data_create)() };
+        if settings.is_null() {
+            return Err(StudioError::Backend("obs_data_create failed".into()));
+        }
+        for key in spec.kind.keys() {
+            let value = spec.value(key);
+            // SAFETY: live settings and a NUL-terminated key. The value is inside the key's limits,
+            // so the cast of a whole number is exact.
+            unsafe {
+                if key.int {
+                    (self.data_set_int)(settings, key.key.as_ptr(), value.round() as i64);
+                } else {
+                    (self.data_set_double)(settings, key.key.as_ptr(), value);
+                }
+            }
+        }
+        if spec.kind == FilterKind::NoiseSuppression {
+            // SAFETY: live settings and literal strings.
+            unsafe { (self.data_set_string)(settings, c"method".as_ptr(), c"rnnoise".as_ptr()) };
+        }
+        Ok(settings)
+    }
+
+    fn remove_audio_filters(&self, a: &mut AudioCapture) {
+        for (_, filter) in a.filters.drain(..) {
+            // SAFETY: a filter added to this live source; removed, then our reference released once.
+            unsafe {
+                (self.source_filter_remove)(a.source, filter);
+                (self.source_release)(filter);
+            }
+        }
+    }
+
     /// Stops a sound source and frees what it holds.
-    pub fn destroy_audio(&self, a: AudioCapture) {
+    pub fn destroy_audio(&self, mut a: AudioCapture) {
+        self.remove_audio_filters(&mut a);
         // SAFETY: the channel holds libobs's reference; clearing it is always valid.
         unsafe { (self.set_output_source)(a.channel, std::ptr::null_mut()) };
         // SAFETY: the meter and callback pair registered in `create_audio`; once removed, no call

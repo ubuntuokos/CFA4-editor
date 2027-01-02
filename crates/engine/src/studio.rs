@@ -38,6 +38,12 @@
 //! `syncOffsetMs` (-950 to 20000, default 0: delays the sound against the picture). The source's
 //! JSON carries them as `mix`. A hidden source is off; a muted one is captured and metered but not
 //! heard.
+//!
+//! `filters` is the whole filter chain of a sound source (S3), applied in this order:
+//! `[{type, enabled?, params?}]`, 8 at most; `type` is `noiseSuppression`, `noiseGate`,
+//! `compressor`, `limiter`, `expander`, `gain` or `equalizer`, and `params` holds only what differs
+//! from the default ([`model::AudioFilterKind::params`]). `filterPreset: "voice"` sets the built-in
+//! voice chain instead.
 
 use std::sync::Arc;
 
@@ -72,9 +78,68 @@ fn source_json(src: &StudioSource) -> Value {
         if src.kind.is_audio() {
             // a mixer strip always shows its three values, even when they are the defaults
             o.insert("mix".into(), serde_json::to_value(src.mix).unwrap_or(Value::Null));
+            o.insert("filters".into(), serde_json::to_value(&src.filters).unwrap_or(Value::Null));
         }
     }
     v
+}
+
+/// Applies `p.filters` (the whole filter chain) or `p.filterPreset` (`voice`) to `filters`. Only a
+/// sound source has filters.
+fn apply_filters(cmd: &str, audio: bool, filters: &mut Vec<model::AudioFilter>, p: &Value) -> Result<()> {
+    let chain = p.get("filters").filter(|v| !v.is_null());
+    let preset = p.get("filterPreset").filter(|v| !v.is_null());
+    if chain.is_none() && preset.is_none() {
+        return Ok(());
+    }
+    if !audio {
+        return Err(bad(cmd, "`filters` and `filterPreset` belong to audioInput and audioOutput sources"));
+    }
+    if let Some(preset) = preset {
+        if chain.is_some() {
+            return Err(bad(cmd, "give `filters` or `filterPreset`, not both"));
+        }
+        if preset.as_str() != Some("voice") {
+            return Err(bad(cmd, "`filterPreset` must be `voice`"));
+        }
+        *filters = model::AudioFilter::voice_chain();
+        return Ok(());
+    }
+    let list = chain.and_then(Value::as_array).ok_or_else(|| bad(cmd, "`filters` must be a list"))?;
+    if list.len() > model::MAX_FILTERS {
+        return Err(bad(cmd, format!("a source can have {} filters at most", model::MAX_FILTERS)));
+    }
+    *filters = list.iter().map(|v| filter_p(cmd, v)).collect::<Result<_>>()?;
+    Ok(())
+}
+
+fn filter_p(cmd: &str, v: &Value) -> Result<model::AudioFilter> {
+    let o = v.as_object().ok_or_else(|| bad(cmd, "a filter is `{type, enabled?, params?}`"))?;
+    if let Some(key) = o.keys().find(|k| !["type", "enabled", "params"].contains(&k.as_str())) {
+        return Err(bad(cmd, format!("a filter has no `{key}`")));
+    }
+    let names = || model::AudioFilterKind::ALL.map(model::AudioFilterKind::name).join(", ");
+    let kind = o
+        .get("type")
+        .and_then(Value::as_str)
+        .and_then(model::AudioFilterKind::from_name)
+        .ok_or_else(|| bad(cmd, format!("a filter's `type` must be one of {}", names())))?;
+    let mut filter = model::AudioFilter::new(kind);
+    if let Some(e) = o.get("enabled").filter(|v| !v.is_null()) {
+        filter.enabled = e.as_bool().ok_or_else(|| bad(cmd, "a filter's `enabled` must be true or false"))?;
+    }
+    if let Some(params) = o.get("params").filter(|v| !v.is_null()) {
+        let params = params.as_object().ok_or_else(|| bad(cmd, "a filter's `params` must be an object"))?;
+        for (name, value) in params {
+            let p = kind.params().iter().find(|p| p.name == name).ok_or_else(|| bad(cmd, format!("{} has no `{name}`", kind.name())))?;
+            let n = value
+                .as_f64()
+                .filter(|n| (p.min..=p.max).contains(n))
+                .ok_or_else(|| bad(cmd, format!("`{name}` of {} must be {} to {}", kind.name(), p.min, p.max)))?;
+            filter.params.insert(name.clone(), n);
+        }
+    }
+    Ok(filter)
 }
 
 /// Applies `p.volumeDb`, `p.muted` and `p.syncOffsetMs` (the mixer strip of a sound source, S3) to
@@ -467,6 +532,8 @@ fn source_add(s: &mut Session, p: &Value) -> Result<Value> {
     apply_transform(CMD, &mut transform, p)?;
     let mut mix = model::AudioMix::default();
     apply_mix(CMD, kind.is_audio(), &mut mix, p)?;
+    let mut filters = Vec::new();
+    apply_filters(CMD, kind.is_audio(), &mut filters, p)?;
     let visible = p.get("visible").and_then(Value::as_bool).unwrap_or(true);
     let name = name_p(CMD, p)?.filter(|n| !n.is_empty()).unwrap_or_else(|| match &kind {
         SourceKind::Color { .. } => "Color".into(),
@@ -486,7 +553,7 @@ fn source_add(s: &mut Session, p: &Value) -> Result<Value> {
     let id = s.edit("Add Studio Source", |pr, _| {
         let id = pr.alloc_id();
         if let Some(sc) = pr.studio.scene_mut(scene) {
-            sc.sources.push(StudioSource { id, name, kind, transform, visible, mix });
+            sc.sources.push(StudioSource { id, name, kind, transform, visible, mix, filters });
         }
         Ok(id)
     })?;
@@ -516,6 +583,7 @@ fn source_set(s: &mut Session, p: &Value) -> Result<Value> {
     apply_kind(CMD, &mut new.kind, p)?;
     apply_transform(CMD, &mut new.transform, p)?;
     apply_mix(CMD, new.kind.is_audio(), &mut new.mix, p)?;
+    apply_filters(CMD, new.kind.is_audio(), &mut new.filters, p)?;
     let changed = new != old;
     if changed {
         let body = |pr: &mut cfa4_project::Project, _: &mut crate::EditorState| {
@@ -605,14 +673,14 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
         c(
             "live.studio.source.add",
             "Add Studio Source",
-            r##"{"scene":id?,"type":"color"|"image"|"text"|"media"|"liveGraphics"|"audioInput"|"audioOutput","name":string?,"color":"#RRGGBB[AA]"|[r,g,b,a]?,"width":px?,"height":px?,"path":file?,"device":id?,"fps":n?,"text":string?,"font":family?,"size":px?,"transform":{"x","y","scaleX","scaleY","rotation","crop":[l,t,r,b]}?,"visible":bool?,"volumeDb":-100..20?,"muted":bool?,"syncOffsetMs":-950..20000?}"##,
+            r##"{"scene":id?,"type":"color"|"image"|"text"|"media"|"liveGraphics"|"audioInput"|"audioOutput","name":string?,"color":"#RRGGBB[AA]"|[r,g,b,a]?,"width":px?,"height":px?,"path":file?,"device":id?,"fps":n?,"text":string?,"font":family?,"size":px?,"transform":{"x","y","scaleX","scaleY","rotation","crop":[l,t,r,b]}?,"visible":bool?,"volumeDb":-100..20?,"muted":bool?,"syncOffsetMs":-950..20000?,"filters":[{"type","enabled"?,"params"?}]?,"filterPreset":"voice"?}"##,
             has_scenes,
             source_add,
         ),
         c(
             "live.studio.source.set",
             "Change Studio Source",
-            r#"{"id":source,"name":string?,"visible":bool?,"transform":{…}?,"volumeDb"?,"muted"?,"syncOffsetMs"?,"color"?,"width"?,"height"?,"path"?,"device"?,"fps"?,"text"?,"font"?,"size"?,"merge":key?}"#,
+            r#"{"id":source,"name":string?,"visible":bool?,"transform":{…}?,"volumeDb"?,"muted"?,"syncOffsetMs"?,"filters"?,"filterPreset"?,"color"?,"width"?,"height"?,"path"?,"device"?,"fps"?,"text"?,"font"?,"size"?,"merge":key?}"#,
             has_sources,
             source_set,
         ),
@@ -769,6 +837,8 @@ pub struct ProgramAudio {
     pub device: String,
     /// The mixer strip (S3).
     pub mix: model::AudioMix,
+    /// The filter chain (S3).
+    pub filters: Vec<model::AudioFilter>,
 }
 
 /// The sound sources of the current scene that are on, in stacking order.
@@ -779,8 +849,12 @@ pub fn program_audio(studio: &LiveStudio) -> Vec<ProgramAudio> {
         .iter()
         .filter(|x| x.visible)
         .filter_map(|x| match &x.kind {
-            SourceKind::AudioInput { device } => Some(ProgramAudio { source: x.id, direction: AudioDirection::Input, device: device.clone(), mix: x.mix }),
-            SourceKind::AudioOutput { device } => Some(ProgramAudio { source: x.id, direction: AudioDirection::Output, device: device.clone(), mix: x.mix }),
+            SourceKind::AudioInput { device } => {
+                Some(ProgramAudio { source: x.id, direction: AudioDirection::Input, device: device.clone(), mix: x.mix, filters: x.filters.clone() })
+            }
+            SourceKind::AudioOutput { device } => {
+                Some(ProgramAudio { source: x.id, direction: AudioDirection::Output, device: device.clone(), mix: x.mix, filters: x.filters.clone() })
+            }
             _ => None,
         })
         .collect()
