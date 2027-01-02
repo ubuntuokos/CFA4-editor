@@ -2241,6 +2241,8 @@ mod quick_clip_dub_tests;
 #[cfg(test)]
 mod quick_clip_fit_tests;
 #[cfg(test)]
+mod quick_clip_identity_tests;
+#[cfg(test)]
 mod quick_clip_reframe_tests;
 #[cfg(test)]
 mod quick_clip_reveal_tests;
