@@ -247,6 +247,7 @@ const LAYERS: &[(&str, u8)] = &[
     ("gstreamer", 5),
     ("ffmpeg", 5),
     ("obs", 5),
+    ("decklink", 5),
     ("media-ops", 5),
     ("automation", 5),
     ("cli", 6),

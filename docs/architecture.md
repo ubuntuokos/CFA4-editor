@@ -27,7 +27,7 @@ Design principles:
 
 ```text
  L6  apps/cfa4-cli · apps/cfa4-studio-host · apps/cfa4-fetch · apps/cfa4-media-host · apps/cfa4-system-helper · apps/cfa4-provider-host
- L5  automation · store (cfa4-store) · tcsync-io · alsa-announce · surface · surface-adapters · platform · gstreamer (cfa4-gstreamer, optional) · ffmpeg (cfa4-ffmpeg, optional) · obs (cfa4-obs) · media-ops (cfa4-media-ops)
+ L5  automation · store (cfa4-store) · tcsync-io · alsa-announce · surface · surface-adapters · platform · gstreamer (cfa4-gstreamer, optional) · ffmpeg (cfa4-ffmpeg, optional) · obs (cfa4-obs) · decklink (cfa4-decklink) · media-ops (cfa4-media-ops)
  L4  engine
  L3  render · render-contracts (cfa4-render-contracts) · render-slices (cfa4-render-slices) · gpu · export · smart-edit · qc · golden (test-only)
      DCP validation: dcp-validate · dcp-inspect · DCP mastering: dcpomatic · downloads: fetch-client · account sign-in: account-client · media host: media-host-client
@@ -142,6 +142,7 @@ Crates are named `cfa4-<dir>` (`crates/time` is `cfa4-time`); new CFA4 crates ar
 | `io-core` | L1 | `cfa4-io-core`: shared media I/O core (CFA4-DECKLINK-READY-001 R1): the PTP state reader (`ptp4l` through `pmc`, TAI time, ST 2110 sender clock signalling), used by the live studio and later media I/O hosts; next the versioned frame ring ([README](../crates/io-core/README.md)) |
 | `anc` | L0 | `cfa4-anc`: ancillary data packets (ST 291 and relatives) for the SDI area and ST 2110-40 (CFA4-DECKLINK-001 F0.5; skeleton, [README](../crates/anc/README.md)) |
 | `capture` | L1 | `cfa4-capture`: the device-independent capture and playout interface, the HAL (CFA4-DECKLINK-001 F0.5; types and traits, no provider yet, [README](../crates/capture/README.md)) |
+| `decklink` | L5 | `cfa4-decklink`: the DeckLink binding (CFA4-DECKLINK-001 F1b.1, F1b.2, F1b.8, [ADR 0019](adr/ADR-0019-decklink-io.md)): a C++ shim over the Desktop Video SDK (`extern "C"` and plain structs only, a bounded event queue, the vendor library loaded with `dlopen` at run time and never linked), the only `unsafe` in `ffi` with ABI tests, and `DeckLinkProvider`, the `cfa4_capture::DeviceProvider`; runs only in `cfa4-io-host`; device list, attributes, profile, busy state and events work against a scripted backend, capture needs the reference card ([README](../crates/decklink/README.md)) |
 | `frame` | L1 | `VideoFrame` (planar YUV / RGBA8 / linear RGBA f32, colour metadata), `AudioBuffer` |
 | `media` | L1 | `MediaSource` trait, probing/openers, frame cache, generators, stills, image sequences, WAV / Broadcast WAV (PCM, G.711, G.722, ADPCM) |
 | `project` | L1 | document model, effect definitions, keyframes |
