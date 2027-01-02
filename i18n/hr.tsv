@@ -7786,3 +7786,31 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} uklonjen iz 
 	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	Baza podataka CFA4 nije dostupna pa se ništa ne može dopustiti i ništa se ne šalje.
 	The server asks for a key. Store it in the secret store.	Poslužitelj traži ključ. Spremite ga u spremište tajni.
 	Use http:// for a server on this computer, or https:// for a provider on the internet.	Za poslužitelj na ovom računalu koristite http://, a za pružatelja na internetu https://.
+	Adapters	Adapteri
+	Adapter	Adapterski modul
+	Identifier	Identifikator
+	Adapter state	Stanje adaptera
+	License status	Status licence
+	Adapter reason	Razlog adaptera
+	Route backend	Pozadina usmjeravanja
+	Declared	Deklariran
+	License checked	Licenca provjerena
+	Installed	Instaliran
+	Health checked	Ispravnost provjerena
+	Deprecated	Zastario
+	Blocked by license	Blokiran zbog licence
+	Blocked by platform	Blokiran zbog platforme
+	Blocked by dependency	Blokiran zbog ovisnosti
+	Unhealthy	Neispravan
+	Awaiting approval	Čeka odobrenje
+	Pending review	Čeka pregled
+	Incompatible	Nekompatibilan
+	The adapter cannot be enabled because its license is not compatible.	Adapter se ne može omogućiti jer njegova licenca nije kompatibilna.
+	The adapter license is pending review and cannot be enabled.	Licenca adaptera čeka pregled i ne može se omogućiti.
+	The worker protocol version is not supported.	Verzija protokola radnog procesa nije podržana.
+	The worker handshake did not match the registry descriptor.	Rukovanje radnog procesa ne odgovara opisu u registru.
+	Adapter health check was cancelled.	Provjera adaptera je otkazana.
+	Enable adapter	Omogući adapter
+	Disable adapter	Onemogući adapter
+	Check adapter health	Provjeri adapter
+	Built-in adapters keep working without the database.	Ugrađeni adapteri rade i bez baze podataka.

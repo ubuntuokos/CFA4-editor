@@ -7786,3 +7786,31 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} eemaldati as
 	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	CFA4 andmebaas pole saadaval, seega ei saa midagi lubada ja midagi ei saadeta.
 	The server asks for a key. Store it in the secret store.	Server küsib võtit. Salvesta see saladuste hoidlasse.
 	Use http:// for a server on this computer, or https:// for a provider on the internet.	Kasuta selle arvuti serveri jaoks http:// ja internetis oleva teenusepakkuja jaoks https://.
+	Adapters	Adapterid
+	Adapter	Adapterimoodul
+	Identifier	Identifikaator
+	Adapter state	Adapteri olek
+	License status	Litsentsi olek
+	Adapter reason	Adapteri põhjus
+	Route backend	Marsruudi taustaprogramm
+	Declared	Deklareeritud
+	License checked	Litsents kontrollitud
+	Installed	Paigaldatud
+	Health checked	Töökorras olek kontrollitud
+	Deprecated	Iganenud
+	Blocked by license	Litsentsi tõttu blokeeritud
+	Blocked by platform	Platvormi tõttu blokeeritud
+	Blocked by dependency	Sõltuvuse tõttu blokeeritud
+	Unhealthy	Rikkis
+	Awaiting approval	Ootab kinnitust
+	Pending review	Ootab läbivaatust
+	Incompatible	Ühildumatu
+	The adapter cannot be enabled because its license is not compatible.	Adapterit ei saa lubada, sest selle litsents ei ühildu.
+	The adapter license is pending review and cannot be enabled.	Adapteri litsents ootab läbivaatust ja seda ei saa lubada.
+	The worker protocol version is not supported.	Tööprotsessi protokolli versiooni ei toetata.
+	The worker handshake did not match the registry descriptor.	Tööprotsessi kätlus ei vasta registri kirjeldusele.
+	Adapter health check was cancelled.	Adapteri kontroll tühistati.
+	Enable adapter	Luba adapter
+	Disable adapter	Keela adapter
+	Check adapter health	Kontrolli adapterit
+	Built-in adapters keep working without the database.	Sisseehitatud adapterid töötavad ka ilma andmebaasita.

@@ -7804,3 +7804,31 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} aus {target}
 	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	Die CFA4-Datenbank ist nicht verfügbar, daher kann nichts erlaubt werden und nichts wird gesendet.
 	The server asks for a key. Store it in the secret store.	Der Server verlangt einen Schlüssel. Speichern Sie ihn im Geheimnisspeicher.
 	Use http:// for a server on this computer, or https:// for a provider on the internet.	Verwenden Sie http:// für einen Server auf diesem Computer oder https:// für einen Anbieter im Internet.
+	Adapters	Adapter
+	Adapter	Adaptermodul
+	Identifier	Kennung
+	Adapter state	Adapterzustand
+	License status	Lizenzstatus
+	Adapter reason	Adaptergrund
+	Route backend	Routing-Backend
+	Declared	Deklariert
+	License checked	Lizenz geprüft
+	Installed	Installiert
+	Health checked	Funktion geprüft
+	Deprecated	Veraltet
+	Blocked by license	Durch Lizenz blockiert
+	Blocked by platform	Durch Plattform blockiert
+	Blocked by dependency	Durch Abhängigkeit blockiert
+	Unhealthy	Fehlerhaft
+	Awaiting approval	Wartet auf Genehmigung
+	Pending review	Prüfung ausstehend
+	Incompatible	Inkompatibel
+	The adapter cannot be enabled because its license is not compatible.	Der Adapter kann nicht aktiviert werden, weil seine Lizenz nicht kompatibel ist.
+	The adapter license is pending review and cannot be enabled.	Die Lizenz des Adapters wird noch geprüft, er kann nicht aktiviert werden.
+	The worker protocol version is not supported.	Die Protokollversion des Arbeitsprozesses wird nicht unterstützt.
+	The worker handshake did not match the registry descriptor.	Der Handshake des Arbeitsprozesses passt nicht zur Beschreibung im Register.
+	Adapter health check was cancelled.	Die Funktionsprüfung des Adapters wurde abgebrochen.
+	Enable adapter	Adapter aktivieren
+	Disable adapter	Adapter deaktivieren
+	Check adapter health	Adapterfunktion prüfen
+	Built-in adapters keep working without the database.	Eingebaute Adapter funktionieren auch ohne Datenbank.

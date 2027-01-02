@@ -1,0 +1,29 @@
+# Interface strings of CFA4-ADAPTER-REGISTRY-001 AR-5 (Settings > Adapters).
+Adapters
+Adapter
+Identifier
+Adapter state
+License status
+Adapter reason
+Route backend
+Declared
+License checked
+Installed
+Health checked
+Deprecated
+Blocked by license
+Blocked by platform
+Blocked by dependency
+Unhealthy
+Awaiting approval
+Pending review
+Incompatible
+The adapter cannot be enabled because its license is not compatible.
+The adapter license is pending review and cannot be enabled.
+The worker protocol version is not supported.
+The worker handshake did not match the registry descriptor.
+Adapter health check was cancelled.
+Enable adapter
+Disable adapter
+Check adapter health
+Built-in adapters keep working without the database.

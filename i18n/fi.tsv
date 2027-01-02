@@ -7786,3 +7786,31 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} poistettu ko
 	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	CFA4-tietokanta ei ole käytettävissä, joten mitään ei voi sallia eikä mitään lähetetä.
 	The server asks for a key. Store it in the secret store.	Palvelin pyytää avainta. Tallenna se salaisuuksien säilöön.
 	Use http:// for a server on this computer, or https:// for a provider on the internet.	Käytä tämän tietokoneen palvelimelle http:// ja internetin palveluntarjoajalle https://.
+	Adapters	Sovittimet
+	Adapter	Sovitin
+	Identifier	Tunniste
+	Adapter state	Sovittimen tila
+	License status	Lisenssin tila
+	Adapter reason	Sovittimen syy
+	Route backend	Reitin taustaosa
+	Declared	Ilmoitettu
+	License checked	Lisenssi tarkistettu
+	Installed	Asennettu
+	Health checked	Toimivuus tarkistettu
+	Deprecated	Vanhentunut
+	Blocked by license	Estetty lisenssin vuoksi
+	Blocked by platform	Estetty alustan vuoksi
+	Blocked by dependency	Estetty riippuvuuden vuoksi
+	Unhealthy	Viallinen
+	Awaiting approval	Odottaa hyväksyntää
+	Pending review	Odottaa tarkistusta
+	Incompatible	Yhteensopimaton
+	The adapter cannot be enabled because its license is not compatible.	Sovitinta ei voi ottaa käyttöön, koska sen lisenssi ei ole yhteensopiva.
+	The adapter license is pending review and cannot be enabled.	Sovittimen lisenssi odottaa tarkistusta, joten sitä ei voi ottaa käyttöön.
+	The worker protocol version is not supported.	Työprosessin protokollaversiota ei tueta.
+	The worker handshake did not match the registry descriptor.	Työprosessin kättely ei vastaa rekisterin kuvausta.
+	Adapter health check was cancelled.	Sovittimen tarkistus peruttiin.
+	Enable adapter	Ota sovitin käyttöön
+	Disable adapter	Poista sovitin käytöstä
+	Check adapter health	Tarkista sovitin
+	Built-in adapters keep working without the database.	Sisäänrakennetut sovittimet toimivat myös ilman tietokantaa.

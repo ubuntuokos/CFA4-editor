@@ -132,7 +132,7 @@ graph LR
 | `cfa4-cli/gpu_report.rs` | `cfa4-gpu` | `transfer` |
 | `cfa4-cli/gpu_report.rs` | `cfa4-route` | `Vendor` |
 | `cfa4-cli/gpu_transfer.rs` | `cfa4-gpu` | `export_renderer`, `transfer` |
-| `cfa4-cli/main.rs` | `cfa4-engine` | `Session`, `agent_host`, `ai_provider`, `autosave`, `caption_revision`, `media_pool`, `render`, `render_sliced`, `security`, `workflow` |
+| `cfa4-cli/main.rs` | `cfa4-engine` | `Session`, `adapter_commands`, `agent_host`, `ai_provider`, `autosave`, `caption_revision`, `media_pool`, `render`, `render_sliced`, `security`, `workflow` |
 | `cfa4-cli/main.rs` | `cfa4-export` | `FrameRenderer`, `register_frame_renderer` |
 | `cfa4-cli/main.rs` | `cfa4-ffmpeg` | `EXTRA_AUDIO_EXTENSIONS`, `EXTRA_VIDEO_EXTENSIONS`, `register`, `register_status` |
 | `cfa4-cli/main.rs` | `cfa4-frame` | `PixelData`, `VideoFrame` |
@@ -204,6 +204,7 @@ graph LR
 | `cfa4-engine/aaf_omf.rs` | `cfa4-export` | `ExportSettings`, `Format`, `OutputSink`, `export` |
 | `cfa4-engine/aaf_omf.rs` | `cfa4-project` | `BinId`, `ClipId` |
 | `cfa4-engine/aaf_omf.rs` | `cfa4-time` | `Tick` |
+| `cfa4-engine/adapter_commands.rs` | `cfa4-media` | `backends` |
 | `cfa4-engine/adm_swap.rs` | `cfa4-media` | `adm` |
 | `cfa4-engine/as02_import.rs` | `cfa4-project` | `BinId` |
 | `cfa4-engine/as02_import.rs` | `cfa4-time` | `Tick` |
@@ -1189,7 +1190,7 @@ graph LR
 
 ## 4. Nyilvános típusok osztályonként
 
-A többi 1028 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
+A többi 1031 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
 
 ### Képkocka, kép, pixel (44)
 

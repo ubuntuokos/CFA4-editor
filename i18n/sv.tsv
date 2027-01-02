@@ -7786,3 +7786,31 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} borttagen fr
 	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	CFA4-databasen är inte tillgänglig, så inget kan tillåtas och inget skickas.
 	The server asks for a key. Store it in the secret store.	Servern begär en nyckel. Spara den i hemlighetslagret.
 	Use http:// for a server on this computer, or https:// for a provider on the internet.	Använd http:// för en server på den här datorn och https:// för en leverantör på internet.
+	Adapters	Adaptrar
+	Adapter	Adaptermodul
+	Identifier	Identifierare
+	Adapter state	Adapterns tillstånd
+	License status	Licensstatus
+	Adapter reason	Adapterns orsak
+	Route backend	Ruttens backend
+	Declared	Deklarerad
+	License checked	Licens kontrollerad
+	Installed	Installerad
+	Health checked	Funktion kontrollerad
+	Deprecated	Föråldrad
+	Blocked by license	Blockerad av licens
+	Blocked by platform	Blockerad av plattform
+	Blocked by dependency	Blockerad av beroende
+	Unhealthy	Felaktig
+	Awaiting approval	Väntar på godkännande
+	Pending review	Väntar på granskning
+	Incompatible	Inkompatibel
+	The adapter cannot be enabled because its license is not compatible.	Adaptern kan inte aktiveras eftersom licensen inte är kompatibel.
+	The adapter license is pending review and cannot be enabled.	Adapterns licens väntar på granskning och den kan inte aktiveras.
+	The worker protocol version is not supported.	Arbetsprocessens protokollversion stöds inte.
+	The worker handshake did not match the registry descriptor.	Arbetsprocessens handskakning stämmer inte med beskrivningen i registret.
+	Adapter health check was cancelled.	Kontrollen av adaptern avbröts.
+	Enable adapter	Aktivera adaptern
+	Disable adapter	Inaktivera adaptern
+	Check adapter health	Kontrollera adaptern
+	Built-in adapters keep working without the database.	Inbyggda adaptrar fungerar även utan databasen.

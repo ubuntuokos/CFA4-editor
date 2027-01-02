@@ -7792,3 +7792,31 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} dihapus dari
 	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	Basis data CFA4 tidak tersedia, jadi tidak ada yang bisa diizinkan dan tidak ada yang dikirim.
 	The server asks for a key. Store it in the secret store.	Server meminta kunci. Simpan di penyimpanan rahasia.
 	Use http:// for a server on this computer, or https:// for a provider on the internet.	Gunakan http:// untuk server di komputer ini, atau https:// untuk penyedia di internet.
+	Adapters	Adaptor
+	Adapter	Adaptor
+	Identifier	Pengenal
+	Adapter state	Keadaan adaptor
+	License status	Status lisensi
+	Adapter reason	Alasan adaptor
+	Route backend	Backend rute
+	Declared	Dideklarasikan
+	License checked	Lisensi diperiksa
+	Installed	Terpasang
+	Health checked	Kesehatan diperiksa
+	Deprecated	Usang
+	Blocked by license	Diblokir oleh lisensi
+	Blocked by platform	Diblokir oleh platform
+	Blocked by dependency	Diblokir oleh dependensi
+	Unhealthy	Bermasalah
+	Awaiting approval	Menunggu persetujuan
+	Pending review	Menunggu peninjauan
+	Incompatible	Tidak kompatibel
+	The adapter cannot be enabled because its license is not compatible.	Adaptor tidak dapat diaktifkan karena lisensinya tidak kompatibel.
+	The adapter license is pending review and cannot be enabled.	Lisensi adaptor menunggu peninjauan dan tidak dapat diaktifkan.
+	The worker protocol version is not supported.	Versi protokol proses pekerja tidak didukung.
+	The worker handshake did not match the registry descriptor.	Jabat tangan proses pekerja tidak cocok dengan deskripsi di registri.
+	Adapter health check was cancelled.	Pemeriksaan adaptor dibatalkan.
+	Enable adapter	Aktifkan adaptor
+	Disable adapter	Nonaktifkan adaptor
+	Check adapter health	Periksa adaptor
+	Built-in adapters keep working without the database.	Adaptor bawaan tetap berfungsi tanpa basis data.

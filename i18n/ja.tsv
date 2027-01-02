@@ -7802,3 +7802,31 @@ skills.install	Removed the skill {name} from {target}.	スキル {name} を {tar
 	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	CFA4 データベースを利用できないため、何も許可できず、何も送信されません。
 	The server asks for a key. Store it in the secret store.	サーバーがキーを要求しています。シークレットストアに保存してください。
 	Use http:// for a server on this computer, or https:// for a provider on the internet.	このコンピューター上のサーバーには http://、インターネット上のプロバイダーには https:// を使ってください。
+	Adapters	アダプター
+	Adapter	アダプター
+	Identifier	識別子
+	Adapter state	アダプターの状態
+	License status	ライセンスの状態
+	Adapter reason	アダプターの理由
+	Route backend	ルートのバックエンド
+	Declared	宣言済み
+	License checked	ライセンス確認済み
+	Installed	インストール済み
+	Health checked	動作確認済み
+	Deprecated	非推奨
+	Blocked by license	ライセンスによりブロック
+	Blocked by platform	プラットフォームによりブロック
+	Blocked by dependency	依存関係によりブロック
+	Unhealthy	異常
+	Awaiting approval	承認待ち
+	Pending review	審査待ち
+	Incompatible	非互換
+	The adapter cannot be enabled because its license is not compatible.	ライセンスに互換性がないため、このアダプターは有効にできません。
+	The adapter license is pending review and cannot be enabled.	アダプターのライセンスは審査待ちのため、有効にできません。
+	The worker protocol version is not supported.	ワーカーのプロトコルバージョンには対応していません。
+	The worker handshake did not match the registry descriptor.	ワーカーのハンドシェイクがレジストリの記述と一致しません。
+	Adapter health check was cancelled.	アダプターの動作確認はキャンセルされました。
+	Enable adapter	アダプターを有効化
+	Disable adapter	アダプターを無効化
+	Check adapter health	アダプターの動作を確認
+	Built-in adapters keep working without the database.	組み込みアダプターはデータベースがなくても動作します。

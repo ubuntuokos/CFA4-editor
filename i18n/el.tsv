@@ -7786,3 +7786,31 @@ skills.install	Removed the skill {name} from {target}.	Το skill {name} αφα�
 	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	Η βάση δεδομένων του CFA4 δεν είναι διαθέσιμη, επομένως τίποτα δεν μπορεί να επιτραπεί και τίποτα δεν αποστέλλεται.
 	The server asks for a key. Store it in the secret store.	Ο διακομιστής ζητά κλειδί. Αποθηκεύστε το στον χώρο απορρήτων.
 	Use http:// for a server on this computer, or https:// for a provider on the internet.	Χρησιμοποιήστε http:// για διακομιστή σε αυτόν τον υπολογιστή ή https:// για πάροχο στο διαδίκτυο.
+	Adapters	Προσαρμογείς
+	Adapter	Προσαρμογέας
+	Identifier	Αναγνωριστικό
+	Adapter state	Κατάσταση προσαρμογέα
+	License status	Κατάσταση άδειας
+	Adapter reason	Αιτία προσαρμογέα
+	Route backend	Backend δρομολόγησης
+	Declared	Δηλωμένος
+	License checked	Η άδεια ελέγχθηκε
+	Installed	Εγκατεστημένος
+	Health checked	Η λειτουργία ελέγχθηκε
+	Deprecated	Παρωχημένος
+	Blocked by license	Αποκλεισμένος λόγω άδειας
+	Blocked by platform	Αποκλεισμένος λόγω πλατφόρμας
+	Blocked by dependency	Αποκλεισμένος λόγω εξάρτησης
+	Unhealthy	Δυσλειτουργικός
+	Awaiting approval	Αναμένει έγκριση
+	Pending review	Εκκρεμεί έλεγχος
+	Incompatible	Μη συμβατός
+	The adapter cannot be enabled because its license is not compatible.	Ο προσαρμογέας δεν μπορεί να ενεργοποιηθεί, επειδή η άδειά του δεν είναι συμβατή.
+	The adapter license is pending review and cannot be enabled.	Η άδεια του προσαρμογέα εκκρεμεί για έλεγχο και δεν μπορεί να ενεργοποιηθεί.
+	The worker protocol version is not supported.	Η έκδοση πρωτοκόλλου της διεργασίας εργασίας δεν υποστηρίζεται.
+	The worker handshake did not match the registry descriptor.	Η χειραψία της διεργασίας εργασίας δεν ταιριάζει με την περιγραφή του μητρώου.
+	Adapter health check was cancelled.	Ο έλεγχος λειτουργίας του προσαρμογέα ακυρώθηκε.
+	Enable adapter	Ενεργοποίηση προσαρμογέα
+	Disable adapter	Απενεργοποίηση προσαρμογέα
+	Check adapter health	Έλεγχος λειτουργίας προσαρμογέα
+	Built-in adapters keep working without the database.	Οι ενσωματωμένοι προσαρμογείς λειτουργούν και χωρίς τη βάση δεδομένων.

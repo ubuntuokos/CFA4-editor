@@ -7787,3 +7787,31 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} pašalintas 
 	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	CFA4 duomenų bazė nepasiekiama, todėl nieko negalima leisti ir niekas nesiunčiama.
 	The server asks for a key. Store it in the secret store.	Serveris prašo rakto. Išsaugokite jį paslapčių saugykloje.
 	Use http:// for a server on this computer, or https:// for a provider on the internet.	Serveriui šiame kompiuteryje naudokite http://, o tiekėjui internete – https://.
+	Adapters	Adapteriai
+	Adapter	Adapteris
+	Identifier	Identifikatorius
+	Adapter state	Adapterio būsena
+	License status	Licencijos būsena
+	Adapter reason	Adapterio priežastis
+	Route backend	Maršruto posistemė
+	Declared	Deklaruotas
+	License checked	Licencija patikrinta
+	Installed	Įdiegtas
+	Health checked	Veikimas patikrintas
+	Deprecated	Pasenęs
+	Blocked by license	Užblokuotas dėl licencijos
+	Blocked by platform	Užblokuotas dėl platformos
+	Blocked by dependency	Užblokuotas dėl priklausomybės
+	Unhealthy	Neveikiantis
+	Awaiting approval	Laukia patvirtinimo
+	Pending review	Laukia peržiūros
+	Incompatible	Nesuderinamas
+	The adapter cannot be enabled because its license is not compatible.	Adapterio įjungti negalima, nes jo licencija nesuderinama.
+	The adapter license is pending review and cannot be enabled.	Adapterio licencija laukia peržiūros, todėl jo įjungti negalima.
+	The worker protocol version is not supported.	Darbinio proceso protokolo versija nepalaikoma.
+	The worker handshake did not match the registry descriptor.	Darbinio proceso ryšio suderinimas neatitinka registro aprašo.
+	Adapter health check was cancelled.	Adapterio patikra atšaukta.
+	Enable adapter	Įjungti adapterį
+	Disable adapter	Išjungti adapterį
+	Check adapter health	Patikrinti adapterį
+	Built-in adapters keep working without the database.	Įtaisytieji adapteriai veikia ir be duomenų bazės.

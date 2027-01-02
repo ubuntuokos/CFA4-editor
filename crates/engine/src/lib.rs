@@ -14,6 +14,7 @@
 #![cfg_attr(not(test), deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable))]
 
 pub mod aaf_omf;
+pub mod adapter_commands;
 mod adm_swap;
 pub mod agent_host;
 pub mod ai_jobs_approval;
@@ -890,6 +891,9 @@ pub struct Session {
     /// The durable consents for external AI providers (CFA4-AG-UI-INTEGRATION-001 F6); `None`
     /// without the database: nothing can be consented to, so nothing is sent.
     pub provider_records: Option<std::sync::Arc<dyn ai_provider::ProviderRecords>>,
+    /// The Adapter Registry behind the `adapter.*` commands ([`adapter_commands`]); the database
+    /// journal in it is optional.
+    pub adapters: adapter_commands::AdapterHost,
     /// Background jobs waiting for, or holding, their resources ([`background`]).
     pub background: background::Background,
     /// Media QC jobs whose results are still to be applied (`qc.*` commands).
@@ -1044,6 +1048,7 @@ impl Session {
             media_index: None,
             project_memory: None,
             provider_records: None,
+            adapters: Default::default(),
             background: Default::default(),
             qc: Default::default(),
             dcp_validation: Default::default(),

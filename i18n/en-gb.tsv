@@ -281,3 +281,8 @@
 	Stop color	Stop colour
 	Search parameters	Search parameters
 	Favorite parameters	Favourite parameters
+	License status	Licence status
+	The adapter cannot be enabled because its license is not compatible.	The adapter cannot be enabled because its licence is not compatible.
+	The adapter license is pending review and cannot be enabled.	The adapter licence is pending review and cannot be enabled.
+	License checked	Licence checked
+	Blocked by license	Blocked by licence

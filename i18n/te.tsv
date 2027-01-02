@@ -7730,3 +7730,31 @@ skills.install	Removed the skill {name} from {target}.	స్కిల్ {name}
 	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	CFA4 డేటాబేస్ అందుబాటులో లేదు, కాబట్టి ఏదీ అనుమతించలేము, ఏదీ పంపబడదు.
 	The server asks for a key. Store it in the secret store.	సర్వర్ కీ అడుగుతోంది. దాన్ని రహస్యాల నిల్వలో భద్రపరచండి.
 	Use http:// for a server on this computer, or https:// for a provider on the internet.	ఈ కంప్యూటర్‌లోని సర్వర్‌కు http://, ఇంటర్నెట్‌లోని ప్రొవైడర్‌కు https:// వాడండి.
+	Adapters	అడాప్టర్‌లు
+	Adapter	అడాప్టర్
+	Identifier	గుర్తింపు
+	Adapter state	అడాప్టర్ స్థితి
+	License status	లైసెన్స్ స్థితి
+	Adapter reason	అడాప్టర్ కారణం
+	Route backend	రూట్ బ్యాకెండ్
+	Declared	ప్రకటించబడింది
+	License checked	లైసెన్స్ తనిఖీ చేయబడింది
+	Installed	ఇన్‌స్టాల్ చేయబడింది
+	Health checked	పనితీరు తనిఖీ చేయబడింది
+	Deprecated	వాడుకలో లేనిది
+	Blocked by license	లైసెన్స్ వల్ల నిరోధించబడింది
+	Blocked by platform	ప్లాట్‌ఫారమ్ వల్ల నిరోధించబడింది
+	Blocked by dependency	డిపెండెన్సీ వల్ల నిరోధించబడింది
+	Unhealthy	సరిగా పనిచేయడం లేదు
+	Awaiting approval	ఆమోదం కోసం వేచి ఉంది
+	Pending review	సమీక్ష పెండింగ్‌లో ఉంది
+	Incompatible	అననుకూలం
+	The adapter cannot be enabled because its license is not compatible.	దీని లైసెన్స్ అనుకూలం కానందున అడాప్టర్‌ను ప్రారంభించలేరు.
+	The adapter license is pending review and cannot be enabled.	అడాప్టర్ లైసెన్స్ సమీక్షలో ఉంది, కాబట్టి దాన్ని ప్రారంభించలేరు.
+	The worker protocol version is not supported.	వర్కర్ ప్రోటోకాల్ వెర్షన్‌కు మద్దతు లేదు.
+	The worker handshake did not match the registry descriptor.	వర్కర్ హ్యాండ్‌షేక్ రిజిస్ట్రీ వివరణతో సరిపోలలేదు.
+	Adapter health check was cancelled.	అడాప్టర్ తనిఖీ రద్దు చేయబడింది.
+	Enable adapter	అడాప్టర్‌ను ప్రారంభించు
+	Disable adapter	అడాప్టర్‌ను నిలిపివేయి
+	Check adapter health	అడాప్టర్‌ను తనిఖీ చేయి
+	Built-in adapters keep working without the database.	డేటాబేస్ లేకున్నా అంతర్నిర్మిత అడాప్టర్‌లు పనిచేస్తాయి.

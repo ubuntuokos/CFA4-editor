@@ -7784,3 +7784,31 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} rimossa da {
 	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	Il database di CFA4 non è disponibile, quindi non si può consentire nulla e nulla viene inviato.
 	The server asks for a key. Store it in the secret store.	Il server richiede una chiave. Salvala nell'archivio dei segreti.
 	Use http:// for a server on this computer, or https:// for a provider on the internet.	Usa http:// per un server su questo computer o https:// per un fornitore su internet.
+	Adapters	Adattatori
+	Adapter	Adattatore
+	Identifier	Identificativo
+	Adapter state	Stato dell'adattatore
+	License status	Stato della licenza
+	Adapter reason	Motivo dell'adattatore
+	Route backend	Backend di instradamento
+	Declared	Dichiarato
+	License checked	Licenza verificata
+	Installed	Installato
+	Health checked	Funzionamento verificato
+	Deprecated	Deprecato
+	Blocked by license	Bloccato dalla licenza
+	Blocked by platform	Bloccato dalla piattaforma
+	Blocked by dependency	Bloccato da una dipendenza
+	Unhealthy	Non funzionante
+	Awaiting approval	In attesa di approvazione
+	Pending review	In attesa di revisione
+	Incompatible	Incompatibile
+	The adapter cannot be enabled because its license is not compatible.	L'adattatore non può essere attivato perché la sua licenza non è compatibile.
+	The adapter license is pending review and cannot be enabled.	La licenza dell'adattatore è in attesa di revisione e non può essere attivato.
+	The worker protocol version is not supported.	La versione del protocollo del processo di lavoro non è supportata.
+	The worker handshake did not match the registry descriptor.	La negoziazione del processo di lavoro non corrisponde alla descrizione del registro.
+	Adapter health check was cancelled.	La verifica dell'adattatore è stata annullata.
+	Enable adapter	Attiva adattatore
+	Disable adapter	Disattiva adattatore
+	Check adapter health	Verifica adattatore
+	Built-in adapters keep working without the database.	Gli adattatori integrati funzionano anche senza il database.

@@ -7784,3 +7784,31 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} verwijderd u
 	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	De CFA4-database is niet beschikbaar, dus er kan niets worden toegestaan en er wordt niets verzonden.
 	The server asks for a key. Store it in the secret store.	De server vraagt om een sleutel. Bewaar die in de geheimenopslag.
 	Use http:// for a server on this computer, or https:// for a provider on the internet.	Gebruik http:// voor een server op deze computer, of https:// voor een aanbieder op internet.
+	Adapters	Adaptermodules
+	Adapter	Adaptermodule
+	Identifier	Identificatie
+	Adapter state	Adapterstatus
+	License status	Licentiestatus
+	Adapter reason	Reden van de adapter
+	Route backend	Routebackend
+	Declared	Gedeclareerd
+	License checked	Licentie gecontroleerd
+	Installed	Geïnstalleerd
+	Health checked	Werking gecontroleerd
+	Deprecated	Verouderd
+	Blocked by license	Geblokkeerd door licentie
+	Blocked by platform	Geblokkeerd door platform
+	Blocked by dependency	Geblokkeerd door afhankelijkheid
+	Unhealthy	Niet in orde
+	Awaiting approval	Wacht op goedkeuring
+	Pending review	Wacht op beoordeling
+	Incompatible	Niet compatibel
+	The adapter cannot be enabled because its license is not compatible.	De adapter kan niet worden ingeschakeld omdat de licentie niet compatibel is.
+	The adapter license is pending review and cannot be enabled.	De licentie van de adapter wacht op beoordeling en kan niet worden ingeschakeld.
+	The worker protocol version is not supported.	De protocolversie van het werkproces wordt niet ondersteund.
+	The worker handshake did not match the registry descriptor.	De handshake van het werkproces komt niet overeen met de beschrijving in het register.
+	Adapter health check was cancelled.	De controle van de adapter is geannuleerd.
+	Enable adapter	Adapter inschakelen
+	Disable adapter	Adapter uitschakelen
+	Check adapter health	Adapter controleren
+	Built-in adapters keep working without the database.	Ingebouwde adapters werken ook zonder de database.

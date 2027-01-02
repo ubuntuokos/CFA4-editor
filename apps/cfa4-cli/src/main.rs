@@ -1159,6 +1159,11 @@ async fn cli() {
                     Ok(workflows) => s.tasks.set_workflows(std::sync::Arc::new(Workflows(workflows))),
                     Err(e) => diag(format_args!("cfa4-cli serve: the workflow view is off ({e}); tasks run as before")),
                 }
+                // the durable record of the Adapter Registry (CFA4-ADAPTER-REGISTRY-001 AR-5)
+                match cfa4_store::StoreConfig::load().and_then(|c| cfa4_store::adapters::StoreAdapters::start(c, std::time::Duration::from_secs(5))) {
+                    Ok(adapters) => s.adapters.journal = Some(std::sync::Arc::new(Adapters(adapters))),
+                    Err(e) => diag(format_args!("cfa4-cli serve: the adapter record in PostgreSQL is off ({e}); the adapters work as before")),
+                }
                 // consents for external AI providers (CFA4-AG-UI-INTEGRATION-001 F6); without them nothing is sent
                 match cfa4_store::StoreConfig::load().and_then(|c| cfa4_store::ai_provider::StoreProviders::start(c, std::time::Duration::from_secs(5))) {
                     Ok(providers) => s.provider_records = Some(std::sync::Arc::new(Providers(providers))),
@@ -1349,6 +1354,23 @@ impl cfa4_engine::ai_provider::ProviderRecords for Providers {
                 data: if row.data == "user_text" { cfa4_provider::DataClass::UserText } else { cfa4_provider::DataClass::ProjectText },
             })
             .collect())
+    }
+}
+
+/// The engine's adapter journal over the database.
+struct Adapters(cfa4_store::adapters::StoreAdapters);
+
+impl cfa4_engine::adapter_commands::AdapterJournal for Adapters {
+    fn record(&self, c: &cfa4_engine::adapter_commands::AdapterStateChange) -> Result<(), String> {
+        self.0.record(cfa4_store::adapters::AdapterChange {
+            adapter_id: c.adapter_id.clone(),
+            from_state: c.from_state.clone(),
+            to_state: c.to_state.clone(),
+            reason_code: c.reason_code.clone(),
+            reason_detail: c.reason_detail.clone(),
+            gpl3_compat: c.gpl3_compat.clone(),
+            descriptor: c.descriptor.clone(),
+        })
     }
 }
 

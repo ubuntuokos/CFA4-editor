@@ -7789,3 +7789,31 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} supprimé de
 	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	La base de données CFA4 n'est pas disponible : rien ne peut être autorisé et rien n'est envoyé.
 	The server asks for a key. Store it in the secret store.	Le serveur demande une clé. Enregistrez-la dans le coffre de secrets.
 	Use http:// for a server on this computer, or https:// for a provider on the internet.	Utilisez http:// pour un serveur sur cet ordinateur, ou https:// pour un fournisseur sur internet.
+	Adapters	Adaptateurs
+	Adapter	Adaptateur
+	Identifier	Identifiant
+	Adapter state	État de l'adaptateur
+	License status	Statut de la licence
+	Adapter reason	Motif de l'adaptateur
+	Route backend	Backend de routage
+	Declared	Déclaré
+	License checked	Licence vérifiée
+	Installed	Installé
+	Health checked	Fonctionnement vérifié
+	Deprecated	Obsolète
+	Blocked by license	Bloqué par la licence
+	Blocked by platform	Bloqué par la plateforme
+	Blocked by dependency	Bloqué par une dépendance
+	Unhealthy	Défaillant
+	Awaiting approval	En attente d'approbation
+	Pending review	En attente d'examen
+	Incompatible	Non compatible
+	The adapter cannot be enabled because its license is not compatible.	L'adaptateur ne peut pas être activé, car sa licence n'est pas compatible.
+	The adapter license is pending review and cannot be enabled.	La licence de l'adaptateur est en cours d'examen ; il ne peut pas être activé.
+	The worker protocol version is not supported.	La version du protocole du processus de travail n'est pas prise en charge.
+	The worker handshake did not match the registry descriptor.	La négociation du processus de travail ne correspond pas à la description du registre.
+	Adapter health check was cancelled.	La vérification de l'adaptateur a été annulée.
+	Enable adapter	Activer l'adaptateur
+	Disable adapter	Désactiver l'adaptateur
+	Check adapter health	Vérifier l'adaptateur
+	Built-in adapters keep working without the database.	Les adaptateurs intégrés continuent de fonctionner sans la base de données.

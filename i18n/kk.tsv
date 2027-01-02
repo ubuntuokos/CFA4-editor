@@ -7786,3 +7786,31 @@ skills.install	Removed the skill {name} from {target}.	{name} скиллі {targ
 	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	CFA4 дерекқоры қолжетімсіз, сондықтан ештеңеге рұқсат берілмейді және ештеңе жіберілмейді.
 	The server asks for a key. Store it in the secret store.	Сервер кілт сұрайды. Оны құпиялар қоймасында сақтаңыз.
 	Use http:// for a server on this computer, or https:// for a provider on the internet.	Осы компьютердегі сервер үшін http://, интернеттегі провайдер үшін https:// пайдаланыңыз.
+	Adapters	Адаптерлер
+	Adapter	Адаптер
+	Identifier	Идентификатор
+	Adapter state	Адаптер күйі
+	License status	Лицензия күйі
+	Adapter reason	Адаптер себебі
+	Route backend	Маршрут бэкенді
+	Declared	Жарияланған
+	License checked	Лицензия тексерілді
+	Installed	Орнатылған
+	Health checked	Жұмысқа жарамдылығы тексерілді
+	Deprecated	Ескірген
+	Blocked by license	Лицензия себепті бұғатталған
+	Blocked by platform	Платформа себепті бұғатталған
+	Blocked by dependency	Тәуелділік себепті бұғатталған
+	Unhealthy	Ақаулы
+	Awaiting approval	Мақұлдауды күтуде
+	Pending review	Қарауды күтуде
+	Incompatible	Үйлесімсіз
+	The adapter cannot be enabled because its license is not compatible.	Лицензиясы үйлесімсіз болғандықтан, адаптерді қосу мүмкін емес.
+	The adapter license is pending review and cannot be enabled.	Адаптер лицензиясы қарауды күтуде, сондықтан оны қосу мүмкін емес.
+	The worker protocol version is not supported.	Жұмыс процесінің протокол нұсқасына қолдау көрсетілмейді.
+	The worker handshake did not match the registry descriptor.	Жұмыс процесінің байланысу жауабы тізілім сипаттамасына сәйкес келмейді.
+	Adapter health check was cancelled.	Адаптерді тексеру тоқтатылды.
+	Enable adapter	Адаптерді қосу
+	Disable adapter	Адаптерді өшіру
+	Check adapter health	Адаптерді тексеру
+	Built-in adapters keep working without the database.	Кірістірілген адаптерлер дерекқорсыз да жұмыс істейді.

@@ -7784,3 +7784,31 @@ skills.install	Removed the skill {name} from {target}.	Đã gỡ skill {name} kh
 	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	Không dùng được cơ sở dữ liệu CFA4 nên không thể cho phép gì và không có gì được gửi đi.
 	The server asks for a key. Store it in the secret store.	Máy chủ yêu cầu khóa. Hãy lưu nó vào kho bí mật.
 	Use http:// for a server on this computer, or https:// for a provider on the internet.	Dùng http:// cho máy chủ trên máy tính này, hoặc https:// cho nhà cung cấp trên internet.
+	Adapters	Bộ điều hợp
+	Adapter	Bộ điều hợp
+	Identifier	Mã định danh
+	Adapter state	Trạng thái bộ điều hợp
+	License status	Trạng thái giấy phép
+	Adapter reason	Lý do của bộ điều hợp
+	Route backend	Backend định tuyến
+	Declared	Đã khai báo
+	License checked	Đã kiểm tra giấy phép
+	Installed	Đã cài đặt
+	Health checked	Đã kiểm tra hoạt động
+	Deprecated	Không còn được khuyến nghị
+	Blocked by license	Bị chặn do giấy phép
+	Blocked by platform	Bị chặn do nền tảng
+	Blocked by dependency	Bị chặn do thành phần phụ thuộc
+	Unhealthy	Hoạt động không ổn
+	Awaiting approval	Đang chờ phê duyệt
+	Pending review	Đang chờ xem xét
+	Incompatible	Không tương thích
+	The adapter cannot be enabled because its license is not compatible.	Không thể bật bộ điều hợp vì giấy phép của nó không tương thích.
+	The adapter license is pending review and cannot be enabled.	Giấy phép của bộ điều hợp đang chờ xem xét nên chưa thể bật.
+	The worker protocol version is not supported.	Phiên bản giao thức của tiến trình làm việc không được hỗ trợ.
+	The worker handshake did not match the registry descriptor.	Bắt tay của tiến trình làm việc không khớp với mô tả trong sổ đăng ký.
+	Adapter health check was cancelled.	Đã hủy kiểm tra bộ điều hợp.
+	Enable adapter	Bật bộ điều hợp
+	Disable adapter	Tắt bộ điều hợp
+	Check adapter health	Kiểm tra bộ điều hợp
+	Built-in adapters keep working without the database.	Các bộ điều hợp tích hợp vẫn hoạt động khi không có cơ sở dữ liệu.

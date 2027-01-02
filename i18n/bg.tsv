@@ -7787,3 +7787,31 @@ skills.install	Removed the skill {name} from {target}.	Скилът {name} е п
 	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	Базата данни на CFA4 не е достъпна, затова нищо не може да бъде разрешено и нищо не се изпраща.
 	The server asks for a key. Store it in the secret store.	Сървърът иска ключ. Запазете го в хранилището за тайни.
 	Use http:// for a server on this computer, or https:// for a provider on the internet.	Използвайте http:// за сървър на този компютър или https:// за доставчик в интернет.
+	Adapters	Адаптери
+	Adapter	Адаптер
+	Identifier	Идентификатор
+	Adapter state	Състояние на адаптера
+	License status	Състояние на лиценза
+	Adapter reason	Причина за адаптера
+	Route backend	Маршрутен бекенд
+	Declared	Деклариран
+	License checked	Лицензът е проверен
+	Installed	Инсталиран
+	Health checked	Изправността е проверена
+	Deprecated	Остарял
+	Blocked by license	Блокиран заради лиценза
+	Blocked by platform	Блокиран заради платформата
+	Blocked by dependency	Блокиран заради зависимост
+	Unhealthy	Неизправен
+	Awaiting approval	Чака одобрение
+	Pending review	Чака преглед
+	Incompatible	Несъвместим
+	The adapter cannot be enabled because its license is not compatible.	Адаптерът не може да бъде включен, защото лицензът му не е съвместим.
+	The adapter license is pending review and cannot be enabled.	Лицензът на адаптера чака преглед и той не може да бъде включен.
+	The worker protocol version is not supported.	Версията на протокола на работния процес не се поддържа.
+	The worker handshake did not match the registry descriptor.	Договарянето с работния процес не съвпада с описанието в регистъра.
+	Adapter health check was cancelled.	Проверката на изправността на адаптера беше отменена.
+	Enable adapter	Включване на адаптера
+	Disable adapter	Изключване на адаптера
+	Check adapter health	Проверка на изправността на адаптера
+	Built-in adapters keep working without the database.	Вградените адаптери работят и без базата данни.

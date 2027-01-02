@@ -7767,3 +7767,31 @@ skills.install	Removed the skill {name} from {target}.	Скилл {name} уда�
 	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	База данных CFA4 недоступна, поэтому ничего нельзя разрешить и ничего не отправляется.
 	The server asks for a key. Store it in the secret store.	Сервер запрашивает ключ. Сохраните его в хранилище секретов.
 	Use http:// for a server on this computer, or https:// for a provider on the internet.	Для сервера на этом компьютере используйте http://, а для поставщика в интернете — https://.
+	Adapters	Адаптеры
+	Adapter	Адаптер
+	Identifier	Идентификатор
+	Adapter state	Состояние адаптера
+	License status	Статус лицензии
+	Adapter reason	Причина адаптера
+	Route backend	Бэкенд маршрута
+	Declared	Объявлен
+	License checked	Лицензия проверена
+	Installed	Установлен
+	Health checked	Работоспособность проверена
+	Deprecated	Устаревший
+	Blocked by license	Заблокирован из-за лицензии
+	Blocked by platform	Заблокирован из-за платформы
+	Blocked by dependency	Заблокирован из-за зависимости
+	Unhealthy	Неисправен
+	Awaiting approval	Ожидает одобрения
+	Pending review	Ожидает проверки
+	Incompatible	Несовместим
+	The adapter cannot be enabled because its license is not compatible.	Адаптер нельзя включить, потому что его лицензия несовместима.
+	The adapter license is pending review and cannot be enabled.	Лицензия адаптера ожидает проверки, поэтому его нельзя включить.
+	The worker protocol version is not supported.	Версия протокола рабочего процесса не поддерживается.
+	The worker handshake did not match the registry descriptor.	Согласование с рабочим процессом не соответствует описанию в реестре.
+	Adapter health check was cancelled.	Проверка адаптера отменена.
+	Enable adapter	Включить адаптер
+	Disable adapter	Отключить адаптер
+	Check adapter health	Проверить адаптер
+	Built-in adapters keep working without the database.	Встроенные адаптеры работают и без базы данных.

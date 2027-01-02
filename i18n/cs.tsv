@@ -7784,3 +7784,31 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} odstraněn z
 	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	Databáze CFA4 není dostupná, takže nelze nic povolit a nic se neodesílá.
 	The server asks for a key. Store it in the secret store.	Server vyžaduje klíč. Uložte ho do úložiště tajemství.
 	Use http:// for a server on this computer, or https:// for a provider on the internet.	Pro server na tomto počítači použijte http://, pro poskytovatele na internetu https://.
+	Adapters	Adaptéry
+	Adapter	Adaptér
+	Identifier	Identifikátor
+	Adapter state	Stav adaptéru
+	License status	Stav licence
+	Adapter reason	Důvod adaptéru
+	Route backend	Směrovací backend
+	Declared	Deklarován
+	License checked	Licence zkontrolována
+	Installed	Nainstalován
+	Health checked	Stav zkontrolován
+	Deprecated	Zastaralý
+	Blocked by license	Blokován kvůli licenci
+	Blocked by platform	Blokován kvůli platformě
+	Blocked by dependency	Blokován kvůli závislosti
+	Unhealthy	Nefunkční
+	Awaiting approval	Čeká na schválení
+	Pending review	Čeká na posouzení
+	Incompatible	Nekompatibilní
+	The adapter cannot be enabled because its license is not compatible.	Adaptér nelze povolit, protože jeho licence není kompatibilní.
+	The adapter license is pending review and cannot be enabled.	Licence adaptéru čeká na posouzení, proto jej nelze povolit.
+	The worker protocol version is not supported.	Verze protokolu pracovního procesu není podporována.
+	The worker handshake did not match the registry descriptor.	Úvodní dohoda pracovního procesu neodpovídá popisu v registru.
+	Adapter health check was cancelled.	Kontrola stavu adaptéru byla zrušena.
+	Enable adapter	Povolit adaptér
+	Disable adapter	Zakázat adaptér
+	Check adapter health	Zkontrolovat stav adaptéru
+	Built-in adapters keep working without the database.	Vestavěné adaptéry fungují i bez databáze.

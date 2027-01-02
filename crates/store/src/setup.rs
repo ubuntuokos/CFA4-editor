@@ -42,6 +42,7 @@ const SCHEMAS: &[&str] = &[
     "plan",
     "story",
     "pmem",
+    "adapters",
     #[cfg(feature = "assurance")]
     "cfa4_assurance",
 ];
@@ -56,6 +57,7 @@ const MIGRATE_SCHEMAS: &[&str] = &[
     "plan",
     "story",
     "pmem",
+    "adapters",
     #[cfg(feature = "assurance")]
     "cfa4_assurance",
 ];

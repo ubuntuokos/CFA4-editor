@@ -7794,3 +7794,31 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} removida de 
 	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	O banco de dados do CFA4 não está disponível, então nada pode ser permitido e nada é enviado.
 	The server asks for a key. Store it in the secret store.	O servidor pede uma chave. Guarde-a no cofre de segredos.
 	Use http:// for a server on this computer, or https:// for a provider on the internet.	Use http:// para um servidor neste computador ou https:// para um provedor na internet.
+	Adapters	Adaptadores
+	Adapter	Adaptador
+	Identifier	Identificador
+	Adapter state	Estado do adaptador
+	License status	Situação da licença
+	Adapter reason	Motivo do adaptador
+	Route backend	Backend de rota
+	Declared	Declarado
+	License checked	Licença verificada
+	Installed	Instalado
+	Health checked	Funcionamento verificado
+	Deprecated	Obsoleto
+	Blocked by license	Bloqueado pela licença
+	Blocked by platform	Bloqueado pela plataforma
+	Blocked by dependency	Bloqueado por dependência
+	Unhealthy	Com falha
+	Awaiting approval	Aguardando aprovação
+	Pending review	Aguardando revisão
+	Incompatible	Incompatível
+	The adapter cannot be enabled because its license is not compatible.	O adaptador não pode ser ativado porque a licença dele não é compatível.
+	The adapter license is pending review and cannot be enabled.	A licença do adaptador aguarda revisão e ele não pode ser ativado.
+	The worker protocol version is not supported.	A versão do protocolo do processo de trabalho não é suportada.
+	The worker handshake did not match the registry descriptor.	A negociação do processo de trabalho não corresponde à descrição no registro.
+	Adapter health check was cancelled.	A verificação do adaptador foi cancelada.
+	Enable adapter	Ativar adaptador
+	Disable adapter	Desativar adaptador
+	Check adapter health	Verificar adaptador
+	Built-in adapters keep working without the database.	Os adaptadores integrados continuam funcionando sem o banco de dados.

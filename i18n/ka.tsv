@@ -7787,3 +7787,31 @@ skills.install	Removed the skill {name} from {target}.	სქილი {name} �
 	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	CFA4-ის მონაცემთა ბაზა მიუწვდომელია, ამიტომ ვერაფერი დაიშვება და არაფერი იგზავნება.
 	The server asks for a key. Store it in the secret store.	სერვერი გასაღებს ითხოვს. შეინახეთ ის საიდუმლოებების საცავში.
 	Use http:// for a server on this computer, or https:// for a provider on the internet.	ამ კომპიუტერის სერვერისთვის გამოიყენეთ http://, ინტერნეტის მომწოდებლისთვის კი https://.
+	Adapters	ადაპტერები
+	Adapter	ადაპტერი
+	Identifier	იდენტიფიკატორი
+	Adapter state	ადაპტერის მდგომარეობა
+	License status	ლიცენზიის სტატუსი
+	Adapter reason	ადაპტერის მიზეზი
+	Route backend	მარშრუტის ბექენდი
+	Declared	გამოცხადებული
+	License checked	ლიცენზია შემოწმებულია
+	Installed	დაყენებული
+	Health checked	გამართულობა შემოწმებულია
+	Deprecated	მოძველებული
+	Blocked by license	დაბლოკილია ლიცენზიის გამო
+	Blocked by platform	დაბლოკილია პლატფორმის გამო
+	Blocked by dependency	დაბლოკილია დამოკიდებულების გამო
+	Unhealthy	გაუმართავი
+	Awaiting approval	ელოდება დამტკიცებას
+	Pending review	ელოდება განხილვას
+	Incompatible	შეუთავსებელი
+	The adapter cannot be enabled because its license is not compatible.	ადაპტერის ჩართვა შეუძლებელია, რადგან მისი ლიცენზია შეუთავსებელია.
+	The adapter license is pending review and cannot be enabled.	ადაპტერის ლიცენზია განხილვის პროცესშია და მისი ჩართვა შეუძლებელია.
+	The worker protocol version is not supported.	სამუშაო პროცესის პროტოკოლის ვერსია არ არის მხარდაჭერილი.
+	The worker handshake did not match the registry descriptor.	სამუშაო პროცესის შეთანხმება არ ემთხვევა რეესტრის აღწერას.
+	Adapter health check was cancelled.	ადაპტერის შემოწმება გაუქმდა.
+	Enable adapter	ადაპტერის ჩართვა
+	Disable adapter	ადაპტერის გამორთვა
+	Check adapter health	ადაპტერის შემოწმება
+	Built-in adapters keep working without the database.	ჩაშენებული ადაპტერები მონაცემთა ბაზის გარეშეც მუშაობს.

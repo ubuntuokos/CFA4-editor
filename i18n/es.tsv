@@ -7821,3 +7821,31 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} eliminado de
 	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	La base de datos de CFA4 no está disponible, por lo que no se puede permitir nada y no se envía nada.
 	The server asks for a key. Store it in the secret store.	El servidor pide una clave. Guárdala en el almacén de secretos.
 	Use http:// for a server on this computer, or https:// for a provider on the internet.	Usa http:// para un servidor de este equipo o https:// para un proveedor de internet.
+	Adapters	Adaptadores
+	Adapter	Adaptador
+	Identifier	Identificador
+	Adapter state	Estado del adaptador
+	License status	Estado de la licencia
+	Adapter reason	Motivo del adaptador
+	Route backend	Backend de ruta
+	Declared	Declarado
+	License checked	Licencia comprobada
+	Installed	Instalado
+	Health checked	Funcionamiento comprobado
+	Deprecated	Obsoleto
+	Blocked by license	Bloqueado por la licencia
+	Blocked by platform	Bloqueado por la plataforma
+	Blocked by dependency	Bloqueado por una dependencia
+	Unhealthy	Con fallos
+	Awaiting approval	Esperando aprobación
+	Pending review	Pendiente de revisión
+	Incompatible	No compatible
+	The adapter cannot be enabled because its license is not compatible.	El adaptador no se puede activar porque su licencia no es compatible.
+	The adapter license is pending review and cannot be enabled.	La licencia del adaptador está pendiente de revisión y no se puede activar.
+	The worker protocol version is not supported.	La versión del protocolo del proceso de trabajo no es compatible.
+	The worker handshake did not match the registry descriptor.	La negociación del proceso de trabajo no coincide con la descripción del registro.
+	Adapter health check was cancelled.	Se canceló la comprobación del adaptador.
+	Enable adapter	Activar adaptador
+	Disable adapter	Desactivar adaptador
+	Check adapter health	Comprobar el adaptador
+	Built-in adapters keep working without the database.	Los adaptadores integrados siguen funcionando sin la base de datos.

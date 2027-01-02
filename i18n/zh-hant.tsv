@@ -7783,3 +7783,31 @@ skills.install	Removed the skill {name} from {target}.	已從 {target} 移除技
 	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	CFA4 資料庫無法使用，因此無法授權，也不會傳送任何內容。
 	The server asks for a key. Store it in the secret store.	伺服器要求金鑰。請將它儲存到密鑰庫。
 	Use http:// for a server on this computer, or https:// for a provider on the internet.	本機上的伺服器請使用 http://，網際網路上的供應商請使用 https://。
+	Adapters	配接器
+	Adapter	配接器
+	Identifier	識別碼
+	Adapter state	配接器狀態
+	License status	授權狀態
+	Adapter reason	配接器原因
+	Route backend	路由後端
+	Declared	已宣告
+	License checked	已檢查授權
+	Installed	已安裝
+	Health checked	已檢查運作狀況
+	Deprecated	已淘汰
+	Blocked by license	因授權遭封鎖
+	Blocked by platform	因平台遭封鎖
+	Blocked by dependency	因相依項目遭封鎖
+	Unhealthy	運作異常
+	Awaiting approval	等待核准
+	Pending review	等待審查
+	Incompatible	不相容
+	The adapter cannot be enabled because its license is not compatible.	由於授權不相容，無法啟用此配接器。
+	The adapter license is pending review and cannot be enabled.	配接器的授權正在等待審查，無法啟用。
+	The worker protocol version is not supported.	不支援該工作行程的通訊協定版本。
+	The worker handshake did not match the registry descriptor.	工作行程的交握與登錄描述不符。
+	Adapter health check was cancelled.	已取消配接器檢查。
+	Enable adapter	啟用配接器
+	Disable adapter	停用配接器
+	Check adapter health	檢查配接器
+	Built-in adapters keep working without the database.	沒有資料庫時，內建配接器仍可正常運作。

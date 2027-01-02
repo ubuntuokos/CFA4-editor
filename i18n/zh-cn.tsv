@@ -7783,3 +7783,31 @@ skills.install	Removed the skill {name} from {target}.	已从 {target} 删除技
 	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	CFA4 数据库不可用，因此无法授权，也不会发送任何内容。
 	The server asks for a key. Store it in the secret store.	服务器要求密钥。请将其保存到密钥库。
 	Use http:// for a server on this computer, or https:// for a provider on the internet.	本机上的服务器请使用 http://，互联网上的提供商请使用 https://。
+	Adapters	适配器
+	Adapter	适配器
+	Identifier	标识符
+	Adapter state	适配器状态
+	License status	许可证状态
+	Adapter reason	适配器原因
+	Route backend	路由后端
+	Declared	已声明
+	License checked	已检查许可证
+	Installed	已安装
+	Health checked	已检查运行状况
+	Deprecated	已弃用
+	Blocked by license	因许可证被阻止
+	Blocked by platform	因平台被阻止
+	Blocked by dependency	因依赖项被阻止
+	Unhealthy	运行异常
+	Awaiting approval	等待批准
+	Pending review	等待审查
+	Incompatible	不兼容
+	The adapter cannot be enabled because its license is not compatible.	由于许可证不兼容，无法启用该适配器。
+	The adapter license is pending review and cannot be enabled.	适配器的许可证正在等待审查，无法启用。
+	The worker protocol version is not supported.	不支持该工作进程的协议版本。
+	The worker handshake did not match the registry descriptor.	工作进程的握手与注册表描述不符。
+	Adapter health check was cancelled.	适配器检查已取消。
+	Enable adapter	启用适配器
+	Disable adapter	停用适配器
+	Check adapter health	检查适配器
+	Built-in adapters keep working without the database.	没有数据库时，内置适配器仍可正常工作。

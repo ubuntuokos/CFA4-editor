@@ -25,10 +25,59 @@ pub fn components() -> &'static [(&'static str, &'static [Step])] {
         ("plan", PLAN),
         ("story", STORY),
         ("pmem", PMEM),
+        ("adapters", ADAPTERS),
         #[cfg(feature = "assurance")]
         ("cfa4_assurance", ASSURANCE),
     ]
 }
+
+/// The Adapter Registry's rows and append-only state events (CFA4-ADAPTER-REGISTRY-001 §5.4).
+const ADAPTERS: &[Step] = &[Step {
+    version: 1,
+    up: r#"
+CREATE SCHEMA adapters;
+CREATE TABLE adapters.registry (
+    adapter_id text PRIMARY KEY CHECK (length(adapter_id) BETWEEN 1 AND 64),
+    state text NOT NULL CHECK (state IN (
+        'Declared','Validated','LicenseChecked','Installed','HealthChecked',
+        'Enabled','Disabled','Deprecated','Removed',
+        'BlockedByLicense','BlockedByPlatform','BlockedByDependency',
+        'Unhealthy','AwaitingApproval'
+    )),
+    gpl3_compat text NOT NULL CHECK (gpl3_compat IN ('compatible','pending_review','incompatible')),
+    descriptor jsonb NOT NULL,
+    reason_code text,
+    reason_detail text NOT NULL DEFAULT '',
+    updated_at timestamptz NOT NULL DEFAULT now(),
+    CONSTRAINT adapters_enabled_requires_compatible
+        CHECK (state <> 'Enabled' OR gpl3_compat = 'compatible')
+);
+CREATE INDEX adapters_registry_state ON adapters.registry (state);
+CREATE INDEX adapters_registry_compat ON adapters.registry (gpl3_compat);
+CREATE TABLE adapters.event (
+    seq bigserial PRIMARY KEY,
+    adapter_id text NOT NULL REFERENCES adapters.registry (adapter_id),
+    from_state text NOT NULL,
+    to_state text NOT NULL,
+    reason_code text NOT NULL,
+    event jsonb NOT NULL,
+    prev_hash text NOT NULL CHECK (prev_hash ~ '^[0-9a-f]{64}$'),
+    hash text NOT NULL CHECK (hash ~ '^[0-9a-f]{64}$'),
+    at timestamptz NOT NULL DEFAULT now()
+);
+CREATE INDEX adapters_event_adapter ON adapters.event (adapter_id, seq);
+CREATE FUNCTION adapters.forbid_change() RETURNS trigger LANGUAGE plpgsql AS $f$
+BEGIN
+    RAISE EXCEPTION 'adapters.event is append-only';
+END
+$f$;
+CREATE TRIGGER adapters_event_append_only BEFORE UPDATE OR DELETE ON adapters.event
+    FOR EACH ROW EXECUTE FUNCTION adapters.forbid_change();
+CREATE TRIGGER adapters_event_no_truncate BEFORE TRUNCATE ON adapters.event
+    FOR EACH STATEMENT EXECUTE FUNCTION adapters.forbid_change();
+"#,
+    down: "DROP SCHEMA adapters CASCADE;",
+}];
 
 const TASKS: &[Step] = &[
     Step {
@@ -855,6 +904,10 @@ pub(crate) async fn up(store: &Store) -> Result<Vec<(String, u32)>, StoreError> 
         if *component == "pmem" && !pmem_roles_ready(&client).await? {
             continue;
         }
+        // likewise `adapters`: without its roles the login has no right to create the schema
+        if *component == "adapters" && !adapters_roles_ready(&client).await? {
+            continue;
+        }
         for step in *steps {
             let tx = client.transaction().await.map_err(StoreError::postgres)?;
             role::assume(&tx, LEDGER_OWNER).await?;
@@ -1173,6 +1226,18 @@ async fn pmem_roles_ready(client: &Object) -> Result<bool, StoreError> {
     row.try_get(0).map_err(StoreError::postgres)
 }
 
+async fn adapters_roles_ready(client: &Object) -> Result<bool, StoreError> {
+    let row = client
+        .query_one(
+            "SELECT NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'cfa4_owner_cfa4_store') \
+                OR (SELECT count(*) FROM pg_roles WHERE rolname IN ('cfa4_owner_adapters', 'cfa4_app_adapters')) = 2",
+            &[],
+        )
+        .await
+        .map_err(StoreError::postgres)?;
+    row.try_get(0).map_err(StoreError::postgres)
+}
+
 /// `pmem.fold` and its trigram index, once `pg_trgm` and `unaccent` exist. Idempotent and not a
 /// migration version: a cluster without them searches with `lower` only.
 async fn ensure_pmem_search(client: &mut Object) -> Result<(), StoreError> {
@@ -1243,6 +1308,9 @@ async fn ensure_app_privileges(client: &mut Object, component: &str) -> Result<(
         )
         .await
         .map_err(StoreError::postgres)?;
+    }
+    if component == "adapters" {
+        tx.batch_execute("REVOKE UPDATE, DELETE ON adapters.event FROM cfa4_app_adapters;").await.map_err(StoreError::postgres)?;
     }
     if component == "cfa4_assurance" {
         tx.batch_execute("REVOKE UPDATE, DELETE ON ALL TABLES IN SCHEMA cfa4_assurance FROM cfa4_app_cfa4_assurance;").await.map_err(StoreError::postgres)?;

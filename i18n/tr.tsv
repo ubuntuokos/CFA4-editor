@@ -7785,3 +7785,31 @@ skills.install	Removed the skill {name} from {target}.	{name} skill {target} kon
 	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	CFA4 veritabanı kullanılamıyor, bu yüzden hiçbir şeye izin verilemez ve hiçbir şey gönderilmez.
 	The server asks for a key. Store it in the secret store.	Sunucu anahtar istiyor. Onu gizli bilgi deposunda saklayın.
 	Use http:// for a server on this computer, or https:// for a provider on the internet.	Bu bilgisayardaki sunucu için http://, internetteki sağlayıcı için https:// kullanın.
+	Adapters	Bağdaştırıcılar
+	Adapter	Bağdaştırıcı
+	Identifier	Tanımlayıcı
+	Adapter state	Bağdaştırıcı durumu
+	License status	Lisans durumu
+	Adapter reason	Bağdaştırıcı nedeni
+	Route backend	Rota arka ucu
+	Declared	Bildirildi
+	License checked	Lisans denetlendi
+	Installed	Kurulu
+	Health checked	Sağlık denetlendi
+	Deprecated	Kullanımdan kaldırılacak
+	Blocked by license	Lisans nedeniyle engellendi
+	Blocked by platform	Platform nedeniyle engellendi
+	Blocked by dependency	Bağımlılık nedeniyle engellendi
+	Unhealthy	Sağlıksız
+	Awaiting approval	Onay bekliyor
+	Pending review	İnceleme bekliyor
+	Incompatible	Uyumsuz
+	The adapter cannot be enabled because its license is not compatible.	Lisansı uyumlu olmadığı için bağdaştırıcı etkinleştirilemez.
+	The adapter license is pending review and cannot be enabled.	Bağdaştırıcının lisansı inceleme bekliyor, etkinleştirilemez.
+	The worker protocol version is not supported.	Çalışan sürecin protokol sürümü desteklenmiyor.
+	The worker handshake did not match the registry descriptor.	Çalışan sürecin el sıkışması kayıt defterindeki tanımla eşleşmiyor.
+	Adapter health check was cancelled.	Bağdaştırıcı denetimi iptal edildi.
+	Enable adapter	Bağdaştırıcıyı etkinleştir
+	Disable adapter	Bağdaştırıcıyı devre dışı bırak
+	Check adapter health	Bağdaştırıcıyı denetle
+	Built-in adapters keep working without the database.	Yerleşik bağdaştırıcılar veritabanı olmadan da çalışır.

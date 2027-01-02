@@ -7787,3 +7787,31 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} odstranjen i
 	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	Podatkovna zbirka CFA4 ni na voljo, zato ni mogoče ničesar dovoliti in nič se ne pošlje.
 	The server asks for a key. Store it in the secret store.	Strežnik zahteva ključ. Shranite ga v hrambo skrivnosti.
 	Use http:// for a server on this computer, or https:// for a provider on the internet.	Za strežnik na tem računalniku uporabite http://, za ponudnika na internetu pa https://.
+	Adapters	Vmesniki
+	Adapter	Vmesnik
+	Identifier	Identifikator
+	Adapter state	Stanje vmesnika
+	License status	Stanje licence
+	Adapter reason	Razlog vmesnika
+	Route backend	Zaledje poti
+	Declared	Prijavljen
+	License checked	Licenca preverjena
+	Installed	Nameščen
+	Health checked	Delovanje preverjeno
+	Deprecated	Zastarel
+	Blocked by license	Blokiran zaradi licence
+	Blocked by platform	Blokiran zaradi platforme
+	Blocked by dependency	Blokiran zaradi odvisnosti
+	Unhealthy	Okvarjen
+	Awaiting approval	Čaka na odobritev
+	Pending review	Čaka na pregled
+	Incompatible	Nezdružljiv
+	The adapter cannot be enabled because its license is not compatible.	Vmesnika ni mogoče omogočiti, ker njegova licenca ni združljiva.
+	The adapter license is pending review and cannot be enabled.	Licenca vmesnika čaka na pregled, zato ga ni mogoče omogočiti.
+	The worker protocol version is not supported.	Različica protokola delovnega procesa ni podprta.
+	The worker handshake did not match the registry descriptor.	Rokovanje delovnega procesa se ne ujema z opisom v registru.
+	Adapter health check was cancelled.	Preverjanje vmesnika je bilo preklicano.
+	Enable adapter	Omogoči vmesnik
+	Disable adapter	Onemogoči vmesnik
+	Check adapter health	Preveri vmesnik
+	Built-in adapters keep working without the database.	Vgrajeni vmesniki delujejo tudi brez zbirke podatkov.

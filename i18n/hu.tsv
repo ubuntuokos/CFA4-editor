@@ -8173,3 +8173,31 @@ skills.install	Removed the skill {name} from {target}.	A(z) {name} skill eltávo
 	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	A CFA4 adatbázisa nem érhető el, ezért semmit nem lehet engedélyezni, és semmi nem küldődik el.
 	The server asks for a key. Store it in the secret store.	A szerver kulcsot kér. Tárold a titoktárban.
 	Use http:// for a server on this computer, or https:// for a provider on the internet.	Ezen a gépen futó szerverhez http://, internetes szolgáltatóhoz https:// címet adj meg.
+	Adapters	Adapterek
+	Adapter	Adaptermodul
+	Identifier	Azonosító
+	Adapter state	Adapter állapota
+	License status	Licenc állapota
+	Adapter reason	Adapter oka
+	Route backend	Útvonal-háttérmotor
+	Declared	Bejelentve
+	License checked	Licenc ellenőrizve
+	Installed	Telepítve
+	Health checked	Működés ellenőrizve
+	Deprecated	Elavult
+	Blocked by license	Licenc miatt tiltva
+	Blocked by platform	Platform miatt tiltva
+	Blocked by dependency	Függőség miatt tiltva
+	Unhealthy	Hibás
+	Awaiting approval	Jóváhagyásra vár
+	Pending review	Felülvizsgálatra vár
+	Incompatible	Nem kompatibilis
+	The adapter cannot be enabled because its license is not compatible.	Az adapter nem engedélyezhető, mert a licence nem kompatibilis.
+	The adapter license is pending review and cannot be enabled.	Az adapter licence felülvizsgálatra vár, ezért nem engedélyezhető.
+	The worker protocol version is not supported.	A munkafolyamat protokollverziója nem támogatott.
+	The worker handshake did not match the registry descriptor.	A munkafolyamat kézfogása nem egyezik a nyilvántartás leírásával.
+	Adapter health check was cancelled.	Az adapter működés-ellenőrzése megszakítva.
+	Enable adapter	Adapter engedélyezése
+	Disable adapter	Adapter letiltása
+	Check adapter health	Adapter ellenőrzése
+	Built-in adapters keep working without the database.	A beépített adapterek adatbázis nélkül is működnek.
