@@ -918,8 +918,10 @@ fn import_source(
     }
     let path_s = path.to_string();
     s.media.allow(path);
+    // DeckLink recordings: the AFD of the side file becomes read-only clip metadata (F3.4.4)
+    let afd = if info.has_video() { crate::afd_clip::summary_for(s, path) } else { None };
     let id = s.edit(&format!("Import {name}"), |p, _| {
-        Ok(p.add_item(
+        let id = p.add_item(
             &name,
             label,
             ItemKind::Media(MediaClip {
@@ -935,7 +937,11 @@ fn import_source(
                 identity: Some(identity),
             }),
             bin,
-        ))
+        );
+        if let (Some(afd), Some(it)) = (afd, p.item_mut(id)) {
+            it.metadata.insert(crate::afd_clip::AFD_KEY.into(), afd);
+        }
+        Ok(id)
     })?;
     s.media.insert_file(id, path, src);
     Ok(id)
