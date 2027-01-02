@@ -16,6 +16,7 @@ pub mod hash;
 pub mod index;
 pub mod provenance;
 pub mod shots;
+pub mod speech;
 pub mod stages;
 pub mod state;
 
@@ -25,5 +26,6 @@ pub use hash::{ContentHash, HashAlg};
 pub use index::{AssetStatus, IndexPriority, MediaIndex, MemoryIndex, SearchHit, TextQuery};
 pub use provenance::Provenance;
 pub use shots::{ShotDetector, shots_stage};
+pub use speech::{Recognised, SpeechRecognizer, transcript_stage};
 pub use stages::{FsSource, MediaFacts, MediaSource, MetadataProbe, ReadSeek};
 pub use state::IndexState;
