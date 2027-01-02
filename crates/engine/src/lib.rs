@@ -120,6 +120,7 @@ pub mod masks;
 pub mod media_browser;
 pub mod media_index;
 pub mod media_pool;
+mod media_representations;
 pub mod media_route;
 pub mod media_watch;
 pub mod mixer;
