@@ -5907,7 +5907,6 @@
 	Calibration: press the left button, then the right button, on the selected mouse, then Stop.	Calibrazione: premi il tasto sinistro, poi quello destro sul mouse selezionato, quindi Ferma.
 	Evdev devices	Dispositivi evdev
 	Evdev reads only the devices switched on here, and only while a CFA4 window is active.	Evdev legge solo i dispositivi attivati qui, e solo mentre una finestra di CFA4 è attiva.
-	Flatpak has no access to input devices: flatpak override --user --device=input io.github.ubuntuokos.cfa4 (Flatpak 1.15.6 or newer).	Flatpak non ha accesso ai dispositivi di input: flatpak override --user --device=input io.github.ubuntuokos.cfa4 (Flatpak 1.15.6 o successivo).
 	Left/right swap	Scambio sinistra/destra
 	Middle-button emulation is on for this mouse.	L'emulazione del tasto centrale è attiva per questo mouse.
 	No permission to read this device: install CFA4's udev rule (uaccess) and plug it in again.	Nessun permesso per leggere questo dispositivo: installa la regola udev di CFA4 (uaccess) e ricollegalo.
@@ -7159,7 +7158,6 @@
 	These commands run as administrator, only after you approve this plan and enter your password:	Questi comandi vengono eseguiti come amministratore, solo dopo che hai approvato questo piano e inserito la password:
 	PostgreSQL older than 18 is installed. CFA4 does not change or upgrade it, so the task queue and the AI features stay off. Editing is not affected.	È installato un PostgreSQL precedente alla versione 18. CFA4 non lo modifica né lo aggiorna, quindi la coda delle attività e le funzioni IA restano disattivate. Il montaggio non è interessato.
 	This caption track was changed by someone else after you loaded it. Your change was not applied.	Questa traccia di sottotitoli è stata modificata da qualcun altro dopo che l'hai caricata. La tua modifica non è stata applicata.
-	Camera control is not available in this package.	Il controllo della videocamera non è disponibile in questo pacchetto.
 # CFA4-CREATIVE-AI-WORKFLOW-001: studios
 	The studio {name} could not be loaded: {error}	Impossibile caricare lo studio {name}: {error}
 	Audio Input	Ingresso audio

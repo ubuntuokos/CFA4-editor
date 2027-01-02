@@ -14,7 +14,6 @@ editor starts and when the system's camera list changes.
 
 from __future__ import annotations
 
-from pathlib import Path
 from collections.abc import Callable
 from typing import Any
 
@@ -61,12 +60,6 @@ def snap(value: int, low: int, high: int, step: int) -> int:
     step = max(1, step)
     steps = (min(max(value, low), high) - low + step // 2) // step
     return low + min(steps, (high - low) // step) * step
-
-
-def sandbox_without_cameras(root: str = "/") -> bool:
-    """A Flatpak with no video device node: the package grants no camera access."""
-    base = Path(root)
-    return (base / ".flatpak-info").exists() and not any((base / "dev").glob("video*"))
 
 
 def failures(reply: Any) -> list[str]:
@@ -176,9 +169,7 @@ class CameraControlsPanel(QWidget):
                 self.device.setCurrentIndex(at)
                 break
         self.device.blockSignals(False)
-        if sandbox_without_cameras():
-            self.message.setText(tr("Camera control is not available in this package."))
-        elif not cameras:
+        if not cameras:
             self.message.setText(tr("No camera found."))
         self.load_controls()
 

@@ -5909,7 +5909,6 @@ export.summary	Low	matala
 	Calibration: press the left button, then the right button, on the selected mouse, then Stop.	Kalibrointi: paina valitun hiiren vasenta ja sitten oikeaa painiketta, ja sitten Pysäytä.
 	Evdev devices	Evdev-laitteet
 	Evdev reads only the devices switched on here, and only while a CFA4 window is active.	Evdev lukee vain tässä päälle kytketyt laitteet ja vain, kun jokin CFA4-ikkuna on aktiivinen.
-	Flatpak has no access to input devices: flatpak override --user --device=input io.github.ubuntuokos.cfa4 (Flatpak 1.15.6 or newer).	Flatpakilla ei ole pääsyä syöttölaitteisiin: flatpak override --user --device=input io.github.ubuntuokos.cfa4 (Flatpak 1.15.6 tai uudempi).
 	Left/right swap	Vasemman/oikean vaihto
 	Middle-button emulation is on for this mouse.	Keskipainikkeen emulointi on päällä tässä hiiressä.
 	No permission to read this device: install CFA4's udev rule (uaccess) and plug it in again.	Ei oikeutta lukea laitetta: asenna CFA4:n udev-sääntö (uaccess) ja kytke laite uudelleen.
@@ -7161,7 +7160,6 @@ export.summary	Low	matala
 	These commands run as administrator, only after you approve this plan and enter your password:	Nämä komennot suoritetaan järjestelmänvalvojana vasta, kun hyväksyt tämän suunnitelman ja annat salasanasi:
 	PostgreSQL older than 18 is installed. CFA4 does not change or upgrade it, so the task queue and the AI features stay off. Editing is not affected.	Asennettuna on version 18 vanhempi PostgreSQL. CFA4 ei muuta eikä päivitä sitä, joten tehtäväjono ja tekoälyominaisuudet pysyvät pois päältä. Leikkaus ei häiriinny.
 	This caption track was changed by someone else after you loaded it. Your change was not applied.	Joku toinen muutti tätä tekstitysraitaa sen jälkeen, kun latasit sen. Muutostasi ei otettu käyttöön.
-	Camera control is not available in this package.	Kameran ohjaus ei ole käytettävissä tässä paketissa.
 # CFA4-CREATIVE-AI-WORKFLOW-001: studios
 	The studio {name} could not be loaded: {error}	Studiota {name} ei voitu ladata: {error}
 	Audio Input	Äänitulo

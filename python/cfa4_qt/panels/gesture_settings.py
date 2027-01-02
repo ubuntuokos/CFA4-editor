@@ -965,8 +965,6 @@ def _combo_suffix(combo: dict[str, Any]) -> str:
 
 def _access_text(state: str) -> str:
     """MG7 E7 (plan 9.1, decision 6/17): the guidance for an access state."""
-    if state == "flatpakNoInput":
-        return tr("Flatpak has no access to input devices: flatpak override --user --device=input io.github.ubuntuokos.cfa4 (Flatpak 1.15.6 or newer).")
     if state == "noSysfs":
         return tr("The device list is not available.")
     if state == "noPermission":

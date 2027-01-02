@@ -8,8 +8,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 PREFLIGHT = ROOT / "scripts/release/check-cfa4-package-prereqs.sh"
-BUILDER = ROOT / "scripts/release/build-cfa4-four-formats.sh"
-HOSTED = ROOT / ".github/workflows/cfa4-four-formats-hosted.yml"
+BUILDER = ROOT / "scripts/release/build-cfa4-packages.sh"
+HOSTED = ROOT / ".github/workflows/cfa4-packages-hosted.yml"
 CANDIDATE = ROOT / ".github/workflows/cfa4-release-candidate.yml"
 DCPOMATIC = ROOT / ".github/workflows/dcpomatic.yml"
 DCPOMATIC_BUILD = ROOT / "scripts/dev/build-dcpomatic.sh"

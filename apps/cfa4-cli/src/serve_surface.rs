@@ -550,7 +550,7 @@ impl State {
         gesture_ui::evdev_present(&present);
         gesture_ui::evdev_set_wayland(wayland_session());
         // E5: the desktop's values; the swap applies in the engine once nothing is held (V-34)
-        let desktop = self.pointer_desktop.get_or_insert_with(|| DesktopReader::from_env(Path::new("/"))).read_all(&found.nodes, Instant::now());
+        let desktop = self.pointer_desktop.get_or_insert_with(|| DesktopReader::from_env()).read_all(&found.nodes, Instant::now());
         gesture_ui::evdev_desktop(&desktop_infos(&desktop));
         for node in found.nodes {
             let id = node.device.0.clone();
@@ -1904,8 +1904,8 @@ mod tests {
         assert_eq!(rows[1]["access"], "noPermission");
         assert_eq!(rows[1]["enabled"], true);
         assert_eq!(rows[1]["offer"], Value::Null, "a serial number never gets an offer");
-        let flat = pointer_rows(&found, AccessState::FlatpakNoInput, &HashMap::new(), &[]);
-        assert_eq!(flat[0]["access"], "flatpakNoInput");
+        let nosys = pointer_rows(&found, AccessState::NoSysfs, &HashMap::new(), &[]);
+        assert_eq!(nosys[0]["access"], "noSysfs");
         let plugged = vec![(old_id, true, true)];
         assert_eq!(pointer_rows(&found, AccessState::Ok, &errors, &plugged)[0]["offer"], Value::Null, "the old one is plugged in");
     }

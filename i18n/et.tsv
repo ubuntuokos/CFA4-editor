@@ -5909,7 +5909,6 @@ export.summary	Low	madal
 	Calibration: press the left button, then the right button, on the selected mouse, then Stop.	Kalibreerimine: vajuta valitud hiirel vasakut, siis paremat nuppu ja seejärel Peata.
 	Evdev devices	Evdev-seadmed
 	Evdev reads only the devices switched on here, and only while a CFA4 window is active.	Evdev loeb ainult siin sisse lülitatud seadmeid ja ainult siis, kui CFA4 aken on aktiivne.
-	Flatpak has no access to input devices: flatpak override --user --device=input io.github.ubuntuokos.cfa4 (Flatpak 1.15.6 or newer).	Flatpakil pole ligipääsu sisendseadmetele: flatpak override --user --device=input io.github.ubuntuokos.cfa4 (Flatpak 1.15.6 või uuem).
 	Left/right swap	Vasaku/parema vahetus
 	Middle-button emulation is on for this mouse.	Selle hiire keskmise nupu emuleerimine on sees.
 	No permission to read this device: install CFA4's udev rule (uaccess) and plug it in again.	Pole õigust seadet lugeda: paigalda CFA4 udev-reegel (uaccess) ja ühenda seade uuesti.
@@ -7161,7 +7160,6 @@ export.summary	Low	madal
 	These commands run as administrator, only after you approve this plan and enter your password:	Need käsud käivitatakse administraatorina, alles pärast seda, kui oled selle plaani heaks kiitnud ja sisestanud parooli:
 	PostgreSQL older than 18 is installed. CFA4 does not change or upgrade it, so the task queue and the AI features stay off. Editing is not affected.	Paigaldatud on versioonist 18 vanem PostgreSQL. CFA4 ei muuda ega uuenda seda, mistõttu ülesannete järjekord ja tehisintellekti funktsioonid jäävad välja lülitatuks. Monteerimist see ei mõjuta.
 	This caption track was changed by someone else after you loaded it. Your change was not applied.	Seda subtiitrite rada muutis keegi teine pärast selle laadimist. Teie muudatust ei rakendatud.
-	Camera control is not available in this package.	Kaamera juhtimine pole selles paketis saadaval.
 # CFA4-CREATIVE-AI-WORKFLOW-001: studios
 	The studio {name} could not be loaded: {error}	Stuudiot {name} ei õnnestunud laadida: {error}
 	Audio Input	Heli sisend

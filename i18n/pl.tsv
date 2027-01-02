@@ -5907,7 +5907,6 @@ export.summary	Low	niska
 	Calibration: press the left button, then the right button, on the selected mouse, then Stop.	Kalibracja: naciśnij lewy, a potem prawy przycisk wybranej myszy, a następnie Zatrzymaj.
 	Evdev devices	Urządzenia evdev
 	Evdev reads only the devices switched on here, and only while a CFA4 window is active.	Evdev czyta tylko urządzenia włączone tutaj i tylko wtedy, gdy okno CFA4 jest aktywne.
-	Flatpak has no access to input devices: flatpak override --user --device=input io.github.ubuntuokos.cfa4 (Flatpak 1.15.6 or newer).	Flatpak nie ma dostępu do urządzeń wejściowych: flatpak override --user --device=input io.github.ubuntuokos.cfa4 (Flatpak 1.15.6 lub nowszy).
 	Left/right swap	Zamiana lewy/prawy
 	Middle-button emulation is on for this mouse.	Emulacja środkowego przycisku jest włączona dla tej myszy.
 	No permission to read this device: install CFA4's udev rule (uaccess) and plug it in again.	Brak uprawnień do odczytu urządzenia: zainstaluj regułę udev CFA4 (uaccess) i podłącz je ponownie.
@@ -7159,7 +7158,6 @@ export.summary	Low	niska
 	These commands run as administrator, only after you approve this plan and enter your password:	Te polecenia są uruchamiane jako administrator, dopiero po zatwierdzeniu tego planu i podaniu hasła:
 	PostgreSQL older than 18 is installed. CFA4 does not change or upgrade it, so the task queue and the AI features stay off. Editing is not affected.	Zainstalowano PostgreSQL w wersji starszej niż 18. CFA4 nie zmienia go ani nie aktualizuje, więc kolejka zadań i funkcje AI pozostają wyłączone. Montaż nie jest dotknięty.
 	This caption track was changed by someone else after you loaded it. Your change was not applied.	Ta ścieżka napisów została zmieniona przez kogoś innego po jej wczytaniu. Twoja zmiana nie została zastosowana.
-	Camera control is not available in this package.	Sterowanie kamerą nie jest dostępne w tym pakiecie.
 # CFA4-CREATIVE-AI-WORKFLOW-001: studios
 	The studio {name} could not be loaded: {error}	Nie można wczytać studia {name}: {error}
 	Audio Input	Wejście audio

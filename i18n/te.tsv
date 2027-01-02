@@ -5894,7 +5894,6 @@ export.summary	Low	తక్కువ
 	Calibration: press the left button, then the right button, on the selected mouse, then Stop.	క్యాలిబ్రేషన్: ఎంచుకున్న మౌస్‌పై ఎడమ బటన్, ఆపై కుడి బటన్ నొక్కి, తర్వాత ఆపు నొక్కండి.
 	Evdev devices	Evdev పరికరాలు
 	Evdev reads only the devices switched on here, and only while a CFA4 window is active.	Evdev ఇక్కడ ఆన్ చేసిన పరికరాలను మాత్రమే, ఒక CFA4 విండో యాక్టివ్‌గా ఉన్నప్పుడు మాత్రమే చదువుతుంది.
-	Flatpak has no access to input devices: flatpak override --user --device=input io.github.ubuntuokos.cfa4 (Flatpak 1.15.6 or newer).	Flatpakకు ఇన్‌పుట్ పరికరాల యాక్సెస్ లేదు: flatpak override --user --device=input io.github.ubuntuokos.cfa4 (Flatpak 1.15.6 లేదా కొత్తది).
 	Left/right swap	ఎడమ/కుడి మార్పిడి
 	Middle-button emulation is on for this mouse.	ఈ మౌస్‌కు మధ్య బటన్ ఎమ్యులేషన్ ఆన్‌లో ఉంది.
 	No permission to read this device: install CFA4's udev rule (uaccess) and plug it in again.	ఈ పరికరాన్ని చదవడానికి అనుమతి లేదు: CFA4 udev నియమాన్ని (uaccess) ఇన్‌స్టాల్ చేసి, పరికరాన్ని మళ్లీ ప్లగ్ చేయండి.
@@ -7105,7 +7104,6 @@ export.summary	Low	తక్కువ
 	These commands run as administrator, only after you approve this plan and enter your password:	ఈ ఆదేశాలు అడ్మినిస్ట్రేటర్‌గా నడుస్తాయి, మీరు ఈ ప్లాన్‌ను ఆమోదించి పాస్‌వర్డ్ ఇచ్చిన తర్వాత మాత్రమే:
 	PostgreSQL older than 18 is installed. CFA4 does not change or upgrade it, so the task queue and the AI features stay off. Editing is not affected.	18 కంటే పాత PostgreSQL ఇన్‌స్టాల్ చేయబడింది. CFA4 దానిని మార్చదు లేదా అప్‌గ్రేడ్ చేయదు, కాబట్టి టాస్క్ క్యూ మరియు AI ఫీచర్లు ఆఫ్‌లోనే ఉంటాయి. ఎడిటింగ్‌పై ప్రభావం ఉండదు.
 	This caption track was changed by someone else after you loaded it. Your change was not applied.	మీరు లోడ్ చేసిన తర్వాత ఈ క్యాప్షన్ ట్రాక్‌ను మరొకరు మార్చారు. మీ మార్పు వర్తించలేదు.
-	Camera control is not available in this package.	ఈ ప్యాకేజీలో కెమెరా నియంత్రణ అందుబాటులో లేదు.
 # CFA4-CREATIVE-AI-WORKFLOW-001: studios
 	The studio {name} could not be loaded: {error}	{name} స్టూడియోను లోడ్ చేయడం సాధ్యం కాలేదు: {error}
 	Audio Input	ఆడియో ఇన్పుట్

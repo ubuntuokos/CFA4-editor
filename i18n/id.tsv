@@ -5915,7 +5915,6 @@
 	Calibration: press the left button, then the right button, on the selected mouse, then Stop.	Kalibrasi: tekan tombol kiri, lalu tombol kanan pada mouse yang dipilih, lalu Berhenti.
 	Evdev devices	Perangkat evdev
 	Evdev reads only the devices switched on here, and only while a CFA4 window is active.	Evdev hanya membaca perangkat yang dinyalakan di sini, dan hanya selama jendela CFA4 aktif.
-	Flatpak has no access to input devices: flatpak override --user --device=input io.github.ubuntuokos.cfa4 (Flatpak 1.15.6 or newer).	Flatpak tidak punya akses ke perangkat input: flatpak override --user --device=input io.github.ubuntuokos.cfa4 (Flatpak 1.15.6 atau lebih baru).
 	Left/right swap	Tukar kiri/kanan
 	Middle-button emulation is on for this mouse.	Emulasi tombol tengah aktif untuk mouse ini.
 	No permission to read this device: install CFA4's udev rule (uaccess) and plug it in again.	Tidak ada izin membaca perangkat ini: pasang aturan udev CFA4 (uaccess) lalu colokkan lagi.
@@ -7167,7 +7166,6 @@
 	These commands run as administrator, only after you approve this plan and enter your password:	Perintah ini dijalankan sebagai administrator, hanya setelah Anda menyetujui rencana ini dan memasukkan kata sandi:
 	PostgreSQL older than 18 is installed. CFA4 does not change or upgrade it, so the task queue and the AI features stay off. Editing is not affected.	PostgreSQL yang lebih lama dari versi 18 terpasang. CFA4 tidak mengubah atau meningkatkannya, sehingga antrean tugas dan fitur AI tetap nonaktif. Penyuntingan tidak terpengaruh.
 	This caption track was changed by someone else after you loaded it. Your change was not applied.	Trek subtitel ini diubah oleh orang lain setelah Anda memuatnya. Perubahan Anda tidak diterapkan.
-	Camera control is not available in this package.	Kontrol kamera tidak tersedia dalam paket ini.
 # CFA4-CREATIVE-AI-WORKFLOW-001: studios
 	The studio {name} could not be loaded: {error}	Studio {name} tidak dapat dimuat: {error}
 	Audio Input	Input Audio

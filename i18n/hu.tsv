@@ -6003,7 +6003,6 @@ export.summary	Low	alacsony
 	Calibration: press the left button, then the right button, on the selected mouse, then Stop.	Kalibrálás: nyomja meg a kiválasztott egéren a bal, majd a jobb gombot, aztán a Leállítást.
 	Evdev devices	Evdev-eszközök
 	Evdev reads only the devices switched on here, and only while a CFA4 window is active.	Az evdev csak az itt bekapcsolt eszközöket olvassa, és csak akkor, ha egy CFA4-ablak aktív.
-	Flatpak has no access to input devices: flatpak override --user --device=input io.github.ubuntuokos.cfa4 (Flatpak 1.15.6 or newer).	A Flatpak nem fér hozzá a beviteli eszközökhöz: flatpak override --user --device=input io.github.ubuntuokos.cfa4 (Flatpak 1.15.6 vagy újabb).
 	Left/right swap	Bal/jobb felcserélése
 	Middle-button emulation is on for this mouse.	Ezen az egéren be van kapcsolva a középsőgomb-emuláció.
 	No permission to read this device: install CFA4's udev rule (uaccess) and plug it in again.	Nincs jog az eszköz olvasásához: telepítse a CFA4 udev-szabályát (uaccess), és csatlakoztassa újra az eszközt.
@@ -7435,7 +7434,6 @@ gesture.error	{key} is required	{key} megadása kötelező
 	These commands run as administrator, only after you approve this plan and enter your password:	Ezek a parancsok rendszergazdaként futnak, csak miután jóváhagyja ezt a tervet és megadja a jelszavát:
 	PostgreSQL older than 18 is installed. CFA4 does not change or upgrade it, so the task queue and the AI features stay off. Editing is not affected.	18-nál régebbi PostgreSQL van telepítve. A CFA4 nem módosítja és nem frissíti, ezért a feladatsor és a MI-funkciók kikapcsolva maradnak. A vágást ez nem érinti.
 	This caption track was changed by someone else after you loaded it. Your change was not applied.	Ezt a feliratsávot valaki más módosította, miután betöltötte. A módosítása nem lett alkalmazva.
-	Camera control is not available in this package.	A kameravezérlés ebben a csomagban nem érhető el.
 # CFA4-CREATIVE-AI-WORKFLOW-001: studios
 	The studio {name} could not be loaded: {error}	A(z) {name} stúdió nem tölthető be: {error}
 	Audio Input	Hangbemenet
