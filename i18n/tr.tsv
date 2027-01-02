@@ -7750,3 +7750,17 @@ skills.install	Removed the skill {name} from {target}.	{name} skill {target} kon
 	Read only: running workflows cannot be changed from here yet.	Salt okunur: çalışan iş akışları henüz buradan değiştirilemez.
 	Blur Background…	Arka planı bulanıklaştır…
 	Replace Background…	Arka planı değiştir…
+	Peak video memory	En yüksek video belleği
+	Estimated video memory	Tahmini video belleği
+	Proposed by	Öneren
+	Proposed	Önerildi
+	Revoked	Geri alındı
+	Alternatives	Diğer seçenekler
+	Older decisions	Daha eski kararlar
+	Approve	Onayla
+	Revoke	Onayı geri al
+	Decisions	Kararlar
+	Experience	Deneyim
+	No GPU decisions yet.	Henüz GPU kararı yok.
+	GPU Decisions	GPU Kararları
+	The CFA4 database is not available, so the GPU decisions cannot be shown.	CFA4 veritabanı kullanılamadığından GPU kararları gösterilemiyor.

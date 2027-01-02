@@ -7749,3 +7749,17 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} verwijderd u
 	Read only: running workflows cannot be changed from here yet.	Alleen-lezen: lopende werkstromen kunnen hier nog niet worden gewijzigd.
 	Blur Background…	Achtergrond vervagen…
 	Replace Background…	Achtergrond vervangen…
+	Peak video memory	Piek videogeheugen
+	Estimated video memory	Geschat videogeheugen
+	Proposed by	Voorgesteld door
+	Proposed	Voorgesteld
+	Revoked	Ingetrokken
+	Alternatives	Alternatieven
+	Older decisions	Oudere beslissingen
+	Approve	Goedkeuren
+	Revoke	Intrekken
+	Decisions	Beslissingen
+	Experience	Ervaringen
+	No GPU decisions yet.	Nog geen GPU-beslissingen.
+	GPU Decisions	GPU-beslissingen
+	The CFA4 database is not available, so the GPU decisions cannot be shown.	De CFA4-database is niet beschikbaar, dus de GPU-beslissingen kunnen niet worden getoond.

@@ -8129,3 +8129,16 @@ skills.install	Removed the skill {name} from {target}.	A(z) {name} skill eltávo
 	Read only: running workflows cannot be changed from here yet.	Csak olvasható: a futó munkafolyamatok innen még nem módosíthatók.
 	Blur Background…	Háttér elmosása…
 	Replace Background…	Háttér cseréje…
+	Peak video memory	Videómemória-csúcs
+	Estimated video memory	Becsült videómemória
+	Proposed by	Javasolta
+	Proposed	Javasolt
+	Revoked	Visszavont
+	Alternatives	Más lehetőségek
+	Older decisions	Régebbi döntések
+	Revoke	Visszavonás
+	Decisions	Döntések
+	Experience	Tapasztalatok
+	No GPU decisions yet.	Még nincs GPU-döntés.
+	GPU Decisions	GPU-döntések
+	The CFA4 database is not available, so the GPU decisions cannot be shown.	A CFA4 adatbázis nem érhető el, ezért a GPU-döntések nem jeleníthetők meg.

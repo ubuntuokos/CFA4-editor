@@ -7732,3 +7732,17 @@ skills.install	Removed the skill {name} from {target}.	Скилл {name} уда�
 	Read only: running workflows cannot be changed from here yet.	Только чтение: выполняющиеся рабочие процессы пока нельзя изменять отсюда.
 	Blur Background…	Размыть фон…
 	Replace Background…	Заменить фон…
+	Peak video memory	Пик видеопамяти
+	Estimated video memory	Оценка видеопамяти
+	Proposed by	Предложил
+	Proposed	Предложено
+	Revoked	Отозвано
+	Alternatives	Другие варианты
+	Older decisions	Более ранние решения
+	Approve	Одобрить
+	Revoke	Отозвать
+	Decisions	Решения
+	Experience	Опыт
+	No GPU decisions yet.	Решений по GPU пока нет.
+	GPU Decisions	Решения по GPU
+	The CFA4 database is not available, so the GPU decisions cannot be shown.	База данных CFA4 недоступна, поэтому решения по GPU показать нельзя.

@@ -9,3 +9,18 @@ Resources
 Checkpoint
 No workflows in this project.
 Read only: running workflows cannot be changed from here yet.
+# the GPU Decisions view (UI-3)
+Peak video memory
+Estimated video memory
+Proposed by
+Proposed
+Revoked
+Alternatives
+Older decisions
+Approve
+Revoke
+Decisions
+Experience
+No GPU decisions yet.
+GPU Decisions
+The CFA4 database is not available, so the GPU decisions cannot be shown.

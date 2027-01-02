@@ -7749,3 +7749,17 @@ skills.install	Removed the skill {name} from {target}.	Скилл {name} укл�
 	Read only: running workflows cannot be changed from here yet.	Само за читање: покренути токови рада одавде се још не могу мењати.
 	Blur Background…	Замути позадину…
 	Replace Background…	Замени позадину…
+	Peak video memory	Највећа видео меморија
+	Estimated video memory	Процењена видео меморија
+	Proposed by	Предложио
+	Proposed	Предложено
+	Revoked	Опозвано
+	Alternatives	Друге могућности
+	Older decisions	Старије одлуке
+	Approve	Одобри
+	Revoke	Опозови
+	Decisions	Одлуке
+	Experience	Искуства
+	No GPU decisions yet.	Још нема одлука о GPU-у.
+	GPU Decisions	Одлуке о GPU-у
+	The CFA4 database is not available, so the GPU decisions cannot be shown.	База података CFA4 није доступна, па одлуке о GPU-у не могу да се прикажу.

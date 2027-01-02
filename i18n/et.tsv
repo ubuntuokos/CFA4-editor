@@ -7751,3 +7751,17 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} eemaldati as
 	Read only: running workflows cannot be changed from here yet.	Ainult lugemiseks: käimasolevaid töövooge ei saa siit veel muuta.
 	Blur Background…	Hägusta taust…
 	Replace Background…	Asenda taust…
+	Peak video memory	Videomälu tippkasutus
+	Estimated video memory	Hinnanguline videomälu
+	Proposed by	Esitaja
+	Proposed	Kavandatud
+	Revoked	Tühistatud
+	Alternatives	Muud võimalused
+	Older decisions	Vanemad otsused
+	Approve	Kiida heaks
+	Revoke	Tühista heakskiit
+	Decisions	Otsused
+	Experience	Kogemused
+	No GPU decisions yet.	GPU otsuseid veel pole.
+	GPU Decisions	GPU otsused
+	The CFA4 database is not available, so the GPU decisions cannot be shown.	CFA4 andmebaas pole saadaval, seega ei saa GPU otsuseid näidata.

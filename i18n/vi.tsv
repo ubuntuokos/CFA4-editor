@@ -7749,3 +7749,17 @@ skills.install	Removed the skill {name} from {target}.	Đã gỡ skill {name} kh
 	Read only: running workflows cannot be changed from here yet.	Chỉ đọc: chưa thể thay đổi từ đây các quy trình đang chạy.
 	Blur Background…	Làm mờ nền…
 	Replace Background…	Thay nền…
+	Peak video memory	Đỉnh bộ nhớ video
+	Estimated video memory	Bộ nhớ video ước tính
+	Proposed by	Người đề xuất
+	Proposed	Đã đề xuất
+	Revoked	Đã thu hồi
+	Alternatives	Phương án khác
+	Older decisions	Quyết định cũ hơn
+	Approve	Phê duyệt
+	Revoke	Thu hồi
+	Decisions	Quyết định
+	Experience	Kinh nghiệm
+	No GPU decisions yet.	Chưa có quyết định GPU nào.
+	GPU Decisions	Quyết định GPU
+	The CFA4 database is not available, so the GPU decisions cannot be shown.	Cơ sở dữ liệu CFA4 không khả dụng nên không thể hiển thị các quyết định GPU.

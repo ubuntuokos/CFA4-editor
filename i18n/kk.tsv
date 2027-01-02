@@ -7751,3 +7751,17 @@ skills.install	Removed the skill {name} from {target}.	{name} скиллі {targ
 	Read only: running workflows cannot be changed from here yet.	Тек оқу үшін: орындалып жатқан жұмыс үдерістерін әзірге мұнда өзгерту мүмкін емес.
 	Blur Background…	Фонды бұлдырату…
 	Replace Background…	Фонды ауыстыру…
+	Peak video memory	Бейнежадының ең жоғары мәні
+	Estimated video memory	Болжамды бейнежады
+	Proposed by	Ұсынған
+	Proposed	Ұсынылды
+	Revoked	Кері қайтарылды
+	Alternatives	Басқа нұсқалар
+	Older decisions	Ескірек шешімдер
+	Approve	Мақұлдау
+	Revoke	Кері қайтару
+	Decisions	Шешімдер
+	Experience	Тәжірибе
+	No GPU decisions yet.	GPU шешімдері әзірге жоқ.
+	GPU Decisions	GPU шешімдері
+	The CFA4 database is not available, so the GPU decisions cannot be shown.	CFA4 дерекқоры қолжетімсіз, сондықтан GPU шешімдерін көрсету мүмкін емес.
