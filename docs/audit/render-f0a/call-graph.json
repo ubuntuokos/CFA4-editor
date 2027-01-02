@@ -1893,6 +1893,13 @@
   {
    "class": "frame",
    "crate": "cfa4-frame",
+   "kind": "struct",
+   "module": "chroma.rs",
+   "name": "ChromaGrid"
+  },
+  {
+   "class": "frame",
+   "crate": "cfa4-frame",
    "kind": "enum",
    "module": "convert.rs",
    "name": "PixelFormat"
@@ -5788,6 +5795,13 @@
    "kind": "struct",
    "module": "biplanar.rs",
    "name": "Geometry"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-frame",
+   "kind": "struct",
+   "module": "chroma.rs",
+   "name": "Tap"
   },
   {
    "class": "other",
@@ -17784,6 +17798,11 @@
   {
    "from": "cfa4-gpu/lib.rs",
    "item": "Chroma",
+   "to": "cfa4-frame"
+  },
+  {
+   "from": "cfa4-gpu/lib.rs",
+   "item": "chroma",
    "to": "cfa4-frame"
   },
   {

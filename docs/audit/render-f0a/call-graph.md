@@ -782,7 +782,7 @@ graph LR
 | `cfa4-gpu/export_renderer.rs` | `cfa4-time` | `FrameRate`, `TICKS_PER_SECOND`, `Tick` |
 | `cfa4-gpu/fx.rs` | `cfa4-render` | `gpufx`, `plan` |
 | `cfa4-gpu/lib.rs` | `cfa4-color` | `ColorInfo`, `GpuCurve`, `GpuInputParams`, `Matrix`, `REFERENCE_WHITE_NITS` |
-| `cfa4-gpu/lib.rs` | `cfa4-frame` | `Chroma`, `gpu`, `pool` |
+| `cfa4-gpu/lib.rs` | `cfa4-frame` | `Chroma`, `chroma`, `gpu`, `pool` |
 | `cfa4-gpu/lib.rs` | `cfa4-geom` | `Affine` |
 | `cfa4-gpu/lib.rs` | `cfa4-render` | `Blend`, `plan` |
 | `cfa4-gpu/lut.rs` | `cfa4-color` | `Lut3d` |
@@ -1181,9 +1181,9 @@ graph LR
 
 ## 4. Nyilvános típusok osztályonként
 
-A többi 1017 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
+A többi 1018 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
 
-### Képkocka, kép, pixel (44)
+### Képkocka, kép, pixel (45)
 
 | Crate | Modul | Fajta | Típus |
 |---|---|---|---|
@@ -1201,6 +1201,7 @@ A többi 1017 nyilvános típus („other” osztály) csak a `call-graph.json`-
 | `cfa4-export` | `lib.rs` | type | `FrameRendererFactory` |
 | `cfa4-export` | `settings.rs` | struct | `ImageOverlay` |
 | `cfa4-export` | `timeline_render.rs` | trait | `RenderedFrames` |
+| `cfa4-frame` | `chroma.rs` | struct | `ChromaGrid` |
 | `cfa4-frame` | `convert.rs` | enum | `PixelFormat` |
 | `cfa4-frame` | `gpu.rs` | struct | `GpuFrame` |
 | `cfa4-frame` | `lib.rs` | enum | `Chroma` |
