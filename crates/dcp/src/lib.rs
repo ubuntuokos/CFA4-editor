@@ -26,6 +26,7 @@
 mod assetmap;
 mod c14n;
 mod cpl;
+pub mod flm;
 pub mod hdr;
 pub mod isdcf;
 pub mod kdb;
