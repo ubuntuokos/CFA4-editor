@@ -7861,3 +7861,18 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} removida de 
 	A player set to a lower level does not play the DVD titles	Um player ajustado para um nível menor não reproduz os títulos do DVD
 	Parental country	País do controle parental
 	Two-letter country code of the parental table (for example US); empty: none	Código de país de duas letras da tabela (por exemplo US); vazio: nenhum
+	Cache	Armazenamento em cache
+	Compile time	Tempo de compilação
+	Estimate	Estimativa
+	Fallback	Alternativa de reserva
+	Load time	Tempo de carregamento
+	No validation evidence for this device.	Não há evidência de validação para este dispositivo.
+	Not registered	Não registrado
+	Precision	Precisão
+	Run time	Tempo de execução
+	Runtimes	Ambientes de execução
+	Statistics	Estatísticas
+	This application installs no driver or library. Install them with your system's own tools.	Este aplicativo não instala nenhum driver nem biblioteca. Instale-os com as ferramentas do seu sistema.
+	Unverified	Não verificado
+	Utilization	Utilização
+	Display GPU	GPU de exibição

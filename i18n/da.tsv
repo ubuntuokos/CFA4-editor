@@ -7853,3 +7853,18 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} fjernet fra 
 	A player set to a lower level does not play the DVD titles	En afspiller indstillet til et lavere niveau afspiller ikke dvd-titlerne
 	Parental country	Land for forældrekontrol
 	Two-letter country code of the parental table (for example US); empty: none	Landekode på to bogstaver til tabellen (f.eks. US); tom: ingen
+	Cache	Mellemlager
+	Compile time	Kompileringstid
+	Estimate	Skøn
+	Fallback	Reserveløsning
+	Load time	Indlæsningstid
+	No validation evidence for this device.	Der er ingen dokumentation for validering af denne enhed.
+	Not registered	Ikke registreret
+	Precision	Præcision
+	Run time	Kørselstid
+	Runtimes	Kørselsmiljøer
+	Statistics	Statistik
+	This application installs no driver or library. Install them with your system's own tools.	Dette program installerer ingen drivere eller biblioteker. Installer dem med dit systems egne værktøjer.
+	Unverified	Ikke verificeret
+	Utilization	Udnyttelse
+	Display GPU	Skærm-GPU

@@ -7854,3 +7854,18 @@ skills.install	Removed the skill {name} from {target}.	Скилът {name} е п
 	A player set to a lower level does not play the DVD titles	Плейър с по-ниско ниво не възпроизвежда заглавията на DVD
 	Parental country	Държава за родителския контрол
 	Two-letter country code of the parental table (for example US); empty: none	Двубуквен код на държавата за таблицата (например US); празно: няма
+	Cache	Кеш
+	Compile time	Време за компилиране
+	Estimate	Оценка
+	Fallback	Резервен вариант
+	Load time	Време за зареждане
+	No validation evidence for this device.	Няма доказателства за валидиране на това устройство.
+	Not registered	Не е регистрирано
+	Precision	Прецизност
+	Run time	Време за изпълнение
+	Runtimes	Среди за изпълнение
+	Statistics	Статистика
+	This application installs no driver or library. Install them with your system's own tools.	Това приложение не инсталира драйвери или библиотеки. Инсталирайте ги с инструментите на вашата система.
+	Unverified	Непроверено
+	Utilization	Натоварване
+	Display GPU	Видеокарта на дисплея

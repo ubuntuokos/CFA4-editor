@@ -7853,3 +7853,18 @@ skills.install	Removed the skill {name} from {target}.	Το skill {name} αφα�
 	A player set to a lower level does not play the DVD titles	Μια συσκευή ρυθμισμένη σε χαμηλότερο επίπεδο δεν αναπαράγει τους τίτλους του DVD
 	Parental country	Χώρα γονικού ελέγχου
 	Two-letter country code of the parental table (for example US); empty: none	Διγράμματος κωδικός χώρας του πίνακα (π.χ. US)· κενό: καμία
+	Cache	Κρυφή μνήμη
+	Compile time	Χρόνος μεταγλώττισης
+	Estimate	Εκτίμηση
+	Fallback	Εφεδρική λύση
+	Load time	Χρόνος φόρτωσης
+	No validation evidence for this device.	Δεν υπάρχουν στοιχεία επικύρωσης για αυτήν τη συσκευή.
+	Not registered	Μη καταχωρισμένο
+	Precision	Ακρίβεια
+	Run time	Χρόνος εκτέλεσης
+	Runtimes	Περιβάλλοντα εκτέλεσης
+	Statistics	Στατιστικά
+	This application installs no driver or library. Install them with your system's own tools.	Αυτή η εφαρμογή δεν εγκαθιστά κανένα πρόγραμμα οδήγησης ή βιβλιοθήκη. Εγκαταστήστε τα με τα εργαλεία του συστήματός σας.
+	Unverified	Μη επαληθευμένο
+	Utilization	Χρήση
+	Display GPU	GPU οθόνης

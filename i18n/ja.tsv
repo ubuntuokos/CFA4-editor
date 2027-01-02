@@ -7869,3 +7869,18 @@ skills.install	Removed the skill {name} from {target}.	スキル {name} を {tar
 	A player set to a lower level does not play the DVD titles	低いレベルに設定されたプレーヤーはDVDのタイトルを再生しません
 	Parental country	ペアレンタルの国
 	Two-letter country code of the parental table (for example US); empty: none	テーブルの2文字の国コード（例：US）。空欄：なし
+	Cache	キャッシュ
+	Compile time	コンパイル時間
+	Estimate	推定値
+	Fallback	フォールバック
+	Load time	読み込み時間
+	No validation evidence for this device.	このデバイスには検証の証拠がありません。
+	Not registered	未登録
+	Precision	精度
+	Run time	実行時間
+	Runtimes	ランタイム
+	Statistics	統計
+	This application installs no driver or library. Install them with your system's own tools.	このアプリケーションはドライバーやライブラリをインストールしません。お使いのシステムのツールでインストールしてください。
+	Unverified	未検証
+	Utilization	使用率
+	Display GPU	表示用GPU

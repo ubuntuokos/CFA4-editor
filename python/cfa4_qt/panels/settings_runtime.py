@@ -15,6 +15,7 @@ Object names: ``settings.runtime``, ``settings.runtime.warning``, ``settings.run
 
 Below the switch the page shows the execution report of the last model job
 (``aiRuntime.jobStatus``, MR-25.5): ``settings.runtime.job`` and ``settings.runtime.job.refresh``.
+Then the six views of MR-13 (``settings_runtime_views``), read when the runtime is running.
 """
 
 from __future__ import annotations
@@ -28,6 +29,7 @@ from .. import theme
 from ..ai_runtime_errors import error_text
 from ..i18n import N_, tr
 from ..design import scale
+from .settings_runtime_views import RuntimeViews
 
 RUNTIME_PAGE = "localAiRuntime"
 RUNTIME_TITLE = N_("Inference Runtime")
@@ -68,8 +70,10 @@ def runtime_page(parent: QWidget, label: Callable[..., QLabel], engine: Any = No
     error.setVisible(False)
     col.addWidget(error)
     if engine is not None:
-        _wire(engine, status, confirm, enable, error)
+        views = RuntimeViews(engine, box)
+        _wire(engine, status, confirm, enable, error, views.refresh)
         _wire_job(engine, box, col, label)
+        col.addWidget(views.box)
     col.addWidget(label(box, tr("Experimental, not verified: text generation, chat, image understanding, structured extraction."), "settings.runtime.capabilities.experimental"))
     col.addWidget(label(box, tr("Not available: embeddings, audio and video."), "settings.runtime.capabilities.unavailable", dim=True))
     iso = label(box, tr("The engine runs as a separate process that only this application can reach on this computer. It has no network access at run time, sends no telemetry and downloads no models. Only model files you supply yourself are used."), "settings.runtime.isolation")
@@ -80,7 +84,7 @@ def runtime_page(parent: QWidget, label: Callable[..., QLabel], engine: Any = No
     return box
 
 
-def _wire(engine: Any, status: QLabel, confirm: QCheckBox, enable: QCheckBox, error: QLabel) -> None:
+def _wire(engine: Any, status: QLabel, confirm: QCheckBox, enable: QCheckBox, error: QLabel, on_running: Callable[[], None]) -> None:
     """Connect the switch to ``aiRuntime.status|start|stop``; the engine is the only authority."""
     state = {"installed": False}
 
@@ -96,6 +100,8 @@ def _wire(engine: Any, status: QLabel, confirm: QCheckBox, enable: QCheckBox, er
             box_.blockSignals(False)
         confirm.setEnabled(state["installed"] and not running)
         enable.setEnabled(running or (state["installed"] and confirm.isChecked()))
+        if running:
+            on_running()
 
     def failed(message: Any) -> None:
         error.setText(error_text(message))

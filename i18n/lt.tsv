@@ -7854,3 +7854,18 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} pašalintas 
 	A player set to a lower level does not play the DVD titles	Žemesniam lygiui nustatytas grotuvas DVD pavadinimų neleidžia
 	Parental country	Tėvų kontrolės šalis
 	Two-letter country code of the parental table (for example US); empty: none	Dviejų raidžių lentelės šalies kodas (pvz., US); tuščia: nėra
+	Cache	Podėlis
+	Compile time	Kompiliavimo laikas
+	Estimate	Įvertis
+	Fallback	Atsarginis variantas
+	Load time	Įkėlimo laikas
+	No validation evidence for this device.	Šiam įrenginiui nėra patvirtinimo įrodymų.
+	Not registered	Neregistruota
+	Precision	Tikslumas
+	Run time	Vykdymo laikas
+	Runtimes	Vykdymo aplinkos
+	Statistics	Statistika
+	This application installs no driver or library. Install them with your system's own tools.	Ši programa neįdiegia jokių tvarkyklių ar bibliotekų. Įdiekite jas savo sistemos įrankiais.
+	Unverified	Nepatikrinta
+	Utilization	Apkrova
+	Display GPU	Ekrano GPU

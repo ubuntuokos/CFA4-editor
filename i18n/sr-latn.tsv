@@ -7853,3 +7853,18 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} uklonjen iz 
 	A player set to a lower level does not play the DVD titles	Plejer podešen na niži nivo ne reprodukuje naslove DVD-a
 	Parental country	Zemlja roditeljske kontrole
 	Two-letter country code of the parental table (for example US); empty: none	Dvoslovni kod zemlje za tabelu (npr. US); prazno: nema
+	Cache	Keš
+	Compile time	Vreme prevođenja
+	Estimate	Procena
+	Fallback	Rezervno rešenje
+	Load time	Vreme učitavanja
+	No validation evidence for this device.	Nema dokaza o proveri za ovaj uređaj.
+	Not registered	Nije registrovano
+	Precision	Preciznost
+	Run time	Vreme izvršavanja
+	Runtimes	Izvršna okruženja
+	Statistics	Statistika
+	This application installs no driver or library. Install them with your system's own tools.	Ova aplikacija ne instalira drajvere ni biblioteke. Instalirajte ih alatkama svog sistema.
+	Unverified	Neprovereno
+	Utilization	Iskorišćenost
+	Display GPU	GPU ekrana

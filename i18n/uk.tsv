@@ -7834,3 +7834,18 @@ skills.install	Removed the skill {name} from {target}.	Скіл {name} вида�
 	A player set to a lower level does not play the DVD titles	Програвач із нижчим рівнем не відтворює заголовки DVD
 	Parental country	Країна батьківського контролю
 	Two-letter country code of the parental table (for example US); empty: none	Двобуквений код країни таблиці (наприклад, US); порожньо: немає
+	Cache	Кеш
+	Compile time	Час компіляції
+	Estimate	Оцінка
+	Fallback	Резервний варіант
+	Load time	Час завантаження
+	No validation evidence for this device.	Для цього пристрою немає підтвердження перевірки.
+	Not registered	Не зареєстровано
+	Precision	Точність
+	Run time	Час виконання
+	Runtimes	Середовища виконання
+	Statistics	Статистика
+	This application installs no driver or library. Install them with your system's own tools.	Ця програма не встановлює драйвери чи бібліотеки. Установіть їх засобами вашої системи.
+	Unverified	Не перевірено
+	Utilization	Завантаженість
+	Display GPU	GPU дисплея

@@ -7859,3 +7859,18 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} dihapus dari
 	A player set to a lower level does not play the DVD titles	Pemutar yang diatur ke tingkat lebih rendah tidak memutar judul DVD
 	Parental country	Negara kontrol orang tua
 	Two-letter country code of the parental table (for example US); empty: none	Kode negara dua huruf untuk tabel (misalnya US); kosong: tidak ada
+	Cache	Tembolok
+	Compile time	Waktu kompilasi
+	Estimate	Perkiraan
+	Fallback	Cadangan
+	Load time	Waktu muat
+	No validation evidence for this device.	Tidak ada bukti validasi untuk perangkat ini.
+	Not registered	Tidak terdaftar
+	Precision	Presisi
+	Run time	Waktu jalan
+	Runtimes	Lingkungan jalan
+	Statistics	Statistik
+	This application installs no driver or library. Install them with your system's own tools.	Aplikasi ini tidak memasang driver atau pustaka apa pun. Pasang dengan alat bawaan sistem Anda.
+	Unverified	Belum diverifikasi
+	Utilization	Pemakaian
+	Display GPU	GPU layar

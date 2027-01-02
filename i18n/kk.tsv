@@ -7853,3 +7853,18 @@ skills.install	Removed the skill {name} from {target}.	{name} скиллі {targ
 	A player set to a lower level does not play the DVD titles	Төменгі деңгейге орнатылған ойнатқыш DVD атауларын ойнатпайды
 	Parental country	Ата-ана бақылауы елі
 	Two-letter country code of the parental table (for example US); empty: none	Кестенің екі әріптік ел коды (мысалы, US); бос: жоқ
+	Cache	Кэш
+	Compile time	Компиляция уақыты
+	Estimate	Бағалау
+	Fallback	Қосалқы нұсқа
+	Load time	Жүктеу уақыты
+	No validation evidence for this device.	Бұл құрылғы үшін тексеру дәлелі жоқ.
+	Not registered	Тіркелмеген
+	Precision	Дәлдік
+	Run time	Орындау уақыты
+	Runtimes	Орындау орталары
+	Statistics	Статистика
+	This application installs no driver or library. Install them with your system's own tools.	Бұл қолданба ешқандай драйвер немесе кітапхана орнатпайды. Оларды жүйеңіздің құралдарымен орнатыңыз.
+	Unverified	Расталмаған
+	Utilization	Жүктелу
+	Display GPU	Дисплей GPU-сы
