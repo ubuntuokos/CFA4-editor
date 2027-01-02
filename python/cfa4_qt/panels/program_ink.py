@@ -13,7 +13,7 @@ events themselves are read by :mod:`cfa4_qt.tablet_input`.
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Any
 
 from PySide6.QtCore import QEvent, QPointF, Qt
@@ -43,7 +43,7 @@ class InkBrush:
     """The Ink tool's brush, in graphic canvas pixels."""
 
     width: float = 8.0
-    color: str = "#ffffff"
+    color: str = field(default_factory=lambda: QColor(CP.WHITE).name())
     opacity: float = 1.0
     # the pressure curve: effective pressure = pressure ** gamma (1 = as reported)
     gamma: float = 1.0
