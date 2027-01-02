@@ -189,11 +189,11 @@ fn an_unknown_maker_has_no_adapter() {
     assert!(adapter_kind(&d).is_err());
 }
 
-/// With the real model (`CFA4_KOKORO_DIR`, see `kokoro::tests`): the GPU path and the CPU path
+/// With the real model (`CFA4_KOKORO_DIR` or `/opt/AI-modells/CFA4/kokoro`, see `kokoro::tests`): the GPU path and the CPU path
 /// say the same thing (SNR over 40 dB, plan R3 gate); skips without the model.
 #[test]
 fn the_real_model_sounds_the_same_on_the_gpu_path() {
-    let Some(dir) = std::env::var_os("CFA4_KOKORO_DIR").map(std::path::PathBuf::from) else { return };
+    let dir = cfa4_testkit::model_dir_or("CFA4_KOKORO_DIR", "kokoro");
     let Some(voice) = [dir.join("af_heart.pt"), dir.join("voices/af_heart.pt")].into_iter().find(|p| p.exists()) else { return };
     let k = crate::kokoro::Kokoro::load(&dir).unwrap();
     let v = crate::kokoro::VoicePack::load(&voice).unwrap();
