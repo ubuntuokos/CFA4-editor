@@ -6305,6 +6305,13 @@ export.summary	Low	žema
 	Import pack…	Importuoti paketą…
 	Open a recipe folder first; the pack is unpacked into it.	Pirmiausia atidarykite receptų aplanką; paketas bus išpakuotas į jį.
 	{n} files unpacked into {dest}.	{n} failų išpakuota į {dest}.
+	Save to library	Įrašyti į biblioteką
+	Saves the text as <id>.json in the open recipe folder, after the same checks as an import. It enters the library as a draft.	Įrašo tekstą kaip <id>.json į atidarytą receptų aplanką po tų pačių patikrų kaip importuojant. Į biblioteką patenka kaip juodraštis.
+	Open a recipe folder first; the recipe is saved into it.	Pirmiausia atidarykite receptų aplanką; receptas bus įrašytas į jį.
+	{file} saved to the library as a draft; it needs approval like any import.	{file} įrašytas į biblioteką kaip juodraštis; jam reikia patvirtinimo kaip ir kiekvienam importui.
+	Nothing was saved: the file in the library stays as it was.	Nieko neįrašyta: failas bibliotekoje liko toks, koks buvo.
+	Overwrite recipe	Perrašyti receptą
+	A recipe file with this id is already in the library. Overwrite it with this text?	Bibliotekoje jau yra recepto failas su šiuo id. Perrašyti jį šiuo tekstu?
 	Background Replace	Fono pakeitimas
 	Replacement Layer	Pakeitimo sluoksnis
 	ADM file:	ADM failas:

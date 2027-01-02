@@ -6284,6 +6284,13 @@
 	Import pack…	Импортировать пакет…
 	Open a recipe folder first; the pack is unpacked into it.	Сначала откройте папку рецептов: пакет будет распакован в неё.
 	{n} files unpacked into {dest}.	Файлов распаковано: {n}, папка {dest}.
+	Save to library	Сохранить в библиотеке
+	Saves the text as <id>.json in the open recipe folder, after the same checks as an import. It enters the library as a draft.	Сохраняет текст как <id>.json в открытой папке рецептов после тех же проверок, что и при импорте. В библиотеку попадает как черновик.
+	Open a recipe folder first; the recipe is saved into it.	Сначала откройте папку рецептов; рецепт сохранится в ней.
+	{file} saved to the library as a draft; it needs approval like any import.	{file} сохранён в библиотеке как черновик; как и любой импорт, он требует утверждения.
+	Nothing was saved: the file in the library stays as it was.	Ничего не сохранено: файл в библиотеке остался прежним.
+	Overwrite recipe	Перезаписать рецепт
+	A recipe file with this id is already in the library. Overwrite it with this text?	В библиотеке уже есть файл рецепта с этим id. Перезаписать его этим текстом?
 	Background Replace	Замена фона
 	Replacement Layer	Слой замены
 	ADM file:	Файл ADM:

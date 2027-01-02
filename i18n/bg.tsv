@@ -6305,6 +6305,13 @@ export.summary	Low	ниско
 	Import pack…	Импортиране на пакет…
 	Open a recipe folder first; the pack is unpacked into it.	Първо отворете папка с рецепти; пакетът се разархивира в нея.
 	{n} files unpacked into {dest}.	{n} файла са разархивирани в {dest}.
+	Save to library	Запазване в библиотеката
+	Saves the text as <id>.json in the open recipe folder, after the same checks as an import. It enters the library as a draft.	Запазва текста като <id>.json в отворената папка с рецепти след същите проверки като при импорт. Влиза в библиотеката като чернова.
+	Open a recipe folder first; the recipe is saved into it.	Първо отворете папка с рецепти; рецептата се запазва в нея.
+	{file} saved to the library as a draft; it needs approval like any import.	{file} е запазен в библиотеката като чернова; нуждае се от одобрение като всеки импорт.
+	Nothing was saved: the file in the library stays as it was.	Нищо не е запазено: файлът в библиотеката остава непроменен.
+	Overwrite recipe	Презаписване на рецепта
+	A recipe file with this id is already in the library. Overwrite it with this text?	В библиотеката вече има файл с рецепта с този идентификатор. Да се презапише ли с този текст?
 	Background Replace	Замяна на фона
 	Replacement Layer	Заместващ слой
 	ADM file:	ADM файл:

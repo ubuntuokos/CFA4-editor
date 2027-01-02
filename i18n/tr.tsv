@@ -6303,6 +6303,13 @@ export.summary	Low	düşük
 	Import pack…	Paketi içe aktar…
 	Open a recipe folder first; the pack is unpacked into it.	Önce bir tarif klasörü açın; paket onun içine çıkarılır.
 	{n} files unpacked into {dest}.	{n} dosya {dest} içine çıkarıldı.
+	Save to library	Kütüphaneye kaydet
+	Saves the text as <id>.json in the open recipe folder, after the same checks as an import. It enters the library as a draft.	Metni, içe aktarmayla aynı denetimlerden sonra açık tarif klasörüne <id>.json olarak kaydeder. Kütüphaneye taslak olarak girer.
+	Open a recipe folder first; the recipe is saved into it.	Önce bir tarif klasörü açın; tarif ona kaydedilir.
+	{file} saved to the library as a draft; it needs approval like any import.	{file} kütüphaneye taslak olarak kaydedildi; her içe aktarma gibi onay gerektirir.
+	Nothing was saved: the file in the library stays as it was.	Hiçbir şey kaydedilmedi: kütüphanedeki dosya olduğu gibi kaldı.
+	Overwrite recipe	Tarifin üzerine yaz
+	A recipe file with this id is already in the library. Overwrite it with this text?	Kütüphanede bu kimlikle bir tarif dosyası zaten var. Bu metinle üzerine yazılsın mı?
 	Background Replace	Arka plan değiştirme
 	Replacement Layer	Yedek katman
 	ADM file:	ADM dosyası:
