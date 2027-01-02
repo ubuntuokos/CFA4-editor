@@ -410,3 +410,50 @@ fn image_sequences_and_proxy_clips() {
     assert_eq!(o.media, cfa4_project::MediaRef::File { path: "/orig/a.mp4".into() }, "{rep}");
     assert_eq!(o.proxy, Some(cfa4_project::MediaRef::File { path: "/proxy/a.mp4".into() }));
 }
+
+// ---- SC-5.8: automatic ducking and `;loop` are reported exactly -------------------------------
+
+#[test]
+fn a_loop_animation_keeps_its_keys_and_reports_the_missing_repeat() {
+    let f = r#"<filter><property name="mlt_service">brightness</property><property name="shotcut:filter">fadeInBrightness</property><property name="level">0=0;9=1;loop</property></filter>"#;
+    let (imp, rep) = filtered(f, r#"<entry producer="f0" in="0" out="39"/>"#);
+    let t = &seq(&imp).video_tracks[0];
+    assert_eq!(param_keys(t, "opacity", "opacity", 25), vec![(0, 0.0), (9, 100.0)], "{rep}");
+    assert!(rep.mentions("does not repeat keys"), "{rep}");
+    assert!(!rep.mentions("no CFA4 equivalent"), "{rep}");
+}
+
+#[test]
+fn a_loop_in_a_property_no_mapping_reads_is_not_reported() {
+    let fs = r#"<filter><property name="mlt_service">rnnoise</property><property name="shotcut:filter">rnnoise</property><property name="x">0=1;loop</property></filter>
+<filter><property name="mlt_service">invert</property><property name="shotcut:filter">invert</property></filter>"#;
+    let (imp, rep) = filtered(fs, r#"<entry producer="f0" in="0" out="39"/>"#);
+    assert!(seq(&imp).video_tracks[0].items[0].effect("invert").is_some(), "{rep}");
+    assert!(!rep.mentions("does not repeat keys"), "{rep}");
+}
+
+#[test]
+fn a_hostile_loop_never_panics() {
+    for v in ["loop", ";loop", "loop;loop", "0=;loop", "=loop", "0=1;loop;", "0=1;LOOP", "0=1;loop=2"] {
+        let f = format!(
+            r#"<filter><property name="mlt_service">brightness</property><property name="shotcut:filter">fadeInBrightness</property><property name="level">{v}</property></filter>"#
+        );
+        let (imp, rep) = filtered(&f, r#"<entry producer="f0" in="0" out="39"/>"#);
+        assert_eq!(seq(&imp).video_tracks.len(), 1, "{v:?}: {rep}");
+    }
+}
+
+#[test]
+fn automatic_ducking_settings_are_reported_and_a_document_without_them_is_not() {
+    let mix = |props: &str| {
+        let extra = format!(
+            r#"<tractor id="t2" in="0" out="9"><track producer="c0"/><track producer="c1"/><transition><property name="mlt_service">mix</property>{props}</transition></tractor>"#
+        );
+        let pl = r#"<playlist id="playlist0"><property name="shotcut:video">1</property><entry producer="c0" in="0" out="9"/></playlist>"#;
+        open(doc(pl, r#"<track producer="playlist0"/>"#, &extra).as_bytes())
+    };
+    let (_, rep) = mix(r#"<property name="duck_threshold">-30</property><property name="duck_level">-12</property>"#);
+    assert!(rep.mentions("ducking"), "{rep}");
+    let (_, rep) = mix("");
+    assert!(!rep.mentions("ducking"), "{rep}");
+}
