@@ -33,6 +33,7 @@ from PySide6.QtWidgets import (
 )
 
 from ..ai_runtime_errors import error_text
+from ..design import content_panels as CP
 from ..design import scale
 from ..i18n import N_, tr
 from ..interaction.spin import CalcSpinBox
@@ -46,7 +47,7 @@ VALIDATED = N_("Validated")
 EXPERIMENTAL = N_("Experimental")
 UNVERIFIED = N_("Unverified")
 BLOCKED = N_("Blocked")
-COLORS = {VALIDATED: "#3fb950", EXPERIMENTAL: "#d29922", UNVERIFIED: "#d29922", BLOCKED: "#f85149"}
+COLORS = {VALIDATED: CP.MONITOR_GREEN, EXPERIMENTAL: CP.WARN_AMBER_MEMORY, UNVERIFIED: CP.WARN_AMBER_MEMORY, BLOCKED: CP.ERROR_RED_TIMECODE}
 # TechnologyStatus wire names that mean the technology ran on the device
 TESTED = ("device_validated", "function_validated", "quality_validated", "performance_validated", "stability_validated")
 
