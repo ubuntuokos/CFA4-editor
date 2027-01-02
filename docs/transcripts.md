@@ -73,7 +73,8 @@ install any recogniser in `Session::transcriber`, which enables transcription in
 ### Models
 
 Weights are **never** bundled or committed. They are downloaded on request into
-`<data dir>/models/<id>/` (see `cfa4_engine::autosave::default_data_dir`), each file pinned to a
+`<data dir>/models/<id>/` (see `cfa4_engine::autosave::default_data_dir`; on a machine that has
+`/opt/AI-modells/CFA4`, the owner's test folder, `/opt/AI-modells/CFA4/<id>/` instead), each file pinned to a
 revision of OpenAI's Hugging Face repositories and checked against its SHA-256:
 
 | Id | Languages | Licence |
