@@ -719,6 +719,7 @@ class MainWindow(QMainWindow):
         self.review_notes.spots_changed.connect(self.monitor.overlay.set_spots)
         self.monitor.overlay.spot_picked.connect(self.review_notes.set_spot)
         self.monitor.overlay.spot_cancelled.connect(self.review_notes.clear_spot)
+        self.monitor.overlay.spot_refused.connect(self.review_notes.show_hint)
         self.score_panel.command.connect(self.execute)
         self.spatial.command.connect(lambda c, p: self._seek_program(p["time"]) if c == "playhead.set" else self.execute(c, p))
         self.spatial.draw_armed.connect(self.monitor.overlay.arm_zone)

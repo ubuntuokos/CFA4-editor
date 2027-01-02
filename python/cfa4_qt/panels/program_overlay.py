@@ -41,6 +41,7 @@ from PySide6.QtGui import QColor, QKeyEvent, QMouseEvent, QPainter, QPainterPath
 from PySide6.QtWidgets import QWidget
 
 from .. import theme
+from ..i18n import N_, tr
 from .guides import SNAP_COLOR, snap_move
 from .program_graphics import DRAW_TOOLS, GraphicsTools
 from .program_paint import PaintTool
@@ -59,6 +60,12 @@ TRANSFORM_MERGE = "programTransform"
 CROP_MERGE = "programCrop"
 # the smallest part of the picture a crop keeps, per axis (percent of its size)
 MIN_CROP = 1.0
+# a review note's text beside its spot: at most this wide (points), one line
+SPOT_LABEL_WIDTH = 280.0
+SPOT_ARMED_HINT = N_("Click or drag on the picture. Esc cancels.")
+SPOT_OUTSIDE = N_("Click inside the picture.")
+SPOT_NOT_READY = N_("The monitor is not ready yet. Try again.")
+SPOT_STOPPED = N_("Playback stopped. Click the spot again.")
 
 
 def finite(v: Any, fallback: float = 0.0) -> float:
@@ -258,6 +265,7 @@ class ProgramOverlay(QObject):
     text_selection_changed = Signal()  # the Type tool's caret or selected characters moved
     spot_picked = Signal(dict)  # a review note's place: {"point" | "rect", "start"}
     spot_cancelled = Signal()  # picking was let go with Esc
+    spot_refused = Signal(str)  # why a press did not give a spot
     paint_finished = Signal()  # the paint mode was let go
     paint_source_changed = Signal()  # a clone source was picked
     paint_message = Signal(str)  # something to tell about painting
@@ -294,6 +302,7 @@ class ProgramOverlay(QObject):
         self.spot_drag: list[QPointF] | None = None
         self.note_spots: list[dict[str, Any]] = []
         self.pending_spot: dict[str, Any] | None = None
+        self.spot_message = ""  # shown on the picture while picking
         # drawing a zone (SMI-5): "area", "line" or "", its points in frame pixels, the pointer
         self.zone_tool = ""
         self.zone_points: list[QPointF] = []
@@ -772,6 +781,7 @@ class ProgramOverlay(QObject):
             self._drop_zone()
         self.spot_armed = on
         self.spot_drag = None
+        self.spot_message = tr(SPOT_ARMED_HINT) if on else ""
         if on:
             self.stop_pen()
             self.brush.stop()
@@ -805,6 +815,7 @@ class ProgramOverlay(QObject):
             return False
         a, b = self._spot_at(ends[0]), self._spot_at(e.position())
         if a is None or b is None:
+            self._refuse_spot(SPOT_NOT_READY)
             return True
         box = QRectF(a, b).normalized()
         spot: dict[str, Any]
@@ -828,33 +839,75 @@ class ProgramOverlay(QObject):
             return view.mapRect(QRectF(x, y, w, h))
         return QRectF(view.map(at), view.map(at)) if at is not None else None
 
-    def shown_spots(self) -> list[tuple[QRectF, bool]]:
-        """The spots to draw now (on the view, and whether highlighted): the listed notes whose
-        range holds the playhead, and the spot being written."""
+    def _refuse_spot(self, why: str) -> None:
+        """Picking goes on; say why this press gave no spot."""
+        self.spot_message = tr(why)
+        self.spot_refused.emit(self.spot_message)
+        self.view.update()
+
+    def shown_spots(self) -> list[tuple[QRectF, bool, str]]:
+        """The spots to draw now (on the view, whether highlighted, and the note's text): the listed
+        notes whose range holds the playhead, and the spot being written (no text yet)."""
         now = int(getattr(self.monitor, "playhead", 0) or 0)
-        out: list[tuple[QRectF, bool]] = []
+        out: list[tuple[QRectF, bool, str]] = []
         for t in self.note_spots:
             if finite(t.get("start")) <= now < finite(t.get("end")) and isinstance(t.get("spot"), dict):
                 r = self.spot_shape(t["spot"])
                 if r is not None:
-                    out.append((r, t.get("selected") is True))
+                    out.append((r, t.get("selected") is True, " ".join(str(t.get("text") or "").split())))
         r = self.spot_shape(self.pending_spot) if self.pending_spot else None
         if r is not None:
-            out.append((r, True))
+            out.append((r, True, ""))
         return out
 
     def _paint_spots(self, p: QPainter) -> None:
         shapes = self.shown_spots()
         if self.spot_drag is not None:
-            shapes.append((QRectF(*self.spot_drag).normalized(), True))
+            shapes.append((QRectF(*self.spot_drag).normalized(), True, ""))
         accent = theme.current().c("accent")
+        dark = QColor(*CP.PICTURE_SHADE)
+        fill = QColor(accent)
+        fill.setAlpha(60)
+        for r, selected, text in shapes:
+            line = 3.0 if selected else 2.0
+            box = r.width() > 0 and r.height() > 0
+            # a dark rim under the accent line keeps the mark visible on any picture
+            for pen, brush in ((QPen(dark, line + 2.0), Qt.BrushStyle.NoBrush), (QPen(accent, line), fill if box else accent)):
+                p.setPen(pen)
+                p.setBrush(brush)
+                if box:
+                    p.drawRect(r)
+                else:
+                    p.drawEllipse(r.topLeft(), ANCHOR_RADIUS, ANCHOR_RADIUS)
+            if text:
+                self._paint_spot_label(p, self.spot_label_rect(p, r, text), text)
+        if self.spot_armed and self.spot_message:
+            pic = self._picture_rect()
+            width = p.fontMetrics().horizontalAdvance(self.spot_message) + 16.0
+            at = QRectF(pic.center().x() - width / 2, pic.top() + 8.0, width, p.fontMetrics().height() + 8.0)
+            self._paint_spot_label(p, at, self.spot_message)
         p.setBrush(Qt.BrushStyle.NoBrush)
-        for r, selected in shapes:
-            p.setPen(QPen(accent, 2.5 if selected else 1.0))
-            if r.width() > 0 and r.height() > 0:
-                p.drawRect(r)
-            else:
-                p.drawEllipse(r.topLeft(), ANCHOR_RADIUS, ANCHOR_RADIUS)
+
+    def spot_label_rect(self, p: QPainter, r: QRectF, text: str) -> QRectF:
+        """Beside the spot: to its right, or to its left where the view ends."""
+        metrics = p.fontMetrics()
+        width = min(metrics.horizontalAdvance(text) + 16.0, SPOT_LABEL_WIDTH)
+        height = metrics.height() + 8.0
+        gap = ANCHOR_RADIUS + 4.0
+        edge = float(self.view.width())
+        x = r.right() + gap
+        if x + width > edge:
+            x = max(0.0, r.left() - gap - width)
+        y = min(max(r.top() - height / 2, 0.0), max(0.0, self.view.height() - height))
+        return QRectF(x, y, width, height)
+
+    def _paint_spot_label(self, p: QPainter, at: QRectF, text: str) -> None:
+        p.setPen(Qt.PenStyle.NoPen)
+        p.setBrush(QColor(*CP.PICTURE_SHADE))
+        p.drawRoundedRect(at, 4.0, 4.0)
+        p.setPen(QColor(CP.WHITE))
+        shown = p.fontMetrics().elidedText(text, Qt.TextElideMode.ElideRight, int(at.width() - 14))
+        p.drawText(at, Qt.AlignmentFlag.AlignCenter, shown)
 
     # ----- zones and object boxes of the spatial analysis -----
     def arm_zone(self, shape: str) -> None:
@@ -994,8 +1047,14 @@ class ProgramOverlay(QObject):
                 return False
             if getattr(self.monitor, "playing", False):
                 self.monitor.stop()
+                self._refuse_spot(SPOT_STOPPED)
+            elif self.frame_to_view() is None:
+                self.refresh()
+                self._refuse_spot(SPOT_NOT_READY)
             elif self._picture_rect().contains(e.position()):
                 self.spot_drag = [e.position(), e.position()]
+            else:
+                self._refuse_spot(SPOT_OUTSIDE)
             return True
         if self.zone_tool:
             return self._zone_press(e)
