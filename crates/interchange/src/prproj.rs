@@ -11,12 +11,13 @@
 //! - [`Graph`] indexes the objects and follows references with a visited set and a bounded depth
 //!   (a reference cycle ends the walk, it never loops).
 //!
-//! Sequences, tracks and clips are read by the later steps (P2 and on). Until then [`import`] reads
-//! and checks the document and answers that nothing can be imported yet, so the file is never
-//! silently treated as empty.
+//! [`read`] turns the objects into a [`read::Document`] (sequences, tracks, clips, bins, markers and
+//! clip controls). Mapping it onto a CFA4 project is the next step (B); until then [`import`] checks
+//! the document and answers that nothing can be imported yet, so the file is never silently treated
+//! as empty.
 //!
-//! Clean-room: the attribute names above come from the plan, and the structure is learned only from
-//! project files the owner authored; no Adobe application content is read (R4.6).
+//! Sources: this file was written from the plan; [`read`] is ported from a documented MIT reader
+//! (plan decision D19). No Adobe application content is read (R4.6).
 //!
 //! Never-crash (R2): every number in the document is hostile. The unpacked size, the node count, the
 //! object count and the reference depth are bounded by the constants below.
@@ -27,6 +28,8 @@ use std::io::Read;
 use roxmltree::{Document, Node, NodeId};
 
 use crate::{Error, Format, ImportOptions, Imported, Result};
+
+pub mod read;
 
 /// Most bytes a project may inflate to (the XML of a large production is some tens of MiB).
 pub const MAX_UNPACKED_BYTES: usize = 256 * 1024 * 1024;
@@ -227,8 +230,8 @@ fn is_reference(node: Node<'_, '_>) -> bool {
     node.has_attribute("ObjectRef") || node.has_attribute("ObjectURef")
 }
 
-/// Read a project. P1 reads and checks the document and indexes its objects; the sequences follow in
-/// P2, so a project with content answers that it cannot be imported yet, and an empty one is
+/// Import a project. It checks the document and indexes its objects; the mapping onto a CFA4 project
+/// follows in step B, so a project with content answers that it cannot be imported yet, and an empty one is
 /// [`Error::Empty`].
 pub(crate) fn import(bytes: &[u8], _opts: &ImportOptions) -> Result<Imported> {
     let text = unpack(bytes)?;
