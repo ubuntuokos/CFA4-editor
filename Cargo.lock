@@ -1949,6 +1949,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "cfa4-decklink"
+version = "0.10.0"
+dependencies = [
+ "cc",
+ "cfa4-capture",
+ "cfa4-decklink",
+ "log",
+ "thiserror 2.0.21",
+]
+
+[[package]]
 name = "cfa4-dirac"
 version = "0.10.0"
 dependencies = [
@@ -2638,6 +2649,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "cfa4-io"
+version = "0.10.0"
+dependencies = [
+ "cfa4-capture",
+ "log",
+ "serde",
+ "serde_json",
+ "thiserror 2.0.21",
+]
+
+[[package]]
 name = "cfa4-io-core"
 version = "0.10.0"
 dependencies = [
@@ -2648,6 +2670,16 @@ dependencies = [
  "serde",
  "serde_json",
  "thiserror 2.0.21",
+]
+
+[[package]]
+name = "cfa4-io-host"
+version = "0.10.0"
+dependencies = [
+ "cfa4-capture",
+ "cfa4-decklink",
+ "cfa4-io",
+ "rustix",
 ]
 
 [[package]]

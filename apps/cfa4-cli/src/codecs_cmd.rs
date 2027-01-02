@@ -342,6 +342,8 @@ const NOT_CODECS: &[&str] = &[
     "recipe",
     "ingest",
     "ingest-capture",
+    "decklink",
+    "io",
     "model3d",
     "redline",
     "edit",

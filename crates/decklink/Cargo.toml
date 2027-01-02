@@ -1,0 +1,44 @@
+[package]
+name = "cfa4-decklink"
+description = "DeckLink binding (layer L5, CFA4-DECKLINK-001 F1b.1-F1b.2, F1b.8): the C++ shim over the Desktop Video SDK (loaded at run time, never linked), the unsafe FFI module and the DeviceProvider of the cfa4-capture contract"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+build = "build.rs"
+
+# A binding of a non-Rust component (the Blackmagic Desktop Video library, C++; ADR 0019, ADR 0001
+# addendum 2026-11-07). The workspace lints, except that `unsafe_code` is `deny` instead of
+# `forbid`: only `ffi` opts in with `#[allow(unsafe_code)]`, and every `unsafe` block carries a
+# `// SAFETY:` comment. The vendor library runs only inside the separate `cfa4-io-host` process.
+[lints.rust]
+unsafe_code = "deny"
+
+[lints.clippy]
+dbg_macro = "warn"
+todo = "warn"
+too_many_arguments = "allow"
+needless_range_loop = "allow"
+type_complexity = "allow"
+undocumented_unsafe_blocks = "deny"
+
+[features]
+# Builds the shim over the real SDK: needs CFA4_DECKLINK_SDK_DIR (the locally downloaded Desktop
+# Video SDK; its headers are not in the repository). Without it the provider reports "not
+# installed" and the workspace builds with no vendor header.
+decklink = []
+# A scripted backend (device list and events) for tests; no SDK, no hardware.
+fake = []
+
+[dependencies]
+cfa4-capture = { workspace = true }
+log = { workspace = true }
+thiserror = { workspace = true }
+
+[build-dependencies]
+cc = "1"
+
+[dev-dependencies]
+# The tests use the scripted backend, so `cargo test --workspace` (no feature flags, as CI runs
+# it) covers the whole path from the C ABI to the provider.
+cfa4-decklink = { path = ".", features = ["fake"] }
