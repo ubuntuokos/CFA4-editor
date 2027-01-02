@@ -7752,3 +7752,10 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} pašalintas 
 	Read only: running workflows cannot be changed from here yet.	Tik skaitymui: vykdomų darbų eigų iš čia dar negalima keisti.
 	Blur Background…	Suliesti foną…
 	Replace Background…	Pakeisti foną…
+	New VCA Group	Nauja VCA grupė
+	Delete VCA Group	Ištrinti VCA grupę
+	No VCA	Be VCA
+	VCA group	VCA grupė
+	VCA group level	VCA grupės lygis
+	VCA group name	VCA grupės pavadinimas
+	Mute VCA group	Nutildyti VCA grupę

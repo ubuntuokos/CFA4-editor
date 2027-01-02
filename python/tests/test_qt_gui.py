@@ -17605,3 +17605,44 @@ def test_real_engine_effect_controls_graph_view_and_handles(app, tmp_path: Path)
     finally:
         win._quit_confirmed = True
         win.close()
+
+
+@pytest.mark.skipif(REAL is None, reason="Rust engine not built (cargo build -p cfa4-cli)")
+def test_real_engine_mixer_vca_groups(app, tmp_path: Path, monkeypatch):
+    """VCA groups in the Audio Track Mixer: the panel menu creates one, a strip joins it from its
+    VCA box, the group strip's fader and M set it (``mixer.setVca``), and Delete removes it."""
+    from cfa4_qt.main_window import MainWindow
+    from cfa4_qt.panels import monitor as monitor_module
+
+    monkeypatch.setattr(monitor_module, "HAVE_AUDIO", False)
+    settings = QtCore.QSettings(str(tmp_path / "s.ini"), QtCore.QSettings.Format.IniFormat)
+    engine = EngineClient(REAL, ["--demo", "--data-dir", str(tmp_path / "data")])
+    win = MainWindow(engine, settings)
+    win.resize(1700, 1000)
+    win.show()
+    engine.start()
+    mixer = win.mixer
+    try:
+        assert wait_until(app, lambda: bool(win.sequence) and len(win.registry.commands) > 100, 30_000)
+        win.docks["Audio Track Mixer"].show()
+        win.docks["Audio Track Mixer"].raise_()
+        assert wait_until(app, lambda: [s.ref for s in mixer.strips if s.isVisible()] == ["A1", "A2", "A3", "Mix"], 10_000)
+        assert "vca" not in mixer.strips[0].layout_regions()
+        mixer._fill_menu()
+        next(a for a in mixer.menu_button.menu().actions() if a.objectName() == "mixer.menu.newVca").trigger()
+        assert wait_until(app, lambda: [v.isVisibleTo(mixer) for v in mixer.vca_strips] == [True], 10_000)
+        a1, vca = mixer.strips[0], mixer.vca_strips[0]
+        assert "vca" in a1.layout_regions() and "vca" not in mixer.strips[3].layout_regions()
+        menu = a1.menu_for("vca")
+        next(a for a in menu.actions() if a.objectName() == "mixer.A1.vca.VCA1").trigger()
+        assert wait_until(app, lambda: a1.data.get("vca") == "VCA1" and mixer.vcas[0]["members"] == ["A1"], 10_000)
+        vca.slider.setValue(520)  # -12 dB on the fader taper
+        assert wait_until(app, lambda: abs(mixer.vcas[0]["gainDb"] + 12.0) < 0.01, 10_000), mixer.vcas
+        vca.mute.click()
+        assert wait_until(app, lambda: mixer.vcas[0]["muted"] is True, 10_000)
+        vca.delete_action.trigger()
+        assert wait_until(app, lambda: not mixer.vcas and not vca.isVisibleTo(mixer) and a1.data.get("vca") is None, 10_000)
+    finally:
+        win._quit_confirmed = True
+        win.close()
+        engine.stop()

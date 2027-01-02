@@ -1101,3 +1101,41 @@ fn a_stretched_clip_aligns_on_the_channels_it_plays() {
     both.source_channels = vec![0, 1];
     assert!(stretched(&both, &ltc, 60_000, 4_800, 1024)[1].iter().any(|s| s.abs() > 0.5));
 }
+
+/// VCA groups: the group fader offsets the member faders (post-fader sends follow, pre-fader
+/// sends do not), and a muted or −∞ group silences its members after the pre-fader sends.
+#[test]
+fn vca_group_offsets_and_mutes_its_members() {
+    use cfa4_project::VcaGroup;
+    let mut r = Rig::new(&[dc1, dc2]);
+    let vca = cfa4_project::TrackId(r.p.alloc_id());
+    r.p.sequence_mut(r.seq).unwrap().vca_groups.push(VcaGroup { id: vca, name: "Dialog".into(), gain_db: 0.0, muted: false });
+    r.track(0).mixer.vca = Some(vca);
+    let set = |r: &mut Rig, db: f64, muted: bool| {
+        let g = &mut r.p.sequence_mut(r.seq).unwrap().vca_groups[0];
+        g.gain_db = db;
+        g.muted = muted;
+    };
+    assert!(close(level(&r), 0.3, 1e-6), "unity group");
+    let half = 20.0 * 0.5f64.log10();
+    set(&mut r, half, false);
+    assert!(close(level(&r), 0.25, 1e-6), "only the member is halved: {}", level(&r));
+    r.track(0).volume_db = half;
+    assert!(close(level(&r), 0.225, 1e-6), "the offsets add in dB");
+    r.track(0).volume_db = 0.0;
+    set(&mut r, 0.0, true);
+    assert!(close(level(&r), 0.2, 1e-6), "muted group");
+    set(&mut r, cfa4_project::mixer::FADER_MIN_DB, false);
+    assert!(close(level(&r), 0.2, 1e-6), "group at -inf");
+    // a pre-fader send of a member keeps sending; a post-fader one follows the group
+    let bus = r.add_submix("Bus");
+    let mut snd = TrackSend::new(bus);
+    snd.pre_fader = true;
+    r.track(0).mixer.sends.push(snd);
+    assert!(close(level(&r), 0.3, 1e-6), "pre-fader send: {}", level(&r));
+    r.track(0).mixer.sends[0].pre_fader = false;
+    assert!(close(level(&r), 0.2, 1e-6), "post-fader send");
+    // a group id that no longer exists does nothing
+    r.p.sequence_mut(r.seq).unwrap().vca_groups.clear();
+    assert!(close(level(&r), 0.4, 1e-6), "stale membership: {}", level(&r));
+}

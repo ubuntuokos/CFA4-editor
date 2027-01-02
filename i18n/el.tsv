@@ -7751,3 +7751,10 @@ skills.install	Removed the skill {name} from {target}.	Το skill {name} αφα�
 	Read only: running workflows cannot be changed from here yet.	Μόνο για ανάγνωση: οι ροές εργασίας που εκτελούνται δεν μπορούν ακόμη να αλλάξουν από εδώ.
 	Blur Background…	Θάμπωμα φόντου…
 	Replace Background…	Αντικατάσταση φόντου…
+	New VCA Group	Νέα ομάδα VCA
+	Delete VCA Group	Διαγραφή ομάδας VCA
+	No VCA	Χωρίς VCA
+	VCA group	Ομάδα VCA
+	VCA group level	Στάθμη ομάδας VCA
+	VCA group name	Όνομα ομάδας VCA
+	Mute VCA group	Σίγαση ομάδας VCA

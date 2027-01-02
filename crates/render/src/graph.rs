@@ -331,6 +331,7 @@ fn sequence_own(seq: &Sequence) -> Result<Value, GraphError> {
             "master_volume_db",
             "master_effects",
             "master_mixer",
+            "vca_groups",
         ] {
             m.remove(k);
         }

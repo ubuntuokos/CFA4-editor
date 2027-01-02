@@ -7752,3 +7752,10 @@ skills.install	Removed the skill {name} from {target}.	Скилът {name} е п
 	Read only: running workflows cannot be changed from here yet.	Само за четене: все още изпълняваните работни процеси не могат да се променят оттук.
 	Blur Background…	Размазване на фона…
 	Replace Background…	Замяна на фона…
+	New VCA Group	Нова VCA група
+	Delete VCA Group	Изтриване на VCA групата
+	No VCA	Без VCA
+	VCA group	VCA група
+	VCA group level	Ниво на VCA групата
+	VCA group name	Име на VCA групата
+	Mute VCA group	Заглушаване на VCA групата

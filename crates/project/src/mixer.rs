@@ -188,6 +188,31 @@ pub struct MixerStrip {
     pub solo_safe: bool,
     /// How clip audio feeds the track.
     pub input_map: InputMap,
+    /// VCA group ([`crate::Sequence::vca_groups`]) whose fader offsets and mute apply to this
+    /// strip. Audio and submix strips only; the Mix has none.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub vca: Option<TrackId>,
+}
+
+/// A VCA group: a control-only fader. No audio passes through it; its level (dB) is added to the
+/// fader of every member strip and its mute mutes them, so pre-fader sends are not affected.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct VcaGroup {
+    pub id: TrackId,
+    pub name: String,
+    #[serde(default)]
+    pub gain_db: f64,
+    #[serde(default)]
+    pub muted: bool,
+}
+
+/// At most this many VCA groups per sequence.
+pub const MAX_VCA_GROUPS: usize = 64;
+
+/// What a VCA group does to a member strip: the fader offset (dB; `None` when the group is at −∞
+/// or muted, so the strip is silent).
+pub fn vca_offset_db(group: &VcaGroup) -> Option<f64> {
+    if group.muted || group.gain_db.is_nan() || group.gain_db <= FADER_MIN_DB { None } else { Some(group.gain_db.min(FADER_MAX_DB)) }
 }
 
 /// Description of an automation lane for display and value ranges.
@@ -392,6 +417,11 @@ impl crate::Sequence {
         self.audio_tracks.iter().chain(&self.submix_tracks).map(|t| t.id).chain(std::iter::once(MASTER_STRIP)).collect()
     }
 
+    /// The VCA group strip `id` belongs to, if any.
+    pub fn vca_of(&self, id: TrackId) -> Option<&VcaGroup> {
+        let g = self.mix_track(id)?.mixer.vca?;
+        self.vca_groups.iter().find(|v| v.id == g)
+    }
     /// An audio or submix track (the strips that have a fader besides the Mix).
     pub fn mix_track(&self, id: TrackId) -> Option<&Track> {
         self.audio_tracks.iter().chain(&self.submix_tracks).find(|t| t.id == id).map(|t| &**t)

@@ -35,7 +35,9 @@ use serde_json::{Value, json};
 use cfa4_project::mixer::{
     self as pm, FADER_MAX_DB, FADER_MIN_DB, LANE_MUTE, LANE_PAN, LANE_VOLUME, MASTER_STRIP, lane_info, parse_fx_lane, parse_send_lane, thin_points, write_lane,
 };
-use cfa4_project::{AudioChannels, AutomationMode, ClipId, InputMap, ItemId, Param, ParamValue, Sequence, Track, TrackId, TrackKind, TrackSend, find_effect};
+use cfa4_project::{
+    AudioChannels, AutomationMode, ClipId, InputMap, ItemId, Param, ParamValue, Sequence, Track, TrackId, TrackKind, TrackSend, VcaGroup, find_effect,
+};
 use cfa4_time::{TICKS_PER_SECOND, Tick};
 
 use crate::commands::{CommandSpec, always, bad, bool_p, f64_p, has_seq, str_p, time_p, u64_p};
@@ -635,6 +637,112 @@ pub(crate) fn channels_from(s: &str) -> Option<AudioChannels> {
     }
 }
 
+/// `"VCA1"` … by position, as the strips are `"A1"` / `"S1"`.
+fn vca_label(seq: &Sequence, id: TrackId) -> String {
+    seq.vca_groups.iter().position(|v| v.id == id).map_or_else(String::new, |i| format!("VCA{}", i + 1))
+}
+
+/// A VCA group named by `"VCA1"`, its id, or its name.
+fn vca_ref(seq: &Sequence, v: &Value) -> Option<TrackId> {
+    if let Some(n) = v.as_u64() {
+        return seq.vca_groups.iter().map(|g| g.id).find(|id| id.0 == n);
+    }
+    let s = v.as_str()?;
+    seq.vca_groups.iter().find(|g| vca_label(seq, g.id).eq_ignore_ascii_case(s)).or_else(|| seq.vca_groups.iter().find(|g| g.name == s)).map(|g| g.id)
+}
+
+fn vca_p(s: &Session, p: &Value, cmd: &str) -> Result<TrackId> {
+    let seq = active_seq(s)?;
+    let v = p.get("vca").ok_or_else(|| bad(cmd, "need `vca`"))?;
+    vca_ref(seq, v).ok_or_else(|| bad(cmd, format!("no VCA group {v}")))
+}
+
+/// JSON view of one VCA group.
+fn vca_json(seq: &Sequence, id: TrackId) -> Value {
+    let Some(g) = seq.vca_groups.iter().find(|g| g.id == id) else { return Value::Null };
+    let members: Vec<String> = seq.audio_tracks.iter().chain(&seq.submix_tracks).filter(|t| t.mixer.vca == Some(id)).map(|t| strip_label(seq, t.id)).collect();
+    json!({"id": id.0, "ref": vca_label(seq, id), "name": g.name, "gainDb": g.gain_db, "muted": g.muted, "members": members})
+}
+
+fn add_vca(s: &mut Session, p: &Value) -> Result<Value> {
+    const C: &str = "mixer.addVca";
+    let name = str_p(p, "name").map(str::to_string);
+    let seq = active_seq(s)?;
+    if seq.vca_groups.len() >= pm::MAX_VCA_GROUPS {
+        return Err(bad(C, format!("a sequence has at most {} VCA groups", pm::MAX_VCA_GROUPS)));
+    }
+    let members: Vec<TrackId> = match p.get("members") {
+        None => Vec::new(),
+        Some(v) => v
+            .as_array()
+            .ok_or_else(|| bad(C, "`members` must be a list of strips"))?
+            .iter()
+            .map(|m| strip_ref(seq, m).filter(|id| *id != MASTER_STRIP).ok_or_else(|| bad(C, format!("{m} cannot join a VCA group"))))
+            .collect::<Result<_>>()?,
+    };
+    let seq_id = s.state.active_sequence.ok_or(EngineError::NoSequence)?;
+    let id = s.edit("Add VCA Group", |pr, _| {
+        let id = TrackId(pr.alloc_id());
+        let seq = pr.sequence_mut(seq_id).ok_or(EngineError::NoSequence)?;
+        let name = name.unwrap_or_else(|| format!("VCA {}", seq.vca_groups.len() + 1));
+        seq.vca_groups.push(VcaGroup { id, name, gain_db: 0.0, muted: false });
+        for m in members {
+            seq.with_strip_mut(m, |t| t.mixer.vca = Some(id));
+        }
+        Ok(id)
+    })?;
+    Ok(vca_json(active_seq(s)?, id))
+}
+
+fn delete_vca(s: &mut Session, p: &Value) -> Result<Value> {
+    let id = vca_p(s, p, "mixer.deleteVca")?;
+    s.edit_sequence("Delete VCA Group", move |q, _, _| {
+        q.vca_groups.retain(|g| g.id != id);
+        for sid in q.strip_ids() {
+            q.with_strip_mut(sid, |t| {
+                if t.mixer.vca == Some(id) {
+                    t.mixer.vca = None;
+                }
+            });
+        }
+        Ok(())
+    })?;
+    Ok(Value::Null)
+}
+
+fn set_vca(s: &mut Session, p: &Value) -> Result<Value> {
+    const C: &str = "mixer.setVca";
+    let id = vca_p(s, p, C)?;
+    let name = str_p(p, "name").map(str::to_string);
+    let gain = match p.get("gainDb") {
+        None => None,
+        Some(v) => Some(v.as_f64().filter(|v| v.is_finite()).ok_or_else(|| bad(C, "`gainDb` needs a number"))?.clamp(FADER_MIN_DB, FADER_MAX_DB)),
+    };
+    let muted = bool_p(p, "muted");
+    let seq_id = s.state.active_sequence.ok_or(EngineError::NoSequence)?;
+    // a fader drag is one undo step
+    let merge = s.merge_from(p, || format!("mixer:vca:{}", id.0));
+    let edit = move |pr: &mut cfa4_project::Project, _: &mut crate::EditorState| {
+        let seq = pr.sequence_mut(seq_id).ok_or(EngineError::NoSequence)?;
+        let g = seq.vca_groups.iter_mut().find(|g| g.id == id).ok_or_else(|| bad(C, "no such VCA group"))?;
+        if let Some(n) = name {
+            g.name = n;
+        }
+        if let Some(v) = gain {
+            g.gain_db = v;
+        }
+        if let Some(v) = muted {
+            g.muted = v;
+        }
+        Ok(())
+    };
+    match merge {
+        Some(key) => s.edit_merged("VCA Group Settings", &key, edit)?,
+        None => s.edit("VCA Group Settings", edit)?,
+    }
+    Ok(vca_json(active_seq(s)?, id))
+}
+
 /// JSON view of one strip at time `t`.
 pub fn strip_json(s: &Session, seq: &Sequence, id: TrackId, t: Tick) -> Value {
     let Some(tr) = seq.strip(id) else { return Value::Null };
@@ -669,6 +777,7 @@ pub fn strip_json(s: &Session, seq: &Sequence, id: TrackId, t: Tick) -> Value {
         "recordArm": tr.mixer.record_arm,
         "soloSafe": tr.mixer.solo_safe,
         "inputMap": tr.mixer.input_map.label(),
+        "vca": seq.vca_of(id).map(|g| vca_label(seq, g.id)),
         "output": tr.mixer.output.map(|o| strip_label(seq, o)).unwrap_or_else(|| if id == MASTER_STRIP { String::new() } else { "Mix".into() }),
         "inserts": tr.effects.iter().enumerate().map(|(i, e)| json!({"slot": i, "effect": e.effect, "name": e.def().map(|d| d.name).unwrap_or(""), "enabled": e.enabled, "postFader": e.post_fader, "params": insert_params(e)})).collect::<Vec<_>>(),
         "sends": tr.mixer.sends.iter().enumerate().map(|(i, sd)| json!({"send": i, "target": strip_label(seq, sd.target), "levelDb": sd.level_db, "pan": sd.pan, "preFader": sd.pre_fader, "muted": sd.muted})).collect::<Vec<_>>(),
@@ -688,6 +797,7 @@ fn inspect(s: &mut Session, p: &Value) -> Result<Value> {
     let strips: Vec<Value> = seq.strip_ids().into_iter().map(|id| strip_json(s, seq, id, t)).collect();
     Ok(json!({
         "strips": strips,
+        "vcas": seq.vca_groups.iter().map(|g| vca_json(seq, g.id)).collect::<Vec<_>>(),
         "recording": s.mixrec.active(),
         "gestures": s.mixrec.gestures.iter().map(|g| json!({"strip": strip_label(seq, g.strip), "lane": g.lane, "mode": g.mode.label(), "touching": g.touching, "points": g.points.len(), "value": g.value()})).collect::<Vec<_>>(),
         "latencySamples": cfa4_render::mixer::graph_latency(seq),
@@ -718,6 +828,16 @@ fn set_strip(s: &mut Session, p: &Value) -> Result<Value> {
             } else {
                 Some(Some(o))
             }
+        }
+    };
+    let vca = match p.get("vca") {
+        None => None,
+        Some(Value::Null) => Some(None),
+        Some(v) => {
+            if id == MASTER_STRIP {
+                return Err(bad("mixer.setStrip", "the Mix cannot join a VCA group"));
+            }
+            Some(Some(vca_ref(seq, v).ok_or_else(|| bad("mixer.setStrip", format!("no VCA group {v}")))?))
         }
     };
     let p = p.clone();
@@ -755,6 +875,9 @@ fn set_strip(s: &mut Session, p: &Value) -> Result<Value> {
             }
             if let Some(o) = output {
                 t.mixer.output = o;
+            }
+            if let Some(v) = vca {
+                t.mixer.vca = v;
             }
         })
         .ok_or_else(|| EngineError::Other("no such strip".into()))
@@ -1254,9 +1377,21 @@ pub fn commands() -> Vec<CommandSpec> {
             "Track Mixer Settings",
             &[],
             None,
-            r#"{"strip":"A1"|"S1"|"Mix"|id,"name":str?,"volumeDb":f64?,"pan":f64?,"muted":bool?,"solo":bool?,"recordArm":bool?,"soloSafe":bool?,"mode":"Off|Read|Latch|Touch|Write"?,"output":"Mix"|"S1"?,"inputMap":"Stereo|Left|Right|Swap|Mono"?,"channels":"Mono|Stereo|5.1|7.1|7.1.2|7.1.4"?}"#,
+            r#"{"strip":"A1"|"S1"|"Mix"|id,"name":str?,"volumeDb":f64?,"pan":f64?,"muted":bool?,"solo":bool?,"recordArm":bool?,"soloSafe":bool?,"mode":"Off|Read|Latch|Touch|Write"?,"output":"Mix"|"S1"?,"inputMap":"Stereo|Left|Right|Swap|Mono"?,"channels":"Mono|Stereo|5.1|7.1|7.1.2|7.1.4"?,"vca":"VCA1"|id|null?}"#,
             has_seq,
             set_strip,
+            true,
+        ),
+        spec("mixer.addVca", "Add VCA Group", &[], None, r#"{"name":str?,"members":["A1"|"S1"|id,…]?}"#, has_seq, add_vca, true),
+        spec("mixer.deleteVca", "Delete VCA Group", &[], None, r#"{"vca":"VCA1"|id|name}"#, has_seq, delete_vca, true),
+        spec(
+            "mixer.setVca",
+            "VCA Group Settings",
+            &[],
+            None,
+            r#"{"vca":"VCA1"|id|name,"name":str?,"gainDb":f64?,"muted":bool?,"merge":bool|key?,"begin":bool?}"#,
+            has_seq,
+            set_vca,
             true,
         ),
         spec(

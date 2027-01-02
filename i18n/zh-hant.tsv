@@ -7748,3 +7748,10 @@ skills.install	Removed the skill {name} from {target}.	已從 {target} 移除技
 	Read only: running workflows cannot be changed from here yet.	唯讀：目前尚無法在此變更執行中的工作流程。
 	Blur Background…	模糊背景…
 	Replace Background…	替換背景…
+	New VCA Group	新增 VCA 群組
+	Delete VCA Group	刪除 VCA 群組
+	No VCA	無 VCA
+	VCA group	VCA 群組
+	VCA group level	VCA 群組音量
+	VCA group name	VCA 群組名稱
+	Mute VCA group	VCA 群組靜音

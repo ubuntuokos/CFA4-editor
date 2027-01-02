@@ -7749,3 +7749,10 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} verwijderd u
 	Read only: running workflows cannot be changed from here yet.	Alleen-lezen: lopende werkstromen kunnen hier nog niet worden gewijzigd.
 	Blur Background…	Achtergrond vervagen…
 	Replace Background…	Achtergrond vervangen…
+	New VCA Group	Nieuwe VCA-groep
+	Delete VCA Group	VCA-groep verwijderen
+	No VCA	Geen VCA
+	VCA group	VCA-groep
+	VCA group level	Niveau van VCA-groep
+	VCA group name	Naam van VCA-groep
+	Mute VCA group	VCA-groep dempen

@@ -18,7 +18,7 @@ from typing import Any, cast
 
 from PySide6.QtCore import QEvent, QPointF, QRectF, QSize, Qt, QTimer, Signal
 from PySide6.QtGui import QColor, QFont, QIcon, QMouseEvent, QPainter, QPaintEvent, QPen, QPixmap, QWheelEvent
-from PySide6.QtWidgets import QHBoxLayout, QLabel, QMenu, QScrollArea, QToolButton, QVBoxLayout, QWidget
+from PySide6.QtWidgets import QHBoxLayout, QInputDialog, QLabel, QMenu, QScrollArea, QSlider, QToolButton, QVBoxLayout, QWidget
 
 from .. import theme
 from ..design import scale
@@ -236,6 +236,10 @@ class Strip(QWidget):
             y += 126
         r["mode"] = QRectF(4, y, w - 8, 20)
         y += 26
+        if self.panel.vcas:  # the Mix has none, but keeps the same row so the faders line up
+            if not self.is_master:
+                r["vca"] = QRectF(4, y, w - 8, 20)
+            y += 24
         if not self.is_master:
             bw = 18
             bx = w / 2 - bw * 1.5 - 6
@@ -266,6 +270,8 @@ class Strip(QWidget):
             pp = self.pan51()
             out.append((f"{ap}.pan51", r["pan51"], f"5.1 panner x {pp['x']:.0f} y {pp['y']:.0f}"))
         out.append((f"{ap}.mode", r["mode"], f"Automation mode: {self.data.get('mode') or 'Read'}"))
+        if "vca" in r:
+            out.append((f"{ap}.vca", r["vca"], f"VCA group: {self.data.get('vca') or '-'}"))
         if "mute" in r:
             out.append((f"{ap}.mute", r["mute"], "Mute Track"))
             out.append((f"{ap}.solo", r["solo"], "Solo Track"))
@@ -282,7 +288,8 @@ class Strip(QWidget):
         return [(pid, rect, label) for pid, rect, label in out if not rect.isEmpty()]
 
     def needed_height(self) -> float:
-        return 4 + (10 * SLOT_H + 10 if self.panel.fx_open else 0) + 126 + 26 + 24 + 6 + 170 + 42
+        vca = 24 if self.panel.vcas else 0
+        return 4 + (10 * SLOT_H + 10 if self.panel.fx_open else 0) + 126 + 26 + vca + 24 + 6 + 170 + 42
 
     def fader_y(self, db: float) -> float:
         t = self.regions["track"]
@@ -372,6 +379,9 @@ class Strip(QWidget):
                 p.drawText(QRectF(kc.x() + 14, kc.y() + 10, 16, 14), Qt.AlignmentFlag.AlignCenter, "R")
         mode = str(self.data.get("mode") or "Read")
         box(r["mode"], tr(mode))
+        if "vca" in r:
+            ref = self.data.get("vca")
+            box(r["vca"], self.panel.vca_name(str(ref)) if ref else tr("No VCA"), ref is not None)
         if self.panel.recording and mode in ("Latch", "Touch", "Write"):
             p.setPen(QPen(RED, 1))
             p.setBrush(Qt.BrushStyle.NoBrush)
@@ -572,6 +582,7 @@ class Strip(QWidget):
             "input": tr("Input channel mapping"),
             "output": tr("Track output assignment"),
             "mode": tr("Automation mode"),
+            "vca": tr("VCA group"),
         }.get(key or "", "")
 
     def menu_for(self, key: str) -> QMenu | None:
@@ -594,6 +605,11 @@ class Strip(QWidget):
             item(tr("Mix"), "mixer.setStrip", {"strip": sid, "output": "Mix"}, self.data.get("output") == "Mix", "Mix")
             for s in self.panel.targets(self.data):
                 item(str(s.get("name")), "mixer.setStrip", {"strip": sid, "output": s.get("ref")}, self.data.get("output") == s.get("ref"), str(s.get("ref")))
+        elif key == "vca":
+            item(tr("No VCA"), "mixer.setStrip", {"strip": sid, "vca": None}, not self.data.get("vca"), "none")
+            for v in self.panel.vcas:
+                ref = str(v.get("ref"))
+                item(f"{ref}  {v.get('name')}", "mixer.setStrip", {"strip": sid, "vca": v.get("id")}, self.data.get("vca") == ref, ref)
         elif key == "mode":
             for m in MODES:
                 item(tr(m), "mixer.setStrip", {"strip": sid, "mode": m}, self.data.get("mode") == m, m)
@@ -654,6 +670,104 @@ class Strip(QWidget):
         return menu
 
 
+VCA_STRIP_W = 66
+VCA_STEPS = 1000  # slider resolution over the fader taper
+
+
+class VcaStrip(QWidget):
+    """A VCA group: a control-only fader. Its level is added to its member strips' faders and its
+    mute mutes them (``mixer.setVca``); a drag is one undo step."""
+
+    command = Signal(str, dict)
+
+    def __init__(self, panel: TrackMixerPanel) -> None:
+        super().__init__(panel.strips_box)
+        self.data: dict[str, Any] = {}
+        self._fresh = True  # the next slider change starts a new undo step
+        self.setFixedWidth(VCA_STRIP_W)
+        self.menu_button = QToolButton(self)
+        self.menu_button.setText("VCA ≡")
+        self.menu_button.setAutoRaise(True)
+        self.menu_button.setPopupMode(QToolButton.ToolButtonPopupMode.InstantPopup)
+        self.menu_button.setStyleSheet("QToolButton::menu-indicator { image: none; }")
+        menu = QMenu(self.menu_button)
+        self.rename_action = menu.addAction(tr("Rename…"))
+        self.rename_action.triggered.connect(lambda _c=False: self.rename())
+        self.delete_action = menu.addAction(tr("Delete VCA Group"))
+        self.delete_action.triggered.connect(lambda _c=False: self.command.emit("mixer.deleteVca", {"vca": self.sid()}))
+        self.menu_button.setMenu(menu)
+        self.mute = QToolButton(self)
+        self.mute.setText("M")
+        self.mute.setCheckable(True)
+        self.mute.setToolTip(tr("Mute VCA group"))
+        self.mute.setStyleSheet(f"QToolButton:checked {{ background: {MUTE_ON.name()}; color: {content.ON_LIT_SWITCH}; }}")
+        self.mute.clicked.connect(lambda on: self.command.emit("mixer.setVca", {"vca": self.sid(), "muted": bool(on)}))
+        self.slider = QSlider(Qt.Orientation.Vertical, self)
+        self.slider.setRange(0, VCA_STEPS)
+        self.slider.setToolTip(tr("VCA group level"))
+        self.slider.setAccessibleName(tr("VCA group level"))
+        self.slider.sliderPressed.connect(self._start)
+        self.slider.valueChanged.connect(self._slid)
+        self.value = hot(self, FADER_MIN_DB, FADER_MAX_DB, 0.1)
+        self.value.set_default(0.0)
+        self.value.edited.connect(lambda v, begin: self.command.emit(
+            "mixer.setVca", {"vca": self.sid(), "gainDb": v, "merge": self.value.merge, "begin": begin}))
+        self.value.cancelled.connect(lambda key: self.command.emit("history.cancelGesture", {"key": key}))
+        self.name = QLabel(self)
+        self.name.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        box = QVBoxLayout(self)
+        box.setContentsMargins(scale.px(2), scale.px(2), scale.px(2), scale.px(2))
+        box.addWidget(self.menu_button, 0, Qt.AlignmentFlag.AlignHCenter)
+        box.addWidget(self.mute, 0, Qt.AlignmentFlag.AlignHCenter)
+        box.addWidget(self.slider, 1, Qt.AlignmentFlag.AlignHCenter)
+        box.addWidget(self.value)
+        box.addWidget(self.name)
+
+    def sid(self) -> Any:
+        return self.data.get("id")
+
+    def gain(self) -> float:
+        try:
+            return float(self.data.get("gainDb", 0.0))
+        except (TypeError, ValueError):
+            return 0.0
+
+    def set_data(self, data: dict[str, Any]) -> None:
+        self.data = data
+        ap = f"mixer.{data.get('ref')}"
+        self.setObjectName(ap)
+        for part, w in (("menu", self.menu_button), ("mute", self.mute), ("fader", self.slider), ("value", self.value), ("name", self.name)):
+            w.setObjectName(f"{ap}.{part}")
+        self.rename_action.setObjectName(f"{ap}.rename")
+        self.delete_action.setObjectName(f"{ap}.delete")
+        self.mute.setChecked(bool(data.get("muted")))
+        if not self.slider.isSliderDown():
+            self.slider.blockSignals(True)
+            self.slider.setValue(round(db_to_pos(self.gain()) * VCA_STEPS))
+            self.slider.blockSignals(False)
+        self.value.set_value(max(FADER_MIN_DB, self.gain()))
+        members = ", ".join(str(m) for m in data.get("members") or [])
+        name = str(data.get("name") or "")
+        self.name.setText(self.name.fontMetrics().elidedText(name, Qt.TextElideMode.ElideRight, VCA_STRIP_W - scale.px(6)))
+        self.setToolTip(f"{name}: {members}" if members else name)
+
+    def _start(self) -> None:
+        self._fresh = True
+
+    def _slid(self, value: int) -> None:
+        dragging = self.slider.isSliderDown()
+        begin = self._fresh or not dragging  # each key or page step is its own undo step
+        self._fresh = False
+        db = round(pos_to_db(value / VCA_STEPS), 2)
+        self.value.set_value(db)
+        self.command.emit("mixer.setVca", {"vca": self.sid(), "gainDb": db, "merge": True, "begin": begin})
+
+    def rename(self) -> None:
+        name, ok = QInputDialog.getText(self, tr("Rename…"), tr("VCA group name"), text=str(self.data.get("name") or ""))
+        if ok and name.strip():
+            self.command.emit("mixer.setVca", {"vca": self.sid(), "name": name.strip()})
+
+
 class TrackMixerPanel(QWidget):
     command = Signal(str, dict)
     transport = Signal(str)  # a footer button: goIn, goOut, toggle, inToOut, loop
@@ -669,6 +783,8 @@ class TrackMixerPanel(QWidget):
         self.meter_input_only = False
         self.input_level = 0.0  # the voice-over input's peak (linear), for Meter Input(s) Only
         self.strips_data: list[dict[str, Any]] = []
+        self.vcas: list[dict[str, Any]] = []
+        self.vca_strips: list[VcaStrip] = []
         self.audio_effects: list[dict[str, Any]] = []
         self.sequence: dict[str, Any] | None = None
         self.side = QWidget(self)
@@ -778,6 +894,9 @@ class TrackMixerPanel(QWidget):
     def strip_name(self, ref: str) -> str:
         return next((str(s.get("name")) for s in self.strips_data if s.get("ref") == ref), ref)
 
+    def vca_name(self, ref: str) -> str:
+        return next((str(v.get("name")) for v in self.vcas if v.get("ref") == ref), ref)
+
     def targets(self, strip: dict[str, Any]) -> list[dict[str, Any]]:
         """Submixes a strip may route to (all for tracks; only later ones for submixes)."""
         subs = [s for s in self.strips_data if s.get("kind") == "submix"]
@@ -795,6 +914,7 @@ class TrackMixerPanel(QWidget):
         data = result if isinstance(result, dict) else {}
         self.recording = bool(data.get("recording"))
         self.strips_data = [s for s in data.get("strips") or [] if isinstance(s, dict)]
+        self.vcas = [v for v in data.get("vcas") or [] if isinstance(v, dict)]
         shown = [s for s in self.strips_data if str(s.get("ref")) not in self.hidden]
         while len(self.strips) < len(shown):
             st = Strip(self)
@@ -807,6 +927,19 @@ class TrackMixerPanel(QWidget):
                 st.show()
             else:
                 st.hide()
+        while len(self.vca_strips) < len(self.vcas):
+            vs = VcaStrip(self)
+            vs.command.connect(self.command.emit)
+            self.vca_strips.append(vs)
+        for i, vs in enumerate(self.vca_strips):
+            # after the channel strips (the layout's last item is the stretch)
+            self.strips_layout.removeWidget(vs)
+            if i < len(self.vcas):
+                self.strips_layout.insertWidget(self.strips_layout.count() - 1, vs)
+                vs.set_data(self.vcas[i])
+                vs.show()
+            else:
+                vs.hide()
         need = int(max((st.needed_height() for st in self.strips[: len(shown)]), default=0))
         self.strips_box.setMinimumHeight(need)
         ft = frame_ticks((sequence or {}).get("settings"))
@@ -888,6 +1021,10 @@ class TrackMixerPanel(QWidget):
         a = sub.addAction(tr("Show All"))
         a.setObjectName("mixer.showHide.all")
         a.triggered.connect(self.show_all)
+        vca = m.addAction(tr("New VCA Group"))
+        vca.setObjectName("mixer.menu.newVca")
+        vca.setEnabled(self.sequence is not None)
+        vca.triggered.connect(lambda _c=False: self.command.emit("mixer.addVca", {}))
         meter = m.addAction(tr("Meter Input(s) Only") + self._key_text("mixer.meterInputOnly"))
         meter.setObjectName("mixer.menu.meterInputOnly")
         meter.setCheckable(True)
@@ -907,11 +1044,11 @@ class TrackMixerPanel(QWidget):
 
     def set_hidden(self, ref: str, hidden: bool) -> None:
         (self.hidden.add if hidden else self.hidden.discard)(ref)
-        self.set_state({"strips": self.strips_data, "recording": self.recording}, self.sequence, self.now)
+        self.set_state({"strips": self.strips_data, "vcas": self.vcas, "recording": self.recording}, self.sequence, self.now)
 
     def show_all(self) -> None:
         self.hidden.clear()
-        self.set_state({"strips": self.strips_data, "recording": self.recording}, self.sequence, self.now)
+        self.set_state({"strips": self.strips_data, "vcas": self.vcas, "recording": self.recording}, self.sequence, self.now)
 
 
 

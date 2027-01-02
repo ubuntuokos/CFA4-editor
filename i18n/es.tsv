@@ -7777,3 +7777,10 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} eliminado de
 	Read only: running workflows cannot be changed from here yet.	Solo lectura: los flujos de trabajo en curso aún no se pueden modificar desde aquí.
 	Blur Background…	Desenfocar fondo…
 	Replace Background…	Reemplazar fondo…
+	New VCA Group	Nuevo grupo VCA
+	Delete VCA Group	Eliminar grupo VCA
+	No VCA	Sin VCA
+	VCA group	Grupo VCA
+	VCA group level	Nivel del grupo VCA
+	VCA group name	Nombre del grupo VCA
+	Mute VCA group	Silenciar grupo VCA

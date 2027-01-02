@@ -7743,3 +7743,10 @@ skills.install	Removed the skill {name} from {target}.	스킬 {name}을(를) {ta
 	Read only: running workflows cannot be changed from here yet.	읽기 전용: 실행 중인 워크플로는 아직 여기에서 변경할 수 없습니다.
 	Blur Background…	배경 흐리게…
 	Replace Background…	배경 바꾸기…
+	New VCA Group	새 VCA 그룹
+	Delete VCA Group	VCA 그룹 삭제
+	No VCA	VCA 없음
+	VCA group	VCA 그룹
+	VCA group level	VCA 그룹 레벨
+	VCA group name	VCA 그룹 이름
+	Mute VCA group	VCA 그룹 음소거

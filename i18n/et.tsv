@@ -7751,3 +7751,10 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} eemaldati as
 	Read only: running workflows cannot be changed from here yet.	Ainult lugemiseks: käimasolevaid töövooge ei saa siit veel muuta.
 	Blur Background…	Hägusta taust…
 	Replace Background…	Asenda taust…
+	New VCA Group	Uus VCA-rühm
+	Delete VCA Group	Kustuta VCA-rühm
+	No VCA	VCA puudub
+	VCA group	VCA-rühm
+	VCA group level	VCA-rühma tase
+	VCA group name	VCA-rühma nimi
+	Mute VCA group	Vaigista VCA-rühm

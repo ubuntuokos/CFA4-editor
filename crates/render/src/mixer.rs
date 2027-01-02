@@ -203,6 +203,11 @@ pub fn balance(pan: f32) -> (f32, f32) {
     pan_gains(pan.clamp(-1.0, 1.0))
 }
 
+/// The VCA fader offset of strip `id` (see [`Strip::vca_db`]).
+fn vca_db(seq: &Sequence, id: TrackId) -> Option<f64> {
+    seq.vca_of(id).map_or(Some(0.0), cfa4_project::mixer::vca_offset_db)
+}
+
 #[inline]
 fn db_gain(db: f64) -> f32 {
     if db <= cfa4_project::mixer::FADER_MIN_DB { 0.0 } else { 10f64.powf(db / 20.0) as f32 }
@@ -298,6 +303,9 @@ struct Strip<'a> {
     post: Vec<Insert<'a>>,
     /// Silent (solo-muted, or muted with nothing tapping before the mute).
     silent: bool,
+    /// The VCA group's fader offset (dB), 0 without one; `None` silences the strip after the
+    /// pre-fader sends (group muted or at −∞).
+    vca_db: Option<f64>,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
@@ -349,6 +357,7 @@ impl<'a> Plan<'a> {
                 pre: inserts(t, false),
                 post: inserts(t, true),
                 silent: false,
+                vca_db: vca_db(seq, t.id),
             });
         }
         for t in &seq.submix_tracks {
@@ -359,11 +368,12 @@ impl<'a> Plan<'a> {
                 pre: inserts(t, false),
                 post: inserts(t, true),
                 silent: false,
+                vca_db: vca_db(seq, t.id),
             });
         }
         let m = seq.master_strip();
         let mw = width_of(m.channels);
-        strips.push(Strip { track: Cow::Owned(m), kind: Kind::Master, width: mw, pre: Vec::new(), post: Vec::new(), silent: false });
+        strips.push(Strip { track: Cow::Owned(m), kind: Kind::Master, width: mw, pre: Vec::new(), post: Vec::new(), silent: false, vca_db: Some(0.0) });
         let mi = strips.len() - 1;
         // master inserts borrow from the sequence (same effects as the owned copy)
         {
@@ -458,7 +468,7 @@ impl<'a> Plan<'a> {
         // statically muted with nothing before the mute that is heard: skip entirely
         for (i, s) in self.strips.iter_mut().enumerate() {
             let id = s.track.id;
-            let mute_static = Lane::new(&s.track, id, LANE_MUTE, ovs).constant().is_some_and(|m| m >= 0.5);
+            let mute_static = s.vca_db.is_none() || Lane::new(&s.track, id, LANE_MUTE, ovs).constant().is_some_and(|m| m >= 0.5);
             let pre_sends = self.routes.iter().any(|r| r.src == i && r.tap == Tap::Pre);
             if s.kind != Kind::Master && mute_static && !pre_sends {
                 s.silent = true;
@@ -832,7 +842,12 @@ fn run_strip(
         None => apply_gain(&mut buf, None, &scratch),
     }
     let vol = Lane::new(tr, id, LANE_VOLUME, ovs);
-    let g = vol.fill(c_b, sr, &mut scratch, db_gain);
+    // a VCA offsets the fader; a fader at −∞ stays silent whatever the group adds
+    let offset = s.vca_db;
+    let g = vol.fill(c_b, sr, &mut scratch, |v| match offset {
+        Some(o) if v > cfa4_project::mixer::FADER_MIN_DB => db_gain(v + o),
+        _ => 0.0,
+    });
     apply_gain(&mut buf, g, &scratch);
     let meter: Vec<f32> = buf.iter().map(|c| c[skip.min(n)..].iter().fold(0f32, |a, x| a.max(x.abs()))).collect();
     run_inserts(&mut st.post, &s.post, &mut buf, x0, lat_b, sr);

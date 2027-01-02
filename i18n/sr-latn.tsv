@@ -7751,3 +7751,10 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} uklonjen iz 
 	Read only: running workflows cannot be changed from here yet.	Samo za čitanje: pokrenuti tokovi rada odavde se još ne mogu menjati.
 	Blur Background…	Zamuti pozadinu…
 	Replace Background…	Zameni pozadinu…
+	New VCA Group	Nova VCA grupa
+	Delete VCA Group	Obriši VCA grupu
+	No VCA	Bez VCA
+	VCA group	VCA grupa
+	VCA group level	Nivo VCA grupe
+	VCA group name	Naziv VCA grupe
+	Mute VCA group	Isključi zvuk VCA grupe
