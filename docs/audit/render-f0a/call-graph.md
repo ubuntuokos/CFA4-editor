@@ -54,6 +54,7 @@ graph LR
   cfa4_ffmpeg --> cfa4_time
   cfa4_frame --> cfa4_color
   cfa4_frame --> cfa4_time
+  cfa4_golden --> cfa4_color
   cfa4_golden --> cfa4_metrics
   cfa4_gpu --> cfa4_color
   cfa4_gpu --> cfa4_frame
@@ -770,6 +771,8 @@ graph LR
 | `cfa4-frame/pool.rs` | `cfa4-time` | `Tick` |
 | `cfa4-frame/side.rs` | `cfa4-color` | `ColorInfo`, `HdrMetadata` |
 | `cfa4-frame/side.rs` | `cfa4-time` | `Tick` |
+| `cfa4-golden/parity.rs` | `cfa4-color` | `Gamut` |
+| `cfa4-golden/parity.rs` | `cfa4-metrics` | `MetricError` |
 | `cfa4-golden/validation.rs` | `cfa4-metrics` | `MetricError` |
 | `cfa4-gpu/assist.rs` | `cfa4-color` | `Lut` |
 | `cfa4-gpu/assist.rs` | `cfa4-render` | `assist` |
@@ -1181,7 +1184,7 @@ graph LR
 
 ## 4. Nyilvános típusok osztályonként
 
-A többi 1017 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
+A többi 1018 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
 
 ### Képkocka, kép, pixel (44)
 
