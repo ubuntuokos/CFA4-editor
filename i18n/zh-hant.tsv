@@ -7748,3 +7748,17 @@ skills.install	Removed the skill {name} from {target}.	已從 {target} 移除技
 	Read only: running workflows cannot be changed from here yet.	唯讀：目前尚無法在此變更執行中的工作流程。
 	Blur Background…	模糊背景…
 	Replace Background…	替換背景…
+	Peak video memory	顯示記憶體峰值
+	Estimated video memory	預估顯示記憶體
+	Proposed by	提議者
+	Proposed	已提議
+	Revoked	已撤銷
+	Alternatives	其他候選
+	Older decisions	較早的決定
+	Approve	核准
+	Revoke	撤銷
+	Decisions	決定
+	Experience	經驗
+	No GPU decisions yet.	尚無 GPU 決定。
+	GPU Decisions	GPU 決定
+	The CFA4 database is not available, so the GPU decisions cannot be shown.	CFA4 資料庫無法使用，因此無法顯示 GPU 決定。

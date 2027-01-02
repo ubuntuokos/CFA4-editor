@@ -7751,3 +7751,17 @@ skills.install	Removed the skill {name} from {target}.	Το skill {name} αφα�
 	Read only: running workflows cannot be changed from here yet.	Μόνο για ανάγνωση: οι ροές εργασίας που εκτελούνται δεν μπορούν ακόμη να αλλάξουν από εδώ.
 	Blur Background…	Θάμπωμα φόντου…
 	Replace Background…	Αντικατάσταση φόντου…
+	Peak video memory	Μέγιστη μνήμη βίντεο
+	Estimated video memory	Εκτιμώμενη μνήμη βίντεο
+	Proposed by	Προτάθηκε από
+	Proposed	Προτεινόμενο
+	Revoked	Ανακλήθηκε
+	Alternatives	Εναλλακτικές
+	Older decisions	Παλαιότερες αποφάσεις
+	Approve	Έγκριση
+	Revoke	Ανάκληση
+	Decisions	Αποφάσεις
+	Experience	Εμπειρία
+	No GPU decisions yet.	Δεν υπάρχουν ακόμη αποφάσεις GPU.
+	GPU Decisions	Αποφάσεις GPU
+	The CFA4 database is not available, so the GPU decisions cannot be shown.	Η βάση δεδομένων του CFA4 δεν είναι διαθέσιμη, επομένως οι αποφάσεις GPU δεν μπορούν να εμφανιστούν.

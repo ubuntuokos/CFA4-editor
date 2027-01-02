@@ -28,6 +28,7 @@ MODEL_FILES = N_("The model files are missing or have changed. Check the model i
 LICENSE = N_("The license of this model has not been accepted yet. Accept it in the Model Manager.")
 RESOURCES = N_("There is not enough memory, or the device is busy or unavailable. Try again later or choose a smaller model.")
 SECURITY = N_("The security policy refused the request.")
+DATABASE = N_("The CFA4 database is not available, so the GPU decisions cannot be shown.")
 GENERIC = N_("The runtime could not complete the request. The details are in the diagnostics export.")
 
 # error code (after ``AI_RUNTIME_``) -> sentence; anything else is GENERIC
@@ -51,6 +52,7 @@ SENTENCES: dict[str, str] = {
     "RESOURCE_REJECTED": RESOURCES,
     "DEVICE_UNAVAILABLE": RESOURCES,
     "SECURITY_REJECTED": SECURITY,
+    "DATABASE_UNAVAILABLE": DATABASE,
 }
 
 

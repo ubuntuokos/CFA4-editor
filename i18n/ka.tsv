@@ -7752,3 +7752,17 @@ skills.install	Removed the skill {name} from {target}.	სქილი {name} �
 	Read only: running workflows cannot be changed from here yet.	მხოლოდ წასაკითხად: მიმდინარე სამუშაო პროცესების აქედან შეცვლა ჯერ შეუძლებელია.
 	Blur Background…	ფონის დაბინდვა…
 	Replace Background…	ფონის ჩანაცვლება…
+	Peak video memory	ვიდეომეხსიერების პიკი
+	Estimated video memory	ვიდეომეხსიერების შეფასება
+	Proposed by	შემომთავაზებელი
+	Proposed	შემოთავაზებული
+	Revoked	გაუქმებული
+	Alternatives	სხვა ვარიანტები
+	Older decisions	ძველი გადაწყვეტილებები
+	Approve	დამტკიცება
+	Revoke	გაუქმება
+	Decisions	გადაწყვეტილებები
+	Experience	გამოცდილება
+	No GPU decisions yet.	GPU-ს გადაწყვეტილებები ჯერ არ არის.
+	GPU Decisions	GPU-ს გადაწყვეტილებები
+	The CFA4 database is not available, so the GPU decisions cannot be shown.	CFA4-ის მონაცემთა ბაზა მიუწვდომელია, ამიტომ GPU-ს გადაწყვეტილებების ჩვენება შეუძლებელია.

@@ -79,6 +79,7 @@ mod gesture;
 pub mod gesture_evdev;
 pub mod gesture_runtime;
 pub mod gesture_ui;
+pub mod gpu_decisions;
 mod graphic_describe;
 mod graphic_lines;
 mod graphic_merge;

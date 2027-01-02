@@ -7752,3 +7752,17 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} pašalintas 
 	Read only: running workflows cannot be changed from here yet.	Tik skaitymui: vykdomų darbų eigų iš čia dar negalima keisti.
 	Blur Background…	Suliesti foną…
 	Replace Background…	Pakeisti foną…
+	Peak video memory	Didžiausias vaizdo atminties naudojimas
+	Estimated video memory	Numatoma vaizdo atmintis
+	Proposed by	Pasiūlė
+	Proposed	Pasiūlyta
+	Revoked	Atšaukta
+	Alternatives	Kiti variantai
+	Older decisions	Senesni sprendimai
+	Approve	Patvirtinti
+	Revoke	Atšaukti patvirtinimą
+	Decisions	Sprendimai
+	Experience	Patirtis
+	No GPU decisions yet.	GPU sprendimų dar nėra.
+	GPU Decisions	GPU sprendimai
+	The CFA4 database is not available, so the GPU decisions cannot be shown.	CFA4 duomenų bazė nepasiekiama, todėl GPU sprendimų parodyti negalima.

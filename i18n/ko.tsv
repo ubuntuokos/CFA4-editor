@@ -7743,3 +7743,17 @@ skills.install	Removed the skill {name} from {target}.	스킬 {name}을(를) {ta
 	Read only: running workflows cannot be changed from here yet.	읽기 전용: 실행 중인 워크플로는 아직 여기에서 변경할 수 없습니다.
 	Blur Background…	배경 흐리게…
 	Replace Background…	배경 바꾸기…
+	Peak video memory	최대 비디오 메모리
+	Estimated video memory	예상 비디오 메모리
+	Proposed by	제안자
+	Proposed	제안됨
+	Revoked	철회됨
+	Alternatives	다른 후보
+	Older decisions	이전 결정
+	Approve	승인
+	Revoke	철회
+	Decisions	결정
+	Experience	경험
+	No GPU decisions yet.	아직 GPU 결정이 없습니다.
+	GPU Decisions	GPU 결정
+	The CFA4 database is not available, so the GPU decisions cannot be shown.	CFA4 데이터베이스를 사용할 수 없어 GPU 결정을 표시할 수 없습니다.

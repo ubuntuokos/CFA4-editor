@@ -185,6 +185,8 @@ fn launch(paths: &Paths, data_dir: &std::path::Path) -> Result<Value> {
     let mut child = Command::new(&paths.service)
         .env_clear()
         .env("CFA4_AI_SERVICE_TOKEN", &token)
+        // Where `db.toml` is (the decision registry, `gpuDecisions.*`) and whom the database sees.
+        .envs(["HOME", "USER", "XDG_CONFIG_HOME", "CFA4_CONFIG_DIR", "CFA4_DB_TOML"].iter().filter_map(|k| Some((*k, std::env::var_os(k)?))))
         .arg("--installation")
         .arg(&paths.installation)
         .arg("--data-dir")

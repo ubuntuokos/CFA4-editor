@@ -7777,3 +7777,17 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} eliminado de
 	Read only: running workflows cannot be changed from here yet.	Solo lectura: los flujos de trabajo en curso aún no se pueden modificar desde aquí.
 	Blur Background…	Desenfocar fondo…
 	Replace Background…	Reemplazar fondo…
+	Peak video memory	Pico de memoria de vídeo
+	Estimated video memory	Memoria de vídeo estimada
+	Proposed by	Propuesto por
+	Proposed	Propuesta
+	Revoked	Revocada
+	Alternatives	Otras opciones
+	Older decisions	Decisiones anteriores
+	Approve	Aprobar
+	Revoke	Revocar
+	Decisions	Decisiones
+	Experience	Experiencia
+	No GPU decisions yet.	Todavía no hay decisiones de GPU.
+	GPU Decisions	Decisiones de GPU
+	The CFA4 database is not available, so the GPU decisions cannot be shown.	La base de datos de CFA4 no está disponible, por lo que no se pueden mostrar las decisiones de GPU.

@@ -7749,3 +7749,17 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} odstraněn z
 	Read only: running workflows cannot be changed from here yet.	Jen ke čtení: běžící pracovní postupy zatím odsud nelze měnit.
 	Blur Background…	Rozostřit pozadí…
 	Replace Background…	Vyměnit pozadí…
+	Peak video memory	Špička videopaměti
+	Estimated video memory	Odhad videopaměti
+	Proposed by	Navrhl
+	Proposed	Navrženo
+	Revoked	Odvoláno
+	Alternatives	Jiné možnosti
+	Older decisions	Starší rozhodnutí
+	Approve	Schválit
+	Revoke	Odvolat
+	Decisions	Rozhodnutí
+	Experience	Zkušenosti
+	No GPU decisions yet.	Zatím žádná rozhodnutí o GPU.
+	GPU Decisions	Rozhodnutí o GPU
+	The CFA4 database is not available, so the GPU decisions cannot be shown.	Databáze CFA4 není dostupná, takže rozhodnutí o GPU nelze zobrazit.
