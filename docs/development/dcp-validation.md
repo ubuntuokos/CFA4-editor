@@ -73,6 +73,11 @@ where one engine fails and the other does not is a divergence to read, not a tes
 (`DcpInspect::locate()` finds nothing) it says so and passes. The media cases (picture, sound) are not in it
 yet: they need the engine's asdcplib ([cinema-oracles.md](cinema-oracles.md)).
 
+`bash scripts/dev/dcp-parity-run.sh --run` (DCP-34) does the real run on an Ubuntu 26.04 machine: it installs and
+verifies the pinned engine, runs `parity` and `real_engine`, and writes a record (`RECORD.md`: commits, gem and
+tool versions, machine, SHA-256 of the raw log and of the report) into `target/dcp-parity-record/`. `--check`
+only reports the prerequisites. The record is a measurement log and goes to the CFA4-Plans repository, not here.
+
 ## Commands and the Qt window (DCP-12)
 
 The engine runs the native backend as a background job; the Qt6 GUI and the control channel drive it
