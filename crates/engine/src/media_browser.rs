@@ -126,6 +126,9 @@ pub struct BrowserState {
     /// Probed media properties by path (None = not a readable media file).
     #[serde(skip)]
     pub probes: BTreeMap<String, Option<MediaInfo>>,
+    /// Why a media file of [`BrowserState::probes`] could not be read.
+    #[serde(skip)]
+    pub probe_errors: BTreeMap<String, String>,
 }
 
 /// A listed entry with what the browser shows about it.
@@ -141,6 +144,10 @@ pub struct Entry {
     pub modified: Option<u64>,
     /// A numbered still (Import as Image Sequence applies).
     pub numbered: bool,
+    /// Files of the same folder that belong to this one (sidecars, captions, separate audio,
+    /// the other half of a RAW+JPEG pair), whatever the file-type filter shows.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub companions: Vec<Companion>,
 }
 
 fn ext_of(name: &str) -> String {
@@ -177,6 +184,102 @@ pub fn passes(filter: &str, kind: &str, name: &str) -> bool {
 /// Every extension the browser lists (for the file-type menu).
 pub fn extensions() -> Vec<&'static str> {
     cfa4_media::importable_extensions().into_iter().chain(PROJECT_EXTENSIONS.iter().copied()).chain(CAPTION_EXTENSIONS.iter().copied()).collect()
+}
+
+/// A file that belongs to a listed media file.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Companion {
+    pub name: String,
+    pub path: String,
+    /// `xmp` | `caption` | `audio` | `raw` | `jpeg`.
+    pub role: &'static str,
+}
+
+/// Camera RAW extensions that pair with a JPEG, including ones the browser can't import.
+const RAW_EXTENSIONS: [&str; 10] = ["dng", "rw2", "cr2", "cr3", "nef", "arw", "raf", "orf", "pef", "srw"];
+const JPEG_EXTENSIONS: [&str; 4] = ["jpg", "jpeg", "heic", "heif"];
+const SEPARATE_AUDIO_EXTENSIONS: [&str; 5] = ["wav", "wave", "bwf", "flac", "aif"];
+/// Most companions one entry lists (a folder is untrusted input).
+const COMPANIONS_MAX: usize = 32;
+
+/// `clip.hu` → `clip` (a caption's language tag).
+fn without_language(stem: &str) -> Option<&str> {
+    let (head, tag) = stem.rsplit_once('.')?;
+    ((2..=3).contains(&tag.len()) && tag.bytes().all(|b| b.is_ascii_alphabetic()) && !head.is_empty()).then_some(head)
+}
+
+/// The names of one folder, indexed by what they could be a companion of.
+pub struct Pairing<'a> {
+    /// Lower-case stem (and, for XMP and captions, lower-case full name or language-less stem) →
+    /// (file name, lower-case extension).
+    by_stem: BTreeMap<String, Vec<(&'a str, String)>>,
+}
+
+impl<'a> Pairing<'a> {
+    pub fn new(names: impl IntoIterator<Item = &'a str>) -> Self {
+        let mut by_stem: BTreeMap<String, Vec<(&'a str, String)>> = BTreeMap::new();
+        for name in names {
+            let ext = ext_of(name);
+            if name.starts_with('.') || ext.is_empty() {
+                continue;
+            }
+            let Some(stem) = std::path::Path::new(name).file_stem().map(|s| s.to_string_lossy().to_lowercase()) else { continue };
+            if CAPTION_EXTENSIONS.contains(&ext.as_str())
+                && let Some(head) = without_language(&stem)
+            {
+                by_stem.entry(head.to_string()).or_default().push((name, ext.clone()));
+            }
+            by_stem.entry(stem).or_default().push((name, ext));
+        }
+        Pairing { by_stem }
+    }
+
+    /// The companions of the media file `name` (of `kind`) in `dir`, in name order.
+    pub fn of(&self, dir: &str, name: &str, kind: &str) -> Vec<Companion> {
+        if !matches!(kind, "video" | "audio" | "image") {
+            return Vec::new();
+        }
+        let ext = ext_of(name);
+        let raw = RAW_EXTENSIONS.contains(&ext.as_str());
+        let jpeg = JPEG_EXTENSIONS.contains(&ext.as_str());
+        let full = name.to_lowercase();
+        let stem = std::path::Path::new(name).file_stem().map(|s| s.to_string_lossy().to_lowercase()).unwrap_or_default();
+        // `clip.mov.xmp` is filed under the stem `clip.mov`
+        let by_full = self.by_stem.get(&full).into_iter().flatten().filter(|(_, e)| e == "xmp");
+        let mut out: Vec<Companion> = self
+            .by_stem
+            .get(&stem)
+            .into_iter()
+            .flatten()
+            .chain(by_full)
+            .filter(|(n, _)| *n != name)
+            .filter_map(|(n, e)| {
+                let e = e.as_str();
+                let role = if e == "xmp" {
+                    "xmp"
+                } else if CAPTION_EXTENSIONS.contains(&e) {
+                    if kind == "image" {
+                        return None;
+                    }
+                    "caption"
+                } else if kind == "video" && SEPARATE_AUDIO_EXTENSIONS.contains(&e) {
+                    "audio"
+                } else if jpeg && RAW_EXTENSIONS.contains(&e) {
+                    "raw"
+                } else if raw && JPEG_EXTENSIONS.contains(&e) {
+                    "jpeg"
+                } else {
+                    return None;
+                };
+                Some(Companion { name: n.to_string(), path: join(dir, n), role })
+            })
+            .collect();
+        out.sort_by(|a, b| a.name.cmp(&b.name));
+        out.dedup();
+        out.truncate(COMPANIONS_MAX);
+        out
+    }
 }
 
 fn windows_style(p: &str) -> bool {
@@ -224,24 +327,78 @@ pub fn base_name(path: &str) -> String {
 /// each group by name (case-insensitive).
 pub fn list(services: &dyn Services, dir: &str, filter: &str) -> std::io::Result<Vec<Entry>> {
     let raw = services.list_entries(dir).unwrap_or_else(|| Err(std::io::Error::other("this host cannot list directories")))?;
+    let pairing = Pairing::new(raw.iter().filter(|e| !e.is_dir).map(|e| e.name.as_str()));
     let mut out: Vec<Entry> = raw
-        .into_iter()
+        .iter()
         .filter(|e| !e.name.starts_with('.'))
         .filter_map(|e| {
             let path = join(dir, &e.name);
             if e.is_dir {
-                return Some(Entry { numbered: false, name: e.name, path, is_dir: true, kind: "folder", size: None, modified: e.modified });
+                return Some(Entry {
+                    numbered: false,
+                    name: e.name.clone(),
+                    path,
+                    is_dir: true,
+                    kind: "folder",
+                    size: None,
+                    modified: e.modified,
+                    companions: Vec::new(),
+                });
             }
             let kind = kind_of(&e.name)?;
             if !passes(filter, kind, &e.name) {
                 return None;
             }
             let numbered = kind == "image" && cfa4_media::sequence::Numbered::parse(&path).is_some();
-            Some(Entry { numbered, name: e.name, path, is_dir: false, kind, size: e.size, modified: e.modified })
+            let companions = pairing.of(dir, &e.name, kind);
+            Some(Entry { numbered, name: e.name.clone(), path, is_dir: false, kind, size: e.size, modified: e.modified, companions })
         })
         .collect();
-    out.sort_by(|a, b| b.is_dir.cmp(&a.is_dir).then_with(|| a.name.to_lowercase().cmp(&b.name.to_lowercase())));
+    sort_entries(&mut out, SortKey::Name, false);
     Ok(out)
+}
+
+/// What a listing is ordered by; ties are ordered by name.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum SortKey {
+    #[default]
+    Name,
+    /// Kind, then extension.
+    Type,
+    Size,
+    /// Date modified.
+    Date,
+}
+
+impl SortKey {
+    pub fn parse(s: &str) -> Option<Self> {
+        match s.to_ascii_lowercase().as_str() {
+            "name" => Some(Self::Name),
+            "type" => Some(Self::Type),
+            "size" => Some(Self::Size),
+            "date" => Some(Self::Date),
+            _ => None,
+        }
+    }
+}
+
+/// Order a listing. Folders stay first in either direction.
+pub fn sort_entries(entries: &mut [Entry], key: SortKey, descending: bool) {
+    entries.sort_by_cached_key(|e| {
+        let (kind, ext, number) = match key {
+            SortKey::Name => ("", String::new(), None),
+            SortKey::Type => (e.kind, ext_of(&e.name), None),
+            SortKey::Size => ("", String::new(), e.size),
+            SortKey::Date => ("", String::new(), e.modified),
+        };
+        (!e.is_dir, kind, ext, number, e.name.to_lowercase())
+    });
+    if descending {
+        let folders = entries.partition_point(|e| e.is_dir);
+        let (dirs, files) = entries.split_at_mut(folders);
+        dirs.reverse();
+        files.reverse();
+    }
 }
 
 /// The directory shown: the current one, else the last one, else home, else the first volume.
@@ -291,11 +448,29 @@ fn roots(s: &mut Session, _: &Value) -> Result<Value> {
 fn list_cmd(s: &mut Session, p: &Value) -> Result<Value> {
     let dir = str_p(p, "path").map(str::to_string).unwrap_or_else(|| current_dir(s));
     let filter = str_p(p, "fileTypes").map(str::to_string).unwrap_or_else(|| s.prefs.media_browser.file_types.clone());
-    let entries = list(&*s.services, &dir, &filter).map_err(|e| bad("mediaBrowser.list", format!("{dir}: {e}")))?;
+    let key = match str_p(p, "sort") {
+        Some(v) => SortKey::parse(v).ok_or_else(|| bad("mediaBrowser.list", "sort is `name`, `type`, `size` or `date`"))?,
+        None => SortKey::Name,
+    };
+    let descending = bool_p(p, "descending").unwrap_or(false);
+    let mut entries = list(&*s.services, &dir, &filter).map_err(|e| bad("mediaBrowser.list", format!("{dir}: {e}")))?;
+    if let Some(q) = str_p(p, "search").map(str::to_lowercase).filter(|q| !q.is_empty()) {
+        entries.retain(|e| e.name.to_lowercase().contains(&q));
+    }
+    if key != SortKey::Name || descending {
+        sort_entries(&mut entries, key, descending);
+    }
+    let total = entries.len();
+    // paging is optional: without `limit` the whole (sorted, filtered) listing is returned
+    let offset = usize::try_from(u64_p(p, "offset").unwrap_or(0)).unwrap_or(usize::MAX).min(total);
+    let limit = u64_p(p, "limit").map_or(usize::MAX, |l| usize::try_from(l).unwrap_or(usize::MAX));
+    let page: Vec<&Entry> = entries.iter().skip(offset).take(limit).collect();
     let mut out = state_json(s);
     out["dir"] = json!(dir);
     out["fileTypes"] = json!(filter);
-    out["entries"] = serde_json::to_value(&entries).unwrap_or_default();
+    out["entries"] = serde_json::to_value(&page).unwrap_or_default();
+    out["total"] = json!(total);
+    out["offset"] = json!(offset);
     Ok(out)
 }
 
@@ -579,7 +754,13 @@ pub fn probe(s: &mut Session, path: &str) -> Option<MediaInfo> {
         return v.clone();
     }
     let info = if kind_of(path).is_some_and(|k| matches!(k, "video" | "audio" | "image")) {
-        s.media.probe_file(path, &*s.services).ok().map(|src| src.info().clone())
+        match s.media.probe_file(path, &*s.services) {
+            Ok(src) => Some(src.info().clone()),
+            Err(e) => {
+                s.browser.probe_errors.insert(path.to_string(), e.to_string());
+                None
+            }
+        }
     } else {
         None
     };
@@ -657,7 +838,16 @@ pub fn format_date(secs: u64) -> String {
 fn probe_cmd(s: &mut Session, p: &Value) -> Result<Value> {
     let path = str_p(p, "path").ok_or_else(|| bad("mediaBrowser.probe", "need `path`"))?.to_string();
     let info = probe(s, &path);
-    Ok(json!({"path": path, "media": info.is_some(), "info": info}))
+    // `probe`: `ok`, `error` (with `error`) or `none` (not a media file)
+    let error = s.browser.probe_errors.get(&path);
+    let state = if info.is_some() {
+        "ok"
+    } else if error.is_some() {
+        "error"
+    } else {
+        "none"
+    };
+    Ok(json!({"path": path, "media": info.is_some(), "info": info, "probe": state, "error": error}))
 }
 
 pub(crate) fn commands() -> Vec<CommandSpec> {
@@ -665,7 +855,12 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
     let q = |id, label, params, run| CommandSpec { id, label, menu: &[], shortcut: None, params, enabled: always, run, journal: false };
     vec![
         q("mediaBrowser.roots", "Media Browser Locations", "{}", roots),
-        q("mediaBrowser.list", "List Directory", r#"{"path":str?,"fileTypes":str?}"#, list_cmd),
+        q(
+            "mediaBrowser.list",
+            "List Directory",
+            r#"{"path":str?,"fileTypes":str?,"search":str?,"sort":"name|type|size|date"?,"descending":bool?,"offset":int?,"limit":int?}"#,
+            list_cmd,
+        ),
         c("mediaBrowser.navigate", "Go to Directory", r#"{"path":str} | {"back":true} | {"forward":true} | {"up":true}"#, navigate),
         c("mediaBrowser.select", "Select Files", r#"{"paths":[str]}"#, select),
         c("mediaBrowser.favorite", "Add to Favorites", r#"{"path":str?,"remove":bool?}"#, favorite),

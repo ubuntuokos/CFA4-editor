@@ -14,6 +14,8 @@ use crate::{Services, Session};
 struct FakeFs {
     dirs: Vec<String>,
     files: Mutex<BTreeMap<String, Vec<u8>>>,
+    /// Files that can't be read (permission).
+    denied: Mutex<Vec<String>>,
 }
 
 impl FakeFs {
@@ -40,12 +42,16 @@ impl FakeFs {
                 .map(|d| d.to_string())
                 .collect(),
             files: Mutex::new(files),
+            denied: Mutex::default(),
         }
     }
 }
 
 impl Services for FakeFs {
     fn read_file(&self, path: &str) -> std::io::Result<Vec<u8>> {
+        if self.denied.lock().unwrap().iter().any(|d| d == path) {
+            return Err(std::io::ErrorKind::PermissionDenied.into());
+        }
         self.files.lock().unwrap().get(path).cloned().ok_or_else(|| std::io::Error::new(std::io::ErrorKind::NotFound, path.to_string()))
     }
     fn write_file(&self, path: &str, data: &[u8]) -> std::io::Result<()> {
@@ -53,7 +59,8 @@ impl Services for FakeFs {
         Ok(())
     }
     fn file_size(&self, path: &str) -> std::io::Result<u64> {
-        self.read_file(path).map(|b| b.len() as u64)
+        // like a real file system: the size of an unreadable file is still known
+        self.files.lock().unwrap().get(path).map(|b| b.len() as u64).ok_or_else(|| std::io::ErrorKind::NotFound.into())
     }
     fn list_entries(&self, dir: &str) -> Option<std::io::Result<Vec<DirEntry>>> {
         if !self.dirs.iter().any(|d| d == dir) {
@@ -343,4 +350,112 @@ fn ale_logs_are_not_offered_for_import() {
     assert_eq!(media_browser::kind_of("clips.ale"), None);
     assert!(!media_browser::extensions().contains(&"ale"));
     assert_eq!(media_browser::kind_of("cut.edl"), Some("project"));
+}
+
+#[test]
+fn companions_are_found_whatever_the_filter_shows() {
+    let pairing = media_browser::Pairing::new([
+        "A.mov",
+        "a.XMP",
+        "A.mov.xmp",
+        "a.hu.srt",
+        "a.wav",
+        "b.mov",
+        "photo.CR3",
+        "photo.jpg",
+        "photo.xmp",
+        "Mr. X.srt",
+        ".a.vtt",
+    ]);
+    let roles = |name: &str, kind: &str| pairing.of("/d", name, kind).into_iter().map(|c| (c.name, c.role)).collect::<Vec<_>>();
+    let want = |v: &[(&str, &'static str)]| v.iter().map(|(n, r)| (n.to_string(), *r)).collect::<Vec<_>>();
+    assert_eq!(roles("A.mov", "video"), want(&[("A.mov.xmp", "xmp"), ("a.XMP", "xmp"), ("a.hu.srt", "caption"), ("a.wav", "audio")]));
+    assert!(roles("b.mov", "video").is_empty());
+    assert_eq!(roles("photo.jpg", "image"), want(&[("photo.CR3", "raw"), ("photo.xmp", "xmp")]));
+    assert_eq!(roles("photo.CR3", "image"), want(&[("photo.jpg", "jpeg"), ("photo.xmp", "xmp")]));
+    assert!(roles("Mr. X.srt", "caption").is_empty(), "only media files have companions");
+
+    // in a listing: the `.xmp` is not shown, but it is reported
+    let fs = FakeFs::new();
+    fs.files.lock().unwrap().insert("/home/me/Movies/b-roll.xmp".into(), Vec::new());
+    let mut s = Session::new(Arc::new(fs));
+    let l = s.execute("mediaBrowser.list", json!({"path": "/home/me/Movies", "fileTypes": "audio"})).unwrap();
+    let e = l["entries"].as_array().unwrap().iter().find(|e| e["name"] == "b-roll.wav").unwrap();
+    assert_eq!(e["companions"], json!([{"name": "b-roll.xmp", "path": "/home/me/Movies/b-roll.xmp", "role": "xmp"}]));
+}
+
+#[test]
+fn listing_sorts_searches_and_pages() {
+    let mut s = session();
+    let list = |s: &mut Session, p: Value| {
+        let mut q = json!({"path": "/home/me/Movies"});
+        for (k, v) in p.as_object().unwrap() {
+            q[k] = v.clone();
+        }
+        s.execute("mediaBrowser.list", q)
+    };
+    let l = list(&mut s, json!({"descending": true})).unwrap();
+    assert_eq!(names(&l)[..3], ["Selects", "subs.srt", "shot_0002.png"], "folders stay first");
+    // by size: the 16-byte files, then the WAVs, ties by name
+    let l = list(&mut s, json!({"sort": "size"})).unwrap();
+    assert_eq!(names(&l)[7..], ["A-interview.wav", "b-roll.wav"]);
+    let l = list(&mut s, json!({"sort": "type"})).unwrap();
+    assert_eq!(names(&l)[1..3], ["A-interview.wav", "b-roll.wav"]);
+    let l = list(&mut s, json!({"search": "SHOT"})).unwrap();
+    assert_eq!((names(&l), l["total"].as_u64()), (vec!["shot_0001.png".to_string(), "shot_0002.png".to_string()], Some(2)));
+    let l = list(&mut s, json!({"offset": 1, "limit": 2})).unwrap();
+    assert_eq!(names(&l), ["A-interview.wav", "b-roll.wav"]);
+    assert_eq!((l["total"].as_u64(), l["offset"].as_u64()), (Some(9), Some(1)));
+    let l = list(&mut s, json!({"offset": u64::MAX, "limit": u64::MAX})).unwrap();
+    assert!(names(&l).is_empty());
+    assert_eq!(l["total"], 9);
+    assert!(list(&mut s, json!({"sort": "colour"})).is_err());
+}
+
+#[test]
+fn representations_report_each_state_on_its_own() {
+    const CLIP: &str = "/home/me/Movies/b-roll.wav";
+    let fs = Arc::new(FakeFs::new());
+    fs.files.lock().unwrap().insert("/home/me/Movies/b-roll.srt".into(), Vec::new());
+    let mut s = Session::new(fs.clone());
+    let item = s.execute("file.import", json!({"paths": [CLIP]})).unwrap()["items"][0].clone();
+    let view = |s: &mut Session| s.execute("media.representations", json!({"item": item})).unwrap();
+    let state = |v: &Value| {
+        let o = &v["original"];
+        [o["availability"].clone(), o["content"].clone(), o["probe"].clone()]
+    };
+
+    let v = view(&mut s);
+    assert_eq!(state(&v), [json!("ok"), json!("unchanged"), json!("ok")], "{v}");
+    assert_eq!(v["sidecars"], json!([{"name": "b-roll.srt", "path": "/home/me/Movies/b-roll.srt", "role": "caption"}]));
+    assert_eq!(v["proxy"], Value::Null);
+
+    // no permission
+    fs.denied.lock().unwrap().push(CLIP.into());
+    assert_eq!(state(&view(&mut s)), [json!("access_denied"), json!("unknown"), json!("notRun")]);
+    fs.denied.lock().unwrap().clear();
+
+    // damaged: other content, which can't be read as media
+    fs.files.lock().unwrap().insert(CLIP.into(), vec![1; 64]);
+    let v = view(&mut s);
+    assert_eq!(state(&v), [json!("ok"), json!("changed"), json!("error")], "{v}");
+    assert!(v["original"]["probeError"].is_string());
+
+    // renamed, or the drive was removed
+    let bytes = fs.files.lock().unwrap().remove(CLIP).unwrap();
+    fs.files.lock().unwrap().insert("/home/me/Movies/renamed.wav".into(), bytes);
+    assert_eq!(state(&view(&mut s)), [json!("missing"), json!("unknown"), json!("notRun")]);
+
+    assert!(s.execute("media.representations", json!({"item": 999_999})).is_err());
+    assert!(s.execute("media.representations", json!({})).is_err());
+}
+
+#[test]
+fn probe_says_why_a_media_file_can_not_be_read() {
+    let mut s = session();
+    let r = s.execute("mediaBrowser.probe", json!({"path": "/home/me/Movies/clip.mov"})).unwrap();
+    assert_eq!((r["media"].as_bool(), r["probe"].as_str()), (Some(false), Some("error")), "{r}");
+    assert!(r["error"].is_string());
+    let r = s.execute("mediaBrowser.probe", json!({"path": "/home/me/Movies/edit.edl"})).unwrap();
+    assert_eq!(r["probe"], "none");
 }

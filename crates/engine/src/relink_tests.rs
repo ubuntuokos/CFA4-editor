@@ -450,3 +450,23 @@ fn new_offline_file_keeps_only_the_file_name() {
         assert_eq!(m.media, cfa4_project::MediaRef::File { path: want.to_string() }, "{given}");
     }
 }
+
+#[test]
+fn auto_relink_does_not_choose_between_equal_candidates() {
+    let root = tmp_dir("relink-tie");
+    let (path, items) = saved_project(&root);
+    let (one, two) = (root.join("Search").join("one"), root.join("Search").join("two"));
+    for d in [&one, &two] {
+        std::fs::create_dir_all(d).unwrap();
+    }
+    // two identical copies of a.mov, one of b.mov
+    std::fs::copy(root.join("Media").join("a.mov"), one.join("a.mov")).unwrap();
+    std::fs::rename(root.join("Media").join("a.mov"), two.join("a.mov")).unwrap();
+    std::fs::rename(root.join("Media").join("b.mov"), two.join("b.mov")).unwrap();
+    let mut s = open(&path);
+    let r = s.execute("media.autoRelink", json!({"folder": root.join("Search").to_string_lossy()})).unwrap();
+    assert_eq!(r["relinked"].as_array().unwrap().len(), 1, "{r}");
+    assert_eq!(r["remaining"], json!([items[0].0]), "{r}");
+    assert_eq!(r["failed"][0]["candidates"].as_array().unwrap().len(), 2, "{r}");
+    let _ = std::fs::remove_dir_all(&root);
+}

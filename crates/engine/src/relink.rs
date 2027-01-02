@@ -476,6 +476,8 @@ pub fn relink(s: &mut Session, p: &Value) -> Result<Value> {
 }
 
 /// `media.autoRelink`: `{from, to}` remaps a folder prefix; `{folder}` searches a folder tree.
+/// An item with several equally good files in the tree is left offline and reported in `failed`
+/// with its `candidates`.
 pub fn auto_relink(s: &mut Session, p: &Value) -> Result<Value> {
     let o = MatchOptions::from_params(p);
     let missing: Vec<Missing> = scan(&s.project, &s.media, &*s.services).into_iter().filter(|m| m.status == "missing").collect();
@@ -494,16 +496,30 @@ pub fn auto_relink(s: &mut Session, p: &Value) -> Result<Value> {
         let index = index_folder(Path::new(folder), 20_000);
         for m in &missing {
             let key = m.file_name.to_ascii_lowercase();
-            let mut best: Option<Candidate> = None;
+            // every candidate with the best score: more than one is the user's choice
+            let mut best: Vec<Candidate> = Vec::new();
             for cand in index.get(&key).into_iter().flatten() {
                 if let Ok(c) = check_candidate(s, ItemId(m.item), &cand.to_string_lossy(), &o)
                     && c.ok
-                    && best.as_ref().is_none_or(|b| c.score > b.score)
+                    && best.first().is_none_or(|b| c.score >= b.score)
                 {
-                    best = Some(c);
+                    if best.first().is_some_and(|b| c.score > b.score) {
+                        best.clear();
+                    }
+                    best.push(c);
                 }
             }
-            match best {
+            if best.len() > 1 {
+                let paths: Vec<&str> = best.iter().map(|c| c.path.as_str()).collect();
+                failed.push(json!({
+                    "item": m.item,
+                    "path": m.path,
+                    "problems": [format!("{} equally good files found; choose one", paths.len())],
+                    "candidates": paths,
+                }));
+                continue;
+            }
+            match best.pop() {
                 Some(c) => plans.push(Plan { item: ItemId(m.item), cand: c }),
                 None => failed.push(json!({"item": m.item, "path": m.path, "problems": ["no matching file found"]})),
             }
