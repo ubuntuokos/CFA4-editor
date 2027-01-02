@@ -7866,3 +7866,7 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} aus {target}
 	Drawings	Zeichnungen
 	Ink Tool	Tuschewerkzeug
 	Select a graphic clip to draw on.	Wählen Sie einen Grafikclip zum Zeichnen aus.
+	DVD parental level	DVD-Jugendschutzstufe
+	A player set to a lower level does not play the DVD titles	Ein auf eine niedrigere Stufe eingestellter Player spielt die DVD-Titel nicht ab
+	Parental country	Land der Jugendschutztabelle
+	Two-letter country code of the parental table (for example US); empty: none	Zweibuchstabiger Ländercode der Tabelle (zum Beispiel US); leer: keiner

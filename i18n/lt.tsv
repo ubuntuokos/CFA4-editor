@@ -7850,3 +7850,7 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} pašalintas 
 	Drawings	Piešiniai
 	Ink Tool	Rašalo įrankis
 	Select a graphic clip to draw on.	Pasirinkite grafikos klipą, ant kurio piešti.
+	DVD parental level	DVD tėvų kontrolės lygis
+	A player set to a lower level does not play the DVD titles	Žemesniam lygiui nustatytas grotuvas DVD pavadinimų neleidžia
+	Parental country	Tėvų kontrolės šalis
+	Two-letter country code of the parental table (for example US); empty: none	Dviejų raidžių lentelės šalies kodas (pvz., US); tuščia: nėra

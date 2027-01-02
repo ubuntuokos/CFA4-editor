@@ -7830,3 +7830,7 @@ skills.install	Removed the skill {name} from {target}.	Скіл {name} вида�
 	Drawings	Малюнки
 	Ink Tool	Інструмент «Чорнило»
 	Select a graphic clip to draw on.	Виберіть графічний кліп, на якому потрібно малювати.
+	DVD parental level	Батьківський рівень DVD
+	A player set to a lower level does not play the DVD titles	Програвач із нижчим рівнем не відтворює заголовки DVD
+	Parental country	Країна батьківського контролю
+	Two-letter country code of the parental table (for example US); empty: none	Двобуквений код країни таблиці (наприклад, US); порожньо: немає

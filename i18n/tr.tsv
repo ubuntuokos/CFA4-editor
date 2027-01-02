@@ -7848,3 +7848,7 @@ skills.install	Removed the skill {name} from {target}.	{name} skill {target} kon
 	Drawings	Çizimler
 	Ink Tool	Mürekkep Aracı
 	Select a graphic clip to draw on.	Üzerine çizim yapılacak bir grafik klip seçin.
+	DVD parental level	DVD ebeveyn düzeyi
+	A player set to a lower level does not play the DVD titles	Daha düşük düzeye ayarlı bir oynatıcı DVD başlıklarını oynatmaz
+	Parental country	Ebeveyn denetimi ülkesi
+	Two-letter country code of the parental table (for example US); empty: none	Tablonun iki harfli ülke kodu (örneğin US); boş: yok

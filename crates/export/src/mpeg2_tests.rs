@@ -837,6 +837,39 @@ fn a_dvd_region_mask_reaches_the_video_ts_ifo_and_a_disc_for_no_region_is_refuse
     assert!(s.validate().unwrap_err().to_string().contains("dvdRegionMask"));
 }
 
+/// CFA4-DVD-MENU-001 D3b: a parental level adds a `PTL_MAIT` to `VIDEO_TS.IFO` (pointer at 0xCC) and is
+/// refused out of range, with a bad country code, or without the DVD container. No player here: only the
+/// bytes are checked; without a level the file has no `PTL_MAIT` pointer.
+#[test]
+fn a_dvd_parental_level_writes_a_ptl_mait_and_is_checked() {
+    let (p, seq, m) = project();
+    let write = |name: &str, level: u8, country: &str| {
+        let dir = tmp(name);
+        let _ = std::fs::remove_dir_all(&dir);
+        let mut s = dvd_settings(&dir);
+        s.dvd_parental_level = level;
+        s.dvd_parental_country = country.into();
+        export(&p, seq, &s, &m, &Progress::default()).unwrap();
+        std::fs::read(Path::new(&dir).join("VIDEO_TS").join("VIDEO_TS.IFO")).unwrap()
+    };
+    let plain = write("parental-none", 0, "");
+    let rated = write("parental-6", 6, "US");
+    let ptl = u32::from_be_bytes([rated[0xCC], rated[0xCD], rated[0xCE], rated[0xCF]]) as usize * 2048;
+    assert_eq!(u32::from_be_bytes([plain[0xCC], plain[0xCD], plain[0xCE], plain[0xCF]]), 0);
+    assert!(ptl > 0 && ptl + 16 <= rated.len());
+    assert_eq!(&rated[ptl..ptl + 4], &[0, 1, 0, 1]);
+    assert_eq!(&rated[ptl + 8..ptl + 10], b"US");
+    let mut s = dvd_settings(&tmp("parental-bad"));
+    s.dvd_parental_level = 9;
+    assert!(s.validate().unwrap_err().to_string().contains("dvdParentalLevel"));
+    s.dvd_parental_level = 3;
+    s.dvd_parental_country = "us".into();
+    assert!(s.validate().unwrap_err().to_string().contains("dvdParentalCountry"));
+    let mut s = settings(&tmp("parental-no-dvd"));
+    s.dvd_parental_level = 3;
+    assert!(s.validate().unwrap_err().to_string().contains("dvdParentalLevel"));
+}
+
 fn bd_settings(path: &str) -> ExportSettings {
     ExportSettings {
         mpeg2_container: "bdmv".into(),

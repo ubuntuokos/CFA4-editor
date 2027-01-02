@@ -7849,3 +7849,7 @@ skills.install	Removed the skill {name} from {target}.	{name} скиллі {targ
 	Drawings	Суреттер
 	Ink Tool	Бояу құралы
 	Select a graphic clip to draw on.	Сызу үшін графикалық клипті таңдаңыз.
+	DVD parental level	DVD ата-ана деңгейі
+	A player set to a lower level does not play the DVD titles	Төменгі деңгейге орнатылған ойнатқыш DVD атауларын ойнатпайды
+	Parental country	Ата-ана бақылауы елі
+	Two-letter country code of the parental table (for example US); empty: none	Кестенің екі әріптік ел коды (мысалы, US); бос: жоқ

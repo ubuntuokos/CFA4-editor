@@ -7865,3 +7865,7 @@ skills.install	Removed the skill {name} from {target}.	スキル {name} を {tar
 	Drawings	作画
 	Ink Tool	インクツール
 	Select a graphic clip to draw on.	描画するグラフィッククリップを選択してください。
+	DVD parental level	DVDのペアレンタルレベル
+	A player set to a lower level does not play the DVD titles	低いレベルに設定されたプレーヤーはDVDのタイトルを再生しません
+	Parental country	ペアレンタルの国
+	Two-letter country code of the parental table (for example US); empty: none	テーブルの2文字の国コード（例：US）。空欄：なし

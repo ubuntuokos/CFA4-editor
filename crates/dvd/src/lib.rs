@@ -127,6 +127,12 @@ pub struct TitleSetSpec {
     /// `n` (1 to 8). 0, the default, plays everywhere. Only the first title's value is written
     /// (`VIDEO_TS.IFO` holds it once for the disc); all eight bits set is refused.
     pub region_mask: u8,
+    /// Parental level of the title (CFA4-DVD-MENU-001 D3b): 1 (most restricted players may not play
+    /// it unless their level is at least this) to 8; 0, the default, no restriction and no `PTL_MAIT`.
+    /// `VIDEO_TS.IFO` carries one table for the disc: the first title's value, applied to every title.
+    pub parental_level: u8,
+    /// ISO 3166 country code of the parental table (`*b"XX"`: none).
+    pub parental_country: [u8; 2],
 }
 
 /// One subtitle: a bitmap of `w * h` pixels with the values 0 (clear), 1 (text, white), 2 (outline,
@@ -164,6 +170,12 @@ pub struct Authored {
 /// Scan the VOB in `vob`, fill its navigation packs (in place) and find its cells.
 /// A disc that prohibits all eight regions plays nowhere: refuse it rather than write it.
 fn check_region(spec: &TitleSetSpec) -> Result<()> {
+    if spec.parental_level > 8 {
+        return Err(Error::Vob(format!("parental_level {} is not 0 (none) or 1..=8", spec.parental_level)));
+    }
+    if !spec.parental_country.iter().all(u8::is_ascii_uppercase) {
+        return Err(Error::Vob("parental_country is two capital ASCII letters".into()));
+    }
     if spec.region_mask == 0xFF {
         return Err(Error::Vob("region_mask 0xFF prohibits all eight regions: the disc would play nowhere".into()));
     }

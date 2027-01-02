@@ -23,6 +23,8 @@ fn spec(chapters: Vec<u64>) -> TitleSetSpec {
         subtitles: Vec::new(),
         chapters,
         region_mask: 0,
+        parental_level: 0,
+        parental_country: *b"XX",
     }
 }
 

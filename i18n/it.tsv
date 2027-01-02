@@ -7847,3 +7847,7 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} rimossa da {
 	Drawings	Disegni
 	Ink Tool	Strumento inchiostro
 	Select a graphic clip to draw on.	Seleziona una clip grafica su cui disegnare.
+	DVD parental level	Livello parentale del DVD
+	A player set to a lower level does not play the DVD titles	Un lettore impostato su un livello inferiore non riproduce i titoli del DVD
+	Parental country	Paese del controllo parentale
+	Two-letter country code of the parental table (for example US); empty: none	Codice paese di due lettere della tabella (ad esempio US); vuoto: nessuno

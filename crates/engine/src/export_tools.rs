@@ -455,6 +455,13 @@ pub fn settings_from_params(s: &Session, p: &Value, cmd: &str) -> Result<(Option
         let m = v.as_u64().filter(|m| *m <= 254).ok_or_else(|| bad(cmd, "dvdRegionMask: an integer 0..254 (bit n-1 set prohibits region n)"))?;
         settings.dvd_region_mask = m as u8;
     }
+    if let Some(v) = p.get("dvdParentalLevel") {
+        let l = v.as_u64().filter(|l| *l <= 8).ok_or_else(|| bad(cmd, "dvdParentalLevel: an integer 0 (none) to 8"))?;
+        settings.dvd_parental_level = l as u8;
+    }
+    if let Some(v) = str_p(p, "dvdParentalCountry") {
+        settings.dvd_parental_country = v.trim().to_string();
+    }
     if let Some(v) = p.get("dvdMenu") {
         settings.dvd_menu = if v.is_null() { None } else { Some(serde_json::from_value(v.clone()).map_err(|e| bad(cmd, format!("dvdMenu: {e}")))?) };
     }
@@ -1717,6 +1724,8 @@ fn preset_json(s: &Session, pr: &ExportPreset, full: bool) -> Value {
         "dvdMenu": pr.settings.dvd_menu,
         "dvdTitles": pr.settings.dvd_titles,
         "dvdRegionMask": pr.settings.dvd_region_mask,
+        "dvdParentalLevel": pr.settings.dvd_parental_level,
+        "dvdParentalCountry": pr.settings.dvd_parental_country,
         "dvdSubtitles": pr.settings.dvd_subtitles,
         "dvdSubtitleLanguage": pr.settings.dvd_subtitle_language,
         "bdSubtitles": pr.settings.bd_subtitles,

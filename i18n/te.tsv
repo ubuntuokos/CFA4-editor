@@ -7793,3 +7793,7 @@ skills.install	Removed the skill {name} from {target}.	స్కిల్ {name}
 	Drawings	చిత్రాలు
 	Ink Tool	ఇంక్ సాధనం
 	Select a graphic clip to draw on.	గీయడానికి గ్రాఫిక్ క్లిప్‌ను ఎంచుకోండి.
+	DVD parental level	DVD తల్లిదండ్రుల స్థాయి
+	A player set to a lower level does not play the DVD titles	తక్కువ స్థాయికి సెట్ చేసిన ప్లేయర్ DVD శీర్షికలను ప్లే చేయదు
+	Parental country	తల్లిదండ్రుల నియంత్రణ దేశం
+	Two-letter country code of the parental table (for example US); empty: none	పట్టిక యొక్క రెండు అక్షరాల దేశ కోడ్ (ఉదా. US); ఖాళీ: ఏదీ లేదు

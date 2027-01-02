@@ -7847,3 +7847,7 @@ skills.install	Removed the skill {name} from {target}.	Скилл {name} укл�
 	Drawings	Цртежи
 	Ink Tool	Алат за мастило
 	Select a graphic clip to draw on.	Изаберите графички клип на којем ћете цртати.
+	DVD parental level	Родитељски ниво DVD-а
+	A player set to a lower level does not play the DVD titles	Плејер подешен на нижи ниво не репродукује наслове DVD-а
+	Parental country	Земља родитељске контроле
+	Two-letter country code of the parental table (for example US); empty: none	Двословни код земље за табелу (нпр. US); празно: нема

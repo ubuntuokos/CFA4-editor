@@ -7849,3 +7849,7 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} fjernet fra 
 	Drawings	Tegninger
 	Ink Tool	Blækværktøj
 	Select a graphic clip to draw on.	Vælg et grafisk klip at tegne på.
+	DVD parental level	DVD-forældrekontrol
+	A player set to a lower level does not play the DVD titles	En afspiller indstillet til et lavere niveau afspiller ikke dvd-titlerne
+	Parental country	Land for forældrekontrol
+	Two-letter country code of the parental table (for example US); empty: none	Landekode på to bogstaver til tabellen (f.eks. US); tom: ingen

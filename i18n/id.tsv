@@ -7855,3 +7855,7 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} dihapus dari
 	Drawings	Gambar
 	Ink Tool	Alat Tinta
 	Select a graphic clip to draw on.	Pilih klip grafis untuk digambar.
+	DVD parental level	Tingkat orang tua DVD
+	A player set to a lower level does not play the DVD titles	Pemutar yang diatur ke tingkat lebih rendah tidak memutar judul DVD
+	Parental country	Negara kontrol orang tua
+	Two-letter country code of the parental table (for example US); empty: none	Kode negara dua huruf untuk tabel (misalnya US); kosong: tidak ada

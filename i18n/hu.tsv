@@ -8277,3 +8277,7 @@ skills.install	Removed the skill {name} from {target}.	A(z) {name} skill eltávo
 	Drawings	Rajzok
 	Ink Tool	Tintaeszköz
 	Select a graphic clip to draw on.	Jelöljön ki egy grafikus klipet, amelyre rajzolhat.
+	DVD parental level	DVD szülői szint
+	A player set to a lower level does not play the DVD titles	Az alacsonyabb szintre állított lejátszó nem játssza le a DVD címeit
+	Parental country	Szülői tábla országa
+	Two-letter country code of the parental table (for example US); empty: none	A szülői tábla kétbetűs országkódja (például US); üres: nincs

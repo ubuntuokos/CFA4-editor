@@ -1898,6 +1898,24 @@ fn the_dvd_region_mask_parameter_is_checked() {
     assert!(run(json!("x")).unwrap_err().to_string().contains("dvdRegionMask"));
 }
 
+/// CFA4-DVD-MENU-001 D3b: `dvdParentalLevel` and `dvdParentalCountry` reach the settings; a level above 8
+/// is refused by name.
+#[test]
+fn the_dvd_parental_parameters_are_checked() {
+    let s = demo();
+    let run = |v: Value| {
+        crate::export_tools::settings_from_params(
+            &s,
+            &json!({"format": "mpeg2", "mpeg2Container": "dvd", "dvdParentalLevel": v, "dvdParentalCountry": "US"}),
+            "file.exportMedia",
+        )
+    };
+    let (_, set) = run(json!(6)).unwrap();
+    assert_eq!((set.dvd_parental_level, set.dvd_parental_country.as_str()), (6, "US"));
+    assert!(run(json!(9)).unwrap_err().to_string().contains("dvdParentalLevel"));
+    assert!(run(json!("x")).unwrap_err().to_string().contains("dvdParentalLevel"));
+}
+
 /// CFA4-BLURAY-001 B3: `bdSubtitles` and `bdSubtitleLanguage` reach the settings; a language that
 /// is not three lowercase letters is refused by name.
 #[test]

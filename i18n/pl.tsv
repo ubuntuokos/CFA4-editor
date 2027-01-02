@@ -7847,3 +7847,7 @@ skills.install	Removed the skill {name} from {target}.	Usunięto skill {name} z 
 	Drawings	Rysunki
 	Ink Tool	Narzędzie Tusz
 	Select a graphic clip to draw on.	Wybierz klip graficzny, na którym chcesz rysować.
+	DVD parental level	Poziom rodzicielski DVD
+	A player set to a lower level does not play the DVD titles	Odtwarzacz ustawiony na niższy poziom nie odtworzy tytułów DVD
+	Parental country	Kraj kontroli rodzicielskiej
+	Two-letter country code of the parental table (for example US); empty: none	Dwuliterowy kod kraju tabeli (na przykład US); puste: brak

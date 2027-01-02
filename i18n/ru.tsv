@@ -7830,3 +7830,7 @@ skills.install	Removed the skill {name} from {target}.	Скилл {name} уда�
 	Drawings	Рисунки
 	Ink Tool	Инструмент «Чернила»
 	Select a graphic clip to draw on.	Выберите графический клип, на котором нужно рисовать.
+	DVD parental level	Родительский уровень DVD
+	A player set to a lower level does not play the DVD titles	Проигрыватель с более низким уровнем не воспроизводит заголовки DVD
+	Parental country	Страна родительского контроля
+	Two-letter country code of the parental table (for example US); empty: none	Двухбуквенный код страны таблицы (например, US); пусто: нет
