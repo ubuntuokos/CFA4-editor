@@ -40,6 +40,7 @@ mod crypt_cmd;
 mod engine_log;
 mod ff_args;
 mod ff_cmd;
+mod gpu_conformance;
 mod gpu_multi;
 mod gpu_report;
 mod gpu_transfer;
@@ -212,6 +213,9 @@ SUBCOMMANDS
                                 (status `unsupported`); exit code 1 only when the data differs
   mi-bench lexical --cases f.json [--k 10] [--split selection]
                                 lexical search measurement (Recall@K, p95) against the media index; JSON
+  gpu-conformance [--repeat N] [--allow-software]
+                                       check every GPU and hardware codec path (allocation, kernel,
+                                       transfer, device loss, decode/encode); prints JSON
   gpu-multi-check [--n N] [--layers K] [--repeat R] [--devices PCI,PCI]
                                 CFA4-VRAMSHARE-001 WP-04: a chain of K matrix products (N x N)
                                 on each hardware GPU alone and split between every ordered pair
@@ -814,6 +818,21 @@ async fn cli() {
             let mib = number("--size", gpu_transfer::DEFAULT_MIB, gpu_transfer::MAX_MIB);
             let repeat = number("--repeat", u64::from(gpu_transfer::DEFAULT_REPEAT), u64::from(gpu_transfer::MAX_REPEAT));
             let (report, ok) = gpu_transfer::run(mib, u32::try_from(repeat).unwrap_or(gpu_transfer::DEFAULT_REPEAT));
+            outln!("{report:#}");
+            if !ok {
+                std::process::exit(1);
+            }
+        }
+        "gpu-conformance" => {
+            let repeat = match a.opt("--repeat") {
+                None => gpu_conformance::DEFAULT_REPEAT,
+                Some(v) => v
+                    .parse()
+                    .ok()
+                    .filter(|n| (1..=gpu_conformance::MAX_REPEAT).contains(n))
+                    .unwrap_or_else(|| usage(format!("--repeat takes a number from 1 to {}", gpu_conformance::MAX_REPEAT))),
+            };
+            let (report, ok) = gpu_conformance::run(&gpu_conformance::Options { repeat, allow_software: a.flag("--allow-software") });
             outln!("{report:#}");
             if !ok {
                 std::process::exit(1);
