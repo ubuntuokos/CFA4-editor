@@ -8251,3 +8251,8 @@ skills.install	Removed the skill {name} from {target}.	A(z) {name} skill eltávo
 	Handheld	Kézikamera
 	Task GPU Memory	Feladatok GPU-memóriája
 	the GPU is not available	a GPU nem érhető el
+	Place	Elhelyezés
+	Save as prefab	Mentés sablonként
+	Save 3D Prefab	3D sablon mentése
+	Place 3D Prefab	3D sablon elhelyezése
+	Remove 3D Prefab	3D sablon eltávolítása

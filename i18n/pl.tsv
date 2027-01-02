@@ -7822,3 +7822,8 @@ skills.install	Removed the skill {name} from {target}.	Usunięto skill {name} z 
 	The sound is louder than full scale: lower the gain.	Dźwięk przekracza pełną skalę: zmniejsz wzmocnienie.
 	Sync offset (ms)	Przesunięcie synchronizacji (ms)
 	This scene has no audio input or output source.	Ta scena nie ma źródła wejścia ani wyjścia dźwięku.
+	Place	Umieść
+	Save as prefab	Zapisz jako prefab
+	Save 3D Prefab	Zapisz prefab 3D
+	Place 3D Prefab	Umieść prefab 3D
+	Remove 3D Prefab	Usuń prefab 3D

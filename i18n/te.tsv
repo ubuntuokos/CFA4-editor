@@ -7768,3 +7768,8 @@ skills.install	Removed the skill {name} from {target}.	స్కిల్ {name}
 	The sound is louder than full scale: lower the gain.	ధ్వని పూర్తి స్థాయి కంటే బిగ్గరగా ఉంది: గెయిన్ తగ్గించండి.
 	Sync offset (ms)	సమకాలీకరణ ఆఫ్‌సెట్ (ms)
 	This scene has no audio input or output source.	ఈ సన్నివేశంలో ఆడియో ఇన్‌పుట్ లేదా అవుట్‌పుట్ మూలం లేదు.
+	Place	ఉంచు
+	Save as prefab	ప్రీఫాబ్‌గా సేవ్ చేయి
+	Save 3D Prefab	3D ప్రీఫాబ్‌ను సేవ్ చేయి
+	Place 3D Prefab	3D ప్రీఫాబ్‌ను ఉంచు
+	Remove 3D Prefab	3D ప్రీఫాబ్‌ను తొలగించు

@@ -7824,3 +7824,8 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} eemaldati as
 	The sound is louder than full scale: lower the gain.	Heli on täisskaalast valjem: vähendage võimendust.
 	Sync offset (ms)	Sünkroonimisnihe (ms)
 	This scene has no audio input or output source.	Selles stseenis pole helisisendi ega heliväljundi allikat.
+	Place	Paiguta
+	Save as prefab	Salvesta prefabina
+	Save 3D Prefab	Salvesta 3D-prefab
+	Place 3D Prefab	Paiguta 3D-prefab
+	Remove 3D Prefab	Eemalda 3D-prefab

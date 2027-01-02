@@ -7840,3 +7840,8 @@ skills.install	Removed the skill {name} from {target}.	スキル {name} を {tar
 	The sound is louder than full scale: lower the gain.	音がフルスケールを超えています。ゲインを下げてください。
 	Sync offset (ms)	同期オフセット (ms)
 	This scene has no audio input or output source.	このシーンには音声入力または音声出力のソースがありません。
+	Place	配置
+	Save as prefab	プレハブとして保存
+	Save 3D Prefab	3Dプレハブを保存
+	Place 3D Prefab	3Dプレハブを配置
+	Remove 3D Prefab	3Dプレハブを削除

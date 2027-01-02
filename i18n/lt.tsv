@@ -7825,3 +7825,8 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} pašalintas 
 	The sound is louder than full scale: lower the gain.	Garsas viršija pilną skalę: sumažinkite stiprinimą.
 	Sync offset (ms)	Sinchronizacijos poslinkis (ms)
 	This scene has no audio input or output source.	Šioje scenoje nėra garso įvesties ar išvesties šaltinio.
+	Place	Įdėti
+	Save as prefab	Įrašyti kaip šabloną
+	Save 3D Prefab	Įrašyti 3D šabloną
+	Place 3D Prefab	Įdėti 3D šabloną
+	Remove 3D Prefab	Pašalinti 3D šabloną

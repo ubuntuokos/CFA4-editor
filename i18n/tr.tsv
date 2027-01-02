@@ -7823,3 +7823,8 @@ skills.install	Removed the skill {name} from {target}.	{name} skill {target} kon
 	The sound is louder than full scale: lower the gain.	Ses tam ölçekten yüksek: kazancı azaltın.
 	Sync offset (ms)	Eşitleme kayması (ms)
 	This scene has no audio input or output source.	Bu sahnede ses girişi veya ses çıkışı kaynağı yok.
+	Place	Yerleştir
+	Save as prefab	Prefab olarak kaydet
+	Save 3D Prefab	3B prefab kaydet
+	Place 3D Prefab	3B prefab yerleştir
+	Remove 3D Prefab	3B prefab kaldır

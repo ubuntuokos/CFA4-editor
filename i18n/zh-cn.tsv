@@ -7821,3 +7821,8 @@ skills.install	Removed the skill {name} from {target}.	已从 {target} 删除技
 	The sound is louder than full scale: lower the gain.	声音超过满刻度：请降低增益。
 	Sync offset (ms)	同步偏移（ms）
 	This scene has no audio input or output source.	此场景没有音频输入或输出源。
+	Place	放置
+	Save as prefab	保存为预制件
+	Save 3D Prefab	保存 3D 预制件
+	Place 3D Prefab	放置 3D 预制件
+	Remove 3D Prefab	移除 3D 预制件

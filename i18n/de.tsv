@@ -7841,3 +7841,8 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} aus {target}
 	The sound is louder than full scale: lower the gain.	Der Ton ist lauter als die Vollaussteuerung: Verstärkung verringern.
 	Sync offset (ms)	Synchronversatz (ms)
 	This scene has no audio input or output source.	Diese Szene hat keine Audioeingangs- oder Audioausgangsquelle.
+	Place	Platzieren
+	Save as prefab	Als Prefab speichern
+	Save 3D Prefab	3D-Prefab speichern
+	Place 3D Prefab	3D-Prefab platzieren
+	Remove 3D Prefab	3D-Prefab entfernen

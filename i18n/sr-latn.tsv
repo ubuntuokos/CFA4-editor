@@ -7824,3 +7824,8 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} uklonjen iz 
 	The sound is louder than full scale: lower the gain.	Zvuk je glasniji od pune skale: smanjite pojačanje.
 	Sync offset (ms)	Pomeraj sinhronizacije (ms)
 	This scene has no audio input or output source.	Ova scena nema izvor audio ulaza ni izlaza.
+	Place	Postavi
+	Save as prefab	Sačuvaj kao prefab
+	Save 3D Prefab	Sačuvaj 3D prefab
+	Place 3D Prefab	Postavi 3D prefab
+	Remove 3D Prefab	Ukloni 3D prefab
