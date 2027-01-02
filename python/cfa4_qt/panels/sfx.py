@@ -7,11 +7,14 @@ ships with CFA4. The panel only asks and shows:
   whose file is missing or changed, or whose licence is not open, is listed as refused with the reason,
 * ``sfx.search`` fills the list (one search box over the id, name and tags),
 * ``sfx.get`` fills the details: the licence, where the sound came from and the credit line,
+* Find similar asks ``sfx.similar`` and shows the sounds most like the chosen one first (the engine
+  analyses a large catalogue in steps; the panel asks again until none is left); typing in the
+  search box goes back to the search,
 * Place sends ``sfx.place`` (the engine checks the file again, records the licence on the project
   item and places the sound at the playhead, one undo step).
 
 Automation ids: ``sfx.folder``, ``sfx.open``, ``sfx.search``, ``sfx.list`` (rows are the parts
-``sfx.item.<id>``), ``sfx.name``, ``sfx.license``, ``sfx.source``, ``sfx.credit``, ``sfx.place``,
+``sfx.item.<id>``), ``sfx.similar``, ``sfx.name``, ``sfx.license``, ``sfx.source``, ``sfx.credit``, ``sfx.place``,
 ``sfx.message``.
 """
 
@@ -86,6 +89,7 @@ class SfxPanel(QWidget):
         self.settings: QSettings | None = None
         self.folder = ""
         self.current: str | None = None
+        self._similar_run = 0
         self._file = ""
         self._autoloaded = False
         # a file dialog tests replace: (title, start) -> folder or ""
@@ -148,6 +152,11 @@ class SfxPanel(QWidget):
         self.credit.setWordWrap(True)
         for w in (self.license, self.source, self.credit):
             root.addWidget(w)
+        self.similar_button = QPushButton(tr("Find similar"), self)
+        self.similar_button.setObjectName("sfx.similar")
+        self.similar_button.setEnabled(False)
+        self.similar_button.clicked.connect(self.find_similar)
+        root.addWidget(self.similar_button)
         self.listen_button = QPushButton(tr("Listen"), self)
         self.listen_button.setObjectName("sfx.listen")
         self.listen_button.setEnabled(False)
@@ -243,6 +252,7 @@ class SfxPanel(QWidget):
     def refresh(self) -> None:
         if not self._ready():
             return
+        self._similar_run += 1  # a search replaces a running "Find similar"
         params: dict[str, Any] = {"query": self.search.text(), "limit": 200}
         tag = self.tag.currentData()
         if isinstance(tag, str) and tag:
@@ -266,17 +276,7 @@ class SfxPanel(QWidget):
         r = _dict(result)
         keep = self.current
         self._fill_tags(_list(r.get("sounds")))
-        self.list.blockSignals(True)
-        self.list.clear()
-        for row in _list(r.get("sounds"))[:MAX_ROWS]:
-            d = _dict(row)
-            sid = _text(d.get("id"))
-            if not sid:
-                continue
-            item = QListWidgetItem(_text(d.get("name")) or sid)
-            item.setData(Qt.ItemDataRole.UserRole, sid)
-            self.list.addItem(item)
-        self.list.blockSignals(False)
+        self._fill_list(_list(r.get("sounds")))
         total = r.get("total")
         self.count.setText(fmt("{n} sounds", n=int(total) if isinstance(total, int | float) else self.list.count()))
         if keep is not None:
@@ -287,6 +287,43 @@ class SfxPanel(QWidget):
                     return
         self.current = None
         self._show_detail(None)
+
+    def _fill_list(self, rows: list[Any]) -> None:
+        self.list.blockSignals(True)
+        self.list.clear()
+        for row in rows[:MAX_ROWS]:
+            d = _dict(row)
+            sid = _text(d.get("id"))
+            if not sid:
+                continue
+            item = QListWidgetItem(_text(d.get("name")) or sid)
+            item.setData(Qt.ItemDataRole.UserRole, sid)
+            self.list.addItem(item)
+        self.list.blockSignals(False)
+
+    # ----- sounds like this one -----
+    def find_similar(self) -> None:
+        if self.current is None or not self._ready():
+            return
+        self._similar_run += 1
+        self._similar_step(self._similar_run, self.current, self.name.text(), None)
+
+    def _similar_step(self, run: int, sid: str, name: str, left: int | None) -> None:
+        def got(result: Any, _b: Any = None) -> None:
+            if run != self._similar_run:
+                return  # the person searched or asked for another sound meanwhile
+            r = _dict(result)
+            pending = r.get("pending")
+            # ask again while the engine is still analysing, but only while it gets somewhere
+            if isinstance(pending, int) and pending > 0 and (left is None or pending < left):
+                self._say(fmt("Analysing sounds: {n} left…", n=pending))
+                self._similar_step(run, sid, name, pending)
+                return
+            self._fill_list(_list(r.get("sounds")))
+            self.count.setText(fmt("{n} sounds", n=self.list.count()))
+            self._say(fmt("Sounds similar to {name}", name=name))
+
+        self.engine.execute("sfx.similar", {"sfx": sid, "limit": 50}, on_reply=got, on_error=lambda m: self._say(str(m)))
 
     def _row_changed(self, item: QListWidgetItem | None, _prev: Any = None) -> None:
         sid = item.data(Qt.ItemDataRole.UserRole) if item is not None else None
@@ -308,6 +345,7 @@ class SfxPanel(QWidget):
             for w in (self.name, self.license, self.source, self.credit):
                 w.setText("")
             self.place_button.setEnabled(False)
+            self.similar_button.setEnabled(False)
             self._stop_listening()
             self.listen_button.setEnabled(False)
             return
@@ -318,6 +356,7 @@ class SfxPanel(QWidget):
         credit = _text(lic.get("attribution"))
         self.credit.setText(fmt("Credit: {credit}", credit=credit) if credit else "")
         self.place_button.setEnabled(True)
+        self.similar_button.setEnabled(True)
         self._file = _text(d.get("file"))
         self._stop_listening()
         self.listen_button.setEnabled(bool(self._file) and self._get_player() is not None)

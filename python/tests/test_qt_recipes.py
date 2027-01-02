@@ -86,6 +86,8 @@ class FakeEngine:
             reply = {"id": "quiet", "tokens": {"soft-title-rise.distance": 40, "x": [1]}, "prose": "Cut slowly.\nHold shots.", "diagnostics": [{"line": 3, "message": "unknown field"}, 5]}
         elif command == "pack.extract":
             reply = {"dest": params.get("dest"), "files": ["a.json", "b.json"], "bytes": 10, "sha256": "0" * 64}
+        elif command == "recipe.save":
+            reply = {"id": "x", "file": "x.json", "outcome": "added", "status": "DRAFT", "contentHash": "0" * 64, "replaced": bool(params.get("replace"))}
         elif command == "recipe.search":
             reply = dict(LIST)
         elif command == "recipe.get":
@@ -462,3 +464,46 @@ def test_a_chosen_style_shows_its_tokens_prose_and_diagnostics(app: Any) -> None
     e.fail["style.get"] = "STYLE_HASH: changed"
     p.style_box.setCurrentIndex(1)
     assert "STYLE_HASH" in p.note.text()
+
+
+def test_the_source_text_is_saved_into_the_open_library_and_the_library_reloads(app: Any) -> None:
+    e = FakeEngine()
+    p = panel(e)
+    p.source.setEnabled(True)
+    p.source.setPlainText('{"id": "x"}')
+    p.save_source()
+    assert not any(c == "recipe.save" for c, _ in e.calls)
+    assert "Open a recipe folder first" in p.note.text()
+    p.load_folder("/lib")
+    p.source.setEnabled(True)
+    p.source.setPlainText('{"id": "x"}')
+    p.save_source()
+    assert e.last("recipe.save") == {"source": '{"id": "x"}', "dir": "/lib"}
+    names = [c for c, _ in e.calls]
+    assert names[names.index("recipe.save") + 1] == "recipe.loadDir", names
+    assert "x.json saved to the library as a draft" in p.note.text()
+    # an engine refusal is shown and nothing reloads
+    e.fail["recipe.save"] = "only a recipe with `provenance.origin` = `user_made` can be saved"
+    n = len(e.calls)
+    p.source.setPlainText('{"id": "x"}')
+    p.save_source()
+    assert "user_made" in p.note.text() and [c for c, _ in e.calls[n:]] == ["recipe.save"]
+
+
+def test_saving_over_an_existing_file_asks_and_defaults_to_no(app: Any) -> None:
+    e = FakeEngine()
+    p = panel(e)
+    p.load_folder("/lib")
+    p.source.setEnabled(True)
+    p.source.setPlainText("{}")
+    e.fail["recipe.save"] = "`x.json` already exists in the folder; save with `replace: true` to overwrite it"
+    p.confirm_overwrite = lambda _m: False  # type: ignore[method-assign,assignment]
+    n = len(e.calls)
+    p.save_source()
+    assert [c for c, _ in e.calls[n:]] == ["recipe.save"] and "stays as it was" in p.note.text()
+    p.confirm_overwrite = lambda _m: True  # type: ignore[method-assign,assignment]
+    e.fail["recipe.save"] = "`x.json` already exists in the folder; save with `replace: true` to overwrite it"
+    n = len(e.calls)
+    p.save_source()
+    saves = [p2 for c, p2 in e.calls[n:] if c == "recipe.save"]
+    assert len(saves) == 2 and saves[1].get("replace") is True

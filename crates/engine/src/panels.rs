@@ -239,7 +239,7 @@ pub fn metadata_fields(p: &Project, id: ItemId) -> Vec<Field> {
     // other stored fields (from imports, Edit Offline, agents…)
     for (k, v) in &it.metadata {
         if !LOG_FIELDS.contains(&k.as_str()) && !crate::project_panel::is_freeform_key(k) {
-            add("Clip", k, v.clone(), true);
+            add("Clip", k, v.clone(), !crate::project_panel::is_readonly_key(k));
         }
     }
     if let Some(m) = media {
@@ -311,7 +311,7 @@ fn metadata_set(s: &mut Session, p: &Value) -> Result<Value> {
         if k.eq_ignore_ascii_case("name") && v.trim().is_empty() {
             return Err(bad("metadata.set", "the name cannot be empty"));
         }
-        if metadata_fields(&s.project, id).iter().any(|f| f.name.eq_ignore_ascii_case(k) && !f.editable) {
+        if crate::project_panel::is_readonly_key(k) || metadata_fields(&s.project, id).iter().any(|f| f.name.eq_ignore_ascii_case(k) && !f.editable) {
             return Err(bad("metadata.set", format!("`{k}` is read-only")));
         }
     }

@@ -6,6 +6,7 @@ import ctypes.util
 import os
 import subprocess
 import sys
+from collections.abc import Callable, Mapping
 from pathlib import Path
 
 import pytest
@@ -15,11 +16,11 @@ ROOT = Path(__file__).resolve().parents[2]
 HAS_PIPEWIRE = bool(ctypes.util.find_library("pipewire-0.3"))
 
 
-def libs(*names: str):
+def libs(*names: str) -> Callable[[str], str | None]:
     return lambda name: f"lib{name}.so" if name in names else None
 
 
-def works(answer: bool):
+def works(answer: bool) -> Callable[[Mapping[str, str]], bool]:
     return lambda _env: answer
 
 
@@ -36,7 +37,7 @@ def test_choose_moves_qt_off_pipewire_only_when_it_cannot_start() -> None:
     assert choose({"QT_AUDIO_BACKEND": "alsa"}, libs("pipewire-0.3"), works(False)) is None
 
 
-def test_apply_sets_the_variable_and_says_why(monkeypatch) -> None:
+def test_apply_sets_the_variable_and_says_why(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(ctypes.util, "find_library", libs("pipewire-0.3"))
     monkeypatch.setattr("cfa4_qt.audio_backend.probe", works(False))
     env: dict[str, str] = {}

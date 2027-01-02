@@ -44,6 +44,8 @@ fn events_round_trip() {
         Event::InputOpened { request: 2, handle: 7, ring_path: "/run/user/1000/cfa4-live-1".into(), width: 1920, height: 1080, format: PixelFormat::Yuv10V210 },
         Event::Stats { handle: 7, stats: CaptureStats { received: 10, dropped: 1, late: 0, buffer_depth: 2 } },
         Event::Device { change: DeviceEvent::SignalLost(device()) },
+        Event::Device { change: DeviceEvent::FramesDropped(device(), 12) },
+        Event::Device { change: DeviceEvent::Busy(device()) },
         Event::Error { request: Some(2), code: ErrorCode::DeviceBusy, message: "busy".into() },
         Event::Pong { nonce: 9 },
         Event::Stopped,
@@ -89,4 +91,29 @@ fn an_oversized_message_is_not_encoded() {
 fn only_the_same_version_is_accepted() {
     assert_eq!(check_version(PROTOCOL_VERSION), Ok(()));
     assert_eq!(check_version(PROTOCOL_VERSION + 1), Err(ProtocolError::Version { theirs: PROTOCOL_VERSION + 1, ours: PROTOCOL_VERSION }));
+}
+
+#[test]
+fn lines_are_read_with_bounded_memory() {
+    let mut r = std::io::Cursor::new(b"{\"cmd\":\"quit\"}\nsecond\r\nlast without newline".to_vec());
+    assert_eq!(read_line(&mut r).unwrap(), Some(Line::Text("{\"cmd\":\"quit\"}".into())));
+    assert_eq!(read_line(&mut r).unwrap(), Some(Line::Text("second\r".into())));
+    assert_eq!(read_line(&mut r).unwrap(), Some(Line::Text("last without newline".into())));
+    assert_eq!(read_line(&mut r).unwrap(), None);
+    // an oversize line is skipped whole and the next one is still read
+    let mut big = vec![b'x'; MAX_LINE + 10];
+    big.push(b'\n');
+    big.extend_from_slice(b"ok\n");
+    let mut r = std::io::BufReader::with_capacity(4096, std::io::Cursor::new(big));
+    assert_eq!(read_line(&mut r).unwrap(), Some(Line::TooLong(MAX_LINE + 11)));
+    assert_eq!(read_line(&mut r).unwrap(), Some(Line::Text("ok".into())));
+    // not UTF-8: replaced, so the decoder reports it as a malformed line
+    let mut r = std::io::Cursor::new(vec![0xff, 0xfe, b'\n']);
+    let Some(Line::Text(t)) = read_line(&mut r).unwrap() else { panic!("text") };
+    assert!(matches!(decode_line::<Command>(&t), Err(ProtocolError::Malformed(_))));
+    // the line may be exactly at the limit
+    let mut exact = vec![b'y'; MAX_LINE - 1];
+    exact.push(b'\n');
+    let mut r = std::io::Cursor::new(exact);
+    assert!(matches!(read_line(&mut r).unwrap(), Some(Line::Text(t)) if t.len() == MAX_LINE - 1));
 }

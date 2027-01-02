@@ -10,7 +10,9 @@ rust-version.workspace = true
 workspace = true
 
 [dependencies]
+cfa4-afd = { workspace = true }
 cfa4-anc = { workspace = true }
+cfa4-captions = { workspace = true }
 cfa4-capture = { workspace = true }
 cfa4-frame = { workspace = true }
 cfa4-ingest = { workspace = true }

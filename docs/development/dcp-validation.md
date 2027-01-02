@@ -223,6 +223,10 @@ so the other profiles and their reports are unchanged. `dcp.validate` takes `kdm
 at most 64), `recipientCertificate` (PEM or DER) and `at` (an RFC 3339 time; the time of the run when absent).
 Without a KDM every KDM rule is `SKIPPED` ("no KDM was given"), never `PASS`.
 
+`dcp.validate` also takes `fullPlayout` (bool, default false; ISDCF-12): `DCP.PLAY.001`, the playout check
+that decodes the picture, then reads every frame (the release mode) instead of a sample (the first, the last and
+every 24th). The rule is optional on `smpte-cinema` 8, `delivery-preflight` 9 and `rdd52-bv21` 10.
+
 | Rule | Checks | Result when it does not hold |
 |---|---|---|
 | `DCP.KDM.001` | well-formed, names a composition, a readable validity window, key ids and an encrypted key block | FAIL |

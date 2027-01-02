@@ -6012,6 +6012,9 @@
 	Narration	ナレーション
 	Fit to Clip	クリップに合わせる
 	Listen	試聴
+	Find similar	類似を検索
+	Analysing sounds: {n} left…	サウンドを解析中: 残り {n}…
+	Sounds similar to {name}	{name} に似たサウンド
 	Suggested text ({length}), fits. Check it, then Apply.	提案テキスト ({length}) は収まります。確認してから適用。
 	Even the shortest suggestion ({length}) is too long.	最も短い提案 ({length}) でも長すぎます。
 	Narration fitted to the clip.	ナレーションをクリップに合わせました。
@@ -6333,6 +6336,13 @@
 	Import pack…	パックをインポート…
 	Open a recipe folder first; the pack is unpacked into it.	先にレシピフォルダーを開いてください。パックはその中に展開されます。
 	{n} files unpacked into {dest}.	{n} 個のファイルを {dest} に展開しました。
+	Save to library	ライブラリに保存
+	Saves the text as <id>.json in the open recipe folder, after the same checks as an import. It enters the library as a draft.	インポートと同じ検査のあと、テキストを <id>.json として開いているレシピフォルダーに保存します。下書きとしてライブラリに入ります。
+	Open a recipe folder first; the recipe is saved into it.	先にレシピフォルダーを開いてください。レシピはその中に保存されます。
+	{file} saved to the library as a draft; it needs approval like any import.	{file} を下書きとしてライブラリに保存しました。他のインポートと同様に承認が必要です。
+	Nothing was saved: the file in the library stays as it was.	何も保存されませんでした。ライブラリのファイルは変更されていません。
+	Overwrite recipe	レシピを上書き
+	A recipe file with this id is already in the library. Overwrite it with this text?	この ID のレシピファイルはすでにライブラリにあります。このテキストで上書きしますか?
 	Background Replace	背景の置き換え
 	Replacement Layer	置き換えレイヤー
 	ADM file:	ADMファイル:
@@ -7031,6 +7041,11 @@
 	Note on Picture	画面にメモ
 	Click or drag on the Program monitor	プログラムモニターをクリックまたはドラッグしてください
 	Write a note for this spot…	この場所のメモを書く…
+	Click or drag on the picture. Esc cancels.	画像をクリックまたはドラッグします。Escでキャンセル。
+	Click inside the picture.	画像の内側をクリックしてください。
+	The monitor is not ready yet. Try again.	モニターの準備ができていません。もう一度お試しください。
+	Playback stopped. Click the spot again.	再生を停止しました。もう一度クリックしてください。
+	Spot marked. Write the note, then press Enter.	場所を指定しました。メモを書いてEnterを押してください。
 	Save Grade as LUT…	グレードを LUT として保存…
 	Identity HaldCLUT…	ニュートラル HaldCLUT…
 	Import CDL…	CDL を読み込む…
@@ -7869,3 +7884,10 @@ skills.install	Removed the skill {name} from {target}.	スキル {name} を {tar
 	A player set to a lower level does not play the DVD titles	低いレベルに設定されたプレーヤーはDVDのタイトルを再生しません
 	Parental country	ペアレンタルの国
 	Two-letter country code of the parental table (for example US); empty: none	テーブルの2文字の国コード（例：US）。空欄：なし
+	Write Chapters and Tags	チャプターとタグを書き込む
+	Chapters file	チャプターファイル
+	Remove all chapters	すべてのチャプターを削除
+	Artist name	アーティスト名
+	Album name	アルバム名
+	Release date	リリース日
+	AFD:	AFD:

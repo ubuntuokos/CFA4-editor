@@ -2,7 +2,7 @@
 
 > **Nem cél / Non-goal (2026-10-30):** a Windows-, macOS- és Android-paritás nem cél. A CFA4 kizárólag Ubuntu/Kubuntu 26.04 AMD64-re készül; a célalkalmazás más platformokon elérhető funkciói csak a Linuxra átültethető részükben számítanak. Az Apple-formátumok (ProRes, Apple Log, QuickTime/MOV) támogatása formátum, nem platform, ezért marad. / Windows, macOS and Android parity is not a goal; CFA4 targets Ubuntu 26.04 AMD64 only. Apple formats stay supported.
 
-> **Last reviewed:** 2026-10-10 · **Last updated:** 2026-10-27 · **Change:** minor (Ubuntu 26.04 is the only platform: macOS, Windows and RPM dropped) · **Target:** Adobe Premiere Pro 2026 (26.5.2, macOS)
+> **Last reviewed:** 2026-10-10 · **Last updated:** 2027-01-02 · **Change:** minor (G7 measurement re-run: menus 16/17, panels 24/28, commands 4/10, effects 161/161, transitions 87/87 present; none rated exact; Ubuntu 26.04 is the only platform: macOS, Windows and RPM dropped) · **Target:** Adobe Premiere Pro 2026 (26.5.2, macOS)
 
 The authoritative assessment of how close CFA4 is to Premiere Pro, and how much work is left.
 This page is the summary; [gaps.md](gaps.md) lists every shortfall one at a time.
@@ -31,6 +31,8 @@ checklist only and left out plugins, AI, localization, `.prproj` and the depth w
 issues now document. That is new evidence, not drift: see [Calibration](#calibration).
 
 ## What we measured against, and how
+
+> **Measurement update (2027-01-02):** `cargo xtask parity --area all` on `main` gives menus 16/17, panels 24/28, commands 4/10, effects 161/161 and transitions 87/87 present. No item is rated exact, and presence is a label match, not a behaviour test. The headline estimates above were not re-measured and stay as dated (2026-10-27).
 
 - **Target:** Adobe Premiere Pro 2026, version **26.5.2** (Spotlight `kMDItemVersion` of the
   installed `/Applications/Adobe Premiere Pro 2026`), plus Adobe Media Encoder 2026 for export.

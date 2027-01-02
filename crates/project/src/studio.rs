@@ -113,11 +113,14 @@ pub struct AudioMix {
     /// Delays (positive) or advances (negative) the sound against the picture, in milliseconds.
     #[serde(default)]
     pub sync_offset_ms: i32,
+    /// The operator also hears the source on the default output (libobs monitoring).
+    #[serde(default)]
+    pub monitoring: bool,
 }
 
 impl Default for AudioMix {
     fn default() -> Self {
-        AudioMix { volume_db: 0.0, muted: false, sync_offset_ms: 0 }
+        AudioMix { volume_db: 0.0, muted: false, sync_offset_ms: 0, monitoring: false }
     }
 }
 
@@ -129,7 +132,7 @@ impl AudioMix {
     /// The settings made usable: a non-finite volume is 0 dB, the others are clamped.
     pub fn repaired(self) -> Self {
         let volume_db = if self.volume_db.is_finite() { self.volume_db.clamp(MIN_VOLUME_DB, MAX_VOLUME_DB) } else { 0.0 };
-        AudioMix { volume_db, muted: self.muted, sync_offset_ms: self.sync_offset_ms.clamp(MIN_SYNC_MS, MAX_SYNC_MS) }
+        AudioMix { volume_db, sync_offset_ms: self.sync_offset_ms.clamp(MIN_SYNC_MS, MAX_SYNC_MS), ..self }
     }
 }
 
@@ -735,15 +738,15 @@ mod tests {
     fn the_mixer_strip_is_kept_and_repaired() {
         let mic = StudioSource { kind: SourceKind::AudioInput { device: String::new() }, ..color(1) };
         assert!(!serde_json::to_string(&mic).expect("json").contains("mix"), "the default is not written");
-        let tuned = StudioSource { mix: AudioMix { volume_db: -6.0, muted: true, sync_offset_ms: 120 }, ..mic.clone() };
+        let tuned = StudioSource { mix: AudioMix { volume_db: -6.0, muted: true, sync_offset_ms: 120, ..Default::default() }, ..mic.clone() };
         let json = serde_json::to_string(&tuned).expect("json");
         assert!(json.contains(r#""mix":{"volumeDb":-6.0,"muted":true,"syncOffsetMs":120}"#), "{json}");
         assert_eq!(serde_json::from_str::<StudioSource>(&json).ok(), Some(tuned));
-        let wild = AudioMix { volume_db: f32::NAN, muted: false, sync_offset_ms: i32::MAX }.repaired();
+        let wild = AudioMix { volume_db: f32::NAN, muted: false, sync_offset_ms: i32::MAX, ..Default::default() }.repaired();
         assert_eq!((wild.volume_db, wild.sync_offset_ms), (0.0, MAX_SYNC_MS));
-        let loud = AudioMix { volume_db: 1e9, muted: false, sync_offset_ms: i32::MIN }.repaired();
+        let loud = AudioMix { volume_db: 1e9, muted: false, sync_offset_ms: i32::MIN, ..Default::default() }.repaired();
         assert_eq!((loud.volume_db, loud.sync_offset_ms), (MAX_VOLUME_DB, MIN_SYNC_MS));
-        let st = StudioSource { mix: AudioMix { volume_db: -1e9, muted: false, sync_offset_ms: 0 }, ..mic }.repaired().expect("usable");
+        let st = StudioSource { mix: AudioMix { volume_db: -1e9, muted: false, sync_offset_ms: 0, ..Default::default() }, ..mic }.repaired().expect("usable");
         assert_eq!(st.mix.volume_db, MIN_VOLUME_DB);
     }
 }

@@ -56,6 +56,13 @@ plays a flash-and-beep clip and feeds it the screen source's brightness and the 
 source's level; S3's sync offset starts from that number
 ([`development/deferred-physical-tests.md`](development/deferred-physical-tests.md)).
 
+## Monitoring (S3, engine and host)
+
+A sound source also takes `monitoring` (default false) on `live.studio.source.add` / `source.set`:
+`true` plays it on the default output as well (libobs `obs_source_set_monitoring_enabled`), so the
+operator hears it. It still goes to the program. libobs does not monitor a desktop-sound capture of
+the device it would play on, to avoid a feedback loop.
+
 ## Mixer strip (S3, engine and host)
 
 Every sound source (`audioInput`, `audioOutput`) has a strip: `volumeDb` (-100 to 20, default 0),

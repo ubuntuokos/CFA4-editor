@@ -39,6 +39,8 @@ fn kind_text(k: &Kind) -> Value {
         Kind::Time => json!("time"),
         Kind::Segments => json!("segments"),
         Kind::Tiles => json!("COLSxROWS"),
+        Kind::Text { max_bytes } => json!({"text": max_bytes}),
+        Kind::InFile => json!("existingFile"),
         Kind::OutFile { exts } => json!({"newFile": exts}),
     }
 }

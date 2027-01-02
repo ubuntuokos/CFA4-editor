@@ -1,0 +1,28 @@
+[package]
+name = "cfa4-io-host"
+description = "CFA4 capture and playout host: runs the device provider (DeckLink, or the mock device) in its own process, supervised and restarted by the engine (CFA4-DECKLINK-001 F1b.3, ADR 0019)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+# Builds the DeckLink provider over the real Desktop Video SDK (needs CFA4_DECKLINK_SDK_DIR; see crates/decklink).
+decklink = ["cfa4-decklink/decklink"]
+
+[[bin]]
+name = "cfa4-io-host"
+path = "src/main.rs"
+
+[dependencies]
+cfa4-capture = { workspace = true }
+cfa4-decklink = { workspace = true }
+# safe dup/dup2: the event channel keeps the original stdout, and fd 1 is pointed at stderr so
+# anything the vendor library prints cannot corrupt it
+rustix = { version = "1", features = ["stdio"] }
+
+[dev-dependencies]
+cfa4-io = { workspace = true }

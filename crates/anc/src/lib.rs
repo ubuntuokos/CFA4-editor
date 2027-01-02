@@ -4,10 +4,16 @@
 //! later (F3.1) the ST 291 packing and checksum, ST 334 captions, ST 2016-3 AFD, ST 12-2 timecode
 //! and ST 2038 streams. The ST 2110-40 RTP packaging (RFC 8331) stays in `cfa4-st2110`.
 //!
-//! This is the skeleton: the packet type with a checked constructor. No `unsafe`, no threads, no
+//! State: the packet type with a checked constructor, the frame block, the ST 291 word form
+//! ([`st291`]) and v210 lines ([`v210`]). No `unsafe`, no threads, no
 //! allocation beyond the payload; every function returns a `Result`.
 
 use serde::{Deserialize, Serialize};
+
+pub mod st291;
+pub mod v210;
+
+pub use st291::{Fault, FaultKind, WordScan, check_parity, checksum, packet_words, scan_words, with_parity};
 
 /// Largest user-data-word count of an ST 291 packet (the data count is 8 bits).
 pub const MAX_PAYLOAD: usize = 255;

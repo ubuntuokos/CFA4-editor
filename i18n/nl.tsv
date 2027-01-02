@@ -5978,6 +5978,9 @@ export.summary	Low	laag
 	Narration	Voice-over
 	Fit to Clip	Passend maken voor clip
 	Listen	Beluisteren
+	Find similar	Vergelijkbare zoeken
+	Analysing sounds: {n} left…	Geluiden analyseren: nog {n}…
+	Sounds similar to {name}	Geluiden die lijken op {name}
 	Suggested text ({length}), fits. Check it, then Apply.	Voorgestelde tekst ({length}) past. Controleer hem en kies dan Toepassen.
 	Even the shortest suggestion ({length}) is too long.	Zelfs het kortste voorstel ({length}) is te lang.
 	Narration fitted to the clip.	Voice-over passend gemaakt voor de clip.
@@ -6299,6 +6302,13 @@ export.summary	Low	laag
 	Import pack…	Pakket importeren…
 	Open a recipe folder first; the pack is unpacked into it.	Open eerst een receptenmap; het pakket wordt daarin uitgepakt.
 	{n} files unpacked into {dest}.	{n} bestanden uitgepakt in {dest}.
+	Save to library	Opslaan in de bibliotheek
+	Saves the text as <id>.json in the open recipe folder, after the same checks as an import. It enters the library as a draft.	Slaat de tekst op als <id>.json in de geopende receptenmap, na dezelfde controles als bij importeren. Hij komt als concept in de bibliotheek.
+	Open a recipe folder first; the recipe is saved into it.	Open eerst een receptenmap; het recept wordt daarin opgeslagen.
+	{file} saved to the library as a draft; it needs approval like any import.	{file} is als concept in de bibliotheek opgeslagen; het moet net als elke import worden goedgekeurd.
+	Nothing was saved: the file in the library stays as it was.	Er is niets opgeslagen: het bestand in de bibliotheek blijft zoals het was.
+	Overwrite recipe	Recept overschrijven
+	A recipe file with this id is already in the library. Overwrite it with this text?	Er staat al een receptbestand met dit id in de bibliotheek. Overschrijven met deze tekst?
 	Background Replace	Achtergrond vervangen
 	Replacement Layer	Vervangende laag
 	ADM file:	ADM-bestand:
@@ -7013,6 +7023,11 @@ export.summary	Low	laag
 	Note on Picture	Notitie op het beeld
 	Click or drag on the Program monitor	Klik of sleep op de programmamonitor
 	Write a note for this spot…	Schrijf een notitie bij deze plek…
+	Click or drag on the picture. Esc cancels.	Klik of sleep op het beeld. Esc annuleert.
+	Click inside the picture.	Klik binnen het beeld.
+	The monitor is not ready yet. Try again.	De monitor is nog niet gereed. Probeer het opnieuw.
+	Playback stopped. Click the spot again.	Afspelen gestopt. Klik nogmaals op de plek.
+	Spot marked. Write the note, then press Enter.	Plek gemarkeerd. Schrijf de notitie en druk op Enter.
 	Save Grade as LUT…	Grading opslaan als LUT…
 	Identity HaldCLUT…	Neutrale HaldCLUT…
 	Import CDL…	CDL importeren…
@@ -7851,3 +7866,10 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} verwijderd u
 	A player set to a lower level does not play the DVD titles	Een speler die op een lager niveau staat, speelt de dvd-titels niet af
 	Parental country	Land van het kinderslot
 	Two-letter country code of the parental table (for example US); empty: none	Tweeletterige landcode van de tabel (bijvoorbeeld US); leeg: geen
+	Write Chapters and Tags	Hoofdstukken en tags schrijven
+	Chapters file	Hoofdstukkenbestand
+	Remove all chapters	Alle hoofdstukken verwijderen
+	Artist name	Naam van de artiest
+	Album name	Naam van het album
+	Release date	Releasedatum
+	AFD:	AFD:

@@ -5960,6 +5960,9 @@
 	Narration	Закадровий текст
 	Fit to Clip	Підігнати під кліп
 	Listen	Прослухати
+	Find similar	Знайти схожі
+	Analysing sounds: {n} left…	Аналіз звуків: залишилося {n}…
+	Sounds similar to {name}	Звуки, схожі на {name}
 	Suggested text ({length}), fits. Check it, then Apply.	Запропонований текст ({length}) вміщується. Перевірте його, потім Застосувати.
 	Even the shortest suggestion ({length}) is too long.	Навіть найкоротший варіант ({length}) задовгий.
 	Narration fitted to the clip.	Закадровий текст підігнано під кліп.
@@ -6281,6 +6284,13 @@
 	Import pack…	Імпортувати пакет…
 	Open a recipe folder first; the pack is unpacked into it.	Спершу відкрийте теку рецептів: пакет буде розпаковано в неї.
 	{n} files unpacked into {dest}.	Файлів розпаковано: {n}, тека {dest}.
+	Save to library	Зберегти в бібліотеці
+	Saves the text as <id>.json in the open recipe folder, after the same checks as an import. It enters the library as a draft.	Зберігає текст як <id>.json у відкритій теці рецептів після тих самих перевірок, що й імпорт. У бібліотеку потрапляє як чернетка.
+	Open a recipe folder first; the recipe is saved into it.	Спершу відкрийте теку рецептів; рецепт збережеться в ній.
+	{file} saved to the library as a draft; it needs approval like any import.	{file} збережено в бібліотеці як чернетку; як і будь-який імпорт, вона потребує затвердження.
+	Nothing was saved: the file in the library stays as it was.	Нічого не збережено: файл у бібліотеці залишився без змін.
+	Overwrite recipe	Перезаписати рецепт
+	A recipe file with this id is already in the library. Overwrite it with this text?	У бібліотеці вже є файл рецепта з цим id. Перезаписати його цим текстом?
 	Background Replace	Заміна тла
 	Replacement Layer	Шар заміни
 	ADM file:	Файл ADM:
@@ -6996,6 +7006,11 @@
 	Note on Picture	Нотатка на зображенні
 	Click or drag on the Program monitor	Клацніть або протягніть на програмному моніторі
 	Write a note for this spot…	Напишіть нотатку для цього місця…
+	Click or drag on the picture. Esc cancels.	Клацніть або перетягніть по зображенню. Esc — скасувати.
+	Click inside the picture.	Клацніть усередині зображення.
+	The monitor is not ready yet. Try again.	Монітор ще не готовий. Спробуйте ще раз.
+	Playback stopped. Click the spot again.	Відтворення зупинено. Клацніть місце ще раз.
+	Spot marked. Write the note, then press Enter.	Місце позначено. Напишіть нотатку й натисніть Enter.
 	Save Grade as LUT…	Зберегти корекцію кольору як LUT…
 	Identity HaldCLUT…	Нейтральний HaldCLUT…
 	Import CDL…	Імпорт CDL…
@@ -7834,3 +7849,10 @@ skills.install	Removed the skill {name} from {target}.	Скіл {name} вида�
 	A player set to a lower level does not play the DVD titles	Програвач із нижчим рівнем не відтворює заголовки DVD
 	Parental country	Країна батьківського контролю
 	Two-letter country code of the parental table (for example US); empty: none	Двобуквений код країни таблиці (наприклад, US); порожньо: немає
+	Write Chapters and Tags	Записати розділи й теги
+	Chapters file	Файл розділів
+	Remove all chapters	Видалити всі розділи
+	Artist name	Ім’я виконавця
+	Album name	Назва альбому
+	Release date	Дата випуску
+	AFD:	AFD:

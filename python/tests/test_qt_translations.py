@@ -34,12 +34,12 @@ def _qt_literals() -> set[str]:
     return found
 
 
-def test_the_qt_gui_has_strings_to_check():
+def test_the_qt_gui_has_strings_to_check() -> None:
     assert len(_qt_literals()) > 1000
 
 
 @pytest.mark.parametrize("code", FINISHED)
-def test_the_qt_strings_are_translated(code: str):
+def test_the_qt_strings_are_translated(code: str) -> None:
     tr = Translator(code)
     assert tr.language == code
     literals = _qt_literals()
@@ -48,7 +48,7 @@ def test_the_qt_strings_are_translated(code: str):
 
 
 @pytest.mark.parametrize("code", FINISHED)
-def test_qt_translations_keep_their_placeholders(code: str):
+def test_qt_translations_keep_their_placeholders(code: str) -> None:
     """A translation that drops or renames {name} would show the raw field or raise in fmt()."""
     tr = Translator(code)
     bad = [s for s in _qt_literals() if sorted(PLACEHOLDER.findall(s)) != sorted(PLACEHOLDER.findall(tr.tr(s)))]
@@ -56,7 +56,7 @@ def test_qt_translations_keep_their_placeholders(code: str):
 
 
 @pytest.mark.parametrize("path", sorted(CATALOGS.glob("*.tsv")), ids=lambda p: p.stem)
-def test_qt_catalogs_are_clean(path: Path):
+def test_qt_catalogs_are_clean(path: Path) -> None:
     """Each catalog says in its header that it is clean-room work, and every line parses."""
     text = path.read_text(encoding="utf-8")
     header = "\n".join(line for line in text.splitlines()[:40] if line.startswith("#")).lower()
