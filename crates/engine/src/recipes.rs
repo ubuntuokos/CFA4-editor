@@ -19,7 +19,7 @@ use cfa4_recipe::{ApprovalStatus, Recipe, RecipeUse, Registry};
 use cfa4_time::{TICKS_PER_SECOND, Tick};
 use serde_json::{Value, json};
 
-use crate::commands::{CommandSpec, always, bad, clips_p, has_seq, str_p, time_p, u64_p};
+use crate::commands::{CommandSpec, always, bad, bool_p, clips_p, has_seq, str_p, time_p, u64_p};
 use crate::{Result, Session};
 
 /// The most sample points one curve preview returns.
@@ -648,6 +648,72 @@ fn load_dir(s: &mut Session, p: &Value) -> Result<Value> {
     }))
 }
 
+/// `recipe.save {source, dir, replace?}`: files the recipe text of the Source tab into the library
+/// folder `dir` as `<id>.json`. The text takes the same way in as an import: it is parsed and
+/// validated by `parse_recipe`, and tried against the folder's own library in a throw-away registry
+/// (so a duplicate of other content or a full registry refuses it), and it must say
+/// `provenance.origin = user_made`. Nothing is written when any check fails. The file is written to a
+/// temporary name and renamed, never over a symbolic link, and never over an existing file of the same
+/// id unless `replace` is true. The recipe enters the library on the next `recipe.loadDir` like every
+/// import: as `Draft`, approval only by the approval flow (F4/E1); this command never approves.
+fn save(s: &mut Session, p: &Value) -> Result<Value> {
+    const CMD: &str = "recipe.save";
+    let text = str_p(p, "source").ok_or_else(|| bad(CMD, "need `source` (the recipe text)"))?;
+    let dir = str_p(p, "dir").filter(|d| !d.is_empty()).ok_or_else(|| bad(CMD, "need `dir` (the library folder)"))?;
+    let replace = bool_p(p, "replace").unwrap_or(false);
+    let recipe = cfa4_recipe::parse_recipe(text.as_bytes()).map_err(|e| refuse(CMD, &e))?;
+    if recipe.provenance.origin != cfa4_recipe::schema::Origin::UserMade {
+        return Err(bad(CMD, "only a recipe with `provenance.origin` = `user_made` can be saved from the editor (own and imported recipes come from packs)"));
+    }
+    // the id is a validated slug (a-z, 0-9, '-', '_', '.'); the file name must still be one plain name
+    let name = format!("{}.json", recipe.id);
+    cfa4_recipe::fsload::check_relative_path(&name).map_err(|e| refuse(CMD, &e))?;
+    if name.contains('/') || name.starts_with('.') {
+        return Err(bad(CMD, "the id cannot be used as a file name"));
+    }
+    let root = Path::new(dir);
+    if root.components().any(|c| matches!(c, std::path::Component::ParentDir)) {
+        return Err(bad(CMD, "the folder path contains '..'"));
+    }
+    let meta = std::fs::symlink_metadata(root).map_err(|e| bad(CMD, format!("the folder cannot be read: {e}")))?;
+    if meta.file_type().is_symlink() || !meta.is_dir() {
+        return Err(bad(CMD, "the library folder must be a real folder (no symbolic link)"));
+    }
+    // the same checks as an import, against what the folder holds now
+    let mut trial = Registry::new();
+    cfa4_recipe::fsload::load_dir(root, &mut trial).map_err(|e| refuse(CMD, &e))?;
+    let target = root.join(&name);
+    let exists = match std::fs::symlink_metadata(&target) {
+        Ok(m) if m.file_type().is_symlink() || !m.is_file() => return Err(bad(CMD, format!("`{name}` exists and is not a regular file"))),
+        Ok(_) => true,
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => false,
+        Err(e) => return Err(bad(CMD, format!("`{name}` cannot be checked: {e}"))),
+    };
+    if exists && !replace {
+        return Err(bad(CMD, format!("`{name}` already exists in the folder; save with `replace: true` to overwrite it")));
+    }
+    let outcome = trial.import(recipe.clone()).map_err(|e| refuse(CMD, &e))?;
+    let (kind, meta) = match outcome {
+        cfa4_recipe::ImportOutcome::Added(m) => ("added", m),
+        cfa4_recipe::ImportOutcome::NewVersion(m) => ("new_version", m),
+        cfa4_recipe::ImportOutcome::Unchanged(m) => ("unchanged", m),
+    };
+    let tmp = root.join(format!(".{name}.tmp"));
+    let written = (|| -> std::io::Result<()> {
+        use std::io::Write;
+        let mut f = std::fs::OpenOptions::new().write(true).create_new(true).open(&tmp)?;
+        f.write_all(text.as_bytes())?;
+        f.sync_all()?;
+        std::fs::rename(&tmp, &target)
+    })();
+    if let Err(e) = written {
+        let _ = std::fs::remove_file(&tmp);
+        return Err(bad(CMD, format!("the file could not be written: {e}")));
+    }
+    let _ = s; // the session's library is replaced only by `recipe.loadDir`
+    Ok(json!({"id": meta.id, "file": name, "outcome": kind, "status": status_name(meta.approval), "contentHash": meta.content_hash, "replaced": exists}))
+}
+
 fn search(s: &mut Session, p: &Value) -> Result<Value> {
     const CMD: &str = "recipe.search";
     let query = str_p(p, "query").unwrap_or("").trim().to_string();
@@ -1047,6 +1113,16 @@ pub fn commands() -> Vec<CommandSpec> {
             params: r#"{"path":str (a folder of *.json recipes; no symbolic link)}"#,
             enabled: always,
             run: load_dir,
+            journal: false,
+        },
+        CommandSpec {
+            id: "recipe.save",
+            label: "Save Recipe to Library",
+            menu: &[],
+            shortcut: None,
+            params: r#"{"source":str (recipe text with provenance.origin user_made, checked like an import),"dir":str (the library folder; no symbolic link),"replace":bool=false (overwrite the same id's file)}"#,
+            enabled: always,
+            run: save,
             journal: false,
         },
         CommandSpec {

@@ -688,3 +688,84 @@ fn search_filters_by_origin_and_by_a_list_of_ids() {
     assert_eq!(s.execute("recipe.search", json!({"ids": []})).unwrap()["recipes"].as_array().unwrap().len(), 0);
     assert!(s.execute("recipe.search", json!({"ids": "soft-title-rise"})).is_err());
 }
+
+// ---------- recipe.save (Source tab → library folder) ----------
+
+fn user_made() -> Value {
+    let mut r = pop();
+    r["id"] = json!("my-blur");
+    r["name"] = json!("My blur");
+    r["provenance"] = json!({ "origin": "user_made", "author": "Me" });
+    r
+}
+
+fn save_args(r: &Value, dir: &std::path::Path) -> Value {
+    json!({"source": serde_json::to_string_pretty(r).unwrap(), "dir": dir.to_string_lossy()})
+}
+
+#[test]
+fn save_files_a_checked_user_recipe_and_it_loads_as_draft() {
+    let (mut s, d) = library();
+    let out = s.execute("recipe.save", save_args(&user_made(), &d)).unwrap();
+    assert_eq!(out["file"], json!("my-blur.json"));
+    assert_eq!(out["status"], json!("DRAFT"), "{out}");
+    assert!(d.join("my-blur.json").is_file());
+    assert!(!d.join(".my-blur.json.tmp").exists(), "no temporary file is left");
+    let r = s.execute("recipe.loadDir", json!({"path": d.to_string_lossy()})).unwrap();
+    assert_eq!(r["accepted"], json!(3), "{r}");
+    let u = s.execute("recipe.search", json!({"origin": "user_made"})).unwrap();
+    assert_eq!(u["recipes"][0]["id"], json!("my-blur"), "{u}");
+}
+
+#[test]
+fn save_refuses_bad_text_wrong_origin_and_duplicate_content_and_writes_nothing() {
+    let (mut s, d) = library();
+    let before = std::fs::read_dir(&d).unwrap().count();
+    // not JSON
+    assert!(s.execute("recipe.save", json!({"source": "{ nope", "dir": d.to_string_lossy()})).is_err());
+    // fails the import validation (duration 0 inside a step that ends later)
+    let mut bad = user_made();
+    bad["duration"] = json!(1);
+    assert!(s.execute("recipe.save", save_args(&bad, &d)).is_err());
+    // the origin must be user_made
+    let mut own = user_made();
+    own["provenance"]["origin"] = json!("own");
+    assert!(s.execute("recipe.save", save_args(&own, &d)).is_err());
+    // the same content as `blur-in` under another id is a duplicate
+    let mut dup = pop();
+    dup["id"] = json!("blur-copy");
+    dup["provenance"] = json!({ "origin": "user_made", "author": "Me" });
+    let mut orig = pop();
+    orig["provenance"] = dup["provenance"].clone();
+    std::fs::write(d.join("blur-um.json"), serde_json::to_vec(&orig).unwrap()).unwrap();
+    let before = before + 1;
+    assert!(s.execute("recipe.save", save_args(&dup, &d)).is_err());
+    assert_eq!(std::fs::read_dir(&d).unwrap().count(), before, "a refused save writes nothing");
+    // not a folder / missing folder
+    assert!(s.execute("recipe.save", save_args(&user_made(), &d.join("missing"))).is_err());
+    assert!(s.execute("recipe.save", save_args(&user_made(), &d.join("rise.json"))).is_err());
+}
+
+#[test]
+fn save_does_not_overwrite_without_replace_and_not_through_a_symlink() {
+    let (mut s, d) = library();
+    s.execute("recipe.save", save_args(&user_made(), &d)).unwrap();
+    assert!(s.execute("recipe.save", save_args(&user_made(), &d)).is_err(), "same id again needs replace");
+    let mut v2 = user_made();
+    v2["name"] = json!("My blur 2");
+    let mut a = save_args(&v2, &d);
+    a["replace"] = json!(true);
+    let out = s.execute("recipe.save", a).unwrap();
+    assert_eq!(out["replaced"], json!(true), "{out}");
+    // a symbolic link in the file's place is never followed
+    let mut other = user_made();
+    other["id"] = json!("linked");
+    std::os::unix::fs::symlink(d.join("rise.json"), d.join("linked.json")).unwrap();
+    let mut a = save_args(&other, &d);
+    a["replace"] = json!(true);
+    assert!(s.execute("recipe.save", a).is_err());
+    // a symbolic link as the folder
+    let link = d.join("lib-link");
+    std::os::unix::fs::symlink(&d, &link).unwrap();
+    assert!(s.execute("recipe.save", save_args(&user_made(), &link)).is_err());
+}
