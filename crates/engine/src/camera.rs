@@ -17,13 +17,8 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
 }
 
 fn list(s: &mut Session, _p: &Value) -> Result<Value> {
-    let cameras: Vec<Value> = s
-        .project
-        .camera
-        .cameras
-        .iter()
-        .map(|(id, c)| json!({"id": id.0, "name": c.identity.name, "source_kind": format!("{:?}", c.identity.source)}))
-        .collect();
+    let cameras: Vec<Value> =
+        s.project.camera.cameras.iter().map(|(id, c)| json!({"id": id.0, "name": c.identity.name, "source_kind": c.identity.source.kind()})).collect();
     Ok(json!({"cameras": cameras}))
 }
 
@@ -42,8 +37,10 @@ fn set(s: &mut Session, p: &Value) -> Result<Value> {
     let id = s.edit(C, |proj, _| {
         if cam.id.0 == 0 {
             cam.id = CameraId(proj.alloc_id());
-        } else if cam.id.0 >= proj.next_id {
-            proj.next_id = cam.id.0.saturating_add(1);
+        } else if !proj.camera.cameras.contains_key(&cam.id) {
+            // Ids come from `alloc_id` only (F1 U9): a caller-chosen one could collide with
+            // another object or exhaust the id space, and the saved project would not reopen.
+            return Err(bad(C, "unknown camera id (omit `id` to create a camera)"));
         }
         let id = cam.id;
         let base_rev = proj.camera.cameras.get(&id).map(|c| c.provenance.revision).unwrap_or(cam.provenance.revision);

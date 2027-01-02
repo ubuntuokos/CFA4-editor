@@ -271,6 +271,10 @@ fn validate_loaded(mut loaded: Loaded) -> Result<Loaded, FormatError> {
     if dropped > 0 {
         log::warn!("scene3d: dropped {dropped} entries above the limits");
     }
+    let repaired = loaded.project.camera.sanitize();
+    if repaired > 0 {
+        log::warn!("camera: {repaired} damaged entries or references dropped or repaired");
+    }
     let dropped = loaded.project.expressions.sanitize();
     if dropped > 0 {
         log::warn!("expressions: dropped {dropped} entries above the limits");

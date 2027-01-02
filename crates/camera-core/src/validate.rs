@@ -171,6 +171,53 @@ impl Checked for CameraProject {
     }
 }
 
+impl CameraProject {
+    /// Repair a section read from a file, so that one damaged entry cannot block editing the
+    /// others: the map key wins over a differing camera id, cameras that fail validation are
+    /// dropped, and parent or active references that are missing or cyclic are cleared.
+    /// Returns the number of repairs.
+    pub fn sanitize(&mut self) -> usize {
+        let mut repairs = 0usize;
+        for (key, cam) in &mut self.cameras {
+            if cam.id != *key {
+                cam.id = *key;
+                repairs = repairs.saturating_add(1);
+            }
+        }
+        let before = self.cameras.len();
+        self.cameras.retain(|id, cam| id.0 != 0 && cam.checked());
+        repairs = repairs.saturating_add(before.saturating_sub(self.cameras.len()));
+
+        // Walk every parent chain once; clear the link that is missing or closes a cycle.
+        let mut done = BTreeSet::new();
+        let ids: Vec<CameraId> = self.cameras.keys().copied().collect();
+        for start in ids {
+            let mut path = BTreeSet::new();
+            let mut cur = start;
+            while !done.contains(&cur) && path.insert(cur) {
+                let Some(parent) = self.cameras.get(&cur).and_then(|c| c.extrinsics.parent) else {
+                    break;
+                };
+                if path.contains(&parent) || !self.cameras.contains_key(&parent) {
+                    if let Some(c) = self.cameras.get_mut(&cur) {
+                        c.extrinsics.parent = None;
+                        repairs = repairs.saturating_add(1);
+                    }
+                    break;
+                }
+                cur = parent;
+            }
+            done.append(&mut path);
+        }
+
+        if self.active_camera.is_some_and(|a| !self.cameras.contains_key(&a)) {
+            self.active_camera = None;
+            repairs = repairs.saturating_add(1);
+        }
+        repairs
+    }
+}
+
 /// Validate and return an error on the first problem.
 pub fn validate_entity(e: &CameraEntity) -> Result<(), CameraError> {
     if !e.checked() {

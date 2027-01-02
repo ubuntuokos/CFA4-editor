@@ -89,6 +89,18 @@ pub enum CameraSource {
     Virtual,
 }
 
+impl CameraSource {
+    /// The variant name without its data (`CameraSummary::source_kind`).
+    pub fn kind(&self) -> &'static str {
+        match self {
+            Self::Dng { .. } => "Dng",
+            Self::Imported { .. } => "Imported",
+            Self::Manual => "Manual",
+            Self::Virtual => "Virtual",
+        }
+    }
+}
+
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Intrinsics {
     pub focal_length_mm: f64,
@@ -100,6 +112,15 @@ pub struct Intrinsics {
     pub distortion: Distortion,
     #[serde(default)]
     pub skew: f64,
+}
+
+impl Intrinsics {
+    /// Horizontal angle of view in radians (F1 §4.2). Derived, never stored.
+    /// `None` when the focal length or the sensor width is not a positive finite number.
+    pub fn fov_h_rad(&self) -> Option<f64> {
+        let ok = |v: f64| v.is_finite() && v > 0.0;
+        (ok(self.focal_length_mm) && ok(self.sensor_width_mm)).then(|| 2.0 * (self.sensor_width_mm / (2.0 * self.focal_length_mm)).atan())
+    }
 }
 
 impl Default for Intrinsics {
