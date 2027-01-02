@@ -7854,3 +7854,7 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} pašalintas 
 	A player set to a lower level does not play the DVD titles	Žemesniam lygiui nustatytas grotuvas DVD pavadinimų neleidžia
 	Parental country	Tėvų kontrolės šalis
 	Two-letter country code of the parental table (for example US); empty: none	Dviejų raidžių lentelės šalies kodas (pvz., US); tuščia: nėra
+	Add 3D Scene	Pridėti 3D sceną
+	Open 3D Scene	Atverti 3D sceną
+	Rename 3D Scene	Pervadinti 3D sceną
+	Remove 3D Scene	Pašalinti 3D sceną

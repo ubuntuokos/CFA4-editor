@@ -1,6 +1,6 @@
 """The object list of the 3D View (CFA4-THREEJS-PLAN-001 G3): the project's scene nodes, with
-placing an asset, grouping, prefabs, removing a node, visibility and position / rotation / scale. Every change is one
-``scene3d.addNode`` / ``setNode`` / ``removeNode`` / ``*Prefab`` command; the widget stores nothing.
+the project's scenes, placing an asset, grouping, prefabs, removing a node, visibility and position / rotation / scale. Every change is one
+``scene3d.addNode`` / ``setNode`` / ``removeNode`` / ``*Prefab`` / ``*Scene`` command; the widget stores nothing.
 
 Automation ids: ``scene3d.view.objects.*``; state as JSON (``ui_state`` / ``set_ui_state``).
 """
@@ -80,6 +80,26 @@ class Scene3dObjects(QWidget):
 
         root = QVBoxLayout(self)
         root.setContentsMargins(0, 0, 0, 0)
+        scene_row = QHBoxLayout()
+        scene_row.addWidget(QLabel(tr("Scene")))
+        self.scene = QComboBox()
+        self.scene.setObjectName("scene3d.view.objects.scene")
+        self.scene.setEditable(True)  # typing a name and leaving the box renames the scene
+        self.scene.setInsertPolicy(QComboBox.InsertPolicy.NoInsert)
+        self.scene.activated.connect(lambda _i: self.open_scene())
+        typed = self.scene.lineEdit()
+        if typed is not None:
+            typed.editingFinished.connect(self.rename_scene)
+        scene_row.addWidget(self.scene, 1)
+        self.new_scene_button = QPushButton(tr("New"))
+        self.new_scene_button.setObjectName("scene3d.view.objects.addScene")
+        self.new_scene_button.clicked.connect(lambda _c=False: self.add_scene())
+        scene_row.addWidget(self.new_scene_button)
+        self.drop_scene_button = QPushButton(tr("Delete"))
+        self.drop_scene_button.setObjectName("scene3d.view.objects.removeScene")
+        self.drop_scene_button.clicked.connect(lambda _c=False: self.remove_scene())
+        scene_row.addWidget(self.drop_scene_button)
+        root.addLayout(scene_row)
         root.addWidget(QLabel(tr("Objects")))
         self.list = QListWidget()
         self.list.setObjectName("scene3d.view.objects.list")
@@ -175,6 +195,8 @@ class Scene3dObjects(QWidget):
         keep = self._select_next or self.selected_uuid()
         self._select_next = None
 
+        self._fill_scenes(scene)
+
         asset = self.asset.currentData()
         self.asset.clear()
         for a in scene.get("assets") or []:
@@ -207,6 +229,45 @@ class Scene3dObjects(QWidget):
         self.list.blockSignals(False)
         self._show_current(redraw=False)
         self.changed()
+
+    def _fill_scenes(self, scene: dict[str, Any]) -> None:
+        scenes = [s for s in scene.get("scenes") or [] if isinstance(s, dict) and isinstance(s.get("uuid"), str)]
+        self.scene.clear()
+        for s in scenes:
+            self.scene.addItem(str(s.get("name", "")), s["uuid"])
+        if not scenes:
+            self.scene.addItem(tr("Scene") + " 1", "")  # a project with one scene has no list
+        self.scene.setCurrentIndex(max(0, self.scene.findData(scene.get("active_scene", ""))))
+        self.drop_scene_button.setEnabled(len(scenes) > 1)
+
+    def open_scene(self) -> None:
+        uuid = self.scene.currentData()
+        if uuid:
+            self._scene_command("scene3d.openScene", {"uuid": uuid})
+
+    def add_scene(self) -> None:
+        name = f"{tr('Scene')} {max(1, self.scene.count()) + 1}"
+        self._scene_command("scene3d.addScene", {"name": name})
+
+    def rename_scene(self) -> None:
+        name = self.scene.currentText().strip()
+        index = self.scene.currentIndex()
+        if name and index >= 0 and name != self.scene.itemText(index):
+            self.scene.setItemText(index, name)  # so that a second signal sends nothing
+            uuid = self.scene.itemData(index)
+            self._scene_command("scene3d.renameScene", {"uuid": uuid, "name": name} if uuid else {"name": name})
+
+    def remove_scene(self) -> None:
+        uuid = self.scene.currentData()
+        if uuid:
+            self._scene_command("scene3d.removeScene", {"uuid": uuid})
+
+    def _scene_command(self, command: str, params: dict[str, Any]) -> None:
+        def done(_result: Any, _blob: bytes | None) -> None:
+            self.status.setText("")
+            self.reload()
+
+        self.engine.execute(command, params, on_reply=done, on_error=self._failed)
 
     def _show_current(self, redraw: bool = True) -> None:
         selected = self.selected_uuid() or ""
@@ -337,6 +398,8 @@ class Scene3dObjects(QWidget):
             "objects": [self.list.item(i).text().strip() for i in range(self.list.count())],
             "selected": self.selected_uuid(),
             "prefabs": [self.prefab.itemText(i) for i in range(self.prefab.count())],
+            "scenes": [self.scene.itemText(i) for i in range(self.scene.count())],
+            "scene": self.scene.currentData(),
             "status": self.status.text(),
         }
 

@@ -7869,3 +7869,7 @@ skills.install	Removed the skill {name} from {target}.	スキル {name} を {tar
 	A player set to a lower level does not play the DVD titles	低いレベルに設定されたプレーヤーはDVDのタイトルを再生しません
 	Parental country	ペアレンタルの国
 	Two-letter country code of the parental table (for example US); empty: none	テーブルの2文字の国コード（例：US）。空欄：なし
+	Add 3D Scene	3D シーンを追加
+	Open 3D Scene	3D シーンを開く
+	Rename 3D Scene	3D シーンの名前を変更
+	Remove 3D Scene	3D シーンを削除

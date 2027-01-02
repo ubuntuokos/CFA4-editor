@@ -7854,3 +7854,7 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} odstranjen i
 	A player set to a lower level does not play the DVD titles	Predvajalnik, nastavljen na nižji nivo, naslovov DVD ne predvaja
 	Parental country	Država starševskega nadzora
 	Two-letter country code of the parental table (for example US); empty: none	Dvočrkovna koda države za tabelo (npr. US); prazno: brez
+	Add 3D Scene	Dodaj 3D-prizor
+	Open 3D Scene	Odpri 3D-prizor
+	Rename 3D Scene	Preimenuj 3D-prizor
+	Remove 3D Scene	Odstrani 3D-prizor

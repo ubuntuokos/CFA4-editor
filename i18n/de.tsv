@@ -7870,3 +7870,7 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} aus {target}
 	A player set to a lower level does not play the DVD titles	Ein auf eine niedrigere Stufe eingestellter Player spielt die DVD-Titel nicht ab
 	Parental country	Land der Jugendschutztabelle
 	Two-letter country code of the parental table (for example US); empty: none	Zweibuchstabiger Ländercode der Tabelle (zum Beispiel US); leer: keiner
+	Add 3D Scene	3D-Szene hinzufügen
+	Open 3D Scene	3D-Szene öffnen
+	Rename 3D Scene	3D-Szene umbenennen
+	Remove 3D Scene	3D-Szene entfernen

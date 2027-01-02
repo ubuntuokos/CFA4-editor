@@ -37,6 +37,7 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
     .chain(crate::scene3d_prefab::commands())
     .chain(crate::scene3d_validate::commands())
     .chain(crate::scene3d_registry::commands())
+    .chain(crate::scene3d_scenes::commands())
     .collect()
 }
 
@@ -212,7 +213,7 @@ fn check(s: &mut Session, p: &Value) -> Result<Value> {
     // scene nodes whose asset was removed
     let scene = &s.project.scene3d;
     let dangling: Vec<&str> =
-        scene.nodes.iter().filter(|n| n.asset_uuid.as_ref().is_some_and(|u| !scene.assets.iter().any(|a| &a.uuid == u))).map(|n| n.uuid.as_str()).collect();
+        scene.all_nodes().filter(|n| n.asset_uuid.as_ref().is_some_and(|u| !scene.assets.iter().any(|a| &a.uuid == u))).map(|n| n.uuid.as_str()).collect();
     Ok(json!({"results": results, "danglingNodes": dangling}))
 }
 

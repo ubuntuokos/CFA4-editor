@@ -7851,3 +7851,7 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} verwijderd u
 	A player set to a lower level does not play the DVD titles	Een speler die op een lager niveau staat, speelt de dvd-titels niet af
 	Parental country	Land van het kinderslot
 	Two-letter country code of the parental table (for example US); empty: none	Tweeletterige landcode van de tabel (bijvoorbeeld US); leeg: geen
+	Add 3D Scene	3D-scène toevoegen
+	Open 3D Scene	3D-scène openen
+	Rename 3D Scene	3D-scène hernoemen
+	Remove 3D Scene	3D-scène verwijderen

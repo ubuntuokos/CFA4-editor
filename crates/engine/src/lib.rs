@@ -180,6 +180,7 @@ pub mod scene3d;
 pub mod scene3d_core;
 mod scene3d_prefab;
 mod scene3d_registry;
+mod scene3d_scenes;
 mod scene3d_validate;
 pub mod scene_detect;
 pub mod scopes;

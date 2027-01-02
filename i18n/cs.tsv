@@ -7851,3 +7851,7 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} odstraněn z
 	A player set to a lower level does not play the DVD titles	Přehrávač nastavený na nižší úroveň DVD tituly nepřehraje
 	Parental country	Země rodičovské kontroly
 	Two-letter country code of the parental table (for example US); empty: none	Dvoupísmenný kód země pro tabulku (například US); prázdné: žádná
+	Add 3D Scene	Přidat 3D scénu
+	Open 3D Scene	Otevřít 3D scénu
+	Rename 3D Scene	Přejmenovat 3D scénu
+	Remove 3D Scene	Odebrat 3D scénu

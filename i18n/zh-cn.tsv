@@ -7850,3 +7850,7 @@ skills.install	Removed the skill {name} from {target}.	已从 {target} 删除技
 	A player set to a lower level does not play the DVD titles	设置为较低级别的播放器不会播放DVD标题
 	Parental country	家长控制国家
 	Two-letter country code of the parental table (for example US); empty: none	表的两位国家代码（例如 US）；留空：无
+	Add 3D Scene	添加 3D 场景
+	Open 3D Scene	打开 3D 场景
+	Rename 3D Scene	重命名 3D 场景
+	Remove 3D Scene	移除 3D 场景

@@ -7853,3 +7853,7 @@ skills.install	Removed the skill {name} from {target}.	{name} скиллі {targ
 	A player set to a lower level does not play the DVD titles	Төменгі деңгейге орнатылған ойнатқыш DVD атауларын ойнатпайды
 	Parental country	Ата-ана бақылауы елі
 	Two-letter country code of the parental table (for example US); empty: none	Кестенің екі әріптік ел коды (мысалы, US); бос: жоқ
+	Add 3D Scene	3D сахнасын қосу
+	Open 3D Scene	3D сахнасын ашу
+	Rename 3D Scene	3D сахнасының атын өзгерту
+	Remove 3D Scene	3D сахнасын алып тастау
