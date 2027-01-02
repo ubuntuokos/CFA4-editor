@@ -6633,6 +6633,13 @@ gesture.error	{key} is required	{key} megadása kötelező
 	Enter a password.	Adjon meg egy jelszót.
 	The passwords do not match.	A két jelszó nem egyezik.
 	Import pack…	Csomag importálása…
+	Save to library	Mentés a könyvtárba
+	Saves the text as <id>.json in the open recipe folder, after the same checks as an import. It enters the library as a draft.	A szöveget <id>.json néven menti a megnyitott receptmappába, az importtal azonos ellenőrzések után. Piszkozatként kerül a könyvtárba.
+	Open a recipe folder first; the recipe is saved into it.	Előbb nyisson meg egy receptmappát; a recept abba mentődik.
+	{file} saved to the library as a draft; it needs approval like any import.	{file} piszkozatként a könyvtárba mentve; jóváhagyás kell hozzá, mint minden importhoz.
+	Nothing was saved: the file in the library stays as it was.	Nem történt mentés: a könyvtárban lévő fájl változatlan maradt.
+	Overwrite recipe	Recept felülírása
+	A recipe file with this id is already in the library. Overwrite it with this text?	Ezzel az azonosítóval már van receptfájl a könyvtárban. Felülírja ezzel a szöveggel?
 	Open a recipe folder first; the pack is unpacked into it.	Előbb nyisson meg egy receptmappát; a csomag abba kicsomagolódik.
 	{n} files unpacked into {dest}.	{n} fájl kicsomagolva ide: {dest}.
 	Background Replace	Háttér cseréje
