@@ -27,7 +27,6 @@
 //! - [`SstpSource`]: MPEG-4 Simple Studio Profile (Sony SR) elementary streams (`.m4v`), every picture intra.
 //! - [`FlicSource`]: Autodesk Animator FLI / FLC (`.fli`, `.flc`) 8-bit animations.
 //! - [`ThpSource`]: Nintendo THP (`.thp`) JPEG video (full range YUV) with THP ADPCM sound.
-//! - [`Hvqm4Source`]: Nintendo HVQM4 (`.h4m`) video (full range YUV) with stereo IMA ADPCM sound.
 //! - [`MobiclipSource`]: Nintendo MobiClip (`.moflex`) video with FastAudio, IMA ADPCM or PCM sound.
 //! - [`RoqSource`]: id RoQ (`.roq`) video (full range YUV 4:4:4) with DPCM sound.
 //! - [`AmvSource`]: AMV (`.amv`) video (JPEG variant, full range YUV 4:2:0) with IMA ADPCM sound.
@@ -64,7 +63,6 @@ pub mod flic;
 pub mod gop;
 pub mod hap;
 pub mod huffyuv;
-pub mod hvqm4;
 pub mod hw;
 mod hw_frame;
 pub mod indeo;
@@ -119,7 +117,6 @@ pub use dif::DifSource;
 pub use evc::EvcSource;
 pub use flic::FlicSource;
 pub use gop::{FRAME_BUDGET, GopStats, cached_bytes, gop_stats, live_decoders, release_idle};
-pub use hvqm4::Hvqm4Source;
 pub use mkv::MkvSource;
 pub use mobiclip::MobiclipSource;
 pub use mp4::Mp4Source;
@@ -275,7 +272,6 @@ pub fn openers() -> Vec<cfa4_media::Opener> {
         realmedia::opener,
         bink::opener,
         thp::opener,
-        hvqm4::opener,
         mobiclip::opener,
         nstream::opener,
         smacker::opener,

@@ -121,7 +121,6 @@ cfa4-acm = { path = "../crates/acm" }
 cfa4-roq = { path = "../crates/roq" }
 cfa4-mve = { path = "../crates/mve" }
 cfa4-thp = { path = "../crates/thp" }
-cfa4-hvqm4 = { path = "../crates/hvqm4" }
 cfa4-mobiclip = { path = "../crates/mobiclip" }
 cfa4-nstream = { path = "../crates/nstream" }
 cfa4-hca = { path = "../crates/hca" }
@@ -708,13 +707,6 @@ bench = false
 [[bin]]
 name = "thp"
 path = "fuzz_targets/thp.rs"
-test = false
-doc = false
-bench = false
-
-[[bin]]
-name = "hvqm4"
-path = "fuzz_targets/hvqm4.rs"
 test = false
 doc = false
 bench = false
