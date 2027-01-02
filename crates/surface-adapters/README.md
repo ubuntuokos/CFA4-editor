@@ -12,12 +12,12 @@ cfa4-cli surfaces --adapter mirabox-family          # the child process; JSON li
 cfa4-cli surfaces --adapter mirabox-family --probe  # lists the family's HID devices and exits
 ```
 
-## Wire protocol (`cfa4-surface-adapter`, version 2)
+## Wire protocol (`cfa4-surface-adapter`, version 3)
 
 One JSON object per line ([`src/wire.rs`](src/wire.rs)). The child writes events on stdout:
 `hello` (first), `connected` (model, USB id, firmware, `serialHash` (never the serial), whether the
 serial is unique, the control groups), `disconnected`, `input` (`control` `keys` or `buttons`,
-0-based `index`, `press` / `release`), `ack` (for a command with a `seq`) and `error` (a machine
+0-based `index`, `press` / `release`, and from version 3 `tsNs`), `ack` (for a command with a `seq`) and `error` (a machine
 code: `permission_denied`, `device_busy`, `firmware_unknown`, `protocol_mismatch`, `io_timeout`,
 `io_error`, `bad_request`, `device_not_found`, `unsupported`, `internal`).
 
@@ -27,6 +27,12 @@ Version 2 (READY-V4.4) adds three fields to `hello`: `protocolVersion` (a versio
 is what the supervisor calls on the first line: an unsupported version, another protocol name, an
 unknown `kind` or a first line that is not `hello` is a `protocol_mismatch` the supervisor reports
 and the child is stopped; the other adapters keep running.
+
+Version 3 adds the optional `tsNs` field to `input`: the adapter's `CLOCK_MONOTONIC` in nanoseconds
+when it read the input ([`wire::monotonic_ns`](src/wire.rs)). Linux has one such clock for every
+process, so the supervisor compares it with its own reading and the AC-05 latency (button to
+command, p95 at most 30 ms) can be measured. An older adapter omits the field and is still accepted
+(the latency is then unknown); the supervisor uses `tsNs` as the event time when it is present.
 
 It reads commands on stdin: `setImage` (RGBA, base64, at most 1024 px a side; the adapter scales,
 rotates and encodes it for the device), `clearImage` (one key or all), `setBrightness`, `sleep`
