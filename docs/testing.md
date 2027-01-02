@@ -492,3 +492,14 @@ real-time second (≈160 ms CPU per frame at 170 Mbit/s); the demo project's pro
 `perf_24_tracks_3_effects_realtime_factor` (24 tracks, 72 inserts and a compressed submix on one
 core) must run at least 4x realtime in release builds (1x in debug). It times the test thread's
 CPU time, so it runs with the rest of the suite.
+
+## 6. Test model directory (owner rule, 2027-01-02)
+
+Development and test sessions download AI models for tests **only** into `/opt/AI-modells/CFA4` on the
+owner's machine (the spelling `AI-modells` is the owner's; do not correct it). No other download place:
+not `target/models`, not the user data directory, not `$HOME`, not a temporary directory.
+
+- A test that needs a model reads its path from an environment variable (for example `CFA4_YUNET_MODEL`,
+  `CFA4_MODELS_DIR`) that points into this directory; without a model it skips.
+- This is a development rule. The product lets the user choose the model store and never downloads
+  without the user's approval (R4.7). Models are never committed or packaged (R4.7, R6.4).
