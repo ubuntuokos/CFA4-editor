@@ -5589,7 +5589,7 @@
 	Product	제품
 	Protocol	프로토콜
 	Reading the USB devices failed: {error}	USB 장치를 읽지 못했습니다: {error}
-	The system has not mounted it as files; on GNOME-based desktops opening the file manager mounts it.	시스템이 파일로 마운트하지 않았습니다. GNOME 기반 데스크톱에서는 파일 관리자를 열면 마운트됩니다.
+	The system has not mounted it as files; opening the file manager mounts it.	시스템이 파일로 마운트하지 않았습니다. 파일 관리자를 열면 마운트됩니다.
 	USB camera / phone (PTP/MTP)	USB 카메라 / 휴대폰 (PTP/MTP)
 	USB device {id}	USB 장치 {id}
 	USB ids	USB ID

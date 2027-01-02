@@ -5598,7 +5598,7 @@ export.summary	Low	žema
 	Product	Produktas
 	Protocol	Protokolas
 	Reading the USB devices failed: {error}	Nepavyko nuskaityti USB įrenginių: {error}
-	The system has not mounted it as files; on GNOME-based desktops opening the file manager mounts it.	Sistema jo neprijungė kaip failų; GNOME pagrįstose darbalaukio aplinkose jį prijungia failų tvarkytuvės atvėrimas.
+	The system has not mounted it as files; opening the file manager mounts it.	Sistema jo neprijungė kaip failų; jį prijungia failų tvarkytuvės atvėrimas.
 	USB camera / phone (PTP/MTP)	USB fotoaparatas / telefonas (PTP/MTP)
 	USB device {id}	USB įrenginys {id}
 	USB ids	USB identifikatoriai
