@@ -36,3 +36,16 @@ ne kérdezze meg újra a tulajdonostól. Ha a gép változik, ezt a fájlt kell 
   ([`VISION.md`](../../VISION.md) 2.5, [`docs/performance.md`](../performance.md)).
 - A tulajdonos döntésével kihagyott fizikai teszteket a
   [`deferred-physical-tests.md`](deferred-physical-tests.md) lista tartja számon (2026-11-22).
+
+## Tesztek AI-modelljei (a tulajdonos döntése, István, 2027-01-02)
+
+A referenciagépen a tesztekhez **csak az adott teszthez szükséges AI-modell** tölthető le, és
+**kizárólag az `/opt/AI-modells/CFA4` mappába** (a mappa megvan; a `modells` írásmód a
+tulajdonostól származik, ne javítsd). Minden fejlesztő munkamenetre kötelező, a tulajdonosnak
+adott parancsokra és a tesztalkalmazásokra is.
+
+- A tesztalkalmazás, illetve a tesztparancs ezt az útvonalat rögzíti célmappaként. A CFA4
+  modelleket kereső tesztjeinek: `CFA4_MODELS_DIR=/opt/AI-modells/CFA4`.
+- Más letöltő eszköznél a gyorsítótárat is ide állítsd (például `HF_HOME`, `TORCH_HOME`), hogy
+  ne kerüljön másolat a `~/.cache` vagy a `~/.local/share` alá, se a tároló `target/` mappájába.
+- Az alkalmazás felhasználói modellmappája ettől nem változik.
