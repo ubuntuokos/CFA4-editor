@@ -1478,7 +1478,6 @@ name = "cfa4-automation"
 version = "0.10.0"
 dependencies = [
  "base64 0.23.1",
- "cfa4-ctx",
  "cfa4-engine",
  "cfa4-store",
  "cfa4-time",
@@ -1890,15 +1889,6 @@ dependencies = [
  "getrandom 0.4.4",
  "thiserror 2.0.21",
  "zeroize",
-]
-
-[[package]]
-name = "cfa4-ctx"
-version = "0.10.0"
-dependencies = [
- "proptest",
- "serde_json",
- "thiserror 2.0.21",
 ]
 
 [[package]]
