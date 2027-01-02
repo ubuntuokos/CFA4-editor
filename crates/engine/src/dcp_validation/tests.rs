@@ -182,3 +182,26 @@ fn a_validation_waits_for_the_task_queue() {
     assert!(s.dcp_validation.pending.is_empty());
     std::fs::remove_dir_all(dir).unwrap();
 }
+
+/// ISDCF-12: `fullPlayout` is a parameter of `dcp.validate`, and `DCP.PLAY.001` is on the profiles
+/// that carry it.
+#[test]
+fn full_playout_is_a_validate_parameter() {
+    let (mut s, _) = session();
+    let spec = super::commands().into_iter().find(|c| c.id == "dcp.validate").unwrap();
+    assert!(spec.params.contains("\"fullPlayout\":bool"), "{}", spec.params);
+    let dir = temp("full-playout");
+    let root = dir.to_string_lossy().into_owned();
+    let r = result(s.execute("dcp.validate", json!({"root": root, "profile": "delivery-preflight", "fullPlayout": true, "wait": true})).unwrap());
+    assert_eq!(r["report"]["verdict"], "FAIL", "an empty folder is no package: {r}");
+    let p = result(s.execute("dcp.validate.profiles", json!({})).unwrap());
+    let carries = |id: &str| {
+        p["profiles"].as_array().unwrap().iter().find(|x| x["id"] == id).unwrap()["rules"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|r| r["rule"] == "DCP.PLAY.001" && r["required"] == false)
+    };
+    assert!(carries("smpte-cinema") && carries("delivery-preflight") && carries("rdd52-bv21"));
+    std::fs::remove_dir_all(dir).unwrap();
+}
