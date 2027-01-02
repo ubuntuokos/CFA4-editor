@@ -3493,6 +3493,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "cfa4-scene-backend"
+version = "0.10.0"
+dependencies = [
+ "cfa4-render-contracts",
+ "cfa4-scene-job",
+ "serde_json",
+ "thiserror 2.0.21",
+]
+
+[[package]]
 name = "cfa4-scene-job"
 version = "0.10.0"
 dependencies = [

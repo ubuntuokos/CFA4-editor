@@ -1,0 +1,16 @@
+[package]
+name = "cfa4-scene-backend"
+description = "CFA4 external 3D backend host (layer L3, CFA4-VFX-001 VFX-8.2): starts an external render backend (first Blender) for a cfa4-scene-job request without a shell, bounds its time and output, checks every EXR it reports, and turns each failure into a JobError"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+cfa4-scene-job = { path = "../scene-job" }
+cfa4-render-contracts = { path = "../render-contracts" }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
