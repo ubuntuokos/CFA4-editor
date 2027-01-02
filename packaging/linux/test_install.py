@@ -388,6 +388,10 @@ class InstallTests(unittest.TestCase):
         host = binaries / "cfa4-provider-host"
         host.write_text("#!/bin/sh\necho 'CFA4 provider host fixture'\n")
         host.chmod(0o755)
+        # the scanner's confining launcher (CFA4-SKILLS-PLAN-001 S3-2), shipped in lib/cfa4/bin
+        launcher = binaries / "cfa4-skillscan-launch"
+        launcher.write_text("#!/bin/sh\necho 'CFA4 skillscan launcher fixture'\n")
+        launcher.chmod(0o755)
         dist = self.root / "dist"
         # stand-in binaries have no crate sources to list, so ship a stand-in notice file
         notices = self.root / "THIRD-PARTY-LICENSES.txt"
@@ -425,6 +429,7 @@ class InstallTests(unittest.TestCase):
                          "lib/cfa4/python/cfa4_devtools/skillqa/__main__.py", "lib/cfa4/python/cfa4_audit/store.py",
                          "lib/cfa4/python/cfa4_audit/migrations/0001_audit_schema.sql",
                          "lib/cfa4/skills/install-scanner",
+                         "lib/cfa4/bin/cfa4-skillscan-launch",
                          "share/cfa4/skills/policy/skillqa-policy.toml",
                          "share/cfa4/skills/scanner/skillspector-version.env"):
                 self.assertTrue(any(n.endswith("/" + path) for n in names), path)

@@ -20,8 +20,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 LEDGER = ROOT / "scripts" / "dev" / "vendor_skills.json"
 URL = "https://github.com/ubuntuokos/CFA4-AI_modules"
-# CFA4-AI_modules #802
-REV = "fead036846edd60b545776ed52ef37f6ed7a3cbf"
+# CFA4-AI_modules #943
+REV = "1f6d13c1c601b9ec5c35de75ce8a937b2a04aed9"
 
 # Copied to the same path here. A directory ends with "/".
 PATHS = (

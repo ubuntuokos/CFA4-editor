@@ -76,6 +76,9 @@ done
 if [ -f "$source_dir/lib/cfa4/skills/install-scanner" ]; then
   install -Dm755 -- "$source_dir/lib/cfa4/skills/install-scanner" "$prefix/lib/cfa4/skills/install-scanner"
 fi
+if [ -f "$source_dir/lib/cfa4/bin/cfa4-skillscan-launch" ]; then
+  install -Dm755 -- "$source_dir/lib/cfa4/bin/cfa4-skillscan-launch" "$prefix/lib/cfa4/bin/cfa4-skillscan-launch"
+fi
 # CFA4's FFmpeg (ADR 0005): the binaries find it in ../lib/cfa4/ffmpeg-VERSION ($ORIGIN RUNPATH)
 # when /opt/cfa4 has none. The tarball carries exactly one such directory (package.sh, the version
 # of packaging/ffmpeg-version.env). Replaced as a whole, so no library of an older build stays behind.
