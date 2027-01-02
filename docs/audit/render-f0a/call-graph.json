@@ -5562,6 +5562,13 @@
    "class": "other",
    "crate": "cfa4-export",
    "kind": "struct",
+   "module": "presets.rs",
+   "name": "QcProfileRef"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-export",
+   "kind": "struct",
    "module": "raster.rs",
    "name": "StillTiming"
   },
@@ -8119,6 +8126,13 @@
    "kind": "struct",
    "module": "picture.rs",
    "name": "PictureFacts"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-qc",
+   "kind": "enum",
+   "module": "profile.rs",
+   "name": "Basis"
   },
   {
    "class": "other",
@@ -14074,6 +14088,21 @@
   {
    "from": "cfa4-engine/media_browser.rs",
    "item": "format_time",
+   "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-engine/media_map.rs",
+   "item": "ItemId",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/media_map.rs",
+   "item": "TrackId",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/media_map.rs",
+   "item": "Tick",
    "to": "cfa4-time"
   },
   {
