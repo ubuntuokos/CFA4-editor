@@ -34,7 +34,7 @@
 //! crop: [l, t, r, b]}`; any field may be left out (it keeps its value).
 //!
 //! The mixer strip of a sound source (S3), on `source.add` and `source.set` of an `audioInput` or
-//! `audioOutput` source: `volumeDb` (-100 to 20, default 0), `muted` (default false) and
+//! `audioOutput` source, and of a `media` file (whose sound plays with it): `volumeDb` (-100 to 20, default 0), `muted` (default false) and
 //! `syncOffsetMs` (-950 to 20000, default 0: delays the sound against the picture). The source's
 //! JSON carries them as `mix`. A hidden source is off; a muted one is captured and metered but not
 //! heard.
@@ -69,7 +69,7 @@ fn source_json(src: &StudioSource) -> Value {
     let mut v = serde_json::to_value(src).unwrap_or_else(|_| json!({}));
     if let Some(o) = v.as_object_mut() {
         o.insert("type".into(), json!(src.kind.type_name()));
-        if src.kind.is_audio() {
+        if src.kind.has_sound() {
             // a mixer strip always shows its three values, even when they are the defaults
             o.insert("mix".into(), serde_json::to_value(src.mix).unwrap_or(Value::Null));
         }
@@ -85,7 +85,7 @@ fn apply_mix(cmd: &str, audio: bool, mix: &mut model::AudioMix, p: &Value) -> Re
         return Ok(());
     }
     if !audio {
-        return Err(bad(cmd, "`volumeDb`, `muted` and `syncOffsetMs` belong to audioInput and audioOutput sources"));
+        return Err(bad(cmd, "`volumeDb`, `muted` and `syncOffsetMs` belong to audioInput, audioOutput and media sources"));
     }
     if let Some(v) = p.get("volumeDb").filter(|v| !v.is_null()) {
         let db = v.as_f64().filter(|x| x.is_finite() && (f64::from(model::MIN_VOLUME_DB)..=f64::from(model::MAX_VOLUME_DB)).contains(x));
@@ -466,7 +466,7 @@ fn source_add(s: &mut Session, p: &Value) -> Result<Value> {
     let mut transform = SourceTransform::default();
     apply_transform(CMD, &mut transform, p)?;
     let mut mix = model::AudioMix::default();
-    apply_mix(CMD, kind.is_audio(), &mut mix, p)?;
+    apply_mix(CMD, kind.has_sound(), &mut mix, p)?;
     let visible = p.get("visible").and_then(Value::as_bool).unwrap_or(true);
     let name = name_p(CMD, p)?.filter(|n| !n.is_empty()).unwrap_or_else(|| match &kind {
         SourceKind::Color { .. } => "Color".into(),
@@ -515,7 +515,7 @@ fn source_set(s: &mut Session, p: &Value) -> Result<Value> {
     }
     apply_kind(CMD, &mut new.kind, p)?;
     apply_transform(CMD, &mut new.transform, p)?;
-    apply_mix(CMD, new.kind.is_audio(), &mut new.mix, p)?;
+    apply_mix(CMD, new.kind.has_sound(), &mut new.mix, p)?;
     let changed = new != old;
     if changed {
         let body = |pr: &mut cfa4_project::Project, _: &mut crate::EditorState| {
@@ -754,6 +754,8 @@ pub fn program_layers(
 /// Which sound a [`ProgramAudio`] source captures.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum AudioDirection {
+    /// The sound of a playing file.
+    Media,
     /// A microphone or line input.
     Input,
     /// What the computer plays.
@@ -781,6 +783,7 @@ pub fn program_audio(studio: &LiveStudio) -> Vec<ProgramAudio> {
         .filter_map(|x| match &x.kind {
             SourceKind::AudioInput { device } => Some(ProgramAudio { source: x.id, direction: AudioDirection::Input, device: device.clone(), mix: x.mix }),
             SourceKind::AudioOutput { device } => Some(ProgramAudio { source: x.id, direction: AudioDirection::Output, device: device.clone(), mix: x.mix }),
+            SourceKind::Media { .. } => Some(ProgramAudio { source: x.id, direction: AudioDirection::Media, device: String::new(), mix: x.mix }),
             _ => None,
         })
         .collect()

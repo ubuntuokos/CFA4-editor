@@ -158,6 +158,21 @@ pub const OBS_SOURCE_TYPE_INPUT: obs_source_type = 0;
 
 /// Output flags (obs-source.h).
 pub const OBS_SOURCE_VIDEO: u32 = 1 << 0;
+pub const OBS_SOURCE_AUDIO: u32 = 1 << 1;
+/// `AUDIO_FORMAT_32BIT` (media-io/audio-io.h): signed, interleaved.
+pub const AUDIO_FORMAT_32BIT: i32 = 3;
+
+/// `struct obs_source_audio` (obs.h).
+#[repr(C)]
+#[derive(Clone, Copy)]
+pub struct obs_source_audio {
+    pub data: [*const u8; MAX_AV_PLANES],
+    pub frames: u32,
+    pub speakers: speaker_layout,
+    pub format: i32,
+    pub samples_per_sec: u32,
+    pub timestamp: u64,
+}
 pub const OBS_SOURCE_ASYNC: u32 = 1 << 2;
 pub const OBS_SOURCE_ASYNC_VIDEO: u32 = OBS_SOURCE_ASYNC | OBS_SOURCE_VIDEO;
 pub const OBS_SOURCE_DO_NOT_DUPLICATE: u32 = 1 << 7;
@@ -307,6 +322,10 @@ pub type FnDataSetString = unsafe extern "C" fn(data: *mut obs_data_t, name: *co
 pub type FnDataSetInt = unsafe extern "C" fn(data: *mut obs_data_t, name: *const c_char, val: i64);
 /// `obs_source_update` (obs-source.h): applies new settings to a running source.
 pub type FnSourceUpdate = unsafe extern "C" fn(source: *mut obs_source_t, settings: *mut obs_data_t);
+/// `obs_source_output_audio` (obs.h): libobs copies the samples during the call.
+pub type FnSourceOutputAudio = unsafe extern "C" fn(source: *mut obs_source_t, audio: *const obs_source_audio);
+/// `os_gettime_ns` (util/platform.h): the clock of libobs timestamps.
+pub type FnGetTimeNs = unsafe extern "C" fn() -> u64;
 pub type FnDataSetBool = unsafe extern "C" fn(data: *mut obs_data_t, name: *const c_char, val: bool);
 pub type FnDataGetString = unsafe extern "C" fn(data: *mut obs_data_t, name: *const c_char) -> *const c_char;
 /// `obs_source_get_settings` (a reference we release) and `obs_source_get_width`.

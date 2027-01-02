@@ -68,6 +68,8 @@ pub struct Api {
     source_set_muted: ffi::FnSourceSetMuted,
     source_set_sync_offset: ffi::FnSourceSetSyncOffset,
     source_output_video: ffi::FnSourceOutputVideo,
+    source_output_audio: ffi::FnSourceOutputAudio,
+    gettime_ns: ffi::FnGetTimeNs,
     source_set_async_unbuffered: ffi::FnSourceSetAsyncUnbuffered,
     scene_add: ffi::FnSceneAdd,
     sceneitem_set_pos: ffi::FnSceneitemSetVec2,
@@ -141,6 +143,8 @@ impl Api {
                 source_set_muted: symbol(&lib, b"obs_source_set_muted\0")?,
                 source_set_sync_offset: symbol(&lib, b"obs_source_set_sync_offset\0")?,
                 source_output_video: symbol(&lib, b"obs_source_output_video\0")?,
+                source_output_audio: symbol(&lib, b"obs_source_output_audio\0")?,
+                gettime_ns: symbol(&lib, b"os_gettime_ns\0")?,
                 source_set_async_unbuffered: symbol(&lib, b"obs_source_set_async_unbuffered\0")?,
                 scene_add: symbol(&lib, b"obs_scene_add\0")?,
                 sceneitem_set_pos: symbol(&lib, b"obs_sceneitem_set_pos\0")?,
@@ -318,15 +322,21 @@ impl Api {
         Ok(Scene { ptr: scene, sources: Vec::new() })
     }
 
-    /// Registers the CFA4 picture source type ([`PICTURE_SOURCE_ID`]): an asynchronous video
-    /// source that shows the frame CFA4 gives it, with no settings, properties or plugin. Call
+    /// Registers the CFA4 source types: [`PICTURE_SOURCE_ID`], an asynchronous video source that
+    /// shows the frame CFA4 gives it, and [`SOUND_SOURCE_ID`] that plays the sound CFA4 gives it, with no settings or plugin. Call
     /// after [`Api::startup`]; libobs keeps the type until `obs_shutdown`.
     pub fn register_picture_source(&self) {
+        self.register_input(PICTURE_SOURCE_ID, ffi::OBS_SOURCE_ASYNC_VIDEO);
+        self.register_input(SOUND_SOURCE_ID, ffi::OBS_SOURCE_AUDIO);
+    }
+
+    /// A source type that only outputs what CFA4 hands it.
+    fn register_input(&self, id: &CStr, flags: u32) {
         let info = ffi::obs_source_info {
-            id: PICTURE_SOURCE_ID.as_ptr(),
+            id: id.as_ptr(),
             type_: ffi::OBS_SOURCE_TYPE_INPUT,
             // private to CFA4: not offered in source lists, never duplicated
-            output_flags: ffi::OBS_SOURCE_ASYNC_VIDEO | ffi::OBS_SOURCE_DO_NOT_DUPLICATE | ffi::OBS_SOURCE_CAP_DISABLED,
+            output_flags: flags | ffi::OBS_SOURCE_DO_NOT_DUPLICATE | ffi::OBS_SOURCE_CAP_DISABLED,
             get_name: Some(picture_get_name),
             create: Some(picture_create),
             destroy: Some(picture_destroy),
@@ -556,6 +566,7 @@ impl Api {
 /// The libobs source type id of a sound source (the `linux-pulseaudio` module).
 fn audio_type(kind: AudioKind) -> &'static CStr {
     match kind {
+        AudioKind::Media => SOUND_SOURCE_ID,
         AudioKind::Input => c"pulse_input_capture",
         AudioKind::Output => c"pulse_output_capture",
     }
@@ -606,6 +617,15 @@ unsafe extern "C" fn on_volume(param: *mut c_void, magnitude: *const f32, peak: 
     }));
 }
 
+/// Where a playing file's sound comes from, and how far it has been handed to libobs.
+struct SoundFeed {
+    reader: crate::ring::RingReader,
+    /// The next chunk; 0: none taken yet.
+    next: u64,
+    /// libobs's time of the feed's time 0.
+    base: Option<u64>,
+}
+
 /// A running sound source: a libobs capture source on one output channel, with a volume meter.
 pub struct AudioCapture {
     source: *mut ffi::obs_source_t,
@@ -614,6 +634,7 @@ pub struct AudioCapture {
     pub channel: u32,
     param: *mut c_void,
     pub level: Arc<LevelSlot>,
+    feed: Option<SoundFeed>,
 }
 
 // SAFETY: the pointers are libobs objects owned by this value and used from one thread at a time;
@@ -624,6 +645,13 @@ impl Api {
     /// Starts capturing `device` (empty: the default one) on output channel `channel` and measuring
     /// its level.
     pub fn create_audio(&self, id: u64, kind: AudioKind, device: &str, channel: u32, mix: AudioMix) -> Result<AudioCapture> {
+        let feed = match kind {
+            AudioKind::Media => {
+                let reader = crate::ring::RingReader::open(Path::new(device)).map_err(|e| StudioError::Ring(e.to_string()))?;
+                Some(SoundFeed { reader, next: 0, base: None })
+            }
+            AudioKind::Input | AudioKind::Output => None,
+        };
         let device = if device.is_empty() { "default" } else { device };
         let device = CString::new(device).map_err(|_| StudioError::Invalid("device id contains NUL".into()))?;
         let name = CString::new(format!("CFA4 sound {id}")).map_err(|_| StudioError::Invalid("source name".into()))?;
@@ -659,7 +687,46 @@ impl Api {
         }
         // SAFETY: channel 1.. is a valid audio channel; libobs takes its own reference.
         unsafe { (self.set_output_source)(channel, source) };
-        Ok(AudioCapture { source, volmeter, channel, param, level })
+        Ok(AudioCapture { source, volmeter, channel, param, level, feed })
+    }
+
+    /// Hands libobs the chunks a playing file has written since the last call.
+    pub fn pump_sound(&self, a: &mut AudioCapture) {
+        let source = a.source;
+        let Some(feed) = &mut a.feed else { return };
+        let Ok(latest) = feed.reader.latest_seq() else { return };
+        // the start, or so far behind that the ring went round: from the newest
+        if feed.next == 0 || latest.saturating_sub(feed.next) >= 15 {
+            feed.next = latest.max(1);
+        }
+        while feed.next <= latest {
+            let chunk = feed.reader.get(feed.next);
+            feed.next = feed.next.saturating_add(1);
+            let Ok(Some(chunk)) = chunk else { continue };
+            let Some(audio) = chunk.audio.filter(|x| x.channels == 2 && x.is_consistent()) else { continue };
+            // SAFETY: no arguments; reads libobs's monotonic clock.
+            let now = unsafe { (self.gettime_ns)() };
+            let pts = chunk.frame.pts_ns;
+            // keep the file's own spacing, unless the two clocks drifted apart
+            let base = match feed.base.filter(|b| b.saturating_add(pts).abs_diff(now) < 200_000_000) {
+                Some(b) => b,
+                None => now.saturating_sub(pts),
+            };
+            feed.base = Some(base);
+            let mut data = [std::ptr::null::<u8>(); ffi::MAX_AV_PLANES];
+            data[0] = audio.data.as_ptr();
+            let out = ffi::obs_source_audio {
+                data,
+                frames: u32::try_from(audio.sample_frames()).unwrap_or(0),
+                speakers: ffi::SPEAKERS_STEREO,
+                format: ffi::AUDIO_FORMAT_32BIT,
+                samples_per_sec: crate::ring::SOUND_RATE,
+                timestamp: base.saturating_add(pts),
+            };
+            // SAFETY: `source` is a live source of ours; `data[0]` holds `frames` interleaved stereo
+            // 32-bit sample frames (checked above) for the call, and libobs copies them.
+            unsafe { (self.source_output_audio)(source, &out) };
+        }
     }
 
     fn set_audio_mix_raw(&self, source: *mut ffi::obs_source_t, mix: AudioMix) {
@@ -920,6 +987,8 @@ unsafe fn text(p: *const c_char) -> Option<String> {
 
 /// The id of CFA4's picture source type.
 pub const PICTURE_SOURCE_ID: &CStr = c"cfa4_picture";
+/// The id of the CFA4 sound source type (the sound of a playing file).
+pub const SOUND_SOURCE_ID: &CStr = c"cfa4_sound";
 
 unsafe extern "C" fn picture_get_name(_type_data: *mut c_void) -> *const c_char {
     c"CFA4 picture".as_ptr()

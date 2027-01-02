@@ -286,6 +286,13 @@ impl LibObsBackend {
 
     /// Whether the device of a sound source is there now: the state and message to report.
     fn audio_presence(&self, spec: &AudioRef) -> (SourceState, String) {
+        if spec.kind == AudioKind::Media {
+            return if std::path::Path::new(&spec.device).is_file() {
+                (SourceState::Ok, String::new())
+            } else {
+                (SourceState::Lost, "the file's sound is not playing".into())
+            };
+        }
         match self.api.audio_devices(spec.kind) {
             Err(e) => (SourceState::Error, e.to_string()),
             Ok(devices) if spec.device.is_empty() => {
@@ -465,6 +472,11 @@ impl StudioBackend for LibObsBackend {
     fn poll_sources(&mut self) -> Vec<SourceEvent> {
         let mut events = std::mem::take(&mut self.pending);
         self.poll_screens(&mut events);
+        for e in &mut self.audio {
+            if let Some(c) = &mut e.capture {
+                self.api.pump_sound(c);
+            }
+        }
         let now = Instant::now();
         for e in &mut self.audio {
             let Some(c) = &e.capture else { continue };

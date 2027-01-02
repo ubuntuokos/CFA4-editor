@@ -184,3 +184,62 @@ fn run_capture(opts: HostOptions, module: &std::sync::Mutex<String>) {
     sup.stop();
     let _ = std::fs::remove_dir_all(dir);
 }
+
+/// With libobs and a sound server: the sound a playing file writes into its ring is mixed and
+/// measured, and its fader applies.
+#[test]
+fn libobs_plays_the_sound_of_a_feed() {
+    use cfa4_obs::ring::{self, RingWriter};
+    let Some(opts) = libobs_options() else { return };
+    if pactl(&["info"]).is_none() {
+        eprintln!("skipped: no sound server answers pactl");
+        return;
+    }
+    let dir = std::env::temp_dir().join(format!("cfa4-host-sound-{}", std::process::id()));
+    std::fs::create_dir_all(&dir).expect("dir");
+    let path = ring::create_sound(&dir).expect("ring");
+    let stop = std::sync::Arc::new(std::sync::atomic::AtomicBool::new(false));
+    let (stop2, mut writer) = (stop.clone(), RingWriter::open(&path, 1).expect("writer"));
+    // a 440 Hz tone at -6 dBFS, 20 ms at a time, as it is due
+    let player = std::thread::spawn(move || {
+        let start = Instant::now();
+        let mut k = 0u64;
+        while !stop2.load(std::sync::atomic::Ordering::SeqCst) {
+            let due = Duration::from_millis(k * 20);
+            std::thread::sleep(due.saturating_sub(start.elapsed()));
+            let mut data = Vec::with_capacity(ring::SOUND_CHUNK * 8);
+            for i in 0..ring::SOUND_CHUNK {
+                let t = (k as f64 * ring::SOUND_CHUNK as f64 + i as f64) / f64::from(ring::SOUND_RATE);
+                let v = ((t * 440.0 * std::f64::consts::TAU).sin() * 0.5 * f64::from(i32::MAX)) as i32;
+                data.extend_from_slice(&v.to_le_bytes());
+                data.extend_from_slice(&v.to_le_bytes());
+            }
+            let frame =
+                cfa4_obs::Frame { width: 16, height: 16, stride: 64, format: cfa4_obs::PixelFormat::Bgra8, pts_ns: k * 20_000_000, data: vec![0; 1024] };
+            let audio = cfa4_obs::Audio { channels: 2, format: cfa4_obs::AudioFormat::S32, data };
+            writer.write_with(&frame, &ring::Extras { audio: Some(audio), ..Default::default() }).expect("write");
+            k += 1;
+        }
+    });
+    let mut sup = Supervisor::start(opts).expect("start");
+    sup.wait_ready(Duration::from_secs(30)).expect("libobs ready");
+    let device = path.to_string_lossy().into_owned();
+    let spec = |mix| AudioRef { id: 30, kind: AudioKind::Media, device: device.clone(), mix };
+    sup.set_scene(scene(1, vec![spec(Default::default())]));
+    let peak = |sup: &Supervisor| source(&sup.status(), 30).and_then(|s| s.peak_db).unwrap_or(f32::NEG_INFINITY);
+    wait_for("the tone", Duration::from_secs(15), || (-9.0..-3.0).contains(&peak(&sup)));
+    let quieter = cfa4_obs::sources::AudioMix { volume_db: -20.0, ..Default::default() };
+    sup.set_scene(scene(2, vec![spec(quieter)]));
+    wait_for("the fader", Duration::from_secs(10), || (-29.0..-23.0).contains(&peak(&sup)));
+    assert_eq!(source(&sup.status(), 30).map(|s| s.state), Some(SourceState::Ok));
+    // it stays up (no gaps that would drop the level to silence)
+    for _ in 0..50 {
+        std::thread::sleep(Duration::from_millis(40));
+        assert!(peak(&sup) > -29.0, "a gap: {}", peak(&sup));
+    }
+    assert_eq!(sup.status().crashes, 0);
+    stop.store(true, std::sync::atomic::Ordering::SeqCst);
+    player.join().expect("player");
+    sup.stop();
+    let _ = std::fs::remove_dir_all(dir);
+}
