@@ -120,12 +120,14 @@ State of the DeckLink texts (F1a.11; updated in F7.8, F8.2 and the Qt6 panels). 
 |---|---|
 | `io.*` methods of `cfa4-cli serve` (F1a.9) | no interface text yet: control channel, errors and MCP stay English; no `tl!` string and no menu entry exist, so no catalog row is due |
 | `RecordReport.lost` (F1a.8) | machine codes (`dropped_frames`, `format_change`, `markers`) with English detail; the interface text for them comes with the recording status in the Qt6 panels |
+| `AFD:` row of the Info panel (F3.4.5) | the signal name of SMPTE ST 2016-1, the same in every language; a row `AFD:` → `AFD:` in all 32 full catalogs (`i18n/required/CFA4-DECKLINK-001.keys`), none in `en-gb`/`en-au`; the read-only marker is the Metadata panel's existing one |
 | "Desktop Video not installed" guidance, busy card, tally, signal state | not written yet (F1b, F7.8); each needs a `tl!`/`tlf!` string and the complete catalog rule above |
 
 ## Revision history
 
 | Date | Change | Summary |
 |---|---|---|
+| 2027-01-02 | minor | CFA4-DECKLINK-001 F3.4.5: the `AFD:` row of the Info panel in all 32 full catalogs (`i18n/required/CFA4-DECKLINK-001.keys`); `AFD` joins the technology names of `test_i18n_complete.py` |
 | 2026-12-24 | minor | DS5 (CFA4-DESIGN-SYSTEM-001): the new CFA4 theme's name is the product name "CFA4", which every catalog already has (en-gb and en-au spell it the same); the design package's labels are checked against `es.tsv` and `hu.tsv` by `test_design_contrast.py` |
 | 2026-12-24 | minor | CFA4-FFMPEG-SKILL F4: 97 new interface strings of the Media Operations / Job Monitor panel (`i18n/required/CFA4-FFMPEG-SKILL-F4.keys`) in all 32 full catalogs and 6 British spellings in `en-gb`. AI translation, no native review (plan CFA4-FFMPEG-SKILL-PLAN-001 "Nyelvi támogatás" L11; fixes come as targeted issues, CFA4-ACCEL-G5-REMAINING-001 D12) |
 | 2026-12-20 | minor | Hindi and Arabic recorded as not supported languages (FINAL-PLAN L-22); no update repository, update by package replacement (L-26) |
