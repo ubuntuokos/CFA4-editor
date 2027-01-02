@@ -5,6 +5,7 @@ copy through the pipe or into a QImage; anything unexpected falls back to the pi
 from __future__ import annotations
 
 import os
+from collections.abc import Callable, Iterator
 from pathlib import Path
 from typing import Any
 
@@ -20,20 +21,20 @@ REAL = locate_engine()
 
 
 @pytest.fixture(scope="module")
-def app():
+def app() -> Iterator[Any]:
     yield QtWidgets.QApplication.instance() or QtWidgets.QApplication([])
 
 
 @pytest.fixture(autouse=True)
-def no_modal_dialogs(monkeypatch):
-    def refuse(self, *_args, **_kwargs):
+def no_modal_dialogs(monkeypatch: pytest.MonkeyPatch) -> None:
+    def refuse(self: Any, *_args: Any, **_kwargs: Any) -> Any:
         raise AssertionError(f"modal dialog opened: {type(self).__name__} {self.objectName()!r}")
 
     monkeypatch.setattr(QtWidgets.QDialog, "exec", refuse)
     monkeypatch.setattr(QtWidgets.QMessageBox, "exec", refuse)
 
 
-def wait_until(app, predicate, timeout_ms: int = 10_000) -> bool:
+def wait_until(app: Any, predicate: Callable[[], object], timeout_ms: int = 10_000) -> bool:
     timer = QtCore.QElapsedTimer()
     timer.start()
     while not predicate():
@@ -43,7 +44,7 @@ def wait_until(app, predicate, timeout_ms: int = 10_000) -> bool:
     return True
 
 
-def test_frame_maps_take_only_the_engines_ring_files(tmp_path: Path):
+def test_frame_maps_take_only_the_engines_ring_files(tmp_path: Path) -> None:
     """A ring file is mapped once, removed from its directory, and read in place; other paths,
     symlinks, out-of-range slots and malformed replies give None."""
     ring = tmp_path / f"{SHM_PREFIX}1-program-0-0"
@@ -76,12 +77,13 @@ def test_frame_maps_take_only_the_engines_ring_files(tmp_path: Path):
 
 
 @pytest.mark.skipif(REAL is None, reason="Rust engine not built (cargo build -p cfa4-cli)")
-def test_real_engine_monitor_shows_frames_from_shared_memory(app, tmp_path: Path, monkeypatch):
+def test_real_engine_monitor_shows_frames_from_shared_memory(app: Any, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     """The Program monitor's frames come through the shared-memory ring: no binary tail, the
     picture is the engine's frame, the ring file leaves the directory once mapped and none is
     left when the engine ends; when mapping fails the monitor asks through the pipe again."""
     from cfa4_qt.main_window import MainWindow
 
+    assert REAL is not None
     monkeypatch.setenv("XDG_RUNTIME_DIR", str(tmp_path / "run"))
     (tmp_path / "run").mkdir(mode=0o700)
     settings = QtCore.QSettings(str(tmp_path / "s.ini"), QtCore.QSettings.Format.IniFormat)

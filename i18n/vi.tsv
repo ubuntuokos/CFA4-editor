@@ -6299,6 +6299,13 @@ export.summary	Low	thấp
 	Import pack…	Nhập gói…
 	Open a recipe folder first; the pack is unpacked into it.	Hãy mở thư mục công thức trước; gói sẽ được giải nén vào đó.
 	{n} files unpacked into {dest}.	Đã giải nén {n} tệp vào {dest}.
+	Save to library	Lưu vào thư viện
+	Saves the text as <id>.json in the open recipe folder, after the same checks as an import. It enters the library as a draft.	Lưu văn bản thành <id>.json trong thư mục công thức đang mở, sau các kiểm tra giống như khi nhập. Nó vào thư viện dưới dạng bản nháp.
+	Open a recipe folder first; the recipe is saved into it.	Hãy mở thư mục công thức trước; công thức sẽ được lưu vào đó.
+	{file} saved to the library as a draft; it needs approval like any import.	{file} đã được lưu vào thư viện dưới dạng bản nháp; cần được duyệt như mọi lần nhập.
+	Nothing was saved: the file in the library stays as it was.	Chưa lưu gì: tệp trong thư viện vẫn như cũ.
+	Overwrite recipe	Ghi đè công thức
+	A recipe file with this id is already in the library. Overwrite it with this text?	Thư viện đã có tệp công thức với id này. Ghi đè bằng văn bản này?
 	Background Replace	Thay nền
 	Replacement Layer	Lớp thay thế
 	ADM file:	Tệp ADM:
@@ -7851,3 +7858,9 @@ skills.install	Removed the skill {name} from {target}.	Đã gỡ skill {name} kh
 	A player set to a lower level does not play the DVD titles	Đầu phát đặt ở mức thấp hơn sẽ không phát các tiêu đề DVD
 	Parental country	Quốc gia kiểm soát của phụ huynh
 	Two-letter country code of the parental table (for example US); empty: none	Mã quốc gia hai chữ cái của bảng (ví dụ US); để trống: không có
+	Write Chapters and Tags	Ghi chương và thẻ
+	Chapters file	Tệp chương
+	Remove all chapters	Xóa tất cả chương
+	Artist name	Tên nghệ sĩ
+	Album name	Tên album
+	Release date	Ngày phát hành

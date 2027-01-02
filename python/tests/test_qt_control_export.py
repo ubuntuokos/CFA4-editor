@@ -5,6 +5,7 @@ state (``docs/qt-parity.md`` 1.11 with 4.2), as egui's ``ExportUi`` ``settings``
 from __future__ import annotations
 
 import os
+from collections.abc import Callable, Iterator
 from pathlib import Path
 from typing import Any
 
@@ -20,20 +21,20 @@ REAL = locate_engine()
 
 
 @pytest.fixture(scope="module")
-def app():
+def app() -> Iterator[Any]:
     yield QtWidgets.QApplication.instance() or QtWidgets.QApplication([])
 
 
 @pytest.fixture(autouse=True)
-def no_modal_dialogs(monkeypatch):
-    def refuse(self, *_args, **_kwargs):
+def no_modal_dialogs(monkeypatch: pytest.MonkeyPatch) -> None:
+    def refuse(self: Any, *_args: Any, **_kwargs: Any) -> Any:
         raise AssertionError(f"modal dialog opened: {type(self).__name__} {self.objectName()!r}")
 
     monkeypatch.setattr(QtWidgets.QDialog, "exec", refuse)
     monkeypatch.setattr(QtWidgets.QMessageBox, "exec", refuse)
 
 
-def wait_until(app, predicate, timeout_ms: int = 10_000) -> bool:
+def wait_until(app: Any, predicate: Callable[[], object], timeout_ms: int = 10_000) -> bool:
     timer = QtCore.QElapsedTimer()
     timer.start()
     while not predicate():
@@ -43,7 +44,7 @@ def wait_until(app, predicate, timeout_ms: int = 10_000) -> bool:
     return True
 
 
-def test_section_keys_as_egui():
+def test_section_keys_as_egui() -> None:
     from cfa4_qt.panels.export import deep_merge
     from cfa4_qt.panels.export_effects import OPEN_SECTIONS, SECTION_KEYS
 
@@ -53,7 +54,7 @@ def test_section_keys_as_egui():
 
 
 @pytest.mark.skipif(REAL is None, reason="Rust engine not built (cargo build -p cfa4-cli)")
-def test_real_engine_export_settings_sections_and_manager_through_the_control_channel(app, tmp_path: Path):
+def test_real_engine_export_settings_sections_and_manager_through_the_control_channel(app: Any, tmp_path: Path) -> None:
     """``ui.set {export: {settings, openSections, manager}}`` as egui's: a settings patch is
     deep-merged and resolved by the engine (one it refuses is taken back), the sections open and
     close as their titles do, the Preset Manager opens with its search, filter, selection and save
@@ -62,6 +63,7 @@ def test_real_engine_export_settings_sections_and_manager_through_the_control_ch
     from cfa4_qt.main_window import MainWindow
 
     settings = QtCore.QSettings(str(tmp_path / "s.ini"), QtCore.QSettings.Format.IniFormat)
+    assert REAL is not None, "skipped above when the engine is not built"
     engine = EngineClient(REAL, ["--demo", "--data-dir", str(tmp_path / "data")])
     win = MainWindow(engine, settings)
     win.resize(1600, 1000)
@@ -70,7 +72,7 @@ def test_real_engine_export_settings_sections_and_manager_through_the_control_ch
     server = ControlServer(win)
 
     def call(method: str, params: dict[str, Any]) -> tuple[bool, Any]:
-        out: list = []
+        out: list[tuple[bool, Any]] = []
         try:
             server.dispatch(method, params, lambda ok, v: out.append((ok, v)))
         except ControlError as e:  # what the channel answers with
@@ -81,12 +83,14 @@ def test_real_engine_export_settings_sections_and_manager_through_the_control_ch
     def export() -> dict[str, Any]:
         good, r = call("ui.inspect", {})
         assert good, r
-        return r["ui"]["export"]
+        result: dict[str, Any] = r["ui"]["export"]
+        return result
 
     def ok(params: dict[str, Any]) -> dict[str, Any]:
         good, r = call("ui.set", {"export": params})
         assert good, (params, r)
-        return r["ui"]["export"]
+        result: dict[str, Any] = r["ui"]["export"]
+        return result
 
     def refused(params: dict[str, Any], text: str) -> None:
         before = export()
@@ -98,6 +102,7 @@ def test_real_engine_export_settings_sections_and_manager_through_the_control_ch
         assert wait_until(app, lambda: win.sequence is not None and len(win.registry.commands) > 100, 60_000)
         win.open_export()
         d = win.export_dialog
+        assert d is not None
         assert wait_until(app, lambda: bool(d.resolved_settings) and bool(d.presets), 20_000)
         e = export()
         assert e["settings"] == d.resolved_settings and e["manager"] is None

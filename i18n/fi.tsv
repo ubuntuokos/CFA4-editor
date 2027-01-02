@@ -6301,6 +6301,13 @@ export.summary	Low	matala
 	Import pack…	Tuo paketti…
 	Open a recipe folder first; the pack is unpacked into it.	Avaa ensin reseptikansio; paketti puretaan siihen.
 	{n} files unpacked into {dest}.	{n} tiedostoa purettu kansioon {dest}.
+	Save to library	Tallenna kirjastoon
+	Saves the text as <id>.json in the open recipe folder, after the same checks as an import. It enters the library as a draft.	Tallentaa tekstin tiedostona <id>.json avattuun reseptikansioon samojen tarkistusten jälkeen kuin tuonti. Se tulee kirjastoon luonnoksena.
+	Open a recipe folder first; the recipe is saved into it.	Avaa ensin reseptikansio; resepti tallennetaan siihen.
+	{file} saved to the library as a draft; it needs approval like any import.	{file} tallennettiin kirjastoon luonnoksena; se tarvitsee hyväksynnän kuten jokainen tuonti.
+	Nothing was saved: the file in the library stays as it was.	Mitään ei tallennettu: kirjaston tiedosto pysyy ennallaan.
+	Overwrite recipe	Korvaa resepti
+	A recipe file with this id is already in the library. Overwrite it with this text?	Kirjastossa on jo reseptitiedosto tällä tunnuksella. Korvataanko se tällä tekstillä?
 	Background Replace	Taustan korvaus
 	Replacement Layer	Korvaava taso
 	ADM file:	ADM-tiedosto:
@@ -7853,3 +7860,9 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} poistettu ko
 	A player set to a lower level does not play the DVD titles	Alemmalle tasolle asetettu soitin ei toista DVD:n nimikkeitä
 	Parental country	Lapsilukon maa
 	Two-letter country code of the parental table (for example US); empty: none	Taulukon kaksikirjaiminen maakoodi (esim. US); tyhjä: ei mitään
+	Write Chapters and Tags	Kirjoita luvut ja tunnisteet
+	Chapters file	Lukujen tiedosto
+	Remove all chapters	Poista kaikki luvut
+	Artist name	Esittäjän nimi
+	Album name	Albumin nimi
+	Release date	Julkaisupäivä

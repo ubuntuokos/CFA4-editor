@@ -4,6 +4,7 @@ playback resolution (``docs/qt-parity.md`` 5.4)."""
 from __future__ import annotations
 
 import os
+from collections.abc import Callable, Iterator
 from pathlib import Path
 from typing import Any
 
@@ -19,20 +20,20 @@ REAL = locate_engine()
 
 
 @pytest.fixture(scope="module")
-def app():
+def app() -> Iterator[Any]:
     yield QtWidgets.QApplication.instance() or QtWidgets.QApplication([])
 
 
 @pytest.fixture(autouse=True)
-def no_modal_dialogs(monkeypatch):
-    def refuse(self, *_args, **_kwargs):
+def no_modal_dialogs(monkeypatch: pytest.MonkeyPatch) -> None:
+    def refuse(self: Any, *_args: Any, **_kwargs: Any) -> Any:
         raise AssertionError(f"modal dialog opened: {type(self).__name__} {self.objectName()!r}")
 
     monkeypatch.setattr(QtWidgets.QDialog, "exec", refuse)
     monkeypatch.setattr(QtWidgets.QMessageBox, "exec", refuse)
 
 
-def wait_until(app, predicate, timeout_ms: int = 10_000) -> bool:
+def wait_until(app: Any, predicate: Callable[[], object], timeout_ms: int = 10_000) -> bool:
     timer = QtCore.QElapsedTimer()
     timer.start()
     while not predicate():
@@ -42,7 +43,7 @@ def wait_until(app, predicate, timeout_ms: int = 10_000) -> bool:
     return True
 
 
-def test_draft_frames_follow_egui_rule():
+def test_draft_frames_follow_egui_rule() -> None:
     """egui's ``draft_playback``: only while playing, at 1/2 resolution or lower, with the
     preference on."""
     from types import SimpleNamespace
@@ -59,13 +60,14 @@ def test_draft_frames_follow_egui_rule():
 
 
 @pytest.mark.skipif(REAL is None, reason="Rust engine not built (cargo build -p cfa4-cli)")
-def test_real_engine_draft_decoding_while_playing_at_reduced_resolution(app, tmp_path: Path):
+def test_real_engine_draft_decoding_while_playing_at_reduced_resolution(app: Any, tmp_path: Path) -> None:
     """Settings ▸ Playback ▸ Draft decoding: the Program monitor asks the engine for draft frames
     while playing at 1/2 or lower, full frames at Full resolution and when stopped, and none at all
     with the preference off (egui's monitors)."""
     from cfa4_qt.main_window import MainWindow
 
     settings = QtCore.QSettings(str(tmp_path / "s.ini"), QtCore.QSettings.Format.IniFormat)
+    assert REAL is not None, "skipped above when the engine is not built"
     engine = EngineClient(REAL, ["--demo", "--data-dir", str(tmp_path / "data")])
     win = MainWindow(engine, settings)
     win.show()
@@ -104,7 +106,7 @@ def test_real_engine_draft_decoding_while_playing_at_reduced_resolution(app, tmp
         # off by default: no draft frames
         mon.set_resolution("half")
         assert not any(p.get("draft") for p in play_and_watch())
-        done: list = []
+        done: list[Any] = []
         engine.execute("prefs.set", {"key": "playback.draftDecode", "value": True}, on_reply=lambda r, _b: done.append(r))
         assert wait_until(app, lambda: done, 10_000)
         # on, at 1/2: draft frames while playing, and the engine says so
@@ -125,7 +127,7 @@ def test_real_engine_draft_decoding_while_playing_at_reduced_resolution(app, tmp
         engine.stop()
 
 
-def test_playback_meter_counts_as_egui():
+def test_playback_meter_counts_as_egui() -> None:
     """egui's ``meter_counts_frames_not_refreshes`` and ``…_but_not_speed_steps_or_loops``."""
     from cfa4_qt.panels.monitor import PlaybackMeter
 
@@ -163,7 +165,7 @@ def test_playback_meter_counts_as_egui():
 
 
 @pytest.mark.skipif(REAL is None, reason="Rust engine not built (cargo build -p cfa4-cli)")
-def test_real_engine_perf_stats_counts_shown_and_dropped_frames(app, tmp_path: Path):
+def test_real_engine_perf_stats_counts_shown_and_dropped_frames(app: Any, tmp_path: Path) -> None:
     """``perf.stats`` adds egui's ``playback``: playing, speed, shown, dropped, dropRate,
     resolution and draft decoding of the Program monitor (and the Source monitor's under
     ``source``); the counts cover the last playback."""
@@ -171,6 +173,7 @@ def test_real_engine_perf_stats_counts_shown_and_dropped_frames(app, tmp_path: P
     from cfa4_qt.main_window import MainWindow
 
     settings = QtCore.QSettings(str(tmp_path / "s.ini"), QtCore.QSettings.Format.IniFormat)
+    assert REAL is not None, "skipped above when the engine is not built"
     engine = EngineClient(REAL, ["--demo", "--data-dir", str(tmp_path / "data")])
     win = MainWindow(engine, settings)
     win.show()
@@ -185,7 +188,8 @@ def test_real_engine_perf_stats_counts_shown_and_dropped_frames(app, tmp_path: P
         assert wait_until(app, lambda: bool(replies), 20_000)
         ok, r = replies[0]
         assert ok is True, r
-        return r
+        answer: dict[str, Any] = r
+        return answer
 
     try:
         assert wait_until(app, lambda: win.sequence is not None and mon.has_content(), 60_000)
@@ -241,7 +245,11 @@ def test_real_engine_perf_stats_counts_shown_and_dropped_frames(app, tmp_path: P
         mon._play_from += 20 * ft  # the clock is past the stop point at the next tick
         refreshed: list[int] = []
         refresh = mon._meter_refresh
-        mon._meter_refresh = lambda frame, exact: (refreshed.append(frame), refresh(frame, exact))  # type: ignore[method-assign]
+        def counted(frame: int, exact: bool) -> None:
+            refreshed.append(frame)
+            refresh(frame, exact)
+
+        mon._meter_refresh = counted  # type: ignore[method-assign]
         try:
             mon._tick()
         finally:

@@ -7,6 +7,7 @@ clock back to the wall clock, and playback goes on without sound."""
 from __future__ import annotations
 
 import os
+from collections.abc import Callable, Iterator
 from pathlib import Path
 from typing import Any
 
@@ -23,20 +24,20 @@ TPS = 254_016_000_000
 
 
 @pytest.fixture(scope="module")
-def app():
+def app() -> Iterator[Any]:
     yield QtWidgets.QApplication.instance() or QtWidgets.QApplication([])
 
 
 @pytest.fixture(autouse=True)
-def no_modal_dialogs(monkeypatch):
-    def refuse(self, *_args, **_kwargs):
+def no_modal_dialogs(monkeypatch: pytest.MonkeyPatch) -> None:
+    def refuse(self: Any, *_args: Any, **_kwargs: Any) -> Any:
         raise AssertionError(f"modal dialog opened: {type(self).__name__} {self.objectName()!r}")
 
     monkeypatch.setattr(QtWidgets.QDialog, "exec", refuse)
     monkeypatch.setattr(QtWidgets.QMessageBox, "exec", refuse)
 
 
-def wait_until(app, predicate, timeout_ms: int = 10_000) -> bool:
+def wait_until(app: Any, predicate: Callable[[], object], timeout_ms: int = 10_000) -> bool:
     timer = QtCore.QElapsedTimer()
     timer.start()
     while not predicate():
@@ -96,7 +97,7 @@ class FakeSink:
 
 
 @pytest.mark.skipif(REAL is None, reason="Rust engine not built (cargo build -p cfa4-cli)")
-def test_real_engine_picture_follows_the_sound_as_egui(app, tmp_path: Path, monkeypatch):
+def test_real_engine_picture_follows_the_sound_as_egui(app: Any, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     """The device is the clock: before it plays, the picture waits at the first frame; then the
     Program shows the frame holding the sample being heard, whatever the wall clock says, and
     that sample is the engine's mix at that time (A/V offset under a frame). A device that stops
@@ -110,6 +111,7 @@ def test_real_engine_picture_follows_the_sound_as_egui(app, tmp_path: Path, monk
     monkeypatch.setattr(monitor_mod, "SINK_FAILURES", ("fatal",))
     FakeSink.made.clear()
     settings = QtCore.QSettings(str(tmp_path / "s.ini"), QtCore.QSettings.Format.IniFormat)
+    assert REAL is not None, "skipped above when the engine is not built"
     engine = EngineClient(REAL, ["--demo", "--data-dir", str(tmp_path / "data")])
     win = MainWindow(engine, settings)
     win.resize(1400, 900)
@@ -122,7 +124,8 @@ def test_real_engine_picture_follows_the_sound_as_egui(app, tmp_path: Path, monk
     mon.message.connect(notes.append)
 
     def inspect() -> dict[str, Any]:
-        return server.inspect()["playback"]["program"]
+        program: dict[str, Any] = server.inspect()["playback"]["program"]
+        return program
 
     try:
         assert wait_until(app, lambda: win.sequence is not None and len(win.registry.commands) > 100, 60_000)
@@ -147,7 +150,10 @@ def test_real_engine_picture_follows_the_sound_as_egui(app, tmp_path: Path, monk
         for us in (400_000, 1_234_567, 2_000_000):
             sink.us = us
             heard = start + us * TPS // 1_000_000
-            assert wait_until(app, lambda h=heard: mon.playhead == h // ft * ft, 5_000), (us, mon.playhead, heard)
+            def at_heard(h: int = heard) -> bool:
+                return bool(mon.playhead == h // ft * ft)
+
+            assert wait_until(app, at_heard, 5_000), (us, mon.playhead, heard)
             offset = mon.av_offset()
             assert offset is not None and 0 <= offset < ft, offset
             assert inspect()["avOffset"] == offset
@@ -206,7 +212,7 @@ def test_real_engine_picture_follows_the_sound_as_egui(app, tmp_path: Path, monk
 
 
 @pytest.mark.skipif(REAL is None, reason="Rust engine not built (cargo build -p cfa4-cli)")
-def test_real_engine_a_lost_output_is_opened_again_while_playing(app, tmp_path: Path, monkeypatch):
+def test_real_engine_a_lost_output_is_opened_again_while_playing(app: Any, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     """egui's #2555: an output that fails (or could not be opened at Play) is opened again every
     AUDIO_RETRY_S while playing goes on by the wall clock, where the picture got to, as pause/play
     does by hand: a device that recovers, or appears after Play, sounds again and is the clock
@@ -220,6 +226,7 @@ def test_real_engine_a_lost_output_is_opened_again_while_playing(app, tmp_path: 
     FakeSink.made.clear()
     device = {"present": False}
     settings = QtCore.QSettings(str(tmp_path / "s.ini"), QtCore.QSettings.Format.IniFormat)
+    assert REAL is not None, "skipped above when the engine is not built"
     engine = EngineClient(REAL, ["--demo", "--data-dir", str(tmp_path / "data")])
     win = MainWindow(engine, settings)
     win.resize(1400, 900)
@@ -242,7 +249,7 @@ def test_real_engine_a_lost_output_is_opened_again_while_playing(app, tmp_path: 
         sink = FakeSink.made[0]
         sink.us = 500_000
         heard_from = mon._play_from
-        assert wait_until(app, lambda: mon.playhead == (heard_from + monitor_mod.TICKS_PER_SECOND // 2) // ft * ft, 5_000)
+        assert wait_until(app, lambda: mon.playhead == (heard_from + TPS // 2) // ft * ft, 5_000)
         # the device fails: the wall clock takes over, and the output is opened again
         sink.failed = True
         assert wait_until(app, lambda: not mon.audio_clock, 5_000)

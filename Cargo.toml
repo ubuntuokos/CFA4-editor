@@ -44,6 +44,7 @@ cfa4-audit = { path = "crates/audit" }
 cfa4-assurance = { path = "crates/assurance" }
 cfa4-adapters = { path = "crates/adapters" }
 cfa4-geom = { path = "crates/geom" }
+cfa4-lottie = { path = "crates/lottie" }
 cfa4-brush = { path = "crates/brush" }
 cfa4-motion = { path = "crates/motion" }
 cfa4-color = { path = "crates/color" }

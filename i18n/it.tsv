@@ -6299,6 +6299,13 @@
 	Import pack…	Importa pacchetto…
 	Open a recipe folder first; the pack is unpacked into it.	Apri prima una cartella di ricette; il pacchetto viene estratto al suo interno.
 	{n} files unpacked into {dest}.	{n} file estratti in {dest}.
+	Save to library	Salva nella libreria
+	Saves the text as <id>.json in the open recipe folder, after the same checks as an import. It enters the library as a draft.	Salva il testo come <id>.json nella cartella di ricette aperta, dopo gli stessi controlli di un'importazione. Entra nella libreria come bozza.
+	Open a recipe folder first; the recipe is saved into it.	Apri prima una cartella di ricette; la ricetta viene salvata al suo interno.
+	{file} saved to the library as a draft; it needs approval like any import.	{file} salvato nella libreria come bozza; richiede l'approvazione come ogni importazione.
+	Nothing was saved: the file in the library stays as it was.	Non è stato salvato nulla: il file nella libreria resta com'era.
+	Overwrite recipe	Sovrascrivi ricetta
+	A recipe file with this id is already in the library. Overwrite it with this text?	Nella libreria esiste già un file di ricetta con questo id. Sovrascriverlo con questo testo?
 	Background Replace	Sostituzione dello sfondo
 	Replacement Layer	Livello sostitutivo
 	ADM file:	File ADM:
@@ -7851,3 +7858,9 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} rimossa da {
 	A player set to a lower level does not play the DVD titles	Un lettore impostato su un livello inferiore non riproduce i titoli del DVD
 	Parental country	Paese del controllo parentale
 	Two-letter country code of the parental table (for example US); empty: none	Codice paese di due lettere della tabella (ad esempio US); vuoto: nessuno
+	Write Chapters and Tags	Scrivi capitoli e tag
+	Chapters file	File dei capitoli
+	Remove all chapters	Rimuovi tutti i capitoli
+	Artist name	Nome dell’artista
+	Album name	Nome dell’album
+	Release date	Data di uscita

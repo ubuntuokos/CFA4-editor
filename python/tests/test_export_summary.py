@@ -88,16 +88,16 @@ FORMAT = [
 
 
 @pytest.mark.parametrize(("engine", "shown"), VIDEO + AUDIO)
-def test_hungarian_lines(hu: None, engine: str, shown: str):
+def test_hungarian_lines(hu: None, engine: str, shown: str) -> None:
     assert es.line(engine) == shown
 
 
 @pytest.mark.parametrize(("engine", "shown"), FORMAT)
-def test_hungarian_format_line(hu: None, engine: str, shown: str):
+def test_hungarian_format_line(hu: None, engine: str, shown: str) -> None:
     assert es.format_line(engine) == shown
 
 
-def test_sizes_and_english():
+def test_sizes_and_english() -> None:
     TR.set_language("hu")
     try:
         assert es.size("1.2 GB") == "1,2 GB"
@@ -111,7 +111,7 @@ def test_sizes_and_english():
     assert es.size("1.2 GB") == "1.2 GB"
 
 
-def test_language_without_the_templates_keeps_english_fragments():
+def test_language_without_the_templates_keeps_english_fragments() -> None:
     """A language whose catalog lacks the Summary templates (every finished language has them now:
     a catalog emptied for the test stands in) keeps the fragments English, numbers untouched."""
     TR.set_language("ru")
@@ -123,7 +123,7 @@ def test_language_without_the_templates_keeps_english_fragments():
         TR.set_language("en")
 
 
-def test_hostile_text_never_breaks(hu: None):
+def test_hostile_text_never_breaks(hu: None) -> None:
     for text in (
         "",
         ", ",
@@ -145,7 +145,7 @@ def test_hostile_text_never_breaks(hu: None):
     assert es.line("9" * 5000) == "9" * 5000, "over-long lines are shown as they are"
 
 
-def test_every_template_and_word_is_translated_into_hungarian():
+def test_every_template_and_word_is_translated_into_hungarian() -> None:
     hu = Translator("hu")
     missing = [t for t in es.WHOLE if not hu.has(t)] + [t for _, t in es.PATTERNS if not hu.has(t)]
     missing += [w for w in es.CONTEXT_WORDS if hu.tr_ctx(es.CONTEXT, w) == hu.tr(w)]
@@ -160,7 +160,7 @@ PASS_THROUGH = {
 }  # fmt: skip
 
 
-def test_engine_summary_fragments_are_known():
+def test_engine_summary_fragments_are_known() -> None:
     """A plain fragment added to the engine's Summary needs a translation here (or PASS_THROUGH)."""
     src = (ROOT / "crates" / "export" / "src" / "settings.rs").read_text(encoding="utf-8")
     start = src.index("pub fn summary(&self")

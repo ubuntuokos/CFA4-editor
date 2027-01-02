@@ -6301,6 +6301,13 @@ export.summary	Low	төмен
 	Import pack…	Пакетті импорттау…
 	Open a recipe folder first; the pack is unpacked into it.	Алдымен рецепт қалтасын ашыңыз; пакет соған ашылады.
 	{n} files unpacked into {dest}.	{n} файл {dest} қалтасына ашылды.
+	Save to library	Кітапханаға сақтау
+	Saves the text as <id>.json in the open recipe folder, after the same checks as an import. It enters the library as a draft.	Мәтінді импорттағыдай тексерулерден кейін ашық рецепт қалтасына <id>.json ретінде сақтайды. Кітапханаға жоба ретінде түседі.
+	Open a recipe folder first; the recipe is saved into it.	Алдымен рецепт қалтасын ашыңыз; рецепт соған сақталады.
+	{file} saved to the library as a draft; it needs approval like any import.	{file} кітапханаға жоба ретінде сақталды; кез келген импорт сияқты бекітуді қажет етеді.
+	Nothing was saved: the file in the library stays as it was.	Ештеңе сақталмады: кітапханадағы файл бұрынғыдай қалды.
+	Overwrite recipe	Рецептті қайта жазу
+	A recipe file with this id is already in the library. Overwrite it with this text?	Кітапханада осы id-і бар рецепт файлы бұрыннан бар. Осы мәтінмен қайта жазу керек пе?
 	Background Replace	Фонды ауыстыру
 	Replacement Layer	Алмастыру қабаты
 	ADM file:	ADM файлы:
@@ -7853,3 +7860,9 @@ skills.install	Removed the skill {name} from {target}.	{name} скиллі {targ
 	A player set to a lower level does not play the DVD titles	Төменгі деңгейге орнатылған ойнатқыш DVD атауларын ойнатпайды
 	Parental country	Ата-ана бақылауы елі
 	Two-letter country code of the parental table (for example US); empty: none	Кестенің екі әріптік ел коды (мысалы, US); бос: жоқ
+	Write Chapters and Tags	Тараулар мен тегтерді жазу
+	Chapters file	Тараулар файлы
+	Remove all chapters	Барлық тарауларды жою
+	Artist name	Орындаушы аты
+	Album name	Альбом атауы
+	Release date	Шығарылған күні

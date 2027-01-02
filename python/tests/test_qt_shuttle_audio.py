@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import itertools
 import os
+from collections.abc import Callable, Iterator
 from pathlib import Path
 from typing import Any
 
@@ -22,20 +23,20 @@ REAL = locate_engine()
 
 
 @pytest.fixture(scope="module")
-def app():
+def app() -> Iterator[Any]:
     yield QtWidgets.QApplication.instance() or QtWidgets.QApplication([])
 
 
 @pytest.fixture(autouse=True)
-def no_modal_dialogs(monkeypatch):
-    def refuse(self, *_args, **_kwargs):
+def no_modal_dialogs(monkeypatch: pytest.MonkeyPatch) -> None:
+    def refuse(self: Any, *_args: Any, **_kwargs: Any) -> Any:
         raise AssertionError(f"modal dialog opened: {type(self).__name__} {self.objectName()!r}")
 
     monkeypatch.setattr(QtWidgets.QDialog, "exec", refuse)
     monkeypatch.setattr(QtWidgets.QMessageBox, "exec", refuse)
 
 
-def wait_until(app, predicate, timeout_ms: int = 10_000) -> bool:
+def wait_until(app: Any, predicate: Callable[[], object], timeout_ms: int = 10_000) -> bool:
     timer = QtCore.QElapsedTimer()
     timer.start()
     while not predicate():
@@ -45,7 +46,7 @@ def wait_until(app, predicate, timeout_ms: int = 10_000) -> bool:
     return True
 
 
-def test_which_speeds_are_heard_as_egui():
+def test_which_speeds_are_heard_as_egui() -> None:
     from cfa4_qt.panels.monitor import shuttle_sounds
 
     assert [shuttle_sounds(s) for s in (0.5, 1.0, 2.0, 4.0)] == [True] * 4
@@ -53,7 +54,7 @@ def test_which_speeds_are_heard_as_egui():
 
 
 @pytest.mark.skipif(REAL is None, reason="Rust engine not built (cargo build -p cfa4-cli)")
-def test_real_engine_shuttle_is_heard_at_its_speed(app, tmp_path: Path):
+def test_real_engine_shuttle_is_heard_at_its_speed(app: Any, tmp_path: Path) -> None:
     """L L plays 2× with sound: consecutive blocks of the timeline mixed at half the device rate
     (the engine's ``mixRate``), from the playhead, without meters and without an automation pass;
     8×, ¼× and backwards are silent; 1× plays as before (metered)."""
@@ -62,6 +63,7 @@ def test_real_engine_shuttle_is_heard_at_its_speed(app, tmp_path: Path):
 
     TPS = 254_016_000_000
     settings = QtCore.QSettings(str(tmp_path / "s.ini"), QtCore.QSettings.Format.IniFormat)
+    assert REAL is not None, "skipped above when the engine is not built"
     engine = EngineClient(REAL, ["--demo", "--data-dir", str(tmp_path / "data")])
     win = MainWindow(engine, settings)
     win.resize(1400, 900)

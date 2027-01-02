@@ -6299,6 +6299,13 @@ export.summary	Low	низак
 	Import pack…	Увези пакет…
 	Open a recipe folder first; the pack is unpacked into it.	Прво отворите фасциклу са рецептима; пакет се распакује у њу.
 	{n} files unpacked into {dest}.	{n} датотека распаковано у {dest}.
+	Save to library	Сачувај у библиотеку
+	Saves the text as <id>.json in the open recipe folder, after the same checks as an import. It enters the library as a draft.	Чува текст као <id>.json у отвореној фасцикли рецепата после истих провера као при увозу. У библиотеку улази као нацрт.
+	Open a recipe folder first; the recipe is saved into it.	Прво отворите фасциклу рецепата; рецепт се чува у њој.
+	{file} saved to the library as a draft; it needs approval like any import.	{file} је сачуван у библиотеци као нацрт; треба одобрење као сваки увоз.
+	Nothing was saved: the file in the library stays as it was.	Ништа није сачувано: датотека у библиотеци остаје непромењена.
+	Overwrite recipe	Препиши рецепт
+	A recipe file with this id is already in the library. Overwrite it with this text?	У библиотеци већ постоји датотека рецепта са овим ИД-ом. Преписати је овим текстом?
 	Background Replace	Замена позадине
 	Replacement Layer	Замењски слој
 	ADM file:	ADM датотека:
@@ -7851,3 +7858,9 @@ skills.install	Removed the skill {name} from {target}.	Скилл {name} укл�
 	A player set to a lower level does not play the DVD titles	Плејер подешен на нижи ниво не репродукује наслове DVD-а
 	Parental country	Земља родитељске контроле
 	Two-letter country code of the parental table (for example US); empty: none	Двословни код земље за табелу (нпр. US); празно: нема
+	Write Chapters and Tags	Упиши поглавља и ознаке
+	Chapters file	Датотека поглавља
+	Remove all chapters	Уклони сва поглавља
+	Artist name	Име извођача
+	Album name	Назив албума
+	Release date	Датум издавања
