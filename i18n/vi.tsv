@@ -7749,3 +7749,11 @@ skills.install	Removed the skill {name} from {target}.	Đã gỡ skill {name} kh
 	Read only: running workflows cannot be changed from here yet.	Chỉ đọc: chưa thể thay đổi từ đây các quy trình đang chạy.
 	Blur Background…	Làm mờ nền…
 	Replace Background…	Thay nền…
+	Command Search…	Tìm lệnh…
+	Command Search	Tìm lệnh
+	Search commands, effects and panels	Tìm lệnh, hiệu ứng và bảng
+	Enter: run · Ctrl+D: favourite	Enter: chạy · Ctrl+D: yêu thích
+	only from its menu	chỉ từ menu của nó
+	{name} cannot simply be taken back. Press Enter again to run it.	{name} không thể hoàn tác đơn giản. Nhấn Enter lần nữa để chạy.
+	Search parameters	Tìm tham số
+	Favorite parameters	Tham số yêu thích

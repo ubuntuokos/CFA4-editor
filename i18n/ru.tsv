@@ -7732,3 +7732,11 @@ skills.install	Removed the skill {name} from {target}.	Скилл {name} уда�
 	Read only: running workflows cannot be changed from here yet.	Только чтение: выполняющиеся рабочие процессы пока нельзя изменять отсюда.
 	Blur Background…	Размыть фон…
 	Replace Background…	Заменить фон…
+	Command Search…	Поиск команд…
+	Command Search	Поиск команд
+	Search commands, effects and panels	Поиск команд, эффектов и панелей
+	Enter: run · Ctrl+D: favourite	Enter: выполнить · Ctrl+D: избранное
+	only from its menu	только из своего меню
+	{name} cannot simply be taken back. Press Enter again to run it.	Действие «{name}» нельзя просто отменить. Нажмите Enter ещё раз, чтобы выполнить.
+	Search parameters	Поиск параметров
+	Favorite parameters	Избранные параметры

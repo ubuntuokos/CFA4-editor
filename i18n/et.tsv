@@ -7751,3 +7751,11 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} eemaldati as
 	Read only: running workflows cannot be changed from here yet.	Ainult lugemiseks: käimasolevaid töövooge ei saa siit veel muuta.
 	Blur Background…	Hägusta taust…
 	Replace Background…	Asenda taust…
+	Command Search…	Käskude otsing…
+	Command Search	Käskude otsing
+	Search commands, effects and panels	Otsi käske, efekte ja paneele
+	Enter: run · Ctrl+D: favourite	Enter: käivita · Ctrl+D: lemmik
+	only from its menu	ainult menüüst
+	{name} cannot simply be taken back. Press Enter again to run it.	Toimingut {name} ei saa lihtsalt tagasi võtta. Käivitamiseks vajuta uuesti Enter.
+	Search parameters	Otsi parameetreid
+	Favorite parameters	Lemmikparameetrid

@@ -7752,3 +7752,11 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} pašalintas 
 	Read only: running workflows cannot be changed from here yet.	Tik skaitymui: vykdomų darbų eigų iš čia dar negalima keisti.
 	Blur Background…	Suliesti foną…
 	Replace Background…	Pakeisti foną…
+	Command Search…	Komandų paieška…
+	Command Search	Komandų paieška
+	Search commands, effects and panels	Ieškoti komandų, efektų ir skydelių
+	Enter: run · Ctrl+D: favourite	Enter: vykdyti · Ctrl+D: mėgstama
+	only from its menu	tik iš meniu
+	{name} cannot simply be taken back. Press Enter again to run it.	{name} negalima tiesiog atšaukti. Norėdami vykdyti, dar kartą paspauskite Enter.
+	Search parameters	Ieškoti parametrų
+	Favorite parameters	Mėgstami parametrai

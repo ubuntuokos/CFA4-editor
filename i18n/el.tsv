@@ -7751,3 +7751,11 @@ skills.install	Removed the skill {name} from {target}.	Το skill {name} αφα�
 	Read only: running workflows cannot be changed from here yet.	Μόνο για ανάγνωση: οι ροές εργασίας που εκτελούνται δεν μπορούν ακόμη να αλλάξουν από εδώ.
 	Blur Background…	Θάμπωμα φόντου…
 	Replace Background…	Αντικατάσταση φόντου…
+	Command Search…	Αναζήτηση εντολών…
+	Command Search	Αναζήτηση εντολών
+	Search commands, effects and panels	Αναζήτηση εντολών, εφέ και πινάκων
+	Enter: run · Ctrl+D: favourite	Enter: εκτέλεση · Ctrl+D: αγαπημένο
+	only from its menu	μόνο από το μενού του
+	{name} cannot simply be taken back. Press Enter again to run it.	Το {name} δεν αναιρείται απλά. Πατήστε ξανά Enter για εκτέλεση.
+	Search parameters	Αναζήτηση παραμέτρων
+	Favorite parameters	Αγαπημένες παράμετροι

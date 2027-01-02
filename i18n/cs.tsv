@@ -7749,3 +7749,11 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} odstraněn z
 	Read only: running workflows cannot be changed from here yet.	Jen ke čtení: běžící pracovní postupy zatím odsud nelze měnit.
 	Blur Background…	Rozostřit pozadí…
 	Replace Background…	Vyměnit pozadí…
+	Command Search…	Hledání příkazů…
+	Command Search	Hledání příkazů
+	Search commands, effects and panels	Hledat příkazy, efekty a panely
+	Enter: run · Ctrl+D: favourite	Enter: spustit · Ctrl+D: oblíbené
+	only from its menu	jen z nabídky
+	{name} cannot simply be taken back. Press Enter again to run it.	{name} nelze jen tak vrátit. Stisknutím Enter znovu jej spustíte.
+	Search parameters	Hledat parametry
+	Favorite parameters	Oblíbené parametry

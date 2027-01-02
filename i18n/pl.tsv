@@ -7749,3 +7749,11 @@ skills.install	Removed the skill {name} from {target}.	Usunięto skill {name} z 
 	Read only: running workflows cannot be changed from here yet.	Tylko do odczytu: działających przepływów pracy nie można jeszcze stąd zmieniać.
 	Blur Background…	Rozmyj tło…
 	Replace Background…	Zamień tło…
+	Command Search…	Wyszukiwanie poleceń…
+	Command Search	Wyszukiwanie poleceń
+	Search commands, effects and panels	Szukaj poleceń, efektów i paneli
+	Enter: run · Ctrl+D: favourite	Enter: uruchom · Ctrl+D: ulubione
+	only from its menu	tylko z menu
+	{name} cannot simply be taken back. Press Enter again to run it.	Działania {name} nie da się po prostu cofnąć. Naciśnij ponownie Enter, aby je uruchomić.
+	Search parameters	Szukaj parametrów
+	Favorite parameters	Ulubione parametry

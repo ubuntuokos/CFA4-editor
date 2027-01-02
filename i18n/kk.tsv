@@ -7751,3 +7751,11 @@ skills.install	Removed the skill {name} from {target}.	{name} скиллі {targ
 	Read only: running workflows cannot be changed from here yet.	Тек оқу үшін: орындалып жатқан жұмыс үдерістерін әзірге мұнда өзгерту мүмкін емес.
 	Blur Background…	Фонды бұлдырату…
 	Replace Background…	Фонды ауыстыру…
+	Command Search…	Пәрменді іздеу…
+	Command Search	Пәрменді іздеу
+	Search commands, effects and panels	Пәрмендерді, эффектілерді және панельдерді іздеу
+	Enter: run · Ctrl+D: favourite	Enter: орындау · Ctrl+D: таңдаулы
+	only from its menu	тек өз мәзірінен
+	{name} cannot simply be taken back. Press Enter again to run it.	{name} оңай қайтарылмайды. Орындау үшін Enter пернесін тағы басыңыз.
+	Search parameters	Параметрлерді іздеу
+	Favorite parameters	Таңдаулы параметрлер

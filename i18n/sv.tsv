@@ -7751,3 +7751,11 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} borttagen fr
 	Read only: running workflows cannot be changed from here yet.	Skrivskyddat: pågående arbetsflöden kan ännu inte ändras härifrån.
 	Blur Background…	Gör bakgrunden oskarp…
 	Replace Background…	Byt bakgrund…
+	Command Search…	Sök kommandon…
+	Command Search	Kommandosökning
+	Search commands, effects and panels	Sök kommandon, effekter och paneler
+	Enter: run · Ctrl+D: favourite	Enter: kör · Ctrl+D: favorit
+	only from its menu	bara från menyn
+	{name} cannot simply be taken back. Press Enter again to run it.	{name} går inte bara att ångra. Tryck på Enter igen för att köra.
+	Search parameters	Sök parametrar
+	Favorite parameters	Favoritparametrar

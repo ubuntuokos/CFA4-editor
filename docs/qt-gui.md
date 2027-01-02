@@ -140,6 +140,22 @@ Bezier handle sideways sets the influence; dragging it up or down makes the segm
 
 In the Lumetri curve editors: PageUp / PageDown choose a point, the arrows move it (Shift: finely),
 Insert adds a point after it, Delete removes it.
+## Command Search
+
+Edit ▸ Command Search… (Ctrl+Shift+P, rebindable as `app.commandSearch`) finds every command,
+effect, transition, preset and panel by typing, without regard to case or accents. Typing and
+choosing run nothing: Enter or a click does. A destructive command asks for a second Enter; a
+`human_only` command is only listed (run it from its menu); a disabled one is dimmed. Ctrl+D
+keeps a row as a favourite; favourites and recently run entries are listed first.
+
+## Panel sections, parameter search and favourites
+
+The collapsible sections of Properties, Essential Graphics, Essential Sound and Lumetri Color share
+one header (`interaction/section.py`; a click, Space or Enter), and each panel keeps which are open.
+Effect Controls and Properties have a parameter search field (every word, without regard to case or
+accents; it opens what it finds). Right-click a parameter to add it to the favourites: they are
+listed at the top of both panels, kept as effect and parameter ids (`params/favourites`), so a
+language change keeps them; a damaged saved value is ignored.
 
 ## Architecture
 

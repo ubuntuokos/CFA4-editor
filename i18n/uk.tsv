@@ -7732,3 +7732,11 @@ skills.install	Removed the skill {name} from {target}.	Скіл {name} вида�
 	Read only: running workflows cannot be changed from here yet.	Лише читання: запущені робочі процеси поки що не можна змінювати звідси.
 	Blur Background…	Розмити тло…
 	Replace Background…	Замінити тло…
+	Command Search…	Пошук команд…
+	Command Search	Пошук команд
+	Search commands, effects and panels	Пошук команд, ефектів і панелей
+	Enter: run · Ctrl+D: favourite	Enter: виконати · Ctrl+D: обране
+	only from its menu	лише зі свого меню
+	{name} cannot simply be taken back. Press Enter again to run it.	Дію «{name}» не можна просто скасувати. Натисніть Enter ще раз, щоб виконати.
+	Search parameters	Пошук параметрів
+	Favorite parameters	Обрані параметри

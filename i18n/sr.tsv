@@ -7749,3 +7749,11 @@ skills.install	Removed the skill {name} from {target}.	Скилл {name} укл�
 	Read only: running workflows cannot be changed from here yet.	Само за читање: покренути токови рада одавде се још не могу мењати.
 	Blur Background…	Замути позадину…
 	Replace Background…	Замени позадину…
+	Command Search…	Претрага наредби…
+	Command Search	Претрага наредби
+	Search commands, effects and panels	Претражи наредбе, ефекте и панеле
+	Enter: run · Ctrl+D: favourite	Enter: покрени · Ctrl+D: омиљено
+	only from its menu	само из менија
+	{name} cannot simply be taken back. Press Enter again to run it.	{name} се не може једноставно поништити. Поново притисните Enter за покретање.
+	Search parameters	Претражи параметре
+	Favorite parameters	Омиљени параметри

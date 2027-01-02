@@ -17605,3 +17605,121 @@ def test_real_engine_effect_controls_graph_view_and_handles(app, tmp_path: Path)
     finally:
         win._quit_confirmed = True
         win.close()
+
+
+
+@pytest.mark.skipif(REAL is None, reason="Rust engine not built (cargo build -p cfa4-cli)")
+def test_real_engine_command_search_runs_only_on_enter(app, tmp_path: Path):
+    """CFA4-BUI-ADAPTATION-001 S: typing runs nothing; Enter runs; a destructive command needs
+    a second Enter; a ``human_only`` one is never run; every command can be found."""
+    from cfa4_qt.main_window import MainWindow
+    from cfa4_qt.panels import command_search
+
+    settings = QtCore.QSettings(str(tmp_path / "s.ini"), QtCore.QSettings.Format.IniFormat)
+    engine = EngineClient(REAL, ["--demo", "--data-dir", str(tmp_path / "data")])
+    win = MainWindow(engine, settings)
+    win.resize(1400, 900)
+    win.show()
+    engine.start()
+    try:
+        assert wait_until(app, lambda: win.sequence is not None and len(win.registry.commands) > 100 and win.effects.effects, 60_000)
+        dialog = win.open_command_search()
+        keys = {e.key for e in dialog.entries}
+        assert {f"command:{cid}" for cid in win.registry.commands} <= keys
+        assert "panel:Effects" in keys and any(k.startswith("effect:") for k in keys)
+        ran: list[str] = []
+        real = command_search.run
+        command_search.run = lambda _w, key: ran.append(key)
+        try:
+            cid = next(c.id for c in win.registry.commands.values() if c.destructive and c.enabled and not c.human_only)
+            dialog.entries = [e for e in dialog.entries if e.key == f"command:{cid}"]
+            dialog.refill()
+            assert not ran and len(dialog.shown) == 1
+            QtTest.QTest.keyClick(dialog.query, QtCore.Qt.Key.Key_Return)
+            assert not ran, "a destructive command waits for the second Enter"
+            QtTest.QTest.keyClick(dialog.query, QtCore.Qt.Key.Key_Return)
+            assert ran == [f"command:{cid}"]
+            dialog = win.open_command_search()
+            entry = dialog.entries[0]
+            entry.runnable = False
+            dialog.entries = [entry]
+            dialog.refill()
+            QtTest.QTest.keyClick(dialog.query, QtCore.Qt.Key.Key_Return)
+            assert len(ran) == 1
+            dialog.toggle_favourite()
+            assert settings.value("commandSearch/favourites") in ([entry.key], entry.key)
+            dialog.close()
+        finally:
+            command_search.run = real
+        command_search.run(win, "panel:Effects")
+        assert not win.docks["Effects"].isHidden()
+    finally:
+        win._quit_confirmed = True
+        win.close()
+
+
+@pytest.mark.skipif(REAL is None, reason="Rust engine not built (cargo build -p cfa4-cli)")
+def test_real_engine_parameter_search_and_favourites(app, tmp_path: Path):
+    """CFA4-BUI-ADAPTATION-001 P: the search narrows Effect Controls and Properties, favourites
+    move to the top and survive a restart, and a section header works from the keyboard."""
+    from cfa4_qt.i18n import tr
+    from cfa4_qt.main_window import MainWindow
+
+    ini = str(tmp_path / "p.ini")
+    settings = QtCore.QSettings(ini, QtCore.QSettings.Format.IniFormat)
+    engine = EngineClient(REAL, ["--demo", "--data-dir", str(tmp_path / "data")])
+    win = MainWindow(engine, settings)
+    win.resize(1600, 1000)
+    win.show()
+    engine.start()
+    try:
+        assert wait_until(app, lambda: win.sequence is not None and len(win.registry.commands) > 100, 60_000)
+        controls, props = win.effect_controls, win.inspector
+        video = next(c for t in win.sequence["video"] for c in t.get("items") or [])
+        win.execute("timeline.select", {"clips": [video["clip"]]})
+        win.docks["Effect Controls"].raise_()
+
+        def rows() -> dict:
+            return {str(r.favourite_key()): r for r in controls.rows.values()}
+
+        assert wait_until(app, lambda: "motion:scale" in rows(), 20_000)
+        controls.search.setText(rows()["motion:scale"].label_text)
+        assert rows()["motion:scale"].isVisibleTo(controls) and not rows()["motion:rotation"].isVisibleTo(controls)
+        controls.search.setText("")
+        assert rows()["motion:rotation"].isVisibleTo(controls)
+
+        controls.toggle_favourite("motion:scale")
+        row = rows()["motion:scale"]
+        assert row.pinned and controls.body_layout.indexOf(row) == 1 and controls.favourites_heading is not None
+        controls.toggle_collapsed(row.clip, row.effect)
+        assert row.isVisibleTo(controls), "a favourite stays when its effect is shut"
+        controls.toggle_collapsed(row.clip, row.effect)
+
+        win.docks["Properties"].raise_()
+        assert wait_until(app, lambda: props.scroll_area.isVisibleTo(props), 20_000)
+        props.set_sequence(win.sequence)
+        assert wait_until(app, lambda: props.clip is not None and len(props.favourite_rows) == 1
+                          and props.favourite_box.isVisibleTo(props), 20_000)
+        header = props.sections["Transform"][0]
+        header.setFocus()
+        QtTest.QTest.keyClick(header, QtCore.Qt.Key.Key_Space)
+        assert not props.sections["Transform"][1].isVisibleTo(props)
+        props.search.setText(tr("Rotation"))
+        assert props.sections["Transform"][1].isVisibleTo(props), "the search opens what it finds"
+        assert not props.sections["Crop"][0].isVisibleTo(props) and not props.favourite_box.isVisibleTo(props)
+        props.search.setText("")
+        assert not props.sections["Transform"][1].isVisibleTo(props) and props.favourite_box.isVisibleTo(props)
+
+        settings.sync()
+        again = QtCore.QSettings(ini, QtCore.QSettings.Format.IniFormat)
+        from cfa4_qt.panels.properties import PropertiesPanel
+
+        fresh = PropertiesPanel()
+        fresh.attach_settings(again)
+        assert fresh.favourites == ["motion:scale"] and fresh.collapsed == {"Transform"}
+        fresh.deleteLater()
+        props.toggle_favourite("motion:scale")
+        assert not props.favourite_rows and not props.favourite_box.isVisibleTo(props)
+    finally:
+        engine.stop()
+        win.close()

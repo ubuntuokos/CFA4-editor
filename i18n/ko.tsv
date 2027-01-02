@@ -7743,3 +7743,11 @@ skills.install	Removed the skill {name} from {target}.	스킬 {name}을(를) {ta
 	Read only: running workflows cannot be changed from here yet.	읽기 전용: 실행 중인 워크플로는 아직 여기에서 변경할 수 없습니다.
 	Blur Background…	배경 흐리게…
 	Replace Background…	배경 바꾸기…
+	Command Search…	명령 검색…
+	Command Search	명령 검색
+	Search commands, effects and panels	명령, 효과, 패널 검색
+	Enter: run · Ctrl+D: favourite	Enter: 실행 · Ctrl+D: 즐겨찾기
+	only from its menu	메뉴에서만
+	{name} cannot simply be taken back. Press Enter again to run it.	{name}은(는) 간단히 되돌릴 수 없습니다. 실행하려면 Enter를 다시 누르세요.
+	Search parameters	매개변수 검색
+	Favorite parameters	즐겨찾는 매개변수

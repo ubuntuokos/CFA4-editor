@@ -7748,3 +7748,11 @@ skills.install	Removed the skill {name} from {target}.	已从 {target} 删除技
 	Read only: running workflows cannot be changed from here yet.	只读：暂时无法在此处更改正在运行的工作流。
 	Blur Background…	模糊背景…
 	Replace Background…	替换背景…
+	Command Search…	命令搜索…
+	Command Search	命令搜索
+	Search commands, effects and panels	搜索命令、效果和面板
+	Enter: run · Ctrl+D: favourite	Enter：运行 · Ctrl+D：收藏
+	only from its menu	仅能从其菜单运行
+	{name} cannot simply be taken back. Press Enter again to run it.	{name} 无法简单撤销。再次按 Enter 运行。
+	Search parameters	搜索参数
+	Favorite parameters	收藏的参数
