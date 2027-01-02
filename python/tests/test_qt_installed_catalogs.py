@@ -15,7 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 
 
-def test_installed_gui_reads_the_catalogs_from_its_package(tmp_path: Path):
+def test_installed_gui_reads_the_catalogs_from_its_package(tmp_path: Path) -> None:
     installed = tmp_path / "usr/lib/cfa4/python"
     shutil.copytree(ROOT / "python/cfa4_qt", installed / "cfa4_qt", ignore=shutil.ignore_patterns("__pycache__"))
     catalogs = installed / "cfa4_qt/i18n"
@@ -37,13 +37,13 @@ def test_installed_gui_reads_the_catalogs_from_its_package(tmp_path: Path):
     assert out == [str(catalogs), "Über CFA4", "Minden fájl"], out
 
 
-def test_a_checkout_reads_the_top_level_catalogs_in_place():
+def test_a_checkout_reads_the_top_level_catalogs_in_place() -> None:
     from cfa4_qt.i18n import CATALOG_DIR
 
     assert CATALOG_DIR == ROOT / "i18n"
 
 
-def test_an_installed_gui_has_every_language_code_with_its_attribution(tmp_path: Path):
+def test_an_installed_gui_has_every_language_code_with_its_attribution(tmp_path: Path) -> None:
     """Q6.3 (CFA4-QT6-FINISH-001 1.5): the package copies every catalog and sidecar, each code translates."""
     installed = tmp_path / "usr/lib/cfa4/python"
     shutil.copytree(ROOT / "python/cfa4_qt", installed / "cfa4_qt", ignore=shutil.ignore_patterns("__pycache__"))
@@ -71,6 +71,6 @@ def test_an_installed_gui_has_every_language_code_with_its_attribution(tmp_path:
     assert out == "[35, [], []]", out
 
 
-def test_every_package_format_takes_the_catalogs_from_the_one_staged_tree():
+def test_every_package_format_takes_the_catalogs_from_the_one_staged_tree() -> None:
     script = (ROOT / "packaging/linux/package.sh").read_text(encoding="utf-8")
     assert 'cp "$ROOT"/i18n/*.tsv "$ROOT"/i18n/*.tsv.attribution "$QT_PY/cfa4_qt/i18n/"' in script
