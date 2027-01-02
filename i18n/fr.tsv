@@ -7832,3 +7832,23 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} supprimé de
 	Save 3D Prefab	Enregistrer le préfab 3D
 	Place 3D Prefab	Placer le préfab 3D
 	Remove 3D Prefab	Retirer le préfab 3D
+	List Drawings	Lister les dessins
+	Go to Next Drawing	Aller au dessin suivant
+	Go to Previous Drawing	Aller au dessin précédent
+	New Drawing	Nouveau dessin
+	Hold Drawing	Maintenir le dessin
+	Duplicate Drawing	Dupliquer le dessin
+	Delete Drawing	Supprimer le dessin
+	Onion Skin	Pelure d’oignon
+	Frame-by-frame drawing	Dessin image par image
+	Keys while painting: , previous drawing, . next drawing, N new drawing, O onion skin.	Touches pendant la peinture : , dessin précédent, . dessin suivant, N nouveau dessin, O pelure d’oignon.
+	Frames per drawing	Images par dessin
+	Drawings before	Dessins avant
+	Drawings after	Dessins après
+	Onion skin opacity	Opacité de la pelure d’oignon
+	Fade per drawing	Atténuation par dessin
+	Colour before	Couleur avant
+	Colour after	Couleur après
+	Under the current drawing	Sous le dessin actuel
+	Onion skin colour	Couleur de la pelure d’oignon
+	Drawings	Dessins

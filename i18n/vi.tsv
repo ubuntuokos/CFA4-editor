@@ -7827,3 +7827,23 @@ skills.install	Removed the skill {name} from {target}.	Đã gỡ skill {name} kh
 	Save 3D Prefab	Lưu prefab 3D
 	Place 3D Prefab	Đặt prefab 3D
 	Remove 3D Prefab	Xóa prefab 3D
+	List Drawings	Liệt kê bản vẽ
+	Go to Next Drawing	Đến bản vẽ tiếp theo
+	Go to Previous Drawing	Đến bản vẽ trước
+	New Drawing	Bản vẽ mới
+	Hold Drawing	Giữ bản vẽ
+	Duplicate Drawing	Nhân đôi bản vẽ
+	Delete Drawing	Xóa bản vẽ
+	Onion Skin	Giấy bóng mờ
+	Frame-by-frame drawing	Vẽ từng khung hình
+	Keys while painting: , previous drawing, . next drawing, N new drawing, O onion skin.	Phím khi vẽ: , bản vẽ trước, . bản vẽ tiếp theo, N bản vẽ mới, O giấy bóng mờ.
+	Frames per drawing	Số khung hình mỗi bản vẽ
+	Drawings before	Số bản vẽ trước
+	Drawings after	Số bản vẽ sau
+	Onion skin opacity	Độ mờ đục của giấy bóng
+	Fade per drawing	Nhạt dần theo bản vẽ
+	Colour before	Màu bản trước
+	Colour after	Màu bản sau
+	Under the current drawing	Dưới bản vẽ hiện tại
+	Onion skin colour	Màu giấy bóng mờ
+	Drawings	Bản vẽ

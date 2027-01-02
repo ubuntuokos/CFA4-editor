@@ -7828,3 +7828,23 @@ skills.install	Removed the skill {name} from {target}.	{name} skill {target} kon
 	Save 3D Prefab	3B prefab kaydet
 	Place 3D Prefab	3B prefab yerleştir
 	Remove 3D Prefab	3B prefab kaldır
+	List Drawings	Çizimleri listele
+	Go to Next Drawing	Sonraki çizime git
+	Go to Previous Drawing	Önceki çizime git
+	New Drawing	Yeni çizim
+	Hold Drawing	Çizimi tut
+	Duplicate Drawing	Çizimi çoğalt
+	Delete Drawing	Çizimi sil
+	Onion Skin	Soğan zarı
+	Frame-by-frame drawing	Kare kare çizim
+	Keys while painting: , previous drawing, . next drawing, N new drawing, O onion skin.	Boyarken tuşlar: , önceki çizim, . sonraki çizim, N yeni çizim, O soğan zarı.
+	Frames per drawing	Çizim başına kare
+	Drawings before	Önceki çizimler
+	Drawings after	Sonraki çizimler
+	Onion skin opacity	Soğan zarı opaklığı
+	Fade per drawing	Çizim başına solma
+	Colour before	Önceki renk
+	Colour after	Sonraki renk
+	Under the current drawing	Geçerli çizimin altında
+	Onion skin colour	Soğan zarı rengi
+	Drawings	Çizimler

@@ -7830,3 +7830,23 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} pašalintas 
 	Save 3D Prefab	Įrašyti 3D šabloną
 	Place 3D Prefab	Įdėti 3D šabloną
 	Remove 3D Prefab	Pašalinti 3D šabloną
+	List Drawings	Piešinių sąrašas
+	Go to Next Drawing	Eiti į kitą piešinį
+	Go to Previous Drawing	Eiti į ankstesnį piešinį
+	New Drawing	Naujas piešinys
+	Hold Drawing	Laikyti piešinį
+	Duplicate Drawing	Dubliuoti piešinį
+	Delete Drawing	Šalinti piešinį
+	Onion Skin	Svogūno lukštas
+	Frame-by-frame drawing	Piešimas kadras po kadro
+	Keys while painting: , previous drawing, . next drawing, N new drawing, O onion skin.	Klavišai tapant: , ankstesnis piešinys, . kitas piešinys, N naujas piešinys, O svogūno lukštas.
+	Frames per drawing	Kadrų piešiniui
+	Drawings before	Piešinių prieš
+	Drawings after	Piešinių po
+	Onion skin opacity	Svogūno lukšto nepermatomumas
+	Fade per drawing	Blukimas kas piešinį
+	Colour before	Spalva prieš
+	Colour after	Spalva po
+	Under the current drawing	Po dabartiniu piešiniu
+	Onion skin colour	Svogūno lukšto spalva
+	Drawings	Piešiniai

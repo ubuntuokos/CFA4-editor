@@ -7827,3 +7827,23 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} rimossa da {
 	Save 3D Prefab	Salva prefab 3D
 	Place 3D Prefab	Posiziona prefab 3D
 	Remove 3D Prefab	Rimuovi prefab 3D
+	List Drawings	Elenca disegni
+	Go to Next Drawing	Vai al disegno successivo
+	Go to Previous Drawing	Vai al disegno precedente
+	New Drawing	Nuovo disegno
+	Hold Drawing	Mantieni disegno
+	Duplicate Drawing	Duplica disegno
+	Delete Drawing	Elimina disegno
+	Onion Skin	Carta velina
+	Frame-by-frame drawing	Disegno fotogramma per fotogramma
+	Keys while painting: , previous drawing, . next drawing, N new drawing, O onion skin.	Tasti durante la pittura: , disegno precedente, . disegno successivo, N nuovo disegno, O carta velina.
+	Frames per drawing	Fotogrammi per disegno
+	Drawings before	Disegni precedenti
+	Drawings after	Disegni successivi
+	Onion skin opacity	Opacità della carta velina
+	Fade per drawing	Dissolvenza per disegno
+	Colour before	Colore precedenti
+	Colour after	Colore successivi
+	Under the current drawing	Sotto il disegno corrente
+	Onion skin colour	Colore della carta velina
+	Drawings	Disegni

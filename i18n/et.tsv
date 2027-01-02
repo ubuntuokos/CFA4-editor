@@ -7829,3 +7829,23 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} eemaldati as
 	Save 3D Prefab	Salvesta 3D-prefab
 	Place 3D Prefab	Paiguta 3D-prefab
 	Remove 3D Prefab	Eemalda 3D-prefab
+	List Drawings	Joonistuste loend
+	Go to Next Drawing	Järgmise joonistuse juurde
+	Go to Previous Drawing	Eelmise joonistuse juurde
+	New Drawing	Uus joonistus
+	Hold Drawing	Hoia joonistust
+	Duplicate Drawing	Dubleeri joonistus
+	Delete Drawing	Kustuta joonistus
+	Onion Skin	Sibulakoor
+	Frame-by-frame drawing	Kaader-kaadrilt joonistamine
+	Keys while painting: , previous drawing, . next drawing, N new drawing, O onion skin.	Klahvid maalimisel: , eelmine joonistus, . järgmine joonistus, N uus joonistus, O sibulakoor.
+	Frames per drawing	Kaadreid joonistuse kohta
+	Drawings before	Joonistusi enne
+	Drawings after	Joonistusi pärast
+	Onion skin opacity	Sibulakoore läbipaistmatus
+	Fade per drawing	Hajumine joonistuse kohta
+	Colour before	Värv enne
+	Colour after	Värv pärast
+	Under the current drawing	Praeguse joonistuse all
+	Onion skin colour	Sibulakoore värv
+	Drawings	Joonistused

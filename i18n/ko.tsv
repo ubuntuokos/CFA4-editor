@@ -7821,3 +7821,23 @@ skills.install	Removed the skill {name} from {target}.	스킬 {name}을(를) {ta
 	Save 3D Prefab	3D 프리팹 저장
 	Place 3D Prefab	3D 프리팹 배치
 	Remove 3D Prefab	3D 프리팹 제거
+	List Drawings	그림 목록
+	Go to Next Drawing	다음 그림으로 이동
+	Go to Previous Drawing	이전 그림으로 이동
+	New Drawing	새 그림
+	Hold Drawing	그림 유지
+	Duplicate Drawing	그림 복제
+	Delete Drawing	그림 삭제
+	Onion Skin	어니언 스킨
+	Frame-by-frame drawing	프레임별 그리기
+	Keys while painting: , previous drawing, . next drawing, N new drawing, O onion skin.	그리는 중 단축키: , 이전 그림, . 다음 그림, N 새 그림, O 어니언 스킨.
+	Frames per drawing	그림당 프레임
+	Drawings before	이전 그림 수
+	Drawings after	이후 그림 수
+	Onion skin opacity	어니언 스킨 불투명도
+	Fade per drawing	그림당 흐려짐
+	Colour before	이전 색상
+	Colour after	이후 색상
+	Under the current drawing	현재 그림 아래
+	Onion skin colour	어니언 스킨 색상
+	Drawings	그림

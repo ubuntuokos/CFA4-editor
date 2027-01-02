@@ -7829,3 +7829,23 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} fjernet fra 
 	Save 3D Prefab	Gem 3D-prefab
 	Place 3D Prefab	Placer 3D-prefab
 	Remove 3D Prefab	Fjern 3D-prefab
+	List Drawings	Vis tegninger
+	Go to Next Drawing	Gå til næste tegning
+	Go to Previous Drawing	Gå til forrige tegning
+	New Drawing	Ny tegning
+	Hold Drawing	Hold tegning
+	Duplicate Drawing	Dupliker tegning
+	Delete Drawing	Slet tegning
+	Onion Skin	Løgskind
+	Frame-by-frame drawing	Tegning billede for billede
+	Keys while painting: , previous drawing, . next drawing, N new drawing, O onion skin.	Taster under maling: , forrige tegning, . næste tegning, N ny tegning, O løgskind.
+	Frames per drawing	Billeder pr. tegning
+	Drawings before	Tegninger før
+	Drawings after	Tegninger efter
+	Onion skin opacity	Løgskindets dækkraft
+	Fade per drawing	Udtoning pr. tegning
+	Colour before	Farve før
+	Colour after	Farve efter
+	Under the current drawing	Under den aktuelle tegning
+	Onion skin colour	Løgskindets farve
+	Drawings	Tegninger

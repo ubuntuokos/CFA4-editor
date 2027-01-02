@@ -7827,3 +7827,23 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} odstraněn z
 	Save 3D Prefab	Uložit 3D prefab
 	Place 3D Prefab	Umístit 3D prefab
 	Remove 3D Prefab	Odebrat 3D prefab
+	List Drawings	Seznam kreseb
+	Go to Next Drawing	Přejít na další kresbu
+	Go to Previous Drawing	Přejít na předchozí kresbu
+	New Drawing	Nová kresba
+	Hold Drawing	Podržet kresbu
+	Duplicate Drawing	Duplikovat kresbu
+	Delete Drawing	Smazat kresbu
+	Onion Skin	Cibulový papír
+	Frame-by-frame drawing	Kreslení snímek po snímku
+	Keys while painting: , previous drawing, . next drawing, N new drawing, O onion skin.	Klávesy při malování: , předchozí kresba, . další kresba, N nová kresba, O cibulový papír.
+	Frames per drawing	Snímků na kresbu
+	Drawings before	Kreseb před
+	Drawings after	Kreseb po
+	Onion skin opacity	Krytí cibulového papíru
+	Fade per drawing	Slábnutí na kresbu
+	Colour before	Barva před
+	Colour after	Barva po
+	Under the current drawing	Pod aktuální kresbou
+	Onion skin colour	Barva cibulového papíru
+	Drawings	Kresby

@@ -1,0 +1,22 @@
+# Required interface strings of CFA4-IMAGE-INTELLIGENCE-001 K4 (frame-by-frame drawing, onion skin).
+# Every key here has an entry in ALL 32 full catalogs.
+Colour after
+Colour before
+Delete Drawing
+Drawings
+Drawings after
+Drawings before
+Duplicate Drawing
+Fade per drawing
+Frame-by-frame drawing
+Frames per drawing
+Go to Next Drawing
+Go to Previous Drawing
+Hold Drawing
+Keys while painting: , previous drawing, . next drawing, N new drawing, O onion skin.
+List Drawings
+New Drawing
+Onion Skin
+Onion skin colour
+Onion skin opacity
+Under the current drawing

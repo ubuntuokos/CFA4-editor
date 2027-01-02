@@ -7829,3 +7829,23 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} borttagen fr
 	Save 3D Prefab	Spara 3D-prefab
 	Place 3D Prefab	Placera 3D-prefab
 	Remove 3D Prefab	Ta bort 3D-prefab
+	List Drawings	Lista teckningar
+	Go to Next Drawing	Gå till nästa teckning
+	Go to Previous Drawing	Gå till föregående teckning
+	New Drawing	Ny teckning
+	Hold Drawing	Håll teckning
+	Duplicate Drawing	Duplicera teckning
+	Delete Drawing	Ta bort teckning
+	Onion Skin	Lökskal
+	Frame-by-frame drawing	Teckning bildruta för bildruta
+	Keys while painting: , previous drawing, . next drawing, N new drawing, O onion skin.	Tangenter vid målning: , föregående teckning, . nästa teckning, N ny teckning, O lökskal.
+	Frames per drawing	Bildrutor per teckning
+	Drawings before	Teckningar före
+	Drawings after	Teckningar efter
+	Onion skin opacity	Lökskalets opacitet
+	Fade per drawing	Toning per teckning
+	Colour before	Färg före
+	Colour after	Färg efter
+	Under the current drawing	Under aktuell teckning
+	Onion skin colour	Lökskalets färg
+	Drawings	Teckningar

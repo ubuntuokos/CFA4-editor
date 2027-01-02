@@ -7826,3 +7826,23 @@ skills.install	Removed the skill {name} from {target}.	已從 {target} 移除技
 	Save 3D Prefab	儲存 3D 預製件
 	Place 3D Prefab	放置 3D 預製件
 	Remove 3D Prefab	移除 3D 預製件
+	List Drawings	列出畫稿
+	Go to Next Drawing	移至下一張畫稿
+	Go to Previous Drawing	移至上一張畫稿
+	New Drawing	新增畫稿
+	Hold Drawing	保持畫稿
+	Duplicate Drawing	複製畫稿
+	Delete Drawing	刪除畫稿
+	Onion Skin	洋蔥皮
+	Frame-by-frame drawing	逐格繪圖
+	Keys while painting: , previous drawing, . next drawing, N new drawing, O onion skin.	繪圖時的按鍵：, 上一張畫稿，. 下一張畫稿，N 新增畫稿，O 洋蔥皮。
+	Frames per drawing	每張畫稿的影格數
+	Drawings before	之前的畫稿數
+	Drawings after	之後的畫稿數
+	Onion skin opacity	洋蔥皮不透明度
+	Fade per drawing	每張畫稿的淡化
+	Colour before	之前的顏色
+	Colour after	之後的顏色
+	Under the current drawing	在目前畫稿下方
+	Onion skin colour	洋蔥皮顏色
+	Drawings	畫稿

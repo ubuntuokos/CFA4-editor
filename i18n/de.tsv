@@ -7846,3 +7846,23 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} aus {target}
 	Save 3D Prefab	3D-Prefab speichern
 	Place 3D Prefab	3D-Prefab platzieren
 	Remove 3D Prefab	3D-Prefab entfernen
+	List Drawings	Zeichnungen auflisten
+	Go to Next Drawing	Zur nächsten Zeichnung
+	Go to Previous Drawing	Zur vorherigen Zeichnung
+	New Drawing	Neue Zeichnung
+	Hold Drawing	Zeichnung halten
+	Duplicate Drawing	Zeichnung duplizieren
+	Delete Drawing	Zeichnung löschen
+	Onion Skin	Zwiebelschichten
+	Frame-by-frame drawing	Bild-für-Bild-Zeichnen
+	Keys while painting: , previous drawing, . next drawing, N new drawing, O onion skin.	Tasten beim Malen: , vorherige Zeichnung, . nächste Zeichnung, N neue Zeichnung, O Zwiebelschichten.
+	Frames per drawing	Bilder pro Zeichnung
+	Drawings before	Zeichnungen davor
+	Drawings after	Zeichnungen danach
+	Onion skin opacity	Deckkraft der Zwiebelschichten
+	Fade per drawing	Abschwächung pro Zeichnung
+	Colour before	Farbe davor
+	Colour after	Farbe danach
+	Under the current drawing	Unter der aktuellen Zeichnung
+	Onion skin colour	Farbe der Zwiebelschichten
+	Drawings	Zeichnungen

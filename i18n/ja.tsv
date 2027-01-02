@@ -7845,3 +7845,23 @@ skills.install	Removed the skill {name} from {target}.	スキル {name} を {tar
 	Save 3D Prefab	3Dプレハブを保存
 	Place 3D Prefab	3Dプレハブを配置
 	Remove 3D Prefab	3Dプレハブを削除
+	List Drawings	作画の一覧
+	Go to Next Drawing	次の作画へ移動
+	Go to Previous Drawing	前の作画へ移動
+	New Drawing	新規作画
+	Hold Drawing	作画を保持
+	Duplicate Drawing	作画を複製
+	Delete Drawing	作画を削除
+	Onion Skin	オニオンスキン
+	Frame-by-frame drawing	コマ撮り作画
+	Keys while painting: , previous drawing, . next drawing, N new drawing, O onion skin.	ペイント中のキー: , 前の作画、. 次の作画、N 新規作画、O オニオンスキン。
+	Frames per drawing	作画あたりのフレーム数
+	Drawings before	前の作画数
+	Drawings after	後の作画数
+	Onion skin opacity	オニオンスキンの不透明度
+	Fade per drawing	作画ごとの減衰
+	Colour before	前の色
+	Colour after	後の色
+	Under the current drawing	現在の作画の下
+	Onion skin colour	オニオンスキンの色
+	Drawings	作画

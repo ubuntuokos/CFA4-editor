@@ -7773,3 +7773,23 @@ skills.install	Removed the skill {name} from {target}.	స్కిల్ {name}
 	Save 3D Prefab	3D ప్రీఫాబ్‌ను సేవ్ చేయి
 	Place 3D Prefab	3D ప్రీఫాబ్‌ను ఉంచు
 	Remove 3D Prefab	3D ప్రీఫాబ్‌ను తొలగించు
+	List Drawings	చిత్రాల జాబితా
+	Go to Next Drawing	తదుపరి చిత్రానికి వెళ్ళు
+	Go to Previous Drawing	మునుపటి చిత్రానికి వెళ్ళు
+	New Drawing	కొత్త చిత్రం
+	Hold Drawing	చిత్రాన్ని నిలిపి ఉంచు
+	Duplicate Drawing	చిత్రాన్ని నకలు చేయి
+	Delete Drawing	చిత్రాన్ని తొలగించు
+	Onion Skin	ఆనియన్ స్కిన్
+	Frame-by-frame drawing	ఫ్రేమ్ వారీ డ్రాయింగ్
+	Keys while painting: , previous drawing, . next drawing, N new drawing, O onion skin.	పెయింట్ చేసేటప్పుడు కీలు: , మునుపటి చిత్రం, . తదుపరి చిత్రం, N కొత్త చిత్రం, O ఆనియన్ స్కిన్.
+	Frames per drawing	ఒక్కో చిత్రానికి ఫ్రేమ్‌లు
+	Drawings before	ముందు చిత్రాలు
+	Drawings after	తర్వాత చిత్రాలు
+	Onion skin opacity	ఆనియన్ స్కిన్ అపారదర్శకత
+	Fade per drawing	ఒక్కో చిత్రానికి మసకబారడం
+	Colour before	ముందు రంగు
+	Colour after	తర్వాత రంగు
+	Under the current drawing	ప్రస్తుత చిత్రం కింద
+	Onion skin colour	ఆనియన్ స్కిన్ రంగు
+	Drawings	చిత్రాలు

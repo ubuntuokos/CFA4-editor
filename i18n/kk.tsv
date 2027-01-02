@@ -7829,3 +7829,23 @@ skills.install	Removed the skill {name} from {target}.	{name} скиллі {targ
 	Save 3D Prefab	3D үлгісін сақтау
 	Place 3D Prefab	3D үлгісін орналастыру
 	Remove 3D Prefab	3D үлгісін жою
+	List Drawings	Суреттер тізімі
+	Go to Next Drawing	Келесі суретке өту
+	Go to Previous Drawing	Алдыңғы суретке өту
+	New Drawing	Жаңа сурет
+	Hold Drawing	Суретті ұстап тұру
+	Duplicate Drawing	Суреттің көшірмесін жасау
+	Delete Drawing	Суретті жою
+	Onion Skin	Пияз қабығы
+	Frame-by-frame drawing	Кадр бойынша сурет салу
+	Keys while painting: , previous drawing, . next drawing, N new drawing, O onion skin.	Бояу кезіндегі пернелер: , алдыңғы сурет, . келесі сурет, N жаңа сурет, O пияз қабығы.
+	Frames per drawing	Бір суретке кадр саны
+	Drawings before	Алдыңғы суреттер
+	Drawings after	Кейінгі суреттер
+	Onion skin opacity	Пияз қабығының мөлдір еместігі
+	Fade per drawing	Әр суретке солғындау
+	Colour before	Алдыңғының түсі
+	Colour after	Кейінгінің түсі
+	Under the current drawing	Ағымдағы суреттің астында
+	Onion skin colour	Пияз қабығының түсі
+	Drawings	Суреттер

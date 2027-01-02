@@ -7829,3 +7829,23 @@ skills.install	Removed the skill {name} from {target}.	Το skill {name} αφα�
 	Save 3D Prefab	Αποθήκευση 3D prefab
 	Place 3D Prefab	Τοποθέτηση 3D prefab
 	Remove 3D Prefab	Αφαίρεση 3D prefab
+	List Drawings	Λίστα σχεδίων
+	Go to Next Drawing	Μετάβαση στο επόμενο σχέδιο
+	Go to Previous Drawing	Μετάβαση στο προηγούμενο σχέδιο
+	New Drawing	Νέο σχέδιο
+	Hold Drawing	Διατήρηση σχεδίου
+	Duplicate Drawing	Διπλασιασμός σχεδίου
+	Delete Drawing	Διαγραφή σχεδίου
+	Onion Skin	Διαφανή φύλλα
+	Frame-by-frame drawing	Σχεδίαση καρέ προς καρέ
+	Keys while painting: , previous drawing, . next drawing, N new drawing, O onion skin.	Πλήκτρα κατά τη ζωγραφική: , προηγούμενο σχέδιο, . επόμενο σχέδιο, N νέο σχέδιο, O διαφανή φύλλα.
+	Frames per drawing	Καρέ ανά σχέδιο
+	Drawings before	Σχέδια πριν
+	Drawings after	Σχέδια μετά
+	Onion skin opacity	Αδιαφάνεια διαφανών φύλλων
+	Fade per drawing	Εξασθένηση ανά σχέδιο
+	Colour before	Χρώμα πριν
+	Colour after	Χρώμα μετά
+	Under the current drawing	Κάτω από το τρέχον σχέδιο
+	Onion skin colour	Χρώμα διαφανών φύλλων
+	Drawings	Σχέδια

@@ -8256,3 +8256,23 @@ skills.install	Removed the skill {name} from {target}.	A(z) {name} skill eltávo
 	Save 3D Prefab	3D sablon mentése
 	Place 3D Prefab	3D sablon elhelyezése
 	Remove 3D Prefab	3D sablon eltávolítása
+	List Drawings	Rajzok listázása
+	Go to Next Drawing	Ugrás a következő rajzra
+	Go to Previous Drawing	Ugrás az előző rajzra
+	New Drawing	Új rajz
+	Hold Drawing	Rajz tartása
+	Duplicate Drawing	Rajz másolása
+	Delete Drawing	Rajz törlése
+	Onion Skin	Hagymahéj
+	Frame-by-frame drawing	Képkockánkénti rajzolás
+	Keys while painting: , previous drawing, . next drawing, N new drawing, O onion skin.	Billentyűk festés közben: , előző rajz, . következő rajz, N új rajz, O hagymahéj.
+	Frames per drawing	Képkocka rajzonként
+	Drawings before	Korábbi rajzok
+	Drawings after	Következő rajzok
+	Onion skin opacity	Hagymahéj átlátszatlansága
+	Fade per drawing	Halványítás rajzonként
+	Colour before	Korábbiak színe
+	Colour after	Következők színe
+	Under the current drawing	Az aktuális rajz alatt
+	Onion skin colour	Hagymahéj színe
+	Drawings	Rajzok

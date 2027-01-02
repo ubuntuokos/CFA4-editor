@@ -7810,3 +7810,23 @@ skills.install	Removed the skill {name} from {target}.	Скіл {name} вида�
 	Save 3D Prefab	Зберегти 3D-префаб
 	Place 3D Prefab	Розмістити 3D-префаб
 	Remove 3D Prefab	Видалити 3D-префаб
+	List Drawings	Список малюнків
+	Go to Next Drawing	До наступного малюнка
+	Go to Previous Drawing	До попереднього малюнка
+	New Drawing	Новий малюнок
+	Hold Drawing	Утримувати малюнок
+	Duplicate Drawing	Дублювати малюнок
+	Delete Drawing	Видалити малюнок
+	Onion Skin	Цибулинна шкірка
+	Frame-by-frame drawing	Покадрове малювання
+	Keys while painting: , previous drawing, . next drawing, N new drawing, O onion skin.	Клавіші під час малювання: , попередній малюнок, . наступний малюнок, N новий малюнок, O цибулинна шкірка.
+	Frames per drawing	Кадрів на малюнок
+	Drawings before	Малюнків до
+	Drawings after	Малюнків після
+	Onion skin opacity	Непрозорість цибулинної шкірки
+	Fade per drawing	Згасання на малюнок
+	Colour before	Колір попередніх
+	Colour after	Колір наступних
+	Under the current drawing	Під поточним малюнком
+	Onion skin colour	Колір цибулинної шкірки
+	Drawings	Малюнки

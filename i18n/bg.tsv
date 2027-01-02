@@ -7830,3 +7830,23 @@ skills.install	Removed the skill {name} from {target}.	Скилът {name} е п
 	Save 3D Prefab	Запазване на 3D шаблон
 	Place 3D Prefab	Поставяне на 3D шаблон
 	Remove 3D Prefab	Премахване на 3D шаблон
+	List Drawings	Списък с рисунките
+	Go to Next Drawing	Към следващата рисунка
+	Go to Previous Drawing	Към предишната рисунка
+	New Drawing	Нова рисунка
+	Hold Drawing	Задържане на рисунката
+	Duplicate Drawing	Дублиране на рисунката
+	Delete Drawing	Изтриване на рисунката
+	Onion Skin	Луковична кожа
+	Frame-by-frame drawing	Рисуване кадър по кадър
+	Keys while painting: , previous drawing, . next drawing, N new drawing, O onion skin.	Клавиши при рисуване: , предишна рисунка, . следваща рисунка, N нова рисунка, O луковична кожа.
+	Frames per drawing	Кадри на рисунка
+	Drawings before	Рисунки преди
+	Drawings after	Рисунки след
+	Onion skin opacity	Плътност на луковичната кожа
+	Fade per drawing	Избледняване на рисунка
+	Colour before	Цвят преди
+	Colour after	Цвят след
+	Under the current drawing	Под текущата рисунка
+	Onion skin colour	Цвят на луковичната кожа
+	Drawings	Рисунки

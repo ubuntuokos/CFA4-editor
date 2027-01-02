@@ -7837,3 +7837,23 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} removida de 
 	Save 3D Prefab	Salvar prefab 3D
 	Place 3D Prefab	Posicionar prefab 3D
 	Remove 3D Prefab	Remover prefab 3D
+	List Drawings	Listar desenhos
+	Go to Next Drawing	Ir para o próximo desenho
+	Go to Previous Drawing	Ir para o desenho anterior
+	New Drawing	Novo desenho
+	Hold Drawing	Manter desenho
+	Duplicate Drawing	Duplicar desenho
+	Delete Drawing	Excluir desenho
+	Onion Skin	Papel vegetal
+	Frame-by-frame drawing	Desenho quadro a quadro
+	Keys while painting: , previous drawing, . next drawing, N new drawing, O onion skin.	Teclas ao pintar: , desenho anterior, . próximo desenho, N novo desenho, O papel vegetal.
+	Frames per drawing	Quadros por desenho
+	Drawings before	Desenhos anteriores
+	Drawings after	Desenhos posteriores
+	Onion skin opacity	Opacidade do papel vegetal
+	Fade per drawing	Esmaecimento por desenho
+	Colour before	Cor dos anteriores
+	Colour after	Cor dos posteriores
+	Under the current drawing	Abaixo do desenho atual
+	Onion skin colour	Cor do papel vegetal
+	Drawings	Desenhos

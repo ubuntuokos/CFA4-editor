@@ -29,6 +29,7 @@ from PySide6.QtWidgets import (
 
 from ..design import scale
 from ..i18n import N_, fmt, tr
+from .paint_drawings import DrawingControls
 from .program_paint import MAX_COPIES, MAX_SIZE, MAX_TAPER, SYMMETRIES, BrushSettings
 from ..interaction.spin import CalcDoubleSpinBox, CalcSpinBox
 
@@ -145,6 +146,9 @@ class PaintControls(QWidget):
         hint = QLabel(tr("Shift+drag draws a straight line."), self)
         hint.setWordWrap(True)
         v.addWidget(hint)
+
+        self.drawings = DrawingControls(self, clip, effect, name, self.settings, send)
+        v.addWidget(self.drawings)
 
         v.addWidget(QLabel(tr("Strokes"), self))
         self.strokes = QListWidget(self)
