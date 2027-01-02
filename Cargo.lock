@@ -3912,6 +3912,7 @@ dependencies = [
  "cfa4-ai-runtime",
  "cfa4-audio-dsp",
  "cfa4-route",
+ "cfa4-testkit",
  "cfa4-tts-text",
  "serde",
  "serde_json",
