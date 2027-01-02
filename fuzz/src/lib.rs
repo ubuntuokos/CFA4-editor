@@ -117,6 +117,10 @@ fn rig(data: &[u8], limits: &cfa4_model3d::Limits) {
     let _ = std::fs::remove_file(&path);
 }
 
+pub fn export_receipt(data: &[u8]) {
+    let _ = cfa4_export::receipt::parse(data);
+}
+
 pub fn matroska(data: &[u8]) {
     if let Ok(f) = cfa4_matroska::open(data) {
         std::hint::black_box(f);
@@ -1430,6 +1434,7 @@ pub type Target = fn(&[u8]);
 /// Every harness, by target name (`fuzz_targets/<name>.rs`) and the crate it covers.
 pub const TARGETS: &[(&str, &str, Target)] = &[
     ("isobmff", "cfa4-isobmff", isobmff),
+    ("export_receipt", "cfa4-export", export_receipt),
     ("matroska", "cfa4-matroska", matroska),
     ("mxf", "cfa4-mxf", mxf),
     ("model3d", "cfa4-model3d", model3d),

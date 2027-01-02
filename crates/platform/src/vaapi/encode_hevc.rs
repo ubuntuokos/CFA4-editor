@@ -369,6 +369,10 @@ impl<A: EncAccel<Hevc>> HevcEncoder<A> {
 }
 
 impl<A: EncAccel<Hevc>> VideoEncoder for HevcEncoder<A> {
+    fn backend(&self) -> &'static str {
+        "vaapi"
+    }
+
     fn sample_entry(&self) -> SampleEntry {
         let (w, h) = (u16::try_from(self.cfg.width).unwrap_or(u16::MAX), u16::try_from(self.cfg.height).unwrap_or(u16::MAX));
         SampleEntry::hevc(self.record.clone(), w, h)

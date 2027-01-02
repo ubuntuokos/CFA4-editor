@@ -504,6 +504,8 @@ impl Exporter {
             progress.set_status(format!("Exporting {} frames ({})", nframes, settings.format.label()));
         }
         let venc = make_venc(&settings, pipe.w, pipe.h, pipe.rate)?;
+        *progress.video_encoder.lock().unwrap_or_else(|e| e.into_inner()) = Some(venc.backend());
+        *progress.render_graph.lock().unwrap_or_else(|e| e.into_inner()) = pipe.render_graph_hash();
         let mut ladder = Vec::new();
         for &(w, h, kbps) in rungs.iter().skip(1) {
             let mut rung_settings = settings.clone();

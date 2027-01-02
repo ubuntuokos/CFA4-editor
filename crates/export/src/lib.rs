@@ -63,6 +63,7 @@ mod pcm;
 mod pipeline;
 pub mod presets;
 mod raster;
+pub mod receipt;
 #[cfg(test)]
 mod sce_conformance_tests;
 pub mod settings;
@@ -897,6 +898,9 @@ pub struct ExportSettings {
     /// Colour signalling chosen by [`export`] for the encoders (not set by callers).
     #[serde(skip)]
     pub signal: ColorSignal,
+    /// Do not write the export receipt ([`receipt`]) next to the output.
+    #[serde(default)]
+    pub no_receipt: bool,
     /// Encode into memory and hand each finished file (path, bytes) to this sink instead of
     /// writing `path` (hosts without a filesystem: the web app offers the file as a download).
     #[serde(skip)]
@@ -1215,6 +1219,7 @@ impl Default for ExportSettings {
             hls_audio_language: String::new(),
             h264_pass: H264Pass::Single,
             signal: ColorSignal::default(),
+            no_receipt: false,
             sink: None,
             output_file: None,
         }
@@ -1608,6 +1613,10 @@ pub struct Progress {
     pub error: Mutex<Option<String>>,
     /// What loudness normalization measured (when it ran).
     pub loudness: Mutex<Option<LoudnessReport>>,
+    /// The video encoder backend the export built ([`VideoEncoder::backend`]), for the receipt.
+    pub video_encoder: Mutex<Option<&'static str>>,
+    /// The render graph root hash, when [`job`] built one (`CFA4_RENDER_GRAPH=1`).
+    pub render_graph: Mutex<Option<String>>,
     /// Readings of `done` over time, for [`Progress::eta`].
     pace: Mutex<pace::Pace>,
 }
@@ -1690,6 +1699,11 @@ pub type PrepareAhead = std::sync::Arc<dyn Fn(&EncoderFrame<'_>) + Send + Sync>;
 
 pub trait VideoEncoder: Send {
     /// MP4/MOV sample entry (codec config) — may only be complete after the first frame.
+    /// Which implementation this is, for the export receipt: `cfa4` for our own encoders, else
+    /// the backend id of the router (`nvenc`, `vaapi`, …).
+    fn backend(&self) -> &'static str {
+        "cfa4"
+    }
     fn sample_entry(&self) -> SampleEntry;
     fn timescale(&self) -> u32;
     fn encode(&mut self, frame: &EncoderFrame<'_>) -> Result<Vec<EncodedPacket>>;
@@ -4179,6 +4193,7 @@ fn export_here(project: &Arc<Project>, seq: ItemId, settings: &ExportSettings, s
             let batch = pipe.render_batch_limit(batch);
             // F3-7b (feature flag, numbered stills only): resume after an interruption
             let pipe = pipe.with_render_graph(job::render_graph_flag() && settings.format != Format::Gif);
+            *progress.render_graph.lock().unwrap_or_else(|e| e.into_inner()) = pipe.render_graph_hash();
             let (f0, f1) = frame_span(pipe.rate, range);
             let count = (f1 - f0) as u64;
             let (w, h) = (pipe.w, pipe.h);

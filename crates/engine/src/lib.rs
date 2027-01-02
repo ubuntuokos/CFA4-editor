@@ -65,6 +65,7 @@ pub mod dialog_defaults;
 pub mod doc_path;
 pub mod essential_sound;
 pub mod export_queue_store;
+mod export_receipt;
 pub mod export_tools;
 pub mod expr;
 pub mod external_approval;
