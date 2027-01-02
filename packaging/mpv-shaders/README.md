@@ -18,6 +18,7 @@ GPL-3.0-or-later like the rest of CFA4.
 | `cfa4-black-bar-filler.glsl` | Stretches a letterboxed (or pillarboxed) picture over the black bars, keeping the middle 1:1 and stretching the edges the most (cylinder profile). |
 | `cfa4-spot-correction.glsl` | Corrects an elliptical spot whose colour is off (a hot spot, a tinted patch): per-channel gain and offset with a soft rim. |
 | `cfa4-screenxizer-cylinder.glsl` | Spreads a normal picture over three screens: the middle on the main screen, the edges stretched over the two side screens. |
+| `cfa4-screenxizer-cube.glsl` | The same for a box-shaped room: the side screens stand on the side walls at right angles to the main screen, and the picture on them continues the main screen's plane as seen from the seat, so straight lines do not bend at the corners. |
 | `cfa4-adaptive-sharpen.glsl` | Contrast-adaptive sharpening for projection (for example 2K material on a 4K projector): sharpens less where the neighbourhood already has contrast, so edges neither ring nor clip. The same filter as the editor's Blur & Sharpen ▸ Adaptive Sharpen. |
 
 ## Use
@@ -51,6 +52,12 @@ frame (0 to 1, origin at the top left) unless the description says otherwise.
   share of the picture shown on the main screen, `curve` 0 = linear, 1 = cylinder wrap. The shader
   keeps the frame size, so play it with the aspect ratio of the whole screen row, for example
   `--video-aspect-override=48:9 --keepaspect=no` for three 16:9 screens.
+- **ScreenXizer cubemap:** `side_width` and `main_source` as above; `seat_distance` is the
+  seat's distance from the main screen in half-widths of the main screen (3 = one and a half
+  screen widths). The side wall is assumed to have the main screen's pixel density, so it is
+  `2 × side_width / (1 − 2 × side_width)` half-widths long; if that would reach the seat, the
+  shader shortens it to 0.95 × `seat_distance`. The closer the seat, the more the picture is
+  stretched towards the far end of the walls.
 
 - **Adaptive sharpen:** `amount` 0 = off, 1 = full strength (up to 4); `limit` 0..1 keeps each
   pixel inside the range of its four neighbours (no ringing at the price of less bite). It
