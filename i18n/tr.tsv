@@ -7852,3 +7852,8 @@ skills.install	Removed the skill {name} from {target}.	{name} skill {target} kon
 	A player set to a lower level does not play the DVD titles	Daha düşük düzeye ayarlı bir oynatıcı DVD başlıklarını oynatmaz
 	Parental country	Ebeveyn denetimi ülkesi
 	Two-letter country code of the parental table (for example US); empty: none	Tablonun iki harfli ülke kodu (örneğin US); boş: yok
+	VFX Graph	VFX grafiği
+	Nodes	Düğümler
+	Connections	Bağlantılar
+	No VFX graphs in this project.	Bu projede VFX grafiği yok.
+	Select a graph to see it.	Görmek için bir grafik seçin.

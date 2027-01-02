@@ -7854,3 +7854,8 @@ skills.install	Removed the skill {name} from {target}.	სქილი {name} �
 	A player set to a lower level does not play the DVD titles	დაბალ დონეზე დაყენებული პლეერი DVD-ს სათაურებს არ უკრავს
 	Parental country	მშობლის კონტროლის ქვეყანა
 	Two-letter country code of the parental table (for example US); empty: none	ცხრილის ორასოიანი ქვეყნის კოდი (მაგალითად US); ცარიელი: არცერთი
+	VFX Graph	VFX გრაფი
+	Nodes	კვანძები
+	Connections	კავშირები
+	No VFX graphs in this project.	ამ პროექტში VFX გრაფები არ არის.
+	Select a graph to see it.	სანახავად აირჩიეთ გრაფი.

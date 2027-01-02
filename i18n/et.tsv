@@ -7853,3 +7853,8 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} eemaldati as
 	A player set to a lower level does not play the DVD titles	Madalamale tasemele seatud mängija ei esita DVD pealkirju
 	Parental country	Lapseluku riik
 	Two-letter country code of the parental table (for example US); empty: none	Tabeli kaheleheline riigikood (näiteks US); tühi: puudub
+	VFX Graph	VFX-graaf
+	Nodes	Sõlmed
+	Connections	Ühendused
+	No VFX graphs in this project.	Selles projektis pole VFX-graafe.
+	Select a graph to see it.	Vali graaf, et seda näha.

@@ -7834,3 +7834,8 @@ skills.install	Removed the skill {name} from {target}.	Скилл {name} уда�
 	A player set to a lower level does not play the DVD titles	Проигрыватель с более низким уровнем не воспроизводит заголовки DVD
 	Parental country	Страна родительского контроля
 	Two-letter country code of the parental table (for example US); empty: none	Двухбуквенный код страны таблицы (например, US); пусто: нет
+	VFX Graph	VFX-граф
+	Nodes	Узлы
+	Connections	Соединения
+	No VFX graphs in this project.	В этом проекте нет VFX-графов.
+	Select a graph to see it.	Выберите граф, чтобы увидеть его.

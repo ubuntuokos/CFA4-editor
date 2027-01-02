@@ -7834,3 +7834,8 @@ skills.install	Removed the skill {name} from {target}.	Скіл {name} вида�
 	A player set to a lower level does not play the DVD titles	Програвач із нижчим рівнем не відтворює заголовки DVD
 	Parental country	Країна батьківського контролю
 	Two-letter country code of the parental table (for example US); empty: none	Двобуквений код країни таблиці (наприклад, US); порожньо: немає
+	VFX Graph	VFX-граф
+	Nodes	Вузли
+	Connections	З’єднання
+	No VFX graphs in this project.	У цьому проєкті немає VFX-графів.
+	Select a graph to see it.	Виберіть граф, щоб побачити його.

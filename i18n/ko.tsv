@@ -7845,3 +7845,8 @@ skills.install	Removed the skill {name} from {target}.	스킬 {name}을(를) {ta
 	A player set to a lower level does not play the DVD titles	낮은 등급으로 설정된 플레이어는 DVD 타이틀을 재생하지 않습니다
 	Parental country	시청 등급 국가
 	Two-letter country code of the parental table (for example US); empty: none	표의 두 글자 국가 코드(예: US). 비우면 없음
+	VFX Graph	VFX 그래프
+	Nodes	노드
+	Connections	연결
+	No VFX graphs in this project.	이 프로젝트에는 VFX 그래프가 없습니다.
+	Select a graph to see it.	볼 그래프를 선택하세요.

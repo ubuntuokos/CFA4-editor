@@ -7851,3 +7851,8 @@ skills.install	Removed the skill {name} from {target}.	Đã gỡ skill {name} kh
 	A player set to a lower level does not play the DVD titles	Đầu phát đặt ở mức thấp hơn sẽ không phát các tiêu đề DVD
 	Parental country	Quốc gia kiểm soát của phụ huynh
 	Two-letter country code of the parental table (for example US); empty: none	Mã quốc gia hai chữ cái của bảng (ví dụ US); để trống: không có
+	VFX Graph	Đồ thị VFX
+	Nodes	Nút
+	Connections	Kết nối
+	No VFX graphs in this project.	Dự án này không có đồ thị VFX nào.
+	Select a graph to see it.	Chọn một đồ thị để xem.

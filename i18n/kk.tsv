@@ -7853,3 +7853,8 @@ skills.install	Removed the skill {name} from {target}.	{name} скиллі {targ
 	A player set to a lower level does not play the DVD titles	Төменгі деңгейге орнатылған ойнатқыш DVD атауларын ойнатпайды
 	Parental country	Ата-ана бақылауы елі
 	Two-letter country code of the parental table (for example US); empty: none	Кестенің екі әріптік ел коды (мысалы, US); бос: жоқ
+	VFX Graph	VFX графы
+	Nodes	Түйіндер
+	Connections	Байланыстар
+	No VFX graphs in this project.	Бұл жобада VFX графтары жоқ.
+	Select a graph to see it.	Көру үшін графты таңдаңыз.

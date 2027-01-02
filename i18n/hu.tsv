@@ -8281,3 +8281,8 @@ skills.install	Removed the skill {name} from {target}.	A(z) {name} skill eltávo
 	A player set to a lower level does not play the DVD titles	Az alacsonyabb szintre állított lejátszó nem játssza le a DVD címeit
 	Parental country	Szülői tábla országa
 	Two-letter country code of the parental table (for example US); empty: none	A szülői tábla kétbetűs országkódja (például US); üres: nincs
+	VFX Graph	VFX-gráf
+	Nodes	Csomópontok
+	Connections	Kapcsolatok
+	No VFX graphs in this project.	Ebben a projektben nincs VFX-gráf.
+	Select a graph to see it.	Válassz egy gráfot a megjelenítéshez.

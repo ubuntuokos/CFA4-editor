@@ -7859,3 +7859,8 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} dihapus dari
 	A player set to a lower level does not play the DVD titles	Pemutar yang diatur ke tingkat lebih rendah tidak memutar judul DVD
 	Parental country	Negara kontrol orang tua
 	Two-letter country code of the parental table (for example US); empty: none	Kode negara dua huruf untuk tabel (misalnya US); kosong: tidak ada
+	VFX Graph	Graf VFX
+	Nodes	Node
+	Connections	Koneksi
+	No VFX graphs in this project.	Tidak ada graf VFX dalam proyek ini.
+	Select a graph to see it.	Pilih graf untuk melihatnya.

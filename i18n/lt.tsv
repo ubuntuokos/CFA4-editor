@@ -7854,3 +7854,8 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} pašalintas 
 	A player set to a lower level does not play the DVD titles	Žemesniam lygiui nustatytas grotuvas DVD pavadinimų neleidžia
 	Parental country	Tėvų kontrolės šalis
 	Two-letter country code of the parental table (for example US); empty: none	Dviejų raidžių lentelės šalies kodas (pvz., US); tuščia: nėra
+	VFX Graph	VFX grafas
+	Nodes	Mazgai
+	Connections	Ryšiai
+	No VFX graphs in this project.	Šiame projekte nėra VFX grafų.
+	Select a graph to see it.	Pasirinkite grafą, kad jį pamatytumėte.
