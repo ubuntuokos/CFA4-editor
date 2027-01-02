@@ -93,3 +93,31 @@ Minden hardveres mérés eredménye a `docs/development/reference-machine.md` m�
 | Valódi SDK | `CFA4_DECKLINK_SDK_DIR=/út/az/SDK-hoz cargo build -p cfa4-io-host --features decklink` (a könyvtár, amelyben a `DeckLinkAPI.h` van, vagy ennek `include` / `Linux/include` alkönyvtára; a fejlécek nem kerülnek a repóba, 1.2) |
 | Mit nem fordít a CI | `crates/decklink/shim/sdk_backend.cpp`: SDK nélkül nem fordítható. **Az F1b.4 előtt a referenciagépen le kell fordítani és ki kell próbálni** (1.5, 1. sor); amíg ez nem történt meg, nincs bizonyíték arra, hogy az SDK-ághoz tartozó kód fordul |
 | Még nincs | eszközfelderítés és hot-plug (`IDeckLinkDiscovery`), módtámogatás, a bemenet gyűrűhöz kötése, és az `ioHost` sandbox-profil alkalmazása a hostban (F1b.4–F1b.7, F1b.9; kártyához kötött) |
+
+## 4. ANC, feliratok és AFD (F3)
+
+A hardver nélküli rész: a kártya nélkül, a mock eszközzel és a `cfa4-anc` tesztvektoraival ellenőrizhető.
+
+### 4.1 Mi hova kerül
+
+| Tartalom | Hol | Megjegyzés |
+| --- | --- | --- |
+| ST 291 csomag, paritás, ellenőrzőösszeg, v210 VANC-sor | `cfa4-anc` (`st291`, `v210`) | sérült csomag (paritás, összeg, hossz) a `faults` listában, nincs összeomlás |
+| ST 334 feliratcsomag (DID 61h, SDID 01h) → felirat, MCC | `cfa4-captions::anc` | a CDP-k változatlanul kerülnek az MCC-be |
+| AFD és bar data (ST 2016-3: DID 41h, SDID 05h, 8 adatszó) | `cfa4-afd::anc` | írás szigorú, olvasás a fenntartott szavakra elnéző és számol |
+| AFD-sáv (változáspontok, számlálók) | `cfa4-afd::AfdTrack` | legfeljebb 65 536 változáspont, felette `truncated` |
+
+### 4.2 Oldalfájlok a felvétel mellett
+
+A `cfa4-ingest-capture` a felvétel lezárása után, a médiafájl neve alapján, atomikusan (ideiglenes név, majd átnevezés) írja:
+
+- `<név>.afd.json` (`cfa4-afd-track/1`): képkockaszám, képfrekvencia, változáspontok (az AFD-bájt és az öt bar data bájt; csomag nélküli szakasz külön állapot), számlálók. Ha a jelben nem volt AFD, nincs fájl.
+- `<név>.mcc`: a jelben érkezett feliratcsomagok (CEA-608 és CEA-708) változatlanul; az MCC csak 24, 25, 29,97, 50 és 59,94 Hz-en értelmezett, más képfrekvencián a jelentés `lost` sort kap.
+
+A `RecordReport.preserved` az `afd-sidecar` és a `captions-sidecar` nevet adja; ha az oldalfájl nem írható, a `lost` listában `afd_sidecar` vagy `captions_sidecar` sor jelzi, és nem marad félig írt fájl.
+
+A felvett MXF fájl maga is viszi az ANC-t (ST 436), ezért az MXF-ből a felirat a meglévő „MXF ANC captions” importtal is bekerül feliratsávként; az MCC az önálló, szerkesztőprogramtól független másolat.
+
+### 4.3 Ami még nincs meg (az F3 többi része)
+
+Az AFD klipmetaadat-mezője, a Qt6 információs sor és a nyelvi sorok (F3.4.4–F3.4.6), az ATC időkód (F3.4b), az ST 2038 (F3.5), a kimeneti visszaírás (F3.6) és a kártya ANC-API-ja (F3.2, az F1b után) külön munka.

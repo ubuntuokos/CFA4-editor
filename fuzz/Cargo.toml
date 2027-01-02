@@ -128,6 +128,7 @@ cfa4-hca = { path = "../crates/hca" }
 cfa4-tak = { path = "../crates/tak" }
 cfa4-smacker = { path = "../crates/smacker" }
 
+cfa4-afd = { path = "../crates/afd" }
 cfa4-anc = { path = "../crates/anc" }
 cfa4-ape = { path = "../crates/ape" }
 cfa4-bluray = { path = "../crates/bluray" }
