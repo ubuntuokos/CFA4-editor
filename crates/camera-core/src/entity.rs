@@ -215,6 +215,9 @@ pub struct TrackRef {
     pub method: String,
     pub confidence: f64,
     pub status: TrackStatus,
+    /// Mean frame-to-frame displacement of the track, pixels (F2).
+    #[serde(default)]
+    pub drift_px_per_frame: f64,
 }
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]

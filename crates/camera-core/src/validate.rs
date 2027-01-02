@@ -74,7 +74,11 @@ impl Checked for Motion {
 
 impl Checked for Tracking {
     fn checked(&self) -> bool {
-        opt_tick_ok(self.last_solve) && self.tracks.iter().all(|t| t.confidence.is_finite() && (0.0..=1.0).contains(&t.confidence))
+        opt_tick_ok(self.last_solve)
+            && self
+                .tracks
+                .iter()
+                .all(|t| t.confidence.is_finite() && (0.0..=1.0).contains(&t.confidence) && t.drift_px_per_frame.is_finite() && t.drift_px_per_frame >= 0.0)
     }
 }
 
