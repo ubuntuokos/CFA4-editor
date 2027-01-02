@@ -6244,6 +6244,13 @@ export.summary	Low	తక్కువ
 	Import pack…	ప్యాక్ దిగుమతి చేయండి…
 	Open a recipe folder first; the pack is unpacked into it.	ముందుగా రెసిపీ ఫోల్డర్ తెరవండి; ప్యాక్ అందులో అన్‌ప్యాక్ అవుతుంది.
 	{n} files unpacked into {dest}.	{n} ఫైళ్లు {dest}లో అన్‌ప్యాక్ చేయబడ్డాయి.
+	Save to library	లైబ్రరీలో సేవ్ చేయి
+	Saves the text as <id>.json in the open recipe folder, after the same checks as an import. It enters the library as a draft.	దిగుమతికి వర్తించే తనిఖీల తర్వాత టెక్స్ట్‌ను తెరిచిన రెసిపీ ఫోల్డర్‌లో <id>.json గా సేవ్ చేస్తుంది. ఇది డ్రాఫ్ట్‌గా లైబ్రరీలోకి వస్తుంది.
+	Open a recipe folder first; the recipe is saved into it.	ముందుగా రెసిపీ ఫోల్డర్‌ను తెరవండి; రెసిపీ దానిలో సేవ్ అవుతుంది.
+	{file} saved to the library as a draft; it needs approval like any import.	{file} డ్రాఫ్ట్‌గా లైబ్రరీలో సేవ్ అయింది; ప్రతి దిగుమతిలాగే దీనికి ఆమోదం కావాలి.
+	Nothing was saved: the file in the library stays as it was.	ఏదీ సేవ్ కాలేదు: లైబ్రరీలోని ఫైల్ అలాగే ఉంది.
+	Overwrite recipe	రెసిపీని ఓవర్‌రైట్ చేయి
+	A recipe file with this id is already in the library. Overwrite it with this text?	ఈ id తో రెసిపీ ఫైల్ ఇప్పటికే లైబ్రరీలో ఉంది. ఈ టెక్స్ట్‌తో ఓవర్‌రైట్ చేయాలా?
 	Background Replace	నేపథ్య భర్తీ
 	Replacement Layer	భర్తీ లేయర్
 	ADM file:	ADM file:

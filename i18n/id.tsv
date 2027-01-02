@@ -6307,6 +6307,13 @@
 	Import pack…	Impor paket…
 	Open a recipe folder first; the pack is unpacked into it.	Buka folder resep terlebih dahulu; paket diekstrak ke dalamnya.
 	{n} files unpacked into {dest}.	{n} berkas diekstrak ke {dest}.
+	Save to library	Simpan ke pustaka
+	Saves the text as <id>.json in the open recipe folder, after the same checks as an import. It enters the library as a draft.	Menyimpan teks sebagai <id>.json di folder resep yang terbuka, setelah pemeriksaan yang sama seperti impor. Masuk ke pustaka sebagai draf.
+	Open a recipe folder first; the recipe is saved into it.	Buka folder resep dahulu; resep disimpan di dalamnya.
+	{file} saved to the library as a draft; it needs approval like any import.	{file} disimpan ke pustaka sebagai draf; perlu persetujuan seperti setiap impor.
+	Nothing was saved: the file in the library stays as it was.	Tidak ada yang disimpan: berkas di pustaka tetap seperti semula.
+	Overwrite recipe	Timpa resep
+	A recipe file with this id is already in the library. Overwrite it with this text?	Berkas resep dengan id ini sudah ada di pustaka. Timpa dengan teks ini?
 	Background Replace	Ganti latar belakang
 	Replacement Layer	Lapisan pengganti
 	ADM file:	Berkas ADM:

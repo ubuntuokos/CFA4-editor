@@ -6305,6 +6305,13 @@
 	Import pack…	导入包…
 	Open a recipe folder first; the pack is unpacked into it.	请先打开配方文件夹；包会解压到其中。
 	{n} files unpacked into {dest}.	已将 {n} 个文件解压到 {dest}。
+	Save to library	保存到库
+	Saves the text as <id>.json in the open recipe folder, after the same checks as an import. It enters the library as a draft.	经过与导入相同的检查后,将文本以 <id>.json 保存到已打开的配方文件夹。它以草稿形式进入库。
+	Open a recipe folder first; the recipe is saved into it.	请先打开配方文件夹;配方会保存到其中。
+	{file} saved to the library as a draft; it needs approval like any import.	{file} 已作为草稿保存到库;与任何导入一样需要批准。
+	Nothing was saved: the file in the library stays as it was.	未保存任何内容:库中的文件保持原样。
+	Overwrite recipe	覆盖配方
+	A recipe file with this id is already in the library. Overwrite it with this text?	库中已有相同 id 的配方文件。要用此文本覆盖吗?
 	Background Replace	背景替换
 	Replacement Layer	替换图层
 	ADM file:	ADM 文件：
