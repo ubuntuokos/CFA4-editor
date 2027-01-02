@@ -10,6 +10,7 @@ rust-version.workspace = true
 workspace = true
 
 [dependencies]
+cfa4-anc = { workspace = true }
 cfa4-time = { workspace = true }
 cfa4-color = { workspace = true }
 cfa4-project = { workspace = true }
