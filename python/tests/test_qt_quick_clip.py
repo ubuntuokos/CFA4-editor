@@ -551,6 +551,7 @@ def test_the_captions_step_transcribes_captions_restyles_and_edits(qt: Any) -> N
 
 
 def test_without_an_installed_model_the_licence_dialog_comes_first(qt: Any) -> None:
+    from cfa4_qt.human_only import HUMAN_ONLY_PROPERTY
     from cfa4_qt.speech_model_dialog import SpeechModelDialog
 
     w, host = window(qt)
@@ -563,7 +564,15 @@ def test_without_an_installed_model_the_licence_dialog_comes_first(qt: Any) -> N
     assert not any(c == "quickClip.captions" for c, _p in host.engine.sent), "nothing runs before the licence"
     dialogs = w.findChildren(SpeechModelDialog)
     assert dialogs and not dialogs[-1].download.isEnabled(), "download only after accepting the licence"
-    dialogs[-1].reject()
+    dialog = dialogs[-1]
+    assert dialog.accept_licence.property(HUMAN_ONLY_PROPERTY) and dialog.download.property(HUMAN_ONLY_PROPERTY)
+    person: list[str] = []
+    host.engine.execute_human = lambda command, *_a, **_k: person.append(command)  # type: ignore[attr-defined]
+    dialog.accept_licence.setChecked(True)
+    dialog.download.click()
+    assert person == ["transcript.downloadModel"], "the download goes through the user-gesture path"
+    assert not any(c == "transcript.downloadModel" for c, _p in host.engine.sent)
+    dialog.reject()
     w.close_for_quit()
 
 
