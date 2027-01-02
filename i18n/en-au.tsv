@@ -20,7 +20,6 @@
 	False color level {n}	False colour level {n}
 	Save the clip's color effects as a .cube or .clf LUT	Save the clip's colour effects as a .cube or .clf LUT
 	not a per-pixel color effect	not a per-pixel colour effect
-	Camera control is not available in this package.	Camera control is not available in this package.
 	Layers are blended in linear light, so soft edges and half-transparent layers can differ from the drawing program. Import merged to match the file exactly.	Layers are blended in linear light, so soft edges and half-transparent layers can differ from the drawing program. Import merged to match the file exactly.
 	The file stores no merged picture: it was built from the layers.	The file stores no merged picture: it was built from the layers.
 	16 bits per channel were reduced to 8.	16 bits per channel were reduced to 8.

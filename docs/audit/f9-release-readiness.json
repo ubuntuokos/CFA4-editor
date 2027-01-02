@@ -54,7 +54,7 @@
       "evidence": "https://github.com/CFA4-video-editor/CinemaFundArchitecture4/actions/runs/39975032470"
     },
     {
-      "id": "real_four_format_build",
+      "id": "real_package_build",
       "status": "OPEN",
       "reason": "No genuine .deb and tar.gz build with same commit and verified SHA256SUMS",
       "evidence": "https://github.com/CFA4-video-editor/CinemaFundArchitecture4/pull/26"

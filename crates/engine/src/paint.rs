@@ -16,6 +16,7 @@ use cfa4_time::Tick;
 use serde_json::{Value, json};
 
 use crate::commands::{CommandSpec, bad, bool_p, clip_p, has_seq, str_p, u64_p};
+use crate::paint_drawing::{MAX_HOLD, drawing_range};
 use crate::{EngineError, Result, Session};
 
 type Run = fn(&mut Session, &Value) -> Result<Value>;
@@ -31,7 +32,7 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
         spec(
             "paint.addStroke",
             "Add Paint Stroke",
-            r#"{"clip":id?,"effect":index|"paint"?,"tool":"clone"|"erase"?,"points":[[x,y,pressure?,ticks?]],"source":[x,y] (clone),"anchor":[x,y]?,"size":px?,"hardness":0..1?,"opacity":0..1?,"flow":0..1?,"spacing":0.01..10?,"pressureSize":bool?,"pressureOpacity":bool?,"pressureCurve":0.1..10?,"smoothing":0..1?,"taperIn":px?,"taperOut":px?,"symmetry":"none"|"horizontal"|"vertical"|"radial"?,"center":[x,y] (symmetry),"copies":2..32 (radial)?,"scale":n?,"rotation":deg?,"mirror":bool?,"frameOffset":n?,"sourceTime":ticks?,"includeStrokes":bool?,"range":"clip"|"frame"|{"start":ticks,"end":ticks}?}"#,
+            r#"{"clip":id?,"effect":index|"paint"?,"tool":"clone"|"erase"?,"points":[[x,y,pressure?,ticks?]],"source":[x,y] (clone),"anchor":[x,y]?,"size":px?,"hardness":0..1?,"opacity":0..1?,"flow":0..1?,"spacing":0.01..10?,"pressureSize":bool?,"pressureOpacity":bool?,"pressureCurve":0.1..10?,"smoothing":0..1?,"taperIn":px?,"taperOut":px?,"symmetry":"none"|"horizontal"|"vertical"|"radial"?,"center":[x,y] (symmetry),"copies":2..32 (radial)?,"scale":n?,"rotation":deg?,"mirror":bool?,"frameOffset":n?,"sourceTime":ticks?,"includeStrokes":bool?,"range":"clip"|"frame"|"drawing"|{"start":ticks,"end":ticks}?,"hold":frames? (drawing)}"#,
             add,
         ),
         spec("paint.removeStroke", "Remove Paint Stroke", r#"{"clip":id?,"effect":index|"paint"?,"id":n}"#, remove),
@@ -55,7 +56,7 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
     ]
 }
 
-fn target_clip(s: &Session, p: &Value, cmd: &str) -> Result<ClipId> {
+pub(crate) fn target_clip(s: &Session, p: &Value, cmd: &str) -> Result<ClipId> {
     if p.get("clip").is_some() {
         return clip_p(p, "clip").ok_or_else(|| bad(cmd, "`clip` must be a clip id"));
     }
@@ -69,7 +70,7 @@ fn target_clip(s: &Session, p: &Value, cmd: &str) -> Result<ClipId> {
 }
 
 /// The index of the addressed Paint effect, `None` when the clip has none and none was named.
-fn effect_index(effects: &[EffectInstance], p: &Value, cmd: &str) -> Result<Option<usize>> {
+pub(crate) fn effect_index(effects: &[EffectInstance], p: &Value, cmd: &str) -> Result<Option<usize>> {
     match p.get("effect") {
         None => Ok(effects.iter().position(|e| e.effect == EFFECT)),
         Some(Value::String(id)) if id == EFFECT => Ok(effects.iter().position(|e| e.effect == EFFECT)),
@@ -84,7 +85,7 @@ fn effect_index(effects: &[EffectInstance], p: &Value, cmd: &str) -> Result<Opti
 
 /// Run `f` on a video clip on an unlocked track, as one undo step. `f` also gets the source time
 /// span of the frame at the playhead.
-fn edit_clip<R>(s: &mut Session, p: &Value, cmd: &str, label: &str, f: impl FnOnce(&mut TrackItem, PaintRange) -> Result<R>) -> Result<R> {
+pub(crate) fn edit_clip<R>(s: &mut Session, p: &Value, cmd: &str, label: &str, f: impl FnOnce(&mut TrackItem, PaintRange) -> Result<R>) -> Result<R> {
     let clip = target_clip(s, p, cmd)?;
     let playhead = s.playhead();
     let seq_id = s.state.active_sequence.ok_or(EngineError::NoSequence)?;
@@ -286,7 +287,13 @@ fn add(s: &mut Session, p: &Value) -> Result<Value> {
     let brush = brush_of(p, PaintBrush::default(), CMD)?;
     let symmetry = symmetry_of(p, None, CMD)?;
     let (index, id) = edit_clip(s, p, CMD, "Add Paint Stroke", |it, now| {
-        let range = range_of(p, now, None, CMD)?;
+        let drawing = p.get("range").and_then(Value::as_str) == Some("drawing");
+        let hold = match p.get("hold") {
+            None => 1,
+            Some(v) => v.as_u64().filter(|n| (1..=MAX_HOLD).contains(n)).ok_or_else(|| bad(CMD, format!("`hold` must be a whole number in 1..={MAX_HOLD}")))?,
+        };
+        let mut range = if drawing { None } else { range_of(p, now, None, CMD)? };
+        let reversed = it.reverse;
         let index = match effect_index(&it.effects, p, CMD)? {
             Some(i) => i,
             None => {
@@ -299,6 +306,9 @@ fn add(s: &mut Session, p: &Value) -> Result<Value> {
         let data = Arc::make_mut(e.paint.get_or_insert_with(|| Arc::new(PaintData { version: PAINT_VERSION, next_id: 1, strokes: Vec::new() })));
         if data.strokes.len() >= MAX_STROKES {
             return Err(bad(CMD, format!("a Paint effect has at most {MAX_STROKES} strokes")));
+        }
+        if drawing {
+            range = Some(drawing_range(Some(data), now, hold, reversed));
         }
         let id = data.next_id.max(1);
         data.next_id = id.saturating_add(1);

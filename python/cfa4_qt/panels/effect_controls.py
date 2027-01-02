@@ -2965,8 +2965,12 @@ class EffectControlsPanel(QWidget):
             target = None
         for key, row in self.paint_rows.items():
             row.set_armed(key == target)
+            row.drawings.set_onion((getattr(self.main_window(), "sequence", None) or {}).get("onionSkin"))
             if self.engine is None or not getattr(self.engine, "running", False):
                 continue
+            self.engine.execute("paint.drawings", {"clip": key[0], "effect": key[1]},
+                                on_reply=lambda r, _b, row=row, key=key: self._show_drawings(key, row, r),
+                                on_error=lambda _m: None)
             self.engine.execute("paint.list", {"clip": key[0], "effect": key[1]},
                                 on_reply=lambda r, _b, row=row, key=key: self._show_strokes(key, row, r),
                                 on_error=lambda _m: None)
@@ -2974,6 +2978,10 @@ class EffectControlsPanel(QWidget):
     def _show_strokes(self, key: tuple[int, int], row: PaintControls, reply: Any) -> None:
         if self.paint_rows.get(key) is row and isinstance(reply, dict):
             row.set_strokes(reply.get("strokes"))
+
+    def _show_drawings(self, key: tuple[int, int], row: PaintControls, reply: Any) -> None:
+        if self.paint_rows.get(key) is row:
+            row.drawings.set_drawings(reply)
 
     def mask_pen(self, clip: int, effect: int, on: bool) -> None:
         """The pen: place a free-drawn Bezier mask's points on the Program monitor."""

@@ -1,0 +1,18 @@
+[package]
+name = "cfa4-scene-job"
+description = "CFA4 external 3D scene job contract (layer L3, CFA4-VFX-001 VFX-8.1): the request, the events and the error codes of a scene-to-EXR job run by an external backend process; messages and validation only, no process is started here"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+cfa4-render-contracts = { path = "../render-contracts" }
+serde = { workspace = true }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+serde_json = { workspace = true }

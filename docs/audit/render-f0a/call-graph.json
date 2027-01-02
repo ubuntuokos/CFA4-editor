@@ -4190,6 +4190,13 @@
    "class": "other",
    "crate": "cfa4-engine",
    "kind": "struct",
+   "module": "paint_drawing.rs",
+   "name": "OnionSkinSettings"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-engine",
+   "kind": "struct",
    "module": "panels.rs",
    "name": "EventLog"
   },
@@ -5550,6 +5557,13 @@
    "kind": "struct",
    "module": "presets.rs",
    "name": "ExportPreset"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-export",
+   "kind": "struct",
+   "module": "presets.rs",
+   "name": "QcProfileRef"
   },
   {
    "class": "other",
@@ -8116,6 +8130,13 @@
   {
    "class": "other",
    "crate": "cfa4-qc",
+   "kind": "enum",
+   "module": "profile.rs",
+   "name": "Basis"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-qc",
    "kind": "struct",
    "module": "profile.rs",
    "name": "Bounds"
@@ -8728,6 +8749,13 @@
    "kind": "struct",
    "module": "open_line.rs",
    "name": "Wobble"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-render",
+   "kind": "struct",
+   "module": "paint/onion.rs",
+   "name": "OnionSkin"
   },
   {
    "class": "other",
@@ -13769,6 +13797,11 @@
   },
   {
    "from": "cfa4-engine/lib.rs",
+   "item": "OnionSkin",
+   "to": "cfa4-render"
+  },
+  {
+   "from": "cfa4-engine/lib.rs",
    "item": "RenderOptions",
    "to": "cfa4-render"
   },
@@ -14055,6 +14088,21 @@
   {
    "from": "cfa4-engine/media_browser.rs",
    "item": "format_time",
+   "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-engine/media_map.rs",
+   "item": "ItemId",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/media_map.rs",
+   "item": "TrackId",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/media_map.rs",
+   "item": "Tick",
    "to": "cfa4-time"
   },
   {
@@ -14539,6 +14587,31 @@
   },
   {
    "from": "cfa4-engine/paint.rs",
+   "item": "Tick",
+   "to": "cfa4-time"
+  },
+  {
+   "from": "cfa4-engine/paint_drawing.rs",
+   "item": "srgb_to_linear",
+   "to": "cfa4-color"
+  },
+  {
+   "from": "cfa4-engine/paint_drawing.rs",
+   "item": "ClipId",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/paint_drawing.rs",
+   "item": "paint",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-engine/paint_drawing.rs",
+   "item": "OnionSkin",
+   "to": "cfa4-render"
+  },
+  {
+   "from": "cfa4-engine/paint_drawing.rs",
    "item": "Tick",
    "to": "cfa4-time"
   },
@@ -19611,6 +19684,16 @@
    "from": "cfa4-render/paint.rs",
    "item": "paint",
    "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-render/paint/onion.rs",
+   "item": "paint",
+   "to": "cfa4-project"
+  },
+  {
+   "from": "cfa4-render/paint/onion.rs",
+   "item": "Tick",
+   "to": "cfa4-time"
   },
   {
    "from": "cfa4-render/plan.rs",

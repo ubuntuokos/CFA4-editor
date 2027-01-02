@@ -15,7 +15,7 @@
 //!   during Learn the caller opens the gate with [`CodeFilter::All`]. A release always passes for
 //!   a press that passed, so a gate change cannot leave a button stuck.
 //! - **Unplug or stop**: every held button that was passed on is released (AC-14).
-//! - [`global_access`] gives the global states of plan 9.1 (`FlatpakNoInput`, `NoSysfs`), and
+//! - [`global_access`] gives the global states of plan 9.1 (`NoSysfs`), and
 //!   [`watch_dev_input`] the inotify watch of `/dev/input` for hot-plug (plan 3.5); the
 //!   two-second rescan stays the safety net.
 
@@ -83,8 +83,6 @@ impl CodeFilter {
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum AccessState {
     Ok,
-    /// Running in Flatpak without `--device=input`: `/dev/input` is not there.
-    FlatpakNoInput,
     /// The node cannot be opened: the udev rule (uaccess) is missing for it.
     NoPermission,
     /// `/sys/class/input` cannot be read: no device list.
@@ -96,24 +94,16 @@ impl AccessState {
     pub fn as_str(self) -> &'static str {
         match self {
             AccessState::Ok => "ok",
-            AccessState::FlatpakNoInput => "flatpakNoInput",
             AccessState::NoPermission => "noPermission",
             AccessState::NoSysfs => "noSysfs",
         }
     }
 }
 
-/// The global state under `root` (`/` on a real system): `FlatpakNoInput` when `/.flatpak-info`
-/// exists and `/dev/input` is not a directory, `NoSysfs` when `/sys/class/input` cannot be read.
-/// The content of `/.flatpak-info` is not parsed (plan 9.1).
+/// The global state under `root` (`/` on a real system): `NoSysfs` when `/sys/class/input`
+/// cannot be read.
 pub fn global_access(root: &Path) -> AccessState {
-    if root.join(".flatpak-info").exists() && !root.join("dev/input").is_dir() {
-        AccessState::FlatpakNoInput
-    } else if std::fs::read_dir(root.join("sys/class/input")).is_err() {
-        AccessState::NoSysfs
-    } else {
-        AccessState::Ok
-    }
+    if std::fs::read_dir(root.join("sys/class/input")).is_err() { AccessState::NoSysfs } else { AccessState::Ok }
 }
 
 /// An inotify watch of `dev_input` (`/dev/input`) for nodes appearing and disappearing; an error
@@ -445,17 +435,8 @@ mod tests {
         assert!(std::fs::create_dir_all(&root).is_ok());
         assert_eq!(global_access(&root), AccessState::NoSysfs);
         assert!(std::fs::create_dir_all(root.join("sys/class/input")).is_ok());
-        assert_eq!(global_access(&root), AccessState::Ok, "outside Flatpak a missing /dev/input is not FlatpakNoInput");
-        assert!(std::fs::write(root.join(".flatpak-info"), "[Application]\n").is_ok());
-        assert_eq!(global_access(&root), AccessState::FlatpakNoInput);
-        assert!(std::fs::create_dir_all(root.join("dev/input")).is_ok());
-        assert_eq!(global_access(&root), AccessState::Ok, "--device=input given");
-        for (s, name) in [
-            (AccessState::Ok, "ok"),
-            (AccessState::FlatpakNoInput, "flatpakNoInput"),
-            (AccessState::NoPermission, "noPermission"),
-            (AccessState::NoSysfs, "noSysfs"),
-        ] {
+        assert_eq!(global_access(&root), AccessState::Ok, "a missing /dev/input is not an access error");
+        for (s, name) in [(AccessState::Ok, "ok"), (AccessState::NoPermission, "noPermission"), (AccessState::NoSysfs, "noSysfs")] {
             assert_eq!(s.as_str(), name);
         }
         let _ = std::fs::remove_dir_all(&root);

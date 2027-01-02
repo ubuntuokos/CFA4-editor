@@ -5910,7 +5910,6 @@ export.summary	Low	ниско
 	Calibration: press the left button, then the right button, on the selected mouse, then Stop.	Калибриране: натиснете левия, после десния бутон на избраната мишка, след това Стоп.
 	Evdev devices	Evdev устройства
 	Evdev reads only the devices switched on here, and only while a CFA4 window is active.	Evdev чете само включените тук устройства и само докато прозорец на CFA4 е активен.
-	Flatpak has no access to input devices: flatpak override --user --device=input io.github.ubuntuokos.cfa4 (Flatpak 1.15.6 or newer).	Flatpak няма достъп до входните устройства: flatpak override --user --device=input io.github.ubuntuokos.cfa4 (Flatpak 1.15.6 или по-нов).
 	Left/right swap	Размяна ляво/дясно
 	Middle-button emulation is on for this mouse.	Емулацията на средния бутон е включена за тази мишка.
 	No permission to read this device: install CFA4's udev rule (uaccess) and plug it in again.	Няма разрешение за четене на устройството: инсталирайте udev правилото на CFA4 (uaccess) и го включете отново.
@@ -7162,7 +7161,6 @@ export.summary	Low	ниско
 	These commands run as administrator, only after you approve this plan and enter your password:	Тези команди се изпълняват като администратор, едва след като одобрите този план и въведете паролата си:
 	PostgreSQL older than 18 is installed. CFA4 does not change or upgrade it, so the task queue and the AI features stay off. Editing is not affected.	Инсталиран е PostgreSQL, по-стар от версия 18. CFA4 не го променя и не го надгражда, затова опашката със задачи и функциите с ИИ остават изключени. Монтажът не е засегнат.
 	This caption track was changed by someone else after you loaded it. Your change was not applied.	Този трак със субтитри е променен от някой друг, след като сте го заредили. Вашата промяна не е приложена.
-	Camera control is not available in this package.	Управлението на камерата не е достъпно в този пакет.
 # CFA4-CREATIVE-AI-WORKFLOW-001: studios
 	The studio {name} could not be loaded: {error}	Студиото {name} не можа да бъде заредено: {error}
 	Audio Input	Аудиовход
@@ -7830,3 +7828,29 @@ skills.install	Removed the skill {name} from {target}.	Скилът {name} е п
 	Save 3D Prefab	Запазване на 3D шаблон
 	Place 3D Prefab	Поставяне на 3D шаблон
 	Remove 3D Prefab	Премахване на 3D шаблон
+	List Drawings	Списък с рисунките
+	Go to Next Drawing	Към следващата рисунка
+	Go to Previous Drawing	Към предишната рисунка
+	New Drawing	Нова рисунка
+	Hold Drawing	Задържане на рисунката
+	Duplicate Drawing	Дублиране на рисунката
+	Delete Drawing	Изтриване на рисунката
+	Onion Skin	Луковична кожа
+	Frame-by-frame drawing	Рисуване кадър по кадър
+	Keys while painting: , previous drawing, . next drawing, N new drawing, O onion skin.	Клавиши при рисуване: , предишна рисунка, . следваща рисунка, N нова рисунка, O луковична кожа.
+	Frames per drawing	Кадри на рисунка
+	Drawings before	Рисунки преди
+	Drawings after	Рисунки след
+	Onion skin opacity	Плътност на луковичната кожа
+	Fade per drawing	Избледняване на рисунка
+	Colour before	Цвят преди
+	Colour after	Цвят след
+	Under the current drawing	Под текущата рисунка
+	Onion skin colour	Цвят на луковичната кожа
+	Drawings	Рисунки
+	Ink Tool	Инструмент за мастило
+	Select a graphic clip to draw on.	Изберете графичен клип, върху който да рисувате.
+	DVD parental level	Родителски контрол на DVD
+	A player set to a lower level does not play the DVD titles	Плейър с по-ниско ниво не възпроизвежда заглавията на DVD
+	Parental country	Държава за родителския контрол
+	Two-letter country code of the parental table (for example US); empty: none	Двубуквен код на държавата за таблицата (например US); празно: няма

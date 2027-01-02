@@ -5912,7 +5912,6 @@
 	Calibration: press the left button, then the right button, on the selected mouse, then Stop.	Calibrage : appuyez sur le bouton gauche puis sur le bouton droit de la souris choisie, puis sur Arrêter.
 	Evdev devices	Périphériques evdev
 	Evdev reads only the devices switched on here, and only while a CFA4 window is active.	Evdev ne lit que les périphériques activés ici, et seulement quand une fenêtre CFA4 est active.
-	Flatpak has no access to input devices: flatpak override --user --device=input io.github.ubuntuokos.cfa4 (Flatpak 1.15.6 or newer).	Flatpak n'a pas accès aux périphériques d'entrée : flatpak override --user --device=input io.github.ubuntuokos.cfa4 (Flatpak 1.15.6 ou plus récent).
 	Left/right swap	Inversion gauche/droite
 	Middle-button emulation is on for this mouse.	L'émulation du bouton central est activée pour cette souris.
 	No permission to read this device: install CFA4's udev rule (uaccess) and plug it in again.	Pas d'autorisation de lire ce périphérique : installez la règle udev de CFA4 (uaccess) et rebranchez-le.
@@ -7164,7 +7163,6 @@
 	These commands run as administrator, only after you approve this plan and enter your password:	Ces commandes s'exécutent en tant qu'administrateur, uniquement après que vous avez approuvé ce plan et saisi votre mot de passe :
 	PostgreSQL older than 18 is installed. CFA4 does not change or upgrade it, so the task queue and the AI features stay off. Editing is not affected.	Une version de PostgreSQL antérieure à 18 est installée. CFA4 ne la modifie pas et ne la met pas à jour ; la file de tâches et les fonctions d'IA restent donc désactivées. Le montage n'est pas affecté.
 	This caption track was changed by someone else after you loaded it. Your change was not applied.	Cette piste de sous-titres a été modifiée par quelqu'un d'autre après son chargement. Votre modification n'a pas été appliquée.
-	Camera control is not available in this package.	Le contrôle de la caméra n’est pas disponible dans ce paquet.
 # CFA4-CREATIVE-AI-WORKFLOW-001: studios
 	The studio {name} could not be loaded: {error}	Impossible de charger le studio {name} : {error}
 	Audio Input	Entrée audio
@@ -7832,3 +7830,29 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} supprimé de
 	Save 3D Prefab	Enregistrer le préfab 3D
 	Place 3D Prefab	Placer le préfab 3D
 	Remove 3D Prefab	Retirer le préfab 3D
+	List Drawings	Lister les dessins
+	Go to Next Drawing	Aller au dessin suivant
+	Go to Previous Drawing	Aller au dessin précédent
+	New Drawing	Nouveau dessin
+	Hold Drawing	Maintenir le dessin
+	Duplicate Drawing	Dupliquer le dessin
+	Delete Drawing	Supprimer le dessin
+	Onion Skin	Pelure d’oignon
+	Frame-by-frame drawing	Dessin image par image
+	Keys while painting: , previous drawing, . next drawing, N new drawing, O onion skin.	Touches pendant la peinture : , dessin précédent, . dessin suivant, N nouveau dessin, O pelure d’oignon.
+	Frames per drawing	Images par dessin
+	Drawings before	Dessins avant
+	Drawings after	Dessins après
+	Onion skin opacity	Opacité de la pelure d’oignon
+	Fade per drawing	Atténuation par dessin
+	Colour before	Couleur avant
+	Colour after	Couleur après
+	Under the current drawing	Sous le dessin actuel
+	Onion skin colour	Couleur de la pelure d’oignon
+	Drawings	Dessins
+	Ink Tool	Outil d'encre
+	Select a graphic clip to draw on.	Sélectionnez un clip graphique sur lequel dessiner.
+	DVD parental level	Niveau parental du DVD
+	A player set to a lower level does not play the DVD titles	Un lecteur réglé sur un niveau inférieur ne lit pas les titres du DVD
+	Parental country	Pays du contrôle parental
+	Two-letter country code of the parental table (for example US); empty: none	Code pays à deux lettres de la table (par exemple US) ; vide : aucun

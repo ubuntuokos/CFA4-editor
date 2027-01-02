@@ -5908,7 +5908,6 @@ export.summary	Low	düşük
 	Calibration: press the left button, then the right button, on the selected mouse, then Stop.	Kalibrasyon: seçili farede önce sol, sonra sağ düğmeye basın, ardından Durdur.
 	Evdev devices	Evdev aygıtları
 	Evdev reads only the devices switched on here, and only while a CFA4 window is active.	Evdev yalnızca burada açılan aygıtları ve yalnızca bir CFA4 penceresi etkinken okur.
-	Flatpak has no access to input devices: flatpak override --user --device=input io.github.ubuntuokos.cfa4 (Flatpak 1.15.6 or newer).	Flatpak'in giriş aygıtlarına erişimi yok: flatpak override --user --device=input io.github.ubuntuokos.cfa4 (Flatpak 1.15.6 veya daha yenisi).
 	Left/right swap	Sol/sağ değişimi
 	Middle-button emulation is on for this mouse.	Bu farede orta düğme öykünmesi açık.
 	No permission to read this device: install CFA4's udev rule (uaccess) and plug it in again.	Bu aygıtı okuma izni yok: CFA4'ün udev kuralını (uaccess) kurun ve aygıtı yeniden takın.
@@ -7160,7 +7159,6 @@ export.summary	Low	düşük
 	These commands run as administrator, only after you approve this plan and enter your password:	Bu komutlar yönetici olarak çalışır; yalnızca bu planı onaylayıp parolanızı girdikten sonra:
 	PostgreSQL older than 18 is installed. CFA4 does not change or upgrade it, so the task queue and the AI features stay off. Editing is not affected.	18'den eski bir PostgreSQL kurulu. CFA4 onu değiştirmez veya yükseltmez; bu yüzden görev kuyruğu ve yapay zekâ özellikleri kapalı kalır. Düzenleme etkilenmez.
 	This caption track was changed by someone else after you loaded it. Your change was not applied.	Bu altyazı izi, siz yükledikten sonra başka biri tarafından değiştirildi. Değişikliğiniz uygulanmadı.
-	Camera control is not available in this package.	Kamera denetimi bu pakette kullanılamıyor.
 # CFA4-CREATIVE-AI-WORKFLOW-001: studios
 	The studio {name} could not be loaded: {error}	{name} stüdyosu yüklenemedi: {error}
 	Audio Input	Ses girişi
@@ -7828,3 +7826,29 @@ skills.install	Removed the skill {name} from {target}.	{name} skill {target} kon
 	Save 3D Prefab	3B prefab kaydet
 	Place 3D Prefab	3B prefab yerleştir
 	Remove 3D Prefab	3B prefab kaldır
+	List Drawings	Çizimleri listele
+	Go to Next Drawing	Sonraki çizime git
+	Go to Previous Drawing	Önceki çizime git
+	New Drawing	Yeni çizim
+	Hold Drawing	Çizimi tut
+	Duplicate Drawing	Çizimi çoğalt
+	Delete Drawing	Çizimi sil
+	Onion Skin	Soğan zarı
+	Frame-by-frame drawing	Kare kare çizim
+	Keys while painting: , previous drawing, . next drawing, N new drawing, O onion skin.	Boyarken tuşlar: , önceki çizim, . sonraki çizim, N yeni çizim, O soğan zarı.
+	Frames per drawing	Çizim başına kare
+	Drawings before	Önceki çizimler
+	Drawings after	Sonraki çizimler
+	Onion skin opacity	Soğan zarı opaklığı
+	Fade per drawing	Çizim başına solma
+	Colour before	Önceki renk
+	Colour after	Sonraki renk
+	Under the current drawing	Geçerli çizimin altında
+	Onion skin colour	Soğan zarı rengi
+	Drawings	Çizimler
+	Ink Tool	Mürekkep Aracı
+	Select a graphic clip to draw on.	Üzerine çizim yapılacak bir grafik klip seçin.
+	DVD parental level	DVD ebeveyn düzeyi
+	A player set to a lower level does not play the DVD titles	Daha düşük düzeye ayarlı bir oynatıcı DVD başlıklarını oynatmaz
+	Parental country	Ebeveyn denetimi ülkesi
+	Two-letter country code of the parental table (for example US); empty: none	Tablonun iki harfli ülke kodu (örneğin US); boş: yok

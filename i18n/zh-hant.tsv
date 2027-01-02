@@ -5931,7 +5931,6 @@ export.summary	Low	低
 	Calibration: press the left button, then the right button, on the selected mouse, then Stop.	校正：在所選滑鼠上先按左鍵，再按右鍵，然後按停止。
 	Evdev devices	evdev 裝置
 	Evdev reads only the devices switched on here, and only while a CFA4 window is active.	evdev 只讀取在此開啟的裝置，而且只在 CFA4 視窗為使用中時讀取。
-	Flatpak has no access to input devices: flatpak override --user --device=input io.github.ubuntuokos.cfa4 (Flatpak 1.15.6 or newer).	Flatpak 無權存取輸入裝置：flatpak override --user --device=input io.github.ubuntuokos.cfa4（需要 Flatpak 1.15.6 或更新版本）。
 	Left/right swap	左右互換
 	Middle-button emulation is on for this mouse.	此滑鼠已開啟中鍵模擬。
 	No permission to read this device: install CFA4's udev rule (uaccess) and plug it in again.	無權讀取此裝置：請安裝 CFA4 的 udev 規則（uaccess）並重新插入裝置。
@@ -7158,7 +7157,6 @@ export.summary	Low	低
 	These commands run as administrator, only after you approve this plan and enter your password:	這些指令以管理員身分執行，只有在您核准此計畫並輸入密碼之後才會執行：
 	PostgreSQL older than 18 is installed. CFA4 does not change or upgrade it, so the task queue and the AI features stay off. Editing is not affected.	已安裝低於 18 版的 PostgreSQL。CFA4 不會變更或升級它，因此工作佇列和 AI 功能維持關閉。剪輯不受影響。
 	This caption track was changed by someone else after you loaded it. Your change was not applied.	載入後，此字幕軌已被其他人變更。您的變更未被套用。
-	Camera control is not available in this package.	此套件無法使用攝影機控制。
 # CFA4-CREATIVE-AI-WORKFLOW-001: studios
 	The studio {name} could not be loaded: {error}	無法載入工作室 {name}：{error}
 	Audio Input	音訊輸入
@@ -7826,3 +7824,29 @@ skills.install	Removed the skill {name} from {target}.	已從 {target} 移除技
 	Save 3D Prefab	儲存 3D 預製件
 	Place 3D Prefab	放置 3D 預製件
 	Remove 3D Prefab	移除 3D 預製件
+	List Drawings	列出畫稿
+	Go to Next Drawing	移至下一張畫稿
+	Go to Previous Drawing	移至上一張畫稿
+	New Drawing	新增畫稿
+	Hold Drawing	保持畫稿
+	Duplicate Drawing	複製畫稿
+	Delete Drawing	刪除畫稿
+	Onion Skin	洋蔥皮
+	Frame-by-frame drawing	逐格繪圖
+	Keys while painting: , previous drawing, . next drawing, N new drawing, O onion skin.	繪圖時的按鍵：, 上一張畫稿，. 下一張畫稿，N 新增畫稿，O 洋蔥皮。
+	Frames per drawing	每張畫稿的影格數
+	Drawings before	之前的畫稿數
+	Drawings after	之後的畫稿數
+	Onion skin opacity	洋蔥皮不透明度
+	Fade per drawing	每張畫稿的淡化
+	Colour before	之前的顏色
+	Colour after	之後的顏色
+	Under the current drawing	在目前畫稿下方
+	Onion skin colour	洋蔥皮顏色
+	Drawings	畫稿
+	Ink Tool	墨跡工具
+	Select a graphic clip to draw on.	請選擇要繪製的圖形剪輯。
+	DVD parental level	DVD家長控制級別
+	A player set to a lower level does not play the DVD titles	設定為較低級別的播放器不會播放DVD標題
+	Parental country	家長控制國家
+	Two-letter country code of the parental table (for example US); empty: none	表的兩位國家代碼（例如 US）；留空：無

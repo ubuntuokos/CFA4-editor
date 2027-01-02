@@ -40,6 +40,9 @@ MAX_POINTS = 20_000
 MAX_TAPER = 100_000.0
 MAX_COPIES = 32
 SYMMETRIES = ("none", "horizontal", "vertical", "radial")
+# keys while painting in drawing mode
+DRAWING_KEYS = {Qt.Key.Key_Comma: "paint.previousDrawing", Qt.Key.Key_Period: "paint.nextDrawing",
+                Qt.Key.Key_N: "paint.newDrawing", Qt.Key.Key_O: "paint.onionSkin"}
 
 
 @dataclass
@@ -59,6 +62,8 @@ class BrushSettings:
     mirror: bool = False
     frame_offset: int = 0
     this_frame: bool = False  # the stroke shows on the current frame only
+    drawing: bool = False  # frame-by-frame drawing: strokes join the drawing on screen (K4)
+    hold: int = 1  # frames a new drawing is held
     preview: bool = True  # the source under the pointer
     pressure_curve: float = 1.0
     smoothing: float = 0.0
@@ -113,6 +118,8 @@ def stroke_params(brush: BrushSettings, clip: int, effect: int, points: list[lis
         "pressureCurve": brush.pressure_curve, "smoothing": brush.smoothing,
         "taperIn": brush.taper_in, "taperOut": brush.taper_out,
     }
+    if brush.drawing:
+        out.update(range="drawing", hold=brush.hold)
     if brush.symmetry != "none" and center is not None:
         out.update(symmetry=brush.symmetry, center=[center.x(), center.y()])
         if brush.symmetry == "radial":
@@ -342,10 +349,22 @@ class PaintTool:
             self.hover = None
             self.overlay.view.update()
 
+    def _drawing_command(self, e: QKeyEvent) -> str | None:
+        """The drawing-mode key pressed, as its command (only while painting in drawing mode)."""
+        if not self.active or not self.settings.drawing or e.modifiers() != Qt.KeyboardModifier.NoModifier:
+            return None
+        return DRAWING_KEYS.get(Qt.Key(e.key()))
+
     def claims_key(self, e: QKeyEvent) -> bool:
-        return self.active and e.key() == Qt.Key.Key_Escape
+        return self.active and (e.key() == Qt.Key.Key_Escape or self._drawing_command(e) is not None)
 
     def key(self, e: QKeyEvent) -> bool:
+        command = self._drawing_command(e)
+        if command is not None and self.target is not None:
+            if not self.tracker.active:
+                clip, effect = self.target
+                self.overlay.send(command, {} if command == "paint.onionSkin" else {"clip": clip, "effect": effect})
+            return True
         if not self.active or e.key() != Qt.Key.Key_Escape:
             return False
         if self.tracker.active:

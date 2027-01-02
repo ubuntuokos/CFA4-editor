@@ -5907,7 +5907,6 @@ export.summary	Low	низак
 	Calibration: press the left button, then the right button, on the selected mouse, then Stop.	Калибрација: на изабраном мишу притисните леви, па десни тастер, а затим Заустави.
 	Evdev devices	Evdev уређаји
 	Evdev reads only the devices switched on here, and only while a CFA4 window is active.	Evdev чита само овде укључене уређаје и само док је прозор CFA4 активан.
-	Flatpak has no access to input devices: flatpak override --user --device=input io.github.ubuntuokos.cfa4 (Flatpak 1.15.6 or newer).	Flatpak нема приступ улазним уређајима: flatpak override --user --device=input io.github.ubuntuokos.cfa4 (Flatpak 1.15.6 или новији).
 	Left/right swap	Замена лево/десно
 	Middle-button emulation is on for this mouse.	Емулација средњег тастера је укључена за овај миш.
 	No permission to read this device: install CFA4's udev rule (uaccess) and plug it in again.	Нема дозволе за читање уређаја: инсталирајте udev правило за CFA4 (uaccess) и поново прикључите уређај.
@@ -7159,7 +7158,6 @@ export.summary	Low	низак
 	These commands run as administrator, only after you approve this plan and enter your password:	Ове команде се извршавају као администратор, тек пошто одобрите овај план и унесете лозинку:
 	PostgreSQL older than 18 is installed. CFA4 does not change or upgrade it, so the task queue and the AI features stay off. Editing is not affected.	Инсталиран је PostgreSQL старији од верзије 18. CFA4 га не мења нити надограђује, па ред задатака и АИ функције остају искључени. Монтажа није погођена.
 	This caption track was changed by someone else after you loaded it. Your change was not applied.	Ову стазу титлова је променио неко други након што сте је учитали. Ваша промена није примењена.
-	Camera control is not available in this package.	Управљање камером није доступно у овом пакету.
 # CFA4-CREATIVE-AI-WORKFLOW-001: studios
 	The studio {name} could not be loaded: {error}	Студио {name} није могуће учитати: {error}
 	Audio Input	Аудио улаз
@@ -7827,3 +7825,29 @@ skills.install	Removed the skill {name} from {target}.	Скилл {name} укл�
 	Save 3D Prefab	Сачувај 3D префаб
 	Place 3D Prefab	Постави 3D префаб
 	Remove 3D Prefab	Уклони 3D префаб
+	List Drawings	Списак цртежа
+	Go to Next Drawing	Иди на следећи цртеж
+	Go to Previous Drawing	Иди на претходни цртеж
+	New Drawing	Нови цртеж
+	Hold Drawing	Задржи цртеж
+	Duplicate Drawing	Дуплирај цртеж
+	Delete Drawing	Обриши цртеж
+	Onion Skin	Лукова љуска
+	Frame-by-frame drawing	Цртање кадар по кадар
+	Keys while painting: , previous drawing, . next drawing, N new drawing, O onion skin.	Тастери током сликања: , претходни цртеж, . следећи цртеж, N нови цртеж, O лукова љуска.
+	Frames per drawing	Кадрова по цртежу
+	Drawings before	Цртежа пре
+	Drawings after	Цртежа после
+	Onion skin opacity	Непрозирност лукове љуске
+	Fade per drawing	Бледење по цртежу
+	Colour before	Боја пре
+	Colour after	Боја после
+	Under the current drawing	Испод тренутног цртежа
+	Onion skin colour	Боја лукове љуске
+	Drawings	Цртежи
+	Ink Tool	Алат за мастило
+	Select a graphic clip to draw on.	Изаберите графички клип на којем ћете цртати.
+	DVD parental level	Родитељски ниво DVD-а
+	A player set to a lower level does not play the DVD titles	Плејер подешен на нижи ниво не репродукује наслове DVD-а
+	Parental country	Земља родитељске контроле
+	Two-letter country code of the parental table (for example US); empty: none	Двословни код земље за табелу (нпр. US); празно: нема

@@ -63,6 +63,11 @@ pub trait FxEnv: Sync {
     fn frame_at_source(&self, _source: Tick, _upto: &EffectInstance) -> Option<Image> {
         None
     }
+    /// The onion skin the monitor asked for, oriented for this clip (a reversed clip plays its
+    /// later drawings first).
+    fn onion_skin(&self) -> Option<crate::OnionSkin> {
+        None
+    }
     /// The clip's raw picture `dt` seconds from now at `scale` × its source size (analysis).
     fn source_frame(&self, dt: f64, scale: f32) -> Option<Image>;
     /// Video track `index` (0 = V1) rendered alone at this time, output-sized.
@@ -184,6 +189,9 @@ impl FxEnv for ItemEnv<'_> {
     }
     fn layer_to_output(&self) -> Affine {
         self.layer_to_output
+    }
+    fn onion_skin(&self) -> Option<crate::OnionSkin> {
+        self.opts.onion.map(|o| if self.item.reverse { o.reversed() } else { o })
     }
     fn clip_seconds(&self) -> f64 {
         self.item.duration.seconds()

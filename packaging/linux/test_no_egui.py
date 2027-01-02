@@ -3,7 +3,7 @@
 docs/plans/CFA4-QT6-FINISH-001.md Q4.3).
 
 Static checks of the packaging sources; the installer and the package audits exercise the
-same rule at run time (test_install.py, scripts/release/test_four_formats.py).
+same rule at run time (test_install.py, scripts/release/test_packages.py).
 """
 
 import re

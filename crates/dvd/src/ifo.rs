@@ -241,6 +241,9 @@ pub(crate) fn build_vts(spec: &TitleSetSpec, vobus: &[Vobu], cells: &[Range<usiz
     let mut pgci = vec![0u8; 16];
     put16(&mut pgci, 0, 1);
     pgci[8] = 0x81;
+    if spec.parental_level > 0 {
+        put16(&mut pgci, 10, PTL_ID); // the entry PGC belongs to the parental ID the PTL_MAIT levels gate
+    }
     put32(&mut pgci, 12, 16);
     pgci.extend_from_slice(&pgc);
     let end = (pgci.len() - 1) as u32;
@@ -404,6 +407,35 @@ fn menu_pgci_ut(spec: &TitleSetSpec, m: &MenuIfo<'_>, entry_id: u8) -> Vec<u8> {
     ut
 }
 
+/// The parental ID (bit 0 of the 16-bit mask) of the titles' entry program chain and of the
+/// `PTL_MAIT` level masks that allow it.
+const PTL_ID: u16 = 0x0001;
+
+/// `PTL_MAIT`: one country; for each of the parental levels 8, 7, …, 1 (file order) one 16-bit mask
+/// per row, the `VIDEO_TS` row first and then one per title set. A title set's mask has
+/// [`PTL_ID`] set when the level is at least the title's level, so a player at a lower level
+/// finds no program chain it may play. Layout after the published `ptl_mait_t` structures.
+fn ptl_mait(spec: &TitleSetSpec, title_sets: usize) -> Vec<u8> {
+    let rows = title_sets + 1;
+    let start = 16u16; // 8 bytes header + one 8-byte country entry
+    let mut t = vec![0u8; usize::from(start) + 16 * rows];
+    put16(&mut t, 0, 1);
+    put16(&mut t, 2, title_sets as u16);
+    let last = (t.len() - 1) as u32;
+    put32(&mut t, 4, last);
+    t[8..10].copy_from_slice(&spec.parental_country);
+    put16(&mut t, 12, start);
+    for (r, level) in (1..=8u8).rev().enumerate() {
+        for v in 0..rows {
+            let mask = if v == 0 || level >= spec.parental_level { PTL_ID } else { 0 };
+            let at = usize::from(start) + 2 * (r * rows + v);
+            put16(&mut t, at, mask);
+        }
+    }
+    pad_to_sector(&mut t);
+    t
+}
+
 /// VIDEO_TS.IFO of a one-title disc whose title set starts after the menu (if any). Without a
 /// menu the first-play command is `JumpTT 1` and the file is what it always was.
 pub(crate) fn build_vmg(spec: &TitleSetSpec, chapters: usize, vts_ifo: &[u8], menu: Option<&MenuIfo<'_>>) -> Vec<u8> {
@@ -420,6 +452,10 @@ pub(crate) fn build_vmg_titles(spec: &TitleSetSpec, titles: &[(usize, &[u8])], m
     let c_adt_t = menu.map(|m| c_adt(m.vobus, m.cells, 1));
     let admap_t = menu.map(|m| vobu_admap(m.vobus));
     tail.extend(pgci_ut.iter().chain(c_adt_t.iter()).chain(admap_t.iter()).cloned());
+    // PTL_MAIT last, so the menu tables keep their sectors; it is there only with a parental level
+    let ptl_at = 3 + tail.iter().map(|t| sectors(t)).sum::<u32>();
+    let ptl = (spec.parental_level > 0).then(|| ptl_mait(spec, titles.len().clamp(1, 99)));
+    tail.extend(ptl.iter().cloned());
     let n = 3 + tail.iter().map(|t| sectors(t)).sum::<u32>();
     let menu_sectors = menu.map_or(0, |m| m.vob_sectors);
     let vts_sector = 2 * n + menu_sectors;
@@ -448,6 +484,9 @@ pub(crate) fn build_vmg_titles(spec: &TitleSetSpec, titles: &[(usize, &[u8])], m
     put32(&mut mat, 0x80, n * SECTOR as u32 - 1);
     put32(&mut mat, 0x84, 0x400);
     put32(&mut mat, 0xC4, 1);
+    if ptl.is_some() {
+        put32(&mut mat, 0xCC, ptl_at);
+    }
     put32(&mut mat, 0xD0, 2);
     if menu.is_some() {
         let mut at = 3;
@@ -510,6 +549,10 @@ mod tests {
     use super::*;
     use crate::{Timing, nav::Vobu};
 
+    fn be32(b: &[u8], at: usize) -> u32 {
+        u32::from_be_bytes([b[at], b[at + 1], b[at + 2], b[at + 3]])
+    }
+
     fn audio(kind: AudioKind) -> Audio {
         Audio { kind, channels: 6, language: None, lpcm_bits: 0, lpcm_rate: 0 }
     }
@@ -534,8 +577,17 @@ mod tests {
         };
         // three cells; the second one continues the clock, the third one jumps
         let vobus = [vobu(0, 100, 90_000, 135_000), vobu(100, 200, 135_000, 180_000), vobu(200, 300, 900_000, 945_000)];
-        let spec =
-            TitleSetSpec { timing: Timing::Ntsc, widescreen: false, width: 720, audio: Vec::new(), subtitles: Vec::new(), chapters: vec![0], region_mask: 0 };
+        let spec = TitleSetSpec {
+            timing: Timing::Ntsc,
+            widescreen: false,
+            width: 720,
+            audio: Vec::new(),
+            subtitles: Vec::new(),
+            chapters: vec![0],
+            region_mask: 0,
+            parental_level: 0,
+            parental_country: *b"XX",
+        };
         let p = pgc(&spec, &vobus, &[0..1, 1..2, 2..3], 1, None);
         let cp = usize::from(u16::from_be_bytes([p[0xE8], p[0xE9]]));
         let category: Vec<u8> = (0..3).map(|c| p[cp + 24 * c]).collect();
@@ -543,8 +595,17 @@ mod tests {
     }
     #[test]
     fn the_region_mask_is_the_second_byte_of_the_vmg_category() {
-        let mut spec =
-            TitleSetSpec { timing: Timing::Ntsc, widescreen: false, width: 720, audio: Vec::new(), subtitles: Vec::new(), chapters: vec![0], region_mask: 0 };
+        let mut spec = TitleSetSpec {
+            timing: Timing::Ntsc,
+            widescreen: false,
+            width: 720,
+            audio: Vec::new(),
+            subtitles: Vec::new(),
+            chapters: vec![0],
+            region_mask: 0,
+            parental_level: 0,
+            parental_country: *b"XX",
+        };
         let plain = build_vmg(&spec, 1, &[0u8; 2048], None);
         assert_eq!(&plain[0x22..0x26], &[0, 0, 0, 0], "no region prohibited: the bytes stay what they were");
         // regions 1 and 3 prohibited: bits 0 and 2
@@ -555,5 +616,44 @@ mod tests {
         let mut same = masked.clone();
         same[0x23] = 0;
         assert_eq!(same, plain);
+    }
+    #[test]
+    fn a_parental_level_adds_a_ptl_mait_and_marks_the_entry_program_chain() {
+        let mut spec = TitleSetSpec {
+            timing: Timing::Ntsc,
+            widescreen: false,
+            width: 720,
+            audio: Vec::new(),
+            subtitles: Vec::new(),
+            chapters: vec![0],
+            region_mask: 0,
+            parental_level: 0,
+            parental_country: *b"XX",
+        };
+        let vts_plain = vec![0u8; 2048];
+        let plain = build_vmg(&spec, 1, &vts_plain, None);
+        assert_eq!(be32(&plain, 0xCC), 0, "no parental level: no PTL_MAIT pointer");
+        spec.parental_level = 6;
+        spec.parental_country = *b"US";
+        let vmg = build_vmg(&spec, 1, &vts_plain, None);
+        let at = be32(&vmg, 0xCC) as usize * 2048;
+        assert_eq!(at, plain.len(), "PTL_MAIT is the last table");
+        let t = &vmg[at..];
+        assert_eq!(&t[0..4], &[0, 1, 0, 1], "one country, one title set");
+        assert_eq!(be32(t, 4), 16 + 16 * 2 - 1, "last byte");
+        assert_eq!(&t[8..10], b"US");
+        assert_eq!(&t[12..14], &[0, 16], "the table starts after the header and the country entry");
+        // file order: level 8 first, level 1 last; row 0 is VIDEO_TS, row 1 the title set
+        let mask = |level: usize, row: usize| u16::from_be_bytes([t[16 + 2 * ((8 - level) * 2 + row)], t[17 + 2 * ((8 - level) * 2 + row)]]);
+        for level in 1..=8 {
+            assert_eq!(mask(level, 0), PTL_ID, "the menus play at every level");
+            assert_eq!(mask(level, 1), if level >= 6 { PTL_ID } else { 0 }, "level {level}");
+        }
+        // the entry program chain of the title set carries the parental ID
+        let cells = std::slice::from_ref(&(0..1));
+        let vobus = [Vobu::default()];
+        let vts = build_vts(&spec, &vobus, cells, 10, 1, None);
+        let pgci_at = be32(&vts, 0xCC) as usize * 2048;
+        assert_eq!(&vts[pgci_at + 10..pgci_at + 12], &PTL_ID.to_be_bytes());
     }
 }
