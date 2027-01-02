@@ -1,7 +1,7 @@
 //! Checks of a local clone, read from the commit `HEAD` through `git` object commands only: no
 //! file of the clone is run, and uncommitted changes are not examined.
 
-use std::collections::BTreeSet;
+use std::collections::BTreeMap;
 use std::path::{Component, Path, PathBuf};
 use std::process::Command;
 
@@ -16,7 +16,8 @@ const MAX_FILE_BYTES: u64 = 2 * 1024 * 1024;
 pub struct Clone {
     dir: PathBuf,
     pub head: String,
-    files: BTreeSet<String>,
+    /// Path to the object of `HEAD` that holds it.
+    files: BTreeMap<String, String>,
 }
 
 fn git(dir: &Path, args: &[&str]) -> Option<Vec<u8>> {
@@ -31,8 +32,16 @@ fn line(dir: &Path, args: &[&str]) -> Option<String> {
 impl Clone {
     pub fn open(dir: &Path) -> Option<Clone> {
         let head = line(dir, &["rev-parse", "--verify", "HEAD^{commit}"])?;
-        let list = git(dir, &["ls-tree", "-r", "-z", "--name-only", "--full-tree", &head])?;
-        let files = list.split(|b| *b == 0).filter(|p| !p.is_empty()).map(|p| String::from_utf8_lossy(p).into_owned()).collect();
+        let list = git(dir, &["ls-tree", "-r", "-z", "--full-tree", &head])?;
+        // `<mode> <type> <object>\t<path>`
+        let files = list
+            .split(|b| *b == 0)
+            .filter_map(|row| {
+                let row = String::from_utf8_lossy(row);
+                let (entry, path) = row.split_once('\t')?;
+                Some((path.to_owned(), entry.split(' ').nth(2)?.to_owned()))
+            })
+            .collect();
         Some(Clone { dir: dir.to_path_buf(), head, files })
     }
 
@@ -45,11 +54,16 @@ impl Clone {
     }
 
     pub fn has(&self, path: &str) -> bool {
-        self.files.contains(path)
+        self.files.contains_key(path)
     }
 
     pub fn files(&self) -> impl Iterator<Item = &str> {
-        self.files.iter().map(String::as_str)
+        self.files.keys().map(String::as_str)
+    }
+
+    /// Every committed path with the id of its content.
+    pub fn objects(&self) -> impl Iterator<Item = (&str, &str)> {
+        self.files.iter().map(|(path, id)| (path.as_str(), id.as_str()))
     }
 
     /// The text of a committed file; `None` when it is missing, too large or not UTF-8.

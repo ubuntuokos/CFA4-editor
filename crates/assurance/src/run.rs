@@ -58,6 +58,9 @@ pub struct ResultRecord {
     pub finding_id: Option<String>,
     /// What the result was computed from (plan 4.3); `None` means it cannot be reused.
     pub fingerprint: Option<String>,
+    /// The run that computed this result, when it was taken over unchanged.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub reused_from: Option<String>,
     #[serde(flatten)]
     pub outcome: Outcome,
 }
@@ -147,8 +150,18 @@ impl<'a> RunBuilder<'a> {
             scope: scope.to_owned(),
             finding_id: finding,
             fingerprint,
+            reused_from: None,
             outcome,
         });
+        Ok(())
+    }
+
+    /// Take over a result of an earlier run; `origin` is that run.
+    pub fn reuse(&mut self, earlier: &ResultRecord, origin: &str) -> Result<(), AssuranceError> {
+        self.add(&earlier.rule_id, &earlier.scope, earlier.outcome.clone(), earlier.fingerprint.clone())?;
+        if let Some(added) = self.results.last_mut() {
+            added.reused_from = Some(earlier.reused_from.clone().unwrap_or_else(|| origin.to_owned()));
+        }
         Ok(())
     }
 
@@ -164,6 +177,7 @@ impl<'a> RunBuilder<'a> {
                     scope: "*".into(),
                     finding_id: None,
                     fingerprint: None,
+                    reused_from: None,
                     outcome: Outcome::NotTested { reason: Reason::NotRun, detail: "no collector produced a result".into() },
                 });
             }
