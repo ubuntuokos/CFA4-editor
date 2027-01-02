@@ -7754,3 +7754,11 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} supprimé de
 	Read only: running workflows cannot be changed from here yet.	Lecture seule : les flux de travail en cours ne peuvent pas encore être modifiés ici.
 	Blur Background…	Flouter l'arrière-plan…
 	Replace Background…	Remplacer l'arrière-plan…
+	Audio Analyzer	Analyseur audio
+	Correlation	Corrélation
+	Spectrum	Spectre
+	Sidechain Ducking	Atténuation par chaîne latérale
+	Ducked track	Piste atténuée
+	Key track	Piste de commande
+	Reduction	Réduction
+	Sidechain Ducking…	Atténuation par chaîne latérale…

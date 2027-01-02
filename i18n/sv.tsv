@@ -7751,3 +7751,11 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} borttagen fr
 	Read only: running workflows cannot be changed from here yet.	Skrivskyddat: pågående arbetsflöden kan ännu inte ändras härifrån.
 	Blur Background…	Gör bakgrunden oskarp…
 	Replace Background…	Byt bakgrund…
+	Audio Analyzer	Ljudanalysator
+	Correlation	Korrelation
+	Spectrum	Spektrum
+	Sidechain Ducking	Sidechain-duckning
+	Ducked track	Dämpat spår
+	Key track	Styrande spår
+	Reduction	Dämpning
+	Sidechain Ducking…	Sidechain-duckning…

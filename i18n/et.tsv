@@ -7751,3 +7751,11 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} eemaldati as
 	Read only: running workflows cannot be changed from here yet.	Ainult lugemiseks: käimasolevaid töövooge ei saa siit veel muuta.
 	Blur Background…	Hägusta taust…
 	Replace Background…	Asenda taust…
+	Audio Analyzer	Helianalüsaator
+	Correlation	Korrelatsioon
+	Spectrum	Spekter
+	Sidechain Ducking	Sidechain-summutus
+	Ducked track	Summutatav rada
+	Key track	Juhtrada
+	Reduction	Vähendus
+	Sidechain Ducking…	Sidechain-summutus…

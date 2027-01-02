@@ -143,7 +143,7 @@ graph LR
 | `cfa4-cli/probe.rs` | `cfa4-media` | `MediaInfo`, `MediaSource`, `encrypted`, `open_with_fallback`, `reader`, `sequence`, `wav` |
 | `cfa4-cli/probe.rs` | `cfa4-time` | `FrameRate` |
 | `cfa4-cli/qc.rs` | `cfa4-qc` | `Checkpoint`, `Expectation`, `check_file_resumable`, `profile`, `report`, `userdir` |
-| `cfa4-cli/serve.rs` | `cfa4-audio-dsp` | `LoudnessMeter`, `channels` |
+| `cfa4-cli/serve.rs` | `cfa4-audio-dsp` | `LoudnessMeter`, `analyzer`, `channels` |
 | `cfa4-cli/serve.rs` | `cfa4-engine` | `DisplayRenderer`, `Event`, `Lut`, `clip_ops`, `hardware_prefs`, `mixer`, `voiceover` |
 | `cfa4-cli/serve.rs` | `cfa4-frame` | `AudioBuffer` |
 | `cfa4-cli/serve.rs` | `cfa4-gpu` | `ExportRenderer` |
@@ -964,7 +964,7 @@ graph LR
 | `cfa4-render/mask.rs` | `cfa4-geom` | `Rect`, `Vec2` |
 | `cfa4-render/mask.rs` | `cfa4-project` | `EffectInstance`, `MaskPath`, `ParamValue`, `TrackItem`, `find_effect`, `object` |
 | `cfa4-render/mask.rs` | `cfa4-time` | `Tick` |
-| `cfa4-render/mixer.rs` | `cfa4-audio-dsp` | `AudioEffect`, `channels`, `create_effect` |
+| `cfa4-render/mixer.rs` | `cfa4-audio-dsp` | `AudioEffect`, `channels`, `create_effect`, `ducking` |
 | `cfa4-render/mixer.rs` | `cfa4-frame` | `AudioBuffer` |
 | `cfa4-render/mixer.rs` | `cfa4-project` | `AudioChannels`, `mixer` |
 | `cfa4-render/mixer.rs` | `cfa4-time` | `Tick`, `TimeRange` |
@@ -1181,7 +1181,7 @@ graph LR
 
 ## 4. Nyilvános típusok osztályonként
 
-A többi 1017 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
+A többi 1021 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
 
 ### Képkocka, kép, pixel (44)
 

@@ -170,6 +170,26 @@ impl TrackSend {
     }
 }
 
+/// Sidechain ducking of a strip: its level falls while the source track's signal is above the
+/// threshold.
+#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
+pub struct Sidechain {
+    /// The audio track that keys the ducking. It must not have a sidechain of its own.
+    pub source: TrackId,
+    /// Key level (dBFS peak) above which the strip is ducked.
+    pub threshold_db: f64,
+    /// How far the strip is turned down (dB, positive).
+    pub depth_db: f64,
+    pub attack_ms: f64,
+    pub release_ms: f64,
+}
+
+impl Sidechain {
+    pub fn new(source: TrackId) -> Self {
+        Sidechain { source, threshold_db: -30.0, depth_db: 12.0, attack_ms: 20.0, release_ms: 300.0 }
+    }
+}
+
 /// Mixer-only state of a channel strip (audio track, submix or Mix).
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
@@ -188,6 +208,9 @@ pub struct MixerStrip {
     pub solo_safe: bool,
     /// How clip audio feeds the track.
     pub input_map: InputMap,
+    /// Ducking keyed by another track (audio tracks and submixes).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sidechain: Option<Sidechain>,
 }
 
 /// Description of an automation lane for display and value ranges.

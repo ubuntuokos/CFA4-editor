@@ -597,12 +597,20 @@ fn wants_meter(p: &Value) -> bool {
 
 /// Meter blocks per second in an `audio.render` reply (`meter: true`).
 const METER_BLOCKS_PER_SECOND: u32 = 100;
+/// A spectrum frame comes with every this many meter blocks (20 per second).
+const METER_BLOCKS_PER_SPECTRUM: usize = 5;
 
 /// The loudness meter of what the client is playing on one monitor: (target, sample rate,
-/// channels, the sample the next block must start at, the meter). One per target, so the Source
+/// channels, the sample the next block must start at, the meter, and the Audio Analyzer's
+/// correlation and spectrum). One per target, so the Source
 /// and the Program playing at once each keep integrating. One server serves one GUI from one
 /// thread.
-type Loudness = (&'static str, u32, usize, i64, cfa4_audio_dsp::LoudnessMeter);
+type Loudness = (&'static str, u32, usize, i64, cfa4_audio_dsp::LoudnessMeter, Analysis);
+type Analysis = (cfa4_audio_dsp::analyzer::CorrelationMeter, cfa4_audio_dsp::analyzer::SpectrumAnalyzer);
+
+fn analysis(sr: u32) -> Analysis {
+    (cfa4_audio_dsp::analyzer::CorrelationMeter::new(f64::from(sr)), cfa4_audio_dsp::analyzer::SpectrumAnalyzer::new(sr as f32))
+}
 
 thread_local! {
     static LOUDNESS: std::cell::RefCell<Vec<Loudness>> = const { std::cell::RefCell::new(Vec::new()) };
@@ -613,6 +621,8 @@ thread_local! {
 /// integrated LUFS and true peak dBTP; `null` below the meter's floor). Loudness keeps
 /// integrating while the client asks for consecutive blocks of a target (whatever it asks for
 /// the other target in between), and starts over on a jump (a seek, or another play).
+/// For the Audio Analyzer it also carries, per block, the correlation of the first two channels
+/// (`null` when silent or mono) and 20 times a second a log-band spectrum.
 fn meter(target: &'static str, sr: u32, start: i64, channels: &[Vec<f32>], frames: usize) -> Value {
     let block = (sr / METER_BLOCKS_PER_SECOND).max(1) as usize;
     let nch = channels.len().max(1);
@@ -622,16 +632,18 @@ fn meter(target: &'static str, sr: u32, start: i64, channels: &[Vec<f32>], frame
         let i = match meters.iter().position(|(t, ..)| *t == target) {
             Some(i) => i,
             None => {
-                meters.push((target, 0, 0, i64::MIN, cfa4_audio_dsp::LoudnessMeter::new(f64::from(sr), nch)));
+                meters.push((target, 0, 0, i64::MIN, cfa4_audio_dsp::LoudnessMeter::new(f64::from(sr), nch), analysis(sr)));
                 meters.len() - 1
             }
         };
         let Some(entry) = meters.get_mut(i) else { return Value::Null };
         let fresh = !(entry.1 == sr && entry.2 == nch && entry.3 == start);
         if fresh {
-            *entry = (target, sr, nch, start, cfa4_audio_dsp::LoudnessMeter::new(f64::from(sr), nch));
+            *entry = (target, sr, nch, start, cfa4_audio_dsp::LoudnessMeter::new(f64::from(sr), nch), analysis(sr));
         }
-        let (_, _, _, next, lm) = entry;
+        let (_, _, _, next, lm, (correlation, spectrum)) = entry;
+        let mut correlations = Vec::new();
+        let mut spectra = Vec::new();
         let mut peaks = Vec::new();
         let mut loudness = Vec::new();
         let mut at = 0;
@@ -649,10 +661,24 @@ fn meter(target: &'static str, sr: u32, start: i64, channels: &[Vec<f32>], frame
                 .collect();
             lm.process(&padded.iter().map(Vec::as_slice).collect::<Vec<_>>());
             loudness.push(json!([finite(lm.momentary()), finite(lm.short_term()), finite(lm.integrated()), finite(lm.true_peak_dbtp())]));
+            let pair = match padded.as_slice() {
+                [left, right, ..] => {
+                    correlation.process(left, right);
+                    correlation.value()
+                }
+                _ => None,
+            };
+            correlations.push(json!(pair.map(|v| (v * 1000.0).round() / 1000.0)));
+            spectrum.push(&padded.iter().take(2).map(Vec::as_slice).collect::<Vec<_>>());
+            let k = loudness.len() - 1;
+            if k % METER_BLOCKS_PER_SPECTRUM == METER_BLOCKS_PER_SPECTRUM - 1 || at + n >= frames {
+                spectra.push(json!([k, spectrum.bands().into_iter().map(|v| (v * 10.0).round() / 10.0).collect::<Vec<_>>()]));
+            }
             at += n;
         }
         *next = start + frames as i64;
-        json!({"block": block, "peaks": peaks, "loudness": loudness, "reset": fresh})
+        let spectrum = json!({"minHz": cfa4_audio_dsp::analyzer::SPECTRUM_MIN_HZ, "maxHz": spectrum.max_hz(), "frames": spectra});
+        json!({"block": block, "peaks": peaks, "loudness": loudness, "correlation": correlations, "spectrum": spectrum, "reset": fresh})
     })
 }
 
@@ -1683,6 +1709,15 @@ mod tests {
         assert!(channels >= 2);
         assert!(peaks.iter().flat_map(|b| b.as_array().into_iter().flatten()).all(|v| v.as_f64().is_some_and(|x| (0.0..=4.0).contains(&x))));
         assert!(peaks.iter().flat_map(|b| b.as_array().into_iter().flatten()).any(|v| v.as_f64().unwrap_or(0.0) > 0.001), "the demo plays sound at 10 s");
+        let correlation = first["correlation"].as_array().expect("correlation");
+        assert_eq!(correlation.len(), 50);
+        assert!(correlation.iter().filter_map(Value::as_f64).all(|v| (-1.0..=1.0).contains(&v)));
+        assert!(correlation.iter().any(|v| v.is_number()));
+        let frames = first["spectrum"]["frames"].as_array().expect("spectrum");
+        assert_eq!(frames.len(), 10, "20 a second");
+        assert_eq!(frames[0][0], json!(4));
+        assert_eq!(frames[0][1].as_array().map(Vec::len), Some(cfa4_audio_dsp::analyzer::SPECTRUM_BANDS));
+        assert!(first["spectrum"]["maxHz"].as_f64().unwrap_or(0.0) > 1000.0);
         // the next consecutive block keeps integrating; momentary loudness is there after 400 ms
         let second = ask(&mut s, 2, start + chunk as i64);
         assert_eq!(second["reset"], json!(false));

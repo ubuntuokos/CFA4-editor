@@ -7732,3 +7732,11 @@ skills.install	Removed the skill {name} from {target}.	Скіл {name} вида�
 	Read only: running workflows cannot be changed from here yet.	Лише читання: запущені робочі процеси поки що не можна змінювати звідси.
 	Blur Background…	Розмити тло…
 	Replace Background…	Замінити тло…
+	Audio Analyzer	Аудіоаналізатор
+	Correlation	Кореляція
+	Spectrum	Спектр
+	Sidechain Ducking	Дакінг за сайдчейном
+	Ducked track	Приглушувана доріжка
+	Key track	Керувальна доріжка
+	Reduction	Послаблення
+	Sidechain Ducking…	Дакінг за сайдчейном…

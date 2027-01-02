@@ -28,6 +28,9 @@
 //! * **Pan law.** Mono tracks pan with the −3 dB constant-power law (centre = −3 dB per side);
 //!   stereo tracks and sends use balance (centre = unity, the far side follows the same
 //!   constant-power curve normalised to the centre).
+//! * **Sidechain.** A track or submix may be ducked by an audio track: the key is the source's
+//!   post-fader signal, aligned to the ducked strip, and the gain applies after its fader (before
+//!   the meter and post-fader sends). A muted or solo-muted source does not duck.
 //! * **Channels.** Buses are 2 channels wide, 6 (L, R, C, LFE, Ls, Rs) for 5.1, 8 (… Lss, Rss,
 //!   Lrs, Rrs) for 7.1 or 10 (… Lts, Rts) for 7.1.2 tracks, submixes and Mix
 //!   (`SequenceSettings::audio_master`). A strip feeding a surround bus pans with the surround
@@ -47,6 +50,7 @@ use std::sync::{Arc, Mutex, OnceLock};
 
 use cfa4_audio_dsp::AudioEffect;
 use cfa4_audio_dsp::channels::{self as chans, Layout, Mixdown, Pan51};
+use cfa4_audio_dsp::ducking::Ducker;
 use cfa4_frame::AudioBuffer;
 use cfa4_project::mixer::{
     LANE_MUTE, LANE_PAN, LANE_PAN51_CENTER, LANE_PAN51_HEIGHT, LANE_PAN51_LFE, LANE_PAN51_X, LANE_PAN51_Y, LANE_VOLUME, fx_lane, send_lane,
@@ -312,6 +316,8 @@ struct RouteSpec {
 struct Plan<'a> {
     strips: Vec<Strip<'a>>,
     routes: Vec<RouteSpec>,
+    /// `(target, source)` strips of each sidechain; the source is an audio track without one.
+    keys: Vec<(usize, usize)>,
 }
 
 fn inserts<'a>(track: &'a Track, post: bool) -> Vec<Insert<'a>> {
@@ -417,7 +423,16 @@ impl<'a> Plan<'a> {
             let target = s.track.mixer.output.and_then(index_of).filter(|&ti| valid(ti)).unwrap_or(mi);
             routes.push(RouteSpec { src: si, tap: Tap::Out, send: None, target });
         }
-        let mut plan = Plan { strips, routes };
+        // sidechains: an audio track without a sidechain of its own keys a track or a submix
+        let mut keys = Vec::new();
+        for (si, s) in strips.iter().enumerate() {
+            let Some(sc) = s.track.mixer.sidechain.filter(|_| s.kind != Kind::Master) else { continue };
+            let source = seq.audio_tracks.iter().position(|t| t.id == sc.source && t.mixer.sidechain.is_none());
+            if let Some(src) = source.filter(|&src| src != si) {
+                keys.push((si, src));
+            }
+        }
+        let mut plan = Plan { strips, routes, keys };
         plan.solo(ovs);
         plan
     }
@@ -481,12 +496,15 @@ impl<'a> Plan<'a> {
             }
         }
         self.routes.hash(&mut h);
+        self.keys.hash(&mut h);
         h.finish()
     }
 
     /// Longest pre-roll the inserts need for a fresh graph (samples).
     fn preroll(&self, t: Tick, sr: u32) -> usize {
         let s = self.strips.iter().flat_map(|s| s.pre.iter().chain(&s.post)).map(|i| (i.map.preroll)(&i.effect, t)).fold(0.0, f64::max);
+        // a ducker settles within a few release times
+        let s = self.keys.iter().filter_map(|&(t, _)| self.strips[t].track.mixer.sidechain).map(|sc| 5.0 * sc.release_ms / 1000.0).fold(s, f64::max);
         (s.min(MAX_PREROLL_S) * sr as f64).ceil() as usize
     }
 }
@@ -538,6 +556,19 @@ struct StripState {
     in_lat: usize,
     /// Compensation delay per outgoing route (same order as the plan's routes from this strip).
     delays: Vec<DelayLine>,
+    /// Set when another track ducks this strip.
+    duck: Option<Duck>,
+}
+
+/// The state of one sidechain, at the ducked strip's fader.
+struct Duck {
+    ducker: Ducker,
+    /// Aligns the key with the signal when the key arrives first.
+    key_delay: DelayLine,
+    /// Delays the signal when the key arrives later.
+    delay: DelayLine,
+    /// Latency `delay` adds to the strip.
+    lat: usize,
 }
 
 struct GraphState {
@@ -557,14 +588,27 @@ fn build_state(plan: &Plan<'_>, sr: u32) -> GraphState {
             let post = mk(&s.post, s.width);
             let lat_pre = pre.iter().map(|d| d.latency()).sum();
             let lat_post = post.iter().map(|d| d.latency()).sum();
-            StripState { pre, post, lat_pre, lat_post, in_lat: 0, delays: Vec::new() }
+            StripState { pre, post, lat_pre, lat_post, in_lat: 0, delays: Vec::new(), duck: None }
         })
         .collect();
-    let tap_lat = |s: &StripState, tap: Tap| s.in_lat + if tap == Tap::Pre { s.lat_pre } else { s.lat_pre + s.lat_post };
+    let tap_lat = |s: &StripState, tap: Tap| s.in_lat + if tap == Tap::Pre { s.lat_pre } else { s.lat_pre + s.duck.as_ref().map_or(0, |d| d.lat) + s.lat_post };
     // strips are in topological order (routes only go forward)
     for i in 0..strips.len() {
         let in_lat = plan.routes.iter().filter(|r| r.target == i).map(|r| tap_lat(&strips[r.src], r.tap)).max().unwrap_or(0);
         strips[i].in_lat = in_lat;
+        // the key is taken at the source's fader; sources come before their targets' outputs and
+        // have no sidechain of their own, so their latency is already final
+        if let Some(&(_, src)) = plan.keys.iter().find(|&&(t, _)| t == i) {
+            let key_lat = strips.get(src).map_or(0, |s| s.in_lat + s.lat_pre);
+            let here = in_lat + strips[i].lat_pre;
+            let lat = key_lat.saturating_sub(here);
+            strips[i].duck = Some(Duck {
+                ducker: Ducker::new(sr as f32),
+                key_delay: DelayLine::new(here.saturating_sub(key_lat), 2),
+                delay: DelayLine::new(lat, plan.strips[i].width),
+                lat,
+            });
+        }
     }
     for r in &plan.routes {
         let d = strips[r.target].in_lat - tap_lat(&strips[r.src], r.tap);
@@ -711,6 +755,8 @@ struct StripOut {
     meter: Vec<f32>,
     /// Final signal (Mix only).
     out: Option<Bus>,
+    /// Post-fader signal in stereo, when this strip keys a sidechain.
+    key: Option<Bus>,
 }
 
 /// The surround panner of a strip feeding a 5.1, 7.1 or 7.1.2 bus: `buf` (the strip's width) →
@@ -758,6 +804,7 @@ fn run_strip(
     skip: usize,
     sr: u32,
     ovs: &HashMap<(TrackId, String), Override>,
+    key: Option<&Bus>,
 ) -> StripOut {
     let s = &plan.strips[si];
     let tr: &Track = &s.track;
@@ -834,13 +881,25 @@ fn run_strip(
     let vol = Lane::new(tr, id, LANE_VOLUME, ovs);
     let g = vol.fill(c_b, sr, &mut scratch, db_gain);
     apply_gain(&mut buf, g, &scratch);
+    let key_out = plan.keys.iter().any(|&(_, src)| src == si).then(|| convert_width(&buf, layout, 2));
+    if let Some(d) = st.duck.as_mut() {
+        d.delay.run(&mut buf);
+        if let Some(sc) = tr.mixer.sidechain {
+            let mut k = key.cloned().unwrap_or_else(|| silent(2, n));
+            d.key_delay.run(&mut k);
+            let refs: Vec<&[f32]> = k.iter().map(Vec::as_slice).collect();
+            d.ducker.process(&refs, sc.threshold_db as f32, sc.depth_db as f32, (sc.attack_ms / 1000.0) as f32, (sc.release_ms / 1000.0) as f32, &mut scratch);
+            apply_gain(&mut buf, None, &scratch);
+        }
+    }
     let meter: Vec<f32> = buf.iter().map(|c| c[skip.min(n)..].iter().fold(0f32, |a, x| a.max(x.abs()))).collect();
+    let lat_b = lat_b + st.duck.as_ref().map_or(0, |d| d.lat);
     run_inserts(&mut st.post, &s.post, &mut buf, x0, lat_b, sr);
     let lat_c = lat_b + st.lat_post;
     let c_c = x0 - lat_c as i64;
     send(Tap::Post, &buf, c_c, &mut scratch, st, &mut outs);
     if s.kind == Kind::Master {
-        return StripOut { routes: outs, meter, out: Some(buf) };
+        return StripOut { routes: outs, meter, out: Some(buf), key: key_out };
     }
     let out_w = my_routes.iter().find(|(_, r)| r.tap == Tap::Out).map(|(_, r)| plan.strips[r.target].width).unwrap_or(2);
     if matches!(out_w, 6 | 8 | 10 | 12) {
@@ -853,7 +912,7 @@ fn run_strip(
         apply_pan(&mut buf, &pan, c_c, sr, if mono { pan_law_mono } else { balance }, &mut scratch);
     }
     send(Tap::Out, &buf, c_c, &mut scratch, st, &mut outs);
-    StripOut { routes: outs, meter, out: None }
+    StripOut { routes: outs, meter, out: None, key: key_out }
 }
 
 /// Mix `frames` samples of the sequence starting at sample `start` through the mixer graph, at the
@@ -899,32 +958,40 @@ pub(crate) fn mix_graph_at(
     let mut bus: Vec<Option<Bus>> = (0..ns).map(|_| None).collect();
     let mut meters: Vec<(TrackId, Vec<f32>)> = Vec::new();
     let range = cfa4_time::TimeRange::from_bounds(Tick::from_units(x0, sr as i64), Tick::from_units(x0 + total as i64, sr as i64));
-    // tracks: independent, in parallel
+    // tracks: independent, in parallel; those that a sidechain ducks follow their key tracks
     let ntr = plan.strips.iter().take_while(|s| s.kind == Kind::Track).count();
     let (track_states, rest) = st.strips.split_at_mut(ntr);
-    let track_outs: Vec<Option<StripOut>> = track_states
-        .par_iter_mut()
-        .enumerate()
-        .map(|(si, ss)| {
-            let s = &plan.strips[si];
-            if s.silent {
-                ss.delays.iter_mut().for_each(DelayLine::clear);
-                return None;
-            }
-            let has_clips = s.track.items.iter().any(|i| i.enabled && i.range().overlaps(&range));
-            if !has_clips && s.pre.is_empty() && s.post.is_empty() && ss.delays.iter().all(DelayLine::is_empty) {
-                return None;
-            }
-            let input = if has_clips {
-                let mut v = track_input_at(project, &s.track, x0, total, sr, sources, &ovs, depth).channels;
-                v.resize(s.width, vec![0.0; total]);
-                v
-            } else {
-                silent(s.width, total)
-            };
-            Some(run_strip(&plan, si, ss, input, x0, skip, sr, &ovs))
-        })
-        .collect();
+    let track = |si: usize, ss: &mut StripState, key: Option<&Bus>| -> Option<StripOut> {
+        let s = &plan.strips[si];
+        if s.silent {
+            ss.delays.iter_mut().for_each(DelayLine::clear);
+            return None;
+        }
+        let has_clips = s.track.items.iter().any(|i| i.enabled && i.range().overlaps(&range));
+        if !has_clips && s.pre.is_empty() && s.post.is_empty() && ss.duck.is_none() && ss.delays.iter().all(DelayLine::is_empty) {
+            return None;
+        }
+        let input = if has_clips {
+            let mut v = track_input_at(project, &s.track, x0, total, sr, sources, &ovs, depth).channels;
+            v.resize(s.width, vec![0.0; total]);
+            v
+        } else {
+            silent(s.width, total)
+        };
+        Some(run_strip(&plan, si, ss, input, x0, skip, sr, &ovs, key))
+    };
+    let mut track_outs: Vec<Option<StripOut>> =
+        track_states.par_iter_mut().enumerate().map(|(si, ss)| if ss.duck.is_some() { None } else { track(si, ss, None) }).collect();
+    // the key of each sidechain source (a silent or empty source leaves none)
+    let keys: Vec<Option<Bus>> = track_outs.iter_mut().map(|o| o.as_mut().and_then(|o| o.key.take())).collect();
+    let key_of = |t: usize| plan.keys.iter().find(|&&(target, _)| target == t).and_then(|&(_, src)| keys.get(src)?.as_ref());
+    let ducked: Vec<(usize, Option<StripOut>)> =
+        track_states.par_iter_mut().enumerate().filter(|(_, ss)| ss.duck.is_some()).map(|(si, ss)| (si, track(si, ss, key_of(si)))).collect();
+    for (si, o) in ducked {
+        if let Some(slot) = track_outs.get_mut(si) {
+            *slot = o;
+        }
+    }
     let deliver = |o: StripOut, si: usize, bus: &mut Vec<Option<Bus>>, meters: &mut Vec<(TrackId, Vec<f32>)>| {
         meters.push((plan.strips[si].track.id, o.meter));
         for (ri, sig) in o.routes {
@@ -953,7 +1020,7 @@ pub(crate) fn mix_graph_at(
             continue;
         }
         let input = bus[si].take().unwrap_or_else(|| silent(s.width, total));
-        let o = run_strip(&plan, si, ss, input, x0, skip, sr, &ovs);
+        let o = run_strip(&plan, si, ss, input, x0, skip, sr, &ovs, key_of(si));
         if let Some(fin) = deliver(o, si, &mut bus, &mut meters) {
             out = fin;
         }

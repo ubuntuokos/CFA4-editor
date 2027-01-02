@@ -2419,6 +2419,20 @@
    "class": "other",
    "crate": "cfa4-audio-dsp",
    "kind": "struct",
+   "module": "analyzer.rs",
+   "name": "CorrelationMeter"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-audio-dsp",
+   "kind": "struct",
+   "module": "analyzer.rs",
+   "name": "SpectrumAnalyzer"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-audio-dsp",
+   "kind": "struct",
    "module": "biquad.rs",
    "name": "Biquad"
   },
@@ -2484,6 +2498,13 @@
    "kind": "struct",
    "module": "design.rs",
    "name": "Spec"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-audio-dsp",
+   "kind": "struct",
+   "module": "ducking.rs",
+   "name": "Ducker"
   },
   {
    "class": "other",
@@ -7376,6 +7397,13 @@
    "crate": "cfa4-project",
    "kind": "struct",
    "module": "mixer.rs",
+   "name": "Sidechain"
+  },
+  {
+   "class": "other",
+   "crate": "cfa4-project",
+   "kind": "struct",
+   "module": "mixer.rs",
    "name": "TrackSend"
   },
   {
@@ -10499,6 +10527,11 @@
   {
    "from": "cfa4-cli/serve.rs",
    "item": "LoudnessMeter",
+   "to": "cfa4-audio-dsp"
+  },
+  {
+   "from": "cfa4-cli/serve.rs",
+   "item": "analyzer",
    "to": "cfa4-audio-dsp"
   },
   {
@@ -19394,6 +19427,11 @@
   {
    "from": "cfa4-render/mixer.rs",
    "item": "create_effect",
+   "to": "cfa4-audio-dsp"
+  },
+  {
+   "from": "cfa4-render/mixer.rs",
+   "item": "ducking",
    "to": "cfa4-audio-dsp"
   },
   {

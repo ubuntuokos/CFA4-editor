@@ -7743,3 +7743,11 @@ skills.install	Removed the skill {name} from {target}.	스킬 {name}을(를) {ta
 	Read only: running workflows cannot be changed from here yet.	읽기 전용: 실행 중인 워크플로는 아직 여기에서 변경할 수 없습니다.
 	Blur Background…	배경 흐리게…
 	Replace Background…	배경 바꾸기…
+	Audio Analyzer	오디오 분석기
+	Correlation	상관관계
+	Spectrum	스펙트럼
+	Sidechain Ducking	사이드체인 더킹
+	Ducked track	더킹할 트랙
+	Key track	키 트랙
+	Reduction	감쇄량
+	Sidechain Ducking…	사이드체인 더킹…

@@ -7749,3 +7749,11 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} verwijderd u
 	Read only: running workflows cannot be changed from here yet.	Alleen-lezen: lopende werkstromen kunnen hier nog niet worden gewijzigd.
 	Blur Background…	Achtergrond vervagen…
 	Replace Background…	Achtergrond vervangen…
+	Audio Analyzer	Audio-analyzer
+	Correlation	Correlatie
+	Spectrum	Frequentiespectrum
+	Sidechain Ducking	Sidechain-ducking
+	Ducked track	Gedempte track
+	Key track	Sturende track
+	Reduction	Demping
+	Sidechain Ducking…	Sidechain-ducking…

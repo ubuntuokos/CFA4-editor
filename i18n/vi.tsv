@@ -7749,3 +7749,11 @@ skills.install	Removed the skill {name} from {target}.	Đã gỡ skill {name} kh
 	Read only: running workflows cannot be changed from here yet.	Chỉ đọc: chưa thể thay đổi từ đây các quy trình đang chạy.
 	Blur Background…	Làm mờ nền…
 	Replace Background…	Thay nền…
+	Audio Analyzer	Bộ phân tích âm thanh
+	Correlation	Tương quan
+	Spectrum	Phổ
+	Sidechain Ducking	Giảm âm sidechain
+	Ducked track	Rãnh được giảm âm
+	Key track	Rãnh điều khiển
+	Reduction	Mức giảm
+	Sidechain Ducking…	Giảm âm sidechain…

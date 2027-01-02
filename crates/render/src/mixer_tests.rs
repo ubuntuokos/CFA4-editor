@@ -1101,3 +1101,54 @@ fn a_stretched_clip_aligns_on_the_channels_it_plays() {
     both.source_channels = vec![0, 1];
     assert!(stretched(&both, &ltc, 60_000, 4_800, 1024)[1].iter().any(|s| s.abs() > 0.5));
 }
+
+/// 1 between one and two seconds, silent elsewhere (the "dialogue").
+fn burst(i: i64, _: usize) -> f32 {
+    if (48_000..96_000).contains(&i) { 0.5 } else { 0.0 }
+}
+
+fn ducked_rig() -> Rig {
+    let mut r = Rig::new(&[dc, burst]);
+    let voice = r.track(1).id;
+    let mut sc = cfa4_project::mixer::Sidechain::new(voice);
+    sc.attack_ms = 1.0;
+    sc.release_ms = 100.0;
+    r.track(0).mixer.sidechain = Some(sc);
+    r
+}
+
+#[test]
+fn a_sidechain_ducks_under_its_source_however_the_mix_is_cut() {
+    let r = ducked_rig();
+    let [l, _] = r.mix(0, 192_000);
+    let low = 0.5 * 10f32.powf(-12.0 / 20.0);
+    // before the key: untouched; under it: ducked track + key; long after: untouched again
+    assert!(close(l[47_999], 0.5, 1e-6), "{}", l[47_999]);
+    assert!(close(l[90_000], low + 0.5, 1e-3), "{}", l[90_000]);
+    assert!(close(l[180_000], 0.5, 1e-3), "{}", l[180_000]);
+    let cut = ducked_rig().mix_cut(0, 192_000, &[4800, 333, 1024], None);
+    assert!(l.iter().zip(&cut[0]).all(|(a, b)| close(*a, *b, 1e-6)));
+    // a muted source does not duck
+    let mut m = ducked_rig();
+    m.track(1).muted = true;
+    assert!(m.mix(0, 96_000)[0].iter().all(|&s| close(s, 0.5, 1e-6)));
+}
+
+#[test]
+fn a_sidechain_stays_aligned_across_insert_latency() {
+    // the key arrives late (look-ahead on the source) or early (look-ahead on the ducked track)
+    for limited in [0usize, 1] {
+        let mut r = ducked_rig();
+        let mut lim = cfa4_project::find_effect("hard_limiter").unwrap().instance();
+        lim.param_mut("max").unwrap().value = ParamValue::Float(0.0);
+        r.track(limited).effects.push(lim);
+        assert!(graph_latency(r.p.sequence(r.seq).unwrap()) > 0);
+        let [l, _] = r.mix(0, 96_000);
+        let low = 0.5 * 10f32.powf(-12.0 / 20.0);
+        assert!(close(l[47_000], 0.5, 1e-3), "{limited}: {}", l[47_000]);
+        assert!(close(l[90_000], low + 0.5, 1e-2), "{limited}: {}", l[90_000]);
+        // the duck starts with the key, not a look-ahead away from it
+        let onset = l.windows(2).position(|w| w[1] > w[0] + 0.2).unwrap();
+        assert!((onset as i64 - 47_999).abs() <= 2, "{limited}: {onset}");
+    }
+}

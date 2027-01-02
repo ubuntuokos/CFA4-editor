@@ -7751,3 +7751,11 @@ skills.install	Removed the skill {name} from {target}.	{name} скиллі {targ
 	Read only: running workflows cannot be changed from here yet.	Тек оқу үшін: орындалып жатқан жұмыс үдерістерін әзірге мұнда өзгерту мүмкін емес.
 	Blur Background…	Фонды бұлдырату…
 	Replace Background…	Фонды ауыстыру…
+	Audio Analyzer	Аудио талдағыш
+	Correlation	Корреляция
+	Spectrum	Спектр
+	Sidechain Ducking	Sidechain дакинг
+	Ducked track	Басылатын жол
+	Key track	Басқарушы жол
+	Reduction	Азайту
+	Sidechain Ducking…	Sidechain дакинг…

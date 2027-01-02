@@ -7751,3 +7751,11 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} uklonjen iz 
 	Read only: running workflows cannot be changed from here yet.	Samo za čitanje: pokrenuti tijekovi rada odavde se još ne mogu mijenjati.
 	Blur Background…	Zamuti pozadinu…
 	Replace Background…	Zamijeni pozadinu…
+	Audio Analyzer	Analizator zvuka
+	Correlation	Korelacija
+	Spectrum	Spektar
+	Sidechain Ducking	Sidechain stišavanje
+	Ducked track	Stišavana traka
+	Key track	Upravljačka traka
+	Reduction	Smanjenje
+	Sidechain Ducking…	Sidechain stišavanje…

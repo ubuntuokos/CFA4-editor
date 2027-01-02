@@ -7749,3 +7749,11 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} odstraněn z
 	Read only: running workflows cannot be changed from here yet.	Jen ke čtení: běžící pracovní postupy zatím odsud nelze měnit.
 	Blur Background…	Rozostřit pozadí…
 	Replace Background…	Vyměnit pozadí…
+	Audio Analyzer	Analyzátor zvuku
+	Correlation	Korelace
+	Spectrum	Spektrum
+	Sidechain Ducking	Sidechain ducking
+	Ducked track	Tlumená stopa
+	Key track	Řídicí stopa
+	Reduction	Potlačení
+	Sidechain Ducking…	Sidechain ducking…

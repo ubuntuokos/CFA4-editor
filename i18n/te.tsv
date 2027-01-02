@@ -7695,3 +7695,11 @@ skills.install	Removed the skill {name} from {target}.	స్కిల్ {name}
 	Read only: running workflows cannot be changed from here yet.	చదవడానికి మాత్రమే: నడుస్తున్న పని విధానాలను ఇక్కడి నుండి ఇంకా మార్చలేరు.
 	Blur Background…	నేపథ్యాన్ని బ్లర్ చేయండి…
 	Replace Background…	నేపథ్యాన్ని మార్చండి…
+	Audio Analyzer	ఆడియో విశ్లేషకం
+	Correlation	సహసంబంధం
+	Spectrum	స్పెక్ట్రం
+	Sidechain Ducking	సైడ్‌చెయిన్ డకింగ్
+	Ducked track	తగ్గించే ట్రాక్
+	Key track	కీ ట్రాక్
+	Reduction	తగ్గింపు
+	Sidechain Ducking…	సైడ్‌చెయిన్ డకింగ్…

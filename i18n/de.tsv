@@ -7769,3 +7769,11 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} aus {target}
 	Read only: running workflows cannot be changed from here yet.	Nur lesen: Laufende Arbeitsabläufe können hier noch nicht geändert werden.
 	Blur Background…	Hintergrund weichzeichnen…
 	Replace Background…	Hintergrund ersetzen…
+	Audio Analyzer	Audioanalysator
+	Correlation	Korrelation
+	Spectrum	Spektrum
+	Sidechain Ducking	Sidechain-Ducking
+	Ducked track	Abgesenkte Spur
+	Key track	Steuerspur
+	Reduction	Absenkung
+	Sidechain Ducking…	Sidechain-Ducking…

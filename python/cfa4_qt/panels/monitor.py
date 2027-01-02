@@ -936,6 +936,8 @@ class Monitor(QWidget):
         self.meter_blocks: deque[tuple[int, int, list[Any], list[Any]]] = deque()
         # (first sample, frames, {strip id: peaks}) per played chunk, for the Audio Track Mixer
         self.strip_blocks: deque[tuple[int, int, dict[Any, list[float]]]] = deque()
+        # (first sample, samples per block, [correlation per block], spectrum) for the Audio Analyzer
+        self.analyzer_blocks: deque[tuple[int, int, list[Any], dict[str, Any]]] = deque()
         self._apply_view(request=False)
         self._restyle()
 
@@ -1678,6 +1680,7 @@ class Monitor(QWidget):
         self._audio_busy = False
         self.meter_blocks.clear()
         self.strip_blocks.clear()
+        self.analyzer_blocks.clear()
         self.audio_generation += 1
         # the clock restarts with the sound, from the playhead (also when the output changes)
         self._play_from = self.playhead
@@ -1854,6 +1857,13 @@ class Monitor(QWidget):
             )
             while len(self.meter_blocks) > max(4, int(METER_KEEP_SECONDS / AUDIO_CHUNK_SECONDS)):
                 self.meter_blocks.popleft()
+            spectrum = meter.get("spectrum")
+            if isinstance(spectrum, dict):
+                self.analyzer_blocks.append(
+                    (int(result["start"]), max(1, int(meter.get("block") or 1)), list(meter.get("correlation") or []), spectrum)
+                )
+                while len(self.analyzer_blocks) > max(4, int(METER_KEEP_SECONDS / AUDIO_CHUNK_SECONDS)):
+                    self.analyzer_blocks.popleft()
             strips = meter.get("strips")
             if isinstance(strips, list):
                 self.strip_blocks.append(

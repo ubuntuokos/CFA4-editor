@@ -28,6 +28,7 @@ from ..i18n import N_, tr
 from ..timecode import format_timecode, frame_ticks
 from .fx_editor import HAS_EDITOR
 from .meters import AudioMetersPanel, to_db
+from .mixer_sidechain import SidechainDialog
 from .transport import transport_icon
 
 # egui's fader law: (dB, position 0 … 1), most of the travel around unity gain
@@ -893,6 +894,17 @@ class TrackMixerPanel(QWidget):
         meter.setCheckable(True)
         meter.setChecked(self.meter_input_only)
         meter.toggled.connect(self.set_meter_input_only)
+        duck = m.addAction(tr("Sidechain Ducking…"))
+        duck.setObjectName("mixer.menu.sidechain")
+        duck.setEnabled(any(s.get("kind") == "audio" for s in self.strips_data))
+        duck.triggered.connect(lambda _c=False: self.open_sidechain())
+
+    def open_sidechain(self) -> SidechainDialog:
+        dialog = SidechainDialog(self.strips_data, self)
+        dialog.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
+        dialog.accepted.connect(lambda: self.command.emit("mixer.setSidechain", dialog.params()))
+        dialog.open()
+        return dialog
 
     def set_meter_input_only(self, on: bool) -> None:
         """Meter Input(s) Only (egui's): armed tracks meter the recording input, the rest is idle."""

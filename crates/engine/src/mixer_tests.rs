@@ -33,6 +33,7 @@ fn every_mixer_command_is_registered_with_a_label() {
     for id in [
         "mixer.inspect",
         "mixer.setStrip",
+        "mixer.setSidechain",
         "mixer.setValue",
         "mixer.touch",
         "mixer.release",
@@ -640,4 +641,34 @@ fn audio_transition_schema_lists_edge_params_and_reverse() {
     for key in ["\"edge\"", "\"params\"", "\"reverse\"", "constant_power"] {
         assert!(params.contains(key), "schema `{params}` is missing {key}");
     }
+}
+
+#[test]
+fn sidechain_is_set_inspected_validated_and_undone() {
+    let mut s = demo();
+    let sub = s.execute("mixer.addSubmix", json!({})).unwrap()["ref"].clone();
+    let r = s.execute("mixer.setSidechain", json!({"strip": "A1", "source": "A2", "depthDb": 500.0})).unwrap();
+    assert_eq!(r["sidechain"]["sourceRef"], json!("A2"));
+    assert_eq!(r["sidechain"]["depthDb"], json!(60.0), "clamped");
+    // a setting alone keeps the source
+    s.execute("mixer.setSidechain", json!({"strip": "A1", "thresholdDb": -45.0})).unwrap();
+    let sc = a1(&s).mixer.sidechain.unwrap();
+    assert_eq!((sc.threshold_db, sc.depth_db), (-45.0, 60.0));
+    for bad in [
+        json!({"strip": "A1", "source": "A1"}),
+        json!({"strip": "Mix", "source": "A2"}),
+        json!({"strip": "A1", "source": sub}),
+        json!({"strip": "A2", "source": "A3"}),
+        json!({"strip": sub, "source": "A1"}),
+        json!({"strip": "A3"}),
+        json!({"strip": "A1", "depthDb": "loud"}),
+    ] {
+        assert!(s.execute("mixer.setSidechain", bad.clone()).is_err(), "{bad}");
+    }
+    let strips = s.execute("mixer.inspect", json!({})).unwrap()["strips"].clone();
+    assert_eq!(strips[0]["sidechain"]["source"], json!(s.active_sequence().unwrap().audio_tracks[1].id.0));
+    s.execute("mixer.setSidechain", json!({"strip": "A1", "source": null})).unwrap();
+    assert!(a1(&s).mixer.sidechain.is_none());
+    s.execute("edit.undo", json!({})).unwrap();
+    assert!(a1(&s).mixer.sidechain.is_some());
 }

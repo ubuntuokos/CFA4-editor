@@ -7752,3 +7752,11 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} pašalintas 
 	Read only: running workflows cannot be changed from here yet.	Tik skaitymui: vykdomų darbų eigų iš čia dar negalima keisti.
 	Blur Background…	Suliesti foną…
 	Replace Background…	Pakeisti foną…
+	Audio Analyzer	Garso analizatorius
+	Correlation	Koreliacija
+	Spectrum	Spektras
+	Sidechain Ducking	Sidechain pritildymas
+	Ducked track	Pritildomas takelis
+	Key track	Valdantis takelis
+	Reduction	Slopinimas
+	Sidechain Ducking…	Sidechain pritildymas…

@@ -7777,3 +7777,11 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} eliminado de
 	Read only: running workflows cannot be changed from here yet.	Solo lectura: los flujos de trabajo en curso aún no se pueden modificar desde aquí.
 	Blur Background…	Desenfocar fondo…
 	Replace Background…	Reemplazar fondo…
+	Audio Analyzer	Analizador de audio
+	Correlation	Correlación
+	Spectrum	Espectro
+	Sidechain Ducking	Atenuación por cadena lateral
+	Ducked track	Pista atenuada
+	Key track	Pista de control
+	Reduction	Reducción
+	Sidechain Ducking…	Atenuación por cadena lateral…

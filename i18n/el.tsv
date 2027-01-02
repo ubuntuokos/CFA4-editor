@@ -7751,3 +7751,11 @@ skills.install	Removed the skill {name} from {target}.	Το skill {name} αφα�
 	Read only: running workflows cannot be changed from here yet.	Μόνο για ανάγνωση: οι ροές εργασίας που εκτελούνται δεν μπορούν ακόμη να αλλάξουν από εδώ.
 	Blur Background…	Θάμπωμα φόντου…
 	Replace Background…	Αντικατάσταση φόντου…
+	Audio Analyzer	Αναλυτής ήχου
+	Correlation	Συσχέτιση
+	Spectrum	Φάσμα
+	Sidechain Ducking	Sidechain ducking
+	Ducked track	Κομμάτι που χαμηλώνει
+	Key track	Κομμάτι ελέγχου
+	Reduction	Μείωση
+	Sidechain Ducking…	Sidechain ducking…

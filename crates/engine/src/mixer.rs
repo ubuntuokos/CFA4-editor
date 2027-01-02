@@ -679,7 +679,69 @@ pub fn strip_json(s: &Session, seq: &Sequence, id: TrackId, t: Tick) -> Value {
         // a strip feeding a 7.1.2 bus also pans up to the top surrounds (#406)
         "panHeight": id != MASTER_STRIP && matches!(seq.output_channels(id), cfa4_project::AudioChannels::Surround712 | cfa4_project::AudioChannels::Surround714),
         "lanes": lanes,
+        "sidechain": sidechain_json(seq, &tr),
     })
+}
+
+/// The strip's sidechain, or `null` (also when its source track is gone).
+fn sidechain_json(seq: &Sequence, tr: &Track) -> Value {
+    match tr.mixer.sidechain.filter(|sc| seq.audio_tracks.iter().any(|t| t.id == sc.source)) {
+        Some(sc) => {
+            json!({"source": sc.source.0, "sourceRef": strip_label(seq, sc.source), "thresholdDb": sc.threshold_db, "depthDb": sc.depth_db, "attackMs": sc.attack_ms, "releaseMs": sc.release_ms})
+        }
+        None => Value::Null,
+    }
+}
+
+/// `mixer.setSidechain`: duck a track or submix under another audio track, or (`source: null`)
+/// stop ducking it. Settings not given keep their value.
+fn set_sidechain(s: &mut Session, p: &Value) -> Result<Value> {
+    const C: &str = "mixer.setSidechain";
+    let id = strip_p(s, p, C)?;
+    let seq = active_seq(s)?;
+    if id == MASTER_STRIP {
+        return Err(bad(C, "the Mix track cannot be ducked"));
+    }
+    let now = seq.strip(id).and_then(|t| t.mixer.sidechain);
+    let sidechain = match p.get("source") {
+        Some(Value::Null) => None,
+        given => {
+            let source = match given {
+                Some(v) => strip_ref(seq, v).ok_or_else(|| bad(C, format!("no track {v}")))?,
+                None => now.map(|sc| sc.source).ok_or_else(|| bad(C, "need `source` (an audio track, or null)"))?,
+            };
+            let Some(src) = seq.audio_tracks.iter().find(|t| t.id == source) else {
+                return Err(bad(C, "the source must be an audio track"));
+            };
+            if source == id {
+                return Err(bad(C, "a track cannot duck itself"));
+            }
+            if src.mixer.sidechain.is_some_and(|sc| seq.audio_tracks.iter().any(|t| t.id == sc.source)) {
+                return Err(bad(C, "the source track is ducked itself"));
+            }
+            if seq.strip_ids().into_iter().any(|x| seq.strip(x).is_some_and(|t| t.mixer.sidechain.is_some_and(|sc| sc.source == id))) {
+                return Err(bad(C, "this track keys another track's sidechain, so it cannot be ducked"));
+            }
+            let mut sc = now.unwrap_or_else(|| pm::Sidechain::new(source));
+            sc.source = source;
+            let set = |key: &str, value: &mut f64, min: f64, max: f64| -> Result<()> {
+                if let Some(v) = p.get(key).filter(|v| !v.is_null()) {
+                    *value = v.as_f64().filter(|x| x.is_finite()).ok_or_else(|| bad(C, format!("`{key}` needs a number")))?.clamp(min, max);
+                }
+                Ok(())
+            };
+            set("thresholdDb", &mut sc.threshold_db, -80.0, 0.0)?;
+            set("depthDb", &mut sc.depth_db, 0.0, 60.0)?;
+            set("attackMs", &mut sc.attack_ms, 0.1, 1000.0)?;
+            set("releaseMs", &mut sc.release_ms, 1.0, 3000.0)?;
+            Some(sc)
+        }
+    };
+    s.edit_sequence("Sidechain Ducking", move |q, _, _| {
+        q.with_strip_mut(id, |t| t.mixer.sidechain = sidechain).ok_or_else(|| EngineError::Other("no such strip".into()))
+    })?;
+    let seq = active_seq(s)?;
+    Ok(json!({"sidechain": seq.strip(id).map(|t| sidechain_json(seq, &t))}))
 }
 
 fn inspect(s: &mut Session, p: &Value) -> Result<Value> {
@@ -1257,6 +1319,16 @@ pub fn commands() -> Vec<CommandSpec> {
             r#"{"strip":"A1"|"S1"|"Mix"|id,"name":str?,"volumeDb":f64?,"pan":f64?,"muted":bool?,"solo":bool?,"recordArm":bool?,"soloSafe":bool?,"mode":"Off|Read|Latch|Touch|Write"?,"output":"Mix"|"S1"?,"inputMap":"Stereo|Left|Right|Swap|Mono"?,"channels":"Mono|Stereo|5.1|7.1|7.1.2|7.1.4"?}"#,
             has_seq,
             set_strip,
+            true,
+        ),
+        spec(
+            "mixer.setSidechain",
+            "Sidechain Ducking",
+            &[],
+            None,
+            r#"{"strip":"A1"|"S1"|id,"source":"A2"|id|null?,"thresholdDb":f64?,"depthDb":f64?,"attackMs":f64?,"releaseMs":f64?}"#,
+            has_seq,
+            set_sidechain,
             true,
         ),
         spec(

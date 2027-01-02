@@ -132,6 +132,50 @@ pub fn duck_keyframes(regions: &[(f64, f64)], clip_start_s: f64, clip_end_s: f64
     out
 }
 
+/// Streaming sidechain ducker: while the key signal is above the threshold the gain falls towards
+/// `−depth_db` with the attack time, otherwise it returns to 0 dB with the release time.
+#[derive(Clone, Debug)]
+pub struct Ducker {
+    sample_rate: f32,
+    /// Peak envelope of the key (linear).
+    env: f32,
+    /// Current gain in dB (≤ 0).
+    gain_db: f32,
+}
+
+impl Ducker {
+    /// Release of the key's peak detector, so the gain does not follow single cycles.
+    const DETECTOR_S: f32 = 0.02;
+
+    pub fn new(sample_rate: f32) -> Self {
+        let sample_rate = if sample_rate.is_finite() && sample_rate >= 1.0 { sample_rate } else { 48_000.0 };
+        Ducker { sample_rate, env: 0.0, gain_db: 0.0 }
+    }
+
+    /// Per-sample gain (linear) into `gain` for the key's peak level in `key` (the largest
+    /// magnitude over its channels). Where `key` ends, it reads as silence.
+    pub fn process(&mut self, key: &[&[f32]], threshold_db: f32, depth_db: f32, attack_s: f32, release_s: f32, gain: &mut [f32]) {
+        let coef = |s: f32| if s.is_finite() && s > 0.0 { (-1.0 / (s * self.sample_rate)).exp() } else { 0.0 };
+        let (down, up, fall) = (coef(attack_s), coef(release_s), coef(Self::DETECTOR_S));
+        let threshold = 10f32.powf(threshold_db.clamp(FLOOR_DB, 24.0) / 20.0);
+        let depth = if depth_db.is_finite() { depth_db.abs().min(-FLOOR_DB) } else { 0.0 };
+        for (i, g) in gain.iter_mut().enumerate() {
+            let x = key.iter().filter_map(|c| c.get(i)).filter(|x| x.is_finite()).fold(0.0f32, |m, x| m.max(x.abs()));
+            self.env = x.max(self.env * fall);
+            if self.env < 1e-9 {
+                self.env = 0.0;
+            }
+            let target = if self.env > threshold { -depth } else { 0.0 };
+            let c = if target < self.gain_db { down } else { up };
+            self.gain_db = target + (self.gain_db - target) * c;
+            if self.gain_db > -1e-4 {
+                self.gain_db = 0.0;
+            }
+            *g = 10f32.powf(self.gain_db / 20.0);
+        }
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -225,5 +269,22 @@ mod tests {
         assert!(duck_keyframes(&[(11.0, 12.0)], 0.0, 10.0, 0.0, 10.0, 0.5).is_empty());
         let k = duck_keyframes(&[(2.0, 3.0)], 0.0, 10.0, 0.0, 10.0, 0.0);
         assert!(strictly_increasing(&k) && k.len() == 4);
+    }
+
+    #[test]
+    fn the_ducker_attenuates_under_the_key_and_recovers() {
+        let key: Vec<f32> = (0..96_000).map(|i| if (24_000..48_000).contains(&i) { 0.5 } else { 0.0 }).collect();
+        let mut gain = vec![0.0f32; key.len()];
+        Ducker::new(48_000.0).process(&[&key], -30.0, 12.0, 0.01, 0.1, &mut gain);
+        assert_eq!(gain[23_999], 1.0);
+        assert!((20.0 * gain[47_999].log10() + 12.0).abs() < 0.01);
+        assert!(gain[95_999] > 0.999);
+        // the same in two blocks
+        let mut d = Ducker::new(48_000.0);
+        let mut two = vec![0.0f32; key.len()];
+        let (a, b) = two.split_at_mut(30_001);
+        d.process(&[&key[..30_001]], -30.0, 12.0, 0.01, 0.1, a);
+        d.process(&[&key[30_001..]], -30.0, 12.0, 0.01, 0.1, b);
+        assert_eq!(gain, two);
     }
 }

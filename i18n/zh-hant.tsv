@@ -7748,3 +7748,11 @@ skills.install	Removed the skill {name} from {target}.	已從 {target} 移除技
 	Read only: running workflows cannot be changed from here yet.	唯讀：目前尚無法在此變更執行中的工作流程。
 	Blur Background…	模糊背景…
 	Replace Background…	替換背景…
+	Audio Analyzer	音訊分析器
+	Correlation	相關度
+	Spectrum	頻譜
+	Sidechain Ducking	側鏈閃避
+	Ducked track	被閃避軌道
+	Key track	鍵控軌道
+	Reduction	衰減量
+	Sidechain Ducking…	側鏈閃避…

@@ -7752,3 +7752,11 @@ skills.install	Removed the skill {name} from {target}.	Скилът {name} е п
 	Read only: running workflows cannot be changed from here yet.	Само за четене: все още изпълняваните работни процеси не могат да се променят оттук.
 	Blur Background…	Размазване на фона…
 	Replace Background…	Замяна на фона…
+	Audio Analyzer	Аудиоанализатор
+	Correlation	Корелация
+	Spectrum	Спектър
+	Sidechain Ducking	Сайдчейн дъкинг
+	Ducked track	Приглушавана пътека
+	Key track	Управляваща пътека
+	Reduction	Намаление
+	Sidechain Ducking…	Сайдчейн дъкинг…

@@ -7757,3 +7757,11 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} dihapus dari
 	Read only: running workflows cannot be changed from here yet.	Hanya baca: alur kerja yang berjalan belum dapat diubah dari sini.
 	Blur Background…	Buramkan latar belakang…
 	Replace Background…	Ganti latar belakang…
+	Audio Analyzer	Penganalisis Audio
+	Correlation	Korelasi
+	Spectrum	Spektrum
+	Sidechain Ducking	Ducking sidechain
+	Ducked track	Trek yang diredam
+	Key track	Trek pemicu
+	Reduction	Pengurangan
+	Sidechain Ducking…	Ducking sidechain…
