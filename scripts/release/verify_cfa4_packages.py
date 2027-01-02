@@ -295,6 +295,31 @@ def verify_surface_profiles(sizes: dict[str, int], base: str, package: str,
             raise AuditError(f"{package} {base}/{name}: SHA-256 differs from the source file")
 
 
+def repo_brushes(root: Path = ROOT) -> dict[str, bytes]:
+    """The bundled brush presets and their attribution sidecars (`assets/brushes/...`)."""
+    base = root / "assets/brushes"
+    return {path.relative_to(base).as_posix(): path.read_bytes() for path in sorted(base.rglob("*")) if path.is_file()}
+
+
+def verify_brushes(sizes: dict[str, int], base: str, package: str, read=None) -> None:
+    """CFA4-IMAGE-INTELLIGENCE-001 7.1: `<base>` holds exactly the checkout's brush files, each with the
+    source's size and (where `read(name)` gives the packaged bytes) its SHA-256."""
+    wanted = repo_brushes()
+    if not wanted:
+        raise AuditError("the checkout has no assets/brushes: the package check has nothing to compare")
+    prefix = base + "/"
+    # a tar or dpkg listing also names the folders, with a trailing slash
+    present = {name[len(prefix):] for name in sizes if name.startswith(prefix) and not name.endswith("/")}
+    if present != set(wanted):
+        raise AuditError(f"{package} {base}: missing {sorted(set(wanted) - present)[:5]}, "
+                         f"unexpected {sorted(present - set(wanted))[:5]}")
+    for name, content in wanted.items():
+        if sizes[prefix + name] != len(content):
+            raise AuditError(f"{package} {base}/{name}: size {sizes[prefix + name]} != source {len(content)}")
+        if read is not None and hashlib.sha256(read(prefix + name)).hexdigest() != hashlib.sha256(content).hexdigest():
+            raise AuditError(f"{package} {base}/{name}: SHA-256 differs from the source file")
+
+
 # CFA4-TITLE-CREDITS-001 1.1 §18 (C25d, L-15, L-18): every format carries the credits entry
 # that opens .cfa4credits / .cfa4credtpl in the Qt GUI; the tarball's is read: it starts
 # cfa4-qt --credits, is in the menus with its own icon (§19.4 C23a), claims the two credits types
@@ -417,6 +442,8 @@ def verify_tarball(path: Path, version: str) -> None:
         verify_surface_runtime({name: member.size for name, member in files.items()}, "bin", "lib/cfa4/python", "tarball")
         verify_surface_profiles({name: member.size for name, member in files.items()}, "share/cfa4/control-surfaces",
                                 "tarball", read=lambda n: (archive.extractfile(files[n]) or io.BytesIO()).read())
+        verify_brushes({name: member.size for name, member in files.items()}, "share/cfa4/brushes", "tarball",
+                       read=lambda n: (archive.extractfile(files[n]) or io.BytesIO()).read())
         verify_shotcut_scope(set(files), "tarball")
         for name in ("install.sh", "bin/cfa4", "bin/cfa4-cli", "bin/cfa4-qt"):
             if not files[name].mode & 0o111 or files[name].size == 0:
@@ -487,6 +514,7 @@ def verify_deb(path: Path, version: str) -> None:
     verify_docs(sizes, "usr/share/doc/cfa4", ".deb")
     verify_surface_runtime(sizes, "usr/bin", "usr/lib/cfa4/python", ".deb")
     verify_surface_profiles(sizes, "usr/share/cfa4/control-surfaces", ".deb")
+    verify_brushes(sizes, "usr/share/cfa4/brushes", ".deb")
     verify_shotcut_scope(names, ".deb")
     # the Ubuntu archive provides PySide6 to the .deb; it never carries its own
     if any(name.startswith(PYSIDE6_DIR + "/") for name in names):

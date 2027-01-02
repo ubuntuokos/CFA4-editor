@@ -47,6 +47,8 @@
 	Align to Video Frame	Uitlijnen op videoframe
 	Align to Video Frame as Group	Als groep uitlijnen op videoframe
 	All Panels	Alle panelen
+	Viewer Focus	Focus op voorbeeld
+	Bin and Monitors	Bak en monitoren
 	All files	Alle bestanden
 	Amplitude and Compression	Amplitude en compressie
 	An engine without `serve` was built from a branch without the Qt GUI: switch to the Qt GUI branch and build again, or pass --engine PATH.	Een engine zonder `serve` is gebouwd vanuit een branch zonder de Qt-GUI: schakel over naar de Qt-GUI-branch en bouw opnieuw, of geef --engine PATH op.
@@ -499,6 +501,8 @@
 	Step Back 1 Frame (Left)	1 frame terug (links)
 	Step Forward 1 Frame (Right)	1 frame vooruit (rechts)
 	Darkest	Donkerst
+	Charcoal	Houtskool
+	Classic	Klassiek
 	Next Appearance Mode	Volgende weergavemodus
 	(no sequence)	(geen reeks)
 	All markers are hidden by the colour filter.	Alle markeringen zijn verborgen door het kleurfilter.
@@ -7749,3 +7753,34 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} verwijderd u
 	Read only: running workflows cannot be changed from here yet.	Alleen-lezen: lopende werkstromen kunnen hier nog niet worden gewijzigd.
 	Blur Background…	Achtergrond vervagen…
 	Replace Background…	Achtergrond vervangen…
+	Command Search…	Opdracht zoeken…
+	Command Search	Opdrachten zoeken
+	Search commands, effects and panels	Zoek opdrachten, effecten en panelen
+	Enter: run · Ctrl+D: favourite	Enter: uitvoeren · Ctrl+D: favoriet
+	only from its menu	alleen via het menu
+	{name} cannot simply be taken back. Press Enter again to run it.	{name} is niet zomaar terug te draaien. Druk nogmaals op Enter om het uit te voeren.
+	Search parameters	Parameters zoeken
+	Favorite parameters	Favoriete parameters
+	“{w}” is not heard or marked on the timeline; the block stays where it was	“{w}” wordt niet uitgesproken en staat niet als markering op de tijdlijn; het blok blijft waar het was
+	“{w}” comes before its page can start; the page starts at its place	“{w}” valt voordat de pagina kan beginnen; de pagina begint op haar plaats
+	on a roll or crawl only the page's first moment counts; “{w}” is ignored	op een rol- of looptekstpagina telt alleen het eerste moment van de pagina; “{w}” wordt genegeerd
+	“{w}” comes before its page starts; the block shows with the page	“{w}” valt vóór het begin van de pagina; het blok verschijnt met de pagina
+	“{w}” comes after its page has ended; the block shows with the page	“{w}” valt na het einde van de pagina; het blok verschijnt met de pagina
+	“{w}”: its block is not on a page	“{w}”: het blok staat op geen enkele pagina
+	a moment to appear at stands on a row without a name or picture; it is ignored	een verschijnmoment staat op een rij zonder naam of afbeelding; het wordt genegeerd
+	the block already has a moment to appear at; this one is ignored	het blok heeft al een verschijnmoment; dit wordt genegeerd
+	“{v}” is not a moment to appear at: write a spoken word in quotes, a narration cue in brackets ([intro]) or a timeline marker after # (#Cast)	“{v}” is geen verschijnmoment: schrijf een gesproken woord tussen aanhalingstekens, een vertelcue tussen vierkante haken ([intro]) of een tijdlijnmarkering na # (#Cast)
+	Until the narration ends ({time})	Tot het einde van de voice-over ({time})
+	Set 3D Asset Details	Gegevens van 3D-asset instellen
+	No job has run yet.	Er is nog geen taak uitgevoerd.
+	This version of the AI service does not support jobs.	Deze versie van de AI-service ondersteunt geen taken.
+	Add FCC Proxy	FCC-proxy toevoegen
+	Allow providers outside this computer	Aanbieders buiten deze computer toestaan
+	FCC forwards what it gets to other services. CFA4 cannot check where it goes.	FCC stuurt wat het ontvangt door naar andere diensten. CFA4 kan niet controleren waar het terechtkomt.
+	May get project text	Mag projecttekst ontvangen
+	May get text I type	Mag de tekst ontvangen die ik typ
+	Needs a key	Vereist een sleutel
+	Store the key in the secret store as: {name}	Bewaar de sleutel in de geheimenopslag als: {name}
+	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	De CFA4-database is niet beschikbaar, dus er kan niets worden toegestaan en er wordt niets verzonden.
+	The server asks for a key. Store it in the secret store.	De server vraagt om een sleutel. Bewaar die in de geheimenopslag.
+	Use http:// for a server on this computer, or https:// for a provider on the internet.	Gebruik http:// voor een server op deze computer, of https:// voor een aanbieder op internet.

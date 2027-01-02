@@ -700,7 +700,7 @@ def audit(dist: Path, version: str) -> dict:
             "status": "PASS_STAGING_ONLY",
             "not_proven": [
                 "clean VM .deb install and removal",
-                "KDE/GNOME/Cinnamon desktop integration",
+                "KDE desktop integration",
                 "GPU, dynamic-loaded libraries, licensing and distribution",
             ],
         }

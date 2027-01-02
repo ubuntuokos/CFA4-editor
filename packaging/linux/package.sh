@@ -217,6 +217,9 @@ install -m644 "$ROOT"/packaging/mpv-shaders/*.glsl "$ROOT/packaging/mpv-shaders/
 # the built-in control-surface profiles, one file each, the same files the engine embeds (F2-B2, D-9)
 install -d "$STAGE/usr/share/cfa4/control-surfaces"
 install -m644 "$ROOT"/crates/engine/profiles/*.json "$STAGE/usr/share/cfa4/control-surfaces/"
+# the bundled CC0 brush presets with their attribution sidecars (CFA4-IMAGE-INTELLIGENCE-001 K2.3)
+install -d "$STAGE/usr/share/cfa4/brushes"
+cp -R "$ROOT/assets/brushes/." "$STAGE/usr/share/cfa4/brushes/"
 mkdir -p "$STAGE/usr/share/icons"
 cp -R "$ROOT/assets/cfa4/hicolor" "$STAGE/usr/share/icons/"
 # the credits entry's own icon (F10-C23a), GPL, not part of the logo

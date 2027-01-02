@@ -21,6 +21,7 @@
 
 #![deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable)]
 
+pub mod ai_provider;
 #[cfg(feature = "assurance")]
 pub mod assurance;
 #[cfg(feature = "assurance")]
@@ -45,10 +46,12 @@ pub mod plan;
 pub mod plan_annotations;
 pub mod plan_api;
 pub mod pmem;
+pub mod pmem_api;
 pub(crate) mod role;
 pub mod setup;
 pub mod story;
 pub mod story_api;
+mod story_cast;
 pub mod story_studio;
 pub mod tasks;
 pub mod texture_cache;

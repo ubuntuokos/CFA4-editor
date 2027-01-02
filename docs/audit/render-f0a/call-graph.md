@@ -125,11 +125,14 @@ graph LR
 | `cfa4-cli/engine_log.rs` | `cfa4-engine` | `settings` |
 | `cfa4-cli/ff_args.rs` | `cfa4-time` | `TICKS_PER_SECOND` |
 | `cfa4-cli/ff_cmd.rs` | `cfa4-time` | `TICKS_PER_SECOND`, `Tick` |
+| `cfa4-cli/gpu_conformance.rs` | `cfa4-export` | `EncoderFrame`, `rgba_to_yuv420_8` |
+| `cfa4-cli/gpu_conformance.rs` | `cfa4-frame` | `PixelData` |
+| `cfa4-cli/gpu_conformance.rs` | `cfa4-gpu` | `export_renderer`, `transfer` |
 | `cfa4-cli/gpu_multi.rs` | `cfa4-gpu` | `export_renderer`, `multi`, `transfer` |
 | `cfa4-cli/gpu_report.rs` | `cfa4-gpu` | `transfer` |
 | `cfa4-cli/gpu_report.rs` | `cfa4-route` | `Vendor` |
 | `cfa4-cli/gpu_transfer.rs` | `cfa4-gpu` | `export_renderer`, `transfer` |
-| `cfa4-cli/main.rs` | `cfa4-engine` | `Session`, `agent_host`, `autosave`, `caption_revision`, `media_pool`, `render`, `render_sliced`, `security`, `workflow` |
+| `cfa4-cli/main.rs` | `cfa4-engine` | `Session`, `agent_host`, `ai_provider`, `autosave`, `caption_revision`, `media_pool`, `render`, `render_sliced`, `security`, `workflow` |
 | `cfa4-cli/main.rs` | `cfa4-export` | `FrameRenderer`, `register_frame_renderer` |
 | `cfa4-cli/main.rs` | `cfa4-ffmpeg` | `EXTRA_AUDIO_EXTENSIONS`, `EXTRA_VIDEO_EXTENSIONS`, `register`, `register_status` |
 | `cfa4-cli/main.rs` | `cfa4-frame` | `PixelData`, `VideoFrame` |
@@ -140,6 +143,7 @@ graph LR
 | `cfa4-cli/main.rs` | `cfa4-render` | `Image`, `RenderOptions`, `SourceProvider` |
 | `cfa4-cli/main.rs` | `cfa4-time` | `Tick` |
 | `cfa4-cli/media_ops.rs` | `cfa4-ffmpeg` | `MIN_VERSION` |
+| `cfa4-cli/memory_host.rs` | `cfa4-engine` | `autosave`, `memory` |
 | `cfa4-cli/probe.rs` | `cfa4-media` | `MediaInfo`, `MediaSource`, `encrypted`, `open_with_fallback`, `reader`, `sequence`, `wav` |
 | `cfa4-cli/probe.rs` | `cfa4-time` | `FrameRate` |
 | `cfa4-cli/qc.rs` | `cfa4-qc` | `Checkpoint`, `Expectation`, `check_file_resumable`, `profile`, `report`, `userdir` |
@@ -258,6 +262,8 @@ graph LR
 | `cfa4-engine/credits.rs` | `cfa4-project` | `ClipId`, `EffectKind`, `GraphicMeta`, `ItemKind`, `Label`, `Param`, `ParamValue`, `Project`, `Track`, `TrackId`, `TrackItem`, `TrackKind`, `Transition`, `TransitionId`, `find_effect`, `graphic`, `graphic_design`, `gtemplate`, `vtransition` |
 | `cfa4-engine/credits.rs` | `cfa4-render` | `SourceProvider`, `audio`, `graphic_clip`, `image` |
 | `cfa4-engine/credits.rs` | `cfa4-time` | `FrameRate`, `TICKS_PER_SECOND`, `Tick`, `TimeRange` |
+| `cfa4-engine/credits_appear.rs` | `cfa4-project` | `EffectInstance` |
+| `cfa4-engine/credits_appear.rs` | `cfa4-time` | `Tick` |
 | `cfa4-engine/dcp_export.rs` | `cfa4-export` | `DcpAspect`, `DcpStereo`, `dcp_export_rate`, `export_range` |
 | `cfa4-engine/dcp_export.rs` | `cfa4-project` | `ItemId` |
 | `cfa4-engine/dcp_export.rs` | `cfa4-time` | `Tick` |
@@ -541,6 +547,7 @@ graph LR
 | `cfa4-engine/scene3d.rs` | `cfa4-project` | `Project`, `scene3d` |
 | `cfa4-engine/scene3d_core.rs` | `cfa4-project` | `scene3d` |
 | `cfa4-engine/scene3d_core.rs` | `cfa4-time` | `Tick` |
+| `cfa4-engine/scene3d_registry.rs` | `cfa4-project` | `scene3d` |
 | `cfa4-engine/scene3d_validate.rs` | `cfa4-project` | `scene3d` |
 | `cfa4-engine/scene_detect.rs` | `cfa4-export` | `Report` |
 | `cfa4-engine/scene_detect.rs` | `cfa4-media` | `FrameRequest`, `SharedSource` |
@@ -650,6 +657,7 @@ graph LR
 | `cfa4-engine/variants.rs` | `cfa4-project` | `ItemId`, `Sequence`, `graphic`, `graphic_design` |
 | `cfa4-engine/vdb.rs` | `cfa4-media` | `sequence` |
 | `cfa4-engine/vdb.rs` | `cfa4-project` | `BinId`, `ItemId` |
+| `cfa4-engine/vfx_graph.rs` | `cfa4-project` | `vfx_graph` |
 | `cfa4-engine/viewport3d.rs` | `cfa4-project` | `scene3d` |
 | `cfa4-engine/viewport3d.rs` | `cfa4-time` | `Tick` |
 | `cfa4-engine/viewport3d_geometry.rs` | `cfa4-project` | `scene3d` |
@@ -1181,7 +1189,7 @@ graph LR
 
 ## 4. Nyilvános típusok osztályonként
 
-A többi 1017 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
+A többi 1028 nyilvános típus („other” osztály) csak a `call-graph.json`-ban szerepel.
 
 ### Képkocka, kép, pixel (44)
 

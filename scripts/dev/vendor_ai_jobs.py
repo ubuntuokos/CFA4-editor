@@ -36,8 +36,8 @@ SPATIAL_REV = "49b167b2e2827cad619d144187153e35f5a2d038"
 SPATIAL_OPS_REV = "971b8c6761d76e61a3644dc846fd7163f784dab7"
 # CFA4-AI_modules #690 (SMI-11)
 RECON_REV = "dc0f7125a71fc943454ff6222c3666725f9e3b9b"
-# CFA4-AI_modules #784 (AGUI-F5) is in this main commit
-PROVIDER_REV = "d1fb01cebffa645b861ed67c3d04af2758bd6f96"
+# CFA4-AI_modules #935 (AGUI-F6) is in this main commit
+PROVIDER_REV = "dbaf30feef245bf944a264f273362afaf4bf10d4"
 
 # Crates whose ledger also carries a SHA-256 per copied source file. The older snapshots keep the
 # Git blob SHA-1 ledger until they are re-pinned.

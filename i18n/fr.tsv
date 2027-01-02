@@ -39,6 +39,8 @@
 	Align to Video Frame	Aligner sur l'image vidéo
 	Align to Video Frame as Group	Aligner sur l'image vidéo en tant que groupe
 	All Panels	Tous les panneaux
+	Viewer Focus	Priorité au moniteur
+	Bin and Monitors	Chutier et moniteurs
 	Alpha	Alpha
 	Appearance	Apparence
 	Appearance…	Apparence…
@@ -103,6 +105,8 @@
 	Create Proxies…	Créer des proxys…
 	Cut	Couper
 	Darkest	Le plus sombre
+	Charcoal	Charbon
+	Classic	Classique
 	Delete Render Files	Supprimer les fichiers de rendu
 	Delete Render Files In to Out	Supprimer les fichiers de rendu de l'entrée à la sortie
 	Delete Tracks…	Supprimer des pistes…
@@ -7754,3 +7758,34 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} supprimé de
 	Read only: running workflows cannot be changed from here yet.	Lecture seule : les flux de travail en cours ne peuvent pas encore être modifiés ici.
 	Blur Background…	Flouter l'arrière-plan…
 	Replace Background…	Remplacer l'arrière-plan…
+	Command Search…	Rechercher une commande…
+	Command Search	Recherche de commandes
+	Search commands, effects and panels	Rechercher des commandes, effets et panneaux
+	Enter: run · Ctrl+D: favourite	Entrée : exécuter · Ctrl+D : favori
+	only from its menu	seulement depuis son menu
+	{name} cannot simply be taken back. Press Enter again to run it.	{name} ne s'annule pas simplement. Appuyez de nouveau sur Entrée pour l'exécuter.
+	Search parameters	Rechercher des paramètres
+	Favorite parameters	Paramètres favoris
+	“{w}” is not heard or marked on the timeline; the block stays where it was	“{w}” n'est ni prononcé ni marqué sur la timeline ; le bloc reste à sa place
+	“{w}” comes before its page can start; the page starts at its place	“{w}” arrive avant que sa page puisse commencer ; la page commence à sa place
+	on a roll or crawl only the page's first moment counts; “{w}” is ignored	sur un défilement vertical ou horizontal, seul le premier moment de la page compte ; “{w}” est ignoré
+	“{w}” comes before its page starts; the block shows with the page	“{w}” arrive avant le début de sa page ; le bloc apparaît avec la page
+	“{w}” comes after its page has ended; the block shows with the page	“{w}” arrive après la fin de sa page ; le bloc apparaît avec la page
+	“{w}”: its block is not on a page	“{w}” : son bloc n'est sur aucune page
+	a moment to appear at stands on a row without a name or picture; it is ignored	un moment d'apparition se trouve sur une ligne sans nom ni image ; il est ignoré
+	the block already has a moment to appear at; this one is ignored	le bloc a déjà un moment d'apparition ; celui-ci est ignoré
+	“{v}” is not a moment to appear at: write a spoken word in quotes, a narration cue in brackets ([intro]) or a timeline marker after # (#Cast)	“{v}” n'est pas un moment d'apparition : écrivez un mot prononcé entre guillemets, un repère de narration entre crochets ([intro]) ou un marqueur de timeline après # (#Distribution)
+	Until the narration ends ({time})	Jusqu'à la fin de la narration ({time})
+	Set 3D Asset Details	Définir les informations de la ressource 3D
+	No job has run yet.	Aucune tâche n’a encore été exécutée.
+	This version of the AI service does not support jobs.	Cette version du service d’IA ne prend pas en charge les tâches.
+	Add FCC Proxy	Ajouter le proxy FCC
+	Allow providers outside this computer	Autoriser des fournisseurs hors de cet ordinateur
+	FCC forwards what it gets to other services. CFA4 cannot check where it goes.	FCC transmet ce qu'il reçoit à d'autres services. CFA4 ne peut pas vérifier où cela va.
+	May get project text	Peut recevoir du texte du projet
+	May get text I type	Peut recevoir le texte que je saisis
+	Needs a key	Nécessite une clé
+	Store the key in the secret store as: {name}	Enregistrez la clé dans le coffre de secrets sous : {name}
+	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	La base de données CFA4 n'est pas disponible : rien ne peut être autorisé et rien n'est envoyé.
+	The server asks for a key. Store it in the secret store.	Le serveur demande une clé. Enregistrez-la dans le coffre de secrets.
+	Use http:// for a server on this computer, or https:// for a provider on the internet.	Utilisez http:// pour un serveur sur cet ordinateur, ou https:// pour un fournisseur sur internet.

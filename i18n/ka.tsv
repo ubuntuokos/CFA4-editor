@@ -50,6 +50,8 @@
 	Align to Video Frame	ვიდეოკადრზე სწორება
 	Align to Video Frame as Group	ვიდეოკადრზე სწორება ჯგუფად
 	All Panels	ყველა პანელი
+	Viewer Focus	ფოკუსი გადახედვაზე
+	Bin and Monitors	საქაღალდე და მონიტორები
 	All files	ყველა ფაილი
 	Amplitude and Compression	ამპლიტუდა და შეკუმშვა
 	An engine without `serve` was built from a branch without the Qt GUI: switch to the Qt GUI branch and build again, or pass --engine PATH.	`serve`-ის გარეშე ძრავა აწყობილია Qt GUI-ს არმქონე შტოდან: გადადით Qt GUI-ს შტოზე და ააწყვეთ ხელახლა, ან მიუთითეთ --engine PATH.
@@ -522,6 +524,8 @@
 	Step Back 1 Frame (Left)	1 კადრით უკან (მარცხენა ისარი)
 	Step Forward 1 Frame (Right)	1 კადრით წინ (მარჯვენა ისარი)
 	Darkest	ყველაზე მუქი
+	Charcoal	ნახშირი
+	Classic	კლასიკური
 	Next Appearance Mode	იერსახის შემდეგი რეჟიმი
 	(no sequence)	(მიმდევრობა არ არის)
 	All markers are hidden by the colour filter.	ყველა მარკერი დამალულია ფერის ფილტრით.
@@ -7556,7 +7560,7 @@ skills.error	SKILL_NOT_FOUND	სკილი ვერ მოიძებნა.
 skills.error	SKILL_PATH_ESCAPE	სკილი თავისი დირექტორიიდან გავიდოდა (აკრძალული გზა ან სიმბოლური ბმული).
 skills.error	SKILL_UNKNOWN_ID	რეესტრში ამ იდენტიფიკატორით სკილი არ არის.
 	Files	ფაილები
-	Validated	დადასტურებული
+	Validated	დამოწმებული
 	Reviewed	განხილული
 	Review queue	განხილვის რიგი
 	Released	გათავისუფლებული
@@ -7752,3 +7756,34 @@ skills.install	Removed the skill {name} from {target}.	სქილი {name} �
 	Read only: running workflows cannot be changed from here yet.	მხოლოდ წასაკითხად: მიმდინარე სამუშაო პროცესების აქედან შეცვლა ჯერ შეუძლებელია.
 	Blur Background…	ფონის დაბინდვა…
 	Replace Background…	ფონის ჩანაცვლება…
+	Command Search…	ბრძანების ძებნა…
+	Command Search	ბრძანების ძებნა
+	Search commands, effects and panels	ბრძანებების, ეფექტებისა და პანელების ძებნა
+	Enter: run · Ctrl+D: favourite	Enter: გაშვება · Ctrl+D: რჩეული
+	only from its menu	მხოლოდ მენიუდან
+	{name} cannot simply be taken back. Press Enter again to run it.	{name} მარტივად ვერ გაუქმდება. გასაშვებად კვლავ დააჭირეთ Enter-ს.
+	Search parameters	პარამეტრების ძებნა
+	Favorite parameters	რჩეული პარამეტრები
+	“{w}” is not heard or marked on the timeline; the block stays where it was	“{w}” არ ისმის და არც დროის ზოლზეა მონიშნული; ბლოკი თავის ადგილზე რჩება
+	“{w}” comes before its page can start; the page starts at its place	“{w}” მოდის მანამ, სანამ გვერდი დაიწყება; გვერდი თავის ადგილზე იწყება
+	on a roll or crawl only the page's first moment counts; “{w}” is ignored	გადახვევად ან მორბენალ გვერდზე მხოლოდ გვერდის პირველი მომენტი ითვლება; “{w}” იგნორირებულია
+	“{w}” comes before its page starts; the block shows with the page	“{w}” მოდის გვერდის დაწყებამდე; ბლოკი გვერდთან ერთად ჩნდება
+	“{w}” comes after its page has ended; the block shows with the page	“{w}” მოდის გვერდის დასრულების შემდეგ; ბლოკი გვერდთან ერთად ჩნდება
+	“{w}”: its block is not on a page	“{w}”: მისი ბლოკი არცერთ გვერდზე არ არის
+	a moment to appear at stands on a row without a name or picture; it is ignored	გამოჩენის მომენტი დგას სტრიქონზე სახელისა და სურათის გარეშე; იგნორირებულია
+	the block already has a moment to appear at; this one is ignored	ბლოკს უკვე აქვს გამოჩენის მომენტი; ეს იგნორირებულია
+	“{v}” is not a moment to appear at: write a spoken word in quotes, a narration cue in brackets ([intro]) or a timeline marker after # (#Cast)	“{v}” არ არის გამოჩენის მომენტი: დაწერეთ წარმოთქმული სიტყვა ბრჭყალებში, თხრობის ნიშანი კვადრატულ ფრჩხილებში ([intro]) ან დროის ზოლის მარკერი # -ის შემდეგ (#მსახიობები)
+	Until the narration ends ({time})	სანამ თხრობა დასრულდება ({time})
+	Set 3D Asset Details	3D რესურსის მონაცემების დაყენება
+	No job has run yet.	ამოცანა ჯერ არ შესრულებულა.
+	This version of the AI service does not support jobs.	AI სერვისის ამ ვერსიას ამოცანების მხარდაჭერა არ აქვს.
+	Add FCC Proxy	FCC პროქსის დამატება
+	Allow providers outside this computer	ამ კომპიუტერის გარეთ მომწოდებლების დაშვება
+	FCC forwards what it gets to other services. CFA4 cannot check where it goes.	FCC მიღებულს სხვა სერვისებს გადასცემს. CFA4 ვერ შეამოწმებს, სად მიდის.
+	May get project text	შეუძლია მიიღოს პროექტის ტექსტი
+	May get text I type	შეუძლია მიიღოს ჩემი აკრეფილი ტექსტი
+	Needs a key	საჭიროებს გასაღებს
+	Store the key in the secret store as: {name}	შეინახეთ გასაღები საიდუმლოებების საცავში სახელით: {name}
+	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	CFA4-ის მონაცემთა ბაზა მიუწვდომელია, ამიტომ ვერაფერი დაიშვება და არაფერი იგზავნება.
+	The server asks for a key. Store it in the secret store.	სერვერი გასაღებს ითხოვს. შეინახეთ ის საიდუმლოებების საცავში.
+	Use http:// for a server on this computer, or https:// for a provider on the internet.	ამ კომპიუტერის სერვერისთვის გამოიყენეთ http://, ინტერნეტის მომწოდებლისთვის კი https://.

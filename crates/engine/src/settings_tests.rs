@@ -1351,8 +1351,8 @@ fn cfa4_theme_is_a_dark_choice_and_the_old_values_keep_working() {
     assert!(s.execute("prefs.set", json!({"key": "appearance.lightTheme", "value": "cfa4"})).is_err(), "not a light theme");
     // the values of the other three are unchanged, in the order the clients list them
     let themes: Vec<&str> = settings::DARK_THEMES.iter().chain(settings::LIGHT_THEMES).map(|(v, _)| *v).collect();
-    assert_eq!(themes, ["darkest", "dark", "cfa4", "light"]);
-    for old in ["darkest", "dark", "light"] {
+    assert_eq!(themes, ["darkest", "dark", "cfa4", "charcoal", "classic", "light"]);
+    for old in ["darkest", "dark", "light", "cfa4", "charcoal", "classic"] {
         set(&mut s, "appearance.colorTheme", json!(old));
         assert_eq!(s.prefs.appearance.shown_theme(None), old, "{old}");
     }

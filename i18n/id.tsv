@@ -44,6 +44,8 @@
 	Align to Video Frame	Ratakan ke Bingkai Video
 	Align to Video Frame as Group	Ratakan ke Bingkai Video sebagai Grup
 	All Panels	Semua Panel
+	Viewer Focus	Fokus pada pratinjau
+	Bin and Monitors	Bin dan monitor
 	Alpha	Alfa
 	Appearance	Penampilan
 	Appearance…	Penampilan…
@@ -108,6 +110,8 @@
 	Create Proxies…	Buat Proksi…
 	Cut	Potong
 	Darkest	Tergelap
+	Charcoal	Arang
+	Classic	Klasik
 	Delete Render Files	Hapus Berkas Render
 	Delete Render Files In to Out	Hapus Berkas Render dari Masuk ke Keluar
 	Delete Tracks…	Hapus Trek…
@@ -7757,3 +7761,34 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} dihapus dari
 	Read only: running workflows cannot be changed from here yet.	Hanya baca: alur kerja yang berjalan belum dapat diubah dari sini.
 	Blur Background…	Buramkan latar belakang…
 	Replace Background…	Ganti latar belakang…
+	Command Search…	Cari Perintah…
+	Command Search	Pencarian Perintah
+	Search commands, effects and panels	Cari perintah, efek, dan panel
+	Enter: run · Ctrl+D: favourite	Enter: jalankan · Ctrl+D: favorit
+	only from its menu	hanya dari menunya
+	{name} cannot simply be taken back. Press Enter again to run it.	{name} tidak bisa begitu saja dibatalkan. Tekan Enter lagi untuk menjalankannya.
+	Search parameters	Cari parameter
+	Favorite parameters	Parameter favorit
+	“{w}” is not heard or marked on the timeline; the block stays where it was	“{w}” tidak diucapkan dan tidak ditandai di linimasa; blok tetap di tempatnya
+	“{w}” comes before its page can start; the page starts at its place	“{w}” datang sebelum halamannya bisa dimulai; halaman dimulai di tempatnya
+	on a roll or crawl only the page's first moment counts; “{w}” is ignored	pada halaman gulir atau berjalan hanya momen pertama halaman yang dihitung; “{w}” diabaikan
+	“{w}” comes before its page starts; the block shows with the page	“{w}” datang sebelum halamannya dimulai; blok muncul bersama halaman
+	“{w}” comes after its page has ended; the block shows with the page	“{w}” datang setelah halamannya berakhir; blok muncul bersama halaman
+	“{w}”: its block is not on a page	“{w}”: bloknya tidak ada di halaman mana pun
+	a moment to appear at stands on a row without a name or picture; it is ignored	momen muncul ada di baris tanpa nama atau gambar; diabaikan
+	the block already has a moment to appear at; this one is ignored	blok sudah punya momen muncul; yang ini diabaikan
+	“{v}” is not a moment to appear at: write a spoken word in quotes, a narration cue in brackets ([intro]) or a timeline marker after # (#Cast)	“{v}” bukan momen muncul: tulis kata yang diucapkan dalam tanda kutip, penanda narasi dalam kurung siku ([intro]) atau penanda linimasa setelah # (#Pemeran)
+	Until the narration ends ({time})	Sampai narasi berakhir ({time})
+	Set 3D Asset Details	Atur Detail Aset 3D
+	No job has run yet.	Belum ada tugas yang dijalankan.
+	This version of the AI service does not support jobs.	Versi layanan AI ini tidak mendukung tugas.
+	Add FCC Proxy	Tambah proxy FCC
+	Allow providers outside this computer	Izinkan penyedia di luar komputer ini
+	FCC forwards what it gets to other services. CFA4 cannot check where it goes.	FCC meneruskan yang diterimanya ke layanan lain. CFA4 tidak dapat memeriksa ke mana perginya.
+	May get project text	Boleh menerima teks proyek
+	May get text I type	Boleh menerima teks yang saya ketik
+	Needs a key	Memerlukan kunci
+	Store the key in the secret store as: {name}	Simpan kunci di penyimpanan rahasia sebagai: {name}
+	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	Basis data CFA4 tidak tersedia, jadi tidak ada yang bisa diizinkan dan tidak ada yang dikirim.
+	The server asks for a key. Store it in the secret store.	Server meminta kunci. Simpan di penyimpanan rahasia.
+	Use http:// for a server on this computer, or https:// for a provider on the internet.	Gunakan http:// untuk server di komputer ini, atau https:// untuk penyedia di internet.

@@ -60,6 +60,8 @@ pub fn command_specs() -> &'static [CommandSpec] {
 /// `ingest.release` (taking a recording out of quarantine) joined on the owner's decision of 2026-12-24.
 /// `export.postCommand.set` (the command run after an export, KDN-15 c) joined on the owner's approval of D-18 (2026-12-25).
 /// `ai.provider.declareLocal` (the statement that an AI server runs on this computer) joined on the owner's decision of 2026-12-30 ("Igen, csak ember").
+/// `transcript.downloadModel` (accepting a model licence and downloading it) joined on the owner's approval of 2026-12-30
+/// (CFA4-AUDIO-LAYER-MASTER-PLAN-001 chapter 19).
 /// `surface.osc.lan.set` (opening the OSC socket to the network) is the human decision of plan CFA4-CONTROL-SURFACE-001 D-5 (approved 2026-12-23).
 pub const HUMAN_ONLY: &[&str] = &[
     "expr.approve",
@@ -70,12 +72,16 @@ pub const HUMAN_ONLY: &[&str] = &[
     "external.approval.decide",
     "external.log",
     "tts.downloadVoices",
+    "transcript.downloadModel",
     "creative.project.approve",
     "creative.proposal.approve",
     "creative.skill.makeAvailable",
     "creative.canvas.applyCritical",
     "aiRuntime.acceptLicense",
     "ai.provider.declareLocal",
+    "ai.provider.allowExternal",
+    "ai.provider.consent.grant",
+    "ai.provider.consent.revoke",
     "ai.job.approve",
     "ingest.release",
     "export.postCommand.set",
@@ -85,6 +91,10 @@ pub const HUMAN_ONLY: &[&str] = &[
     "skill.release",
     "skill.delete",
     "skill.harness.install",
+    // CFA4-AGENTIC-INTELLIGENCE-001 6.8: what confirms project memory or re-keys it (restore,
+    // transfer, export and import join with their commands)
+    "memory.confirm",
+    "memory.space.resolve",
 ];
 
 /// Whether `id` is a `human_only` command.
@@ -1995,6 +2005,8 @@ fn build() -> Vec<CommandSpec> {
                 .collect();
             supplementary.sort_by_key(|(place, _)| *place);
             list.extend(supplementary.into_iter().map(|(_, v)| v));
+            // what the Adapter Registry says about each (CFA4-ADAPTER-REGISTRY-001 §5.1)
+            crate::media_route::annotate(&mut list);
             let route = cfa4_route::report::snapshot().chains.into_iter().find(|c| c.task.as_str() == crate::media_route::FALLBACK_TASK);
             Ok(json!({"backends": list, "route": route, "importable": cfa4_media::importable_extensions()}))
         }),
@@ -2039,7 +2051,11 @@ fn build() -> Vec<CommandSpec> {
             has_seq,
             crate::export_tools::export_media
         ),
-        query!("jobs.list", "List Jobs", "{}", |s, _| Ok(Value::Array(s.jobs.iter().map(|j| crate::export_tools::job_json(s, j)).collect()))),
+        query!("jobs.list", "List Jobs", "{}", |s, _| {
+            // a host with no per-frame loop (headless MCP) starts its waiting jobs by asking
+            crate::background::pump(s);
+            Ok(Value::Array(s.jobs.iter().map(|j| crate::export_tools::job_json(s, j)).collect()))
+        }),
         // ACS-6: the CFA4 task queue the heavy work goes through (state, request, why it waits)
         query!("tasks.list", "List Tasks", "{}", |s, _| Ok(s.tasks.to_json())),
         // CFA4-TASK-CONTROL-CENTER-001 T2: the ended tasks of this and earlier sessions, read only
@@ -4310,6 +4326,7 @@ fn build() -> Vec<CommandSpec> {
     ];
     crate::sequence_tools::splice(&mut v);
     v.extend(crate::captions::commands());
+    v.extend(crate::memory::commands());
     v.extend(crate::settings::commands());
     v.extend(crate::timecode_sync::commands());
     v.extend(crate::multicam_auto::commands());
@@ -4322,6 +4339,7 @@ fn build() -> Vec<CommandSpec> {
     v.extend(crate::essential_sound::commands());
     v.extend(crate::vdb::commands());
     v.extend(crate::expr::commands());
+    v.extend(crate::vfx_graph::commands());
     v.extend(crate::external_approval::commands());
     v.extend(crate::plan::commands());
     v.extend(crate::tacks::commands());
@@ -4408,6 +4426,7 @@ fn build() -> Vec<CommandSpec> {
     v.extend(crate::dcp_export::commands());
     v.extend(crate::ai_runtime::commands());
     v.extend(crate::ai_provider::specs());
+    v.extend(crate::ai_runtime_jobs::commands());
     v.extend(crate::ai_jobs_commands::commands());
     v.extend(crate::transcript::commands());
     v.extend(crate::external_import::commands());

@@ -99,9 +99,12 @@ EGUI_WORKSPACES = (
     (N_("Captions and Graphics"), "Alt+Shift+6"),
 )
 ALL_PANELS = N_("All Panels")
+# DS8b (CFA4-DESIGN-SYSTEM-001 §11.12, D-DS17): two more built-in layouts, CFA4's own, no shortcut (Alt+Shift+7/8 are the
+# engine's Learning and Review presets); only the dock arrangement changes, saved workspaces are not touched
+PRESET_WORKSPACES = (N_("Viewer Focus"), N_("Bin and Monitors"))
 # Settings ▸ General ▸ Interface ▸ Simple: its own built-in workspace, not on the Window menu
 SIMPLE_WORKSPACE = N_("Simple")
-BUILTIN_NAMES = frozenset([*(n for n, _k in EGUI_WORKSPACES), ALL_PANELS, SIMPLE_WORKSPACE])
+BUILTIN_NAMES = frozenset([*(n for n, _k in EGUI_WORKSPACES), ALL_PANELS, *PRESET_WORKSPACES, SIMPLE_WORKSPACE])
 NOT_YET = N_("Not yet in the Qt GUI (see docs/qt-parity.md)")
 
 
@@ -151,7 +154,7 @@ class Workspaces:
         self.settings.setValue(f"workspaces/{self.current}", self.window.saveState(self.version))
 
     def all_names(self) -> list[str]:
-        return [*(n for n, _k in EGUI_WORKSPACES), ALL_PANELS, *self.names()]
+        return [*(n for n, _k in EGUI_WORKSPACES), ALL_PANELS, *PRESET_WORKSPACES, *self.names()]
 
     def changed(self, name: str) -> bool:
         """A workspace with a saved layout (a built-in one saved with changes)."""
@@ -316,7 +319,7 @@ def build_window_menu(
     ws.setObjectName("menu.Window.Workspaces")
     ws.setToolTipsVisible(True)
     group = QActionGroup(window)
-    for name, key in (*EGUI_WORKSPACES, (ALL_PANELS, "")):
+    for name, key in (*EGUI_WORKSPACES, (ALL_PANELS, ""), *((n, "") for n in PRESET_WORKSPACES)):
         a = QAction(tr(name), window)
         a.setObjectName(f"window.workspace.{name.replace(' ', '')}")
         a.setCheckable(True)
@@ -417,7 +420,7 @@ def workspace_command(name: str) -> str:
 def window_commands() -> list[tuple[str, str, list[str], str]]:
     """(id, label, menu, default key) of the Window-menu commands, for the engine's shortcut set."""
     out: list[tuple[str, str, list[str], str]] = [
-        (workspace_command(name), name, ["Window", "Workspaces"], key) for name, key in (*EGUI_WORKSPACES, (ALL_PANELS, ""))
+        (workspace_command(name), name, ["Window", "Workspaces"], key) for name, key in (*EGUI_WORKSPACES, (ALL_PANELS, ""), *((n, "") for n in PRESET_WORKSPACES))
     ]
     out += [
         ("window.workspace.reset", N_("Reset to Saved Layout"), ["Window", "Workspaces"], "Alt+Shift+0"),

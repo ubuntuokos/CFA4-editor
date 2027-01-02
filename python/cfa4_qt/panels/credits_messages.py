@@ -88,6 +88,21 @@ NOTES: tuple[tuple[re.Pattern[str], str], ...] = (
     (_p(re.escape("video (tape) styles are not carried over")), N_("video (tape) styles are not carried over")),
     (_p(r"the Cinecred project has (?P<n>\d+) credits spreadsheets; " + V.format("name") + r" is used \(choose another with `credits`\)"),
      N_("the Cinecred project has {n} credits spreadsheets; “{name}” is used (choose another in the Spreadsheet field)")),
+    # F10-C21a: the Appear At column (a spoken word, a narration cue or a timeline marker)
+    (_p(V.format("w") + " is not heard or marked on the timeline; the block stays where it was"),
+     N_("“{w}” is not heard or marked on the timeline; the block stays where it was")),
+    (_p(V.format("w") + " comes before its page can start; the page starts at its place"),
+     N_("“{w}” comes before its page can start; the page starts at its place")),
+    (_p(re.escape("on a roll or crawl only the page's first moment counts; ") + V.format("w") + " is ignored"),
+     N_("on a roll or crawl only the page's first moment counts; “{w}” is ignored")),
+    (_p(V.format("w") + " comes before its page starts; the block shows with the page"), N_("“{w}” comes before its page starts; the block shows with the page")),
+    (_p(V.format("w") + " comes after its page has ended; the block shows with the page"), N_("“{w}” comes after its page has ended; the block shows with the page")),
+    (_p(V.format("w") + ": its block is not on a page"), N_("“{w}”: its block is not on a page")),
+    (_p(re.escape("a moment to appear at stands on a row without a name or picture; it is ignored")),
+     N_("a moment to appear at stands on a row without a name or picture; it is ignored")),
+    (_p(re.escape("the block already has a moment to appear at; this one is ignored")), N_("the block already has a moment to appear at; this one is ignored")),
+    (_p(V.format("v") + re.escape(" is not a moment to appear at: write a spoken word in quotes, a narration cue in brackets ([intro]) or a timeline marker after # (#Cast)")),
+     N_("“{v}” is not a moment to appear at: write a spoken word in quotes, a narration cue in brackets ([intro]) or a timeline marker after # (#Cast)")),
 )
 
 

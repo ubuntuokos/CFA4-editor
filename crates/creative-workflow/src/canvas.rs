@@ -1,12 +1,13 @@
 //! Intelligent Creative Canvas object graph, impact preview, versioned save and undo (§3.4, AC-06, AC-07, AC-11).
 
-use std::collections::{BTreeMap, BTreeSet, VecDeque};
+use std::collections::BTreeMap;
 
 use serde::{Deserialize, Serialize};
 
 use crate::error::{CreativeError, Result};
 use crate::hash::hash_text;
 use crate::ids::{MAX_EDGES, MAX_OBJECTS, MAX_VERSIONS, check_id, check_text};
+use crate::revision::{Edge, EdgeType, Node, NodeKind, ProjectGraph};
 
 /// The thirteen canvas object kinds (§3.4).
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
@@ -216,19 +217,17 @@ impl Canvas {
         if !self.objects.contains_key(id) {
             return Err(CreativeError::new("CREATIVE_CANVAS_MISSING", format!("no object '{id}'")));
         }
-        let mut seen = BTreeSet::new();
-        let mut q = VecDeque::new();
-        q.push_back(id.to_string());
-        seen.insert(id.to_string());
-        let mut affected = Vec::new();
-        while let Some(cur) = q.pop_front() {
-            for e in &self.edges {
-                if e.from == cur && seen.insert(e.to.clone()) {
-                    affected.push(e.to.clone());
-                    q.push_back(e.to.clone());
-                }
-            }
-        }
+        // one impact engine: the canvas is a project graph whose every edge invalidates (plan D0)
+        let graph = ProjectGraph {
+            nodes: self.objects.keys().map(|key| Node { id: key.clone(), kind: NodeKind::Asset, order: 0, locked: false, human_approved: false }).collect(),
+            edges: self
+                .edges
+                .iter()
+                .map(|e| Edge { from: e.from.clone(), to: e.to.clone(), edge_type: EdgeType::DependsOn, invalidate_on_revision: true })
+                .collect(),
+            documents: Vec::new(),
+        };
+        let affected = graph.plan_revision(&[id])?.affected.into_iter().filter(|a| a != id).collect();
         Ok(ImpactPreview { target_id: id.to_string(), affected, plan: plan.to_string() })
     }
 

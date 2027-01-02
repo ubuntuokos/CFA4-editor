@@ -49,6 +49,8 @@
 	Align to Video Frame	Στοίχιση ως προς το καρέ βίντεο
 	Align to Video Frame as Group	Στοίχιση ως προς το καρέ βίντεο ως ομάδα
 	All Panels	Όλα τα πάνελ
+	Viewer Focus	Εστίαση στην προβολή
+	Bin and Monitors	Φάκελος και οθόνες
 	All files	Όλα τα αρχεία
 	Amplitude and Compression	Πλάτος και συμπίεση
 	An engine without `serve` was built from a branch without the Qt GUI: switch to the Qt GUI branch and build again, or pass --engine PATH.	Μια μηχανή χωρίς `serve` δημιουργήθηκε από κλάδο χωρίς το Qt GUI: μεταβείτε στον κλάδο του Qt GUI και κάντε ξανά build, ή δώστε --engine PATH.
@@ -496,6 +498,8 @@
 	Step Back 1 Frame (Left)	Ένα καρέ πίσω (Left)
 	Step Forward 1 Frame (Right)	Ένα καρέ μπροστά (Right)
 	Darkest	Πιο σκούρο
+	Charcoal	Ανθρακί
+	Classic	Κλασική
 	(no sequence)	(καμία ακολουθία)
 	All markers are hidden by the colour filter.	Όλοι οι δείκτες είναι κρυμμένοι από το φίλτρο χρώματος.
 	Audio {n}:	Ήχος {n}:
@@ -7555,7 +7559,7 @@ skills.error	SKILL_NOT_FOUND	Το skill δεν βρέθηκε.
 skills.error	SKILL_PATH_ESCAPE	Το skill θα έβγαινε από τον δικό του κατάλογο (απαγορευμένη διαδρομή ή συμβολικός σύνδεσμος).
 skills.error	SKILL_UNKNOWN_ID	Δεν υπάρχει skill με αυτό το αναγνωριστικό στο μητρώο.
 	Files	Αρχεία
-	Validated	Επικυρώθηκε
+	Validated	Επικυρωμένο
 	Reviewed	Ελέγχθηκε
 	Review queue	Ουρά ελέγχου
 	Released	Αποδεσμεύτηκε
@@ -7751,3 +7755,34 @@ skills.install	Removed the skill {name} from {target}.	Το skill {name} αφα�
 	Read only: running workflows cannot be changed from here yet.	Μόνο για ανάγνωση: οι ροές εργασίας που εκτελούνται δεν μπορούν ακόμη να αλλάξουν από εδώ.
 	Blur Background…	Θάμπωμα φόντου…
 	Replace Background…	Αντικατάσταση φόντου…
+	Command Search…	Αναζήτηση εντολών…
+	Command Search	Αναζήτηση εντολών
+	Search commands, effects and panels	Αναζήτηση εντολών, εφέ και πινάκων
+	Enter: run · Ctrl+D: favourite	Enter: εκτέλεση · Ctrl+D: αγαπημένο
+	only from its menu	μόνο από το μενού του
+	{name} cannot simply be taken back. Press Enter again to run it.	Το {name} δεν αναιρείται απλά. Πατήστε ξανά Enter για εκτέλεση.
+	Search parameters	Αναζήτηση παραμέτρων
+	Favorite parameters	Αγαπημένες παράμετροι
+	“{w}” is not heard or marked on the timeline; the block stays where it was	το “{w}” δεν ακούγεται ούτε είναι σημειωμένο στη γραμμή χρόνου· το μπλοκ μένει στη θέση του
+	“{w}” comes before its page can start; the page starts at its place	το “{w}” έρχεται πριν μπορέσει να αρχίσει η σελίδα του· η σελίδα αρχίζει στη θέση της
+	on a roll or crawl only the page's first moment counts; “{w}” is ignored	σε σελίδα κύλισης ή κυλιόμενης γραμμής μετρά μόνο η πρώτη στιγμή της σελίδας· το “{w}” αγνοείται
+	“{w}” comes before its page starts; the block shows with the page	το “{w}” έρχεται πριν από την αρχή της σελίδας του· το μπλοκ εμφανίζεται με τη σελίδα
+	“{w}” comes after its page has ended; the block shows with the page	το “{w}” έρχεται μετά το τέλος της σελίδας του· το μπλοκ εμφανίζεται με τη σελίδα
+	“{w}”: its block is not on a page	“{w}”: το μπλοκ του δεν βρίσκεται σε καμία σελίδα
+	a moment to appear at stands on a row without a name or picture; it is ignored	μια στιγμή εμφάνισης βρίσκεται σε γραμμή χωρίς όνομα ή εικόνα· αγνοείται
+	the block already has a moment to appear at; this one is ignored	το μπλοκ έχει ήδη στιγμή εμφάνισης· αυτή αγνοείται
+	“{v}” is not a moment to appear at: write a spoken word in quotes, a narration cue in brackets ([intro]) or a timeline marker after # (#Cast)	το “{v}” δεν είναι στιγμή εμφάνισης: γράψτε μια λέξη που ακούγεται σε εισαγωγικά, ένα σημάδι αφήγησης σε αγκύλες ([intro]) ή έναν δείκτη της γραμμής χρόνου μετά το # (#Ηθοποιοί)
+	Until the narration ends ({time})	Μέχρι το τέλος της αφήγησης ({time})
+	Set 3D Asset Details	Ορισμός στοιχείων αντικειμένου 3D
+	No job has run yet.	Δεν έχει εκτελεστεί ακόμη καμία εργασία.
+	This version of the AI service does not support jobs.	Αυτή η έκδοση της υπηρεσίας ΤΝ δεν υποστηρίζει εργασίες.
+	Add FCC Proxy	Προσθήκη διακομιστή μεσολάβησης FCC
+	Allow providers outside this computer	Να επιτρέπονται πάροχοι εκτός αυτού του υπολογιστή
+	FCC forwards what it gets to other services. CFA4 cannot check where it goes.	Το FCC προωθεί όσα λαμβάνει σε άλλες υπηρεσίες. Το CFA4 δεν μπορεί να ελέγξει πού καταλήγουν.
+	May get project text	Μπορεί να λαμβάνει κείμενο του έργου
+	May get text I type	Μπορεί να λαμβάνει το κείμενο που πληκτρολογώ
+	Needs a key	Απαιτεί κλειδί
+	Store the key in the secret store as: {name}	Αποθηκεύστε το κλειδί στον χώρο απορρήτων ως: {name}
+	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	Η βάση δεδομένων του CFA4 δεν είναι διαθέσιμη, επομένως τίποτα δεν μπορεί να επιτραπεί και τίποτα δεν αποστέλλεται.
+	The server asks for a key. Store it in the secret store.	Ο διακομιστής ζητά κλειδί. Αποθηκεύστε το στον χώρο απορρήτων.
+	Use http:// for a server on this computer, or https:// for a provider on the internet.	Χρησιμοποιήστε http:// για διακομιστή σε αυτόν τον υπολογιστή ή https:// για πάροχο στο διαδίκτυο.

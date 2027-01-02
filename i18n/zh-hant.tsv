@@ -45,6 +45,8 @@
 	Align to Video Frame	與影片影格對齊
 	Align to Video Frame as Group	作為組與影片影格對齊
 	All Panels	所有面板
+	Viewer Focus	預覽優先
+	Bin and Monitors	素材匣與監視器
 	Amplitude and Compression	振幅與壓縮
 	An engine without `serve` was built from a branch without the Qt GUI: switch to the Qt GUI branch and build again, or pass --engine PATH.	沒有 `serve` 的引擎是從不含 Qt GUI 的分支建置的：請切換到 Qt GUI 分支並重新建置，或傳入 --engine PATH。
 	Anchor Point	錨點
@@ -507,6 +509,8 @@
 	Step Back 1 Frame (Left)	後退 1 影格（左方向鍵）
 	Step Forward 1 Frame (Right)	前進 1 影格（右方向鍵）
 	Darkest	最暗
+	Charcoal	炭灰
+	Classic	經典
 	(no sequence)	（無序列）
 	All markers are hidden by the colour filter.	所有標記均已按顏色篩選隱藏。
 	Audio {n}:	音訊 {n}：
@@ -7748,3 +7752,34 @@ skills.install	Removed the skill {name} from {target}.	已從 {target} 移除技
 	Read only: running workflows cannot be changed from here yet.	唯讀：目前尚無法在此變更執行中的工作流程。
 	Blur Background…	模糊背景…
 	Replace Background…	替換背景…
+	Command Search…	指令搜尋…
+	Command Search	指令搜尋
+	Search commands, effects and panels	搜尋指令、特效和面板
+	Enter: run · Ctrl+D: favourite	Enter：執行 · Ctrl+D：我的最愛
+	only from its menu	僅能從其選單執行
+	{name} cannot simply be taken back. Press Enter again to run it.	{name} 無法直接復原。再按一次 Enter 執行。
+	Search parameters	搜尋參數
+	Favorite parameters	最愛的參數
+	“{w}” is not heard or marked on the timeline; the block stays where it was	「{w}」沒有在旁白中說出,也不是時間軸上的標記;該區塊保持原位
+	“{w}” comes before its page can start; the page starts at its place	「{w}」早於其頁面能開始的時間;頁面在原位開始
+	on a roll or crawl only the page's first moment counts; “{w}” is ignored	滾動或橫向捲動頁面只採用頁面的第一個時刻;「{w}」被忽略
+	“{w}” comes before its page starts; the block shows with the page	「{w}」早於其頁面開始;該區塊隨頁面一起出現
+	“{w}” comes after its page has ended; the block shows with the page	「{w}」晚於其頁面結束;該區塊隨頁面一起出現
+	“{w}”: its block is not on a page	「{w}」:它的區塊不在任何頁面上
+	a moment to appear at stands on a row without a name or picture; it is ignored	出現時刻位於沒有名字或圖片的列;已忽略
+	the block already has a moment to appear at; this one is ignored	該區塊已有出現時刻;此項被忽略
+	“{v}” is not a moment to appear at: write a spoken word in quotes, a narration cue in brackets ([intro]) or a timeline marker after # (#Cast)	「{v}」不是出現時刻:請用引號寫出說出的詞,用方括號寫旁白提示([intro]),或在 # 後寫時間軸標記(#演員)
+	Until the narration ends ({time})	直到旁白結束({time})
+	Set 3D Asset Details	設定 3D 資產資訊
+	No job has run yet.	尚未執行任何工作。
+	This version of the AI service does not support jobs.	此版本的 AI 服務不支援工作。
+	Add FCC Proxy	新增 FCC 代理
+	Allow providers outside this computer	允許本機以外的供應商
+	FCC forwards what it gets to other services. CFA4 cannot check where it goes.	FCC 會把收到的內容轉送給其他服務。CFA4 無法檢查其去向。
+	May get project text	可以接收專案文字
+	May get text I type	可以接收我輸入的文字
+	Needs a key	需要金鑰
+	Store the key in the secret store as: {name}	請在密鑰庫中以此名稱儲存金鑰：{name}
+	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	CFA4 資料庫無法使用，因此無法授權，也不會傳送任何內容。
+	The server asks for a key. Store it in the secret store.	伺服器要求金鑰。請將它儲存到密鑰庫。
+	Use http:// for a server on this computer, or https:// for a provider on the internet.	本機上的伺服器請使用 http://，網際網路上的供應商請使用 https://。

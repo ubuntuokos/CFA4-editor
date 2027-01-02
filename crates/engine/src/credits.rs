@@ -574,13 +574,18 @@ fn place_pages(
     s: &mut Session,
     cmd: &str,
     label: &str,
-    laid: Laid,
+    mut laid: Laid,
     doc: &CreditsDoc,
     base: Option<std::path::PathBuf>,
     start: Tick,
     track: Option<u64>,
     overrides: &Overrides,
 ) -> Result<(Vec<Value>, Tick)> {
+    // F10-C21a: blocks that appear when a word is heard, a cue comes or a marker is reached
+    let (start, appear_notes) = match doc.credits() {
+        Ok(c) => crate::credits_appear::bind(s, &c, &mut laid, start),
+        Err(_) => (start, Vec::new()),
+    };
     let rate = s.sequence_rate();
     let (frame_w, frame_h) = s.active_sequence().map(|q| (f64::from(q.settings.width), f64::from(q.settings.height))).unwrap_or((1920.0, 1080.0));
     // without its hand edits: those of placed pages live on the timeline
@@ -691,6 +696,11 @@ fn place_pages(
     }
     for (v, done) in placed.iter_mut().zip(applied) {
         v["transition"] = json!(done);
+    }
+    if let Some(first) = placed.first_mut()
+        && !appear_notes.is_empty()
+    {
+        first["appearWarnings"] = Value::Array(appear_notes.iter().map(|w| json!({"row": w.row, "message": w.message})).collect());
     }
     Ok((placed, t))
 }
@@ -906,10 +916,22 @@ fn import(s: &mut Session, p: &Value) -> Result<Value> {
     let out = s.edit_group("Import Credits", |s| place_pages(s, CMD, "Import Credits", l, &doc, base, t, track, &overrides))?;
     s.state.graphic_layers.clear();
     let group = out.0.first().and_then(|v| v["clip"].as_u64());
+    let warnings = with_appear_notes(warnings, &out.0);
     Ok(json!({
         "clips": out.0, "end": out.1.0, "group": group, "sheet": info.chosen, "warnings": warnings,
         "keptEdits": overrides.len(), "lostEdits": lost,
     }))
+}
+
+/// `warnings` (a JSON array) with the `Appear At` notes of the placed pages (F10-C21a).
+fn with_appear_notes(warnings: Value, placed: &[Value]) -> Value {
+    let mut all = warnings.as_array().cloned().unwrap_or_default();
+    for v in placed {
+        if let Some(a) = v.get("appearWarnings").and_then(Value::as_array) {
+            all.extend(a.iter().cloned());
+        }
+    }
+    Value::Array(all)
 }
 
 /// The layers of laid-out pages by key.
@@ -1247,7 +1269,7 @@ fn refresh(s: &mut Session, p: &Value) -> Result<Value> {
         "changes": pd.changes.len(),
         "keptEdits": kept,
         "lostEdits": if keep_manual { overrides.len() as u64 - kept.min(overrides.len() as u64) } else { pd.manual.len() as u64 },
-        "warnings": warnings,
+        "warnings": with_appear_notes(warnings, &out.0),
     }))
 }
 
@@ -1343,7 +1365,7 @@ fn write_back(s: &mut Session, p: &Value) -> Result<Value> {
         "clips": out.0, "group": new_group, "end": out.1.0,
         "accepted": accept.len(), "changes": changes.len(),
         "written": written, "unresolved": unresolved, "file": file,
-        "keptEdits": kept, "warnings": warnings,
+        "keptEdits": kept, "warnings": with_appear_notes(warnings, &out.0),
     }))
 }
 
@@ -1881,6 +1903,14 @@ fn group_or_none(s: &Session, cmd: &str, p: &Value) -> Option<Group> {
     }
 }
 
+/// F10-C21a: the length that ends the credits with the narration (from where they start), when
+/// there is narration after their start.
+fn narration_suggestion(s: &Session, group: Option<&Group>) -> Option<Value> {
+    let from = group?.pages.first()?.2;
+    let end = crate::credits_appear::narration_end(s)?;
+    (end > from).then(|| json!({"id": "narrationEnd", "total": end.0 - from.0}))
+}
+
 /// Analyse the music and offer lengths. Changes nothing.
 fn music(s: &mut Session, p: &Value) -> Result<Value> {
     const CMD: &str = "graphics.credits.music";
@@ -1900,7 +1930,7 @@ fn music(s: &mut Session, p: &Value) -> Result<Value> {
             return Ok(json!({
                 "audio": Value::Null,
                 "problem": e.to_string(),
-                "suggestions": [],
+                "suggestions": narration_suggestion(s, g).into_iter().collect::<Vec<_>>(),
                 "credits": g.and_then(|g| g.pages.first()).map(|x| x.0.0),
                 "natural": natural,
                 "fit": fit,
@@ -1908,7 +1938,8 @@ fn music(s: &mut Session, p: &Value) -> Result<Value> {
         }
         Err(e) => return Err(e),
     };
-    let suggestions = cfa4_credits::fit::suggestions(&m);
+    let mut suggestions: Vec<Value> = cfa4_credits::fit::suggestions(&m).iter().map(|x| json!(x)).collect();
+    suggestions.extend(narration_suggestion(s, group.as_ref()));
     let beat = cfa4_credits::fit::beat_period(&m.beats).map(|t| t.0);
     let (natural, fit) = match &group {
         Some(g) => {
@@ -1945,7 +1976,8 @@ fn fit_cmd(s: &mut Session, p: &Value) -> Result<Value> {
     if off {
         doc.fit = None;
     } else {
-        let wants_music = p.get("use").is_some()
+        let use_narration = str_p(p, "use") == Some("narrationEnd");
+        let wants_music = (p.get("use").is_some() && !use_narration)
             || p.get("audio").is_some()
             || p.get("cardsOnBeat").and_then(Value::as_bool).unwrap_or(false)
             || p.get("alignToAudio").and_then(Value::as_bool).unwrap_or(false);
@@ -1957,6 +1989,11 @@ fn fit_cmd(s: &mut Session, p: &Value) -> Result<Value> {
         };
         let total = if let Some(t) = p.get("total").and_then(Value::as_i64) {
             Tick(t)
+        } else if use_narration {
+            // F10-C21a: until the narration ends, counted from where the credits start
+            let from = start.or_else(|| group.pages.first().map(|x| x.2)).unwrap_or_default();
+            let end = crate::credits_appear::narration_end(s).ok_or_else(|| bad(CMD, "there is no narration on the sequence"))?;
+            Tick(end.0.saturating_sub(from.0))
         } else if let Some(sec) = p.get("seconds").and_then(Value::as_f64).filter(|v| v.is_finite()) {
             Tick::from_seconds_f64(sec)
         } else {
@@ -2004,7 +2041,7 @@ fn fit_cmd(s: &mut Session, p: &Value) -> Result<Value> {
     let label = if off { "Unfit Credits" } else { "Fit Credits to Music" };
     let out = replace_group(s, CMD, label, &group, &doc, laid, &overrides, start)?;
     let group = out.0.first().and_then(|v| v["clip"].as_u64());
-    Ok(json!({"clips": out.0, "group": group, "end": out.1.0, "fit": doc.fit, "report": report, "warnings": warnings}))
+    Ok(json!({"clips": out.0, "group": group, "end": out.1.0, "fit": doc.fit, "report": report, "warnings": with_appear_notes(warnings, &out.0)}))
 }
 
 fn styles(_: &mut Session, p: &Value) -> Result<Value> {
@@ -2482,7 +2519,7 @@ fn template_apply(s: &mut Session, p: &Value) -> Result<Value> {
     }
     let out = replace_group(s, CMD, "Apply Credits Template", &group, &doc, laid, &overrides, None)?;
     let group = out.0.first().and_then(|v| v["clip"].as_u64());
-    Ok(json!({"clips": out.0, "group": group, "end": out.1.0, "template": t.id, "warnings": warnings}))
+    Ok(json!({"clips": out.0, "group": group, "end": out.1.0, "template": t.id, "warnings": with_appear_notes(warnings, &out.0)}))
 }
 
 /// Write a template's sample sheet as a CSV file to start new credits from.

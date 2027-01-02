@@ -49,6 +49,8 @@
 	Align to Video Frame	Joonda videokaadriga
 	Align to Video Frame as Group	Joonda videokaadriga rühmana
 	All Panels	Kõik paneelid
+	Viewer Focus	Fookus eelvaatel
+	Bin and Monitors	Kaust ja monitorid
 	Amplitude and Compression	Amplituud ja tihendus
 	An engine without `serve` was built from a branch without the Qt GUI: switch to the Qt GUI branch and build again, or pass --engine PATH.	Ilma `serve`-ita mootor ehitati harust, milles pole Qt GUI-d: lülitu Qt GUI harule ja ehita uuesti või anna --engine PATH.
 	Anchor Point	Ankurpunkt
@@ -580,6 +582,8 @@
 	Step Forward 1 Frame (Right)	Samm 1 kaader edasi (parem nool)
 	Appearance	Välimus
 	Darkest	Tumedaim
+	Charcoal	Süsi
+	Classic	Klassikaline
 	Next Appearance Mode	Järgmine välimusrežiim
 	(no sequence)	(jada pole)
 	All markers are hidden by the colour filter.	Kõik markerid on värvifiltriga peidetud.
@@ -7751,3 +7755,34 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} eemaldati as
 	Read only: running workflows cannot be changed from here yet.	Ainult lugemiseks: käimasolevaid töövooge ei saa siit veel muuta.
 	Blur Background…	Hägusta taust…
 	Replace Background…	Asenda taust…
+	Command Search…	Käskude otsing…
+	Command Search	Käskude otsing
+	Search commands, effects and panels	Otsi käske, efekte ja paneele
+	Enter: run · Ctrl+D: favourite	Enter: käivita · Ctrl+D: lemmik
+	only from its menu	ainult menüüst
+	{name} cannot simply be taken back. Press Enter again to run it.	Toimingut {name} ei saa lihtsalt tagasi võtta. Käivitamiseks vajuta uuesti Enter.
+	Search parameters	Otsi parameetreid
+	Favorite parameters	Lemmikparameetrid
+	“{w}” is not heard or marked on the timeline; the block stays where it was	“{w}” ei kõla ega ole ajajoonel märgitud; plokk jääb oma kohale
+	“{w}” comes before its page can start; the page starts at its place	“{w}” tuleb enne, kui leht saab alata; leht algab oma kohal
+	on a roll or crawl only the page's first moment counts; “{w}” is ignored	keritaval või jooksval lehel loeb ainult lehe esimene hetk; “{w}” jäetakse vahele
+	“{w}” comes before its page starts; the block shows with the page	“{w}” tuleb enne lehe algust; plokk ilmub koos lehega
+	“{w}” comes after its page has ended; the block shows with the page	“{w}” tuleb pärast lehe lõppu; plokk ilmub koos lehega
+	“{w}”: its block is not on a page	“{w}”: tema plokk ei ole üheski lehes
+	a moment to appear at stands on a row without a name or picture; it is ignored	ilmumise hetk on real, kus pole nime ega pilti; see jäetakse vahele
+	the block already has a moment to appear at; this one is ignored	plokil on juba ilmumise hetk; see jäetakse vahele
+	“{v}” is not a moment to appear at: write a spoken word in quotes, a narration cue in brackets ([intro]) or a timeline marker after # (#Cast)	“{v}” ei ole ilmumise hetk: kirjuta kõneldav sõna jutumärkidesse, jutustuse märk nurksulgudesse ([intro]) või ajajoone marker # järele (#Näitlejad)
+	Until the narration ends ({time})	Kuni jutustus lõpeb ({time})
+	Set 3D Asset Details	Määra 3D-vara andmed
+	No job has run yet.	Ühtegi tööd pole veel käivitatud.
+	This version of the AI service does not support jobs.	See tehisaruteenuse versioon ei toeta töid.
+	Add FCC Proxy	Lisa FCC puhverserver
+	Allow providers outside this computer	Luba teenusepakkujad väljaspool seda arvutit
+	FCC forwards what it gets to other services. CFA4 cannot check where it goes.	FCC edastab saadu teistele teenustele. CFA4 ei saa kontrollida, kuhu see läheb.
+	May get project text	Võib saada projekti teksti
+	May get text I type	Võib saada minu sisestatud teksti
+	Needs a key	Vajab võtit
+	Store the key in the secret store as: {name}	Salvesta võti saladuste hoidlasse nimega: {name}
+	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	CFA4 andmebaas pole saadaval, seega ei saa midagi lubada ja midagi ei saadeta.
+	The server asks for a key. Store it in the secret store.	Server küsib võtit. Salvesta see saladuste hoidlasse.
+	Use http:// for a server on this computer, or https:// for a provider on the internet.	Kasuta selle arvuti serveri jaoks http:// ja internetis oleva teenusepakkuja jaoks https://.

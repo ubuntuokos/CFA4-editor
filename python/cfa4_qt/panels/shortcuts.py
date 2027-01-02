@@ -235,7 +235,7 @@ class KeyCap(QAbstractButton):
             p.setBrush(Qt.BrushStyle.NoBrush)
             p.drawRoundedRect(r.adjusted(1, 1, -1, -1), 3, 3)
         f = QFont(self.font())
-        f.setPixelSize(max(8, min(12, int(self.height() * 0.2))))
+        f.setPixelSize(scale.font_px(max(8, min(12, int(self.height() * 0.2)))))
         p.setFont(f)
         p.setPen(QColor(CP.WHITE))
         inner = r.adjusted(4, 3, -4, -3)

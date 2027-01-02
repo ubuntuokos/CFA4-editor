@@ -42,6 +42,8 @@
 	Align to Video Frame	Am Videobild ausrichten
 	Align to Video Frame as Group	Als Gruppe am Videobild ausrichten
 	All Panels	Alle Bedienfelder
+	Viewer Focus	Fokus auf Vorschau
+	Bin and Monitors	Ablage und Monitore
 	Alpha	Alpha
 	Appearance	Erscheinungsbild
 	Appearance…	Darstellung…
@@ -139,6 +141,8 @@
 	Cut	Ausschneiden
 	Dark	Dunkel
 	Darkest	Sehr dunkel
+	Charcoal	Kohle
+	Classic	Klassisch
 	Delete Render Files	Renderdateien löschen
 	Delete Render Files In to Out	Renderdateien von In bis Out löschen
 	Delete Tracks…	Spuren löschen…
@@ -7769,3 +7773,34 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} aus {target}
 	Read only: running workflows cannot be changed from here yet.	Nur lesen: Laufende Arbeitsabläufe können hier noch nicht geändert werden.
 	Blur Background…	Hintergrund weichzeichnen…
 	Replace Background…	Hintergrund ersetzen…
+	Command Search…	Befehlssuche…
+	Command Search	Befehlssuche
+	Search commands, effects and panels	Befehle, Effekte und Bedienfelder suchen
+	Enter: run · Ctrl+D: favourite	Eingabe: ausführen · Ctrl+D: Favorit
+	only from its menu	nur über das Menü
+	{name} cannot simply be taken back. Press Enter again to run it.	{name} lässt sich nicht einfach zurücknehmen. Drücke erneut die Eingabetaste, um es auszuführen.
+	Search parameters	Parameter suchen
+	Favorite parameters	Favorisierte Parameter
+	“{w}” is not heard or marked on the timeline; the block stays where it was	“{w}” wird nicht gesprochen und ist auf der Zeitleiste nicht markiert; der Block bleibt, wo er war
+	“{w}” comes before its page can start; the page starts at its place	“{w}” liegt vor dem frühesten Beginn seiner Seite; die Seite beginnt an ihrer Stelle
+	on a roll or crawl only the page's first moment counts; “{w}” is ignored	auf einer Roll- oder Laufschrift-Seite zählt nur der erste Zeitpunkt der Seite; “{w}” wird ignoriert
+	“{w}” comes before its page starts; the block shows with the page	“{w}” liegt vor dem Beginn seiner Seite; der Block erscheint mit der Seite
+	“{w}” comes after its page has ended; the block shows with the page	“{w}” liegt nach dem Ende seiner Seite; der Block erscheint mit der Seite
+	“{w}”: its block is not on a page	“{w}”: sein Block steht auf keiner Seite
+	a moment to appear at stands on a row without a name or picture; it is ignored	ein Erscheinungszeitpunkt steht in einer Zeile ohne Namen oder Bild; er wird ignoriert
+	the block already has a moment to appear at; this one is ignored	der Block hat bereits einen Erscheinungszeitpunkt; dieser wird ignoriert
+	“{v}” is not a moment to appear at: write a spoken word in quotes, a narration cue in brackets ([intro]) or a timeline marker after # (#Cast)	“{v}” ist kein Erscheinungszeitpunkt: Schreibe ein gesprochenes Wort in Anführungszeichen, einen Sprechertext-Cue in eckigen Klammern ([intro]) oder eine Zeitleistenmarke nach # (#Besetzung)
+	Until the narration ends ({time})	Bis die Erzählstimme endet ({time})
+	Set 3D Asset Details	3D-Asset-Angaben festlegen
+	No job has run yet.	Es wurde noch kein Auftrag ausgeführt.
+	This version of the AI service does not support jobs.	Diese Version des KI-Dienstes unterstützt keine Aufträge.
+	Add FCC Proxy	FCC-Proxy hinzufügen
+	Allow providers outside this computer	Anbieter außerhalb dieses Computers erlauben
+	FCC forwards what it gets to other services. CFA4 cannot check where it goes.	FCC leitet das Empfangene an andere Dienste weiter. CFA4 kann nicht prüfen, wohin es geht.
+	May get project text	Darf Projekttext erhalten
+	May get text I type	Darf von mir eingegebenen Text erhalten
+	Needs a key	Benötigt einen Schlüssel
+	Store the key in the secret store as: {name}	Speichern Sie den Schlüssel im Geheimnisspeicher als: {name}
+	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	Die CFA4-Datenbank ist nicht verfügbar, daher kann nichts erlaubt werden und nichts wird gesendet.
+	The server asks for a key. Store it in the secret store.	Der Server verlangt einen Schlüssel. Speichern Sie ihn im Geheimnisspeicher.
+	Use http:// for a server on this computer, or https:// for a provider on the internet.	Verwenden Sie http:// für einen Server auf diesem Computer oder https:// für einen Anbieter im Internet.

@@ -2296,7 +2296,7 @@ class ExportDialog(QDialog):
             ("remove", N_("Remove"), remove, "export.queue.remove", {"id": qid}),
         ]
         small = cell.font()
-        small.setPointSizeF(max(6.0, small.pointSizeF() - 1.5))
+        small.setPointSizeF(max(float(scale.MIN_PT), small.pointSizeF() - 1.5))
         for key, text, enabled, command, params in specs:
             b = QToolButton(cell)
             b.setText(tr(text))

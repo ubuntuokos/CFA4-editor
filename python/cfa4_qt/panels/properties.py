@@ -15,13 +15,15 @@ from __future__ import annotations
 
 from typing import Any
 
-from PySide6.QtCore import QElapsedTimer, QSettings, QSize, Qt, QTimer, Signal
+from PySide6.QtCore import QElapsedTimer, QPoint, QSettings, QSize, Qt, QTimer, Signal
 from PySide6.QtGui import QColor
 from PySide6.QtWidgets import (
     QFrame,
     QGridLayout,
     QHBoxLayout,
     QLabel,
+    QLineEdit,
+    QMenu,
     QPushButton,
     QScrollArea,
     QToolButton,
@@ -30,6 +32,7 @@ from PySide6.QtWidgets import (
 )
 
 from ..hot_number import HotSpin
+from ..interaction import params as param_search
 from ..i18n import N_, fmt, tr
 from .caption_properties import CaptionProperties
 from .essential_graphics import EssentialGraphicsPanel, SectionHeader
@@ -76,17 +79,24 @@ def _param(clip: dict[str, Any] | None, effect: str, param: str) -> dict[str, An
 class PropRow:
     """One row: label, hot value(s) and the keyframe navigator."""
 
-    def __init__(self, panel: PropertiesPanel, grid: QGridLayout, row: int, spec: tuple[Any, ...]) -> None:
+    def __init__(self, panel: PropertiesPanel, grid: QGridLayout, row: int, spec: tuple[Any, ...],
+                 prefix: str = "properties") -> None:
         label, self.effect, self.param, kind, speed, (lo, hi), decimals, suffix = spec
+        self.text = label
         self.panel = panel
         self.kind = kind
         self.audio = self.effect in ("volume", "panner")
         parent = grid.parentWidget()
-        name = f"properties.{self.effect}.{self.param}"
+        name = f"{prefix}.{self.effect}.{self.param}"
         self.label = QLabel(tr(label), parent)
         self.label.setObjectName(f"{name}.label")
         self.label.setEnabled(False)  # egui's dim label colour
         box = QWidget(parent)
+        self.box = box
+        self.nav: QWidget | None = None
+        for w in (self.label, box):
+            w.setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
+            w.customContextMenuRequested.connect(lambda pos, w=w: panel.favourite_menu(self, w.mapToGlobal(pos)))
         h = QHBoxLayout(box)
         h.setContentsMargins(0, 0, 0, 0)
         h.setSpacing(scale.px(10))
@@ -105,6 +115,7 @@ class PropRow:
         self.prev = self.add = self.next = None
         if (self.effect, self.param) not in NO_NAV:
             nav = QWidget(parent)
+            self.nav = nav
             n = QHBoxLayout(nav)
             n.setContentsMargins(0, 0, 0, 0)
             n.setSpacing(0)
@@ -128,6 +139,13 @@ class PropRow:
         b.setStyleSheet("QToolButton { border: none; padding: 0; }")
         b.clicked.connect(slot)
         return b
+
+    def widgets(self) -> list[QWidget]:
+        return [w for w in (self.label, self.box, self.nav) if w is not None]
+
+    def set_visible(self, on: bool) -> None:
+        for w in self.widgets():
+            w.setVisible(on)
 
     def clip(self) -> dict[str, Any] | None:
         return self.panel.audio_clip if self.audio else self.panel.clip
@@ -200,6 +218,7 @@ class PropertiesPanel(QWidget):
     run = Signal(str, dict)  # a command that needs a file (the graphic editor's Install…)
     seek = Signal(object)  # ticks
     invoke = Signal(str)  # a command with its dialog (Speed/Duration…)
+    favourites_changed = Signal()
 
     def __init__(self, engine: Any = None, parent: QWidget | None = None) -> None:
         super().__init__(parent)
@@ -252,6 +271,24 @@ class PropertiesPanel(QWidget):
         head.addWidget(self.title, 1)
         self.lay.addLayout(head)
         self.lay.addSpacing(6)
+        self.favourites: list[str] = []
+        self.favourite_rows: list[PropRow] = []
+        self.last_menu: QMenu | None = None
+        self.favourite_heading = QLabel(tr("Favorite parameters"), self.body)
+        self.favourite_heading.setObjectName("properties.favourites.heading")
+        font = self.favourite_heading.font()
+        font.setBold(True)
+        self.favourite_heading.setFont(font)
+        self.favourite_box = QWidget(self.body)
+        self.favourite_grid = QGridLayout(self.favourite_box)
+        self.favourite_grid.setContentsMargins(0, 0, 0, 0)
+        self.favourite_grid.setHorizontalSpacing(scale.px(6))
+        self.favourite_grid.setVerticalSpacing(scale.px(4))
+        self.favourite_grid.setColumnStretch(1, 1)
+        self.lay.addWidget(self.favourite_heading)
+        self.lay.addWidget(self.favourite_box)
+        self.favourite_heading.hide()
+        self.favourite_box.hide()
         self.rows: list[PropRow] = []
         self.sections: dict[str, tuple[SectionHeader, QWidget, str, QToolButton]] = {}
         self._labels: list[QLabel] = []
@@ -299,6 +336,14 @@ class PropertiesPanel(QWidget):
         layout.addWidget(self.empty, 1)
         layout.addWidget(self.graphic, 1)
         layout.addWidget(self.caption, 1)
+        self.search = QLineEdit(self)
+        self.search.setObjectName("properties.search")
+        self.search.setPlaceholderText(tr("Search parameters"))
+        self.search.setAccessibleName(tr("Search parameters"))
+        self.search.setClearButtonEnabled(True)
+        self.search.textChanged.connect(lambda _t: self._apply_filter())
+        self.search.hide()
+        layout.addWidget(self.search)
         layout.addWidget(self.scroll_area, 1)
 
     def attach_settings(self, settings: QSettings) -> None:
@@ -306,6 +351,70 @@ class PropertiesPanel(QWidget):
         self.graphic.attach_settings(settings)
         raw = settings.value("properties/collapsed", [])
         self.collapsed = {str(s) for s in (raw if isinstance(raw, list) else [raw] if raw else [])}
+        self.favourites = param_search.load(settings)
+        self._build_favourites()
+
+    # ----- favourites and search -----
+    def _build_favourites(self) -> None:
+        for row in self.favourite_rows:
+            for w in row.widgets():
+                self.favourite_grid.removeWidget(w)
+                w.setParent(None)
+                w.deleteLater()
+        specs = {param_search.key(s[1], s[2]): s for _t, _e, group, _k in SECTIONS for s in group}
+        self.favourite_rows = [PropRow(self, self.favourite_grid, i, specs[k], "properties.favourite")
+                               for i, k in enumerate(k for k in self.favourites if k in specs)]
+        self._apply_filter()
+
+    def favourite_menu(self, row: PropRow, pos: QPoint) -> None:
+        entry = param_search.key(row.effect, row.param)
+        menu = QMenu(self)
+        action = menu.addAction(tr("Remove from Favorites") if entry in self.favourites else tr("Add to Favorites"))
+        action.setObjectName("properties.menu.favourite")
+        action.triggered.connect(lambda: self.toggle_favourite(entry))
+        self.last_menu = menu
+        menu.popup(pos)
+
+    def toggle_favourite(self, entry: str) -> None:
+        self.favourites = param_search.toggle(self.favourites, entry, self.settings)
+        self._build_favourites()
+        self._show_values()
+        self.favourites_changed.emit()
+
+    def reload_favourites(self) -> None:
+        """Take the favourites another panel changed."""
+        self.favourites = param_search.load(self.settings)
+        self._build_favourites()
+        self._show_values()
+
+    def _show_values(self) -> None:
+        self._apply_filter()
+        for row in [*self.favourite_rows, *self.rows]:
+            row.show()
+
+    def _apply_filter(self) -> None:
+        """Which sections and rows show: the track kinds selected, the twirls, and the search
+        (which opens what it finds; favourite rows ignore the twirls)."""
+        query = self.search.text().strip()
+        for title, (header, rows, kind, _reset) in self.sections.items():
+            shown = self.video if kind == "video" else self.audio_clip is not None
+            found = False
+            for row in self.rows:
+                if row.label.parentWidget() is rows:
+                    hit = param_search.matches(query, tr(title), tr(row.text))
+                    row.set_visible(hit)
+                    found = found or hit
+            header.open = bool(query) or title not in self.collapsed
+            header.setVisible(shown and found)
+            header.update()
+            rows.setVisible(shown and found and header.open)
+        any_favourite = False
+        for row in self.favourite_rows:
+            on = (self.audio_clip is not None if row.audio else self.video) and param_search.matches(query, tr(row.text))
+            row.set_visible(on)
+            any_favourite = any_favourite or on
+        self.favourite_heading.setVisible(any_favourite)
+        self.favourite_box.setVisible(any_favourite)
 
     def sizeHint(self) -> QSize:
         return QSize(300, 500)
@@ -313,7 +422,7 @@ class PropertiesPanel(QWidget):
     def resizeEvent(self, e: Any) -> None:
         super().resizeEvent(e)
         w = max(90, min(LABEL_W, int(self.scroll_area.viewport().width() * 0.38)))
-        for label in self._labels:
+        for label in [*self._labels, *(r.label for r in self.favourite_rows)]:
             label.setFixedWidth(w)
 
     def scrubbing(self) -> bool:
@@ -367,6 +476,7 @@ class PropertiesPanel(QWidget):
         self.flush()
         for w in (self.empty, self.graphic, self.scroll_area):
             w.hide()
+        self.search.hide()
         self.caption.set_caption(*found)
         self.caption.show()
         if self._again:
@@ -437,6 +547,7 @@ class PropertiesPanel(QWidget):
         self.empty.setVisible(not has)
         self.graphic.setVisible(has and graphic is not None)
         self.scroll_area.setVisible(has and graphic is None)
+        self.search.setVisible(has and graphic is None)
         if graphic is not None:
             self.graphic.set_state(graphic)
         self.clip = clip if clip is not None and clip.get("clip") is not None else None
@@ -447,16 +558,10 @@ class PropertiesPanel(QWidget):
         label = next((c.get("label") for c, _k in self.selected() if c.get("clip") == (self.clip or {}).get("clip")), None)
         color = QColor(LABEL_COLORS.get(str(label or "").lower(), content.CLIP_VIDEO if self.video else content.CLIP_AUDIO))
         self.swatch.setStyleSheet(f"background: {color.name()}; border-radius: 2px;")
-        for title, (header, rows, kind, reset) in self.sections.items():
-            shown = self.video if kind == "video" else self.audio_clip is not None
-            header.open = title not in self.collapsed
-            header.setVisible(shown)
-            header.update()
-            rows.setVisible(shown and header.open)
+        for title, (_header, _rows, kind, reset) in self.sections.items():
             target = self.audio_clip if kind == "audio" else self.clip
             reset.setVisible(_effect(target, "volume" if kind == "audio" else "motion" if title == "Transform" else "crop") is not None)
-        for row in self.rows:
-            row.show()
+        self._show_values()
         speed = float((self.clip or self.audio_clip or {}).get("speed") or 1.0)
         self.speed.setText(fmt("Speed {n}%", n=f"{speed * 100:.0f}"))
 

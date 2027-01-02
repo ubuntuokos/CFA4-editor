@@ -38,7 +38,8 @@ pub enum ProcessKind {
     /// the project's media, writes only cache and runtime, no network, no program start.
     AgentHost,
     /// `cfa4-provider-host` (CFA4-AG-UI-INTEGRATION-001 F5): talks to the user's local AI servers;
-    /// TCP to the configured ports, its private socket directory, no user file, no program start.
+    /// TCP to the configured ports (loopback only unless it was
+    /// started to leave the computer), its private socket directory, no user file, no program start.
     ProviderHost,
 }
 
@@ -330,7 +331,13 @@ impl Profile {
             ProcessKind::ProviderHost => {
                 // `runtime_dir` is the engine's private socket directory, not `$XDG_RUNTIME_DIR`
                 write.extend(some(&ctx.runtime_dir));
-                (Network::Loopback { ports: ctx.loopback_ports.clone() }, false)
+                // `fetch_ports` are set only for a host that may leave the computer (F6, ADR 0027)
+                let network = if ctx.fetch_ports.is_empty() {
+                    Network::Loopback { ports: ctx.loopback_ports.clone() }
+                } else {
+                    Network::Outbound { ports: ctx.loopback_ports.iter().chain(&ctx.fetch_ports).copied().collect() }
+                };
+                (network, false)
             }
         };
         Profile { kind, read, write, outputs, exec, network, devices, gpu }

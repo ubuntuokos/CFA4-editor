@@ -150,9 +150,62 @@ pub struct Scene3dAsset {
     /// The user's settings of the humanoid check (CFA4-ANATOMICAL-INTELLIGENCE-001, AN-3).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub humanoid: Option<HumanoidSettings>,
+    /// The asset registry's record of this asset.
+    #[serde(default, skip_serializing_if = "AssetRecord::is_empty")]
+    pub record: AssetRecord,
     /// Unknown fields kept on round-trip so a later build's keys are not dropped.
     #[serde(default, flatten, skip_serializing_if = "Map::is_empty")]
     pub extra: Map<String, Value>,
+}
+
+/// Longest licence note and most earlier versions of one asset.
+pub const MAX_LICENCE: usize = 256;
+pub const MAX_EARLIER_VERSIONS: usize = 256;
+
+/// What the project's asset registry keeps about an asset besides the file itself
+/// (CFA4-THREEJS-PLAN-001 §5.3): where it came from, its licence and its earlier contents.
+/// It lives in the project, so one project never sees another's records.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+pub struct AssetRecord {
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub origin: String,
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub licence: String,
+    /// SHA-256 of the contents the asset had before, oldest first.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub earlier: Vec<String>,
+}
+
+impl AssetRecord {
+    pub fn is_empty(&self) -> bool {
+        self.origin.is_empty() && self.licence.is_empty() && self.earlier.is_empty()
+    }
+
+    /// Remembers content that is about to be replaced; the oldest goes when the list is full.
+    pub fn replaced(&mut self, sha256: &str) {
+        self.earlier.push(sha256.to_string());
+        let extra = self.earlier.len().saturating_sub(MAX_EARLIER_VERSIONS);
+        self.earlier.drain(..extra);
+    }
+
+    fn sanitize(&mut self) -> usize {
+        let before = self.earlier.len();
+        self.earlier.retain(|h| h.len() <= 64);
+        let extra = self.earlier.len().saturating_sub(MAX_EARLIER_VERSIONS);
+        self.earlier.drain(..extra);
+        let mut dropped = before - self.earlier.len();
+        for (s, max) in [(&mut self.origin, MAX_TEXT), (&mut self.licence, MAX_LICENCE)] {
+            if s.len() > max {
+                let mut end = max;
+                while !s.is_char_boundary(end) {
+                    end -= 1;
+                }
+                s.truncate(end);
+                dropped += 1;
+            }
+        }
+        dropped
+    }
 }
 
 /// Local transform in metres. `rotation` is a unit quaternion `[x, y, z, w]`.
@@ -614,6 +667,7 @@ impl Scene3d {
             if let Some(h) = &mut a.humanoid {
                 dropped += h.sanitize();
             }
+            dropped += a.record.sanitize();
             for s in [&mut a.name, &mut a.path] {
                 if s.len() > MAX_TEXT {
                     let mut end = MAX_TEXT;

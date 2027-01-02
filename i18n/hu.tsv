@@ -38,6 +38,8 @@
 	Align to Video Frame	Igazítás a videókockához
 	Align to Video Frame as Group	Igazítás a videókockához csoportként
 	All Panels	Minden panel
+	Viewer Focus	Képre fókuszáló
+	Bin and Monitors	Mappa és monitorok
 	All files	Minden fájl
 	Amplitude and Compression	Amplitúdó és tömörítés
 	An engine without `serve` was built from a branch without the Qt GUI: switch to the Qt GUI branch and build again, or pass --engine PATH.	A `serve` nélküli motor olyan ágról készült, amelyen nincs Qt-GUI: váltson a Qt-GUI ágára és fordítsa újra, vagy adja meg: --engine ÚTVONAL.
@@ -665,6 +667,8 @@
 	Appearance	Megjelenés
 	Dark	Sötét
 	Darkest	Legsötétebb
+	Charcoal	Szén
+	Classic	Klasszikus
 	Light	Világos
 	Next Appearance Mode	Következő megjelenési mód
 	(no sequence)	(nincs szekvencia)
@@ -7053,6 +7057,15 @@ gesture.error	{key} is required	{key} megadása kötelező
 	No review notes. A note belongs to the In/Out range, or to the frame at the playhead.	Nincs ellenőrzési megjegyzés. A megjegyzés a be- és kilépési pont közti tartományhoz, vagy a lejátszófejnél lévő képkockához tartozik.
 	Review notes are not saved with the project.	Az ellenőrzési megjegyzések nem mentődnek a projekttel.
 	{note} (changed since the note was made)	{note} (a megjegyzés óta megváltozott)
+	List VFX Graphs	VFX-gráfok listázása
+	Add VFX Graph	VFX-gráf hozzáadása
+	Set VFX Graph	VFX-gráf beállítása
+	Remove VFX Graph	VFX-gráf eltávolítása
+	Add VFX Node	VFX-csomópont hozzáadása
+	Set VFX Node	VFX-csomópont beállítása
+	Remove VFX Node	VFX-csomópont eltávolítása
+	Add VFX Edge	VFX-él hozzáadása
+	Remove VFX Edge	VFX-él eltávolítása
 	A file name cannot be used. Rename the file and try again.	A fájlnév nem használható. Nevezze át a fájlt, és próbálja újra.
 	A file or folder was not accepted. See the details.	Egy fájl vagy mappa nem fogadható el. Lásd a részleteket.
 	A limit was exceeded or something required is missing. See the details.	Egy korlát túllépve, vagy hiányzik valami szükséges. Lásd a részleteket.
@@ -7903,7 +7916,7 @@ skills.install	Remove the skill {name} from {target}?	Eltávolítja a(z) {name} 
 skills.install	Removed the skill {name} from {target}.	A(z) {name} skill eltávolítva innen: {target}.
 	Quarantined	Karanténban
 	Files	Fájlok
-	Validated	Ellenőrizve
+	Validated	Ellenőrzött
 	Reviewed	Átnézve
 	Review queue	Átnézésre vár
 	Released	Kiengedve
@@ -8129,3 +8142,34 @@ skills.install	Removed the skill {name} from {target}.	A(z) {name} skill eltávo
 	Read only: running workflows cannot be changed from here yet.	Csak olvasható: a futó munkafolyamatok innen még nem módosíthatók.
 	Blur Background…	Háttér elmosása…
 	Replace Background…	Háttér cseréje…
+	Command Search…	Parancskereső…
+	Command Search	Parancskereső
+	Search commands, effects and panels	Parancsok, effektek és panelek keresése
+	Enter: run · Ctrl+D: favourite	Enter: futtatás · Ctrl+D: kedvenc
+	only from its menu	csak a menüjéből
+	{name} cannot simply be taken back. Press Enter again to run it.	A(z) {name} nem vonható egyszerűen vissza. A futtatáshoz nyomd meg újra az Entert.
+	Search parameters	Paraméterek keresése
+	Favorite parameters	Kedvenc paraméterek
+	“{w}” is not heard or marked on the timeline; the block stays where it was	“{w}” nem hangzik el, és nincs ilyen jelölő az idővonalon; a blokk a helyén marad
+	“{w}” comes before its page can start; the page starts at its place	“{w}” korábbra esik, mint ahogy az oldala kezdődhet; az oldal a helyén kezdődik
+	on a roll or crawl only the page's first moment counts; “{w}” is ignored	gördülő vagy futó szöveges oldalon csak az oldal első időpontja számít; a(z) “{w}” nem számít
+	“{w}” comes before its page starts; the block shows with the page	“{w}” korábbra esik, mint az oldala kezdete; a blokk az oldallal együtt jelenik meg
+	“{w}” comes after its page has ended; the block shows with the page	“{w}” az oldala vége utánra esik; a blokk az oldallal együtt jelenik meg
+	“{w}”: its block is not on a page	“{w}”: a blokkja nincs egyik oldalon sem
+	a moment to appear at stands on a row without a name or picture; it is ignored	a megjelenés időpontja név vagy kép nélküli sorban áll; nem számít
+	the block already has a moment to appear at; this one is ignored	a blokknak már van megjelenési időpontja; ez nem számít
+	“{v}” is not a moment to appear at: write a spoken word in quotes, a narration cue in brackets ([intro]) or a timeline marker after # (#Cast)	“{v}” nem megjelenési időpont: írj idézőjelek közé egy elhangzó szót, szögletes zárójelbe egy narrációs jelet ([intro]), vagy # után egy idővonal-jelölőt (#Szereplők)
+	Until the narration ends ({time})	Ameddig a narráció tart ({time})
+	Set 3D Asset Details	3D-eszköz adatainak beállítása
+	No job has run yet.	Még nem futott feladat.
+	This version of the AI service does not support jobs.	Az MI-szolgáltatás ezen változata nem támogatja a feladatokat.
+	Add FCC Proxy	FCC proxy hozzáadása
+	Allow providers outside this computer	A gépen kívüli szolgáltatók engedélyezése
+	FCC forwards what it gets to other services. CFA4 cannot check where it goes.	Az FCC más szolgáltatásoknak adja tovább, amit kap. A CFA4 nem tudja ellenőrizni, hová kerül.
+	May get project text	Megkaphatja a projekt szövegeit
+	May get text I type	Megkaphatja a beírt szövegemet
+	Needs a key	Kulcs szükséges
+	Store the key in the secret store as: {name}	A kulcsot a titoktárban ezen a néven tárold: {name}
+	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	A CFA4 adatbázisa nem érhető el, ezért semmit nem lehet engedélyezni, és semmi nem küldődik el.
+	The server asks for a key. Store it in the secret store.	A szerver kulcsot kér. Tárold a titoktárban.
+	Use http:// for a server on this computer, or https:// for a provider on the internet.	Ezen a gépen futó szerverhez http://, internetes szolgáltatóhoz https:// címet adj meg.

@@ -142,6 +142,7 @@ class Command:
     params: str
     enabled: bool
     human_only: bool = False
+    destructive: bool = False
     shortcuts: list[str] = field(default_factory=list)
     # (keys, panel): bindings that only apply with that panel focused (History ▸ Left = Undo)
     panel_shortcuts: list[tuple[str, str]] = field(default_factory=list)
@@ -172,6 +173,7 @@ class Command:
             params=str(raw.get("params") or "{}"),
             enabled=bool(raw.get("enabled", True)),
             human_only=bool(raw.get("humanOnly", False)),
+            destructive=bool(raw.get("destructive", False)),
             shortcuts=shortcuts,
             panel_shortcuts=panel_shortcuts,
         )

@@ -1,6 +1,6 @@
 {
   "source_repository": "https://github.com/ubuntuokos/CFA4-AI_modules",
-  "source_commit": "d1fb01cebffa645b861ed67c3d04af2758bd6f96",
+  "source_commit": "dbaf30feef245bf944a264f273362afaf4bf10d4",
   "original_crate_manifest_blob_sha1": "5ced744f99fa3a4c4a6b1be4b05816cd5aa37092",
   "note": "Sources and README copied byte-for-byte from the pinned upstream commit by scripts/dev/vendor_ai_jobs.py; Cargo.toml adapted (workspace fields resolved, cfa4-ai-runtime-api and cfa4-audit as local paths, no test targets). Used only by cfa4-engine for the ApprovalPort adapter (CFA4-AI-JOBS-001 WP5, D-I).",
   "files": {
@@ -8,7 +8,8 @@
     "src/ahto.rs": "ae4af1a6ab0c507007a3b8718d45dffe6be55023",
     "src/discovered.rs": "bc75436acdae702ee09f5aab6f4dc7990f5183b2",
     "src/error.rs": "9b0b0cb0640b64758c5b5fddb34ee7a844eeb74d",
-    "src/lib.rs": "0b70fe32421bfd2e718bc0aafd1d632a84196324",
+    "src/gpu_rules.rs": "c699a1793edd29e1768d2e661947e9665eb0537d",
+    "src/lib.rs": "441a19c609fa0d4fcce2117b0fb18874776ff198",
     "src/mock.rs": "4ee970ed98843f702c1355c187aabfbb12dfb265",
     "src/providers.rs": "9b51962f3abaf6f894561cf4cfdae014814fc858",
     "src/report.rs": "3c4644755af9cfd3129b2713ceade1761c3bcba1",

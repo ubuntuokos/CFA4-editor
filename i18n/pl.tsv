@@ -46,6 +46,8 @@
 	Align to Video Frame	Wyrównaj do klatki wideo
 	Align to Video Frame as Group	Wyrównaj do klatki wideo jako grupę
 	All Panels	Wszystkie panele
+	Viewer Focus	Nacisk na podgląd
+	Bin and Monitors	Kosz i monitory
 	Amplitude and Compression	Amplituda i kompresja
 	An engine without `serve` was built from a branch without the Qt GUI: switch to the Qt GUI branch and build again, or pass --engine PATH.	Silnik bez `serve` został zbudowany z gałęzi bez interfejsu Qt: przełącz się na gałąź z interfejsem Qt i zbuduj ponownie albo podaj --engine ŚCIEŻKA.
 	Anchor Point	Punkt zakotwiczenia
@@ -479,6 +481,8 @@
 	Step Back 1 Frame (Left)	Cofnij o 1 klatkę (Lewo)
 	Step Forward 1 Frame (Right)	Do przodu o 1 klatkę (Prawo)
 	Darkest	Najciemniejszy
+	Charcoal	Węgiel
+	Classic	Klasyczny
 	(no sequence)	(brak sekwencji)
 	All markers are hidden by the colour filter.	Wszystkie znaczniki są ukryte przez filtr kolorów.
 	Audio {n}:	Audio {n}:
@@ -7553,7 +7557,7 @@ skills.error	SKILL_NOT_FOUND	Nie znaleziono skilla.
 skills.error	SKILL_PATH_ESCAPE	Skill wyszedłby poza własny katalog (zabroniona ścieżka lub dowiązanie symboliczne).
 skills.error	SKILL_UNKNOWN_ID	W rejestrze nie ma skilla o takim identyfikatorze.
 	Files	Pliki
-	Validated	Zwalidowany
+	Validated	Zweryfikowane
 	Reviewed	Przejrzany
 	Review queue	Kolejka przeglądu
 	Released	Zwolniony
@@ -7749,3 +7753,34 @@ skills.install	Removed the skill {name} from {target}.	Usunięto skill {name} z 
 	Read only: running workflows cannot be changed from here yet.	Tylko do odczytu: działających przepływów pracy nie można jeszcze stąd zmieniać.
 	Blur Background…	Rozmyj tło…
 	Replace Background…	Zamień tło…
+	Command Search…	Wyszukiwanie poleceń…
+	Command Search	Wyszukiwanie poleceń
+	Search commands, effects and panels	Szukaj poleceń, efektów i paneli
+	Enter: run · Ctrl+D: favourite	Enter: uruchom · Ctrl+D: ulubione
+	only from its menu	tylko z menu
+	{name} cannot simply be taken back. Press Enter again to run it.	Działania {name} nie da się po prostu cofnąć. Naciśnij ponownie Enter, aby je uruchomić.
+	Search parameters	Szukaj parametrów
+	Favorite parameters	Ulubione parametry
+	“{w}” is not heard or marked on the timeline; the block stays where it was	“{w}” nie pada w nagraniu ani nie jest zaznaczone na osi czasu; blok zostaje na miejscu
+	“{w}” comes before its page can start; the page starts at its place	“{w}” wypada, zanim strona może się zacząć; strona zaczyna się na swoim miejscu
+	on a roll or crawl only the page's first moment counts; “{w}” is ignored	na stronie przewijanej lub przesuwanej liczy się tylko pierwszy moment strony; “{w}” jest pomijane
+	“{w}” comes before its page starts; the block shows with the page	“{w}” wypada przed początkiem strony; blok pojawia się razem ze stroną
+	“{w}” comes after its page has ended; the block shows with the page	“{w}” wypada po końcu strony; blok pojawia się razem ze stroną
+	“{w}”: its block is not on a page	“{w}”: jego blok nie jest na żadnej stronie
+	a moment to appear at stands on a row without a name or picture; it is ignored	moment pojawienia się stoi w wierszu bez nazwiska i obrazu; jest pomijany
+	the block already has a moment to appear at; this one is ignored	blok ma już moment pojawienia się; ten jest pomijany
+	“{v}” is not a moment to appear at: write a spoken word in quotes, a narration cue in brackets ([intro]) or a timeline marker after # (#Cast)	“{v}” nie jest momentem pojawienia się: wpisz wypowiadane słowo w cudzysłowie, znacznik narracji w nawiasach kwadratowych ([intro]) lub znacznik osi czasu po # (#Obsada)
+	Until the narration ends ({time})	Do końca narracji ({time})
+	Set 3D Asset Details	Ustaw dane zasobu 3D
+	No job has run yet.	Nie uruchomiono jeszcze żadnego zadania.
+	This version of the AI service does not support jobs.	Ta wersja usługi AI nie obsługuje zadań.
+	Add FCC Proxy	Dodaj proxy FCC
+	Allow providers outside this computer	Zezwalaj na dostawców spoza tego komputera
+	FCC forwards what it gets to other services. CFA4 cannot check where it goes.	FCC przekazuje otrzymane dane innym usługom. CFA4 nie może sprawdzić, dokąd trafiają.
+	May get project text	Może otrzymywać tekst projektu
+	May get text I type	Może otrzymywać tekst, który wpisuję
+	Needs a key	Wymaga klucza
+	Store the key in the secret store as: {name}	Zapisz klucz w magazynie sekretów jako: {name}
+	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	Baza danych CFA4 jest niedostępna, więc niczego nie można dopuścić i nic nie jest wysyłane.
+	The server asks for a key. Store it in the secret store.	Serwer wymaga klucza. Zapisz go w magazynie sekretów.
+	Use http:// for a server on this computer, or https:// for a provider on the internet.	Dla serwera na tym komputerze użyj http://, a dla dostawcy w internecie https://.

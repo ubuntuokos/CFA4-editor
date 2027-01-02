@@ -9,7 +9,8 @@ import os
 import sys
 from collections.abc import Callable, Iterator
 from pathlib import Path
-from typing import Any
+from types import SimpleNamespace
+from typing import Any, cast
 
 import pytest
 
@@ -132,3 +133,19 @@ def test_the_studios_folder_of_another_distribution_is_importable(tmp_path: Path
 
     assert studios_probe.OK
     sys.modules.pop("cfa4_qt.studios_probe", None)
+
+
+def test_a_studio_item_in_an_audio_track_menu(make_window: Callable[..., MainWindow]) -> None:
+    got: list[int] = []
+
+    def register(host: studio_host.StudioHost) -> None:
+        host.add_audio_track_action("studio.test.track", "Compose", got.append)
+
+    window = make_window(Entry("test", register))
+    canvas = window.timeline.canvas
+    assert [name for name, _label, _run in canvas.audio_track_actions] == ["studio.test.track"]
+    menu = canvas.audio_track_menu(cast(Any, SimpleNamespace(short="A1", track_id=7)))
+    action = menu.actions()[0]
+    assert (action.objectName(), action.text()) == ("studio.test.track", "Compose")
+    action.trigger()
+    assert got == [7]

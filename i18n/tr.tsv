@@ -48,6 +48,8 @@
 	Align to Video Frame	Video Karesine Hizala
 	Align to Video Frame as Group	Grup Olarak Video Karesine Hizala
 	All Panels	Tüm Paneller
+	Viewer Focus	Önizleme Odaklı
+	Bin and Monitors	Klasör ve Monitörler
 	Amplitude and Compression	Genlik ve Sıkıştırma
 	An engine without `serve` was built from a branch without the Qt GUI: switch to the Qt GUI branch and build again, or pass --engine PATH.	`serve` içermeyen bir motor, Qt arayüzü olmayan bir daldan derlenmiş: Qt arayüzü dalına geçip yeniden derleyin veya --engine PATH verin.
 	Anchor Point	Bağlantı Noktası
@@ -492,6 +494,8 @@
 	Step Back 1 Frame (Left)	1 Kare Geri (Sol)
 	Step Forward 1 Frame (Right)	1 Kare İleri (Sağ)
 	Darkest	En Koyu
+	Charcoal	Kömür
+	Classic	Klasik
 	(no sequence)	(sekans yok)
 	All markers are hidden by the colour filter.	Tüm işaretçiler renk filtresiyle gizlendi.
 	Audio {n}:	Ses {n}:
@@ -7750,3 +7754,34 @@ skills.install	Removed the skill {name} from {target}.	{name} skill {target} kon
 	Read only: running workflows cannot be changed from here yet.	Salt okunur: çalışan iş akışları henüz buradan değiştirilemez.
 	Blur Background…	Arka planı bulanıklaştır…
 	Replace Background…	Arka planı değiştir…
+	Command Search…	Komut Ara…
+	Command Search	Komut Arama
+	Search commands, effects and panels	Komut, efekt ve panel ara
+	Enter: run · Ctrl+D: favourite	Enter: çalıştır · Ctrl+D: favori
+	only from its menu	yalnızca menüsünden
+	{name} cannot simply be taken back. Press Enter again to run it.	{name} kolayca geri alınamaz. Çalıştırmak için Enter'a yeniden basın.
+	Search parameters	Parametrelerde ara
+	Favorite parameters	Favori parametreler
+	“{w}” is not heard or marked on the timeline; the block stays where it was	“{w}” seslendirilmiyor ve zaman çizelgesinde işaretli değil; blok yerinde kalır
+	“{w}” comes before its page can start; the page starts at its place	“{w}”, sayfası başlayabilmeden önce geliyor; sayfa kendi yerinde başlar
+	on a roll or crawl only the page's first moment counts; “{w}” is ignored	kayan veya akan bir sayfada yalnızca sayfanın ilk anı sayılır; “{w}” yok sayılır
+	“{w}” comes before its page starts; the block shows with the page	“{w}”, sayfasının başlangıcından önce geliyor; blok sayfayla birlikte görünür
+	“{w}” comes after its page has ended; the block shows with the page	“{w}”, sayfası bittikten sonra geliyor; blok sayfayla birlikte görünür
+	“{w}”: its block is not on a page	“{w}”: bloğu hiçbir sayfada değil
+	a moment to appear at stands on a row without a name or picture; it is ignored	bir görünme anı ad veya resim olmayan bir satırda; yok sayılır
+	the block already has a moment to appear at; this one is ignored	bloğun zaten bir görünme anı var; bu yok sayılır
+	“{v}” is not a moment to appear at: write a spoken word in quotes, a narration cue in brackets ([intro]) or a timeline marker after # (#Cast)	“{v}” bir görünme anı değil: söylenen bir sözcüğü tırnak içinde, bir anlatım işaretini köşeli ayraç içinde ([intro]) ya da # ardından bir zaman çizelgesi işaretçisini (#Oyuncular) yazın
+	Until the narration ends ({time})	Anlatım bitene kadar ({time})
+	Set 3D Asset Details	3B varlık bilgilerini ayarla
+	No job has run yet.	Henüz hiçbir iş çalıştırılmadı.
+	This version of the AI service does not support jobs.	Yapay zekâ hizmetinin bu sürümü işleri desteklemiyor.
+	Add FCC Proxy	FCC vekil sunucusu ekle
+	Allow providers outside this computer	Bu bilgisayarın dışındaki sağlayıcılara izin ver
+	FCC forwards what it gets to other services. CFA4 cannot check where it goes.	FCC aldığını başka hizmetlere iletir. CFA4 nereye gittiğini denetleyemez.
+	May get project text	Proje metnini alabilir
+	May get text I type	Yazdığım metni alabilir
+	Needs a key	Anahtar gerektirir
+	Store the key in the secret store as: {name}	Anahtarı gizli bilgi deposunda şu adla saklayın: {name}
+	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	CFA4 veritabanı kullanılamıyor, bu yüzden hiçbir şeye izin verilemez ve hiçbir şey gönderilmez.
+	The server asks for a key. Store it in the secret store.	Sunucu anahtar istiyor. Onu gizli bilgi deposunda saklayın.
+	Use http:// for a server on this computer, or https:// for a provider on the internet.	Bu bilgisayardaki sunucu için http://, internetteki sağlayıcı için https:// kullanın.

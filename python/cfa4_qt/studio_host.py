@@ -32,6 +32,7 @@ class Studio:
     docks: list[str] = field(default_factory=list)
     tool_actions: list[QAction] = field(default_factory=list)
     new_project_actions: list[QAction] = field(default_factory=list)
+    audio_track_actions: list[tuple[str, str, Callable[[int], None]]] = field(default_factory=list)
 
 
 class StudioHost:
@@ -63,8 +64,7 @@ class StudioHost:
     ) -> QAction:
         """A Tools menu item, or with ``new_project`` a File ▸ New item. ``object_name`` starts
         with ``studio.`` and is the item's automation id."""
-        if not object_name.startswith(ACTION_PREFIX):
-            raise ValueError(f"a studio action's object name starts with {ACTION_PREFIX!r}: {object_name!r}")
+        _check_name(object_name)
         action = QAction(label, self._window)
         action.setObjectName(object_name)
 
@@ -77,6 +77,24 @@ class StudioHost:
         action.triggered.connect(run)
         (self._studio.new_project_actions if new_project else self._studio.tool_actions).append(action)
         return action
+
+    def add_audio_track_action(self, object_name: str, label: str, callback: Callable[[int], None]) -> None:
+        """An item in the menu of an audio track's header in the Timeline; ``callback`` gets the
+        track's id. ``object_name`` starts with ``studio.`` and is the item's automation id."""
+        _check_name(object_name)
+
+        def run(track: int) -> None:
+            try:
+                callback(track)
+            except Exception as error:  # as for a menu item
+                self.log(f"{object_name}: {type(error).__name__}: {error}", error=True)
+
+        self._studio.audio_track_actions.append((object_name, label, run))
+
+
+def _check_name(object_name: str) -> None:
+    if not object_name.startswith(ACTION_PREFIX):
+        raise ValueError(f"a studio action's object name starts with {ACTION_PREFIX!r}: {object_name!r}")
 
 
 def installed_studios() -> Iterable[EntryPoint]:

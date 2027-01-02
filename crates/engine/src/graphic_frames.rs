@@ -394,7 +394,7 @@ fn frame_sheet(s: &mut Session, p: &Value) -> Result<Value> {
     };
     let work = crate::export_tools::guard_job(job.progress.clone(), job.result.clone(), work);
     s.jobs.push(job);
-    std::thread::Builder::new().name("cfa4-frame-sheet".into()).spawn(work).map_err(|e| EngineError::Other(e.to_string()))?;
+    crate::background::start(s, id, crate::background::Need::background(512, 1), "cfa4-frame-sheet", work)?;
     Ok(json!({"job": id, "path": path, "times": times}))
 }
 
