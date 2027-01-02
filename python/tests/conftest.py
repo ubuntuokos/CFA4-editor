@@ -42,3 +42,19 @@ def engine(info: str) -> Iterator[object]:
     migrate.upgrade(eng)
     yield eng
     eng.dispose()
+
+
+DEV_MODELS_DIR = "/opt/AI-modells/CFA4"
+"""The only directory on the owner's machine where test AI models may be downloaded (docs/testing.md)."""
+
+
+@pytest.fixture(scope="session", autouse=True)
+def _models_dir_env() -> Iterator[None]:
+    """Point every model lookup and download of the tests at ``CFA4_MODELS_DIR`` (default: the owner's directory)."""
+    import os
+
+    previous = os.environ.get("CFA4_MODELS_DIR")
+    os.environ.setdefault("CFA4_MODELS_DIR", DEV_MODELS_DIR)
+    yield
+    if previous is None:
+        os.environ.pop("CFA4_MODELS_DIR", None)

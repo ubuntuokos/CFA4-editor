@@ -29,9 +29,24 @@ fn spec(id: &'static str, label: &'static str, menu: &'static [&'static str], pa
     CommandSpec { id, label, menu, shortcut: None, params, enabled, run, journal }
 }
 
-/// Where downloaded speech models live (`<data dir>/models`).
+/// The only directory on the owner's development machine where test AI models may be downloaded
+/// (owner decision, 2027-01-02). Developer sessions set `CFA4_MODELS_DIR` to it; tests and test
+/// applications must never download models anywhere else. Models never go into the repository or
+/// a package (R4.7).
+pub const DEV_MODELS_DIR: &str = "/opt/AI-modells/CFA4";
+
+/// The environment variable that redirects every model download and lookup to one base directory.
+pub const MODELS_DIR_ENV: &str = "CFA4_MODELS_DIR";
+
+/// Where downloaded models (speech, voices, face) live: `CFA4_MODELS_DIR` when it is set to an
+/// absolute path, else `<data dir>/models`.
 pub fn models_dir() -> Option<std::path::PathBuf> {
-    crate::autosave::default_data_dir().map(|d| d.join("models"))
+    models_dir_from(std::env::var_os(MODELS_DIR_ENV), crate::autosave::default_data_dir())
+}
+
+fn models_dir_from(env: Option<std::ffi::OsString>, data_dir: Option<std::path::PathBuf>) -> Option<std::path::PathBuf> {
+    let set = env.map(std::path::PathBuf::from).filter(|p| p.is_absolute());
+    set.or_else(|| data_dir.map(|d| d.join("models")))
 }
 
 /// Whether speech-to-text can run: the speech worker (AI-MOVE phase 4: the editor has no model
@@ -578,4 +593,25 @@ pub fn commands() -> Vec<CommandSpec> {
             true,
         ),
     ]
+}
+
+#[cfg(test)]
+mod models_dir_tests {
+    use super::models_dir_from;
+    use std::path::PathBuf;
+
+    #[test]
+    fn env_wins_when_absolute() {
+        let d = Some(PathBuf::from("/data"));
+        assert_eq!(models_dir_from(Some("/opt/AI-modells/CFA4".into()), d.clone()), Some(PathBuf::from("/opt/AI-modells/CFA4")));
+        assert_eq!(models_dir_from(Some("rel/models".into()), d.clone()), Some(PathBuf::from("/data/models")));
+        assert_eq!(models_dir_from(Some("".into()), d.clone()), Some(PathBuf::from("/data/models")));
+        assert_eq!(models_dir_from(None, d), Some(PathBuf::from("/data/models")));
+        assert_eq!(models_dir_from(None, None), None);
+    }
+
+    #[test]
+    fn dev_dir_is_the_owner_path() {
+        assert_eq!(super::DEV_MODELS_DIR, "/opt/AI-modells/CFA4");
+    }
 }

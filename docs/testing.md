@@ -45,6 +45,15 @@ CFA4_REQUIRE_ORACLES=1 cargo test --workspace   # CI: missing ffmpeg fails inste
 
 Commit `*.proptest-regressions` files so failing cases are re-run.
 
+## 1a. Test AI models: one directory (owner decision, 2027-01-02)
+
+Tests and test applications download AI models (speech, voices, face, Kokoro…) **only** into `/opt/AI-modells/CFA4` on the owner's machine, never anywhere else (not `~/.local/share`, `target/`, `/tmp`, the repository or a package; R4.7).
+
+- The base path is `CFA4_MODELS_DIR` (an absolute path). The engine reads it in `cfa4_engine::transcript::models_dir()`, the one place every model lookup and download goes through; the constant `DEV_MODELS_DIR` holds `/opt/AI-modells/CFA4`. Without the variable the product keeps using `<data dir>/models` for end users.
+- Development shells export it: `export CFA4_MODELS_DIR=/opt/AI-modells/CFA4`. The Python tests (`python/tests/conftest.py`) set it to that path when it is unset.
+- Tests with a model kept elsewhere name a subdirectory of it, e.g. `CFA4_KOKORO_DIR=/opt/AI-modells/CFA4/kokoro`.
+- A new test that needs a model takes its path from `CFA4_MODELS_DIR`; a hard-coded other path is a defect.
+
 ## 2. ffmpeg oracle tests
 
 In tests, ffmpeg and ffprobe are **external processes** used to generate fixtures and to check
