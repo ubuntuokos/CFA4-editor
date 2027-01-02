@@ -5972,6 +5972,9 @@
 	Narration	내레이션
 	Fit to Clip	클립에 맞추기
 	Listen	듣기
+	Find similar	비슷한 소리 찾기
+	Analysing sounds: {n} left…	소리 분석 중: {n}개 남음…
+	Sounds similar to {name}	{name}와(과) 비슷한 소리
 	Suggested text ({length}), fits. Check it, then Apply.	제안된 텍스트({length})가 맞습니다. 확인한 다음 적용을 누르세요.
 	Even the shortest suggestion ({length}) is too long.	가장 짧은 제안({length})도 너무 깁니다.
 	Narration fitted to the clip.	내레이션을 클립에 맞췄습니다.

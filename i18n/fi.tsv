@@ -5980,6 +5980,9 @@ export.summary	Low	matala
 	Narration	Kertojaääni
 	Fit to Clip	Sovita leikkeeseen
 	Listen	Kuuntele
+	Find similar	Etsi samankaltaisia
+	Analysing sounds: {n} left…	Ääniä analysoidaan: {n} jäljellä…
+	Sounds similar to {name}	Äänen {name} kaltaiset äänet
 	Suggested text ({length}), fits. Check it, then Apply.	Ehdotettu teksti ({length}) mahtuu. Tarkista se ja valitse sitten Käytä.
 	Even the shortest suggestion ({length}) is too long.	Lyhyinkin ehdotus ({length}) on liian pitkä.
 	Narration fitted to the clip.	Kertojaääni sovitettu leikkeeseen.

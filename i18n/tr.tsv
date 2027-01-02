@@ -5979,6 +5979,9 @@ export.summary	Low	düşük
 	Narration	Anlatım
 	Fit to Clip	Klibe sığdır
 	Listen	Dinle
+	Find similar	Benzerlerini bul
+	Analysing sounds: {n} left…	Sesler çözümleniyor: {n} kaldı…
+	Sounds similar to {name}	{name} sesine benzeyen sesler
 	Suggested text ({length}), fits. Check it, then Apply.	Önerilen metin ({length}) sığıyor. Gözden geçirin, sonra Uygula.
 	Even the shortest suggestion ({length}) is too long.	En kısa öneri bile ({length}) çok uzun.
 	Narration fitted to the clip.	Anlatım klibe sığdırıldı.

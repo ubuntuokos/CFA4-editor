@@ -5984,6 +5984,9 @@
 	Narration	旁白
 	Fit to Clip	适配剪辑
 	Listen	试听
+	Find similar	查找相似声音
+	Analysing sounds: {n} left…	正在分析声音：剩余 {n}…
+	Sounds similar to {name}	与 {name} 相似的声音
 	Suggested text ({length}), fits. Check it, then Apply.	建议文本（{length}）可以放下。请检查后应用。
 	Even the shortest suggestion ({length}) is too long.	即使最短的建议（{length}）也太长。
 	Narration fitted to the clip.	旁白已适配剪辑。

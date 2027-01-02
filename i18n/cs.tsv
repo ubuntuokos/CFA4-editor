@@ -5978,6 +5978,9 @@ export.summary	Low	nízká
 	Narration	Komentář
 	Fit to Clip	Přizpůsobit klipu
 	Listen	Poslechnout
+	Find similar	Najít podobné
+	Analysing sounds: {n} left…	Analýza zvuků: zbývá {n}…
+	Sounds similar to {name}	Zvuky podobné zvuku {name}
 	Suggested text ({length}), fits. Check it, then Apply.	Navržený text ({length}) se vejde. Zkontrolujte ho a pak Použít.
 	Even the shortest suggestion ({length}) is too long.	I nejkratší návrh ({length}) je příliš dlouhý.
 	Narration fitted to the clip.	Komentář přizpůsoben klipu.

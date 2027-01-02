@@ -5965,6 +5965,9 @@ export.summary	Low	తక్కువ
 	Narration	వ్యాఖ్యానం
 	Fit to Clip	క్లిప్‌కు సరిపెట్టు
 	Listen	విను
+	Find similar	సారూప్యమైనవి కనుగొనండి
+	Analysing sounds: {n} left…	శబ్దాలను విశ్లేషిస్తోంది: ఇంకా {n}…
+	Sounds similar to {name}	{name} లాంటి శబ్దాలు
 	Suggested text ({length}), fits. Check it, then Apply.	సూచించిన వచనం ({length}) సరిపోతుంది. పరిశీలించి, ఆపై వర్తింపజేయి.
 	Even the shortest suggestion ({length}) is too long.	అతి చిన్న సూచన కూడా ({length}) చాలా పొడవుగా ఉంది.
 	Narration fitted to the clip.	వ్యాఖ్యానం క్లిప్‌కు సరిపెట్టబడింది.

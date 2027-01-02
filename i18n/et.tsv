@@ -5980,6 +5980,9 @@ export.summary	Low	madal
 	Narration	Diktoritekst
 	Fit to Clip	Sobita klipiga
 	Listen	Kuula
+	Find similar	Leia sarnased
+	Analysing sounds: {n} left…	Helide analüüs: {n} jäänud…
+	Sounds similar to {name}	Heliga {name} sarnased helid
 	Suggested text ({length}), fits. Check it, then Apply.	Soovitatud tekst ({length}) mahub. Vaata üle ja vali siis Rakenda.
 	Even the shortest suggestion ({length}) is too long.	Isegi lühim soovitus ({length}) on liiga pikk.
 	Narration fitted to the clip.	Diktoritekst sobitatud klipiga.

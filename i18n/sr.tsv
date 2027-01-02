@@ -5978,6 +5978,9 @@ export.summary	Low	низак
 	Narration	Нарација
 	Fit to Clip	Прилагоди клипу
 	Listen	Послушај
+	Find similar	Нађи сличне
+	Analysing sounds: {n} left…	Анализа звукова: преостало {n}…
+	Sounds similar to {name}	Звуци слични звуку {name}
 	Suggested text ({length}), fits. Check it, then Apply.	Предложени текст ({length}) стаје. Проверите га, па Примени.
 	Even the shortest suggestion ({length}) is too long.	Чак је и најкраћи предлог ({length}) предугачак.
 	Narration fitted to the clip.	Нарација прилагођена клипу.

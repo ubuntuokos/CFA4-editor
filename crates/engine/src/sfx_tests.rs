@@ -110,3 +110,34 @@ fn a_file_changed_after_the_load_is_refused() {
     assert!(e.to_string().contains("sha256"), "{e}");
     assert_eq!(audio_clips(&s), before);
 }
+
+/// A mono 48 kHz tone as a float WAV.
+fn tone(hz: f32) -> Vec<u8> {
+    let s: Vec<f32> = (0..24_000).map(|i| 0.5 * (i as f32 * hz * std::f32::consts::TAU / 48_000.0).sin()).collect();
+    crate::voiceover::write_wav_f32(&s, 48_000)
+}
+
+#[test]
+fn similar_sounds_are_ranked_and_a_changed_file_is_not_analysed() {
+    let d = tmp_dir("sfx-similar");
+    let sounds = [("low", tone(200.0)), ("near", tone(240.0)), ("high", tone(6_000.0)), ("changed", tone(210.0))];
+    let entries: Vec<Value> = sounds
+        .iter()
+        .map(|(id, bytes)| {
+            std::fs::write(d.join(format!("{id}.wav")), bytes).unwrap();
+            entry(id, &format!("{id}.wav"), bytes, "CC0-1.0", None)
+        })
+        .collect();
+    std::fs::write(d.join("sfx.json"), json!({"schema_version": 1, "name": "Tones", "entries": entries}).to_string()).unwrap();
+    let mut s = demo();
+    assert!(s.execute("sfx.similar", json!({"sfx": "low"})).is_err(), "no catalogue yet");
+    s.execute("sfx.loadDir", json!({"path": d.to_string_lossy()})).unwrap();
+    std::fs::write(d.join("changed.wav"), tone(900.0)).unwrap();
+    let r = s.execute("sfx.similar", json!({"sfx": "low"})).unwrap();
+    let ids: Vec<&str> = r["sounds"].as_array().unwrap().iter().filter_map(|x| x["id"].as_str()).collect();
+    assert_eq!(ids, vec!["near", "high"]);
+    assert_eq!((r["pending"].as_u64(), r["failed"].as_u64()), (Some(0), Some(1)));
+    assert_eq!(s.execute("sfx.similar", json!({"sfx": "low", "limit": 1})).unwrap()["sounds"].as_array().unwrap().len(), 1);
+    assert!(s.execute("sfx.similar", json!({"sfx": "changed"})).is_err());
+    assert!(s.execute("sfx.similar", json!({"sfx": "nothing"})).is_err());
+}

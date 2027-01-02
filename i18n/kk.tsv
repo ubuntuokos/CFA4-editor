@@ -5980,6 +5980,9 @@ export.summary	Low	төмен
 	Narration	Дикторлық мәтін
 	Fit to Clip	Клипке сәйкестендіру
 	Listen	Тыңдау
+	Find similar	Ұқсастарын табу
+	Analysing sounds: {n} left…	Дыбыстар талдануда: {n} қалды…
+	Sounds similar to {name}	{name} дыбысына ұқсас дыбыстар
 	Suggested text ({length}), fits. Check it, then Apply.	Ұсынылған мәтін ({length}) сыяды. Тексеріп, кейін Қолдану.
 	Even the shortest suggestion ({length}) is too long.	Ең қысқа ұсыныстың өзі ({length}) тым ұзын.
 	Narration fitted to the clip.	Дикторлық мәтін клипке сәйкестендірілді.

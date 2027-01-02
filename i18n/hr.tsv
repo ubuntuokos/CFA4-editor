@@ -5980,6 +5980,9 @@ export.summary	Low	niska
 	Narration	Naracija
 	Fit to Clip	Prilagodi isječku
 	Listen	Poslušaj
+	Find similar	Pronađi slične
+	Analysing sounds: {n} left…	Analiza zvukova: preostalo {n}…
+	Sounds similar to {name}	Zvukovi slični zvuku {name}
 	Suggested text ({length}), fits. Check it, then Apply.	Predloženi tekst ({length}) stane. Provjerite ga, zatim Primijeni.
 	Even the shortest suggestion ({length}) is too long.	Čak je i najkraći prijedlog ({length}) predug.
 	Narration fitted to the clip.	Naracija prilagođena isječku.

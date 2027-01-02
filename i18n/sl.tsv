@@ -5981,6 +5981,9 @@ export.summary	Low	nizka
 	Narration	Pripoved
 	Fit to Clip	Prilagodi posnetku
 	Listen	Poslušaj
+	Find similar	Najdi podobne
+	Analysing sounds: {n} left…	Analiza zvokov: še {n}…
+	Sounds similar to {name}	Zvoki, podobni zvoku {name}
 	Suggested text ({length}), fits. Check it, then Apply.	Predlagano besedilo ({length}) se prilega. Preglejte ga, nato Uporabi.
 	Even the shortest suggestion ({length}) is too long.	Tudi najkrajši predlog ({length}) je predolg.
 	Narration fitted to the clip.	Pripoved prilagojena posnetku.

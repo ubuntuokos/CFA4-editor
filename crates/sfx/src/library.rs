@@ -28,6 +28,9 @@ pub struct Library {
     pub name: String,
     pub root: PathBuf,
     pub entries: Vec<Entry>,
+    /// Acoustic profiles by id, filled by the engine as they are asked for (`None`: the sound
+    /// could not be analysed). A new read starts empty, so a profile never outlives its catalogue.
+    pub profiles: std::collections::BTreeMap<String, Option<crate::catalog::SoundProfile>>,
 }
 
 fn lower_hex(bytes: &[u8]) -> String {
@@ -87,7 +90,7 @@ impl Library {
                 Err(reason) => rejected.push(Rejected { id: e.id, reason }),
             }
         }
-        Ok((Library { name, root, entries: keep }, rejected))
+        Ok((Library { name, root, entries: keep, profiles: Default::default() }, rejected))
     }
 
     pub fn get(&self, id: &str) -> Option<&Entry> {

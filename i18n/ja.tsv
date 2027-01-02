@@ -6012,6 +6012,9 @@
 	Narration	ナレーション
 	Fit to Clip	クリップに合わせる
 	Listen	試聴
+	Find similar	類似を検索
+	Analysing sounds: {n} left…	サウンドを解析中: 残り {n}…
+	Sounds similar to {name}	{name} に似たサウンド
 	Suggested text ({length}), fits. Check it, then Apply.	提案テキスト ({length}) は収まります。確認してから適用。
 	Even the shortest suggestion ({length}) is too long.	最も短い提案 ({length}) でも長すぎます。
 	Narration fitted to the clip.	ナレーションをクリップに合わせました。

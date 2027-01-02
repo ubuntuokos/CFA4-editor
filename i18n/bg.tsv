@@ -5981,6 +5981,9 @@ export.summary	Low	ниско
 	Narration	Разказ
 	Fit to Clip	Напасване към клипа
 	Listen	Слушане
+	Find similar	Намиране на подобни
+	Analysing sounds: {n} left…	Анализ на звуци: остават {n}…
+	Sounds similar to {name}	Звуци, подобни на {name}
 	Suggested text ({length}), fits. Check it, then Apply.	Предложен текст ({length}), побира се. Прегледайте го, после Прилагане.
 	Even the shortest suggestion ({length}) is too long.	Дори най-краткото предложение ({length}) е твърде дълго.
 	Narration fitted to the clip.	Разказът е напаснат към клипа.

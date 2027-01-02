@@ -6002,6 +6002,9 @@ export.summary	Low	低
 	Narration	旁白
 	Fit to Clip	配合剪輯
 	Listen	試聽
+	Find similar	尋找相似聲音
+	Analysing sounds: {n} left…	正在分析聲音：剩餘 {n}…
+	Sounds similar to {name}	與 {name} 相似的聲音
 	Suggested text ({length}), fits. Check it, then Apply.	建議文字（{length}）放得下。請檢查後套用。
 	Even the shortest suggestion ({length}) is too long.	即使最短的建議（{length}）也太長。
 	Narration fitted to the clip.	旁白已配合剪輯。

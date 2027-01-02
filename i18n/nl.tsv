@@ -5978,6 +5978,9 @@ export.summary	Low	laag
 	Narration	Voice-over
 	Fit to Clip	Passend maken voor clip
 	Listen	Beluisteren
+	Find similar	Vergelijkbare zoeken
+	Analysing sounds: {n} left…	Geluiden analyseren: nog {n}…
+	Sounds similar to {name}	Geluiden die lijken op {name}
 	Suggested text ({length}), fits. Check it, then Apply.	Voorgestelde tekst ({length}) past. Controleer hem en kies dan Toepassen.
 	Even the shortest suggestion ({length}) is too long.	Zelfs het kortste voorstel ({length}) is te lang.
 	Narration fitted to the clip.	Voice-over passend gemaakt voor de clip.
