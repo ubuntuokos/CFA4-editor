@@ -7752,3 +7752,7 @@ skills.install	Removed the skill {name} from {target}.	სქილი {name} �
 	Read only: running workflows cannot be changed from here yet.	მხოლოდ წასაკითხად: მიმდინარე სამუშაო პროცესების აქედან შეცვლა ჯერ შეუძლებელია.
 	Blur Background…	ფონის დაბინდვა…
 	Replace Background…	ფონის ჩანაცვლება…
+	DVD parental level	DVD-ს მშობლის დონე
+	A player set to a lower level does not play the DVD titles	დაბალ დონეზე დაყენებული პლეერი DVD-ს სათაურებს არ უკრავს
+	Parental country	მშობლის კონტროლის ქვეყანა
+	Two-letter country code of the parental table (for example US); empty: none	ცხრილის ორასოიანი ქვეყნის კოდი (მაგალითად US); ცარიელი: არცერთი

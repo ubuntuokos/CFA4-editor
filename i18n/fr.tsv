@@ -7754,3 +7754,7 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} supprimé de
 	Read only: running workflows cannot be changed from here yet.	Lecture seule : les flux de travail en cours ne peuvent pas encore être modifiés ici.
 	Blur Background…	Flouter l'arrière-plan…
 	Replace Background…	Remplacer l'arrière-plan…
+	DVD parental level	Niveau parental du DVD
+	A player set to a lower level does not play the DVD titles	Un lecteur réglé sur un niveau inférieur ne lit pas les titres du DVD
+	Parental country	Pays du contrôle parental
+	Two-letter country code of the parental table (for example US); empty: none	Code pays à deux lettres de la table (par exemple US) ; vide : aucun

@@ -7752,3 +7752,7 @@ skills.install	Removed the skill {name} from {target}.	Скилът {name} е п
 	Read only: running workflows cannot be changed from here yet.	Само за четене: все още изпълняваните работни процеси не могат да се променят оттук.
 	Blur Background…	Размазване на фона…
 	Replace Background…	Замяна на фона…
+	DVD parental level	Родителски контрол на DVD
+	A player set to a lower level does not play the DVD titles	Плейър с по-ниско ниво не възпроизвежда заглавията на DVD
+	Parental country	Държава за родителския контрол
+	Two-letter country code of the parental table (for example US); empty: none	Двубуквен код на държавата за таблицата (например US); празно: няма

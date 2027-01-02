@@ -7732,3 +7732,7 @@ skills.install	Removed the skill {name} from {target}.	Скіл {name} вида�
 	Read only: running workflows cannot be changed from here yet.	Лише читання: запущені робочі процеси поки що не можна змінювати звідси.
 	Blur Background…	Розмити тло…
 	Replace Background…	Замінити тло…
+	DVD parental level	Батьківський рівень DVD
+	A player set to a lower level does not play the DVD titles	Програвач із нижчим рівнем не відтворює заголовки DVD
+	Parental country	Країна батьківського контролю
+	Two-letter country code of the parental table (for example US); empty: none	Двобуквений код країни таблиці (наприклад, US); порожньо: немає

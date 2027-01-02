@@ -713,6 +713,20 @@ class ExportDialog(QDialog):
             rl.addWidget(box)
             self.dvd_region_boxes.append(box)
         self.dvd_regions.setEnabled(False)
+        # DVD-Video parental level (title level): a player set to a lower level does not play the titles
+        self.dvd_parental_level = QComboBox(self)
+        self.dvd_parental_level.setObjectName("export.dvdParentalLevel")
+        self.dvd_parental_level.setToolTip(tr("A player set to a lower level does not play the DVD titles"))
+        self.dvd_parental_level.addItem(tr("None"), 0)
+        for n in range(1, 9):
+            self.dvd_parental_level.addItem(str(n), n)
+        self.dvd_parental_level.setEnabled(False)
+        self.dvd_parental_country = QLineEdit(self)
+        self.dvd_parental_country.setObjectName("export.dvdParentalCountry")
+        self.dvd_parental_country.setMaxLength(2)
+        self.dvd_parental_country.setPlaceholderText("US")
+        self.dvd_parental_country.setToolTip(tr("Two-letter country code of the parental table (for example US); empty: none"))
+        self.dvd_parental_country.setEnabled(False)
         # MXF OP1a: AMWA AS-11 metadata in bmx's text forms (empty Core = no AS-11 metadata)
         self.as11_text: dict[str, QPlainTextEdit] = {}
         # the placeholders show bmx's text forms (item names and time codes, not translated)
@@ -781,6 +795,8 @@ class ExportDialog(QDialog):
         f.addRow("", self.dvd_subtitle_language)
         f.addRow(tr("DVD titles"), self.dvd_titles)
         f.addRow(tr("DVD regions"), self.dvd_regions)
+        f.addRow(tr("DVD parental level"), self.dvd_parental_level)
+        f.addRow(tr("Parental country"), self.dvd_parental_country)
         f.addRow("", self.bd_subtitles)
         f.addRow("", self.bd_subtitle_language)
         self.encryption.add_to(f)
@@ -1077,6 +1093,8 @@ class ExportDialog(QDialog):
         self.dvd_titles.itemChanged.connect(lambda _i: self._changed())
         for box in self.dvd_region_boxes:
             box.toggled.connect(self._changed)
+        self.dvd_parental_level.currentIndexChanged.connect(self._dvd_parental_changed)
+        self.dvd_parental_country.textChanged.connect(self._changed)
         for key, t in self.as11_text.items():
             t.textChanged.connect(lambda k=key: self._touch(k))
         for key, c in self.format_choices.items():
@@ -1135,6 +1153,10 @@ class ExportDialog(QDialog):
 
     def chosen_versions(self) -> list[int]:
         return self._ticked_ids(self.as02_versions)
+
+    def _dvd_parental_changed(self) -> None:
+        self.dvd_parental_country.setEnabled(self.dvd_parental_level.isEnabled() and self.dvd_parental_level.currentData() != 0)
+        self._changed()
 
     def dvd_region_mask(self) -> int:
         """The prohibited regions as a bit mask (bit n-1 for region n): the regions left unticked."""
@@ -1340,6 +1362,9 @@ class ExportDialog(QDialog):
         self.dvd_menu_title.setText(str(menu.get("title") or ""))
         self.dvd_menu_chapters.setChecked(bool(menu.get("chapterMenu", True)))
         self.dvd_subtitles.setChecked(bool(preset.get("dvdSubtitles")))
+        level = preset.get("dvdParentalLevel")
+        self.dvd_parental_level.setCurrentIndex(max(0, self.dvd_parental_level.findData(level if isinstance(level, int) else 0)))
+        self.dvd_parental_country.setText(str(preset.get("dvdParentalCountry") or ""))
         mask = preset.get("dvdRegionMask")
         mask = mask if isinstance(mask, int) and 0 <= mask < 255 else 0
         for n, box in enumerate(self.dvd_region_boxes):
@@ -1463,6 +1488,8 @@ class ExportDialog(QDialog):
         self.dvd_subtitle_language.setEnabled(dvd and self.dvd_subtitles.isChecked())
         self.dvd_titles.setEnabled(dvd and self.dvd_titles.count() > 0)
         self.dvd_regions.setEnabled(bool(dvd))
+        self.dvd_parental_level.setEnabled(bool(dvd))
+        self.dvd_parental_country.setEnabled(bool(dvd) and self.dvd_parental_level.currentData() != 0)
         bd = fmt == "mpeg2" and self.container.currentData() == "bdmv"
         self.bd_subtitles.setEnabled(bd)
         self.bd_subtitle_language.setEnabled(bd and self.bd_subtitles.isChecked())
@@ -1838,6 +1865,8 @@ class ExportDialog(QDialog):
         self.dvd_subtitle_language.setEnabled(dvd and self.dvd_subtitles.isChecked())
         self.dvd_titles.setEnabled(dvd and self.dvd_titles.count() > 0)
         self.dvd_regions.setEnabled(bool(dvd))
+        self.dvd_parental_level.setEnabled(bool(dvd))
+        self.dvd_parental_country.setEnabled(bool(dvd) and self.dvd_parental_level.currentData() != 0)
         bd = mpeg2 and self.container.currentData() == "bdmv"
         self.bd_subtitles.setEnabled(bd)
         self.bd_subtitle_language.setEnabled(bd and self.bd_subtitles.isChecked())
@@ -1975,6 +2004,10 @@ class ExportDialog(QDialog):
             p["dvdPulldown"] = self.dvd_pulldown.currentData()
         if self.dvd_menu.isEnabled():
             p["dvdMenu"] = {"title": self.dvd_menu_title.text().strip(), "chapterMenu": self.dvd_menu_chapters.isChecked()} if self.dvd_menu.isChecked() else None
+        if self.dvd_parental_level.isEnabled() and self.dvd_parental_level.currentData():
+            p["dvdParentalLevel"] = self.dvd_parental_level.currentData()
+            if self.dvd_parental_country.text().strip():
+                p["dvdParentalCountry"] = self.dvd_parental_country.text().strip().upper()
         if self.dvd_regions.isEnabled() and self.dvd_region_mask():
             p["dvdRegionMask"] = self.dvd_region_mask()
         if self.dvd_titles.isEnabled() and self.chosen_dvd_titles():

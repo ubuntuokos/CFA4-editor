@@ -5,3 +5,7 @@ DVD titles
 Tick the sequences to write as further titles of the DVD
 DVD regions
 Tick the regions the disc may play in; all ticked plays everywhere
+DVD parental level
+A player set to a lower level does not play the DVD titles
+Parental country
+Two-letter country code of the parental table (for example US); empty: none

@@ -353,6 +353,8 @@ mod tests {
             subtitles: Vec::new(),
             chapters: (0..chapters as u64).map(|c| c * 90_000).collect(),
             region_mask: 0,
+            parental_level: 0,
+            parental_country: *b"XX",
         }
     }
 

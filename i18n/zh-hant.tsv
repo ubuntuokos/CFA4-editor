@@ -7748,3 +7748,7 @@ skills.install	Removed the skill {name} from {target}.	已從 {target} 移除技
 	Read only: running workflows cannot be changed from here yet.	唯讀：目前尚無法在此變更執行中的工作流程。
 	Blur Background…	模糊背景…
 	Replace Background…	替換背景…
+	DVD parental level	DVD家長控制級別
+	A player set to a lower level does not play the DVD titles	設定為較低級別的播放器不會播放DVD標題
+	Parental country	家長控制國家
+	Two-letter country code of the parental table (for example US); empty: none	表的兩位國家代碼（例如 US）；留空：無

@@ -7752,3 +7752,7 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} pašalintas 
 	Read only: running workflows cannot be changed from here yet.	Tik skaitymui: vykdomų darbų eigų iš čia dar negalima keisti.
 	Blur Background…	Suliesti foną…
 	Replace Background…	Pakeisti foną…
+	DVD parental level	DVD tėvų kontrolės lygis
+	A player set to a lower level does not play the DVD titles	Žemesniam lygiui nustatytas grotuvas DVD pavadinimų neleidžia
+	Parental country	Tėvų kontrolės šalis
+	Two-letter country code of the parental table (for example US); empty: none	Dviejų raidžių lentelės šalies kodas (pvz., US); tuščia: nėra

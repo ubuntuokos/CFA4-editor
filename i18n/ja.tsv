@@ -7758,3 +7758,7 @@ skills.install	Removed the skill {name} from {target}.	スキル {name} を {tar
 	Read only: running workflows cannot be changed from here yet.	読み取り専用：実行中のワークフローはまだここから変更できません。
 	Blur Background…	背景をぼかす…
 	Replace Background…	背景を置き換える…
+	DVD parental level	DVDのペアレンタルレベル
+	A player set to a lower level does not play the DVD titles	低いレベルに設定されたプレーヤーはDVDのタイトルを再生しません
+	Parental country	ペアレンタルの国
+	Two-letter country code of the parental table (for example US); empty: none	テーブルの2文字の国コード（例：US）。空欄：なし

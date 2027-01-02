@@ -3234,6 +3234,16 @@ def test_real_engine_mpeg2_export_picks_the_container(app, tmp_path: Path):
         dlg.dvd_region_boxes[0].setChecked(True)
         dlg.dvd_region_boxes[2].setChecked(True)
         assert "dvdRegionMask" not in dlg.params()
+        # DVD parental level (D3b): none sends nothing; a level goes out with its upper-cased country
+        assert dlg.dvd_parental_level.isEnabled() and not dlg.dvd_parental_country.isEnabled()
+        assert "dvdParentalLevel" not in dlg.params()
+        dlg.dvd_parental_level.setCurrentIndex(dlg.dvd_parental_level.findData(6))
+        assert dlg.dvd_parental_country.isEnabled() and dlg.params()["dvdParentalLevel"] == 6
+        assert "dvdParentalCountry" not in dlg.params()
+        dlg.dvd_parental_country.setText("us")
+        assert dlg.params()["dvdParentalCountry"] == "US"
+        dlg.dvd_parental_level.setCurrentIndex(0)
+        assert "dvdParentalLevel" not in dlg.params() and "dvdParentalCountry" not in dlg.params()
         # so is a Blu-ray Disc folder (BDMV)
         dlg.container.setCurrentIndex(dlg.container.findData("bdmv"))
         assert dlg._package() and dlg._extension() == "" and dlg.audio.isEnabled()

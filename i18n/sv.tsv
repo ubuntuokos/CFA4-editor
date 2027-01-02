@@ -7751,3 +7751,7 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} borttagen fr
 	Read only: running workflows cannot be changed from here yet.	Skrivskyddat: pågående arbetsflöden kan ännu inte ändras härifrån.
 	Blur Background…	Gör bakgrunden oskarp…
 	Replace Background…	Byt bakgrund…
+	DVD parental level	DVD:ns föräldranivå
+	A player set to a lower level does not play the DVD titles	En spelare inställd på lägre nivå spelar inte upp dvd-titlarna
+	Parental country	Land för föräldrakontroll
+	Two-letter country code of the parental table (for example US); empty: none	Landskod med två bokstäver för tabellen (till exempel US); tom: ingen

@@ -7749,3 +7749,7 @@ skills.install	Removed the skill {name} from {target}.	Скилл {name} укл�
 	Read only: running workflows cannot be changed from here yet.	Само за читање: покренути токови рада одавде се још не могу мењати.
 	Blur Background…	Замути позадину…
 	Replace Background…	Замени позадину…
+	DVD parental level	Родитељски ниво DVD-а
+	A player set to a lower level does not play the DVD titles	Плејер подешен на нижи ниво не репродукује наслове DVD-а
+	Parental country	Земља родитељске контроле
+	Two-letter country code of the parental table (for example US); empty: none	Двословни код земље за табелу (нпр. US); празно: нема

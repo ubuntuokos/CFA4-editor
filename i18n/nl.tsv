@@ -7749,3 +7749,7 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} verwijderd u
 	Read only: running workflows cannot be changed from here yet.	Alleen-lezen: lopende werkstromen kunnen hier nog niet worden gewijzigd.
 	Blur Background…	Achtergrond vervagen…
 	Replace Background…	Achtergrond vervangen…
+	DVD parental level	Kinderslot-niveau van de dvd
+	A player set to a lower level does not play the DVD titles	Een speler die op een lager niveau staat, speelt de dvd-titels niet af
+	Parental country	Land van het kinderslot
+	Two-letter country code of the parental table (for example US); empty: none	Tweeletterige landcode van de tabel (bijvoorbeeld US); leeg: geen

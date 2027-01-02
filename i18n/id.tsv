@@ -7757,3 +7757,7 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} dihapus dari
 	Read only: running workflows cannot be changed from here yet.	Hanya baca: alur kerja yang berjalan belum dapat diubah dari sini.
 	Blur Background…	Buramkan latar belakang…
 	Replace Background…	Ganti latar belakang…
+	DVD parental level	Tingkat orang tua DVD
+	A player set to a lower level does not play the DVD titles	Pemutar yang diatur ke tingkat lebih rendah tidak memutar judul DVD
+	Parental country	Negara kontrol orang tua
+	Two-letter country code of the parental table (for example US); empty: none	Kode negara dua huruf untuk tabel (misalnya US); kosong: tidak ada

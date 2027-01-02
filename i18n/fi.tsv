@@ -7751,3 +7751,7 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} poistettu ko
 	Read only: running workflows cannot be changed from here yet.	Vain luku: käynnissä olevia työnkulkuja ei voi vielä muuttaa täältä.
 	Blur Background…	Sumenna tausta…
 	Replace Background…	Korvaa tausta…
+	DVD parental level	DVD:n lapsilukon taso
+	A player set to a lower level does not play the DVD titles	Alemmalle tasolle asetettu soitin ei toista DVD:n nimikkeitä
+	Parental country	Lapsilukon maa
+	Two-letter country code of the parental table (for example US); empty: none	Taulukon kaksikirjaiminen maakoodi (esim. US); tyhjä: ei mitään

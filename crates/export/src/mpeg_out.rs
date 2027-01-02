@@ -170,6 +170,14 @@ pub(crate) fn dvd_picture(w: u32, h: u32, rate: FrameRate, soft_pulldown: bool) 
     Ok(timing)
 }
 
+/// The two-letter parental country code of the settings (validated), `XX` when empty.
+fn parental_country(code: &str) -> [u8; 2] {
+    match code.as_bytes() {
+        [a, b] => [*a, *b],
+        _ => *b"XX",
+    }
+}
+
 /// The title set of a DVD-Video export; `chapters` are 90 kHz offsets of the chapter markers.
 pub(crate) fn dvd_spec(
     settings: &ExportSettings,
@@ -233,6 +241,8 @@ pub(crate) fn dvd_spec(
         subtitles,
         chapters: starts,
         region_mask: settings.dvd_region_mask,
+        parental_level: settings.dvd_parental_level,
+        parental_country: parental_country(&settings.dvd_parental_country),
     })
 }
 
