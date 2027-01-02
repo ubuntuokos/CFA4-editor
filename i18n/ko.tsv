@@ -7768,3 +7768,13 @@ skills.install	Removed the skill {name} from {target}.	스킬 {name}을(를) {ta
 	Set 3D Asset Details	3D 에셋 정보 설정
 	No job has run yet.	아직 실행된 작업이 없습니다.
 	This version of the AI service does not support jobs.	이 버전의 AI 서비스는 작업을 지원하지 않습니다.
+	Add FCC Proxy	FCC 프록시 추가
+	Allow providers outside this computer	이 컴퓨터 외부의 제공자 허용
+	FCC forwards what it gets to other services. CFA4 cannot check where it goes.	FCC는 받은 내용을 다른 서비스로 전달합니다. CFA4는 어디로 가는지 확인할 수 없습니다.
+	May get project text	프로젝트 텍스트를 받을 수 있음
+	May get text I type	내가 입력한 텍스트를 받을 수 있음
+	Needs a key	키 필요
+	Store the key in the secret store as: {name}	비밀 저장소에 다음 이름으로 키를 저장하세요: {name}
+	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	CFA4 데이터베이스를 사용할 수 없으므로 아무것도 허용할 수 없고 아무것도 전송되지 않습니다.
+	The server asks for a key. Store it in the secret store.	서버가 키를 요청합니다. 비밀 저장소에 저장하세요.
+	Use http:// for a server on this computer, or https:// for a provider on the internet.	이 컴퓨터의 서버에는 http://, 인터넷의 제공자에는 https://를 사용하세요.

@@ -7777,3 +7777,13 @@ skills.install	Removed the skill {name} from {target}.	სქილი {name} �
 	Set 3D Asset Details	3D რესურსის მონაცემების დაყენება
 	No job has run yet.	ამოცანა ჯერ არ შესრულებულა.
 	This version of the AI service does not support jobs.	AI სერვისის ამ ვერსიას ამოცანების მხარდაჭერა არ აქვს.
+	Add FCC Proxy	FCC პროქსის დამატება
+	Allow providers outside this computer	ამ კომპიუტერის გარეთ მომწოდებლების დაშვება
+	FCC forwards what it gets to other services. CFA4 cannot check where it goes.	FCC მიღებულს სხვა სერვისებს გადასცემს. CFA4 ვერ შეამოწმებს, სად მიდის.
+	May get project text	შეუძლია მიიღოს პროექტის ტექსტი
+	May get text I type	შეუძლია მიიღოს ჩემი აკრეფილი ტექსტი
+	Needs a key	საჭიროებს გასაღებს
+	Store the key in the secret store as: {name}	შეინახეთ გასაღები საიდუმლოებების საცავში სახელით: {name}
+	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	CFA4-ის მონაცემთა ბაზა მიუწვდომელია, ამიტომ ვერაფერი დაიშვება და არაფერი იგზავნება.
+	The server asks for a key. Store it in the secret store.	სერვერი გასაღებს ითხოვს. შეინახეთ ის საიდუმლოებების საცავში.
+	Use http:// for a server on this computer, or https:// for a provider on the internet.	ამ კომპიუტერის სერვერისთვის გამოიყენეთ http://, ინტერნეტის მომწოდებლისთვის კი https://.

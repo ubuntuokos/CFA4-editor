@@ -113,6 +113,7 @@ cfa4-sandbox = { workspace = true }
 # the local AI servers (CFA4-AG-UI-INTEGRATION-001 F5): endpoint types and the client of the confined host
 cfa4-provider = { workspace = true }
 cfa4-provider-host = { workspace = true }
+cfa4-secret-broker = { workspace = true }
 cfa4-vdb = { workspace = true }
 cfa4-cfx = { workspace = true }
 serde = { workspace = true }

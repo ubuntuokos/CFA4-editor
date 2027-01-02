@@ -7720,3 +7720,13 @@ skills.install	Removed the skill {name} from {target}.	స్కిల్ {name}
 	Set 3D Asset Details	3D ఆస్తి వివరాలను సెట్ చేయండి
 	No job has run yet.	ఇంకా ఏ పని కూడా నడవలేదు.
 	This version of the AI service does not support jobs.	AI సేవ యొక్క ఈ వెర్షన్ పనులకు మద్దతు ఇవ్వదు.
+	Add FCC Proxy	FCC ప్రాక్సీని జోడించు
+	Allow providers outside this computer	ఈ కంప్యూటర్ బయట ఉన్న ప్రొవైడర్లను అనుమతించు
+	FCC forwards what it gets to other services. CFA4 cannot check where it goes.	FCC తనకు అందినదాన్ని ఇతర సేవలకు పంపుతుంది. అది ఎక్కడికి వెళుతుందో CFA4 తనిఖీ చేయలేదు.
+	May get project text	ప్రాజెక్ట్ వచనాన్ని పొందవచ్చు
+	May get text I type	నేను టైప్ చేసే వచనాన్ని పొందవచ్చు
+	Needs a key	కీ అవసరం
+	Store the key in the secret store as: {name}	రహస్యాల నిల్వలో కీని ఈ పేరుతో భద్రపరచండి: {name}
+	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	CFA4 డేటాబేస్ అందుబాటులో లేదు, కాబట్టి ఏదీ అనుమతించలేము, ఏదీ పంపబడదు.
+	The server asks for a key. Store it in the secret store.	సర్వర్ కీ అడుగుతోంది. దాన్ని రహస్యాల నిల్వలో భద్రపరచండి.
+	Use http:// for a server on this computer, or https:// for a provider on the internet.	ఈ కంప్యూటర్‌లోని సర్వర్‌కు http://, ఇంటర్నెట్‌లోని ప్రొవైడర్‌కు https:// వాడండి.

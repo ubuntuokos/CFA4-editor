@@ -8163,3 +8163,13 @@ skills.install	Removed the skill {name} from {target}.	A(z) {name} skill eltávo
 	Set 3D Asset Details	3D-eszköz adatainak beállítása
 	No job has run yet.	Még nem futott feladat.
 	This version of the AI service does not support jobs.	Az MI-szolgáltatás ezen változata nem támogatja a feladatokat.
+	Add FCC Proxy	FCC proxy hozzáadása
+	Allow providers outside this computer	A gépen kívüli szolgáltatók engedélyezése
+	FCC forwards what it gets to other services. CFA4 cannot check where it goes.	Az FCC más szolgáltatásoknak adja tovább, amit kap. A CFA4 nem tudja ellenőrizni, hová kerül.
+	May get project text	Megkaphatja a projekt szövegeit
+	May get text I type	Megkaphatja a beírt szövegemet
+	Needs a key	Kulcs szükséges
+	Store the key in the secret store as: {name}	A kulcsot a titoktárban ezen a néven tárold: {name}
+	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	A CFA4 adatbázisa nem érhető el, ezért semmit nem lehet engedélyezni, és semmi nem küldődik el.
+	The server asks for a key. Store it in the secret store.	A szerver kulcsot kér. Tárold a titoktárban.
+	Use http:// for a server on this computer, or https:// for a provider on the internet.	Ezen a gépen futó szerverhez http://, internetes szolgáltatóhoz https:// címet adj meg.

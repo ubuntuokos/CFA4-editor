@@ -7777,3 +7777,13 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} odstranjen i
 	Set 3D Asset Details	Nastavi podatke o 3D sredstvu
 	No job has run yet.	Nobeno opravilo še ni bilo zagnano.
 	This version of the AI service does not support jobs.	Ta različica storitve UI ne podpira opravil.
+	Add FCC Proxy	Dodaj posredniški strežnik FCC
+	Allow providers outside this computer	Dovoli ponudnike zunaj tega računalnika
+	FCC forwards what it gets to other services. CFA4 cannot check where it goes.	FCC posreduje prejeto drugim storitvam. CFA4 ne more preveriti, kam gre.
+	May get project text	Lahko prejema besedilo projekta
+	May get text I type	Lahko prejema besedilo, ki ga vnesem
+	Needs a key	Potrebuje ključ
+	Store the key in the secret store as: {name}	Ključ shranite v hrambo skrivnosti z imenom: {name}
+	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	Podatkovna zbirka CFA4 ni na voljo, zato ni mogoče ničesar dovoliti in nič se ne pošlje.
+	The server asks for a key. Store it in the secret store.	Strežnik zahteva ključ. Shranite ga v hrambo skrivnosti.
+	Use http:// for a server on this computer, or https:// for a provider on the internet.	Za strežnik na tem računalniku uporabite http://, za ponudnika na internetu pa https://.

@@ -7773,3 +7773,13 @@ skills.install	Removed the skill {name} from {target}.	已從 {target} 移除技
 	Set 3D Asset Details	設定 3D 資產資訊
 	No job has run yet.	尚未執行任何工作。
 	This version of the AI service does not support jobs.	此版本的 AI 服務不支援工作。
+	Add FCC Proxy	新增 FCC 代理
+	Allow providers outside this computer	允許本機以外的供應商
+	FCC forwards what it gets to other services. CFA4 cannot check where it goes.	FCC 會把收到的內容轉送給其他服務。CFA4 無法檢查其去向。
+	May get project text	可以接收專案文字
+	May get text I type	可以接收我輸入的文字
+	Needs a key	需要金鑰
+	Store the key in the secret store as: {name}	請在密鑰庫中以此名稱儲存金鑰：{name}
+	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	CFA4 資料庫無法使用，因此無法授權，也不會傳送任何內容。
+	The server asks for a key. Store it in the secret store.	伺服器要求金鑰。請將它儲存到密鑰庫。
+	Use http:// for a server on this computer, or https:// for a provider on the internet.	本機上的伺服器請使用 http://，網際網路上的供應商請使用 https://。

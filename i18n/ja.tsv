@@ -7792,3 +7792,13 @@ skills.install	Removed the skill {name} from {target}.	スキル {name} を {tar
 	Set 3D Asset Details	3Dアセットの詳細を設定
 	No job has run yet.	まだジョブは実行されていません。
 	This version of the AI service does not support jobs.	このバージョンの AI サービスはジョブに対応していません。
+	Add FCC Proxy	FCC プロキシを追加
+	Allow providers outside this computer	このコンピューター外のプロバイダーを許可
+	FCC forwards what it gets to other services. CFA4 cannot check where it goes.	FCC は受け取った内容を他のサービスに転送します。CFA4 はその送り先を確認できません。
+	May get project text	プロジェクトのテキストの受信を許可
+	May get text I type	入力したテキストの受信を許可
+	Needs a key	キーが必要
+	Store the key in the secret store as: {name}	次の名前でシークレットストアにキーを保存してください: {name}
+	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	CFA4 データベースを利用できないため、何も許可できず、何も送信されません。
+	The server asks for a key. Store it in the secret store.	サーバーがキーを要求しています。シークレットストアに保存してください。
+	Use http:// for a server on this computer, or https:// for a provider on the internet.	このコンピューター上のサーバーには http://、インターネット上のプロバイダーには https:// を使ってください。

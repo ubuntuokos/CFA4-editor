@@ -7794,3 +7794,13 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} aus {target}
 	Set 3D Asset Details	3D-Asset-Angaben festlegen
 	No job has run yet.	Es wurde noch kein Auftrag ausgeführt.
 	This version of the AI service does not support jobs.	Diese Version des KI-Dienstes unterstützt keine Aufträge.
+	Add FCC Proxy	FCC-Proxy hinzufügen
+	Allow providers outside this computer	Anbieter außerhalb dieses Computers erlauben
+	FCC forwards what it gets to other services. CFA4 cannot check where it goes.	FCC leitet das Empfangene an andere Dienste weiter. CFA4 kann nicht prüfen, wohin es geht.
+	May get project text	Darf Projekttext erhalten
+	May get text I type	Darf von mir eingegebenen Text erhalten
+	Needs a key	Benötigt einen Schlüssel
+	Store the key in the secret store as: {name}	Speichern Sie den Schlüssel im Geheimnisspeicher als: {name}
+	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	Die CFA4-Datenbank ist nicht verfügbar, daher kann nichts erlaubt werden und nichts wird gesendet.
+	The server asks for a key. Store it in the secret store.	Der Server verlangt einen Schlüssel. Speichern Sie ihn im Geheimnisspeicher.
+	Use http:// for a server on this computer, or https:// for a provider on the internet.	Verwenden Sie http:// für einen Server auf diesem Computer oder https:// für einen Anbieter im Internet.

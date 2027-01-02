@@ -7777,3 +7777,13 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} pašalintas 
 	Set 3D Asset Details	Nustatyti 3D ištekliaus duomenis
 	No job has run yet.	Dar nebuvo vykdyta nė viena užduotis.
 	This version of the AI service does not support jobs.	Ši DI paslaugos versija nepalaiko užduočių.
+	Add FCC Proxy	Pridėti FCC tarpinį serverį
+	Allow providers outside this computer	Leisti tiekėjus už šio kompiuterio ribų
+	FCC forwards what it gets to other services. CFA4 cannot check where it goes.	FCC persiunčia gautą turinį kitoms paslaugoms. CFA4 negali patikrinti, kur jis patenka.
+	May get project text	Gali gauti projekto tekstą
+	May get text I type	Gali gauti mano įvestą tekstą
+	Needs a key	Reikia rakto
+	Store the key in the secret store as: {name}	Išsaugokite raktą paslapčių saugykloje pavadinimu: {name}
+	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	CFA4 duomenų bazė nepasiekiama, todėl nieko negalima leisti ir niekas nesiunčiama.
+	The server asks for a key. Store it in the secret store.	Serveris prašo rakto. Išsaugokite jį paslapčių saugykloje.
+	Use http:// for a server on this computer, or https:// for a provider on the internet.	Serveriui šiame kompiuteryje naudokite http://, o tiekėjui internete – https://.

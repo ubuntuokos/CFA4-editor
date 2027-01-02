@@ -7776,3 +7776,13 @@ skills.install	Removed the skill {name} from {target}.	Το skill {name} αφα�
 	Set 3D Asset Details	Ορισμός στοιχείων αντικειμένου 3D
 	No job has run yet.	Δεν έχει εκτελεστεί ακόμη καμία εργασία.
 	This version of the AI service does not support jobs.	Αυτή η έκδοση της υπηρεσίας ΤΝ δεν υποστηρίζει εργασίες.
+	Add FCC Proxy	Προσθήκη διακομιστή μεσολάβησης FCC
+	Allow providers outside this computer	Να επιτρέπονται πάροχοι εκτός αυτού του υπολογιστή
+	FCC forwards what it gets to other services. CFA4 cannot check where it goes.	Το FCC προωθεί όσα λαμβάνει σε άλλες υπηρεσίες. Το CFA4 δεν μπορεί να ελέγξει πού καταλήγουν.
+	May get project text	Μπορεί να λαμβάνει κείμενο του έργου
+	May get text I type	Μπορεί να λαμβάνει το κείμενο που πληκτρολογώ
+	Needs a key	Απαιτεί κλειδί
+	Store the key in the secret store as: {name}	Αποθηκεύστε το κλειδί στον χώρο απορρήτων ως: {name}
+	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	Η βάση δεδομένων του CFA4 δεν είναι διαθέσιμη, επομένως τίποτα δεν μπορεί να επιτραπεί και τίποτα δεν αποστέλλεται.
+	The server asks for a key. Store it in the secret store.	Ο διακομιστής ζητά κλειδί. Αποθηκεύστε το στον χώρο απορρήτων.
+	Use http:// for a server on this computer, or https:// for a provider on the internet.	Χρησιμοποιήστε http:// για διακομιστή σε αυτόν τον υπολογιστή ή https:// για πάροχο στο διαδίκτυο.

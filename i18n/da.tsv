@@ -7776,3 +7776,13 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} fjernet fra 
 	Set 3D Asset Details	Angiv oplysninger om 3D-aktiv
 	No job has run yet.	Ingen opgave er kørt endnu.
 	This version of the AI service does not support jobs.	Denne version af AI-tjenesten understøtter ikke opgaver.
+	Add FCC Proxy	Tilføj FCC-proxy
+	Allow providers outside this computer	Tillad udbydere uden for denne computer
+	FCC forwards what it gets to other services. CFA4 cannot check where it goes.	FCC videresender det, den får, til andre tjenester. CFA4 kan ikke kontrollere, hvor det havner.
+	May get project text	Må få tekst fra projektet
+	May get text I type	Må få den tekst, jeg skriver
+	Needs a key	Kræver en nøgle
+	Store the key in the secret store as: {name}	Gem nøglen i hemmelighedslageret som: {name}
+	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	CFA4-databasen er ikke tilgængelig, så intet kan tillades, og intet sendes.
+	The server asks for a key. Store it in the secret store.	Serveren beder om en nøgle. Gem den i hemmelighedslageret.
+	Use http:// for a server on this computer, or https:// for a provider on the internet.	Brug http:// til en server på denne computer og https:// til en udbyder på internettet.

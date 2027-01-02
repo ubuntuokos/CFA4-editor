@@ -1,24 +1,28 @@
 {
   "source_repository": "https://github.com/ubuntuokos/CFA4-AI_modules",
-  "source_commit": "d1fb01cebffa645b861ed67c3d04af2758bd6f96",
-  "original_crate_manifest_blob_sha1": "c08f54ab3656d7284cd2c743484230e328143b6f",
+  "source_commit": "dbaf30feef245bf944a264f273362afaf4bf10d4",
+  "original_crate_manifest_blob_sha1": "c13836f7ef0abf00d215927957b7742d4329136d",
   "note": "Sources and README copied byte-for-byte from the pinned upstream commit by scripts/dev/vendor_ai_jobs.py; Cargo.toml adapted (workspace fields resolved, cfa4-provider, cfa4-ai-runtime-api, cfa4-runtime-supervisor and cfa4-sandbox as local paths, no test targets). Used by cfa4-engine and cfa4-provider-host for the local AI servers (CFA4-AG-UI-INTEGRATION-001 F5).",
   "files": {
-    "src/client.rs": "d9ebc78fec21d36718de94c8b445532bca7076f3",
+    "src/client.rs": "b596df2179eb30885a93f00a429afddca04bf1ed",
     "src/http.rs": "ab28034025b576f7766d70f32653d2bed2644692",
-    "src/lib.rs": "26e57cb4134fd0ead535443b789717da510291a1",
+    "src/keys.rs": "5292f7b46d26f96c56053b84a10e11d3868187de",
+    "src/lib.rs": "e8a195996dc58d5ca9acd75433c85341751a2233",
     "src/main.rs": "a702389a20d938c01c5affb28567a126619c65aa",
-    "src/server.rs": "75cc3ae3406aff8391850bf2f6cbc1fbcc2cb523",
-    "src/upstream.rs": "1a4cfec876caac2310989023cbd86b05ae6ee242",
-    "src/wire.rs": "5db6babd168641a406bd04172a2b91446e643332"
+    "src/server.rs": "0fe1fe18cce2436d0a686b495de59a4f2369e66e",
+    "src/tls.rs": "2f9033d5d34f659e733d130150274e42514f5678",
+    "src/upstream.rs": "fcabbf67fabafefa2402e61896ccf9ecef3d80d1",
+    "src/wire.rs": "55319216b002f8bc6ce2dfe0e2fef2c699977975"
   },
   "sha256": {
-    "src/client.rs": "a1ea85a818e2a5f4ab3ea4eff0116766da53b64638095e7d51297d42f92ae27d",
+    "src/client.rs": "4f52efe01eb948ff0d1f23356d687faafd32f325ff582777712dac8392fb346d",
     "src/http.rs": "76a381236ac85f357218dc47d7c18b42600edbe24d1e99c37e97e19310bd0e90",
-    "src/lib.rs": "b3ceb2fe41a5d09de8e65a9235a26ecaab7df62891883adff954265c52327f0d",
+    "src/keys.rs": "7a197ca7f4be3a7f44a5e9d31ca3ad808aeafd4e2c56fcf025ff784585da90ea",
+    "src/lib.rs": "badcbb143267f01d8952c0cf303d6b25a33b94c0823dc230145467f1a6ae79f2",
     "src/main.rs": "65d4520b0528f6e8d7e0f131120cfad31a45d1389d9563eb60a317e17941084d",
-    "src/server.rs": "f9e51142c539e285e59307a1d8f074f5b5300d68ce12cafbd261baf40b36e939",
-    "src/upstream.rs": "27bca32a146b41032c34e6b9ea97e45e1f71fc458321673e5b6d7a9236879a77",
-    "src/wire.rs": "2a036107fb20e665245d5631c7598ae8b9fff6ed7e089f2e818497bef2157e68"
+    "src/server.rs": "39c3d85515e36fa08627c3323cc967acd98273d1d7ff06e859b9e47a4c49b36e",
+    "src/tls.rs": "5c37d3aaee085ade8c68f15c90f3880a9602f8b4cbf5a24c3c3973aac45ebb30",
+    "src/upstream.rs": "37391380aad56398bdff5c560e24de6a5964cf5e56c663ed99b2f3cc8b815cd4",
+    "src/wire.rs": "137aafdd6b5f63e40b45524d7642990534375106634189f6e875af17ea8c49e2"
   }
 }

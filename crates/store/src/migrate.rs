@@ -244,9 +244,10 @@ CREATE UNIQUE INDEX workplan_step_task ON tasks.workplan_step (task_id);
     },
 ];
 
-const AI: &[Step] = &[Step {
-    version: 1,
-    up: r#"
+const AI: &[Step] = &[
+    Step {
+        version: 1,
+        up: r#"
 CREATE SCHEMA ai;
 -- the AI part of one queue task: what was asked, which implementation ran, how the route was
 -- decided, and the project version Preview and Apply were made against (no foreign key into
@@ -297,8 +298,43 @@ CREATE TABLE ai.license_acceptance (
     UNIQUE (implementation, weight_sha256, project_ref)
 );
 "#,
-    down: "DROP SCHEMA ai CASCADE;",
-}];
+        down: "DROP SCHEMA ai CASCADE;",
+    },
+    Step {
+        version: 2,
+        // CFA4-AG-UI-INTEGRATION-001 F6 (ADR 0027): what the user allowed to be sent where, and what
+        // was used. A consent is never deleted by the code, only revoked. No key and no text here.
+        up: r#"
+CREATE TABLE ai.provider_consent (
+    consent_id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    project_uuid uuid NOT NULL,
+    endpoint text NOT NULL CHECK (length(endpoint) BETWEEN 1 AND 512),
+    destination text NOT NULL CHECK (length(destination) BETWEEN 1 AND 512),
+    data text NOT NULL CHECK (data IN ('user_text', 'project_text')),
+    granted_by text NOT NULL CHECK (length(granted_by) BETWEEN 1 AND 256),
+    granted_at timestamptz NOT NULL DEFAULT now(),
+    revoked_at timestamptz
+);
+CREATE UNIQUE INDEX provider_consent_in_force ON ai.provider_consent (project_uuid, endpoint, destination, data) WHERE revoked_at IS NULL;
+CREATE TABLE ai.provider_usage_record (
+    usage_id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    project_uuid uuid,
+    endpoint text NOT NULL CHECK (length(endpoint) BETWEEN 1 AND 512),
+    model text NOT NULL CHECK (length(model) BETWEEN 1 AND 512),
+    outcome text NOT NULL CHECK (outcome IN ('done', 'failed', 'cancelled')),
+    input_tokens bigint CHECK (input_tokens >= 0),
+    output_tokens bigint CHECK (output_tokens >= 0),
+    estimated_cost_micros bigint CHECK (estimated_cost_micros >= 0),
+    recorded_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE INDEX provider_usage_project ON ai.provider_usage_record (project_uuid, recorded_at);
+"#,
+        down: r#"
+DROP TABLE ai.provider_usage_record;
+DROP TABLE ai.provider_consent;
+"#,
+    },
+];
 
 /// The Plan Review schema (CFA4-DEV-PLANNOTATOR-001 F1, plan ch. 5). Plan versions, sections, the
 /// state events and the audit chain are append-only: triggers refuse `UPDATE`, `DELETE` and

@@ -1159,6 +1159,11 @@ async fn cli() {
                     Ok(workflows) => s.tasks.set_workflows(std::sync::Arc::new(Workflows(workflows))),
                     Err(e) => diag(format_args!("cfa4-cli serve: the workflow view is off ({e}); tasks run as before")),
                 }
+                // consents for external AI providers (CFA4-AG-UI-INTEGRATION-001 F6); without them nothing is sent
+                match cfa4_store::StoreConfig::load().and_then(|c| cfa4_store::ai_provider::StoreProviders::start(c, std::time::Duration::from_secs(5))) {
+                    Ok(providers) => s.provider_records = Some(std::sync::Arc::new(Providers(providers))),
+                    Err(e) => diag(format_args!("cfa4-cli serve: AI provider consents are off ({e}); nothing is sent to providers")),
+                }
                 // the media index (CFA4-MEDIA-INTELLIGENCE-001 F1): search and status; without it the `mi.*` commands say so
                 match cfa4_store::StoreConfig::load().and_then(|c| cfa4_store::mi_engine::StoreIndex::start(c, std::time::Duration::from_secs(5))) {
                     Ok(index) => s.set_media_index(std::sync::Arc::new(index)),
@@ -1308,6 +1313,42 @@ fn set_custom_bounds(p: &mut Value, start: Option<&str>, end: Option<&str>) {
     }
     if let Some(s1) = end {
         p["endSeconds"] = parse_value(s1);
+    }
+}
+
+/// The engine's view of the stored AI provider consents.
+struct Providers(cfa4_store::ai_provider::StoreProviders);
+
+fn row_of(c: &cfa4_provider::Consent) -> cfa4_store::ai_provider::ConsentRow {
+    let data = if c.data == cfa4_provider::DataClass::UserText { "user_text" } else { "project_text" };
+    cfa4_store::ai_provider::ConsentRow {
+        project: c.project.clone().into(),
+        endpoint: c.endpoint.clone(),
+        destination: c.destination.clone(),
+        data: data.to_owned(),
+    }
+}
+
+impl cfa4_engine::ai_provider::ProviderRecords for Providers {
+    fn grant(&self, consent: &cfa4_provider::Consent, granted_by: &str) -> Result<bool, String> {
+        self.0.grant(row_of(consent), granted_by)
+    }
+
+    fn revoke(&self, consent: &cfa4_provider::Consent) -> Result<bool, String> {
+        self.0.revoke(row_of(consent))
+    }
+
+    fn consents(&self, project: &cfa4_provider::ProjectId) -> Result<Vec<cfa4_provider::Consent>, String> {
+        let rows = self.0.list(&String::from(project.clone()))?;
+        Ok(rows
+            .into_iter()
+            .map(|row| cfa4_provider::Consent {
+                project: project.clone(),
+                endpoint: row.endpoint,
+                destination: row.destination,
+                data: if row.data == "user_text" { cfa4_provider::DataClass::UserText } else { cfa4_provider::DataClass::ProjectText },
+            })
+            .collect())
     }
 }
 

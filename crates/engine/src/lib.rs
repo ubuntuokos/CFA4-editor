@@ -887,6 +887,9 @@ pub struct Session {
     pub media_index: Option<std::sync::Arc<dyn cfa4_mi::MediaIndex>>,
     /// The project memory the `memory.*` commands call ([`Session::set_project_memory`]).
     pub project_memory: Option<std::sync::Arc<dyn memory::ProjectMemory>>,
+    /// The durable consents for external AI providers (CFA4-AG-UI-INTEGRATION-001 F6); `None`
+    /// without the database: nothing can be consented to, so nothing is sent.
+    pub provider_records: Option<std::sync::Arc<dyn ai_provider::ProviderRecords>>,
     /// Background jobs waiting for, or holding, their resources ([`background`]).
     pub background: background::Background,
     /// Media QC jobs whose results are still to be applied (`qc.*` commands).
@@ -1040,6 +1043,7 @@ impl Session {
             creative: Default::default(),
             media_index: None,
             project_memory: None,
+            provider_records: None,
             background: Default::default(),
             qc: Default::default(),
             dcp_validation: Default::default(),

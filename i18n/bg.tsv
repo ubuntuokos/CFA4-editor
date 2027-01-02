@@ -7777,3 +7777,13 @@ skills.install	Removed the skill {name} from {target}.	Скилът {name} е п
 	Set 3D Asset Details	Задаване на данни за 3D ресурс
 	No job has run yet.	Все още не е изпълнявана задача.
 	This version of the AI service does not support jobs.	Тази версия на услугата за ИИ не поддържа задачи.
+	Add FCC Proxy	Добавяне на FCC прокси
+	Allow providers outside this computer	Разрешаване на доставчици извън този компютър
+	FCC forwards what it gets to other services. CFA4 cannot check where it goes.	FCC препраща полученото към други услуги. CFA4 не може да провери къде отива.
+	May get project text	Може да получава текст от проекта
+	May get text I type	Може да получава въведения от мен текст
+	Needs a key	Изисква ключ
+	Store the key in the secret store as: {name}	Запазете ключа в хранилището за тайни като: {name}
+	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	Базата данни на CFA4 не е достъпна, затова нищо не може да бъде разрешено и нищо не се изпраща.
+	The server asks for a key. Store it in the secret store.	Сървърът иска ключ. Запазете го в хранилището за тайни.
+	Use http:// for a server on this computer, or https:// for a provider on the internet.	Използвайте http:// за сървър на този компютър или https:// за доставчик в интернет.

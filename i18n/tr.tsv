@@ -7775,3 +7775,13 @@ skills.install	Removed the skill {name} from {target}.	{name} skill {target} kon
 	Set 3D Asset Details	3B varlık bilgilerini ayarla
 	No job has run yet.	Henüz hiçbir iş çalıştırılmadı.
 	This version of the AI service does not support jobs.	Yapay zekâ hizmetinin bu sürümü işleri desteklemiyor.
+	Add FCC Proxy	FCC vekil sunucusu ekle
+	Allow providers outside this computer	Bu bilgisayarın dışındaki sağlayıcılara izin ver
+	FCC forwards what it gets to other services. CFA4 cannot check where it goes.	FCC aldığını başka hizmetlere iletir. CFA4 nereye gittiğini denetleyemez.
+	May get project text	Proje metnini alabilir
+	May get text I type	Yazdığım metni alabilir
+	Needs a key	Anahtar gerektirir
+	Store the key in the secret store as: {name}	Anahtarı gizli bilgi deposunda şu adla saklayın: {name}
+	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	CFA4 veritabanı kullanılamıyor, bu yüzden hiçbir şeye izin verilemez ve hiçbir şey gönderilmez.
+	The server asks for a key. Store it in the secret store.	Sunucu anahtar istiyor. Onu gizli bilgi deposunda saklayın.
+	Use http:// for a server on this computer, or https:// for a provider on the internet.	Bu bilgisayardaki sunucu için http://, internetteki sağlayıcı için https:// kullanın.

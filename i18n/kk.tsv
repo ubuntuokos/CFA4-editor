@@ -7776,3 +7776,13 @@ skills.install	Removed the skill {name} from {target}.	{name} скиллі {targ
 	Set 3D Asset Details	3D активінің мәліметтерін орнату
 	No job has run yet.	Әзірге бірде-бір тапсырма орындалған жоқ.
 	This version of the AI service does not support jobs.	AI қызметінің бұл нұсқасы тапсырмаларды қолдамайды.
+	Add FCC Proxy	FCC проксиін қосу
+	Allow providers outside this computer	Осы компьютерден тыс провайдерлерге рұқсат ету
+	FCC forwards what it gets to other services. CFA4 cannot check where it goes.	FCC алғанын басқа қызметтерге жібереді. CFA4 оның қайда баратынын тексере алмайды.
+	May get project text	Жоба мәтінін ала алады
+	May get text I type	Мен терген мәтінді ала алады
+	Needs a key	Кілт қажет
+	Store the key in the secret store as: {name}	Кілтті құпиялар қоймасында мына атпен сақтаңыз: {name}
+	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	CFA4 дерекқоры қолжетімсіз, сондықтан ештеңеге рұқсат берілмейді және ештеңе жіберілмейді.
+	The server asks for a key. Store it in the secret store.	Сервер кілт сұрайды. Оны құпиялар қоймасында сақтаңыз.
+	Use http:// for a server on this computer, or https:// for a provider on the internet.	Осы компьютердегі сервер үшін http://, интернеттегі провайдер үшін https:// пайдаланыңыз.

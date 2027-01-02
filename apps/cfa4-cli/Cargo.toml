@@ -39,6 +39,7 @@ sha2 = { workspace = true }
 blake3 = { workspace = true }
 cfa4-route = { workspace = true }
 cfa4-engine = { workspace = true }
+cfa4-provider = { workspace = true }
 cfa4-store = { workspace = true }
 cfa4-pmem = { workspace = true }
 cfa4-assurance = { workspace = true, optional = true }

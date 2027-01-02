@@ -7774,3 +7774,13 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} odstraněn z
 	Set 3D Asset Details	Nastavit údaje 3D aktiva
 	No job has run yet.	Zatím neproběhla žádná úloha.
 	This version of the AI service does not support jobs.	Tato verze služby AI nepodporuje úlohy.
+	Add FCC Proxy	Přidat proxy FCC
+	Allow providers outside this computer	Povolit poskytovatele mimo tento počítač
+	FCC forwards what it gets to other services. CFA4 cannot check where it goes.	FCC přeposílá, co dostane, dalším službám. CFA4 nemůže ověřit, kam to míří.
+	May get project text	Smí dostávat text projektu
+	May get text I type	Smí dostávat text, který píšu
+	Needs a key	Vyžaduje klíč
+	Store the key in the secret store as: {name}	Uložte klíč do úložiště tajemství jako: {name}
+	The CFA4 database is not available, so nothing can be allowed and nothing is sent.	Databáze CFA4 není dostupná, takže nelze nic povolit a nic se neodesílá.
+	The server asks for a key. Store it in the secret store.	Server vyžaduje klíč. Uložte ho do úložiště tajemství.
+	Use http:// for a server on this computer, or https:// for a provider on the internet.	Pro server na tomto počítači použijte http://, pro poskytovatele na internetu https://.
