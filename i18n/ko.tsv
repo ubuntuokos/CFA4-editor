@@ -7743,3 +7743,9 @@ skills.install	Removed the skill {name} from {target}.	스킬 {name}을(를) {ta
 	Read only: running workflows cannot be changed from here yet.	읽기 전용: 실행 중인 워크플로는 아직 여기에서 변경할 수 없습니다.
 	Blur Background…	배경 흐리게…
 	Replace Background…	배경 바꾸기…
+	Write Chapters and Tags	챕터 및 태그 쓰기
+	Chapters file	챕터 파일
+	Remove all chapters	모든 챕터 제거
+	Artist name	아티스트 이름
+	Album name	앨범 이름
+	Release date	발매일

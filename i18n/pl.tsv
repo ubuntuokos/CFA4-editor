@@ -7749,3 +7749,9 @@ skills.install	Removed the skill {name} from {target}.	Usunięto skill {name} z 
 	Read only: running workflows cannot be changed from here yet.	Tylko do odczytu: działających przepływów pracy nie można jeszcze stąd zmieniać.
 	Blur Background…	Rozmyj tło…
 	Replace Background…	Zamień tło…
+	Write Chapters and Tags	Zapisz rozdziały i tagi
+	Chapters file	Plik rozdziałów
+	Remove all chapters	Usuń wszystkie rozdziały
+	Artist name	Nazwa wykonawcy
+	Album name	Nazwa albumu
+	Release date	Data wydania

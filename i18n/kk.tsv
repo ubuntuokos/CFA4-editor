@@ -7751,3 +7751,9 @@ skills.install	Removed the skill {name} from {target}.	{name} скиллі {targ
 	Read only: running workflows cannot be changed from here yet.	Тек оқу үшін: орындалып жатқан жұмыс үдерістерін әзірге мұнда өзгерту мүмкін емес.
 	Blur Background…	Фонды бұлдырату…
 	Replace Background…	Фонды ауыстыру…
+	Write Chapters and Tags	Тараулар мен тегтерді жазу
+	Chapters file	Тараулар файлы
+	Remove all chapters	Барлық тарауларды жою
+	Artist name	Орындаушы аты
+	Album name	Альбом атауы
+	Release date	Шығарылған күні

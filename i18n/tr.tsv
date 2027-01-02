@@ -7750,3 +7750,9 @@ skills.install	Removed the skill {name} from {target}.	{name} skill {target} kon
 	Read only: running workflows cannot be changed from here yet.	Salt okunur: çalışan iş akışları henüz buradan değiştirilemez.
 	Blur Background…	Arka planı bulanıklaştır…
 	Replace Background…	Arka planı değiştir…
+	Write Chapters and Tags	Bölümleri ve etiketleri yaz
+	Chapters file	Bölüm dosyası
+	Remove all chapters	Tüm bölümleri kaldır
+	Artist name	Sanatçı adı
+	Album name	Albüm adı
+	Release date	Yayın tarihi

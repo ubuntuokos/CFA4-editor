@@ -7748,3 +7748,9 @@ skills.install	Removed the skill {name} from {target}.	已從 {target} 移除技
 	Read only: running workflows cannot be changed from here yet.	唯讀：目前尚無法在此變更執行中的工作流程。
 	Blur Background…	模糊背景…
 	Replace Background…	替換背景…
+	Write Chapters and Tags	寫入章節與標籤
+	Chapters file	章節檔案
+	Remove all chapters	移除所有章節
+	Artist name	藝術家名稱
+	Album name	專輯名稱
+	Release date	發行日期

@@ -8129,3 +8129,9 @@ skills.install	Removed the skill {name} from {target}.	A(z) {name} skill eltávo
 	Read only: running workflows cannot be changed from here yet.	Csak olvasható: a futó munkafolyamatok innen még nem módosíthatók.
 	Blur Background…	Háttér elmosása…
 	Replace Background…	Háttér cseréje…
+	Write Chapters and Tags	Fejezetek és címkék írása
+	Chapters file	Fejezetfájl
+	Remove all chapters	Összes fejezet eltávolítása
+	Artist name	Előadó neve
+	Album name	Album neve
+	Release date	Megjelenés dátuma

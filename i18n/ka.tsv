@@ -7752,3 +7752,9 @@ skills.install	Removed the skill {name} from {target}.	სქილი {name} �
 	Read only: running workflows cannot be changed from here yet.	მხოლოდ წასაკითხად: მიმდინარე სამუშაო პროცესების აქედან შეცვლა ჯერ შეუძლებელია.
 	Blur Background…	ფონის დაბინდვა…
 	Replace Background…	ფონის ჩანაცვლება…
+	Write Chapters and Tags	თავებისა და ტეგების ჩაწერა
+	Chapters file	თავების ფაილი
+	Remove all chapters	ყველა თავის წაშლა
+	Artist name	შემსრულებლის სახელი
+	Album name	ალბომის სახელი
+	Release date	გამოშვების თარიღი

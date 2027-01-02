@@ -7752,3 +7752,9 @@ skills.install	Removed the skill {name} from {target}.	Скилът {name} е п
 	Read only: running workflows cannot be changed from here yet.	Само за четене: все още изпълняваните работни процеси не могат да се променят оттук.
 	Blur Background…	Размазване на фона…
 	Replace Background…	Замяна на фона…
+	Write Chapters and Tags	Запис на глави и етикети
+	Chapters file	Файл с глави
+	Remove all chapters	Премахни всички глави
+	Artist name	Име на изпълнителя
+	Album name	Име на албума
+	Release date	Дата на издаване

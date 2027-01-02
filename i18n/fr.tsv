@@ -7754,3 +7754,9 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} supprimé de
 	Read only: running workflows cannot be changed from here yet.	Lecture seule : les flux de travail en cours ne peuvent pas encore être modifiés ici.
 	Blur Background…	Flouter l'arrière-plan…
 	Replace Background…	Remplacer l'arrière-plan…
+	Write Chapters and Tags	Écrire des chapitres et des balises
+	Chapters file	Fichier de chapitres
+	Remove all chapters	Supprimer tous les chapitres
+	Artist name	Nom de l’artiste
+	Album name	Nom de l’album
+	Release date	Date de sortie

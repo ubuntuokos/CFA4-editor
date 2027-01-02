@@ -7695,3 +7695,9 @@ skills.install	Removed the skill {name} from {target}.	స్కిల్ {name}
 	Read only: running workflows cannot be changed from here yet.	చదవడానికి మాత్రమే: నడుస్తున్న పని విధానాలను ఇక్కడి నుండి ఇంకా మార్చలేరు.
 	Blur Background…	నేపథ్యాన్ని బ్లర్ చేయండి…
 	Replace Background…	నేపథ్యాన్ని మార్చండి…
+	Write Chapters and Tags	అధ్యాయాలు మరియు ట్యాగ్‌లను వ్రాయండి
+	Chapters file	అధ్యాయాల ఫైల్
+	Remove all chapters	అన్ని అధ్యాయాలను తొలగించండి
+	Artist name	కళాకారుని పేరు
+	Album name	ఆల్బమ్ పేరు
+	Release date	విడుదల తేదీ
