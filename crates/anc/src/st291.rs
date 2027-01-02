@@ -68,8 +68,6 @@ pub struct WordScan {
     pub faults: Vec<Fault>,
 }
 
-
-
 /// The words of one packet: flag, DID, SDID, data count, user data, checksum.
 pub fn packet_words(p: &AncPacket) -> Vec<u16> {
     let mut w = Vec::with_capacity(OVERHEAD_WORDS + p.payload().len());
@@ -202,12 +200,9 @@ mod tests {
         *wrong_data.last_mut().unwrap() = fixed;
         let mut cut = base.clone();
         cut.truncate(cut.len() - 2);
-        for (words, kind) in [
-            (wrong_sum, FaultKind::Checksum),
-            (wrong_header, FaultKind::HeaderParity),
-            (wrong_data, FaultKind::DataParity),
-            (cut, FaultKind::Truncated),
-        ] {
+        for (words, kind) in
+            [(wrong_sum, FaultKind::Checksum), (wrong_header, FaultKind::HeaderParity), (wrong_data, FaultKind::DataParity), (cut, FaultKind::Truncated)]
+        {
             let mut line = words.clone();
             if kind != FaultKind::Truncated {
                 // (a cut packet is the end of the line: a packet behind it would be its data)

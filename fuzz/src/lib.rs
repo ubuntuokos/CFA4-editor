@@ -195,6 +195,24 @@ pub fn anc(data: &[u8]) {
     if let Ok(p) = cfa4_anc::decode_block(data) {
         std::hint::black_box(p);
     }
+    // ST 291 words (F3.1): the input as 16-bit words; every scan terminates without a panic
+    let words: Vec<u16> = data.chunks(2).map(|c| u16::from_le_bytes([c[0], c.get(1).copied().unwrap_or(0)])).collect();
+    let scan = cfa4_anc::scan_words(&words, 9, cfa4_anc::AncStream::Luma);
+    for p in &scan.packets {
+        // what was found re-packs to a valid packet that scans back to the same content
+        let again = cfa4_anc::scan_words(&cfa4_anc::packet_words(p), 9, cfa4_anc::AncStream::Luma);
+        assert_eq!(again.packets.first().map(|q| (q.did, q.sdid, q.payload().to_vec())), Some((p.did, p.sdid, p.payload().to_vec())));
+    }
+    // v210 lines (the first byte picks the width) and the AFD / caption readers on the packets
+    if let Some((&w, line)) = data.split_first() {
+        if let Ok(s) = cfa4_anc::v210::scan_line(line, usize::from(w) * 8 + 1, 9) {
+            for p in &s.packets {
+                let _ = cfa4_afd::anc::from_packet(p);
+                let _ = cfa4_captions::anc::cdp(p);
+            }
+        }
+    }
+    let _ = cfa4_afd::AfdTrack::from_json(data);
 }
 
 /// The Blu-ray authoring scan of an untrusted M2TS clip (the clip is cut to whole aligned units,
