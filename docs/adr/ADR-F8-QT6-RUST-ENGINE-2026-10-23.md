@@ -8,7 +8,7 @@
 ## Decision
 
 The CFA4 target editor GUI is **Qt6 Widgets + PySide6** on Ubuntu
-26.04 AMD64, KDE Plasma/Wayland first, with GNOME/Cinnamon via standard XDG.
+26.04 AMD64, KDE Plasma (Wayland and X11) only (owner decision 2026-12-31).
 The existing Rust/Cargo media, project, timeline, playback, render,
 codec, NVDEC/NVENC and export engine is **retained**. The inherited
 Rust/egui NLE remains the working application until a Qt6 port has
