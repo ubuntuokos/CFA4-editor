@@ -7,6 +7,7 @@ from __future__ import annotations
 import base64
 import json
 import os
+from collections.abc import Callable, Iterator
 import queue
 import subprocess
 import threading
@@ -26,20 +27,20 @@ PNG = b"\x89PNG\r\n\x1a\n"
 
 
 @pytest.fixture(scope="module")
-def app():
+def app() -> Iterator[Any]:
     yield QtWidgets.QApplication.instance() or QtWidgets.QApplication([])
 
 
 @pytest.fixture(autouse=True)
-def no_modal_dialogs(monkeypatch):
-    def refuse(self, *_args, **_kwargs):
+def no_modal_dialogs(monkeypatch: pytest.MonkeyPatch) -> None:
+    def refuse(self: Any, *_args: Any, **_kwargs: Any) -> Any:
         raise AssertionError(f"modal dialog opened: {type(self).__name__} {self.objectName()!r}")
 
     monkeypatch.setattr(QtWidgets.QDialog, "exec", refuse)
     monkeypatch.setattr(QtWidgets.QMessageBox, "exec", refuse)
 
 
-def wait_until(app, predicate, timeout_ms: int = 10_000) -> bool:
+def wait_until(app: Any, predicate: Callable[[], object], timeout_ms: int = 10_000) -> bool:
     timer = QtCore.QElapsedTimer()
     timer.start()
     while not predicate():
@@ -53,7 +54,7 @@ class McpClient:
     """``cfa4-cli mcp --bridge`` on stdio; the Qt event loop keeps running while it waits, since
     the control server it bridges to lives in this process."""
 
-    def __init__(self, app, cli: Path, port: int) -> None:
+    def __init__(self, app: Any, cli: Path, port: int) -> None:
         self.app = app
         self.proc = subprocess.Popen(
             [str(cli), "mcp", "--bridge", f"127.0.0.1:{port}"],
@@ -93,7 +94,8 @@ class McpClient:
 
         assert wait_until(self.app, answered, timeout_ms), f"no answer to {method}"
         assert "error" not in got[0], got[0]
-        return got[0]["result"]
+        result: dict[str, Any] = got[0]["result"]
+        return result
 
     def init(self) -> dict[str, Any]:
         r = self.ask("initialize", {"protocolVersion": "2025-06-18", "capabilities": {}, "clientInfo": {"name": "qt-test", "version": "1"}})
@@ -126,7 +128,7 @@ class McpClient:
 
 
 @pytest.mark.skipif(REAL is None, reason="Rust engine not built (cargo build -p cfa4-cli)")
-def test_real_engine_mcp_bridge_drives_the_qt_window(app, tmp_path: Path):
+def test_real_engine_mcp_bridge_drives_the_qt_window(app: Any, tmp_path: Path) -> None:
     """egui's MCP bridge on the Qt window: command_list / command_run / doc_inspect reach the
     engine through the window, the ui_* tools read and operate it, ui_screenshot and
     render_preview give PNGs (the latter put the playhead back), and a long export
@@ -137,6 +139,7 @@ def test_real_engine_mcp_bridge_drives_the_qt_window(app, tmp_path: Path):
 
     razor_id = f"tools.{egui_tool('razor')}"  # egui's automation id (crates/ui-egui/src/panels/tools.rs)
     settings = QtCore.QSettings(str(tmp_path / "s.ini"), QtCore.QSettings.Format.IniFormat)
+    assert REAL is not None, "skipped above when the engine is not built"
     engine = EngineClient(REAL, ["--demo", "--data-dir", str(tmp_path / "data")])
     win = MainWindow(engine, settings)
     win.resize(1400, 900)
@@ -155,6 +158,7 @@ def test_real_engine_mcp_bridge_drives_the_qt_window(app, tmp_path: Path):
         mcp.json("command_run", {"id": "project.setNotes", "params": {"text": "from MCP"}})
         assert wait_until(app, lambda: win.notes.edit.toPlainText() == "from MCP", 20_000)
         doc = mcp.json("doc_inspect")
+        assert win.sequence is not None
         assert doc["sequence"] is not None and doc["sequence"].get("id") == win.sequence.get("id")
         assert doc["project"]["activeSequence"] == win.sequence.get("id")
         # the ui_* tools

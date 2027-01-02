@@ -5,6 +5,7 @@ Columns as control-channel state (``docs/qt-parity.md`` 1.11), as egui's ``UiSta
 from __future__ import annotations
 
 import os
+from collections.abc import Callable, Iterator
 from pathlib import Path
 from typing import Any
 
@@ -22,15 +23,15 @@ REAL = locate_engine()
 
 
 @pytest.fixture(scope="module")
-def app():
+def app() -> Iterator[Any]:
     yield QtWidgets.QApplication.instance() or QtWidgets.QApplication([])
 
 
 @pytest.fixture(autouse=True)
-def no_modal_dialogs(monkeypatch):
+def no_modal_dialogs(monkeypatch: pytest.MonkeyPatch) -> None:
     """The dialogs must not block: the control channel reads and fills them while they are open."""
 
-    def refuse(self, *_args, **_kwargs):
+    def refuse(self: Any, *_args: Any, **_kwargs: Any) -> Any:
         raise AssertionError(f"modal dialog opened: {type(self).__name__} {self.objectName()!r}")
 
     monkeypatch.setattr(QtWidgets.QDialog, "exec", refuse)
@@ -38,7 +39,7 @@ def no_modal_dialogs(monkeypatch):
     monkeypatch.setattr(QtWidgets.QInputDialog, "getText", refuse)
 
 
-def wait_until(app, predicate, timeout_ms: int = 10_000) -> bool:
+def wait_until(app: Any, predicate: Callable[[], object], timeout_ms: int = 10_000) -> bool:
     timer = QtCore.QElapsedTimer()
     timer.start()
     while not predicate():
@@ -49,16 +50,17 @@ def wait_until(app, predicate, timeout_ms: int = 10_000) -> bool:
 
 
 @pytest.mark.skipif(REAL is None, reason="Rust engine not built (cargo build -p cfa4-cli)")
-def test_real_engine_project_rename_and_dialogs_through_the_control_channel(app, tmp_path: Path):
+def test_real_engine_project_rename_and_dialogs_through_the_control_channel(app: Any, tmp_path: Path) -> None:
     """``ui.set {projectPanel: {rename, dialog}, mediaBrowser: {editColumns}}`` as egui's: each
     opens the rename or dialog with the given draft, ``ui.inspect`` reads the draft back, null
     leaves it without a change, OK runs its command; a value the panel would not take is refused
     and opens nothing."""
     from cfa4_qt.control import ControlServer
     from cfa4_qt.main_window import MainWindow
-    from cfa4_qt.panels.project import ITEM_ROLE, ManagePresetsDialog
+    from cfa4_qt.panels.project import ITEM_ROLE, ManagePresetsDialog, MetadataDisplayDialog
 
     settings = QtCore.QSettings(str(tmp_path / "s.ini"), QtCore.QSettings.Format.IniFormat)
+    assert REAL is not None, "skipped above when the engine is not built"
     engine = EngineClient(REAL, ["--demo", "--data-dir", str(tmp_path / "data")])
     win = MainWindow(engine, settings)
     win.resize(1600, 1000)
@@ -70,7 +72,7 @@ def test_real_engine_project_rename_and_dialogs_through_the_control_channel(app,
     def call(method: str, params: dict[str, Any]) -> tuple[bool, Any]:
         from cfa4_qt.control import ControlError
 
-        out: list = []
+        out: list[tuple[bool, Any]] = []
         try:
             server.dispatch(method, params, lambda ok, v: out.append((ok, v)))
         except ControlError as e:  # what the channel answers with
@@ -81,12 +83,14 @@ def test_real_engine_project_rename_and_dialogs_through_the_control_channel(app,
     def ui() -> dict[str, Any]:
         ok, r = call("ui.inspect", {})
         assert ok, r
-        return r["ui"]
+        result: dict[str, Any] = r["ui"]
+        return result
 
     def ok(params: dict[str, Any]) -> dict[str, Any]:
         good, r = call("ui.set", params)
         assert good, (params, r)
-        return r["ui"]
+        result: dict[str, Any] = r["ui"]
+        return result
 
     def refused(params: dict[str, Any], text: str) -> None:
         before = ui()
@@ -123,7 +127,9 @@ def test_real_engine_project_rename_and_dialogs_through_the_control_channel(app,
         refused({"projectPanel": {"rename": {"item": item, "caret": 1}}}, "unknown field")
         # …and Enter renames, as typing it would
         ok({"projectPanel": {"rename": {"item": item, "text": "Sunset (agent)"}}})
-        ed = pp.main.rename_editor()[0]
+        rename = pp.main.rename_editor()
+        assert rename is not None
+        ed = rename[0]
         for kind in (QtCore.QEvent.Type.KeyPress, QtCore.QEvent.Type.KeyRelease):
             QtWidgets.QApplication.sendEvent(ed, QtGui.QKeyEvent(kind, QtCore.Qt.Key.Key_Return, QtCore.Qt.KeyboardModifier.NoModifier))
         assert wait_until(app, lambda: rows().get(item, {}).get("name") == "Sunset (agent)", 10_000)
@@ -133,8 +139,9 @@ def test_real_engine_project_rename_and_dialogs_through_the_control_channel(app,
         u = ok({"projectPanel": {"dialog": {"metadataDisplay": {"columns": ["Name", "Label", "Media Duration"], "filter": "dur"}}}})
         assert u["projectPanel"]["dialog"] == {"metadataDisplay": {"columns": ["Name", "Label", "Media Duration"], "filter": "dur"}}
         dlg = pp.dialog
-        assert dlg is not None and dlg.isVisible() and dlg.objectName() == "project.metadataDisplay"
-        shown = [dlg.list.item(i).data(ITEM_ROLE) for i in range(dlg.list.count()) if not dlg.list.item(i).isHidden()]
+        assert isinstance(dlg, MetadataDisplayDialog) and dlg.isVisible() and dlg.objectName() == "project.metadataDisplay"
+        listed = [dlg.list.item(i) for i in range(dlg.list.count())]
+        shown = [it.data(ITEM_ROLE) for it in listed if it is not None and not it.isHidden()]
         assert shown and all("dur" in str(s).lower() for s in shown), shown
         refused({"projectPanel": {"dialog": {"metadataDisplay": {"columns": ["Name", "Nonsense"]}}}}, "no field 'Nonsense'")
         dlg.accept()
@@ -144,6 +151,7 @@ def test_real_engine_project_rename_and_dialogs_through_the_control_channel(app,
         # Save As New View Preset → Manage Saved View Presets (rename, delete)
         u = ok({"projectPanel": {"dialog": {"savePresetAs": {"name": "Agent view"}}}})
         assert u["projectPanel"]["dialog"] == {"savePresetAs": {"name": "Agent view"}}
+        assert pp.dialog is not None
         pp.dialog.accept()
         pp._load_presets()  # the panel menu loads them as it opens
         assert wait_until(app, lambda: any(p.get("name") == "Agent view" for p in pp.presets), 10_000)
@@ -164,6 +172,7 @@ def test_real_engine_project_rename_and_dialogs_through_the_control_channel(app,
         u = ok({"projectPanel": {"dialog": {"freeformOptions": {"options": {"grid": 40, "snap": True}}}}})
         opts = u["projectPanel"]["dialog"]["freeformOptions"]["options"]
         assert opts["grid"] == 40 and opts["snap"] is True and not manage.isVisible()
+        assert pp.dialog is not None
         pp.dialog.accept()
         assert wait_until(app, lambda: (pp.view.get("freeform") or {}).get("grid") == 40, 10_000)
         u = ok({"projectPanel": {"dialog": {"saveArrangement": {"name": "Layout A", "bin": None}}}})
