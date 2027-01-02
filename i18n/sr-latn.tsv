@@ -7792,3 +7792,10 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} uklonjen iz 
 	Cannot run now	Trenutno ne može da se pokrene
 	Call a task slower above	Zadatak je sporiji iznad
 	Call a task very long above	Zadatak je veoma dug iznad
+	Placement of the graphics cards	Smeštaj grafičkih kartica
+	NUMA node: {value}	NUMA čvor: {value}
+	PCIe link: {now} (at most {max})	PCIe veza: {now} (najviše {max})
+	NVLink: active	NVLink: aktivan
+	NVLink: not active	NVLink: nije aktivan
+	NVLink: unknown	NVLink: nepoznato
+	An idle card may run its link below the maximum.	Neaktivna kartica može da koristi vezu ispod maksimuma.

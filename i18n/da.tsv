@@ -7792,3 +7792,10 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} fjernet fra 
 	Cannot run now	Kan ikke køre nu
 	Call a task slower above	Kald en opgave langsommere over
 	Call a task very long above	Kald en opgave meget lang over
+	Placement of the graphics cards	Grafikkortenes placering
+	NUMA node: {value}	NUMA-node: {value}
+	PCIe link: {now} (at most {max})	PCIe-forbindelse: {now} (højst {max})
+	NVLink: active	NVLink: aktiv
+	NVLink: not active	NVLink: ikke aktiv
+	NVLink: unknown	NVLink: ukendt
+	An idle card may run its link below the maximum.	Et inaktivt kort kan køre sin forbindelse under maksimum.

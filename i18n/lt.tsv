@@ -7793,3 +7793,10 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} pašalintas 
 	Cannot run now	Dabar paleisti negalima
 	Call a task slower above	Užduotis laikoma lėtesne virš
 	Call a task very long above	Užduotis laikoma labai ilga virš
+	Placement of the graphics cards	Vaizdo plokščių išdėstymas
+	NUMA node: {value}	NUMA mazgas: {value}
+	PCIe link: {now} (at most {max})	PCIe jungtis: {now} (daugiausia {max})
+	NVLink: active	NVLink: aktyvus
+	NVLink: not active	NVLink: neaktyvus
+	NVLink: unknown	NVLink: nežinoma
+	An idle card may run its link below the maximum.	Neapkrauta plokštė gali naudoti jungtį lėčiau nei didžiausiu greičiu.

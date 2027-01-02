@@ -7790,3 +7790,10 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} odstraněn z
 	Cannot run now	Nyní nelze spustit
 	Call a task slower above	Úlohu označit jako pomalejší nad
 	Call a task very long above	Úlohu označit jako velmi dlouhou nad
+	Placement of the graphics cards	Umístění grafických karet
+	NUMA node: {value}	Uzel NUMA: {value}
+	PCIe link: {now} (at most {max})	Linka PCIe: {now} (nejvýše {max})
+	NVLink: active	NVLink: aktivní
+	NVLink: not active	NVLink: neaktivní
+	NVLink: unknown	NVLink: neznámé
+	An idle card may run its link below the maximum.	Nečinná karta může mít linku pomalejší než maximum.

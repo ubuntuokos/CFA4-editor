@@ -7792,3 +7792,10 @@ skills.install	Removed the skill {name} from {target}.	{name} скиллі {targ
 	Cannot run now	Қазір іске қосу мүмкін емес
 	Call a task slower above	Тапсырма баяу саналатын шек
 	Call a task very long above	Тапсырма өте ұзақ саналатын шек
+	Placement of the graphics cards	Графикалық карталардың орналасуы
+	NUMA node: {value}	NUMA түйіні: {value}
+	PCIe link: {now} (at most {max})	PCIe байланысы: {now} (ең көбі {max})
+	NVLink: active	NVLink: белсенді
+	NVLink: not active	NVLink: белсенді емес
+	NVLink: unknown	NVLink: белгісіз
+	An idle card may run its link below the maximum.	Бос тұрған карта байланысын максимумнан төмен жұмыс істетуі мүмкін.

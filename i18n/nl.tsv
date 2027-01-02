@@ -7790,3 +7790,10 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} verwijderd u
 	Cannot run now	Kan nu niet worden uitgevoerd
 	Call a task slower above	Noem een taak trager boven
 	Call a task very long above	Noem een taak zeer lang boven
+	Placement of the graphics cards	Plaatsing van de grafische kaarten
+	NUMA node: {value}	NUMA-node: {value}
+	PCIe link: {now} (at most {max})	PCIe-verbinding: {now} (maximaal {max})
+	NVLink: active	NVLink: actief
+	NVLink: not active	NVLink: niet actief
+	NVLink: unknown	NVLink: onbekend
+	An idle card may run its link below the maximum.	Een inactieve kaart kan haar verbinding onder het maximum laten werken.

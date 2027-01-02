@@ -7798,3 +7798,10 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} dihapus dari
 	Cannot run now	Tidak dapat dijalankan sekarang
 	Call a task slower above	Anggap tugas lebih lambat di atas
 	Call a task very long above	Anggap tugas sangat lama di atas
+	Placement of the graphics cards	Penempatan kartu grafis
+	NUMA node: {value}	Node NUMA: {value}
+	PCIe link: {now} (at most {max})	Tautan PCIe: {now} (paling tinggi {max})
+	NVLink: active	NVLink: aktif
+	NVLink: not active	NVLink: tidak aktif
+	NVLink: unknown	NVLink: tidak diketahui
+	An idle card may run its link below the maximum.	Kartu yang menganggur dapat menjalankan tautannya di bawah maksimum.

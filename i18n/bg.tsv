@@ -7793,3 +7793,10 @@ skills.install	Removed the skill {name} from {target}.	Скилът {name} е п
 	Cannot run now	Не може да се изпълни сега
 	Call a task slower above	Задачата е по-бавна над
 	Call a task very long above	Задачата е много дълга над
+	Placement of the graphics cards	Разположение на графичните карти
+	NUMA node: {value}	NUMA възел: {value}
+	PCIe link: {now} (at most {max})	PCIe връзка: {now} (най-много {max})
+	NVLink: active	NVLink: активна
+	NVLink: not active	NVLink: неактивна
+	NVLink: unknown	NVLink: неизвестно
+	An idle card may run its link below the maximum.	Неактивна карта може да работи с връзка под максималната.

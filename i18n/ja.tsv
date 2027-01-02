@@ -7808,3 +7808,10 @@ skills.install	Removed the skill {name} from {target}.	スキル {name} を {tar
 	Cannot run now	現在は実行できません
 	Call a task slower above	これを超えると「時間がかかる」タスク
 	Call a task very long above	これを超えると「非常に長い」タスク
+	Placement of the graphics cards	グラフィックカードの配置
+	NUMA node: {value}	NUMA ノード: {value}
+	PCIe link: {now} (at most {max})	PCIe リンク: {now}（最大 {max}）
+	NVLink: active	NVLink: 有効
+	NVLink: not active	NVLink: 無効
+	NVLink: unknown	NVLink: 不明
+	An idle card may run its link below the maximum.	アイドル状態のカードは、リンクを最大値より低く動作させることがあります。

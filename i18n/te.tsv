@@ -7736,3 +7736,10 @@ skills.install	Removed the skill {name} from {target}.	స్కిల్ {name}
 	Cannot run now	ఇప్పుడు నడపలేరు
 	Call a task slower above	ఈ వ్యవధి దాటితే నెమ్మది పని
 	Call a task very long above	ఈ వ్యవధి దాటితే చాలా పెద్ద పని
+	Placement of the graphics cards	గ్రాఫిక్స్ కార్డుల అమరిక
+	NUMA node: {value}	NUMA నోడ్: {value}
+	PCIe link: {now} (at most {max})	PCIe లింక్: {now} (గరిష్ఠంగా {max})
+	NVLink: active	NVLink: క్రియాశీలం
+	NVLink: not active	NVLink: క్రియాశీలం కాదు
+	NVLink: unknown	NVLink: తెలియదు
+	An idle card may run its link below the maximum.	ఖాళీగా ఉన్న కార్డు తన లింక్‌ను గరిష్ఠం కంటే తక్కువగా నడపవచ్చు.

@@ -7773,3 +7773,10 @@ skills.install	Removed the skill {name} from {target}.	Скилл {name} уда�
 	Cannot run now	Сейчас выполнить нельзя
 	Call a task slower above	Считать задачу медленной свыше
 	Call a task very long above	Считать задачу очень долгой свыше
+	Placement of the graphics cards	Размещение видеокарт
+	NUMA node: {value}	Узел NUMA: {value}
+	PCIe link: {now} (at most {max})	Соединение PCIe: {now} (не более {max})
+	NVLink: active	NVLink: активен
+	NVLink: not active	NVLink: не активен
+	NVLink: unknown	NVLink: неизвестно
+	An idle card may run its link below the maximum.	Простаивающая карта может снижать скорость соединения ниже максимальной.

@@ -7790,3 +7790,10 @@ skills.install	Removed the skill {name} from {target}.	Đã gỡ skill {name} kh
 	Cannot run now	Hiện không thể chạy
 	Call a task slower above	Coi tác vụ là chậm khi vượt quá
 	Call a task very long above	Coi tác vụ là rất lâu khi vượt quá
+	Placement of the graphics cards	Vị trí của các card đồ họa
+	NUMA node: {value}	Nút NUMA: {value}
+	PCIe link: {now} (at most {max})	Liên kết PCIe: {now} (tối đa {max})
+	NVLink: active	NVLink: đang hoạt động
+	NVLink: not active	NVLink: không hoạt động
+	NVLink: unknown	NVLink: không rõ
+	An idle card may run its link below the maximum.	Card đang rảnh có thể chạy liên kết dưới mức tối đa.

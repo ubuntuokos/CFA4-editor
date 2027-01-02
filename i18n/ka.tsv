@@ -7793,3 +7793,10 @@ skills.install	Removed the skill {name} from {target}.	სქილი {name} �
 	Cannot run now	ახლა ვერ გაეშვება
 	Call a task slower above	დავალება ნელად ითვლება ამაზე მეტისას
 	Call a task very long above	დავალება ძალიან ხანგრძლივად ითვლება ამაზე მეტისას
+	Placement of the graphics cards	გრაფიკული ბარათების განლაგება
+	NUMA node: {value}	NUMA კვანძი: {value}
+	PCIe link: {now} (at most {max})	PCIe კავშირი: {now} (მაქსიმუმ {max})
+	NVLink: active	NVLink: აქტიური
+	NVLink: not active	NVLink: არააქტიური
+	NVLink: unknown	NVLink: უცნობი
+	An idle card may run its link below the maximum.	უქმად მყოფმა ბარათმა შეიძლება კავშირი მაქსიმუმზე დაბლა ამუშაოს.

@@ -1,0 +1,9 @@
+# Required interface strings of GPU plan U4 (CFA4-GPUOPEN-TECHNOLOGY-ADAPTATION-001, 21.10).
+# Same format as the other key files; checked by python/tests/test_i18n_complete.py.
+Placement of the graphics cards
+NUMA node: {value}
+PCIe link: {now} (at most {max})
+NVLink: active
+NVLink: not active
+NVLink: unknown
+An idle card may run its link below the maximum.

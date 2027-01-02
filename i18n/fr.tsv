@@ -7795,3 +7795,10 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} supprimé de
 	Cannot run now	Impossible à exécuter maintenant
 	Call a task slower above	Considérer une tâche comme lente au-delà de
 	Call a task very long above	Considérer une tâche comme très longue au-delà de
+	Placement of the graphics cards	Emplacement des cartes graphiques
+	NUMA node: {value}	Nœud NUMA : {value}
+	PCIe link: {now} (at most {max})	Liaison PCIe : {now} (au maximum {max})
+	NVLink: active	NVLink : actif
+	NVLink: not active	NVLink : non actif
+	NVLink: unknown	NVLink : inconnu
+	An idle card may run its link below the maximum.	Une carte inactive peut utiliser sa liaison en dessous du maximum.

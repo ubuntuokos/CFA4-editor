@@ -7784,3 +7784,10 @@ skills.install	Removed the skill {name} from {target}.	스킬 {name}을(를) {ta
 	Cannot run now	지금은 실행할 수 없음
 	Call a task slower above	이보다 길면 느린 작업
 	Call a task very long above	이보다 길면 매우 긴 작업
+	Placement of the graphics cards	그래픽 카드 배치
+	NUMA node: {value}	NUMA 노드: {value}
+	PCIe link: {now} (at most {max})	PCIe 링크: {now} (최대 {max})
+	NVLink: active	NVLink: 활성
+	NVLink: not active	NVLink: 비활성
+	NVLink: unknown	NVLink: 알 수 없음
+	An idle card may run its link below the maximum.	유휴 상태의 카드는 링크를 최대치보다 낮게 동작시킬 수 있습니다.

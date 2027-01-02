@@ -7789,3 +7789,10 @@ skills.install	Removed the skill {name} from {target}.	已从 {target} 删除技
 	Cannot run now	当前无法执行
 	Call a task slower above	超过此时长视为较慢任务
 	Call a task very long above	超过此时长视为超长任务
+	Placement of the graphics cards	显卡的位置
+	NUMA node: {value}	NUMA 节点：{value}
+	PCIe link: {now} (at most {max})	PCIe 链路：{now}（最高 {max}）
+	NVLink: active	NVLink：活动
+	NVLink: not active	NVLink：未活动
+	NVLink: unknown	NVLink：未知
+	An idle card may run its link below the maximum.	空闲的显卡可能以低于最高值的速度运行链路。

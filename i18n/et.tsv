@@ -7792,3 +7792,10 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} eemaldati as
 	Cannot run now	Praegu ei saa käivitada
 	Call a task slower above	Nimeta ülesanne aeglasemaks üle
 	Call a task very long above	Nimeta ülesanne väga pikaks üle
+	Placement of the graphics cards	Graafikakaartide paigutus
+	NUMA node: {value}	NUMA sõlm: {value}
+	PCIe link: {now} (at most {max})	PCIe ühendus: {now} (kuni {max})
+	NVLink: active	NVLink: aktiivne
+	NVLink: not active	NVLink: pole aktiivne
+	NVLink: unknown	NVLink: teadmata
+	An idle card may run its link below the maximum.	Jõudeolev kaart võib hoida ühendust alla maksimumi.

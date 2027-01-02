@@ -7792,3 +7792,10 @@ skills.install	Removed the skill {name} from {target}.	Το skill {name} αφα�
 	Cannot run now	Δεν μπορεί να εκτελεστεί τώρα
 	Call a task slower above	Μια εργασία θεωρείται πιο αργή πάνω από
 	Call a task very long above	Μια εργασία θεωρείται πολύ μεγάλη πάνω από
+	Placement of the graphics cards	Τοποθέτηση των καρτών γραφικών
+	NUMA node: {value}	Κόμβος NUMA: {value}
+	PCIe link: {now} (at most {max})	Σύνδεση PCIe: {now} (το πολύ {max})
+	NVLink: active	NVLink: ενεργό
+	NVLink: not active	NVLink: ανενεργό
+	NVLink: unknown	NVLink: άγνωστο
+	An idle card may run its link below the maximum.	Μια αδρανής κάρτα μπορεί να λειτουργεί τη σύνδεσή της κάτω από το μέγιστο.
