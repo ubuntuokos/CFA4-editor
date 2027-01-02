@@ -183,24 +183,22 @@ fn decode_hevc(name: &str, hvcc: &[u8], data: &[u8], nclx: Option<&Colour>, samp
     let color = colour(nclx, &p);
     let (w, h) = (p.width as usize, p.height as usize);
     let (cw, ch) = (p.chroma_width as usize, p.chroma_height as usize);
+    // libheif repeats each 4:2:0 chroma sample over its 2×2 block, so a still is widened to
+    // 4:4:4 here: the frame conversions interpolate subsampled chroma, which is for video.
     let data = match (p.y, p.u, p.v) {
-        (cfa4_hevc::Plane::U8(y), cfa4_hevc::Plane::U8(u), cfa4_hevc::Plane::U8(v)) => PixelData::Yuv8 {
-            planes: [Arc::new(tight(&y, p.y_stride, w, h)), Arc::new(tight(&u, p.uv_stride, cw, ch)), Arc::new(tight(&v, p.uv_stride, cw, ch))],
-            chroma: Chroma::C420,
-            alpha: None,
-        },
+        (cfa4_hevc::Plane::U8(y), cfa4_hevc::Plane::U8(u), cfa4_hevc::Plane::U8(v)) => {
+            let full = |pl: &[u8]| Arc::new(repeat_chroma(&tight(pl, p.uv_stride, cw, ch), cw, w, h));
+            PixelData::Yuv8 { planes: [Arc::new(tight(&y, p.y_stride, w, h)), full(&u), full(&v)], chroma: Chroma::C444, alpha: None }
+        }
         (y, u, v) => {
             let wide = |pl: cfa4_hevc::Plane| match pl {
                 cfa4_hevc::Plane::U16(v) => v,
                 cfa4_hevc::Plane::U8(v) => v.into_iter().map(u16::from).collect(),
             };
+            let full = |pl: &[u16]| Arc::new(repeat_chroma(&tight(pl, p.uv_stride, cw, ch), cw, w, h));
             PixelData::Yuv16 {
-                planes: [
-                    Arc::new(tight(&wide(y), p.y_stride, w, h)),
-                    Arc::new(tight(&wide(u), p.uv_stride, cw, ch)),
-                    Arc::new(tight(&wide(v), p.uv_stride, cw, ch)),
-                ],
-                chroma: Chroma::C420,
+                planes: [Arc::new(tight(&wide(y), p.y_stride, w, h)), full(&wide(u)), full(&wide(v))],
+                chroma: Chroma::C444,
                 bits: p.bit_depth,
                 alpha: None,
             }
@@ -260,6 +258,17 @@ fn tight<T: Copy + Default>(plane: &[T], stride: usize, w: usize, h: usize) -> V
         let at = y * stride;
         if let Some(src) = plane.get(at..at + w) {
             row.copy_from_slice(src);
+        }
+    }
+    out
+}
+
+/// A `cw`-wide half-size chroma plane at `w`×`h`, each sample repeated over its 2×2 block.
+fn repeat_chroma<T: Copy + Default>(plane: &[T], cw: usize, w: usize, h: usize) -> Vec<T> {
+    let mut out = vec![T::default(); w * h];
+    for (y, row) in out.chunks_exact_mut(w.max(1)).enumerate() {
+        for (x, o) in row.iter_mut().enumerate() {
+            *o = plane.get((y / 2) * cw + x / 2).copied().unwrap_or_default();
         }
     }
     out
