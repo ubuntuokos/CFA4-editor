@@ -8281,3 +8281,7 @@ skills.install	Removed the skill {name} from {target}.	A(z) {name} skill eltávo
 	A player set to a lower level does not play the DVD titles	Az alacsonyabb szintre állított lejátszó nem játssza le a DVD címeit
 	Parental country	Szülői tábla országa
 	Two-letter country code of the parental table (for example US); empty: none	A szülői tábla kétbetűs országkódja (például US); üres: nincs
+	Add 3D Scene	3D jelenet hozzáadása
+	Open 3D Scene	3D jelenet megnyitása
+	Rename 3D Scene	3D jelenet átnevezése
+	Remove 3D Scene	3D jelenet eltávolítása

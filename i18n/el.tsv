@@ -7853,3 +7853,7 @@ skills.install	Removed the skill {name} from {target}.	Το skill {name} αφα�
 	A player set to a lower level does not play the DVD titles	Μια συσκευή ρυθμισμένη σε χαμηλότερο επίπεδο δεν αναπαράγει τους τίτλους του DVD
 	Parental country	Χώρα γονικού ελέγχου
 	Two-letter country code of the parental table (for example US); empty: none	Διγράμματος κωδικός χώρας του πίνακα (π.χ. US)· κενό: καμία
+	Add 3D Scene	Προσθήκη σκηνής 3D
+	Open 3D Scene	Άνοιγμα σκηνής 3D
+	Rename 3D Scene	Μετονομασία σκηνής 3D
+	Remove 3D Scene	Αφαίρεση σκηνής 3D

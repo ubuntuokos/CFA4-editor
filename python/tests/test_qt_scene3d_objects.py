@@ -1,4 +1,4 @@
-"""The prefab row of the 3D View object list (CFA4-THREEJS-PLAN-001 G3)."""
+"""The scene and prefab rows of the 3D View object list (CFA4-THREEJS-PLAN-001 G3)."""
 
 from __future__ import annotations
 
@@ -53,4 +53,26 @@ def test_a_node_is_saved_as_a_prefab_and_placed() -> None:
     objects.drop_button.click()
     assert ("scene3d.removePrefab", {"uuid": "p2"}) in win.engine.calls
     assert objects.ui_state()["prefabs"] == ["Table", "Table"]
+    assert app is not None
+
+
+def test_scenes_are_added_renamed_opened_and_removed() -> None:
+    app = QApplication.instance() or QApplication([])
+    win = Win()
+    objects = Scene3dObjects(win, lambda: None)
+    objects.reload()
+    assert not objects.drop_scene_button.isEnabled()
+    objects.new_scene_button.click()
+    assert win.engine.calls[-2] == ("scene3d.addScene", {"name": "Scene 2"})
+    win.engine.scene |= {"scenes": [{"uuid": "a", "name": "Scene 1"}, {"uuid": "b", "name": "Scene 2"}], "active_scene": "b"}
+    objects.reload()
+    assert objects.scene.currentData() == "b"
+    objects.scene.setEditText("Kitchen")
+    objects.rename_scene()
+    assert ("scene3d.renameScene", {"uuid": "b", "name": "Kitchen"}) in win.engine.calls
+    objects.scene.setCurrentIndex(0)
+    objects.scene.activated.emit(0)
+    assert ("scene3d.openScene", {"uuid": "a"}) in win.engine.calls
+    objects.drop_scene_button.click()
+    assert ("scene3d.removeScene", {"uuid": "b"}) in win.engine.calls
     assert app is not None

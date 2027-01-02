@@ -7851,3 +7851,7 @@ skills.install	Removed the skill {name} from {target}.	Đã gỡ skill {name} kh
 	A player set to a lower level does not play the DVD titles	Đầu phát đặt ở mức thấp hơn sẽ không phát các tiêu đề DVD
 	Parental country	Quốc gia kiểm soát của phụ huynh
 	Two-letter country code of the parental table (for example US); empty: none	Mã quốc gia hai chữ cái của bảng (ví dụ US); để trống: không có
+	Add 3D Scene	Thêm cảnh 3D
+	Open 3D Scene	Mở cảnh 3D
+	Rename 3D Scene	Đổi tên cảnh 3D
+	Remove 3D Scene	Xóa cảnh 3D

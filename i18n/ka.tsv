@@ -7854,3 +7854,7 @@ skills.install	Removed the skill {name} from {target}.	სქილი {name} �
 	A player set to a lower level does not play the DVD titles	დაბალ დონეზე დაყენებული პლეერი DVD-ს სათაურებს არ უკრავს
 	Parental country	მშობლის კონტროლის ქვეყანა
 	Two-letter country code of the parental table (for example US); empty: none	ცხრილის ორასოიანი ქვეყნის კოდი (მაგალითად US); ცარიელი: არცერთი
+	Add 3D Scene	3D სცენის დამატება
+	Open 3D Scene	3D სცენის გახსნა
+	Rename 3D Scene	3D სცენის გადარქმევა
+	Remove 3D Scene	3D სცენის წაშლა

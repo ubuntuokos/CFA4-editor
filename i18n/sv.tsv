@@ -7853,3 +7853,7 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} borttagen fr
 	A player set to a lower level does not play the DVD titles	En spelare inställd på lägre nivå spelar inte upp dvd-titlarna
 	Parental country	Land för föräldrakontroll
 	Two-letter country code of the parental table (for example US); empty: none	Landskod med två bokstäver för tabellen (till exempel US); tom: ingen
+	Add 3D Scene	Lägg till 3D-scen
+	Open 3D Scene	Öppna 3D-scen
+	Rename 3D Scene	Byt namn på 3D-scen
+	Remove 3D Scene	Ta bort 3D-scen

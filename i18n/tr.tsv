@@ -7852,3 +7852,7 @@ skills.install	Removed the skill {name} from {target}.	{name} skill {target} kon
 	A player set to a lower level does not play the DVD titles	Daha düşük düzeye ayarlı bir oynatıcı DVD başlıklarını oynatmaz
 	Parental country	Ebeveyn denetimi ülkesi
 	Two-letter country code of the parental table (for example US); empty: none	Tablonun iki harfli ülke kodu (örneğin US); boş: yok
+	Add 3D Scene	3B Sahne Ekle
+	Open 3D Scene	3B Sahne Aç
+	Rename 3D Scene	3B Sahneyi Yeniden Adlandır
+	Remove 3D Scene	3B Sahneyi Kaldır

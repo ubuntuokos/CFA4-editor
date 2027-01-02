@@ -7851,3 +7851,7 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} rimossa da {
 	A player set to a lower level does not play the DVD titles	Un lettore impostato su un livello inferiore non riproduce i titoli del DVD
 	Parental country	Paese del controllo parentale
 	Two-letter country code of the parental table (for example US); empty: none	Codice paese di due lettere della tabella (ad esempio US); vuoto: nessuno
+	Add 3D Scene	Aggiungi scena 3D
+	Open 3D Scene	Apri scena 3D
+	Rename 3D Scene	Rinomina scena 3D
+	Remove 3D Scene	Rimuovi scena 3D

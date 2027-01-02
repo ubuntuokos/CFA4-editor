@@ -7853,3 +7853,7 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} poistettu ko
 	A player set to a lower level does not play the DVD titles	Alemmalle tasolle asetettu soitin ei toista DVD:n nimikkeitä
 	Parental country	Lapsilukon maa
 	Two-letter country code of the parental table (for example US); empty: none	Taulukon kaksikirjaiminen maakoodi (esim. US); tyhjä: ei mitään
+	Add 3D Scene	Lisää 3D-kohtaus
+	Open 3D Scene	Avaa 3D-kohtaus
+	Rename 3D Scene	Nimeä 3D-kohtaus uudelleen
+	Remove 3D Scene	Poista 3D-kohtaus

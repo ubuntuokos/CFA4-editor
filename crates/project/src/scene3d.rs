@@ -495,6 +495,29 @@ pub struct Prefab {
 
 pub const MAX_PREFABS: usize = 256;
 
+/// Most scenes of one project.
+pub const MAX_SCENES: usize = 64;
+
+/// A scene of the project. The open one lives in [`Scene3d`]'s own fields and its entry here is
+/// empty; the others are stored here until they are opened. Assets and prefabs are shared.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+pub struct StoredScene {
+    pub uuid: String,
+    pub name: String,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub cameras: Vec<Camera>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub lights: Vec<Light>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub nodes: Vec<SceneNode>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub tracks: Vec<AnimationTrack>,
+    #[serde(default, skip_serializing_if = "viewport_is_default")]
+    pub viewport: ViewportState,
+    #[serde(default, flatten, skip_serializing_if = "Map::is_empty")]
+    pub extra: Map<String, Value>,
+}
+
 /// Linear or step (hold) interpolation. Spline is a later gate.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
@@ -593,6 +616,12 @@ pub struct Scene3d {
     pub nodes: Vec<SceneNode>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub prefabs: Vec<Prefab>,
+    /// Every scene in the order they were made; empty while the project has only one.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub scenes: Vec<StoredScene>,
+    /// The uuid of the open scene in `scenes`.
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub active_scene: String,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub tracks: Vec<AnimationTrack>,
     #[serde(default, skip_serializing_if = "viewport_is_default")]
@@ -618,6 +647,7 @@ impl Scene3d {
             && self.lights.is_empty()
             && self.nodes.is_empty()
             && self.prefabs.is_empty()
+            && self.scenes.is_empty()
             && self.tracks.is_empty()
             && viewport_is_default(&self.viewport)
             && self.extra.is_empty()
@@ -641,6 +671,60 @@ impl Scene3d {
         self.nodes.iter().find(|c| c.uuid == uuid)
     }
 
+    /// Makes `uuid` the open scene: the content of the open one is put away and that of `uuid`
+    /// is taken out. Returns false, and changes nothing, for a uuid that is not in the list.
+    pub fn open_scene(&mut self, uuid: &str) -> bool {
+        let Some(to) = self.scenes.iter().position(|s| s.uuid == uuid) else { return false };
+        if uuid != self.active_scene {
+            if let Some(from) = self.scenes.iter().position(|s| s.uuid == self.active_scene) {
+                self.swap_content(from);
+            }
+            self.swap_content(to);
+            self.active_scene = uuid.to_string();
+        }
+        true
+    }
+
+    fn swap_content(&mut self, index: usize) {
+        let Some(s) = self.scenes.get_mut(index) else { return };
+        std::mem::swap(&mut self.cameras, &mut s.cameras);
+        std::mem::swap(&mut self.lights, &mut s.lights);
+        std::mem::swap(&mut self.nodes, &mut s.nodes);
+        std::mem::swap(&mut self.tracks, &mut s.tracks);
+        std::mem::swap(&mut self.viewport, &mut s.viewport);
+    }
+
+    /// The scene nodes of every scene, the open one first.
+    pub fn all_nodes(&self) -> impl Iterator<Item = &SceneNode> {
+        self.nodes.iter().chain(self.scenes.iter().flat_map(|s| &s.nodes))
+    }
+
+    /// Holds the stored scenes to the limits of the open one, and keeps the list consistent.
+    fn sanitize_scenes(&mut self) -> usize {
+        let mut dropped = sanitize_list(&mut self.scenes, MAX_SCENES, |s| !s.uuid.is_empty() && s.uuid.len() <= 64 && s.name.len() <= MAX_TEXT);
+        for s in &mut self.scenes {
+            // `one` has no scenes of its own, so this does not recurse further
+            let mut one = Scene3d {
+                cameras: std::mem::take(&mut s.cameras),
+                lights: std::mem::take(&mut s.lights),
+                nodes: std::mem::take(&mut s.nodes),
+                tracks: std::mem::take(&mut s.tracks),
+                viewport: std::mem::take(&mut s.viewport),
+                ..Scene3d::default()
+            };
+            dropped += one.sanitize();
+            (s.cameras, s.lights, s.nodes, s.tracks, s.viewport) = (one.cameras, one.lights, one.nodes, one.tracks, one.viewport);
+        }
+        if !self.scenes.is_empty() && !self.scenes.iter().any(|s| s.uuid == self.active_scene) {
+            // the open content belongs to no entry: give it one rather than lose it later
+            self.active_scene = Scene3d::stable_uuid("scene", 0);
+            self.scenes.retain(|s| s.uuid != self.active_scene);
+            self.scenes.truncate(MAX_SCENES - 1);
+            self.scenes.insert(0, StoredScene { uuid: self.active_scene.clone(), name: "Scene".to_string(), ..StoredScene::default() });
+        }
+        dropped
+    }
+
     pub fn bump_revision(&mut self) {
         self.core_version = SCENE_CORE_VERSION;
         self.revision = self.revision.saturating_add(1);
@@ -654,6 +738,7 @@ impl Scene3d {
             "light" => "11",
             "node" => "0d",
             "track" => "7a",
+            "scene" => "5c",
             _ => "00",
         };
         format!("0190{tag}00-0000-4000-8000-{id:012x}")
@@ -718,6 +803,7 @@ impl Scene3d {
             l.validate().is_ok() && l.transform.normalized_rotation().is_some()
         });
         dropped += sanitize_list(&mut self.nodes, MAX_SCENE_ITEMS, sanitize_node);
+        dropped += self.sanitize_scenes();
         // all prefabs together hold at most as many nodes as a scene
         let mut room = MAX_SCENE_ITEMS;
         dropped += sanitize_list(&mut self.prefabs, MAX_PREFABS, |p| {

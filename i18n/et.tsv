@@ -7853,3 +7853,7 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} eemaldati as
 	A player set to a lower level does not play the DVD titles	Madalamale tasemele seatud mängija ei esita DVD pealkirju
 	Parental country	Lapseluku riik
 	Two-letter country code of the parental table (for example US); empty: none	Tabeli kaheleheline riigikood (näiteks US); tühi: puudub
+	Add 3D Scene	Lisa 3D-stseen
+	Open 3D Scene	Ava 3D-stseen
+	Rename 3D Scene	Nimeta 3D-stseen ümber
+	Remove 3D Scene	Eemalda 3D-stseen
