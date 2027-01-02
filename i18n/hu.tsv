@@ -8129,3 +8129,10 @@ skills.install	Removed the skill {name} from {target}.	A(z) {name} skill eltávo
 	Read only: running workflows cannot be changed from here yet.	Csak olvasható: a futó munkafolyamatok innen még nem módosíthatók.
 	Blur Background…	Háttér elmosása…
 	Replace Background…	Háttér cseréje…
+	New VCA Group	Új VCA-csoport
+	Delete VCA Group	VCA-csoport törlése
+	No VCA	Nincs VCA
+	VCA group	VCA-csoport
+	VCA group level	VCA-csoport szintje
+	VCA group name	VCA-csoport neve
+	Mute VCA group	VCA-csoport némítása

@@ -7750,3 +7750,10 @@ skills.install	Removed the skill {name} from {target}.	{name} skill {target} kon
 	Read only: running workflows cannot be changed from here yet.	Salt okunur: çalışan iş akışları henüz buradan değiştirilemez.
 	Blur Background…	Arka planı bulanıklaştır…
 	Replace Background…	Arka planı değiştir…
+	New VCA Group	Yeni VCA Grubu
+	Delete VCA Group	VCA Grubunu Sil
+	No VCA	VCA yok
+	VCA group	VCA grubu
+	VCA group level	VCA grubu seviyesi
+	VCA group name	VCA grubu adı
+	Mute VCA group	VCA grubunun sesini kapat

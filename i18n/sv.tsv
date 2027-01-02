@@ -7751,3 +7751,10 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} borttagen fr
 	Read only: running workflows cannot be changed from here yet.	Skrivskyddat: pågående arbetsflöden kan ännu inte ändras härifrån.
 	Blur Background…	Gör bakgrunden oskarp…
 	Replace Background…	Byt bakgrund…
+	New VCA Group	Ny VCA-grupp
+	Delete VCA Group	Ta bort VCA-grupp
+	No VCA	Ingen VCA
+	VCA group	VCA-grupp
+	VCA group level	Nivå för VCA-grupp
+	VCA group name	Namn på VCA-grupp
+	Mute VCA group	Stäng av ljudet för VCA-grupp

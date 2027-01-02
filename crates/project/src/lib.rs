@@ -61,7 +61,7 @@ pub use find::{FindOp, FindQuery, FindRow, SearchBin};
 pub use graphic_design::{CharStyle, CreditsLink, GraphicMeta, LayerExtra, LayerStamp, Pin, PinTarget, Roll, RollMode, SourceGraphic, StyleRun};
 pub use keyframe::{Interpolation, Keyframe, Param, ParamValue};
 pub use mask::{Mask, MaskMode, MaskPath, MaskSource, MaskVertex, TrackMethod, Tracker};
-pub use mixer::{AutomationMode, InputMap, MixerStrip, TrackSend};
+pub use mixer::{AutomationMode, InputMap, MixerStrip, TrackSend, VcaGroup};
 pub use multicam::{Camera, MergedClip, MulticamAudio, MulticamSel, MulticamSource};
 pub use narration::{Narration, NarrationCue, NarrationWord, VocalPitch};
 pub use shared::Shared;
@@ -1207,6 +1207,9 @@ pub struct Sequence {
     /// or to a submix after them.
     #[serde(default)]
     pub submix_tracks: Vec<Shared<Track>>,
+    /// VCA groups of the mixer (control-only faders; strips join through `MixerStrip::vca`).
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub vca_groups: Vec<VcaGroup>,
     /// Caption tracks (drawn above the video tracks; first = top). Older files have none (serde default).
     #[serde(default)]
     pub caption_tracks: Vec<CaptionTrack>,
@@ -1724,7 +1727,7 @@ impl Project {
         // `lut.import` names LUTs `lut<id>`
         self.luts.iter().filter_map(|l| l.id.strip_prefix("lut")?.parse().ok()).for_each(&mut see);
         fn mixer(m: &MixerStrip) -> impl Iterator<Item = u64> + '_ {
-            m.sends.iter().map(|s| s.target.0).chain(m.output.map(|t| t.0))
+            m.sends.iter().map(|s| s.target.0).chain(m.output.map(|t| t.0)).chain(m.vca.map(|t| t.0))
         }
         for (id, item) in &self.items {
             see(id.0);
@@ -1736,6 +1739,7 @@ impl Project {
                     s.markers.iter().for_each(|mk| see(mk.id.0));
                     s.zones.iter().for_each(|z| see(z.id.0));
                     mixer(&s.master_mixer).for_each(&mut see);
+                    s.vca_groups.iter().for_each(|v| see(v.id.0));
                     for t in s.all_tracks().chain(s.submix_tracks.iter().map(|t| &**t)) {
                         see(t.id.0);
                         mixer(&t.mixer).for_each(&mut see);
@@ -1929,6 +1933,7 @@ impl Project {
             master_effects: Vec::new(),
             master_mixer: MixerStrip::default(),
             submix_tracks: Vec::new(),
+            vca_groups: Vec::new(),
             caption_tracks: Vec::new(),
             multicam: None,
             merged: None,

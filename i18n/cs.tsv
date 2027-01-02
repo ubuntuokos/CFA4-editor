@@ -7749,3 +7749,10 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} odstraněn z
 	Read only: running workflows cannot be changed from here yet.	Jen ke čtení: běžící pracovní postupy zatím odsud nelze měnit.
 	Blur Background…	Rozostřit pozadí…
 	Replace Background…	Vyměnit pozadí…
+	New VCA Group	Nová skupina VCA
+	Delete VCA Group	Odstranit skupinu VCA
+	No VCA	Bez VCA
+	VCA group	Skupina VCA
+	VCA group level	Úroveň skupiny VCA
+	VCA group name	Název skupiny VCA
+	Mute VCA group	Ztlumit skupinu VCA

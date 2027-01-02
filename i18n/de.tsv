@@ -7769,3 +7769,10 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} aus {target}
 	Read only: running workflows cannot be changed from here yet.	Nur lesen: Laufende Arbeitsabläufe können hier noch nicht geändert werden.
 	Blur Background…	Hintergrund weichzeichnen…
 	Replace Background…	Hintergrund ersetzen…
+	New VCA Group	Neue VCA-Gruppe
+	Delete VCA Group	VCA-Gruppe löschen
+	No VCA	Kein VCA
+	VCA group	VCA-Gruppe
+	VCA group level	Pegel der VCA-Gruppe
+	VCA group name	Name der VCA-Gruppe
+	Mute VCA group	VCA-Gruppe stummschalten

@@ -7757,3 +7757,10 @@ skills.install	Removed the skill {name} from {target}.	Skill {name} dihapus dari
 	Read only: running workflows cannot be changed from here yet.	Hanya baca: alur kerja yang berjalan belum dapat diubah dari sini.
 	Blur Background…	Buramkan latar belakang…
 	Replace Background…	Ganti latar belakang…
+	New VCA Group	Grup VCA Baru
+	Delete VCA Group	Hapus Grup VCA
+	No VCA	Tanpa VCA
+	VCA group	Grup VCA
+	VCA group level	Level grup VCA
+	VCA group name	Nama grup VCA
+	Mute VCA group	Bisukan grup VCA

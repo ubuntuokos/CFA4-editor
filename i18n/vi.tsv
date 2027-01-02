@@ -7749,3 +7749,10 @@ skills.install	Removed the skill {name} from {target}.	Đã gỡ skill {name} kh
 	Read only: running workflows cannot be changed from here yet.	Chỉ đọc: chưa thể thay đổi từ đây các quy trình đang chạy.
 	Blur Background…	Làm mờ nền…
 	Replace Background…	Thay nền…
+	New VCA Group	Nhóm VCA mới
+	Delete VCA Group	Xóa nhóm VCA
+	No VCA	Không có VCA
+	VCA group	Nhóm VCA
+	VCA group level	Mức của nhóm VCA
+	VCA group name	Tên nhóm VCA
+	Mute VCA group	Tắt tiếng nhóm VCA

@@ -365,6 +365,7 @@ fn playing(project: &Project, seq: &Sequence, range: TimeRange, depth: usize, se
         .collect();
     json!({
         "settings": seq.settings, "tracks": tracks, "captions": captions,
+        "vcaGroups": seq.vca_groups,
         "masterVolume": seq.master_volume_db, "masterEffects": seq.master_effects,
     })
 }

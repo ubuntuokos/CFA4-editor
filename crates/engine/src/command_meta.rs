@@ -47,6 +47,7 @@ pub const DESTRUCTIVE: &[&str] = &[
     "labels.deletePreset",
     "markers.clearAll",
     "mixer.deleteSubmix",
+    "mixer.deleteVca",
     "presets.delete",
     "project.delete",
     "tack.remove",

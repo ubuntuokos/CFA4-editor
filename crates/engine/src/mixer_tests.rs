@@ -51,6 +51,9 @@ fn every_mixer_command_is_registered_with_a_label() {
         "mixer.moveKeyframe",
         "mixer.clearLane",
         "mixer.writeAutomation",
+        "mixer.addVca",
+        "mixer.deleteVca",
+        "mixer.setVca",
     ] {
         let c = commands::find(id).unwrap_or_else(|| panic!("{id} missing"));
         assert!(!c.label.is_empty() && !c.params.is_empty());
@@ -640,4 +643,44 @@ fn audio_transition_schema_lists_edge_params_and_reverse() {
     for key in ["\"edge\"", "\"params\"", "\"reverse\"", "constant_power"] {
         assert!(params.contains(key), "schema `{params}` is missing {key}");
     }
+}
+
+#[test]
+fn vca_groups_add_assign_set_delete_and_undo() {
+    let mut s = demo();
+    let v = s.execute("mixer.addVca", json!({"name": "Dialog", "members": ["A1"]})).unwrap();
+    assert_eq!((v["ref"].as_str(), v["members"][0].as_str()), (Some("VCA1"), Some("A1")));
+    s.execute("mixer.setStrip", json!({"strip": "A2", "vca": "VCA1"})).unwrap();
+    // a drag (same merge key) is one undo step
+    for (db, begin) in [(-3.0, true), (-6.0, false), (-9.0, false)] {
+        s.execute("mixer.setVca", json!({"vca": "VCA1", "gainDb": db, "merge": true, "begin": begin})).unwrap();
+    }
+    let i = s.execute("mixer.inspect", json!({})).unwrap();
+    assert_eq!(i["vcas"][0]["gainDb"], json!(-9.0));
+    assert_eq!(i["vcas"][0]["members"], json!(["A1", "A2"]));
+    assert_eq!(i["strips"][0]["vca"], json!("VCA1"));
+    s.execute("edit.undo", json!({})).unwrap();
+    assert_eq!(s.active_sequence().unwrap().vca_groups[0].gain_db, 0.0);
+    // out-of-range levels are clamped, bad requests refused without a change
+    s.execute("mixer.setVca", json!({"vca": "Dialog", "gainDb": 99.0, "muted": true})).unwrap();
+    let g = &s.active_sequence().unwrap().vca_groups[0];
+    assert_eq!((g.gain_db, g.muted), (cfa4_project::mixer::FADER_MAX_DB, true));
+    for (cmd, p) in [
+        ("mixer.setVca", json!({"vca": "VCA9", "gainDb": 0.0})),
+        ("mixer.setVca", json!({"vca": "VCA1", "gainDb": "loud"})),
+        ("mixer.setStrip", json!({"strip": "Mix", "vca": "VCA1"})),
+        ("mixer.setStrip", json!({"strip": "A1", "vca": "VCA9"})),
+        ("mixer.addVca", json!({"members": ["Mix"]})),
+    ] {
+        assert!(s.execute(cmd, p.clone()).is_err(), "{cmd} {p}");
+    }
+    assert_eq!(s.active_sequence().unwrap().vca_groups.len(), 1);
+    // it survives saving and loading
+    let text = serde_json::to_string(&*s.project).unwrap();
+    let back: cfa4_project::Project = serde_json::from_str(&text).unwrap();
+    assert_eq!(back.sequence(s.state.active_sequence.unwrap()).unwrap().vca_groups, s.active_sequence().unwrap().vca_groups);
+    s.execute("mixer.setStrip", json!({"strip": "A2", "vca": null})).unwrap();
+    s.execute("mixer.deleteVca", json!({"vca": "VCA1"})).unwrap();
+    let q = s.active_sequence().unwrap();
+    assert!(q.vca_groups.is_empty() && q.audio_tracks.iter().all(|t| t.mixer.vca.is_none()));
 }

@@ -1,0 +1,9 @@
+# Required interface strings of the Audio Track Mixer's VCA groups (CFA4-AUDIO-LAYER-MASTER-PLAN-001, M3).
+# One American-English source string per line; every key must have an entry in ALL 32 full catalogs.
+New VCA Group
+Delete VCA Group
+No VCA
+VCA group
+VCA group level
+VCA group name
+Mute VCA group
