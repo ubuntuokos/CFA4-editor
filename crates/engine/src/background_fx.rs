@@ -15,8 +15,8 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
     vec![
         CommandSpec {
             id: "ai.matting.background.blur",
-            label: "Blur Background",
-            menu: &[],
+            label: "Blur Background…",
+            menu: &["Clip", "Background"],
             shortcut: None,
             params: r#"{"clips":[id]? (default: the selection),"matteLayer":1..8 (the video track whose alpha or luminance is the foreground),"source":"alpha"|"luminance"?,"max":px?,"feather":px?,"stretch":bool?,"invert":bool?}; answers {"applied":[{"clip","index"}]}"#,
             enabled: has_seq,
@@ -25,8 +25,8 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
         },
         CommandSpec {
             id: "ai.matting.background.replace",
-            label: "Replace Background",
-            menu: &[],
+            label: "Replace Background…",
+            menu: &["Clip", "Background"],
             shortcut: None,
             params: r#"{"clips":[id]? (default: the selection),"matteLayer":1..8,"replacement":1..8 (the video track shown behind the foreground),"source":"alpha"|"luminance"?,"feather":px?,"stretch":bool?,"invert":bool?}; answers {"applied":[{"clip","index"}]}"#,
             enabled: has_seq,

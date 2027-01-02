@@ -199,7 +199,6 @@ const LAYERS: &[(&str, u8)] = &[
     ("sfx", 2),
     ("gate", 2),
     ("pack", 2),
-    ("ctx", 2),
     ("codecs", 2),
     ("keyframe", 2),
     ("effects", 2),
